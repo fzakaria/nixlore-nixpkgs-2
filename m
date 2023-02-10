@@ -1,44 +1,78 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] texinfo: 6.8 -> 7.0.2
-Date: Fri, 10 Feb 2023 17:20:03 +0000
-Message-ID: <215699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] texinfo: Add version 7.0.2
+Date: Fri, 10 Feb 2023 17:20:04 +0000
+Message-ID: <215699.patch.0e50c09cf4e5@nixpkgs.nixlore.dev>
+In-Reply-To: <215699@nixpkgs.nixlore.dev>
+References: <215699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215699/commits/0e50c09cf4e572985022bf17a0305a197001fdaf
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change default texinfo to 7
-
-###### Description of changes
-
-Add package for texinfo 7.0.2 and make it the default.
-
-Please chime in if you believe changing the default texinfo to 7.0.2 is too drastic of a change or should be communicated elsewhere than just the release notes.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215699
-base-commit: 23496088d99d2e1579f3b8cdab38a18a5e489a4f
+ pkgs/development/tools/misc/texinfo/7.0.nix    | 4 ++++
+ pkgs/development/tools/misc/texinfo/common.nix | 9 +++++++--
+ pkgs/top-level/all-packages.nix                | 1 +
+ 3 files changed, 12 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/tools/misc/texinfo/7.0.nix
+
+diff --git a/pkgs/development/tools/misc/texinfo/7.0.nix b/pkgs/development/tools/misc/texinfo/7.0.nix
+new file mode 100644
+index 000000000000..b92b923ddcd1
+--- /dev/null
++++ b/pkgs/development/tools/misc/texinfo/7.0.nix
+@@ -0,0 +1,4 @@
++import ./common.nix {
++  version = "7.0.2";
++  sha256 = "sha256-8hHsMmE4PhqJ5FVak7nQF/6Ae5w5kvst/0hx2ubaVK0=";
++}
+diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
+index 38a44e8c9cbd..af0d26fe1f3e 100644
+--- a/pkgs/development/tools/misc/texinfo/common.nix
++++ b/pkgs/development/tools/misc/texinfo/common.nix
+@@ -28,6 +28,10 @@ stdenv.mkDerivation {
+ 
+   patches = patches ++ optional crossBuildTools ./cross-tools-flags.patch;
+ 
++  postPatch = ''
++    patchShebangs tp/maintain
++  '';
++
+   # ncurses is required to build `makedoc'
+   # this feature is introduced by the ./cross-tools-flags.patch
+   NATIVE_TOOLS_CFLAGS = if crossBuildTools then "-I${getDev buildPackages.ncurses}/include" else null;
+@@ -58,7 +62,7 @@ stdenv.mkDerivation {
+     && !stdenv.isDarwin
+     && !stdenv.isSunOS; # flaky
+ 
+-  checkFlags = lib.optionals (!stdenv.hostPlatform.isMusl) [
++  checkFlags = lib.optionals (!stdenv.hostPlatform.isMusl && lib.versionOlder version "7") [
+     # Test is known to fail on various locales on texinfo-6.8:
+     #   https://lists.gnu.org/r/bug-texinfo/2021-07/msg00012.html
+     "XFAIL_TESTS=test_scripts/layout_formatting_fr_icons.sh"
+@@ -72,8 +76,9 @@ stdenv.mkDerivation {
+   '';
+ 
+   meta = {
+-    homepage = "https://www.gnu.org/software/texinfo/";
+     description = "The GNU documentation system";
++    homepage = "https://www.gnu.org/software/texinfo/";
++    changelog = "https://git.savannah.gnu.org/cgit/texinfo.git/plain/NEWS";
+     license = licenses.gpl3Plus;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ vrthra oxij ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e899ded1dd00..6b79d583208c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18678,6 +18678,7 @@ with pkgs;
+   texinfo6_5 = callPackage ../development/tools/misc/texinfo/6.5.nix { }; # needed for allegro
+   texinfo6_7 = callPackage ../development/tools/misc/texinfo/6.7.nix { }; # needed for gpm, iksemel and fwknop
+   texinfo6 = callPackage ../development/tools/misc/texinfo/6.8.nix { };
++  texinfo7 = callPackage ../development/tools/misc/texinfo/7.0.nix { };
+   texinfo = texinfo6;
+   texinfoInteractive = texinfo.override { interactive = true; };
+ 
