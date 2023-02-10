@@ -1,32 +1,25 @@
-From: "Flakebi" <flakebi@t-online.de>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] powerdns-admin: Fix with flask-migrate 4+
-Date: Fri, 10 Feb 2023 22:08:26 +0000
-Message-ID: <215738.patch.aaf4cffd8caf@nixpkgs.nixlore.dev>
-In-Reply-To: <215738@nixpkgs.nixlore.dev>
-References: <215738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python311Packages.aiocache: 0.11.1 -> 0.12.0
+Date: Fri, 10 Feb 2023 22:08:53 +0000
+Message-ID: <215739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215738/commits/aaf4cffd8caf22f63defe8839506de6fe3015c44
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215739
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the powerdns-admin test.
----
- pkgs/applications/networking/powerdns-admin/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+python311Packages.aiocache: 0.11.1 -> 0.12.0
 
-diff --git a/pkgs/applications/networking/powerdns-admin/default.nix b/pkgs/applications/networking/powerdns-admin/default.nix
-index fe0112a4aaef..4f69feb8dece 100644
---- a/pkgs/applications/networking/powerdns-admin/default.nix
-+++ b/pkgs/applications/networking/powerdns-admin/default.nix
-@@ -82,6 +82,8 @@ in stdenv.mkDerivation rec {
-   postPatch = ''
-     rm -r powerdnsadmin/static powerdnsadmin/assets.py
-     sed -i "s/id:/'id':/" migrations/versions/787bdba9e147_init_db.py
-+    # Fix with Flask-Migrate 4: https://github.com/PowerDNS-Admin/PowerDNS-Admin/issues/1376
-+    substituteInPlace migrations/env.py --replace "render_as_batch=config.get_main_option('sqlalchemy.url').startswith('sqlite:')," ""
-   '';
- 
-   installPhase = ''
+Release: https://github.com/aio-libs/aiocache/releases/tag/v0.12.0
+
+Diff: https://github.com/aio-libs/aiocache/compare/0.11.1...v0.12.0
+
+Note: `aiocache` version 0.11.1 is currently broken for Python 3.11. This fixes it.
+
+(This PR is result from downstream build errors in SDL2 PR.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215739
+base-commit: e5530aba13caff5a4f41713f1265b754dc2abfd8
