@@ -1,38 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python3Packages.mkdocs-swagger-ui-tag: 0.5.1 -> 0.5.2
-Date: Fri, 10 Feb 2023 08:52:45 +0000
-Message-ID: <215655.patch.57450400c1d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python3Packages.mlflow: 1.30.0 -> 2.1.1
+Date: Fri, 10 Feb 2023 08:52:46 +0000
+Message-ID: <215655.patch.624b032d3d8d@nixpkgs.nixlore.dev>
 In-Reply-To: <215655@nixpkgs.nixlore.dev>
 References: <215655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/57450400c1d42be2f19f333c5252677e668076e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/624b032d3d8dd793d3359f27af561bd2ea56cfb5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mkdocs-swagger-ui-tag/default.nix          | 4 ++--
+ pkgs/development/python-modules/mlflow/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mkdocs-swagger-ui-tag/default.nix b/pkgs/development/python-modules/mkdocs-swagger-ui-tag/default.nix
-index 46e3d410614b..0670f3e34074 100644
---- a/pkgs/development/python-modules/mkdocs-swagger-ui-tag/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-swagger-ui-tag/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
+index 375c56b6885a..59aa62baf70f 100644
+--- a/pkgs/development/python-modules/mlflow/default.nix
++++ b/pkgs/development/python-modules/mlflow/default.nix
+@@ -32,14 +32,14 @@
  
  buildPythonPackage rec {
-   pname = "mkdocs-swagger-ui-tag";
--  version = "0.5.1";
-+  version = "0.5.2";
+   pname = "mlflow";
+-  version = "1.30.0";
++  version = "2.1.1";
+   format = "setuptools";
  
-   disabled = !isPy3k;
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-CAIQbSg8o+FxPqb/O9ML1b6OxmmH4c+RRU4ecHyfn8w=";
-+    sha256 = "sha256-qurnqgpsppO4LPg8fN6HobUoNHQTDI6OmEDjVtObA78=";
+-    hash = "sha256-Ln1R9uLcbMIxbnLc9BNSF8WByPTx+d3hBmqrqeCyLHo=";
++    hash = "sha256-oRazzUW7+1CaFyO/1DiL21ZqPlBF483lOQ5mf1kUmKY=";
    };
  
-   propagatedBuildInputs = [ mkdocs beautifulsoup4 ];
+   propagatedBuildInputs = [
