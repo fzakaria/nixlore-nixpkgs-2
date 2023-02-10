@@ -1,25 +1,33 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: multiple windows of nemo closing together, turns out to be crashed
-Date: Wed, 08 Feb 2023 02:17:49 +0000
-Message-ID: <212740.c1421881983@nixpkgs.nixlore.dev>
-In-Reply-To: <212740@nixpkgs.nixlore.dev>
-References: <212740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papeer: init at 0.7.0
+Date: Fri, 10 Feb 2023 18:55:34 +0000
+Message-ID: <212803.rc1103119117@nixpkgs.nixlore.dev>
+In-Reply-To: <212803.patch.326d46904974@nixpkgs.nixlore.dev>
+References: <212803@nixpkgs.nixlore.dev> <212803.patch.326d46904974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212740#issuecomment-1421881983
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212803#discussion_r1103119117
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmm, please consider reporting this to linuxmint. I checked nautilus and they [removed these code](https://github.com/GNOME/nautilus/commit/e6e72e35c9cc2a343cfd6ede81f3d8d4049099f6) after [their search rewrite/redesign](https://bugzilla.gnome.org/show_bug.cgi?id=679900) so we are on our own.
+> diff --git a/pkgs/tools/text/papeer/default.nix b/pkgs/tools/text/papeer/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +  vendorHash = "sha256-M9fe0hHC/u4b36V7Ux/Z/hBgZjYS0Ve50ftPLT4CiAg=";
+> +
+> +  doCheck = false; # uses network
+> +
+> +  meta = {
+> +    description = "Convert websites into ebooks and markdown";
+> +    homepage = "https://papeer.tech/";
 
-I actually wonder whether a `GTK_IS_WIDGET` check is needed
-
-```diff
--		gtk_widget_destroy (container->details->search_window);
-+		if (GTK_IS_WIDGET (container->details->search_window))
-+			gtk_widget_destroy (container->details->search_window);
+```suggestion
+    homepage = "https://papeer.tech/";
+    license = lib.licenses.gpl3Plus;
 ```
 
-But it is unclear to me why the null check is not enough :upside_down_face:
+
+https://github.com/lapwat/papeer/issues/8
