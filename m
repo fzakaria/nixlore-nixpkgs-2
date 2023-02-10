@@ -1,38 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python3Packages.pyglet: 2.0.2.1 -> 2.0.4
-Date: Fri, 10 Feb 2023 08:53:48 +0000
-Message-ID: <215655.patch.d6f5ecbad334@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python3Packages.pygmo: 2.18.0 -> 2.19.0
+Date: Fri, 10 Feb 2023 08:53:49 +0000
+Message-ID: <215655.patch.be3a9e2bb748@nixpkgs.nixlore.dev>
 In-Reply-To: <215655@nixpkgs.nixlore.dev>
 References: <215655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/d6f5ecbad3342161f509a2440a93b6c5d086ae8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/be3a9e2bb7487a545968902820981010fcb6e30b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyglet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pygmo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyglet/default.nix b/pkgs/development/python-modules/pyglet/default.nix
-index 82ccd411e85e..06d1f56a28e5 100644
---- a/pkgs/development/python-modules/pyglet/default.nix
-+++ b/pkgs/development/python-modules/pyglet/default.nix
+diff --git a/pkgs/development/python-modules/pygmo/default.nix b/pkgs/development/python-modules/pygmo/default.nix
+index b06cb5430064..8bf95203dabc 100644
+--- a/pkgs/development/python-modules/pygmo/default.nix
++++ b/pkgs/development/python-modules/pygmo/default.nix
 @@ -18,13 +18,13 @@
- }:
  
- buildPythonPackage rec {
--  version = "2.0.2.1";
-+  version = "2.0.4";
-   pname = "pyglet";
-   disabled = pythonOlder "3.6";
+ toPythonModule (stdenv.mkDerivation rec {
+   pname = "pygmo";
+-  version = "2.18.0";
++  version = "2.19.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-WonGjdooD3Yb3rAha536An+y4nUZoOo8FvZViyBPHl8=";
-+    sha256 = "sha256-+JGAjBv2XHzFExsLJrBH6uXPN8fiUycJZKxLLwFHdPI=";
-     extension = "zip";
+   src = fetchFromGitHub {
+     owner = "esa";
+     repo = "pygmo2";
+-    rev = "v${version}";
+-    sha256 = "sha256-he7gxRRJd6bBrD0Z0i+CQTr5JH4P3Im/beNGO+HfmNM=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-gjmZf66AcNaAMqyLerBgRu5RUzV6qrT7DigTNE39AwI=";
    };
  
+   cmakeFlags = [
