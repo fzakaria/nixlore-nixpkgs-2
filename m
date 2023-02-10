@@ -1,82 +1,44 @@
-From: "Bob van der Linden" <bobvanderlinden@gmail.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rubyfmt: add support for macos arm64/x86
-Date: Fri, 10 Feb 2023 08:26:30 +0000
-Message-ID: <215651.patch.42fddd0710fa@nixpkgs.nixlore.dev>
-In-Reply-To: <215651@nixpkgs.nixlore.dev>
-References: <215651@nixpkgs.nixlore.dev>
+Subject: mysql-shell does not start and exits with SIGKILL
+Date: Fri, 10 Feb 2023 08:29:35 +0000
+Message-ID: <215652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215651/commits/42fddd0710fa1089f43ba5485aa3719dd095e515
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215652
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rubyfmt/default.nix | 21 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  5 ++++-
- 2 files changed, 25 insertions(+), 1 deletion(-)
+### Describe the bug
+I installed `mysql-shell` and any command ends in an SIGKILL
 
-diff --git a/pkgs/development/tools/rubyfmt/default.nix b/pkgs/development/tools/rubyfmt/default.nix
-index 177444370ad8..6cf2324b1d41 100644
---- a/pkgs/development/tools/rubyfmt/default.nix
-+++ b/pkgs/development/tools/rubyfmt/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , rustPlatform
- , fetchFromGitHub
- , autoconf
-@@ -6,7 +7,13 @@
- , bison
- , ruby
- , zlib
-+, readline
-+, libiconv
-+, libobjc
-+, libunwind
- , libxcrypt
-+, Foundation
-+, Security
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -31,8 +38,22 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [
-     zlib
-     libxcrypt
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    readline
-+    libiconv
-+    libobjc
-+    libunwind
-+    Foundation
-+    Security
-   ];
- 
-+  preConfigure = ''
-+    pushd librubyfmt/ruby_checkout
-+    autoreconf --install --force --verbose
-+    ./configure
-+    popd
-+  '';
-+
-   cargoPatches = [
-     # The 0.8.1 release did not have an up-to-date lock file. The rubyfmt
-     # version in Cargo.toml was bumped, but it wasn't updated in the lock file.
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f2ec4254ad32..59f2eac57695 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17152,7 +17152,10 @@ with pkgs;
- 
-   rbenv = callPackage ../development/ruby-modules/rbenv { };
- 
--  rubyfmt = callPackage ../development/tools/rubyfmt { };
-+  rubyfmt = callPackage ../development/tools/rubyfmt {
-+    inherit (darwin.apple_sdk.frameworks) Foundation Security;
-+    inherit (darwin) libobjc;
-+  };
- 
-   inherit (callPackage ../development/interpreters/ruby {
-     inherit (darwin) libobjc libunwind;
+### Steps To Reproduce
+1. `nix-shell -p mysql-shell`
+2. `mysql-sh`
+3. fish: Job 1, 'mysqlsh' terminated by signal SIGKILL (Forced quit)
+
+
+### Expected behavior
+It works
+
+### Notify maintainers
+
+@aaronjheng 
+
+### Metadata
+
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.3.0, macOS 13.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.13.2`
+ - channels(root): `"nixpkgs"`
+ - channels(shyim): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/215652
