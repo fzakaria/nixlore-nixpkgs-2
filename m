@@ -1,39 +1,42 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] commitizen: 2.39.1 -> 2.41.0
-Date: Fri, 10 Feb 2023 08:52:54 +0000
-Message-ID: <215656.patch.dd44da475464@nixpkgs.nixlore.dev>
-In-Reply-To: <215656@nixpkgs.nixlore.dev>
-References: <215656@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.nettigo-air-monitor: 1.6.0 -> 2.1.0
+Date: Fri, 10 Feb 2023 08:52:55 +0000
+Message-ID: <215655.patch.87a829d6c381@nixpkgs.nixlore.dev>
+In-Reply-To: <215655@nixpkgs.nixlore.dev>
+References: <215655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215656/commits/dd44da475464fa3e2a1f958b1b5389ee29304a2a
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/87a829d6c381fe60ad8a593779976a0eeddd91eb
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/commitizen/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ .../python-modules/nettigo-air-monitor/default.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/commitizen/default.nix b/pkgs/applications/version-management/commitizen/default.nix
-index f7ba075114b7..f53c6fb153b4 100644
---- a/pkgs/applications/version-management/commitizen/default.nix
-+++ b/pkgs/applications/version-management/commitizen/default.nix
-@@ -26,14 +26,13 @@
+diff --git a/pkgs/development/python-modules/nettigo-air-monitor/default.nix b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
+index 71cd3b9a260d..58f65b6e3d46 100644
+--- a/pkgs/development/python-modules/nettigo-air-monitor/default.nix
++++ b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
+@@ -14,7 +14,7 @@
  
- buildPythonApplication rec {
-   pname = "commitizen";
--  version = "2.39.1";
-+  version = "2.41.0";
+ buildPythonPackage rec {
+   pname = "nettigo-air-monitor";
+-  version = "1.6.0";
++  version = "2.1.0";
+   format = "setuptools";
  
+   disabled = pythonOlder "3.8";
+@@ -22,8 +22,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "commitizen-tools";
+     owner = "bieniu";
      repo = pname;
-     rev = "v${version}";
--    hash = "sha256-QQIYyg2zwV7cfFxGHVsLiTRBgTGs3O7OJcmURvfY3LQ=";
--    deepClone = true;
-+    hash = "sha256-dzAIRfUdyHSefDRDuPMsr8l2Dsiall2ZUDB6GufTbXE=";
+-    rev = version;
+-    hash = "sha256-86YEpn3rI6Y4v0pcNk+/4tHCUzXpXZN5xwV9M/1gZ8U=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-6pLdaBeyTIrsAzkr83Iywta+K4Vx3nt0QyL8opHNwV8=";
    };
  
-   format = "pyproject";
+   propagatedBuildInputs = [
