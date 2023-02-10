@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: force make to use old-style two-pipe-fds jobserver
-Date: Fri, 10 Feb 2023 13:40:42 +0000
-Message-ID: <215511.merged.1676036442@nixpkgs.nixlore.dev>
-In-Reply-To: <215511@nixpkgs.nixlore.dev>
-References: <215511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix Rust sysroot
+Date: Fri, 10 Feb 2023 13:41:50 +0000
+Message-ID: <215408.c1425828467@nixpkgs.nixlore.dev>
+In-Reply-To: <215408@nixpkgs.nixlore.dev>
+References: <215408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215511
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215408#issuecomment-1425828467
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb55ef2f78776c395d02ac86c2988a297b39cc52.
+BTW for reference https://github.com/alamgu/alamgu/tree/develop/stdlib is more up to date than what is in Nixpkgs today. I would love to deduplicate that with this. Note that unlike Nixpkgs, I can use the IFD features of `crate2nix` for that.
