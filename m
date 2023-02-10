@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libva1-minimal on unstable
-Date: Fri, 10 Feb 2023 22:21:07 +0000
-Message-ID: <215664.closed.1676067667@nixpkgs.nixlore.dev>
-In-Reply-To: <215664@nixpkgs.nixlore.dev>
-References: <215664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-your-shell: init at 1.0.1
+Date: Fri, 10 Feb 2023 22:21:58 +0000
+Message-ID: <215733.r1294149204@nixpkgs.nixlore.dev>
+In-Reply-To: <215733@nixpkgs.nixlore.dev>
+References: <215733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215664
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215733#pullrequestreview-1294149204
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Gabriella439 <Gabriella439@users.noreply.github.com>
