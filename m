@@ -1,59 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.onnxconverter-common: 1.12.2 -> 1.13.0
-Date: Fri, 10 Feb 2023 08:53:09 +0000
-Message-ID: <215655.patch.19f238d1765f@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.openapi-schema-validator: 0.3.4 -> 0.4.3
+Date: Fri, 10 Feb 2023 08:53:10 +0000
+Message-ID: <215655.patch.e0533aeeee62@nixpkgs.nixlore.dev>
 In-Reply-To: <215655@nixpkgs.nixlore.dev>
 References: <215655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/19f238d1765f1cb4f84ff797ab843775baf3ca0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/e0533aeeee62b17bbf42f04b2f70ee181ee09a2d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/onnxconverter-common/default.nix  | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ .../python-modules/openapi-schema-validator/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/onnxconverter-common/default.nix b/pkgs/development/python-modules/onnxconverter-common/default.nix
-index d19702f214a7..d45d82da0e3a 100644
---- a/pkgs/development/python-modules/onnxconverter-common/default.nix
-+++ b/pkgs/development/python-modules/onnxconverter-common/default.nix
-@@ -9,22 +9,22 @@
- , onnxruntime
- }:
+diff --git a/pkgs/development/python-modules/openapi-schema-validator/default.nix b/pkgs/development/python-modules/openapi-schema-validator/default.nix
+index d3c121ed94e7..d9a7a31080bc 100644
+--- a/pkgs/development/python-modules/openapi-schema-validator/default.nix
++++ b/pkgs/development/python-modules/openapi-schema-validator/default.nix
+@@ -13,14 +13,14 @@
  
--buildPythonPackage {
-+buildPythonPackage rec {
-   pname = "onnxconverter-common";
--  version = "1.12.2"; # Upstream no longer seems to push tags
-+  version = "1.13.0";
- 
-   format = "setuptools";
+ buildPythonPackage rec {
+   pname = "openapi-schema-validator";
+-  version = "0.3.4";
++  version = "0.4.3";
+   format = "pyproject";
  
    src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "onnxconverter-common";
--    rev = "814cdf494d987900d30b16971c0e8334aaca9ae6";
--    hash = "sha256-XA/kl8aT1wLthl1bMihtv/1ELOW1sGO/It5XfJtD+sY=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-VT9ly0d0Yhw1J6C521oUyaCx4WtFSdpyk8EdIKlre3c=";
+     owner = "p1c2u";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-0nKAeqZCfzYFsV18BDsSws/54FmRoy7lQSHguI6m3Sc=";
++    sha256 = "sha256-rp0Oq5WWPpna5rHrq/lfRNxjK5/FLgPZ5uzVfDT/YiI=";
    };
  
-   propagatedBuildInputs = [
-     numpy
--    packaging # undeclared dependency
-+    packaging
-     protobuf
-     onnx
-   ];
-@@ -42,6 +42,8 @@ buildPythonPackage {
- 
-   meta = {
-     description = "ONNX Converter and Optimization Tools";
-+    homepage = "https://github.com/microsoft/onnxconverter-common";
-+    changelog = "https://github.com/microsoft/onnxconverter-common/releases/tag/v${version}";
-     maintainers = with lib.maintainers; [ fridh ];
-     license = with lib.licenses; [ mit ];
-   };
+   nativeBuildInputs = [
