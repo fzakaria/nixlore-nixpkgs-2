@@ -1,27 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] celeste: init at 0.4.6
-Date: Fri, 10 Feb 2023 23:45:44 +0000
-Message-ID: <215626.rc1103390314@nixpkgs.nixlore.dev>
-In-Reply-To: <215626.rc1103223994@nixpkgs.nixlore.dev>
-References: <215626@nixpkgs.nixlore.dev> <215626.rc1103223994@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libva1-minimal on unstable
+Date: Fri, 10 Feb 2023 23:46:51 +0000
+Message-ID: <215664.c1426500695@nixpkgs.nixlore.dev>
+In-Reply-To: <215664@nixpkgs.nixlore.dev>
+References: <215664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215626#discussion_r1103390314
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215664#issuecomment-1426500695
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sync/celeste/default.nix b/pkgs/applications/networking/sync/celeste/default.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +  ];
-> +
-> +  postPatch = ''
-> +    pushd $cargoDepsCopy/librclone-sys
-> +    oldHash=$(sha256sum build.rs | cut -d " " -f 1)
-> +    patch -p2 < ${./librclone-path.patch}
-> +    substituteInPlace build.rs \
-> +      --subst-var-by librclone ${librclone}
+The problem you are having is unrelated to libva-minimal and probably breaks most other source builds. If you take a look at your build logs you will notice  ``do not know how to unpack source archive /nix/store/rnjfs2snrhqifr5z2337qzjh021x68sv-source``.
 
-I thought librclone was specific to the rust library, I was wrong.
+For good measure I tried building  ``pkgsi686Linux.libva1-minimal`` which was already cached.
