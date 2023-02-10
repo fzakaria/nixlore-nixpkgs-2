@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stylua: 0.16.0 -> 0.16.1
-Date: Fri, 10 Feb 2023 22:20:46 +0000
-Message-ID: <215742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stylua: 0.16.0 -> 0.16.1
+Date: Fri, 10 Feb 2023 22:20:47 +0000
+Message-ID: <215742.patch.54e414a270ba@nixpkgs.nixlore.dev>
+In-Reply-To: <215742@nixpkgs.nixlore.dev>
+References: <215742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215742/commits/54e414a270badfe03ccf28ebf58897cae849bb11
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,31 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/johnnymorganz/stylua/compare/v0.16.0...v0.16.1
 
 Changelog: https://github.com/johnnymorganz/stylua/blob/v0.16.1/CHANGELOG.md
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215742
-base-commit: 9ee0410a576a3dc0fec4b572a461045963d7a69e
+ pkgs/development/tools/stylua/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/stylua/default.nix b/pkgs/development/tools/stylua/default.nix
+index 19187643d187..60110d6c99f3 100644
+--- a/pkgs/development/tools/stylua/default.nix
++++ b/pkgs/development/tools/stylua/default.nix
+@@ -7,16 +7,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "stylua";
+-  version = "0.16.0";
++  version = "0.16.1";
+ 
+   src = fetchFromGitHub {
+     owner = "johnnymorganz";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-DDK/ANBR0wH87/9wnZYwyYMbCl/N/m4KUvQJ/dB8las=";
++    sha256 = "sha256-PpkJwCVZr21P1WmU2Kid+X9JwKdJs1krY6keQoMqDvc=";
+   };
+ 
+-  cargoSha256 = "sha256-xgOPjdy+uoUOdtYXq/lXR872QdzA1/r8Shi0q1E+e9Q=";
++  cargoSha256 = "sha256-oCoE+Fk2zcVlV8H+f/soAWlhXNsLTysmqLXx9yjdnFY=";
+ 
+   # remove cargo config so it can find the linker on aarch64-unknown-linux-gnu
+   postPatch = ''
