@@ -1,15 +1,15 @@
 From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.flit-scm: Fix src hash
-Date: Fri, 10 Feb 2023 12:10:13 +0000
-Message-ID: <215676.c1425725090@nixpkgs.nixlore.dev>
+Date: Fri, 10 Feb 2023 12:10:14 +0000
+Message-ID: <215676.closed.1676031014@nixpkgs.nixlore.dev>
 In-Reply-To: <215676@nixpkgs.nixlore.dev>
 References: <215676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215676#issuecomment-1425725090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215676
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by https://github.com/NixOS/nixpkgs/pull/215678, which targets `staging-next` instead.
+Closed without merging.
