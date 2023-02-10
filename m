@@ -1,25 +1,46 @@
-From: "mainrs" <mainrs@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: spyglass
-Date: Fri, 10 Feb 2023 09:10:46 +0000
-Message-ID: <215659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.jupyter_console: 6.4.4 -> 6.5.0
+Date: Fri, 10 Feb 2023 09:11:24 +0000
+Message-ID: <215609.c1425465292@nixpkgs.nixlore.dev>
+In-Reply-To: <215609@nixpkgs.nixlore.dev>
+References: <215609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215659
-X-GitHub-Login: mainrs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215609#issuecomment-1425465292
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 215609` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-A personal search engine, crawl & index websites/files you want with a simple set of rules.
+  8 packages marked as broken and skipped:
 
-**Metadata**
+- python310Packages.arviz
+- python310Packages.augmax
+- python310Packages.bambi
+- python310Packages.dalle-mini
+- python310Packages.elegy
+- python310Packages.pymc
+- python310Packages.treex
+- python311Packages.augmax
 
-* homepage URL: https://docs.spyglass.fyi
-* source URL: https://github.com/a5huynh/spyglass
-* license: mit
-* platforms: unix, linux, darwin
+  2 packages failed to build:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/215659
+- python310Packages.ansible-kernel
+- python311Packages.ansible-kernel
+
+  12 packages built:
+
+- python310Packages.einops
+- python310Packages.ilua
+- python310Packages.jupyter
+- python310Packages.jupyter_console
+- python310Packages.phik
+- python310Packages.vega
+- python310Packages.xarray-einstats
+- python311Packages.einops
+- python311Packages.ilua
+- python311Packages.jupyter
+- python311Packages.jupyter_console
+- python311Packages.vega
