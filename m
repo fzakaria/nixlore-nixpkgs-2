@@ -1,76 +1,365 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Tobias Markus" <tobias@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] flexget: 3.5.23 -> 3.5.24
-Date: Fri, 10 Feb 2023 14:31:12 +0000
-Message-ID: <215689.patch.7ebc9686ed1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] tbb: Split into tbb_2020_3 and tbb_2021_8
+Date: Fri, 10 Feb 2023 14:31:13 +0000
+Message-ID: <215689.patch.aad02ff7be7e@nixpkgs.nixlore.dev>
 In-Reply-To: <215689@nixpkgs.nixlore.dev>
 References: <215689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/7ebc9686ed1dfa201d33c3632873c5b435bbacc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/aad02ff7be7e67b10d29140d3106f1aa701eb670
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/flexget/default.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+This is based on PR #214762 by @mweinelt.
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index a469287ed4d0..818ceb74ea0c 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -5,23 +5,20 @@
+For the new release 2021.8, see
+https://www.intel.com/content/www/us/en/developer/articles/release-notes/intel-oneapi-threading-building-blocks-release-notes.html
+https://github.com/oneapi-src/oneTBB/releases/tag/v2021.5.0
+https://github.com/oneapi-src/oneTBB/releases/tag/v2021.6.0
+https://github.com/oneapi-src/oneTBB/releases/tag/v2021.7.0
+
+Due to the significant breakage due to the update to TBB 2021.8, instead
+split the tbb package into tbb_2020_3 and tbb_2021_8, with the default
+tbb aliased to tbb_2020_3 in order to minimize breakage.
+---
+ pkgs/development/libraries/tbb/2020_3.nix  |  90 ++++++++++++++++++
+ pkgs/development/libraries/tbb/2021_8.nix  |  38 ++++++++
+ pkgs/development/libraries/tbb/common.nix  |  23 +++++
+ pkgs/development/libraries/tbb/default.nix | 105 +--------------------
+ pkgs/development/libraries/tbb/musl.patch  |  24 +++++
+ pkgs/top-level/all-packages.nix            |   3 +-
+ 6 files changed, 182 insertions(+), 101 deletions(-)
+ create mode 100644 pkgs/development/libraries/tbb/2020_3.nix
+ create mode 100644 pkgs/development/libraries/tbb/2021_8.nix
+ create mode 100644 pkgs/development/libraries/tbb/common.nix
+ create mode 100644 pkgs/development/libraries/tbb/musl.patch
+
+diff --git a/pkgs/development/libraries/tbb/2020_3.nix b/pkgs/development/libraries/tbb/2020_3.nix
+new file mode 100644
+index 000000000000..5e509d220fcf
+--- /dev/null
++++ b/pkgs/development/libraries/tbb/2020_3.nix
+@@ -0,0 +1,90 @@
++{ lib
++, stdenv
++, fetchurl
++, fetchFromGitHub
++, fixDarwinDylibNames
++}:
++
++stdenv.mkDerivation rec {
++  inherit (import ./common.nix { inherit lib; })
++    pname enableParallelBuilding meta;
++
++  version = "2020.3";
++
++  outputs = [ "out" "dev" ];
++
++  src = fetchFromGitHub {
++    owner = "oneapi-src";
++    repo = "oneTBB";
++    rev = "v${version}";
++    sha256 = "prO2O5hd+Wz5iA0vfrqmyHFr0Ptzk64so5KpSpvuKmU=";
++  };
++
++  patches = [
++    # Fixes build with Musl.
++    (fetchurl {
++      url = "https://github.com/openembedded/meta-openembedded/raw/39185eb1d1615e919e3ae14ae63b8ed7d3e5d83f/meta-oe/recipes-support/tbb/tbb/GLIBC-PREREQ-is-not-defined-on-musl.patch";
++      sha256 = "gUfXQ9OZQ82qD6brgauBCsKdjLvyHafMc18B+KxZoYs=";
++    })
++
++    # Fixes build with Musl.
++    (fetchurl {
++      url = "https://github.com/openembedded/meta-openembedded/raw/39185eb1d1615e919e3ae14ae63b8ed7d3e5d83f/meta-oe/recipes-support/tbb/tbb/0001-mallinfo-is-glibc-specific-API-mark-it-so.patch";
++      sha256 = "fhorfqO1hHKZ61uq+yTR7eQ8KYdyLwpM3K7WpwJpV74=";
++    })
++
++    # Fixes build with upcoming gcc-13:
++    #  https://github.com/oneapi-src/oneTBB/pull/833
++    (fetchurl {
++      name = "gcc-13.patch";
++      url = "https://github.com/oneapi-src/oneTBB/pull/833/commits/c18342ba667d1f33f5e9a773aa86b091a9694b97.patch";
++      sha256 = "ZUExE3nsW80Z5GPWZnDNuDiHHaD1EF7qNl/G5M+Wcxg=";
++    })
++
++    # Fixes build for aarch64-darwin
++    (fetchurl {
++      name = "aarch64-darwin.patch";
++      url = "https://github.com/oneapi-src/oneTBB/pull/258/commits/86f6dcdc17a8f5ef2382faaef860cfa5243984fe.patch";
++      sha256 = "sha256-JXqrFPCb3q1vfxk752tQu7HhApCB4YH2LoVnGRwmspk=";
++    })
++  ];
++
++  nativeBuildInputs = (lib.optionals stdenv.isDarwin [
++    fixDarwinDylibNames
++  ]);
++
++  makeFlags = lib.optionals stdenv.cc.isClang [
++    "compiler=clang"
++  ] ++ (lib.optional (stdenv.buildPlatform != stdenv.hostPlatform)
++    (if stdenv.hostPlatform.isAarch64 then "arch=arm64"
++    else if stdenv.hostPlatform.isx86_64 then "arch=intel64"
++    else throw "Unsupported cross architecture"));
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib
++    cp "build/"*release*"/"*${stdenv.hostPlatform.extensions.sharedLibrary}* $out/lib/
++    mv include $out/
++    rm $out/include/index.html
++
++    runHook postInstall
++  '';
++
++  postInstall = let
++    pcTemplate = fetchurl {
++      url = "https://github.com/oneapi-src/oneTBB/raw/478de5b1887c928e52f029d706af6ea640a877be/integration/pkg-config/tbb.pc.in";
++      sha256 = "2pCad9txSpNbzac0vp/VY3x7HNySaYkbH3Rx8LK53pI=";
++    };
++  in ''
++    # Generate pkg-config file based on upstream template.
++    # It should not be necessary with tbb after 2021.2.
++    mkdir -p "$out/lib/pkgconfig"
++    substitute "${pcTemplate}" "$out/lib/pkgconfig/tbb.pc" \
++      --subst-var-by CMAKE_INSTALL_PREFIX "$out" \
++      --subst-var-by CMAKE_INSTALL_LIBDIR "lib" \
++      --subst-var-by CMAKE_INSTALL_INCLUDEDIR "include" \
++      --subst-var-by TBB_VERSION "${version}" \
++      --subst-var-by TBB_LIB_NAME "tbb"
++  '';
++}
+diff --git a/pkgs/development/libraries/tbb/2021_8.nix b/pkgs/development/libraries/tbb/2021_8.nix
+new file mode 100644
+index 000000000000..1fbb4153e63c
+--- /dev/null
++++ b/pkgs/development/libraries/tbb/2021_8.nix
+@@ -0,0 +1,38 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, cmake
++}:
++
++stdenv.mkDerivation rec {
++  inherit (import ./common.nix { inherit lib; })
++    pname enableParallelBuilding meta;
++
++  version = "2021.8.0";
++
++  outputs = [ "out" "dev" ];
++
++  src = fetchFromGitHub {
++    owner = "oneapi-src";
++    repo = "oneTBB";
++    rev = "v${version}";
++    hash = "sha256-7MjUdPB1GsPt7ZkYj7DCisq20X8psljsVCjDpCSTYT4=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  patches = [
++    # Fix musl build; vendored from https://github.com/oneapi-src/oneTBB/pull/899
++    ./musl.patch
++  ];
++
++  # Disable failing test on musl
++  # test/conformance/conformance_resumable_tasks.cpp:37:24: error: ‘suspend’ is not a member of ‘tbb::v1::task’; did you mean ‘tbb::detail::r1::suspend’?
++  postPatch = lib.optionalString stdenv.hostPlatform.isMusl ''
++    sed -i "/conformance_resumable_tasks/d" test/CMakeLists.txt
++  '';
++
++}
+diff --git a/pkgs/development/libraries/tbb/common.nix b/pkgs/development/libraries/tbb/common.nix
+new file mode 100644
+index 000000000000..4ba2b6d410e8
+--- /dev/null
++++ b/pkgs/development/libraries/tbb/common.nix
+@@ -0,0 +1,23 @@
++{ lib }:
++
++{
++  pname = "tbb";
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    description = "Intel Thread Building Blocks C++ Library";
++    homepage = "http://threadingbuildingblocks.org/";
++    license = licenses.asl20;
++    longDescription = ''
++      Intel Threading Building Blocks offers a rich and complete approach to
++      expressing parallelism in a C++ program. It is a library that helps you
++      take advantage of multi-core processor performance without having to be a
++      threading expert. Intel TBB is not just a threads-replacement library. It
++      represents a higher-level, task-based parallelism that abstracts platform
++      details and threading mechanisms for scalability and performance.
++    '';
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ thoughtpolice tmarkus ];
++  };
++}
+diff --git a/pkgs/development/libraries/tbb/default.nix b/pkgs/development/libraries/tbb/default.nix
+index 50e8f1feb26c..ecf460b0c4f6 100644
+--- a/pkgs/development/libraries/tbb/default.nix
++++ b/pkgs/development/libraries/tbb/default.nix
+@@ -1,104 +1,9 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, fetchFromGitHub
+-, fixDarwinDylibNames
+-}:
++{ callPackage }:
  
- python3Packages.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.4.2";
-+  version = "3.5.24";
-+  format = "pyproject";
+-stdenv.mkDerivation rec {
+-  pname = "tbb";
+-  version = "2020.3";
++rec {
++  tbb_2020_3 = callPackage ./2020_3.nix { };
  
-   # Fetch from GitHub in order to use `requirements.in`
-   src = fetchFromGitHub {
-     owner = "flexget";
-     repo = "flexget";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-mq1xk27mIB1iiCphwMZRVqlIRwlYHihXSowQ9GAkR1U=";
-+    hash = "sha256-4RQBaqC3nmyEq9Kqg0n9KIN9Gw4Z+uCl6hQeqo/NTls=";
-   };
+-  src = fetchFromGitHub {
+-    owner = "oneapi-src";
+-    repo = "oneTBB";
+-    rev = "v${version}";
+-    sha256 = "prO2O5hd+Wz5iA0vfrqmyHFr0Ptzk64so5KpSpvuKmU=";
+-  };
++  tbb_2021_8 = callPackage ./2021_8.nix { };
  
-   postPatch = ''
--    # Symlink requirements.in because upstream uses `pip-compile` which yields
--    # python-version dependent requirements
--    ln -sf requirements.in requirements.txt
+-  patches = [
+-    # Fixes build with Musl.
+-    (fetchurl {
+-      url = "https://github.com/openembedded/meta-openembedded/raw/39185eb1d1615e919e3ae14ae63b8ed7d3e5d83f/meta-oe/recipes-support/tbb/tbb/GLIBC-PREREQ-is-not-defined-on-musl.patch";
+-      sha256 = "gUfXQ9OZQ82qD6brgauBCsKdjLvyHafMc18B+KxZoYs=";
+-    })
 -
--    # remove dependency constraints
--    sed 's/[~<>=].*//' -i requirements.txt
-+    # remove dependency constraints but keep environment constraints
-+    sed 's/[~<>=][^;]*//' -i requirements.txt
+-    # Fixes build with Musl.
+-    (fetchurl {
+-      url = "https://github.com/openembedded/meta-openembedded/raw/39185eb1d1615e919e3ae14ae63b8ed7d3e5d83f/meta-oe/recipes-support/tbb/tbb/0001-mallinfo-is-glibc-specific-API-mark-it-so.patch";
+-      sha256 = "fhorfqO1hHKZ61uq+yTR7eQ8KYdyLwpM3K7WpwJpV74=";
+-    })
+-
+-    # Fixes build with upcoming gcc-13:
+-    #  https://github.com/oneapi-src/oneTBB/pull/833
+-    (fetchurl {
+-      name = "gcc-13.patch";
+-      url = "https://github.com/oneapi-src/oneTBB/pull/833/commits/c18342ba667d1f33f5e9a773aa86b091a9694b97.patch";
+-      sha256 = "ZUExE3nsW80Z5GPWZnDNuDiHHaD1EF7qNl/G5M+Wcxg=";
+-    })
+-
+-    # Fixes build for aarch64-darwin
+-    (fetchurl {
+-      name = "aarch64-darwin.patch";
+-      url = "https://github.com/oneapi-src/oneTBB/pull/258/commits/86f6dcdc17a8f5ef2382faaef860cfa5243984fe.patch";
+-      sha256 = "sha256-JXqrFPCb3q1vfxk752tQu7HhApCB4YH2LoVnGRwmspk=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = lib.optionals stdenv.isDarwin [
+-    fixDarwinDylibNames
+-  ];
+-
+-  makeFlags = lib.optionals stdenv.cc.isClang [
+-    "compiler=clang"
+-  ] ++ (lib.optional (stdenv.buildPlatform != stdenv.hostPlatform)
+-    (if stdenv.hostPlatform.isAarch64 then "arch=arm64"
+-    else if stdenv.hostPlatform.isx86_64 then "arch=intel64"
+-    else throw "Unsupported cross architecture"));
+-
+-  enableParallelBuilding = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/lib
+-    cp "build/"*release*"/"*${stdenv.hostPlatform.extensions.sharedLibrary}* $out/lib/
+-    mv include $out/
+-    rm $out/include/index.html
+-
+-    runHook postInstall
+-  '';
+-
+-  postInstall = let
+-    pcTemplate = fetchurl {
+-      url = "https://github.com/oneapi-src/oneTBB/raw/478de5b1887c928e52f029d706af6ea640a877be/integration/pkg-config/tbb.pc.in";
+-      sha256 = "2pCad9txSpNbzac0vp/VY3x7HNySaYkbH3Rx8LK53pI=";
+-    };
+-  in ''
+-    # Generate pkg-config file based on upstream template.
+-    # It should not be necessary with tbb after 2021.2.
+-    mkdir -p "$out/lib/pkgconfig"
+-    substitute "${pcTemplate}" "$out/lib/pkgconfig/tbb.pc" \
+-      --subst-var-by CMAKE_INSTALL_PREFIX "$out" \
+-      --subst-var-by CMAKE_INSTALL_LIBDIR "lib" \
+-      --subst-var-by CMAKE_INSTALL_INCLUDEDIR "include" \
+-      --subst-var-by TBB_VERSION "${version}" \
+-      --subst-var-by TBB_LIB_NAME "tbb"
+-  '';
+-
+-  meta = with lib; {
+-    description = "Intel Thread Building Blocks C++ Library";
+-    homepage = "http://threadingbuildingblocks.org/";
+-    license = licenses.asl20;
+-    longDescription = ''
+-      Intel Threading Building Blocks offers a rich and complete approach to
+-      expressing parallelism in a C++ program. It is a library that helps you
+-      take advantage of multi-core processor performance without having to be a
+-      threading expert. Intel TBB is not just a threads-replacement library. It
+-      represents a higher-level, task-based parallelism that abstracts platform
+-      details and threading mechanisms for scalability and performance.
+-    '';
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ thoughtpolice ];
+-  };
++  tbb = tbb_2020_3;
+ }
+diff --git a/pkgs/development/libraries/tbb/musl.patch b/pkgs/development/libraries/tbb/musl.patch
+new file mode 100644
+index 000000000000..e60a5e72096b
+--- /dev/null
++++ b/pkgs/development/libraries/tbb/musl.patch
+@@ -0,0 +1,24 @@
++From 493774eb57f9c424fc8907d137665e687861ad94 Mon Sep 17 00:00:00 2001
++From: Ismael Luceno <ismael@iodev.co.uk>
++Date: Fri, 9 Sep 2022 16:18:18 +0200
++Subject: [PATCH] Fix build against musl libc
++
++Probably MALLOC_UNIXLIKE_OVERLOAD_ENABLED only works with glibc, so use
++__GLIBC__ in addition to __linux__ to define it.
++---
++ src/tbbmalloc_proxy/proxy.h | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/src/tbbmalloc_proxy/proxy.h b/src/tbbmalloc_proxy/proxy.h
++index 5f0133f9e..ba1a07c39 100644
++--- a/src/tbbmalloc_proxy/proxy.h
+++++ b/src/tbbmalloc_proxy/proxy.h
++@@ -17,7 +17,7 @@
++ #ifndef _TBB_malloc_proxy_H_
++ #define _TBB_malloc_proxy_H_
++ 
++-#define MALLOC_UNIXLIKE_OVERLOAD_ENABLED __linux__
+++#define MALLOC_UNIXLIKE_OVERLOAD_ENABLED (__linux__ && __GLIBC__)
++ #define MALLOC_ZONE_OVERLOAD_ENABLED __APPLE__
++ 
++ // MALLOC_UNIXLIKE_OVERLOAD_ENABLED depends on MALLOC_CHECK_RECURSION stuff
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3387a6615d12..a921c0532955 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16054,7 +16054,8 @@ with pkgs;
+   };
+   swiPrologWithGui = swiProlog.override { withGui = true; };
  
-     # "zxcvbn-python" was renamed to "zxcvbn", and we don't have the former in
-     # nixpkgs. See: https://github.com/NixOS/nixpkgs/issues/62110
-@@ -32,7 +29,7 @@ python3Packages.buildPythonApplication rec {
-   doCheck = false;
+-  tbb = callPackage ../development/libraries/tbb { };
++  inherit (callPackages ../development/libraries/tbb { })
++    tbb tbb_2020_3 tbb_2021_8;
  
-   propagatedBuildInputs = with python3Packages; [
--    # See https://github.com/Flexget/Flexget/blob/master/requirements.in
-+    # See https://github.com/Flexget/Flexget/blob/master/requirements.txt
-     APScheduler
-     beautifulsoup4
-     click
-@@ -55,6 +52,7 @@ python3Packages.buildPythonApplication rec {
-     rich
-     rpyc
-     sqlalchemy
-+    typing-extensions
- 
-     # WebUI requirements
-     cherrypy
-@@ -74,6 +72,7 @@ python3Packages.buildPythonApplication rec {
- 
-   meta = with lib; {
-     homepage = "https://flexget.com/";
-+    changelog = "https://github.com/Flexget/Flexget/releases/tag/v${version}";
-     description = "Multipurpose automation tool for all of your media";
-     license = licenses.mit;
-     maintainers = with maintainers; [ marsam ];
+   terra = callPackage ../development/compilers/terra {
+     llvmPackages = llvmPackages_11;
