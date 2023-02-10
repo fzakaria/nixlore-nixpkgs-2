@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] circt: fix darwin build
-Date: Fri, 10 Feb 2023 10:37:13 +0000
-Message-ID: <215041.c1425601514@nixpkgs.nixlore.dev>
+Date: Fri, 10 Feb 2023 10:38:00 +0000
+Message-ID: <215041.c1425602786@nixpkgs.nixlore.dev>
 In-Reply-To: <215041@nixpkgs.nixlore.dev>
 References: <215041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215041#issuecomment-1425601514
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215041#issuecomment-1425602786
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The niche empty string caused by `optionalString`... Didn't foresee that.
+If you want to avoid adding the variable into build environment, you could
+```nix
+{ # ...
+   LIT_FILTER_OUT = if condition then "string" else null;
+```
