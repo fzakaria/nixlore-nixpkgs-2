@@ -1,34 +1,50 @@
 From: "Tobias Markus" <tobias@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pyside2: Add qt3d to buildInputs
-Date: Fri, 10 Feb 2023 21:01:59 +0000
-Message-ID: <215729.patch.53cd64ce18c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pyside2: Disable on Python 3.11 or later
+Date: Fri, 10 Feb 2023 21:02:00 +0000
+Message-ID: <215729.patch.b0f5cb08bf1f@nixpkgs.nixlore.dev>
 In-Reply-To: <215729@nixpkgs.nixlore.dev>
 References: <215729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215729/commits/53cd64ce18c415dbf47e16c69f8e412e40f731f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215729/commits/b0f5cb08bf1f2f7d5a4c659bdd451b904cf7250e
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PySide2 will not build its qt3d component unless qt3d is added to
-buildInputs.
-This is part of the effort to package Meshroom.
-(Related Meshroom PRs: #215528 and #215728)
+PySide2 does not support Python versions after 3.10.
+
+See https://bugreports.qt.io/browse/PYSIDE-1864
+"There are no plans to support Python versions > 3.10 in the 5.15 branch."
 ---
- pkgs/development/python-modules/pyside2/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/pyside2/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pyside2/default.nix b/pkgs/development/python-modules/pyside2/default.nix
-index 9d6a3c640798..1b1f54874376 100644
+index 1b1f54874376..be281be33c4e 100644
 --- a/pkgs/development/python-modules/pyside2/default.nix
 +++ b/pkgs/development/python-modules/pyside2/default.nix
-@@ -49,6 +49,7 @@ stdenv.mkDerivation rec {
-     qtcharts
-     qtsensors
-     qtsvg
-+    qt3d
-   ]) ++ (with python.pkgs; [
-     setuptools
-   ]) ++ (lib.optionals (python.pythonOlder "3.9") [
+@@ -1,4 +1,6 @@
+ { python
++, pythonAtLeast
++, disabledIf
+ , fetchurl
+ , lib
+ , stdenv
+@@ -9,6 +11,10 @@
+ , shiboken2
+ }:
+ 
++# Only build when Python<=3.10
++# See https://bugreports.qt.io/browse/PYSIDE-1864
++# "There are no plans to support Python versions > 3.10 in the 5.15 branch."
++disabledIf (pythonAtLeast "3.11") (
+ stdenv.mkDerivation rec {
+   pname = "pyside2";
+   version = "5.15.5";
+@@ -74,4 +80,4 @@ stdenv.mkDerivation rec {
+     homepage = "https://wiki.qt.io/Qt_for_Python";
+     maintainers = with maintainers; [ gebner ];
+   };
+-}
++})
