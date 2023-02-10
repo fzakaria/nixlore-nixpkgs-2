@@ -1,63 +1,58 @@
-From: "Zhong Jianxin" <azuwis@gmail.com>
+From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] pianotrans: 1.0 -> 1.0.1
-Date: Fri, 10 Feb 2023 14:30:45 +0000
-Message-ID: <215689.patch.ea6433ba8bfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] eartag: 0.3.1 -> 0.3.2
+Date: Fri, 10 Feb 2023 14:30:46 +0000
+Message-ID: <215689.patch.8a2880fdb2b5@nixpkgs.nixlore.dev>
 In-Reply-To: <215689@nixpkgs.nixlore.dev>
 References: <215689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/ea6433ba8bfcab69cd0928630f05f37ed3df1d65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/8a2880fdb2b51499b3a8c754fc3297c1c5ff963a
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/audio/pianotrans/default.nix | 38 +++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/applications/audio/pianotrans/default.nix
+ pkgs/applications/audio/eartag/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/audio/pianotrans/default.nix b/pkgs/applications/audio/pianotrans/default.nix
-new file mode 100644
-index 000000000000..e5848de03dac
---- /dev/null
-+++ b/pkgs/applications/audio/pianotrans/default.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+, ffmpeg
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "pianotrans";
-+  version = "1.0.1";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "azuwis";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-gRbyUQmPtGvx5QKAyrmeJl0stp7hwLBWwjSbJajihdE=";
-+  };
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    piano-transcription-inference
-+    torch
-+    tkinter
-+  ];
-+
-+  # Project has no tests
-+  doCheck = false;
-+
-+  makeWrapperArgs = [
-+    ''--prefix PATH : "${lib.makeBinPath [ ffmpeg ]}"''
-+  ];
-+
-+  meta = with lib; {
-+    description = "Simple GUI for ByteDance's Piano Transcription with Pedals";
-+    homepage = "https://github.com/azuwis/pianotrans";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ azuwis ];
-+  };
-+}
+diff --git a/pkgs/applications/audio/eartag/default.nix b/pkgs/applications/audio/eartag/default.nix
+index aad765041e4b..8a4ffab5dc1f 100644
+--- a/pkgs/applications/audio/eartag/default.nix
++++ b/pkgs/applications/audio/eartag/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv
+ , lib
+-, fetchFromGitHub
++, fetchFromGitLab
+ , meson
+ , ninja
+ , pkg-config
+@@ -18,14 +18,15 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "eartag";
+-  version = "0.2.1";
++  version = "0.3.2";
+   format = "other";
+ 
+-  src = fetchFromGitHub {
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
+     owner = "knuxify";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-TlY2F2y7ZZ9f+vkYYkES5zoIGcuTWP1+rOJI62wc4SU=";
++    sha256 = "sha256-XvbfQtE8LsztQ2VByG2jLYND3qVpH6owdAgh3b//lI4=";
+   };
+ 
+   postPatch = ''
+@@ -67,7 +68,7 @@ python3Packages.buildPythonApplication rec {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/knuxify/eartag";
++    homepage = "https://gitlab.gnome.org/knuxify/eartag";
+     description = "Simple music tag editor";
+     # This seems to be using ICU license but we're flagging it to MIT license
+     # since ICU license is a modified version of MIT and to prevent it from
