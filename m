@@ -1,159 +1,41 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: docs: writeScript does not patch shebang lines
-Date: Fri, 10 Feb 2023 10:36:17 +0000
-Message-ID: <215671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] circt: fix build with non clang stdenv
+Date: Fri, 10 Feb 2023 10:40:44 +0000
+Message-ID: <215672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215671
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215672
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i was surprised that [writeScript](https://github.com/NixOS/nixpkgs/blob/f99bf63ba8d48adf375414cf880e550fd9dde2c8/pkgs/build-support/trivial-builders.nix#L214) does not patch shebang lines
-```nix
-writeScript "hello.sh" "#!/bin/sh\necho hello\n"
-```
-actual result
-```sh
-#!/bin/sh
-echo hello
-```
-expected result
-```sh
-#!/nix/store/y0g1mvsr6vygr61f9znljik9kl0x0inc-bash-5.1-p16/bin/sh
-echo hello
-```
-at least this should be mentioned in the docs. something like
+lib.optionalString creates an empty string then the condition is false And the circt test framework interprets this as disabling all tests
+failing the build with `error: filter did not match any tests`
 
-> Note: This will not patch shebang lines. See writeShellScript or writeScriptAndPatchShebang
+###### Description of changes
 
-### writeShellScript
+###### Things done
 
-adds a shebang line
-```nix
-writeShellScript "hello.sh" "#!/bin/sh\necho hello\n"
-```
-```sh
-#!/nix/store/y0g1mvsr6vygr61f9znljik9kl0x0inc-bash-5.1-p16/bin/bash
-#!/bin/sh
-echo hello
-```
-### stdenvNoCC.mkDerivation
-
-patches the shebang line = works as expected
-
-but:
-what is the cost of `stdenvNoCC.mkDerivation` compared to `runCommand`?
-```nix
-let
-  writeScript = name: text:
-    stdenvNoCC.mkDerivation rec {
-      inherit name text;
-      destination = "";
-      executable = true;
-      passAsFile = [ "text" ];
-      checkPhase = "";
-      buildCommand = ''
-        # writeTextFile
-        target=$out${lib.escapeShellArg destination}
-        mkdir -p "$(dirname "$target")"
-        if [ -e "$textPath" ]; then
-          mv "$textPath" "$target"
-        else
-          echo -n "$text" > "$target"
-        fi
-        mkdir -p "$(dirname "$target")"
-        eval "$checkPhase"
-        (test -n "$executable" && chmod +x "$target") || true
-        # patchShebangs
-        if [ -n "$executable" ]; then
-          patchShebangs "$target"
-        fi
-      '';
-    };
-in
-writeScript "hello.sh" "#!/bin/sh\necho hello\n"
-```
-result
-```sh
-#!/nix/store/y0g1mvsr6vygr61f9znljik9kl0x0inc-bash-5.1-p16/bin/sh
-echo hello
-```
-### writeTextFile + patchShebangs
-
-not working
-```nix
-writeTextFile {
-  name =  "hello.sh";
-  text = "#!/bin/sh\necho hello\n";
-  checkPhase = "patchShebangs $target";
-}
-```
-result
-```sh
-#!/bin/sh
-echo hello
-```
-### writeShellApplication
-
-this is overkill, and it does not patch the shebang
-```nix
-writeShellApplication {
-  name =  "hello.sh";
-  text = "#!/bin/sh\necho hello\n";
-}
-```
-```sh
-#!/nix/store/y0g1mvsr6vygr61f9znljik9kl0x0inc-bash-5.1-p16/bin/bash
-set -o errexit
-set -o nounset
-set -o pipefail
-
-#!/bin/sh
-echo hello
-```
-### Steps To Reproduce
-
-repro
-```
-#!/usr/bin/env bash
-
-tempdir=$(mktemp -d)
-(set -x; cd $tempdir)
-
-cat >default.nix <<'EOF'
-{ pkgs ? import <nixpkgs> {} }:
-with pkgs;
-writeScript "hello.sh" "#!/bin/sh\necho hello\n"
-EOF
-
-nix-build .
-
-head -v -n999 result
-
-echo mode:
-readlink -f result |
-xargs stat -c"%a %n"
-
-rm -rf $tempdir
-```
-```
-+ cd /tmp/tmp.1drWjzIxZM
-/nix/store/wnlkbab0pm9aa72fikxhcn3fmi3d5r6q-hello.sh
-==> result <==
-#!/bin/sh
-echo hello
-mode:
-555 /nix/store/wnlkbab0pm9aa72fikxhcn3fmi3d5r6q-hello.sh
-```
-### Notify maintainers
-
-git blame: 024eb9a5a52d9b7876c352ca2471f1829ec12777 @disassembler @roberth
-
-### Metadata
-
-nixpkgs version 2b34f950744ce16fa7e97dad362cda680f59fa4b
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/215671
+GitHub: https://github.com/NixOS/nixpkgs/pull/215672
+base-commit: 12aa304e68b4e86c7b081616ebe13e6c6abd668e
