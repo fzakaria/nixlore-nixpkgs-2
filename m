@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buck: mark broken on aarch64-darwin
-Date: Fri, 10 Feb 2023 05:30:01 +0000
-Message-ID: <215575.merged.1676007001@nixpkgs.nixlore.dev>
-In-Reply-To: <215575@nixpkgs.nixlore.dev>
-References: <215575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] terraform-providers: update 2023-02-10
+Date: Fri, 10 Feb 2023 05:34:57 +0000
+Message-ID: <215628.merged.1676007297@nixpkgs.nixlore.dev>
+In-Reply-To: <215628@nixpkgs.nixlore.dev>
+References: <215628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215575
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215628
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17a3ebd923b01ac3c5502ddc8920fe0a44e9f4f6.
+Merged into master as 65b4c3de4d55ca45a56da90adf878f344e367aed.
