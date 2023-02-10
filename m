@@ -1,34 +1,31 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpt2tc: fix url switching to web.archive.org
-Date: Fri, 10 Feb 2023 12:31:02 +0000
-Message-ID: <215681.patch.a7434576da69@nixpkgs.nixlore.dev>
-In-Reply-To: <215681@nixpkgs.nixlore.dev>
-References: <215681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.cargoSetupHook: improve cargoHash instructions
+Date: Fri, 10 Feb 2023 12:31:54 +0000
+Message-ID: <215661.rc1102713436@nixpkgs.nixlore.dev>
+In-Reply-To: <215661.patch.eaa412c15c73@nixpkgs.nixlore.dev>
+References: <215661@nixpkgs.nixlore.dev> <215661.patch.eaa412c15c73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215681/commits/a7434576da6951d19668a4ffa967b4a04e02a797
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215661#discussion_r1102713436
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream is no longer providing this source file.
----
- pkgs/tools/text/gpt2tc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
+> @@ -61,14 +61,15 @@ cargoSetupPostPatchHook() {
+> [...]
+>        echo
+>        echo "Cargo.lock is not the same in $cargoDepsCopy"
+>        echo
+>        echo "To fix the issue:"
+> -      echo '1. Use "0000000000000000000000000000000000000000000000000000" as the cargoSha256 value'
+> -      echo "2. Build the derivation and wait for it to fail with a hash mismatch"
+> -      echo "3. Copy the 'got: sha256:' value back into the cargoSha256 field"
+> +      echo '1. Use in your derivation: cargoHash = "";';
 
-diff --git a/pkgs/tools/text/gpt2tc/default.nix b/pkgs/tools/text/gpt2tc/default.nix
-index 93cf684c1990..ee78451aae8d 100644
---- a/pkgs/tools/text/gpt2tc/default.nix
-+++ b/pkgs/tools/text/gpt2tc/default.nix
-@@ -5,8 +5,8 @@ stdenv.mkDerivation rec {
-   version = "2021-04-24";
- 
-   src = fetchurl {
--    url = "https://bellard.org/libnc/gpt2tc-${version}.tar.gz";
--    hash = "sha256-kHnRziSNRewifM/oKDQwG27rXRvntuUUX8M+PUNHpA4=";
-+    url = "https://web.archive.org/web/20220603034455/https://bellard.org/libnc/gpt2tc-2021-04-24.tar.gz";
-+    hash = "sha256-6oTxnbBwjHAXVrWMjOQVwdODbqLRoinx00pi29ff5w0=";
-   };
- 
-   patches = [
+Not sure what verbiage would be better here (maybe my suggestion is worse), I'll let others weigh in.
+
+```suggestion
+      echo '1. Set cargoHash to an empty string, or lib.fakeHash';
+```
