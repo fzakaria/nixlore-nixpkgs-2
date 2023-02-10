@@ -1,40 +1,32 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] powerdns-admin: Fix with flask-migrate 4+
-Date: Fri, 10 Feb 2023 22:08:25 +0000
-Message-ID: <215738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] powerdns-admin: Fix with flask-migrate 4+
+Date: Fri, 10 Feb 2023 22:08:26 +0000
+Message-ID: <215738.patch.aaf4cffd8caf@nixpkgs.nixlore.dev>
+In-Reply-To: <215738@nixpkgs.nixlore.dev>
+References: <215738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215738/commits/aaf4cffd8caf22f63defe8839506de6fe3015c44
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes powerdns-admin. The migrations failed to run.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes the powerdns-admin test.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215738
-base-commit: 9ee0410a576a3dc0fec4b572a461045963d7a69e
+ pkgs/applications/networking/powerdns-admin/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/networking/powerdns-admin/default.nix b/pkgs/applications/networking/powerdns-admin/default.nix
+index fe0112a4aaef..4f69feb8dece 100644
+--- a/pkgs/applications/networking/powerdns-admin/default.nix
++++ b/pkgs/applications/networking/powerdns-admin/default.nix
+@@ -82,6 +82,8 @@ in stdenv.mkDerivation rec {
+   postPatch = ''
+     rm -r powerdnsadmin/static powerdnsadmin/assets.py
+     sed -i "s/id:/'id':/" migrations/versions/787bdba9e147_init_db.py
++    # Fix with Flask-Migrate 4: https://github.com/PowerDNS-Admin/PowerDNS-Admin/issues/1376
++    substituteInPlace migrations/env.py --replace "render_as_batch=config.get_main_option('sqlalchemy.url').startswith('sqlite:')," ""
+   '';
+ 
+   installPhase = ''
