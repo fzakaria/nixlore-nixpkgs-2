@@ -1,82 +1,98 @@
-From: "Daniel Albert" <git@esclear.de>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] invoice2data: 0.3.6 -> 0.4.2
-Date: Fri, 10 Feb 2023 14:29:56 +0000
-Message-ID: <215689.patch.07f5bc917c92@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python310Packages.jaxopt: init at 0.5.5
+Date: Fri, 10 Feb 2023 14:29:57 +0000
+Message-ID: <215689.patch.3eaf85259d46@nixpkgs.nixlore.dev>
 In-Reply-To: <215689@nixpkgs.nixlore.dev>
 References: <215689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/07f5bc917c92b7e80d47be5964b84c1d75d5a249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/3eaf85259d46e518b802bf2ad9e748aa48e9adc8
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update invoice2data to version v0.4.2 [released on 2023-02-11](https://github.com/invoice-x/invoice2data/releases/tag/v0.4.2).
-
-This change also
-* Installs `ghostscript`, which is used to convert pdfs to images used as input for tesseract
-* Uses tesseract 5 instead of tesseract 3
-* Switches from `xpdf` (which is also marked as insecure) to `poppler_utils`, which is the recommended provider of `pdftotext` according to the `invoice2data` repo.
 ---
- pkgs/tools/text/invoice2data/default.nix | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ .../python-modules/jaxopt/default.nix         | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jaxopt/default.nix
 
-diff --git a/pkgs/tools/text/invoice2data/default.nix b/pkgs/tools/text/invoice2data/default.nix
-index d23486159013..acb4e373e809 100644
---- a/pkgs/tools/text/invoice2data/default.nix
-+++ b/pkgs/tools/text/invoice2data/default.nix
-@@ -1,26 +1,25 @@
- { lib
- , fetchFromGitHub
-+, ghostscript
- , imagemagick
-+, poppler_utils
- , python3
--, tesseract
--, xpdf
-+, tesseract5
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "invoice2data";
--  version = "0.3.6";
-+  version = "0.4.2";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "invoice-x";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-t1jgLyKtQsLINlnkCdSbVfTM6B/EiD1yGtx9UHjyZVE=";
-+    sha256 = "sha256-ss2h8cg0sga+lzJyQHckrZB/Eb63Oj3FkqmGqWCzCQ8=";
+diff --git a/pkgs/development/python-modules/jaxopt/default.nix b/pkgs/development/python-modules/jaxopt/default.nix
+new file mode 100644
+index 000000000000..09a1ff66f263
+--- /dev/null
++++ b/pkgs/development/python-modules/jaxopt/default.nix
+@@ -0,0 +1,59 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, pytestCheckHook
++, absl-py
++, cvxpy
++, jax
++, jaxlib
++, matplotlib
++, numpy
++, optax
++, scipy
++, scikitlearn
++}:
++
++buildPythonPackage rec {
++  pname = "jaxopt";
++  version = "0.5.5";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "google";
++    repo = pname;
++    rev = "refs/tags/${pname}-v${version}";
++    hash = "sha256-WOsr/Dvguu9/qX6+LMlAKM3EANtYPtDu8Uo2157+bs0=";
++  };
++
++  propagatedBuildInputs = [
++    absl-py
++    jax
++    jaxlib
++    matplotlib
++    numpy
++    scipy
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    cvxpy
++    optax
++    scikitlearn
++  ];
++
++  pythonImportsCheck = [
++    "jaxopt"
++    "jaxopt.implicit_diff"
++    "jaxopt.linear_solve"
++    "jaxopt.loss"
++    "jaxopt.tree_util"
++  ];
++
++  meta = with lib; {
++    homepage = "https://jaxopt.github.io";
++    description = "Hardware accelerated, batchable and differentiable optimizers in JAX";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ bcdarwin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8136c0e2daf8..074ea171a064 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4692,6 +4692,8 @@ self: super: with self; {
+     cudaSupport = false;
    };
  
--  nativeBuildInputs = with python3.pkgs; [
--    setuptools-git
--  ];
-+  buildInputs = with python3.pkgs; [ setuptools-git ];
++  jaxopt = callPackage ../development/python-modules/jaxopt { };
++
+   JayDeBeApi = callPackage ../development/python-modules/JayDeBeApi { };
  
-   propagatedBuildInputs = with python3.pkgs; [
-     chardet
-@@ -28,6 +27,7 @@ python3.pkgs.buildPythonApplication rec {
-     pdfminer-six
-     pillow
-     pyyaml
-+    setuptools
-     unidecode
-   ];
- 
-@@ -37,9 +37,10 @@ python3.pkgs.buildPythonApplication rec {
-   '';
- 
-   makeWrapperArgs = ["--prefix" "PATH" ":" (lib.makeBinPath [
-+    ghostscript
-     imagemagick
--    tesseract
--    xpdf
-+    tesseract5
-+    poppler_utils
-   ])];
- 
-   # Tests fails even when ran manually on my ubuntu machine !!
+   jc = callPackage ../development/python-modules/jc { };
