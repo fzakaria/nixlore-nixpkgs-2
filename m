@@ -1,42 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.pydocstyle: 6.1.1 -> 6.3.0
-Date: Fri, 10 Feb 2023 08:53:41 +0000
-Message-ID: <215655.patch.9b5e07b09d89@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.pyfaidx: 0.7.1 -> 0.7.2.1
+Date: Fri, 10 Feb 2023 08:53:42 +0000
+Message-ID: <215655.patch.99c153ae88c4@nixpkgs.nixlore.dev>
 In-Reply-To: <215655@nixpkgs.nixlore.dev>
 References: <215655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/9b5e07b09d8988f11b6ceddf1a40d2ef1f633995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/99c153ae88c49020a859a7b9599de2a75e0876c0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pydocstyle/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyfaidx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydocstyle/default.nix b/pkgs/development/python-modules/pydocstyle/default.nix
-index 4a5b693ef444..bb77c1ef6b49 100644
---- a/pkgs/development/python-modules/pydocstyle/default.nix
-+++ b/pkgs/development/python-modules/pydocstyle/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/pyfaidx/default.nix b/pkgs/development/python-modules/pyfaidx/default.nix
+index 4f7e62450a9a..15571e56a4aa 100644
+--- a/pkgs/development/python-modules/pyfaidx/default.nix
++++ b/pkgs/development/python-modules/pyfaidx/default.nix
+@@ -11,12 +11,12 @@
  
  buildPythonPackage rec {
-   pname = "pydocstyle";
--  version = "6.1.1";
-+  version = "6.3.0";
-   disabled = !isPy3k;
- 
+   pname = "pyfaidx";
+-  version = "0.7.1";
++  version = "0.7.2.1";
    format = "setuptools";
-@@ -16,8 +16,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "PyCQA";
-     repo = pname;
--    rev = version;
--    sha256 = "sha256-j0WMD2qKDdMaKG2FxrrM/O7zX4waJ1afaRPRv70djkE=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-MjRrnWu18f75OjsYIlOLJK437X3eXnlW8WkkX7vdS6k=";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-OXdjK3/SkEn4sRA11+neoOLF2pwjX5grTD+uBv8foj8=";
++    sha256 = "sha256-MPDSCp49UzU/sg62m34i5vAaU+1PIbPhfdQI8L5QUaA=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
