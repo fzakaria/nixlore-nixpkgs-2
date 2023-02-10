@@ -1,42 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3Packages.omnikinverter: 0.8.1 -> 0.9.0
-Date: Fri, 10 Feb 2023 08:53:08 +0000
-Message-ID: <215655.patch.5dc64156fb3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.onnxconverter-common: 1.12.2 -> 1.13.0
+Date: Fri, 10 Feb 2023 08:53:09 +0000
+Message-ID: <215655.patch.19f238d1765f@nixpkgs.nixlore.dev>
 In-Reply-To: <215655@nixpkgs.nixlore.dev>
 References: <215655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/5dc64156fb3a4e0f11712777785008083c0a4451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/19f238d1765f1cb4f84ff797ab843775baf3ca0f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/omnikinverter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/onnxconverter-common/default.nix  | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/omnikinverter/default.nix b/pkgs/development/python-modules/omnikinverter/default.nix
-index 7bc4f640863d..869c9988cb80 100644
---- a/pkgs/development/python-modules/omnikinverter/default.nix
-+++ b/pkgs/development/python-modules/omnikinverter/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/onnxconverter-common/default.nix b/pkgs/development/python-modules/onnxconverter-common/default.nix
+index d19702f214a7..d45d82da0e3a 100644
+--- a/pkgs/development/python-modules/onnxconverter-common/default.nix
++++ b/pkgs/development/python-modules/onnxconverter-common/default.nix
+@@ -9,22 +9,22 @@
+ , onnxruntime
+ }:
  
- buildPythonPackage rec {
-   pname = "omnikinverter";
--  version = "0.8.1";
-+  version = "0.9.0";
-   format = "pyproject";
+-buildPythonPackage {
++buildPythonPackage rec {
+   pname = "onnxconverter-common";
+-  version = "1.12.2"; # Upstream no longer seems to push tags
++  version = "1.13.0";
  
-   disabled = pythonOlder "3.9";
-@@ -21,8 +21,8 @@ buildPythonPackage rec {
+   format = "setuptools";
+ 
    src = fetchFromGitHub {
-     owner = "klaasnicolaas";
-     repo = "python-omnikinverter";
--    rev = "v${version}";
--    hash = "sha256-OQWk+ae+hSLLdH0uLVPauoNeQpXgxkvflXFyaiFe108=";
+     owner = "microsoft";
+     repo = "onnxconverter-common";
+-    rev = "814cdf494d987900d30b16971c0e8334aaca9ae6";
+-    hash = "sha256-XA/kl8aT1wLthl1bMihtv/1ELOW1sGO/It5XfJtD+sY=";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-V7rppl1u5QTzxkeLYgCFwgU6XuVENtb7EW/n+glwtSk=";
++    hash = "sha256-VT9ly0d0Yhw1J6C521oUyaCx4WtFSdpyk8EdIKlre3c=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
+     numpy
+-    packaging # undeclared dependency
++    packaging
+     protobuf
+     onnx
+   ];
+@@ -42,6 +42,8 @@ buildPythonPackage {
+ 
+   meta = {
+     description = "ONNX Converter and Optimization Tools";
++    homepage = "https://github.com/microsoft/onnxconverter-common";
++    changelog = "https://github.com/microsoft/onnxconverter-common/releases/tag/v${version}";
+     maintainers = with lib.maintainers; [ fridh ];
+     license = with lib.licenses; [ mit ];
+   };
