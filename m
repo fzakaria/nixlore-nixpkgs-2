@@ -1,46 +1,74 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_004/100]_gnome.gnome-control-center:_43.2_=E2=86=92_43.4?= =?utf-8?q?.1?=
-Date: Fri, 10 Feb 2023 14:29:37 +0000
-Message-ID: <215689.patch.4aec27221f1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python310Packages.fasttext-predict: init at 0.9.2.1
+Date: Fri, 10 Feb 2023 14:29:38 +0000
+Message-ID: <215689.patch.bfda8cce2012@nixpkgs.nixlore.dev>
 In-Reply-To: <215689@nixpkgs.nixlore.dev>
 References: <215689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/4aec27221f1fb0f14f0b8f488232caf1c110b50c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/bfda8cce2012c887d08c7e716dc671165901f018
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/43.2...43.4.1
 ---
- pkgs/desktops/gnome/core/gnome-control-center/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../fasttext-predict/default.nix              | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fasttext-predict/default.nix
 
-diff --git a/pkgs/desktops/gnome/core/gnome-control-center/default.nix b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-index 4161598634f9..0b4d71adc5fe 100644
---- a/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-@@ -64,11 +64,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-control-center";
--  version = "43.1";
-+  version = "43.4.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-6YvGt4Sv0E8pfbXo5sWZEOLNCQMycQd08m3I3omvT8c=";
-+    sha256 = "sha256-AA+XBRroJHJJOSsB+/uiCv7lZiZxlscNVEChisBY2Z4=";
-   };
- 
-   patches = [
-@@ -165,6 +165,8 @@ stdenv.mkDerivation rec {
-     done
-   '';
- 
-+  separateDebugInfo = true;
+diff --git a/pkgs/development/python-modules/fasttext-predict/default.nix b/pkgs/development/python-modules/fasttext-predict/default.nix
+new file mode 100644
+index 000000000000..9e46a4b8ceeb
+--- /dev/null
++++ b/pkgs/development/python-modules/fasttext-predict/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, fetchPypi
++, pybind11
++}:
 +
-   passthru = {
-     updateScript = gnome.updateScript {
-       packageName = pname;
++buildPythonPackage rec {
++  pname = "fasttext-predict";
++  version = "0.9.2.1";
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-iSCt54tqBmNfrcntDFRXb550607Zr1mMCO2PC1ZbVQw=";
++  };
++
++  nativeBuildInputs = [
++    pybind11
++  ];
++
++  # tests are removed from fork
++  doCheck = false;
++
++  pythonImportsCheck = [ "fasttext" ];
++
++  meta = with lib; {
++    description = "fasttext with wheels and no external dependency, but only the predict method (<1MB)";
++    homepage = "https://github.com/searxng/fasttext-predict/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++    # ImportError: dynamic module does not define module export function (PyInit_fasttext_pybind)
++    broken = stdenv.isDarwin;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8f75d7ed61b2..8136c0e2daf8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3171,6 +3171,8 @@ self: super: with self; {
+ 
+   fasttext = callPackage ../development/python-modules/fasttext { };
+ 
++  fasttext-predict = callPackage ../development/python-modules/fasttext-predict { };
++
+   favicon = callPackage ../development/python-modules/favicon { };
+ 
+   fb-re2 = callPackage ../development/python-modules/fb-re2 { };
