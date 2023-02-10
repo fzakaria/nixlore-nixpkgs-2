@@ -1,21 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ledger: 3.2.1 -> 3.3.0
-Date: Fri, 10 Feb 2023 17:14:50 +0000
-Message-ID: <215289.r1293623495@nixpkgs.nixlore.dev>
-In-Reply-To: <215289@nixpkgs.nixlore.dev>
-References: <215289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.emoji: 2.2.0 -> 2.3.0
+Date: Fri, 10 Feb 2023 17:20:44 +0000
+Message-ID: <215291.c1426112532@nixpkgs.nixlore.dev>
+In-Reply-To: <215291@nixpkgs.nixlore.dev>
+References: <215291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215289#pullrequestreview-1293623495
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215291#issuecomment-1426112532
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for adding the `gpgmeSupport` option, @marsam 👍
-
-I left some suggestions below for your consideration; accept or reject as you please 🙂
-
-Reviewed-by: afh <afh@users.noreply.github.com>
+@ofborg build deltachat-cursed dinghy home-assistant-component-tests.google home-assistant-component-tests.local_calendar ntfy octoprint opsdroid python310Packages.emoji python310Packages.gcal-sync python310Packages.ical python310Packages.locationsharinglib python310Packages.stanza python311Packages.emoji python311Packages.locationsharinglib terraform-compliance
