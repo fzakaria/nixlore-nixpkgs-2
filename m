@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubelogin: 0.0.25 -> 0.0.26
-Date: Fri, 10 Feb 2023 19:53:10 +0000
-Message-ID: <215718.patch.2323698c942c@nixpkgs.nixlore.dev>
-In-Reply-To: <215718@nixpkgs.nixlore.dev>
-References: <215718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] enc: init at 1.1.0
+Date: Fri, 10 Feb 2023 19:53:20 +0000
+Message-ID: <215708.rc1103173342@nixpkgs.nixlore.dev>
+In-Reply-To: <215708.patch.0fb0adfe7b5f@nixpkgs.nixlore.dev>
+References: <215708@nixpkgs.nixlore.dev> <215708.patch.0fb0adfe7b5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215718/commits/2323698c942ca1d7bd17b673f08235558444c7a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215708#discussion_r1103173342
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubelogin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/security/enc/default.nix b/pkgs/tools/security/enc/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +      Enc is a CLI tool for encryption, a modern and friendly alternative to GnuPG.
+> +      It is easy to use, secure by default and can encrypt and decrypt files using password or encryption keys,
+> +      manage and download keys, and sign data.
+> +      Our goal was to make encryption available to all engineers without the need to learn a lot of new words, concepts,
+> +      and commands. It is the most beginner-friendly CLI tool for encryption, and keeping it that way is our top priority.
+> +    '';
+> +    license = licenses.mit;
+> +  };
 
-diff --git a/pkgs/applications/networking/cluster/kubelogin/default.nix b/pkgs/applications/networking/cluster/kubelogin/default.nix
-index 45f0ee66f61e..9726edcf5f09 100644
---- a/pkgs/applications/networking/cluster/kubelogin/default.nix
-+++ b/pkgs/applications/networking/cluster/kubelogin/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kubelogin";
--  version = "0.0.25";
-+  version = "0.0.26";
- 
-   src = fetchFromGitHub {
-     owner = "Azure";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-28snlCqvQ0aF7DHjeHWyjOYuy2wHd2EqEDqmst9MQLc=";
-+    sha256 = "sha256-FDcNrtdAMiSvY84I4zdVEEfOf48n7vE26yQf3IZ69xg=";
-   };
- 
--  vendorSha256 = "sha256-mjIB0ITf296yDQJP46EI6pLYkZfyU3yzD9iwP0iIXvQ=";
-+  vendorHash = "sha256-mjIB0ITf296yDQJP46EI6pLYkZfyU3yzD9iwP0iIXvQ=";
- 
-   ldflags = [
-     "-X main.version=${version}"
+Forgot to add yourself as maintainer?
