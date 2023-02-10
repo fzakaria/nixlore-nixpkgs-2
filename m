@@ -1,38 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python3Packages.pymanopt: 2.0.1 -> 2.1.1
-Date: Fri, 10 Feb 2023 08:53:54 +0000
-Message-ID: <215655.patch.c53cc4b2397e@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python3Packages.pynamodb: 5.4.0 -> 5.4.1
+Date: Fri, 10 Feb 2023 08:53:55 +0000
+Message-ID: <215655.patch.d0124bd30958@nixpkgs.nixlore.dev>
 In-Reply-To: <215655@nixpkgs.nixlore.dev>
 References: <215655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/c53cc4b2397e392aaa61afa9bf8b5b017bbd71d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/d0124bd309586cd47d622ff9371410c7fc89bc7d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymanopt/default.nix | 4 ++--
+ pkgs/development/python-modules/pynamodb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymanopt/default.nix b/pkgs/development/python-modules/pymanopt/default.nix
-index 33799515c09a..ed11eb33095b 100644
---- a/pkgs/development/python-modules/pymanopt/default.nix
-+++ b/pkgs/development/python-modules/pymanopt/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/development/python-modules/pynamodb/default.nix b/pkgs/development/python-modules/pynamodb/default.nix
+index 885486cbbc5e..f0d3436f354b 100644
+--- a/pkgs/development/python-modules/pynamodb/default.nix
++++ b/pkgs/development/python-modules/pynamodb/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "pymanopt";
--  version = "2.0.1";
-+  version = "2.1.1";
+   pname = "pynamodb";
+-  version = "5.4.0";
++  version = "5.4.1";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
+   disabled = pythonOlder "3.7";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "pynamodb";
+     repo = "PynamoDB";
      rev = "refs/tags/${version}";
--    sha256 = "sha256-VwCUqKI1PkR8nUVaa73bkTw67URKPaza3VU9g+rB+Mg=";
-+    sha256 = "sha256-nbSxqMmYWi71s74bbB9LAlPKEslTqG/j266cLfNHrwg=";
+-    hash = "sha256-N+WpQil/OJ2p81Dc2b6c5K03NjAUdpbS+gjPzdqLY4w=";
++    hash = "sha256-C44jMn8kwoM/dO43g9aQyqKGTrGV8oHrMhd8SZRpc/s=";
    };
  
-   propagatedBuildInputs = [ numpy scipy torch ];
+   propagatedBuildInputs = [
