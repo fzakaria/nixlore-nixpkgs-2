@@ -1,34 +1,38 @@
-From: "Jeff Huffman" <tejing@tejing.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] puddletag: fix wrapping
-Date: Fri, 10 Feb 2023 14:29:49 +0000
-Message-ID: <215689.patch.299de4012e34@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] mpc-qt: 22.02 -> 23.02
+Date: Fri, 10 Feb 2023 14:29:50 +0000
+Message-ID: <215689.patch.5e825046e185@nixpkgs.nixlore.dev>
 In-Reply-To: <215689@nixpkgs.nixlore.dev>
 References: <215689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/299de4012e34fd001507b535d00c43ca7a447a95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/5e825046e1858c1082f7618929889a6e0af6b745
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/puddletag/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/applications/video/mpc-qt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/puddletag/default.nix b/pkgs/applications/audio/puddletag/default.nix
-index 3fa0ea533b26..128d5c59c78e 100644
---- a/pkgs/applications/audio/puddletag/default.nix
-+++ b/pkgs/applications/audio/puddletag/default.nix
-@@ -59,8 +59,10 @@ python3.pkgs.buildPythonApplication rec {
-     rapidfuzz
-   ];
+diff --git a/pkgs/applications/video/mpc-qt/default.nix b/pkgs/applications/video/mpc-qt/default.nix
+index 9f91cc0c3c08..372bc52044e7 100644
+--- a/pkgs/applications/video/mpc-qt/default.nix
++++ b/pkgs/applications/video/mpc-qt/default.nix
+@@ -2,13 +2,13 @@
  
-+  # the file should be executable but it isn't so our wrapper doesn't run
-   preFixup = ''
--    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-+    chmod 555 $out/bin/puddletag
-+    wrapQtApp $out/bin/puddletag
-   '';
+ mkDerivation rec {
+   pname = "mpc-qt";
+-  version = "22.02";
++  version = "23.02";
  
-   doCheck = false; # there are no tests
+   src = fetchFromGitHub {
+     owner = "mpc-qt";
+     repo = "mpc-qt";
+     rev = "v${version}";
+-    sha256 = "sha256-DRbNDrWnaTT4A0dRFAv9MX/MDwV/rXIw+R8fQJmVN+g=";
++    sha256 = "sha256-b8efsdWWpwoaiX+oQhHK15KxD6JpvPhESTxCR2kS7Mk=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config qmake qttools ];
