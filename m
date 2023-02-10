@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocm-comgr: 5.4.2 -> 5.4.3
-Date: Fri, 10 Feb 2023 15:53:30 +0000
-Message-ID: <215692.merged.1676044410@nixpkgs.nixlore.dev>
-In-Reply-To: <215692@nixpkgs.nixlore.dev>
-References: <215692@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_google-chrome_109.0.5414.119_=E2=86=92_110.?= =?utf-8?q?0.5481?=
+Date: Fri, 10 Feb 2023 15:54:28 +0000
+Message-ID: <215639.c1426008563@nixpkgs.nixlore.dev>
+In-Reply-To: <215639@nixpkgs.nixlore.dev>
+References: <215639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215692
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215639#issuecomment-1426008563
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8c5d907bdb5ffb051afe80ca4c9298fe2e32531.
+Fixed by: https://github.com/NixOS/nixpkgs/commit/1dd74a5538d1b89e08da73ba788beb55df354cd2
