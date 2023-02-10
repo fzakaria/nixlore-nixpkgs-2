@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.ansible-lint: 6.12.1 -> 6.12.2
-Date: Fri, 10 Feb 2023 15:47:17 +0000
-Message-ID: <215695.patch.bfa26a077b21@nixpkgs.nixlore.dev>
-In-Reply-To: <215695@nixpkgs.nixlore.dev>
-References: <215695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dosbox-staging: 0.78.1 -> 0.80.1
+Date: Fri, 10 Feb 2023 15:51:57 +0000
+Message-ID: <215686.rc1102928648@nixpkgs.nixlore.dev>
+In-Reply-To: <215686.patch.8cd35e0ef683@nixpkgs.nixlore.dev>
+References: <215686@nixpkgs.nixlore.dev> <215686.patch.8cd35e0ef683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215695/commits/bfa26a077b2149e0211ea65e24e8695ba5dc9e32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215686#discussion_r1102928648
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansible-lint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/irr1/default.nix b/pkgs/development/libraries/irr1/default.nix
+> @@ -0,0 +1,28 @@
+> +{ cmake
+> +, fetchFromGitHub
+> +, lib
+> +, pkgs
 
-diff --git a/pkgs/development/python-modules/ansible-lint/default.nix b/pkgs/development/python-modules/ansible-lint/default.nix
-index dcf426b8d5f0..af47f566d76d 100644
---- a/pkgs/development/python-modules/ansible-lint/default.nix
-+++ b/pkgs/development/python-modules/ansible-lint/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "ansible-lint";
--  version = "6.12.1";
-+  version = "6.12.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-u7GVOqVjuqJYfttu+pS/SAWEarAftZbnGMSPmnmpmok=";
-+    hash = "sha256-qzMVKDTJX8/E+2Xs1Tyc0b8cmz6tF57dYwQnS4KzSFI=";
-   };
- 
-   postPatch = ''
+```suggestion
+```
