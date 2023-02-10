@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "amz-x" <amz-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libgovirt: 0.3.8 -> 0.3.9, virt-viewer: touchups
-Date: Fri, 10 Feb 2023 08:04:34 +0000
-Message-ID: <214384.c1425371444@nixpkgs.nixlore.dev>
-In-Reply-To: <214384@nixpkgs.nixlore.dev>
-References: <214384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] activitywatch: init at 0.12.1
+Date: Fri, 10 Feb 2023 10:04:53 +0000
+Message-ID: <214085.c1425551302@nixpkgs.nixlore.dev>
+In-Reply-To: <214085@nixpkgs.nixlore.dev>
+References: <214085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214384#issuecomment-1425371444
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214085#issuecomment-1425551302
+X-GitHub-Login: amz-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+I'm also interested in this package. 
+
+I do agree with @chaoky to rename it to `activitywatch-bin`, since the compiled version in #97379 would be `activitywatch` thus keeping the package naming convention consistent.
