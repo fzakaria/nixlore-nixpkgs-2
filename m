@@ -1,27 +1,21 @@
 From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Add OpenPrinting Printer Applications and support libraries (for PPD-less CUPS)
-Date: Sat, 11 Feb 2023 00:07:32 +0000
-Message-ID: <211615.rc1103412116@nixpkgs.nixlore.dev>
-In-Reply-To: <211615.rc1103302358@nixpkgs.nixlore.dev>
-References: <211615@nixpkgs.nixlore.dev> <211615.rc1103302358@nixpkgs.nixlore.dev>
+Date: Sat, 11 Feb 2023 00:09:22 +0000
+Message-ID: <211615.r1294304396@nixpkgs.nixlore.dev>
+In-Reply-To: <211615@nixpkgs.nixlore.dev>
+References: <211615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211615#discussion_r1103412116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211615#pullrequestreview-1294304396
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/libppd.nix b/pkgs/misc/cups/libppd.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +    in with lib; {
-> +      description = "Legacy support library for PPD files";
-> +      inherit homepage;
-> +      changelog = "${homepage}/releases/tag/${version}";
-> +      license = licenses.asl20;
-> +      maintainers = with maintainers; [ tmarkus ];
-> +      platforms = platforms.unix;
-> +    };
+Approved.
 
-`with maintainers;` resolves to `maintainers` inside the attrset which is circular.
+I'm a bit anxious about no one here having a label printer to test with but this is significantly better than before this PR so +1 for merge.
+
+P.S. Replied in the remaining Sandro nit thread
+
+Reviewed-by: ckiee <ckiee@users.noreply.github.com>
