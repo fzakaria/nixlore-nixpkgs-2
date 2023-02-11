@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss_esr: 3.79.3 -> 3.79.4
-Date: Sat, 11 Feb 2023 01:24:29 +0000
-Message-ID: <215683.c1426556639@nixpkgs.nixlore.dev>
-In-Reply-To: <215683@nixpkgs.nixlore.dev>
-References: <215683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] celeste: init at 0.4.6
+Date: Sat, 11 Feb 2023 01:26:51 +0000
+Message-ID: <215626.rc1103468502@nixpkgs.nixlore.dev>
+In-Reply-To: <215626.rc1103417165@nixpkgs.nixlore.dev>
+References: <215626@nixpkgs.nixlore.dev> <215626.rc1103417165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215683#issuecomment-1426556639
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215626#discussion_r1103468502
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-22.11`:
-- #215755
+> diff --git a/pkgs/applications/networking/sync/celeste/default.nix b/pkgs/applications/networking/sync/celeste/default.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +    pushd $cargoDepsCopy/librclone
+> +    oldHash=$(sha256sum src/lib.rs | cut -d " " -f 1)
+> +    patch -p1 < ${librclone-mismatched-types-patch}
+> +    substituteInPlace .cargo-checksum.json \
+> +      --replace $oldHash $(sha256sum src/lib.rs | cut -d " " -f 1)
+> +    popd
+> +  '';
+> +
+
+They're analogous, is the short answer. Maybe use upstream's just to maintain "consistency?"
