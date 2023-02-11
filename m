@@ -1,38 +1,57 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tevent: copy cross fix from talloc
-Date: Sat, 11 Feb 2023 15:04:02 +0000
-Message-ID: <215839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tevent: copy cross fix from talloc & add libxcrypt
+Date: Sat, 11 Feb 2023 15:04:03 +0000
+Message-ID: <215839.patch.30826d6035ff@nixpkgs.nixlore.dev>
+In-Reply-To: <215839@nixpkgs.nixlore.dev>
+References: <215839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215839/commits/30826d6035ffff0ccc16b53f5f42111661214882
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+testing pyembed configuration : Could not build a python embedded interpreter
 
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+tevent-aarch64-unknown-linux-gnu> In file included from ../../pytevent.c:26:
+tevent-aarch64-unknown-linux-gnu> ../../lib/replace/replace.h:885:10: fatal error: crypt.h: No such file or directory
+tevent-aarch64-unknown-linux-gnu>   885 | #include <crypt.h>
+tevent-aarch64-unknown-linux-gnu>       |          ^~~~~~~~~
+tevent-aarch64-unknown-linux-gnu> compilation terminated.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215839
-base-commit: 780707402c89623f85cac354a7bc0f178b0062cc
+ pkgs/development/libraries/tevent/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/libraries/tevent/default.nix b/pkgs/development/libraries/tevent/default.nix
+index f10235650c4a..7b798d00b01e 100644
+--- a/pkgs/development/libraries/tevent/default.nix
++++ b/pkgs/development/libraries/tevent/default.nix
+@@ -10,6 +10,7 @@
+ , docbook_xml_dtd_42
+ , which
+ , wafHook
++, libxcrypt
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -36,6 +37,7 @@ stdenv.mkDerivation rec {
+     cmocka
+     readline # required to build python
+     talloc
++    libxcrypt
+   ];
+ 
+   # otherwise the configure script fails with
+@@ -52,6 +54,11 @@ stdenv.mkDerivation rec {
+     "--builtin-libraries=replace"
+   ];
+ 
++  # python-config from build Python gives incorrect values when cross-compiling.
++  # If python-config is not found, the build falls back to using the sysconfig
++  # module, which works correctly in all cases.
++  PYTHON_CONFIG = "/invalid";
++
+   meta = with lib; {
+     description = "An event system based on the talloc memory management library";
+     homepage = "https://tevent.samba.org/";
