@@ -1,23 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python310Packages.torch-bin: correct meta.platforms
-Date: Sat, 11 Feb 2023 23:46:49 +0000
-Message-ID: <215872.rc1103711804@nixpkgs.nixlore.dev>
-In-Reply-To: <215872.rc1103705176@nixpkgs.nixlore.dev>
-References: <215872@nixpkgs.nixlore.dev> <215872.rc1103705176@nixpkgs.nixlore.dev>
+Date: Sat, 11 Feb 2023 23:47:31 +0000
+Message-ID: <215872.merged.1676159251@nixpkgs.nixlore.dev>
+In-Reply-To: <215872@nixpkgs.nixlore.dev>
+References: <215872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215872#discussion_r1103711804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215872
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchvision/bin.nix b/pkgs/development/python-modules/torchvision/bin.nix
-> @@ -61,7 +61,7 @@ in buildPythonPackage {
->      # https://www.intel.com/content/www/us/en/developer/articles/license/onemkl-license-faq.html
->      license = licenses.bsd3;
->      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-> -    platforms = platforms.linux;
-> +    platforms = [ "x86_64-linux" ];
-
-Ah, I went from the list of hashes in `binary-hashes.nix`.
+Merged into master as b4d4d72b8c99aefbc302f9246e4684e6f398b04f.
