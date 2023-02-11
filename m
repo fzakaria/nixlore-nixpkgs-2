@@ -1,23 +1,25 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.torch-bin: correct meta.platforms
-Date: Sat, 11 Feb 2023 23:30:49 +0000
-Message-ID: <215872.rc1103710522@nixpkgs.nixlore.dev>
-In-Reply-To: <215872.rc1103705176@nixpkgs.nixlore.dev>
-References: <215872@nixpkgs.nixlore.dev> <215872.rc1103705176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.playwright: set meta.platforms
+Date: Sat, 11 Feb 2023 23:34:13 +0000
+Message-ID: <215873.c1426898914@nixpkgs.nixlore.dev>
+In-Reply-To: <215873@nixpkgs.nixlore.dev>
+References: <215873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215872#discussion_r1103710522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215873#issuecomment-1426898914
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchvision/bin.nix b/pkgs/development/python-modules/torchvision/bin.nix
-> @@ -61,7 +61,7 @@ in buildPythonPackage {
->      # https://www.intel.com/content/www/us/en/developer/articles/license/onemkl-license-faq.html
->      license = licenses.bsd3;
->      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-> -    platforms = platforms.linux;
-> +    platforms = [ "x86_64-linux" ];
+> ```
+> error: hash mismatch in fixed-output derivation '/nix/store/zdxjpar970s2z1sfslcqc0ca7l3lqapx-playwright-browsers-base.drv':
+>          specified: sha256-KtCkLgDvaVRlbVyhqfiWcx3kSYpKfGP5/DH4FQnnU3w=
+>             got:    sha256-TzprR95KHYBu9SruI4BgwCaqI7KKe3HuzgCO1A5YFiM=
+> error: 1 dependencies of derivation '/nix/store/axb7gqw8hk3ca5fhi1wmryxix4v64k1j-playwright-browsers-1.27.1.drv' failed to build
+> ```
+> 
+> for x86_64-darwin via [d0bf6d9](https://github.com/NixOS/nixpkgs/commit/d0bf6d9d630fa40f84bec9dc2047761d66116863)
 
-patchelf doesn't work on Darwin, so the package as is doesn't support Darwin
+Looks like macOS filesystem nondeterminacy.
+cc @SuperSandro2000
