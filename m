@@ -1,38 +1,56 @@
-From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
+From: "Florian Engel" <florianengel39@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodi.packages.invidious: 0.1.0+matrix.1 -> unstable-2022-11-28
-Date: Sat, 11 Feb 2023 09:27:00 +0000
-Message-ID: <215792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodi.packages.invidious: 0.1.0+matrix.1 -> unstable-2022-11-28
+Date: Sat, 11 Feb 2023 09:27:01 +0000
+Message-ID: <215792.patch.058a16781e1c@nixpkgs.nixlore.dev>
+In-Reply-To: <215792@nixpkgs.nixlore.dev>
+References: <215792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215792/commits/058a16781e1c05398bd70110c2288176ea39320b
 X-GitHub-Login: StillerHarpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215792
-base-commit: 615eb10c14d9bb03fcfd72242516288cc643e914
+ .../video/kodi/addons/invidious/default.nix    | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/video/kodi/addons/invidious/default.nix b/pkgs/applications/video/kodi/addons/invidious/default.nix
+index c2885ba03a0a..f219a3fd1fdf 100644
+--- a/pkgs/applications/video/kodi/addons/invidious/default.nix
++++ b/pkgs/applications/video/kodi/addons/invidious/default.nix
+@@ -1,13 +1,18 @@
+-{ lib, buildKodiAddon, fetchpatch, fetchzip, addonUpdateScript, requests, inputstream-adaptive, inputstreamhelper }:
++{ lib, buildKodiAddon, fetchFromGitHub, addonUpdateScript, requests, inputstream-adaptive, inputstreamhelper }:
+ 
+ buildKodiAddon rec {
+   pname = "invidious";
+   namespace = "plugin.video.invidious";
+-  version = "0.1.0+matrix.1";
++  version = "unstable-2022-11-28";
+ 
+-  src = fetchzip {
+-    url = "https://mirrors.kodi.tv/addons/matrix/${namespace}/${namespace}-${version}.zip";
+-    sha256 = "sha256-4z2/YTso5KV6JHS/DOXll2lKOoVnW1i5MnpmV6ESXbM=";
++  # video search doesn't work for the version on kodi.tv
++  # if the result contains channels
++  # https://github.com/TheAssassin/kodi-invidious-plugin/issues/17
++  src = fetchFromGitHub {
++    owner = "TheAssassin";
++    repo = "kodi-invidious-plugin";
++    rev = "85b66525632d94630c9301d9c490fc002a335d77";
++    hash = "sha256-DpsAQUOUYCs3rpWwsk82+00KME4J+Iocu/v781dyyws=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -18,9 +23,6 @@ buildKodiAddon rec {
+ 
+   passthru = {
+     pythonPath = "resources/lib";
+-    updateScript = addonUpdateScript {
+-      attrPath = "kodi.packages.invidious";
+-    };
+   };
+ 
+   meta = with lib; {
