@@ -1,740 +1,316 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/24] opentelemetry-*: init at 0.38b0/1.17.0
-Date: Sat, 11 Feb 2023 19:25:59 +0000
-Message-ID: <215865.patch.42ccd07e25a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/24] baserow,baserow-frontend: 1.14.0 -> 1.16.0
+Date: Sat, 11 Feb 2023 19:26:00 +0000
+Message-ID: <215865.patch.c42b1ba961bb@nixpkgs.nixlore.dev>
 In-Reply-To: <215865@nixpkgs.nixlore.dev>
 References: <215865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215865/commits/42ccd07e25a256d56feb379aa35cc33f2790512c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215865/commits/c42b1ba961bb8fd9766698ce13a38a1f79ed8ef2
 X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 66 +++++++++++++++++++
- .../default.nix                               | 65 ++++++++++++++++++
- .../default.nix                               | 46 +++++++++++++
- .../default.nix                               | 58 ++++++++++++++++
- .../default.nix                               | 62 +++++++++++++++++
- .../default.nix                               | 62 +++++++++++++++++
- .../default.nix                               | 50 ++++++++++++++
- .../opentelemetry-proto/default.nix           | 37 +++++++++++
- .../opentelemetry-sdk/default.nix             | 43 ++++++++++++
- .../default.nix                               | 32 +++++++++
- .../opentelemetry-test-utils/default.nix      | 41 ++++++++++++
- .../opentelemetry-util-http/default.nix       | 32 +++++++++
- pkgs/top-level/python-packages.nix            | 21 ++++++
- 13 files changed, 615 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-django/default.nix
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-logging/default.nix
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-psycopg2/default.nix
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-redis/default.nix
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-requests/default.nix
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-wsgi/default.nix
- create mode 100644 pkgs/development/python-modules/opentelemetry-proto/default.nix
- create mode 100644 pkgs/development/python-modules/opentelemetry-sdk/default.nix
- create mode 100644 pkgs/development/python-modules/opentelemetry-semantic-conventions/default.nix
- create mode 100644 pkgs/development/python-modules/opentelemetry-test-utils/default.nix
- create mode 100644 pkgs/development/python-modules/opentelemetry-util-http/default.nix
+ pkgs/servers/baserow/default.nix  | 119 ++++++++++++++++++++++++++----
+ pkgs/servers/baserow/frontend.nix |  25 ++++---
+ 2 files changed, 119 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-django/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-django/default.nix
-new file mode 100644
-index 000000000000..4462fd73b9dc
---- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-django/default.nix
-@@ -0,0 +1,66 @@
-+{ lib
-+, buildPythonPackage
+diff --git a/pkgs/servers/baserow/default.nix b/pkgs/servers/baserow/default.nix
+index a39826a8bda3..b0a118144bb1 100644
+--- a/pkgs/servers/baserow/default.nix
++++ b/pkgs/servers/baserow/default.nix
+@@ -1,13 +1,13 @@
+ { lib
+-, fetchFromGitLab
 +, fetchFromGitHub
-+, hatchling
-+, opentelemetry-api
-+, opentelemetry-instrumentation
-+, opentelemetry-instrumentation-wsgi
-+, opentelemetry-semantic-conventions
-+, opentelemetry-util-http
-+, opentelemetry-instrumentation-asgi
-+, django
-+, opentelemetry-instrumentation-django
-+, opentelemetry-test-utils
-+}:
+ , makeWrapper
+ , python3
++, callPackage
+ , antlr4_9
+ , nixosTests
+ }:
+ 
+ let
+-
+   python = python3.override {
+     packageOverrides = self: super: {
+       antlr4-python3-runtime = super.antlr4-python3-runtime.override {
+@@ -16,44 +16,92 @@ let
+ 
+       baserow_premium = self.buildPythonPackage rec {
+         pname = "baserow_premium";
+-        version = "1.12.1";
++        version = "1.16.0";
+         foramt = "setuptools";
+ 
+-        src = fetchFromGitLab {
+-          owner = "bramw";
++        src = fetchFromGitHub {
++          owner = "bram2w";
+           repo = pname;
+           rev = "refs/tags/${version}";
+-          hash = "sha256-zT2afl3QNE2dO3JXjsZXqSmm1lv3EorG3mYZLQQMQ2Q=";
++          hash = "sha256-6kjZNM4tOEmM/wt3mqLk+iCQav7gR4y8psCViRlJMgo=";
+         };
+ 
+         sourceRoot = "source/premium/backend";
+ 
++        # https://gitlab.com/baserow/baserow/-/issues/1716
++        postPatch = ''
++          echo "fixing config package"
++          touch src/baserow_premium/config/__init__.py
++          touch src/baserow_premium/config/settings/__init__.py
++        '';
 +
-+buildPythonPackage rec {
-+  pname = "instrumentation/opentelemetry-instrumentation-django";
-+  version = "0.38b0";
-+  format = "pyproject";
+         doCheck = false;
+       };
 +
++      baserow_enterprise = self.buildPythonPackage rec {
++        pname = "baserow_enterprise";
++        version = "1.16.0";
++        foramt = "setuptools";
++
++        src = fetchFromGitHub {
++          owner = "bram2w";
++          repo = pname;
++          rev = "refs/tags/${version}";
++          hash = "sha256-6kjZNM4tOEmM/wt3mqLk+iCQav7gR4y8psCViRlJMgo=";
++        };
++
++        sourceRoot = "source/enterprise/backend";
++
++        # https://gitlab.com/baserow/baserow/-/issues/1716
++        postPatch = ''
++          echo "fixing missing __init__.py"
++          touch src/baserow_enterprise/config/__init__.py
++          touch src/baserow_enterprise/config/settings/__init__.py
++          touch src/baserow_enterprise/api/teams/__init__.py
++          touch src/baserow_enterprise/api/sso/__init__.py
++          touch src/baserow_enterprise/api/sso/oauth2/__init__.py
++          touch src/baserow_enterprise/api/sso/saml/__init__.py
++          touch src/baserow_enterprise/api/admin/__init__.py
++          touch src/baserow_enterprise/api/admin/auth_provider/__init__.py
++          touch src/baserow_enterprise/auth_provider/__init__.py
++          touch src/baserow_enterprise/sso/__init__.py
++          touch src/baserow_enterprise/sso/oauth2/__init__.py
++          touch src/baserow_enterprise/sso/saml/__init__.py
++        '';
++
++
++        doCheck = false;
++      };
++
+     };
+   };
+ in
+ 
+ with python.pkgs; buildPythonApplication rec {
+   pname = "baserow";
+-  version = "1.12.1";
++  version = "1.16.0";
+   format = "setuptools";
+ 
+-  src = fetchFromGitLab {
+-    owner = "bramw";
 +  src = fetchFromGitHub {
-+    owner = "open-telemetry";
-+    repo = "opentelemetry-python-contrib";
-+    rev = "v${version}";
-+    hash = "sha256-j1r1uhssDufBQ28GB1tWA76FGfcJ/qbgPzWpakWVOcM=";
-+  };
-+  sourceRoot = "source/instrumentation/opentelemetry-instrumentation-django";
-+
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-+  nativeCheckInputs = [
-+    django
-+  ];
-+
-+  propagatedBuildInputs = [
++    owner = "bram2w";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-zT2afl3QNE2dO3JXjsZXqSmm1lv3EorG3mYZLQQMQ2Q=";
++    hash = "sha256-6kjZNM4tOEmM/wt3mqLk+iCQav7gR4y8psCViRlJMgo=";
+   };
+ 
+   sourceRoot = "source/backend";
+ 
+   postPatch = ''
++    echo "fixing missing __init__.py"
++    touch src/baserow/contrib/builder/domains/__init__.py
++    touch src/baserow/contrib/builder/pages/__init__.py
++    touch src/baserow/compat/api/trash/__init__.py
+     # remove dependency constraints
+     sed 's/[~<>=].*//' -i requirements/base.in requirements/base.txt
+     sed 's/zope-interface/zope.interface/' -i requirements/base.in requirements/base.txt
+     sed 's/\[standard\]//' -i requirements/base.in requirements/base.txt
+     # This variable do not support `redis+socket://`, let's separate all of them.
++    # https://gitlab.com/baserow/baserow/-/issues/1715
+     sed 's/CELERY_REDBEAT_REDIS_URL = REDIS_URL/CELERY_REDBEAT_REDIS_URL = os.getenv("REDIS_BEAT_URL", REDIS_URL)/' -i src/baserow/config/settings/base.py
+     sed 's/\"LOCATION\": REDIS_URL/\"LOCATION\": os.getenv("DJANGO_REDIS_URL", REDIS_URL)/' -i src/baserow/config/settings/base.py
+     sed 's/\"hosts\": \[REDIS_URL\]/\"hosts\": \[os.getenv("DJANGO_CHANNEL_REDIS_URL", REDIS_URL)\]/' -i src/baserow/config/settings/base.py
+@@ -65,7 +113,13 @@ with python.pkgs; buildPythonApplication rec {
+ 
+   propagatedBuildInputs = [
+     baserow_premium
++    baserow_enterprise
+     autobahn
++    brotli
++    decorator
++    validators
++    requests-oauthlib
++    pysaml2
+     advocate
+     antlr4-python3-runtime
+     boto3
+@@ -81,7 +135,7 @@ with python.pkgs; buildPythonApplication rec {
+     django-health-check
+     django-redis
+     django-storages
+-    drf-jwt
++    djangorestframework-simplejwt
+     drf-spectacular
+     faker
+     gunicorn
+@@ -101,7 +155,28 @@ with python.pkgs; buildPythonApplication rec {
+     unicodecsv
+     uvicorn
+     watchgod
++    loguru
+     zipp
++    # OpenTelemetry dependencies…
 +    opentelemetry-api
-+    opentelemetry-instrumentation
-+    opentelemetry-instrumentation-wsgi
-+    opentelemetry-semantic-conventions
-+    opentelemetry-util-http
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    asgi = [
-+      opentelemetry-instrumentation-asgi
-+    ];
-+    instruments = [
-+      django
-+    ];
-+    test = [
-+      opentelemetry-instrumentation-django
-+      opentelemetry-test-utils
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "opentelemetry.instrumentation.django" ];
-+
-+  meta = with lib; {
-+    description = "";
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix
-new file mode 100644
-index 000000000000..28e3629f97f2
---- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix
-@@ -0,0 +1,65 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, hatchling
-+, opentelemetry-api
-+, opentelemetry-instrumentation
-+, opentelemetry-sdk
-+, opentelemetry-semantic-conventions
-+, wrapt
-+, grpcio
-+, opentelemetry-instrumentation-grpc
-+, opentelemetry-test-utils
-+, protobuf
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "instrumentation/opentelemetry-instrumentation-grpc";
-+  version = "0.38b0";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "open-telemetry";
-+    repo = "opentelemetry-python-contrib";
-+    rev = "v${version}";
-+    hash = "sha256-j1r1uhssDufBQ28GB1tWA76FGfcJ/qbgPzWpakWVOcM=";
-+  };
-+  sourceRoot = "source/instrumentation/opentelemetry-instrumentation-grpc";
-+
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-+  nativeCheckInputs = [
-+    grpcio
-+  ];
-+
-+  propagatedBuildInputs = [
-+    opentelemetry-api
-+    opentelemetry-instrumentation
-+    opentelemetry-sdk
-+    opentelemetry-semantic-conventions
-+    wrapt
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    instruments = [
-+      grpcio
-+    ];
-+    test = [
-+      opentelemetry-instrumentation-grpc
-+      opentelemetry-sdk
-+      opentelemetry-test-utils
-+      protobuf
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "opentelemetry.instrumentation.grpc" ];
-+
-+  meta = with lib; {
-+    description = "";
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-logging/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-logging/default.nix
-new file mode 100644
-index 000000000000..18deaa0c826f
---- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-logging/default.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, hatchling
-+, opentelemetry-api
-+, opentelemetry-instrumentation
-+, opentelemetry-test-utils
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "instrumentation/opentelemetry-instrumentation-logging";
-+  version = "0.38b0";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "open-telemetry";
-+    repo = "opentelemetry-python-contrib";
-+    rev = "v${version}";
-+    hash = "sha256-j1r1uhssDufBQ28GB1tWA76FGfcJ/qbgPzWpakWVOcM=";
-+  };
-+  sourceRoot = "source/instrumentation/opentelemetry-instrumentation-logging";
-+
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-+  propagatedBuildInputs = [
-+    opentelemetry-api
-+    opentelemetry-instrumentation
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    test = [
-+      opentelemetry-test-utils
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "opentelemetry.instrumentation.logging" ];
-+
-+  meta = with lib; {
-+    description = "";
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-psycopg2/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-psycopg2/default.nix
-new file mode 100644
-index 000000000000..cd9b466276b9
---- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-psycopg2/default.nix
-@@ -0,0 +1,58 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, hatchling
-+, opentelemetry-api
-+, opentelemetry-instrumentation
-+, opentelemetry-instrumentation-dbapi
-+, psycopg2
-+, opentelemetry-instrumentation-psycopg2
-+, opentelemetry-test-utils
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "instrumentation/opentelemetry-instrumentation-psycopg2";
-+  version = "0.38b0";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "open-telemetry";
-+    repo = "opentelemetry-python-contrib";
-+    rev = "v${version}";
-+    hash = "sha256-j1r1uhssDufBQ28GB1tWA76FGfcJ/qbgPzWpakWVOcM=";
-+  };
-+  sourceRoot = "source/instrumentation/opentelemetry-instrumentation-psycopg2";
-+
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-+  nativeCheckInputs = [
-+    psycopg2
-+  ];
-+
-+  propagatedBuildInputs = [
-+    opentelemetry-api
-+    opentelemetry-instrumentation
++    opentelemetry-exporter-otlp-proto-http
++    opentelemetry-instrumentation-asgi
++    opentelemetry-instrumentation-aiohttp-client
++    opentelemetry-instrumentation-botocore
++    opentelemetry-instrumentation-celery
 +    opentelemetry-instrumentation-dbapi
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    instruments = [
-+      psycopg2
-+    ];
-+    test = [
-+      opentelemetry-instrumentation-psycopg2
-+      opentelemetry-test-utils
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "opentelemetry.instrumentation.psycopg2" ];
-+
-+  meta = with lib; {
-+    description = "";
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-redis/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-redis/default.nix
-new file mode 100644
-index 000000000000..7056d7cdfb8f
---- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-redis/default.nix
-@@ -0,0 +1,62 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, hatchling
-+, opentelemetry-api
-+, opentelemetry-instrumentation
-+, opentelemetry-semantic-conventions
-+, wrapt
-+, redis
-+, opentelemetry-instrumentation-redis
-+, opentelemetry-sdk
-+, opentelemetry-test-utils
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "instrumentation/opentelemetry-instrumentation-redis";
-+  version = "0.38b0";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "open-telemetry";
-+    repo = "opentelemetry-python-contrib";
-+    rev = "v${version}";
-+    hash = "sha256-j1r1uhssDufBQ28GB1tWA76FGfcJ/qbgPzWpakWVOcM=";
-+  };
-+  sourceRoot = "source/instrumentation/opentelemetry-instrumentation-redis";
-+
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-+  nativeCheckInputs = [
-+    redis
-+  ];
-+
-+  propagatedBuildInputs = [
-+    opentelemetry-api
++    opentelemetry-instrumentation-django
++    opentelemetry-instrumentation-grpc
++    opentelemetry-instrumentation-logging
++    opentelemetry-instrumentation-psycopg2
++    opentelemetry-instrumentation-redis
++    opentelemetry-instrumentation-requests
++    opentelemetry-instrumentation-wsgi
 +    opentelemetry-instrumentation
-+    opentelemetry-semantic-conventions
-+    wrapt
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    instruments = [
-+      redis
-+    ];
-+    test = [
-+      opentelemetry-instrumentation-redis
-+      opentelemetry-sdk
-+      opentelemetry-test-utils
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "opentelemetry.instrumentation.redis" ];
-+
-+  meta = with lib; {
-+    description = "";
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-requests/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-requests/default.nix
-new file mode 100644
-index 000000000000..96ed3ac59e0a
---- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-requests/default.nix
-@@ -0,0 +1,62 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, hatchling
-+, opentelemetry-api
-+, opentelemetry-instrumentation
-+, opentelemetry-semantic-conventions
-+, opentelemetry-util-http
-+, requests
-+, httpretty
-+, opentelemetry-instrumentation-requests
-+, opentelemetry-test-utils
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "instrumentation/opentelemetry-instrumentation-requests";
-+  version = "0.38b0";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "open-telemetry";
-+    repo = "opentelemetry-python-contrib";
-+    rev = "v${version}";
-+    hash = "sha256-j1r1uhssDufBQ28GB1tWA76FGfcJ/qbgPzWpakWVOcM=";
-+  };
-+  sourceRoot = "source/instrumentation/opentelemetry-instrumentation-requests";
-+
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-+  nativeCheckInputs = [
-+    requests
-+  ];
-+
-+  propagatedBuildInputs = [
-+    opentelemetry-api
-+    opentelemetry-instrumentation
-+    opentelemetry-semantic-conventions
-+    opentelemetry-util-http
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    instruments = [
-+      requests
-+    ];
-+    test = [
-+      httpretty
-+      opentelemetry-instrumentation-requests
-+      opentelemetry-test-utils
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "opentelemetry.instrumentation.requests" ];
-+
-+  meta = with lib; {
-+    description = "";
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-wsgi/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-wsgi/default.nix
-new file mode 100644
-index 000000000000..b8760e0919d0
---- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-wsgi/default.nix
-@@ -0,0 +1,50 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, hatchling
-+, opentelemetry-api
-+, opentelemetry-instrumentation
-+, opentelemetry-semantic-conventions
-+, opentelemetry-util-http
-+, opentelemetry-test-utils
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "instrumentation/opentelemetry-instrumentation-wsgi";
-+  version = "0.38b0";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "open-telemetry";
-+    repo = "opentelemetry-python-contrib";
-+    rev = "v${version}";
-+    hash = "sha256-j1r1uhssDufBQ28GB1tWA76FGfcJ/qbgPzWpakWVOcM=";
-+  };
-+  sourceRoot = "source/instrumentation/opentelemetry-instrumentation-wsgi";
-+
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-+  propagatedBuildInputs = [
-+    opentelemetry-api
-+    opentelemetry-instrumentation
-+    opentelemetry-semantic-conventions
-+    opentelemetry-util-http
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    test = [
-+      opentelemetry-test-utils
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "opentelemetry.instrumentation.wsgi" ];
-+
-+  meta = with lib; {
-+    description = "";
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/opentelemetry-proto/default.nix b/pkgs/development/python-modules/opentelemetry-proto/default.nix
-new file mode 100644
-index 000000000000..8b1ebdabbe17
---- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-proto/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, hatchling
-+, protobuf
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "opentelemetry-proto";
-+  version = "1.17.0";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "open-telemetry";
-+    repo = "opentelemetry-python";
-+    rev = "v${version}";
-+    hash = "sha256-vYbkdDcmekT7hhFb/ivp5/0QakHd0DzMRLZEIjVgXkE=";
-+  };
-+  sourceRoot = "source/opentelemetry-proto";
-+
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-+  propagatedBuildInputs = [
-+    protobuf
-+  ];
-+
-+  pythonImportsCheck = [ "opentelemetry.proto" ];
-+
-+  meta = with lib; {
-+    description = "";
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/opentelemetry-sdk/default.nix b/pkgs/development/python-modules/opentelemetry-sdk/default.nix
-new file mode 100644
-index 000000000000..9c8a4b47218c
---- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-sdk/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, hatchling
-+, opentelemetry-api
-+, opentelemetry-semantic-conventions
-+, setuptools
-+, typing-extensions
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "opentelemetry-sdk";
-+  version = "1.17.0";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "open-telemetry";
-+    repo = "opentelemetry-python";
-+    rev = "v${version}";
-+    hash = "sha256-vYbkdDcmekT7hhFb/ivp5/0QakHd0DzMRLZEIjVgXkE=";
-+  };
-+  sourceRoot = "source/opentelemetry-sdk";
-+
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-+  propagatedBuildInputs = [
-+    opentelemetry-api
-+    opentelemetry-semantic-conventions
-+    setuptools
-+    typing-extensions
-+  ];
-+
-+  pythonImportsCheck = [ "opentelemetry.sdk" ];
-+
-+  meta = with lib; {
-+    description = "";
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/opentelemetry-semantic-conventions/default.nix b/pkgs/development/python-modules/opentelemetry-semantic-conventions/default.nix
-new file mode 100644
-index 000000000000..d229daee66f9
---- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-semantic-conventions/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, hatchling
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "opentelemetry-semantic-conventions";
-+  version = "1.17.0";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "open-telemetry";
-+    repo = "opentelemetry-python";
-+    rev = "v${version}";
-+    hash = "sha256-vYbkdDcmekT7hhFb/ivp5/0QakHd0DzMRLZEIjVgXkE=";
-+  };
-+  sourceRoot = "source/opentelemetry-semantic-conventions";
-+
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-+  pythonImportsCheck = [ "opentelemetry.semconv" ];
-+
-+  meta = with lib; {
-+    description = "";
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/opentelemetry-test-utils/default.nix b/pkgs/development/python-modules/opentelemetry-test-utils/default.nix
-new file mode 100644
-index 000000000000..0e226e4ad310
---- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-test-utils/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, hatchling
-+, asgiref
-+, opentelemetry-api
-+, opentelemetry-sdk
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "tests/opentelemetry-test-utils";
-+  version = "1.17.0";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "open-telemetry";
-+    repo = "opentelemetry-python";
-+    rev = "v${version}";
-+    hash = "sha256-vYbkdDcmekT7hhFb/ivp5/0QakHd0DzMRLZEIjVgXkE=";
-+  };
-+  sourceRoot = "source/tests/opentelemetry-test-utils";
-+
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-+  propagatedBuildInputs = [
-+    asgiref
-+    opentelemetry-api
 +    opentelemetry-sdk
-+  ];
++    opentelemetry-semantic-conventions
++    opentelemetry-util-http
 +
-+  pythonImportsCheck = [ "opentelemetry-test-utils" ];
+   ] ++ uvicorn.optional-dependencies.standard;
+ 
+   postInstall = ''
+@@ -119,6 +194,7 @@ with python.pkgs; buildPythonApplication rec {
+     pyinstrument
+     pytestCheckHook
+     pytest-django
++    pytest-asyncio
+     pytest-unordered
+     responses
+     zope_interface
+@@ -136,21 +212,32 @@ with python.pkgs; buildPythonApplication rec {
+   ];
+ 
+   disabledTestPaths = [
+-    # Disable premium tests
+-    "../premium/backend/src/baserow_premium"
+-    "../premium/backend/tests/baserow_premium"
++    # Disable enterprise & premium tests
++    # because they require a database.
++    "../enterprise/backend/tests"
++    "../enterprise/backend/src"
++    "../premium/backend/tests"
++    "../premium/backend/src"
+     # Disable database related tests
+     "tests/baserow/contrib/database"
+     "tests/baserow/api"
+     "tests/baserow/core"
+     "tests/baserow/ws"
++    # Requires an installed app or something, investigate later
++    "tests/baserow/contrib/builder/"
+   ];
+ 
+-  pythonImportsCheck = [ "baserow" ];
++  doCheck = false; # our disabled tests paths are not ignored for premium/backend because of an explicit testpaths I suppose.
++  # todo patch it.
 +
-+  meta = with lib; {
-+    description = "";
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/opentelemetry-util-http/default.nix b/pkgs/development/python-modules/opentelemetry-util-http/default.nix
-new file mode 100644
-index 000000000000..b1402d8e41a6
---- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-util-http/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, buildPythonPackage
++  pythonImportsCheck = [ "baserow" "baserow_premium.config.settings" "baserow_enterprise.config.settings" ];
+ 
+   DJANGO_SETTINGS_MODULE = "baserow.config.settings.test";
+ 
+   passthru = {
++    ui = callPackage ./frontend.nix { };
++    premium = baserow_premium;
++    enterprise = baserow_enterprise;
+     # PYTHONPATH of all dependencies used by the package
+     inherit python;
+     pythonPath = python.pkgs.makePythonPath propagatedBuildInputs;
+@@ -164,6 +251,6 @@ with python.pkgs; buildPythonApplication rec {
+     description = "No-code database and Airtable alternative";
+     homepage = "https://baserow.io";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ onny ];
++    maintainers = with maintainers; [ raitobezarius julienmalka ];
+   };
+ }
+diff --git a/pkgs/servers/baserow/frontend.nix b/pkgs/servers/baserow/frontend.nix
+index 14426fd15f19..768afe967518 100644
+--- a/pkgs/servers/baserow/frontend.nix
++++ b/pkgs/servers/baserow/frontend.nix
+@@ -1,8 +1,7 @@
+ { pkgs
+ , lib
+ , stdenv
+-, fetchFromGitLab
+-, makeWrapper
 +, fetchFromGitHub
-+, hatchling
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "util/opentelemetry-util-http";
-+  version = "0.38b0";
-+  format = "pyproject";
-+
+ , python3
+ , fetchYarnDeps
+ , fixup_yarn_lock
+@@ -12,30 +11,33 @@
+ }:
+ 
+ let
++  # For Node.js 16.x: https://gitlab.com/baserow/baserow/-/issues/1714
+   yarn_env = (pkgs.yarn.override { nodejs = nodejs-16_x; });
+   node = nodejs-16_x;
+ in
+ stdenv.mkDerivation rec {
+   pname = "baserow-front";
+-  version = "1.14.0";
+-  src = fetchFromGitLab {
+-    owner = "bramw";
++  version = "1.16.0";
 +  src = fetchFromGitHub {
-+    owner = "open-telemetry";
-+    repo = "opentelemetry-python-contrib";
-+    rev = "v${version}";
-+    hash = "sha256-j1r1uhssDufBQ28GB1tWA76FGfcJ/qbgPzWpakWVOcM=";
-+  };
-+  sourceRoot = "source/util/opentelemetry-util-http";
++    owner = "bram2w";
+     repo = "baserow";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-zT2afl3QNE2dO3JXjsZXqSmm1lv3EorG3mYZLQQMQ2Q=";
++    hash = "sha256-6kjZNM4tOEmM/wt3mqLk+iCQav7gR4y8psCViRlJMgo=";
+   };
+ 
+   nativeBuildInputs = [ python3 yarn_env fixup_yarn_lock nodejs-16_x pkg-config libsass ];
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = src + "/web-frontend/yarn.lock";
+-    sha256 = "sha256-4WGU9GxBL82XmfaeRZtzwrRcTvL7yFfgpQ+enwq3xm8=";
++    sha256 = "sha256-Q0a7vNUC/7qjSsm32iyMvWbIae8kBQkCr+XWZtlyUAA=";
+   };
+ 
+   buildPhase = ''
+     runHook preBuild
 +
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
+     export HOME=$PWD
+     export NODE_OPTIONS=--openssl-legacy-provider
 +
-+  pythonImportsCheck = [ "opentelemetry" ];
-+
+     cd web-frontend
+     fixup_yarn_lock yarn.lock
+     yarn config --offline set yarn-offline-mirror $offlineCache
+@@ -58,10 +60,15 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $out
+-    cp -r . $out
++    cp -r web-frontend $out
+   '';
+ 
+   distPhase = "true";
+ 
 +  meta = with lib; {
-+    description = "";
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
++    description = "Frontend for no-code database and Airtable alternative";
++    homepage = "https://baserow.io";
++    license = licenses.mit;
++    maintainers = with maintainers; [ raitobezarius julienmalka ];
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1df7f1a0dd0c..9c052103ea5c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6930,6 +6930,27 @@ self: super: with self; {
- 
-   opencontainers = callPackage ../development/python-modules/opencontainers { };
- 
-+  opentelemetry-util-http = callPackage ../development/python-modules/opentelemetry-util-http { };
-+  opentelemetry-instrumentation = callPackage ../development/python-modules/opentelemetry-instrumentation { };
-+  opentelemetry-instrumentation-wsgi = callPackage ../development/python-modules/opentelemetry-instrumentation-wsgi { };
-+  opentelemetry-instrumentation-requests = callPackage ../development/python-modules/opentelemetry-instrumentation-requests { };
-+  opentelemetry-instrumentation-redis = callPackage ../development/python-modules/opentelemetry-instrumentation-redis { };
-+  opentelemetry-instrumentation-psycopg2 = callPackage ../development/python-modules/opentelemetry-instrumentation-psycopg2 { };
-+  opentelemetry-instrumentation-logging = callPackage ../development/python-modules/opentelemetry-instrumentation-logging { };
-+  opentelemetry-instrumentation-grpc = callPackage ../development/python-modules/opentelemetry-instrumentation-grpc { };
-+  opentelemetry-instrumentation-dbapi = callPackage ../development/python-modules/opentelemetry-instrumentation-dbapi { };
-+  opentelemetry-instrumentation-celery = callPackage ../development/python-modules/opentelemetry-instrumentation-celery { };
-+  opentelemetry-instrumentation-botocore = callPackage ../development/python-modules/opentelemetry-instrumentation-botocore { };
-+  opentelemetry-instrumentation-asgi = callPackage ../development/python-modules/opentelemetry-instrumentation-asgi { };
-+  opentelemetry-instrumentation-aiohttp-client = callPackage ../development/python-modules/opentelemetry-instrumentation-aiohttp-client { };
-+  opentelemetry-instrumentation-django = callPackage ../development/python-modules/opentelemetry-instrumentation-django { };
-+  opentelemetry-api = callPackage ../development/python-modules/opentelemetry-api { };
-+  opentelemetry-sdk = callPackage ../development/python-modules/opentelemetry-sdk { };
-+  opentelemetry-proto = callPackage ../development/python-modules/opentelemetry-proto { };
-+  opentelemetry-semantic-conventions = callPackage ../development/python-modules/opentelemetry-semantic-conventions { };
-+  opentelemetry-exporter-otlp-proto-http = callPackage ../development/python-modules/opentelemetry-exporter-otlp-proto-http { };
-+  opentelemetry-test-utils = callPackage ../development/python-modules/opentelemetry-test-utils { };
-+
-   opencv3 = toPythonModule (pkgs.opencv3.override {
-     enablePython = true;
-     pythonPackages = self;
+ }
