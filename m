@@ -1,26 +1,27 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Add OpenPrinting Printer Applications and support libraries (for PPD-less CUPS)
-Date: Fri, 10 Feb 2023 23:50:02 +0000
-Message-ID: <211615.c1426502489@nixpkgs.nixlore.dev>
-In-Reply-To: <211615@nixpkgs.nixlore.dev>
-References: <211615@nixpkgs.nixlore.dev>
+Date: Sat, 11 Feb 2023 00:07:32 +0000
+Message-ID: <211615.rc1103412116@nixpkgs.nixlore.dev>
+In-Reply-To: <211615.rc1103302358@nixpkgs.nixlore.dev>
+References: <211615@nixpkgs.nixlore.dev> <211615.rc1103302358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211615#issuecomment-1426502489
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211615#discussion_r1103412116
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 211615` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/misc/cups/libppd.nix b/pkgs/misc/cups/libppd.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +    in with lib; {
+> +      description = "Legacy support library for PPD files";
+> +      inherit homepage;
+> +      changelog = "${homepage}/releases/tag/${version}";
+> +      license = licenses.asl20;
+> +      maintainers = with maintainers; [ tmarkus ];
+> +      platforms = platforms.unix;
+> +    };
 
-  8 packages built:
-
-- braille-printer-app
-- cups-browsed
-- libcupsfilters
-- libppd
-- lprint
-- pappl
-- pappl-retrofit
-- ps-printer-app
+`with maintainers;` resolves to `maintainers` inside the attrset which is circular.
