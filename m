@@ -1,39 +1,38 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages: Improve unsupported throws
-Date: Sat, 11 Feb 2023 19:12:29 +0000
-Message-ID: <215721.c1426856654@nixpkgs.nixlore.dev>
-In-Reply-To: <215721@nixpkgs.nixlore.dev>
-References: <215721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v8: add homepage
+Date: Sat, 11 Feb 2023 19:14:35 +0000
+Message-ID: <215864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215721#issuecomment-1426856654
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215864
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Because only hydra cares for that attribute and when you try to build a package where your system is not part of `meta.platforms` you'll get an evaluation error for the `src`. Not sure if that is better?
+###### Description of changes
 
-That's not true. If `meta.platforms = [ "aarch64-darwin" "x86_64-darwin" "x86_64-linux" ]` then the error message is
-```
-$ nix-build -A tts --system aarch64-linux
-error: Package ‘python3.10-torch-1.13.1’ in /home/rschuetz/devel/nixpkgs/pkgs/development/python-modules/torch/bin.nix:71 is not supported on ‘aarch64-linux’, refusing to evaluate.
+###### Things done
 
-       a) To temporarily allow packages that are unsupported for this system, you can use an environment variable
-          for a single invocation of the nix tools.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-            $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
-
-        Note: For `nix shell`, `nix build`, `nix develop` or any other Nix 2.4+
-        (Flake) command, `--impure` must be passed in order to read this
-        environment variable.
-
-       b) For `nixos-rebuild` you can set
-         { nixpkgs.config.allowUnsupportedSystem = true; }
-       in configuration.nix to override this.
-
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-         { allowUnsupportedSystem = true; }
-       to ~/.config/nixpkgs/config.nix.
-```
-The problem is that `python3Packages.tts` sets `meta.platforms` to too broad a value.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215864
+base-commit: c4c1c47a6a9604a76c536a973e897f65d6806a11
