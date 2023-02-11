@@ -1,12 +1,12 @@
 From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] legdur: init at 0.3.0
-Date: Sat, 11 Feb 2023 21:03:23 +0000
-Message-ID: <215172.rc1103697104@nixpkgs.nixlore.dev>
+Date: Sat, 11 Feb 2023 21:03:30 +0000
+Message-ID: <215172.rc1103697120@nixpkgs.nixlore.dev>
 In-Reply-To: <215172.patch.243c4214f279@nixpkgs.nixlore.dev>
 References: <215172@nixpkgs.nixlore.dev> <215172.patch.243c4214f279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215172#discussion_r1103697104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215172#discussion_r1103697120
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/misc/legdur/default.nix b/pkgs/tools/misc/legdur/default.nix
 > @@ -0,0 +1,24 @@
 > [...]
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "legdur";
 > +  version = "0.3.0";
 > +
 > +  src = fetchCrate {
 > +    inherit pname version;
 > +    sha256 = "sha256-IKwEL5TKDDMX5AunRZI04MNAuv/w1pD39in8+j41P4Q=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-JLiAwgghgaoINEo10My2Tc6vG9iaNL1mOe4fG/udcGw=";
 
 ```suggestion
-    hash = "sha256-IKwEL5TKDDMX5AunRZI04MNAuv/w1pD39in8+j41P4Q=";
+  hash = "sha256-JLiAwgghgaoINEo10My2Tc6vG9iaNL1mOe4fG/udcGw=";
 ```
