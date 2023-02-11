@@ -1,28 +1,21 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add KiKit and dependencies
-Date: Sat, 11 Feb 2023 02:04:21 +0000
-Message-ID: <211829.c1426572061@nixpkgs.nixlore.dev>
-In-Reply-To: <211829@nixpkgs.nixlore.dev>
-References: <211829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu-cim: init at 5.1
+Date: Sat, 11 Feb 2023 11:43:14 +0000
+Message-ID: <211814.rc1103613296@nixpkgs.nixlore.dev>
+In-Reply-To: <211814.patch.9b3774cc90f4@nixpkgs.nixlore.dev>
+References: <211814@nixpkgs.nixlore.dev> <211814.patch.9b3774cc90f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211829#issuecomment-1426572061
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211814#discussion_r1103613296
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 211829` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/gnu-cim/default.nix b/pkgs/development/compilers/gnu-cim/default.nix
+> @@ -0,0 +1,46 @@
+> +{ lib
+> +, stdenv
+> +, fetchurl
 
-  10 packages built:
-
-- python310Packages.euclid3
-- python310Packages.pcbnew-transition
-- python310Packages.pybars3
-- python310Packages.pymeta3
-- python310Packages.solidpython
-- python311Packages.euclid3
-- python311Packages.pcbnew-transition
-- python311Packages.pybars3
-- python311Packages.pymeta3
-- python311Packages.solidpython
+unused parameter.
