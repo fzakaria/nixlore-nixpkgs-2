@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL2_ttf: 2.20.1 -> 2.20.2
-Date: Sat, 11 Feb 2023 08:09:52 +0000
-Message-ID: <215783.patch.dcd8bd6fb27b@nixpkgs.nixlore.dev>
-In-Reply-To: <215783@nixpkgs.nixlore.dev>
-References: <215783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 1.18.3-0 -> 1.18.3-1
+Date: Sat, 11 Feb 2023 08:12:04 +0000
+Message-ID: <215781.merged.1676103124@nixpkgs.nixlore.dev>
+In-Reply-To: <215781@nixpkgs.nixlore.dev>
+References: <215781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215783/commits/dcd8bd6fb27b905f97c3b726f8b500d76244a212
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215781
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/SDL2_ttf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/SDL2_ttf/default.nix b/pkgs/development/libraries/SDL2_ttf/default.nix
-index f424a2e67f56..06793ee5e551 100644
---- a/pkgs/development/libraries/SDL2_ttf/default.nix
-+++ b/pkgs/development/libraries/SDL2_ttf/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "SDL2_ttf";
--  version = "2.20.1";
-+  version = "2.20.2";
- 
-   src = fetchurl {
-     url = "https://www.libsdl.org/projects/SDL_ttf/release/${pname}-${version}.tar.gz";
--    sha256 = "sha256-eM2tUfPMOtppMrG7bpFLM3mKuXCh6Bd2PyLdv9l9DFc=";
-+    sha256 = "sha256-ncce2TSHUhsQeixKnKa/Q/ti9r3dXCawVea5FBiiIFM=";
-   };
- 
-   configureFlags = lib.optional stdenv.isDarwin "--disable-sdltest";
+Merged into master as 18369fd3de61db5cc77933ba0f17810ccf1b2a0e.
