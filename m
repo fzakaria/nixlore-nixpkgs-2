@@ -1,39 +1,56 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kanata: 1.1.0 -> 1.2.0
-Date: Sat, 11 Feb 2023 16:17:38 +0000
-Message-ID: <215848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kanata: 1.1.0 -> 1.2.0
+Date: Sat, 11 Feb 2023 16:17:39 +0000
+Message-ID: <215848.patch.df71f8b2a8a8@nixpkgs.nixlore.dev>
+In-Reply-To: <215848@nixpkgs.nixlore.dev>
+References: <215848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215848/commits/df71f8b2a8a8a22a5fca52fc14d95c648781f79f
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/jtroo/kanata/releases/tag/v1.2.0
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215848
-base-commit: 9ccdcfed2c3f8b671057ddfcd68ddc5db6ca2751
+ pkgs/tools/system/kanata/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/kanata/default.nix b/pkgs/tools/system/kanata/default.nix
+index 2ef4d13c366b..d9b1bc06b205 100644
+--- a/pkgs/tools/system/kanata/default.nix
++++ b/pkgs/tools/system/kanata/default.nix
+@@ -1,4 +1,5 @@
+ { fetchFromGitHub
++, fetchpatch
+ , lib
+ , rustPlatform
+ , withCmd ? false
+@@ -6,16 +7,24 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "kanata";
+-  version = "1.1.0";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jtroo";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-/v3P5C0F/FVPJqJ38dzSnAc7ua2fOs3BeX9BDoQ8bDw=";
++    sha256 = "sha256-mQSbsJ+3mKoDMg0ewwR7UvXUq+5WA9aTPKWCaTz8nDE=";
+   };
+ 
+-  cargoHash = "sha256-KXsW0fgbBy0tf/He0vH9Xq8yGuz77H/jeIabgw3ppy8=";
++  cargoHash = "sha256-Pu96OGfnXNaIse/IcwFJWxGMlKOVhZ6DtvgXJkHh+Ao=";
++
++  cargoPatches = [
++    (fetchpatch {
++      name = "serialize-cfg-parsing-tests-for-1.2.0.patch";
++      url = "https://github.com/jtroo/kanata/commit/9ef1e80fbcb40402262e08bd9196d000f73f686d.patch";
++      hash = "sha256-/FhyaYx4usDjGoVfRktf9dtwjY4oXdMQKqxLz00/NPY=";
++    })
++  ];
+ 
+   buildFeatures = lib.optional withCmd "cmd";
+ 
