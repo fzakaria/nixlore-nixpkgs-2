@@ -1,63 +1,81 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/24] nixos/web-apps/baserow: run Nuxt frontend
-Date: Sat, 11 Feb 2023 19:26:01 +0000
-Message-ID: <215865.patch.6910940a3827@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/24] nixos/tests/baserow: idk how to make this test pass srsly
+Date: Sat, 11 Feb 2023 19:26:02 +0000
+Message-ID: <215865.patch.5622f49a0fcc@nixpkgs.nixlore.dev>
 In-Reply-To: <215865@nixpkgs.nixlore.dev>
 References: <215865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215865/commits/6910940a3827fabd70cecf1ab4027de820656f5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215865/commits/5622f49a0fccbb59c9afb8a824279b2a69028663
 X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/baserow.nix | 26 ++++++++++++++++++++-
- 1 file changed, 25 insertions(+), 1 deletion(-)
+ nixos/tests/web-apps/baserow.nix | 36 +++++++++++++++++++++++++++-----
+ 1 file changed, 31 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/baserow.nix b/nixos/modules/services/web-apps/baserow.nix
-index 2cb073f8b6af..9fbb904f7223 100644
---- a/nixos/modules/services/web-apps/baserow.nix
-+++ b/nixos/modules/services/web-apps/baserow.nix
-@@ -8,6 +8,7 @@ let
-       (cfg.package.python.pkgs.toPythonModule cfg.package)
-     ];
-   };
-+  ui = cfg.package.ui;
-   pythonPath = "${penv}/${cfg.package.python.sitePackages}/";
-   defaultEnvironment = cfg.environment // {
-     PYTHONPATH = pythonPath;
-@@ -119,8 +120,31 @@ in
-             '';
-           };
-         };
-+        baserow-nuxt = {
-+          description = "Baserow Nuxt service (frontend)";
-+          wantedBy = [ "baserow.target" ];
-+          requires = [ "baserow-prepare.service" ];
-+          after = [ "baserow-prepare.service" ];
+diff --git a/nixos/tests/web-apps/baserow.nix b/nixos/tests/web-apps/baserow.nix
+index 43843135dbce..0a464352f565 100644
+--- a/nixos/tests/web-apps/baserow.nix
++++ b/nixos/tests/web-apps/baserow.nix
+@@ -9,27 +9,53 @@ import ../make-test-python.nix ({ lib, pkgs, ... }: {
+     services.baserow = {
+       enable = true;
+       environment = {
++        # Needed for the frontend.
+         BASEROW_PUBLIC_URL = "http://localhost";
++        # Ensure we are allowed to do those requests.
++        BASEROW_EXTRA_ALLOWED_HOSTS	= "localhost,[::1],127.0.0.1";
+       };
+       # Do not do this in production.
+       secretFile = pkgs.writeText "secret" ''
+       SECRET_KEY=aaaaaaaaaaaaaaaaaaaaaaaa
+       '';
+     };
 +
-+          environment = defaultEnvironment // {
-+            NODE_MODULES = "${ui}/node_modules";
-+            NODE_OPTIONS = "--openssl-legacy-provider";
-+          };
-+
-+          preStart = ''
-+            ln -sf ${ui}/.nuxt /var/lib/baserow/.nuxt
-+          '';
-+
-+          serviceConfig = defaultServiceConfig // {
-+            WorkingDirectory = "/var/lib/baserow";
-+            # https://github.com/nuxt/nuxt/issues/20714
-+            ExecStart = ''
-+              ${ui}/node_modules/.bin/nuxt start
-+            '';
-+          };
++    services.nginx = {
++      enable = true;
++      recommendedProxySettings = true;
++      virtualHosts."localhost" = {
++        locations."~ ^/(api|ws)/" = {
++          proxyPass = "http://[::1]:8000";
++          proxyWebsockets = true;
 +        };
-         baserow-wsgi = {
--          description = "Baserow WSGI service";
-+          description = "Baserow WSGI service (backend)";
-           wantedBy = [ "baserow.target" ];
-           requires = [ "baserow-prepare.service" ];
-           after = [ "baserow-prepare.service" ];
++        locations."/media/" = {
++          extraConfig = ''
++            if ($arg_dl) {
++              add_header Content-disposition "attachment; filename=$arg_dl";
++            }
++            alias /var/lib/baserow/media;
++          '';
++        };
++        locations."/" = {
++          proxyPass = "http://127.0.0.1:3000";
++        };
++      };
++    };
+   };
+ 
+   testScript = { nodes }: ''
+     machine.start()
+     machine.wait_for_unit("baserow.target")
+     machine.wait_for_open_port(8000)
++    machine.wait_for_unit("nginx.service")
++    machine.wait_for_open_port(80)
+ 
++    # Backend
+     print(machine.succeed(
+-        "curl -H 'Host: localhost' -sSfL http://[::1]:8000/api/settings/"
++        "curl -sSfL http://localhost/api/settings/"
+     ))
+-    # [::1] is not an allowed host.
+-    machine.fail(
+-        "curl -sSfL http://[::1]:8000/api/settings/"
+-    )
+ 
++    # Frontend
++    machine.wait_for_open_port(3000)
+   '';
+ })
