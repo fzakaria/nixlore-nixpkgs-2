@@ -1,98 +1,69 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/24] nixos/tests/web-apps/baserow: init
-Date: Sat, 11 Feb 2023 19:25:50 +0000
-Message-ID: <215865.patch.183a51a083a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/24] opentelemetry-api: init at 1.17.0
+Date: Sat, 11 Feb 2023 19:25:51 +0000
+Message-ID: <215865.patch.d13b8b3a0ac4@nixpkgs.nixlore.dev>
 In-Reply-To: <215865@nixpkgs.nixlore.dev>
 References: <215865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215865/commits/183a51a083a79a4e46f6d810b8fc74dbd3b2902a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215865/commits/d13b8b3a0ac47956407a4b0895d4a031c6b3abc1
 X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix        |  1 +
- nixos/tests/web-apps/baserow.nix | 35 ++++++++++++++++++++++++++++++++
- pkgs/servers/baserow/default.nix |  5 +++++
- 3 files changed, 41 insertions(+)
- create mode 100644 nixos/tests/web-apps/baserow.nix
+ .../opentelemetry-api/default.nix             | 44 +++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opentelemetry-api/default.nix
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 5dd39c9b142f..a5d59e383e5f 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -99,6 +99,7 @@ in {
-   avahi = handleTest ./avahi.nix {};
-   avahi-with-resolved = handleTest ./avahi.nix { networkd = true; };
-   babeld = handleTest ./babeld.nix {};
-+  baserow = handleTest ./web-apps/baserow.nix {};
-   bazarr = handleTest ./bazarr.nix {};
-   bcachefs = handleTestOn ["x86_64-linux" "aarch64-linux"] ./bcachefs.nix {};
-   beanstalkd = handleTest ./beanstalkd.nix {};
-diff --git a/nixos/tests/web-apps/baserow.nix b/nixos/tests/web-apps/baserow.nix
+diff --git a/pkgs/development/python-modules/opentelemetry-api/default.nix b/pkgs/development/python-modules/opentelemetry-api/default.nix
 new file mode 100644
-index 000000000000..43843135dbce
+index 000000000000..d4e0b16f84bb
 --- /dev/null
-+++ b/nixos/tests/web-apps/baserow.nix
-@@ -0,0 +1,35 @@
-+import ../make-test-python.nix ({ lib, pkgs, ... }: {
-+  name = "baserow";
++++ b/pkgs/development/python-modules/opentelemetry-api/default.nix
+@@ -0,0 +1,44 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, hatchling
++, deprecated
++, importlib-metadata
++, setuptools
++, pythonRelaxDepsHook
++}:
 +
-+  meta = with lib.maintainers; {
-+    maintainers = [ raitobezarius julienmalka ];
++buildPythonPackage rec {
++  pname = "opentelemetry-api";
++  version = "1.17.0";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "open-telemetry";
++    repo = "opentelemetry-python";
++    rev = "v${version}";
++    hash = "sha256-vYbkdDcmekT7hhFb/ivp5/0QakHd0DzMRLZEIjVgXkE=";
 +  };
++  sourceRoot = "source/opentelemetry-api";
 +
-+  nodes.machine = { ... }: {
-+    services.baserow = {
-+      enable = true;
-+      environment = {
-+        BASEROW_PUBLIC_URL = "http://localhost";
-+      };
-+      # Do not do this in production.
-+      secretFile = pkgs.writeText "secret" ''
-+      SECRET_KEY=aaaaaaaaaaaaaaaaaaaaaaaa
-+      '';
-+    };
++  nativeBuildInputs = [
++    hatchling
++    pythonRelaxDepsHook
++  ];
++
++  propagatedBuildInputs = [
++    deprecated
++    importlib-metadata
++    setuptools
++  ];
++
++  pythonRelaxDeps = [ "importlib-metadata" ];
++  pythonImportsCheck = [ "opentelemetry" ];
++
++  meta = with lib; {
++    description = "";
++    homepage = "https://github.com/open-telemetry/opentelemetry-python";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ ];
 +  };
-+
-+  testScript = { nodes }: ''
-+    machine.start()
-+    machine.wait_for_unit("baserow.target")
-+    machine.wait_for_open_port(8000)
-+
-+    print(machine.succeed(
-+        "curl -H 'Host: localhost' -sSfL http://[::1]:8000/api/settings/"
-+    ))
-+    # [::1] is not an allowed host.
-+    machine.fail(
-+        "curl -sSfL http://[::1]:8000/api/settings/"
-+    )
-+
-+  '';
-+})
-diff --git a/pkgs/servers/baserow/default.nix b/pkgs/servers/baserow/default.nix
-index 2f8fd4ae8ee4..a39826a8bda3 100644
---- a/pkgs/servers/baserow/default.nix
-+++ b/pkgs/servers/baserow/default.nix
-@@ -3,6 +3,7 @@
- , makeWrapper
- , python3
- , antlr4_9
-+, nixosTests
- }:
- 
- let
-@@ -154,7 +155,11 @@ with python.pkgs; buildPythonApplication rec {
-     inherit python;
-     pythonPath = python.pkgs.makePythonPath propagatedBuildInputs;
- 
-+    tests = {
-+      inherit (nixosTests) baserow;
-+    };
-   };
-+
-   meta = with lib; {
-     description = "No-code database and Airtable alternative";
-     homepage = "https://baserow.io";
++}
