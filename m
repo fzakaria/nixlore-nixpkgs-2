@@ -1,17 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age-plugin-yubikey: 0.3.2 -> 0.3.3
-Date: Sat, 11 Feb 2023 23:57:30 +0000
-Message-ID: <215840.r1294637557@nixpkgs.nixlore.dev>
-In-Reply-To: <215840@nixpkgs.nixlore.dev>
-References: <215840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lhapdf: fix python module on darwin
+Date: Sat, 11 Feb 2023 23:57:46 +0000
+Message-ID: <215879.c1426901861@nixpkgs.nixlore.dev>
+In-Reply-To: <215879@nixpkgs.nixlore.dev>
+References: <215879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215840#pullrequestreview-1294637557
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215879#issuecomment-1426901861
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Adding
 
-why only cargoSha256 is updated, while sha256 is unchanged?
+```
+  preCheck = ''
+    export HOME=$(mktemp -d)
+  '';
+```
+
+to `seaborn` allows it to build too.
