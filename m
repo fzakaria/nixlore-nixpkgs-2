@@ -1,19 +1,17 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/appservice-discord: customizable `package`
-Date: Sat, 11 Feb 2023 19:26:30 +0000
-Message-ID: <215696.r1294611372@nixpkgs.nixlore.dev>
-In-Reply-To: <215696@nixpkgs.nixlore.dev>
-References: <215696@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_perlPackages.URIdb:_0.19_=E2=86=92_0.20?=
+Date: Sat, 11 Feb 2023 19:28:37 +0000
+Message-ID: <215836.r1294611585@nixpkgs.nixlore.dev>
+In-Reply-To: <215836@nixpkgs.nixlore.dev>
+References: <215836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215696#pullrequestreview-1294611372
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215836#pullrequestreview-1294611585
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Patch looks good to me!
-
-Reviewed-by: pacien <pacien@users.noreply.github.com>
+Reviewed-by: wegank <wegank@users.noreply.github.com>
