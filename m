@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: 0.48.0 -> 0.49.1
-Date: Fri, 10 Feb 2023 00:41:48 +0000
-Message-ID: <213681.merged.1675989708@nixpkgs.nixlore.dev>
-In-Reply-To: <213681@nixpkgs.nixlore.dev>
-References: <213681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.dnspython: 2.2.1 -> 2.3.0
+Date: Sat, 11 Feb 2023 08:04:59 +0000
+Message-ID: <213580.c1426655310@nixpkgs.nixlore.dev>
+In-Reply-To: <213580@nixpkgs.nixlore.dev>
+References: <213580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213681
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213580#issuecomment-1426655310
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a7a958828972d6e41350ebbb1760424d0ccb8be.
+@ofborg build python310Packages.dnspython python311Packages.dnspython python310Packages.eventlet python311Packages.eventlet
