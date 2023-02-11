@@ -1,35 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyway: 9.12.0 -> 9.14.1
-Date: Sat, 11 Feb 2023 04:13:16 +0000
-Message-ID: <215768.patch.58006feb6fd8@nixpkgs.nixlore.dev>
-In-Reply-To: <215768@nixpkgs.nixlore.dev>
-References: <215768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jira-cli-go: fix darwin build
+Date: Sat, 11 Feb 2023 04:19:42 +0000
+Message-ID: <215753.merged.1676089182@nixpkgs.nixlore.dev>
+In-Reply-To: <215753@nixpkgs.nixlore.dev>
+References: <215753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215768/commits/58006feb6fd891dd284ecd65868d0cc0c476fa80
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215753
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/flyway/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/flyway/default.nix b/pkgs/development/tools/flyway/default.nix
-index 2921a7b39445..2f111370d222 100644
---- a/pkgs/development/tools/flyway/default.nix
-+++ b/pkgs/development/tools/flyway/default.nix
-@@ -1,10 +1,10 @@
- { lib, stdenv, fetchurl, jre_headless, makeWrapper }:
- stdenv.mkDerivation rec{
-   pname = "flyway";
--  version = "9.12.0";
-+  version = "9.14.1";
-   src = fetchurl {
-     url = "mirror://maven/org/flywaydb/flyway-commandline/${version}/flyway-commandline-${version}.tar.gz";
--    sha256 = "sha256-8Zx+0lWaPAgPhxcvb84FzT2z58yAwDDLHegtXpRTr5M=";
-+    sha256 = "sha256-a4wApae08oQBVOSvLJFfU0ZB8mOJbjsnD/SgpCq6IYc=";
-   };
-   nativeBuildInputs = [ makeWrapper ];
-   dontBuild = true;
+Merged into master as a2ef676e875d1469ccab217c5b6a7a08315d0d21.
