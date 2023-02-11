@@ -1,67 +1,40 @@
-From: "HGStyle" <HGStyle@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zipalign
-Date: Sat, 11 Feb 2023 19:07:27 +0000
-Message-ID: <215861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v8_8_x: mark broken with GCC 12
+Date: Sat, 11 Feb 2023 19:11:47 +0000
+Message-ID: <215862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215861
-X-GitHub-Login: HGStyle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215862
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Its a package needed for APK signing and some other Android things
+###### Description of changes
 
-zipalign -- zip archive alignment tool
+It only has one dependent anyway.
 
-usage: zipalign [-f] [-p] [-v] [-z] <align> infile.zip outfile.zip
-       zipalign -c [-p] [-v] <align> infile.zip
+###### Things done
 
-  -c : check alignment only (does not modify file)
-  -f : overwrite existing outfile.zip
-  -p : memory page alignment for stored shared object files
-  -v : verbose output
-  -z : recompress using Zopfli
-  <align> is in bytes, e.g. "4" provides 32-bit alignment
-  infile.zip is an existing Zip archive
-  outfile.zip will be created
-
-The purpose of zipalign is to ensure that all uncompressed data starts
-with a particular alignment relative to the start of the file.  This
-allows those portions to be accessed directly with mmap() even if they
-contain binary data with alignment restrictions.
-
-Some data needs to be word-aligned for easy access, others might benefit
-from being page-aligned.  The adjustment is made by altering the size of
-the "extra" field in the zip Local File Header sections.  Existing data
-in the "extra" fields may be altered by this process.
-
-Compressed data isn't very useful until it's uncompressed, so there's no
-need to adjust its alignment.
-
-Alterations to the archive, such as renaming or deleting entries, will
-potentially disrupt the alignment of the modified entry and all later
-entries.  Files added to an "aligned" archive will not be aligned.
-
-By default, zipalign will not overwrite an existing output file.  With the
-"-f" flag, an existing file will be overwritten.
-
-You can use the "-c" flag to test whether a zip archive is properly aligned.
-
-The "-p" flag aligns any file with a ".so" extension, and which is stored
-uncompressed in the zip archive, to a 4096-byte page boundary.  This
-facilitates directly loading shared libraries from inside a zip archive.
-
-Adding the "-z" option will Zopfli-recompress all compressed files within
-the zip archive.  Zopfli provides compression roughly 5% better than zlib,
-while remaining completely compatible with zlib decoders.
-
-**Metadata**
-
-* homepage URL: https://github.com/osm0sis/zipalign
-* source URL: https://github.com/osm0sis/zipalign
-* license: i dont know
-* platforms: unix, linux and maybe darwin
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/215861
+GitHub: https://github.com/NixOS/nixpkgs/pull/215862
+base-commit: c4c1c47a6a9604a76c536a973e897f65d6806a11
