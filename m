@@ -1,17 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.torch-bin: correct meta.platforms
-Date: Sat, 11 Feb 2023 20:28:30 +0000
-Message-ID: <215872.r1294620823@nixpkgs.nixlore.dev>
-In-Reply-To: <215872@nixpkgs.nixlore.dev>
-References: <215872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages: Improve unsupported throws
+Date: Sat, 11 Feb 2023 20:28:41 +0000
+Message-ID: <215721.rc1103692316@nixpkgs.nixlore.dev>
+In-Reply-To: <215721.patch.bb81b70e01a4@nixpkgs.nixlore.dev>
+References: <215721@nixpkgs.nixlore.dev> <215721.patch.bb81b70e01a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215872#pullrequestreview-1294620823
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215721#discussion_r1103692316
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/debugpy/default.nix b/pkgs/development/python-modules/debugpy/default.nix
+> @@ -66,7 +66,7 @@ buildPythonPackage rec {
+>        "x86_64-darwin"  = "-std=c++11 -lc -D_REENTRANT -dynamiclib -o attach_x86_64.dylib";
+>        "i686-darwin"    = "-std=c++11 -lc -D_REENTRANT -dynamiclib -o attach_x86.dylib";
+>        "aarch64-darwin" = "-std=c++11 -lc -D_REENTRANT -dynamiclib -o attach_arm64.dylib";
+> -    }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}")}
+> +    }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system} for package ${pname}")}
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+An "attribute missing" error should be fine if someone sets `NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1`.
+```suggestion
+    }
+```
