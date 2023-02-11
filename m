@@ -1,40 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texinfo: 6.8 -> 7.0.2
-Date: Sat, 11 Feb 2023 00:32:55 +0000
-Message-ID: <215699.r1294324830@nixpkgs.nixlore.dev>
-In-Reply-To: <215699@nixpkgs.nixlore.dev>
-References: <215699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: remove issue #56943 workarounds
+Date: Sat, 11 Feb 2023 00:39:31 +0000
+Message-ID: <215715.rc1103443774@nixpkgs.nixlore.dev>
+In-Reply-To: <215715.patch.ab3ba31f1c9b@nixpkgs.nixlore.dev>
+References: <215715@nixpkgs.nixlore.dev> <215715.patch.ab3ba31f1c9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215699#pullrequestreview-1294324830
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215715#discussion_r1103443774
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/graphics/curtail/default.nix b/pkgs/applications/graphics/curtail/default.nix
+> @@ -37,18 +37,16 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+>    ];
+>  
+>    propagatedBuildInputs = [
+>      appstream-glib
+>      python3.pkgs.pygobject3
+> -    gobject-introspection
+>      gettext
+> +    gtk3
 
-At least `texinfoInteractive` fails to build as:
-
-```
-XPASS: test_scripts/layout_formatting_fr_icons.sh
-PASS: test_scripts/layout_formatting_epub.sh
-PASS: test_scripts/layout_formatting.sh
-PASS: test_scripts/layout_formatting_epub_nodes.sh
-============================================================================
-Testsuite summary for GNU Texinfo 7.0.2
-============================================================================
-# TOTAL: 144
-# PASS:  112
-# SKIP:  31
-# XFAIL: 0
-# FAIL:  0
-# XPASS: 1
-# ERROR: 0
-============================================================================
-See tp/tests/test-suite.log
-Please report to bug-texinfo@gnu.org
-============================================================================
-```
-
-AFAIU `XPASS` failure is unexpected.
+Why propagate?
