@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20230203 -> 20230211
-Date: Sat, 11 Feb 2023 13:12:35 +0000
-Message-ID: <215791.merged.1676121155@nixpkgs.nixlore.dev>
-In-Reply-To: <215791@nixpkgs.nixlore.dev>
-References: <215791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.p1monitor: 2.2.1 -> 2.3.0
+Date: Sat, 11 Feb 2023 13:17:03 +0000
+Message-ID: <215805.c1426766670@nixpkgs.nixlore.dev>
+In-Reply-To: <215805@nixpkgs.nixlore.dev>
+References: <215805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215791
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215805#issuecomment-1426766670
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 131dc7a1dc30640ff4b494559cf3a0b02ffa95de.
+Duplicate of #215665
