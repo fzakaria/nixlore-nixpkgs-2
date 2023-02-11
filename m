@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Signal desktop 6.5.0 and signal desktop beta 6.6.0 beta.1
-Date: Sat, 11 Feb 2023 11:59:11 +0000
-Message-ID: <215638.merged.1676116751@nixpkgs.nixlore.dev>
-In-Reply-To: <215638@nixpkgs.nixlore.dev>
-References: <215638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.md-toc: 8.1.8 -> 8.1.9
+Date: Sat, 11 Feb 2023 11:59:25 +0000
+Message-ID: <215804.c1426716614@nixpkgs.nixlore.dev>
+In-Reply-To: <215804@nixpkgs.nixlore.dev>
+References: <215804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215638
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215804#issuecomment-1426716614
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a1ce8fe661bd6780006669f2b221f9b00fe59ba.
+Result of `nixpkgs-review pr 215804` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.md-toc
+- python310Packages.mypy-boto3-builder
+- python311Packages.md-toc
+- python311Packages.mypy-boto3-builder
