@@ -1,21 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnutls: 3.7.8 -> 3.8.0
-Date: Sat, 11 Feb 2023 22:04:32 +0000
-Message-ID: <215787.r1294630631@nixpkgs.nixlore.dev>
-In-Reply-To: <215787@nixpkgs.nixlore.dev>
-References: <215787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] v8: add homepage
+Date: Sat, 11 Feb 2023 22:08:03 +0000
+Message-ID: <215882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215787#pullrequestreview-1294630631
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215882
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #215864.
 
-Built `passthru.tests` from #215868 successfully on macos 10.15 & nixos x86_64, along with `pkgsStatic`, `pkgsMusl` & `pkgsCross.aarch64-multiplatform` variants.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-(cherry-picked to master for testing)
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215882
+base-commit: 149f0bd610dac28e5e65129ab3cca61a499e106e
