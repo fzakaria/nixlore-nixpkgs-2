@@ -1,15 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doxygen: 1.9.5 -> 1.9.6
-Date: Sat, 11 Feb 2023 14:16:50 +0000
-Message-ID: <214130.merged.1676125010@nixpkgs.nixlore.dev>
-In-Reply-To: <214130@nixpkgs.nixlore.dev>
-References: <214130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] multipass: init at 1.11.0
+Date: Sat, 11 Feb 2023 17:51:19 +0000
+Message-ID: <214193.rc1103670667@nixpkgs.nixlore.dev>
+In-Reply-To: <214193.rc1097930541@nixpkgs.nixlore.dev>
+References: <214193@nixpkgs.nixlore.dev> <214193.rc1097930541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214130
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214193#discussion_r1103670667
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as baccb31d346f4cde85224e3da3f4c2b49d5a1589.
+> diff --git a/pkgs/tools/virtualization/multipass/default.nix b/pkgs/tools/virtualization/multipass/default.nix
+> @@ -0,0 +1,128 @@
+> [...]
+> +  inherit pname version;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "canonical";
+> +    repo = "multipass";
+> +    rev = "refs/tags/v${version}";
+> +    sha256 = "sha256-2d8piIIecoSI3BfOgAVlXl5P2UYDaNlxUgHXWbnSdkg=";
+> +    fetchSubmodules = true;
+
+Please, can you open an issue documenting your remarks post-merge?
