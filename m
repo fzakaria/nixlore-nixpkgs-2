@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.huey: 2.4.2 -> 2.4.5
-Date: Sat, 11 Feb 2023 05:41:46 +0000
-Message-ID: <215771.patch.9c4947b54a45@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.huey: add meta.changelog
+Date: Sat, 11 Feb 2023 05:41:47 +0000
+Message-ID: <215771.patch.e68d888d5069@nixpkgs.nixlore.dev>
 In-Reply-To: <215771@nixpkgs.nixlore.dev>
 References: <215771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215771/commits/9c4947b54a45b2fec445e6335c7ff2566501a201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215771/commits/e68d888d5069124bd0f30c164945f54d5cfc6710
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/huey/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/huey/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/huey/default.nix b/pkgs/development/python-modules/huey/default.nix
-index 38c25fa1b0c8..76e487f0534b 100644
+index 76e487f0534b..1be0ddbfc469 100644
 --- a/pkgs/development/python-modules/huey/default.nix
 +++ b/pkgs/development/python-modules/huey/default.nix
-@@ -2,13 +2,13 @@
+@@ -17,6 +17,7 @@ buildPythonPackage rec {
+   doCheck = false;
  
- buildPythonPackage rec {
-   pname = "huey";
--  version = "2.4.2";
-+  version = "2.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "coleifer";
-     repo = pname;
--    rev = version;
--    sha256 = "00fi04991skq61gjrmig8ry6936pc8zs7p8py8spfipbxf1irkjg";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-7ZMkA5WzWJKSwvpOoZYQO9JgedCdxNGrkFuPmYm4aRE=";
-   };
- 
-   propagatedBuildInputs = [ redis ];
+   meta = with lib; {
++    changelog = "https://github.com/coleifer/huey/blob/${src.rev}/CHANGELOG.md";
+     description = "A little task queue for python";
+     homepage = "https://github.com/coleifer/huey";
+     license = licenses.mit;
