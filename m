@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron_20: mark EOL
-Date: Sat, 11 Feb 2023 15:23:13 +0000
-Message-ID: <215545.c1426799012@nixpkgs.nixlore.dev>
-In-Reply-To: <215545@nixpkgs.nixlore.dev>
-References: <215545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-ng.ocamlPackages_4_09.ocaml: fix with GCC 12
+Date: Sat, 11 Feb 2023 16:02:51 +0000
+Message-ID: <215370.c1426808134@nixpkgs.nixlore.dev>
+In-Reply-To: <215370@nixpkgs.nixlore.dev>
+References: <215370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215545#issuecomment-1426799012
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215370#issuecomment-1426808134
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It’s listed as EOL at the third-party index https://endoflife.date/electron, but I think that’s just incorrect.
-
-I filed an issue about that: https://github.com/endoflife-date/endoflife.date/issues/2496
+Because in staging-next, GCC 12 is the default, so that's where the failure really becomes noticeable.  But I suppose it would be fine to target master and get the fix in right away.
