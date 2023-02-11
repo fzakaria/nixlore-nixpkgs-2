@@ -1,40 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.incomfort-client: 0.4.5 -> 0.5.0
-Date: Sat, 11 Feb 2023 11:40:49 +0000
-Message-ID: <215810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.incomfort-client: 0.4.5 -> 0.5.0
+Date: Sat, 11 Feb 2023 11:40:50 +0000
+Message-ID: <215810.patch.7cee38c2f0d6@nixpkgs.nixlore.dev>
+In-Reply-To: <215810@nixpkgs.nixlore.dev>
+References: <215810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215810/commits/7cee38c2f0d6ec4c1a93be6903a43d9748cc4c48
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/zxdavb/incomfort-client/compare/refs/tags/0.4.5...0.5.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215810
-base-commit: 782caacdc9434a41e8736946945c92357073d8a3
+ .../incomfort-client/default.nix              | 26 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/incomfort-client/default.nix b/pkgs/development/python-modules/incomfort-client/default.nix
+index d281ece24635..496c98488910 100644
+--- a/pkgs/development/python-modules/incomfort-client/default.nix
++++ b/pkgs/development/python-modules/incomfort-client/default.nix
+@@ -1,29 +1,43 @@
+ { lib
+ , aiohttp
++, aioresponses
+ , buildPythonPackage
+ , fetchFromGitHub
++, pytest-asyncio
++, pytestCheckHook
+ , pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "incomfort-client";
+-  version = "0.4.5";
++  version = "0.5.0";
++  format = "setuptools";
++
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "zxdavb";
+     repo = pname;
+-    rev = version;
+-    sha256 = "0r9f15fcjwhrq6ldji1dzbb76wsvinpkmyyaj7n55rl6ibnsyrwp";
++    rev = "refs/tags/${version}";
++    hash = "sha256-kdPue3IfF85O+0dgvX+dN6S4WoQmjxdCfwfv83SnO8E=";
+   };
+ 
+   propagatedBuildInputs = [
+     aiohttp
+   ];
+ 
+-  # Project has no tests
+-  doCheck = false;
+-  pythonImportsCheck = [ "incomfortclient" ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  checkInputs = [
++    aioresponses
++    pytest-asyncio
++  ];
++
++  pythonImportsCheck = [
++    "incomfortclient"
++  ];
+ 
+   meta = with lib; {
+     description = "Python module to poll Intergas boilers via a Lan2RF gateway";
