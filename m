@@ -1,15 +1,17 @@
-From: "samhh" <samhh@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Screensharing support in Wayland with Chromium/Chrome (tracking issue)
-Date: Thu, 09 Feb 2023 23:09:50 +0000
-Message-ID: <91218.c1424961225@nixpkgs.nixlore.dev>
-In-Reply-To: <91218@nixpkgs.nixlore.dev>
-References: <91218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/hostapd: Disable insecure TKIP, enable 802.11n/ac, usability
+Date: Sat, 11 Feb 2023 13:03:18 +0000
+Message-ID: <91188.r1294526950@nixpkgs.nixlore.dev>
+In-Reply-To: <91188@nixpkgs.nixlore.dev>
+References: <91188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91218#issuecomment-1424961225
-X-GitHub-Login: samhh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91188#pullrequestreview-1294526950
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works for me on unstable. It didn't a few months ago. Specifically: screen capture entire screen [here](https://mozilla.github.io/webrtc-landing/gum_test.html) on ungoogled-chromium, Sway.
+Approved.
+
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
