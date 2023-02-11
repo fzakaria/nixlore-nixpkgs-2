@@ -1,33 +1,29 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Delayed failure with minimal config following official docs: /boot/efi: mount(2) system call failed: No space left on device
-Date: Sat, 11 Feb 2023 16:34:52 +0000
-Message-ID: <214871.c1426817243@nixpkgs.nixlore.dev>
-In-Reply-To: <214871@nixpkgs.nixlore.dev>
-References: <214871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgmatic: Allow defining multiple configurations
+Date: Sat, 11 Feb 2023 18:01:34 +0000
+Message-ID: <214759.rc1103671903@nixpkgs.nixlore.dev>
+In-Reply-To: <214759.patch.919f2b2b6292@nixpkgs.nixlore.dev>
+References: <214759@nixpkgs.nixlore.dev> <214759.patch.919f2b2b6292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214871#issuecomment-1426817243
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214759#discussion_r1103671903
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am now suspecting that the problematic part of your configuration is this one:
+> diff --git a/nixos/modules/services/backup/borgmatic.nix b/nixos/modules/services/backup/borgmatic.nix
+> @@ -5,54 +5,71 @@ with lib;
+> [...]
+> +          sequence. Borg placeholders can be used. See the output of
+> +          "borg help placeholders" for details. See ssh_command for
+> +          SSH options like identity file or port. If systemd service
+> +          is used, then add local repository paths in the systemd
+> +          service file to the ReadWritePaths list.
+> +        '';
+> +        example = [
+> +          "user@backupserver:sourcehostname.borg"
 
+```suggestion
+          "user@backupserver:example.org"
 ```
-boot.loader.grub.extraPrepareConfig = ''
-  mkdir -p /boot/efis
-  for i in  /boot/efis/*; do mount -a $i ; done
-
-  mkdir -p /boot/efi
-  mount /boot/efi
-'';
-```
-
-As you can see, this is calling `mount` a few times, perhaps every time `nixos-rebuild switch` is called?
-
-The `-a` switch in `mount` might be what is causing the same mountpoint to be mounted several times, over and over again, although I'm not entirely sure about this.
-
-Either way, as I mentioned in my last comment, it would be great if you could confirm that the output of `cat /proc/self/mountinfo` will be larger than expected (after you've been using your system for a few days, including using `nixos-rebuild switch` a few times).
-
-But I suspect your issues will disappear if you get rid of these extra `extraPrepareConfig` `mount` commands and use something similar to my configuration instead.
