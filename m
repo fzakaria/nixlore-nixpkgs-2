@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] license-generator: 0.8.1 -> 1.0.0
-Date: Sat, 11 Feb 2023 18:39:23 +0000
-Message-ID: <215842.merged.1676140763@nixpkgs.nixlore.dev>
-In-Reply-To: <215842@nixpkgs.nixlore.dev>
-References: <215842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] gitlab-runner: 15.8.0 -> 15.8.2
+Date: Sat, 11 Feb 2023 18:39:51 +0000
+Message-ID: <215859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215842
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215859
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4c1c47a6a9604a76c536a973e897f65d6806a11.
+Bot-based backport to `release-22.11`, triggered by a label in #215825.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215859
+base-commit: 149f0bd610dac28e5e65129ab3cca61a499e106e
