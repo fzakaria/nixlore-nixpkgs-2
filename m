@@ -1,43 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/52] python310Packages.dissect-evidence: 3.2 -> 3.3
-Date: Sat, 11 Feb 2023 10:31:32 +0000
-Message-ID: <215796.patch.93186a15afea@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/52] python310Packages.dissect-shellitem: add changelog to meta
+Date: Sat, 11 Feb 2023 10:31:33 +0000
+Message-ID: <215796.patch.c95d428a25c5@nixpkgs.nixlore.dev>
 In-Reply-To: <215796@nixpkgs.nixlore.dev>
 References: <215796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215796/commits/93186a15afea23f0d164de941ecf7c8e98ad517c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215796/commits/c95d428a25c5848bed804a398082d5f502df882c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.evidence/compare/refs/tags/3.2...3.3
-
-Changelog: https://github.com/fox-it/dissect.evidence/releases/tag/3.3
 ---
- pkgs/development/python-modules/dissect-evidence/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dissect-shellitem/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/dissect-evidence/default.nix b/pkgs/development/python-modules/dissect-evidence/default.nix
-index ba74bc959b68..ed3cbb56eb07 100644
---- a/pkgs/development/python-modules/dissect-evidence/default.nix
-+++ b/pkgs/development/python-modules/dissect-evidence/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "dissect-evidence";
--  version = "3.2";
-+  version = "3.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/dissect-shellitem/default.nix b/pkgs/development/python-modules/dissect-shellitem/default.nix
+index 4a4b3802128e..200ad2914d6f 100644
+--- a/pkgs/development/python-modules/dissect-shellitem/default.nix
++++ b/pkgs/development/python-modules/dissect-shellitem/default.nix
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "fox-it";
-     repo = "dissect.evidence";
-     rev = "refs/tags/${version}";
--    hash = "sha256-rm9IjsXHz4GS8M/oPaDoaxjwqMMtD0qjRtQ3vFJQyQY=";
-+    hash = "sha256-R4ua7JeT09GkoBwM2YGf2T0PJXhldUpqAS3xsB9L79c=";
+     repo = "dissect.shellitem";
+-    rev = version;
++    rev = "refs/tags/${version}";
+     hash = "sha256-z0/KSOgo5Gnl4MLOY5eUPHlI/8dCyYaEEiKMmkP7cgg=";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -46,6 +46,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Dissect module implementing a parser for the Shellitem structures";
+     homepage = "https://github.com/fox-it/dissect.shellitem";
++    changelog = "";
+     license = licenses.agpl3Only;
+     maintainers = with maintainers; [ fab ];
+   };
