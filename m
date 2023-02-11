@@ -1,27 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {deepin/dde}-kwin: init
-Date: Sat, 11 Feb 2023 12:20:58 +0000
-Message-ID: <215075.rc1103618244@nixpkgs.nixlore.dev>
-In-Reply-To: <215075.patch.a89f0a0e0734@nixpkgs.nixlore.dev>
-References: <215075@nixpkgs.nixlore.dev> <215075.patch.a89f0a0e0734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boundary: 0.11.0 -> 0.12.0
+Date: Sat, 11 Feb 2023 12:21:40 +0000
+Message-ID: <215391.c1426743709@nixpkgs.nixlore.dev>
+In-Reply-To: <215391@nixpkgs.nixlore.dev>
+References: <215391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215075#discussion_r1103618244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215391#issuecomment-1426743709
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/core/deepin-kwin/default.nix b/pkgs/desktops/deepin/core/deepin-kwin/default.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +    xorg.libXcursor
-> +    xorg.xcbutilcursor
-> +    xorg.libXtst
-> +  ];
-> +
-> +  cmakeFlags = [
-> +    "-DKWIN_BUILD_RUNNERS=OFF"
-> +    "-DDEFINE_DDE_DOCK_PATH=/run/current-system/sw/bin"
-
-What's this for?
+Is upstream shipping a broken x86_64-darwin binary?
+```
+       > running install tests
+       > /nix/store/647n75yan77sbqnkx3iaypiaxp9cxb81-stdenv-darwin/setup: line 1582: 25893 Killed: 9               $out/bin/boundary --help
+```
