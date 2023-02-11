@@ -1,39 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/52] python310Packages.dissect-thumbcache: add changelog to meta
-Date: Sat, 11 Feb 2023 10:31:35 +0000
-Message-ID: <215796.patch.ad079972ea60@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/52] python310Packages.dissect-thumbcache: 1.1 -> 1.2
+Date: Sat, 11 Feb 2023 10:31:36 +0000
+Message-ID: <215796.patch.02a74fcab82e@nixpkgs.nixlore.dev>
 In-Reply-To: <215796@nixpkgs.nixlore.dev>
 References: <215796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215796/commits/ad079972ea607c72b21277620d65ee7c0c615731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215796/commits/02a74fcab82e97225a4dd6089b30903ffcc763a9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/fox-it/dissect.thumbcache/compare/refs/tags/1.1...1.2
+
+Changelog: https://github.com/fox-it/dissect.thumbcache/releases/tag/1.2
 ---
- pkgs/development/python-modules/dissect-thumbcache/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../development/python-modules/dissect-thumbcache/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dissect-thumbcache/default.nix b/pkgs/development/python-modules/dissect-thumbcache/default.nix
-index ca48d44d344d..832becfc55cc 100644
+index 832becfc55cc..8a47b9eeaab0 100644
 --- a/pkgs/development/python-modules/dissect-thumbcache/default.nix
 +++ b/pkgs/development/python-modules/dissect-thumbcache/default.nix
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "dissect-thumbcache";
+-  version = "1.1";
++  version = "1.2";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
      owner = "fox-it";
      repo = "dissect.thumbcache";
--    rev = version;
-+    rev = "refs/tags/${version}";
-     hash = "sha256-4yUVJwIQniE9AAtAgzHczOZfyWZly86JKc0Qh3byYf4=";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-4yUVJwIQniE9AAtAgzHczOZfyWZly86JKc0Qh3byYf4=";
++    hash = "sha256-lTtTZQgEvgaVoNPnVeRGO/BQU/8RfQ2ktljSBflhlOw=";
    };
  
-@@ -51,6 +51,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Dissect module implementing a parser for the Windows thumbcache";
-     homepage = "https://github.com/fox-it/dissect.thumbcache";
-+    changelog = "https://github.com/fox-it/dissect.thumbcache/releases/tag/${version}";
-     license = licenses.agpl3Only;
-     maintainers = with maintainers; [ fab ];
-   };
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
