@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx: add defaultMimeTypes option
-Date: Sat, 11 Feb 2023 17:58:14 +0000
-Message-ID: <209184.rc1103671479@nixpkgs.nixlore.dev>
-In-Reply-To: <209184.patch.5eb5d881a49c@nixpkgs.nixlore.dev>
-References: <209184@nixpkgs.nixlore.dev> <209184.patch.5eb5d881a49c@nixpkgs.nixlore.dev>
+Date: Sat, 11 Feb 2023 18:05:52 +0000
+Message-ID: <209184.rc1103673243@nixpkgs.nixlore.dev>
+In-Reply-To: <209184.rc1103671479@nixpkgs.nixlore.dev>
+References: <209184@nixpkgs.nixlore.dev> <209184.rc1103671479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209184#discussion_r1103671479
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209184#discussion_r1103673243
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        description = lib.mdDoc ''
 > +          The mime type definitions included with nginx are very incomplete, so
 
-The description seems strange, here's my proposal:
-```suggestion
-          Default MIME types for NGINX, as MIME types definitions from NGINX are very incomplete,
-          we use by default the ones bundled in the mailcap package, used by most of the other Linux distributions.
-```
+Fixed.
