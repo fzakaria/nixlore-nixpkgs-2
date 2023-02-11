@@ -1,40 +1,75 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "Jason Yundt" <jason@jasonyundt.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beret: remove leftover file
-Date: Sat, 11 Feb 2023 12:37:00 +0000
-Message-ID: <215821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beret: remove leftover file
+Date: Sat, 11 Feb 2023 12:37:01 +0000
+Message-ID: <215821.patch.73d3af8712dd@nixpkgs.nixlore.dev>
+In-Reply-To: <215821@nixpkgs.nixlore.dev>
+References: <215821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215821/commits/73d3af8712dd3c7f1e2fd906f13ee3030fa12271
 X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-PR #146312 removed the beret package, but didn’t remove a patch file that was only used by beret. This commit gets rid of that unused file.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+PR #146312 removed the beret package, but didn’t remove a patch file
+that was only used by beret. This commit gets rid of that unused file.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215821
-base-commit: 6f7a6e91ad97e838b4b2892fc29cd90f4b163ff4
+ pkgs/games/beret/use-home-dir.patch | 48 -----------------------------
+ 1 file changed, 48 deletions(-)
+ delete mode 100644 pkgs/games/beret/use-home-dir.patch
+
+diff --git a/pkgs/games/beret/use-home-dir.patch b/pkgs/games/beret/use-home-dir.patch
+deleted file mode 100644
+index c8597a0303b8..000000000000
+--- a/pkgs/games/beret/use-home-dir.patch
++++ /dev/null
+@@ -1,48 +0,0 @@
+-diff -Naur beret-beret-orig/game.c beret-beret/game.c
+---- beret-beret-orig/game.c	2011-12-17 18:51:32.000000000 -0500
+-+++ beret-beret/game.c	2011-12-21 13:16:37.047511020 -0500
+-@@ -10,12 +10,10 @@
+- #include <stdlib.h>
+- #include <stdio.h>
+- #include <string.h>
+--#ifdef __APPLE__
+- #include <sys/stat.h>
+- #include <unistd.h>
+- #include <errno.h>
+- #include <pwd.h>
+--#endif
+- 
+- #define CAMSCROLL 15
+- #define SCR_WIDTH 780
+-@@ -88,12 +86,8 @@
+- #define DIRSEP "/"
+- #endif
+- 
+--#ifdef __APPLE__
+--#define SUPPORT_PATH "Library/Application Support/Beret/"
+--#define RESOURCE_PATH "Beret.app/Contents/Resources/"
+--#else
+-+#define SUPPORT_PATH ".beret"
+- #define RESOURCE_PATH ""
+--#endif
+- 
+- #define QUITMOD_WIN KMOD_ALT
+- #define QUITKEY_WIN SDLK_F4
+-@@ -812,7 +806,6 @@
+- 
+- int init() {
+- 
+--  #ifdef __APPLE__
+-   char filestr[512];
+-   // Get the home directory of the user.
+-   struct passwd *pwd = getpwuid(getuid());
+-@@ -827,9 +820,6 @@
+-     sprintf(filestr, "%s/saves", support_path);
+-     mkdir(filestr, S_IRWXU);
+-   }
+--  #else
+--  sprintf(support_path, "");
+--  #endif
+- 
+-   if (SDL_Init(SDL_INIT_EVERYTHING) == -1) {
+-     printf("Error: couldn't initialize SDL\n");
