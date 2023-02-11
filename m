@@ -1,38 +1,24 @@
-From: "SharzyL" <me@sharzy.in>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] circt: 1.29.0 -> 1.30.0
-Date: Sat, 11 Feb 2023 03:06:50 +0000
-Message-ID: <215762.patch.fe33f762c16c@nixpkgs.nixlore.dev>
-In-Reply-To: <215762@nixpkgs.nixlore.dev>
-References: <215762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] terraform-providers: update 2023-02-11
+Date: Sat, 11 Feb 2023 03:13:54 +0000
+Message-ID: <215763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215762/commits/fe33f762c16ce47901303063c7e755421225262c
-X-GitHub-Login: SharzyL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215763
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/llvm/circt/releases/tag/firtool-1.30.0
----
- pkgs/development/compilers/circt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/development/compilers/circt/default.nix b/pkgs/development/compilers/circt/default.nix
-index a8e36cbc785f..7bf6a64eeb84 100644
---- a/pkgs/development/compilers/circt/default.nix
-+++ b/pkgs/development/compilers/circt/default.nix
-@@ -13,12 +13,12 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "circt";
--  version = "1.29.0";
-+  version = "1.30.0";
-   src = fetchFromGitHub {
-     owner = "llvm";
-     repo = "circt";
-     rev = "firtool-${version}";
--    sha256 = "sha256-HsXwh98RZuXvK/KkZ2NAGwWNLxUAQVj+WKzZXd4C4Is=";
-+    sha256 = "sha256-VP1QwY/gA8wxjpzbAlEV5r2Q8sTt3K2sGdKmxr6ndB8=";
-     fetchSubmodules = true;
-   };
- 
+https://github.com/NixOS/nixpkgs/actions/runs/4149425784
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215763
+base-commit: b6a91ee51252a115d2b5c90d0ecf0e828550321b
