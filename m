@@ -1,41 +1,57 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnutls: add some key reverse dependencies to passthru.tests
-Date: Sat, 11 Feb 2023 20:09:10 +0000
-Message-ID: <215868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnutls: add some key reverse dependencies to passthru.tests
+Date: Sat, 11 Feb 2023 20:09:11 +0000
+Message-ID: <215868.patch.dba170886f8d@nixpkgs.nixlore.dev>
+In-Reply-To: <215868@nixpkgs.nixlore.dev>
+References: <215868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215868/commits/dba170886f8d20cb05632e842a7e84f721ca7a8e
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Useful for packages with a huge number of reverse dependencies we can't realistically test with `nixpkgs-review`
-
-See similar #215845
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215868
-base-commit: b5afd5924dbda626d1c70902bfaa21a74fd3766d
+ pkgs/development/libraries/gnutls/default.nix | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
+index f1ec87ba008d..4ab7360f1f07 100644
+--- a/pkgs/development/libraries/gnutls/default.nix
++++ b/pkgs/development/libraries/gnutls/default.nix
+@@ -7,6 +7,19 @@
+ , withP11-kit ? !stdenv.hostPlatform.isStatic, p11-kit
+ , withSecurity ? true, Security  # darwin Security.framework
+ # certificate compression - only zlib now, more possible: zstd, brotli
++
++# for passthru.tests
++, curlWithGnuTls
++, emacs
++, ffmpeg
++, haskellPackages
++, knot-resolver
++, ngtcp2-gnutls
++, ocamlPackages
++, python3Packages
++, qemu
++, rsyslog
++, samba
+ }:
+ 
+ assert guileBindings -> guile != null;
+@@ -105,6 +118,14 @@ stdenv.mkDerivation rec {
+       --replace "-lunistring" ""
+   '';
+ 
++  passthru.tests = {
++    inherit ngtcp2-gnutls curlWithGnuTls ffmpeg emacs qemu knot-resolver;
++    inherit (ocamlPackages) ocamlnet;
++    haskell-gnutls = haskellPackages.gnutls;
++    python3-gnutls = python3Packages.python3-gnutls;
++    rsyslog = rsyslog.override { withGnutls = true; };
++  };
++
+   meta = with lib; {
+     description = "The GNU Transport Layer Security Library";
+ 
