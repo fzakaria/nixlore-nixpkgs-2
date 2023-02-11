@@ -1,44 +1,64 @@
-From: "greydot" <greydot@users.noreply.github.com>
+From: "Lana Black" <lanablack@amok.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solo5: fix tests
-Date: Sat, 11 Feb 2023 12:10:02 +0000
-Message-ID: <215813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solo5: fix tests
+Date: Sat, 11 Feb 2023 12:10:03 +0000
+Message-ID: <215813.patch.a1680075ba0f@nixpkgs.nixlore.dev>
+In-Reply-To: <215813@nixpkgs.nixlore.dev>
+References: <215813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215813/commits/a1680075ba0fd918ebf60d4d849e67676cd744d8
 X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-As of recently, solo5 tests fail on NixOS due to a changed error message.
-
-See here for a bit more details: https://github.com/Solo5/solo5/pull/547
-
-###### Things done
-
-Fix one test.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215813
-base-commit: fe655e4996288d975b5e6234d788a1b211fb27bb
+ pkgs/os-specific/solo5/0001-Fix-test.patch | 25 ++++++++++++++++++++++
+ pkgs/os-specific/solo5/default.nix         |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/os-specific/solo5/0001-Fix-test.patch
+
+diff --git a/pkgs/os-specific/solo5/0001-Fix-test.patch b/pkgs/os-specific/solo5/0001-Fix-test.patch
+new file mode 100644
+index 000000000000..bd01c129bec2
+--- /dev/null
++++ b/pkgs/os-specific/solo5/0001-Fix-test.patch
+@@ -0,0 +1,25 @@
++From bf1f143455d1c8283d90964e0121b50c14a67bda Mon Sep 17 00:00:00 2001
++From: Lana Black <lana@illuminati.industries>
++Date: Sat, 11 Feb 2023 11:53:21 +0000
++Subject: [PATCH] Fix test.
++
++---
++ tests/tests.bats | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/tests/tests.bats b/tests/tests.bats
++index c542b7a..98520ee 100644
++--- a/tests/tests.bats
+++++ b/tests/tests.bats
++@@ -196,7 +196,7 @@ xen_expect_abort() {
++   run test_hello/test_hello.hvt
++   case "${CONFIG_HOST}" in
++   Linux)
++-    [ "$status" -eq 127 ] && [[ "$output" == *"No such file or directory"* ]]
+++    [ "$status" -eq 127 ] && ([[ "$output" == *"No such file or directory"* ]] || [[ "$output" == *"required file not found"* ]])
++     ;;
++   FreeBSD)
++     # XXX: imgact_elf.c:load_interp() outputs the "ELF interpreter ... not
++-- 
++2.39.0
++
+diff --git a/pkgs/os-specific/solo5/default.nix b/pkgs/os-specific/solo5/default.nix
+index c449e46a998e..c436f247866f 100644
+--- a/pkgs/os-specific/solo5/default.nix
++++ b/pkgs/os-specific/solo5/default.nix
+@@ -24,6 +24,8 @@ in stdenv.mkDerivation {
+     sha256 = "sha256-viwrS9lnaU8sTGuzK/+L/PlMM/xRRtgVuK5pixVeDEw=";
+   };
+ 
++  patches = [ ./0001-Fix-test.patch ];
++
+   hardeningEnable = [ "pie" ];
+ 
+   configurePhase = ''
