@@ -1,15 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "nirs" <nirs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/envoy: hardening, add options `package` & `requireValidConfig`, extend test
-Date: Sat, 11 Feb 2023 17:21:21 +0000
-Message-ID: <215503.merged.1676136081@nixpkgs.nixlore.dev>
-In-Reply-To: <215503@nixpkgs.nixlore.dev>
-References: <215503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blkhash: init at 0.7.1
+Date: Sat, 11 Feb 2023 18:33:42 +0000
+Message-ID: <215551.rc1103676405@nixpkgs.nixlore.dev>
+In-Reply-To: <215551.patch.7944544336d7@nixpkgs.nixlore.dev>
+References: <215551@nixpkgs.nixlore.dev> <215551.patch.7944544336d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215503
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215551#discussion_r1103676405
+X-GitHub-Login: nirs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dade1f713c7f64f0514ba4c00fa6e2bb1be8d79.
+> diff --git a/pkgs/development/libraries/blkhash/default.nix b/pkgs/development/libraries/blkhash/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +, stdenv
+> +, fetchFromGitHub
+> +, fetchFromGitLab
+> +, makeWrapper
+> +, meson
+> +, ninja
+> +, pkg-config
+> +, cmake
+
+blkhash does not use cmake so we can remove this.
