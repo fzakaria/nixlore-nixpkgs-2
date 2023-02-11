@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "Detegr" <Detegr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 111: SharpZipLib-0.86.0: 1 advisory [9.8]
-Date: Fri, 03 Feb 2023 21:46:43 +0000
-Message-ID: <160635.closed.1675460803@nixpkgs.nixlore.dev>
-In-Reply-To: <160635@nixpkgs.nixlore.dev>
-References: <160635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/binfmt: Add support for using statically-linked QEMU
+Date: Sat, 11 Feb 2023 20:19:15 +0000
+Message-ID: <160802.c1426868571@nixpkgs.nixlore.dev>
+In-Reply-To: <160802@nixpkgs.nixlore.dev>
+References: <160802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160635
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160802#issuecomment-1426868571
+X-GitHub-Login: Detegr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is there anything I can do to help getting this forward?
