@@ -1,47 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "romatthe" <romatthe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenmpt: 0.6.6 -> 0.6.8
-Date: Sat, 11 Feb 2023 11:44:19 +0000
-Message-ID: <209848.r1294511435@nixpkgs.nixlore.dev>
-In-Reply-To: <209848@nixpkgs.nixlore.dev>
-References: <209848@nixpkgs.nixlore.dev>
+Subject: Re: steamtinkerlaunch: doesn't do anything
+Date: Sat, 11 Feb 2023 23:10:16 +0000
+Message-ID: <210018.c1426895472@nixpkgs.nixlore.dev>
+In-Reply-To: <210018@nixpkgs.nixlore.dev>
+References: <210018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209848#pullrequestreview-1294511435
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210018#issuecomment-1426895472
+X-GitHub-Login: romatthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I've been having this issue as well. Some games, like The Outer Worlds, have poor ultrawide support, but there usually exist community made fixes for this. For The Outer Worlds there is a small program that you can run alongside the main game that fixes the aspect ratio while the game is running.
 
-Rebuild amount too large to fully `nixpkgs-review`.
+I was trying to use steamtinkerlaunch to get the game to run alongside it, as there is an option to fork a custom command inside the proton prefix upon game launch. I used the workaround by @jakehamilton to get the the `steamtinkerlaunch` window to pop up, but it fails to create the custom process upon launch.
 
-I (x86_64-{linux,darwin}, where available)
-- Built `libopenmpt`, `libopenmpt-modplug`, `srb2`, `audacious`, `ffmpeg-full`
-- Played a ProTracker module in `libopenmpt`, `audacious`, `ffmpeg-full`
-- Played a level in `srb2`
+```
+/home/romatthe/.local/share/Steam/compatibilitytools.d/SteamTinkerLaunch/steamtinkerlaunch: line 6814: xdotool: command not found
+```
 
-Bump LGTM.
+[That seems to be a very innocent line of code](https://github.com/sonic2kk/steamtinkerlaunch/blob/v12.0/steamtinkerlaunch#L6814), but clearly it's failing to launch `xdotool` there. 
 
----
+I know VERY little about this subject unfortunately, but I do know that the new Steam Linux runtime does automatically run inside a bubblewrap container when launched, including those that run on top of Wine/Proton. Is there a possibility that because of the way NixOS differs in terms FHS that some paths aren't correctly mounted inside the bubblewrap environment? I've had a similar issue with NixOS and the inability to run `gamescope` as a launch option from Steam, because the `gamescope` cannot be found during execution.
 
-Stable & unstable channels are on the same minor version, upstream does (something close enough to) semver, changelogs don't indicate any breaking API changes.
-
-> **libopenmpt 0.6.7 (2023-01-08)**
-> 
->     [Bug] openmpt123: openmpt123 crashed on Windows 9x when showing any console output.
->     IT: In sample mode, portamento to a different sample turns off the filter if cutoff / resonance was previously 127 / 0.
->     S3M Detect files saved with Graoumf Tracker instead of claiming they were made with OpenMPT 4.47.
-> 
->     S3M: Pattern loop state was not propagated anymore since libopenmpt 0.6.0, leading to wrong song length calculation and SB0 + SBx being located on different channels not working properly anymore.
-
-> **libopenmpt 0.6.8 (2023-01-29)**
-> 
->     [Bug] DSYM: Loading DSYM files got broken in 0.6.7.
->     When seeking around in a module, the tempo was sometimes incorrectly limited to 255 BPM.
-> 
->     Initial instrument cutoff was broken for OPL instruments in libopenmnpt 0.6.7.
-
-Marking for backport to stable.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+I'm more than happy to provide additional logging for this, but it's not super easy. But the logs kept in the `steamtinkerlaunch` config directory are a little odd. Anything specific I could look for here?
