@@ -1,77 +1,100 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/19] gdk-pixbuf: Add `meta.pkgConfigModules` and test
-Date: Sat, 11 Feb 2023 16:05:27 +0000
-Message-ID: <215844.patch.36b6027957c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/19] geos: Add `meta.pkgConfigModules` and test
+Date: Sat, 11 Feb 2023 16:05:28 +0000
+Message-ID: <215844.patch.5df263bdc011@nixpkgs.nixlore.dev>
 In-Reply-To: <215844@nixpkgs.nixlore.dev>
 References: <215844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215844/commits/36b6027957c729e4a4bb786fa130212a29f98a5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215844/commits/5df263bdc01163b684cd2c5f8f2c99636d4bc3fd
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gdk-pixbuf/default.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/geos/3.9.nix     | 15 +++++++++++----
+ pkgs/development/libraries/geos/default.nix | 13 +++++++++----
+ 2 files changed, 20 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
-index 5e44d2221f2a..ca0e8f81c4d0 100644
---- a/pkgs/development/libraries/gdk-pixbuf/default.nix
-+++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
-@@ -19,16 +19,19 @@
- , doCheck ? false
- , makeWrapper
- , lib
+diff --git a/pkgs/development/libraries/geos/3.9.nix b/pkgs/development/libraries/geos/3.9.nix
+index fd0531fa747f..415746d3e544 100644
+--- a/pkgs/development/libraries/geos/3.9.nix
++++ b/pkgs/development/libraries/geos/3.9.nix
+@@ -1,11 +1,15 @@
+-{ lib, stdenv, fetchurl }:
++{ lib
++, stdenv
++, fetchurl
 +, testers
- }:
++}:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "gdk-pixbuf";
-   version = "2.42.10";
+   pname = "geos";
+   version = "3.9.2";
  
-   outputs = [ "out" "dev" "man" "devdoc" ]
-     ++ lib.optional (stdenv.buildPlatform == stdenv.hostPlatform) "installedTests";
- 
--  src = fetchurl {
-+  src = let
-+    inherit (finalAttrs) pname version;
-+  in fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-     sha256 = "7ptsddE7oJaQei48aye2G80X9cfr6rWltDnS8uOf5Es=";
+   src = fetchurl {
+-    url = "https://download.osgeo.org/geos/${pname}-${version}.tar.bz2";
++    url = "https://download.osgeo.org/geos/${finalAttrs.pname}-${finalAttrs.version}.tar.bz2";
+     sha256 = "sha256-RKWpviHX1HNDa/Yhwt3MPPWou+PHhuEyKWGKO52GEpc=";
    };
-@@ -97,7 +100,7 @@ stdenv.mkDerivation rec {
-     '' + lib.optionalString stdenv.isDarwin ''
-       # meson erroneously installs loaders with .dylib extension on Darwin.
-       # Their @rpath has to be replaced before gdk-pixbuf-query-loaders looks at them.
--      for f in $out/${passthru.moduleDir}/*.dylib; do
-+      for f in $out/${finalAttrs.passthru.moduleDir}/*.dylib; do
-           install_name_tool -change @rpath/libgdk_pixbuf-2.0.0.dylib $out/lib/libgdk_pixbuf-2.0.0.dylib $f
-           mv $f ''${f%.dylib}.so
-       done
-@@ -127,12 +130,13 @@ stdenv.mkDerivation rec {
  
-   passthru = {
-     updateScript = gnome.updateScript {
--      packageName = pname;
-+      packageName = finalAttrs.pname;
-       versionPolicy = "odd-unstable";
-     };
+@@ -14,12 +18,15 @@ stdenv.mkDerivation rec {
+   # https://trac.osgeo.org/geos/ticket/993
+   configureFlags = lib.optional stdenv.isAarch32 "--disable-inline";
  
-     tests = {
-       installedTests = nixosTests.installed-tests.gdk-pixbuf;
-+      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-     };
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
+   meta = with lib; {
+     description = "C++ port of the Java Topology Suite (JTS)";
+     homepage = "https://trac.osgeo.org/geos";
+     license = licenses.lgpl21Only;
++    pkgConfigModules = [ "geos" ];
+     maintainers = with lib.maintainers; [
+       willcohen
+     ];
+   };
+-}
++})
+diff --git a/pkgs/development/libraries/geos/default.nix b/pkgs/development/libraries/geos/default.nix
+index a331e0254568..670fa30cb0f1 100644
+--- a/pkgs/development/libraries/geos/default.nix
++++ b/pkgs/development/libraries/geos/default.nix
+@@ -2,14 +2,16 @@
+ , stdenv
+ , fetchurl
+ , fetchpatch
+-, cmake }:
++, cmake
++, testers
++}:
  
-     # gdk_pixbuf_moduledir variable from gdk-pixbuf-2.0.pc
-@@ -145,6 +149,7 @@ stdenv.mkDerivation rec {
-     license = licenses.lgpl21Plus;
-     maintainers = [ maintainers.eelco ] ++ teams.gnome.members;
-     mainProgram = "gdk-pixbuf-thumbnailer";
-+    pkgConfigModules = [ "gdk-pixbuf-2.0" ];
-     platforms = platforms.unix;
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "geos";
+   version = "3.11.1";
+ 
+   src = fetchurl {
+-    url = "https://download.osgeo.org/geos/${pname}-${version}.tar.bz2";
++    url = "https://download.osgeo.org/geos/${finalAttrs.pname}-${finalAttrs.version}.tar.bz2";
+     hash = "sha256-bQ6zz6n5LZR3Mcx18XUDVrO9/AfqAgVT2vavHHaOC+I=";
+   };
+ 
+@@ -17,12 +19,15 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
+   meta = with lib; {
+     description = "C++ port of the Java Topology Suite (JTS)";
+     homepage = "https://trac.osgeo.org/geos";
+     license = licenses.lgpl21Only;
++    pkgConfigModules = [ "geos" ];
+     maintainers = with lib.maintainers; [
+       willcohen
+     ];
    };
 -}
 +})
