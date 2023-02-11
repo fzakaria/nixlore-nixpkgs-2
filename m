@@ -1,40 +1,55 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nnpdf: 4.0.4 -> 4.0.6, provide n3fit
-Date: Sat, 11 Feb 2023 19:59:43 +0000
-Message-ID: <215867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nnpdf: 4.0.4 -> 4.0.6
+Date: Sat, 11 Feb 2023 19:59:44 +0000
+Message-ID: <215867.patch.ede042f54dbc@nixpkgs.nixlore.dev>
+In-Reply-To: <215867@nixpkgs.nixlore.dev>
+References: <215867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215867/commits/ede042f54dbc9dbfdb846b7203c5f23e5a5d17e4
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-"The n3fit code is designed in python and replaces the nnfit program used in the NNPDF3.X family of fits."
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215867
-base-commit: 470195e5fdf920b4278171b5f07df6856960ef69
+ pkgs/applications/science/physics/nnpdf/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/science/physics/nnpdf/default.nix b/pkgs/applications/science/physics/nnpdf/default.nix
+index c3ac1f6e0a8d..ec29c02054df 100644
+--- a/pkgs/applications/science/physics/nnpdf/default.nix
++++ b/pkgs/applications/science/physics/nnpdf/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ , pkg-config
+ , apfel
+@@ -16,22 +15,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nnpdf";
+-  version = "4.0.4";
++  version = "4.0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "NNPDF";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-Alx4W0TkPzJBsnRXcKBrlEU6jWTnOjrji/IPk+dNCw0=";
++    hash = "sha256-mwOMNlYFhHZq/wakO1/HGwcxvKGKh5OyFa2D9d3Y3IA=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/NNPDF/nnpdf/commit/7943b62a91d3a41fd4f6366b18881d50695f4b45.diff";
+-      hash = "sha256-UXhTO7vZgJiY8h3bgjg7SQC0gMUQsYQ/V/PgtCEQ7VU=";
+-    })
+-  ];
+-
+   postPatch = ''
+     for file in CMakeLists.txt buildmaster/CMakeLists.txt; do
+       substituteInPlace $file \
