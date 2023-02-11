@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mirakurun: add license
-Date: Sat, 11 Feb 2023 20:36:44 +0000
-Message-ID: <215870.merged.1676147804@nixpkgs.nixlore.dev>
-In-Reply-To: <215870@nixpkgs.nixlore.dev>
-References: <215870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages: Improve unsupported throws
+Date: Sat, 11 Feb 2023 20:37:42 +0000
+Message-ID: <215721.c1426871892@nixpkgs.nixlore.dev>
+In-Reply-To: <215721@nixpkgs.nixlore.dev>
+References: <215721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215870
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215721#issuecomment-1426871892
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 470195e5fdf920b4278171b5f07df6856960ef69.
+Btw, this is the beauty of lazy languages :)
