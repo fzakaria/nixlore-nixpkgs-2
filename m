@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dokuwiki: remove last reference to aclUse
-Date: Sat, 11 Feb 2023 18:05:31 +0000
-Message-ID: <215795.r1294598825@nixpkgs.nixlore.dev>
-In-Reply-To: <215795@nixpkgs.nixlore.dev>
-References: <215795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gometer: remove
+Date: Sat, 11 Feb 2023 18:06:23 +0000
+Message-ID: <215737.merged.1676138783@nixpkgs.nixlore.dev>
+In-Reply-To: <215737@nixpkgs.nixlore.dev>
+References: <215737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215795#pullrequestreview-1294598825
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215737
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Merged into master as f831445c5d645fb37027a1fbfd8548f5fb490bb6.
