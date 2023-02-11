@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aquifolly" <aquifolly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bitarray: 2.6.1 -> 2.7.0
-Date: Sat, 11 Feb 2023 01:13:04 +0000
-Message-ID: <211376.merged.1676077984@nixpkgs.nixlore.dev>
-In-Reply-To: <211376@nixpkgs.nixlore.dev>
-References: <211376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] findex: init at 0.7.1
+Date: Sat, 11 Feb 2023 07:10:24 +0000
+Message-ID: <211336.c1426644072@nixpkgs.nixlore.dev>
+In-Reply-To: <211336@nixpkgs.nixlore.dev>
+References: <211336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211376
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211336#issuecomment-1426644072
+X-GitHub-Login: aquifolly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef28602c852604fc9c0381f217938d08e005514f.
+where's the change that's requested?
