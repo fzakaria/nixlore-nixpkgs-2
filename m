@@ -1,21 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] PoC: darwin.apple_sdk_11_0.gcc12Stdenv: init
-Date: Sat, 11 Feb 2023 14:26:01 +0000
-Message-ID: <215059.c1426783973@nixpkgs.nixlore.dev>
-In-Reply-To: <215059@nixpkgs.nixlore.dev>
-References: <215059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] k3s: test all versions
+Date: Sat, 11 Feb 2023 14:37:10 +0000
+Message-ID: <215482.rc1103637213@nixpkgs.nixlore.dev>
+In-Reply-To: <215482.rc1103631313@nixpkgs.nixlore.dev>
+References: <215482@nixpkgs.nixlore.dev> <215482.rc1103631313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215059#issuecomment-1426783973
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215482#discussion_r1103637213
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, maybe worth filing upstream?
+> diff --git a/nixos/tests/k3s/default.nix b/nixos/tests/k3s/default.nix
+> @@ -1,9 +1,21 @@
+> [...]
+> +    inherit (pkgs)
+> +      k3s
+> +      k3s_1_23
+> +      k3s_1_24
+> +      k3s_1_25
+> +      k3s_1_26
+> +      ;
+> +  };
 
-Also:
-1. Maybe this should be its own PR, as technically the scope (e.g. branch name) has changed? (If the initial branch name was just focused on fixing the broken package, it wouldn't matter, but in this case...)
-2. Either way, you should probably mention why we're adding the GCC stdenv in the commit message (and why it was broken until now in the unbreak one?)
-
-Again, I'm probably being way too pedantic here. Sorry 😕
+Because of possible performance issues, nevermind this.
