@@ -1,27 +1,29 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] structorizer: init at 3.32-11
-Date: Sat, 11 Feb 2023 10:52:21 +0000
-Message-ID: <215170.rc1103599362@nixpkgs.nixlore.dev>
-In-Reply-To: <215170.rc1102090327@nixpkgs.nixlore.dev>
-References: <215170@nixpkgs.nixlore.dev> <215170.rc1102090327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] k3s: test all versions
+Date: Sat, 11 Feb 2023 11:59:17 +0000
+Message-ID: <215482.c1426716444@nixpkgs.nixlore.dev>
+In-Reply-To: <215482@nixpkgs.nixlore.dev>
+References: <215482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215170#discussion_r1103599362
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215482#issuecomment-1426716444
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/structorizer/default.nix b/pkgs/applications/graphics/structorizer/default.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +
-> +    install -D ${pname}.jar -t $out/share/java/
-> +    install -d $out/bin
-> +    makeWrapper ${jdk11}/bin/java $out/bin/${pname} \
-> +      --add-flags "-jar $out/share/java/${pname}.jar"
-> +
-> +    mkdir -p $out/share/mime/application
-> +    cat << EOF > $out/share/mime/application/nsd.xml
+It is necessary to enable tests per K3s version. Something like this:
 
-I asked in the Nix matrix channel if it is possible to update the mime cache with `nix-env`.
+File example: pkgs/applications/networking/cluster/k3s/1_25/default.nix
+Line: ~325
+```
+  passthru.tests =
+    let k3s_version = "k3s_" + lib.replaceStrings ["."] ["_"] (lib.versions.majorMinor k3sVersion); in
+    {
+      single-node = nixosTests.k3s.single-node.${k3s_version};
+      multi-node = nixosTests.k3s.multi-node.${k3s_version};
+    };
+```
+
+Then, tests can be run as:
+`nix build .#k3s_1_25.passthru.tests.single-node`
