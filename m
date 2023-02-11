@@ -1,43 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/52] python310Packages.dissect-regf: 3.2 -> 3.3
-Date: Sat, 11 Feb 2023 10:31:14 +0000
-Message-ID: <215796.patch.3d2433e4fc9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/52] python310Packages.dissect-extfs: add changelog to meta
+Date: Sat, 11 Feb 2023 10:31:15 +0000
+Message-ID: <215796.patch.2cba520ed50c@nixpkgs.nixlore.dev>
 In-Reply-To: <215796@nixpkgs.nixlore.dev>
 References: <215796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215796/commits/3d2433e4fc9f566f7d056cf940ac998853923169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215796/commits/2cba520ed50c81771ea6717db8cebeeda9387180
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.regf/compare/refs/tags/3.2...3.3
-
-Changelog: https://github.com/fox-it/dissect.regf/releases/tag/3.3
 ---
- pkgs/development/python-modules/dissect-regf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dissect-extfs/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/dissect-regf/default.nix b/pkgs/development/python-modules/dissect-regf/default.nix
-index ef7dce797bc9..c453cbf9a439 100644
---- a/pkgs/development/python-modules/dissect-regf/default.nix
-+++ b/pkgs/development/python-modules/dissect-regf/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "dissect-regf";
--  version = "3.2";
-+  version = "3.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/dissect-extfs/default.nix b/pkgs/development/python-modules/dissect-extfs/default.nix
+index 45aea2685d59..5242514ec398 100644
+--- a/pkgs/development/python-modules/dissect-extfs/default.nix
++++ b/pkgs/development/python-modules/dissect-extfs/default.nix
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "fox-it";
-     repo = "dissect.regf";
-     rev = "refs/tags/${version}";
--    hash = "sha256-hSMdgGkSmFDAiO6C1xTJDmKClHwrGc887wqO3/5NZn4=";
-+    hash = "sha256-3QJ1N9LukvEa74rndN/Sj6Vq10YJVBsOGdlMzR9TrKA=";
+     repo = "dissect.extfs";
+-    rev = version;
++    rev = "refs/tags/${version}";
+     hash = "sha256-KGqmguKwCSQw2USKuWFMQCz+D8XMv5W12eJfUxgz324=";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -46,6 +46,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Dissect module implementing a parser for the ExtFS file system";
+     homepage = "https://github.com/fox-it/dissect.extfs";
++    changelog = "https://github.com/fox-it/dissect.extfs/releases/tag/${version}";
+     license = licenses.agpl3Only;
+     maintainers = with maintainers; [ fab ];
+   };
