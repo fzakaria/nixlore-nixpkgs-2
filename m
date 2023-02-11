@@ -1,12 +1,12 @@
 From: "jbgosselin" <jbgosselin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] gimme-aws-creds: init at 2.5.0
-Date: Sat, 11 Feb 2023 12:56:31 +0000
-Message-ID: <206598.rc1103622865@nixpkgs.nixlore.dev>
-In-Reply-To: <206598.rc1102013578@nixpkgs.nixlore.dev>
-References: <206598@nixpkgs.nixlore.dev> <206598.rc1102013578@nixpkgs.nixlore.dev>
+Date: Sat, 11 Feb 2023 12:56:46 +0000
+Message-ID: <206598.rc1103622904@nixpkgs.nixlore.dev>
+In-Reply-To: <206598.rc1102014193@nixpkgs.nixlore.dev>
+References: <206598@nixpkgs.nixlore.dev> <206598.rc1102014193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206598#discussion_r1103622865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206598#discussion_r1103622904
 X-GitHub-Login: jbgosselin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,106 @@
 > [...]
 > +
-> +  pythonImportsCheck = [
-> +    "gimme_aws_creds"
-> +  ];
-> +
 > +  postInstall = ''
 > +    rm $out/bin/gimme-aws-creds.cmd
 > +    chmod 0755 $out/bin/gimme-aws-creds
+> +  '';
+> +
+> +  passthru = {
+> +    python = py;
 
-Fixed permission with `chmod +x`
+Replaced `py` with `python`.
