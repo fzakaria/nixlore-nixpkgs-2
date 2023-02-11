@@ -1,259 +1,29 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-22.11] GNOME updates
-Date: Sat, 11 Feb 2023 00:15:28 +0000
-Message-ID: <215722.c1426517981@nixpkgs.nixlore.dev>
-In-Reply-To: <215722@nixpkgs.nixlore.dev>
-References: <215722@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libva1-minimal on unstable
+Date: Sat, 11 Feb 2023 00:15:37 +0000
+Message-ID: <215664.c1426518075@nixpkgs.nixlore.dev>
+In-Reply-To: <215664@nixpkgs.nixlore.dev>
+References: <215664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215722#issuecomment-1426517981
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215664#issuecomment-1426518075
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215722` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@YellowOnion 
+I've added `programs.steam.enable = true` to my configuration, and it builds
 
-  5 packages marked as broken and skipped:
+you can try building it locally using
+```
+nixos-rebuild build --flake github:kirillrdy/dotfiles#shinseikai
+```
+it also built libva from source but without issues,
 
-- aqemu
-- elementary-planner
-- mailnagWithPlugins
-- pantheon.elementary-tasks
-- xmonad_log_applet
+this is also on "x86_64-linux"
 
-  1 package failed to build:
+1) if you remove `programs.steam.enable = true` ? does it build passes ? ( just checking )
+2) if so, then you need to try disabling other parts of your configuration ( overlays etc )
 
-- ocamlPackages.ocaml-freestanding
-
-  229 packages built:
-
-- almanah
-- alpine-make-vm-image
-- apostrophe
-- appvm
-- blackbox-terminal
-- bottles
-- bubblemail
-- caerbannog
-- calls
-- cambalache
-- chatty
-- cinnamon.nemo
-- clementine
-- cloud-init
-- cloud-utils
-- cobang
-- colima
-- cot (python310Packages.cot)
-- cozy
-- cpupower-gui
-- denemo
-- diffoscope
-- dropbox-cli
-- eiciel
-- empathy
-- endeavour
-- epiphany
-- evince
-- evolution
-- evolution-data-server
-- evolution-data-server-gtk4
-- evolution-ews
-- evolutionWithPlugins
-- folks
-- fondo
-- geany-with-vte
-- geeqie
-- germinal
-- gfbgraph
-- glom
-- gnome-builder
-- gnome-connections
-- gnome-console
-- gnome-feeds
-- gnome-online-accounts
-- gnome-photos
-- gnome-podcasts
-- gnome-recipes
-- gnome-usage
-- gnome.cheese
-- gnome.dconf-editor
-- gnome.eog
-- gnome.file-roller
-- gnome.geary
-- gnome.gnome-applets
-- gnome.gnome-boxes
-- gnome.gnome-calendar
-- gnome.gnome-color-manager
-- gnome.gnome-contacts
-- gnome.gnome-disk-utility
-- gnome.gnome-flashback
-- gnome.gnome-maps
-- gnome.gnome-music
-- gnome.gnome-notes
-- gnome.gnome-online-miners
-- gnome.gnome-panel
-- gnome.gnome-screenshot
-- gnome.gnome-system-monitor
-- gnome.gvfs
-- libchamplain (gnome.libchamplain)
-- gnome.nautilus
-- gnome.nautilus-python
-- gnome.rygel
-- gnome.seahorse
-- gnome.simple-scan
-- gnome.sushi
-- gnome.totem
-- gnome.vinagre
-- gnome.yelp
-- gnomeExtensions.ddterm
-- gnomeExtensions.drop-down-terminal
-- gnonograms
-- gpx-viewer
-- grilo-plugins
-- gthumb
-- gtkd
-- gtkterm
-- gtranslator
-- guake
-- guestfs-tools
-- gupnp-tools
-- gupnp_1_6
-- gvfs
-- kermit-terminal
-- libchamplain_libsoup3
-- libgdata
-- libguestfs
-- libguestfs-with-appliance
-- libhandy
-- libzapojit
-- lifeograph
-- lima
-- linuxKernel.packages.linux_4_14.virtualbox
-- linuxKernel.packages.linux_4_14_hardened.virtualbox
-- linuxKernel.packages.linux_4_19.virtualbox
-- linuxKernel.packages.linux_4_19_hardened.virtualbox
-- linuxKernel.packages.linux_5_10.virtualbox
-- linuxKernel.packages.linux_5_10_hardened.virtualbox
-- linuxKernel.packages.linux_5_15.virtualbox
-- linuxKernel.packages.linux_hardened.virtualbox (linuxKernel.packages.linux_5_15_hardened.virtualbox)
-- linuxKernel.packages.linux_5_4.virtualbox
-- linuxKernel.packages.linux_6_1.virtualbox
-- linuxKernel.packages.linux_6_1_hardened.virtualbox
-- linuxKernel.packages.linux_latest_libre.virtualbox
-- linuxKernel.packages.linux_libre.virtualbox
-- linuxKernel.packages.linux_lqx.virtualbox
-- linuxKernel.packages.linux_xanmod.virtualbox
-- linuxKernel.packages.linux_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_stable.virtualbox)
-- linuxKernel.packages.linux_zen.virtualbox
-- lollypop
-- lxterminal
-- markets
-- mate.mate-terminal
-- mate.mate-user-guide
-- minder
-- mlterm
-- monitor
-- nautilus-open-any-terminal
-- nemiver
-- numberstation
-- o
-- onboard
-- open-watcom-bin
-- open-watcom-bin-unwrapped
-- out-of-tree
-- pantheon-tweaks
-- pantheon.appcenter
-- pantheon.elementary-calendar
-- pantheon.elementary-camera
-- pantheon.elementary-capnet-assist
-- pantheon.elementary-code
-- pantheon.elementary-feedback
-- pantheon.elementary-files
-- pantheon.elementary-gsettings-schemas
-- pantheon.elementary-mail
-- pantheon.elementary-notifications
-- pantheon.elementary-onboarding
-- pantheon.elementary-photos
-- pantheon.elementary-screenshot
-- pantheon.elementary-shortcut-overlay
-- pantheon.elementary-terminal
-- pantheon.elementary-videos
-- pantheon.epiphany
-- pantheon.file-roller-contract
-- pantheon.switchboard
-- pantheon.switchboard-plug-a11y
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-applications
-- pantheon.switchboard-plug-bluetooth
-- pantheon.switchboard-plug-datetime
-- pantheon.switchboard-plug-display
-- pantheon.switchboard-plug-keyboard
-- pantheon.switchboard-plug-mouse-touchpad
-- pantheon.switchboard-plug-notifications
-- pantheon.switchboard-plug-onlineaccounts
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-printers
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-plug-sharing
-- pantheon.switchboard-plug-sound
-- pantheon.switchboard-plug-wacom
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-indicator-notifications
-- pantheon.wingpanel-indicator-session
-- pantheon.xdg-desktop-portal-pantheon
-- paperwork
-- portfolio-filemanager
-- python310Packages.guestfs
-- python310Packages.openpaperwork-gtk
-- python310Packages.paperwork-backend
-- python310Packages.paperwork-shell
-- python39Packages.cot
-- python39Packages.guestfs
-- python39Packages.openpaperwork-gtk
-- python39Packages.paperwork-backend
-- python39Packages.paperwork-shell
-- qemu
-- qemu-utils
-- qemu_full
-- qemu_kvm
-- qtemu
-- quickemu
-- rabbitvcs
-- remmina
-- roxterm
-- sakura
-- shotwell
-- solo5
-- spot
-- stupidterm
-- swaynotificationcenter
-- swaysettings
-- taxi
-- terminator
-- termite (termite-unwrapped)
-- termonad
-- thiefmd
-- tilda
-- tilix
-- timeshift
-- timeshift-minimal
-- timeshift-unwrapped
-- tootle
-- tracker-miners
-- tym
-- vagrant
-- vala-language-server
-- virt-manager
-- virt-viewer
-- virtualbox
-- virtualboxHardened
-- virtualboxHeadless
-- virtualboxWithExtpack
-- vte
-- vte-gtk4
-- wike
-- xfce.xfce4-terminal
-- zpool-auto-expand-partitions
+also, if you can provide steps to try reproduce the issue, i would be happy to give it a try
