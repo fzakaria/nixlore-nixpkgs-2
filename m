@@ -1,43 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/52] python310Packages.dissect-hypervisor: 3.3 -> 3.5
-Date: Sat, 11 Feb 2023 10:31:26 +0000
-Message-ID: <215796.patch.285918f16766@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/52] python310Packages.dissect-cim: add changelog to meta
+Date: Sat, 11 Feb 2023 10:31:27 +0000
+Message-ID: <215796.patch.1005a9c61579@nixpkgs.nixlore.dev>
 In-Reply-To: <215796@nixpkgs.nixlore.dev>
 References: <215796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215796/commits/285918f16766021e9c601e36dbb778e35bf2df7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215796/commits/1005a9c615799d17d49263669b8b4356cfe2d93f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.hypervisor/compare/refs/tags/3.3...3.5
-
-Changelog: https://github.com/fox-it/dissect.hypervisor/releases/tag/3.5
 ---
- .../development/python-modules/dissect-hypervisor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dissect-cim/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/dissect-hypervisor/default.nix b/pkgs/development/python-modules/dissect-hypervisor/default.nix
-index 0621ab332ce6..b5ee17918a6f 100644
---- a/pkgs/development/python-modules/dissect-hypervisor/default.nix
-+++ b/pkgs/development/python-modules/dissect-hypervisor/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "dissect-hypervisor";
--  version = "3.3";
-+  version = "3.5";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/dissect-cim/default.nix b/pkgs/development/python-modules/dissect-cim/default.nix
+index e13da65aee19..50ce9a112568 100644
+--- a/pkgs/development/python-modules/dissect-cim/default.nix
++++ b/pkgs/development/python-modules/dissect-cim/default.nix
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "fox-it";
-     repo = "dissect.hypervisor";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Q7lbFr+gc6inQEJT54DXjpyyis5GxrKQHI5qqa1INKo=";
-+    hash = "sha256-dWaU3v2QcoqVIygeufy0ZYVliBE1tijV3qEsvCOIarM=";
+     repo = "dissect.cim";
+-    rev = version;
++    rev = "refs/tags/${version}";
+     hash = "sha256-d02P6RXIiriOujGns9mOkyiJLNQFNTTW61kInzS17Y4=";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -46,6 +46,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Dissect module implementing a parser for the Windows Common Information Model (CIM) database";
+     homepage = "https://github.com/fox-it/dissect.cim";
++    changelog = "https://github.com/fox-it/dissect.cim/releases/tag/${version}";
+     license = licenses.agpl3Only;
+     maintainers = with maintainers; [ fab ];
+   };
