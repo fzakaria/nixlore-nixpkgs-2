@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ryanrasti" <ryanrasti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] arrow-cpp: 9.0.1 -> 11.0.0
-Date: Sat, 11 Feb 2023 18:33:32 +0000
-Message-ID: <213324.c1426847618@nixpkgs.nixlore.dev>
-In-Reply-To: <213324@nixpkgs.nixlore.dev>
-References: <213324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetch-hex: produce output acceptable to mix lock check `.hex` file
+Date: Sat, 11 Feb 2023 22:46:23 +0000
+Message-ID: <213550.c1426891680@nixpkgs.nixlore.dev>
+In-Reply-To: <213550@nixpkgs.nixlore.dev>
+References: <213550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213324#issuecomment-1426847618
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213550#issuecomment-1426891680
+X-GitHub-Login: ryanrasti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.pyvista
+What's blocking getting this PR merged?
+
+@gleber -- any chance you could point me in the right direction? I saw you're the one that originally created fetch-hex.nix
