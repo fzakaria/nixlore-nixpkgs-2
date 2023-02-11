@@ -1,226 +1,98 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/24] nixos/web-apps/baserow: init
-Date: Sat, 11 Feb 2023 19:25:49 +0000
-Message-ID: <215865.patch.6a31a3d104fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/24] nixos/tests/web-apps/baserow: init
+Date: Sat, 11 Feb 2023 19:25:50 +0000
+Message-ID: <215865.patch.183a51a083a7@nixpkgs.nixlore.dev>
 In-Reply-To: <215865@nixpkgs.nixlore.dev>
 References: <215865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215865/commits/6a31a3d104fa6c64706f3dc08bef18f7e5f093d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215865/commits/183a51a083a79a4e46f6d810b8fc74dbd3b2902a
 X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix               |   1 +
- nixos/modules/services/web-apps/baserow.nix | 188 ++++++++++++++++++++
- 2 files changed, 189 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/baserow.nix
+ nixos/tests/all-tests.nix        |  1 +
+ nixos/tests/web-apps/baserow.nix | 35 ++++++++++++++++++++++++++++++++
+ pkgs/servers/baserow/default.nix |  5 +++++
+ 3 files changed, 41 insertions(+)
+ create mode 100644 nixos/tests/web-apps/baserow.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 0eb9631e6d42..48ef4501340c 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1152,6 +1152,7 @@
-   ./services/web-apps/atlassian/confluence.nix
-   ./services/web-apps/atlassian/crowd.nix
-   ./services/web-apps/atlassian/jira.nix
-+  ./services/web-apps/baserow.nix
-   ./services/web-apps/bookstack.nix
-   ./services/web-apps/calibre-web.nix
-   ./services/web-apps/coder.nix
-diff --git a/nixos/modules/services/web-apps/baserow.nix b/nixos/modules/services/web-apps/baserow.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 5dd39c9b142f..a5d59e383e5f 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -99,6 +99,7 @@ in {
+   avahi = handleTest ./avahi.nix {};
+   avahi-with-resolved = handleTest ./avahi.nix { networkd = true; };
+   babeld = handleTest ./babeld.nix {};
++  baserow = handleTest ./web-apps/baserow.nix {};
+   bazarr = handleTest ./bazarr.nix {};
+   bcachefs = handleTestOn ["x86_64-linux" "aarch64-linux"] ./bcachefs.nix {};
+   beanstalkd = handleTest ./beanstalkd.nix {};
+diff --git a/nixos/tests/web-apps/baserow.nix b/nixos/tests/web-apps/baserow.nix
 new file mode 100644
-index 000000000000..2cb073f8b6af
+index 000000000000..43843135dbce
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/baserow.nix
-@@ -0,0 +1,188 @@
-+{ lib, pkgs, config, ... }:
-+# TODO: OTEL stuff
-+let
-+  inherit (lib) mkIf mkOption mkEnableOption mkPackageOptionMD mkDefault mdDoc;
-+  cfg = config.services.baserow;
-+  penv = cfg.package.python.buildEnv.override {
-+    extraLibs = [
-+      (cfg.package.python.pkgs.toPythonModule cfg.package)
-+    ];
++++ b/nixos/tests/web-apps/baserow.nix
+@@ -0,0 +1,35 @@
++import ../make-test-python.nix ({ lib, pkgs, ... }: {
++  name = "baserow";
++
++  meta = with lib.maintainers; {
++    maintainers = [ raitobezarius julienmalka ];
 +  };
-+  pythonPath = "${penv}/${cfg.package.python.sitePackages}/";
-+  defaultEnvironment = cfg.environment // {
-+    PYTHONPATH = pythonPath;
++
++  nodes.machine = { ... }: {
++    services.baserow = {
++      enable = true;
++      environment = {
++        BASEROW_PUBLIC_URL = "http://localhost";
++      };
++      # Do not do this in production.
++      secretFile = pkgs.writeText "secret" ''
++      SECRET_KEY=aaaaaaaaaaaaaaaaaaaaaaaa
++      '';
++    };
 +  };
-+  # TODO: handle env file and secrets.
-+  baserowManageScript = pkgs.writeShellScriptBin "baserow-manage" ''
-+    set -a
-+    export PYTHONPATH=${cfg.package.pythonPath}
-+    sudo=exec
-+    if [[ "$USER" != baserow ]]; then
-+      sudo='exec /run/wrappers/bin/sudo -u baserow --preserve-env'
-+    fi
-+    $sudo ${cfg.package}/bin/baserow "$@"
++
++  testScript = { nodes }: ''
++    machine.start()
++    machine.wait_for_unit("baserow.target")
++    machine.wait_for_open_port(8000)
++
++    print(machine.succeed(
++        "curl -H 'Host: localhost' -sSfL http://[::1]:8000/api/settings/"
++    ))
++    # [::1] is not an allowed host.
++    machine.fail(
++        "curl -sSfL http://[::1]:8000/api/settings/"
++    )
++
 +  '';
-+in
-+  {
-+    options.services.baserow = {
-+      enable = mkEnableOption (mdDoc "baserow, you need to provide your own reverse proxy server");
-+      package = mkPackageOptionMD pkgs "baserow" {};
-+
-+      listenAddress = mkOption {
-+        type = lib.types.str;
-+        default = "[::1]";
-+        description = lib.mdDoc ''
-+          Address the server will listen on.
-+        '';
-+      };
-+
-+      port = mkOption {
-+        type = lib.types.port;
-+        default = 8000;
-+        description = lib.mdDoc ''
-+          Port the server will listen on.
-+        '';
-+      };
-+
-+      environment = mkOption {
-+        type = lib.types.submodule {
-+          freeformType = with lib.types; attrsOf (oneOf [ int str path ]);
-+        };
-+        default = {};
-+        description = "Environment variables passed to Baserow, use this to configure the service.";
-+      };
-+      secretFile = mkOption {
-+        default = null;
-+        type = lib.types.nullOr lib.types.path;
-+        description = "Secrets that should not end up in the Nix store.";
-+      };
++})
+diff --git a/pkgs/servers/baserow/default.nix b/pkgs/servers/baserow/default.nix
+index 2f8fd4ae8ee4..a39826a8bda3 100644
+--- a/pkgs/servers/baserow/default.nix
++++ b/pkgs/servers/baserow/default.nix
+@@ -3,6 +3,7 @@
+ , makeWrapper
+ , python3
+ , antlr4_9
++, nixosTests
+ }:
+ 
+ let
+@@ -154,7 +155,11 @@ with python.pkgs; buildPythonApplication rec {
+     inherit python;
+     pythonPath = python.pkgs.makePythonPath propagatedBuildInputs;
+ 
++    tests = {
++      inherit (nixosTests) baserow;
 +    };
+   };
 +
-+    config = mkIf cfg.enable {
-+      services.baserow.environment = {
-+        DATABASE_URL = mkDefault "postgresql:///baserow";
-+        REDIS_URL = mkDefault "redis+socket://${config.services.redis.servers.baserow.unixSocket}";
-+        REDIS_BEAT_URL = mkDefault "unix://${config.services.redis.servers.baserow.unixSocket}";
-+        DJANGO_REDIS_URL = mkDefault "unix://${config.services.redis.servers.baserow.unixSocket}";
-+        DJANGO_CHANNEL_REDIS_URL = mkDefault "unix://${config.services.redis.servers.baserow.unixSocket}";
-+        DJANGO_SETTINGS_MODULE = mkDefault "baserow.config.settings.base";
-+      };
-+
-+      services.redis.servers.baserow.enable = true;
-+      services.postgresql = {
-+        enable = true;
-+        ensureDatabases = [ "baserow" ];
-+        ensureUsers = [
-+          {
-+            name = "baserow";
-+            ensurePermissions."DATABASE baserow" = "ALL PRIVILEGES";
-+          }
-+        ];
-+      };
-+
-+      environment.systemPackages = [ baserowManageScript ];
-+      systemd.targets.baserow = {
-+        description = "Target for all Baserow services";
-+        wantedBy = [ "multi-user.target" ];
-+        after = [ "network-online.target" "redis-baserow.service" ];
-+      };
-+
-+      systemd.services =
-+      let
-+        defaultServiceConfig = {
-+          WorkingDirectory = "/var/lib/baserow";
-+          User = "baserow";
-+          Group = "baserow";
-+          StateDirectory = "baserow";
-+          StateDirectoryMode = "0750";
-+          Restart = "on-failure";
-+
-+          EnvironmentFile = mkIf (cfg.secretFile != null) [ cfg.secretFile ];
-+        };
-+      in
-+      {
-+        baserow-prepare = {
-+          description = "Baserow migrations & misc service";
-+          wantedBy = [ "baserow.target" ];
-+          after = [ "postgresql.service" ];
-+
-+          environment = defaultEnvironment;
-+          path = [ baserowManageScript ];
-+
-+          serviceConfig = defaultServiceConfig // {
-+            Type = "oneshot";
-+            ExecStart = ''
-+              ${baserowManageScript}/bin/baserow-manage migrate
-+              # When BASEROW_TRIGGER_SYNC_TEMPLATES_AFTER_MIGRATION is true
-+              # We don't need to do it.
-+              # baserow-manage sync_templates
-+            '';
-+          };
-+        };
-+        baserow-wsgi = {
-+          description = "Baserow WSGI service";
-+          wantedBy = [ "baserow.target" ];
-+          requires = [ "baserow-prepare.service" ];
-+          after = [ "baserow-prepare.service" ];
-+
-+          environment = defaultEnvironment;
-+
-+          # On worker temp dir: https://github.com/bram2w/baserow/blob/master/backend/docker/docker-entrypoint.sh#L205C12-L206
-+          serviceConfig = defaultServiceConfig // {
-+            RuntimeDirectory = "baserow";
-+            ExecStart = ''
-+            ${cfg.package.python.pkgs.gunicorn}/bin/gunicorn \
-+            -k uvicorn.workers.UvicornWorker \
-+            baserow.config.asgi:application \
-+            --worker-tmp-dir=/run/baserow \
-+            --log-file=- \
-+            --access-logfile=- \
-+            --capture-output \
-+            --bind ${cfg.listenAddress}:${toString cfg.port} \
-+            '';
-+          };
-+        };
-+        baserow-celery-worker = {
-+          description = "Baserow Celery workers service";
-+          wantedBy = [ "baserow.target" ];
-+          requires = [ "baserow-wsgi.service" ];
-+          after = [ "baserow-wsgi.service" ];
-+
-+          environment = defaultEnvironment;
-+
-+          serviceConfig = defaultServiceConfig // {
-+            ExecStart = ''
-+            ${cfg.package.python.pkgs.celery}/bin/celery -A baserow worker \
-+            -l INFO \
-+            -Q celery,export \
-+            -n "default-worker@%h"
-+            '';
-+          };
-+        };
-+        # baserow-celery-exportworker = {};
-+        baserow-celery-beat = {
-+          description = "Baserow scheduler service";
-+          wantedBy = [ "baserow.target" ];
-+          requires = [ "baserow-celery-worker.service" ];
-+          after = [ "baserow-celery-worker.service" ];
-+
-+          environment = defaultEnvironment;
-+
-+          serviceConfig = defaultServiceConfig // {
-+            ExecStart = ''
-+            ${cfg.package.python.pkgs.celery}/bin/celery -A baserow beat \
-+            -l INFO \
-+            -S redbeat.RedBeatScheduler
-+            '';
-+          };
-+        };
-+      };
-+
-+    users.users.baserow = {
-+      isSystemUser = true;
-+      group = "baserow";
-+    };
-+    users.groups.baserow = {};
-+    users.groups."${config.services.redis.servers.baserow.user}".members = [ "baserow" ];
-+  };
-+}
+   meta = with lib; {
+     description = "No-code database and Airtable alternative";
+     homepage = "https://baserow.io";
