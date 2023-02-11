@@ -1,27 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] k3s: test all versions
-Date: Sat, 11 Feb 2023 14:37:10 +0000
-Message-ID: <215482.rc1103637213@nixpkgs.nixlore.dev>
-In-Reply-To: <215482.rc1103631313@nixpkgs.nixlore.dev>
-References: <215482@nixpkgs.nixlore.dev> <215482.rc1103631313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmfile: 0.145.2 -> 0.150.0
+Date: Sat, 11 Feb 2023 14:39:03 +0000
+Message-ID: <215452.c1426787435@nixpkgs.nixlore.dev>
+In-Reply-To: <215452@nixpkgs.nixlore.dev>
+References: <215452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215482#discussion_r1103637213
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215452#issuecomment-1426787435
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/k3s/default.nix b/nixos/tests/k3s/default.nix
-> @@ -1,9 +1,21 @@
-> [...]
-> +    inherit (pkgs)
-> +      k3s
-> +      k3s_1_23
-> +      k3s_1_24
-> +      k3s_1_25
-> +      k3s_1_26
-> +      ;
-> +  };
+> Please also update `postInstall` as in #206734, thanks!
 
-Because of possible performance issues, nevermind this.
+Done
