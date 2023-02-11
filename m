@@ -1,19 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] graalvm*-ce: refactor, 22.3.0 -> 22.3.1
-Date: Sat, 11 Feb 2023 17:28:03 +0000
-Message-ID: <215583.rc1103668188@nixpkgs.nixlore.dev>
-In-Reply-To: <215583.patch.542c88f871e7@nixpkgs.nixlore.dev>
-References: <215583@nixpkgs.nixlore.dev> <215583.patch.542c88f871e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add fastai
+Date: Sat, 11 Feb 2023 17:28:20 +0000
+Message-ID: <215614.rc1103668203@nixpkgs.nixlore.dev>
+In-Reply-To: <215614.patch.e9be42072d49@nixpkgs.nixlore.dev>
+References: <215614@nixpkgs.nixlore.dev> <215614.patch.e9be42072d49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215583#discussion_r1103668188
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215614#discussion_r1103668203
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/graalvm/community-edition/graalvm11-ce-sources.json b/pkgs/development/compilers/graalvm/community-edition/graalvm11-ce-sources.json
-> @@ -1,5 +1,5 @@
->  {
+> diff --git a/pkgs/development/python-modules/fastai/default.nix b/pkgs/development/python-modules/fastai/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    scikit-learn
+> +    scipy
+> +    spacy
+> +    pandas
+> +    requests
+> +  ];
+> +
+> +  # no real tests
 
-Delete this file since it is not needed anymore.
+It looks like the tests are run via `nbdev_test`; see `.github/workflows/main.yml`.  I'm not sure if it's feasible to run these in the build sandbox, though.
