@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.fastbencode: 0.1 -> 0.2
-Date: Sat, 11 Feb 2023 23:44:50 +0000
-Message-ID: <215891.patch.66cf322e315b@nixpkgs.nixlore.dev>
-In-Reply-To: <215891@nixpkgs.nixlore.dev>
-References: <215891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.torch-bin: correct meta.platforms
+Date: Sat, 11 Feb 2023 23:46:49 +0000
+Message-ID: <215872.rc1103711804@nixpkgs.nixlore.dev>
+In-Reply-To: <215872.rc1103705176@nixpkgs.nixlore.dev>
+References: <215872@nixpkgs.nixlore.dev> <215872.rc1103705176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215891/commits/66cf322e315b67d70b5f04047de77a4e2807dea4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215872#discussion_r1103711804
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastbencode/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/torchvision/bin.nix b/pkgs/development/python-modules/torchvision/bin.nix
+> @@ -61,7 +61,7 @@ in buildPythonPackage {
+>      # https://www.intel.com/content/www/us/en/developer/articles/license/onemkl-license-faq.html
+>      license = licenses.bsd3;
+>      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+> -    platforms = platforms.linux;
+> +    platforms = [ "x86_64-linux" ];
 
-diff --git a/pkgs/development/python-modules/fastbencode/default.nix b/pkgs/development/python-modules/fastbencode/default.nix
-index 2b63ee846b84..82522db24ae2 100644
---- a/pkgs/development/python-modules/fastbencode/default.nix
-+++ b/pkgs/development/python-modules/fastbencode/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "fastbencode";
--  version = "0.1";
-+  version = "0.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-wal451pQSLuoM9kNbnSKVZUMqLWfEukXwqLI58p+tvU=";
-+    hash = "sha256-V465xHANZwXXH7yNfVe8os2Yfsos7B2ed7ngcC2x5W8=";
-   };
- 
-   nativeBuildInputs = [
+Ah, I went from the list of hashes in `binary-hashes.nix`.
