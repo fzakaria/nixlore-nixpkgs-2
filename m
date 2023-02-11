@@ -1,17 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron_20: mark EOL
-Date: Sat, 11 Feb 2023 01:38:05 +0000
-Message-ID: <215545.c1426561074@nixpkgs.nixlore.dev>
-In-Reply-To: <215545@nixpkgs.nixlore.dev>
-References: <215545@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_flutter_3.3.8_=E2=86=92_3.7.2?=
+Date: Sat, 11 Feb 2023 01:41:21 +0000
+Message-ID: <215537.c1426561921@nixpkgs.nixlore.dev>
+In-Reply-To: <215537@nixpkgs.nixlore.dev>
+References: <215537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215545#issuecomment-1426561074
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215537#issuecomment-1426561921
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait. Are you sure Electron 20 is EOL? It’s still listed as supported at https://www.electronjs.org/docs/latest/tutorial/electron-timelines#timeline and the branch is [still getting commits](https://github.com/electron/electron/tree/20-x-y).
-
-It’s listed as EOL at the third-party index https://endoflife.date/electron, but I think that’s just incorrect.
+https://github.com/NixOS/nixpkgs/pull/215754
