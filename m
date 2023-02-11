@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nialov" <nialov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papeer: init at 0.7.0
-Date: Fri, 10 Feb 2023 18:55:47 +0000
-Message-ID: <212803.r1293816840@nixpkgs.nixlore.dev>
-In-Reply-To: <212803@nixpkgs.nixlore.dev>
-References: <212803@nixpkgs.nixlore.dev>
+Subject: Re: zfs: Fail on boot due to `zfs` mount point being non-empty
+Date: Sat, 11 Feb 2023 08:54:38 +0000
+Message-ID: <212762.c1426665315@nixpkgs.nixlore.dev>
+In-Reply-To: <212762@nixpkgs.nixlore.dev>
+References: <212762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212803#pullrequestreview-1293816840
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212762#issuecomment-1426665315
+X-GitHub-Login: nialov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thank you for the clarification (and patience to explain these things! :D) as I had misunderstood some parts! 
+
+But if I do not add `/home` as a `fileSystems` option, there would be no reference to it in the `NixOS` configuration, correct?
