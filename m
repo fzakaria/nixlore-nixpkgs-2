@@ -1,43 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/52] python310Packages.dissect-cstruct: 3.3 -> 3.5
-Date: Sat, 11 Feb 2023 10:31:19 +0000
-Message-ID: <215796.patch.3a375a00a94d@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/52] python310Packages.dissect-etl: 3.2 -> 3.3
+Date: Sat, 11 Feb 2023 10:31:20 +0000
+Message-ID: <215796.patch.75ecfe762bcf@nixpkgs.nixlore.dev>
 In-Reply-To: <215796@nixpkgs.nixlore.dev>
 References: <215796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215796/commits/3a375a00a94d8331f3ee8fc7d7906283365dae5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215796/commits/75ecfe762bcf335fb830bc00f3e695d18e3f032b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.cstruct/compare/refs/tags/3.3...3.5
-
-Changelog: https://github.com/fox-it/dissect.cstruct/releases/tag/3.5
+Changelog: https://github.com/fox-it/dissect.etl/releases/tag/3.3
 ---
- pkgs/development/python-modules/dissect-cstruct/default.nix | 4 ++--
+ pkgs/development/python-modules/dissect-etl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-cstruct/default.nix b/pkgs/development/python-modules/dissect-cstruct/default.nix
-index 1fa47f124afc..6b0f74f16bd7 100644
---- a/pkgs/development/python-modules/dissect-cstruct/default.nix
-+++ b/pkgs/development/python-modules/dissect-cstruct/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/dissect-etl/default.nix b/pkgs/development/python-modules/dissect-etl/default.nix
+index 4eaa4619acfc..6c0bc54c42fb 100644
+--- a/pkgs/development/python-modules/dissect-etl/default.nix
++++ b/pkgs/development/python-modules/dissect-etl/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "dissect-cstruct";
--  version = "3.3";
-+  version = "3.5";
+   pname = "dissect-etl";
+-  version = "3.2";
++  version = "3.3";
    format = "pyproject";
  
    disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
      owner = "fox-it";
-     repo = "dissect.cstruct";
+     repo = "dissect.etl";
      rev = "refs/tags/${version}";
--    hash = "sha256-8OxAsrECgsQf8+EaZtJ3XNhwdhBI08o3r+xhD/D1NhQ=";
-+    hash = "sha256-tEWqw3ySF1ebOMztZwAlkTiY0mFCzTM58wD0XDfljFA=";
+-    hash = "sha256-s3Ls8tuqp/COBF+WV9RRyfo7FAqPcXmBZ08gHZMPzOU=";
++    hash = "sha256-rEYWTMBzMyaADqT1Pp5z1J2Uf/t/GeX/FAnZVnaycYs=";
    };
  
    SETUPTOOLS_SCM_PRETEND_VERSION = version;
