@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tellico: 3.4.5 -> 3.4.6
-Date: Sat, 11 Feb 2023 10:59:35 +0000
-Message-ID: <215798.patch.98d253427b8c@nixpkgs.nixlore.dev>
-In-Reply-To: <215798@nixpkgs.nixlore.dev>
-References: <215798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.aiocache: 0.11.1 -> 0.12.0
+Date: Sat, 11 Feb 2023 11:13:12 +0000
+Message-ID: <215739.c1426701338@nixpkgs.nixlore.dev>
+In-Reply-To: <215739@nixpkgs.nixlore.dev>
+References: <215739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215798/commits/98d253427b8c169c4b07b5bb434a730cccaa0673
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215739#issuecomment-1426701338
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tellico/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 215739` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/tellico/default.nix b/pkgs/applications/misc/tellico/default.nix
-index af8a538a822b..d732fdde136a 100644
---- a/pkgs/applications/misc/tellico/default.nix
-+++ b/pkgs/applications/misc/tellico/default.nix
-@@ -24,14 +24,14 @@
- 
- mkDerivation rec {
-   pname = "tellico";
--  version = "3.4.5";
-+  version = "3.4.6";
- 
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     owner = "office";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-XWzSbtyxOkASTwT5b7+hIEwaKe2bEo6ij+CnPbYNEc0=";
-+    hash = "sha256-aHA4DYuxh4vzXL82HRGMPfqS0DGqq/FLMEuhsr4eLko=";
-   };
- 
-   postPatch = ''
+  5 packages built:
+
+- python310Packages.aiocache
+- python310Packages.pyflunearyou
+- python311Packages.aiocache
+- python311Packages.pyflunearyou
+- wapiti
