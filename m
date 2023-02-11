@@ -1,43 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/52] python310Packages.dissect-ntfs: 3.2 -> 3.3
-Date: Sat, 11 Feb 2023 10:31:06 +0000
-Message-ID: <215796.patch.197ef1ac403b@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/52] python310Packages.dissect-sql: add changelog to meta
+Date: Sat, 11 Feb 2023 10:31:07 +0000
+Message-ID: <215796.patch.6ec542108207@nixpkgs.nixlore.dev>
 In-Reply-To: <215796@nixpkgs.nixlore.dev>
 References: <215796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215796/commits/197ef1ac403b4be2ced8cf5283329585b0da8599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215796/commits/6ec542108207f021cc22efad5bfc64e39a53d298
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.ntfs/compare/refs/tags/3.2...3.3
-
-Changelog: https://github.com/fox-it/dissect.ntfs/releases/tag/3.3
 ---
- pkgs/development/python-modules/dissect-ntfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dissect-sql/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/dissect-ntfs/default.nix b/pkgs/development/python-modules/dissect-ntfs/default.nix
-index 00a3afcb8af6..611f9b56226e 100644
---- a/pkgs/development/python-modules/dissect-ntfs/default.nix
-+++ b/pkgs/development/python-modules/dissect-ntfs/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "dissect-ntfs";
--  version = "3.2";
-+  version = "3.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/dissect-sql/default.nix b/pkgs/development/python-modules/dissect-sql/default.nix
+index 55e52c9c9120..672a3024a6ad 100644
+--- a/pkgs/development/python-modules/dissect-sql/default.nix
++++ b/pkgs/development/python-modules/dissect-sql/default.nix
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "fox-it";
-     repo = "dissect.ntfs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-4QEsWTdqlHIP1a9g45+zv1SdHY0Ofsr7Rf1z+ctssSw=";
-+    hash = "sha256-xhtAN0QaLLbQk/aAd9PlEkyW39w33iPaQtGzbouI6hc=";
+     repo = "dissect.sql";
+-    rev = version;
++    rev = "refs/tags/${version}";
+     hash = "sha256-yw0EUxlgm7/3FpecGGvxkukudyFMv0fmPbOLJqc2tC0=";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -46,6 +46,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Dissect module implementing a parsers for the SQLite database file format";
+     homepage = "https://github.com/fox-it/dissect.sql";
++    changelog = "https://github.com/fox-it/dissect.sql/releases/tag/${version}";
+     license = licenses.agpl3Only;
+     maintainers = with maintainers; [ fab ];
+   };
