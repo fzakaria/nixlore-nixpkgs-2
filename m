@@ -1,50 +1,43 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qbittorrent-nox: fix build on darwin
-Date: Sat, 11 Feb 2023 08:43:59 +0000
-Message-ID: <215786.patch.96c05ed392d5@nixpkgs.nixlore.dev>
-In-Reply-To: <215786@nixpkgs.nixlore.dev>
-References: <215786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnutls: 3.7.8 -> 3.8.0
+Date: Sat, 11 Feb 2023 08:44:03 +0000
+Message-ID: <215787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215786/commits/96c05ed392d5f292e24e17926198665a9a61b0db
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215787
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/qbittorrent/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+https://lists.gnupg.org/pipermail/gnutls-help/2023-February/004816.html
 
-diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-index 757c1652f15c..64394696caf0 100644
---- a/pkgs/applications/networking/p2p/qbittorrent/default.nix
-+++ b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-@@ -10,14 +10,14 @@ assert guiSupport -> (dbus != null);
- assert trackerSearch -> (python3 != null);
- 
- mkDerivation rec {
--  pname = "qbittorrent";
-+  pname = "qbittorrent" + lib.optionalString (!guiSupport) "-nox";
-   version = "4.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "qbittorrent";
-     repo = "qBittorrent";
-     rev = "release-${version}";
--    sha256 = "sha256-mDjY6OAegMjU/z5+/BUbodxJjntFbk5bsfOfqIWa87o=";
-+    hash = "sha256-mDjY6OAegMjU/z5+/BUbodxJjntFbk5bsfOfqIWa87o=";
-   };
- 
-   enableParallelBuilding = true;
-@@ -43,8 +43,8 @@ mkDerivation rec {
- 
-   postInstall = lib.optionalString stdenv.isDarwin ''
-     mkdir -p $out/{Applications,bin}
--    cp -R src/qbittorrent.app $out/Applications
--    makeWrapper $out/{Applications/qbittorrent.app/Contents/MacOS,bin}/qbittorrent
-+    cp -R src/${pname}.app $out/Applications
-+    makeWrapper $out/{Applications/${pname}.app/Contents/MacOS,bin}/${pname}
-   '';
- 
-   meta = with lib; {
+Also fixes a "medium" severity CVE-2023-0361
+http://www.gnutls.org/security-new.html#GNUTLS-SA-2020-07-14
+
+nix-ssl-cert-file.patch: upstream's only changed whitespace around here
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215787
+base-commit: c2e38ff7b6845586ab8a00eb6920198f2612862e
