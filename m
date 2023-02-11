@@ -1,370 +1,42 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "stehessel" <stehessel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gcc: add common/meta.nix
-Date: Sat, 11 Feb 2023 00:12:46 +0000
-Message-ID: <215751.patch.698671751026@nixpkgs.nixlore.dev>
-In-Reply-To: <215751@nixpkgs.nixlore.dev>
-References: <215751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes-helm: fix darwin build
+Date: Sat, 11 Feb 2023 00:13:15 +0000
+Message-ID: <215752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215751/commits/6986717510265f9135c88655f64efb8b316503e8
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215752
+X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-inherit has to be used otherwise makeOverridable attributes are added
----
- pkgs/development/compilers/gcc/10/default.nix | 25 +++++++------------
- pkgs/development/compilers/gcc/11/default.nix | 24 ++++++------------
- pkgs/development/compilers/gcc/12/default.nix | 24 ++++++------------
- .../development/compilers/gcc/4.8/default.nix | 24 ++++++------------
- .../development/compilers/gcc/4.9/default.nix | 24 ++++++------------
- pkgs/development/compilers/gcc/6/default.nix  | 22 ++++++----------
- pkgs/development/compilers/gcc/7/default.nix  | 24 ++++++------------
- pkgs/development/compilers/gcc/8/default.nix  | 24 ++++++------------
- pkgs/development/compilers/gcc/9/default.nix  | 24 ++++++------------
- .../development/compilers/gcc/common/meta.nix | 19 ++++++++++++++
- 10 files changed, 92 insertions(+), 142 deletions(-)
- create mode 100644 pkgs/development/compilers/gcc/common/meta.nix
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
-index 441bad3ae68f..97ed0ee9b058 100644
---- a/pkgs/development/compilers/gcc/10/default.nix
-+++ b/pkgs/development/compilers/gcc/10/default.nix
-@@ -278,24 +278,17 @@ stdenv.mkDerivation ({
-   inherit enableMultilib enableShared;
- 
-   meta = {
--    homepage = "https://gcc.gnu.org/";
--    license = lib.licenses.gpl3Plus;  # runtime support libraries are typically LGPLv3+
--    description = "GNU Compiler Collection, version ${version}";
--
--    longDescription = ''
--      The GNU Compiler Collection includes compiler front ends for C, C++,
--      Objective-C, Fortran, OpenMP for C/C++/Fortran, and Ada, as well as
--      libraries for these languages (libstdc++, libgomp,...).
--
--      GCC development is a part of the GNU Project, aiming to improve the
--      compiler used in the GNU system including the GNU/Linux variant.
--    '';
--
--    maintainers = lib.teams.gcc.members;
--
--    platforms = lib.platforms.unix;
-+    inherit (callFile ../common/meta.nix { })
-+      homepage
-+      license
-+      description
-+      longDescription
-+      platforms
-+      maintainers
-+    ;
-     badPlatforms = [ "aarch64-darwin" ];
-   };
-+
- }
- 
- // optionalAttrs (targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt" && crossStageStatic) {
-diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
-index 323435272f27..f29da83bb570 100644
---- a/pkgs/development/compilers/gcc/11/default.nix
-+++ b/pkgs/development/compilers/gcc/11/default.nix
-@@ -284,22 +284,14 @@ stdenv.mkDerivation ({
-   inherit enableShared enableMultilib;
- 
-   meta = {
--    homepage = "https://gcc.gnu.org/";
--    license = lib.licenses.gpl3Plus;  # runtime support libraries are typically LGPLv3+
--    description = "GNU Compiler Collection, version ${version}";
--
--    longDescription = ''
--      The GNU Compiler Collection includes compiler front ends for C, C++,
--      Objective-C, Fortran, OpenMP for C/C++/Fortran, and Ada, as well as
--      libraries for these languages (libstdc++, libgomp,...).
--
--      GCC development is a part of the GNU Project, aiming to improve the
--      compiler used in the GNU system including the GNU/Linux variant.
--    '';
--
--    maintainers = lib.teams.gcc.members;
--
--    platforms = lib.platforms.unix;
-+    inherit (callFile ../common/meta.nix { })
-+      homepage
-+      license
-+      description
-+      longDescription
-+      platforms
-+      maintainers
-+    ;
-   };
- }
- 
-diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
-index 955088c3ed1a..3a8af389469b 100644
---- a/pkgs/development/compilers/gcc/12/default.nix
-+++ b/pkgs/development/compilers/gcc/12/default.nix
-@@ -318,22 +318,14 @@ stdenv.mkDerivation ({
-   inherit enableShared enableMultilib;
- 
-   meta = {
--    homepage = "https://gcc.gnu.org/";
--    license = lib.licenses.gpl3Plus;  # runtime support libraries are typically LGPLv3+
--    description = "GNU Compiler Collection, version ${version}";
--
--    longDescription = ''
--      The GNU Compiler Collection includes compiler front ends for C, C++,
--      Objective-C, Fortran, OpenMP for C/C++/Fortran, and Ada, as well as
--      libraries for these languages (libstdc++, libgomp,...).
--
--      GCC development is a part of the GNU Project, aiming to improve the
--      compiler used in the GNU system including the GNU/Linux variant.
--    '';
--
--    maintainers = lib.teams.gcc.members;
--
--    platforms = lib.platforms.unix;
-+    inherit (callFile ../common/meta.nix { })
-+      homepage
-+      license
-+      description
-+      longDescription
-+      platforms
-+      maintainers
-+    ;
-   };
- }
- 
-diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
-index 75189b0c81ab..cee54a092178 100644
---- a/pkgs/development/compilers/gcc/4.8/default.nix
-+++ b/pkgs/development/compilers/gcc/4.8/default.nix
-@@ -305,22 +305,14 @@ stdenv.mkDerivation ({
-   inherit enableShared enableMultilib;
- 
-   meta = {
--    homepage = "https://gcc.gnu.org/";
--    license = lib.licenses.gpl3Plus;  # runtime support libraries are typically LGPLv3+
--    description = "GNU Compiler Collection, version ${version}";
--
--    longDescription = ''
--      The GNU Compiler Collection includes compiler front ends for C, C++,
--      Objective-C, Fortran, OpenMP for C/C++/Fortran, Java, and Ada, as well
--      as libraries for these languages (libstdc++, libgcj, libgomp,...).
--
--      GCC development is a part of the GNU Project, aiming to improve the
--      compiler used in the GNU system including the GNU/Linux variant.
--    '';
--
--    maintainers = with lib.maintainers; [ veprbl ];
--
--    platforms = lib.platforms.unix;
-+    inherit (callFile ../common/meta.nix { })
-+      homepage
-+      license
-+      description
-+      longDescription
-+      platforms
-+      maintainers
-+    ;
-     badPlatforms = lib.platforms.darwin;
-   };
- }
-diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
-index 7aa6f261fbc4..e1ae025cd272 100644
---- a/pkgs/development/compilers/gcc/4.9/default.nix
-+++ b/pkgs/development/compilers/gcc/4.9/default.nix
-@@ -324,22 +324,14 @@ stdenv.mkDerivation ({
-   inherit enableShared enableMultilib;
- 
-   meta = {
--    homepage = "https://gcc.gnu.org/";
--    license = lib.licenses.gpl3Plus;  # runtime support libraries are typically LGPLv3+
--    description = "GNU Compiler Collection, version ${version}";
--
--    longDescription = ''
--      The GNU Compiler Collection includes compiler front ends for C, C++,
--      Objective-C, Fortran, OpenMP for C/C++/Fortran, Java, and Ada, as well
--      as libraries for these languages (libstdc++, libgcj, libgomp,...).
--
--      GCC development is a part of the GNU Project, aiming to improve the
--      compiler used in the GNU system including the GNU/Linux variant.
--    '';
--
--    maintainers = with lib.maintainers; [ veprbl ];
--
--    platforms = lib.platforms.unix;
-+    inherit (callFile ../common/meta.nix { })
-+      homepage
-+      license
-+      description
-+      longDescription
-+      platforms
-+      maintainers
-+    ;
-     badPlatforms = [ "aarch64-darwin" ];
-   };
- }
-diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index f8b5d56e3f3d..c3410a72fc7d 100644
---- a/pkgs/development/compilers/gcc/6/default.nix
-+++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -345,20 +345,14 @@ stdenv.mkDerivation ({
-   inherit enableShared enableMultilib;
- 
-   meta = {
--    homepage = "https://gcc.gnu.org/";
--    license = lib.licenses.gpl3Plus;  # runtime support libraries are typically LGPLv3+
--    description = "GNU Compiler Collection, version ${version}";
--
--    longDescription = ''
--      The GNU Compiler Collection includes compiler front ends for C, C++,
--      Objective-C, Fortran, OpenMP for C/C++/Fortran, Java, and Ada, as well
--      as libraries for these languages (libstdc++, libgcj, libgomp,...).
--
--      GCC development is a part of the GNU Project, aiming to improve the
--      compiler used in the GNU system including the GNU/Linux variant.
--    '';
--
--    platforms = lib.platforms.unix;
-+    inherit (callFile ../common/meta.nix { })
-+      homepage
-+      license
-+      description
-+      longDescription
-+      platforms
-+      maintainers
-+    ;
-     badPlatforms = [ "aarch64-darwin" ];
-   };
- }
-diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index ee55a9eac521..4d8d1f51ff67 100644
---- a/pkgs/development/compilers/gcc/7/default.nix
-+++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -285,22 +285,14 @@ stdenv.mkDerivation ({
-   inherit enableShared enableMultilib;
- 
-   meta = {
--    homepage = "https://gcc.gnu.org/";
--    license = lib.licenses.gpl3Plus;  # runtime support libraries are typically LGPLv3+
--    description = "GNU Compiler Collection, version ${version}";
--
--    longDescription = ''
--      The GNU Compiler Collection includes compiler front ends for C, C++,
--      Objective-C, Fortran, OpenMP for C/C++/Fortran, and Ada, as well as
--      libraries for these languages (libstdc++, libgomp,...).
--
--      GCC development is a part of the GNU Project, aiming to improve the
--      compiler used in the GNU system including the GNU/Linux variant.
--    '';
--
--    maintainers = lib.teams.gcc.members;
--
--    platforms = lib.platforms.unix;
-+    inherit (callFile ../common/meta.nix { })
-+      homepage
-+      license
-+      description
-+      longDescription
-+      platforms
-+      maintainers
-+    ;
-     badPlatforms = [ "aarch64-darwin" ];
-   };
- }
-diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
-index dbcdd6a22a55..e19d0888f00b 100644
---- a/pkgs/development/compilers/gcc/8/default.nix
-+++ b/pkgs/development/compilers/gcc/8/default.nix
-@@ -261,22 +261,14 @@ stdenv.mkDerivation ({
-   inherit enableShared enableMultilib;
- 
-   meta = {
--    homepage = "https://gcc.gnu.org/";
--    license = lib.licenses.gpl3Plus;  # runtime support libraries are typically LGPLv3+
--    description = "GNU Compiler Collection, version ${version}";
--
--    longDescription = ''
--      The GNU Compiler Collection includes compiler front ends for C, C++,
--      Objective-C, Fortran, OpenMP for C/C++/Fortran, and Ada, as well as
--      libraries for these languages (libstdc++, libgomp,...).
--
--      GCC development is a part of the GNU Project, aiming to improve the
--      compiler used in the GNU system including the GNU/Linux variant.
--    '';
--
--    maintainers = lib.teams.gcc.members;
--
--    platforms = lib.platforms.unix;
-+    inherit (callFile ../common/meta.nix { })
-+      homepage
-+      license
-+      description
-+      longDescription
-+      platforms
-+      maintainers
-+    ;
-     badPlatforms = [ "aarch64-darwin" ];
-   };
- }
-diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
-index 74432b3e3c1c..ae26908a10aa 100644
---- a/pkgs/development/compilers/gcc/9/default.nix
-+++ b/pkgs/development/compilers/gcc/9/default.nix
-@@ -275,22 +275,14 @@ stdenv.mkDerivation ({
-   inherit enableShared enableMultilib;
- 
-   meta = {
--    homepage = "https://gcc.gnu.org/";
--    license = lib.licenses.gpl3Plus;  # runtime support libraries are typically LGPLv3+
--    description = "GNU Compiler Collection, version ${version}";
--
--    longDescription = ''
--      The GNU Compiler Collection includes compiler front ends for C, C++,
--      Objective-C, Fortran, OpenMP for C/C++/Fortran, and Ada, as well as
--      libraries for these languages (libstdc++, libgomp,...).
--
--      GCC development is a part of the GNU Project, aiming to improve the
--      compiler used in the GNU system including the GNU/Linux variant.
--    '';
--
--    maintainers = lib.teams.gcc.members;
--
--    platforms = lib.platforms.unix;
-+    inherit (callFile ../common/meta.nix { })
-+      homepage
-+      license
-+      description
-+      longDescription
-+      platforms
-+      maintainers
-+    ;
-     badPlatforms = [ "aarch64-darwin" ];
-   };
- }
-diff --git a/pkgs/development/compilers/gcc/common/meta.nix b/pkgs/development/compilers/gcc/common/meta.nix
-new file mode 100644
-index 000000000000..84c3dc189b1f
---- /dev/null
-+++ b/pkgs/development/compilers/gcc/common/meta.nix
-@@ -0,0 +1,19 @@
-+{ lib, version, }:
-+
-+with lib; {
-+  homepage = "https://gcc.gnu.org/";
-+  license = licenses.gpl3Plus; # runtime support libraries are typically LGPLv3+
-+  description = "GNU Compiler Collection, version ${version}";
-+  longDescription = ''
-+    The GNU Compiler Collection includes compiler front ends for C, C++,
-+    Objective-C, Fortran, OpenMP for C/C++/Fortran, and Ada, as well as
-+    libraries for these languages (libstdc++, libgomp,...).
-+
-+    GCC development is a part of the GNU Project, aiming to improve the
-+    compiler used in the GNU system including the GNU/Linux variant.
-+  '';
-+
-+  platforms = platforms.unix;
-+  maintainers = if versionOlder version "5" then [ maintainers.veprbl ] else teams.gcc.members;
-+
-+}
+* allow local networking on darwin to fix tests
+* skip plugin tests on darwin as well as linux
+* add a passthrough test
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215752
+base-commit: 40ebfaedf09c1cb64f1123cfd5c42411f4a47391
