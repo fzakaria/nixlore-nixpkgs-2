@@ -1,15 +1,27 @@
-From: "jbgosselin" <jbgosselin@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] gimme-aws-creds: init at 2.5.0
-Date: Sat, 11 Feb 2023 12:57:42 +0000
-Message-ID: <206598.c1426761144@nixpkgs.nixlore.dev>
-In-Reply-To: <206598@nixpkgs.nixlore.dev>
-References: <206598@nixpkgs.nixlore.dev>
+Date: Sat, 11 Feb 2023 17:25:07 +0000
+Message-ID: <206598.rc1103667878@nixpkgs.nixlore.dev>
+In-Reply-To: <206598.rc1102010622@nixpkgs.nixlore.dev>
+References: <206598@nixpkgs.nixlore.dev> <206598.rc1102010622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206598#issuecomment-1426761144
-X-GitHub-Login: jbgosselin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206598#discussion_r1103667878
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 & @nrdxp Thanks for the reviews, I addressed your comments.
+> diff --git a/pkgs/tools/admin/gimme-aws-creds/default.nix b/pkgs/tools/admin/gimme-aws-creds/default.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +        src = self.fetchPypi {
+> +          inherit (oldAttrs) pname;
+> +          inherit version;
+> +          hash = "sha256-tF6JphCc/Lfxu1E3dqotZAjpXEgi+DolORi5RAg0Zuw=";
+> +        };
+> +      });
+> +
+> +      okta = super.okta.overridePythonAttrs (oldAttrs: rec {
+
+No I just wanted to make sure there was a good reason. I think your reasoning sounds fine.
