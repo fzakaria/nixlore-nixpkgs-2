@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_aerc:_0.13.0_=E2=86=92_0.14.0?=
-Date: Fri, 10 Feb 2023 18:26:08 +0000
-Message-ID: <209069.merged.1676053568@nixpkgs.nixlore.dev>
-In-Reply-To: <209069@nixpkgs.nixlore.dev>
-References: <209069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add defaultMimeTypes option
+Date: Sat, 11 Feb 2023 17:57:00 +0000
+Message-ID: <209184.c1426838525@nixpkgs.nixlore.dev>
+In-Reply-To: <209184@nixpkgs.nixlore.dev>
+References: <209184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209069
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209184#issuecomment-1426838525
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ee505ea6458c5ec5a2a0846b2a0845a75a4cd16.
+Thank you for the contribution, I see that @SuperSandro2000 made a similar one, can you work together towards this semantic change?
