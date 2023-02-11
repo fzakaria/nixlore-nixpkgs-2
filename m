@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages: Improve unsupported throws
-Date: Sat, 11 Feb 2023 18:12:07 +0000
-Message-ID: <215721.r1294599643@nixpkgs.nixlore.dev>
-In-Reply-To: <215721@nixpkgs.nixlore.dev>
-References: <215721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] harePackages: update
+Date: Sat, 11 Feb 2023 18:19:36 +0000
+Message-ID: <215613.merged.1676139576@nixpkgs.nixlore.dev>
+In-Reply-To: <215613@nixpkgs.nixlore.dev>
+References: <215613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215721#pullrequestreview-1294599643
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215613
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Merged into master as a0d1646738c70f8e50ab839a2895fdd4f24bcb2e.
