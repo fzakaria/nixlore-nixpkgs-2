@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stylua: 0.16.0 -> 0.16.1
-Date: Sat, 11 Feb 2023 10:12:19 +0000
-Message-ID: <215742.merged.1676110339@nixpkgs.nixlore.dev>
-In-Reply-To: <215742@nixpkgs.nixlore.dev>
-References: <215742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add artemis
+Date: Sat, 11 Feb 2023 10:13:54 +0000
+Message-ID: <215735.r1294491127@nixpkgs.nixlore.dev>
+In-Reply-To: <215735@nixpkgs.nixlore.dev>
+References: <215735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215742
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215735#pullrequestreview-1294491127
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5530aba13caff5a4f41713f1265b754dc2abfd8.
+You typically add yourself as a maintainer in the same PR as creating a new package or updating a package. Adding yourself to the ``maintainer-list`` without adding yourself in the ``meta.maintainers`` field of a package/module has no effect AFAIK.
