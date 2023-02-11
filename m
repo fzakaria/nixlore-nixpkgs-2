@@ -1,15 +1,28 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ydotool: 1.0.3 -> 1.0.4
-Date: Sat, 11 Feb 2023 21:20:41 +0000
-Message-ID: <215849.merged.1676150441@nixpkgs.nixlore.dev>
-In-Reply-To: <215849@nixpkgs.nixlore.dev>
-References: <215849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] subtitleedit: init at 3.6.11
+Date: Sat, 11 Feb 2023 21:20:46 +0000
+Message-ID: <215877.rc1103698767@nixpkgs.nixlore.dev>
+In-Reply-To: <215877.patch.6c07e1b78c5a@nixpkgs.nixlore.dev>
+References: <215877@nixpkgs.nixlore.dev> <215877.patch.6c07e1b78c5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215849
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215877#discussion_r1103698767
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d87734c880d704f6ee13e5c0fe835b98918c34e.
+> diff --git a/pkgs/applications/video/subtitleedit/default.nix b/pkgs/applications/video/subtitleedit/default.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +, tesseract4
+> +}:
+> +
+> +let
+> +  makeBinPath = lib.makeBinPath;
+> +  makeLibraryPath = lib.makeLibraryPath;
+> +  replaceStrings = lib.replaceStrings;
+> +in
+
+```suggestion
+```
