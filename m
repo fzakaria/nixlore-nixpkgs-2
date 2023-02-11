@@ -1,12 +1,12 @@
 From: "jbgosselin" <jbgosselin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] gimme-aws-creds: init at 2.5.0
-Date: Sat, 11 Feb 2023 12:34:53 +0000
-Message-ID: <206598.rc1103619805@nixpkgs.nixlore.dev>
-In-Reply-To: <206598.rc1102010622@nixpkgs.nixlore.dev>
-References: <206598@nixpkgs.nixlore.dev> <206598.rc1102010622@nixpkgs.nixlore.dev>
+Date: Sat, 11 Feb 2023 12:38:54 +0000
+Message-ID: <206598.rc1103620167@nixpkgs.nixlore.dev>
+In-Reply-To: <206598.rc1102021987@nixpkgs.nixlore.dev>
+References: <206598@nixpkgs.nixlore.dev> <206598.rc1102021987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206598#discussion_r1103619805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206598#discussion_r1103620167
 X-GitHub-Login: jbgosselin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/admin/gimme-aws-creds/default.nix b/pkgs/tools/admin/gimme-aws-creds/default.nix
 > @@ -0,0 +1,106 @@
 > [...]
-> +        src = self.fetchPypi {
-> +          inherit (oldAttrs) pname;
-> +          inherit version;
-> +          hash = "sha256-tF6JphCc/Lfxu1E3dqotZAjpXEgi+DolORi5RAg0Zuw=";
-> +        };
-> +      });
+> +    ctap-keyring-device
+> +    requests
+> +    okta
+> +  ];
 > +
-> +      okta = super.okta.overridePythonAttrs (oldAttrs: rec {
+> +  checkInputs = [
+> +    pytestCheckHook
+> +    nose
 
-If it's the wrong way to do it, I would gladly modify that.
+Yes the tests requires `nose`
