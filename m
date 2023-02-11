@@ -1,22 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AtaraxiaSjel" <AtaraxiaSjel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tvnamer: fix building on all platforms
-Date: Sat, 11 Feb 2023 00:55:48 +0000
-Message-ID: <215749.rc1103453501@nixpkgs.nixlore.dev>
-In-Reply-To: <215749.patch.2b0ebb5909a6@nixpkgs.nixlore.dev>
-References: <215749@nixpkgs.nixlore.dev> <215749.patch.2b0ebb5909a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter: 3.3.8 -> 3.7.3
+Date: Sat, 11 Feb 2023 00:56:49 +0000
+Message-ID: <215754.c1426541369@nixpkgs.nixlore.dev>
+In-Reply-To: <215754@nixpkgs.nixlore.dev>
+References: <215754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215749#discussion_r1103453501
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215754#issuecomment-1426541369
+X-GitHub-Login: AtaraxiaSjel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/tvnamer/default.nix b/pkgs/tools/misc/tvnamer/default.nix
-> @@ -1,5 +1,6 @@
->  { lib
->  , python3
-> +, python3Packages
+Result of `nixpkgs-review pr 215754` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-```
+  3 packages built:
+
+- flutter
+- hover
+- yubioath-flutter
