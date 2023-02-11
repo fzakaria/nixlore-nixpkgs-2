@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.torch-bin: correct meta.platforms
-Date: Sat, 11 Feb 2023 23:47:31 +0000
-Message-ID: <215872.merged.1676159251@nixpkgs.nixlore.dev>
-In-Reply-To: <215872@nixpkgs.nixlore.dev>
-References: <215872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Small fixups
+Date: Sat, 11 Feb 2023 23:49:28 +0000
+Message-ID: <215860.rc1103712068@nixpkgs.nixlore.dev>
+In-Reply-To: <215860.rc1103690933@nixpkgs.nixlore.dev>
+References: <215860@nixpkgs.nixlore.dev> <215860.rc1103690933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215872
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215860#discussion_r1103712068
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4d4d72b8c99aefbc302f9246e4684e6f398b04f.
+> diff --git a/pkgs/applications/emulators/dosbox-staging/default.nix b/pkgs/applications/emulators/dosbox-staging/default.nix
+> @@ -110,10 +110,13 @@ stdenv.mkDerivation rec {
+> [...]
+>        practices.
+>      '';
+> -    license = licenses.gpl2Plus;
+> -    maintainers = with maintainers; [ joshuafern AndersonTorres ];
+> -    platforms = platforms.unix;
+> +    changelog = "https://github.com/dosbox-staging/dosbox-staging/releases/tag/v${self.version}";
+> +    license = lib.licenses.gpl2Plus;
+> +    maintainers = builtins.attrValues {
+
+Getting rid of `with`.
