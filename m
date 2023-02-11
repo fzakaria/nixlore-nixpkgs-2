@@ -1,49 +1,43 @@
-From: =?utf-8?q?Moritz_B=C3=B6hme?= <mail@moritzboeh.me>
+From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synology-drive-client: 3.2.0 -> 3.2.1
-Date: Sat, 11 Feb 2023 16:29:00 +0000
-Message-ID: <215850.patch.6dc06cb28234@nixpkgs.nixlore.dev>
-In-Reply-To: <215850@nixpkgs.nixlore.dev>
-References: <215850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: 10.2.2 -> 10.2.3
+Date: Sat, 11 Feb 2023 16:47:51 +0000
+Message-ID: <215597.c1426820624@nixpkgs.nixlore.dev>
+In-Reply-To: <215597@nixpkgs.nixlore.dev>
+References: <215597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215850/commits/6dc06cb28234e73ce14c30d291b1bf9bd8802aa4
-X-GitHub-Login: MoritzBoehme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215597#issuecomment-1426820624
+X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/synology-drive-client/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> `> Task :Decompiler:compileSleighMac_arm_64ExecutableSleighCpp FAILED`
 
-diff --git a/pkgs/applications/networking/synology-drive-client/default.nix b/pkgs/applications/networking/synology-drive-client/default.nix
-index dea70ffacdce..850692f18547 100644
---- a/pkgs/applications/networking/synology-drive-client/default.nix
-+++ b/pkgs/applications/networking/synology-drive-client/default.nix
-@@ -2,7 +2,7 @@
- let
-   pname = "synology-drive-client";
-   baseUrl = "https://global.download.synology.com/download/Utility/SynologyDriveClient";
--  version = "3.2.0-13258";
-+  version = "3.2.1-13272";
-   buildNumber = with lib; last (splitString "-" version);
-   meta = with lib; {
-     description = "Desktop application to synchronize files and folders between the computer and the Synology Drive server.";
-@@ -29,7 +29,7 @@ let
- 
-     src = fetchurl {
-       url = "${baseUrl}/${version}/Ubuntu/Installer/x86_64/synology-drive-client-${buildNumber}.x86_64.deb";
--      sha256 = "sha256-jnMwhirZphguW+hluhzD9aXDTQ9RuJgAtjh+Iy23c3w=";
-+      sha256 = "sha256-olORBipyAv3jYQ7Gv8i4dHoCAdMcTcJR72/UYCPAVt0=";
-     };
- 
-     nativeBuildInputs = [ autoPatchelfHook dpkg ];
-@@ -59,7 +59,7 @@ let
- 
-     src = fetchurl {
-       url = "${baseUrl}/${version}/Mac/Installer/synology-drive-client-${buildNumber}.dmg";
--      sha256 = "0hv0vgbvgqhzayc4przqhnkyvsykhw40hrwk6imvla00nix853wy";
-+      sha256 = "sha256-oNo/2Fim63xiWiVuY99Q18dHOPHydQJr7C9tib8LLOE=";
-     };
- 
-     nativeBuildInputs = [ cpio xar undmg ];
+Well that's fun. It's trying to build the arm64 version of the binaries, and failing when importing headers, like:
+
+```
+In file included from /private/tmp/nix-build-ghidra-10.2.3.drv-0/source/Ghidra/Features/Decompiler/src/decompile/cpp/types.h:22:
+In file included from /nix/store/8p1kax7r4mljm5zc7q2z775qp0pp82c4-libcxx-11.1.0-dev/include/c++/v1/cstdint:144:
+In file included from /nix/store/8p1kax7r4mljm5zc7q2z775qp0pp82c4-libcxx-11.1.0-dev/include/c++/v1/stdint.h:123:
+In file included from /nix/store/ifsryrawz48d3g4am68kcm8mf0xy6i5j-clang-11.1.0-lib/lib/clang/11.1.0/include/stdint.h:52:
+In file included from /nix/store/xma9cryla3v8gmsmjjgcsh6wy3nd2r7b-Libsystem-1238.60.2/include/stdint.h:52:
+In file included from /nix/store/xma9cryla3v8gmsmjjgcsh6wy3nd2r7b-Libsystem-1238.60.2/include/sys/_types.h:32:
+/nix/store/xma9cryla3v8gmsmjjgcsh6wy3nd2r7b-Libsystem-1238.60.2/include/sys/cdefs.h:761:2: error: Unsupported architecture
+#error Unsupported architecture
+```
+
+or
+
+```
+In file included from /private/tmp/nix-build-ghidra-10.2.3.drv-0/source/Ghidra/Features/Decompiler/src/decompile/cpp/types.h:22:
+In file included from /nix/store/8p1kax7r4mljm5zc7q2z775qp0pp82c4-libcxx-11.1.0-dev/include/c++/v1/cstdint:144:
+In file included from /nix/store/8p1kax7r4mljm5zc7q2z775qp0pp82c4-libcxx-11.1.0-dev/include/c++/v1/stdint.h:123:
+In file included from /nix/store/ifsryrawz48d3g4am68kcm8mf0xy6i5j-clang-11.1.0-lib/lib/clang/11.1.0/include/stdint.h:52:
+In file included from /nix/store/xma9cryla3v8gmsmjjgcsh6wy3nd2r7b-Libsystem-1238.60.2/include/stdint.h:52:
+/nix/store/xma9cryla3v8gmsmjjgcsh6wy3nd2r7b-Libsystem-1238.60.2/include/sys/_types.h:55:9: error: unknown type name '__int64_t'
+typedef __int64_t       __darwin_blkcnt_t;      /* total blocks */
+        ^
+```
+
+Maybe I need a newer version of the SDK?
