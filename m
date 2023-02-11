@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] celeste: init at 0.4.6
-Date: Sat, 11 Feb 2023 01:23:02 +0000
-Message-ID: <215626.rc1103467308@nixpkgs.nixlore.dev>
-In-Reply-To: <215626.rc1103417165@nixpkgs.nixlore.dev>
-References: <215626@nixpkgs.nixlore.dev> <215626.rc1103417165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss_esr: 3.79.3 -> 3.79.4
+Date: Sat, 11 Feb 2023 01:23:47 +0000
+Message-ID: <215683.merged.1676078627@nixpkgs.nixlore.dev>
+In-Reply-To: <215683@nixpkgs.nixlore.dev>
+References: <215683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215626#discussion_r1103467308
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215683
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sync/celeste/default.nix b/pkgs/applications/networking/sync/celeste/default.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +    pushd $cargoDepsCopy/librclone
-> +    oldHash=$(sha256sum src/lib.rs | cut -d " " -f 1)
-> +    patch -p1 < ${librclone-mismatched-types-patch}
-> +    substituteInPlace .cargo-checksum.json \
-> +      --replace $oldHash $(sha256sum src/lib.rs | cut -d " " -f 1)
-> +    popd
-> +  '';
-> +
-
-What's preferred? @figsoda's `-p` or upstreams `--bin`?
+Merged into staging as af976a9d5666bfdb6496d69abc65fc9529eaf3d5.
