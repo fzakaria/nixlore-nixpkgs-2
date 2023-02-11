@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: 0.0.26-14684-8652b7d35 -> 0.0.26-14702-cfb788941
+Subject: Re: [PATCH 0/1] extra-cmake-modules: use a better homepage
 Date: Sat, 11 Feb 2023 05:23:07 +0000
-Message-ID: <215579.merged.1676092987@nixpkgs.nixlore.dev>
-In-Reply-To: <215579@nixpkgs.nixlore.dev>
-References: <215579@nixpkgs.nixlore.dev>
+Message-ID: <215743.c1426620894@nixpkgs.nixlore.dev>
+In-Reply-To: <215743@nixpkgs.nixlore.dev>
+References: <215743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215579
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215743#issuecomment-1426620894
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6140ff35a49d455a92c4bc66560d9e4328d281f2.
+Successfully created backport PR for `release-22.11`:
+- #215769
