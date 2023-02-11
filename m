@@ -1,17 +1,44 @@
-From: "YellowOnion" <YellowOnion@users.noreply.github.com>
+From: "puppe" <puppe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libva1-minimal on unstable
-Date: Fri, 10 Feb 2023 23:57:15 +0000
-Message-ID: <215664.c1426506435@nixpkgs.nixlore.dev>
-In-Reply-To: <215664@nixpkgs.nixlore.dev>
-References: <215664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/paperless: download NLTK data
+Date: Sat, 11 Feb 2023 00:00:35 +0000
+Message-ID: <215750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215664#issuecomment-1426506435
-X-GitHub-Login: YellowOnion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215750
+X-GitHub-Login: puppe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According nixpkgs shows steam pulls `pkgsi686Linux.libva`, but the versions don't match, I will grant you that it's probably nixos-enter being shit at seting up the right environment for builds (since I'm having issues booting the system), but I still don't understand why it's not just pulling from the cache unless it 1: never builds it, or 2: fails to build and the cache is a problem.
+###### Description of changes
 
-it's just `programs.steam.enable = true` in my nixos config, and it's only just recently stopped working, atleast for this system.
+Since version 1.10.0 paperless-ngx depends on the NLTK library which is
+used to pre-process data for machine learning. NLTK needs certain
+data for stemming, stopword removal etc. This data has to be downloaded
+first. This pull request introduces a new systemd service that does the
+downloading.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [ ] ~~[23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)~~
+  - [ ] ~~(Package updates) Added a release notes entry if the change is major or breaking~~
+  - [ ] ~~(Module updates) Added a release notes entry if the change is significant~~
+  - [ ] ~~(Module addition) Added a release notes entry if adding a new NixOS module~~
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215750
+base-commit: d06389c98d6932a298d738df8a89b6b26e6b4763
