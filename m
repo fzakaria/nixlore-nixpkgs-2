@@ -1,39 +1,39 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_python3Packages.isort:_5.11.4_=E2=86=92_5.12.0?=
-Date: Sat, 11 Feb 2023 19:12:25 +0000
-Message-ID: <215863.patch.a88d103bfcf5@nixpkgs.nixlore.dev>
-In-Reply-To: <215863@nixpkgs.nixlore.dev>
-References: <215863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages: Improve unsupported throws
+Date: Sat, 11 Feb 2023 19:12:29 +0000
+Message-ID: <215721.c1426856654@nixpkgs.nixlore.dev>
+In-Reply-To: <215721@nixpkgs.nixlore.dev>
+References: <215721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215863/commits/a88d103bfcf52561b74ee8d23647ef6886664df1
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215721#issuecomment-1426856654
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/isort/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Because only hydra cares for that attribute and when you try to build a package where your system is not part of `meta.platforms` you'll get an evaluation error for the `src`. Not sure if that is better?
 
-diff --git a/pkgs/development/python-modules/isort/default.nix b/pkgs/development/python-modules/isort/default.nix
-index d51e41448548..1b0ec627d3c7 100644
---- a/pkgs/development/python-modules/isort/default.nix
-+++ b/pkgs/development/python-modules/isort/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "isort";
--  version = "5.11.4";
-+  version = "5.12.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "PyCQA";
-     repo = "isort";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-1x0rhQOr6pPFuHtbYSCR10tXeDTGwf47ek49wBmJP+I=";
-+    sha256 = "sha256-8ija4xWWZuYkElXLdziV7ulN8dubIsChcZQ5dx9hfO0=";
-   };
- 
-   nativeBuildInputs = [
+That's not true. If `meta.platforms = [ "aarch64-darwin" "x86_64-darwin" "x86_64-linux" ]` then the error message is
+```
+$ nix-build -A tts --system aarch64-linux
+error: Package ‘python3.10-torch-1.13.1’ in /home/rschuetz/devel/nixpkgs/pkgs/development/python-modules/torch/bin.nix:71 is not supported on ‘aarch64-linux’, refusing to evaluate.
+
+       a) To temporarily allow packages that are unsupported for this system, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+
+        Note: For `nix shell`, `nix build`, `nix develop` or any other Nix 2.4+
+        (Flake) command, `--impure` must be passed in order to read this
+        environment variable.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowUnsupportedSystem = true; }
+       in configuration.nix to override this.
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowUnsupportedSystem = true; }
+       to ~/.config/nixpkgs/config.nix.
+```
+The problem is that `python3Packages.tts` sets `meta.platforms` to too broad a value.
