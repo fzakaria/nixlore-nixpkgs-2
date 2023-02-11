@@ -1,34 +1,29 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtest: ensure C++17 support for aarch64
-Date: Sat, 11 Feb 2023 04:00:30 +0000
-Message-ID: <215767.patch.f93575888a9a@nixpkgs.nixlore.dev>
-In-Reply-To: <215767@nixpkgs.nixlore.dev>
-References: <215767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] celeste: init at 0.4.6
+Date: Sat, 11 Feb 2023 04:08:33 +0000
+Message-ID: <215626.rc1103510036@nixpkgs.nixlore.dev>
+In-Reply-To: <215626.rc1103499573@nixpkgs.nixlore.dev>
+References: <215626@nixpkgs.nixlore.dev> <215626.rc1103499573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215767/commits/f93575888a9a1649459cd8461b35dafc147a7f61
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215626#discussion_r1103510036
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gtest/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/sync/celeste/default.nix b/pkgs/applications/networking/sync/celeste/default.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +  # Upstream does the same: https://github.com/hwittenborn/celeste/blob/765dfa2/justfile#L1-L3
+> +  cargoBuildFlags = [ "--bin" "celeste-tray" ];
+> +  postConfigure = ''
+> +    cargoBuildHook
+> +    cargoBuildFlags=
+> +  '';
+> +
+> +  RUSTC_BOOTSTRAP = 1;
 
-diff --git a/pkgs/development/libraries/gtest/default.nix b/pkgs/development/libraries/gtest/default.nix
-index 8e60c08d3600..d4815c7aedc4 100644
---- a/pkgs/development/libraries/gtest/default.nix
-+++ b/pkgs/development/libraries/gtest/default.nix
-@@ -21,7 +21,10 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [
-     "-DBUILD_SHARED_LIBS=ON"
--  ] ++ lib.optionals (stdenv.cc.isClang && (lib.versionOlder stdenv.cc.version "16.0")) [
-+  ] ++ lib.optionals (
-+    (stdenv.cc.isGNU && (lib.versionOlder stdenv.cc.version "11.0"))
-+    || (stdenv.cc.isClang && (lib.versionOlder stdenv.cc.version "16.0"))
-+  ) [
-     # Enable C++17 support
-     # https://github.com/google/googletest/issues/3081
-     "-DCMAKE_CXX_STANDARD=17"
+Yay, subjectivity. 😕 something something style guide something something.
+
+@dotlambda I was going to take a final look at this tomorrow, though if you're fine with just @figsoda's review, feel free to merge.
