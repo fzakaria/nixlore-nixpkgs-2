@@ -1,19 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zef: 0.15.0 -> 0.16.0
-Date: Sat, 11 Feb 2023 04:29:15 +0000
-Message-ID: <215725.c1426610864@nixpkgs.nixlore.dev>
-In-Reply-To: <215725@nixpkgs.nixlore.dev>
-References: <215725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgtop: init at 2.4.1
+Date: Sat, 11 Feb 2023 04:29:21 +0000
+Message-ID: <215632.merged.1676089761@nixpkgs.nixlore.dev>
+In-Reply-To: <215632@nixpkgs.nixlore.dev>
+References: <215632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215725#issuecomment-1426610864
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215632
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215725` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- zef
+Merged into master as 616743a4c24511998558e939272130793ac5ed59.
