@@ -1,16 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v8_8_x: mark broken with GCC 12
-Date: Sat, 11 Feb 2023 22:09:20 +0000
-Message-ID: <215862.c1426886629@nixpkgs.nixlore.dev>
-In-Reply-To: <215862@nixpkgs.nixlore.dev>
-References: <215862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] mirakurun: add license
+Date: Sat, 11 Feb 2023 22:09:26 +0000
+Message-ID: <215884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215862#issuecomment-1426886629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215884
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #215883
+Bot-based backport to `release-22.11`, triggered by a label in #215870.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215884
+base-commit: 149f0bd610dac28e5e65129ab3cca61a499e106e
