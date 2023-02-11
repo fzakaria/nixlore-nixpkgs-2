@@ -1,33 +1,19 @@
-From: "Dmitriy Kholkin" <ataraxiadev@ataraxiadev.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fix yubioath for flutter 3.7.3
-Date: Sat, 11 Feb 2023 00:49:42 +0000
-Message-ID: <215754.patch.5deb99bdccbb@nixpkgs.nixlore.dev>
-In-Reply-To: <215754@nixpkgs.nixlore.dev>
-References: <215754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyside2: Add qt3d to buildInputs
+Date: Sat, 11 Feb 2023 00:54:12 +0000
+Message-ID: <215729.c1426540439@nixpkgs.nixlore.dev>
+In-Reply-To: <215729@nixpkgs.nixlore.dev>
+References: <215729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215754/commits/5deb99bdccbbb97e7562dee4ba8a3ee3021688e6
-X-GitHub-Login: AtaraxiaSjel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215729#issuecomment-1426540439
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/yubioath-flutter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Regarding the build failures:
+* `python311Packages.pyside2` and friends were never supported because [upstream does not support Python > 3.10](https://bugreports.qt.io/browse/PYSIDE-1864). I've taken the liberty of disabling pyside2 for Python 3.11 and later. It looks like the Red Hat folks backported some patches (see [the bug report](https://bugzilla.redhat.com/show_bug.cgi?id=2025599), but I'm not sure whether that's worth the hassle).
+* `python310Packages.napari` was previously broken (upstream requires `napari-svg>=0.1.6`, but we only have `0.1.5` at the moment
 
-diff --git a/pkgs/applications/misc/yubioath-flutter/default.nix b/pkgs/applications/misc/yubioath-flutter/default.nix
-index dde9f3b69862..f1ef9521165b 100644
---- a/pkgs/applications/misc/yubioath-flutter/default.nix
-+++ b/pkgs/applications/misc/yubioath-flutter/default.nix
-@@ -10,8 +10,8 @@
- }:
- let
-   vendorHashes = {
--    x86_64-linux = "sha256-Upe0cEDG02RJD50Ht9VNMwkelsJHX8zOuJZssAhMuMY=";
--    aarch64-linux = "sha256-lKER4+gcyFqnCvgBl/qdVBCbUpocWUnXGLXsX82MSy4=";
-+    x86_64-linux = "sha256-eTpbccqcCliejc0SHzj7YS8D2+WZmcmSJVPhV46IX+U=";
-+    aarch64-linux = "sha256-76NiHYAUu25dMsyCgj8hIq6Kd+uHT3PHZLiCraHpMSE=";
-   };
- in
- flutter.mkFlutterApp rec {
+In summary, there are no new build failures due to this PR.
