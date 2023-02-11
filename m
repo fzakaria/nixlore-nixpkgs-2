@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v8_8_x: mark broken with GCC 12
-Date: Sat, 11 Feb 2023 20:20:22 +0000
-Message-ID: <215862.merged.1676146822@nixpkgs.nixlore.dev>
-In-Reply-To: <215862@nixpkgs.nixlore.dev>
-References: <215862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Small fixups
+Date: Sat, 11 Feb 2023 20:21:02 +0000
+Message-ID: <215860.rc1103690933@nixpkgs.nixlore.dev>
+In-Reply-To: <215860.patch.cb534023c0ee@nixpkgs.nixlore.dev>
+References: <215860@nixpkgs.nixlore.dev> <215860.patch.cb534023c0ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215862
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215860#discussion_r1103690933
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 519f9b3d298e84a6ad2efda06d166203681cac33.
+> diff --git a/pkgs/applications/emulators/dosbox-staging/default.nix b/pkgs/applications/emulators/dosbox-staging/default.nix
+> @@ -110,10 +110,13 @@ stdenv.mkDerivation rec {
+> [...]
+>        practices.
+>      '';
+> -    license = licenses.gpl2Plus;
+> -    maintainers = with maintainers; [ joshuafern AndersonTorres ];
+> -    platforms = platforms.unix;
+> +    changelog = "https://github.com/dosbox-staging/dosbox-staging/releases/tag/v${self.version}";
+> +    license = lib.licenses.gpl2Plus;
+> +    maintainers = builtins.attrValues {
+
+why are we doing this?
