@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jordanisaacs" <jordanisaacs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.dash-bootstrap-components: init at version 1.3.0
-Date: Thu, 09 Feb 2023 21:12:35 +0000
-Message-ID: <210068.rc1102029307@nixpkgs.nixlore.dev>
-In-Reply-To: <210068.patch.d43bfac67c2d@nixpkgs.nixlore.dev>
-References: <210068@nixpkgs.nixlore.dev> <210068.patch.d43bfac67c2d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] volantes-cursors: init at 2022-08-27
+Date: Sat, 11 Feb 2023 01:11:43 +0000
+Message-ID: <210309.rc1103463409@nixpkgs.nixlore.dev>
+In-Reply-To: <210309.rc1101855833@nixpkgs.nixlore.dev>
+References: <210309@nixpkgs.nixlore.dev> <210309.rc1101855833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210068#discussion_r1102029307
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210309#discussion_r1103463409
+X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dash-bootstrap-components/default.nix b/pkgs/development/python-modules/dash-bootstrap-components/default.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/data/icons/volantes-cursors/default.nix b/pkgs/data/icons/volantes-cursors/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +    pname = "dash-bootstrap-components";
-> +    inherit version;
-> +    sha256 = "sha256-8S8pn9yRlDxw15UElJNlpiL9nKWihLU1lC31zEecE1Q=";
+> +    rev = "b13a4bbf6bd1d7e85fadf7f2ecc44acc198f8d01";
+> +    hash = "sha256-vJe1S+YHrUBwJSwt2+InTu5ho2FOtz7FjDxu0BIA1Js=";
 > +  };
 > +
-> +  propagatedBuildInputs = [ dash ];
+> +  nativeBuildInputs = [ inkscape xcursorgen ];
 > +
-> +  # No tests in archive
+> +  buildPhase = ''
+> +    make build
 
-Please fetch from github, so we can run the tests https://github.com/facultyai/dash-bootstrap-components/tree/main/tests
+Sounds good to me, just curious if you have a link to where it is defined in nixpkgs? Can't seem to find it or any docs on it.
