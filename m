@@ -1,40 +1,65 @@
-From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
+From: =?utf-8?q?Moritz_B=C3=B6hme?= <mail@moritzboeh.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rofi-bluetooth: unstable-2021-03-05 -> unstable-2023-02-03
-Date: Sat, 11 Feb 2023 16:17:09 +0000
-Message-ID: <215847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rofi-bluetooth: unstable-2021-03-05 -> unstable-2023-02-03
+Date: Sat, 11 Feb 2023 16:17:10 +0000
+Message-ID: <215847.patch.98e5666672a0@nixpkgs.nixlore.dev>
+In-Reply-To: <215847@nixpkgs.nixlore.dev>
+References: <215847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215847/commits/98e5666672a02e8f48cb348aa94f3a10ed603897
 X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update rofi-bluetooth to newest version and give users the option to use wayland supported rofi fork (disabled by default).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Update rofi-bluetooth to newest version and give users the option to
+use wayland supported rofi fork (disabled by default).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215847
-base-commit: 6711f48e005983e23ce88e4c4250ebb8a3b489e1
+ pkgs/applications/misc/rofi-bluetooth/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/misc/rofi-bluetooth/default.nix b/pkgs/applications/misc/rofi-bluetooth/default.nix
+index ed80e5d5af0e..d9824ca9977a 100644
+--- a/pkgs/applications/misc/rofi-bluetooth/default.nix
++++ b/pkgs/applications/misc/rofi-bluetooth/default.nix
+@@ -2,20 +2,19 @@
+ , stdenv
+ , fetchFromGitHub
+ , makeWrapper
+-, rofi-unwrapped
+ , bluez
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "rofi-bluetooth";
+-  version = "unstable-2021-03-05";
++  version = "unstable-2023-02-03";
+ 
+   src = fetchFromGitHub {
+     owner = "nickclyde";
+-    repo = "rofi-bluetooth";
++    repo = finalAttrs.pname;
+     # https://github.com/nickclyde/rofi-bluetooth/issues/19
+-    rev = "893db1f2b549e7bc0e9c62e7670314349a29cdf2";
+-    sha256 = "sha256-3oROJKEQCuSnLfbJ+JSSc9hcmJTPrLHRQJsrUcaOMss=";
++    rev = "9d91c048ff129819f4c6e9e48a17bd54343bbffb";
++    sha256 = "sha256-1Xe3QFThIvJDCUznDP5ZBzwZEMuqmxpDIV+BcVvQDG8=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -26,7 +25,7 @@ stdenv.mkDerivation rec {
+     install -D --target-directory=$out/bin/ ./rofi-bluetooth
+ 
+     wrapProgram $out/bin/rofi-bluetooth \
+-      --prefix PATH ":" ${lib.makeBinPath [ rofi-unwrapped bluez ] }
++      --prefix PATH ":" ${lib.makeBinPath [ bluez ] }
+ 
+     runHook postInstall
+   '';
+@@ -38,4 +37,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ MoritzBoehme ];
+     platforms = platforms.linux;
+   };
+-}
++})
