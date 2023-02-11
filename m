@@ -1,27 +1,41 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] celeste: init at 0.4.6
-Date: Sat, 11 Feb 2023 03:41:45 +0000
-Message-ID: <215626.rc1103501007@nixpkgs.nixlore.dev>
-In-Reply-To: <215626.rc1103499573@nixpkgs.nixlore.dev>
-References: <215626@nixpkgs.nixlore.dev> <215626.rc1103499573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] biodiff: 1.0.4 -> 1.1.0
+Date: Sat, 11 Feb 2023 03:43:44 +0000
+Message-ID: <215764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215626#discussion_r1103501007
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215764
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sync/celeste/default.nix b/pkgs/applications/networking/sync/celeste/default.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +  # Upstream does the same: https://github.com/hwittenborn/celeste/blob/765dfa2/justfile#L1-L3
-> +  cargoBuildFlags = [ "--bin" "celeste-tray" ];
-> +  postConfigure = ''
-> +    cargoBuildHook
-> +    cargoBuildFlags=
-> +  '';
-> +
-> +  RUSTC_BOOTSTRAP = 1;
+###### Description of changes
 
-Wouldn't `postPatch` idiomatically go after `src` instead of the inputs?
+Release notes: https://github.com/8051Enthusiast/biodiff/releases/tag/v1.1.0
+Diff: https://github.com/8051Enthusiast/biodiff/compare/v1.0.4...v1.1.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215764
+base-commit: df4ff1aaf8c468845a4318a253db54da4ea4ca3d
