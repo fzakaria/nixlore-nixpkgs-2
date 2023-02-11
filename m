@@ -1,23 +1,23 @@
-From: "joshniemela" <joshniemela@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] julia1.9.0beta2 -> julia1.9.0beta4
-Date: Sat, 11 Feb 2023 12:33:03 +0000
-Message-ID: <215818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pydanfossair: 0.1.0 -> 0.2.0
+Date: Sat, 11 Feb 2023 12:35:35 +0000
+Message-ID: <215819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215818
-X-GitHub-Login: joshniemela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215819
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Diff: https://github.com/JonasPed/pydanfoss-air/compare/v0.1.0...v0.2.0
 
-Updated SHA and version of `1.9.nix` to 1.9.0beta4
+###### Description of changes
 
 ###### Things done
 
 - Built on platform(s)
-  - [ x ] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -36,5 +36,5 @@ Updated SHA and version of `1.9.nix` to 1.9.0beta4
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215818
-base-commit: ab78a72cd0f61531eb4dfeb700ce393aa635a612
+GitHub: https://github.com/NixOS/nixpkgs/pull/215819
+base-commit: 6f7a6e91ad97e838b4b2892fc29cd90f4b163ff4
