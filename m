@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] river: 0.2.3 -> 0.2.4
-Date: Sun, 12 Feb 2023 23:46:03 +0000
-Message-ID: <215709.c1427166725@nixpkgs.nixlore.dev>
-In-Reply-To: <215709@nixpkgs.nixlore.dev>
-References: <215709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Small fixups
+Date: Sun, 12 Feb 2023 23:46:26 +0000
+Message-ID: <215860.rc1103898321@nixpkgs.nixlore.dev>
+In-Reply-To: <215860.rc1103897193@nixpkgs.nixlore.dev>
+References: <215860@nixpkgs.nixlore.dev> <215860.rc1103897193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215709#issuecomment-1427166725
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215860#discussion_r1103898321
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/emulators/dosbox-staging/default.nix b/pkgs/applications/emulators/dosbox-staging/default.nix
+> @@ -20,22 +25,17 @@
+> [...]
+> -, SDL2_image
+> -, SDL2_net
+>  , speexdsp
+> -, stdenv
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (self: {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1820
+Oh boy. This convention was attacked precisely here:
+
+https://github.com/NixOS/nixpkgs/pull/212600#discussion_r1086935759
