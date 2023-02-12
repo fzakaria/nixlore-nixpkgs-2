@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add parsec gaming (desktop streaming)
-Date: Thu, 26 Jan 2023 00:29:50 +0000
-Message-ID: <126581.closed.1674692990@nixpkgs.nixlore.dev>
-In-Reply-To: <126581@nixpkgs.nixlore.dev>
-References: <126581@nixpkgs.nixlore.dev>
+Subject: Re: Cross-compiling SD card image for Rasperry Pi (armv6l) on `nixos-unstable` branch fails
+Date: Sun, 12 Feb 2023 19:41:26 +0000
+Message-ID: <126755.c1427115532@nixpkgs.nixlore.dev>
+In-Reply-To: <126755@nixpkgs.nixlore.dev>
+References: <126755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126581
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126755#issuecomment-1427115532
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/disabling-raspberry-pi-power-led/25397/6
