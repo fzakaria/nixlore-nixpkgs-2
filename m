@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "aaronArinder" <aaronArinder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexget: 3.5.21 -> 3.5.22
-Date: Sun, 12 Feb 2023 02:15:17 +0000
-Message-ID: <215903.merged.1676168117@nixpkgs.nixlore.dev>
-In-Reply-To: <215903@nixpkgs.nixlore.dev>
-References: <215903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Small fixups
+Date: Sun, 12 Feb 2023 02:15:36 +0000
+Message-ID: <215860.rc1103723206@nixpkgs.nixlore.dev>
+In-Reply-To: <215860.patch.cb534023c0ee@nixpkgs.nixlore.dev>
+References: <215860@nixpkgs.nixlore.dev> <215860.patch.cb534023c0ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215903
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215860#discussion_r1103723206
+X-GitHub-Login: aaronArinder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73d4a60d09c5bb4a1781005a05de3a38c0d8d0a5.
+> diff --git a/pkgs/applications/emulators/dosbox-staging/default.nix b/pkgs/applications/emulators/dosbox-staging/default.nix
+> @@ -20,22 +25,17 @@
+> [...]
+>    version = "0.80.1";
+>  
+>    src = fetchFromGitHub {
+> -    owner = pname;
+> -    repo = pname;
+> -    rev = "v${version}";
+> +    owner = "dosbox-staging";
+> +    repo = "dosbox-staging";
+
+why not use `pname`?
