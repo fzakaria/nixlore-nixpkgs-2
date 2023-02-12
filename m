@@ -1,45 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coder: 0.16.0 -> 0.17.1
-Date: Sun, 12 Feb 2023 21:49:44 +0000
-Message-ID: <216067.patch.fa5d5ba318dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: 0.16.0 -> 0.17.1
+Date: Sun, 12 Feb 2023 21:50:22 +0000
+Message-ID: <216067.r1294789324@nixpkgs.nixlore.dev>
 In-Reply-To: <216067@nixpkgs.nixlore.dev>
 References: <216067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216067/commits/fa5d5ba318dcbf1986104d0520f023893a80d231
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216067#pullrequestreview-1294789324
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/coder/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/coder/default.nix b/pkgs/development/tools/coder/default.nix
-index 30d22bc183dc..e5f017de1e1e 100644
---- a/pkgs/development/tools/coder/default.nix
-+++ b/pkgs/development/tools/coder/default.nix
-@@ -5,19 +5,19 @@
- }:
- buildGoModule rec {
-   pname = "coder";
--  version = "0.16.0";
-+  version = "0.17.1";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-3rGpyJzGkZYUEvKKDzj2I5sqrUImmmX7cXWM9UClPLY=";
-+    hash = "sha256-FHBaefwSGZXwn1jdU7zK8WhwjarknvyeUJTlhmk/hPM=";
-   };
- 
-   # integration tests require network access
-   doCheck = false;
- 
--  vendorHash = "sha256-bb9jBno7elO6qKGjacpX3rxgrpJpGpTxMQtdBYjBzMk=";
-+  vendorHash = "sha256-+AvmJkZCFovE2+5Lg98tUvA7f2kBHUMzhl5IyrEGuy8=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
