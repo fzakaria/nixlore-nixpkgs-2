@@ -1,40 +1,60 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paperwork: 2.1.1 -> 2.1.2
-Date: Sun, 12 Feb 2023 13:08:45 +0000
-Message-ID: <215982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paperwork: 2.1.1 -> 2.1.2
+Date: Sun, 12 Feb 2023 13:08:46 +0000
+Message-ID: <215982.patch.9466cb1ca959@nixpkgs.nixlore.dev>
+In-Reply-To: <215982@nixpkgs.nixlore.dev>
+References: <215982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215982/commits/9466cb1ca95909f5d9258958ddd41c3f8ac2836a
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 changelog: https://forum.openpaper.work/t/paperwork-2-1-2/281/1
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215982
-base-commit: 85bba0058335e5af723b3421211002c6feeec156
+ pkgs/applications/office/paperwork/paperwork-shell.nix | 2 ++
+ pkgs/applications/office/paperwork/src.nix             | 4 ++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/paperwork/paperwork-shell.nix b/pkgs/applications/office/paperwork/paperwork-shell.nix
+index ee621df4d837..ca6cab2c1e4f 100644
+--- a/pkgs/applications/office/paperwork/paperwork-shell.nix
++++ b/pkgs/applications/office/paperwork/paperwork-shell.nix
+@@ -11,6 +11,7 @@
+ , fabulous
+ , getkey
+ , psutil
++, shared-mime-info
+ 
+ , pkgs
+ }:
+@@ -39,6 +40,7 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
++    shared-mime-info
+     openpaperwork-gtk
+   ];
+ 
+diff --git a/pkgs/applications/office/paperwork/src.nix b/pkgs/applications/office/paperwork/src.nix
+index 980a4aabf7ab..6323c2c417b8 100644
+--- a/pkgs/applications/office/paperwork/src.nix
++++ b/pkgs/applications/office/paperwork/src.nix
+@@ -1,13 +1,13 @@
+ {fetchFromGitLab}:
+ rec {
+-  version = "2.1.1";
++  version = "2.1.2";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     repo = "paperwork";
+     group = "World";
+     owner = "OpenPaperwork";
+     rev = version;
+-    sha256 = "2M2eMP54F3RRDMBuAZ1gBiBoMmTRJaHTUwtTjj4ZU+4=";
++    sha256 = "/5k+zUtTE+Dr879xbHDCAYrqlEJLsbkcRSG3GbA/PCg=";
+   };
+   sample_documents = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
