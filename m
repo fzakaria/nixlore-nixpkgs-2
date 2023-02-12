@@ -1,40 +1,40 @@
-From: "Mikael Voss" <mvs@nyantec.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] admin-fe: 2022-09-10 -> 2023-02-11
-Date: Sun, 12 Feb 2023 22:11:04 +0000
-Message-ID: <216072.patch.7cccc07ab2ac@nixpkgs.nixlore.dev>
-In-Reply-To: <216072@nixpkgs.nixlore.dev>
-References: <216072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] saleae-logic-2: 2.4.3 -> 2.4.6
+Date: Sun, 12 Feb 2023 22:14:12 +0000
+Message-ID: <216073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216072/commits/7cccc07ab2acf7e3935c3673d2a8df54762ba7b5
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216073
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/akkoma/admin-fe/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/akkoma/admin-fe/default.nix b/pkgs/servers/akkoma/admin-fe/default.nix
-index 9b75d1e0dbcf..40c267b00ef6 100644
---- a/pkgs/servers/akkoma/admin-fe/default.nix
-+++ b/pkgs/servers/akkoma/admin-fe/default.nix
-@@ -7,14 +7,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "admin-fe";
--  version = "unstable-2022-09-10";
-+  version = "unstable-2023-02-11";
- 
-   src = fetchFromGitea {
-     domain = "akkoma.dev";
-     owner = "AkkomaGang";
-     repo = "admin-fe";
--    rev = "e094e12c3ecb540df839fdf20c5a03d10454fcad";
--    hash = "sha256-dqkW8p4x+5z1Hd8gp8V4+DsLm8EspVwPXDxtvlp1AIk=";
-+    rev = "130c17808bc50269f8444612f4ab378a08cd5e43";
-+    hash = "sha256-+ZU8J4rOyRMSZP+CUyLeOhRI2fKiw2s31coTYAoReWM=";
-   };
- 
-   patches = [ ./deps.patch ];
+Changelog: https://ideas.saleae.com/f/changelog/
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - N/A aarch64-linux
+  - N/A x86_64-darwin
+  - N/A aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216073
+base-commit: 18c24ee413363d5d98b1c2e907b9c3c5015cc886
