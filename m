@@ -1,32 +1,17 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-support/release: deprecate phases
-Date: Sun, 12 Feb 2023 21:07:55 +0000
-Message-ID: <216060.patch.f20a95a86a9c@nixpkgs.nixlore.dev>
-In-Reply-To: <216060@nixpkgs.nixlore.dev>
-References: <216060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia-mono: 0.047 -> 0.048
+Date: Sun, 12 Feb 2023 21:10:13 +0000
+Message-ID: <216057.r1294784455@nixpkgs.nixlore.dev>
+In-Reply-To: <216057@nixpkgs.nixlore.dev>
+References: <216057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216060/commits/f20a95a86a9c03be71445ae1788f68b8c8139c16
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216057#pullrequestreview-1294784455
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/release/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/build-support/release/default.nix b/pkgs/build-support/release/default.nix
-index d09f6c8568be..1cc6a5812f1f 100644
---- a/pkgs/build-support/release/default.nix
-+++ b/pkgs/build-support/release/default.nix
-@@ -88,7 +88,8 @@ rec {
-       preferLocalBuild = true;
-       _hydraAggregate = true;
- 
--      phases = [ "unpackPhase" "patchPhase" "installPhase" ];
-+      dontConfigure = true;
-+      dontBuild = true;
- 
-       patchPhase = lib.optionalString isNixOS ''
-         touch .update-on-nixos-rebuild
+Reviewed-by: suhr <suhr@users.noreply.github.com>
