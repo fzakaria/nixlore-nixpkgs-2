@@ -1,41 +1,58 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.configobj: add changelog to meta
-Date: Sun, 12 Feb 2023 13:54:44 +0000
-Message-ID: <215991.patch.5b8610dfcc8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.configobj: 5.0.6 -> 5.0.8
+Date: Sun, 12 Feb 2023 13:54:45 +0000
+Message-ID: <215991.patch.add68d4d3e30@nixpkgs.nixlore.dev>
 In-Reply-To: <215991@nixpkgs.nixlore.dev>
 References: <215991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215991/commits/5b8610dfcc8cb7a36ede4359e32501cb40503f47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215991/commits/add68d4d3e3017d4c46188a192ccd547c05c76b8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/DiffSK/configobj/compare/refs/tags/v5.0.6...v5.0.8
+
+Changelog: https://github.com/DiffSK/configobj/blob/v5.0.8/CHANGES.rst
 ---
- pkgs/development/python-modules/configobj/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/configobj/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/configobj/default.nix b/pkgs/development/python-modules/configobj/default.nix
-index df12b6a98af1..71c60f93d01a 100644
+index 71c60f93d01a..932e434d923d 100644
 --- a/pkgs/development/python-modules/configobj/default.nix
 +++ b/pkgs/development/python-modules/configobj/default.nix
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "configobj";
+-  version = "5.0.6";
++  version = "5.0.8";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
      owner = "DiffSK";
      repo = pname;
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-HMLYzVMnxvMpb3ORsbKy18oU/NkuRT0isK6NaUk6J3U=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-HMLYzVMnxvMpb3ORsbKy18oU/NkuRT0isK6NaUk6J3U=";
++    hash = "sha256-t3Q0FEBibkAM5PAG4fjXwNH/71RqSSDj/Mn27ri0iDU=";
    };
  
-@@ -36,7 +36,8 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+@@ -26,10 +26,13 @@ buildPythonPackage rec {
+   ];
  
-   meta = with lib; {
-     description = "Config file reading, writing and validation";
--    homepage = "https://pypi.python.org/pypi/configobj";
-+    homepage = "https://github.com/DiffSK/configobj";
-+    changelog = "https://github.com/DiffSK/configobj/blob/v${version}/CHANGES.rst";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ ];
-   };
+   nativeCheckInputs = [
+-    mock
+     pytestCheckHook
+   ];
+ 
++  checkInputs = [
++    mock
++  ];
++
+   pythonImportsCheck = [
+     "configobj"
+   ];
