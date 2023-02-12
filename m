@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-22.11] mirakurun: pin to node.js 16.x
-Date: Sun, 12 Feb 2023 21:51:12 +0000
-Message-ID: <216068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mirakurun: pin to node.js 16.x
+Date: Sun, 12 Feb 2023 21:51:13 +0000
+Message-ID: <216068.patch.32689c491a2f@nixpkgs.nixlore.dev>
+In-Reply-To: <216068@nixpkgs.nixlore.dev>
+References: <216068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216068/commits/32689c491a2f04db16b47133fa5a421c6312a690
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #215869.
+Fixes build.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit b60b5f6aa042184c67faacf5f9bb1d105dc41b1c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216068
-base-commit: 7b6cc8561c97df63900edbc4697a8af388d3fa43
+ pkgs/top-level/all-packages.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2793a4e4e352..77c05b204c6a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9332,7 +9332,13 @@ with pkgs;
+     pythonPackages = python3Packages;
+   };
+ 
+-  mirakurun = callPackage ../applications/video/mirakurun { };
++  mirakurun = callPackage ../applications/video/mirakurun {
++    yarn = yarn.override { nodejs = nodejs-16_x; };
++    inherit (callPackage ../development/tools/yarn2nix-moretea/yarn2nix {
++      nodejs = nodejs-16_x;
++      yarn = yarn.override { nodejs = nodejs-16_x; };
++    }) mkYarnPackage;
++  };
+ 
+   miredo = callPackage ../tools/networking/miredo { };
+ 
