@@ -1,33 +1,15 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.persistent-sqlite: disable tests
-Date: Sun, 12 Feb 2023 15:16:45 +0000
-Message-ID: <216007.patch.a003cf0367cd@nixpkgs.nixlore.dev>
-In-Reply-To: <216007@nixpkgs.nixlore.dev>
-References: <216007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: 2.0.8 -> 2.0.9
+Date: Sun, 12 Feb 2023 15:17:02 +0000
+Message-ID: <215943.merged.1676215022@nixpkgs.nixlore.dev>
+In-Reply-To: <215943@nixpkgs.nixlore.dev>
+References: <215943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216007/commits/a003cf0367cdb460a76316802f3fa1d9c4d1f248
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215943
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 65feba3d079c..d3e5d12b1cf3 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1144,6 +1144,10 @@ self: super: {
-       })
-       super.persistent-postgresql;
- 
-+  # Test suite requires a later version of persistent-test which depends on persistent 2.14
-+  # https://github.com/commercialhaskell/stackage/issues/6884
-+  persistent-sqlite = dontCheck super.persistent-sqlite;
-+
-   # 2021-12-26: Too strict bounds on doctest
-   polysemy-plugin = doJailbreak super.polysemy-plugin;
- 
+Merged into master as 77140a49bc6e5a4f80c5220a59bb7592fd4d4196.
