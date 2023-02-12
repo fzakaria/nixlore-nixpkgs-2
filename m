@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seaweedfs: 3.41 -> 3.42
-Date: Sun, 12 Feb 2023 09:57:55 +0000
-Message-ID: <215951.patch.6a20d4fa4d0b@nixpkgs.nixlore.dev>
-In-Reply-To: <215951@nixpkgs.nixlore.dev>
-References: <215951@nixpkgs.nixlore.dev>
+Subject: grub: Cannot add extra options to submenu
+Date: Sun, 12 Feb 2023 10:02:09 +0000
+Message-ID: <215952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215951/commits/6a20d4fa4d0b44e24119de6951e25cdc92449227
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215952
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/seaweedfs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/networking/seaweedfs/default.nix b/pkgs/applications/networking/seaweedfs/default.nix
-index 5036eb998bd2..74b68bfdcc27 100644
---- a/pkgs/applications/networking/seaweedfs/default.nix
-+++ b/pkgs/applications/networking/seaweedfs/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "seaweedfs";
--  version = "3.41";
-+  version = "3.42";
- 
-   src = fetchFromGitHub {
-     owner = "seaweedfs";
-     repo = "seaweedfs";
-     rev = version;
--    hash = "sha256-sNeuIcRJ249F9m7NBi5Vh4HMhWwDpNHAZsit1auVI5U=";
-+    hash = "sha256-MolxbV+B/u2v+9dcdia1QzvElxX5arZMpu1DnRvUam4=";
-   };
- 
--  vendorHash = "sha256-ZtHgZ0Mur102H2EvifsK3HYUQaI1dFMh/6eiJO09HBc=";
-+  vendorHash = "sha256-79nX7l++brumkuFjKuDKxw6EhH0U+aYpia8fdSyY208=";
- 
-   subPackages = [ "weed" ];
- 
+NixOS has options to add extra flags to the generated grub menuentries (boot.loader.grub.subEntryOptions and boot.loader.grub.entryOptions).
+
+The submenu that contains the previous NixOS profiles doesn't have a way to customize the same set of options. This means there's no way to control authentication of previous system profiles in the Grub menu. Or to allow unauthenticated users to select them.
+
+Documentation for the available options: https://www.gnu.org/software/grub/manual/grub/html_node/submenu.html
+
+There could be a new NixOS option called "boot.loader.grub.subMenuOptions". This would insert submenu options here: https://github.com/NixOS/nixpkgs/blob/d1cd9f140292aa8cdd77433a793e173731101473/nixos/modules/system/boot/loader/grub/install-grub.pl#L558
+
+### Expected behavior
+NixOS provides a way to add options to the generated grub submenu.
+
+### Metadata
+nixpkgs master @ d1cd9f14029
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/215952
