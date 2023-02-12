@@ -1,148 +1,168 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] nixos/manual: split manpages-combined from manual-combined
-Date: Sun, 12 Feb 2023 12:09:30 +0000
-Message-ID: <215973.patch.ef413e3eac94@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] nixos/manual: clean up default.nix a bit
+Date: Sun, 12 Feb 2023 12:09:31 +0000
+Message-ID: <215973.patch.8b7f0e559ad9@nixpkgs.nixlore.dev>
 In-Reply-To: <215973@nixpkgs.nixlore.dev>
 References: <215973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215973/commits/ef413e3eac947507ae1dc62dc365d225c30f4bbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215973/commits/8b7f0e559ad9419815d0a4c8d231e2bf464c0ad2
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-once we generate the entire manual-combined.xml with a single
-nixos-render-docs invocation we will no longer need any options xml
-files. likewise we do not need the test options xml in the manpage
-build. splitting manpages-combined from manual-combined also allows
-these two to run in parallel, slightly improving build times.
+- inline copySources into single user
+- remove `inherit sources` where it's not necessary
+- inline generatedSources. this will go away completely soon so we may
+  as well.
+- inline modulesDoc into manual-combined. this too will go away soon.
+- inline sources into manual-combined. this too will go away soon.
 ---
- nixos/doc/manual/default.nix | 94 +++++++++++++++++++++---------------
- 1 file changed, 55 insertions(+), 39 deletions(-)
+ nixos/doc/manual/default.nix | 92 +++++++++++++-----------------------
+ nixos/release.nix            |  1 -
+ 2 files changed, 33 insertions(+), 60 deletions(-)
 
 diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
-index e0bcec1ea6b5..30f1f51b3878 100644
+index 30f1f51b3878..3da6e88c70b7 100644
 --- a/nixos/doc/manual/default.nix
 +++ b/nixos/doc/manual/default.nix
-@@ -148,6 +148,43 @@ let
-     "--stringparam chunk.toc ${toc}"
-   ];
+@@ -68,56 +68,6 @@ let
+       optionIdPrefix = "test-opt-";
+     };
  
-+  linterFunctions = ''
-+    # outputs the context of an xmllint error output
-+    # LEN lines around the failing line are printed
-+    function context {
-+      # length of context
-+      local LEN=6
-+      # lines to print before error line
-+      local BEFORE=4
-+
-+      # xmllint output lines are:
-+      # file.xml:1234: there was an error on line 1234
-+      while IFS=':' read -r file line rest; do
-+        echo
-+        if [[ -n "$rest" ]]; then
-+          echo "$file:$line:$rest"
-+          local FROM=$(($line>$BEFORE ? $line - $BEFORE : 1))
-+          # number lines & filter context
-+          nl --body-numbering=a "$file" | sed -n "$FROM,+$LEN p"
-+        else
-+          if [[ -n "$line" ]]; then
-+            echo "$file:$line"
-+          else
-+            echo "$file"
-+          fi
-+        fi
-+      done
-+    }
-+
-+    function lintrng {
-+      xmllint --debug --noout --nonet \
-+        --relaxng ${docbook5}/xml/rng/docbook/docbook.rng \
-+        "$1" \
-+        2>&1 | context 1>&2
-+        # ^ redirect assumes xmllint doesn’t print to stdout
-+    }
-+  '';
-+
+-  sources = runCommand "manual-sources" {
+-    inputs = lib.sourceFilesBySuffices ./. [ ".xml" ".md" ];
+-    nativeBuildInputs = [ pkgs.nixos-render-docs ];
+-  } ''
+-    mkdir $out
+-    cd $out
+-    cp -r --no-preserve=all $inputs/* .
+-
+-    declare -a convert_args
+-    while read -r mf; do
+-      if [[ "$mf" = *.chapter.md ]]; then
+-        convert_args+=("--chapter")
+-      else
+-        convert_args+=("--section")
+-      fi
+-
+-      convert_args+=("from_md/''${mf%.md}.xml" "$mf")
+-    done < <(find . -type f -name '*.md')
+-
+-    nixos-render-docs manual docbook-fragment \
+-      --manpage-urls ${manpageUrls} \
+-      "''${convert_args[@]}"
+-  '';
+-
+-  modulesDoc = runCommand "modules.xml" {
+-    nativeBuildInputs = [ pkgs.nixos-render-docs ];
+-  } ''
+-    nixos-render-docs manual docbook-section \
+-      --manpage-urls ${manpageUrls} \
+-      "$out" \
+-      --section \
+-        --section-id modules \
+-        --chapters ${lib.concatMapStrings (p: "${p.value} ") config.meta.doc}
+-  '';
+-
+-  generatedSources = runCommand "generated-docbook" {} ''
+-    mkdir $out
+-    ln -s ${modulesDoc} $out/modules.xml
+-    ln -s ${optionsDoc.optionsDocBook} $out/options-db.xml
+-    ln -s ${testOptionsDoc.optionsDocBook} $out/test-options-db.xml
+-    printf "%s" "${version}" > $out/version
+-  '';
+-
+-  copySources =
+-    ''
+-      cp -prd $sources/* . # */
+-      ln -s ${generatedSources} ./generated
+-      chmod -R u+w .
+-    '';
+-
+   toc = builtins.toFile "toc.xml"
+     ''
+       <toc role="chunk-toc">
+@@ -186,12 +136,40 @@ let
+   '';
+ 
    manual-combined = runCommand "nixos-manual-combined"
-     { inherit sources;
-       nativeBuildInputs = [ buildPackages.libxml2.bin buildPackages.libxslt.bin ];
-@@ -157,50 +194,29 @@ let
-       ${copySources}
+-    { inherit sources;
+-      nativeBuildInputs = [ buildPackages.libxml2.bin buildPackages.libxslt.bin ];
++    { inputs = lib.sourceFilesBySuffices ./. [ ".xml" ".md" ];
++      nativeBuildInputs = [ pkgs.nixos-render-docs pkgs.libxml2.bin pkgs.libxslt.bin ];
+       meta.description = "The NixOS manual as plain docbook XML";
+     }
+     ''
+-      ${copySources}
++      cp -r --no-preserve=all $inputs/* .
++
++      declare -a convert_args
++      while read -r mf; do
++        if [[ "$mf" = *.chapter.md ]]; then
++          convert_args+=("--chapter")
++        else
++          convert_args+=("--section")
++        fi
++
++        convert_args+=("from_md/''${mf%.md}.xml" "$mf")
++      done < <(find . -type f -name '*.md')
++
++      nixos-render-docs manual docbook-fragment \
++        --manpage-urls ${manpageUrls} \
++        "''${convert_args[@]}"
++
++      mkdir ./generated
++      ln -s ${optionsDoc.optionsDocBook} ./generated/options-db.xml
++      ln -s ${testOptionsDoc.optionsDocBook} ./generated/test-options-db.xml
++      printf "%s" "${version}" > ./generated/version
++      chmod -R u+w .
++
++      nixos-render-docs manual docbook-section \
++        --manpage-urls ${manpageUrls} \
++        ./generated/modules.xml \
++        --section \
++          --section-id modules \
++          --chapters ${lib.concatMapStrings (p: "${p.value} ") config.meta.doc}
  
        xmllint --xinclude --output ./manual-combined.xml ./manual.xml
--      xmllint --xinclude --noxincludenode \
--         --output ./man-pages-combined.xml ./man-pages.xml
--
--      # outputs the context of an xmllint error output
--      # LEN lines around the failing line are printed
--      function context {
--        # length of context
--        local LEN=6
--        # lines to print before error line
--        local BEFORE=4
--
--        # xmllint output lines are:
--        # file.xml:1234: there was an error on line 1234
--        while IFS=':' read -r file line rest; do
--          echo
--          if [[ -n "$rest" ]]; then
--            echo "$file:$line:$rest"
--            local FROM=$(($line>$BEFORE ? $line - $BEFORE : 1))
--            # number lines & filter context
--            nl --body-numbering=a "$file" | sed -n "$FROM,+$LEN p"
--          else
--            if [[ -n "$line" ]]; then
--              echo "$file:$line"
--            else
--              echo "$file"
--            fi
--          fi
--        done
--      }
  
--      function lintrng {
--        xmllint --debug --noout --nonet \
--          --relaxng ${docbook5}/xml/rng/docbook/docbook.rng \
--          "$1" \
--          2>&1 | context 1>&2
--          # ^ redirect assumes xmllint doesn’t print to stdout
--      }
-+      ${linterFunctions}
- 
-       mkdir $out
-       cp manual-combined.xml $out/
--      cp man-pages-combined.xml $out/
- 
-       lintrng $out/manual-combined.xml
--      lintrng $out/man-pages-combined.xml
-+    '';
-+
-+  manpages-combined = runCommand "nixos-manpages-combined.xml"
-+    { nativeBuildInputs = [ buildPackages.libxml2.bin buildPackages.libxslt.bin ];
-+      meta.description = "The NixOS manpages as plain docbook XML";
-+    }
-+    ''
-+      mkdir generated
-+      cp -prd ${./man-pages.xml} man-pages.xml
-+      ln -s ${optionsDoc.optionsDocBook} generated/options-db.xml
-+
-+      xmllint --xinclude --noxincludenode --output $out ./man-pages.xml
-+
-+      ${linterFunctions}
-+
-+      lintrng $out
+@@ -220,14 +198,11 @@ let
      '';
  
  in rec {
-@@ -300,7 +316,7 @@ in rec {
-             --param man.endnotes.are.numbered 0 \
-             --param man.break.after.slash 1 \
-             ${docbook_xsl_ns}/xml/xsl/docbook/manpages/docbook.xsl \
--            ${manual-combined}/man-pages-combined.xml
-+            ${manpages-combined}
-         ''
-         else ''
-           mkdir -p $out/share/man/man5
+-  inherit generatedSources;
+-
+   inherit (optionsDoc) optionsJSON optionsNix optionsDocBook optionsUsedDocbook;
+ 
+   # Generate the NixOS manual.
+   manualHTML = runCommand "nixos-manual-html"
+-    { inherit sources;
+-      nativeBuildInputs = [ buildPackages.libxml2.bin buildPackages.libxslt.bin ];
++    { nativeBuildInputs = [ buildPackages.libxml2.bin buildPackages.libxslt.bin ];
+       meta.description = "The NixOS manual in HTML format";
+       allowedReferences = ["out"];
+     }
+@@ -264,8 +239,7 @@ in rec {
+   manualHTMLIndex = "${manualHTML}/share/doc/nixos/index.html";
+ 
+   manualEpub = runCommand "nixos-manual-epub"
+-    { inherit sources;
+-      nativeBuildInputs = [ buildPackages.libxml2.bin buildPackages.libxslt.bin buildPackages.zip ];
++    { nativeBuildInputs = [ buildPackages.libxml2.bin buildPackages.libxslt.bin buildPackages.zip ];
+     }
+     ''
+       # Generate the epub manual.
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 946379bcd661..78a74af41242 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -144,7 +144,6 @@ in rec {
+   manual = manualHTML; # TODO(@oxij): remove eventually
+   manualEpub = (buildFromConfig ({ ... }: { }) (config: config.system.build.manual.manualEpub));
+   manpages = buildFromConfig ({ ... }: { }) (config: config.system.build.manual.manpages);
+-  manualGeneratedSources = buildFromConfig ({ ... }: { }) (config: config.system.build.manual.generatedSources);
+   options = (buildFromConfig ({ ... }: { }) (config: config.system.build.manual.optionsJSON)).x86_64-linux;
+ 
+ 
