@@ -1,21 +1,17 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lld_14 with clang_14 cannot use libstdc++.so.6: cannot open shared object file: No such file or directory
-Date: Sun, 12 Feb 2023 11:45:14 +0000
-Message-ID: <215260.c1427011328@nixpkgs.nixlore.dev>
-In-Reply-To: <215260@nixpkgs.nixlore.dev>
-References: <215260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages: bump default 5.15 -> 6.1
+Date: Sun, 12 Feb 2023 11:46:14 +0000
+Message-ID: <215313.r1294698498@nixpkgs.nixlore.dev>
+In-Reply-To: <215313@nixpkgs.nixlore.dev>
+References: <215313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215260#issuecomment-1427011328
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215313#pullrequestreview-1294698498
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does `staging-next` branch work for you? Chances are it is fixed by #213185
+Approved.
 
-Happy to test whether the current staging-next branch nixpkgs would solve the issue. However, after I switch to staging-next, lld_14 and clang_14 need to compile a lot of packages when I tried to enter `nix develop` shell. Is there any way to speed up the compilation? The solutions I think of are: increase the number of parallel compilations? , looking for binaryCache for staging-next?
-
-> increase the number of parallel compilations
-
-`nix develop` compiles the required dependencies almost sequentially, and a lot of time is spent on "configuring xx, checking for xxx" on a single core. Is there any way to increase the scale of parallelism? (I've set big-parallel option).
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
