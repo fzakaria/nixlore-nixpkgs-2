@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] papirus-folders: 1.12.0 -> 1.12.1
-Date: Sun, 12 Feb 2023 20:25:41 +0000
-Message-ID: <216054.patch.646b9cf72f18@nixpkgs.nixlore.dev>
-In-Reply-To: <216054@nixpkgs.nixlore.dev>
-References: <216054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dolphin-emu: remove stable, 5.0-17995 -> 5.0-18498
+Date: Sun, 12 Feb 2023 20:32:02 +0000
+Message-ID: <216019.r1294779853@nixpkgs.nixlore.dev>
+In-Reply-To: <216019@nixpkgs.nixlore.dev>
+References: <216019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216054/commits/646b9cf72f184c045f111e7d7d3ddd67fb2c02cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216019#pullrequestreview-1294779853
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/papirus-folders/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/data/misc/papirus-folders/default.nix b/pkgs/data/misc/papirus-folders/default.nix
-index 92bfe362bcda..24fbeb0b0e23 100644
---- a/pkgs/data/misc/papirus-folders/default.nix
-+++ b/pkgs/data/misc/papirus-folders/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "papirus-folders";
--  version = "1.12.0";
-+  version = "1.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "PapirusDevelopmentTeam";
-     repo = "papirus-folders";
-     rev = "v${version}";
--    sha256 = "sha256-ZZMEZCWO+qW76eqa+TgxWGVz69VkSCPcttLoCrH7ppY=";
-+    sha256 = "sha256-Dus9f2m5Wj46Url7N3UYEvBAankppzGzdJHGPH3CT3g=";
-   };
- 
-   buildInputs = [
+I think removing stable version at this point makes sense, it's an ancient release, nobody should be using it, and at this point pretty much every other Linux distribution (Arch, Debian, Fedora, Gentoo, GUIX, Mageia, openSUSE, Solus, Ubuntu, Flathub packages) only provides a development version of Dolphin. Once Dolphin 6.0 gets released we may want to start to distribute stable versions by default, but in current state there is no reason to maintain old version.
+
+As for the change itself, it works, and it's neat that Dolphin can detect external mGBA now :).
+
+Reviewed-by: sugar700 <sugar700@users.noreply.github.com>
