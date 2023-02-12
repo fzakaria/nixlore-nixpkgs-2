@@ -1,40 +1,35 @@
-From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
+From: "RobWalt" <robwalter96@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] codeberg-cli: Init at 0.3.5
-Date: Sun, 12 Feb 2023 13:22:55 +0000
-Message-ID: <215987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add robwalt to maintainer list
+Date: Sun, 12 Feb 2023 13:22:56 +0000
+Message-ID: <215987.patch.da7e85540124@nixpkgs.nixlore.dev>
+In-Reply-To: <215987@nixpkgs.nixlore.dev>
+References: <215987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215987/commits/da7e8554012444550437ae1a285154cd8e77592b
 X-GitHub-Login: JasmineLowen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR inits the ~`cod`~ `berg`  package for `nixpkgs`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] ~~Tested, as applicable~~:
-  - ~~[NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~~
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests) `->` the binary doesn't have any tests yet
-  - ~~or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)~~
-  - ~~made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages~~
-- [x] ~~Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)~~ This PR adds a new binary which doesn't have any dependents
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] ~~(Package updates) Added a release notes entry if the change is major or breaking~~
-  - [x] ~~(Module updates) Added a release notes entry if the change is significant~~
-  - [x] ~~(Module addition) Added a release notes entry if adding a new NixOS module~~
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215987
-base-commit: 969d35256ea09536126f29b8974ce86ea46c81e4
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 98b75f8867ea..7ca0110ad651 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13577,6 +13577,12 @@
+     githubId = 1069318;
+     name = "Robin Lambertz";
+   };
++  robwalt = {
++    email = "robwalter96@gmail.com";
++    github = "robwalt";
++    githubId = 26892280;
++    name = "Robert Walter";
++  };
+   roconnor = {
+     email = "roconnor@theorem.ca";
+     github = "roconnor";
