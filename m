@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "dryya" <dryya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mdns resolution only works on the second try
-Date: Thu, 02 Feb 2023 13:38:03 +0000
-Message-ID: <146406.closed.1675345083@nixpkgs.nixlore.dev>
-In-Reply-To: <146406@nixpkgs.nixlore.dev>
-References: <146406@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config doesn't "respect" mount options
+Date: Sun, 12 Feb 2023 17:31:01 +0000
+Message-ID: <146177.c1427087938@nixpkgs.nixlore.dev>
+In-Reply-To: <146177@nixpkgs.nixlore.dev>
+References: <146177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146406
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146177#issuecomment-1427087938
+X-GitHub-Login: dryya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Seems very similar to https://github.com/NixOS/nixpkgs/issues/33028?
+
+And yes, as I understand it the mount options will be merged if you declare your own somewhere else.
