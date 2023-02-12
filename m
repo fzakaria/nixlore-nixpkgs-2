@@ -1,17 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc: add callFile to make it more convenient to call files
-Date: Sun, 12 Feb 2023 23:25:26 +0000
-Message-ID: <215751.c1427162282@nixpkgs.nixlore.dev>
-In-Reply-To: <215751@nixpkgs.nixlore.dev>
-References: <215751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Small fixups
+Date: Sun, 12 Feb 2023 23:33:16 +0000
+Message-ID: <215860.rc1103896280@nixpkgs.nixlore.dev>
+In-Reply-To: <215860.rc1103735010@nixpkgs.nixlore.dev>
+References: <215860@nixpkgs.nixlore.dev> <215860.rc1103735010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215751#issuecomment-1427162282
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215860#discussion_r1103896280
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is awesome, but we need to be really really careful not to trip over https://github.com/NixOS/nixpkgs/issues/216083 -- there are a lot of calls here where both the `callPackage` site and the package being called have a default argument, and nixpkgs does the opposite of what is most obvious when that happens.
+> diff --git a/pkgs/applications/emulators/dosbox-staging/default.nix b/pkgs/applications/emulators/dosbox-staging/default.nix
+> @@ -110,10 +110,14 @@ stdenv.mkDerivation rec {
+> [...]
+> -    maintainers = with maintainers; [ joshuafern AndersonTorres ];
+> -    platforms = platforms.unix;
+> +    changelog = "https://github.com/dosbox-staging/dosbox-staging/releases/tag/v${self.version}";
+> +    license = lib.licenses.gpl2Plus;
+> +    maintainers = [
+> +      lib.maintainers.joshuafern
+> +      lib.maintainers.AndersonTorres
+> +    ];
 
-If there is a way to invert the priority (callsite supersedes callee), I think `callFile` should use the inverted priority.  I will investigate that.
+The previous change used a not so known builtin functionality of Nixpkgs. It is reasonable that it looks unreadable.
+
+On the other hand, "unreadable" is not applicable to the second example, because it is merely being more explicit. It can be cumbersome, but not too much, given that even the most basic text editors have copy-paste functionality good enough to repeat a couple of words.
+
+Also, `with` should be treated as legacy, and arguments of readability are a bit less convincing when this is put into context.
