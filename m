@@ -1,40 +1,34 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] linux: 6.1.10 -> 6.1.11
-Date: Sun, 12 Feb 2023 12:05:21 +0000
-Message-ID: <215969.patch.cb65abd87d56@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] linux_latest-libre: 19044 -> 19049
+Date: Sun, 12 Feb 2023 12:05:22 +0000
+Message-ID: <215969.patch.e9cbddbd0d5b@nixpkgs.nixlore.dev>
 In-Reply-To: <215969@nixpkgs.nixlore.dev>
 References: <215969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215969/commits/cb65abd87d56b63eaf3ec09f94d8342b9e920a9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215969/commits/e9cbddbd0d5bad2486ffed2f9c875c855b4687e2
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e684fcd4842991c1dc29cb15b8ef0edc67d342a9)
+(cherry picked from commit b43216c9230c8f0eb69f343032206f7bd4a18a07)
 ---
- pkgs/os-specific/linux/kernel/linux-6.1.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-6.1.nix b/pkgs/os-specific/linux/kernel/linux-6.1.nix
-index 586ae7a0f1eb..c63e7acd196b 100644
---- a/pkgs/os-specific/linux/kernel/linux-6.1.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-6.1.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "6.1.10";
-+  version = "6.1.11";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
--    sha256 = "17fifhfh2jrvlhry696n428ldl5ag3g2km5l9hx8gx8wm6dr3qhb";
-+    sha256 = "18gpkaa030g8mgmyprl05h4i8y5rjgyvbh0jcl8waqvq0xh0a6sq";
-   };
- } // (args.argsOverride or { }))
+diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
+index e0290a2aec64..7e3ffb4720a3 100644
+--- a/pkgs/os-specific/linux/kernel/linux-libre.nix
++++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
+@@ -1,8 +1,8 @@
+ { stdenv, lib, fetchsvn, linux
+ , scripts ? fetchsvn {
+     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
+-    rev = "19044";
+-    sha256 = "1xiykp6lwvlz8x48i7f1f3izra2hfz75iihw3y4w5f1jlji6y56m";
++    rev = "19049";
++    sha256 = "0873qyk69p8hr91qjaq5rd9z2i6isd3yq3slh1my5y33gc7d3bj2";
+   }
+ , ...
+ }:
