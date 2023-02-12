@@ -1,19 +1,27 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] `rover` 0.5.1 -> 0.11.0, with darwin support
-Date: Sun, 12 Feb 2023 04:17:10 +0000
-Message-ID: <215180.c1426938975@nixpkgs.nixlore.dev>
-In-Reply-To: <215180@nixpkgs.nixlore.dev>
-References: <215180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ledger: 3.2.1 -> 3.3.0
+Date: Sun, 12 Feb 2023 04:35:48 +0000
+Message-ID: <215289.rc1103733734@nixpkgs.nixlore.dev>
+In-Reply-To: <215289.rc1103017699@nixpkgs.nixlore.dev>
+References: <215289@nixpkgs.nixlore.dev> <215289.rc1103017699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215180#issuecomment-1426938975
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215289#discussion_r1103733734
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215180` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/office/ledger/default.nix b/pkgs/applications/office/ledger/default.nix
+> @@ -1,30 +1,34 @@
+> [...]
+>  
+>    buildInputs = [
+> -    (boost.override { enablePython = usePython; python = python3; })
+>      gmp mpfr libedit gnused
+> -  ] ++ lib.optional usePython python3;
+> +  ] ++ lib.optionals gpgmeSupport [
+> +    gpgme
+> +  ] ++ (if usePython
 
-  1 package built:
-
-- rover
+I prefer `optionals` https://discourse.nixos.org/t/lib-optional-considered-harmful/7081
