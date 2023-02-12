@@ -1,59 +1,45 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.wordcloud: 1.8.1 -> unstable-2023-01-04
-Date: Sun, 12 Feb 2023 22:24:24 +0000
-Message-ID: <216076.patch.273383a9ff41@nixpkgs.nixlore.dev>
-In-Reply-To: <216076@nixpkgs.nixlore.dev>
-References: <216076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nitime: disable on Python 3.11
+Date: Sun, 12 Feb 2023 22:30:55 +0000
+Message-ID: <216077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216076/commits/273383a9ff419e75ba2e855f08872459a55bc906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216077
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds support for Python 3.11, which hasn't made it into a release yet.
----
- .../python-modules/wordcloud/default.nix         | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+###### Description of changes
+```
+Executing setuptoolsBuildPhase
+nitime/_utils.c:196:12: fatal error: longintrepr.h: No such file or directory
+  196 |   #include "longintrepr.h"
+      |            ^~~~~~~~~~~~~~~
+compilation terminated.
+error: command '/nix/store/1y8i61anhs9hh1g5x3zw2fvdbivwixzg-gcc-wrapper-11.3.0/bin/gcc' failed with exit code 1
+```
+###### Things done
 
-diff --git a/pkgs/development/python-modules/wordcloud/default.nix b/pkgs/development/python-modules/wordcloud/default.nix
-index 08ae8cfc3477..9886f2db1cb4 100644
---- a/pkgs/development/python-modules/wordcloud/default.nix
-+++ b/pkgs/development/python-modules/wordcloud/default.nix
-@@ -13,16 +13,16 @@
- 
- buildPythonPackage rec {
-   pname = "wordcloud";
--  version = "1.8.1";
-+  version = "unstable-2023-01-04";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "amueller";
--    repo = pname;
--    rev = version;
--    hash = "sha256-4EFQfv+Jn9EngUAyDoJP0yv9zr9Tnbrdwq1YzDacB9Q=";
-+    repo = "word_cloud";
-+    rev = "dbf7ab7753a36e1c12c0e1b36aeeece5023f39f9";
-+    hash = "sha256-ogSkVcPUth7bh7mxwdDmF/Fc2ySDxbLA8ArmBNnPvw8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -40,14 +40,6 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  patches = [
--    (fetchpatch {
--      # https://github.com/amueller/word_cloud/pull/616
--      url = "https://github.com/amueller/word_cloud/commit/858a8ac4b5b08494c1d25d9e0b35dd995151a1e5.patch";
--      sha256 = "sha256-+aDTMPtOibVwjPrRLxel0y4JFD5ERB2bmJi4zRf/asg=";
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace setup.cfg \
-       --replace " --cov --cov-report xml --tb=short" ""
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216077
+base-commit: 61b9034c1f6e4d4611611cb0e52259a870c69c37
