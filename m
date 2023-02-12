@@ -1,15 +1,15 @@
-From: "konst-aa" <konst-aa@users.noreply.github.com>
+From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chickenPackages_5: overhaul ecosystem
-Date: Sun, 12 Feb 2023 02:32:07 +0000
-Message-ID: <206949.c1426925594@nixpkgs.nixlore.dev>
-In-Reply-To: <206949@nixpkgs.nixlore.dev>
-References: <206949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emblem: init at 1.1.0
+Date: Sun, 12 Feb 2023 17:54:41 +0000
+Message-ID: <206752.closed.1676224481@nixpkgs.nixlore.dev>
+In-Reply-To: <206752@nixpkgs.nixlore.dev>
+References: <206752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206949#issuecomment-1426925594
-X-GitHub-Login: konst-aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206752
+X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed OCaml as a dependency, though that was less due to necessity and more because of wanting to hack around. Here's the PR: https://github.com/nagy/nixpkgs/pull/1
+Closed without merging.
