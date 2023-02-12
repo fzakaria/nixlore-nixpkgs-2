@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] commitizen: 2.41.0 -> 2.42.0
-Date: Sun, 12 Feb 2023 06:29:28 +0000
-Message-ID: <215927.patch.5636940545b6@nixpkgs.nixlore.dev>
-In-Reply-To: <215927@nixpkgs.nixlore.dev>
-References: <215927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apptainer: 1.1.3 -> 1.1.5
+Date: Sun, 12 Feb 2023 06:31:15 +0000
+Message-ID: <215690.c1426954601@nixpkgs.nixlore.dev>
+In-Reply-To: <215690@nixpkgs.nixlore.dev>
+References: <215690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215927/commits/5636940545b6fae90f589d385113866d1140976e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215690#issuecomment-1426954601
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/commitizen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Got
 
-diff --git a/pkgs/applications/version-management/commitizen/default.nix b/pkgs/applications/version-management/commitizen/default.nix
-index f53c6fb153b4..04a810cf9e8c 100644
---- a/pkgs/applications/version-management/commitizen/default.nix
-+++ b/pkgs/applications/version-management/commitizen/default.nix
-@@ -26,13 +26,13 @@
- 
- buildPythonApplication rec {
-   pname = "commitizen";
--  version = "2.41.0";
-+  version = "2.42.0";
- 
-   src = fetchFromGitHub {
-     owner = "commitizen-tools";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-dzAIRfUdyHSefDRDuPMsr8l2Dsiall2ZUDB6GufTbXE=";
-+    hash = "sha256-13WEbF6in+zYZXWYqlYA98qJkKxjmcpQY9GuGS+DDtk=";
-   };
- 
-   format = "pyproject";
+```
+checking: unprivileged user namespaces... disabled. Run mconfig with either --with-suid or --without-suid option
+```
+
+on NixOnDroid.
+
+This is unrelated to the update, and I'll have to correct the configure options in another commit.
+
+I haven't tested it on my laptop yet, but the update seems good to go.
