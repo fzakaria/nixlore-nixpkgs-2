@@ -1,42 +1,61 @@
-From: "Pheoxy" <Pheoxy@users.noreply.github.com>
+From: "Daniel Hancock" <dhancock@camelot.network>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_flatpak:_1.14.1_=E2=86=92_1.14.2?=
-Date: Sun, 12 Feb 2023 10:24:08 +0000
-Message-ID: <215958@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_flatpak:_1.14.1_=E2=86=92_1.14.2?=
+Date: Sun, 12 Feb 2023 10:24:09 +0000
+Message-ID: <215958.patch.2dd58d648775@nixpkgs.nixlore.dev>
+In-Reply-To: <215958@nixpkgs.nixlore.dev>
+References: <215958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215958/commits/2dd58d648775b7efb1b5d09ca47fa61a1250a92c
 X-GitHub-Login: Pheoxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Had to update `unset-env-vars.patch` for build to work again
-
-https://github.com/flatpak/flatpak/releases/tag/1.14.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215958
-base-commit: d1cd9f140292aa8cdd77433a793e173731101473
+ pkgs/development/libraries/flatpak/default.nix         |  4 ++--
+ .../development/libraries/flatpak/unset-env-vars.patch | 10 +++++-----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/flatpak/default.nix b/pkgs/development/libraries/flatpak/default.nix
+index 14e6abd90065..7fd08bc599a6 100644
+--- a/pkgs/development/libraries/flatpak/default.nix
++++ b/pkgs/development/libraries/flatpak/default.nix
+@@ -54,14 +54,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "flatpak";
+-  version = "1.14.1";
++  version = "1.14.2";
+ 
+   # TODO: split out lib once we figure out what to do with triggerdir
+   outputs = [ "out" "dev" "man" "doc" "devdoc" "installedTests" ];
+ 
+   src = fetchurl {
+     url = "https://github.com/flatpak/flatpak/releases/download/${finalAttrs.version}/flatpak-${finalAttrs.version}.tar.xz";
+-    sha256 = "sha256-CjyCM0MBjMWJhrbIJUVgnIzb8Pul8B2IMHvRSstd058="; # Taken from https://github.com/flatpak/flatpak/releases/
++    sha256 = "sha256-yAcR6s9CqZB49jlqplVV3Wv3PuxjF3a3np17cmK293Q="; # Taken from https://github.com/flatpak/flatpak/releases/
+   };
+ 
+   patches = [
+diff --git a/pkgs/development/libraries/flatpak/unset-env-vars.patch b/pkgs/development/libraries/flatpak/unset-env-vars.patch
+index 6b8017684d45..ffefdd6ed621 100644
+--- a/pkgs/development/libraries/flatpak/unset-env-vars.patch
++++ b/pkgs/development/libraries/flatpak/unset-env-vars.patch
+@@ -1,11 +1,11 @@
+ diff --git a/common/flatpak-run.c b/common/flatpak-run.c
+-index 146c4f87..bcdad2bc 100644
++index d35b4652..b4bb4a44 100644
+ --- a/common/flatpak-run.c
+ +++ b/common/flatpak-run.c
+-@@ -1710,6 +1710,7 @@ static const ExportData default_exports[] = {
+-   {"GST_PTP_HELPER", NULL},
+-   {"GST_PTP_HELPER_1_0", NULL},
+-   {"GST_INSTALL_PLUGINS_HELPER", NULL},
++@@ -1899,6 +1899,7 @@ static const ExportData default_exports[] = {
++   {"KRB5CCNAME", NULL},
++   {"XKB_CONFIG_ROOT", NULL},
++   {"GIO_EXTRA_MODULES", NULL},
+ +  {"GDK_PIXBUF_MODULE_FILE", NULL},
+  };
+  
