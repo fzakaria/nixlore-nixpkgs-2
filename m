@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter: 3.3.8 -> 3.7.3
-Date: Sun, 12 Feb 2023 01:28:24 +0000
-Message-ID: <215754.c1426915730@nixpkgs.nixlore.dev>
-In-Reply-To: <215754@nixpkgs.nixlore.dev>
-References: <215754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.asteval: 0.9.28 -> 0.9.29
+Date: Sun, 12 Feb 2023 01:30:05 +0000
+Message-ID: <215900.r1294642754@nixpkgs.nixlore.dev>
+In-Reply-To: <215900@nixpkgs.nixlore.dev>
+References: <215900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215754#issuecomment-1426915730
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215900#pullrequestreview-1294642754
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I won't be able to look into it until towards the the end of the month but I should be able to help.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
