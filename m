@@ -1,59 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pefile: 2022.5.30 -> 2023.2.7
-Date: Sun, 12 Feb 2023 12:40:39 +0000
-Message-ID: <215970.c1427023092@nixpkgs.nixlore.dev>
-In-Reply-To: <215970@nixpkgs.nixlore.dev>
-References: <215970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bash: add pkgsStatic.bash to passthru
+Date: Sun, 12 Feb 2023 12:48:37 +0000
+Message-ID: <215976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215970#issuecomment-1427023092
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215976
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215970` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+to prevent regressions on updates
 
-  3 packages failed to build:
+###### Description of changes
 
-- flare-floss
-- python310Packages.scancode-toolkit
-- python311Packages.scancode-toolkit
+###### Things done
 
-  35 packages built:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- bottles
-- bottles-unwrapped
-- python310Packages.angr
-- python310Packages.angrcli
-- python310Packages.angrop
-- python310Packages.autoit-ripper
-- python310Packages.cle
-- python310Packages.dnfile
-- python310Packages.icoextract
-- python310Packages.karton-autoit-ripper
-- python310Packages.karton-config-extractor
-- python310Packages.malduck
-- python310Packages.pefile
-- python310Packages.pyimpfuzzy
-- python310Packages.qiling
-- python310Packages.viv-utils
-- python311Packages.angr
-- python311Packages.angrcli
-- python311Packages.angrop
-- python311Packages.autoit-ripper
-- python311Packages.cle
-- python311Packages.dnfile
-- python311Packages.icoextract
-- python311Packages.karton-autoit-ripper
-- python311Packages.karton-config-extractor
-- python311Packages.malduck
-- python311Packages.pefile
-- python311Packages.pyimpfuzzy
-- python311Packages.qiling
-- python311Packages.viv-utils
-- renpy
-- social-engineer-toolkit
-- volatility3
-- xorex
-- yarGen
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215976
+base-commit: 21f23dd537d996ea64b695cb97c53d0331bf5752
