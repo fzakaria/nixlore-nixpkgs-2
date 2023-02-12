@@ -1,33 +1,72 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/43] haskellPackages.lima: disable test suite missing test data
-Date: Sun, 12 Feb 2023 06:00:22 +0000
-Message-ID: <215925.patch.faa46049d247@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/43] release-haskell.nix: reflect release of GHC 9.2.6
+Date: Sun, 12 Feb 2023 06:00:23 +0000
+Message-ID: <215925.patch.1c8a5643edfd@nixpkgs.nixlore.dev>
 In-Reply-To: <215925@nixpkgs.nixlore.dev>
 References: <215925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215925/commits/faa46049d247872d0ac5c48e6b371c2263bb7e95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215925/commits/1c8a5643edfd754d67f8c8ae0d38f4870542b810
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/top-level/release-haskell.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 012c992d80e3..bd79718f121e 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -949,6 +949,10 @@ self: super: {
-   # https://github.com/hslua/hslua/issues/106
-   hslua-core = if pkgs.stdenv.hostPlatform.isMusl then dontCheck super.hslua-core else super.hslua-core;
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 8c38800b77cb..e65c6c9f4fcc 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -52,6 +52,7 @@ let
+     ghc902
+     ghc924
+     ghc925
++    ghc926
+     ghc944
+   ];
  
-+  # Missing files required by the test suite.
-+  # https://github.com/deemp/flakes/issues/4
-+  lima = dontCheck super.lima;
-+
-   # The test suite runs for 20+ minutes on a very fast machine, which feels kinda disproportionate.
-   prettyprinter = dontCheck super.prettyprinter;
+@@ -331,8 +332,8 @@ let
+               ;
+             };
  
+-            haskell.packages.native-bignum.ghc924 = {
+-              inherit (packagePlatforms pkgs.pkgsStatic.haskell.packages.native-bignum.ghc924)
++            haskell.packages.native-bignum.ghc926 = {
++              inherit (packagePlatforms pkgs.pkgsStatic.haskell.packages.native-bignum.ghc926)
+                 hello
+                 lens
+                 random
+@@ -390,6 +391,7 @@ let
+         compilerNames.ghc902
+         compilerNames.ghc924
+         compilerNames.ghc925
++        compilerNames.ghc926
+       ];
+     })
+     {
+@@ -459,11 +461,13 @@ let
+           jobs.pkgsMusl.haskell.compiler.ghc902
+           jobs.pkgsMusl.haskell.compiler.ghc924
+           jobs.pkgsMusl.haskell.compiler.ghc925
++          jobs.pkgsMusl.haskell.compiler.ghc926
+           jobs.pkgsMusl.haskell.compiler.ghcHEAD
+           jobs.pkgsMusl.haskell.compiler.integer-simple.ghc8107
+           jobs.pkgsMusl.haskell.compiler.native-bignum.ghc902
+           jobs.pkgsMusl.haskell.compiler.native-bignum.ghc924
+           jobs.pkgsMusl.haskell.compiler.native-bignum.ghc925
++          jobs.pkgsMusl.haskell.compiler.native-bignum.ghc926
+           jobs.pkgsMusl.haskell.compiler.native-bignum.ghcHEAD
+         ];
+       };
+@@ -479,7 +483,7 @@ let
+         };
+         constituents = accumulateDerivations [
+           jobs.pkgsStatic.haskellPackages
+-          jobs.pkgsStatic.haskell.packages.native-bignum.ghc924
++          jobs.pkgsStatic.haskell.packages.native-bignum.ghc926
+         ];
+       };
+     }
