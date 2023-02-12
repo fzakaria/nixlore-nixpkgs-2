@@ -1,35 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/35] nixosTest matrix (prev also modularity, option docs)
-Date: Sat, 11 Feb 2023 21:16:02 +0000
-Message-ID: <176557.c1426878190@nixpkgs.nixlore.dev>
+Date: Sun, 12 Feb 2023 11:17:31 +0000
+Message-ID: <176557.c1427005717@nixpkgs.nixlore.dev>
 In-Reply-To: <176557@nixpkgs.nixlore.dev>
 References: <176557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557#issuecomment-1426878190
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557#issuecomment-1427005717
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Atemu just rebased. Annoying but wasn't all that bad. Personally I can't spend a lot of time on this, but it seems that the PR is in a decent state now.
+I think we should do our best to get an MVP of this PR without major regressions in first. Any further niceties and minor refactorings can come later. It's important further changes to tests can make use of this PR's core changes ASAP so that we don't diverge endlessly.   
 
-TODO: hacking
- - [ ] maybe refactor `exposeIntermediateAttrs` as mentioned in last commit: (nixos/lib/testing: Pull callTest in)
- - [ ] `extraConfig` -> `test` <= just use the term from the domain. It's a test configuration module, so call it `test`.
- - [ ] fix the rebase mistake that caused a test for a bad module system feature to be readded
-
-TODO: review
- - [ ] thorough review of the correctness of the rebase, especially check for subtle changes in the tests
- - [ ] final review of docs
-
- > Maybe the same should be done for exposeIntermediateAttrs. It'd turn
-> the two functions into a catamorphism that's integrated into the
-> modules.
-
-TODO: final double-check; manual testing
-- [ ] `nixosTests`
-- [ ] `nixosTest`
-- [ ] `nixos.lib.*`
-- [ ] `testing-python.nix`/`makeTest`
-- [ ] `nixos/release-combined.nix`/`nixos.tests`
+Would a hydra jobset to verify help?
