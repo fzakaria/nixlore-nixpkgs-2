@@ -1,44 +1,90 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snowflake: 2.5.0 -> 2.5.1
-Date: Sun, 12 Feb 2023 15:52:35 +0000
-Message-ID: <216014.patch.87b7508c00ac@nixpkgs.nixlore.dev>
-In-Reply-To: <216014@nixpkgs.nixlore.dev>
-References: <216014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.cmd2: 2.4.2 -> 2.4.3
+Date: Sun, 12 Feb 2023 15:53:09 +0000
+Message-ID: <215997.c1427066036@nixpkgs.nixlore.dev>
+In-Reply-To: <215997@nixpkgs.nixlore.dev>
+References: <215997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216014/commits/87b7508c00acced033e7be85189e68b94291cf96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215997#issuecomment-1427066036
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/snowflake/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 215997` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/snowflake/default.nix b/pkgs/tools/networking/snowflake/default.nix
-index 999d30bd9293..908166bb1542 100644
---- a/pkgs/tools/networking/snowflake/default.nix
-+++ b/pkgs/tools/networking/snowflake/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "snowflake";
--  version = "2.5.0";
-+  version = "2.5.1";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.torproject.org";
-@@ -10,10 +10,10 @@ buildGoModule rec {
-     owner = "anti-censorship/pluggable-transports";
-     repo = "snowflake";
-     rev = "v${version}";
--    sha256 = "sha256-7iwRbik3hUj6Zv3tqLKqhGUIag6OnWRhpWqW6NTI+FU=";
-+    sha256 = "sha256-r2NRIb6qbA1B5HlVNRqa9ongQpyiyPskhembPHX3Lgc=";
-   };
- 
--  vendorHash = "sha256-wHLYVf8QurMbmdLNkTFGgmncOJlJHZF8PwYTUniXOGY=";
-+  vendorHash = "sha256-dnfm4KiVD89bnHV7bfw5aXWHGdcH9JBdrtvuS6s8N5w=";
- 
-   meta = with lib; {
-     description = "System to defeat internet censorship";
+  3 packages marked as broken and skipped:
+
+- python310Packages.optuna
+- python311Packages.oslo-db
+- python311Packages.subunit2sql
+
+  26 packages failed to build:
+
+- python310Packages.tempest
+- python311Packages.cliff
+- python311Packages.hacking
+- python311Packages.jenkins-job-builder
+- python311Packages.keystoneauth1
+- python311Packages.openstacksdk
+- python311Packages.osc-lib
+- python311Packages.oslo-concurrency
+- python311Packages.oslo-config
+- python311Packages.oslo-context
+- python311Packages.oslo-i18n
+- python311Packages.oslo-log
+- python311Packages.oslo-serialization
+- python311Packages.oslo-utils
+- python311Packages.python-cinderclient
+- python311Packages.python-glanceclient
+- python311Packages.python-heatclient
+- python311Packages.python-ironicclient
+- python311Packages.python-jenkins
+- python311Packages.python-keystoneclient
+- python311Packages.python-manilaclient
+- python311Packages.python-novaclient
+- python311Packages.python-openstackclient
+- python311Packages.python-swiftclient
+- python311Packages.stestr
+- python311Packages.tempest
+
+  37 packages built:
+
+- ceph
+- ceph-client
+- ceph-csi
+- faraday-cli
+- glanceclient (python310Packages.python-glanceclient)
+- heatclient (python310Packages.python-heatclient)
+- ironicclient (python310Packages.python-ironicclient)
+- jenkins-job-builder (python310Packages.jenkins-job-builder)
+- libceph
+- manilaclient (python310Packages.python-manilaclient)
+- openstackclient (python310Packages.python-openstackclient)
+- python310Packages.angrcli
+- python310Packages.cliff
+- python310Packages.cmd2
+- python310Packages.hacking
+- python310Packages.keystoneauth1
+- python310Packages.openstacksdk
+- python310Packages.osc-lib
+- python310Packages.oslo-concurrency
+- python310Packages.oslo-config
+- python310Packages.oslo-context
+- python310Packages.oslo-db
+- python310Packages.oslo-i18n
+- python310Packages.oslo-log
+- python310Packages.oslo-serialization
+- python310Packages.oslo-utils
+- python310Packages.python-cinderclient
+- python310Packages.python-jenkins
+- python310Packages.python-keystoneclient
+- python310Packages.python-novaclient
+- swiftclient (python310Packages.python-swiftclient)
+- python310Packages.stestr
+- python310Packages.subunit2sql
+- python311Packages.angrcli
+- python311Packages.cmd2
+- qemu_full
+- samba4Full
