@@ -1,60 +1,40 @@
-From: "paki23" <pk93@posteo.net>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox: added support for enableFirefoxPwa config
-Date: Sun, 12 Feb 2023 02:07:49 +0000
-Message-ID: <215905.patch.8fe2a3cacddb@nixpkgs.nixlore.dev>
-In-Reply-To: <215905@nixpkgs.nixlore.dev>
-References: <215905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust-analyzer: use nix-update-script
+Date: Sun, 12 Feb 2023 02:08:06 +0000
+Message-ID: <215906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215905/commits/8fe2a3cacddbde1a84c2b6a0e68168ae5177be94
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215906
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/firefox/wrapper.nix            | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 68f547d1f95a..b36ec9b35e0f 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -5,7 +5,7 @@
- ## various stuff that can be plugged in
- , ffmpeg_5, xorg, alsa-lib, libpulseaudio, libcanberra-gtk3, libglvnd, libnotify, opensc
- , gnome/*.gnome-shell*/
--, browserpass, gnome-browser-connector, uget-integrator, plasma5Packages, bukubrow, pipewire
-+, browserpass, gnome-browser-connector, uget-integrator, plasma5Packages, bukubrow, pipewire, firefoxpwa
- , tridactyl-native
- , fx-cast-bridge
- , keepassxc
-@@ -78,6 +78,7 @@ let
-           ++ deprecatedNativeMessagingHost "enableGnomeExtensions" gnome-browser-connector
-           ++ deprecatedNativeMessagingHost "enableUgetIntegrator" uget-integrator
-           ++ deprecatedNativeMessagingHost "enablePlasmaBrowserIntegration" plasma5Packages.plasma-browser-integration
-+          ++ lib.optional (cfg.enableFirefoxPwa or false) firefoxpwa.unwrapped # firefoxpwa needs to be in PATH too, so we cannot deprecate this option
-           ++ deprecatedNativeMessagingHost "enableFXCastBridge" fx-cast-bridge
-           ++ deprecatedNativeMessagingHost "enableKeePassXC" keepassxc
-           ++ (if extraNativeMessagingHosts != []
-@@ -244,7 +245,6 @@ let
-       nativeBuildInputs = [ makeWrapper lndir jq ];
-       buildInputs = [ browser.gtk3 ];
- 
--
-       buildCommand = ''
-         if [ ! -x "${browser}/bin/${applicationName}" ]
-         then
-@@ -406,6 +406,12 @@ let
-         #   END EXTRA PREF CHANGES  #
-         #                           #
-         #############################
-+        ${lib.optionalString (cfg.enableFirefoxPwa or false) ''
-+          # firefoxpwa needs to be in PATH too to have the generated .desktop entries working
-+          makeWrapper ${firefoxpwa.fhs}/bin/firefoxpwa $out/bin/firefoxpwa \
-+          --prefix LD_LIBRARY_PATH ':' "$libs" \
-+          --suffix-each GTK_PATH ':' "$gtk_modules"
-+        ''}
-       '';
- 
-       preferLocalBuild = true;
+found out about this from https://github.com/NixOS/nixpkgs/pull/215733#discussion_r1103260533, figured this will make things simpler
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215906
+base-commit: 9b96e87b46eef886597a1d255ebdd1c459f294ef
