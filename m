@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddrescue: 1.26 -> 1.27
-Date: Sun, 12 Feb 2023 13:58:39 +0000
-Message-ID: <215992.patch.571459175404@nixpkgs.nixlore.dev>
-In-Reply-To: <215992@nixpkgs.nixlore.dev>
-References: <215992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texinfo: 6.8 -> 7.0.2
+Date: Sun, 12 Feb 2023 13:59:52 +0000
+Message-ID: <215699.rc1103808358@nixpkgs.nixlore.dev>
+In-Reply-To: <215699.rc1103157771@nixpkgs.nixlore.dev>
+References: <215699@nixpkgs.nixlore.dev> <215699.rc1103157771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215992/commits/571459175404aa43de4db2c6d9049204700b957f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215699#discussion_r1103808358
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/ddrescue/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18667,7 +18667,8 @@ with pkgs;
+>    texinfo6_5 = callPackage ../development/tools/misc/texinfo/6.5.nix { }; # needed for allegro
+>    texinfo6_7 = callPackage ../development/tools/misc/texinfo/6.7.nix { }; # needed for gpm, iksemel and fwknop
+>    texinfo6 = callPackage ../development/tools/misc/texinfo/6.8.nix { };
+> -  texinfo = texinfo6;
+> +  texinfo7 = callPackage ../development/tools/misc/texinfo/7.0.nix { };
 
-diff --git a/pkgs/tools/system/ddrescue/default.nix b/pkgs/tools/system/ddrescue/default.nix
-index 829d249da5b0..d18225a93b9b 100644
---- a/pkgs/tools/system/ddrescue/default.nix
-+++ b/pkgs/tools/system/ddrescue/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ddrescue";
--  version = "1.26";
-+  version = "1.27";
- 
-   src = fetchurl {
-     url = "mirror://gnu/ddrescue/ddrescue-${version}.tar.lz";
--    sha256 = "sha256-5RPNOpDZgQ392RGX1AqkD23wFZe/tez9+yBd4RJ8VR8=";
-+    sha256 = "sha256-OMgMmMWkTxXlNmPkUQCX/WjW7CB1jv3zqSUDfBgyMus=";
-   };
- 
-   nativeBuildInputs = [ lzip ];
+Alright, thanks for the response, @trofi 👍
