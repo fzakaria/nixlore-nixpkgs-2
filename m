@@ -1,25 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.scmrepo: 0.1.7 -> 0.1.9
-Date: Sun, 12 Feb 2023 13:09:17 +0000
-Message-ID: <215978.c1427029462@nixpkgs.nixlore.dev>
-In-Reply-To: <215978@nixpkgs.nixlore.dev>
-References: <215978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "firejail: 0.9.70 -> 0.9.72"
+Date: Sun, 12 Feb 2023 13:10:38 +0000
+Message-ID: <215983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215978#issuecomment-1427029462
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215983
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215978` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Reverts NixOS/nixpkgs#211245
 
-  3 packages failed to build:
+Unfortunately the firejail update breaks compatibility with the wrappedBinaries option of the NixOS firejail module as mentioned in this comment https://github.com/NixOS/nixpkgs/pull/211245#issuecomment-1407447976
 
-- dvc
-- dvc-with-remotes
-- python311Packages.scmrepo
+Need to fix or investigate this in a separate PR
 
-  1 package built:
-
-- python310Packages.scmrepo
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215983
+base-commit: 21f23dd537d996ea64b695cb97c53d0331bf5752
