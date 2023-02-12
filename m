@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steampipe: 0.18.4 -> 0.18.5
-Date: Sun, 12 Feb 2023 15:27:02 +0000
-Message-ID: <216010.patch.8c60f0d8726b@nixpkgs.nixlore.dev>
-In-Reply-To: <216010@nixpkgs.nixlore.dev>
-References: <216010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer: use nix-update-script
+Date: Sun, 12 Feb 2023 15:28:28 +0000
+Message-ID: <215906.c1427060677@nixpkgs.nixlore.dev>
+In-Reply-To: <215906@nixpkgs.nixlore.dev>
+References: <215906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216010/commits/8c60f0d8726bb6d02d0a18b4c88425d92c6dc142
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215906#issuecomment-1427060677
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/steampipe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/steampipe/default.nix b/pkgs/tools/misc/steampipe/default.nix
-index 7ef202202c19..6d9ff83d75ff 100644
---- a/pkgs/tools/misc/steampipe/default.nix
-+++ b/pkgs/tools/misc/steampipe/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "steampipe";
--  version = "0.18.4";
-+  version = "0.18.5";
- 
-   src = fetchFromGitHub {
-     owner = "turbot";
-     repo = "steampipe";
-     rev = "v${version}";
--    sha256 = "sha256-sCnKnBxZuueH8XgXPqCLrJvS4zUbraz3mZr/2Xn+7YU=";
-+    sha256 = "sha256-Y/Nn2jAkz135HxRNpeotoPRvyexG9QgtvIcTdXsj034=";
-   };
- 
-   vendorHash = "sha256-W30f7QYgm+QyLDJICpjMn7mtUIziTR1igThEbv+Aa7M=";
+I can't reproduce the error, but I agree nix-update should exit with an error here
