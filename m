@@ -1,15 +1,75 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/43] Merge master into haskell-updates
-Date: Sun, 12 Feb 2023 05:59:57 +0000
-Message-ID: <215925.patch.994a371e430c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/43] maintainers/haskell/test-configurations.nix: support ghcHEAD
+Date: Sun, 12 Feb 2023 05:59:58 +0000
+Message-ID: <215925.patch.3dfbe2b6a31b@nixpkgs.nixlore.dev>
 In-Reply-To: <215925@nixpkgs.nixlore.dev>
 References: <215925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215925/commits/994a371e430c7cd8c0a04e88cdc566afbdf87f36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215925/commits/3dfbe2b6a31b01f9bb4ab6e1a84c6ebf505dddfd
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 994a371e430c7cd8c0a04e88cdc566afbdf87f36 is a merge and has no patch of its own.]
+Since we now have a versioned configuration-ghc-*.nix file for GHC HEAD,
+we don't need to add a super special case to the package set logic in
+test-configurations.nix anymore. We can just create a versioned
+attribute for the ghcHEAD package set (which is not exposed) and keep
+using the normal discovery logic.
+
+The only tricky bit is that GHC HEAD's configuration file is named after
+the GHC release that will be branched off from it, so a little bit of
+arithmetic is involved.
+---
+ .../scripts/haskell/test-configurations.nix   | 26 +++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
+
+diff --git a/maintainers/scripts/haskell/test-configurations.nix b/maintainers/scripts/haskell/test-configurations.nix
+index 12287896b50d..8473ed4db8a2 100644
+--- a/maintainers/scripts/haskell/test-configurations.nix
++++ b/maintainers/scripts/haskell/test-configurations.nix
+@@ -66,6 +66,28 @@ let
+     if !builtins.isList files then [ files ] else files
+   );
+ 
++  packageSetsWithVersionedHead = pkgs.haskell.packages // (
++    let
++      headSet = pkgs.haskell.packages.ghcHEAD;
++      # Determine the next GHC release version following GHC HEAD.
++      # GHC HEAD always has an uneven, tentative version number, e.g. 9.7.
++      # GHC releases always have even numbers, i.e. GHC 9.8 is branched off from
++      # GHC HEAD 9.7. Since we use the to be release number for GHC HEAD's
++      # configuration file, we need to calculate this here.
++      headVersion = lib.pipe headSet.ghc.version [
++        lib.versions.splitVersion
++        (lib.take 2)
++        lib.concatStrings
++        lib.strings.toInt
++        (builtins.add 1)
++        toString
++      ];
++    in
++    {
++      "ghc${headVersion}" = headSet;
++    }
++  );
++
+   setsForFile = fileName:
+     let
+       # extract the unique part of the config's file name
+@@ -77,12 +99,12 @@ let
+         builtins.match "ghc-([0-9]+).([0-9]+).x" configName
+       );
+       # return all package sets under haskell.packages matching the version components
+-      setsForVersion =  builtins.map (name: pkgs.haskell.packages.${name}) (
++      setsForVersion =  builtins.map (name: packageSetsWithVersionedHead.${name}) (
+         builtins.filter (setName:
+           lib.hasPrefix "ghc${configVersion}" setName
+           && (skipBinaryGHCs -> !(lib.hasInfix "Binary" setName))
+         ) (
+-          builtins.attrNames pkgs.haskell.packages
++          builtins.attrNames packageSetsWithVersionedHead
+         )
+       );
+ 
