@@ -1,19 +1,15 @@
-From: "imlonghao" <imlonghao@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgmatic: Allow defining multiple configurations
-Date: Sun, 12 Feb 2023 03:40:46 +0000
-Message-ID: <214759.r1294650125@nixpkgs.nixlore.dev>
-In-Reply-To: <214759@nixpkgs.nixlore.dev>
-References: <214759@nixpkgs.nixlore.dev>
+Subject: Re: pkgsMusl.haskellPackages.hslua-core: build fails
+Date: Sun, 12 Feb 2023 05:58:25 +0000
+Message-ID: <214916.closed.1676181505@nixpkgs.nixlore.dev>
+In-Reply-To: <214916@nixpkgs.nixlore.dev>
+References: <214916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214759#pullrequestreview-1294650125
-X-GitHub-Login: imlonghao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214916
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, local test works.
-
-Reviewed-by: imlonghao <imlonghao@users.noreply.github.com>
+Closed.
