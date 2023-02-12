@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyipma: 3.0.5 -> 3.0.6
-Date: Sun, 12 Feb 2023 12:17:18 +0000
-Message-ID: <215972.c1427018326@nixpkgs.nixlore.dev>
-In-Reply-To: <215972@nixpkgs.nixlore.dev>
-References: <215972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s3backer: 1.6.3 -> 2.0.2
+Date: Sun, 12 Feb 2023 12:22:03 +0000
+Message-ID: <215928.r1294703602@nixpkgs.nixlore.dev>
+In-Reply-To: <215928@nixpkgs.nixlore.dev>
+References: <215928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215972#issuecomment-1427018326
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215928#pullrequestreview-1294703602
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215972` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
-
-- home-assistant-component-tests.ipma
-- python310Packages.pyipma
-- python311Packages.pyipma
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
