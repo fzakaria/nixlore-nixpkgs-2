@@ -1,26 +1,15 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qt6: fix mkspecs files for qmake
-Date: Sun, 12 Feb 2023 18:40:11 +0000
-Message-ID: <214943.rc1103855979@nixpkgs.nixlore.dev>
-In-Reply-To: <214943.rc1103829352@nixpkgs.nixlore.dev>
-References: <214943@nixpkgs.nixlore.dev> <214943.rc1103829352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] s2n-tls: 1.3.34 -> 1.3.35
+Date: Sun, 12 Feb 2023 19:01:34 +0000
+Message-ID: <214670.merged.1676228494@nixpkgs.nixlore.dev>
+In-Reply-To: <214670@nixpkgs.nixlore.dev>
+References: <214670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214943#discussion_r1103855979
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214670
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
-> @@ -65,6 +67,11 @@ let
->              url = "https://github.com/Homebrew/formula-patches/raw/c363f0edf9e90598d54bc3f4f1bacf95abbda282/qt/qt_internal_check_if_path_has_symlinks.patch";
->              sha256 = "sha256-Gv2L8ymZSbJxcmUijKlT2NnkIB3bVH9D7YSsDX2noTU=";
->            })
-> +          (substituteAll {
-> +            src = ./patches/qtbase-qmake-qt-prepare-tool.diff;
-> +            findQtTool = writeShellScript "find-qt-tool.sh" (
-
-no, this does not work
-
-qtcreator does not use `qtcreator-9.0.1/share/qtcreator/externaltools/qml.xml` to find qml
+Merged into master as 374539917276ac0e5b71cee8af9cd968c709bee5.
