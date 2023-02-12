@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mvapich: 2.3.6 -> 3.0a
-Date: Sun, 12 Feb 2023 11:03:54 +0000
-Message-ID: <213868.closed.1676199834@nixpkgs.nixlore.dev>
-In-Reply-To: <213868@nixpkgs.nixlore.dev>
-References: <213868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice-documentserver: 7.2.2 -> 7.3.0
+Date: Sun, 12 Feb 2023 12:25:59 +0000
+Message-ID: <214025.c1427020053@nixpkgs.nixlore.dev>
+In-Reply-To: <214025@nixpkgs.nixlore.dev>
+References: <214025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213868
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214025#issuecomment-1427020053
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@bbenno Thank you for noticing these issues. We'll have to fix this in an other pull request. I might have a look into it
