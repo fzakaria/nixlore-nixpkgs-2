@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aiolifx: 0.8.7 -> 0.8.9
-Date: Sun, 12 Feb 2023 00:00:14 +0000
-Message-ID: <215886.merged.1676160014@nixpkgs.nixlore.dev>
-In-Reply-To: <215886@nixpkgs.nixlore.dev>
-References: <215886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.vertica-python: 1.2.0 -> 1.3.0
+Date: Sun, 12 Feb 2023 00:01:02 +0000
+Message-ID: <215889.r1294637755@nixpkgs.nixlore.dev>
+In-Reply-To: <215889@nixpkgs.nixlore.dev>
+References: <215889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215886
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215889#pullrequestreview-1294637755
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94fe647a36d66e152cbe9286193d8d70e9396cee.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
