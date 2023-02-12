@@ -1,38 +1,86 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.asf-search: sync deps with upstream
-Date: Sun, 12 Feb 2023 02:52:07 +0000
-Message-ID: <215909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.remotezip: init at 0.12.1
+Date: Sun, 12 Feb 2023 02:52:08 +0000
+Message-ID: <215909.patch.981d2eebe3cb@nixpkgs.nixlore.dev>
+In-Reply-To: <215909@nixpkgs.nixlore.dev>
+References: <215909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215909/commits/981d2eebe3cbeb4e5ee418d38eb1e823cb3b845f
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215909
-base-commit: b71a0e4f1bcb92ac7a50f82d33bec7a9451b2a18
+ .../python-modules/remotezip/default.nix      | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/remotezip/default.nix
+
+diff --git a/pkgs/development/python-modules/remotezip/default.nix b/pkgs/development/python-modules/remotezip/default.nix
+new file mode 100644
+index 000000000000..5a79b68e6b85
+--- /dev/null
++++ b/pkgs/development/python-modules/remotezip/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, requests
++, tabulate
++, pytestCheckHook
++, requests-mock
++}:
++
++buildPythonPackage {
++  pname = "remotezip";
++  version = "0.12.1";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "gtsystem";
++    repo = "python-remotezip";
++    # upstream does not tag releases, determined with git blame
++    # pypi archive lacks files for tests
++    rev = "da62e115bdb2071ad08a8c91f7ae48f2c1827e0c";
++    hash = "sha256-su4dlV8KZuewf/yGdTnGHK9hNLHwGe10ditmFcne4Us=";
++  };
++
++  propagatedBuildInputs = [
++    requests
++    tabulate
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  checkInputs = [
++    requests-mock
++  ];
++
++  pythonImportsCheck = [
++    "remotezip"
++  ];
++
++  meta = with lib; {
++    description = "Python module to access single members of a zip archive without downloading the full content";
++    homepage = "https://github.com/gtsystem/python-remotezip";
++    license = licenses.mit;
++    maintainers = with maintainers; [ nickcao ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3710c88a2f6a..b667cd01f9ee 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9943,6 +9943,8 @@ self: super: with self; {
+ 
+   remote-pdb = callPackage ../development/python-modules/remote-pdb { };
+ 
++  remotezip = callPackage ../development/python-modules/remotezip { };
++
+   renault-api = callPackage ../development/python-modules/renault-api { };
+ 
+   rencode = callPackage ../development/python-modules/rencode { };
