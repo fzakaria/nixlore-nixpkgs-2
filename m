@@ -1,15 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3backer: 1.6.3 -> 2.0.2
-Date: Sun, 12 Feb 2023 12:22:09 +0000
-Message-ID: <215928.merged.1676204529@nixpkgs.nixlore.dev>
-In-Reply-To: <215928@nixpkgs.nixlore.dev>
-References: <215928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] s3backer: 1.6.3 -> 2.0.2
+Date: Sun, 12 Feb 2023 12:22:50 +0000
+Message-ID: <215975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215928
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215975
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad986cb8d1fb774691915563b0aadc6dc0f15c10.
+Bot-based backport to `release-22.11`, triggered by a label in #215928.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215975
+base-commit: ece36aba71de4077fd0ff6fac0ff31136550d6e4
