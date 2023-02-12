@@ -1,37 +1,28 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Sun, 12 Feb 2023 16:25:36 +0000
-Message-ID: <209870.rc1103831225@nixpkgs.nixlore.dev>
-In-Reply-To: <209870.rc1093810402@nixpkgs.nixlore.dev>
-References: <209870@nixpkgs.nixlore.dev> <209870.rc1093810402@nixpkgs.nixlore.dev>
+Date: Sun, 12 Feb 2023 16:31:41 +0000
+Message-ID: <209870.rc1103832071@nixpkgs.nixlore.dev>
+In-Reply-To: <209870.rc1093813097@nixpkgs.nixlore.dev>
+References: <209870@nixpkgs.nixlore.dev> <209870.rc1093813097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#discussion_r1103831225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#discussion_r1103832071
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/common/external-bootstrap.nix b/pkgs/development/compilers/gcc/common/external-bootstrap.nix
-> @@ -0,0 +1,166 @@
-> [...]
-> +        rm -f $out/lib/libgcc_s.so*
-> +      '' + lib.optionalString enableLibGccOutput (''
-> +        # move libgcc from lib to its own output (libgcc)
-> +        mkdir -p $libgcc/lib
-> +        mv    $lib/lib/libgcc_s.so       $libgcc/lib/
-> +        mv    $lib/lib/libgcc_s.so.1     $libgcc/lib/
-> +        ln -s $libgcc/lib/libgcc_s.so   $lib/lib/
-> +        ln -s $libgcc/lib/libgcc_s.so.1 $lib/lib/
+> diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+> @@ -4,6 +4,7 @@
+>  , withGd ? false
+>  , withLibcrypt? false
+>  , buildPackages
+> +, enableCopyLibGccHack ? !stdenv.enableGccExternalBootstrapForStdenv or false
 
-> Does it work on `darwin` with it's `.dylib` suffix?  Does it have to? 
+> Making these things optional makes it very hard to reason about the system various configurations.
 
-`enableExternalBootstrap` is never `true` on Darwin.  Darwin has its own special `stdenv`-bootstrap that is totally separate from `pkgs/stdenv/linux`.  I did not touch it.
+It's an artifact of my abandoned attempt to break this PR up into separate PRs that could pass CI independently in order to be reviewed.
 
-> Why singling out `libgcc_s.so`?
+I now acknowledge that it was a mistake to attempt that.
 
-This is explained in the comment added to `glibc/default.nix` ("glibc needs to `dlopen()` `libgcc_s.so`...").
-
-> Same question for pkgsStatic.
-
-glibc doesn't support static linking, so no.
+I've made this a local variable instead of a parameter.  It will be dropped as deadcode if/when we drop support for internal bootstrap.
