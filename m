@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] gnutls: add some key reverse dependencies to passthru.tests
-Date: Sun, 12 Feb 2023 11:35:16 +0000
-Message-ID: <215965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: add some key reverse dependencies to passthru.tests
+Date: Sun, 12 Feb 2023 11:35:17 +0000
+Message-ID: <215868.c1427009025@nixpkgs.nixlore.dev>
+In-Reply-To: <215868@nixpkgs.nixlore.dev>
+References: <215868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215868#issuecomment-1427009025
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #215868.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/215965
-base-commit: 1b82144edfcd0c86486d2e07c7298f85510e7fb8
+Successfully created backport PR for `release-22.11`:
+- #215965
