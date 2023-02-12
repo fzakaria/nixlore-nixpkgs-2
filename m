@@ -1,27 +1,23 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "nirs" <nirs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] structorizer: init at 3.32-11
-Date: Sun, 12 Feb 2023 19:21:31 +0000
-Message-ID: <215170.rc1103861954@nixpkgs.nixlore.dev>
-In-Reply-To: <215170.rc1102090327@nixpkgs.nixlore.dev>
-References: <215170@nixpkgs.nixlore.dev> <215170.rc1102090327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blkhash: init at 0.7.1
+Date: Sun, 12 Feb 2023 19:59:18 +0000
+Message-ID: <215551.r1294776009@nixpkgs.nixlore.dev>
+In-Reply-To: <215551@nixpkgs.nixlore.dev>
+References: <215551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215170#discussion_r1103861954
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215551#pullrequestreview-1294776009
+X-GitHub-Login: nirs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/structorizer/default.nix b/pkgs/applications/graphics/structorizer/default.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +
-> +    install -D ${pname}.jar -t $out/share/java/
-> +    install -d $out/bin
-> +    makeWrapper ${jdk11}/bin/java $out/bin/${pname} \
-> +      --add-flags "-jar $out/share/java/${pname}.jar"
-> +
-> +    mkdir -p $out/share/mime/application
-> +    cat << EOF > $out/share/mime/application/nsd.xml
+Looks good to me.
 
-None replied.
+I opened an issue in blkhash for the build failure on darwin:
+https://gitlab.com/nirs/blkhash/-/issues/75
+
+I think we can limit the build to Linux for now, and add darwin support
+when blkhash is fixed.
+
+Also tested on Fedora 37 with single user Nix setup.
