@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sn0int: 0.24.3 -> 0.25.0
-Date: Sun, 12 Feb 2023 12:25:06 +0000
-Message-ID: <213255.merged.1676204706@nixpkgs.nixlore.dev>
-In-Reply-To: <213255@nixpkgs.nixlore.dev>
-References: <213255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] arrow-cpp: 9.0.1 -> 11.0.0
+Date: Sun, 12 Feb 2023 12:27:10 +0000
+Message-ID: <213324.c1427020292@nixpkgs.nixlore.dev>
+In-Reply-To: <213324@nixpkgs.nixlore.dev>
+References: <213324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213255
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213324#issuecomment-1427020292
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f5d1307e9a365ec847ec4eeccc2bde8b4ffa0aa.
+I learned that arrow gained support for system jemalloc in https://github.com/apache/arrow/pull/13373. Should we switch to that in this PR still?
