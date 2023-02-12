@@ -1,17 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] nixosTest matrix (prev also modularity, option docs)
-Date: Sun, 12 Feb 2023 11:17:31 +0000
-Message-ID: <176557.c1427005717@nixpkgs.nixlore.dev>
-In-Reply-To: <176557@nixpkgs.nixlore.dev>
-References: <176557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchFromGitLab: support for private repositories
+Date: Sun, 12 Feb 2023 23:05:59 +0000
+Message-ID: <176950.c1427157686@nixpkgs.nixlore.dev>
+In-Reply-To: <176950@nixpkgs.nixlore.dev>
+References: <176950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557#issuecomment-1427005717
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176950#issuecomment-1427157686
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should do our best to get an MVP of this PR without major regressions in first. Any further niceties and minor refactorings can come later. It's important further changes to tests can make use of this PR's core changes ASAP so that we don't diverge endlessly.   
-
-Would a hydra jobset to verify help?
+- Rebased to `master`.
+- Resolved a warning about deprecated `nodes.gitlab.config.services` -> `nodes.gitlab.services`.
+- Backported the fix from 3cd1bd588842b11521ecc7950dad884137b6c97b regarding password complexity.
