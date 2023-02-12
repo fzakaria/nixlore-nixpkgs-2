@@ -1,59 +1,40 @@
-From: "everlanes" <everlanes@users.noreply.github.com>
+From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Roundcube: Passwordfile failing with non-local PostgreSQL
-Date: Sun, 12 Feb 2023 13:21:36 +0000
-Message-ID: <215986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] codeberg-cli: Init at 0.3.5
+Date: Sun, 12 Feb 2023 13:22:55 +0000
+Message-ID: <215987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215986
-X-GitHub-Login: everlanes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215987
+X-GitHub-Login: JasmineLowen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I tried to install Roundcube with an non-local PostgreSQL. The DB user password should be stored in a password file.
+###### Description of changes
 
-I ran into problems with this setup: the password file is used in two locations:
-1. in the Roundcube [config.php](https://github.com/NixOS/nixpkgs/blob/21f23dd537d996ea64b695cb97c53d0331bf5752/nixos/modules/services/mail/roundcube.nix#L127)
-2. in the systemd [setup service](https://github.com/NixOS/nixpkgs/blob/21f23dd537d996ea64b695cb97c53d0331bf5752/nixos/modules/services/mail/roundcube.nix#L226) that initializes the roundcube database
+This PR inits the ~`cod`~ `berg`  package for `nixpkgs`.
 
-Unfortunately the neccessary file content differs for these two services:
-1. For the roundcube config.php the passwordfile should only contain the PASSWORD (even without a trailing newline)
-2. psql expects an entry like "hostname:port:database:username:password" ([see here](https://www.postgresql.org/docs/current/libpq-pgpass.html))
+###### Things done
 
-So one of these two services will fail.
-
-### Steps To Reproduce
-Setup Roundcube with remote PostgreSQL server and password file for DB user password.
-
-### Additional context
-My solution for now would be, to add a line to the roundcube config.php:
-```
-$password = file_get_contents('/var/lib/roundcube/postgresql');
-$password = end(explode(":", $password));
-```
-
-### Notify maintainers
-@symphorien 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.53, NixOS, 22.05 (Quokka), 22.05.1627.4aceab3cadf`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nixos-22.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-
-
-
-Cheers, Andreas
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] ~~Tested, as applicable~~:
+  - ~~[NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~~
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests) `->` the binary doesn't have any tests yet
+  - ~~or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)~~
+  - ~~made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages~~
+- [x] ~~Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)~~ This PR adds a new binary which doesn't have any dependents
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [x] ~~(Package updates) Added a release notes entry if the change is major or breaking~~
+  - [x] ~~(Module updates) Added a release notes entry if the change is significant~~
+  - [x] ~~(Module addition) Added a release notes entry if adding a new NixOS module~~
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/215986
+GitHub: https://github.com/NixOS/nixpkgs/pull/215987
+base-commit: 969d35256ea09536126f29b8974ce86ea46c81e4
