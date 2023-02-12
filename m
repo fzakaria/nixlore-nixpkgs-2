@@ -1,48 +1,41 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/43] haskellPackages.persistent-postgresql: disable broken tests
-Date: Sun, 12 Feb 2023 05:59:59 +0000
-Message-ID: <215925.patch.432c3ab524b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/43] haskellPackages.sensei: use fsnotify 0.4 and tame hspec-contrib
+Date: Sun, 12 Feb 2023 06:00:00 +0000
+Message-ID: <215925.patch.4f7c02e890f8@nixpkgs.nixlore.dev>
 In-Reply-To: <215925@nixpkgs.nixlore.dev>
 References: <215925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215925/commits/432c3ab524b1b31b392f176a75b85da3f86ff5ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215925/commits/4f7c02e890f8c04f734220801797ef5cdfa75161
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test suite can't currently be built with Stackage LTS-20.
+The latest release of sensei added some dependencies we need to make
+consistent manually.
+
+Co-authored-by: sternenseemann <sternenseemann@systemli.org>
 ---
- .../haskell-modules/configuration-common.nix          | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index d3e5d12b1cf3..e477169c41fa 100644
+index e477169c41fa..b225fe346e73 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1123,6 +1123,7 @@ self: super: {
-   # Test suite requires database
-   persistent-mysql = dontCheck super.persistent-mysql;
-   persistent-postgresql =
-+    # TODO: move this override to configuration-nix.nix
-     overrideCabal
-       (drv: {
-         postPatch = drv.postPath or "" + ''
-@@ -1131,8 +1132,14 @@ self: super: {
-           sed -i test/PgInit.hs \
-             -e s^'host=" <> host <> "'^^
-         '';
--        # https://github.com/NixOS/nixpkgs/issues/198495
--        doCheck = pkgs.postgresql.doCheck;
-+        doCheck =
-+          # https://github.com/commercialhaskell/stackage/issues/6884
-+          # persistent-postgresql-2.13.5.1 needs persistent-test >= 2.13.1.3 which
-+          # is incompatible with the stackage version of persistent, so the tests
-+          # are disabled temporarily.
-+          false
-+          # https://github.com/NixOS/nixpkgs/issues/198495
-+          && pkgs.postgresql.doCheck;
-         preCheck = drv.preCheck or "" + ''
-           PGDATABASE=test
-           PGUSER=test
+@@ -759,9 +759,13 @@ self: super: {
+     testToolDepends = drv.testToolDepends or [] ++ [ pkgs.git ];
+   }) (super.sensei.override {
+     hspec = self.hspec_2_10_9;
+-    hspec-wai = super.hspec-wai.override {
++    hspec-wai = self.hspec-wai.override {
+       hspec = self.hspec_2_10_9;
+     };
++    hspec-contrib = self.hspec-contrib.override {
++      hspec-core = self.hspec-core_2_10_9;
++    };
++    fsnotify = self.fsnotify_0_4_1_0;
+   });
+ 
+   # Depends on broken fluid.
