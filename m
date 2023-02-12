@@ -1,40 +1,57 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] vdrPlugins: update 2023-02
-Date: Sun, 12 Feb 2023 07:51:34 +0000
-Message-ID: <215934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] vdr-text2skin: fix src
+Date: Sun, 12 Feb 2023 07:51:35 +0000
+Message-ID: <215934.patch.28d9074cc654@nixpkgs.nixlore.dev>
+In-Reply-To: <215934@nixpkgs.nixlore.dev>
+References: <215934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215934/commits/28d9074cc6540921d5bc736f9fac89a42e87b64e
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update all packages of vdrPlugins.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215934
-base-commit: d073cbbe94ef9ce233c75dc260bc2ee721da42d6
+ pkgs/applications/video/vdr/plugins.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/video/vdr/plugins.nix b/pkgs/applications/video/vdr/plugins.nix
+index 28528318c162..f5d82b5b7e79 100644
+--- a/pkgs/applications/video/vdr/plugins.nix
++++ b/pkgs/applications/video/vdr/plugins.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchgit, vdr, fetchFromGitHub
++{ lib, stdenv, vdr, fetchFromGitHub
+ , graphicsmagick, pcre, xorgserver, ffmpeg
+ , libiconv, boost, libgcrypt, perl, util-linux, groff, libva, xorg, ncurses
+ , callPackage
+@@ -173,14 +173,15 @@ in {
+ 
+   };
+ 
+-  text2skin = stdenv.mkDerivation {
++  text2skin = stdenv.mkDerivation rec {
+     pname = "vdr-text2skin";
+     version = "1.3.4-20170702";
+ 
+-    src = fetchgit {
+-      url = "git://projects.vdr-developer.org/vdr-plugin-text2skin.git";
+-      sha256 = "19hkwmaw6nwak38bv6cm2vcjjkf4w5yjyxb98qq6zfjjh5wq54aa";
++    src = fetchFromGitHub {
++      repo = "vdr-plugin-text2skin";
++      owner = "vdr-projects";
+       rev = "8f7954da2488ced734c30e7c2704b92a44e6e1ad";
++      sha256 = "19hkwmaw6nwak38bv6cm2vcjjkf4w5yjyxb98qq6zfjjh5wq54aa";
+     };
+ 
+     buildInputs = [ vdr graphicsmagick ];
+@@ -200,7 +201,7 @@ in {
+     dontInstall = true;
+ 
+     meta = with lib; {
+-      homepage = "https://projects.vdr-developer.org/projects/plg-text2skin";
++      inherit (src.meta) homepage;
+       description = "VDR Text2Skin Plugin";
+       maintainers = [ maintainers.ck3d ];
+       license = licenses.gpl2;
