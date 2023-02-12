@@ -1,15 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: 2.5.10 -> 2.6.1
-Date: Sun, 12 Feb 2023 11:50:38 +0000
-Message-ID: <215941.merged.1676202638@nixpkgs.nixlore.dev>
-In-Reply-To: <215941@nixpkgs.nixlore.dev>
-References: <215941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 6.0.0 -> 6.0.3
+Date: Sun, 12 Feb 2023 11:51:47 +0000
+Message-ID: <215949.c1427012589@nixpkgs.nixlore.dev>
+In-Reply-To: <215949@nixpkgs.nixlore.dev>
+References: <215949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215941
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215949#issuecomment-1427012589
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20359c82ef04921df8a67c2bfd0e60d06e041fbf.
+Result of `nixpkgs-review pr 215949` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fastly
