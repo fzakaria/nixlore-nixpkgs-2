@@ -1,92 +1,41 @@
-From: "Dave Nicponski" <dave.nicponski@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s3backer: 1.6.3 -> 2.0.2
-Date: Sun, 12 Feb 2023 06:32:22 +0000
-Message-ID: <215928.patch.81e42ff63a41@nixpkgs.nixlore.dev>
-In-Reply-To: <215928@nixpkgs.nixlore.dev>
-References: <215928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vale: 2.22.0 -> 2.23.0
+Date: Sun, 12 Feb 2023 06:47:03 +0000
+Message-ID: <215929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215928/commits/81e42ff63a4163976d85857e26b8b89b3b032b72
-X-GitHub-Login: virusdave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215929
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/s3backer/default.nix   | 15 +++++------
- .../s3backer/fix-darwin-builds.patch          | 25 +++++++++++++++++++
- 2 files changed, 33 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/tools/filesystems/s3backer/fix-darwin-builds.patch
+-------
 
-diff --git a/pkgs/tools/filesystems/s3backer/default.nix b/pkgs/tools/filesystems/s3backer/default.nix
-index d0a1e0916367..bfe9f2274756 100644
---- a/pkgs/tools/filesystems/s3backer/default.nix
-+++ b/pkgs/tools/filesystems/s3backer/default.nix
-@@ -4,15 +4,21 @@
- 
- stdenv.mkDerivation rec {
-   pname = "s3backer";
--  version = "1.6.3";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
--    sha256 = "sha256-DOf+kpflDd2U1nXDLKYts/yf121CrBFIBI47OQa5XBs=";
-+    sha256 = "sha256-xmOtL4v3UxdjrL09sSfXyF5FoMrNerSqG9nvEuwMvNM=";
-     rev = version;
-     repo = "s3backer";
-     owner = "archiecobbs";
-   };
- 
-+  patches = [
-+    # from upstream, after latest release
-+    # https://github.com/archiecobbs/s3backer/commit/303a669356fa7cd6bc95ac7076ce51b1cab3970a
-+    ./fix-darwin-builds.patch
-+  ];
-+
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
-   buildInputs = [ fuse curl expat ];
- 
-@@ -22,11 +28,6 @@ stdenv.mkDerivation rec {
-       'AC_CHECK_DECLS(fdatasync)' ""
-   '';
- 
--  autoreconfPhase = ''
--    patchShebangs ./autogen.sh
--    ./autogen.sh
--  '';
--
-   meta = with lib; {
-     homepage = "https://github.com/archiecobbs/s3backer";
-     description = "FUSE-based single file backing store via Amazon S3";
-diff --git a/pkgs/tools/filesystems/s3backer/fix-darwin-builds.patch b/pkgs/tools/filesystems/s3backer/fix-darwin-builds.patch
-new file mode 100644
-index 000000000000..e5755f1cb9b0
---- /dev/null
-+++ b/pkgs/tools/filesystems/s3backer/fix-darwin-builds.patch
-@@ -0,0 +1,25 @@
-+From 303a669356fa7cd6bc95ac7076ce51b1cab3970a Mon Sep 17 00:00:00 2001
-+From: Adrian Ho <the.gromgit@gmail.com>
-+Date: Tue, 6 Sep 2022 10:49:10 +0800
-+Subject: [PATCH] Enable macOS builds
-+
-+macOS requires explicit `environ` declaration.
-+---
-+ s3backer.h | 4 ++++
-+ 1 file changed, 4 insertions(+)
-+
-+diff --git a/s3backer.h b/s3backer.h
-+index ccc9053..383e246 100644
-+--- a/s3backer.h
-++++ b/s3backer.h
-+@@ -90,6 +90,10 @@
-+ #include <zlib.h>
-+ #include <fuse.h>
-+ 
-++#ifdef __APPLE__
-++extern char **environ;
-++#endif
-++
-+ #ifndef FUSE_OPT_KEY_DISCARD
-+ #define FUSE_OPT_KEY_DISCARD -4
-+ #endif
-\ No newline at end of file
+###### Description of changes
+https://github.com/errata-ai/vale/releases/tag/v2.23.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215929
+base-commit: 9eedb6777f84951f54d295ed27bbaa9cd320106c
