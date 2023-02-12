@@ -1,40 +1,56 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paraview: 5.10.0 -> 5.11.0
-Date: Sun, 12 Feb 2023 11:49:42 +0000
-Message-ID: <215967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paraview: 5.10.0 -> 5.11.0
+Date: Sun, 12 Feb 2023 11:49:43 +0000
+Message-ID: <215967.patch.376194cf3918@nixpkgs.nixlore.dev>
+In-Reply-To: <215967@nixpkgs.nixlore.dev>
+References: <215967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215967/commits/376194cf3918148faf93073dcd9d6a74dcd71edb
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Following #215163, this version of paraview supports python 3.10.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215967
-base-commit: 0c63aa163021755cd59262db4cf2b2348d85cf49
+ pkgs/applications/graphics/paraview/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                 | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/graphics/paraview/default.nix b/pkgs/applications/graphics/paraview/default.nix
+index 7a05114a1e98..54f956981ee9 100644
+--- a/pkgs/applications/graphics/paraview/default.nix
++++ b/pkgs/applications/graphics/paraview/default.nix
+@@ -6,7 +6,7 @@
+ }:
+ 
+ let
+-  version = "5.10.0";
++  version = "5.11.0";
+ 
+   docFiles = [
+     (fetchurl {
+@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
+     owner = "paraview";
+     repo = "paraview";
+     rev = "v${version}";
+-    sha256 = "0ipx6zq44hpic7gvv0s2jvjncak6vlmrz5sp9ypc15b15bna0gs2";
++    sha256 = "sha256-WvkKGl5lG+apX6m4ULVZZVtDsSUjEVXe/seh95b+LmI=";
+     fetchSubmodules = true;
+   };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index db903a0c4923..6c6ac9a1a4ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32118,9 +32118,7 @@ with pkgs;
+ 
+   pavucontrol = callPackage ../applications/audio/pavucontrol { };
+ 
+-  paraview = libsForQt5.callPackage ../applications/graphics/paraview {
+-    python3 = python39;
+-  };
++  paraview = libsForQt5.callPackage ../applications/graphics/paraview { };
+ 
+   parlatype = callPackage ../applications/audio/parlatype { };
+ 
