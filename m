@@ -1,38 +1,67 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jcli: init at 0.0.41
-Date: Sun, 12 Feb 2023 19:15:39 +0000
-Message-ID: <216043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jcli: init at 0.0.41
+Date: Sun, 12 Feb 2023 19:15:40 +0000
+Message-ID: <216043.patch.00b5e39534f0@nixpkgs.nixlore.dev>
+In-Reply-To: <216043@nixpkgs.nixlore.dev>
+References: <216043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216043/commits/00b5e39534f0263802b4778bdc61b6a1f1c7410c
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-[Jenkins CLI](https://jcli.jenkins-zh.cn/)
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216043
-base-commit: 8501a1645abcc4ad91c9eadd53061124f5bebb3b
+ pkgs/development/tools/misc/jcli/default.nix | 28 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/jcli/default.nix
+
+diff --git a/pkgs/development/tools/misc/jcli/default.nix b/pkgs/development/tools/misc/jcli/default.nix
+new file mode 100644
+index 000000000000..5973ffd5534b
+--- /dev/null
++++ b/pkgs/development/tools/misc/jcli/default.nix
+@@ -0,0 +1,28 @@
++{ lib, buildGoModule, fetchFromGitHub, fetchpatch }:
++
++buildGoModule rec {
++  pname = "jcli";
++  version = "0.0.41";
++
++  src = fetchFromGitHub {
++    owner = "jenkins-zh";
++    repo = "jenkins-cli";
++    rev = "v${version}";
++    hash = "sha256-oZtbjfquCYMMYgKe7sclRQDXnkNwAEY/GvwenGBnVk4=";
++  };
++
++  vendorHash = "sha256-bmPnxFvdKU5zuMsCDboSOxP5f7NnMRwS/gN0sW7eTRA=";
++
++  doCheck = false;
++
++  postInstall = ''
++    mv $out/bin/{jenkins-cli,jcli}
++  '';
++
++  meta = with lib; {
++    description = "Jenkins CLI allows you to manage your Jenkins in an easy way";
++    homepage = "https://jcli.jenkins-zh.cn/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ sikmir ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 83d4fcfee835..fdf70f16e225 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8570,6 +8570,8 @@ with pkgs;
+ 
+   jc = with python3Packages; toPythonApplication jc;
+ 
++  jcli = callPackage ../development/tools/misc/jcli { };
++
+   jd-cli = callPackage ../tools/security/jd-cli { };
+ 
+   jd-diff-patch = callPackage ../development/tools/jd-diff-patch { };
