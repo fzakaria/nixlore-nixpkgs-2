@@ -1,19 +1,19 @@
-From: "noisersup" <noisersup@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blkhash: init at 0.7.1
-Date: Sat, 11 Feb 2023 23:59:03 +0000
-Message-ID: <215551.c1426902030@nixpkgs.nixlore.dev>
-In-Reply-To: <215551@nixpkgs.nixlore.dev>
-References: <215551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmfile: 0.145.2 -> 0.150.0
+Date: Sun, 12 Feb 2023 01:00:19 +0000
+Message-ID: <215452.r1294641131@nixpkgs.nixlore.dev>
+In-Reply-To: <215452@nixpkgs.nixlore.dev>
+References: <215452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215551#issuecomment-1426902030
-X-GitHub-Login: noisersup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215452#pullrequestreview-1294641131
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your detailed look on this PR! I've applied following changes:
-- allowed meson to skip libnbd (now it's skipped "natively")
-- separated buildInputs and nativeBuildInputs correctly
-- Sorted lists and inputs
-- removed cmake as it is unused
+Approved.
+
+supersedes https://github.com/NixOS/nixpkgs/pull/206734
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
