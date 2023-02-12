@@ -1,47 +1,15 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ethtool: apply upstream diff to fix build on musl
-Date: Sun, 12 Feb 2023 15:38:27 +0000
-Message-ID: <216011.patch.4040f081bebd@nixpkgs.nixlore.dev>
-In-Reply-To: <216011@nixpkgs.nixlore.dev>
-References: <216011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer: use nix-update-script
+Date: Sun, 12 Feb 2023 15:39:29 +0000
+Message-ID: <215906.c1427063210@nixpkgs.nixlore.dev>
+In-Reply-To: <215906@nixpkgs.nixlore.dev>
+References: <215906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216011/commits/4040f081bebd5c03946b736587851f1c33e5e2b6
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215906#issuecomment-1427063210
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ethtool/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/tools/misc/ethtool/default.nix b/pkgs/tools/misc/ethtool/default.nix
-index 08424a37d5f9..5850fada2a70 100644
---- a/pkgs/tools/misc/ethtool/default.nix
-+++ b/pkgs/tools/misc/ethtool/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchurl
-+, fetchpatch
- , libmnl
- , pkg-config
- , writeScript
-@@ -15,6 +16,16 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-xB/Igf+lpAQy0t2CnrRMZKSd7kgucWuqz5Jixk2qj5A=";
-   };
- 
-+  patches = [
-+    # Patch that fixes build with musl libc
-+    # NOTE remove on next release, since it is applied in upstream
-+    (fetchpatch {
-+      name = "Fix-build-with-musl-libc.patch";
-+      url = "https://git.kernel.org/pub/scm/network/ethtool/ethtool.git/patch/marvell.c?id=41be533331fc3c6b711dbe532405782d3b8be5d1";
-+      sha256 = "sha256-CItvt/eeNJkr1sOzaaHZhAnaybDutL9cT2O6XwQll+M=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     pkg-config
-   ];
+opened https://github.com/Mic92/nix-update/pull/139 to fix this upstream, we can hold on to this until nix-update is updated
