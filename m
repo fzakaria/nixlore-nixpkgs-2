@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/imaginary: init
-Date: Sun, 12 Feb 2023 16:42:19 +0000
-Message-ID: <215222.merged.1676220139@nixpkgs.nixlore.dev>
-In-Reply-To: <215222@nixpkgs.nixlore.dev>
-References: <215222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] transmission_4: init at 4.0.3
+Date: Sun, 12 Feb 2023 17:18:23 +0000
+Message-ID: <215316.c1427085079@nixpkgs.nixlore.dev>
+In-Reply-To: <215316@nixpkgs.nixlore.dev>
+References: <215316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215222
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215316#issuecomment-1427085079
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b60fce8436c3cbaad8220b14dd2345de1e40c4e.
+Sure, I'll look into it some time in the next few hours, looks simple enough.
