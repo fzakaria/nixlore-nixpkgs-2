@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dolibarr: 16.0.3 -> 16.0.4
-Date: Sun, 12 Feb 2023 15:57:08 +0000
-Message-ID: <216015.patch.e961b3bf8d28@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/web-apps/dolibarr: lib.optionalAttr -> lib.optionalAttrs typo
+Date: Sun, 12 Feb 2023 15:57:09 +0000
+Message-ID: <216015.patch.51b00a5e893a@nixpkgs.nixlore.dev>
 In-Reply-To: <216015@nixpkgs.nixlore.dev>
 References: <216015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216015/commits/e961b3bf8d28e0007069e8cd01a31af986601dc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216015/commits/51b00a5e893a38a6fb912c84c9499f956b29f1b3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/dolibarr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/dolibarr.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/web-apps/dolibarr/default.nix b/pkgs/servers/web-apps/dolibarr/default.nix
-index 7176161d2de5..c2e0bfd238e7 100644
---- a/pkgs/servers/web-apps/dolibarr/default.nix
-+++ b/pkgs/servers/web-apps/dolibarr/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/nixos/modules/services/web-apps/dolibarr.nix b/nixos/modules/services/web-apps/dolibarr.nix
+index f262099354d2..a9df391128ee 100644
+--- a/nixos/modules/services/web-apps/dolibarr.nix
++++ b/nixos/modules/services/web-apps/dolibarr.nix
+@@ -5,7 +5,7 @@ let
+   package = pkgs.dolibarr.override { inherit (cfg) stateDir; };
  
- stdenv.mkDerivation rec {
-   pname = "dolibarr";
--  version = "16.0.3";
-+  version = "16.0.4";
+   cfg = config.services.dolibarr;
+-  vhostCfg = lib.optionalAttr (cfg.nginx != null) config.services.nginx.virtualHosts."${cfg.domain}";
++  vhostCfg = lib.optionalAttrs (cfg.nginx != null) config.services.nginx.virtualHosts."${cfg.domain}";
  
-   src = fetchFromGitHub {
-     owner = "Dolibarr";
-     repo = "dolibarr";
-     rev = version;
--    sha256 = "sha256-Zkjmm2DAaAGQc1IigMYDpE5b+YaYU8oFMHZSqBEBsRw=";
-+    sha256 = "sha256-H0f12pEsRxq6cYrcCjjQF1b5PFQEPBfYhZ5YnBfIbHk=";
-   };
- 
-   dontBuild = true;
+   mkConfigFile = filename: settings:
+     let
