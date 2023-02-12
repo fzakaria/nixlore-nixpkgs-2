@@ -1,39 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luau: 0.560 -> 0.563
-Date: Sun, 12 Feb 2023 04:06:12 +0000
-Message-ID: <215916.patch.d12bb3e4a550@nixpkgs.nixlore.dev>
-In-Reply-To: <215916@nixpkgs.nixlore.dev>
-References: <215916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-plugin-yubikey: 0.3.2 -> 0.3.3
+Date: Sun, 12 Feb 2023 04:26:19 +0000
+Message-ID: <215840.merged.1676175979@nixpkgs.nixlore.dev>
+In-Reply-To: <215840@nixpkgs.nixlore.dev>
+References: <215840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215916/commits/d12bb3e4a550a690df3c4ba84302ca3d658789aa
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215840
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Roblox/luau/releases/tag/0.563
----
- pkgs/development/interpreters/luau/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/luau/default.nix b/pkgs/development/interpreters/luau/default.nix
-index 0f88c7331140..caeef615ff68 100644
---- a/pkgs/development/interpreters/luau/default.nix
-+++ b/pkgs/development/interpreters/luau/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "luau";
--  version = "0.560";
-+  version = "0.563";
- 
-   src = fetchFromGitHub {
-     owner = "Roblox";
-     repo = "luau";
-     rev = version;
--    hash = "sha256-tGZ9gy/RqkVP/pXyMd2XgdVc2oekZfpsdDgAB3+rv9s=";
-+    hash = "sha256-aGduwwguzIg3kFspIa/5nDFAC836J3B10Pg63psuWto=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Merged into master as c6a1db8ef2c1f163fd16871909943bb13bf0ccca.
