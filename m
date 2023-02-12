@@ -1,15 +1,16 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers: update 2023-02-12
-Date: Sun, 12 Feb 2023 05:34:30 +0000
-Message-ID: <215910.merged.1676180070@nixpkgs.nixlore.dev>
-In-Reply-To: <215910@nixpkgs.nixlore.dev>
-References: <215910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.oslo-log: 5.0.2 -> 5.1.0
+Date: Sun, 12 Feb 2023 05:35:17 +0000
+Message-ID: <215841.c1426947875@nixpkgs.nixlore.dev>
+In-Reply-To: <215841@nixpkgs.nixlore.dev>
+References: <215841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215910
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215841#issuecomment-1426947875
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ef7a3b83fdd90c307582a39764792c07b0b9ca1.
+Changes: https://github.com/openstack/oslo.log/compare/5.0.2...5.1.0
+Should be nop.
