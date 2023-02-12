@@ -1,108 +1,89 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dulwich: 0.21.0 -> 0.21.2
-Date: Sun, 12 Feb 2023 14:09:33 +0000
-Message-ID: <215979.c1427043139@nixpkgs.nixlore.dev>
-In-Reply-To: <215979@nixpkgs.nixlore.dev>
-References: <215979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.configobj: 5.0.6 -> 5.0.8
+Date: Sun, 12 Feb 2023 14:09:40 +0000
+Message-ID: <215991.c1427043179@nixpkgs.nixlore.dev>
+In-Reply-To: <215991@nixpkgs.nixlore.dev>
+References: <215991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215979#issuecomment-1427043139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215991#issuecomment-1427043179
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215979` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 215991` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages marked as broken and skipped:
+  15 packages failed to build:
 
-- python310Packages.optuna
-- python311Packages.oslo-db
-- python311Packages.subunit2sql
-
-  36 packages failed to build:
-
+- databricks-sql-cli
 - devpi-client
 - dvc
 - dvc-with-remotes
-- python310Packages.tempest
+- hydra_unstable
+- khal
+- khard
+- lbdb
+- python311Packages.apptools
 - python311Packages.breezy
 - python311Packages.check-manifest
-- python311Packages.cliff
-- python311Packages.dulwich
-- python311Packages.hacking
-- python311Packages.hg-git
-- python311Packages.jenkins-job-builder
-- python311Packages.keystoneauth1
-- python311Packages.klaus
-- python311Packages.openstackdocstheme
-- python311Packages.openstacksdk
-- python311Packages.osc-lib
-- python311Packages.oslo-concurrency
-- python311Packages.oslo-config
-- python311Packages.oslo-context
-- python311Packages.oslo-i18n
-- python311Packages.oslo-log
-- python311Packages.oslo-serialization
-- python311Packages.oslo-utils
-- python311Packages.python-cinderclient
-- python311Packages.python-glanceclient
-- python311Packages.python-heatclient
-- python311Packages.python-ironicclient
-- python311Packages.python-jenkins
-- python311Packages.python-keystoneclient
-- python311Packages.python-manilaclient
-- python311Packages.python-novaclient
-- python311Packages.python-openstackclient
-- python311Packages.python-swiftclient
-- python311Packages.scmrepo
-- python311Packages.stestr
-- python311Packages.tempest
+- python311Packages.envisage
+- python311Packages.mayavi
+- python311Packages.pgcli
+- python311Packages.pgspecial
 
-  45 packages built:
+  53 packages built:
 
+- alot
 - breezy (python310Packages.breezy)
 - cabal2nix
+- certbot (python310Packages.certbot)
+- certbot-full
+- cloud-init
 - dep2nix
-- errbot
 - flatpak-builder
-- glanceclient (python310Packages.python-glanceclient)
-- heatclient (python310Packages.python-heatclient)
-- hydra_unstable
-- ironicclient (python310Packages.python-ironicclient)
-- jenkins-job-builder (python310Packages.jenkins-job-builder)
-- klaus (python310Packages.klaus)
-- manilaclient (python310Packages.python-manilaclient)
+- iredis
+- litecli
+- mopidy-iris
+- mopidy-mopify
+- mycli
 - nix-prefetch-bzr
 - nix-prefetch-scripts
 - nix-update-source
-- openstackclient (python310Packages.python-openstackclient)
+- pgcli (python310Packages.pgcli)
+- powerdns-admin
+- privacyidea
+- pubs
+- puddletag
+- pyCA
+- pysolfc
+- python310Packages.apptools
+- python310Packages.certbot-dns-cloudflare
+- python310Packages.certbot-dns-google
+- python310Packages.certbot-dns-inwx
+- python310Packages.certbot-dns-rfc2136
+- python310Packages.certbot-dns-route53
 - python310Packages.check-manifest
-- python310Packages.cliff
-- python310Packages.dulwich
-- python310Packages.hacking
-- python310Packages.hg-git
-- python310Packages.keystoneauth1
-- python310Packages.openstackdocstheme
-- python310Packages.openstacksdk
-- python310Packages.osc-lib
-- python310Packages.oslo-concurrency
-- python310Packages.oslo-config
-- python310Packages.oslo-context
-- python310Packages.oslo-db
-- python310Packages.oslo-i18n
-- python310Packages.oslo-log
-- python310Packages.oslo-serialization
-- python310Packages.oslo-utils
-- python310Packages.python-cinderclient
-- python310Packages.python-jenkins
-- python310Packages.python-keystoneclient
-- python310Packages.python-novaclient
-- swiftclient (python310Packages.python-swiftclient)
-- python310Packages.scmrepo
-- python310Packages.stestr
-- python310Packages.subunit2sql
+- python310Packages.cli-helpers
+- python310Packages.configobj
+- python310Packages.envisage
+- python310Packages.mayavi
+- python310Packages.pgspecial
+- python310Packages.privacyidea-ldap-proxy
+- python310Packages.west
+- python311Packages.certbot
+- python311Packages.certbot-dns-cloudflare
+- python311Packages.certbot-dns-google
+- python311Packages.certbot-dns-inwx
+- python311Packages.certbot-dns-rfc2136
+- python311Packages.certbot-dns-route53
+- python311Packages.cli-helpers
+- python311Packages.configobj
+- python311Packages.privacyidea-ldap-proxy
+- python311Packages.west
 - rabbitvcs
-- reno
+- sabnzbd
+- terminator
+- tribler
+- variety
 - vcstool
-- xandikos
