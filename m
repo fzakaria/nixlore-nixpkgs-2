@@ -1,31 +1,15 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/web-apps/dolibarr: lib.optionalAttr -> lib.optionalAttrs typo
-Date: Sun, 12 Feb 2023 15:57:09 +0000
-Message-ID: <216015.patch.51b00a5e893a@nixpkgs.nixlore.dev>
-In-Reply-To: <216015@nixpkgs.nixlore.dev>
-References: <216015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc: add callFile to make it more convenient to call files
+Date: Sun, 12 Feb 2023 16:00:49 +0000
+Message-ID: <215751.merged.1676217649@nixpkgs.nixlore.dev>
+In-Reply-To: <215751@nixpkgs.nixlore.dev>
+References: <215751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216015/commits/51b00a5e893a38a6fb912c84c9499f956b29f1b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215751
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/dolibarr.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/web-apps/dolibarr.nix b/nixos/modules/services/web-apps/dolibarr.nix
-index f262099354d2..a9df391128ee 100644
---- a/nixos/modules/services/web-apps/dolibarr.nix
-+++ b/nixos/modules/services/web-apps/dolibarr.nix
-@@ -5,7 +5,7 @@ let
-   package = pkgs.dolibarr.override { inherit (cfg) stateDir; };
- 
-   cfg = config.services.dolibarr;
--  vhostCfg = lib.optionalAttr (cfg.nginx != null) config.services.nginx.virtualHosts."${cfg.domain}";
-+  vhostCfg = lib.optionalAttrs (cfg.nginx != null) config.services.nginx.virtualHosts."${cfg.domain}";
- 
-   mkConfigFile = filename: settings:
-     let
+Merged into master as 8d4db5e081cf73a492f342aaaeda52845dd07159.
