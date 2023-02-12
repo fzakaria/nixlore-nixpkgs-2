@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gci: 0.9.0 -> 0.9.1
-Date: Sun, 12 Feb 2023 09:41:45 +0000
-Message-ID: <215948.patch.6e85c9506ef8@nixpkgs.nixlore.dev>
-In-Reply-To: <215948@nixpkgs.nixlore.dev>
-References: <215948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustup: build only with 2/3 of the cores to avoid OOM
+Date: Sun, 12 Feb 2023 09:46:21 +0000
+Message-ID: <215871.r1294681262@nixpkgs.nixlore.dev>
+In-Reply-To: <215871@nixpkgs.nixlore.dev>
+References: <215871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215948/commits/6e85c9506ef8e15fc4b397d940528ebddba9d370
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215871#pullrequestreview-1294681262
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gci/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/tools/gci/default.nix b/pkgs/development/tools/gci/default.nix
-index 170b9c41dc9f..0dfd153e2199 100644
---- a/pkgs/development/tools/gci/default.nix
-+++ b/pkgs/development/tools/gci/default.nix
-@@ -5,16 +5,16 @@
- }:
- buildGoModule rec {
-   pname = "gci";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "daixiang0";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-qWEEcIbTgYmGVnnTW+hM8e8nw5VLWN1TwzdUIZrxF3s=";
-+    sha256 = "sha256-VbN4lRK+6stOApMEdtX32JhKGkCSrafMJbizpWmHRXA=";
-   };
- 
--  vendorSha256 = "sha256-dlt+i/pEP3RzW4JwndKTU7my2Nn7/2rLFlk8n1sFR60=";
-+  vendorHash = "sha256-dlt+i/pEP3RzW4JwndKTU7my2Nn7/2rLFlk8n1sFR60=";
- 
-   meta = with lib; {
-     description = "Controls golang package import order and makes it always deterministic";
+I'd prefer we set the required features to `big-parallel` instead to signify the high parallelism and therefore high use of memory/core.
+
+Nix itself could then have an option to limit build cores to 1/2, 2/3 etc. when a derivation is `big-parallel` or we could even have that option in Nixpkgs' stdenv via `getEnv`.
+
+This isn't something we should only be doing in rustup, nor for all users. Rustup surely isn't the only package that needs lots of memory per build core and I shouldn't have to suffer slower builds because some people spec their machines unevenly.
