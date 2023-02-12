@@ -1,21 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texinfo: 6.8 -> 7.0.2
-Date: Sun, 12 Feb 2023 23:36:43 +0000
-Message-ID: <215699.c1427164658@nixpkgs.nixlore.dev>
-In-Reply-To: <215699@nixpkgs.nixlore.dev>
-References: <215699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Small fixups
+Date: Sun, 12 Feb 2023 23:39:19 +0000
+Message-ID: <215860.rc1103897193@nixpkgs.nixlore.dev>
+In-Reply-To: <215860.patch.cb534023c0ee@nixpkgs.nixlore.dev>
+References: <215860@nixpkgs.nixlore.dev> <215860.patch.cb534023c0ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215699#issuecomment-1427164658
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215860#discussion_r1103897193
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should ~I~ we ignore Darwin failure?
+> diff --git a/pkgs/applications/emulators/dosbox-staging/default.nix b/pkgs/applications/emulators/dosbox-staging/default.nix
+> @@ -20,22 +25,17 @@
+> [...]
+> -, SDL2_image
+> -, SDL2_net
+>  , speexdsp
+> -, stdenv
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (self: {
 
-```
-error: building of '/nix/store/64gbskxarzv0nm4zbv7ijhhfiqkvb47j-llvm-11.1.0.drv!lib,out' from .drv file timed out after 3600 seconds
-```
-
-Timed out as expected, but I can test on master.
+By convention we call ``self`` here ``finalAttrs``. We should stick to that for consistency.
