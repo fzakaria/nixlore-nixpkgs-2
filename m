@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailman: 3.3.5 -> 3.3.8
-Date: Sun, 12 Feb 2023 21:56:56 +0000
-Message-ID: <212926.c1427142339@nixpkgs.nixlore.dev>
-In-Reply-To: <212926@nixpkgs.nixlore.dev>
-References: <212926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.awswrangler: init at 2.19.0
+Date: Sun, 12 Feb 2023 22:30:33 +0000
+Message-ID: <213055.merged.1676241033@nixpkgs.nixlore.dev>
+In-Reply-To: <213055@nixpkgs.nixlore.dev>
+References: <213055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212926#issuecomment-1427142339
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213055
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @alyssais may I ask if you test-deployed this somewhere (including -web, hyperkitty)? If yes, then this PR is good to go as soon as @dotlambda also approves from my pov :)
-
-I didn't, but I tested the basic functionality of subscribing to a list, posting a message, and checking it was sent out, using a WIP NixOS test I'm developing.
+Merged into master as 61b9034c1f6e4d4611611cb0e52259a870c69c37.
