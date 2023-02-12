@@ -1,49 +1,40 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "camillemndn" <camillemndn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.skia-pathops: Build does not honour parallelism settings
-Date: Sun, 12 Feb 2023 18:15:02 +0000
-Message-ID: <216036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jellyseerr: init at 1.4.1
+Date: Sun, 12 Feb 2023 18:16:25 +0000
+Message-ID: <216037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216036
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216037
+X-GitHub-Login: camillemndn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Building `python3Packages.skia-pathops` uses more (`nproc --all`) threads than it should (i.e. 2 if `--cores 2` / `nix.settings.cores = 2`).
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-build -A python3Packages.skia-pathops --cores 2`
-2. Cry as the build will use way more than 2 cores.
+Initializes new package for jellyseerr. Fixes https://github.com/NixOS/nixpkgs/pull/200599
 
-### Expected behavior
-Build should honour `NIX_BUILD_CORES` properly.
+###### Things done
 
-### Screenshots
-This was with `--cores 1`. This does not in fact use just 1 thread. :smiling_face_with_tear:.
-![image](https://user-images.githubusercontent.com/23431373/218328903-ff0b058e-c0e8-4942-8264-5087d8722055.png)
-
-### Additional context
-Happens on master (0e2ed40a8b6ccfcefad3fc6f5192ed38a9a9d995) and 22.11. The build process seems to call `ninja`, maybe it's not being called with `-j` like it would if the setup hook was managing the build?
-https://github.com/NixOS/nixpkgs/blob/e5530aba13caff5a4f41713f1265b754dc2abfd8/pkgs/development/tools/build-managers/ninja/setup-hook.sh#L1-L20
-
-### Notify maintainers
-@barinov274 
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.89-xanmod1, NixOS, 22.11 (Raccoon), 22.11.2050.cc4bb87f545`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(bt1cn): `"unstable"`
- - channels(root): `"nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/216036
+GitHub: https://github.com/NixOS/nixpkgs/pull/216037
+base-commit: f6521d47b0c286a42144dccb7d58e65e76a6332b
