@@ -1,95 +1,44 @@
-From: "Tom McLaughlin" <tom@codedown.io>
+From: "thomasjm" <tom@codedown.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] headless-shell: init at chromium stable
-Date: Sun, 12 Feb 2023 23:38:58 +0000
-Message-ID: <216085.patch.c7eef4c85a47@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Move to pkgs/by-name/ch/chromium-headless-shell
+Date: Sun, 12 Feb 2023 23:38:59 +0000
+Message-ID: <216085.patch.8071ec55c8ab@nixpkgs.nixlore.dev>
 In-Reply-To: <216085@nixpkgs.nixlore.dev>
 References: <216085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216085/commits/c7eef4c85a47ec66d4e89ba8cc2ba7f3300a0294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216085/commits/8071ec55c8ab560b1601d4a9adc8aa90a71b2514
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/chromium/common.nix   |   6 +
- .../networking/browsers/chromium/default.nix  |   2 +
- .../browsers/chromium/headless-shell.nix      | 132 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 4 files changed, 142 insertions(+)
- create mode 100644 pkgs/applications/networking/browsers/chromium/headless-shell.nix
+ .../ch/chromium-headless-shell/package.nix    | 131 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 2 files changed, 131 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/ch/chromium-headless-shell/package.nix
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 0ba017a725f2..d182774bc055 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -93,6 +93,7 @@
-   libpulseaudio ? null,
-   ungoogled ? false,
-   ungoogled-chromium,
-+  useSystemLibffi ? true,
-   # Optional dependencies:
-   libgcrypt ? null, # cupsSupport
-   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
-@@ -720,9 +721,14 @@ let
-         chrome_pgo_phase = 0;
-         clang_base_path = "${llvmCcAndBintools}";
-         use_qt = false;
-+      }
-+      // lib.optionalAttrs useSystemLibffi {
-+
-         # To fix the build as we don't provide libffi_pic.a
-         # (ld.lld: error: unable to find library -l:libffi_pic.a):
-         use_system_libffi = true;
-+      }
-+      // {
-         # Use nixpkgs Rust compiler instead of the one shipped by Chromium.
-         rust_sysroot_absolute = "${buildPackages.rustc}";
-         rust_bindgen_root = "${buildPackages.rust-bindgen}";
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 24a55e28c316..215690bf8b78 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -33,6 +33,7 @@
-   ungoogled ? false, # Whether to build chromium or ungoogled-chromium
-   cupsSupport ? true,
-   pulseSupport ? config.pulseaudio or stdenv.hostPlatform.isLinux,
-+  useSystemLibffi ? true,
-   commandLineArgs ? "",
-   pkgsBuildBuild,
-   pkgs,
-@@ -76,6 +77,7 @@ let
-         cupsSupport
-         pulseSupport
-         ungoogled
-+        useSystemLibffi
-         ;
-       gnChromium = buildPackages.gn.overrideAttrs (
-         oldAttrs:
-diff --git a/pkgs/applications/networking/browsers/chromium/headless-shell.nix b/pkgs/applications/networking/browsers/chromium/headless-shell.nix
+diff --git a/pkgs/by-name/ch/chromium-headless-shell/package.nix b/pkgs/by-name/ch/chromium-headless-shell/package.nix
 new file mode 100644
-index 000000000000..f5b86a49006d
+index 000000000000..b63beb2b8b78
 --- /dev/null
-+++ b/pkgs/applications/networking/browsers/chromium/headless-shell.nix
-@@ -0,0 +1,132 @@
++++ b/pkgs/by-name/ch/chromium-headless-shell/package.nix
+@@ -0,0 +1,131 @@
 +{
 +  lib,
-+  callPackage,
++  chromium,
 +  fontconfig,
 +  makeWrapper,
 +}:
 +
 +let
-+  mkChromiumDerivation =
-+    (callPackage ./. {
-+      ungoogled = false;
-+      enableWideVine = false;
-+      pulseSupport = false;
-+      cupsSupport = false;
-+      proprietaryCodecs = false;
-+      useSystemLibffi = false;
-+    }).passthru.mkDerivation;
++  mkChromiumDerivation = chromium.passthru.mkDerivation.override {
++    ungoogled = false;
++    pulseSupport = false;
++    cupsSupport = false;
++    proprietaryCodecs = false;
++    useSystemLibffi = false;
++  };
 +
 +in
 +
@@ -202,19 +151,20 @@ index 000000000000..f5b86a49006d
 +    homepage = "https://www.chromium.org/";
 +    license = licenses.bsd3;
 +    platforms = platforms.linux;
++    maintainers = with maintainers; [ thomasjm ];
 +    mainProgram = "chromium";
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c9be6f95eae2..70cec559cc9c 100644
+index 70cec559cc9c..c9be6f95eae2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13081,6 +13081,8 @@ with pkgs;
+@@ -13081,8 +13081,6 @@ with pkgs;
  
    chromium = callPackage ../applications/networking/browsers/chromium (config.chromium or {});
  
-+  chromiumHeadlessShell = callPackage ../applications/networking/browsers/chromium/headless-shell.nix {};
-+
+-  chromiumHeadlessShell = callPackage ../applications/networking/browsers/chromium/headless-shell.nix {};
+-
    chuck = callPackage ../applications/audio/chuck {
      inherit (darwin) DarwinTools;
      inherit (darwin.apple_sdk.frameworks) AppKit Carbon CoreAudio CoreMIDI CoreServices Kernel MultitouchSupport;
