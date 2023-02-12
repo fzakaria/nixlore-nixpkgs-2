@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Small fixups
-Date: Sun, 12 Feb 2023 22:57:14 +0000
-Message-ID: <215860.c1427155097@nixpkgs.nixlore.dev>
-In-Reply-To: <215860@nixpkgs.nixlore.dev>
-References: <215860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] last: 1445 -> 1447
+Date: Sun, 12 Feb 2023 23:15:45 +0000
+Message-ID: <216023.merged.1676243745@nixpkgs.nixlore.dev>
+In-Reply-To: <216023@nixpkgs.nixlore.dev>
+References: <216023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215860#issuecomment-1427155097
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216023
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not the first time you've done this, in https://github.com/NixOS/nixpkgs/pull/143042 you chose to ignore both @SuperSandro2000's and my reviews and merged the pull request without sufficient communication.
+Merged into master as e241a03b04397119ca45ea4e9c810615363403ff.
