@@ -1,21 +1,21 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nss: Build does not honour parallelism settings
-Date: Sun, 12 Feb 2023 18:07:07 +0000
-Message-ID: <216035@nixpkgs.nixlore.dev>
+Subject: python3Packages.skia-pathops: Build does not honour parallelism settings
+Date: Sun, 12 Feb 2023 18:15:02 +0000
+Message-ID: <216036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216036
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-Building `nss` uses more (`nproc --all`) threads than it should (i.e. 2 if `--cores 2` / `nix.settings.cores = 2`).
+Building `python3Packages.skia-pathops` uses more (`nproc --all`) threads than it should (i.e. 2 if `--cores 2` / `nix.settings.cores = 2`).
 
 ### Steps To Reproduce
 Steps to reproduce the behavior:
-1.  `nix-build -A nss --cores 2`
+1. `nix-build -A python3Packages.skia-pathops --cores 2`
 2. Cry as the build will use way more than 2 cores.
 
 ### Expected behavior
@@ -23,19 +23,16 @@ Build should honour `NIX_BUILD_CORES` properly.
 
 ### Screenshots
 This was with `--cores 1`. This does not in fact use just 1 thread. :smiling_face_with_tear:.
-![image](https://user-images.githubusercontent.com/23431373/218328610-b74c4291-dba5-46a2-82db-2efa7317dde9.png)
+![image](https://user-images.githubusercontent.com/23431373/218328903-ff0b058e-c0e8-4942-8264-5087d8722055.png)
 
 ### Additional context
 Happens on master (0e2ed40a8b6ccfcefad3fc6f5192ed38a9a9d995) and 22.11. The build process seems to call `ninja`, maybe it's not being called with `-j` like it would if the setup hook was managing the build?
 https://github.com/NixOS/nixpkgs/blob/e5530aba13caff5a4f41713f1265b754dc2abfd8/pkgs/development/tools/build-managers/ninja/setup-hook.sh#L1-L20
 
 ### Notify maintainers
-@mweinelt 
-@ajs124 
+@barinov274 
 
 ### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
 ```console
 [user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
@@ -49,4 +46,4 @@ Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/216035
+GitHub: https://github.com/NixOS/nixpkgs/issues/216036
