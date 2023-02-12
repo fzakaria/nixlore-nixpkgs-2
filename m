@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Zaechus" <Zaechus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: add badges plugin
-Date: Sat, 11 Feb 2023 17:49:49 +0000
-Message-ID: <211969.merged.1676137789@nixpkgs.nixlore.dev>
-In-Reply-To: <211969@nixpkgs.nixlore.dev>
-References: <211969@nixpkgs.nixlore.dev>
+Subject: Re: dosbox-staging fails to build at final linking stage
+Date: Sun, 12 Feb 2023 08:08:28 +0000
+Message-ID: <211676.c1426968067@nixpkgs.nixlore.dev>
+In-Reply-To: <211676@nixpkgs.nixlore.dev>
+References: <211676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211969
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211676#issuecomment-1426968067
+X-GitHub-Login: Zaechus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 474df7ca084945acb65f60e50afe3bd44f06701e.
+This should be fixed by #215686.
