@@ -1,27 +1,15 @@
-From: "aaronArinder" <aaronArinder@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Small fixups
-Date: Sun, 12 Feb 2023 02:15:36 +0000
-Message-ID: <215860.rc1103723206@nixpkgs.nixlore.dev>
-In-Reply-To: <215860.patch.cb534023c0ee@nixpkgs.nixlore.dev>
-References: <215860@nixpkgs.nixlore.dev> <215860.patch.cb534023c0ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpx: 1.2.6 -> 1.2.7
+Date: Sun, 12 Feb 2023 02:15:54 +0000
+Message-ID: <215892.merged.1676168154@nixpkgs.nixlore.dev>
+In-Reply-To: <215892@nixpkgs.nixlore.dev>
+References: <215892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215860#discussion_r1103723206
-X-GitHub-Login: aaronArinder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215892
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/dosbox-staging/default.nix b/pkgs/applications/emulators/dosbox-staging/default.nix
-> @@ -20,22 +25,17 @@
-> [...]
->    version = "0.80.1";
->  
->    src = fetchFromGitHub {
-> -    owner = pname;
-> -    repo = pname;
-> -    rev = "v${version}";
-> +    owner = "dosbox-staging";
-> +    repo = "dosbox-staging";
-
-why not use `pname`?
+Merged into master as fc4ba349f00ee6a52c25561c7451ab41d4836a71.
