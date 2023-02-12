@@ -1,17 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noto-fonts: 20201206-phase3 -> 23.4.1
-Date: Sun, 12 Feb 2023 17:16:16 +0000
-Message-ID: <211672.c1427084663@nixpkgs.nixlore.dev>
-In-Reply-To: <211672@nixpkgs.nixlore.dev>
-References: <211672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libuv: expand the steaming pile of unsandboxable tests
+Date: Sun, 12 Feb 2023 19:49:46 +0000
+Message-ID: <211896.c1427117017@nixpkgs.nixlore.dev>
+In-Reply-To: <211896@nixpkgs.nixlore.dev>
+References: <211896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211672#issuecomment-1427084663
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211896#issuecomment-1427117017
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything holding this getting merged back?
+Funnily enough, this has nothing to do with flakiness. *It's a kernel bug!*
 
-cc @laalsaas @emilazy
+See https://utcc.utoronto.ca/~cks/space/blog/linux/KernelBindBugIn6016 (thanks vcunat for pointing this out).
