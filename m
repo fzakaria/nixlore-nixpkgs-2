@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jkozak" <jkozak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pluto: 5.12.0 -> 5.13.3
-Date: Sun, 12 Feb 2023 09:15:01 +0000
-Message-ID: <215944.patch.646b020606a6@nixpkgs.nixlore.dev>
-In-Reply-To: <215944@nixpkgs.nixlore.dev>
-References: <215944@nixpkgs.nixlore.dev>
+Subject: steampipe doesn't start
+Date: Sun, 12 Feb 2023 09:21:55 +0000
+Message-ID: <215945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215944/commits/646b020606a696742569b58dc652e0003fbc7836
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215945
+X-GitHub-Login: jkozak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/pluto/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+I may be doing something wrong, but the out-of-box experience is disappointing,
 
-diff --git a/pkgs/applications/networking/cluster/pluto/default.nix b/pkgs/applications/networking/cluster/pluto/default.nix
-index c9af58b1a8a8..fc2aa83aa430 100644
---- a/pkgs/applications/networking/cluster/pluto/default.nix
-+++ b/pkgs/applications/networking/cluster/pluto/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "pluto";
--  version = "5.12.0";
-+  version = "5.13.3";
- 
-   src = fetchFromGitHub {
-     owner = "FairwindsOps";
-     repo = "pluto";
-     rev = "v${version}";
--    sha256 = "sha256-WE/XWNBy5p8PEQ11s8nmW+HoVEkQB9cKoj5ZS8Suvs8=";
-+    sha256 = "sha256-6kbfsqhALf7LFl0GS4VAMTVDFKP+CaEr6IPfpTZ33Fo=";
-   };
- 
--  vendorHash = "sha256-F5Vh9wPd53bifLStk6wEwidPZvOjN87jn4RxJbSuW4o=";
-+  vendorHash = "sha256-lXW1yHrGLwZdhfkMLeu7zm0w2HxXk1DW+QEY+rfGZpE=";
- 
-   ldflags = [
-     "-w" "-s"
+### Steps To Reproduce
+```console
+~$ nix-shell -p steampipe
+
+[nix-shell:~]$ steampipe plugin list
+
++-------------------------------------------------------------------+
+|                                                                   |
+| A new version of Steampipe is available! 0.16.4 → 0.18.5          |
+| You can update by downloading from https://steampipe.io/downloads |
+|                                                                   |
++-------------------------------------------------------------------+
+
+Error: Plugin Listing failed - Initializing database... FAILED!
+```
+### Expected behavior
+list installed plugins
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[nix-shell:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.89, NixOS, 22.11 (Raccoon), 22.11.2301.cff83d5032a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(jk): `""`
+ - channels(root): `"nixos-22.11, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/215945
