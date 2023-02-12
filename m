@@ -1,19 +1,25 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sage: 9.7 -> 9.8
-Date: Sun, 12 Feb 2023 20:41:11 +0000
-Message-ID: <216048.r1294780965@nixpkgs.nixlore.dev>
-In-Reply-To: <216048@nixpkgs.nixlore.dev>
-References: <216048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: 1.8 -> 1.8.1
+Date: Sun, 12 Feb 2023 20:43:37 +0000
+Message-ID: <216050.c1427128222@nixpkgs.nixlore.dev>
+In-Reply-To: <216050@nixpkgs.nixlore.dev>
+References: <216050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216048#pullrequestreview-1294780965
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216050#issuecomment-1427128222
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 216050` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I see no problem. Go ahead if Borg passes. Thanks a lot!
+  7 packages built:
 
-Reviewed-by: omasanori <omasanori@users.noreply.github.com>
+- nwg-panel
+- sway
+- sway-contrib.grimshot
+- sway-contrib.inactive-windows-transparency
+- sway-unwrapped
+- waybar
+- wlprop
