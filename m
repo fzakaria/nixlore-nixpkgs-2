@@ -1,38 +1,108 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.tempest: add missing input
-Date: Sun, 12 Feb 2023 14:09:14 +0000
-Message-ID: <215993.patch.5f4c88bc34ea@nixpkgs.nixlore.dev>
-In-Reply-To: <215993@nixpkgs.nixlore.dev>
-References: <215993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dulwich: 0.21.0 -> 0.21.2
+Date: Sun, 12 Feb 2023 14:09:33 +0000
+Message-ID: <215979.c1427043139@nixpkgs.nixlore.dev>
+In-Reply-To: <215979@nixpkgs.nixlore.dev>
+References: <215979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215993/commits/5f4c88bc34eabdba0d5c6254f2bc419cae183d58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215979#issuecomment-1427043139
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tempest/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 215979` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/tempest/default.nix b/pkgs/development/python-modules/tempest/default.nix
-index d0cc87812cdb..6a69a60fc5a4 100644
---- a/pkgs/development/python-modules/tempest/default.nix
-+++ b/pkgs/development/python-modules/tempest/default.nix
-@@ -3,6 +3,7 @@
- , buildPythonPackage
- , cliff
- , debtcollector
-+, defusedxml
- , fetchPypi
- , fixtures
- , hacking
-@@ -42,6 +43,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     cliff
-     debtcollector
-+    defusedxml
-     fixtures
-     jsonschema
-     netaddr
+  3 packages marked as broken and skipped:
+
+- python310Packages.optuna
+- python311Packages.oslo-db
+- python311Packages.subunit2sql
+
+  36 packages failed to build:
+
+- devpi-client
+- dvc
+- dvc-with-remotes
+- python310Packages.tempest
+- python311Packages.breezy
+- python311Packages.check-manifest
+- python311Packages.cliff
+- python311Packages.dulwich
+- python311Packages.hacking
+- python311Packages.hg-git
+- python311Packages.jenkins-job-builder
+- python311Packages.keystoneauth1
+- python311Packages.klaus
+- python311Packages.openstackdocstheme
+- python311Packages.openstacksdk
+- python311Packages.osc-lib
+- python311Packages.oslo-concurrency
+- python311Packages.oslo-config
+- python311Packages.oslo-context
+- python311Packages.oslo-i18n
+- python311Packages.oslo-log
+- python311Packages.oslo-serialization
+- python311Packages.oslo-utils
+- python311Packages.python-cinderclient
+- python311Packages.python-glanceclient
+- python311Packages.python-heatclient
+- python311Packages.python-ironicclient
+- python311Packages.python-jenkins
+- python311Packages.python-keystoneclient
+- python311Packages.python-manilaclient
+- python311Packages.python-novaclient
+- python311Packages.python-openstackclient
+- python311Packages.python-swiftclient
+- python311Packages.scmrepo
+- python311Packages.stestr
+- python311Packages.tempest
+
+  45 packages built:
+
+- breezy (python310Packages.breezy)
+- cabal2nix
+- dep2nix
+- errbot
+- flatpak-builder
+- glanceclient (python310Packages.python-glanceclient)
+- heatclient (python310Packages.python-heatclient)
+- hydra_unstable
+- ironicclient (python310Packages.python-ironicclient)
+- jenkins-job-builder (python310Packages.jenkins-job-builder)
+- klaus (python310Packages.klaus)
+- manilaclient (python310Packages.python-manilaclient)
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- openstackclient (python310Packages.python-openstackclient)
+- python310Packages.check-manifest
+- python310Packages.cliff
+- python310Packages.dulwich
+- python310Packages.hacking
+- python310Packages.hg-git
+- python310Packages.keystoneauth1
+- python310Packages.openstackdocstheme
+- python310Packages.openstacksdk
+- python310Packages.osc-lib
+- python310Packages.oslo-concurrency
+- python310Packages.oslo-config
+- python310Packages.oslo-context
+- python310Packages.oslo-db
+- python310Packages.oslo-i18n
+- python310Packages.oslo-log
+- python310Packages.oslo-serialization
+- python310Packages.oslo-utils
+- python310Packages.python-cinderclient
+- python310Packages.python-jenkins
+- python310Packages.python-keystoneclient
+- python310Packages.python-novaclient
+- swiftclient (python310Packages.python-swiftclient)
+- python310Packages.scmrepo
+- python310Packages.stestr
+- python310Packages.subunit2sql
+- rabbitvcs
+- reno
+- vcstool
+- xandikos
