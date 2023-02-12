@@ -1,15 +1,23 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: 2.5.10 -> 2.6.1
-Date: Sun, 12 Feb 2023 11:38:19 +0000
-Message-ID: <215941.c1427009999@nixpkgs.nixlore.dev>
-In-Reply-To: <215941@nixpkgs.nixlore.dev>
-References: <215941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texinfo: 6.8 -> 7.0.2
+Date: Sun, 12 Feb 2023 11:40:14 +0000
+Message-ID: <215699.rc1103786160@nixpkgs.nixlore.dev>
+In-Reply-To: <215699.rc1103157771@nixpkgs.nixlore.dev>
+References: <215699@nixpkgs.nixlore.dev> <215699.rc1103157771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215941#issuecomment-1427009999
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215699#discussion_r1103786160
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nvd.nist.gov/vuln/detail/CVE-2023-25163
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18667,7 +18667,8 @@ with pkgs;
+>    texinfo6_5 = callPackage ../development/tools/misc/texinfo/6.5.nix { }; # needed for allegro
+>    texinfo6_7 = callPackage ../development/tools/misc/texinfo/6.7.nix { }; # needed for gpm, iksemel and fwknop
+>    texinfo6 = callPackage ../development/tools/misc/texinfo/6.8.nix { };
+> -  texinfo = texinfo6;
+> +  texinfo7 = callPackage ../development/tools/misc/texinfo/7.0.nix { };
+
+It's not a strong suggestion. I don't mind keeping it as is.
