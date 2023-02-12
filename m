@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi: 2.10.5550 -> 2.11.5633
-Date: Sun, 12 Feb 2023 16:43:45 +0000
-Message-ID: <213476.merged.1676220225@nixpkgs.nixlore.dev>
-In-Reply-To: <213476@nixpkgs.nixlore.dev>
-References: <213476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundlewrap: fix runtime deps
+Date: Sun, 12 Feb 2023 21:02:48 +0000
+Message-ID: <213537.merged.1676235768@nixpkgs.nixlore.dev>
+In-Reply-To: <213537@nixpkgs.nixlore.dev>
+References: <213537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213476
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213537
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de15b5ffc83949d92edf7ae31edd9a1a0af8ef62.
+Merged into master as 3e6dbc587a086689075fb20381f6ac244536df53.
