@@ -1,17 +1,15 @@
-From: "ryanrasti" <ryanrasti@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetch-hex: produce output acceptable to mix lock check `.hex` file
-Date: Sat, 11 Feb 2023 22:46:23 +0000
-Message-ID: <213550.c1426891680@nixpkgs.nixlore.dev>
-In-Reply-To: <213550@nixpkgs.nixlore.dev>
-References: <213550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/65] haskellPackages: update stackage and hackage
+Date: Sun, 12 Feb 2023 05:58:22 +0000
+Message-ID: <213089.merged.1676181502@nixpkgs.nixlore.dev>
+In-Reply-To: <213089@nixpkgs.nixlore.dev>
+References: <213089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213550#issuecomment-1426891680
-X-GitHub-Login: ryanrasti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213089
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's blocking getting this PR merged?
-
-@gleber -- any chance you could point me in the right direction? I saw you're the one that originally created fetch-hex.nix
+Merged into master as 4d4ee0650f0b185855f490085b8dde9d58492dd5.
