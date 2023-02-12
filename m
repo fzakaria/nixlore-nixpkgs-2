@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erosmb: 0.1.4 -> 0.1.5
-Date: Sun, 12 Feb 2023 19:49:34 +0000
-Message-ID: <216049.patch.a951a2b7b732@nixpkgs.nixlore.dev>
-In-Reply-To: <216049@nixpkgs.nixlore.dev>
-References: <216049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eyedropper: update description
+Date: Sun, 12 Feb 2023 19:49:55 +0000
+Message-ID: <216041.r1294774885@nixpkgs.nixlore.dev>
+In-Reply-To: <216041@nixpkgs.nixlore.dev>
+References: <216041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216049/commits/a951a2b7b7323ba90149baa430f6cd286629daa4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216041#pullrequestreview-1294774885
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/erosmb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/erosmb/default.nix b/pkgs/tools/security/erosmb/default.nix
-index 90165b658164..b7984feac513 100644
---- a/pkgs/tools/security/erosmb/default.nix
-+++ b/pkgs/tools/security/erosmb/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "erosmb";
--  version = "0.1.4";
-+  version = "0.1.5";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "viktor02";
-     repo = "EroSmb";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ThJwBKpxoTwHP84OlVKH62gQ3kfv83J8HNs5Mizi8Ck=";
-+    hash = "sha256-9Zs5Z+3JiBiJkV9Ixl5pPmLv0dUT59CT0UkQDsmneWc=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
