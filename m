@@ -1,41 +1,96 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.rapt-ble: init at 0.1.0
-Date: Sun, 12 Feb 2023 23:17:25 +0000
-Message-ID: <216081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.rapt-ble: init at 0.1.0
+Date: Sun, 12 Feb 2023 23:17:26 +0000
+Message-ID: <216081.patch.cb32d70250e9@nixpkgs.nixlore.dev>
+In-Reply-To: <216081@nixpkgs.nixlore.dev>
+References: <216081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216081/commits/cb32d70250e9ab6fafca08023389c6f9b9e65864
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Library for RAPT Pill hydrometer BLE devices
-
-https://github.com/sairon/rapt-ble
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216081
-base-commit: 16e7d8e402959475665ddd0bf4fead3d7519e6ef
+ .../python-modules/rapt-ble/default.nix       | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rapt-ble/default.nix
+
+diff --git a/pkgs/development/python-modules/rapt-ble/default.nix b/pkgs/development/python-modules/rapt-ble/default.nix
+new file mode 100644
+index 000000000000..43ce88159721
+--- /dev/null
++++ b/pkgs/development/python-modules/rapt-ble/default.nix
+@@ -0,0 +1,57 @@
++{ lib
++, bluetooth-data-tools
++, bluetooth-sensor-state-data
++, buildPythonPackage
++, fetchFromGitHub
++, home-assistant-bluetooth
++, poetry-core
++, pytestCheckHook
++, pythonOlder
++, sensor-state-data
++}:
++
++buildPythonPackage rec {
++  pname = "rapt-ble";
++  version = "0.1.0";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "sairon";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-upTtVqxVHrqLSGTSGCiCVlDa2NEuuqe+0W2DM+UhTnc=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    bluetooth-data-tools
++    bluetooth-sensor-state-data
++    home-assistant-bluetooth
++    sensor-state-data
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace " --cov=rapt_ble --cov-report=term-missing:skip-covered" ""
++  '';
++
++  pythonImportsCheck = [
++    "rapt_ble"
++  ];
++
++  meta = with lib; {
++    description = "Library for RAPT Pill hydrometer BLE devices";
++    homepage = "https://github.com/sairon/rapt-ble";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cf7d7643e03f..380184b3c327 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9842,6 +9842,8 @@ self: super: with self; {
+ 
+   rapidfuzz-capi = callPackage ../development/python-modules/rapidfuzz-capi { };
+ 
++  rapt-ble = callPackage ../development/python-modules/rapt-ble { };
++
+   rarfile = callPackage ../development/python-modules/rarfile {
+     inherit (pkgs) libarchive;
+   };
