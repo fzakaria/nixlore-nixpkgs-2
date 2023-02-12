@@ -1,20 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyweatherflowrest: 1.0.8 -> 1.0.9
-Date: Sun, 12 Feb 2023 22:56:46 +0000
-Message-ID: <216078.c1427154962@nixpkgs.nixlore.dev>
-In-Reply-To: <216078@nixpkgs.nixlore.dev>
-References: <216078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] discord-canary: 0.0.146 -> 0.0.148
+Date: Sun, 12 Feb 2023 22:56:52 +0000
+Message-ID: <216080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216078#issuecomment-1427154962
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216080
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 216078` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.11`, triggered by a label in #215901.
 
-  2 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- python310Packages.pyweatherflowrest
-- python311Packages.pyweatherflowrest
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216080
+base-commit: 38b81240fc7b2edad94951993f1e4f9f5cedb563
