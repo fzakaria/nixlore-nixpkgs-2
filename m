@@ -1,15 +1,17 @@
-From: "danielbarter" <danielbarter@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libuv test fail on `aarch64-linux` and `riscv64-linux`
-Date: Sun, 12 Feb 2023 02:54:22 +0000
-Message-ID: <190807.c1426928374@nixpkgs.nixlore.dev>
-In-Reply-To: <190807@nixpkgs.nixlore.dev>
-References: <190807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foot: disable pgo on musl
+Date: Sun, 12 Feb 2023 18:32:57 +0000
+Message-ID: <191037.r1294763628@nixpkgs.nixlore.dev>
+In-Reply-To: <191037@nixpkgs.nixlore.dev>
+References: <191037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190807#issuecomment-1426928374
-X-GitHub-Login: danielbarter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191037#pullrequestreview-1294763628
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah great. Thanks @winterqt !
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
