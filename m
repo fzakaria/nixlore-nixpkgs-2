@@ -1,29 +1,31 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ida-free: init at 8.2
-Date: Mon, 13 Feb 2023 14:28:34 +0000
-Message-ID: <216145.rc1104545155@nixpkgs.nixlore.dev>
-In-Reply-To: <216145.patch.1ecafc1a7a4c@nixpkgs.nixlore.dev>
-References: <216145@nixpkgs.nixlore.dev> <216145.patch.1ecafc1a7a4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgo: init at 0.5.1
+Date: Mon, 13 Feb 2023 14:30:32 +0000
+Message-ID: <216141.rc1104547528@nixpkgs.nixlore.dev>
+In-Reply-To: <216141.patch.e13d49d686aa@nixpkgs.nixlore.dev>
+References: <216141@nixpkgs.nixlore.dev> <216141.patch.e13d49d686aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216145#discussion_r1104545155
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216141#discussion_r1104547528
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/ida-free/default.nix b/pkgs/development/tools/analysis/ida-free/default.nix
-> @@ -0,0 +1,113 @@
+> diff --git a/pkgs/development/tools/wgo/default.nix b/pkgs/development/tools/wgo/default.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +    icon = icon;
-> +    comment = "Freeware version of the world's smartest and most feature-full disassembler";
-> +    desktopName = "IDA Free";
-> +    genericName = "Interactive Disassembler";
-> +    categories = [ "Development" ];
-> +  };
+> +  vendorSha256 = "sha256-jxyO3MGrC+y/jJuwur/+tLIsbxGnT57ZXYzaf1lCv7A=";
 > +
-> +  ldLibraryPath = lib.makeLibraryPath [
+> +  ldflags = [ "-s" "-w" ];
+> +
+> +  subPackages = [ "." ];
+> +
+> +  meta = with lib; {
+> +    description = "Live reload for Go apps. Watch arbitrary files and respond with arbitrary commands. Supports running multiple invocations in parallel.";
 
-debugger:
+```suggestion
+    description = "Live reload for Go apps";
+```
 
-> libunwind: failed to load libunwind-x86_64.so.8
+Descriptions should be short, only one sentence.
