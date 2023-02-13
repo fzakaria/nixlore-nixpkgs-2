@@ -1,50 +1,38 @@
-From: "Thomas Watson" <twatson52@icloud.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] libopenshot: improve Python dir specification to fix Darwin
-Date: Mon, 13 Feb 2023 19:41:33 +0000
-Message-ID: <216210.patch.e563774fac3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] papirus-folders: 1.12.0 -> 1.12.1
+Date: Mon, 13 Feb 2023 19:41:34 +0000
+Message-ID: <216210.patch.646b9cf72f18@nixpkgs.nixlore.dev>
 In-Reply-To: <216210@nixpkgs.nixlore.dev>
 References: <216210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216210/commits/e563774fac3af13b5bef77804dcc29147e9b5e4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216210/commits/646b9cf72f184c045f111e7d7d3ddd67fb2c02cf
 X-GitHub-Login: tux1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, the Python path selection logic was patched in the CMake
-files. This patch no longer applies.
-
-Fortunately there is a new way to directly specify the path without
-patches. Use that instead on all platforms to fix the CMake logic being
-broken on Darwin which results in this module not being detected and
-the main application failing to start.
 ---
- pkgs/applications/video/openshot-qt/libopenshot.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/data/misc/papirus-folders/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/openshot-qt/libopenshot.nix b/pkgs/applications/video/openshot-qt/libopenshot.nix
-index 4214bed7167f..904f039758ca 100644
---- a/pkgs/applications/video/openshot-qt/libopenshot.nix
-+++ b/pkgs/applications/video/openshot-qt/libopenshot.nix
-@@ -31,8 +31,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/data/misc/papirus-folders/default.nix b/pkgs/data/misc/papirus-folders/default.nix
+index 92bfe362bcda..24fbeb0b0e23 100644
+--- a/pkgs/data/misc/papirus-folders/default.nix
++++ b/pkgs/data/misc/papirus-folders/default.nix
+@@ -2,13 +2,13 @@
  
-   postPatch = ''
-     sed -i 's/{UNITTEST++_INCLUDE_DIR}/ENV{UNITTEST++_INCLUDE_DIR}/g' tests/CMakeLists.txt
--    sed -i 's/{_REL_PYTHON_MODULE_PATH}/ENV{_REL_PYTHON_MODULE_PATH}/g' bindings/python/CMakeLists.txt
--    export _REL_PYTHON_MODULE_PATH=$(toPythonPath $out)
-   '';
+ stdenv.mkDerivation rec {
+   pname = "papirus-folders";
+-  version = "1.12.0";
++  version = "1.12.1";
  
-   nativeBuildInputs = lib.optionals stdenv.isLinux [
-@@ -62,7 +60,10 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "PapirusDevelopmentTeam";
+     repo = "papirus-folders";
+     rev = "v${version}";
+-    sha256 = "sha256-ZZMEZCWO+qW76eqa+TgxWGVz69VkSCPcttLoCrH7ppY=";
++    sha256 = "sha256-Dus9f2m5Wj46Url7N3UYEvBAankppzGzdJHGPH3CT3g=";
+   };
  
-   doCheck = false;
- 
--  cmakeFlags = [ "-DENABLE_RUBY=OFF" ];
-+  cmakeFlags = [
-+    "-DENABLE_RUBY=OFF"
-+    "-DPYTHON_MODULE_PATH=${python3.sitePackages}"
-+  ];
- 
-   meta = with lib; {
-     homepage = "http://openshot.org/";
+   buildInputs = [
