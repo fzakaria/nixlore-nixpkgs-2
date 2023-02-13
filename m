@@ -1,19 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-artifactory-exporter: 1.11.0 -> 1.12.0
-Date: Mon, 13 Feb 2023 14:20:51 +0000
-Message-ID: <216146.c1428020543@nixpkgs.nixlore.dev>
-In-Reply-To: <216146@nixpkgs.nixlore.dev>
-References: <216146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Misc updates
+Date: Mon, 13 Feb 2023 14:20:54 +0000
+Message-ID: <216062.c1428020655@nixpkgs.nixlore.dev>
+In-Reply-To: <216062@nixpkgs.nixlore.dev>
+References: <216062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216146#issuecomment-1428020543
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216062#issuecomment-1428020655
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 216146` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> > Quick and dirty, so did you test any of this?
+> 
+> Except by arcanPackages.pipeworld, yes.
 
-  1 package built:
-
-- prometheus-artifactory-exporter
+Why not pipeworld?
