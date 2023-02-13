@@ -1,26 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.0-61 -> 7.1.0-62
-Date: Mon, 13 Feb 2023 04:23:03 +0000
-Message-ID: <216065.c1427322070@nixpkgs.nixlore.dev>
-In-Reply-To: <216065@nixpkgs.nixlore.dev>
-References: <216065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jellyseerr: init
+Date: Mon, 13 Feb 2023 04:26:27 +0000
+Message-ID: <216100.c1427325535@nixpkgs.nixlore.dev>
+In-Reply-To: <216100@nixpkgs.nixlore.dev>
+References: <216100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216065#issuecomment-1427322070
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216100#issuecomment-1427325535
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 216065` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  8 packages built:
-
-- imagemagick
-- imagemagickBig
-- imagemagick_light
-- perlPackages.ImageMagick
-- python310.pkgs.img2pdf
-- python310.pkgs.wand
-- python311.pkgs.img2pdf
-- python311.pkgs.wand
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1823
