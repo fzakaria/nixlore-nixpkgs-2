@@ -1,32 +1,57 @@
-From: "FineFindus" <63370021+FineFindus@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] eyedropper: update description
-Date: Mon, 13 Feb 2023 19:41:09 +0000
-Message-ID: <216210.patch.f182923bf097@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] bpf-linker: 0.9.4 -> 0.9.5
+Date: Mon, 13 Feb 2023 19:41:10 +0000
+Message-ID: <216210.patch.69e853f621a8@nixpkgs.nixlore.dev>
 In-Reply-To: <216210@nixpkgs.nixlore.dev>
 References: <216210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216210/commits/f182923bf097f622a1dbd38ee682375d0dd37219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216210/commits/69e853f621a8aeb977fd1e0bf20fba01b129d6c3
 X-GitHub-Login: tux1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Description changed and no longer described the project correctly.
 ---
- pkgs/applications/graphics/eyedropper/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/bpf-linker/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/graphics/eyedropper/default.nix b/pkgs/applications/graphics/eyedropper/default.nix
-index 8b4411ad04b3..d088f633c3f3 100644
---- a/pkgs/applications/graphics/eyedropper/default.nix
-+++ b/pkgs/applications/graphics/eyedropper/default.nix
-@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
-   ];
+diff --git a/pkgs/development/tools/bpf-linker/default.nix b/pkgs/development/tools/bpf-linker/default.nix
+index d1839eb86fab..49780a7772e4 100644
+--- a/pkgs/development/tools/bpf-linker/default.nix
++++ b/pkgs/development/tools/bpf-linker/default.nix
+@@ -2,7 +2,7 @@
+ , stdenv
+ , rustPlatform
+ , fetchFromGitHub
+-, llvmPackages_14
++, llvmPackages_15
+ , zlib
+ , ncurses
+ , libxml2
+@@ -10,21 +10,21 @@
  
-   meta = with lib; {
--    description = "An easy-to-use color picker and editor";
-+    description = "A powerful color picker and formatter";
-     homepage = "https://github.com/FineFindus/eyedropper";
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
+ rustPlatform.buildRustPackage rec {
+   pname = "bpf-linker";
+-  version = "0.9.4";
++  version = "0.9.5";
+ 
+   src = fetchFromGitHub {
+     owner = "aya-rs";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-jYuBk78aGQLUeNF6d6kjGPuMxEF22XJquHcs23WVGm0=";
++    hash = "sha256-LEZ2to1bzJ/H/XYytuh/7NT7+04aI8chpKIFxxVzM+4=";
+   };
+ 
+-  cargoHash = "sha256-X8EVpOxDHwE/wj/gly/wdZ6tsrMrz3kkDe9gEPbk6iw=";
++  cargoHash = "sha256-s8cW7lXtvgemuQueTtAywewnDVJ/WDcz8SBqsC/tO80=";
+ 
+   buildNoDefaultFeatures = true;
+   buildFeatures = [ "system-llvm" ];
+ 
+-  nativeBuildInputs = [ llvmPackages_14.llvm ];
++  nativeBuildInputs = [ llvmPackages_15.llvm ];
+   buildInputs = [ zlib ncurses libxml2 ];
+ 
+   # fails with: couldn't find crate `core` with expected target triple bpfel-unknown-none
