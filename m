@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dvc-data: 0.38.1 -> 0.40.3
-Date: Mon, 13 Feb 2023 16:46:47 +0000
-Message-ID: <216186.patch.b939f3b41f06@nixpkgs.nixlore.dev>
-In-Reply-To: <216186@nixpkgs.nixlore.dev>
-References: <216186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-mobile/qmlkonsole: init at 23.01.0
+Date: Mon, 13 Feb 2023 16:48:22 +0000
+Message-ID: <216171.rc1104752627@nixpkgs.nixlore.dev>
+In-Reply-To: <216171.patch.551245d6c463@nixpkgs.nixlore.dev>
+References: <216171@nixpkgs.nixlore.dev> <216171.patch.551245d6c463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216186/commits/b939f3b41f06f050c9d18eb5e7e0093f4850a163
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216171#discussion_r1104752627
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dvc-data/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/plasma-mobile/qmlkonsole.nix b/pkgs/applications/plasma-mobile/qmlkonsole.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    kwindowsystem
+> +    qmltermwidget
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Terminal app for Plasma Mobile";
+> +    homepage = "https://invent.kde.org/plasma-mobile/qmlkonsole";
+> +    license = with licenses; [ gpl2Plus cc-by-40 ];
 
-diff --git a/pkgs/development/python-modules/dvc-data/default.nix b/pkgs/development/python-modules/dvc-data/default.nix
-index 316e20f91d0e..3c03a9e0fdcf 100644
---- a/pkgs/development/python-modules/dvc-data/default.nix
-+++ b/pkgs/development/python-modules/dvc-data/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "dvc-data";
--  version = "0.38.1";
-+  version = "0.40.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "iterative";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-xuNxsG8wMpdwyA0BkEYepnGjIZGmUzTivN5paLtM68Q=";
-+    hash = "sha256-kJABNVUFoaN8Q7IVJKW/LF2kJwB4HcsvMEDmE6eTAxg=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+CC0 is different, no?
+
+Shouldn't this be CC0
