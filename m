@@ -1,40 +1,49 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.validobj: 0.6 -> 0.7
-Date: Mon, 13 Feb 2023 20:42:07 +0000
-Message-ID: <216223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.validobj: 0.6 -> 0.7
+Date: Mon, 13 Feb 2023 20:42:08 +0000
+Message-ID: <216223.patch.2bbb49f1d77e@nixpkgs.nixlore.dev>
+In-Reply-To: <216223@nixpkgs.nixlore.dev>
+References: <216223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216223/commits/2bbb49f1d77ebad274f32625ca839763fd41e764
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream responded _extremely_ promptly to my bug report and fixed their tests with Python 3.11.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Upstream responded _extremely_ promptly to my bug report and fixed
+their tests with Python 3.11.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216223
-base-commit: 7f610b4d3f6e6f695b1f5521862066c0ece79a5a
+ pkgs/development/python-modules/validobj/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/validobj/default.nix b/pkgs/development/python-modules/validobj/default.nix
+index ee3ff3fb3950..b50cd5eb8310 100644
+--- a/pkgs/development/python-modules/validobj/default.nix
++++ b/pkgs/development/python-modules/validobj/default.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , buildPythonPackage
+-, pythonAtLeast
+ , fetchPypi
+ , flit
+ , hypothesis
+@@ -9,15 +8,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "validobj";
+-  version = "0.6";
++  version = "0.7";
+   format = "pyproject";
+ 
+-  # https://github.com/Zaharid/validobj/issues/8
+-  disabled = pythonAtLeast "3.11";
+-
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-BvnHn0Erk87Ce3tYwYf0tBwRJMrG19Af/Y568VJ02uo=";
++    sha256 = "cbij55HZKVLO3MLoDTtFT2YYNVZwbNaYEk+35gIcGdo=";
+   };
+ 
+   nativeBuildInputs = [ flit ];
