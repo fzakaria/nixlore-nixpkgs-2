@@ -1,19 +1,40 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] init: Chromium headless-shell at stable (110.0.5481.77)
-Date: Mon, 13 Feb 2023 22:08:48 +0000
-Message-ID: <216085.r1296518943@nixpkgs.nixlore.dev>
-In-Reply-To: <216085@nixpkgs.nixlore.dev>
-References: <216085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux-firmware: actually set updateScript
+Date: Mon, 13 Feb 2023 22:09:55 +0000
+Message-ID: <216234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216085#pullrequestreview-1296518943
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216234
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+oof
 
-Hm, thanks for the effort but tbh I'm not sure if we actually need/want this in Nixpkgs. I definitely understand the motivation behind it but it also comes with drawbacks. We have to maintain yet another Chromium package (especially the gn build parameters change from time to time - that's why we're using this approach for ungoogled-chromium: 1122130c6f5b1bd388334ba02f06383ab4ceffa6). I'm not keen on maintaining another Chromium package so `chromiumHeadlessShell` would need a dedicated maintainer (probably you). The maintainer would have to test major version bumps in advance (so that we don't delay security updates) and fix potential issues. Building Chromium also takes a lot of CPU time. Hydra can handle it but we also don't build `chromiumBeta` and `chromiumDev` for a reason. I'm not sure if there's enough demand for this package to justify adding it to Nixpkgs (there are more variants that we could package and Nix isn't "efficient" in terms of storage space anyway). Would be great to get some community feedback on this. I won't block merging this but you'll (likely) have to find/convince someone else to do it.
+###### Description of changes
 
-PS: CI is broken and the commit messages aren't ready yet.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216234
+base-commit: a1ff433e0a91b311a4a850a3b2dabd5d80f857f1
