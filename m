@@ -1,15 +1,15 @@
-From: "maaslalani" <maaslalani@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vhs: fix #208002 add chromium dependency
-Date: Mon, 13 Feb 2023 22:31:34 +0000
-Message-ID: <216224.c1428788157@nixpkgs.nixlore.dev>
-In-Reply-To: <216224@nixpkgs.nixlore.dev>
-References: <216224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-firmware: actually set updateScript
+Date: Mon, 13 Feb 2023 22:38:21 +0000
+Message-ID: <216234.merged.1676327901@nixpkgs.nixlore.dev>
+In-Reply-To: <216234@nixpkgs.nixlore.dev>
+References: <216234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216224#issuecomment-1428788157
-X-GitHub-Login: maaslalani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216234
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is fantastic, thank you so much!
+Merged into master as 8804a4d14545a0c78f23f9bc2f080f312f2057ce.
