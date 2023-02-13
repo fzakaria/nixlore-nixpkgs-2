@@ -1,15 +1,26 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] httm: 0.20.5 -> 0.21.0
-Date: Mon, 13 Feb 2023 04:10:18 +0000
-Message-ID: <216103.merged.1676261418@nixpkgs.nixlore.dev>
-In-Reply-To: <216103@nixpkgs.nixlore.dev>
-References: <216103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.0-61 -> 7.1.0-62
+Date: Mon, 13 Feb 2023 04:18:23 +0000
+Message-ID: <216065.c1427317932@nixpkgs.nixlore.dev>
+In-Reply-To: <216065@nixpkgs.nixlore.dev>
+References: <216065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216103
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216065#issuecomment-1427317932
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ccdcfed2c3f8b671057ddfcd68ddc5db6ca2751.
+Result of `nixpkgs-review pr 216065` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- imagemagick
+- imagemagickBig
+- imagemagick_light
+- perlPackages.ImageMagick
+- python310.pkgs.img2pdf
+- python310.pkgs.wand
+- python311.pkgs.img2pdf
+- python311.pkgs.wand
