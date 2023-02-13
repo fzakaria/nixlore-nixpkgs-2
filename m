@@ -1,110 +1,40 @@
-From: "Jared Beller" <jbellerb@vt.edu>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pounce-extra: init at 3.1
-Date: Mon, 13 Feb 2023 20:37:05 +0000
-Message-ID: <216222.patch.ecf10db8654b@nixpkgs.nixlore.dev>
-In-Reply-To: <216222@nixpkgs.nixlore.dev>
-References: <216222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.validobj: 0.6 -> 0.7
+Date: Mon, 13 Feb 2023 20:42:07 +0000
+Message-ID: <216223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216222/commits/ecf10db8654b5efb6056a3e6cb0e5d505745faa2
-X-GitHub-Login: waves
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216223
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/pounce/default.nix | 58 ++++++++++++++++++++++++---------
- pkgs/top-level/all-packages.nix |  3 +-
- 2 files changed, 45 insertions(+), 16 deletions(-)
+Upstream responded _extremely_ promptly to my bug report and fixed their tests with Python 3.11.
 
-diff --git a/pkgs/servers/pounce/default.nix b/pkgs/servers/pounce/default.nix
-index 7ad43825b151..9991213d3221 100644
---- a/pkgs/servers/pounce/default.nix
-+++ b/pkgs/servers/pounce/default.nix
-@@ -1,7 +1,6 @@
--{ lib, stdenv, libressl, fetchzip, pkg-config, libxcrypt }:
-+{ lib, stdenv, fetchzip, curl, libressl, libxcrypt, pkg-config, sqlite }:
- 
--stdenv.mkDerivation rec {
--  pname = "pounce";
-+let
-   version = "3.1";
- 
-   src = fetchzip {
-@@ -9,21 +8,50 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-6PGiaU5sOwqO4V2PKJgIi3kI2jXsBOldEH51D7Sx9tg=";
-   };
- 
--  buildInputs = [ libressl libxcrypt ];
-+  common = { pname, buildInputs, postConfigure ? null, meta ? null }:
-+    stdenv.mkDerivation {
-+      inherit pname version src buildInputs postConfigure meta;
- 
--  nativeBuildInputs = [ pkg-config ];
-+      nativeBuildInputs = [ pkg-config ];
- 
--  buildFlags = [ "all" ];
-+      buildFlags = [ "all" ];
-+      makeFlags = [
-+        "PREFIX=$(out)"
-+      ];
-+    };
- 
--  makeFlags = [
--    "PREFIX=$(out)"
--  ];
-+in {
-+  pounce = common {
-+    pname = "pounce";
- 
--  meta = with lib; {
--    homepage = "https://code.causal.agency/june/pounce";
--    description = "Simple multi-client TLS-only IRC bouncer";
--    license = licenses.gpl3;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ edef ];
-+    buildInputs = [ libressl libxcrypt ];
-+
-+    meta = with lib; {
-+      homepage = "https://git.causal.agency/pounce/about/";
-+      description = "Simple, multi-client, TLS-only IRC bouncer";
-+      license = licenses.gpl3Plus;
-+      platforms = platforms.linux;
-+      maintainers = with maintainers; [ edef ];
-+    };
-+  };
-+
-+  pounce-extra = common {
-+    pname = "pounce-extra";
-+
-+    buildInputs = [ curl.dev libressl sqlite.dev ];
-+
-+    # Pounce's configure script currently doesn't provide a way to only build
-+    # extras so we have to do this instead.
-+    postConfigure = ''
-+      echo "BINS = pounce-notify pounce-palaver" >> config.mk
-+    '';
-+
-+    meta = with lib; {
-+      homepage = "https://git.causal.agency/pounce/about/";
-+      description = "Special-purpose clients for extending the Pounce IRC bouncer";
-+      license = licenses.gpl3Plus;
-+      platforms = platforms.linux;
-+      maintainers = with maintainers; [ jbellerb ];
-+    };
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4b603a93b1a1..f2de2859f426 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -38079,7 +38079,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) AppKit;
-   };
- 
--  pounce = callPackage ../servers/pounce { };
-+  inherit (callPackage ../servers/pounce { })
-+    pounce pounce-extra;
- 
-   pt = callPackage ../applications/misc/pt { };
- 
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216223
+base-commit: 7f610b4d3f6e6f695b1f5521862066c0ece79a5a
