@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "iko-soy" <iko-soy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.certomancer: 0.8.2 -> 0.9.1
-Date: Mon, 13 Feb 2023 17:39:17 +0000
-Message-ID: <216165.merged.1676309957@nixpkgs.nixlore.dev>
-In-Reply-To: <216165@nixpkgs.nixlore.dev>
-References: <216165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elm-pages: 2.1.11 -> 2.1.12
+Date: Mon, 13 Feb 2023 17:43:12 +0000
+Message-ID: <216173.c1428386768@nixpkgs.nixlore.dev>
+In-Reply-To: <216173@nixpkgs.nixlore.dev>
+References: <216173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216165
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216173#issuecomment-1428386768
+X-GitHub-Login: iko-soy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba2a8cce95f38880d639f8af58660de923984892.
+@jali-clarke i would prefer to not block a version bump. The other commands still work and are still useful. 
+
+From what I understand the broken flag is meant to prevent evaluating derivations that are known to fail. 
+
+I would prefer to merge this PR and wait for a fix.
