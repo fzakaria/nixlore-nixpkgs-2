@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.rapt-ble: init at 0.1.0
-Date: Mon, 13 Feb 2023 08:35:51 +0000
-Message-ID: <216081.merged.1676277351@nixpkgs.nixlore.dev>
-In-Reply-To: <216081@nixpkgs.nixlore.dev>
-References: <216081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jellyseerr: init
+Date: Mon, 13 Feb 2023 08:36:21 +0000
+Message-ID: <216100.r1295135089@nixpkgs.nixlore.dev>
+In-Reply-To: <216100@nixpkgs.nixlore.dev>
+References: <216100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216081
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216100#pullrequestreview-1295135089
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be0b34847b6d14711361bae4e3f2bfe87ff917e6.
+It seems that jellyseerr supports a few options set via environment variables, maybe some of them could be interesting to support? (changing the port and changing media server type for example).
