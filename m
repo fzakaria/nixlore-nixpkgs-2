@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/imaginary: init
-Date: Mon, 13 Feb 2023 01:46:33 +0000
-Message-ID: <215222.rc1103926262@nixpkgs.nixlore.dev>
-In-Reply-To: <215222.rc1103909178@nixpkgs.nixlore.dev>
-References: <215222@nixpkgs.nixlore.dev> <215222.rc1103909178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {deepin/dde}-kwin: init
+Date: Mon, 13 Feb 2023 01:47:15 +0000
+Message-ID: <215075.rc1103926472@nixpkgs.nixlore.dev>
+In-Reply-To: <215075.rc1103618244@nixpkgs.nixlore.dev>
+References: <215075@nixpkgs.nixlore.dev> <215075.rc1103618244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215222#discussion_r1103926262
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215075#discussion_r1103926472
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/imaginary.nix b/nixos/modules/services/networking/imaginary.nix
-> @@ -0,0 +1,110 @@
+> diff --git a/pkgs/desktops/deepin/core/deepin-kwin/default.nix b/pkgs/desktops/deepin/core/deepin-kwin/default.nix
+> @@ -0,0 +1,118 @@
 > [...]
-> +  cfg = config.services.imaginary;
-> +in {
-> +  options.services.imaginary = {
-> +    enable = mkEnableOption (mdDoc "imaginary image processing microservice");
+> +    xorg.libXcursor
+> +    xorg.xcbutilcursor
+> +    xorg.libXtst
+> +  ];
 > +
-> +    address = mkOption {
-> +      type = types.str;
-> +      default = "";
+> +  cmakeFlags = [
+> +    "-DKWIN_BUILD_RUNNERS=OFF"
+> +    "-DDEFINE_DDE_DOCK_PATH=/run/current-system/sw/bin"
 
-Never mind, it means any address. That's also what it says in https://github.com/h2non/imaginary#command-line-usage.
+I mean we should just do `-DDEFINE_DDE_DOCK_PATH=${dde-dock}/bin`
