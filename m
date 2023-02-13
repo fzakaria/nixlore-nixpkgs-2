@@ -1,15 +1,25 @@
-From: "alphabet5" <alphabet5@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fluxcd: 0.38.3 -> 0.39.0
-Date: Mon, 13 Feb 2023 21:37:42 +0000
-Message-ID: <214203.c1428724196@nixpkgs.nixlore.dev>
+Date: Mon, 13 Feb 2023 21:40:20 +0000
+Message-ID: <214203.c1428726843@nixpkgs.nixlore.dev>
 In-Reply-To: <214203@nixpkgs.nixlore.dev>
 References: <214203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214203#issuecomment-1428724196
-X-GitHub-Login: alphabet5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214203#issuecomment-1428726843
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@superherointj could this be backported to release-22.11 by adding the `backport: release-22.11` tag?
+Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.11
+git worktree add -d .worktree/backport-214203-to-release-22.11 origin/release-22.11
+cd .worktree/backport-214203-to-release-22.11
+git checkout -b backport-214203-to-release-22.11
+ancref=$(git merge-base b6f3d9cbeadb3b6364d479e848ca91cfd40b08f6 ec476eb0510a757297ac13ef66e49a459e0bfba2)
+git cherry-pick -x $ancref..ec476eb0510a757297ac13ef66e49a459e0bfba2
+```
