@@ -1,39 +1,19 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311.pkgs.validobj: disable
-Date: Mon, 13 Feb 2023 11:25:48 +0000
-Message-ID: <216153.patch.832acbd7434c@nixpkgs.nixlore.dev>
-In-Reply-To: <216153@nixpkgs.nixlore.dev>
-References: <216153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunpaper: 2022-04-01 -> 2.0
+Date: Mon, 13 Feb 2023 11:25:49 +0000
+Message-ID: <216129.c1427781593@nixpkgs.nixlore.dev>
+In-Reply-To: <216129@nixpkgs.nixlore.dev>
+References: <216129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216153/commits/832acbd7434c69b6c602251240d61b6a754ba17e
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216129#issuecomment-1427781593
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/validobj/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+It may be good to actually update the rev and the hash as well, so I just did that.
 
-diff --git a/pkgs/development/python-modules/validobj/default.nix b/pkgs/development/python-modules/validobj/default.nix
-index be42bfc0792a..ee3ff3fb3950 100644
---- a/pkgs/development/python-modules/validobj/default.nix
-+++ b/pkgs/development/python-modules/validobj/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , buildPythonPackage
-+, pythonAtLeast
- , fetchPypi
- , flit
- , hypothesis
-@@ -11,6 +12,9 @@ buildPythonPackage rec {
-   version = "0.6";
-   format = "pyproject";
- 
-+  # https://github.com/Zaharid/validobj/issues/8
-+  disabled = pythonAtLeast "3.11";
-+
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "sha256-BvnHn0Erk87Ce3tYwYf0tBwRJMrG19Af/Y568VJ02uo=";
+This new version also supports https://github.com/Horus645/swww (it doesn't seem to be enabled by default though) to make transitions smoother.
+
+I'm thinking that that could be an improvement for later as it's not a strict requirement. I'm happy to see that there's a release tag now though compared to before :wink:
