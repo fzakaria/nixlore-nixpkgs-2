@@ -1,15 +1,15 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rPackages.quarto: add quarto dependency
-Date: Mon, 13 Feb 2023 04:50:49 +0000
-Message-ID: <215430.c1427338785@nixpkgs.nixlore.dev>
-In-Reply-To: <215430@nixpkgs.nixlore.dev>
-References: <215430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cython: 0.29.22 -> 0.29.33
+Date: Mon, 13 Feb 2023 05:58:43 +0000
+Message-ID: <215535.closed.1676267923@nixpkgs.nixlore.dev>
+In-Reply-To: <215535@nixpkgs.nixlore.dev>
+References: <215535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215430#issuecomment-1427338785
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215535
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the suggestion. How about this? Seems to work fine.
+Closed without merging.
