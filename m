@@ -1,33 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Retire committers who haven't contributed since 2022-01-01 (RFC55)
-Date: Mon, 13 Feb 2023 15:43:52 +0000
-Message-ID: <216177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.11] openssh/openssh_hpn: Fix CVE-2023-25136
+Date: Mon, 13 Feb 2023 15:44:43 +0000
+Message-ID: <216176.c1428168534@nixpkgs.nixlore.dev>
+In-Reply-To: <216176@nixpkgs.nixlore.dev>
+References: <216176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216177
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216176#issuecomment-1428168534
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/rfcs/blob/master/rfcs/0055-retired-committers.md
-
-Reporting from 2022-01-01 00:00:00
-RateLimit(core=Rate(remaining=4233, limit=5000))
-- @aycanirican          https://github.com/NixOS/nixpkgs/commits?author=aycanirican
-- @basvandijk           https://github.com/NixOS/nixpkgs/commits?author=basvandijk
-- @cleverca22           https://github.com/NixOS/nixpkgs/commits?author=cleverca22
-- @cpages               https://github.com/NixOS/nixpkgs/commits?author=cpages
-- @elseym               https://github.com/NixOS/nixpkgs/commits?author=elseym
-  - related: https://github.com/NixOS/nixpkgs/pull/180157
-- @falsifian            https://github.com/NixOS/nixpkgs/commits?author=falsifian
-- <del>GrahamcOfBorg        https://github.com/NixOS/nixpkgs/commits?author=GrahamcOfBorg</del>
-- @lilyball             https://github.com/NixOS/nixpkgs/commits?author=lilyball
-- @LnL7                 https://github.com/NixOS/nixpkgs/commits?author=LnL7
-- @nbp                  https://github.com/NixOS/nixpkgs/commits?author=nbp
-- @obadz                https://github.com/NixOS/nixpkgs/commits?author=obadz
-
-@tilpner @grahamc @Mic92
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/216177
+cc @wahjava, I also patch the HPN package since the patch applies
