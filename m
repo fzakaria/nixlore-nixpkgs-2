@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-22.11] GNOME updates
-Date: Mon, 13 Feb 2023 01:32:19 +0000
-Message-ID: <215722.merged.1676251939@nixpkgs.nixlore.dev>
-In-Reply-To: <215722@nixpkgs.nixlore.dev>
-References: <215722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paraview: 5.10.0 -> 5.11.0
+Date: Mon, 13 Feb 2023 01:41:25 +0000
+Message-ID: <215967.merged.1676252485@nixpkgs.nixlore.dev>
+In-Reply-To: <215967@nixpkgs.nixlore.dev>
+References: <215967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215722
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215967
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as e5e7f4874104160e1ed0181f3499ccb4c2b1fad1.
+Merged into master as fdbdae8d4b5398994f5f7500a9ea6439dad2697e.
