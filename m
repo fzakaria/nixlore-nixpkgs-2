@@ -1,42 +1,39 @@
-From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno.fuenfstueck@gmail.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-index: 0.1.4 -> 0.1.5
-Date: Mon, 13 Feb 2023 19:20:08 +0000
-Message-ID: <216206.patch.59db4617e5bd@nixpkgs.nixlore.dev>
-In-Reply-To: <216206@nixpkgs.nixlore.dev>
-References: <216206@nixpkgs.nixlore.dev>
+Subject: Blockers for dropping the unsupported LibreSSL 3.4
+Date: Mon, 13 Feb 2023 19:20:25 +0000
+Message-ID: <216207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216206/commits/59db4617e5bd17f73384bed7a6de199ea527f461
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216207
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix-index/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/package-management/nix-index/default.nix b/pkgs/tools/package-management/nix-index/default.nix
-index 877141126216..246e7c9c9810 100644
---- a/pkgs/tools/package-management/nix-index/default.nix
-+++ b/pkgs/tools/package-management/nix-index/default.nix
-@@ -4,16 +4,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "nix-index";
--  version = "0.1.4";
-+  version = "0.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "bennofs";
-     repo = "nix-index";
-     rev = "v${version}";
--    sha256 = "sha256-TDGtnSgY897fRm1BWLlQZQa8v6Wu5/JIF4UH+1CZm4U=";
-+    sha256 = "sha256-/btQP7I4zpIA0MWEQJVYnR1XhyudPnYD5Qx4vrW+Uq8=";
-   };
- 
--  cargoSha256 = "sha256-z1lLpZBD4HjO6gLw96wbucfchRgZs26Q8Gl+hpUB1xo=";
-+  cargoSha256 = "sha256-CzLBOLtzIYqdWjTDKHVnc1YXXyj1HqvXzoFYHS0qxog=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl curl sqlite ]
+LibreSSL 3.4 is no longer supported upstream. It became unsupported on October 14th 2022, one year after [the corresponding OpenBSD release](https://www.openbsd.org/70.html). At the time of writing, 3.5 and 3.6 are both supported. [Both branches recently had a security update](https://github.com/NixOS/nixpkgs/pull/216202) that fixes a serious vulnerability:
+
+> A malicious certificate revocation list or timestamp response token would allow an attacker to read arbitrary memory.
+
+I suspect (but haven’t verified) that this vulnerability is present in LibreSSL 3.4. It is time to remove it from Nixpkgs. However, there are some packages that still depend on it.
+
+### FoundationDB
+
+`foundationdb{52,52,60,61}` all depend on `libressl_3_4`. I tried building `foundationdb61` against `libressl_3_5` and `libressl_3_6`, but both fail. I don’t see any packages that depend on `foundationdb`, so I think we could remove the older versions, if we can first update FoundationDB to a version that is compatible with a more recent LibreSSL release. Maybe #215336 will be sufficient for this.
+
+Alternatively, we might patch FoundationDB. The compilation errors are about an incomplete type for which only a forward declaration is known. I haven’t looked into it deeply but it may be easy to fix.
+
+@thoughtpolice, @lostnet, as the maintainers of `foundationdb`, what are your thoughts on this?
+
+### <del>ovftool</del>
+
+This has been addressed by #214663.
+
+Original comment
+The other package that explicitly depends on LibreSSL 3.4 is `ovftool`. This is a proprietary package so I couldn’t test if it is compatible with a more recent LibreSSL release, it might actually be.
+
+@numinit, @WolfangAukang, as the maintainers of `ovftool`, could you try and see if it is compatible with a newer LibreSSL release?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/216207
