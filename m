@@ -1,17 +1,18 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "aherrmann" <aherrmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: Drop python-modules ownership
-Date: Mon, 13 Feb 2023 08:15:32 +0000
-Message-ID: <215741.c1427519842@nixpkgs.nixlore.dev>
-In-Reply-To: <215741@nixpkgs.nixlore.dev>
-References: <215741@nixpkgs.nixlore.dev>
+Subject: Re: bazel fails to build in clang stdenv
+Date: Mon, 13 Feb 2023 08:15:48 +0000
+Message-ID: <216047.c1427520187@nixpkgs.nixlore.dev>
+In-Reply-To: <216047@nixpkgs.nixlore.dev>
+References: <216047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215741#issuecomment-1427519842
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216047#issuecomment-1427520187
+X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Though of course if you also don't have the capacity to provide that anymore I'd like to call into question as well.
+I see that the example does not set up any toolchain explicitly, so it's going to use Bazel's builtin autodetecting cc toolchain.
+You can look through the files under `$(bazel info output_base)/external/local_config_cc` to inspect the generated configuration. You can find the corresponding files from the Bazel distribution [here](https://github.com/bazelbuild/bazel/blob/master/tools/cpp/cc_configure.bzl).
 
-That seems fair as well. I'm really not that active around here anymore so probably best then to remove me there as well. Most logic of "how we build a package set" is outside of that file nowadays anyway.
+In rules_nixpkgs we found that a clang based cc-toolchain requires additional compiler and linker flags to work with Bazel. You can find that configuration [here](https://github.com/tweag/rules_nixpkgs/blob/04a2b58ca0c03010799ac7e0faca2f21e385d7a2/toolchains/cc/cc.nix#L35-L36).
