@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmfuse: don't use poetry2nix
-Date: Mon, 13 Feb 2023 07:54:33 +0000
-Message-ID: <214594.c1427493416@nixpkgs.nixlore.dev>
-In-Reply-To: <214594@nixpkgs.nixlore.dev>
-References: <214594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ovftool: 4.4.1-16812187 -> 4.5.0-20459872
+Date: Mon, 13 Feb 2023 10:09:53 +0000
+Message-ID: <214663.rc1104243017@nixpkgs.nixlore.dev>
+In-Reply-To: <214663.rc1097979114@nixpkgs.nixlore.dev>
+References: <214663@nixpkgs.nixlore.dev> <214663.rc1097979114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214594#issuecomment-1427493416
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214663#discussion_r1104243017
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #216126
+> diff --git a/pkgs/tools/virtualization/ovftool/default.nix b/pkgs/tools/virtualization/ovftool/default.nix
+> @@ -58,29 +19,20 @@ let
+> [...]
+> -      postUnpackHash = "16vyyzrmryi8b7mrd6nxnhywvvj2pw0ban4qfiqfahw763fn6971";
+> +    "x86_64-linux" = rec {
+> +      filename = "VMware-ovftool-${version}-lin.x86_64.zip";
+> +      url = "${baseUrl}/f87355ff-f7a9-4532-b312-0be218a92eac/b2916af6-9f4f-4112-adac-49d1d6c81f63/${filename}";
+> +      sha256 = "1fkm18yfkkm92m7ccl6b4nxy5lagwwldq56b567091a5sgad38zw";
+> +      unpackPhase = ovftoolZipUnpackPhase;
+>      };
+>    };
+
+It's actually just below.
