@@ -1,40 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "maaslalani" <maaslalani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpgme: update patch to support Python 3.11
-Date: Mon, 13 Feb 2023 22:28:50 +0000
-Message-ID: <216235.patch.152a7214680c@nixpkgs.nixlore.dev>
-In-Reply-To: <216235@nixpkgs.nixlore.dev>
-References: <216235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vhs: fix #208002 add chromium dependency
+Date: Mon, 13 Feb 2023 22:31:16 +0000
+Message-ID: <216224.r1296542259@nixpkgs.nixlore.dev>
+In-Reply-To: <216224@nixpkgs.nixlore.dev>
+References: <216224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216235/commits/152a7214680c1c96bb4317a046179617be6c2fc1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216224#pullrequestreview-1296542259
+X-GitHub-Login: maaslalani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gpgme/python-find-version-string-above-310.patch          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/gpgme/python-find-version-string-above-310.patch b/pkgs/development/libraries/gpgme/python-find-version-string-above-310.patch
-index 3d8191c99295..ef2f563e459c 100644
---- a/pkgs/development/libraries/gpgme/python-find-version-string-above-310.patch
-+++ b/pkgs/development/libraries/gpgme/python-find-version-string-above-310.patch
-@@ -6,7 +6,7 @@ diff --git a/configure.ac b/configure.ac
-  	  # Reset everything, so that we can look for another Python.
-            m4_foreach([mym4pythonver],
- -                     [[2.7],[3.4],[3.5],[3.6],[3.7],[3.8],[3.9],[all]],
--+                     [[2.7],[3.4],[3.5],[3.6],[3.7],[3.8],[3.9],[3.10],[all]],
-++                     [[2.7],[3.4],[3.5],[3.6],[3.7],[3.8],[3.9],[3.10],[3.11],[all]],
-             [unset PYTHON
-  	    unset PYTHON_VERSION
-  	    unset PYTHON_CPPFLAGS
-@@ -45,7 +45,7 @@ diff --git a/m4/python.m4 b/m4/python.m4
-  [python2 python2.7 dnl
-   python dnl
- - python3 python3.9 python3.8 python3.7 python3.6 python3.5 python3.4
--+ python3 python3.10 python3.9 python3.8 python3.7 python3.6 python3.5 python3.4
-++ python3 python3.10 python3.11, python3.9 python3.8 python3.7 python3.6 python3.5 python3.4
-   ])
-  
-    AC_ARG_VAR([PYTHON], [the Python interpreter])
+Reviewed-by: maaslalani <maaslalani@users.noreply.github.com>
