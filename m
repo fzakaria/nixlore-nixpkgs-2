@@ -1,42 +1,237 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] graalvmCEPackages.buildGraalvmProduct: inherit default meta from graalvm-ce
-Date: Mon, 13 Feb 2023 21:37:30 +0000
-Message-ID: <216228.patch.ccbff74b884e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] graalvmCEPackages.python-installable-svm: init at 22.3.1
+Date: Mon, 13 Feb 2023 21:37:31 +0000
+Message-ID: <216228.patch.c37428c7f352@nixpkgs.nixlore.dev>
 In-Reply-To: <216228@nixpkgs.nixlore.dev>
 References: <216228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216228/commits/ccbff74b884ea0e16c1a970017b9f4ad0c083ff9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216228/commits/c37428c7f35289e7b52092635777020ec6def81c
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../graalvm/community-edition/buildGraalvmProduct.nix       | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../graalvm/community-edition/default.nix     | 33 ++++++-
+ .../graalvm/community-edition/hashes.nix      | 94 +++++++++++++++++++
+ .../python-installable-svm.nix                | 18 ++++
+ .../graalvm/community-edition/update.sh       |  6 +-
+ 4 files changed, 146 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/development/compilers/graalvm/community-edition/python-installable-svm.nix
 
-diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix
-index e4b55cc756b7..5ec1b4062777 100644
---- a/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix
-+++ b/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , autoPatchelfHook
-+, graalvm-ce
- , makeWrapper
- , perl
- , unzip
-@@ -64,10 +65,7 @@ stdenv.mkDerivation (args // {
-   passthru = { inherit product; } // passthru;
+diff --git a/pkgs/development/compilers/graalvm/community-edition/default.nix b/pkgs/development/compilers/graalvm/community-edition/default.nix
+index 0f9cec44f18f..d97269536b5f 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/default.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/default.nix
+@@ -6,7 +6,7 @@
+ }:
  
-   meta = with lib; ({
--    homepage = "https://www.graalvm.org/";
-+    inherit (graalvm-ce.meta) homepage license sourceProvenance maintainers platforms;
-     description = "High-Performance Polyglot VM (Product: ${product})";
--    license = with licenses; [ upl gpl2Classpath bsd3 ];
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    maintainers = with maintainers; teams.graalvm-ce.members ++ [ ];
-   } // meta);
- })
+ let
+-  buildGraalvm = callPackage ./buildGraalvm.nix { inherit Foundation; };
++  buildGraalvm = lib.makeOverridable (callPackage ./buildGraalvm.nix { inherit Foundation; });
+   buildGraalvmProduct = callPackage ./buildGraalvmProduct.nix { };
+   javaPlatform = {
+     "aarch64-linux" = "linux-aarch64";
+@@ -16,7 +16,8 @@ let
+   };
+   javaPlatformVersion = javaVersion:
+     "${javaVersion}-${javaPlatform.${stdenv.system} or (throw "Unsupported platform: ${stdenv.system}")}";
+-  source = product: javaVersion: (import ./hashes.nix).${product}.${javaPlatformVersion javaVersion};
++  source = product: javaVersion: (import ./hashes.nix).${product}.${javaPlatformVersion javaVersion}
++    or (throw "Unsupported product combination: product=${product} java=${javaVersion} system=${stdenv.system}");
+ 
+ in
+ rec {
+@@ -30,6 +31,20 @@ rec {
+     products = [ native-image-installable-svm-java11 ];
+   };
+ 
++  # Mostly available for testing, do not expose in all-packages
++  graalvm11-ce-full = graalvm11-ce.override {
++    products = [
++      native-image-installable-svm-java11
++      python-installable-svm-java11
++    ];
++  };
++
++  python-installable-svm-java11 = callPackage ./python-installable-svm.nix rec {
++    javaVersion = "11";
++    version = "22.3.1";
++    src = fetchurl (source "python-installable-svm" javaVersion);
++  };
++
+   native-image-installable-svm-java11 = callPackage ./native-image-installable-svm.nix rec {
+     javaVersion = "11";
+     version = "22.3.1";
+@@ -44,6 +59,20 @@ rec {
+     products = [ native-image-installable-svm-java17 ];
+   };
+ 
++  # Mostly available for testing, do not expose in all-packages
++  graalvm17-ce-full = graalvm17-ce.override {
++    products = [
++      native-image-installable-svm-java17
++      python-installable-svm-java17
++    ];
++  };
++
++  python-installable-svm-java17 = callPackage ./python-installable-svm.nix rec {
++    javaVersion = "17";
++    version = "22.3.1";
++    src = fetchurl (source "python-installable-svm" javaVersion);
++  };
++
+   native-image-installable-svm-java17 = callPackage ./native-image-installable-svm.nix rec {
+     javaVersion = "17";
+     version = "22.3.1";
+diff --git a/pkgs/development/compilers/graalvm/community-edition/hashes.nix b/pkgs/development/compilers/graalvm/community-edition/hashes.nix
+index c0353e033ae2..4cfe5eedb773 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/hashes.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/hashes.nix
+@@ -1,5 +1,65 @@
+ # Generated by pkgs/development/compilers/graalvm/community-edition/update.sh script
+ {
++  "wasm-installable-svm" = {
++    "11-linux-aarch64" = {
++      sha256 = "1d67jm41psypkhpy77cb2l00smhni3pgkybwx79z7dzcyid7p2l1";
++      url = "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-22.3.1/wasm-installable-svm-java11-linux-aarch64-22.3.1.jar";
++    };
++    "17-linux-aarch64" = {
++      sha256 = "1cg9zxyjirfl0afr9cppg2h17j8qdidi4llbal2g5w1p2v9zq78b";
++      url = "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-22.3.1/wasm-installable-svm-java17-linux-aarch64-22.3.1.jar";
++    };
++    "11-linux-amd64" = {
++      sha256 = "19v7jqhvijmzzb0i9q6hbvrmqnmmzbyvai3il9f357qvv6r6lylb";
++      url = "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-22.3.1/wasm-installable-svm-java11-linux-amd64-22.3.1.jar";
++    };
++    "17-linux-amd64" = {
++      sha256 = "0sfnsy0r4qf7ni9mh437dad1d8sidajcra2azsmy5qdmh091zhj5";
++      url = "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-22.3.1/wasm-installable-svm-java17-linux-amd64-22.3.1.jar";
++    };
++    "11-darwin-amd64" = {
++      sha256 = "0764d97mla5cii4iyvyb43v62dk8ff3plqjmdc69qqxx8mdzpwqv";
++      url = "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-22.3.1/wasm-installable-svm-java11-darwin-amd64-22.3.1.jar";
++    };
++    "17-darwin-amd64" = {
++      sha256 = "1ip6ybm7p28bs2lifxqhq6fyvfm3wmacv6dqziyl2v7v7yl0iw4i";
++      url = "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-22.3.1/wasm-installable-svm-java17-darwin-amd64-22.3.1.jar";
++    };
++  };
++  "python-installable-svm" = {
++    "11-linux-aarch64" = {
++      sha256 = "1yl36x5svld7qnm3m6vmacm2n4d6l9vhdxhaypvlv2bbfbnym3c5";
++      url = "https://github.com/graalvm/graalpython/releases/download/vm-22.3.1/python-installable-svm-java11-linux-aarch64-22.3.1.jar";
++    };
++    "17-linux-aarch64" = {
++      sha256 = "0ggx5rwz3qnnxgz407r8yx12556pcbirhnc44972l77r320rdmqc";
++      url = "https://github.com/graalvm/graalpython/releases/download/vm-22.3.1/python-installable-svm-java17-linux-aarch64-22.3.1.jar";
++    };
++    "11-linux-amd64" = {
++      sha256 = "11c19a20v3ff83dxzs9hf1z89kh0qich41b03gx8mancf12jfwnl";
++      url = "https://github.com/graalvm/graalpython/releases/download/vm-22.3.1/python-installable-svm-java11-linux-amd64-22.3.1.jar";
++    };
++    "17-linux-amd64" = {
++      sha256 = "0pga44whhvm98d8j2v2bpl9rkbvr9bv947rc4imlbf01cyxjwl71";
++      url = "https://github.com/graalvm/graalpython/releases/download/vm-22.3.1/python-installable-svm-java17-linux-amd64-22.3.1.jar";
++    };
++    "11-darwin-aarch64" = {
++      sha256 = "0qnh8i9nazrv25jhn13wp7qqm9wwhcz4kpp2ygvsdmf9s3d2f5lf";
++      url = "https://github.com/graalvm/graalpython/releases/download/vm-22.3.1/python-installable-svm-java11-darwin-aarch64-22.3.1.jar";
++    };
++    "17-darwin-aarch64" = {
++      sha256 = "0j13xvy9d19glipz4wdma2y02g0cnksg1iij4247fjhpqh0axkdz";
++      url = "https://github.com/graalvm/graalpython/releases/download/vm-22.3.1/python-installable-svm-java17-darwin-aarch64-22.3.1.jar";
++    };
++    "11-darwin-amd64" = {
++      sha256 = "1ny5664h7pibvskmm51mlxrxkbbj2dvxsv2yqbq6v51a57wm1yzn";
++      url = "https://github.com/graalvm/graalpython/releases/download/vm-22.3.1/python-installable-svm-java11-darwin-amd64-22.3.1.jar";
++    };
++    "17-darwin-amd64" = {
++      sha256 = "01jjncx8jm1yrps2nj217vgcmjaqclmpb27rdp3qn7k64w5wzipg";
++      url = "https://github.com/graalvm/graalpython/releases/download/vm-22.3.1/python-installable-svm-java17-darwin-amd64-22.3.1.jar";
++    };
++  };
+   "native-image-installable-svm" = {
+     "11-linux-aarch64" = {
+       sha256 = "0z9rbmci6yz7f7mqd3xzsxc5ih4hq72lyzqfchan7fr6mh38d6gw";
+@@ -68,4 +128,38 @@
+       url = "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-22.3.1/graalvm-ce-java17-darwin-amd64-22.3.1.tar.gz";
+     };
+   };
++  "ruby-installable-svm" = {
++    "11-linux-aarch64" = {
++      sha256 = "10wm1sq7smywy63mzlsbn21kzd65yaqj8yismpq8bz19h9skas7w";
++      url = "https://github.com/oracle/truffleruby/releases/download/vm-22.3.1/ruby-installable-svm-java11-linux-aarch64-22.3.1.jar";
++    };
++    "17-linux-aarch64" = {
++      sha256 = "0kh1w49yp3kpfvhqw19bbx51ay1wgzq80gsrfqax4zm5ixz4wsbz";
++      url = "https://github.com/oracle/truffleruby/releases/download/vm-22.3.1/ruby-installable-svm-java17-linux-aarch64-22.3.1.jar";
++    };
++    "11-linux-amd64" = {
++      sha256 = "0avsawgfkqbgqc2hm8zmz37qg9ag3ddni3my8g73kvzfkghsdabh";
++      url = "https://github.com/oracle/truffleruby/releases/download/vm-22.3.1/ruby-installable-svm-java11-linux-amd64-22.3.1.jar";
++    };
++    "17-linux-amd64" = {
++      sha256 = "1ib00pqdhzl24y97j16mm86qwrijqjnmhjmk3g5vdhyhh099vjp1";
++      url = "https://github.com/oracle/truffleruby/releases/download/vm-22.3.1/ruby-installable-svm-java17-linux-amd64-22.3.1.jar";
++    };
++    "11-darwin-aarch64" = {
++      sha256 = "1im75qad89xa2nbl80csnwn56k6n11zv5g91xlkqq4xk300v1saj";
++      url = "https://github.com/oracle/truffleruby/releases/download/vm-22.3.1/ruby-installable-svm-java11-darwin-aarch64-22.3.1.jar";
++    };
++    "17-darwin-aarch64" = {
++      sha256 = "1pfzsisf4sgzxmk3r1p4apzqkwipjpf8naly3v94i5v3b5gbnczx";
++      url = "https://github.com/oracle/truffleruby/releases/download/vm-22.3.1/ruby-installable-svm-java17-darwin-aarch64-22.3.1.jar";
++    };
++    "11-darwin-amd64" = {
++      sha256 = "1jfls71y92hw09s869v2qw8pypgl1fciqz3m9zcd2602hikysq6c";
++      url = "https://github.com/oracle/truffleruby/releases/download/vm-22.3.1/ruby-installable-svm-java11-darwin-amd64-22.3.1.jar";
++    };
++    "17-darwin-amd64" = {
++      sha256 = "03x2h4sw72l05xxg73xj9mzzkxffbjpv8hdi59rgxxljnz0ai6rx";
++      url = "https://github.com/oracle/truffleruby/releases/download/vm-22.3.1/ruby-installable-svm-java17-darwin-amd64-22.3.1.jar";
++    };
++  };
+ }
+diff --git a/pkgs/development/compilers/graalvm/community-edition/python-installable-svm.nix b/pkgs/development/compilers/graalvm/community-edition/python-installable-svm.nix
+new file mode 100644
+index 000000000000..50821f79efc4
+--- /dev/null
++++ b/pkgs/development/compilers/graalvm/community-edition/python-installable-svm.nix
+@@ -0,0 +1,18 @@
++{ lib
++, stdenv
++, graalvmCEPackages
++, javaVersion
++, src
++, version
++}:
++
++graalvmCEPackages.buildGraalvmProduct rec {
++  inherit src javaVersion version;
++  product = "python-installable-svm";
++
++  installCheckPhase = ''
++    echo "Testing GraalPython"
++    $out/bin/graalpy -c 'print(1 + 1)'
++    echo '1 + 1' | $out/bin/graalpy
++  '';
++}
+diff --git a/pkgs/development/compilers/graalvm/community-edition/update.sh b/pkgs/development/compilers/graalvm/community-edition/update.sh
+index 476bd754ad50..ff16f2741a3d 100755
+--- a/pkgs/development/compilers/graalvm/community-edition/update.sh
++++ b/pkgs/development/compilers/graalvm/community-edition/update.sh
+@@ -40,9 +40,9 @@ fi
+ declare -r -A products_urls=(
+   [graalvm-ce]="https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-${new_version}/graalvm-ce-java@platform@-${new_version}.tar.gz"
+   [native-image-installable-svm]="https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-${new_version}/native-image-installable-svm-java@platform@-${new_version}.jar"
+-  # [ruby-installable-svm]="https://github.com/oracle/truffleruby/releases/download/vm-${new_version}/ruby-installable-svm-java@platform@-${new_version}.jar"
+-  # [wasm-installable-svm]="https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-${new_version}/wasm-installable-svm-java@platform@-${new_version}.jar"
+-  # [python-installable-svm]="https://github.com/graalvm/graalpython/releases/download/vm-${new_version}/python-installable-svm-java@platform@-${new_version}.jar"
++  [ruby-installable-svm]="https://github.com/oracle/truffleruby/releases/download/vm-${new_version}/ruby-installable-svm-java@platform@-${new_version}.jar"
++  [wasm-installable-svm]="https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-${new_version}/wasm-installable-svm-java@platform@-${new_version}.jar"
++  [python-installable-svm]="https://github.com/graalvm/graalpython/releases/download/vm-${new_version}/python-installable-svm-java@platform@-${new_version}.jar"
+ )
+ 
+ readonly platforms=(
