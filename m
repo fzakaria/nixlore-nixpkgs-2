@@ -1,42 +1,37 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "athre0z" <athre0z@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libreddit: 0.29.1 -> 0.29.2
-Date: Mon, 13 Feb 2023 12:44:59 +0000
-Message-ID: <216161.patch.58ad16c22e30@nixpkgs.nixlore.dev>
-In-Reply-To: <216161@nixpkgs.nixlore.dev>
-References: <216161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ida-free: init at 8.2
+Date: Mon, 13 Feb 2023 12:50:45 +0000
+Message-ID: <216145.rc1104428750@nixpkgs.nixlore.dev>
+In-Reply-To: <216145.patch.1ecafc1a7a4c@nixpkgs.nixlore.dev>
+References: <216145@nixpkgs.nixlore.dev> <216145.patch.1ecafc1a7a4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216161/commits/58ad16c22e30209fdc292a3fcc5e5459e290b250
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216145#discussion_r1104428750
+X-GitHub-Login: athre0z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/libreddit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/analysis/ida-free/default.nix b/pkgs/development/tools/analysis/ida-free/default.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +    for bb in ida64 assistant; do
+> +      patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) $IDADIR/$bb
+> +    done
+> +
+> +    wrapProgram \
+> +      $IDADIR/ida64 \
+> +      --set LD_LIBRARY_PATH "$IDADIR:${ldLibraryPath}" \
+> +      --set QT_PLUGIN_PATH "$IDADIR/plugins/platforms"
 
-diff --git a/pkgs/servers/libreddit/default.nix b/pkgs/servers/libreddit/default.nix
-index 508a3319d632..c4a3a918d304 100644
---- a/pkgs/servers/libreddit/default.nix
-+++ b/pkgs/servers/libreddit/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "libreddit";
--  version = "0.29.1";
-+  version = "0.29.2";
- 
-   src = fetchFromGitHub {
-     owner = "libreddit";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-W/vUOioZpA2UYPyJOVTGC1mek574m48NKQXG2o7emjU=";
-+    hash = "sha256-YCjH0K84sPgQ9MtA5IUHoGCxrAzRSu4KIuk2qPyhaM4=";
-   };
- 
--  cargoHash = "sha256-WrkUW9fV69RswS3qBMqBGxNBq6W4eJmJaTrEDp9byrM=";
-+  cargoHash = "sha256-VsQckZm8ySmbpn1uSgxWqZ+cc+NnUDNBmSsj4MHdQtk=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     Security
+Also need to `wrapProgram` the `assistant` executable to make the help work (IDC doc etc).
+
+```suggestion
+    for bb in ida64 assistant; do
+      patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) $IDADIR/$bb
+      wrapProgram \
+        $IDADIR/$bb \
+        --set LD_LIBRARY_PATH "$IDADIR:${ldLibraryPath}" \
+        --set QT_PLUGIN_PATH "$IDADIR/plugins/platforms"
+    done
+```
