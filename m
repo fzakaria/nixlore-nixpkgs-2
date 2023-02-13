@@ -1,39 +1,52 @@
-From: "samdroid-apps" <samdroid-apps@users.noreply.github.com>
+From: "Sam Parkinson" <sam@sam.today>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] regextester: 1.0.1 -> 1.1.1
-Date: Mon, 13 Feb 2023 11:15:14 +0000
-Message-ID: <216152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] regextester: 1.0.1 -> 1.1.1
+Date: Mon, 13 Feb 2023 11:15:15 +0000
+Message-ID: <216152.patch.a1e6a37fcd47@nixpkgs.nixlore.dev>
+In-Reply-To: <216152@nixpkgs.nixlore.dev>
+References: <216152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216152/commits/a1e6a37fcd472c9356cfa1c21d3b027375c1f64a
 X-GitHub-Login: samdroid-apps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- added new build dep: https://github.com/artemanufrij/regextester/commit/07c23d1d53837045ec833e47407201f00b87ce06#diff-ee0d750477d547a86d51c7a857402ca2dda7aed3d3f130978183d81ef204f9c2R20
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216152
-base-commit: 3ea51a72e4f381706175c9f8ac7d07d7d57b6a27
+ pkgs/applications/misc/regextester/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/regextester/default.nix b/pkgs/applications/misc/regextester/default.nix
+index 2a00cb92b9d1..e5900a050efc 100644
+--- a/pkgs/applications/misc/regextester/default.nix
++++ b/pkgs/applications/misc/regextester/default.nix
+@@ -11,18 +11,19 @@
+ , ninja
+ , gobject-introspection
+ , gsettings-desktop-schemas
++, desktop-file-utils
+ , pantheon
+ , wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "regextester";
+-  version = "1.0.1";
++  version = "1.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "artemanufrij";
+     repo = "regextester";
+     rev = version;
+-    sha256 = "1xwwv1hccni1mrbl58f7ly4qfq6738vn24bcbl2q346633cd7kx3";
++    hash = "sha256-5+gU8DeB99w2h/4vMal2eHkR0305dmRYiY6fsLZzlnc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -34,6 +35,7 @@ stdenv.mkDerivation rec {
+     ninja
+     pkg-config
+     wrapGAppsHook
++    desktop-file-utils
+   ];
+ 
+   buildInputs = [
