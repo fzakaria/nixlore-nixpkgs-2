@@ -1,42 +1,42 @@
 From: "amesgen" <amesgen@amesgen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] radicle-cli: fix build by re-adding git to nativeCheckInputs
-Date: Mon, 13 Feb 2023 22:01:40 +0000
-Message-ID: <216233.patch.49c92de87a84@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] radicle-cli: add version test
+Date: Mon, 13 Feb 2023 22:01:41 +0000
+Message-ID: <216233.patch.58901b138946@nixpkgs.nixlore.dev>
 In-Reply-To: <216233@nixpkgs.nixlore.dev>
 References: <216233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216233/commits/49c92de87a84182a683275600047c955e794eea7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216233/commits/58901b138946c4d8a5c967ee80f1d9eb2127e81c
 X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/version-management/radicle-cli/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ .../applications/version-management/radicle-cli/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/version-management/radicle-cli/default.nix b/pkgs/applications/version-management/radicle-cli/default.nix
-index f74ae1cf37a3..06836a19b65d 100644
+index 06836a19b65d..213243f1851c 100644
 --- a/pkgs/applications/version-management/radicle-cli/default.nix
 +++ b/pkgs/applications/version-management/radicle-cli/default.nix
-@@ -10,6 +10,7 @@
- , openssl
- , libusb1
+@@ -12,6 +12,8 @@
  , AppKit
-+, git
+ , git
  , openssh
++, testers
++, radicle-cli
  }:
  
-@@ -50,7 +51,10 @@ rustPlatform.buildRustPackage rec {
-     done
-   '';
- 
--  nativeCheckInputs = [ openssh ];
-+  nativeCheckInputs = [
-+    git
-+    openssh
-+  ];
-   preCheck = ''
+ rustPlatform.buildRustPackage rec {
+@@ -59,6 +61,10 @@ rustPlatform.buildRustPackage rec {
      eval $(ssh-agent)
    '';
+ 
++  passthru.tests = {
++    version = testers.testVersion { package = radicle-cli; };
++  };
++
+   meta = {
+     description = "Command-line tooling for Radicle, a decentralized code collaboration network";
+     homepage = "https://radicle.xyz";
