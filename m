@@ -1,26 +1,33 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "jakehamilton" <jakehamilton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/plasma5: add ark as a file archiver
-Date: Mon, 13 Feb 2023 04:35:24 +0000
-Message-ID: <209821.c1427330915@nixpkgs.nixlore.dev>
-In-Reply-To: <209821@nixpkgs.nixlore.dev>
-References: <209821@nixpkgs.nixlore.dev>
+Subject: Re: steamtinkerlaunch: doesn't do anything
+Date: Mon, 13 Feb 2023 07:52:07 +0000
+Message-ID: <210018.c1427491206@nixpkgs.nixlore.dev>
+In-Reply-To: <210018@nixpkgs.nixlore.dev>
+References: <210018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209821#issuecomment-1427330915
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210018#issuecomment-1427491206
+X-GitHub-Login: jakehamilton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we are aiming to have a desktop environment that does most things that most people will need out of the box, then I'm all for including ark as part of the default set.
+@Atemu
 
-Sure, some people don't like it, but being on the "path of least surprise" should trump one person's personal preference.
+I'd just typed out a lengthy reply and then went and looked at the link that STL made when I ran `steamtinkerlaunch compat add` and wouldn't you know it, it was:
 
-We essentially have these options:
+```
+steamtinkerlaunch -> /nix/store/din63apil6gz78zcfk7icd1kakqp9jj9-steamtinkerlaunch-11.11/bin/.steamtinkerlaunch-wrapped
+```
 
-1. leave it out and have people add it manually. This could be handled by having a wiki page or similar that describes "things you probably want to add in after enabling KDE".
-2. add it in by default. Some will not use it and others will actively dislike it. And so what? We are not trying to optimize for the smallest possible installation size when talking desktops. Those who don't like it can simply not use it.
-3. add it to the optional packages list which means people who really want to can simply remove it through the "excludedPackages" option.
-   
-   
-I'm very much in favour of option 3 though. It will do what most people expect and still allow those die-hards to exclude it.
+This would explain why dependencies weren't found, the wrapper wasn't being used. I haven't tested (since all my game mods are just the way I like them at the moment and don't want them being blown away), but I'd wager that this fixes the problem. I went one step farther and linked the file from current-system:
+
+```
+steamtinkerlaunch -> /run/current-system/sw/bin/steamtinkerlaunch
+```
+
+---
+
+For setting things up, I took some notes and have pasted them here: https://gist.github.com/jakehamilton/632edeb9d170a2aedc9984a0363523d3
+
+I recommend running Steam from the terminal and checking the logs there. That is how I noticed that I needed to set `SKIPINTDEPCHECK` in the global config for STL (the errors only appeared when run under Steam).
