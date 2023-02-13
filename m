@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.quantiphy: 2.18 -> 2.19
-Date: Mon, 13 Feb 2023 17:29:21 +0000
-Message-ID: <216185.merged.1676309361@nixpkgs.nixlore.dev>
-In-Reply-To: <216185@nixpkgs.nixlore.dev>
-References: <216185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.regenmaschine: drop asynctest
+Date: Mon, 13 Feb 2023 17:32:12 +0000
+Message-ID: <216193.c1428364763@nixpkgs.nixlore.dev>
+In-Reply-To: <216193@nixpkgs.nixlore.dev>
+References: <216193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216185
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216193#issuecomment-1428364763
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a072b08754ad92345cb1826b34bd226bb284cbf8.
+Result of `nixpkgs-review pr 216193` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant-component-tests.rainmachine
+- python310Packages.regenmaschine
+- python311Packages.regenmaschine
