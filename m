@@ -1,15 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "treewide: update darwin sdk hashes"
-Date: Mon, 13 Feb 2023 00:40:12 +0000
-Message-ID: <216090.closed.1676248812@nixpkgs.nixlore.dev>
-In-Reply-To: <216090@nixpkgs.nixlore.dev>
-References: <216090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [22.11] aaxtomp3: init at 1.3
+Date: Mon, 13 Feb 2023 00:40:15 +0000
+Message-ID: <216093.c1427183237@nixpkgs.nixlore.dev>
+In-Reply-To: <216093@nixpkgs.nixlore.dev>
+References: <216093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216090
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216093#issuecomment-1427183237
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1821
