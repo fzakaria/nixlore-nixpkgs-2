@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] molly-brown: unstable-2020-08-19 -> unstable-2023-02-10
-Date: Mon, 13 Feb 2023 01:58:15 +0000
-Message-ID: <215980.merged.1676253495@nixpkgs.nixlore.dev>
-In-Reply-To: <215980@nixpkgs.nixlore.dev>
-References: <215980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.playwright: set meta.platforms
+Date: Mon, 13 Feb 2023 01:59:10 +0000
+Message-ID: <215873.r1294850343@nixpkgs.nixlore.dev>
+In-Reply-To: <215873@nixpkgs.nixlore.dev>
+References: <215873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215980
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215873#pullrequestreview-1294850343
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f113f8c53cddb2d95790b7ed8b20b61a195de6c.
+Approved.
+
+fine for me but I don't have the time to dig into darwin's FS shenanigans
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
