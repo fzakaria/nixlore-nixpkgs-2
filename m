@@ -1,24 +1,31 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] module system: Improve error messages around faulty imports
-Date: Mon, 13 Feb 2023 09:31:47 +0000
-Message-ID: <197547.rc1104199769@nixpkgs.nixlore.dev>
-In-Reply-To: <197547.rc1101973276@nixpkgs.nixlore.dev>
-References: <197547@nixpkgs.nixlore.dev> <197547.rc1101973276@nixpkgs.nixlore.dev>
+Date: Mon, 13 Feb 2023 09:42:01 +0000
+Message-ID: <197547.rc1104210990@nixpkgs.nixlore.dev>
+In-Reply-To: <197547.rc1101982377@nixpkgs.nixlore.dev>
+References: <197547@nixpkgs.nixlore.dev> <197547.rc1101982377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547#discussion_r1104199769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547#discussion_r1104210990
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -397,7 +426,7 @@ rec {
->            };
->          in parentFile: parentKey: initialModules: args: collectResults (imap1 (n: x:
->            let
-> -            module = loadModule args parentFile "${parentKey}:anon-${toString n}" x;
-> +            module = checkModule (loadModule args parentFile "${parentKey}:anon-${toString n}" x);
+> @@ -342,28 +347,52 @@ rec {
+> [...]
+> -        if isFunction m || isAttrs m then
+> +        if isFunction m then
+>            unifyModuleSyntax fallbackFile fallbackKey (applyModuleArgsIfFunction fallbackKey m args)
+> +        else if isAttrs m then
+> +          if m._type or "module" == "module" then
+> +            unifyModuleSyntax fallbackFile fallbackKey (applyModuleArgsIfFunction fallbackKey m args)
+> +          else if m._type == "if" || m._type == "override" then
+> +            loadModule args fallbackFile fallbackKey { config = m; }
 
-I've tried that, and it doesn't really clean up anything, and is slightly worse because the raw module is still in scope while checking the module attributes. Dividing the work into smaller scopes is actually quite nice.
-Maybe I'm refactoring wrong, in which I'll be happy to review a refactoring PR afterwards.
+This isn't new functionality; the test I added already worked before this change. Double checked :)
+
+> irks
+
+We should consider `mkIf` and friends to be a stable interface by now. They are little more than constructors, and I see no reason to change them in the future, unless we want to replace them by something that isn't the module system anymore. For what it's worth; this is basically off-topic considering there's no change in behavior here.
