@@ -1,15 +1,17 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] image_optim: add oxipng, fix optional workers
-Date: Mon, 13 Feb 2023 13:44:25 +0000
-Message-ID: <178368.c1427965915@nixpkgs.nixlore.dev>
-In-Reply-To: <178368@nixpkgs.nixlore.dev>
-References: <178368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-daemon: remove `CURL_CA_BUNDLE` from sevice
+Date: Mon, 13 Feb 2023 21:21:18 +0000
+Message-ID: <178350.c1428703008@nixpkgs.nixlore.dev>
+In-Reply-To: <178350@nixpkgs.nixlore.dev>
+References: <178350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178368#issuecomment-1427965915
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178350#issuecomment-1428703008
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I have attended to all the feedback you kindly offered. I believe this pull request is now ready for merging. Could you take a second look at it, please?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/custom-binary-cache-behind-https-fails-with-unable-to-download-ssl-peer-certificate-or-ssh-remote-key-was-not-ok/25448/1
