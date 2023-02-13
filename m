@@ -1,44 +1,22 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: 111.0.5563.19 -> 112.0.5582.0
-Date: Mon, 13 Feb 2023 22:39:28 +0000
-Message-ID: <216236.patch.6ad79de7cf30@nixpkgs.nixlore.dev>
-In-Reply-To: <216236@nixpkgs.nixlore.dev>
-References: <216236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyairvisual: drop asynctest
+Date: Mon, 13 Feb 2023 22:39:37 +0000
+Message-ID: <216198.c1428798572@nixpkgs.nixlore.dev>
+In-Reply-To: <216198@nixpkgs.nixlore.dev>
+References: <216198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216236/commits/6ad79de7cf306a5fe07a84223f7abfafbfb1052c
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216198#issuecomment-1428798572
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Result of `nixpkgs-review pr 216198` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 3206e56670b3..25e3cb659086 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -32,15 +32,15 @@
-     }
-   },
-   "dev": {
--    "version": "111.0.5563.19",
--    "sha256": "0hrapzi45jpkb1b87nzlb896jd2h2jbz1mq91md5r2y6ag6fc55w",
--    "sha256bin64": "02aaqny23dcdp611n6jr7swkjnx1wd0lb8dgxq53b806f0s374cp",
-+    "version": "112.0.5582.0",
-+    "sha256": "139g5cpqxvh6bf2x3aqs4md379rwrx143f8lcsym8hgpqdwq5sfk",
-+    "sha256bin64": "1npksnnxcni62wx517xy64ysk3ja868gw48vgx4q8xc93g15n89c",
-     "deps": {
-       "gn": {
--        "version": "2022-12-12",
-+        "version": "2023-01-30",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "5e19d2fb166fbd4f6f32147fbb2f497091a54ad8",
--        "sha256": "1b5fwldfmkkbpp5x63n1dxv0nc965hphc8rm8ah7zg44zscm9z30"
-+        "rev": "84c8431f3e03cc6226c59dd49637c15ea31169a1",
-+        "sha256": "15dqiy1bf1cixqg23bqpfb8mrlcxqbarjwzajc5hjmivykrjn2s3"
-       }
-     }
-   },
+  4 packages built:
+
+- home-assistant-component-tests.airvisual
+- home-assistant-component-tests.airvisual_pro
+- python310Packages.pyairvisual
+- python311Packages.pyairvisual
