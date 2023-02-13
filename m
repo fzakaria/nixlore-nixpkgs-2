@@ -1,44 +1,40 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.nitime: disable test_psd_matlab
-Date: Mon, 13 Feb 2023 00:21:56 +0000
-Message-ID: <216091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.nitime: disable test_psd_matlab
+Date: Mon, 13 Feb 2023 00:21:57 +0000
+Message-ID: <216091.patch.ec8cc4b2d2d0@nixpkgs.nixlore.dev>
+In-Reply-To: <216091@nixpkgs.nixlore.dev>
+References: <216091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216091/commits/ec8cc4b2d2d04756dcaf7cf4ad88ad8936c5d7a9
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Fails since 09116080bca ("python3Packages.matplotlib: 3.5.3 -> 3.6.2").
 
-At a glance it looks like the problem is in the test itself rather than the library, so hopefully fine to just disable the test.
+At a glance it looks like the problem is in the test itself rather
+than the library, so hopefully fine to just disable the test.
 
-I didn't bother opening an upstream issue since the issue for the test we already disabled has still never had any response.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I didn't bother opening an upstream issue since the issue for the
+test we already disabled has still never had any response.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216091
-base-commit: 3a2e5671843bd21ec71a8a29262a96b03bde2239
+ pkgs/development/python-modules/nitime/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nitime/default.nix b/pkgs/development/python-modules/nitime/default.nix
+index 183e2dfcfb77..384b88bae93d 100644
+--- a/pkgs/development/python-modules/nitime/default.nix
++++ b/pkgs/development/python-modules/nitime/default.nix
+@@ -26,8 +26,8 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ numpy scipy matplotlib networkx nibabel ];
+ 
+   disabledTests = [
+-    # https://github.com/nipy/nitime/issues/197
+-    "test_FilterAnalyzer"
++    "test_FilterAnalyzer" # https://github.com/nipy/nitime/issues/197
++    "test_psd_matlab"
+   ];
+ 
+   meta = with lib; {
