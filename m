@@ -1,44 +1,164 @@
-From: "Julow" <Julow@users.noreply.github.com>
+From: "Jules Aguillon" <jules@j3s.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rubyPackages: Unremove `mail`
-Date: Mon, 13 Feb 2023 10:01:28 +0000
-Message-ID: <216143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rubyPackages.mail: init at 2.8.1
+Date: Mon, 13 Feb 2023 10:01:29 +0000
+Message-ID: <216143.patch.6965ac6ccecb@nixpkgs.nixlore.dev>
+In-Reply-To: <216143@nixpkgs.nixlore.dev>
+References: <216143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216143/commits/6965ac6ccecb23e1120aad8fdb67fdcd89a0bc9f
 X-GitHub-Login: Julow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The `mail` gem has been removed in https://github.com/NixOS/nixpkgs/pull/168543 because it was only a dependency of the gem `rails` which has been commented out.
-
-This gem is used by notmuch vim bindings.
-
-The first commit is self-contained but I also added an update commit because I had run the update script. The second commit can be dropped if it is problematic.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The `mail` gem has been removed in 3b953b5a697 because it was only a
+dependency of the gem `rails` which has been commented out.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216143
-base-commit: 85cdc2a7ff3d2583f2a0ceafd638b50a96007e8a
+ .../ruby-modules/with-packages/Gemfile        |  1 +
+ pkgs/top-level/ruby-packages.nix              | 85 +++++++++++++++++++
+ 2 files changed, 86 insertions(+)
+
+diff --git a/pkgs/development/ruby-modules/with-packages/Gemfile b/pkgs/development/ruby-modules/with-packages/Gemfile
+index 479981419801..21c4765abf2f 100644
+--- a/pkgs/development/ruby-modules/with-packages/Gemfile
++++ b/pkgs/development/ruby-modules/with-packages/Gemfile
+@@ -84,6 +84,7 @@ gem 'jwt'
+ gem 'kramdown-rfc2629'
+ gem 'libv8'
+ gem 'libxml-ruby'
++gem 'mail'
+ gem 'magic'
+ gem 'markaby'
+ gem 'method_source'
+diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
+index d1bf5cf7b69e..97d5ad25f63f 100644
+--- a/pkgs/top-level/ruby-packages.nix
++++ b/pkgs/top-level/ruby-packages.nix
+@@ -663,6 +663,16 @@
+     };
+     version = "0.10.17";
+   };
++  date = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "03skfikihpx37rc27vr3hwrb057gxnmdzxhmzd4bf4jpkl0r55w1";
++      type = "gem";
++    };
++    version = "3.3.3";
++  };
+   dep-selector-libgecode = {
+     groups = ["default"];
+     platforms = [];
+@@ -1873,6 +1883,17 @@
+     };
+     version = "0.2.9";
+   };
++  mail = {
++    dependencies = ["mini_mime" "net-imap" "net-pop" "net-smtp"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1bf9pysw1jfgynv692hhaycfxa8ckay1gjw5hz3madrbrynryfzc";
++      type = "gem";
++    };
++    version = "2.8.1";
++  };
+   markaby = {
+     dependencies = ["builder"];
+     groups = ["default"];
+@@ -1945,6 +1966,16 @@
+     };
+     version = "4.11.0";
+   };
++  mini_mime = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0lbim375gw2dk6383qirz13hgdmxlan0vc5da2l072j3qw6fqjm5";
++      type = "gem";
++    };
++    version = "1.1.2";
++  };
+   mini_portile2 = {
+     groups = ["default"];
+     platforms = [];
+@@ -2077,6 +2108,39 @@
+     };
+     version = "1.4.10";
+   };
++  net-imap = {
++    dependencies = ["date" "net-protocol"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1d996zf3g8xz244791b0qsl9vr7zg4lqnnmf9k2kshr9lki5jam8";
++      type = "gem";
++    };
++    version = "0.3.4";
++  };
++  net-pop = {
++    dependencies = ["net-protocol"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1wyz41jd4zpjn0v1xsf9j778qx1vfrl24yc20cpmph8k42c4x2w4";
++      type = "gem";
++    };
++    version = "0.1.2";
++  };
++  net-protocol = {
++    dependencies = ["timeout"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0dxckrlw4q1lcn3qg4mimmjazmg9bma5gllv72f8js3p36fb3b91";
++      type = "gem";
++    };
++    version = "0.2.1";
++  };
+   net-scp = {
+     dependencies = ["net-ssh"];
+     groups = ["default"];
+@@ -2088,6 +2152,17 @@
+     };
+     version = "4.0.0";
+   };
++  net-smtp = {
++    dependencies = ["net-protocol"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1c6md06hm5bf6rv53sk54dl2vg038pg8kglwv3rayx0vk2mdql9x";
++      type = "gem";
++    };
++    version = "0.3.3";
++  };
+   net-ssh = {
+     groups = ["default"];
+     platforms = [];
+@@ -3202,6 +3277,16 @@
+     };
+     version = "2.0.11";
+   };
++  timeout = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0lnh0kr7f43m1cjzc2jvggfsl1rzsaj2rd3pn6vp7mcqliymzaza";
++      type = "gem";
++    };
++    version = "0.3.1";
++  };
+   tiny_tds = {
+     groups = ["default"];
+     platforms = [];
