@@ -1,70 +1,83 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] update-python-libraries: Allow packages to deny bulk updates
-Date: Mon, 13 Feb 2023 09:09:41 +0000
-Message-ID: <216135.patch.7ceca05d6dab@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] update-python-libraries: Make the hash replacement more robust
+Date: Mon, 13 Feb 2023 09:09:42 +0000
+Message-ID: <216135.patch.bb084c219c6f@nixpkgs.nixlore.dev>
 In-Reply-To: <216135@nixpkgs.nixlore.dev>
 References: <216135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216135/commits/7ceca05d6dab57427a69a01d4330ffccd90d5885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216135/commits/bb084c219c6f73d3c1ad3e8524895ca7a4793c5c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By settings `passthru.skipBulkUpdate = true` in a python package, it
-will be excluded from bulk update runs.
-
-This is useful in case of fragile packages, that require special
-attention during updates.
+Retrieve the current package hash and use it for a more precise match,
+which allows us to update a derivation in situation where multiple
+hashes are present.
 ---
- .../update-python-libraries.py                    | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ .../update-python-libraries.py                | 34 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
-index 396a55385824..62eca74608c9 100755
+index 62eca74608c9..d19c597f6695 100755
 --- a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
 +++ b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
-@@ -33,6 +33,8 @@ EXTENSIONS = ['tar.gz', 'tar.bz2', 'tar', 'zip', '.whl']
+@@ -101,23 +101,29 @@ def _get_unique_value(attribute, text):
+     else:
+         raise ValueError("no value found for {}".format(attribute))
  
- PRERELEASES = False
+-def _get_line_and_value(attribute, text):
++def _get_line_and_value(attribute, text, value=None):
+     """Match attribute in text. Return the line and the value of the attribute."""
+-    regex = '({}\s+=\s+"(.*)";)'.format(attribute)
++    if value is None:
++        regex = rf'({attribute}\s+=\s+\"(.*)\";)'
++    else:
++        regex = rf'({attribute}\s+=\s+\"({value})\";)'
+     regex = re.compile(regex)
+-    value = regex.findall(text)
+-    n = len(value)
++    results = regex.findall(text)
++    n = len(results)
+     if n > 1:
+         raise ValueError("found too many values for {}".format(attribute))
+     elif n == 1:
+-        return value[0]
++        return results[0]
+     else:
+         raise ValueError("no value found for {}".format(attribute))
  
-+BULK_UPDATE = False
-+
- GIT = "git"
  
- NIXPKGS_ROOT = subprocess.check_output(["git", "rev-parse", "--show-toplevel"]).decode('utf-8').strip()
-@@ -152,6 +154,13 @@ def _hash_to_sri(algorithm, value):
-         value
-     ]).decode().strip()
+-def _replace_value(attribute, value, text):
++def _replace_value(attribute, value, text, oldvalue=None):
+     """Search and replace value of attribute in text."""
+-    old_line, old_value = _get_line_and_value(attribute, text)
++    if oldvalue is None:
++        old_line, old_value = _get_line_and_value(attribute, text)
++    else:
++        old_line, old_value = _get_line_and_value(attribute, text, oldvalue)
+     new_line = old_line.replace(old_value, value)
+     new_text = text.replace(old_line, new_line)
+     return new_text
+@@ -404,11 +410,15 @@ def _update_package(path, target):
+     # sri hashes have been the default format since nix 2.4+
+     sri_hash = _hash_to_sri("sha256", new_sha256)
  
-+
-+def _skip_bulk_update(attr_name: str) -> bool:
-+    return bool(_get_attr_value(
-+        f"{attr_name}.skipBulkUpdate"
-+    ))
-+
-+
- SEMVER = {
-     'major' : 0,
-     'minor' : 1,
-@@ -369,6 +378,8 @@ def _update_package(path, target):
-     # Attempt a fetch using each pname, e.g. backports-zoneinfo vs backports.zoneinfo
-     successful_fetch = False
-     for pname in pnames:
-+        if BULK_UPDATE and _skip_bulk_update(f"python3Packages.{pname}"):
-+            raise ValueError(f"Bulk update skipped for {pname}")
-         try:
-             new_version, new_sha256, prefix = FETCHERS[fetcher](pname, extension, version, target)
-             successful_fetch = True
-@@ -489,6 +500,10 @@ environment variables:
+-    # fetchers can specify a sha256, or a sri hash
+-    try:
+-        text = _replace_value('sha256', sri_hash, text)
+-    except ValueError:
+-        text = _replace_value('hash', sri_hash, text)
++    # retrieve the old output hash for a more precise match
++    if old_hash := _get_attr_value(f"python3Packages.{pname}.src.outputHash"):
++        # fetchers can specify a sha256, or a sri hash
++        try:
++            text = _replace_value('hash', sri_hash, text, old_hash)
++        except ValueError:
++            text = _replace_value('sha256', sri_hash, text, old_hash)
++    else:
++        raise ValueError(f"Unable to retrieve old hash for {pname}")
  
-     packages = list(map(os.path.abspath, args.package))
- 
-+    if len(packages) > 1:
-+        global BULK_UPDATE
-+        BULK_UPDATE = true
-+
-     logging.info("Updating packages...")
- 
-     # Use threads to update packages concurrently
+     if fetcher == 'fetchFromGitHub':
+         # in the case of fetchFromGitHub, it's common to see `rev = version;` or `rev = "v${version}";`
