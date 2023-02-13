@@ -1,15 +1,22 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatcam: pin shapely at 1.8.4
-Date: Mon, 13 Feb 2023 16:24:20 +0000
-Message-ID: <216115.c1428238575@nixpkgs.nixlore.dev>
-In-Reply-To: <216115@nixpkgs.nixlore.dev>
-References: <216115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-mobile/qmlkonsole: init at 23.01.0
+Date: Mon, 13 Feb 2023 16:42:43 +0000
+Message-ID: <216171.rc1104744366@nixpkgs.nixlore.dev>
+In-Reply-To: <216171.patch.551245d6c463@nixpkgs.nixlore.dev>
+References: <216171@nixpkgs.nixlore.dev> <216171.patch.551245d6c463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216115#issuecomment-1428238575
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216171#discussion_r1104744366
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fine by me, if people are still using it and willing to put in the effort to keep it working.
+> diff --git a/pkgs/applications/plasma-mobile/default.nix b/pkgs/applications/plasma-mobile/default.nix
+> @@ -80,6 +80,7 @@ let
+>        plasmatube = callPackage ./plasmatube {};
+>        spacebar = callPackage ./spacebar.nix { inherit srcs; };
+>        tokodon = callPackage ./tokodon.nix {};
+> +      qmlkonsole = callPackage ./qmlkonsole.nix {};
+
+Please keep alphabetized (`sort` order).
