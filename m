@@ -1,77 +1,58 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] ffmpeg: Add `meta.pkgConfigModules` and test
-Date: Mon, 13 Feb 2023 00:45:35 +0000
-Message-ID: <216096.patch.796313656cd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] libb2: Add `meta.pkgConfigModules` and test
+Date: Mon, 13 Feb 2023 00:45:36 +0000
+Message-ID: <216096.patch.bbed27008402@nixpkgs.nixlore.dev>
 In-Reply-To: <216096@nixpkgs.nixlore.dev>
 References: <216096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216096/commits/796313656cd9b5e2d0915f89f41c129d3f58f193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216096/commits/bbed27008402bb2331e45edaac8a9d7830399ced
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ffmpeg/generic.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/libb2/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index dceada0f7f8f..d0374c74901e 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -266,6 +266,10 @@
- , MediaToolbox
- , VideoDecodeAcceleration
- , VideoToolbox
-+/*
-+ *  Testing
-+ */
+diff --git a/pkgs/development/libraries/libb2/default.nix b/pkgs/development/libraries/libb2/default.nix
+index a461f5039aa7..9e507188aad3 100644
+--- a/pkgs/development/libraries/libb2/default.nix
++++ b/pkgs/development/libraries/libb2/default.nix
+@@ -4,16 +4,17 @@
+ , autoreconfHook
+ , libtool
+ , pkg-config
 +, testers
  }:
  
- /* Maintainer notes:
-@@ -321,13 +325,13 @@ assert buildAvformat -> buildAvcodec && buildAvutil; # configure flag since 0.6
- assert buildPostproc -> buildAvutil;
- assert buildSwscale -> buildAvutil;
- 
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "ffmpeg" + (if ffmpegVariant == "small" then "" else "-${ffmpegVariant}");
-   inherit version;
+   pname = "libb2";
+   version = "0.98.1";
  
-   src = fetchgit {
-     url = "https://git.ffmpeg.org/ffmpeg.git";
--    rev = "n${version}";
-+    rev = "n${finalAttrs.version}";
-     inherit sha256;
+   src = fetchFromGitHub {
+     owner = "BLAKE2";
+     repo = "libb2";
+-    rev = "refs/tags/v${version}";
++    rev = "refs/tags/v${finalAttrs.version}";
+     sha256 = "0qj8aaqvfcavj1vj5asm4pqm03ap7q8x4c2fy83cqggvky0frgya";
    };
  
-@@ -522,7 +526,7 @@ stdenv.mkDerivation rec {
-   # outputs where we don't want them. Patch the generated config.h to remove all
-   # such references except for data.
-   postConfigure = let
--    toStrip = lib.remove "data" outputs; # We want to keep references to the data dir.
-+    toStrip = lib.remove "data" finalAttrs.outputs; # We want to keep references to the data dir.
-   in
-     "remove-references-to ${lib.concatStringsSep " " (map (o: "-t ${placeholder o}") toStrip)} config.h";
+@@ -29,11 +30,14 @@ stdenv.mkDerivation rec {
  
-@@ -656,6 +660,8 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
+   doCheck = true;
  
 +  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 +
    meta = with lib; {
-     description = "A complete, cross-platform solution to record, convert and stream audio and video";
-     homepage = "https://www.ffmpeg.org/";
-@@ -671,7 +677,8 @@ stdenv.mkDerivation rec {
-       ++ optional withGPL gpl2Plus
-       ++ optional withGPLv3 gpl3Plus
-       ++ optional withUnfree unfreeRedistributable;
-+    pkgConfigModules = [ "libavutil" ];
+     description = "The BLAKE2 family of cryptographic hash functions";
+     homepage = "https://blake2.net/";
++    pkgConfigModules = [ "libb2" ];
      platforms = platforms.all;
-     maintainers = with maintainers; [ atemu ];
+     maintainers = with maintainers; [ dfoxfranke dotlambda ];
+     license = licenses.cc0;
    };
 -}
 +})
