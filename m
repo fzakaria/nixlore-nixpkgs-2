@@ -1,17 +1,19 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchFromGitLab: support for private repositories
-Date: Sun, 12 Feb 2023 23:05:59 +0000
-Message-ID: <176950.c1427157686@nixpkgs.nixlore.dev>
-In-Reply-To: <176950@nixpkgs.nixlore.dev>
-References: <176950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] nixosTest matrix (prev also modularity, option docs)
+Date: Mon, 13 Feb 2023 09:11:38 +0000
+Message-ID: <176557.c1427588789@nixpkgs.nixlore.dev>
+In-Reply-To: <176557@nixpkgs.nixlore.dev>
+References: <176557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176950#issuecomment-1427157686
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557#issuecomment-1427588789
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Rebased to `master`.
-- Resolved a warning about deprecated `nodes.gitlab.config.services` -> `nodes.gitlab.services`.
-- Backported the fix from 3cd1bd588842b11521ecc7950dad884137b6c97b regarding password complexity.
+Just need to do a bit of due diligence, but yeah, no need to drag this out.
+
+> Would a hydra jobset to verify help?
+
+There's a jobset any nixpkgs maintainer can reuse: https://hydra.nixos.org/jobset/nixos/python-test-refactoring. I'll document how to use it effectively.
