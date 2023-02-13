@@ -1,61 +1,35 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: =?utf-8?q?Jakub_Soko=C5=82owski?= <jakub@status.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ruby: fix default CC not beeing set
-Date: Mon, 13 Feb 2023 19:19:07 +0000
-Message-ID: <216204.patch.79f6abe2da92@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] androidenv: fix patching linux prebuilt binaries
+Date: Mon, 13 Feb 2023 19:19:08 +0000
+Message-ID: <216204.patch.a4e43aa5e866@nixpkgs.nixlore.dev>
 In-Reply-To: <216204@nixpkgs.nixlore.dev>
 References: <216204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216204/commits/79f6abe2da92558463cb182fb9ae8385d1e135ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216204/commits/a4e43aa5e86613b1eaf53861676de8c3104e7840
 X-GitHub-Login: sheldonneuberger-sc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a regression introduced in https://github.com/NixOS/nixpkgs/pull/202041
----
- .../development/interpreters/ruby/default.nix | 24 ++++++++++++-------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+This has been broken by following PR due to typo:
+https://github.com/NixOS/nixpkgs/pull/195752
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 57d1e6d84fe1..649dac6c99cb 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -190,14 +190,7 @@ let
+Signed-off-by: Jakub Sokołowski <jakub@status.im>
+---
+ pkgs/development/mobile/androidenv/ndk-bundle/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/mobile/androidenv/ndk-bundle/default.nix b/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
+index f57a5c08422b..cc99dfb2971c 100644
+--- a/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
++++ b/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
+@@ -49,7 +49,7 @@ deployAndroidPackage {
+     done
  
-           # Allow to override compiler. This is important for cross compiling as
-           # we need to set a compiler that is different from the build one.
--          awk -i inplace -F' = ' \
--            ' # operate on the line starting with
--              /^  CONFIG\["CC"\]/ {
--                # replace the right hand side
--                sub($2, "ENV[\"CC\"] || \"1\"")
--              }; { print }' "$rbConfig"
--          # test that the line isn't mangled in case upstream made the above unnecessary
--          grep -qx '  CONFIG\["CC"\] = ENV\["CC"\] || "1"' "$rbConfig"
-+          sed -i 's/CONFIG\["CC"\] = "\(.*\)"/CONFIG["CC"] = if ENV["CC"].nil? || ENV["CC"].empty? then "\1" else ENV["CC"] end/'  "$rbConfig"
- 
-           # Remove unnecessary external intermediate files created by gems
-           extMakefiles=$(find $out/${passthru.gemPath} -name Makefile)
-@@ -235,6 +228,21 @@ let
-             $rbConfig $out/lib/libruby*
-         '';
- 
-+        installCheckPhase = ''
-+          overriden_cc=$(CC=foo $out/bin/ruby -rrbconfig -e 'puts RbConfig::CONFIG["CC"]')
-+          if [[ "$overriden_cc" != "foo" ]]; then
-+             echo "CC cannot be overwritten: $overriden_cc != foo" >&2
-+             false
-+          fi
-+
-+          fallback_cc=$(unset CC; $out/bin/ruby -rrbconfig -e 'puts RbConfig::CONFIG["CC"]')
-+          if [[ "$fallback_cc" != "$CC" ]]; then
-+             echo "CC='$fallback_cc' should be '$CC' by default" >&2
-+             false
-+          fi
-+        '';
-+        doInstallCheck = true;
-+
-         disallowedRequisites = op (!jitSupport) stdenv.cc.cc
-           ++ op useBaseRuby baseRuby;
+     # Patch executables
+-    if [ -d prebuild/linux-x86_64 ]; then
++    if [ -d prebuilt/linux-x86_64 ]; then
+         autoPatchelf prebuilt/linux-x86_64
+     fi
  
