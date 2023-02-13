@@ -1,29 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] k3s: test all versions
-Date: Mon, 13 Feb 2023 22:05:39 +0000
-Message-ID: <215482.rc1105066099@nixpkgs.nixlore.dev>
-In-Reply-To: <215482.rc1103631313@nixpkgs.nixlore.dev>
-References: <215482@nixpkgs.nixlore.dev> <215482.rc1103631313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencryptoki: 3.8.2 -> 3.19.0
+Date: Mon, 13 Feb 2023 22:18:56 +0000
+Message-ID: <215543.r1296529520@nixpkgs.nixlore.dev>
+In-Reply-To: <215543@nixpkgs.nixlore.dev>
+References: <215543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215482#discussion_r1105066099
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215543#pullrequestreview-1296529520
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/k3s/default.nix b/nixos/tests/k3s/default.nix
-> @@ -1,9 +1,21 @@
-> [...]
-> +    inherit (pkgs)
-> +      k3s
-> +      k3s_1_23
-> +      k3s_1_24
-> +      k3s_1_25
-> +      k3s_1_26
-> +      ;
-> +  };
+Approved.
 
-> We could also `allK3s = lib.filterAttrs (n: _: lib.strings.hasPrefix "k3s_" n) pkgs;` if we wanted, right?
+`nixpkgs-review` happy, nixos x86_64
 
-Seems good.
+Reviewed-by: risicle <risicle@users.noreply.github.com>
