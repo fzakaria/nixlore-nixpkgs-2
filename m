@@ -1,214 +1,111 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] graalvmCEPackages.llvm-installable-svm: init at 22.3.1
-Date: Mon, 13 Feb 2023 21:37:35 +0000
-Message-ID: <216228.patch.365ff22467cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] graalvmCEPackages.ruby-installable-svm: init at 22.3.1
+Date: Mon, 13 Feb 2023 21:37:36 +0000
+Message-ID: <216228.patch.140046c4225a@nixpkgs.nixlore.dev>
 In-Reply-To: <216228@nixpkgs.nixlore.dev>
 References: <216228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216228/commits/365ff22467cf1a43ed36f9c5aac6851840b6e84b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216228/commits/140046c4225a8bc349a1e9241f3666b739d5b5b7
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../graalvm/community-edition/default.nix     | 22 +++++++++---
- .../graalvm/community-edition/hashes.nix      | 34 +++++++++++++++++++
- .../llvm-installable-svm.nix                  | 22 ++++++++++++
- .../ruby-installable-svm.nix                  | 30 ++++++++++++++++
- .../graalvm/community-edition/update.sh       |  1 +
- 5 files changed, 105 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/development/compilers/graalvm/community-edition/llvm-installable-svm.nix
- create mode 100644 pkgs/development/compilers/graalvm/community-edition/ruby-installable-svm.nix
+ .../graalvm/community-edition/default.nix        | 16 ++++++++++++++++
+ .../community-edition/llvm-installable-svm.nix   |  2 +-
+ .../community-edition/ruby-installable-svm.nix   |  7 ++++++-
+ 3 files changed, 23 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/graalvm/community-edition/default.nix b/pkgs/development/compilers/graalvm/community-edition/default.nix
-index 49d54ab33f87..616e73554748 100644
+index 616e73554748..1de27fc0d50b 100644
 --- a/pkgs/development/compilers/graalvm/community-edition/default.nix
 +++ b/pkgs/development/compilers/graalvm/community-edition/default.nix
-@@ -34,16 +34,17 @@ rec {
-   # Mostly available for testing, do not expose in all-packages
-   graalvm11-ce-full = graalvm11-ce.override {
-     products = [
-+      llvm-installable-svm-java17
+@@ -37,6 +37,7 @@ rec {
+       llvm-installable-svm-java17
        native-image-installable-svm-java11
        python-installable-svm-java11
++      ruby-installable-svm-java11
        wasm-installable-svm-java11
      ];
    };
- 
--  python-installable-svm-java11 = callPackage ./python-installable-svm.nix rec {
-+  llvm-installable-svm-java11 = callPackage ./llvm-installable-svm.nix rec {
-     javaVersion = "11";
-     version = "22.3.1";
--    src = fetchurl (source "python-installable-svm" javaVersion);
-+    src = fetchurl (source "llvm-installable-svm" javaVersion);
+@@ -59,6 +60,13 @@ rec {
+     src = fetchurl (source "python-installable-svm" javaVersion);
    };
  
-   native-image-installable-svm-java11 = callPackage ./native-image-installable-svm.nix rec {
-@@ -52,6 +53,12 @@ rec {
-     src = fetchurl (source "native-image-installable-svm" javaVersion);
-   };
- 
-+  python-installable-svm-java11 = callPackage ./python-installable-svm.nix rec {
++  ruby-installable-svm-java11 = callPackage ./ruby-installable-svm.nix rec {
 +    javaVersion = "11";
 +    version = "22.3.1";
-+    src = fetchurl (source "python-installable-svm" javaVersion);
++    src = fetchurl (source "ruby-installable-svm" javaVersion);
++    llvm-installable-svm = llvm-installable-svm-java11;
 +  };
 +
    wasm-installable-svm-java11 = callPackage ./wasm-installable-svm.nix rec {
      javaVersion = "11";
      version = "22.3.1";
-@@ -69,16 +76,17 @@ rec {
-   # Mostly available for testing, do not expose in all-packages
-   graalvm17-ce-full = graalvm17-ce.override {
-     products = [
-+      llvm-installable-svm-java17
+@@ -79,6 +87,7 @@ rec {
+       llvm-installable-svm-java17
        native-image-installable-svm-java17
        python-installable-svm-java17
++      ruby-installable-svm-java17
        wasm-installable-svm-java17
      ];
    };
- 
--  python-installable-svm-java17 = callPackage ./python-installable-svm.nix rec {
-+  llvm-installable-svm-java17 = callPackage ./llvm-installable-svm.nix rec {
-     javaVersion = "17";
-     version = "22.3.1";
--    src = fetchurl (source "python-installable-svm" javaVersion);
-+    src = fetchurl (source "llvm-installable-svm" javaVersion);
+@@ -101,6 +110,13 @@ rec {
+     src = fetchurl (source "python-installable-svm" javaVersion);
    };
  
-   native-image-installable-svm-java17 = callPackage ./native-image-installable-svm.nix rec {
-@@ -87,6 +95,12 @@ rec {
-     src = fetchurl (source "native-image-installable-svm" javaVersion);
-   };
- 
-+  python-installable-svm-java17 = callPackage ./python-installable-svm.nix rec {
++  ruby-installable-svm-java17 = callPackage ./ruby-installable-svm.nix rec {
 +    javaVersion = "17";
 +    version = "22.3.1";
-+    src = fetchurl (source "python-installable-svm" javaVersion);
++    src = fetchurl (source "ruby-installable-svm" javaVersion);
++    llvm-installable-svm = llvm-installable-svm-java17;
 +  };
 +
    wasm-installable-svm-java17 = callPackage ./wasm-installable-svm.nix rec {
      javaVersion = "17";
      version = "22.3.1";
-diff --git a/pkgs/development/compilers/graalvm/community-edition/hashes.nix b/pkgs/development/compilers/graalvm/community-edition/hashes.nix
-index 4cfe5eedb773..0970ffadee4d 100644
---- a/pkgs/development/compilers/graalvm/community-edition/hashes.nix
-+++ b/pkgs/development/compilers/graalvm/community-edition/hashes.nix
-@@ -1,5 +1,39 @@
- # Generated by pkgs/development/compilers/graalvm/community-edition/update.sh script
- {
-+  "llvm-installable-svm" = {
-+    "11-linux-aarch64" = {
-+      sha256 = "0h8xkvsixcwak5dymkj3jgjv11w3ivnd6d45v5pdbymd0m2ifia8";
-+      url = "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-22.3.1/llvm-installable-svm-java11-linux-aarch64-22.3.1.jar";
-+    };
-+    "17-linux-aarch64" = {
-+      sha256 = "1zww45z7m3mvzg47fwc3jgqz3hkra220isf4ih8sv6kjg1jc4y14";
-+      url = "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-22.3.1/llvm-installable-svm-java17-linux-aarch64-22.3.1.jar";
-+    };
-+    "11-linux-amd64" = {
-+      sha256 = "133m9vg9rlp2xkndh3d6b8ybq8vwch99rj1b50xr6bz8r6306ara";
-+      url = "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-22.3.1/llvm-installable-svm-java11-linux-amd64-22.3.1.jar";
-+    };
-+    "17-linux-amd64" = {
-+      sha256 = "0nz09idp8wawm3yinsplzvxhld8yav06l1nqj02gxrc1kxd5nsr1";
-+      url = "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-22.3.1/llvm-installable-svm-java17-linux-amd64-22.3.1.jar";
-+    };
-+    "11-darwin-aarch64" = {
-+      sha256 = "0ngcm3ara7g1xz4kh515igpyrjhr1k5z9nf4vsaw4lpa5sqljv7z";
-+      url = "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-22.3.1/llvm-installable-svm-java11-darwin-aarch64-22.3.1.jar";
-+    };
-+    "17-darwin-aarch64" = {
-+      sha256 = "1lr8kk82c3l9hx7wc5hqmpqfgvpk72xg1h07b6cgibry1bm6baj6";
-+      url = "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-22.3.1/llvm-installable-svm-java17-darwin-aarch64-22.3.1.jar";
-+    };
-+    "11-darwin-amd64" = {
-+      sha256 = "058pzrd90xx4yi7mm2fvs2npqcdkb2nzhqfwfz5v202038igi61g";
-+      url = "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-22.3.1/llvm-installable-svm-java11-darwin-amd64-22.3.1.jar";
-+    };
-+    "17-darwin-amd64" = {
-+      sha256 = "10rfz8ddq82zpf6cy2y0gx1bx0zhjzm3gwwdb1j7mll0hvwp84sg";
-+      url = "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-22.3.1/llvm-installable-svm-java17-darwin-amd64-22.3.1.jar";
-+    };
-+  };
-   "wasm-installable-svm" = {
-     "11-linux-aarch64" = {
-       sha256 = "1d67jm41psypkhpy77cb2l00smhni3pgkybwx79z7dzcyid7p2l1";
 diff --git a/pkgs/development/compilers/graalvm/community-edition/llvm-installable-svm.nix b/pkgs/development/compilers/graalvm/community-edition/llvm-installable-svm.nix
-new file mode 100644
-index 000000000000..7c2fc8e49916
---- /dev/null
+index 7c2fc8e49916..c831d8119877 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/llvm-installable-svm.nix
 +++ b/pkgs/development/compilers/graalvm/community-edition/llvm-installable-svm.nix
-@@ -0,0 +1,22 @@
-+{ lib
-+, stdenv
-+, graalvmCEPackages
-+, javaVersion
-+, src
-+, version
-+}:
-+
-+graalvmCEPackages.buildGraalvmProduct rec {
-+  inherit src javaVersion version;
-+  product = "llvm-installable-svm";
-+
-+  preFixup = ''
-+    ln -s $out/languages/llvm/native/lib/*.so $out/lib
-+  '';
-+
-+  # TODO: improve this test
-+  installCheckPhase = ''
-+    echo "Testing llvm"
-+    $out/bin/lli --help
-+  '';
-+}
-diff --git a/pkgs/development/compilers/graalvm/community-edition/ruby-installable-svm.nix b/pkgs/development/compilers/graalvm/community-edition/ruby-installable-svm.nix
-new file mode 100644
-index 000000000000..50ee59927bf6
---- /dev/null
-+++ b/pkgs/development/compilers/graalvm/community-edition/ruby-installable-svm.nix
-@@ -0,0 +1,30 @@
-+{ lib
-+, stdenv
-+, graalvmCEPackages
-+, openssl
-+, javaVersion
-+, musl
-+, src
-+, version
-+}:
-+
-+graalvmCEPackages.buildGraalvmProduct rec {
-+  inherit src javaVersion version;
-+  product = "ruby-installable-svm";
-+
-+  extraBuildInputs = [ openssl ];
-+
-+  preFixup = ''
-+    patchelf $out/languages/ruby/lib/mri/openssl.so \
-+      --replace-needed libssl.so.10 libssl.so \
-+      --replace-needed libcrypto.so.10 libcrypto.so
-+  '';
-+
-+  installCheckPhase = ''
-+    echo "Testing TruffleRuby"
-+    # Hide warnings about wrong locale
-+    export LANG=C
-+    export LC_ALL=C
-+    $out/bin/ruby -e 'puts(1 + 1)'
-+  '';
-+}
-diff --git a/pkgs/development/compilers/graalvm/community-edition/update.sh b/pkgs/development/compilers/graalvm/community-edition/update.sh
-index 575fbbf493cf..7bb95010512e 100755
---- a/pkgs/development/compilers/graalvm/community-edition/update.sh
-+++ b/pkgs/development/compilers/graalvm/community-edition/update.sh
-@@ -40,6 +40,7 @@ fi
+@@ -10,7 +10,7 @@ graalvmCEPackages.buildGraalvmProduct rec {
+   inherit src javaVersion version;
+   product = "llvm-installable-svm";
  
- declare -r -A products_urls=(
-   [graalvm-ce]="https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-${new_version}/graalvm-ce-java@platform@-${new_version}.tar.gz"
-+  [llvm-installable-svm]="https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-${new_version}/llvm-installable-svm-java@platform@-${new_version}.jar"
-   [native-image-installable-svm]="https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-${new_version}/native-image-installable-svm-java@platform@-${new_version}.jar"
-   [python-installable-svm]="https://github.com/graalvm/graalpython/releases/download/vm-${new_version}/python-installable-svm-java@platform@-${new_version}.jar"
-   [ruby-installable-svm]="https://github.com/oracle/truffleruby/releases/download/vm-${new_version}/ruby-installable-svm-java@platform@-${new_version}.jar"
+-  preFixup = ''
++  postUnpack = ''
+     ln -s $out/languages/llvm/native/lib/*.so $out/lib
+   '';
+ 
+diff --git a/pkgs/development/compilers/graalvm/community-edition/ruby-installable-svm.nix b/pkgs/development/compilers/graalvm/community-edition/ruby-installable-svm.nix
+index 50ee59927bf6..4d00ef43c685 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/ruby-installable-svm.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/ruby-installable-svm.nix
+@@ -6,13 +6,17 @@
+ , musl
+ , src
+ , version
++, llvm-installable-svm
+ }:
+ 
+ graalvmCEPackages.buildGraalvmProduct rec {
+   inherit src javaVersion version;
+   product = "ruby-installable-svm";
+ 
+-  extraBuildInputs = [ openssl ];
++  extraBuildInputs = [
++    llvm-installable-svm
++    openssl
++  ];
+ 
+   preFixup = ''
+     patchelf $out/languages/ruby/lib/mri/openssl.so \
+@@ -26,5 +30,6 @@ graalvmCEPackages.buildGraalvmProduct rec {
+     export LANG=C
+     export LC_ALL=C
+     $out/bin/ruby -e 'puts(1 + 1)'
++    echo '1 + 1' | $out/bin/irb
+   '';
+ }
