@@ -1,40 +1,30 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.python-utils: fix build on darwin
-Date: Mon, 13 Feb 2023 08:16:19 +0000
-Message-ID: <216128.patch.a9898979dde6@nixpkgs.nixlore.dev>
-In-Reply-To: <216128@nixpkgs.nixlore.dev>
-References: <216128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jellyseerr: init
+Date: Mon, 13 Feb 2023 08:19:09 +0000
+Message-ID: <216100.rc1104122937@nixpkgs.nixlore.dev>
+In-Reply-To: <216100.patch.5889d8a28413@nixpkgs.nixlore.dev>
+References: <216100@nixpkgs.nixlore.dev> <216100.patch.5889d8a28413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216128/commits/a9898979dde654944719267cef74b1aa7777147f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216100#discussion_r1104122937
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-utils/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/nixos/modules/services/misc/jellyseerr.nix b/nixos/modules/services/misc/jellyseerr.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +with lib;
+> +let
+> +  cfg = config.services.jellyseerr;
+> +in
+> +{
+> +  options = {
+> +    services.jellyseerr = {
+> +      enable = mkEnableOption (mdDoc ''Whether to enable Jellyseerr, a requests manager for Jellyfin.'');
 
-diff --git a/pkgs/development/python-modules/python-utils/default.nix b/pkgs/development/python-modules/python-utils/default.nix
-index 5243e3d341d6..ac69e15ec77d 100644
---- a/pkgs/development/python-modules/python-utils/default.nix
-+++ b/pkgs/development/python-modules/python-utils/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , buildPythonPackage
- , fetchFromGitHub
- , loguru
-@@ -47,6 +48,11 @@ buildPythonPackage rec {
-     "_python_utils_tests"
-   ];
- 
-+  disabledTests = lib.optionals stdenv.isDarwin [
-+    # Flaky tests on darwin
-+    "test_timeout_generator"
-+  ];
-+
-   meta = with lib; {
-     description = "Module with some convenient utilities";
-     homepage = "https://github.com/WoLpH/python-utils";
+```suggestion
+      enable = mkEnableOption (mdDoc ''Jellyseerr, a requests manager for Jellyfin'');
+```
+mkEnableOption adds the rest.
