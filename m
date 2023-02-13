@@ -1,104 +1,96 @@
 From: "IndeedNotJames" <git@indeednotjames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixosTests.vault-agent: init
-Date: Mon, 13 Feb 2023 21:50:31 +0000
-Message-ID: <216230.patch.524fe7ff5156@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixosTests.consul-template: init
+Date: Mon, 13 Feb 2023 21:50:32 +0000
+Message-ID: <216230.patch.3e7069bb47e9@nixpkgs.nixlore.dev>
 In-Reply-To: <216230@nixpkgs.nixlore.dev>
 References: <216230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216230/commits/524fe7ff5156ef3790b97b8056317fc737840d0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216230/commits/3e7069bb47e90254811052aff1c295f33ac9f4c7
 X-GitHub-Login: tcheronneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix             |  1 +
- nixos/tests/vault-agent.nix           | 52 +++++++++++++++++++++++++++
- pkgs/tools/security/vault/default.nix |  2 +-
- 3 files changed, 54 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/vault-agent.nix
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/consul-template.nix               | 36 +++++++++++++++++++
+ pkgs/tools/system/consul-template/default.nix |  6 +++-
+ 3 files changed, 42 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/consul-template.nix
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 5b802fb26304..997d38938238 100644
+index 997d38938238..a04db168a150 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -746,6 +746,7 @@ in {
-   varnish60 = handleTest ./varnish.nix { package = pkgs.varnish60; };
-   varnish72 = handleTest ./varnish.nix { package = pkgs.varnish72; };
-   vault = handleTest ./vault.nix {};
-+  vault-agent = handleTest ./vault-agent.nix {};
-   vault-dev = handleTest ./vault-dev.nix {};
-   vault-postgresql = handleTest ./vault-postgresql.nix {};
-   vaultwarden = handleTest ./vaultwarden.nix {};
-diff --git a/nixos/tests/vault-agent.nix b/nixos/tests/vault-agent.nix
+@@ -146,6 +146,7 @@ in {
+   collectd = handleTest ./collectd.nix {};
+   connman = handleTest ./connman.nix {};
+   consul = handleTest ./consul.nix {};
++  consul-template = handleTest ./consul-template.nix {};
+   containers-bridge = handleTest ./containers-bridge.nix {};
+   containers-custom-pkgs.nix = handleTest ./containers-custom-pkgs.nix {};
+   containers-ephemeral = handleTest ./containers-ephemeral.nix {};
+diff --git a/nixos/tests/consul-template.nix b/nixos/tests/consul-template.nix
 new file mode 100644
-index 000000000000..dc86c829b67a
+index 000000000000..cbffa94569e3
 --- /dev/null
-+++ b/nixos/tests/vault-agent.nix
-@@ -0,0 +1,52 @@
-+import ./make-test-python.nix ({ pkgs, ... }: {
-+  name = "vault-agent";
++++ b/nixos/tests/consul-template.nix
+@@ -0,0 +1,36 @@
++import ./make-test-python.nix ({ ... }: {
++  name = "consul-template";
 +
-+  nodes.machine = { config, pkgs, ... }: {
-+    services.vault-agent.instances.example.settings = {
-+      vault.address = config.environment.variables.VAULT_ADDR;
-+
-+      auto_auth = [{
-+        method = [{
-+          type = "token_file";
-+          config.token_file_path = pkgs.writeText "vault-token" config.environment.variables.VAULT_TOKEN;
-+        }];
-+      }];
-+
++  nodes.machine = { ... }: {
++    services.consul-template.instances.example.settings = {
 +      template = [{
 +        contents = ''
-+          {{- with secret "secret/example" }}
-+          {{ .Data.data.key }}"
-+          {{- end }}
++          {{ key "example" }}
 +        '';
 +        perms = "0600";
 +        destination = "/example";
 +      }];
 +    };
 +
-+    services.vault = {
++    services.consul = {
 +      enable = true;
-+      dev = true;
-+      devRootTokenID = config.environment.variables.VAULT_TOKEN;
-+    };
-+
-+    environment = {
-+      systemPackages = [ pkgs.vault ];
-+      variables = {
-+        VAULT_ADDR = "http://localhost:8200";
-+        VAULT_TOKEN = "root";
++      extraConfig = {
++        server = true;
++        bootstrap_expect = 1;
++        bind_addr = "127.0.0.1";
 +      };
 +    };
 +  };
 +
 +  testScript = ''
-+    machine.wait_for_unit("vault.service")
-+    machine.wait_for_open_port(8200)
++    machine.wait_for_unit("consul.service")
++    machine.wait_for_open_port(8500)
 +
-+    machine.wait_until_succeeds('vault kv put secret/example key=example')
++    machine.wait_for_unit("consul-template-example.service")
 +
-+    machine.wait_for_unit("vault-agent-example.service")
++    machine.wait_until_succeeds('consul kv put example example')
 +
 +    machine.wait_for_file("/example")
 +    machine.succeed('grep "example" /example')
 +  '';
 +})
-diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-index 42eca27fb594..a6bb24e6fa3a 100644
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
-@@ -38,7 +38,7 @@ buildGoModule rec {
-       --prefix PATH ${lib.makeBinPath [ gawk glibc ]}
-   '';
+diff --git a/pkgs/tools/system/consul-template/default.nix b/pkgs/tools/system/consul-template/default.nix
+index 8bcceecee956..9f6f2b842253 100644
+--- a/pkgs/tools/system/consul-template/default.nix
++++ b/pkgs/tools/system/consul-template/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
  
--  passthru.tests = { inherit (nixosTests) vault vault-postgresql vault-dev; };
-+  passthru.tests = { inherit (nixosTests) vault vault-postgresql vault-dev vault-agent; };
+ buildGoModule rec {
+   pname = "consul-template";
+@@ -17,6 +17,10 @@ buildGoModule rec {
+   # execute tests so we skip them here
+   doCheck = false;
  
++  passthru.tests = {
++    inherit (nixosTests) consul-template;
++  };
++
    meta = with lib; {
-     homepage = "https://www.vaultproject.io/";
+     homepage = "https://github.com/hashicorp/consul-template/";
+     description = "Generic template rendering and notifications with Consul";
