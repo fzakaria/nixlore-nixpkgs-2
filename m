@@ -1,15 +1,27 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruby: 2.7.6 -> 2.7.7, 3.0.4 -> 3.0.5, 3.1.2 -> 3.1.3
-Date: Mon, 13 Feb 2023 22:01:06 +0000
-Message-ID: <215582.closed.1676325666@nixpkgs.nixlore.dev>
-In-Reply-To: <215582@nixpkgs.nixlore.dev>
-References: <215582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add fastai
+Date: Mon, 13 Feb 2023 22:01:57 +0000
+Message-ID: <215614.rc1105063323@nixpkgs.nixlore.dev>
+In-Reply-To: <215614.rc1103668266@nixpkgs.nixlore.dev>
+References: <215614@nixpkgs.nixlore.dev> <215614.rc1103668266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215582
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215614#discussion_r1105063323
+X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/nbdev/default.nix b/pkgs/development/python-modules/nbdev/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/fastai/nbdev";
+> +    description = "Create delightful software with Jupyter Notebooks";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ rxiao ];
+> +  };
+> +
+
+fixed.
