@@ -1,44 +1,42 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] graalvmCEPackages.{js,python,wasm,ruby,llvm}-installable-svm: init at 22.3.1
-Date: Mon, 13 Feb 2023 21:37:29 +0000
-Message-ID: <216228@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] graalvmCEPackages.buildGraalvmProduct: inherit default meta from graalvm-ce
+Date: Mon, 13 Feb 2023 21:37:30 +0000
+Message-ID: <216228.patch.ccbff74b884e@nixpkgs.nixlore.dev>
+In-Reply-To: <216228@nixpkgs.nixlore.dev>
+References: <216228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216228/commits/ccbff74b884ea0e16c1a970017b9f4ad0c083ff9
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Continuation of #215583.
-
-This PR adds `graalvmCEPackages.{js,python,wasm,ruby,llvm}-installable-svm`, allowing them to be composable with the main `graalvm*-ce` derivations. Also some refactors to fix a few issues introduced in #215583.
-
-Related issue: https://github.com/NixOS/nixpkgs/issues/202336
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216228
-base-commit: 8804a4d14545a0c78f23f9bc2f080f312f2057ce
+ .../graalvm/community-edition/buildGraalvmProduct.nix       | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix
+index e4b55cc756b7..5ec1b4062777 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , autoPatchelfHook
++, graalvm-ce
+ , makeWrapper
+ , perl
+ , unzip
+@@ -64,10 +65,7 @@ stdenv.mkDerivation (args // {
+   passthru = { inherit product; } // passthru;
+ 
+   meta = with lib; ({
+-    homepage = "https://www.graalvm.org/";
++    inherit (graalvm-ce.meta) homepage license sourceProvenance maintainers platforms;
+     description = "High-Performance Polyglot VM (Product: ${product})";
+-    license = with licenses; [ upl gpl2Classpath bsd3 ];
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    maintainers = with maintainers; teams.graalvm-ce.members ++ [ ];
+   } // meta);
+ })
