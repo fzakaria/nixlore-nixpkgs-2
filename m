@@ -1,50 +1,123 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc/common: add disableGdbPlugin option
-Date: Mon, 13 Feb 2023 22:47:44 +0000
-Message-ID: <216237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc/common: add disableGdbPlugin option
+Date: Mon, 13 Feb 2023 22:47:45 +0000
+Message-ID: <216237.patch.24b07fc9e521@nixpkgs.nixlore.dev>
+In-Reply-To: <216237@nixpkgs.nixlore.dev>
+References: <216237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216237/commits/24b07fc9e5216d8ae22205c2f8c688e2738d8502
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-gcc/common: add disableGdbPlugin option
-
 This commit adds an option `disableGdbPlugin` which controls whether
-or not the plugin *for* GDB, which contains a copy of `gcc`, will be
-built.
+or not the plugin *for* GDB will be built.  This plugin contains a
+copy of `gcc`.
 
 The configure flag that this option controls is called
-`--disable-libcc1`.  This is slightly confusing, because its is used
-only by GDB (and apparently unmaintained), yet its name does not
-mention GDB.  This is why the option name is different from the
-configure flag name.
+`--disable-libcc1`.  This flag name is slightly confusing: it is
+used only by GDB (and apparently unmaintained), yet the flag name
+does not mention GDB.  This is why the option name is different from
+the configure flag name.
 
-###### Things done
+The primary motivation for this commit is to allow the following PR
+(which is not yet merged) to pass `--disable-libcc1` when building
+the final native (build=host=target) compiler as part of the stdenv
+bootstrap:
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+  https://github.com/NixOS/nixpkgs/pull/209870
 
+We need to `--disable-libcc1` in this scenario because gcc's build
+machinery links `libcc1` against the `libstdc++` that is part of the
+*compiler used to compile gcc*, rather than against the `libstdc++`
+that is built *by* gcc.  In an FHS distribution this distinction is
+not terribly important because dynamically linked libraries are
+late-bound (ld.so resolution).  However in nixpkgs this causes a
+reference back to the bootstrapFiles to leak all the way through to
+the final stdenv.
+
+More details can be found in the comment in
+`pkgs/stdenv/linux/default.nix` of the PR linked above.
+
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216237
-base-commit: 82db2c562154b56bb54450371826e87d32694be8
+ pkgs/development/compilers/gcc/11/default.nix             | 2 ++
+ pkgs/development/compilers/gcc/12/default.nix             | 2 ++
+ pkgs/development/compilers/gcc/common/configure-flags.nix | 8 +++++---
+ 3 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
+index 15b21fcdbeae..3919fbe89f38 100644
+--- a/pkgs/development/compilers/gcc/11/default.nix
++++ b/pkgs/development/compilers/gcc/11/default.nix
+@@ -27,6 +27,7 @@
+ , cloog # unused; just for compat with gcc4, as we override the parameter on some places
+ , buildPackages
+ , libxcrypt
++, disableGdbPlugin ? !enablePlugin
+ }:
+ 
+ # Make sure we get GNU sed.
+@@ -115,6 +116,7 @@ let majorVersion = "11";
+         enableLTO
+         enableMultilib
+         enablePlugin
++        disableGdbPlugin
+         enableShared
+         disableBootstrap
+         fetchpatch
+diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
+index 10db2adc4166..562d7113b6a2 100644
+--- a/pkgs/development/compilers/gcc/12/default.nix
++++ b/pkgs/development/compilers/gcc/12/default.nix
+@@ -28,6 +28,7 @@
+ , cloog # unused; just for compat with gcc4, as we override the parameter on some places
+ , buildPackages
+ , libxcrypt
++, disableGdbPlugin ? !enablePlugin
+ }:
+ 
+ # Make sure we get GNU sed.
+@@ -144,6 +145,7 @@ let majorVersion = "12";
+         cloog
+         crossStageStatic
+         disableBootstrap
++        disableGdbPlugin
+         enableLTO
+         enableMultilib
+         enablePlugin
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+index e3a4aa7cccdf..e0a713bc3853 100644
+--- a/pkgs/development/compilers/gcc/common/configure-flags.nix
++++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
+@@ -11,6 +11,7 @@
+ , enableLTO
+ , enableMultilib
+ , enablePlugin
++, disableGdbPlugin ? !enablePlugin
+ , enableShared
+ 
+ , langC
+@@ -26,6 +27,7 @@
+ , disableBootstrap ? stdenv.targetPlatform != stdenv.hostPlatform
+ }:
+ 
++assert disableGdbPlugin -> !enablePlugin;
+ assert langJava -> lib.versionOlder version "7";
+ 
+ # Note [Windows Exception Handling]
+@@ -172,9 +174,9 @@ let
+       then ["--enable-multilib" "--disable-libquadmath"]
+       else ["--disable-multilib"])
+     ++ lib.optional (!enableShared) "--disable-shared"
+-    ++ [
+-      (lib.enableFeature enablePlugin "plugin")
+-    ]
++    ++ lib.singleton (lib.enableFeature enablePlugin "plugin")
++    # Libcc1 is the GCC cc1 plugin for the GDB debugger which is only used by gdb
++    ++ lib.optional disableGdbPlugin "--disable-libcc1"
+ 
+     # Support -m32 on powerpc64le/be
+     ++ lib.optional (targetPlatform.system == "powerpc64le-linux")
