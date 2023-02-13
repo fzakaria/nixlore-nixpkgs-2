@@ -1,25 +1,29 @@
-From: "benxiao" <benxiao@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add fastai
-Date: Mon, 13 Feb 2023 04:13:43 +0000
-Message-ID: <215614.rc1103979396@nixpkgs.nixlore.dev>
-In-Reply-To: <215614.rc1103668414@nixpkgs.nixlore.dev>
-References: <215614@nixpkgs.nixlore.dev> <215614.rc1103668414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clhep: 2.4.6.3 -> 2.4.6.4
+Date: Mon, 13 Feb 2023 04:21:46 +0000
+Message-ID: <215996.r1294925819@nixpkgs.nixlore.dev>
+In-Reply-To: <215996@nixpkgs.nixlore.dev>
+References: <215996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215614#discussion_r1103979396
-X-GitHub-Login: benxiao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215996#pullrequestreview-1294925819
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fastai/default.nix b/pkgs/development/python-modules/fastai/default.nix
-> @@ -0,0 +1,53 @@
-> +{ lib
-> +, buildPythonPackage
-> +, fetchPypi
-> +, fastprogress
-> +, fastcore
-> +, fastdownload
-> +, torchvision-bin
+Approved.
 
-ok. I will change to torchvision then.
+Reviewed changelog
+```
+==============================
+08.02.23 Release CLHEP-2.4.6.4
+==============================
+
+2023-02-08 C. Green
+
+* Add support for -std=c++20 and -std=c++2a
+
+```
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
