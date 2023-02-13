@@ -1,53 +1,44 @@
-From: "M-arcus" <M-arcus@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Caddy: Caddyfile input is not formatted
-Date: Mon, 13 Feb 2023 11:04:09 +0000
-Message-ID: <216149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3.pkgs.cmsis-pack-manager: 0.4.0 -> 0.5.2; python3.pkgs.pyocd: 0.34.1 -> 0.34.3
+Date: Mon, 13 Feb 2023 11:08:25 +0000
+Message-ID: <216150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216149
-X-GitHub-Login: M-arcus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216150
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Caddy fails building & starting, citing: 
-`> Error: /nix/store/h97ybha4a6yryrpa1pcb9lgxyv6bad6w-Caddyfile:1: Caddyfile input is not formatted`
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Build and start caddy 
+cmsis-pack-manager was previously incorrectly updated in https://github.com/NixOS/nixpkgs/pull/208232, reverted in https://github.com/NixOS/nixpkgs/pull/214954.
 
-### Expected behavior
-Build & Startup doesn't fail
+See commit messages for more detail.
 
-### Screenshots
-![image](https://user-images.githubusercontent.com/25648755/218440794-24095150-fe88-42e6-bb1a-a52d893748fe.png)
+Draft until OfBorg lets me know whether it's still broken on Darwin.
 
-Content of the file 
-![image](https://user-images.githubusercontent.com/25648755/218440918-fb6a2299-99b0-4046-a0fd-a32637155099.png)
+###### Things done
 
-### Additional context
-Reverting to an older version works:
-![image](https://user-images.githubusercontent.com/25648755/218441051-9b83c9c7-7147-49b2-814b-a3d7db1eee5a.png)
-
-### Metadata
-```
-$ nix-shell -p nix-info --run "nix-info -m"
-these 2 paths will be fetched (0.01 MiB download, 0.11 MiB unpacked):
-  /nix/store/1dqwviwjk1ncjrqgnfk1gx67i6fg9xz2-DarwinTools-1
-  /nix/store/cdg9xx3p8s2bl3gsfg0yycq6d5r6b0gb-nix-info
-copying path '/nix/store/1dqwviwjk1ncjrqgnfk1gx67i6fg9xz2-DarwinTools-1' from 'https://cache.nixos.org'...
-copying path '/nix/store/cdg9xx3p8s2bl3gsfg0yycq6d5r6b0gb-nix-info' from 'https://cache.nixos.org'...
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.3.0, macOS 13.2`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.13.2`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/216149
+GitHub: https://github.com/NixOS/nixpkgs/pull/216150
+base-commit: 8260d35eb9212c4803a3c612a9f7e29c3434fde2
