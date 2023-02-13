@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "vamega" <vamega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dynamic libraries with dependencies no longer link in nix-shells
-Date: Mon, 13 Feb 2023 15:47:42 +0000
-Message-ID: <214626.closed.1676303262@nixpkgs.nixlore.dev>
-In-Reply-To: <214626@nixpkgs.nixlore.dev>
-References: <214626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dynaconf: init at 3.1.11
+Date: Mon, 13 Feb 2023 18:26:56 +0000
+Message-ID: <214863.c1428448162@nixpkgs.nixlore.dev>
+In-Reply-To: <214863@nixpkgs.nixlore.dev>
+References: <214863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214626
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214863#issuecomment-1428448162
+X-GitHub-Login: vamega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Updated commit message to start with `python310Packages` to follow the guidance from #215880
