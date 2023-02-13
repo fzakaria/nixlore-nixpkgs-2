@@ -1,40 +1,19 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.nitime: disable test_psd_matlab
-Date: Mon, 13 Feb 2023 00:21:57 +0000
-Message-ID: <216091.patch.ec8cc4b2d2d0@nixpkgs.nixlore.dev>
-In-Reply-To: <216091@nixpkgs.nixlore.dev>
-References: <216091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Revert "Small fixups" #215860
+Date: Mon, 13 Feb 2023 00:26:02 +0000
+Message-ID: <216092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216091/commits/ec8cc4b2d2d04756dcaf7cf4ad88ad8936c5d7a9
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216092
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails since 09116080bca ("python3Packages.matplotlib: 3.5.3 -> 3.6.2").
+See discussions in #215860 
 
-At a glance it looks like the problem is in the test itself rather
-than the library, so hopefully fine to just disable the test.
+The pull request was merged with unresolved reviews and insufficient communication.
 
-I didn't bother opening an upstream issue since the issue for the
-test we already disabled has still never had any response.
 ---
- pkgs/development/python-modules/nitime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/nitime/default.nix b/pkgs/development/python-modules/nitime/default.nix
-index 183e2dfcfb77..384b88bae93d 100644
---- a/pkgs/development/python-modules/nitime/default.nix
-+++ b/pkgs/development/python-modules/nitime/default.nix
-@@ -26,8 +26,8 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [ numpy scipy matplotlib networkx nibabel ];
- 
-   disabledTests = [
--    # https://github.com/nipy/nitime/issues/197
--    "test_FilterAnalyzer"
-+    "test_FilterAnalyzer" # https://github.com/nipy/nitime/issues/197
-+    "test_psd_matlab"
-   ];
- 
-   meta = with lib; {
+GitHub: https://github.com/NixOS/nixpkgs/pull/216092
+base-commit: eae9744e8674209e582f31e948f8689549c0b811
