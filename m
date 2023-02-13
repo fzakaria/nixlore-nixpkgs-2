@@ -1,15 +1,24 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Sapling 0.2.20230124 180750 hf8cd450a
-Date: Mon, 13 Feb 2023 07:16:18 +0000
-Message-ID: <215086.merged.1676272578@nixpkgs.nixlore.dev>
-In-Reply-To: <215086@nixpkgs.nixlore.dev>
-References: <215086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcpcd: add IPv6rs option
+Date: Mon, 13 Feb 2023 07:21:24 +0000
+Message-ID: <215493.rc1104075933@nixpkgs.nixlore.dev>
+In-Reply-To: <215493.rc1103939812@nixpkgs.nixlore.dev>
+References: <215493@nixpkgs.nixlore.dev> <215493.rc1103939812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215086
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215493#discussion_r1104075933
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8b67bd87cbbefebda0cee68728c67da0fe91b6c.
+> diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
+> @@ -81,9 +81,12 @@ let
+>          noipv6
+>        ''}
+>  
+> -      ${cfg.extraConfig}
+> +      ${optionalString (config.networking.enableIPv6 && cfg.IPv6rs == null && staticIPv6Addresses != [ ]) noIPv6rs}
+> +      ${optionalString (config.networking.enableIPv6 && cfg.IPv6rs == false) ''
+
+Fixed.
