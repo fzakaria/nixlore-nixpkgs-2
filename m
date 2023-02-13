@@ -1,67 +1,69 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] openssl: Add `meta.pkgConfigModules` and test
-Date: Mon, 13 Feb 2023 00:45:38 +0000
-Message-ID: <216096.patch.d0e7867130f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] icu: Add `meta.pkgConfigModules` and test
+Date: Mon, 13 Feb 2023 00:45:39 +0000
+Message-ID: <216096.patch.fd34bbb0adcc@nixpkgs.nixlore.dev>
 In-Reply-To: <216096@nixpkgs.nixlore.dev>
 References: <216096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216096/commits/d0e7867130f192a17c63d93ee47dc1e5d077d781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216096/commits/fd34bbb0adccf16d34d4b758ac5868cb2f43f2e3
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/openssl/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/icu/63.nix   |  6 ++++--
+ pkgs/development/libraries/icu/base.nix | 10 +++++++++-
+ 2 files changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 488613fd489a..75ffe5ae06a6 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -10,6 +10,7 @@
- # path to openssl.cnf file. will be placed in $etc/etc/ssl/openssl.cnf to replace the default
- , conf ? null
- , removeReferencesTo
+diff --git a/pkgs/development/libraries/icu/63.nix b/pkgs/development/libraries/icu/63.nix
+index 19838763f5b4..a83e2cd5f5eb 100644
+--- a/pkgs/development/libraries/icu/63.nix
++++ b/pkgs/development/libraries/icu/63.nix
+@@ -1,4 +1,6 @@
+-{ stdenv, lib, fetchurl, fetchpatch, fixDarwinDylibNames, nativeBuildRoot, buildRootOnly ? false }:
++{ stdenv, lib, fetchurl, fetchpatch, fixDarwinDylibNames, nativeBuildRoot, testers
++, buildRootOnly ? false
++}:
+ 
+ import ./base.nix {
+   version = "63.1";
+@@ -11,4 +13,4 @@ import ./base.nix {
+     })
+   ];
+   patchFlags = [ "-p3" ];
+-} { inherit stdenv lib fetchurl fixDarwinDylibNames nativeBuildRoot buildRootOnly; }
++} { inherit stdenv lib fetchurl fixDarwinDylibNames nativeBuildRoot testers buildRootOnly; }
+diff --git a/pkgs/development/libraries/icu/base.nix b/pkgs/development/libraries/icu/base.nix
+index a714e758bd88..c5e46fa4530d 100644
+--- a/pkgs/development/libraries/icu/base.nix
++++ b/pkgs/development/libraries/icu/base.nix
+@@ -2,6 +2,7 @@
+ { stdenv, lib, fetchurl, fixDarwinDylibNames
+   # Cross-compiled icu4c requires a build-root of a native compile
+ , buildRootOnly ? false, nativeBuildRoot
 +, testers
  }:
  
- # Note: this package is used for bootstrapping fetchurl, and thus
-@@ -19,12 +20,12 @@
- 
  let
-   common = { version, sha256, patches ? [], withDocs ? false, extraMeta ? {} }:
--   stdenv.mkDerivation rec {
-+   stdenv.mkDerivation (finalAttrs: {
-     pname = "openssl";
-     inherit version;
- 
-     src = fetchurl {
--      url = "https://www.openssl.org/source/${pname}-${version}.tar.gz";
-+      url = "https://www.openssl.org/source/${finalAttrs.pname}-${version}.tar.gz";
-       inherit sha256;
-     };
- 
-@@ -204,13 +205,20 @@ let
-       fi
-     '';
- 
-+    passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-     meta = with lib; {
-       homepage = "https://www.openssl.org/";
-       description = "A cryptographic library that implements the SSL and TLS protocols";
-       license = licenses.openssl;
+@@ -45,6 +46,11 @@ let
+       description = "Unicode and globalization support library";
+       homepage = "https://icu.unicode.org/";
+       maintainers = with maintainers; [ raskin ];
 +      pkgConfigModules = [
-+        "libcrypto"
-+        "libssl"
-+        "openssl"
++        "icu-i18n"
++        "icu-io"
++        "icu-uc"
 +      ];
        platforms = platforms.all;
-     } // extraMeta;
--  };
-+  });
- 
- in {
- 
+     };
+   };
+@@ -97,4 +103,6 @@ let
+             then buildRootOnlyAttrs
+           else realAttrs;
+ in
+-stdenv.mkDerivation attrs
++stdenv.mkDerivation (finalAttrs: attrs // {
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++})
