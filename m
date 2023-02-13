@@ -1,72 +1,63 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] liblapack: Add `meta.pkgConfigModules` and test
-Date: Mon, 13 Feb 2023 00:45:33 +0000
-Message-ID: <216096.patch.3f8b15788f73@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] R: Add `meta.pkgConfigModules` and test
+Date: Mon, 13 Feb 2023 00:45:34 +0000
+Message-ID: <216096.patch.ee2fd1e51084@nixpkgs.nixlore.dev>
 In-Reply-To: <216096@nixpkgs.nixlore.dev>
 References: <216096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216096/commits/3f8b15788f73b33ca1d08cd3a4e6eca8f8a9e283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216096/commits/ee2fd1e5108433cc5bba3d0bc9d7667ed1346014
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/math/liblapack/default.nix   | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/applications/science/math/R/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/liblapack/default.nix b/pkgs/development/libraries/science/math/liblapack/default.nix
-index b9563346ada4..3bf16057f835 100644
---- a/pkgs/development/libraries/science/math/liblapack/default.nix
-+++ b/pkgs/development/libraries/science/math/liblapack/default.nix
-@@ -6,16 +6,17 @@
- , shared ? true
- # Compile with ILP64 interface
- , blas64 ? false
+diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
+index 83acfcfe9c37..580de87bdb23 100644
+--- a/pkgs/applications/science/math/R/default.nix
++++ b/pkgs/applications/science/math/R/default.nix
+@@ -8,15 +8,18 @@
+ # R as of writing does not support outputting both .so and .a files; it outputs:
+ #     --enable-R-static-lib conflicts with --enable-R-shlib and will be ignored
+ , static ? false
 +, testers
  }:
  
+ assert (!blas.isILP64) && (!lapack.isILP64);
+ 
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "liblapack";
-   version = "3.11";
+   pname = "R";
+   version = "4.2.2";
  
-   src = fetchFromGitHub {
-     owner = "Reference-LAPACK";
-     repo = "lapack";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-AYD78u70y8cY19hmM/aDjQEzxO8u9lPWhCFxRe5cqXI=";
+-  src = fetchurl {
++  src = let
++    inherit (finalAttrs) pname version;
++  in fetchurl {
+     url = "https://cran.r-project.org/src/base/R-${lib.versions.major version}/${pname}-${version}.tar.gz";
+     sha256 = "sha256-D/YrQuxRr6VxPK7nxP3noMRZQLo5vvjFyUh/7wyVPfU=";
    };
+@@ -97,6 +100,8 @@ stdenv.mkDerivation rec {
  
-@@ -40,7 +41,7 @@ stdenv.mkDerivation rec {
- 
-   postInstall =  let
-     canonicalExtension = if stdenv.hostPlatform.isLinux
--                       then "${stdenv.hostPlatform.extensions.sharedLibrary}.${lib.versions.major version}"
-+                       then "${stdenv.hostPlatform.extensions.sharedLibrary}.${lib.versions.major finalAttrs.version}"
-                        else stdenv.hostPlatform.extensions.sharedLibrary;
-   in lib.optionalString blas64 ''
-     ln -s $out/lib/liblapack64${canonicalExtension} $out/lib/liblapack${canonicalExtension}
-@@ -65,15 +66,18 @@ stdenv.mkDerivation rec {
- 
-   checkPhase = ''
-     runHook preCheck
--    ctest ${ctestArgs}
-+    ctest ${finalAttrs.ctestArgs}
-     runHook postCheck
-   '';
+   setupHook = ./setup-hook.sh;
  
 +  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 +
    meta = with lib; {
-     description = "Linear Algebra PACKage";
-     homepage = "http://www.netlib.org/lapack/";
-     maintainers = with maintainers; [ markuskowa ];
-     license = licenses.bsd3;
-+    pkgConfigModules = [ "lapack" ];
+     homepage = "http://www.r-project.org/";
+     description = "Free software environment for statistical computing and graphics";
+@@ -121,8 +126,9 @@ stdenv.mkDerivation rec {
+       user-defined recursive functions and input and output facilities.
+     '';
+ 
++    pkgConfigModules = [ "libR" ];
      platforms = platforms.all;
+ 
+     maintainers = with maintainers; [ jbedo ] ++ teams.sage.members;
    };
 -}
 +})
