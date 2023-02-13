@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] {deepin/dde}-kwin: init
-Date: Mon, 13 Feb 2023 01:42:13 +0000
-Message-ID: <215075.rc1103924472@nixpkgs.nixlore.dev>
+Date: Mon, 13 Feb 2023 01:46:04 +0000
+Message-ID: <215075.rc1103925959@nixpkgs.nixlore.dev>
 In-Reply-To: <215075.rc1103618244@nixpkgs.nixlore.dev>
 References: <215075@nixpkgs.nixlore.dev> <215075.rc1103618244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215075#discussion_r1103924472
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215075#discussion_r1103925959
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "-DKWIN_BUILD_RUNNERS=OFF"
 > +    "-DDEFINE_DDE_DOCK_PATH=/run/current-system/sw/bin"
 
-Shall we hardcode the path to dde-dock.
+For security reasons, it should not search from `PATH`
