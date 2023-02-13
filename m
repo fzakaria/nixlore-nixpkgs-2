@@ -1,76 +1,34 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tree-sitter: add `buildGrammar` to `passthru`
-Date: Mon, 13 Feb 2023 10:11:07 +0000
-Message-ID: <209198.c1427670101@nixpkgs.nixlore.dev>
-In-Reply-To: <209198@nixpkgs.nixlore.dev>
-References: <209198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.path.subpath.join: init
+Date: Mon, 13 Feb 2023 11:03:13 +0000
+Message-ID: <209099.rc1104310984@nixpkgs.nixlore.dev>
+In-Reply-To: <209099.rc1099026923@nixpkgs.nixlore.dev>
+References: <209099@nixpkgs.nixlore.dev> <209099.rc1099026923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209198#issuecomment-1427670101
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209099#discussion_r1104310984
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey folks, sorry to spoil this PR! I have a few grammar overrides using `extraGrammars` that have stopped working after these changes, and I can't figure out why. I would appreciate any help. 
+> diff --git a/lib/path/default.nix b/lib/path/default.nix
+> @@ -190,6 +193,80 @@ in /* No rec! Add dependencies on this file at the top. */ {
+> [...]
+> +      # Tracks the list index in the fold accumulator
+> +      (foldl' (i: path:
+> +        if isValid path
+> +        then i + 1
+> +        else throw ''
+> +          lib.path.subpath.join: Element at index ${toString i} is not a valid subpath string:
+> +              ${subpathInvalidReason path}''
+> +      ) 0 subpaths);
 
-```nix
-{
-  ts = prev.tree-sitter.override {
-    extraGrammars = {
-      tree-sitter-scala = final.tree-sitter-scala-master;
-      tree-sitter-tsx = final.tree-sitter-tsx-master;
-      tree-sitter-typescript = final.tree-sitter-tsx-master;
-    };
-  };
+I really don't like the abuse of the exception "side effect" here.
+It starts with `assert`, which is never triggered and then it continues with `assertMsg`, which is also never triggered. The final error happens to be in the error message of `assertMsg`, evaluated when it almost triggers.
+This is enough reason to just use an `if` expression instead.
 
-  treesitterGrammars = ts.withPlugins (p: [
-    p.tree-sitter-scala
-    p.tree-sitter-nix
-    p.tree-sitter-elm
-    p.tree-sitter-haskell
-    p.tree-sitter-rust
-    p.tree-sitter-markdown
-    p.tree-sitter-tsx
-    p.tree-sitter-typescript
-    p.tree-sitter-smithy
-  ]);
-}
-```
-
-Where the grammar overrides are built in the following overlay.
-
-```nix
-{
-  tsOverlay = f: p: {
-    tree-sitter-scala-master = p.tree-sitter.buildGrammar {
-      language = "scala";
-      version = inputs.tree-sitter-scala.rev;
-      src = inputs.tree-sitter-scala;
-    };
-
-    tree-sitter-tsx-master = p.tree-sitter.buildGrammar {
-      language = "tsx";
-      version = inputs.tree-sitter-typescript.rev;
-      src = inputs.tree-sitter-typescript;
-    };
-  };
-}
-```
-
-Attempting to build my [Neovim configuration](https://github.com/gvolpe/neovim-flake) results in the following error:
-
-```console
-$ nix build .#scala
-error: attempt to call something which is not a function but a set
-
-       at /nix/store/hsws025hvigmlqr1r4mfzwkhxnnry8wf-source/pkgs/development/tools/parsing/tree-sitter/default.nix:63:17:
-
-           62|           inherit version;
-           63|           src = grammar.src or fetchGrammar grammar;
-             |                 ^
-           64|           location = grammar.location or null;
-(use '--show-trace' to show detailed location information)
-```
-
-Any ideas what I'm doing wrong with the new changes?
+Final nitpick: assertions are for checking the invariants of self-contained software units, and not for input validation across a public interface. See [assert (verb)](https://en.wiktionary.org/wiki/assert)
+> 1\. To [declare](https://en.wiktionary.org/wiki/declare) with [assurance](https://en.wiktionary.org/wiki/assurance) or plainly and strongly; to state positively.
+> [...]
+> (programming) To specify that a condition or expression is true at a certain point in the code.
