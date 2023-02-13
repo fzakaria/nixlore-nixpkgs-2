@@ -1,25 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: update darwin sdk hashes
-Date: Mon, 13 Feb 2023 00:18:15 +0000
-Message-ID: <210449.c1427176546@nixpkgs.nixlore.dev>
-In-Reply-To: <210449@nixpkgs.nixlore.dev>
-References: <210449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] volantes-cursors: init at 2022-08-27
+Date: Mon, 13 Feb 2023 18:13:58 +0000
+Message-ID: <210309.rc1104856806@nixpkgs.nixlore.dev>
+In-Reply-To: <210309.patch.2c790c27f6a5@nixpkgs.nixlore.dev>
+References: <210309@nixpkgs.nixlore.dev> <210309.patch.2c790c27f6a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210449#issuecomment-1427176546
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210309#discussion_r1104856806
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Also: @Artturin, please don't disregard comments from a committer and go ahead and merge something, as they were obviously said for a reason. Thanks.
-> 
-> I don't know what comment you're referring to
+> diff --git a/pkgs/data/icons/volantes-cursors/default.nix b/pkgs/data/icons/volantes-cursors/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    rev = "b13a4bbf6bd1d7e85fadf7f2ecc44acc198f8d01";
+> +    hash = "sha256-vJe1S+YHrUBwJSwt2+InTu5ho2FOtz7FjDxu0BIA1Js=";
+> +  };
+> +
+> +  strictDeps = true;
+> +  nativeBuildInputs = [ inkscape xcursorgen ];
+> +
+> +  makeTargets = [ "build" "install" ];
 
-Ah, apologies.
-
-I meant https://github.com/NixOS/nixpkgs/pull/210449#issuecomment-1418688838, but I misunderstood and thought it was still blocked on it at the time.
-
-Either way, your comment (https://github.com/NixOS/nixpkgs/pull/210449#issuecomment-1419045070) isn't true because of https://github.com/NixOS/nixpkgs/pull/210449#issuecomment-1419047794.
-
-Sorry, though -- my apologies for misreading the dialogue here.
+install should be called automatically in the installPhase
