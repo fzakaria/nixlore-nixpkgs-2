@@ -1,57 +1,66 @@
 From: "Tobias Markus" <tobias@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] scons: 4.3.0 -> 4.4.0
-Date: Mon, 13 Feb 2023 23:23:02 +0000
-Message-ID: <216241.patch.3aab0493d84c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] scons: Pick up PATH from build environment
+Date: Mon, 13 Feb 2023 23:23:03 +0000
+Message-ID: <216241.patch.8cdd45c5e182@nixpkgs.nixlore.dev>
 In-Reply-To: <216241@nixpkgs.nixlore.dev>
 References: <216241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216241/commits/3aab0493d84c4786944a3c589e200ea0afa15ba7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216241/commits/8cdd45c5e18229a45f5619ee49781a5ea4af09e6
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/SCons/scons/releases/tag/4.4.0
 ---
- pkgs/development/tools/build-managers/scons/common.nix  | 4 ++--
- pkgs/development/tools/build-managers/scons/default.nix | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ .../tools/build-managers/scons/common.nix     |  5 ++++
+ .../scons/scons-pick-up-env-path.patch        | 24 +++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/tools/build-managers/scons/scons-pick-up-env-path.patch
 
 diff --git a/pkgs/development/tools/build-managers/scons/common.nix b/pkgs/development/tools/build-managers/scons/common.nix
-index 547341f2339a..2fe6d87939c7 100644
+index 2fe6d87939c7..7912712ad65d 100644
 --- a/pkgs/development/tools/build-managers/scons/common.nix
 +++ b/pkgs/development/tools/build-managers/scons/common.nix
-@@ -1,4 +1,4 @@
--{ version, sha256 }:
-+{ version, hash }:
- 
- { fetchurl, python, lib }:
- 
-@@ -11,7 +11,7 @@ python.pkgs.buildPythonApplication rec {
-       "mirror://sourceforge/project/scons/scons/${version}/SCons-${version}.tar.gz"
-     else
-       "mirror://sourceforge/scons/scons-${version}.tar.gz";
--    inherit sha256;
-+    inherit hash;
-   };
+@@ -16,6 +16,11 @@ python.pkgs.buildPythonApplication rec {
  
    setupHook = ./setup-hook.sh;
-diff --git a/pkgs/development/tools/build-managers/scons/default.nix b/pkgs/development/tools/build-managers/scons/default.nix
-index 50e1934115e9..1acc1fe43198 100644
---- a/pkgs/development/tools/build-managers/scons/default.nix
-+++ b/pkgs/development/tools/build-managers/scons/default.nix
-@@ -7,10 +7,10 @@ let
- in {
-   scons_3_1_2 = (mkScons {
-     version = "3.1.2";
--    sha256 = "1yzq2gg9zwz9rvfn42v5jzl3g4qf1khhny6zfbi2hib55zvg60bq";
-+    hash = "sha256-eAHz9i9lRSjict94C+EMDpM36JdlC2Ldzunzn94T+Ps=";
-   });
-   scons_latest = mkScons {
--    version = "4.3.0";
--    sha256 = "1v5x2zqnlxg19i58782279x3zqyz2l3j79k41jf2k4a499sq3z1f";
-+    version = "4.4.0";
-+    hash = "sha256-PUOyMDqSSBbqDhs0X/BMmz4ntT6t8PJgEvwMKbAZaF8=";
-   };
- }
+ 
++  patches = [
++    # Pick up PATH from build environment
++    ./scons-pick-up-env-path.patch
++  ];
++
+   postPatch = lib.optionalString (lib.versionAtLeast version "4.0.0") ''
+     substituteInPlace setup.cfg \
+       --replace "build/dist" "dist"
+diff --git a/pkgs/development/tools/build-managers/scons/scons-pick-up-env-path.patch b/pkgs/development/tools/build-managers/scons/scons-pick-up-env-path.patch
+new file mode 100644
+index 000000000000..f31f13f73ecc
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/scons/scons-pick-up-env-path.patch
+@@ -0,0 +1,24 @@
++Pick up PATH from build environment.
++Source: https://github.com/NixOS/nixpkgs/pull/163183#issuecomment-1064534121
++--
++diff --git a/../base/SCons/Platform/posix.py b/SCons/Platform/posix.py
++index 75b6c0b..0bfb461 100644
++--- a/../base/SCons/Platform/posix.py
+++++ b/SCons/Platform/posix.py
++@@ -28,6 +28,7 @@ will usually be imported through the generic SCons.Platform.Platform()
++ selection method.
++ """
++ 
+++import os
++ import platform
++ import subprocess
++ 
++@@ -82,7 +83,7 @@ def generate(env):
++ 
++     if 'ENV' not in env:
++         env['ENV']        = {}
++-    env['ENV']['PATH']    = '/usr/local/bin:/opt/bin:/bin:/usr/bin:/snap/bin'
+++    env['ENV']['PATH']    = os.environ["PATH"]
++     env['OBJPREFIX']      = ''
++     env['OBJSUFFIX']      = '.o'
++     env['SHOBJPREFIX']    = '$OBJPREFIX'
