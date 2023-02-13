@@ -1,15 +1,29 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Misc updates
-Date: Mon, 13 Feb 2023 14:26:29 +0000
-Message-ID: <216062.c1428030161@nixpkgs.nixlore.dev>
-In-Reply-To: <216062@nixpkgs.nixlore.dev>
-References: <216062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ida-free: init at 8.2
+Date: Mon, 13 Feb 2023 14:28:34 +0000
+Message-ID: <216145.rc1104545155@nixpkgs.nixlore.dev>
+In-Reply-To: <216145.patch.1ecafc1a7a4c@nixpkgs.nixlore.dev>
+References: <216145@nixpkgs.nixlore.dev> <216145.patch.1ecafc1a7a4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216062#issuecomment-1428030161
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216145#discussion_r1104545155
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I needed to sleep :)
+> diff --git a/pkgs/development/tools/analysis/ida-free/default.nix b/pkgs/development/tools/analysis/ida-free/default.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +    icon = icon;
+> +    comment = "Freeware version of the world's smartest and most feature-full disassembler";
+> +    desktopName = "IDA Free";
+> +    genericName = "Interactive Disassembler";
+> +    categories = [ "Development" ];
+> +  };
+> +
+> +  ldLibraryPath = lib.makeLibraryPath [
+
+debugger:
+
+> libunwind: failed to load libunwind-x86_64.so.8
