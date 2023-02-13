@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "QingyaoLin" <QingyaoLin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenVINO fails to build with linker error (`undefined reference ...@CXXABI_1.3.13`)
-Date: Sun, 05 Feb 2023 23:21:46 +0000
-Message-ID: <182999.closed.1675639306@nixpkgs.nixlore.dev>
-In-Reply-To: <182999@nixpkgs.nixlore.dev>
-References: <182999@nixpkgs.nixlore.dev>
+Subject: Re: Udev keyboard remapping: ExtraHwdb does not work anymore?
+Date: Mon, 13 Feb 2023 01:23:10 +0000
+Message-ID: <182966.c1427199659@nixpkgs.nixlore.dev>
+In-Reply-To: <182966@nixpkgs.nixlore.dev>
+References: <182966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182999
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182966#issuecomment-1427199659
+X-GitHub-Login: QingyaoLin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hi, I have the same question. Here is a link to my [question](https://discourse.nixos.org/t/customize-udev-hwdb-rules-not-working/25391/2?u=linqingyao) from the nixos discussion.
