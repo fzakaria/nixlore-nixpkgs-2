@@ -1,17 +1,15 @@
-From: "rvnstn" <rvnstn@users.noreply.github.com>
+From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] enc: init at 1.1.0
-Date: Mon, 13 Feb 2023 11:56:31 +0000
-Message-ID: <215708.c1427816402@nixpkgs.nixlore.dev>
-In-Reply-To: <215708@nixpkgs.nixlore.dev>
-References: <215708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipscan: 3.9.0 -> 3.9.1
+Date: Mon, 13 Feb 2023 12:01:49 +0000
+Message-ID: <215946.c1427824093@nixpkgs.nixlore.dev>
+In-Reply-To: <215946@nixpkgs.nixlore.dev>
+References: <215946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215708#issuecomment-1427816402
-X-GitHub-Login: rvnstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215946#issuecomment-1427824093
+X-GitHub-Login: kylesferrazza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> you should squash your last 2 commits.
-
-Resolved, thanks.
+Yes, as far as I know, one of those auto updates broke it and it's been broken on master for some time.
