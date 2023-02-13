@@ -1,44 +1,48 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.aiohttp: 3.8.3 -> 3.8.4
-Date: Mon, 13 Feb 2023 03:25:13 +0000
-Message-ID: <216113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.aiohttp: 3.8.3 -> 3.8.4
+Date: Mon, 13 Feb 2023 03:25:14 +0000
+Message-ID: <216113.patch.2d9414b1650a@nixpkgs.nixlore.dev>
+In-Reply-To: <216113@nixpkgs.nixlore.dev>
+References: <216113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216113/commits/2d9414b1650afb676f878cddee802e4b06a07154
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-       > FAILED test_client_request.py::test_default_loop[pyloop] - DeprecationWarning: There is no current event loop
-       > FAILED test_streams.py::TestStreamReader::test_ctor_global_loop - DeprecationWarning: There is no current event loop
-       > FAILED test_web_app.py::test_set_loop_default_loop - DeprecationWarning: There is no current event loop
-```
-###### Description of changes
 Changelog: https://github.com/aio-libs/aiohttp/blob/v3.8.4/CHANGES.rst
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216113
-base-commit: 827a4a24a6642957f67e5154c5e88a8ad2c4ef90
+ pkgs/development/python-modules/aiohttp/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index 2b912f9622e4..6705fb9f00d4 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -29,14 +29,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiohttp";
+-  version = "3.8.3";
++  version = "3.8.4";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "3828fb41b7203176b82fe5d699e0d845435f2374750a44b480ea6b930f6be269";
++    hash = "sha256-vy4akWLB5EG/gFof0WbiSdV0ygTgOzT5fikodp6Rq1w=";
+   };
+ 
+   postPatch = ''
+@@ -110,6 +110,7 @@ buildPythonPackage rec {
+    '';
+ 
+   meta = with lib; {
++    changelog = "https://github.com/aio-libs/aiohttp/blob/v${version}/CHANGES.rst";
+     description = "Asynchronous HTTP Client/Server for Python and asyncio";
+     license = licenses.asl20;
+     homepage = "https://github.com/aio-libs/aiohttp";
