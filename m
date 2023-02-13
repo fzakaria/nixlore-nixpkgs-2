@@ -1,54 +1,33 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssh/openssh_hpn: Fix CVE-2023-25136
-Date: Mon, 13 Feb 2023 15:41:46 +0000
-Message-ID: <216176.patch.85ed14815e71@nixpkgs.nixlore.dev>
-In-Reply-To: <216176@nixpkgs.nixlore.dev>
-References: <216176@nixpkgs.nixlore.dev>
+Subject: Retire committers who haven't contributed since 2022-01-01 (RFC55)
+Date: Mon, 13 Feb 2023 15:43:52 +0000
+Message-ID: <216177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216176/commits/85ed14815e71e6860ab2270a2e95e996f0d81f17
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216177
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/openssh/default.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+https://github.com/NixOS/rfcs/blob/master/rfcs/0055-retired-committers.md
 
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index f9ad037d55da..426e6bcca7ef 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -13,7 +13,16 @@ in
-       hash = "sha256-GfhQCcfj4jeH8CNvuxV4OSq01L+fjsX+a8HNfov90og=";
-     };
- 
--    extraPatches = [ ./ssh-keysign-8.5.patch ];
-+    extraPatches = [
-+      ./ssh-keysign-8.5.patch
-+
-+      (fetchpatch {
-+        name = "CVE-2023-25136.patch";
-+        url = "https://ftp.openbsd.org/pub/OpenBSD/patches/7.2/common/017_sshd.patch.sig";
-+        stripLen = 1;
-+        hash = "sha256-ol/YXXb2gJNBfvg9JKmIEdwGK8RaDfW53aKKT6HU++M=";
-+      })
-+    ];
-     extraMeta.maintainers = with lib.maintainers; [ das_j ];
-   };
- 
-@@ -37,6 +46,13 @@ in
-         stripLen = 1;
-         sha256 = "sha256-p3CmMqTgrqFZUo4ZuqaPLczAhjmPufkCvptVW5dI+MI=";
-       })
-+
-+      (fetchpatch {
-+        name = "CVE-2023-25136.patch";
-+        url = "https://ftp.openbsd.org/pub/OpenBSD/patches/7.2/common/017_sshd.patch.sig";
-+        stripLen = 1;
-+        hash = "sha256-ol/YXXb2gJNBfvg9JKmIEdwGK8RaDfW53aKKT6HU++M=";
-+      })
-     ];
- 
-     extraNativeBuildInputs = [ autoreconfHook ];
+Reporting from 2022-01-01 00:00:00
+RateLimit(core=Rate(remaining=4233, limit=5000))
+- @aycanirican          https://github.com/NixOS/nixpkgs/commits?author=aycanirican
+- @basvandijk           https://github.com/NixOS/nixpkgs/commits?author=basvandijk
+- @cleverca22           https://github.com/NixOS/nixpkgs/commits?author=cleverca22
+- @cpages               https://github.com/NixOS/nixpkgs/commits?author=cpages
+- @elseym               https://github.com/NixOS/nixpkgs/commits?author=elseym
+  - related: https://github.com/NixOS/nixpkgs/pull/180157
+- @falsifian            https://github.com/NixOS/nixpkgs/commits?author=falsifian
+- <del>GrahamcOfBorg        https://github.com/NixOS/nixpkgs/commits?author=GrahamcOfBorg</del>
+- @lilyball             https://github.com/NixOS/nixpkgs/commits?author=lilyball
+- @LnL7                 https://github.com/NixOS/nixpkgs/commits?author=LnL7
+- @nbp                  https://github.com/NixOS/nixpkgs/commits?author=nbp
+- @obadz                https://github.com/NixOS/nixpkgs/commits?author=obadz
+
+@tilpner @grahamc @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/216177
