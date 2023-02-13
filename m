@@ -1,33 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] linkerd_edge: 23.1.2 -> 23.2.1
-Date: Mon, 13 Feb 2023 19:41:23 +0000
-Message-ID: <216210.patch.a2dc4ed8dbc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] pythonPackages.fpylll: 0.5.7 -> 0.5.9
+Date: Mon, 13 Feb 2023 19:41:24 +0000
+Message-ID: <216210.patch.b35c20fb30f0@nixpkgs.nixlore.dev>
 In-Reply-To: <216210@nixpkgs.nixlore.dev>
 References: <216210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216210/commits/a2dc4ed8dbc8608b012baacbe574dec6e6cb88b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216210/commits/b35c20fb30f0b05fa7802aaa2ce7c4e56a34a1d8
 X-GitHub-Login: tux1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/linkerd/edge.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/fpylll/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/linkerd/edge.nix b/pkgs/applications/networking/cluster/linkerd/edge.nix
-index 365016eb672d..a124d633b37d 100644
---- a/pkgs/applications/networking/cluster/linkerd/edge.nix
-+++ b/pkgs/applications/networking/cluster/linkerd/edge.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/python-modules/fpylll/default.nix b/pkgs/development/python-modules/fpylll/default.nix
+index fb2d0b166889..e1c22cd57885 100644
+--- a/pkgs/development/python-modules/fpylll/default.nix
++++ b/pkgs/development/python-modules/fpylll/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
+-, fetchpatch
+ , buildPythonPackage
+ , pkgconfig
+ , gmp
+@@ -16,23 +15,15 @@
  
- (callPackage ./generic.nix { }) {
-   channel = "edge";
--  version = "23.1.2";
--  sha256 = "1c8l5zzy5pjilp1a84084g3dgdm0rxkx7hj7lqcn0iihfvhxc1xq";
--  vendorSha256 = "sha256-6dOX3SsKjpwC/dEUO2SnVna99lpav7kIEKrMUy4YfhA=";
-+  version = "23.2.1";
-+  sha256 = "0qjl6qxfg6bj22fwm2y01if5dqp2w79y45ibrg46r33pf6gbwjxj";
-+  vendorSha256 = "sha256-YxWBjbE3aBFfCbQeSTfQv5QzP5n4IRHHqNrFwrJPQ7g=";
- }
+ buildPythonPackage rec {
+   pname = "fpylll";
+-  version = "0.5.7";
++  version = "0.5.9";
+ 
+   src = fetchFromGitHub {
+     owner = "fplll";
+     repo = "fpylll";
+     rev = version;
+-    sha256 = "sha256-iUPreJ8BSB8LDisbJis0xn8ld6+Nf9Z4AP8SWJlCfZg=";
++    sha256 = "sha256-T6l6hKzRDevlLyLu5H+bnEdl0OhsPer1coCDiftbPAk=";
+   };
+ 
+-  patches = [
+-   (fetchpatch {
+-     name = "remove-strategies-doctest.patch";
+-     url = "https://github.com/fplll/fpylll/commit/3edffcd189e9d827a322d83b0f84d32e5f067442.patch";
+-     sha256 = "sha256-U7qOIbVzUNwYmjOPryjnE3J+MX/vMwm3T0UyOZ5ylLc=";
+-   })
+-  ];
+-
+   buildInputs = [
+     gmp
+     pari
