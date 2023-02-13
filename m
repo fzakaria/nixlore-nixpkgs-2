@@ -1,15 +1,29 @@
-From: "noisersup" <noisersup@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blkhash: init at 0.7.1
-Date: Mon, 13 Feb 2023 20:49:40 +0000
-Message-ID: <215551.c1428662439@nixpkgs.nixlore.dev>
-In-Reply-To: <215551@nixpkgs.nixlore.dev>
-References: <215551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] k3s: test all versions
+Date: Mon, 13 Feb 2023 22:05:39 +0000
+Message-ID: <215482.rc1105066099@nixpkgs.nixlore.dev>
+In-Reply-To: <215482.rc1103631313@nixpkgs.nixlore.dev>
+References: <215482@nixpkgs.nixlore.dev> <215482.rc1103631313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215551#issuecomment-1428662439
-X-GitHub-Login: noisersup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215482#discussion_r1105066099
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nirs Thank you for quickly fixing this issue, it looks like it works now! Would you rather merge nix derivation at 0.6.1 and mark darwin as broken until new version or wait for your fix to be merged?
+> diff --git a/nixos/tests/k3s/default.nix b/nixos/tests/k3s/default.nix
+> @@ -1,9 +1,21 @@
+> [...]
+> +    inherit (pkgs)
+> +      k3s
+> +      k3s_1_23
+> +      k3s_1_24
+> +      k3s_1_25
+> +      k3s_1_26
+> +      ;
+> +  };
+
+> We could also `allK3s = lib.filterAttrs (n: _: lib.strings.hasPrefix "k3s_" n) pkgs;` if we wanted, right?
+
+Seems good.
