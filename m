@@ -1,29 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dhcpcd: add IPv6rs option
-Date: Mon, 13 Feb 2023 07:36:20 +0000
-Message-ID: <215493.rc1104087692@nixpkgs.nixlore.dev>
-In-Reply-To: <215493.rc1103939812@nixpkgs.nixlore.dev>
-References: <215493@nixpkgs.nixlore.dev> <215493.rc1103939812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] k3s: test all versions
+Date: Mon, 13 Feb 2023 07:48:26 +0000
+Message-ID: <215482.rc1104097202@nixpkgs.nixlore.dev>
+In-Reply-To: <215482.rc1103631313@nixpkgs.nixlore.dev>
+References: <215482@nixpkgs.nixlore.dev> <215482.rc1103631313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215493#discussion_r1104087692
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215482#discussion_r1104097202
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-> @@ -81,9 +81,12 @@ let
->          noipv6
->        ''}
->  
-> -      ${cfg.extraConfig}
-> +      ${optionalString (config.networking.enableIPv6 && cfg.IPv6rs == null && staticIPv6Addresses != [ ]) noIPv6rs}
-> +      ${optionalString (config.networking.enableIPv6 && cfg.IPv6rs == false) ''
+> diff --git a/nixos/tests/k3s/default.nix b/nixos/tests/k3s/default.nix
+> @@ -1,9 +1,21 @@
+> [...]
+> +    inherit (pkgs)
+> +      k3s
+> +      k3s_1_23
+> +      k3s_1_24
+> +      k3s_1_25
+> +      k3s_1_26
+> +      ;
+> +  };
 
-Error:
-```
-error: value is null while a Boolean was expected
-
-       at «none»:0: (source not available)
-```
+Really listing files in a directory is a performance penalty? We're not rendering a Pixar movie here... 😅
