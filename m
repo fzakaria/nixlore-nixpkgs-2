@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wgpu-utils: 0.15.0 -> 0.15.1
-Date: Mon, 13 Feb 2023 02:28:48 +0000
-Message-ID: <216105.patch.d9cf62f01235@nixpkgs.nixlore.dev>
-In-Reply-To: <216105@nixpkgs.nixlore.dev>
-References: <216105@nixpkgs.nixlore.dev>
+Subject: wireguard-tools: crosscompiled wg-quick did not have its shebang rewritten to bash
+Date: Mon, 13 Feb 2023 02:37:33 +0000
+Message-ID: <216106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216105/commits/d9cf62f01235ebb2af046eaaff786f64e5f82685
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216106
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/wgpu-utils/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/graphics/wgpu-utils/default.nix b/pkgs/tools/graphics/wgpu-utils/default.nix
-index 745640bfa228..ce445ce6a00f 100644
---- a/pkgs/tools/graphics/wgpu-utils/default.nix
-+++ b/pkgs/tools/graphics/wgpu-utils/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wgpu-utils";
--  version = "0.15.0";
-+  version = "0.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "gfx-rs";
-     repo = "wgpu";
-     rev = "v${version}";
--    hash = "sha256-Yfq85stS1FWahrwv+8hEFSAGr2eZHJ+/cuNYfIFRi3c=";
-+    hash = "sha256-MdomiE/qHpyVFlgH5wGsFDiXIp6p1wHXsAtmlo/XfEg=";
-   };
- 
--  cargoHash = "sha256-R8x3QfVWyEyz7o9Jzh+XgQKYF8HZMAPwbq847j2LfqY=";
-+  cargoHash = "sha256-83iQ/YcItRsTfp73xi5LZF8AyvyAXJCHuNWXgc1wHkM=";
- 
-   nativeBuildInputs = [
-     pkg-config
+I cross-compiled a system from x86_64-linux to aarch64-linux. It largely works, however `wg-quick` command fails with the following error:
+```
+/run/current-system/sw/bin/wg-quick: /nix/store/fk4xd1wjakvaa8rzqa9034gf2jdx5q4m-wireguard-tools-aarch64-unknown-linux-gnu-1.0.20210914/bin/.wg-quick-wrapped: /bin/bash: bad interpreter: No such file or directory
+/run/current-system/sw/bin/wg-quick: line 28: /nix/store/fk4xd1wjakvaa8rzqa9034gf2jdx5q4m-wireguard-tools-aarch64-unknown-linux-gnu-1.0.20210914/bin/.wg-quick-wrapped: Success
+```
+The `.wg-quick-wrapped` seems to have the original `#!/bin/bash` shebang, whereas the x86-native `wg-quick` has had it properly rewritten.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-build '<nixpkgs>' -A pkgsCross.aarch64-multiplatform.wireguard-tools`
+2. `head -n3 ./result/bin/.wg-quick-wrapped`
+3. Try running this `wg-quick` from an aarch machine?
+
+### Expected behavior
+
+wg-quick’s shebang is rewritten just like it is for native builds.
+
+### Additional context
+
+### Notify maintainers
+
+### Metadata
+
+Reproduction verified at https://github.com/NixOS/nixpkgs/commit/469aec905bab3be98838c7eb996ceffb2ea44404
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/216106
