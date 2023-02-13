@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Small fixups
-Date: Mon, 13 Feb 2023 00:35:28 +0000
-Message-ID: <215860.rc1103906637@nixpkgs.nixlore.dev>
+Date: Mon, 13 Feb 2023 00:40:14 +0000
+Message-ID: <215860.rc1103907595@nixpkgs.nixlore.dev>
 In-Reply-To: <215860.rc1103735010@nixpkgs.nixlore.dev>
 References: <215860@nixpkgs.nixlore.dev> <215860.rc1103735010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215860#discussion_r1103906637
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215860#discussion_r1103907595
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +      lib.maintainers.AndersonTorres
 > +    ];
 
->  The same argument can be used to discredit inherit, or any syntax sugar in any programming language.
+> The point is precisely that with is not syntatic sugar
 
-The point is precisely that `with` is not syntatic sugar. Indeed, if `with` was syntatic sugar, this discussion would not even start.
+I did not say `with` is syntactic sugar. I said `inherit` is, and what you said as an argument against `with` can also be used against `inherit` and other syntactic sugars.
 
-Further, the use of `inherit` is one of the suggestions of the ["with is an anti-pattern"](https://nix.dev/anti-patterns/language#with-attrset-expression) reference.
+> Further, the use of inherit is one of the suggestions of the ["with is an anti-pattern"](https://nix.dev/anti-patterns/language#with-attrset-expression) reference.
+
+Just to be clear, I think `inherit` is good, and that's my argument against you using `copy-paste` to discredit `with`.
