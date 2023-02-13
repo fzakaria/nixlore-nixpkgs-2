@@ -1,42 +1,17 @@
-From: "amesgen" <amesgen@amesgen.de>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] radicle-cli: add version test
-Date: Mon, 13 Feb 2023 22:01:41 +0000
-Message-ID: <216233.patch.58901b138946@nixpkgs.nixlore.dev>
-In-Reply-To: <216233@nixpkgs.nixlore.dev>
-References: <216233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: 6.0.0 -> 7.0.0
+Date: Mon, 13 Feb 2023 22:02:07 +0000
+Message-ID: <216225.c1428750907@nixpkgs.nixlore.dev>
+In-Reply-To: <216225@nixpkgs.nixlore.dev>
+References: <216225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216233/commits/58901b138946c4d8a5c967ee80f1d9eb2127e81c
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216225#issuecomment-1428750907
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/version-management/radicle-cli/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+That would be a very extreme option. I'm sure it's portable with a little care - I don't have time to do it immediately though.
 
-diff --git a/pkgs/applications/version-management/radicle-cli/default.nix b/pkgs/applications/version-management/radicle-cli/default.nix
-index 06836a19b65d..213243f1851c 100644
---- a/pkgs/applications/version-management/radicle-cli/default.nix
-+++ b/pkgs/applications/version-management/radicle-cli/default.nix
-@@ -12,6 +12,8 @@
- , AppKit
- , git
- , openssh
-+, testers
-+, radicle-cli
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -59,6 +61,10 @@ rustPlatform.buildRustPackage rec {
-     eval $(ssh-agent)
-   '';
- 
-+  passthru.tests = {
-+    version = testers.testVersion { package = radicle-cli; };
-+  };
-+
-   meta = {
-     description = "Command-line tooling for Radicle, a decentralized code collaboration network";
-     homepage = "https://radicle.xyz";
+I'm also a bit sceptical about the "high" CVSS rating, so it's not something I'd treat as ultra-urgent.
