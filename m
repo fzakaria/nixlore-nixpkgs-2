@@ -1,27 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "rvnstn" <rvnstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] treewide: Add `meta.pkgConfigModules` to a few packages
-Date: Mon, 13 Feb 2023 11:06:42 +0000
-Message-ID: <215844.rc1104316144@nixpkgs.nixlore.dev>
-In-Reply-To: <215844.rc1103933238@nixpkgs.nixlore.dev>
-References: <215844@nixpkgs.nixlore.dev> <215844.rc1103933238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] enc: init at 1.1.0
+Date: Mon, 13 Feb 2023 11:07:46 +0000
+Message-ID: <215708.rc1104317778@nixpkgs.nixlore.dev>
+In-Reply-To: <215708.rc1103173342@nixpkgs.nixlore.dev>
+References: <215708@nixpkgs.nixlore.dev> <215708.rc1103173342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215844#discussion_r1104316144
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215708#discussion_r1104317778
+X-GitHub-Login: rvnstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-> @@ -338,12 +339,33 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/tools/security/enc/default.nix b/pkgs/tools/security/enc/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +      "Qt5OpenGL"
-> +      "Qt5OpenGLExtensions"
-> +      "Qt5PrintSupport"
-> +      #"Qt5Qml"
-> +      #"Qt5QmlModels"
-> +      #"Qt5Quick"
-> +      #"Qt5QuickTest"
-> +      #"Qt5QuickWidgets"
+> +      Enc is a CLI tool for encryption, a modern and friendly alternative to GnuPG.
+> +      It is easy to use, secure by default and can encrypt and decrypt files using password or encryption keys,
+> +      manage and download keys, and sign data.
+> +      Our goal was to make encryption available to all engineers without the need to learn a lot of new words, concepts,
+> +      and commands. It is the most beginner-friendly CLI tool for encryption, and keeping it that way is our top priority.
+> +    '';
+> +    license = licenses.mit;
+> +  };
 
-We'll inevitably come back to this when changing the test to check for the completeness of the meta field. I'm not too worried about it, but next time an explanatory comment would be nice.
+Yes, thanks, fixed.
