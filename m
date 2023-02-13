@@ -1,19 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kluctl: 2.18.4 -> 2.19.0
-Date: Mon, 13 Feb 2023 16:42:57 +0000
-Message-ID: <216169.c1428267626@nixpkgs.nixlore.dev>
-In-Reply-To: <216169@nixpkgs.nixlore.dev>
-References: <216169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss: fix build parallelism
+Date: Mon, 13 Feb 2023 16:43:46 +0000
+Message-ID: <216163.r1296041162@nixpkgs.nixlore.dev>
+In-Reply-To: <216163@nixpkgs.nixlore.dev>
+References: <216163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216169#issuecomment-1428267626
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216163#pullrequestreview-1296041162
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 216169` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+The explicit buildPhase in general is not really nice like this, but let's leave that out of scope.
 
-- kluctl
+Especially the patching that doesn't belong there
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
