@@ -1,39 +1,21 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ouroboros: init at 0.19.3
-Date: Mon, 13 Feb 2023 11:07:59 +0000
-Message-ID: <216044.rc1104318145@nixpkgs.nixlore.dev>
-In-Reply-To: <216044.rc1104145168@nixpkgs.nixlore.dev>
-References: <216044@nixpkgs.nixlore.dev> <216044.rc1104145168@nixpkgs.nixlore.dev>
+Subject: Re: Deprecation of `dhclient` breaks cloud-init's network-config.
+Date: Mon, 13 Feb 2023 11:40:00 +0000
+Message-ID: <215571.c1427798409@nixpkgs.nixlore.dev>
+In-Reply-To: <215571@nixpkgs.nixlore.dev>
+References: <215571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216044#discussion_r1104318145
-X-GitHub-Login: Twey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215571#issuecomment-1427798409
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ouroboros/default.nix b/pkgs/applications/networking/ouroboros/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    fuse
-> +    libgcrypt
-> +    pkgconfig
-> +    protobuf
-> +    protobufc
-> +    systemd
-> +  ];
-> +  cmakeFlags = [ "-DSYSTEMD_UNITDIR=${placeholder "out"}/etc/systemd/system" ];
+From the opened issue. They have an [ongoing refactoring to replace their net module all together](https://github.com/canonical/cloud-init/blob/main/WIP-ONGOING-REFACTORIZATION.rst). And following what was said there, its goal is to:
 
-Looking at my system, other packages seem to be divided on the matter:
-- some install to `lib/systemd/system`
-  - mdmonitor, mdadm
-  - nix-daemon
-- some install to `etc/systemd/system`
-  - dbus
-  - polkit
-  - rtkit
-  - accounts-daemon
-- systemd itself has a bunch of services in `example/systemd/system`
-  - I assume this is a special case, probably not the one to go for
-- others have a dedicated output that is a directory containing just the unit
-  - I don't really understand why, vs having the output be the unit directly — maybe to avoid future breakage of dependents if they need to add more files (`nix-support` et cetera?)
+> shift the duty of knowing what is the correct dhcp client onto the distro classes
+
+Issue did get closed as invalid, my guess is that i said NixOS as the distro, which made it an auto-close, even if it was said to be a valid issue.
+
+Not quite sure what to make of this. As it is first said to be on the distro level to solve with the refactor, but also it is a valid problem, but also got closed as invalid.
