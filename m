@@ -1,60 +1,89 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.asyncio-dgram: disable failing test
-Date: Mon, 13 Feb 2023 17:44:22 +0000
-Message-ID: <216197.patch.a61f33281581@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.aioguardian: drop asynctest
+Date: Mon, 13 Feb 2023 17:44:23 +0000
+Message-ID: <216197.patch.e48314c8175e@nixpkgs.nixlore.dev>
 In-Reply-To: <216197@nixpkgs.nixlore.dev>
 References: <216197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216197/commits/a61f33281581ccd06b7a37ca1a5abde7b916e7c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216197/commits/e48314c8175e29cfddc5bd41227d5b6fb359af0d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add changelog to meta
 ---
- .../python-modules/asyncio-dgram/default.nix         | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../python-modules/aioguardian/default.nix     | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asyncio-dgram/default.nix b/pkgs/development/python-modules/asyncio-dgram/default.nix
-index baf4702126f9..f999cd3b3b34 100644
---- a/pkgs/development/python-modules/asyncio-dgram/default.nix
-+++ b/pkgs/development/python-modules/asyncio-dgram/default.nix
-@@ -17,20 +17,25 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/aioguardian/default.nix b/pkgs/development/python-modules/aioguardian/default.nix
+index fcbe12a11db7..83f623162962 100644
+--- a/pkgs/development/python-modules/aioguardian/default.nix
++++ b/pkgs/development/python-modules/aioguardian/default.nix
+@@ -2,7 +2,6 @@
+ , aiohttp
+ , async-timeout
+ , asyncio-dgram
+-, asynctest
+ , buildPythonPackage
+ , docutils
+ , fetchFromGitHub
+@@ -10,22 +9,24 @@
+ , pytest-aiohttp
+ , pytest-asyncio
+ , pytestCheckHook
++, pythonOlder
+ , voluptuous
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aioguardian";
+   version = "2022.10.0";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.9";
+ 
    src = fetchFromGitHub {
-     owner = "jsbronder";
+     owner = "bachya";
      repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-Eb/9JtgPT2yOlfnn5Ox8M0kcQhSlRCuX8+Rq6amki8Q=";
-+    rev = "refs/tagsv${version}";
-+    hash = "sha256-Eb/9JtgPT2yOlfnn5Ox8M0kcQhSlRCuX8+Rq6amki8Q=";
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-plgO+pyKmG0mYnFZxDcrENcuEg5AG2Og2xWipzuzyHo=";
++    hash = "sha256-plgO+pyKmG0mYnFZxDcrENcuEg5AG2Og2xWipzuzyHo=";
    };
  
+-  format = "pyproject";
+-
+   nativeBuildInputs = [
+     poetry-core
+   ];
+@@ -40,17 +41,11 @@ buildPythonPackage rec {
+ 
    nativeCheckInputs = [
--    pytest-asyncio
+     asyncio-dgram
+-    asynctest
+     pytest-aiohttp
+     pytest-asyncio
      pytestCheckHook
    ];
  
-+  checkInputs = [
-+    pytest-asyncio
-+  ];
-+
-   # OSError: AF_UNIX path too long
-   doCheck = !stdenv.isDarwin;
- 
-   disabledTests = [
-     "test_protocol_pause_resume"
-+    # TypeError: socket type must be 2
-+    "test_from_socket_bad_socket"
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace 'docutils = "<0.18"' 'docutils = "*"'
+-  '';
+-
+   disabledTestPaths = [
+     "examples/"
    ];
- 
-   pythonImportsCheck = [
-@@ -40,6 +45,7 @@ buildPythonPackage rec {
+@@ -62,10 +57,11 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "Python support for higher level Datagram";
-     homepage = "https://github.com/jsbronder/asyncio-dgram";
-+    changelog = "https://github.com/jsbronder/asyncio-dgram/blob/v${version}/ChangeLog";
+     description = " Python library to interact with Elexa Guardian devices";
+     longDescription = ''
+-      aioguardian is a Pytho3, asyncio-focused library for interacting with the
++      aioguardian is an asyncio-focused library for interacting with the
+       Guardian line of water valves and sensors from Elexa.
+     '';
+     homepage = "https://github.com/bachya/aioguardian";
++    changelog = "https://github.com/bachya/aioguardian/releases/tag/${version}";
      license = with licenses; [ mit ];
      maintainers = with maintainers; [ fab ];
    };
