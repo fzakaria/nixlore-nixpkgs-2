@@ -1,19 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xray: 1.7.2 -> 1.7.5
-Date: Mon, 13 Feb 2023 14:35:56 +0000
-Message-ID: <216102.c1428045868@nixpkgs.nixlore.dev>
-In-Reply-To: <216102@nixpkgs.nixlore.dev>
-References: <216102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c64-debugger: init at 0.64.58.6
+Date: Mon, 13 Feb 2023 14:37:17 +0000
+Message-ID: <216123.rc1104556246@nixpkgs.nixlore.dev>
+In-Reply-To: <216123.patch.a80aad7a10c3@nixpkgs.nixlore.dev>
+References: <216123@nixpkgs.nixlore.dev> <216123.patch.a80aad7a10c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216102#issuecomment-1428045868
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216123#discussion_r1104556246
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 216102` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/emulators/c64-debugger/default.nix b/pkgs/applications/emulators/c64-debugger/default.nix
+> @@ -0,0 +1,90 @@
+> +{ fetchgit, lib, pkgs, stdenv }:
 
-  1 package built:
+```suggestion
+{ lib
+, stdenv
+, fetchgit
+}:
+```
 
-- xray
+Never list `pkgs` as input.
