@@ -1,39 +1,45 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/5]_gopass:_1.15.3_=E2=86=92_1.15.4?=
-Date: Mon, 13 Feb 2023 19:53:52 +0000
-Message-ID: <216212@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/5]_gopass:_1.15.3_=E2=86=92_1.15.4?=
+Date: Mon, 13 Feb 2023 19:53:53 +0000
+Message-ID: <216212.patch.c7ddec6e176d@nixpkgs.nixlore.dev>
+In-Reply-To: <216212@nixpkgs.nixlore.dev>
+References: <216212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216212/commits/c7ddec6e176d19ec2d6369806e6b42ef63606ce1
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-[Changelog](https://github.com/gopasspw/gopass/releases)
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216212
-base-commit: c88d7615bcd9989a5871d862dbdb7d3d42e07c61
+ pkgs/tools/security/gopass/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/gopass/default.nix b/pkgs/tools/security/gopass/default.nix
+index c4e910aa0352..7f7a18534734 100644
+--- a/pkgs/tools/security/gopass/default.nix
++++ b/pkgs/tools/security/gopass/default.nix
+@@ -13,18 +13,18 @@
+ 
+ buildGoModule rec {
+   pname = "gopass";
+-  version = "1.15.3";
++  version = "1.15.4";
+ 
+   nativeBuildInputs = [ installShellFiles makeWrapper ];
+ 
+   src = fetchFromGitHub {
+     owner = "gopasspw";
+-    repo = pname;
++    repo = "gopass";
+     rev = "v${version}";
+-    hash = "sha256-xXXlpr+qwks+hWTPMu9xJVIamLriipzm0XQqOpg8Ipw=";
++    hash = "sha256-Jm5H36DI6Mqdnm34+GUMEYxEefXLxgnwWo4fhKOayxY=";
+   };
+ 
+-  vendorHash = "sha256-Tb7eIv2G/VfRP1J6taJjAOtZQakA2pcocZ9kZemcZo0=";
++  vendorHash = "sha256-IJSEU6a3AhA/cVTWXhVtNtvA/D0hyRlqL7pec1Tlyio=";
+ 
+   subPackages = [ "." ];
+ 
