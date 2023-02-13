@@ -1,41 +1,67 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] recoll: wrap some input handlers with extra deps
-Date: Mon, 13 Feb 2023 03:36:01 +0000
-Message-ID: <216114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] recoll: wrap some input handlers with extra deps
+Date: Mon, 13 Feb 2023 03:36:02 +0000
+Message-ID: <216114.patch.961892a085ca@nixpkgs.nixlore.dev>
+In-Reply-To: <216114@nixpkgs.nixlore.dev>
+References: <216114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216114/commits/961892a085caa26beaf5e571433dc3a934b69718
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add some extra wrapping to Recoll to fix the image and audio handlers.
-
-###### Things done
-
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216114
-base-commit: a7b30f3ea9fb0616583832517c30cc7330f96054
+ pkgs/applications/search/recoll/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
+index c037e41d74c6..09ad299d10de 100644
+--- a/pkgs/applications/search/recoll/default.nix
++++ b/pkgs/applications/search/recoll/default.nix
+@@ -19,7 +19,9 @@
+ , libwpd
+ , libxslt
+ , lyx
++, makeWrapper
+ , perl
++, perlPackages
+ , pkg-config
+ , poppler_utils
+ , python3Packages
+@@ -66,6 +68,7 @@ mkDerivation rec {
+     file
+     pkg-config
+     python3Packages.setuptools
++    makeWrapper
+     which
+   ];
+ 
+@@ -73,6 +76,7 @@ mkDerivation rec {
+     bison
+     chmlib
+     python3Packages.python
++    python3Packages.mutagen
+     xapian
+     zlib
+   ] ++ lib.optional withGui [
+@@ -111,6 +115,10 @@ mkDerivation rec {
+         substituteInPlace $f --replace /usr/bin/perl   ${lib.getBin perl}/bin/perl
+       fi
+     done
++    wrapProgram $out/share/recoll/filters/rclaudio.py \
++      --prefix PYTHONPATH : $PYTHONPATH
++    wrapProgram $out/share/recoll/filters/rclimg \
++      --prefix PERL5LIB : "${with perlPackages; makeFullPerlPath [ ImageExifTool ]}"
+   '' + lib.optionalString stdenv.isLinux ''
+     substituteInPlace  $f --replace '"lyx"' '"${lib.getBin lyx}/bin/lyx"'
+   '' + lib.optionalString (stdenv.isDarwin && withGui) ''
+@@ -130,6 +138,6 @@ mkDerivation rec {
+     changelog = "https://www.lesbonscomptes.com/recoll/pages/release-${version}.html";
+     license = licenses.gpl2Plus;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ jcumming ];
++    maintainers = with maintainers; [ jcumming ehmry ];
+   };
+ }
