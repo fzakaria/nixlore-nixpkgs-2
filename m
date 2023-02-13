@@ -1,111 +1,179 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] graalvmCEPackages.ruby-installable-svm: init at 22.3.1
-Date: Mon, 13 Feb 2023 21:37:36 +0000
-Message-ID: <216228.patch.140046c4225a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] graalvmCEPackages.buildGraalvmProduct: add passthru.graalvmPhases
+Date: Mon, 13 Feb 2023 21:37:37 +0000
+Message-ID: <216228.patch.acf85793075f@nixpkgs.nixlore.dev>
 In-Reply-To: <216228@nixpkgs.nixlore.dev>
 References: <216228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216228/commits/140046c4225a8bc349a1e9241f3666b739d5b5b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216228/commits/acf85793075f03d54d6639abc3dd02503f7c8499
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This way it is easier to differentiate between phases running in the
+`buildGraalvmProduct` and `buildGraalvm`.
 ---
- .../graalvm/community-edition/default.nix        | 16 ++++++++++++++++
- .../community-edition/llvm-installable-svm.nix   |  2 +-
- .../community-edition/ruby-installable-svm.nix   |  7 ++++++-
- 3 files changed, 23 insertions(+), 2 deletions(-)
+ .../community-edition/buildGraalvm.nix        |  6 ++--
+ .../community-edition/buildGraalvmProduct.nix | 30 +++++++++++++------
+ .../llvm-installable-svm.nix                  |  2 +-
+ .../native-image-installable-svm.nix          |  4 +--
+ .../python-installable-svm.nix                |  2 +-
+ .../ruby-installable-svm.nix                  |  2 +-
+ .../wasm-installable-svm.nix                  |  2 +-
+ 7 files changed, 30 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/compilers/graalvm/community-edition/default.nix b/pkgs/development/compilers/graalvm/community-edition/default.nix
-index 616e73554748..1de27fc0d50b 100644
---- a/pkgs/development/compilers/graalvm/community-edition/default.nix
-+++ b/pkgs/development/compilers/graalvm/community-edition/default.nix
-@@ -37,6 +37,7 @@ rec {
-       llvm-installable-svm-java17
-       native-image-installable-svm-java11
-       python-installable-svm-java11
-+      ruby-installable-svm-java11
-       wasm-installable-svm-java11
-     ];
-   };
-@@ -59,6 +60,13 @@ rec {
-     src = fetchurl (source "python-installable-svm" javaVersion);
-   };
+diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
+index 3a72aa72cd72..a3dc2691830a 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
+@@ -23,10 +23,10 @@
+ let
+   runtimeLibraryPath = lib.makeLibraryPath
+     ([ cups ] ++ lib.optionals gtkSupport [ cairo glib gtk3 ]);
+-  mapProducts = key: default: (map (p: p.${key} or default) products);
++  mapProducts = key: default: (map (p: p.graalvmPhases.${key} or default) products);
+   concatProducts = key: lib.concatStringsSep "\n" (mapProducts key "");
  
-+  ruby-installable-svm-java11 = callPackage ./ruby-installable-svm.nix rec {
-+    javaVersion = "11";
-+    version = "22.3.1";
-+    src = fetchurl (source "ruby-installable-svm" javaVersion);
-+    llvm-installable-svm = llvm-installable-svm-java11;
-+  };
-+
-   wasm-installable-svm-java11 = callPackage ./wasm-installable-svm.nix rec {
-     javaVersion = "11";
-     version = "22.3.1";
-@@ -79,6 +87,7 @@ rec {
-       llvm-installable-svm-java17
-       native-image-installable-svm-java17
-       python-installable-svm-java17
-+      ruby-installable-svm-java17
-       wasm-installable-svm-java17
-     ];
-   };
-@@ -101,6 +110,13 @@ rec {
-     src = fetchurl (source "python-installable-svm" javaVersion);
-   };
+-  graalvmXXX-ce = stdenv.mkDerivation (args // {
++  graalvmXXX-ce = stdenv.mkDerivation ({
+     pname = "graalvm${javaVersion}-ce";
  
-+  ruby-installable-svm-java17 = callPackage ./ruby-installable-svm.nix rec {
-+    javaVersion = "17";
-+    version = "22.3.1";
-+    src = fetchurl (source "ruby-installable-svm" javaVersion);
-+    llvm-installable-svm = llvm-installable-svm-java17;
-+  };
-+
-   wasm-installable-svm-java17 = callPackage ./wasm-installable-svm.nix rec {
-     javaVersion = "17";
-     version = "22.3.1";
+     unpackPhase = ''
+@@ -146,5 +146,5 @@ let
+       mainProgram = "java";
+       maintainers = with maintainers; teams.graalvm-ce.members ++ [ ];
+     } // meta);
+-  });
++  } // (builtins.removeAttrs args [ "javaVersion" "meta" "products" ]));
+ in graalvmXXX-ce
+diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix
+index 5ec1b4062777..de1f75249e47 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix
+@@ -9,13 +9,14 @@
+ }:
+ { product
+ , javaVersion
+-, extraNativeBuildInputs ? [ ]
+ , extraBuildInputs ? [ ]
++, extraNativeBuildInputs ? [ ]
++, graalvmPhases ? { }
+ , meta ? { }
+ , passthru ? { }
+ , ... } @ args:
+ 
+-stdenv.mkDerivation (args // {
++stdenv.mkDerivation ({
+   pname = "${product}-java${javaVersion}";
+ 
+   nativeBuildInputs = [ perl unzip makeWrapper ]
+@@ -56,16 +57,27 @@ stdenv.mkDerivation (args // {
+   dontInstall = true;
+   dontBuild = true;
+   dontStrip = true;
+-  # installCheckPhase is going to run in GraalVM main derivation (see buildGraalvm.nix)
+-  # to make sure that it has everything it needs to run correctly.
+-  # Other hooks like fixupPhase/installPhase are also going to run there for the
+-  # same reason.
+-  doInstallCheck = false;
+ 
+-  passthru = { inherit product; } // passthru;
++  passthru = {
++    inherit product javaVersion;
++    # build phases that are going to run during GraalVM derivation build,
++    # since they depend in having the fully setup GraalVM environment
++    # e.g.: graalvmPhases.installCheckPhase will run the checks only after
++    # GraalVM+products is build
++    # see buildGraalvm.nix file for the available phases
++    inherit graalvmPhases;
++  } // passthru;
+ 
+   meta = with lib; ({
+     inherit (graalvm-ce.meta) homepage license sourceProvenance maintainers platforms;
+     description = "High-Performance Polyglot VM (Product: ${product})";
+   } // meta);
+-})
++} // (builtins.removeAttrs args [
++  "product"
++  "javaVersion"
++  "extraBuildInputs"
++  "extraNativeBuildInputs"
++  "graalvmPhases"
++  "meta"
++  "passthru"
++]))
 diff --git a/pkgs/development/compilers/graalvm/community-edition/llvm-installable-svm.nix b/pkgs/development/compilers/graalvm/community-edition/llvm-installable-svm.nix
-index 7c2fc8e49916..c831d8119877 100644
+index c831d8119877..96b9ee9635a5 100644
 --- a/pkgs/development/compilers/graalvm/community-edition/llvm-installable-svm.nix
 +++ b/pkgs/development/compilers/graalvm/community-edition/llvm-installable-svm.nix
+@@ -15,7 +15,7 @@ graalvmCEPackages.buildGraalvmProduct rec {
+   '';
+ 
+   # TODO: improve this test
+-  installCheckPhase = ''
++  graalvmPhases.installCheckPhase = ''
+     echo "Testing llvm"
+     $out/bin/lli --help
+   '';
+diff --git a/pkgs/development/compilers/graalvm/community-edition/native-image-installable-svm.nix b/pkgs/development/compilers/graalvm/community-edition/native-image-installable-svm.nix
+index 393a226df19c..6d1c58d4b114 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/native-image-installable-svm.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/native-image-installable-svm.nix
+@@ -27,14 +27,14 @@ graalvmCEPackages.buildGraalvmProduct rec {
+   inherit src javaVersion version;
+   product = "native-image-installable-svm";
+ 
+-  postInstall = lib.optionalString stdenv.isLinux ''
++  graalvmPhases.postInstall = lib.optionalString stdenv.isLinux ''
+     wrapProgram $out/bin/native-image \
+       --prefix PATH : ${binPath} \
+       ${lib.concatStringsSep " "
+         (map (l: "--add-flags '-H:CLibraryPath=${l}/lib'") cLibs)}
+   '';
+ 
+-  installCheckPhase = ''
++  graalvmPhases.installCheckPhase = ''
+     echo "Ahead-Of-Time compilation"
+     $out/bin/native-image -H:-CheckToolchain -H:+ReportExceptionStackTraces HelloWorld
+     ./helloworld | fgrep 'Hello World'
+diff --git a/pkgs/development/compilers/graalvm/community-edition/python-installable-svm.nix b/pkgs/development/compilers/graalvm/community-edition/python-installable-svm.nix
+index 50821f79efc4..43d6e85ef560 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/python-installable-svm.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/python-installable-svm.nix
 @@ -10,7 +10,7 @@ graalvmCEPackages.buildGraalvmProduct rec {
    inherit src javaVersion version;
-   product = "llvm-installable-svm";
+   product = "python-installable-svm";
  
--  preFixup = ''
-+  postUnpack = ''
-     ln -s $out/languages/llvm/native/lib/*.so $out/lib
-   '';
- 
+-  installCheckPhase = ''
++  graalvmPhases.installCheckPhase = ''
+     echo "Testing GraalPython"
+     $out/bin/graalpy -c 'print(1 + 1)'
+     echo '1 + 1' | $out/bin/graalpy
 diff --git a/pkgs/development/compilers/graalvm/community-edition/ruby-installable-svm.nix b/pkgs/development/compilers/graalvm/community-edition/ruby-installable-svm.nix
-index 50ee59927bf6..4d00ef43c685 100644
+index 4d00ef43c685..e7f8f157db9e 100644
 --- a/pkgs/development/compilers/graalvm/community-edition/ruby-installable-svm.nix
 +++ b/pkgs/development/compilers/graalvm/community-edition/ruby-installable-svm.nix
-@@ -6,13 +6,17 @@
- , musl
- , src
- , version
-+, llvm-installable-svm
- }:
- 
- graalvmCEPackages.buildGraalvmProduct rec {
-   inherit src javaVersion version;
-   product = "ruby-installable-svm";
- 
--  extraBuildInputs = [ openssl ];
-+  extraBuildInputs = [
-+    llvm-installable-svm
-+    openssl
-+  ];
- 
-   preFixup = ''
-     patchelf $out/languages/ruby/lib/mri/openssl.so \
-@@ -26,5 +30,6 @@ graalvmCEPackages.buildGraalvmProduct rec {
-     export LANG=C
-     export LC_ALL=C
-     $out/bin/ruby -e 'puts(1 + 1)'
-+    echo '1 + 1' | $out/bin/irb
+@@ -24,7 +24,7 @@ graalvmCEPackages.buildGraalvmProduct rec {
+       --replace-needed libcrypto.so.10 libcrypto.so
    '';
- }
+ 
+-  installCheckPhase = ''
++  graalvmPhases.installCheckPhase = ''
+     echo "Testing TruffleRuby"
+     # Hide warnings about wrong locale
+     export LANG=C
+diff --git a/pkgs/development/compilers/graalvm/community-edition/wasm-installable-svm.nix b/pkgs/development/compilers/graalvm/community-edition/wasm-installable-svm.nix
+index 6cf6cdb1d6ed..9a5bef7c1e35 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/wasm-installable-svm.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/wasm-installable-svm.nix
+@@ -12,7 +12,7 @@ graalvmCEPackages.buildGraalvmProduct rec {
+   product = "wasm-installable-svm";
+ 
+   # TODO: improve this test
+-  installCheckPhase = ''
++  graalvmPhases.installCheckPhase = ''
+     echo "Testing wasm"
+     $out/bin/wasm --help
+   '';
