@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gci: 0.9.0 -> 0.9.1
-Date: Mon, 13 Feb 2023 01:27:26 +0000
-Message-ID: <215948.merged.1676251646@nixpkgs.nixlore.dev>
-In-Reply-To: <215948@nixpkgs.nixlore.dev>
-References: <215948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-22.11] GNOME updates
+Date: Mon, 13 Feb 2023 01:32:19 +0000
+Message-ID: <215722.merged.1676251939@nixpkgs.nixlore.dev>
+In-Reply-To: <215722@nixpkgs.nixlore.dev>
+References: <215722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215948
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215722
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70521fef917db8232535689b7ac95d00bdfae09b.
+Merged into release-22.11 as e5e7f4874104160e1ed0181f3499ccb4c2b1fad1.
