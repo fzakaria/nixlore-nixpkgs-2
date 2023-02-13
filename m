@@ -1,51 +1,19 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: yarn2nix: mkYarnPackage: ln: failed to create symbolic link - File exists
-Date: Mon, 13 Feb 2023 18:06:14 +0000
-Message-ID: <216200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdmr: fix eval with aliases disabled
+Date: Mon, 13 Feb 2023 18:07:43 +0000
+Message-ID: <216196.c1428420315@nixpkgs.nixlore.dev>
+In-Reply-To: <216196@nixpkgs.nixlore.dev>
+References: <216196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216200
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216196#issuecomment-1428420315
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`yarn2nix.mkYarnPackage` fails at creating the symlink because of a filename collision
+> Going to test the pr with hardware later today or tomorrow ^^
 
-https://github.com/NixOS/nixpkgs/blob/3865c1767bb117eebdd233e0e56b82b66c828dce/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix#L345
+This shouldn't actually change the package at all — it's the same input, just being referred to with a different name.  (Although it will cause a rebuild, since I changed the order of the inputs to maintain alphabetical ordering.)
 
-### Reproduce
-
-```sh
-cd nixpkgs
-git fetch https://github.com/milahu/nixpkgs yarn2nix-bug-repro-ln-failed:yarn2nix-bug-repro-ln-failed --depth 7
-git checkout yarn2nix-bug-repro-ln-failed
-git checkout HEAD^ # make it fail
-nix-build . -A gdbgui
-```
-
-error:
-
-```
-ln: failed to create symbolic link 'node_modules/gdbgui/gdbgui': File exists
-```
-
-### Quickfix
-
-ignore the error, assume both folders are identical
-
-```diff
--        ln -s "deps/${pname}" "node_modules/${pname}"
-+        ln -s "deps/${pname}" "node_modules/${pname}" || true
-```
-
-### Maintainers
-
-git blame: @WilliButz @moretea 
-
-### Metadata
-
-nixpkgs version 2b34f950744ce16fa7e97dad362cda680f59fa4b
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/216200
+And we don't really have a couple of days to wait here, unfortunately.  If a package doesn't evaluate at all, it blocks the nixos-unstable channel from updating entirely, so no updates can go through until it's fixed.  So this needs to be merged pretty much right away.
