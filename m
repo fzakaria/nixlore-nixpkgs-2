@@ -1,27 +1,27 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Add fastai
-Date: Mon, 13 Feb 2023 03:48:55 +0000
-Message-ID: <215614.rc1103969830@nixpkgs.nixlore.dev>
-In-Reply-To: <215614.rc1103668414@nixpkgs.nixlore.dev>
-References: <215614@nixpkgs.nixlore.dev> <215614.rc1103668414@nixpkgs.nixlore.dev>
+Date: Mon, 13 Feb 2023 04:07:40 +0000
+Message-ID: <215614.rc1103977428@nixpkgs.nixlore.dev>
+In-Reply-To: <215614.rc1103667581@nixpkgs.nixlore.dev>
+References: <215614@nixpkgs.nixlore.dev> <215614.rc1103667581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215614#discussion_r1103969830
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215614#discussion_r1103977428
+X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fastai/default.nix b/pkgs/development/python-modules/fastai/default.nix
-> @@ -0,0 +1,53 @@
-> +{ lib
-> +, buildPythonPackage
-> +, fetchPypi
-> +, fastprogress
-> +, fastcore
-> +, fastdownload
-> +, torchvision-bin
+> diff --git a/pkgs/development/python-modules/execnb/default.nix b/pkgs/development/python-modules/execnb/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +, ipython
+> +, pythonOlder
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "execnb";
+> +  version = "0.1.4";
+> +  disabled = pythonOlder "3.6";
 
-Hmm, torchvision-bin doesn't seem correct.
-
-The default `torch` package doesn't depend on CUDA (see `torchWithCuda`).  However, for license reasons  `torchWithCuda` and any packages depending on it won't be built on Hydra.  Probably it's best to either (a) depend on `torch` and then users can override to set `torch = torch{With/Without}Cuda` or (b) depend on a `torch` only in `buildInputs` and let users choose which torch is present at runtime (as with `torchmetrics`) but I don't know which is preferable.
+just out of curocity, what's the benefits to build with an explicit format.  couldn't find more information on format in nixpkgs manual.
