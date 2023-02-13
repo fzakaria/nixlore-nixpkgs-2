@@ -1,15 +1,17 @@
-From: "Detegr" <Detegr@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c64-debugger: init at 0.64.58.6
-Date: Mon, 13 Feb 2023 15:45:38 +0000
-Message-ID: <216123.c1428169993@nixpkgs.nixlore.dev>
-In-Reply-To: <216123@nixpkgs.nixlore.dev>
-References: <216123@nixpkgs.nixlore.dev>
+Subject: Re: Retire committers who haven't contributed since 2022-01-01 (RFC55)
+Date: Mon, 13 Feb 2023 15:47:32 +0000
+Message-ID: <216177.c1428172896@nixpkgs.nixlore.dev>
+In-Reply-To: <216177@nixpkgs.nixlore.dev>
+References: <216177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216123#issuecomment-1428169993
-X-GitHub-Login: Detegr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216177#issuecomment-1428172896
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applied suggested changes.
+Mentioning, because I was told editing the top post would possibly not issue mention.
+
+@aycanirican @basvandijk @cleverca22 @cpages @falsifian @lilyball @LnL7 @nbp @obadz
