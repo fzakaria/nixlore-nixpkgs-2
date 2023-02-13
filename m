@@ -1,154 +1,243 @@
 From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ida-free: init at 8.2.230124
-Date: Mon, 13 Feb 2023 10:44:38 +0000
-Message-ID: <216145.patch.c308fb5c1f6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ida-free: add update script
+Date: Mon, 13 Feb 2023 10:44:39 +0000
+Message-ID: <216145.patch.1ecafc1a7a4c@nixpkgs.nixlore.dev>
 In-Reply-To: <216145@nixpkgs.nixlore.dev>
 References: <216145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216145/commits/c308fb5c1f6babfbb9753b0e8bcfd799e94a06a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216145/commits/1ecafc1a7a4cace79d7a72f638b09dbbdbdd1457
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/analysis/ida-free/default.nix       | 115 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 2 files changed, 117 insertions(+)
- create mode 100644 pkgs/development/tools/analysis/ida-free/default.nix
+ .../tools/analysis/ida-free/default.nix       |  14 +-
+ .../tools/analysis/ida-free/src.json          |  30 ++++
+ .../tools/analysis/ida-free/update.sh         | 151 ++++++++++++++++++
+ 3 files changed, 191 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/tools/analysis/ida-free/src.json
+ create mode 100755 pkgs/development/tools/analysis/ida-free/update.sh
 
 diff --git a/pkgs/development/tools/analysis/ida-free/default.nix b/pkgs/development/tools/analysis/ida-free/default.nix
-new file mode 100644
-index 000000000000..6add0fb2c560
---- /dev/null
+index 6add0fb2c560..e8d69678ec9a 100644
+--- a/pkgs/development/tools/analysis/ida-free/default.nix
 +++ b/pkgs/development/tools/analysis/ida-free/default.nix
-@@ -0,0 +1,115 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, libGL
-+, zlib
-+, libsecret
-+, libunwind
-+, libxkbcommon
-+, glib
-+, makeWrapper
-+, openssl
-+, xorg
-+, dbus
-+, fontconfig
-+, freetype
-+, makeDesktopItem
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "ida-free";
-+  version = "8.2.230124";
+@@ -15,13 +15,19 @@
+ , freetype
+ , makeDesktopItem
+ }:
 +
-+  src = fetchurl {
-+    url = "https://web.archive.org/web/20230213091148if_/https://out7.hex-rays.com/files/idafree82_linux.run";
-+    sha256 = "sha256-pcyb8M39FJVsWUAQiXy17nOtVUhPkPsE24YqhK9rK58=";
-+  };
 +
-+  icon = fetchurl {
-+    urls = [
-+      "https://www.hex-rays.com/products/ida/news/8_1/images/icon_free.png"
-+      "https://web.archive.org/web/20221105181231if_/https://hex-rays.com/products/ida/news/8_1/images/icon_free.png"
-+    ];
-+    sha256 = "sha256-widkv2VGh+eOauUK/6Sz/e2auCNFAsc8n9z0fdrSnW0=";
-+  };
++let
++  srcInfo = (builtins.fromJSON (builtins.readFile ./src.json)).${stdenv.hostPlatform.system}
++    or (throw "ida-free is not available for the platform ${stdenv.hostPlatform.system}");
++in
 +
-+  desktopItem = makeDesktopItem {
-+    name = pname;
-+    exec = "ida64";
-+    icon = icon;
-+    comment = "Freeware version of the world's smartest and most feature-full disassembler";
-+    desktopName = "IDA Free";
-+    genericName = "Interactive Disassembler";
-+    categories = [ "Development" ];
-+  };
-+
-+  ldLibraryPath = lib.makeLibraryPath [
-+    stdenv.cc.cc
-+    zlib
-+    glib
-+    xorg.libXi
-+    xorg.libxcb
-+    xorg.libXrender
-+    xorg.libXau
-+    xorg.libX11
-+    xorg.libSM
-+    xorg.libICE
-+    xorg.libXext
-+    xorg.xcbutilwm
-+    xorg.xcbutilimage
-+    xorg.xcbutilkeysyms
-+    xorg.xcbutilrenderutil
-+    libsecret
-+    libunwind
-+    libxkbcommon
-+    openssl
-+    dbus
-+    fontconfig
-+    freetype
-+    libGL
-+  ];
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  dontUnpack = true;
-+  dontStrip = true;
-+  dontPatchELF = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    IDADIR=$out/opt/${pname}
-+
-+    install -d $IDADIR $out/bin $out/share/applications
-+
-+    # Invoke the installer with the dynamic loader directly, avoiding the need
-+    # to copy it to fix permissions and patch the executable.
-+    $(cat $NIX_CC/nix-support/dynamic-linker) ${src} \
-+      --mode unattended --prefix $IDADIR --installpassword ""
-+
-+    rm $IDADIR/[Uu]ninstall*
-+
-+    for bb in ida64 assistant; do
-+      patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) $IDADIR/$bb
-+      wrapProgram \
-+        $IDADIR/$bb \
-+        --set LD_LIBRARY_PATH "$IDADIR:${ldLibraryPath}" \
-+        --set QT_PLUGIN_PATH "$IDADIR/plugins/platforms"
-+    done
-+
-+    ln -s $IDADIR/ida64 $out/bin/ida64
-+
-+    cp $desktopItem/share/applications/* $out/share/applications
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Freeware version of the world's smartest and most feature-full disassembler";
-+    homepage = "https://hex-rays.com/ida-free/";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ lourkeur ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "ida64";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 91450b149754..c9981b76ed7e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17940,6 +17940,8 @@ with pkgs;
+ stdenv.mkDerivation rec {
+-  pname = "ida-free";
+-  version = "8.2.230124";
++    pname = "ida-free";
++  inherit (srcInfo) version;
  
-   iconnamingutils = callPackage ../development/tools/misc/icon-naming-utils { };
- 
-+  ida-free = callPackage ../development/tools/analysis/ida-free { };
-+
-   ikos = callPackage ../development/tools/analysis/ikos {
-     inherit (llvmPackages_9) stdenv clang llvm;
+   src = fetchurl {
+-    url = "https://web.archive.org/web/20230213091148if_/https://out7.hex-rays.com/files/idafree82_linux.run";
+-    sha256 = "sha256-pcyb8M39FJVsWUAQiXy17nOtVUhPkPsE24YqhK9rK58=";
++    inherit (srcInfo) url hash;
    };
+ 
+   icon = fetchurl {
+diff --git a/pkgs/development/tools/analysis/ida-free/src.json b/pkgs/development/tools/analysis/ida-free/src.json
+new file mode 100644
+index 000000000000..a902cc4b8cfe
+--- /dev/null
++++ b/pkgs/development/tools/analysis/ida-free/src.json
+@@ -0,0 +1,30 @@
++{
++  "armv7a-darwin": {
++    "contentLength": 78445250,
++    "hash": "sha256:b77a56913d669240b53f1cfd2deec20c3f4b00cbf286bedae46172e11f06431a",
++    "lastModified": "2023-01-24T14:55:09+0000",
++    "url": "https://out7.hex-rays.com/files/arm_idafree82_mac.app.zip",
++    "version": "8.2.230124"
++  },
++  "x86_64-darwin": {
++    "contentLength": 76193658,
++    "hash": "sha256:60cd970c6aa01e14f488ef28c6017eca28bf447509f40176a1a982bb8e90f12a",
++    "lastModified": "2023-01-24T14:55:11+0000",
++    "url": "https://out7.hex-rays.com/files/idafree82_mac.app.zip",
++    "version": "8.2.230124"
++  },
++  "x86_64-linux": {
++    "contentLength": 86388748,
++    "hash": "sha256:a5cc9bf0cdfd14956c594010897cb5ee73ad55484f90fb04db862a84af6b2b9f",
++    "lastModified": "2023-01-24T14:55:10+0000",
++    "url": "https://out7.hex-rays.com/files/idafree82_linux.run",
++    "version": "8.2.230124"
++  },
++  "x86_64-windows": {
++    "contentLength": 99596744,
++    "hash": "sha256:2289a03c9f2f2c2fa3de86453139302108a32abf3b98d27267b2c9bfa48056cf",
++    "lastModified": "2023-01-24T14:55:13+0000",
++    "url": "https://out7.hex-rays.com/files/idafree82_windows.exe",
++    "version": "8.2.230124"
++  }
++}
+diff --git a/pkgs/development/tools/analysis/ida-free/update.sh b/pkgs/development/tools/analysis/ida-free/update.sh
+new file mode 100755
+index 000000000000..10b109a1e790
+--- /dev/null
++++ b/pkgs/development/tools/analysis/ida-free/update.sh
+@@ -0,0 +1,151 @@
++#! /usr/bin/env nix-shell
++#! nix-shell -i bash -p bash coreutils curl jq
++
++urls=()
++urls+=(https://out7.hex-rays.com/files/idafree82_windows.exe)
++urls+=(https://out7.hex-rays.com/files/idafree82_linux.run)
++urls+=(https://out7.hex-rays.com/files/idafree82_mac.app.zip)
++urls+=(https://out7.hex-rays.com/files/arm_idafree82_mac.app.zip)
++
++hashPrefix=sha256:
++
++cd "$(dirname "$0")"
++
++source_json_file=src.json
++
++old_source_json='{}'
++if [ -e $source_json_file ]; then
++    # parse old source info
++    old_source_json="$(< $source_json_file)"
++fi
++
++new_source_json="$old_source_json"
++
++# parse hashes
++if true; then
++html=$(curl -s https://hex-rays.com/ida-free/)
++else
++html=$(cat <<'EOF'
++test
++https://hex-rays.com/ida-free/
++b77a56913d669240b53f1cfd2deec20c3f4b00cbf286bedae46172e11f06431a  arm_idafree82_mac.app.zip
++a5cc9bf0cdfd14956c594010897cb5ee73ad55484f90fb04db862a84af6b2b9f  idafree82_linux.run
++60cd970c6aa01e14f488ef28c6017eca28bf447509f40176a1a982bb8e90f12a  idafree82_mac.app.zip
++2289a03c9f2f2c2fa3de86453139302108a32abf3b98d27267b2c9bfa48056cf  idafree82_windows.exe
++EOF
++)
++fi
++
++hash_regex='[0-9a-f]{64}' # sha256base16
++
++hashes_raw=$(echo "$html" | grep -E "^$hash_regex  [a-z0-9_.]*idafree[a-z0-9_.]+\.(run|zip|exe)$")
++
++echo "hashes_raw:"
++echo "$hashes_raw"
++
++declare -A hashes
++while read line; do
++    sha256base16=$(echo "$line" | sed -E "s/^($hash_regex)  (.+)$/\1/")
++    file=$(echo "$line" | sed -E "s/^($hash_regex)  (.+)$/\2/")
++    hashes[$file]=$sha256base16
++done <<< "$hashes_raw"
++
++for url in "${urls[@]}"; do
++    file=$(basename "$url")
++
++    # parse platform from $file
++    # arm_idafree82_mac.app.zip
++    if echo "$file" | grep -qE '^arm_idafree[0-9]+_mac.app.zip$'; then
++        platform=armv7a-darwin
++    # idafree82_mac.app.zip
++    elif echo "$file" | grep -qE '^idafree[0-9]+_mac.app.zip$'; then
++        platform=x86_64-darwin
++    # idafree82_linux.run
++    elif echo "$file" | grep -qE '^idafree[0-9]+_linux.run$'; then
++        platform=x86_64-linux
++    # idafree82_windows.exe
++    elif echo "$file" | grep -qE '^idafree[0-9]+_windows.exe$'; then
++        platform=x86_64-windows
++    else
++        platform=fixme-unknown-platform-of-file-$file
++    fi
++
++    sha256base16=${hashes[$file]}
++    hash="$hashPrefix$sha256base16"
++    hashOld="$(echo "$old_source_json" | jq -r '.[$platform].hash' --arg platform "$platform")"
++    #sha256base16Old=${hashOld/$hashPrefix/}
++
++    if [[ "$hash" == "$hashOld" ]]
++    then
++        echo "source is up-to-date (same hash)"
++        continue
++    fi
++
++    echo "hash changed:"
++    echo "-hash: $hashOld"
++    echo "+hash: $hash"
++
++    contentLengthOld="$(echo "$old_source_json" | jq -r '.[$platform].contentLength' --arg platform "$platform")"
++    lastModifiedOld="$(echo "$old_source_json" | jq -r '.[$platform].lastModified' --arg platform "$platform")"
++
++    echo fetching headers
++    headers=$(curl -s -I $url | tr -d $'\r')
++    contentLength=$(echo "$headers" | grep "^Content-Length:" | tail -n1)
++    contentLength=''${contentLength:16}
++    lastModified=$(echo "$headers" | grep "^Last-Modified:" | tail -n1)
++    lastModified=''${lastModified:15}
++
++    versionDate=$(date --utc -d"$lastModified" +%y%m%d)
++    lastModified=$(date --utc -d"$lastModified" +"%FT%T%z") # "iso strict" format
++
++    # parse version from $file
++    versionNumber=$(echo "$file" | sed -E 's/^.*idafree([0-9])([0-9])_.*$/\1.\2/')
++
++    version="$versionNumber.$versionDate"
++
++    echo "$lastModified $url"
++
++    # hash changed
++    if false; then
++    if [[ "$contentLengthOld" == "$contentLength" && "$lastModifiedOld" == "$lastModified" ]]
++    then
++        echo "source is up-to-date"
++        continue
++    fi
++    fi
++
++    #echo "original url changed:"
++    if [[ "$contentLengthOld" != "$contentLength" ]]; then
++        echo "-Content-Length: $contentLengthOld"
++        echo "+Content-Length: $contentLength"
++    fi
++    if [[ "$lastModifiedOld" != "$lastModified" ]]; then
++        echo "-Last-Modified: $lastModifiedOld"
++        echo "+Last-Modified: $lastModified"
++    fi
++
++    # update source info
++    new_source_json="$(
++        echo "$new_source_json" | jq --sort-keys --slurp '
++            [.[0], {
++                ($platform): {
++                    "url": $url,
++                    "hash": $hash,
++                    "version": $version,
++                    "contentLength": $contentLength,
++                    "lastModified": $lastModified
++                }
++            }] | add
++        ' \
++        --argjson contentLength "$contentLength" \
++        --arg lastModified "$lastModified" \
++        --arg hash "$hash" \
++        --arg version "$version" \
++        --arg platform "$platform" \
++        --arg url "$url" \
++    )"
++
++done
++
++echo updating $source_json_file
++echo "$new_source_json" >$source_json_file
