@@ -1,15 +1,27 @@
-From: "aaronArinder" <aaronArinder@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] `rover` 0.5.1 -> 0.11.0, with darwin support
-Date: Sun, 12 Feb 2023 22:14:42 +0000
-Message-ID: <215180.c1427146399@nixpkgs.nixlore.dev>
-In-Reply-To: <215180@nixpkgs.nixlore.dev>
-References: <215180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/imaginary: init
+Date: Mon, 13 Feb 2023 00:48:03 +0000
+Message-ID: <215222.rc1103909178@nixpkgs.nixlore.dev>
+In-Reply-To: <215222.patch.efee1b5234eb@nixpkgs.nixlore.dev>
+References: <215222@nixpkgs.nixlore.dev> <215222.patch.efee1b5234eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215180#issuecomment-1427146399
-X-GitHub-Login: aaronArinder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215222#discussion_r1103909178
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siraben, I didn't know about that repo! super cool project
+> diff --git a/nixos/modules/services/networking/imaginary.nix b/nixos/modules/services/networking/imaginary.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +  cfg = config.services.imaginary;
+> +in {
+> +  options.services.imaginary = {
+> +    enable = mkEnableOption (mdDoc "imaginary image processing microservice");
+> +
+> +    address = mkOption {
+> +      type = types.str;
+> +      default = "";
+
+Does emptry string equal to localhost? If I understand the nextcloud doc correct it sounds like you want to run imaginary always bound on localhost.
