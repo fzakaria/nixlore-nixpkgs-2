@@ -1,48 +1,15 @@
-From: "Louis Bettens" <louis@bettens.info>
+From: "tux1c" <tux1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] cosmopolitan: 2.1.1 -> 2.2
-Date: Mon, 13 Feb 2023 19:41:04 +0000
-Message-ID: <216210.patch.67d91de443a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] Merge master into staging-next
+Date: Mon, 13 Feb 2023 19:41:05 +0000
+Message-ID: <216210.patch.a55c80886c93@nixpkgs.nixlore.dev>
 In-Reply-To: <216210@nixpkgs.nixlore.dev>
 References: <216210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216210/commits/67d91de443a3024564b1754240503a6a0a212435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216210/commits/a55c80886c93da0d1db569bf34c95a8639267c64
 X-GitHub-Login: tux1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cosmopolitan/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/cosmopolitan/default.nix b/pkgs/development/libraries/cosmopolitan/default.nix
-index 88e5bcf5d9d7..6f4cdb1cf687 100644
---- a/pkgs/development/libraries/cosmopolitan/default.nix
-+++ b/pkgs/development/libraries/cosmopolitan/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cosmopolitan";
--  version = "2.1.1";
-+  version = "2.2";
- 
-   src = fetchFromGitHub {
-     owner = "jart";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-2Q4lutSIQ6tBwTy01lPSMepNAww9Kb7BwNyEcsSdWZ0=";
-+    sha256 = "sha256-DTL1dXH+LhaxWpiCrsNjV74Bw5+kPbhEAA2Z1NKiPDk=";
-   };
- 
-   patches = [
-@@ -34,6 +34,9 @@ stdenv.mkDerivation rec {
-     rm test/libc/calls/sched_setscheduler_test.c
-     rm test/libc/thread/pthread_create_test.c
-     rm test/libc/calls/getgroups_test.c
-+
-+    # fails
-+    rm test/libc/stdio/posix_spawn_test.c
-   '';
- 
-   installPhase = ''
+[nixlore: commit a55c80886c93da0d1db569bf34c95a8639267c64 is a merge and has no patch of its own.]
