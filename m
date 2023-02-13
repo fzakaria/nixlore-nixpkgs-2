@@ -1,41 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "sheldonneuberger-sc" <sheldonneuberger-sc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.hass-nabucasa: don't depend on asynctest
-Date: Mon, 13 Feb 2023 19:18:33 +0000
-Message-ID: <216203.patch.14ecba1c0e8b@nixpkgs.nixlore.dev>
-In-Reply-To: <216203@nixpkgs.nixlore.dev>
-References: <216203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Snn ndk
+Date: Mon, 13 Feb 2023 19:19:06 +0000
+Message-ID: <216204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216203/commits/14ecba1c0e8bb4f72d73e0a7b46f41c7df727cdf
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216204
+X-GitHub-Login: sheldonneuberger-sc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream removed it in
-https://github.com/NabuCasa/hass-nabucasa/pull/318 and didn't use it for
-Python >= 3.8 anyway.
----
- pkgs/development/python-modules/hass-nabucasa/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
-index b3fe9e7cb59e..687a04b8846d 100644
---- a/pkgs/development/python-modules/hass-nabucasa/default.nix
-+++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , acme
- , aiohttp
--, asynctest
- , atomicwrites-homeassistant
- , attrs
- , buildPythonPackage
-@@ -44,7 +43,6 @@ buildPythonPackage rec {
-   doCheck = lib.versionAtLeast pytest-aiohttp.version "1.0.0";
- 
-   nativeCheckInputs = [
--    asynctest
-     pytest-aiohttp
-     pytestCheckHook
-   ];
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216204
+base-commit: 2e8ca85d53fd34d4a8cc89daf134468117192984
