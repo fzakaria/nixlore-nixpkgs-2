@@ -1,33 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-firmware: actually set updateScript
-Date: Mon, 13 Feb 2023 22:09:56 +0000
-Message-ID: <216234.patch.a143b4868fbe@nixpkgs.nixlore.dev>
-In-Reply-To: <216234@nixpkgs.nixlore.dev>
-References: <216234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump cachix/install-nix-action from 18 to 19
+Date: Mon, 13 Feb 2023 22:10:43 +0000
+Message-ID: <216157.merged.1676326243@nixpkgs.nixlore.dev>
+In-Reply-To: <216157@nixpkgs.nixlore.dev>
+References: <216157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216234/commits/a143b4868fbe700357a1c8fa38575a6bce7c9dbc
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216157
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oof
----
- pkgs/os-specific/linux/firmware/linux-firmware/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-index e882ddd69b43..a2229a0a60ce 100644
---- a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-+++ b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-@@ -33,5 +33,8 @@ stdenvNoCC.mkDerivation rec {
-     priority = 6; # give precedence to kernel firmware
-   };
- 
--  passthru = { inherit version; };
-+  passthru = {
-+    inherit version;
-+    updateScript = ./update.sh;
-+  };
- }
+Merged into master as f1787f39a53c078519aed75aa9ac511479e537b1.
