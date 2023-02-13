@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zstd: add some key reverse-dependencies to passthru.tests
-Date: Mon, 13 Feb 2023 11:06:26 +0000
-Message-ID: <215845.merged.1676286386@nixpkgs.nixlore.dev>
-In-Reply-To: <215845@nixpkgs.nixlore.dev>
-References: <215845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] treewide: Add `meta.pkgConfigModules` to a few packages
+Date: Mon, 13 Feb 2023 11:06:42 +0000
+Message-ID: <215844.rc1104316144@nixpkgs.nixlore.dev>
+In-Reply-To: <215844.rc1103933238@nixpkgs.nixlore.dev>
+References: <215844@nixpkgs.nixlore.dev> <215844.rc1103933238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215845
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215844#discussion_r1104316144
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ea51a72e4f381706175c9f8ac7d07d7d57b6a27.
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+> @@ -338,12 +339,33 @@ stdenv.mkDerivation {
+> [...]
+> +      "Qt5OpenGL"
+> +      "Qt5OpenGLExtensions"
+> +      "Qt5PrintSupport"
+> +      #"Qt5Qml"
+> +      #"Qt5QmlModels"
+> +      #"Qt5Quick"
+> +      #"Qt5QuickTest"
+> +      #"Qt5QuickWidgets"
+
+We'll inevitably come back to this when changing the test to check for the completeness of the meta field. I'm not too worried about it, but next time an explanatory comment would be nice.
