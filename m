@@ -1,15 +1,24 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] home-assistant: 2023.2.3 -> 2023.2.4
-Date: Mon, 13 Feb 2023 16:59:05 +0000
-Message-ID: <216183.merged.1676307545@nixpkgs.nixlore.dev>
-In-Reply-To: <216183@nixpkgs.nixlore.dev>
-References: <216183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: Fix github account names/ids
+Date: Mon, 13 Feb 2023 17:00:11 +0000
+Message-ID: <216175.rc1104768894@nixpkgs.nixlore.dev>
+In-Reply-To: <216175.rc1104765715@nixpkgs.nixlore.dev>
+References: <216175@nixpkgs.nixlore.dev> <216175.rc1104765715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216175#discussion_r1104768894
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3865c1767bb117eebdd233e0e56b82b66c828dce.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3129,7 +3129,7 @@
+>    };
+>    cust0dian = {
+>      email = "serg@effectful.software";
+> -    github = "cust0dian";
+> +    github = "cust0dian-old";
+>      githubId = 389387;
+
+Applied.
