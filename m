@@ -1,79 +1,43 @@
-From: "Sheldon Neuberger" <sneuberger@snapchat.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] f
-Date: Mon, 13 Feb 2023 19:19:35 +0000
-Message-ID: <216205.patch.efe92152fc2e@nixpkgs.nixlore.dev>
-In-Reply-To: <216205@nixpkgs.nixlore.dev>
-References: <216205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-index: 0.1.4 -> 0.1.5
+Date: Mon, 13 Feb 2023 19:20:07 +0000
+Message-ID: <216206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216205/commits/efe92152fc2ea401a801ef4d54d8d5f3e805d5b0
-X-GitHub-Login: sheldonneuberger-sc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216206
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../mobile/androidenv/ndk-bundle/default.nix  | 38 +++++++++----------
- 1 file changed, 19 insertions(+), 19 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/mobile/androidenv/ndk-bundle/default.nix b/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
-index 4578ea49ce73..00757a2956d7 100644
---- a/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
-+++ b/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
-@@ -13,7 +13,25 @@ deployAndroidPackage {
-     ++ lib.optionals stdenv.isLinux [ autoPatchelfHook ];
-   autoPatchelfIgnoreMissingDeps = true;
-   buildInputs = lib.optionals (os == "linux") [ pkgs.zlib ];
--  patchInstructions = ''
-+  patchInstructions = lib.optionalString stdenv.isLinux ''
-+    # Patch the executables of the toolchains, but not the libraries -- they are needed for crosscompiling
-+    if [ -d $out/libexec/android-sdk/ndk-bundle/toolchains/renderscript/prebuilt/linux-x86_64/lib64 ]; then
-+        addAutoPatchelfSearchPath $out/libexec/android-sdk/ndk-bundle/toolchains/renderscript/prebuilt/linux-x86_64/lib64
-+    fi
-+
-+    if [ -d $out/libexec/android-sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/lib64 ]; then
-+        addAutoPatchelfSearchPath $out/libexec/android-sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/lib64
-+    fi
-+
-+    find toolchains -type d -name bin -or -name lib64 | while read dir; do
-+        autoPatchelf "$dir"
-+    done
-+
-+    # Patch executables
-+    if [ -d prebuilt/linux-x86_64 ]; then
-+        autoPatchelf prebuilt/linux-x86_64
-+    fi
-+  '' + ''
-     patchShebangs .
- 
-     # TODO: allow this stuff
-@@ -28,29 +46,11 @@ deployAndroidPackage {
-         exit 1
-     fi
- 
--    # Patch the executables of the toolchains, but not the libraries -- they are needed for crosscompiling
--    if [ -d $out/libexec/android-sdk/ndk-bundle/toolchains/renderscript/prebuilt/linux-x86_64/lib64 ]; then
--        addAutoPatchelfSearchPath $out/libexec/android-sdk/ndk-bundle/toolchains/renderscript/prebuilt/linux-x86_64/lib64
--    fi
--
--    if [ -d $out/libexec/android-sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/lib64 ]; then
--        addAutoPatchelfSearchPath $out/libexec/android-sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/lib64
--    fi
--
--    find toolchains -type d -name bin -or -name lib64 | while read dir; do
--        autoPatchelf "$dir"
--    done
--
-     # fix ineffective PROGDIR / MYNDKDIR determination
-     for progname in ndk-build; do
-         sed -i -e 's|^PROGDIR=`dirname $0`|PROGDIR=`dirname $(readlink -f $(which $0))`|' $progname
-     done
- 
--    # Patch executables
--    if [ -d prebuilt/linux-x86_64 ]; then
--        autoPatchelf prebuilt/linux-x86_64
--    fi
--
-     # wrap
-     for progname in ndk-build; do
-         wrapProgram "$(pwd)/$progname" --prefix PATH : "${runtime_paths}"
+Changelog for nix-index:
+
+Fixed:
+* fix crash when using wildcard pattern with nix-locate (issue bennofs/nix-index#205)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216206
+base-commit: 2e8ca85d53fd34d4a8cc89daf134468117192984
