@@ -1,42 +1,50 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311.pkgs.nipy: fix build
-Date: Mon, 13 Feb 2023 03:16:55 +0000
-Message-ID: <216111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311.pkgs.nipy: fix build
+Date: Mon, 13 Feb 2023 03:16:56 +0000
+Message-ID: <216111.patch.bf9ab6107e99@nixpkgs.nixlore.dev>
+In-Reply-To: <216111@nixpkgs.nixlore.dev>
+References: <216111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216111/commits/bf9ab6107e996c7937965244189ff849735de90a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+We have to regenerate the Cython C files for Python 3.11
+compatibility.  This is a nice thing to be doing anyway, from a
+bootstrappability point of view.
 
-We have to regenerate the Cython C files for Python 3.11 compatibility.  This is a nice thing to be doing anyway, from a bootstrappability point of view.
-
-https://github.com/nipy/nipy/issues/496#issuecomment-1382736563
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Link: https://github.com/nipy/nipy/issues/496#issuecomment-1382736563
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216111
-base-commit: 3f113f8c53cddb2d95790b7ed8b20b61a195de6c
+ pkgs/development/python-modules/nipy/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/nipy/default.nix b/pkgs/development/python-modules/nipy/default.nix
+index d5e399701dc8..9f600bdf86ac 100644
+--- a/pkgs/development/python-modules/nipy/default.nix
++++ b/pkgs/development/python-modules/nipy/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
++, cython
+ , nose
+ , matplotlib
+ , nibabel
+@@ -21,9 +22,14 @@ buildPythonPackage rec {
+     sha256 = "a8a2c97ce854fece4aced5a6394b9fdca5846150ad6d2a36b86590924af3c848";
+   };
+ 
++  nativeBuildInputs = [ cython ];
+   buildInputs = lib.optionals doCheck [ nose ];
+   propagatedBuildInputs = [ matplotlib nibabel numpy scipy sympy ];
+ 
++  preBuild = ''
++    make recythonize
++  '';
++
+   checkPhase = ''    # wants to be run in a different directory
+     mkdir nosetests
+     cd nosetests
