@@ -1,15 +1,23 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] nix-index: 0.1.4 -> 0.1.5
-Date: Mon, 13 Feb 2023 20:58:24 +0000
-Message-ID: <216220.c1428672117@nixpkgs.nixlore.dev>
-In-Reply-To: <216220@nixpkgs.nixlore.dev>
-References: <216220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: mark as unbroken on darwin
+Date: Mon, 13 Feb 2023 21:03:45 +0000
+Message-ID: <216219.rc1105013860@nixpkgs.nixlore.dev>
+In-Reply-To: <216219.patch.31ec1fe1d2f6@nixpkgs.nixlore.dev>
+References: <216219@nixpkgs.nixlore.dev> <216219.patch.31ec1fe1d2f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216220#issuecomment-1428672117
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216219#discussion_r1105013860
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -262,7 +262,7 @@ stdenv.mkDerivation rec {
+>      description = "A cross-language development platform for in-memory data";
+>      homepage = "https://arrow.apache.org/docs/cpp/";
+>      license = licenses.asl20;
+> -    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin; # waiting on gtest changes in staging
+> +    broken = stdenv.isLinux && stdenv.isAarch64; # waiting on gtest changes in staging
+
+Is the comment still accurate?
