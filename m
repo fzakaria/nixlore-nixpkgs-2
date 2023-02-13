@@ -1,25 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.0-61 -> 7.1.0-62
-Date: Mon, 13 Feb 2023 11:50:10 +0000
-Message-ID: <216065.c1427809537@nixpkgs.nixlore.dev>
-In-Reply-To: <216065@nixpkgs.nixlore.dev>
-References: <216065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wordpressPackages.themes.geist: init 2.0.3
+Date: Mon, 13 Feb 2023 11:58:18 +0000
+Message-ID: <216156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216065#issuecomment-1427809537
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216156
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+###### Description of changes
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-216065-to-release-22.11 origin/release-22.11
-cd .worktree/backport-216065-to-release-22.11
-git checkout -b backport-216065-to-release-22.11
-ancref=$(git merge-base 478d85c72b2b093e77e8abe63629da834a5c22d0 6ab66c744ffaf54951a2054f20501fc312a8d02e)
-git cherry-pick -x $ancref..6ab66c744ffaf54951a2054f20501fc312a8d02e
-```
+Packaging Wordpress theme [Geist](https://github.com/christophery/geist) as a third-party theme since it is not available at wordpress.org/themes
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216156
+base-commit: be5517c7311cba6caa8bcf7f155fe5c490004581
