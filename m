@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] treewide: Add `meta.pkgConfigModules` to a few packages
-Date: Mon, 13 Feb 2023 02:08:16 +0000
-Message-ID: <215844.rc1103933238@nixpkgs.nixlore.dev>
-In-Reply-To: <215844.patch.6ff065a44ccb@nixpkgs.nixlore.dev>
-References: <215844@nixpkgs.nixlore.dev> <215844.patch.6ff065a44ccb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rivercarro: 0.1.4 -> 0.2.1
+Date: Mon, 13 Feb 2023 02:41:18 +0000
+Message-ID: <215719.c1427247939@nixpkgs.nixlore.dev>
+In-Reply-To: <215719@nixpkgs.nixlore.dev>
+References: <215719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215844#discussion_r1103933238
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215719#issuecomment-1427247939
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-> @@ -338,12 +339,33 @@ stdenv.mkDerivation {
-> [...]
-> +      "Qt5OpenGL"
-> +      "Qt5OpenGLExtensions"
-> +      "Qt5PrintSupport"
-> +      #"Qt5Qml"
-> +      #"Qt5QmlModels"
-> +      #"Qt5Quick"
-> +      #"Qt5QuickTest"
-> +      #"Qt5QuickWidgets"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-From the code it is not clear why those are commented
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1822
