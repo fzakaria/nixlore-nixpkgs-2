@@ -1,18 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-derivation.nix: Support `inputDerivation` on `disallowedReferences`
-Date: Mon, 13 Feb 2023 10:52:52 +0000
-Message-ID: <215168.c1427729392@nixpkgs.nixlore.dev>
-In-Reply-To: <215168@nixpkgs.nixlore.dev>
-References: <215168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] k3s: test all versions
+Date: Mon, 13 Feb 2023 11:02:15 +0000
+Message-ID: <215482.rc1104309407@nixpkgs.nixlore.dev>
+In-Reply-To: <215482.rc1103631313@nixpkgs.nixlore.dev>
+References: <215482@nixpkgs.nixlore.dev> <215482.rc1103631313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215168#issuecomment-1427729392
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215482#discussion_r1104309407
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Me neither. It's undocumented, so we could make it do anything that makes sense for the name. Instead of duplicating `mkShell`, we might give it its own niche, to reify the dependencies of a derivation, rather than to offer a shell environment.
-This is more of a discussion for #215173 though.
+> diff --git a/nixos/tests/k3s/default.nix b/nixos/tests/k3s/default.nix
+> @@ -1,9 +1,21 @@
+> [...]
+> +    inherit (pkgs)
+> +      k3s
+> +      k3s_1_23
+> +      k3s_1_24
+> +      k3s_1_25
+> +      k3s_1_26
+> +      ;
+> +  };
 
- - #215173
+Maybe I can add the suggestion and, if some performance penalty _really_ happens, then we can always roll back to the hardcoded list. WDYT?
