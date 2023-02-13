@@ -1,15 +1,25 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] torq: 0.17.3 -> 0.18.17, fix frontend build
-Date: Mon, 13 Feb 2023 15:20:52 +0000
-Message-ID: <216166.merged.1676301652@nixpkgs.nixlore.dev>
-In-Reply-To: <216166@nixpkgs.nixlore.dev>
-References: <216166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.0-61 -> 7.1.0-62
+Date: Mon, 13 Feb 2023 15:25:01 +0000
+Message-ID: <216065.c1428134770@nixpkgs.nixlore.dev>
+In-Reply-To: <216065@nixpkgs.nixlore.dev>
+References: <216065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216166
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216065#issuecomment-1428134770
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14cb2130bb78b96853e576d21ea823b1b19f39de.
+Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.11
+git worktree add -d .worktree/backport-216065-to-release-22.11 origin/release-22.11
+cd .worktree/backport-216065-to-release-22.11
+git checkout -b backport-216065-to-release-22.11
+ancref=$(git merge-base 478d85c72b2b093e77e8abe63629da834a5c22d0 6ab66c744ffaf54951a2054f20501fc312a8d02e)
+git cherry-pick -x $ancref..6ab66c744ffaf54951a2054f20501fc312a8d02e
+```
