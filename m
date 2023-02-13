@@ -1,27 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add fastai
-Date: Mon, 13 Feb 2023 22:09:05 +0000
-Message-ID: <215614.rc1105068782@nixpkgs.nixlore.dev>
-In-Reply-To: <215614.rc1103667581@nixpkgs.nixlore.dev>
-References: <215614@nixpkgs.nixlore.dev> <215614.rc1103667581@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `radicle-cli-0.6.1`
+Date: Mon, 13 Feb 2023 22:17:18 +0000
+Message-ID: <216013.c1428769681@nixpkgs.nixlore.dev>
+In-Reply-To: <216013@nixpkgs.nixlore.dev>
+References: <216013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215614#discussion_r1105068782
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216013#issuecomment-1428769681
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/execnb/default.nix b/pkgs/development/python-modules/execnb/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +, ipython
-> +, pythonOlder
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "execnb";
-> +  version = "0.1.4";
-> +  disabled = pythonOlder "3.6";
-
-Correct.
+Thanks for the report, fix is in #216233
