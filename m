@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyseerr: init at 1.4.1
-Date: Mon, 13 Feb 2023 04:26:26 +0000
-Message-ID: <216037.c1427325522@nixpkgs.nixlore.dev>
-In-Reply-To: <216037@nixpkgs.nixlore.dev>
-References: <216037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commitizen: 2.41.0 -> 2.42.0
+Date: Mon, 13 Feb 2023 04:47:25 +0000
+Message-ID: <215927.merged.1676263645@nixpkgs.nixlore.dev>
+In-Reply-To: <215927@nixpkgs.nixlore.dev>
+References: <215927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216037#issuecomment-1427325522
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215927
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1823
+Merged into master as 8d82fae878f313e1e4cd7818743383d6c49322d0.
