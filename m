@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyairvisual: drop asynctest
-Date: Mon, 13 Feb 2023 17:58:45 +0000
-Message-ID: <216198.c1428406423@nixpkgs.nixlore.dev>
-In-Reply-To: <216198@nixpkgs.nixlore.dev>
-References: <216198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311.pkgs.validobj: disable
+Date: Mon, 13 Feb 2023 17:59:15 +0000
+Message-ID: <216153.merged.1676311155@nixpkgs.nixlore.dev>
+In-Reply-To: <216153@nixpkgs.nixlore.dev>
+References: <216153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216198#issuecomment-1428406423
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216153
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 216198` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- home-assistant-component-tests.airvisual
-- home-assistant-component-tests.airvisual_pro
-- python310Packages.pyairvisual
-- python311Packages.pyairvisual
+Merged into master as be5517c7311cba6caa8bcf7f155fe5c490004581.
