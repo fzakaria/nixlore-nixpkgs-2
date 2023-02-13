@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fly: 7.9.0 -> 7.9.1
-Date: Mon, 13 Feb 2023 00:41:38 +0000
-Message-ID: <216095.patch.eba74741e8b3@nixpkgs.nixlore.dev>
-In-Reply-To: <216095@nixpkgs.nixlore.dev>
-References: <216095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.apple_sdk.frameworks.IOKit: fix on x86_64-darwin
+Date: Mon, 13 Feb 2023 00:42:18 +0000
+Message-ID: <216094.rc1103908031@nixpkgs.nixlore.dev>
+In-Reply-To: <216094.patch.66f6a8490400@nixpkgs.nixlore.dev>
+References: <216094@nixpkgs.nixlore.dev> <216094.patch.66f6a8490400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216095/commits/eba74741e8b38ec2cefda492195fa582f2dc740a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216094#discussion_r1103908031
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/fly/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/IOKit/default.nix b/pkgs/os-specific/darwin/apple-source-releases/IOKit/default.nix
+> @@ -172,10 +172,10 @@ appleDerivation' stdenv {
+> [...]
+> -    cp IOUSBFamily-630.4.5/IOUSBFamily/Headers/IOUSBLib.h            $dest/usb
+> -    cp IOUSBFamily-630.4.5/IOUSBUserClient/Headers/IOUSBUserClient.h $dest/usb
+> -    cp IOUSBFamily-560.4.2/IOUSBFamily/Headers/USB.h                 $dest/usb # This file is empty in 630.4.5!
+> -    cp IOUSBFamily-630.4.5/IOUSBFamily/Headers/USBSpec.h             $dest/usb
+> +    cp IOUSBFamily*-630.4.5/IOUSBFamily/Headers/IOUSBLib.h            $dest/usb
+> +    cp IOUSBFamily*-630.4.5/IOUSBUserClient/Headers/IOUSBUserClient.h $dest/usb
+> +    cp IOUSBFamily*-560.4.2/IOUSBFamily/Headers/USB.h                 $dest/usb # This file is empty in 630.4.5!
+> +    cp IOUSBFamily*-630.4.5/IOUSBFamily/Headers/USBSpec.h             $dest/usb
 
-diff --git a/pkgs/development/tools/continuous-integration/fly/default.nix b/pkgs/development/tools/continuous-integration/fly/default.nix
-index 20ba407e3d03..fbdcbcde7c45 100644
---- a/pkgs/development/tools/continuous-integration/fly/default.nix
-+++ b/pkgs/development/tools/continuous-integration/fly/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "fly";
--  version = "7.9.0";
-+  version = "7.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "concourse";
-     repo = "concourse";
-     rev = "v${version}";
--    sha256 = "sha256-YatN0VG3oEUK+vzJzthRnX+EkvUgKq2uIunAoPMoRag=";
-+    sha256 = "sha256-ySyarky92+VSo/KzQFrWeh35KDMTQDV34F5iFrARHJs=";
-   };
- 
--  vendorSha256 = "sha256-nX0r/7V+rgJb3/9O91QskYzBpWXIca7m3Do1QtGuHgg=";
-+  vendorHash = "sha256-Oy1wP82ZhdpGHs/gpfdveOK/jI9yuo0D3JtxjLg+W/w=";
- 
-   subPackages = [ "fly" ];
- 
+Should I fix the alignment?
