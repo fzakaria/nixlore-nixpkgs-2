@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grpc_cli: init at 1.46.6
-Date: Sun, 12 Feb 2023 23:59:03 +0000
-Message-ID: <212165.merged.1676246343@nixpkgs.nixlore.dev>
-In-Reply-To: <212165@nixpkgs.nixlore.dev>
-References: <212165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc/11: apply upstream fix 103910 so openjdk builds
+Date: Mon, 13 Feb 2023 12:52:36 +0000
+Message-ID: <212363.merged.1676292756@nixpkgs.nixlore.dev>
+In-Reply-To: <212363@nixpkgs.nixlore.dev>
+References: <212363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212165
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212363
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07bd49f951cd5fbc869ab99591cb45c67f63b557.
+Merged into staging-next as a6767ed93421c5afde3fb086bb8e89759112aa74.
