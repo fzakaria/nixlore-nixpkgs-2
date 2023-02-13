@@ -1,114 +1,19 @@
-From: "genesis" <camillemondon@free.fr>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/jellyseerr: init
-Date: Mon, 13 Feb 2023 01:32:38 +0000
-Message-ID: <216100.patch.5889d8a28413@nixpkgs.nixlore.dev>
-In-Reply-To: <216100@nixpkgs.nixlore.dev>
-References: <216100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pyweatherflowrest: 1.0.8 -> 1.0.9
+Date: Mon, 13 Feb 2023 01:40:25 +0000
+Message-ID: <216078.r1294840524@nixpkgs.nixlore.dev>
+In-Reply-To: <216078@nixpkgs.nixlore.dev>
+References: <216078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216100/commits/5889d8a28413d8b12e44a427bfc75a718874611c
-X-GitHub-Login: camillemndn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216078#pullrequestreview-1294840524
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2305.section.md   |  2 +
- nixos/modules/module-list.nix                 |  1 +
- nixos/modules/services/misc/jellyseerr.nix    | 62 +++++++++++++++++++
- 3 files changed, 65 insertions(+)
- create mode 100644 nixos/modules/services/misc/jellyseerr.nix
+Approved.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index 460d03b6c6de..c4854f68e7dc 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -50,6 +50,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - [ulogd](https://www.netfilter.org/projects/ulogd/index.html), a userspace logging daemon for netfilter/iptables related logging. Available as [services.ulogd](options.html#opt-services.ulogd.enable).
- 
-+- [jellyseerr](https://github.com/Fallenbagel/jellyseerr), a web-based requests manager for Jellyfin, forked from Overseerr. Available as [services.jellyseerr](#opt-services.jellyseerr.enable).
-+
- - [photoprism](https://photoprism.app/), a AI-Powered Photos App for the Decentralized Web. Available as [services.photoprism](options.html#opt-services.photoprism.enable).
- 
- - [autosuspend](https://github.com/languitar/autosuspend), a python daemon that suspends a system if certain conditions are met, or not met.
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 9ce78c9eb124..62c81722189d 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -620,6 +620,7 @@
-   ./services/misc/irkerd.nix
-   ./services/misc/jackett.nix
-   ./services/misc/jellyfin.nix
-+  ./services/misc/jellyseerr.nix
-   ./services/misc/klipper.nix
-   ./services/misc/languagetool.nix
-   ./services/misc/leaps.nix
-diff --git a/nixos/modules/services/misc/jellyseerr.nix b/nixos/modules/services/misc/jellyseerr.nix
-new file mode 100644
-index 000000000000..31e0c5beb673
---- /dev/null
-+++ b/nixos/modules/services/misc/jellyseerr.nix
-@@ -0,0 +1,62 @@
-+{ config, pkgs, lib, ... }:
-+
-+with lib;
-+let
-+  cfg = config.services.jellyseerr;
-+in
-+{
-+  meta.maintainers = [ maintainers.camillemndn ];
-+
-+  options.services.jellyseerr = {
-+    enable = mkEnableOption (mdDoc ''Jellyseerr, a requests manager for Jellyfin'');
-+
-+    openFirewall = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = mdDoc ''Open port in the firewall for the Jellyseerr web interface.'';
-+    };
-+
-+    port = mkOption {
-+      type = types.port;
-+      default = 5055;
-+      description = mdDoc ''The port which the Jellyseerr web UI should listen to.'';
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    systemd.services.jellyseerr = {
-+      description = "Jellyseerr, a requests manager for Jellyfin";
-+      after = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      environment.PORT = toString cfg.port;
-+      serviceConfig = {
-+        Type = "exec";
-+        StateDirectory = "jellyseerr";
-+        WorkingDirectory = "${pkgs.jellyseerr}/libexec/jellyseerr/deps/jellyseerr";
-+        DynamicUser = true;
-+        ExecStart = "${pkgs.jellyseerr}/bin/jellyseerr";
-+        BindPaths = [ "/var/lib/jellyseerr/:${pkgs.jellyseerr}/libexec/jellyseerr/deps/jellyseerr/config/" ];
-+        Restart = "on-failure";
-+        ProtectHome = true;
-+        ProtectSystem = "strict";
-+        PrivateTmp = true;
-+        PrivateDevices = true;
-+        ProtectHostname = true;
-+        ProtectClock = true;
-+        ProtectKernelTunables = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelLogs = true;
-+        ProtectControlGroups = true;
-+        NoNewPrivileges = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        RemoveIPC = true;
-+        PrivateMounts = true;
-+      };
-+    };
-+
-+    networking.firewall = mkIf cfg.openFirewall {
-+      allowedTCPPorts = [ cfg.port ];
-+    };
-+  };
-+}
+Changes: https://github.com/briis/pyweatherflowrest/compare/v1.0.8...v1.0.9
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
