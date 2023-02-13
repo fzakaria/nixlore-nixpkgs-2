@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] volantes-cursors: init at 2022-08-27
-Date: Mon, 13 Feb 2023 18:14:16 +0000
-Message-ID: <210309.r1296203847@nixpkgs.nixlore.dev>
-In-Reply-To: <210309@nixpkgs.nixlore.dev>
-References: <210309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: add enableCopyLibGccHack
+Date: Mon, 13 Feb 2023 22:00:38 +0000
+Message-ID: <210112.reopened.1676325638@nixpkgs.nixlore.dev>
+In-Reply-To: <210112@nixpkgs.nixlore.dev>
+References: <210112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210309#pullrequestreview-1296203847
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210112
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last thing,then I'm happy :)
+Reopened.
