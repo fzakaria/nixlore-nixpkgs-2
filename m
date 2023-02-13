@@ -1,57 +1,57 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "Dmitry Bogatov" <serenity@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] bpf-linker: 0.9.4 -> 0.9.5
-Date: Mon, 13 Feb 2023 19:41:10 +0000
-Message-ID: <216210.patch.69e853f621a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] pkgsStatic.stfl: fix build
+Date: Mon, 13 Feb 2023 19:41:11 +0000
+Message-ID: <216210.patch.804349a87a1f@nixpkgs.nixlore.dev>
 In-Reply-To: <216210@nixpkgs.nixlore.dev>
 References: <216210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216210/commits/69e853f621a8aeb977fd1e0bf20fba01b129d6c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216210/commits/804349a87a1f11a87a9687e5c0fae8587d42a178
 X-GitHub-Login: tux1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/bpf-linker/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/stfl/default.nix | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/bpf-linker/default.nix b/pkgs/development/tools/bpf-linker/default.nix
-index d1839eb86fab..49780a7772e4 100644
---- a/pkgs/development/tools/bpf-linker/default.nix
-+++ b/pkgs/development/tools/bpf-linker/default.nix
-@@ -2,7 +2,7 @@
- , stdenv
- , rustPlatform
- , fetchFromGitHub
--, llvmPackages_14
-+, llvmPackages_15
- , zlib
- , ncurses
- , libxml2
-@@ -10,21 +10,21 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "bpf-linker";
--  version = "0.9.4";
-+  version = "0.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "aya-rs";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-jYuBk78aGQLUeNF6d6kjGPuMxEF22XJquHcs23WVGm0=";
-+    hash = "sha256-LEZ2to1bzJ/H/XYytuh/7NT7+04aI8chpKIFxxVzM+4=";
+diff --git a/pkgs/development/libraries/stfl/default.nix b/pkgs/development/libraries/stfl/default.nix
+index 1ed1a05004b6..845e815be590 100644
+--- a/pkgs/development/libraries/stfl/default.nix
++++ b/pkgs/development/libraries/stfl/default.nix
+@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1460d5lc780p3q38l3wc9jfr2a7zlyrcra0li65aynj738cam9yl";
    };
  
--  cargoHash = "sha256-X8EVpOxDHwE/wj/gly/wdZ6tsrMrz3kkDe9gEPbk6iw=";
-+  cargoHash = "sha256-s8cW7lXtvgemuQueTtAywewnDVJ/WDcz8SBqsC/tO80=";
++  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
++
+   buildInputs = [ ncurses libiconv ];
  
-   buildNoDefaultFeatures = true;
-   buildFeatures = [ "system-llvm" ];
+   preBuild = ''
+@@ -16,12 +18,22 @@ stdenv.mkDerivation rec {
+     sed -i s%ncursesw/ncurses.h%ncurses.h% stfl_internals.h
+   '' + lib.optionalString stdenv.isDarwin ''
+     sed -i s/-soname/-install_name/ Makefile
+-  '';
++  ''
++  # upstream builds shared library unconditionally. Also, it has no
++  # support for cross-compilation.
++  + lib.optionalString stdenv.hostPlatform.isStatic ''
++    sed -i 's/all:.*/all: libstfl.a stfl.pc/' Makefile
++    sed -i 's/\tar /\t${stdenv.cc.targetPrefix}ar /' Makefile
++    sed -i 's/\tranlib /\t${stdenv.cc.targetPrefix}ranlib /' Makefile
++    sed -i '/install -m 644 libstfl.so./d' Makefile
++    sed -i '/ln -fs libstfl.so./d' Makefile
++  '' ;
  
--  nativeBuildInputs = [ llvmPackages_14.llvm ];
-+  nativeBuildInputs = [ llvmPackages_15.llvm ];
-   buildInputs = [ zlib ncurses libxml2 ];
+   installPhase = ''
+     DESTDIR=$out prefix=\"\" make install
+-
+-    # some programs rely on libstfl.so.0 to be present, so link it
++  ''
++  # some programs rely on libstfl.so.0 to be present, so link it
++  + lib.optionalString (!stdenv.hostPlatform.isStatic) ''
+     ln -s $out/lib/libstfl.so.0.24 $out/lib/libstfl.so.0
+   '';
  
-   # fails with: couldn't find crate `core` with expected target triple bpfel-unknown-none
