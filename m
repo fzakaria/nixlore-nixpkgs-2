@@ -1,40 +1,40 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xwayland: enable libunwind
-Date: Mon, 13 Feb 2023 17:32:41 +0000
-Message-ID: <216194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xwayland: enable libunwind
+Date: Mon, 13 Feb 2023 17:32:42 +0000
+Message-ID: <216194.patch.c73f3cf9276f@nixpkgs.nixlore.dev>
+In-Reply-To: <216194@nixpkgs.nixlore.dev>
+References: <216194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216194/commits/c73f3cf9276f742f4cd65aee51953553b4732838
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Currently having issues with xwayland and noticed that the backtrace was using legacy `execinfo` instead of `libunwind`. Turns out that the meson build requires you to explicitly enable libunwind, even if it is available in the environment.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216194
-base-commit: a072b08754ad92345cb1826b34bd226bb284cbf8
+ pkgs/servers/x11/xorg/xwayland.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
+index 582ec11231cd..c76295cec83f 100644
+--- a/pkgs/servers/x11/xorg/xwayland.nix
++++ b/pkgs/servers/x11/xorg/xwayland.nix
+@@ -95,11 +95,12 @@ stdenv.mkDerivation rec {
+     zlib
+   ];
+   mesonFlags = [
+-    "-Dxwayland_eglstream=true"
+-    "-Ddefault_font_path=${defaultFontPath}"
+-    "-Dxkb_bin_dir=${xkbcomp}/bin"
+-    "-Dxkb_dir=${xkeyboard_config}/etc/X11/xkb"
+-    "-Dxkb_output_dir=${placeholder "out"}/share/X11/xkb/compiled"
++    (lib.mesonBool "xwayland_eglstream" true)
++    (lib.mesonOption "default_font_path" defaultFontPath)
++    (lib.mesonOption "xkb_bin_dir" "${xkbcomp}/bin")
++    (lib.mesonOption "xkb_dir" "${xkeyboard_config}/etc/X11/xkb")
++    (lib.mesonOption "xkb_output_dir" "${placeholder "out"}/share/X11/xkb/compiled")
++    (lib.mesonBool "libunwind" (libunwind != null))
+   ];
+ 
+   meta = with lib; {
