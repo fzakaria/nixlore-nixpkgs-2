@@ -1,18 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.awswrangler: init at 2.19.0
-Date: Mon, 13 Feb 2023 04:07:37 +0000
-Message-ID: <213055.c1427309504@nixpkgs.nixlore.dev>
-In-Reply-To: <213055@nixpkgs.nixlore.dev>
-References: <213055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scholarly: init at 1.7.11
+Date: Mon, 13 Feb 2023 18:17:12 +0000
+Message-ID: <213052.rc1104859735@nixpkgs.nixlore.dev>
+In-Reply-To: <213052.patch.5756626e165a@nixpkgs.nixlore.dev>
+References: <213052@nixpkgs.nixlore.dev> <213052.patch.5756626e165a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213055#issuecomment-1427309504
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213052#discussion_r1104859735
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also fails to build since https://github.com/NixOS/nixpkgs/pull/213324 was merged:
-```
-ERROR: No matching distribution found for pyarrow<10.1.0,>=2.0.0
-```
+> diff --git a/pkgs/development/python-modules/scholarly/default.nix b/pkgs/development/python-modules/scholarly/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    httpx
+> +    python-dotenv
+> +    selenium
+> +    sphinx-rtd-theme
+> +    typing-extensions
+> +  ];
+> +
+> +  checkPhase = ''
+
+Add the hooks `runHook preCheck` and `runHook postCheck` here, with the test run in between.
