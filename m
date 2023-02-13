@@ -1,42 +1,57 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cc-wrapper: allow non-clang compilers to use gccForLibs codepath
-Date: Mon, 13 Feb 2023 21:59:21 +0000
-Message-ID: <216232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cc-wrapper: allow non-clang compilers to use gccForLibs codepath
+Date: Mon, 13 Feb 2023 21:59:22 +0000
+Message-ID: <216232.patch.6b6c06e5d725@nixpkgs.nixlore.dev>
+In-Reply-To: <216232@nixpkgs.nixlore.dev>
+References: <216232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216232/commits/6b6c06e5d725afeb7b6691d0e211b1f5844958a5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+cc-wrapper has essentially two separate codepaths: the `gccForLibs`
+codepath, used only by non-gcc (i.e. clang) compilers, and the
+"other" codepath.
 
-cc-wrapper has essentially two separate codepaths: the `gccForLibs` codepath, used only by non-gcc (i.e. clang) compilers, and the "other" codepath.
-
-This PR allows non-clang compilers to opt-in to the `gccForLibs` codepath (off by default).  To allow this, a new parameter `ccForLibs` is exposed, since it would be extremely confusing for gcc to be able to use `gccForLibs` but not do so by default.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This PR allows non-clang compilers to opt-in to the `gccForLibs`
+codepath (off by default).  To allow this, a new parameter
+`ccForLibs` is exposed, since it would be extremely confusing for
+gcc to be able to use `gccForLibs` but not do so by default.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216232
-base-commit: 2d285b1590ee2326d234a31cdc4a632ab3d2443d
+ pkgs/build-support/cc-wrapper/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 6520c04f5e8a..96fd8b66bb42 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -9,7 +9,6 @@
+ , lib
+ , stdenvNoCC
+ , cc ? null, libc ? null, bintools, coreutils ? null, shell ? stdenvNoCC.shell
+-, gccForLibs ? null
+ , zlib ? null
+ , nativeTools, noLibc ? false, nativeLibc, nativePrefix ? ""
+ , propagateDoc ? cc != null && cc ? man
+@@ -18,6 +17,9 @@
+ , isGNU ? false, isClang ? cc.isClang or false, gnugrep ? null
+ , buildPackages ? {}
+ , libcxx ? null
++, gccForLibs ? if useCcForLibs then cc else null
++# same as `gccForLibs`, but generalized beyond clang
++, useCcForLibs ? isClang
+ }:
+ 
+ with lib;
+@@ -61,7 +63,7 @@ let
+   expand-response-params =
+     lib.optionalString ((buildPackages.stdenv.hasCC or false) && buildPackages.stdenv.cc != "/dev/null") (import ../expand-response-params { inherit (buildPackages) stdenv; });
+ 
+-  useGccForLibs = isClang
++  useGccForLibs = useCcForLibs
+     && libcxx == null
+     && !stdenv.targetPlatform.isDarwin
+     && !(stdenv.targetPlatform.useLLVM or false)
