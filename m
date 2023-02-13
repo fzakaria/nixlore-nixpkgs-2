@@ -1,27 +1,17 @@
-From: "sheldonneuberger-sc" <sheldonneuberger-sc@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: fix autopatching toolchains
-Date: Mon, 13 Feb 2023 21:33:21 +0000
-Message-ID: <216142.rc1105039225@nixpkgs.nixlore.dev>
-In-Reply-To: <216142.patch.93e9aac7dc26@nixpkgs.nixlore.dev>
-References: <216142@nixpkgs.nixlore.dev> <216142.patch.93e9aac7dc26@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: 6.0.0 -> 7.0.0
+Date: Mon, 13 Feb 2023 21:34:03 +0000
+Message-ID: <216225.c1428720226@nixpkgs.nixlore.dev>
+In-Reply-To: <216225@nixpkgs.nixlore.dev>
+References: <216225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216142#discussion_r1105039225
-X-GitHub-Login: sheldonneuberger-sc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216225#issuecomment-1428720226
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/ndk-bundle/default.nix b/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
-> @@ -7,13 +7,33 @@ let
-> [...]
->    ]) + ":${platform-tools}/platform-tools";
->  in
-> -deployAndroidPackage {
-> +deployAndroidPackage rec {
->    inherit package os;
-> -  nativeBuildInputs = [ makeWrapper ]
-> -    ++ lib.optionals stdenv.isLinux [ autoPatchelfHook ];
-> +  nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
+> https://nvd.nist.gov/vuln/detail/CVE-2023-25193
 
-autoPatchelfHook fails on mac, it has to stay behind the isLinux optional flag.
+Interesting, I didn't even know about the CVE as it's not mentioned as a security issue in the release notes (IIUC the relevant line is "Significantly reduced memory use during shaping")
