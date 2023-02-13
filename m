@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.limnoria: 2023.1.12 -> 2023.1.28
-Date: Mon, 13 Feb 2023 14:47:11 +0000
-Message-ID: <215968.merged.1676299631@nixpkgs.nixlore.dev>
-In-Reply-To: <215968@nixpkgs.nixlore.dev>
-References: <215968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.primer3: 0.6.1 -> 1.0.0
+Date: Mon, 13 Feb 2023 14:50:17 +0000
+Message-ID: <215988.merged.1676299817@nixpkgs.nixlore.dev>
+In-Reply-To: <215988@nixpkgs.nixlore.dev>
+References: <215988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215988
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfb33b54e5588eae919d8fe7f53aaeeb403824bc.
+Merged into master as 1bb3becc06ff5156e78de943eeb98bf99a7a89f6.
