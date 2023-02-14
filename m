@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.django_3: 3.2.17 -> 3.2.18
-Date: Tue, 14 Feb 2023 16:52:06 +0000
-Message-ID: <216337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.django_3: 3.2.17 -> 3.2.18
+Date: Tue, 14 Feb 2023 16:52:07 +0000
+Message-ID: <216337.patch.0287da289bfe@nixpkgs.nixlore.dev>
+In-Reply-To: <216337@nixpkgs.nixlore.dev>
+References: <216337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216337/commits/0287da289bfe2294f855dc377c6cc29f10db6588
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +16,28 @@ https://docs.djangoproject.com/en/dev/releases/3.2.18/
 https://www.djangoproject.com/weblog/2023/feb/14/security-releases/
 
 Fixes: CVE-2023-24580
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216337
-base-commit: 4bcab74b94c14e608d517dd626a8fbe6c29b9064
+ pkgs/development/python-modules/django/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
+index f54562742b15..de1424bb0ec4 100644
+--- a/pkgs/development/python-modules/django/3.nix
++++ b/pkgs/development/python-modules/django/3.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "django";
+-  version = "3.2.17";
++  version = "3.2.18";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     pname = "Django";
+     inherit version;
+-    hash = "sha256-ZEKINB8G6+STjuxoAba9WaZTSnjkrt3ioVMHXREUOJQ=";
++    hash = "sha256-CCCN/okutk//BzynQ7O5UjERBPk55/ba6VT+ctzFM7o=";
+   };
+ 
+   patches = [
