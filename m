@@ -1,30 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: publish sbom of rust dependencies
-Date: Tue, 14 Feb 2023 20:48:49 +0000
-Message-ID: <216355.rc1106355746@nixpkgs.nixlore.dev>
-In-Reply-To: <216355.patch.50bc089a03ab@nixpkgs.nixlore.dev>
-References: <216355@nixpkgs.nixlore.dev> <216355.patch.50bc089a03ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 1.37.1 -> 1.38.1
+Date: Tue, 14 Feb 2023 20:49:45 +0000
+Message-ID: <216313.merged.1676407785@nixpkgs.nixlore.dev>
+In-Reply-To: <216313@nixpkgs.nixlore.dev>
+References: <216313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216355#discussion_r1106355746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216313
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-> @@ -154,7 +155,28 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
->  
->    strictDeps = true;
->  
-> -  passthru = { inherit cargoDeps; } // (args.passthru or {});
-> +  passthru = {
-> +    inherit cargoDeps;
-> +    sbom = stdenv.mkDerivation {
-> +      name = "${name}-sbom.json";
-
-```suggestion
-      pname = "${pname}-sbom.json";
-      inherit version;
-
-```
+Merged into master as 1b7d196aa5d7e96f6dbb44368f776605fe7ea3e4.
