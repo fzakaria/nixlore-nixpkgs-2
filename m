@@ -1,31 +1,15 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] eccodes: build with gfortran 12 on darwin
-Date: Tue, 14 Feb 2023 17:08:51 +0000
-Message-ID: <216339.patch.e4d1e661b028@nixpkgs.nixlore.dev>
-In-Reply-To: <216339@nixpkgs.nixlore.dev>
-References: <216339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] searxng: unstable-2022-09-01 -> unstable-2023-03-13, fix build
+Date: Tue, 14 Feb 2023 17:11:26 +0000
+Message-ID: <216335.c1430093802@nixpkgs.nixlore.dev>
+In-Reply-To: <216335@nixpkgs.nixlore.dev>
+References: <216335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216339/commits/e4d1e661b028e9cb8b5dcb3f9d7ba2104a4c27cf
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216335#issuecomment-1430093802
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this makes the build pass
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5729ed1dc154..cacda4345552 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18729,6 +18729,7 @@ with pkgs;
-   eccodes = callPackage ../development/libraries/eccodes {
-     pythonPackages = python3Packages;
-     stdenv = if stdenv.isDarwin then gccStdenv else stdenv;
-+    gfortran = if stdenv.isDarwin then gfortran12 else gfortran;
-   };
- 
-   eclib = callPackage ../development/libraries/eclib {};
+I no longer use SearX so you can I can test it, if you want you can also drop me out the maintainers list.
