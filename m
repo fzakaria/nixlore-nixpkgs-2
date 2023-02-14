@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "reixn" <reixn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xcode: add missing versions
-Date: Sun, 12 Feb 2023 23:38:33 +0000
-Message-ID: <204493.merged.1676245113@nixpkgs.nixlore.dev>
-In-Reply-To: <204493@nixpkgs.nixlore.dev>
-References: <204493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quartus-prime-lite : 20.1.1.720 -> 22.1std.0.915
+Date: Tue, 14 Feb 2023 03:20:20 +0000
+Message-ID: <204401.c1429053962@nixpkgs.nixlore.dev>
+In-Reply-To: <204401@nixpkgs.nixlore.dev>
+References: <204401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204493
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204401#issuecomment-1429053962
+X-GitHub-Login: reixn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e7bf1e54774c097cc7ed4e625b39a4b4b5e2d97.
+Added some description in commit message
