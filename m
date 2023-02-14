@@ -1,42 +1,99 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clash-verge: init at 1.2.3
-Date: Tue, 14 Feb 2023 13:37:06 +0000
-Message-ID: <216311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clash-verge: init at 1.2.3
+Date: Tue, 14 Feb 2023 13:37:07 +0000
+Message-ID: <216311.patch.053c4dea8ff0@nixpkgs.nixlore.dev>
+In-Reply-To: <216311@nixpkgs.nixlore.dev>
+References: <216311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216311/commits/053c4dea8ff06c757c58f1393fbc4140a81b1513
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-A Clash GUI based on tauri.
-
-https://github.com/zzzgydi/clash-verge
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216311
-base-commit: 1016916d98164ea5ed5a070ef0269cf5c1bfe8ed
+ .../networking/clash-verge/default.nix        | 60 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/applications/networking/clash-verge/default.nix
+
+diff --git a/pkgs/applications/networking/clash-verge/default.nix b/pkgs/applications/networking/clash-verge/default.nix
+new file mode 100644
+index 000000000000..96c3a5a2f25f
+--- /dev/null
++++ b/pkgs/applications/networking/clash-verge/default.nix
+@@ -0,0 +1,60 @@
++{ lib
++, stdenv
++, fetchurl
++, dpkg
++, wrapGAppsHook
++, autoPatchelfHook
++, openssl
++, webkitgtk
++, udev
++, libappindicator-gtk3
++, libayatana-appindicator
++}:
++
++stdenv.mkDerivation rec {
++  pname = "clash-verge";
++  version = "1.2.3";
++
++  src = fetchurl {
++    url = "https://github.com/zzzgydi/clash-verge/releases/download/v${version}/clash-verge_${version}_amd64.deb";
++    hash = "sha256-uiw9kcXJ4ZEu+naUbUrgN/zBYE2bSWVPmMQ+HiAP4D4=";
++  };
++
++  unpackPhase = "dpkg-deb -x $src .";
++
++  nativeBuildInputs = [
++    dpkg
++    wrapGAppsHook
++    autoPatchelfHook
++  ];
++
++  buildInputs = [
++    openssl
++    webkitgtk
++    stdenv.cc.cc
++  ];
++
++  runtimeDependencies = [
++    (lib.getLib udev)
++    libappindicator-gtk3
++    libayatana-appindicator
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    mv usr/* $out
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A Clash GUI based on tauri";
++    homepage = "https://github.com/zzzgydi/clash-verge";
++    platforms = [ "x86_64-linux" ];
++    license = licenses.gpl3Plus;
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    maintainers = with maintainers; [ zendo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a2e7c0066fa2..a5572987de40 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4024,6 +4024,8 @@ with pkgs;
+ 
+   clash-meta = callPackage ../tools/networking/clash-meta { };
+ 
++  clash-verge = callPackage ../applications/networking/clash-verge { };
++
+   clevercsv = with python3Packages; toPythonApplication clevercsv;
+ 
+   clevis = callPackage ../tools/security/clevis {
