@@ -1,40 +1,40 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Refactor dosbox-staging
-Date: Tue, 14 Feb 2023 01:32:11 +0000
-Message-ID: <216250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dosbox-staging: modify postFixup
+Date: Tue, 14 Feb 2023 01:32:12 +0000
+Message-ID: <216250.patch.c6283b1bd478@nixpkgs.nixlore.dev>
+In-Reply-To: <216250@nixpkgs.nixlore.dev>
+References: <216250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216250/commits/c6283b1bd478df659faae04bcc46294bec389bdc
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-See discussions at https://github.com/NixOS/nixpkgs/pull/215860
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Remove references to `pname` and do the manual link another way.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216250
-base-commit: c801348cfa04aa723a03d85a3d95563b05c01e62
+ pkgs/applications/emulators/dosbox-staging/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/emulators/dosbox-staging/default.nix b/pkgs/applications/emulators/dosbox-staging/default.nix
+index d66f9136bcf1..880cfc0dbff1 100644
+--- a/pkgs/applications/emulators/dosbox-staging/default.nix
++++ b/pkgs/applications/emulators/dosbox-staging/default.nix
+@@ -91,13 +91,12 @@ stdenv.mkDerivation (self: {
+     # original dosbox. Doing it this way allows us to work with frontends and
+     # launchers that expect the binary to be named dosbox, but get out of the
+     # way of vanilla dosbox if the user desires to install that as well.
+-    mv $out/bin/dosbox $out/bin/${self.pname}
++    mv $out/bin/dosbox $out/bin/dosbox-staging
+     makeWrapper $out/bin/dosbox-staging $out/bin/dosbox
+ 
+-    # Create a symlink to dosbox manual instead of merely copying it
++    # Create a symlink to dosbox manual instead of copying it
+     pushd $out/share/man/man1/
+-    mv dosbox.1.gz ${self.pname}.1.gz
+-    ln -s ${self.pname}.1.gz dosbox.1.gz
++    ln -s dosbox.1.gz dosbox-staging.1.gz
+     popd
+   '';
+ 
