@@ -1,15 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdisplay-info: init at 0.1.0
-Date: Tue, 14 Feb 2023 23:30:21 +0000
-Message-ID: <216315.merged.1676417421@nixpkgs.nixlore.dev>
-In-Reply-To: <216315@nixpkgs.nixlore.dev>
-References: <216315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gdtoolkit: Use lark_0_8_0 (split from python3Packages.lark) and enable tests
+Date: Tue, 14 Feb 2023 23:30:31 +0000
+Message-ID: <216329.rc1106483864@nixpkgs.nixlore.dev>
+In-Reply-To: <216329.rc1106275423@nixpkgs.nixlore.dev>
+References: <216329@nixpkgs.nixlore.dev> <216329.rc1106275423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216315
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216329#discussion_r1106483864
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7308f2de5b7af6e48ba8c7ffc9f50ead742b61a3.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7581,6 +7581,8 @@ with pkgs;
+>  
+>    gdmap = callPackage ../tools/system/gdmap { };
+>  
+> +  gdtoolkit = callPackage ../development/tools/gdtoolkit { };
+
+Sure, will do!
