@@ -1,23 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vhs: fix #208002 add chromium dependency
-Date: Tue, 14 Feb 2023 01:27:53 +0000
-Message-ID: <216224.rc1105194298@nixpkgs.nixlore.dev>
-In-Reply-To: <216224.patch.f164ce437306@nixpkgs.nixlore.dev>
-References: <216224@nixpkgs.nixlore.dev> <216224.patch.f164ce437306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.versioningit: 2.1.0 -> 2.2.0
+Date: Tue, 14 Feb 2023 01:30:29 +0000
+Message-ID: <216221.r1296699083@nixpkgs.nixlore.dev>
+In-Reply-To: <216221@nixpkgs.nixlore.dev>
+References: <216221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216224#discussion_r1105194298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216221#pullrequestreview-1296699083
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/vhs/default.nix b/pkgs/applications/misc/vhs/default.nix
-> @@ -14,12 +14,12 @@ buildGoModule rec {
->    vendorHash = "sha256-9nkRr5Jh1nbI+XXbPj9KB0ZbLybv5JUVovpB311fO38=";
->  
->    nativeBuildInputs = [ installShellFiles makeWrapper ];
-> -  buildInputs = [ ttyd ffmpeg ];
-> +  buildInputs = [ ttyd ffmpeg chromium ];
+Approved.
 
-As the programs are only used explicitly in the wrapper below, no need to add them to buildInputs.
+Changes: https://github.com/jwodder/versioningit/compare/v2.1.0...v2.2.0
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
