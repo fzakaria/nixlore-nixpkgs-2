@@ -1,88 +1,40 @@
-From: "tyler274" <tyler274@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: embree 3.13.5
-Date: Tue, 14 Feb 2023 22:51:16 +0000
-Message-ID: <216390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libX11: 1.8.3 -> 1.8.4
+Date: Tue, 14 Feb 2023 22:54:48 +0000
+Message-ID: <216391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216390
-X-GitHub-Login: tyler274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216391
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+###### Description of changes
 
-Steps to reproduce the behavior:
-1. build embree against nixos-unstable. 
+Fixes https://gitlab.freedesktop.org/xorg/lib/libx11/-/issues/176, which can crash emacs, Steam, xterm and possibly others over time.
 
-### Build log
+###### Things done
 
-```
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking sources
-unpacking source archive /nix/store/ms09lb1fqxa05n3jwy7mig1habdk8x29-source
-source root is source
-@nix { "action": "setPhase", "phase": "patchPhase" }
-patching sources
-@nix { "action": "setPhase", "phase": "configurePhase" }
-configuring
-fixing cmake files...
-cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LOCALEDIR=/nix/store/xc1dgw0n7z31zb8a0p2vj7ldmq2mcd57-embree-3.13.5/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/xc1dgw0n7z31zb8a0p2vj7ldmq2mcd57-embree-3.13.5/libexec -DCMAKE_>
--- The C compiler identification is GNU 12.2.0
--- The CXX compiler identification is GNU 12.2.0
--- Detecting C compiler ABI info
--- Detecting C compiler ABI info - done
--- Check for working C compiler: /nix/store/l0fvy72hpfdpjjs3dk4112f57x7r3dlm-gcc-wrapper-12.2.0/bin/gcc - skipped
--- Detecting C compile features
--- Detecting C compile features - done
--- Detecting CXX compiler ABI info
--- Detecting CXX compiler ABI info - done
--- Check for working CXX compiler: /nix/store/l0fvy72hpfdpjjs3dk4112f57x7r3dlm-gcc-wrapper-12.2.0/bin/g++ - skipped
--- Detecting CXX compile features
--- Detecting CXX compile features - done
--- GNU detected
--- Found Intel SPMD Compiler (ISPC): /nix/store/x8110m453jyp35f5jkrmvlqviz1nmscz-ispc-1.18.1/bin/ispc
--- Performing Test CMAKE_HAVE_LIBC_PTHREAD
--- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
--- Found Threads: TRUE  
--- Could NOT find TBB (missing: TBB_DIR)
--- Looking for TBB components tbb; ()
--- Found TBB version 2020.3 at /nix/store/6y5ms2chn50ksw6fbsig8jm62fimqspr-tbb-2020.3-dev
-CMake Error at common/cmake/FindTBB.cmake:72 (message):
-  Cannot find required components: ;tbb
-Call Stack (most recent call first):
-  common/cmake/FindTBB.cmake:477 (rk_tbb_error)
-  common/tasking/CMakeLists.txt:30 (find_package)
-
-
--- Configuring incomplete, errors occurred!
-See also "/build/source/build/CMakeFiles/CMakeOutput.log".
-```
-
-### Additional context
-
-Probably related to the shift to gcc 12. 
-
-### Notify maintainers
-
-@hodapp 
-@gebner
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.11, NixOS, 23.05 (Stoat), 23.05.20230212.d917136`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.2`
- - channels(user): `""`
- - channels(root): `"nixos-22.11, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/216390
+GitHub: https://github.com/NixOS/nixpkgs/pull/216391
+base-commit: e3a10a12c7731479b3539fc8a81d9d61f547a4fa
