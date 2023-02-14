@@ -1,48 +1,51 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "Rahul Butani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_15.libcxx: specify `LIBCXX_CXX_ABI_{LIBRARY_PATH,INCLUDE_PATHS}` for all cxxabis
-Date: Tue, 14 Feb 2023 06:59:02 +0000
-Message-ID: <216273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_15.libcxx: specify `LIBCXX_CXX_ABI_{LIBRARY_PATH,INCLUDE_PATHS}` for all cxxabis
+Date: Tue, 14 Feb 2023 06:59:03 +0000
+Message-ID: <216273.patch.906d39b81518@nixpkgs.nixlore.dev>
+In-Reply-To: <216273@nixpkgs.nixlore.dev>
+References: <216273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216273/commits/906d39b81518041cb459b0bef3f6a80311456277
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Previously we only specified `LIBCXX_CXX_ABI_INCLUDE_PATHS` for
+`libcxxabi` and not for `libcxxrt` which causes `libcxx`'s build to
+fall back to looking in `/usr/include/c++/v1`: https://github.com/llvm/llvm-project/blob/aa656f6c2dec73faceeed21e15401d8f0c743c8b/libcxx/cmake/Modules/HandleLibCXXABI.cmake#L148-L151
 
-This PR mostly just fixes #214524 but also takes the time to:
-  - update `tests.cc-wrapper` to test modern `gcc`/`clang` stdenvs (these tests catch the issue in #214524)
-  - add some extra `libcxx` build flags that we were missing: https://github.com/NixOS/nixpkgs/commit/6828e2353b60bf1e1951ca4516a4ed735d162db8
-
-TODO:
-  - [ ]  test the LLVM FreeBSD cross stdenv (`cxxrt`)
-  - [ ] make sure all the `tests.cc-wrapper.*` tests pass
-  - [ ] modify `llvmPackages_git` as well
-  - [ ] modify `llvmPackages_16` as is appropriate
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We didn't set `LIBCXX_CXX_ABI_LIBRARY_PATH` (and this did not seem to be
+a problem; I think this gets defaulted elsewhere in the `libcxx` build)
+but it doesn't hurt to.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216273
-base-commit: 28c306a5ce8910b9ed688d672d7224131ea34f94
+ .../development/compilers/llvm/15/libcxx/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/15/libcxx/default.nix b/pkgs/development/compilers/llvm/15/libcxx/default.nix
+index ed5f48e8c38f..2cda55a791c8 100644
+--- a/pkgs/development/compilers/llvm/15/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/15/libcxx/default.nix
+@@ -77,14 +77,16 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = let
+     # See: https://libcxx.llvm.org/BuildingLibcxx.html#cmdoption-arg-libcxx-cxx-abi-string
+-    libcxx_cxx_abi_opt = {
+-      "c++abi" = "system-libcxxabi";
+-      "cxxrt" = "libcxxrt";
++    # And: https://github.com/llvm/llvm-project/blob/aa656f6c2dec73faceeed21e15401d8f0c743c8b/libcxx/cmake/Modules/HandleLibCXXABI.cmake#L82-L180
++    libcxx_cxx_abi_options = {
++      "c++abi" = { name = "system-libcxxabi"; headers = "${cxxabi.dev}/include/c++/v1"; };
++      "cxxrt" = { name = "libcxxrt"; headers = "${cxxabi}/include"; };
+     }.${cxxabi.libName} or (throw "unknown cxxabi: ${cxxabi.libName} (${cxxabi.pname})");
+   in [
+     "-DLLVM_ENABLE_RUNTIMES=libcxx"
+-    "-DLIBCXX_CXX_ABI=${if headersOnly then "none" else libcxx_cxx_abi_opt}"
+-  ] ++ lib.optional (!headersOnly && cxxabi.libName == "c++abi") "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=${cxxabi.dev}/include/c++/v1"
++    "-DLIBCXX_CXX_ABI=${if headersOnly then "none" else libcxx_cxx_abi_options.name}"
++  ] ++ lib.optional (!headersOnly) "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=${libcxx_cxx_abi_options.headers}"
++    ++ lib.optional (!headersOnly) "-DLIBCXX_CXX_ABI_LIBRARY_PATH=${cxxabi}/lib"
+     ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
+     ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
+       "-DLIBCXX_USE_COMPILER_RT=ON"
