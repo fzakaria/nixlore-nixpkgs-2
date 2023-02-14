@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modemmanager: fix build
-Date: Tue, 14 Feb 2023 21:44:39 +0000
-Message-ID: <216344.c1430417069@nixpkgs.nixlore.dev>
-In-Reply-To: <216344@nixpkgs.nixlore.dev>
-References: <216344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.11] git: 2.38.3 -> 2.38.4
+Date: Tue, 14 Feb 2023 21:47:34 +0000
+Message-ID: <216378.r1298479957@nixpkgs.nixlore.dev>
+In-Reply-To: <216378@nixpkgs.nixlore.dev>
+References: <216378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216344#issuecomment-1430417069
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216378#pullrequestreview-1298479957
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes me realise my upstream patch is a little wrong.  An option about installing examples shouldn't actually affect whether the /etc directory is created.  I'll send a fix for that when I can.
+Approved.
+
+Rebased onto `release-22.11` and built `git`on aarch64-linux and x86_64-linux.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
