@@ -1,38 +1,44 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] eccodes: fix darwin build on nixos-22.11
-Date: Tue, 14 Feb 2023 17:08:49 +0000
-Message-ID: <216339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] eccodes: build with gcc on darwin
+Date: Tue, 14 Feb 2023 17:08:50 +0000
+Message-ID: <216339.patch.e0d7cacd2d43@nixpkgs.nixlore.dev>
+In-Reply-To: <216339@nixpkgs.nixlore.dev>
+References: <216339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216339/commits/e0d7cacd2d4322650d4badcbabe90e13faf1a7d4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 8422db6f0da1b2e7920f1d0c3be4c2e583a497a1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216339
-base-commit: f2f1d62646e8155c0672491171c4c6147b316cfd
+ pkgs/development/libraries/eccodes/default.nix | 1 -
+ pkgs/top-level/all-packages.nix                | 1 +
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/eccodes/default.nix b/pkgs/development/libraries/eccodes/default.nix
+index 54df7be6f1ba..d91cf9298071 100644
+--- a/pkgs/development/libraries/eccodes/default.nix
++++ b/pkgs/development/libraries/eccodes/default.nix
+@@ -67,7 +67,6 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     homepage = "https://confluence.ecmwf.int/display/ECC/";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ knedlsepp ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fd659e577a07..5729ed1dc154 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18728,6 +18728,7 @@ with pkgs;
+ 
+   eccodes = callPackage ../development/libraries/eccodes {
+     pythonPackages = python3Packages;
++    stdenv = if stdenv.isDarwin then gccStdenv else stdenv;
+   };
+ 
+   eclib = callPackage ../development/libraries/eclib {};
