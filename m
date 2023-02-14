@@ -1,17 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soco-cli: 0.4.21 -> 0.4.55
-Date: Tue, 14 Feb 2023 11:20:20 +0000
-Message-ID: <216287.r1297353252@nixpkgs.nixlore.dev>
-In-Reply-To: <216287@nixpkgs.nixlore.dev>
-References: <216287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.hg-evolve: 10.5.3 -> 11.0.0
+Date: Tue, 14 Feb 2023 11:24:17 +0000
+Message-ID: <216301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216287#pullrequestreview-1297353252
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216301
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changelog: https://foss.heptapod.net/mercurial/evolve/-/blob/branch/default/CHANGELOG
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216301
+base-commit: d66f8ec65381adc3d408738befb7e483e155664c
