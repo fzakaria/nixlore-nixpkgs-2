@@ -1,45 +1,70 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <arthur.gautier@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildRustPackage: publish sbom of rust dependencies
-Date: Tue, 14 Feb 2023 18:31:52 +0000
-Message-ID: <216355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildRustPackage: publish sbom of rust dependencies
+Date: Tue, 14 Feb 2023 18:31:53 +0000
+Message-ID: <216355.patch.50bc089a03ab@nixpkgs.nixlore.dev>
+In-Reply-To: <216355@nixpkgs.nixlore.dev>
+References: <216355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216355/commits/50bc089a03abad64b0cc907b453c693df6a568d3
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This provides an sbom file of all dependencies used by a rust derivation.
-Because rust builds will download dependencies directly from the internet, we can't infer them via nix itself and would need those to be exposed.
+This provides an sbom file of all dependencies used by a rust
+derivation.
+Because rust builds will download dependencies directly from the
+internet, we can't infer them via nix itself and would need those to be
+exposed.
 
 This is intended to be used like:
 ```
 nix build -f . <derivation>.passthru.sbom
 ```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216355
-base-commit: b2cf9511b3781b2e04bfb9d41be8c22a0ff9e5c5
+ .../rust/build-rust-package/default.nix       | 24 ++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+index b057d1681b03..252aa6bece6d 100644
+--- a/pkgs/build-support/rust/build-rust-package/default.nix
++++ b/pkgs/build-support/rust/build-rust-package/default.nix
+@@ -12,6 +12,7 @@
+ , cargo
+ , cargo-auditable
+ , cargo-auditable-cargo-wrapper
++, cargo-cyclonedx
+ , rustc
+ , libiconv
+ , windows
+@@ -154,7 +155,28 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
+ 
+   strictDeps = true;
+ 
+-  passthru = { inherit cargoDeps; } // (args.passthru or {});
++  passthru = {
++    inherit cargoDeps;
++    sbom = stdenv.mkDerivation {
++      name = "${args.pname}-${args.version}-sbom.json";
++      nativeBuildInputs = [
++        cargoSetupHook
++        cargoBuildHook
++        cargo-cyclonedx
++      ];
++      inherit src cargoDeps;
++
++      buildPhase = ''
++        eval "$cargoDepsHook"
++
++        # Ignore badly written licenses for now: https://github.com/CycloneDX/cyclonedx-rust-cargo/issues/321
++        cargo cyclonedx -vv -f json || :
++      '';
++      installPhase = ''
++        mv /build/source/bom.json $out
++      '';
++    };
++  } // (args.passthru or { });
+ 
+   meta = {
+     # default to Rust's platforms
