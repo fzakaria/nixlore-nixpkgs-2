@@ -1,40 +1,81 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libredirect: skip system() test when not in a sandbox
-Date: Tue, 14 Feb 2023 17:15:13 +0000
-Message-ID: <216342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libredirect: skip system() test when not in a sandbox
+Date: Tue, 14 Feb 2023 17:15:14 +0000
+Message-ID: <216342.patch.74b43602bc49@nixpkgs.nixlore.dev>
+In-Reply-To: <216342@nixpkgs.nixlore.dev>
+References: <216342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216342/commits/74b43602bc49d750715de5059102feadb34e5995
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes: #164754
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216342
-base-commit: 4bcab74b94c14e608d517dd626a8fbe6c29b9064
+ pkgs/build-support/libredirect/default.nix | 19 +++++++++++++------
+ pkgs/build-support/libredirect/test.c      |  3 +++
+ 2 files changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/build-support/libredirect/default.nix b/pkgs/build-support/libredirect/default.nix
+index 6e2de7fa11b0..0536d8f6aa6b 100644
+--- a/pkgs/build-support/libredirect/default.nix
++++ b/pkgs/build-support/libredirect/default.nix
+@@ -32,6 +32,14 @@ else stdenv.mkDerivation rec {
+   buildPhase = ''
+     runHook preBuild
+ 
++    ENABLE_TEST_SYSTEM=1
++    if [ "$(cat /proc/self/uid_map)" = "         0          0 4294967295" ]; then
++      echo "Boot namespace detected! Disabling tests that use system()."
++      echo "The system() relies on /bin/sh which may not be compatible with nixpkgs's"
++      echo "glibc, so we can't test this without the sandboxing isolation."
++      ENABLE_TEST_SYSTEM=0
++    fi
++
+     ${if stdenv.isDarwin && stdenv.isAarch64 then ''
+     # We need the unwrapped binutils and clang:
+     # We also want to build a fat library with x86_64, arm64, arm64e in there.
+@@ -45,16 +53,15 @@ else stdenv.mkDerivation rec {
+       -isystem ${llvmPackages_13.libclang.lib}/lib/clang/*/include \
+       -L${llvmPackages_13.clang.libc}/lib \
+       -Wl,-install_name,$libName \
+-      -Wall -std=c99 -O3 -fPIC libredirect.c \
+-      -shared -o "$libName"
+     '' else if stdenv.isDarwin then ''
+-    $CC -Wall -std=c99 -O3 -fPIC libredirect.c \
++    $CC \
+       -Wl,-install_name,$out/lib/$libName \
+-      -shared -o "$libName"
+     '' else ''
+-    $CC -Wall -std=c99 -O3 -fPIC libredirect.c \
++    $CC \
++    ''} \
++      -Wall -std=c99 -O3 -fPIC libredirect.c \
++      -DENABLE_TEST_SYSTEM=$ENABLE_TEST_SYSTEM \
+       -shared -o "$libName"
+-    ''}
+ 
+     if [ -n "$doInstallCheck" ]; then
+       $CC -Wall -std=c99 \
+diff --git a/pkgs/build-support/libredirect/test.c b/pkgs/build-support/libredirect/test.c
+index 7dd384ae3ed7..8eb92ef555c5 100644
+--- a/pkgs/build-support/libredirect/test.c
++++ b/pkgs/build-support/libredirect/test.c
+@@ -146,6 +146,8 @@ int main(int argc, char *argv[])
+     assert_mktemp_path(TESTDIR "/temp", "", buf);
+ 
+     test_spawn();
++
++#if ENABLE_TEST_SYSTEM
+     test_system();
+ 
+     // Only run subprocess if no arguments are given
+@@ -154,6 +156,7 @@ int main(int argc, char *argv[])
+     if (argc == 1) {
+         test_subprocess();
+     }
++#endif
+ 
+     test_execv();
+ 
