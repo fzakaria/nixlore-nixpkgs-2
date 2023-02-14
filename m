@@ -1,25 +1,30 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.seaborn: fix sandboxless build
-Date: Tue, 14 Feb 2023 20:42:14 +0000
-Message-ID: <216254.rc1106348831@nixpkgs.nixlore.dev>
-In-Reply-To: <216254.rc1106334371@nixpkgs.nixlore.dev>
-References: <216254@nixpkgs.nixlore.dev> <216254.rc1106334371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: publish sbom of rust dependencies
+Date: Tue, 14 Feb 2023 20:48:49 +0000
+Message-ID: <216355.rc1106355746@nixpkgs.nixlore.dev>
+In-Reply-To: <216355.patch.50bc089a03ab@nixpkgs.nixlore.dev>
+References: <216355@nixpkgs.nixlore.dev> <216355.patch.50bc089a03ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216254#discussion_r1106348831
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216355#discussion_r1106355746
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/seaborn/default.nix b/pkgs/development/python-modules/seaborn/default.nix
-> @@ -49,8 +49,16 @@ buildPythonPackage rec {
->    ] ++ lib.optionals (!stdenv.hostPlatform.isx86) [
->      # overly strict float tolerances
->      "TestDendrogram"
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    # Requires internet connection, and, when it's available without darwin
-> +    # sandbox, throws:
-> +    #   OSError: [Errno 30] Read-only file system: '/homeless-shelter'
+> diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+> @@ -154,7 +155,28 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
+>  
+>    strictDeps = true;
+>  
+> -  passthru = { inherit cargoDeps; } // (args.passthru or {});
+> +  passthru = {
+> +    inherit cargoDeps;
+> +    sbom = stdenv.mkDerivation {
+> +      name = "${name}-sbom.json";
 
-From what it looked, the test requires the internet connection
+```suggestion
+      pname = "${pname}-sbom.json";
+      inherit version;
+
+```
