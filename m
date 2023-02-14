@@ -1,44 +1,16 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] firefox-unwrapped: 109.0.1 -> 110.0
-Date: Tue, 14 Feb 2023 20:36:25 +0000
-Message-ID: <216374.patch.029fd1254a51@nixpkgs.nixlore.dev>
-In-Reply-To: <216374@nixpkgs.nixlore.dev>
-References: <216374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox-{,bin-}unwrapped: 109.0.1 -> 110.0; firefox-esr-unwrapped: 102.7.0esr -> 102.8.0esr
+Date: Tue, 14 Feb 2023 20:36:26 +0000
+Message-ID: <216353.c1430342305@nixpkgs.nixlore.dev>
+In-Reply-To: <216353@nixpkgs.nixlore.dev>
+References: <216353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216374/commits/029fd1254a51170e8618eff33572663b558ed215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216353#issuecomment-1430342305
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/110.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2023-05/
-
-Fixes: CVE-2023-25728, CVE-2023-25730, CVE-2023-25743, CVE-2023-0767,
-       CVE-2023-25735, CVE-2023-25737, CVE-2023-25739, CVE-2023-25729,
-       CVE-2023-25732, CVE-2023-25740, CVE-2023-25731, CVE-2023-25733,
-       CVE-2023-25736, CVE-2023,25741, CVE-2023-25742, CVE-2023-25744,
-       CVE-2023-25745
-(cherry picked from commit f6670807d84299244c2952910b72603b911d9eaa)
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 6340a0a14e0b..9b2ec1807e65 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -3,10 +3,10 @@
- rec {
-   firefox = buildMozillaMach rec {
-     pname = "firefox";
--    version = "109.0.1";
-+    version = "110.0";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "58b21449a16a794152888f50e7fe9488c28739a7e067729acdc1de9f2e8384e6316cffdfe89f690f0d211189668d940825b4f8a26b8100468ae120772df99d72";
-+      sha512 = "52a37a8f59a694c4790c0a14cd81fba9e2c982f64e00191afd0897c39ae1d5e25f24cff16f74d0a0b5cdf8e93a9a0974b6042b0de605cf1a533ef4e6a3c0dcf9";
-     };
- 
-     meta = {
+Successfully created backport PR for `release-22.11`:
+- #216374
