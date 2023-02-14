@@ -1,43 +1,38 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eccodes: build with gcc on darwin
-Date: Tue, 14 Feb 2023 16:36:25 +0000
-Message-ID: <216334.patch.cf9bb921e932@nixpkgs.nixlore.dev>
-In-Reply-To: <216334@nixpkgs.nixlore.dev>
-References: <216334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] searxng: unstable-2022-09-01 -> unstable-2023-03-13, fix build
+Date: Tue, 14 Feb 2023 16:36:43 +0000
+Message-ID: <216335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216334/commits/cf9bb921e93290bed5d6d9daab225e9606f46e96
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216335
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/eccodes/default.nix | 1 -
- pkgs/top-level/all-packages.nix                | 1 +
- 2 files changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/eccodes/default.nix b/pkgs/development/libraries/eccodes/default.nix
-index 54df7be6f1ba..d91cf9298071 100644
---- a/pkgs/development/libraries/eccodes/default.nix
-+++ b/pkgs/development/libraries/eccodes/default.nix
-@@ -67,7 +67,6 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    broken = stdenv.isDarwin;
-     homepage = "https://confluence.ecmwf.int/display/ECC/";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ knedlsepp ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 87f6a6d595df..10ed994e14e2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19467,6 +19467,7 @@ with pkgs;
- 
-   eccodes = callPackage ../development/libraries/eccodes {
-     pythonPackages = python3Packages;
-+    stdenv = if stdenv.isDarwin then gccStdenv else stdenv;
-   };
- 
-   eclib = callPackage ../development/libraries/eclib {};
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216335
+base-commit: 772ed5c1a27de4135c68ddc5dc066c2e57150785
