@@ -1,40 +1,51 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libX11: 1.8.3 -> 1.8.4
-Date: Tue, 14 Feb 2023 22:54:48 +0000
-Message-ID: <216391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libX11: 1.8.3 -> 1.8.4
+Date: Tue, 14 Feb 2023 22:54:49 +0000
+Message-ID: <216391.patch.a57fd65b7bd0@nixpkgs.nixlore.dev>
+In-Reply-To: <216391@nixpkgs.nixlore.dev>
+References: <216391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216391/commits/a57fd65b7bd074e5fe19f95e8d58a0ed6ea1867d
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes https://gitlab.freedesktop.org/xorg/lib/libx11/-/issues/176, which can crash emacs, Steam, xterm and possibly others over time.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216391
-base-commit: e3a10a12c7731479b3539fc8a81d9d61f547a4fa
+ pkgs/servers/x11/xorg/default.nix   | 6 +++---
+ pkgs/servers/x11/xorg/tarballs.list | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index c7aa09f7033f..41bc0609c91a 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -892,11 +892,11 @@ self: with self; {
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   libX11 = callPackage ({ stdenv, pkg-config, fetchurl, xorgproto, libpthreadstubs, libxcb, xtrans }: stdenv.mkDerivation {
+     pname = "libX11";
+-    version = "1.8.3";
++    version = "1.8.4";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = "mirror://xorg/individual/lib/libX11-1.8.3.tar.xz";
+-      sha256 = "1gc5cnfys48m1y9y1cidph89fww5c209qff93phbidh68346a5g3";
++      url = "mirror://xorg/individual/lib/libX11-1.8.4.tar.xz";
++      sha256 = "sha256-yaKHpa76mATOPPr89Rb+lu0/fo5FwOLuWehMhnV99Rg=";
+     };
+     hardeningDisable = [ "bindnow" "relro" ];
+     strictDeps = true;
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index fbf70b14ac40..f5d004fd0f65 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -174,7 +174,7 @@ mirror://xorg/individual/lib/libICE-1.0.10.tar.bz2
+ mirror://xorg/individual/lib/libpciaccess-0.16.tar.bz2
+ mirror://xorg/individual/lib/libSM-1.2.3.tar.bz2
+ mirror://xorg/individual/lib/libWindowsWM-1.0.1.tar.bz2
+-mirror://xorg/individual/lib/libX11-1.8.3.tar.xz
++mirror://xorg/individual/lib/libX11-1.8.4.tar.xz
+ mirror://xorg/individual/lib/libXau-1.0.9.tar.bz2
+ mirror://xorg/individual/lib/libXaw-1.0.14.tar.bz2
+ mirror://xorg/individual/lib/libxcb-1.14.tar.xz
