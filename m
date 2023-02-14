@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: upgrade faust from qt4 to qt5
-Date: Thu, 09 Feb 2023 19:52:49 +0000
-Message-ID: <180387.closed.1675972369@nixpkgs.nixlore.dev>
-In-Reply-To: <180387@nixpkgs.nixlore.dev>
-References: <180387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh_gssapi: 8.4p1 -> 9.0p1
+Date: Tue, 14 Feb 2023 11:32:08 +0000
+Message-ID: <180330.c1429584498@nixpkgs.nixlore.dev>
+In-Reply-To: <180330@nixpkgs.nixlore.dev>
+References: <180330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180387
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180330#issuecomment-1429584498
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@yajo are you interested in maintaining the package? Because I plan to drop it if it doesn't find a maintainer.
