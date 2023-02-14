@@ -1,18 +1,15 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: publish sbom of rust dependencies
-Date: Tue, 14 Feb 2023 21:51:54 +0000
-Message-ID: <216355.c1430423633@nixpkgs.nixlore.dev>
-In-Reply-To: <216355@nixpkgs.nixlore.dev>
-References: <216355@nixpkgs.nixlore.dev>
+Subject: Re: Mesa: failed to load iris driver due to glibc
+Date: Tue, 14 Feb 2023 21:52:53 +0000
+Message-ID: <216361.c1430424541@nixpkgs.nixlore.dev>
+In-Reply-To: <216361@nixpkgs.nixlore.dev>
+References: <216361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216355#issuecomment-1430423633
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216361#issuecomment-1430424541
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would it make more sense to ask the cargo-auditable folks to add support for generating one of the SBOM formats from their metadata, if possible?
-
-does not look like it's an option
-https://github.com/rust-secure-code/cargo-auditable/issues/99#issuecomment-1408940406
+Yes, just libstdc++ instead of glibc.  We've had it with some wayland lib, too, IIRC.
