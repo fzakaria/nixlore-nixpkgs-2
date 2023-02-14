@@ -1,23 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Detegr" <Detegr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvisual: disable building examples when cross compiling
-Date: Tue, 14 Feb 2023 11:39:07 +0000
-Message-ID: <216302.rc1105688040@nixpkgs.nixlore.dev>
-In-Reply-To: <216302.patch.11b095e8805a@nixpkgs.nixlore.dev>
-References: <216302@nixpkgs.nixlore.dev> <216302.patch.11b095e8805a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c64-debugger: init at 0.64.58.6
+Date: Tue, 14 Feb 2023 11:47:24 +0000
+Message-ID: <216123.rc1105697851@nixpkgs.nixlore.dev>
+In-Reply-To: <216123.rc1104564167@nixpkgs.nixlore.dev>
+References: <216123@nixpkgs.nixlore.dev> <216123.rc1104564167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216302#discussion_r1105688040
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216123#discussion_r1105697851
+X-GitHub-Login: Detegr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libvisual/default.nix b/pkgs/development/libraries/libvisual/default.nix
-> @@ -16,12 +18,9 @@ stdenv.mkDerivation rec {
->    };
->  
->    nativeBuildInputs = [ pkg-config ];
-> -  buildInputs = [ SDL glib ];
-> +  buildInputs = lib.optional withExamples SDL ++ [ glib ];
+> diff --git a/pkgs/applications/emulators/c64-debugger/default.nix b/pkgs/applications/emulators/c64-debugger/default.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +
+> +stdenv.mkDerivation {
+> +  name = "c64-debugger";
+> +  version = "0.64.58.6";
+> +
+> +  src = fetchgit {
+> +    url = "https://git.code.sf.net/p/c64-debugger/code";
+> +    rev = "f97772e3f5c8b4fa99e8ed212ed1c4cb1e2389f1";
 
-The ordering is deliberately kept to reduce rebuilds.
+I found the mirror as well, but thought the original repo would be a better/safer option to use, despite the lack of tagged versions.
