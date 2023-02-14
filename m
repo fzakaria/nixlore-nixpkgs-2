@@ -1,27 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/{consul-template,vault-agent}: init
-Date: Tue, 14 Feb 2023 20:52:32 +0000
-Message-ID: <216230.rc1106358702@nixpkgs.nixlore.dev>
-In-Reply-To: <216230.rc1105537180@nixpkgs.nixlore.dev>
-References: <216230@nixpkgs.nixlore.dev> <216230.rc1105537180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.django_3: 3.2.17 -> 3.2.18
+Date: Tue, 14 Feb 2023 20:53:43 +0000
+Message-ID: <216337.r1298407500@nixpkgs.nixlore.dev>
+In-Reply-To: <216337@nixpkgs.nixlore.dev>
+References: <216337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216230#discussion_r1106358702
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216337#pullrequestreview-1298407500
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/vault-agent.nix b/nixos/modules/services/security/vault-agent.nix
-> @@ -0,0 +1,143 @@
-> [...]
-> +        source      = "${mkTemplateFiles config}"
-> +        command     = "${config.command}"
-> +        destination = "${config.destination}"
-> +        perms       = "${config.perms}"
-> +      }
-> +      '') (mapAttrsToList (k: v: v // { template = k; }) templates));
-> +
-> +      mkTemplateFiles = config: pkgs.writeText "${config.template}" ''${config.content}'';
+Approved.
 
-if you apply that suggestion then yes. point was mostly to say those interpolations aren't required :)
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
