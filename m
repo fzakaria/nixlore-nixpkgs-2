@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.faraday-plugins: fix git repo hash
-Date: Tue, 14 Feb 2023 13:15:32 +0000
-Message-ID: <206596.merged.1676380532@nixpkgs.nixlore.dev>
-In-Reply-To: <206596@nixpkgs.nixlore.dev>
-References: <206596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] helmfile: 0.145.2 -> 0.150.0
+Date: Tue, 14 Feb 2023 21:29:14 +0000
+Message-ID: <206734.c1430403051@nixpkgs.nixlore.dev>
+In-Reply-To: <206734@nixpkgs.nixlore.dev>
+References: <206734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206596
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206734#issuecomment-1430403051
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 24d8efbdbdc8020f99be23c8e66821ec80b3691f.
+Sorry for the delay. I've been quit preoccupied and had forgotten the preferred strategy re: squashing. Looks like #215452 was merged instead. Thanks for your time and effort, @brenix!
