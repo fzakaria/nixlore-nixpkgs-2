@@ -1,17 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_19: 1.19.5 -> 1.19.6
-Date: Tue, 14 Feb 2023 23:32:37 +0000
-Message-ID: <216379.r1298577759@nixpkgs.nixlore.dev>
-In-Reply-To: <216379@nixpkgs.nixlore.dev>
-References: <216379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gdtoolkit: Use lark_0_8_0 (split from python3Packages.lark) and enable tests
+Date: Tue, 14 Feb 2023 23:34:33 +0000
+Message-ID: <216329.rc1106486016@nixpkgs.nixlore.dev>
+In-Reply-To: <216329.rc1106275423@nixpkgs.nixlore.dev>
+References: <216329@nixpkgs.nixlore.dev> <216329.rc1106275423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216379#pullrequestreview-1298577759
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216329#discussion_r1106486016
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7581,6 +7581,8 @@ with pkgs;
+>  
+>    gdmap = callPackage ../tools/system/gdmap { };
+>  
+> +  gdtoolkit = callPackage ../development/tools/gdtoolkit { };
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+fixed in rebased commits
