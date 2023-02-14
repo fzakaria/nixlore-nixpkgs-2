@@ -1,19 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "therishidesai" <therishidesai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] nixosTest matrix (prev also modularity, option docs)
-Date: Mon, 13 Feb 2023 09:11:38 +0000
-Message-ID: <176557.c1427588789@nixpkgs.nixlore.dev>
-In-Reply-To: <176557@nixpkgs.nixlore.dev>
-References: <176557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/luksroot: add tryEmptyPassphrase option
+Date: Tue, 14 Feb 2023 23:56:43 +0000
+Message-ID: <176828.c1430547380@nixpkgs.nixlore.dev>
+In-Reply-To: <176828@nixpkgs.nixlore.dev>
+References: <176828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557#issuecomment-1427588789
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176828#issuecomment-1430547380
+X-GitHub-Login: therishidesai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just need to do a bit of due diligence, but yeah, no need to drag this out.
-
-> Would a hydra jobset to verify help?
-
-There's a jobset any nixpkgs maintainer can reuse: https://hydra.nixos.org/jobset/nixos/python-test-refactoring. I'll document how to use it effectively.
+@ElvishJerricco Updated the assertion and also removed updated the test to use bootctl and also it takes a `systemdStage1` arg so you can test systemd initrd using the `tryEmptyPassphrase`
