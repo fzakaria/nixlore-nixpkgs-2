@@ -1,17 +1,17 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "tyler274" <tyler274@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: publish sbom of rust dependencies
-Date: Tue, 14 Feb 2023 20:33:05 +0000
-Message-ID: <216355.c1430338675@nixpkgs.nixlore.dev>
-In-Reply-To: <216355@nixpkgs.nixlore.dev>
-References: <216355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: limit build cores
+Date: Tue, 14 Feb 2023 20:34:33 +0000
+Message-ID: <216363.c1430340478@nixpkgs.nixlore.dev>
+In-Reply-To: <216363@nixpkgs.nixlore.dev>
+References: <216363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216355#issuecomment-1430338675
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216363#issuecomment-1430340478
+X-GitHub-Login: tyler274
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The three formats for SBOMs that I know of are cyclonedx, spdx and swid. There is existing tooling against all three (although I'm a bit more familiar with cyclonedx).
-cargo-auditable would make for a fourth format but something rust specific and that would require extra tooling to compose with other SBOMs.
-It definitely looks like a similar idea though.
+I found using the LLVM15 stdenv to build webkitgtk in an override to to make things a lot better all around, much better build times. I think it was sub 20 minutes last time I built, but would need to rebench. It was over an hour before hand with 32 cores + zram with 64GB of RAM, and not much better with 128GB.
+
+IIRC forcing the stdenv override to use the mold linker made things even faster, <15 minutes, but there were errors during the tests.
