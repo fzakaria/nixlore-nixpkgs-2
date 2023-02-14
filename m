@@ -1,21 +1,17 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tvnamer: fix building on all platforms
-Date: Tue, 14 Feb 2023 10:16:13 +0000
-Message-ID: <215749.rc1105580562@nixpkgs.nixlore.dev>
-In-Reply-To: <215749.rc1103453501@nixpkgs.nixlore.dev>
-References: <215749@nixpkgs.nixlore.dev> <215749.rc1103453501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: 2022.1.1.19 -> 2022.1.1.20
+Date: Tue, 14 Feb 2023 11:13:10 +0000
+Message-ID: <215888.r1297340970@nixpkgs.nixlore.dev>
+In-Reply-To: <215888@nixpkgs.nixlore.dev>
+References: <215888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215749#discussion_r1105580562
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215888#pullrequestreview-1297340970
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/tvnamer/default.nix b/pkgs/tools/misc/tvnamer/default.nix
-> @@ -1,5 +1,6 @@
->  { lib
->  , python3
-> +, python3Packages
+Approved.
 
-Thanks, I used this change and is part of the new version.
+Reviewed-by: alapshin <alapshin@users.noreply.github.com>
