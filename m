@@ -1,38 +1,39 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "ckie" <git-525ff67@ckie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {nixos/,}cnping: add package option, update
-Date: Tue, 14 Feb 2023 23:58:56 +0000
-Message-ID: <216398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cnping: unstable-2021-04-04 -> unstable-2023-01-26
+Date: Tue, 14 Feb 2023 23:58:57 +0000
+Message-ID: <216398.patch.424ae3eceaa1@nixpkgs.nixlore.dev>
+In-Reply-To: <216398@nixpkgs.nixlore.dev>
+References: <216398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216398/commits/424ae3eceaa143a9f0b1a54d869f0d555ba32652
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216398
-base-commit: 0621648513a20d6e6a3be974f396c0cebc1cb48d
+ pkgs/tools/networking/cnping/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/cnping/default.nix b/pkgs/tools/networking/cnping/default.nix
+index 0a7aed4fcb5d..f7ba1de9df9c 100644
+--- a/pkgs/tools/networking/cnping/default.nix
++++ b/pkgs/tools/networking/cnping/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cnping";
+-  version = "unstable-2021-04-04";
++  version = "unstable-2023-01-26";
+ 
+   src = fetchFromGitHub {
+     owner = "cntools";
+     repo = "cnping";
+-    rev = "6b89363e6b79ecbf612306d42a8ef94a5a2f756a";
+-    sha256 = "sha256-E3Wm5or6C4bHq7YoyaEbtDwyd+tDVYUOMeQrprlmL4A=";
++    rev = "16ee54ac8a6630a778aa1d1354c4303a70ca56eb";
++    sha256 = "sha256-AR96vww1LP1hJ1L3U8+Wtkc4GYYA88SIKcWhu+CWv+A=";
+     fetchSubmodules = true;
+   };
+ 
