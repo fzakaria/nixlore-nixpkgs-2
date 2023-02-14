@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] invoice2data: 0.3.6 -> 0.4.2
-Date: Tue, 14 Feb 2023 23:39:25 +0000
-Message-ID: <215853.c1430534192@nixpkgs.nixlore.dev>
-In-Reply-To: <215853@nixpkgs.nixlore.dev>
-References: <215853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geogram: init at 1.8.3
+Date: Tue, 14 Feb 2023 23:43:00 +0000
+Message-ID: <215728.rc1106493171@nixpkgs.nixlore.dev>
+In-Reply-To: <215728.rc1106442004@nixpkgs.nixlore.dev>
+References: <215728@nixpkgs.nixlore.dev> <215728.rc1106442004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215853#issuecomment-1430534192
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215728#discussion_r1106493171
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/geogram/default.nix b/pkgs/development/libraries/geogram/default.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +    hash = "sha256-8VpBPtFMSDr5Al72ckRxHjoM4vOCzMl52MlEYyG+MSs=";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  outputs = [ "bin" "lib" "dev" "out" ];
+> +
+> +  cmakeFlags = [
+> +    # Triangle has unclear licensing situation
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1831
+Sounds reasonable. Can you add that in a comment in the code so it can be later understood?
