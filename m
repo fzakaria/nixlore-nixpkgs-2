@@ -1,29 +1,17 @@
-From: "SoraTenshi" <SoraTenshi@users.noreply.github.com>
+From: "archer-65" <archer-65@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tokyo-night-gtk: init at 2023.01.17
-Date: Tue, 14 Feb 2023 15:21:58 +0000
-Message-ID: <216098.rc1105973091@nixpkgs.nixlore.dev>
-In-Reply-To: <216098.rc1105208022@nixpkgs.nixlore.dev>
-References: <216098@nixpkgs.nixlore.dev> <216098.rc1105208022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mongoc: 1.23.1 -> 1.23.2
+Date: Tue, 14 Feb 2023 15:27:01 +0000
+Message-ID: <216226.r1297836794@nixpkgs.nixlore.dev>
+In-Reply-To: <216226@nixpkgs.nixlore.dev>
+References: <216226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216098#discussion_r1105973091
-X-GitHub-Login: SoraTenshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216226#pullrequestreview-1297836794
+X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/tokyo-night-gtk/default.nix b/pkgs/data/themes/tokyo-night-gtk/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  };
-> +
-> +  propagatedUserEnvPkgs = [
-> +    gtk-engine-murrine
-> +  ];
-> +
-> +  buildInputs = [
-> +    gnome-themes-extra
+Approved.
 
-> Why add this to buildInputs?
-
-It's part of the installing theme description on the [GH Page](https://github.com/Fausto-Korpsvart/Tokyo-Night-GTK-Theme#installing-themes)
+Reviewed-by: archer-65 <archer-65@users.noreply.github.com>
