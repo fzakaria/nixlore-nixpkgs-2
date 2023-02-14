@@ -1,38 +1,47 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] stdenvAdapters: add useMoldLinker
-Date: Tue, 14 Feb 2023 22:16:26 +0000
-Message-ID: <216383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bintools-wrapper: wrap all 'ld.*'
+Date: Tue, 14 Feb 2023 22:16:27 +0000
+Message-ID: <216383.patch.3697ddeabe2c@nixpkgs.nixlore.dev>
+In-Reply-To: <216383@nixpkgs.nixlore.dev>
+References: <216383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216383/commits/3697ddeabe2c51a868a2b1d1f2626f7778d673b4
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+allows using wrapBintoolsWith with all linkers
 
-###### Things done
+```
+$ nix build ".#binutils"
+$ ls ./result/bin/ld*
+./result/bin/ld*  ./result/bin/ld.bfd*  ./result/bin/ld.gold*
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+$ nix build "nixpkgs#binutils"
+$ ls ./result/bin/ld*
+./result/bin/ld*  ./result/bin/ld.bfd* ./result/bin/ld.gold*
+```
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216383
-base-commit: 7773632825f52d2876729928c75a01feab2f0cfc
+ pkgs/build-support/bintools-wrapper/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index 45ae3eba9b44..05b5a3732580 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -192,10 +192,9 @@ stdenv.mkDerivation {
+       unset ldInner
+     '') + ''
+ 
+-      for variant in ld.gold ld.bfd ld.lld; do
+-        local underlying=$ldPath/${targetPrefix}$variant
+-        [[ -e "$underlying" ]] || continue
+-        wrap ${targetPrefix}$variant ${./ld-wrapper.sh} $underlying
++      for variant in $ldPath/${targetPrefix}ld.*; do
++        basename=$(basename "$variant")
++        wrap $basename ${./ld-wrapper.sh} $variant
+       done
+     '';
+ 
