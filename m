@@ -1,46 +1,15 @@
-From: "Dave Nicponski" <dave.nicponski@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s3fs: fix build on darwin
-Date: Tue, 14 Feb 2023 01:52:11 +0000
-Message-ID: <216252.patch.c0fe996500b4@nixpkgs.nixlore.dev>
-In-Reply-To: <216252@nixpkgs.nixlore.dev>
-References: <216252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [22.11] aaxtomp3: init at 1.3
+Date: Tue, 14 Feb 2023 01:52:33 +0000
+Message-ID: <216093.c1428987846@nixpkgs.nixlore.dev>
+In-Reply-To: <216093@nixpkgs.nixlore.dev>
+References: <216093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216252/commits/c0fe996500b4e99742bb2ffd72a3bedd40e4dc7a
-X-GitHub-Login: virusdave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216093#issuecomment-1428987846
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`s3fs` code uses two constants (UTIME_NOW and UTIME_OMIT) that were not
-defined in the darwin sdk headers until sdk version 10.13.
----
- pkgs/tools/filesystems/s3fs/default.nix | 1 -
- pkgs/top-level/all-packages.nix         | 2 +-
- 2 files changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/filesystems/s3fs/default.nix b/pkgs/tools/filesystems/s3fs/default.nix
-index d31e466331c0..58ef6442d8d0 100644
---- a/pkgs/tools/filesystems/s3fs/default.nix
-+++ b/pkgs/tools/filesystems/s3fs/default.nix
-@@ -23,7 +23,6 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    broken = stdenv.isDarwin;
-     description = "Mount an S3 bucket as filesystem through FUSE";
-     license = licenses.gpl2;
-     platforms = platforms.linux ++ platforms.darwin;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6c6ac9a1a4ed..603777d59064 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11644,7 +11644,7 @@ with pkgs;
- 
-   s3bro = callPackage ../tools/admin/s3bro { };
- 
--  s3fs = callPackage ../tools/filesystems/s3fs { };
-+  s3fs = darwin.apple_sdk_11_0.callPackage ../tools/filesystems/s3fs { };
- 
-   s3cmd = python3Packages.callPackage ../tools/networking/s3cmd { };
- 
+Build is failing on all platforms according to ofborg, please check.
