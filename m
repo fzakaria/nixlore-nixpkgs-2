@@ -1,15 +1,17 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "cofob" <cofob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kicad: 6.0.11 -> 7.0.0
-Date: Tue, 14 Feb 2023 14:09:46 +0000
-Message-ID: <215985.c1429807476@nixpkgs.nixlore.dev>
-In-Reply-To: <215985@nixpkgs.nixlore.dev>
-References: <215985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] proxmox-backup-client: 2.2.1 -> 2.4.1; add man-pages and shell completions
+Date: Tue, 14 Feb 2023 15:48:20 +0000
+Message-ID: <215812.r1297881539@nixpkgs.nixlore.dev>
+In-Reply-To: <215812@nixpkgs.nixlore.dev>
+References: <215812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215985#issuecomment-1429807476
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215812#pullrequestreview-1297881539
+X-GitHub-Login: cofob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-separate commit for the patches as i expect to revert this at the next stable point release
+Approved.
+
+Reviewed-by: cofob <cofob@users.noreply.github.com>
