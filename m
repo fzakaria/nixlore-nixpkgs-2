@@ -1,38 +1,36 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.hmidi: provide necessary frameworks on darwin
-Date: Tue, 14 Feb 2023 14:34:17 +0000
-Message-ID: <216317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.hmidi: provide necessary frameworks on darwin
+Date: Tue, 14 Feb 2023 14:34:18 +0000
+Message-ID: <216317.patch.f48159611723@nixpkgs.nixlore.dev>
+In-Reply-To: <216317@nixpkgs.nixlore.dev>
+References: <216317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216317/commits/f481596117232fc498e94640822a6cba8d54e60a
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216317
-base-commit: 96f9999d0cd5676ceed527f12dc12caeffe59e0c
+ pkgs/development/haskell-modules/configuration-darwin.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index 2ea7f41ed79f..03ef34510bb3 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -40,6 +40,13 @@ self: super: ({
+     darwin.apple_sdk.frameworks.ApplicationServices
+   ] super.apecs-physics;
+ 
++  # Framework deps are hidden behind a flag
++  hmidi = addExtraLibraries [
++    darwin.apple_sdk.frameworks.CoreFoundation
++    darwin.apple_sdk.frameworks.CoreAudio
++    darwin.apple_sdk.frameworks.CoreMIDI
++  ] super.hmidi;
++
+   # "erf table" test fails on Darwin
+   # https://github.com/bos/math-functions/issues/63
+   math-functions = dontCheck super.math-functions;
