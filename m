@@ -1,15 +1,19 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lightningcss:_1.18.0_=E2=86=92_1.19.0?=
-Date: Tue, 14 Feb 2023 07:28:58 +0000
-Message-ID: <216265.c1429255420@nixpkgs.nixlore.dev>
-In-Reply-To: <216265@nixpkgs.nixlore.dev>
-References: <216265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] konstraint: 0.24.0 -> 0.25.0
+Date: Tue, 14 Feb 2023 07:29:06 +0000
+Message-ID: <216262.r1296981966@nixpkgs.nixlore.dev>
+In-Reply-To: <216262@nixpkgs.nixlore.dev>
+References: <216262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216265#issuecomment-1429255420
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216262#pullrequestreview-1296981966
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot @NickCao for the speedy review <3
+Approved.
+
+deps bump and testcase update.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
