@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mesa: build Intel drivers on i686
-Date: Tue, 14 Feb 2023 16:26:36 +0000
-Message-ID: <214408.c1430027327@nixpkgs.nixlore.dev>
+Date: Tue, 14 Feb 2023 16:27:44 +0000
+Message-ID: <214408.c1430029187@nixpkgs.nixlore.dev>
 In-Reply-To: <214408@nixpkgs.nixlore.dev>
 References: <214408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214408#issuecomment-1430027327
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214408#issuecomment-1430029187
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's still no iris_dri.so on /run/opengl-driver-32/lib/dri/ but it is there on the 64bit folder. I can't use anything 32bit still.
+What version of nixpkgs are you on?
