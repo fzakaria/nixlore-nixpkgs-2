@@ -1,25 +1,17 @@
 From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rPackages.quarto: add quarto dependency
-Date: Tue, 14 Feb 2023 05:54:45 +0000
-Message-ID: <215430.rc1105325058@nixpkgs.nixlore.dev>
-In-Reply-To: <215430.patch.c8c708b4ae14@nixpkgs.nixlore.dev>
-References: <215430@nixpkgs.nixlore.dev> <215430.patch.c8c708b4ae14@nixpkgs.nixlore.dev>
+Date: Tue, 14 Feb 2023 05:56:07 +0000
+Message-ID: <215430.r1296874990@nixpkgs.nixlore.dev>
+In-Reply-To: <215430@nixpkgs.nixlore.dev>
+References: <215430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215430#discussion_r1105325058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215430#pullrequestreview-1296874990
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-> @@ -1016,6 +1016,14 @@ let
->        '';
->      });
-> 
-> +    quarto = old.quarto.overrideDerivation (attrs: {
-> +      postPatch = ''
-> +        substituteInPlace "R/quarto.R" \
-> +          --replace "path_env <- Sys.getenv(\"QUARTO_PATH\", unset = NA)" "path_env <- '${pkgs.quarto}'" \
+Changes requested.
 
-On reviewing this again I think it would be better to simply patch it to `unset = '${lib.getBin pkgs.quarto}/bin/quarto'` which would allow users to still use the environment variable should they wish.
+Can you also update the commit message to follow naming conventions? E.g., `rPackages.quarto: add quarto dependency`
