@@ -1,47 +1,39 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] bintools-wrapper: wrap all 'ld.*'
-Date: Tue, 14 Feb 2023 22:16:27 +0000
-Message-ID: <216383.patch.3697ddeabe2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] bintools-wrapper: dont wrap ld if it doesn't exist
+Date: Tue, 14 Feb 2023 22:16:28 +0000
+Message-ID: <216383.patch.b5abc3d0907c@nixpkgs.nixlore.dev>
 In-Reply-To: <216383@nixpkgs.nixlore.dev>
 References: <216383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216383/commits/3697ddeabe2c51a868a2b1d1f2626f7778d673b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216383/commits/b5abc3d0907c7c5d70479c60ff7f1cf262ead4c8
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-allows using wrapBintoolsWith with all linkers
+not all linkers have a ld binary in bin
 
-```
-$ nix build ".#binutils"
-$ ls ./result/bin/ld*
-./result/bin/ld*  ./result/bin/ld.bfd*  ./result/bin/ld.gold*
+also note the '${ld:-}' which allows users to set the ld path with a env
+var
 
-$ nix build "nixpkgs#binutils"
-$ ls ./result/bin/ld*
-./result/bin/ld*  ./result/bin/ld.bfd* ./result/bin/ld.gold*
-```
+> '${foo:-val}' $foo, or val if unset (or null)
 ---
- pkgs/build-support/bintools-wrapper/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/build-support/bintools-wrapper/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 45ae3eba9b44..05b5a3732580 100644
+index 05b5a3732580..15d81e852f83 100644
 --- a/pkgs/build-support/bintools-wrapper/default.nix
 +++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -192,10 +192,9 @@ stdenv.mkDerivation {
-       unset ldInner
-     '') + ''
- 
--      for variant in ld.gold ld.bfd ld.lld; do
--        local underlying=$ldPath/${targetPrefix}$variant
--        [[ -e "$underlying" ]] || continue
--        wrap ${targetPrefix}$variant ${./ld-wrapper.sh} $underlying
-+      for variant in $ldPath/${targetPrefix}ld.*; do
-+        basename=$(basename "$variant")
-+        wrap $basename ${./ld-wrapper.sh} $variant
+@@ -184,7 +184,9 @@ stdenv.mkDerivation {
        done
-     '';
  
+     '' + (if !useMacosReexportHack then ''
+-      wrap ${targetPrefix}ld ${./ld-wrapper.sh} ''${ld:-$ldPath/${targetPrefix}ld}
++      if [ -e ''${ld:-$ldPath/${targetPrefix}ld} ]; then
++        wrap ${targetPrefix}ld ${./ld-wrapper.sh} ''${ld:-$ldPath/${targetPrefix}ld}
++      fi
+     '' else ''
+       ldInner="${targetPrefix}ld-reexport-delegate"
+       wrap "$ldInner" ${./macos-sierra-reexport-hack.bash} ''${ld:-$ldPath/${targetPrefix}ld}
