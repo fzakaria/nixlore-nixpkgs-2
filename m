@@ -1,23 +1,17 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda: 2.6.2.2 -> 2.6.3
-Date: Tue, 14 Feb 2023 00:22:13 +0000
-Message-ID: <213896.rc1105156868@nixpkgs.nixlore.dev>
-In-Reply-To: <213896.rc1104233201@nixpkgs.nixlore.dev>
-References: <213896@nixpkgs.nixlore.dev> <213896.rc1104233201@nixpkgs.nixlore.dev>
+Subject: Re: retroarchFull - build failure of libretro-picodrive-unstable-2022-12-20
+Date: Tue, 14 Feb 2023 05:53:11 +0000
+Message-ID: <213793.c1429160135@nixpkgs.nixlore.dev>
+In-Reply-To: <213793@nixpkgs.nixlore.dev>
+References: <213793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213896#discussion_r1105156868
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213793#issuecomment-1429160135
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/agda/cubical/default.nix b/pkgs/development/libraries/agda/cubical/default.nix
-> @@ -2,17 +2,15 @@
->  
->  mkDerivation rec {
->    pname = "cubical";
-> -  version = "0.4";
-> +  version = "0.5pre6b1ce0";
+Bumping the picodrive version to commit b2d43acfbc288038749d8a8fdfbcb0474568e043 (current latest) fixes compilation for me. I don't know if that's all the changes needed so not posting a PR, but otherwise should be an easy fix now.
 
-No particular reason, the next force-push will harmonize the version strings :-)
+@thiagokokada
