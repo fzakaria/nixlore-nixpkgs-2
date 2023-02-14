@@ -1,26 +1,15 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: publish sbom of rust dependencies
-Date: Tue, 14 Feb 2023 21:41:50 +0000
-Message-ID: <216355.rc1106410804@nixpkgs.nixlore.dev>
-In-Reply-To: <216355.rc1106231569@nixpkgs.nixlore.dev>
-References: <216355@nixpkgs.nixlore.dev> <216355.rc1106231569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modemmanager: fix build
+Date: Tue, 14 Feb 2023 21:44:39 +0000
+Message-ID: <216344.c1430417069@nixpkgs.nixlore.dev>
+In-Reply-To: <216344@nixpkgs.nixlore.dev>
+References: <216344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216355#discussion_r1106410804
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216344#issuecomment-1430417069
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-> @@ -154,7 +155,28 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
->  
->    strictDeps = true;
->  
-> -  passthru = { inherit cargoDeps; } // (args.passthru or {});
-> +  passthru = {
-> +    inherit cargoDeps;
-> +    sbom = stdenv.mkDerivation {
-
-This field encodes for the dependencies that are missing from nix purview. C libraries should be in nix definition.
-So yeah, only encodes for the rust libraries.
+This makes me realise my upstream patch is a little wrong.  An option about installing examples shouldn't actually affect whether the /etc directory is created.  I'll send a fix for that when I can.
