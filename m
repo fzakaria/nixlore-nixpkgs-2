@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] express #208478 as assertions
-Date: Mon, 13 Feb 2023 21:28:43 +0000
-Message-ID: <210019.reopened.1676323723@nixpkgs.nixlore.dev>
-In-Reply-To: <210019@nixpkgs.nixlore.dev>
-References: <210019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyls-mypy: remove
+Date: Tue, 14 Feb 2023 07:58:33 +0000
+Message-ID: <209582.c1429285995@nixpkgs.nixlore.dev>
+In-Reply-To: <209582@nixpkgs.nixlore.dev>
+References: <209582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210019
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209582#issuecomment-1429285995
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Rebased and added the explanation from the PR to the commit message
