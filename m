@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyvista: 0.38.1 -> 0.38.2
+Subject: Re: gdtoolkit: Replace lark080 override
 Date: Tue, 14 Feb 2023 08:34:35 +0000
-Message-ID: <216215.c1429328592@nixpkgs.nixlore.dev>
-In-Reply-To: <216215@nixpkgs.nixlore.dev>
-References: <216215@nixpkgs.nixlore.dev>
+Message-ID: <216243.c1429328595@nixpkgs.nixlore.dev>
+In-Reply-To: <216243@nixpkgs.nixlore.dev>
+References: <216243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216215#issuecomment-1429328592
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216243#issuecomment-1429328595
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.sfepy
+https://github.com/NixOS/nixpkgs/pull/216280
