@@ -1,84 +1,38 @@
-From: "Janik H" <janik@aq0.de>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qtwirediff: init at unstable-2023-03-07
-Date: Tue, 14 Feb 2023 19:46:05 +0000
-Message-ID: <216364.patch.9187436acaf2@nixpkgs.nixlore.dev>
-In-Reply-To: <216364@nixpkgs.nixlore.dev>
-References: <216364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: use lib.optionalAttrs
+Date: Tue, 14 Feb 2023 19:51:18 +0000
+Message-ID: <216365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216364/commits/9187436acaf2db25a1c99e7e832dc4af6018276f
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216365
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../sniffers/qtwirediff/default.nix           | 45 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/applications/networking/sniffers/qtwirediff/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/sniffers/qtwirediff/default.nix b/pkgs/applications/networking/sniffers/qtwirediff/default.nix
-new file mode 100644
-index 000000000000..2b130aeb074f
---- /dev/null
-+++ b/pkgs/applications/networking/sniffers/qtwirediff/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, qtbase
-+, qmake
-+, wrapQtAppsHook
-+, wireshark-cli
-+}:
-+
-+
-+stdenv.mkDerivation {
-+  pname = "qtwirediff";
-+  version = "unstable-2023-03-07";
-+
-+  src = fetchFromGitHub {
-+    owner = "aaptel";
-+    repo = "qtwirediff";
-+    rev = "e0a38180cdf9d94b7535c441487dcefb3a8ec72e";
-+    hash = "sha256-QS4PslSHe2qhxayF7IHvtFASgd4A7vVtSY8tFQ6dqXM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    qmake
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 -T qtwirediff $out/bin/qtwirediff
-+    wrapProgram $out/bin/qtwirediff \
-+      --prefix PATH : "${lib.makeBinPath [ wireshark-cli ]}"
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Debugging tool to diff network traffic leveraging Wireshark";
-+    homepage = "https://github.com/aaptel/qtwirediff";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ janik ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4b878ccacab0..93892bfc04a6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29506,6 +29506,8 @@ with pkgs;
-   };
-   wireshark-qt = wireshark;
- 
-+  qtwirediff = qt6.callPackage ../applications/networking/sniffers/qtwirediff {};
-+
-   tshark = wireshark-cli;
-   wireshark-cli = wireshark.override {
-     withQt = false;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216365
+base-commit: ba34560c83d8e6ae2b2604fc321207094a95b508
