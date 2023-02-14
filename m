@@ -1,19 +1,17 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.astropy-healpix: skip test_interpolate_bilinear_skycoord
-Date: Tue, 14 Feb 2023 08:06:40 +0000
-Message-ID: <215419.r1297029776@nixpkgs.nixlore.dev>
-In-Reply-To: <215419@nixpkgs.nixlore.dev>
-References: <215419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic: Add GStreamer dependencies to FHS environment
+Date: Tue, 14 Feb 2023 08:16:45 +0000
+Message-ID: <215248.c1429308651@nixpkgs.nixlore.dev>
+In-Reply-To: <215248@nixpkgs.nixlore.dev>
+References: <215248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215419#pullrequestreview-1297029776
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215248#issuecomment-1429308651
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Looks good to me. Thanks !
-
-Reviewed-by: smaret <smaret@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1828
