@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liburing: 2.2 -> 2.3
-Date: Tue, 14 Feb 2023 00:22:10 +0000
-Message-ID: <216201.c1428909667@nixpkgs.nixlore.dev>
-In-Reply-To: <216201@nixpkgs.nixlore.dev>
-References: <216201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: 6.0.0 -> 7.0.0
+Date: Tue, 14 Feb 2023 00:22:56 +0000
+Message-ID: <216225.c1428910533@nixpkgs.nixlore.dev>
+In-Reply-To: <216225@nixpkgs.nixlore.dev>
+References: <216225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216201#issuecomment-1428909667
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216225#issuecomment-1428910533
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ceph mariadb
+Cherry-picked back to master for testing, `passthru.tests` all build successfully, macos 10.15.
