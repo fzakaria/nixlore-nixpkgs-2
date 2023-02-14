@@ -1,27 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: remove issue #56943 workarounds
-Date: Tue, 14 Feb 2023 16:41:17 +0000
-Message-ID: <215715.rc1106079504@nixpkgs.nixlore.dev>
-In-Reply-To: <215715.rc1103443774@nixpkgs.nixlore.dev>
-References: <215715@nixpkgs.nixlore.dev> <215715.rc1103443774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: 2022.1.1.19 -> 2022.1.1.20
+Date: Tue, 14 Feb 2023 19:25:14 +0000
+Message-ID: <215888.c1430264907@nixpkgs.nixlore.dev>
+In-Reply-To: <215888@nixpkgs.nixlore.dev>
+References: <215888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215715#discussion_r1106079504
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215888#issuecomment-1430264907
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/curtail/default.nix b/pkgs/applications/graphics/curtail/default.nix
-> @@ -37,18 +37,16 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
->    ];
->  
->    propagatedBuildInputs = [
->      appstream-glib
->      python3.pkgs.pygobject3
-> -    gobject-introspection
->      gettext
-> +    gtk3
-
-fix'd
+cc @happysalada
