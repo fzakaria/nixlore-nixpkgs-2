@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] graalvmCEPackages.{js,python,wasm,ruby,llvm}-installable-svm: init at 22.3.1
-Date: Tue, 14 Feb 2023 16:23:14 +0000
-Message-ID: <216228.rc1106056657@nixpkgs.nixlore.dev>
-In-Reply-To: <216228.patch.3926d8c482fc@nixpkgs.nixlore.dev>
-References: <216228@nixpkgs.nixlore.dev> <216228.patch.3926d8c482fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify, renpy: fix wrong ffmpeg references
+Date: Tue, 14 Feb 2023 16:24:43 +0000
+Message-ID: <216332.c1430024230@nixpkgs.nixlore.dev>
+In-Reply-To: <216332@nixpkgs.nixlore.dev>
+References: <216332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216228#discussion_r1106056657
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216332#issuecomment-1430024230
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/graalvm/community-edition/ruby-installable-svm.nix b/pkgs/development/compilers/graalvm/community-edition/ruby-installable-svm.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    patchelf $out/languages/ruby/lib/mri/openssl.so \
-> +      --replace-needed libssl.so.10 libssl.so \
-> +      --replace-needed libcrypto.so.10 libcrypto.so
-> +  '';
-> +
-> +  graalvmPhases.installCheckPhase = ''
-> +    echo "Testing TruffleRuby"
-> +    # Hide warnings about wrong locale
-
-This is just silencing, or a true fixup?
+Can you put the rationale into the commit message as well? That way we don't have to rely on external sources, like GitHub, to have context.
