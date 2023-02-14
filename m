@@ -1,15 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.patat: Apply commit from main branch relaxing bounds
-Date: Tue, 14 Feb 2023 22:10:30 +0000
-Message-ID: <216368.merged.1676412630@nixpkgs.nixlore.dev>
-In-Reply-To: <216368@nixpkgs.nixlore.dev>
-References: <216368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libadwaita: 1.2.1 -> 1.2.2
+Date: Tue, 14 Feb 2023 22:12:59 +0000
+Message-ID: <216381.r1298508060@nixpkgs.nixlore.dev>
+In-Reply-To: <216381@nixpkgs.nixlore.dev>
+References: <216381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216368
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216381#pullrequestreview-1298508060
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as c0d7cc23b465b41d2b0faf6ce2d663323aeda0f1.
+Approved.
+
+NEWS look okay.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
