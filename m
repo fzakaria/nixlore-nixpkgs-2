@@ -1,15 +1,18 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: don't try to create /etc in build
-Date: Tue, 14 Feb 2023 13:46:27 +0000
-Message-ID: <216305.merged.1676382387@nixpkgs.nixlore.dev>
-In-Reply-To: <216305@nixpkgs.nixlore.dev>
-References: <216305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netdata: 1.37.1 -> 1.38.1
+Date: Tue, 14 Feb 2023 13:54:20 +0000
+Message-ID: <216313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216305
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216313
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4bcab74b94c14e608d517dd626a8fbe6c29b9064.
+- updated version and hash
+- changed the patches so they apply
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216313
+base-commit: 3bee4ab8db244db328b41ae5f4fbce19b658f1be
