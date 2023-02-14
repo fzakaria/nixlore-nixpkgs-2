@@ -1,35 +1,19 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webkitgtk: limit build cores
-Date: Tue, 14 Feb 2023 19:37:33 +0000
-Message-ID: <216363.patch.f3f5bfa34052@nixpkgs.nixlore.dev>
-In-Reply-To: <216363@nixpkgs.nixlore.dev>
-References: <216363@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_LibreSSL:_3.5.3_=E2=86=92_3.5.4,_3.6.1_?= =?utf-8?q?=E2=86=92_3.6.2?=
+Date: Tue, 14 Feb 2023 19:39:04 +0000
+Message-ID: <216202.c1430280263@nixpkgs.nixlore.dev>
+In-Reply-To: <216202@nixpkgs.nixlore.dev>
+References: <216202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216363/commits/f3f5bfa3405267869c205c0a9a71bd2f8c87f9f3
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216202#issuecomment-1430280263
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-24 cores with 32G + zram is not enough memory to build webkitgtk;
+> Feel free to add knownVulnerabilities to libressl_3_4
 
-with this im able to build webkitgtk in 34 minutes
----
- pkgs/development/libraries/webkitgtk/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+TIL about `knownVulnerabilities`, thanks for pointing this out, I added it.
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 99ee89edcac3..a5179518f26d 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -105,6 +105,9 @@ stdenv.mkDerivation (finalAttrs: {
-     # this, maybe make cmake not look up executables in
-     # CMAKE_PREFIX_PATH.
-     cmakeFlags+=" -DCMAKE_IGNORE_PATH=${lib.getBin gettext}/bin"
-+  '' + ''
-+    # the various components of webkitgtk take a massive amount of memory to build
-+    export NIX_BUILD_CORES=$((NIX_BUILD_CORES > 12 ? 12 : NIX_BUILD_CORES))
-   '';
- 
-   nativeBuildInputs = [
+@botovq pointed out in #216207 that the fix for the vulnerability that triggered the release is small and we might backport it, I’ll try that as well.
