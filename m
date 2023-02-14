@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Clickhouse reduce verbosity
-Date: Tue, 14 Feb 2023 14:54:50 +0000
-Message-ID: <186667.c1429875629@nixpkgs.nixlore.dev>
-In-Reply-To: <186667@nixpkgs.nixlore.dev>
-References: <186667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Change clickhouse's module conf directory to permit overrides
+Date: Tue, 14 Feb 2023 14:58:02 +0000
+Message-ID: <186660.r1297774661@nixpkgs.nixlore.dev>
+In-Reply-To: <186660@nixpkgs.nixlore.dev>
+References: <186660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186667#issuecomment-1429875629
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186660#pullrequestreview-1297774661
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1830
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
