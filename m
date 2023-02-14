@@ -1,15 +1,18 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 114: mysql-8.0.28: 16 advisories [6.5]
-Date: Sun, 29 Jan 2023 10:32:47 +0000
-Message-ID: <172510.closed.1674988367@nixpkgs.nixlore.dev>
-In-Reply-To: <172510@nixpkgs.nixlore.dev>
-References: <172510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mold: wrap with ld-wrapper
+Date: Tue, 14 Feb 2023 22:24:30 +0000
+Message-ID: <172452.c1430460065@nixpkgs.nixlore.dev>
+In-Reply-To: <172452@nixpkgs.nixlore.dev>
+References: <172452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172510
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172452#issuecomment-1430460065
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+adding mold to the variant list https://github.com/NixOS/nixpkgs/pull/216383
+
+
+@lf- postInstall isn't being run because you're overriding installPhase and not using `runHook postInstall`
