@@ -1,19 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pounce-extra: init at 3.1
-Date: Tue, 14 Feb 2023 21:03:19 +0000
-Message-ID: <216222.r1298427545@nixpkgs.nixlore.dev>
-In-Reply-To: <216222@nixpkgs.nixlore.dev>
-References: <216222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.django_3: 3.2.17 -> 3.2.18
+Date: Tue, 14 Feb 2023 21:03:27 +0000
+Message-ID: <216337.merged.1676408607@nixpkgs.nixlore.dev>
+In-Reply-To: <216337@nixpkgs.nixlore.dev>
+References: <216337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216222#pullrequestreview-1298427545
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216337
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hi, thanks for contributing. Could you format your change in two commits:
-1) ``maintainers: add jbellerb``
-2) ``ponce-extra: init at 3.1``
+Merged into staging as 4a816703fd5de49b05c5fc9faa71818eb8fe9711.
