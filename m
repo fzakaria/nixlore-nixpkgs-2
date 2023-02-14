@@ -1,38 +1,52 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] eccodes: 2.24.2 -> 2.28.0
-Date: Tue, 14 Feb 2023 15:40:32 +0000
-Message-ID: <216326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] eccodes: 2.24.2 -> 2.28.0
+Date: Tue, 14 Feb 2023 15:40:33 +0000
+Message-ID: <216326.patch.1b464f6ab02a@nixpkgs.nixlore.dev>
+In-Reply-To: <216326@nixpkgs.nixlore.dev>
+References: <216326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216326/commits/1b464f6ab02a0e4396cbc6215bd842fc4460b6fc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216326
-base-commit: 8422db6f0da1b2e7920f1d0c3be4c2e583a497a1
+ pkgs/development/libraries/eccodes/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/eccodes/default.nix b/pkgs/development/libraries/eccodes/default.nix
+index d91cf9298071..cf82f74e8924 100644
+--- a/pkgs/development/libraries/eccodes/default.nix
++++ b/pkgs/development/libraries/eccodes/default.nix
+@@ -4,6 +4,7 @@
+ , cmake
+ , netcdf
+ , openjpeg
++, libaec
+ , libpng
+ , gfortran
+ , perl
+@@ -15,11 +16,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "eccodes";
+-  version = "2.24.2";
++  version = "2.28.0";
+ 
+   src = fetchurl {
+     url = "https://confluence.ecmwf.int/download/attachments/45757960/eccodes-${version}-Source.tar.gz";
+-    sha256 = "sha256-xgrQ/YnhGRis4NhMAUifISIrEdbK0/90lYVqCt1hBAM=";
++    sha256 = "sha256-KDE0exUXr569cN08rYiugYqESNTmyGcapyhhfnNDHNU=";
+   };
+ 
+   postPatch = ''
+@@ -42,6 +43,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     netcdf
+     openjpeg
++    libaec
+     libpng
+   ];
+ 
