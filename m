@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] listenbrainz-mpd: init at 2.0.2
-Date: Tue, 14 Feb 2023 01:26:02 +0000
-Message-ID: <216227.c1428966041@nixpkgs.nixlore.dev>
-In-Reply-To: <216227@nixpkgs.nixlore.dev>
-References: <216227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mongoc: 1.23.1 -> 1.23.2
+Date: Tue, 14 Feb 2023 01:26:59 +0000
+Message-ID: <216226.c1428967065@nixpkgs.nixlore.dev>
+In-Reply-To: <216226@nixpkgs.nixlore.dev>
+References: <216226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216227#issuecomment-1428966041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216226#issuecomment-1428967065
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +14,6 @@ Content-Transfer-Encoding: 8bit
 
 Build failing on darwin
 ```
-= note: ld: framework not found Security
+fatal error: 'Security/Security.h' file not found
 ```
-This can be normally fixed by conditionally adding the required frameworks  to buildInputs.
+Likely missing the Security framework.
