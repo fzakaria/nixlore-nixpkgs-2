@@ -1,17 +1,15 @@
-From: "hugosenari" <hugosenari@users.noreply.github.com>
+From: "iko-soy" <iko-soy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.hass-nabucasa: don't depend on asynctest
-Date: Tue, 14 Feb 2023 04:33:58 +0000
-Message-ID: <216203.r1296814398@nixpkgs.nixlore.dev>
-In-Reply-To: <216203@nixpkgs.nixlore.dev>
-References: <216203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elm-pages: 2.1.11 -> 2.1.12
+Date: Tue, 14 Feb 2023 04:35:05 +0000
+Message-ID: <216173.c1429101844@nixpkgs.nixlore.dev>
+In-Reply-To: <216173@nixpkgs.nixlore.dev>
+References: <216173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216203#pullrequestreview-1296814398
-X-GitHub-Login: hugosenari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216173#issuecomment-1429101844
+X-GitHub-Login: iko-soy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hugosenari <hugosenari@users.noreply.github.com>
+@NickCao You are right. I guess we just have to wait for an update of the whole repo then.
