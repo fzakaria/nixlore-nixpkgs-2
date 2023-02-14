@@ -1,48 +1,57 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spidermonkey_102: 102.1.0 -> 102.8.0; spidermonkey_91: 91.12.0 0 -> 91.13.0
-Date: Tue, 14 Feb 2023 18:37:15 +0000
-Message-ID: <216356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spidermonkey_102: 102.1.0 -> 102.8.0
+Date: Tue, 14 Feb 2023 18:37:16 +0000
+Message-ID: <216356.patch.f7eba3716c09@nixpkgs.nixlore.dev>
+In-Reply-To: <216356@nixpkgs.nixlore.dev>
+References: <216356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216356/commits/f7eba3716c09b53359c4d206f46e10ee9b2c78d7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### For 102.8.0
 https://www.mozilla.org/en-US/security/advisories/mfsa2023-06/#CVE-2023-25735
 
 Fixes: CVE-2023-25735
-
-##### For 91.13.0
-
-Bringing the 91 release series to its final version. Did not check for
-changes, but this gives me closure.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216356
-base-commit: fdacd8e372eebced9343724abfcfd732c482f873
+ pkgs/development/interpreters/spidermonkey/102.nix  |  4 ++--
+ .../interpreters/spidermonkey/common.nix            | 13 -------------
+ 2 files changed, 2 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/interpreters/spidermonkey/102.nix b/pkgs/development/interpreters/spidermonkey/102.nix
+index ef89d1ca0a27..ff6808b13b0a 100644
+--- a/pkgs/development/interpreters/spidermonkey/102.nix
++++ b/pkgs/development/interpreters/spidermonkey/102.nix
+@@ -1,4 +1,4 @@
+ import ./common.nix {
+-  version = "102.1.0";
+-  hash = "sha512-JQW4fOQRVEVWjra32K9BZ4vXh/0H8/eenwoi2QzfdSrl1DcYVs+cVuLZ2n1bfDk53CqrV1P8wBc5jn1lJg9vAw==";
++  version = "102.8.0";
++  hash = "sha512-k+qHmXtmCIuUxulDtumemnHRkIRE0JbA9ltodtLFhOVf9hICZvOFH5hrZkvR8S+jEgawNHnCt1Hnw8oJesFCdQ==";
+ }
+diff --git a/pkgs/development/interpreters/spidermonkey/common.nix b/pkgs/development/interpreters/spidermonkey/common.nix
+index 32a0ae2e7467..a4310b8f206f 100644
+--- a/pkgs/development/interpreters/spidermonkey/common.nix
++++ b/pkgs/development/interpreters/spidermonkey/common.nix
+@@ -62,19 +62,6 @@ stdenv.mkDerivation (finalAttrs: rec {
+     # use pkg-config at all systems
+     ./always-check-for-pkg-config.patch
+     ./allow-system-s-nspr-and-icu-on-bootstrapped-sysroot.patch
+-
+-    # Patches required by GJS
+-    # https://discourse.gnome.org/t/gnome-43-to-depend-on-spidermonkey-102/10658
+-    # Install ProfilingCategoryList.h
+-    (fetchpatch {
+-      url = "https://hg.mozilla.org/releases/mozilla-esr102/raw-rev/33147b91e42b79f4c6dd3ec11cce96746018407a";
+-      sha256 = "sha256-xJFJZMYJ6P11HQDZbr48GFgybpAeVcu3oLIFEyyMjBI=";
+-    })
+-    # Fix embeder build
+-    (fetchpatch {
+-      url = "https://hg.mozilla.org/releases/mozilla-esr102/raw-rev/1fa20fb474f5d149cc32d98df169dee5e6e6861b";
+-      sha256 = "sha256-eCisKjNxy9SLr9KoEE2UB26BflUknnR7PIvnpezsZeA=";
+-    })
+   ] ++ lib.optionals (lib.versionAtLeast version "91" && stdenv.hostPlatform.system == "i686-linux") [
+     # Fixes i686 build, https://bugzilla.mozilla.org/show_bug.cgi?id=1729459
+     ./fix-float-i686.patch
