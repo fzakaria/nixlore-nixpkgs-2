@@ -1,42 +1,24 @@
-From: "Jade" <jade@witchof.space>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/bluetooth: add option to enable experimental interfaces
-Date: Tue, 14 Feb 2023 02:59:06 +0000
-Message-ID: <216256.patch.183a93d77ec7@nixpkgs.nixlore.dev>
-In-Reply-To: <216256@nixpkgs.nixlore.dev>
-References: <216256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] terraform-providers: update 2023-02-14
+Date: Tue, 14 Feb 2023 03:17:27 +0000
+Message-ID: <216257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216256/commits/183a93d77ec7f517a622ac3c04bf774894786f53
-X-GitHub-Login: witchof0x20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216257
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/bluetooth.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/nixos/modules/services/hardware/bluetooth.nix b/nixos/modules/services/hardware/bluetooth.nix
-index 2a58be51bb02..75fd1a3d59f3 100644
---- a/nixos/modules/services/hardware/bluetooth.nix
-+++ b/nixos/modules/services/hardware/bluetooth.nix
-@@ -40,6 +40,8 @@ in
- 
-       hsphfpd.enable = mkEnableOption (lib.mdDoc "support for hsphfpd[-prototype] implementation");
- 
-+      experimental.enable = mkEnableOption (lib.mdDoc "support for experimental interfaces");
-+
-       powerOnBoot = mkOption {
-         type = types.bool;
-         default = true;
-@@ -123,7 +125,9 @@ in
-           # if/when the bluez derivation is changed.
-           args = [ "-f" "/etc/bluetooth/main.conf" ]
-             ++ optional hasDisabledPlugins
--            "--noplugin=${concatStringsSep "," cfg.disabledPlugins}";
-+            "--noplugin=${concatStringsSep "," cfg.disabledPlugins}"
-+            ++ optional cfg.experimental.enable
-+            "-E";
-         in
-         {
-           wantedBy = [ "bluetooth.target" ];
+https://github.com/NixOS/nixpkgs/actions/runs/4170055947
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216257
+base-commit: 4106c7519bff1d14fa5f942da645b3f18d16309e
