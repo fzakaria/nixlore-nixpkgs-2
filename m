@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 1.37.1 -> 1.38.1
-Date: Tue, 14 Feb 2023 18:06:54 +0000
-Message-ID: <216313.c1430165043@nixpkgs.nixlore.dev>
-In-Reply-To: <216313@nixpkgs.nixlore.dev>
-References: <216313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gdtoolkit: Use lark_0_8_0 (split from python3Packages.lark) and enable tests
+Date: Tue, 14 Feb 2023 18:07:23 +0000
+Message-ID: <216329.c1430165592@nixpkgs.nixlore.dev>
+In-Reply-To: <216329@nixpkgs.nixlore.dev>
+References: <216329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216313#issuecomment-1430165043
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216329#issuecomment-1430165592
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit message should look like this: `attribute: old version -> new version`, see more here: [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+Looks like `gdtoolkit` is just a set of executables. It can be moved  out of `python-packages.nix`, use `buildPythonApplication`, and then its own version of `lark`.
