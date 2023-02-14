@@ -1,56 +1,51 @@
-From: "K900" <me@0upti.me>
+From: "jduan-highnote" <jduan-highnote@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "python3Packages.patool: local backport of `file` regression fix"
-Date: Tue, 14 Feb 2023 17:19:28 +0000
-Message-ID: <216345.patch.bb41e2b58b5d@nixpkgs.nixlore.dev>
-In-Reply-To: <216345@nixpkgs.nixlore.dev>
-References: <216345@nixpkgs.nixlore.dev>
+Subject: Python blackd not working
+Date: Tue, 14 Feb 2023 17:20:19 +0000
+Message-ID: <216346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216345/commits/bb41e2b58b5d1e632564f0366397aee836c1f2de
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216346
+X-GitHub-Login: jduan-highnote
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 6e6610edd48f706b0eb8d8a846ea5b453d1ff28a.
----
- .../development/python-modules/patool/default.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+### Describe the bug
+When I run blackd, it crashes:
+```
+$ blackd
+Traceback (most recent call last):
+  File "/nix/store/5xzx8q1zdg48z3sb31i693y27zpw2511-python3.10-black-22.10.0/bin/.blackd-wrapped", line 6, in <module>
+    from blackd import patched_main
+  File "/nix/store/5xzx8q1zdg48z3sb31i693y27zpw2511-python3.10-black-22.10.0/lib/python3.10/site-packages/blackd/__init__.py", line 14, in <module>
+    raise ImportError(
+ImportError: aiohttp dependency is not installed: No module named 'aiohttp'. Please re-install black with the '[d]' extra install to obtain aiohttp_cors: `pip install black[d]`
+```
+### Steps To Reproduce
+See above
 
-diff --git a/pkgs/development/python-modules/patool/default.nix b/pkgs/development/python-modules/patool/default.nix
-index 47ef2faea962..f23521ea2140 100644
---- a/pkgs/development/python-modules/patool/default.nix
-+++ b/pkgs/development/python-modules/patool/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchFromGitHub, fetchurl, pytestCheckHook, p7zip,
-+{ lib, buildPythonPackage, fetchFromGitHub, pytestCheckHook, p7zip,
-   cabextract, zip, lzip, zpaq, gnutar, gnugrep, diffutils, file,
-   gzip, bzip2, xz}:
- 
-@@ -6,17 +6,6 @@
- # it will still use unrar if present in the path
- 
- let
--  # FIXME: backport a patch in `file` that seemingly only affects this package
--  # Revert when fix to main package makes it through staging.
--  file' = file.overrideAttrs(old: {
--    patches = (old.patches or []) ++ [
--      (fetchurl {
--        url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/sys-apps/file/files/file-5.44-decompress-empty.patch?h=dfc57da515a2aaf085bea68267cc727f1bfaa691";
--        hash = "sha256-fUzRQAlLWczBmR5iA1Gk66mHjP40MJcMdgCtm2+u1SQ=";
--      })
--    ];
--  });
--
-   compression-utilities = [
-     p7zip
-     gnutar
-@@ -28,7 +17,7 @@ let
-     gnugrep
-     diffutils
-     bzip2
--    file'
-+    file
-     xz
-   ];
- in
+### Expected behavior
+Blackd shouldn't crash. Btw, `black` runs just fine.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+I'm using this channel: https://nixos.org/channels/nixpkgs-22.11-darwin
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.3.0, macOS 13.2`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(jduan): `"home-manager, nixpkgs-22.11-darwin"`
+ - nixpkgs: `/Users/jduan/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/216346
