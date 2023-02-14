@@ -1,22 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] graalvmCEPackages.{js,python,wasm,ruby,llvm}-installable-svm: init at 22.3.1
-Date: Tue, 14 Feb 2023 16:33:34 +0000
-Message-ID: <216228.rc1106069634@nixpkgs.nixlore.dev>
-In-Reply-To: <216228.rc1106053824@nixpkgs.nixlore.dev>
-References: <216228@nixpkgs.nixlore.dev> <216228.rc1106053824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireguard: make publicKeys singleLineStrs
+Date: Tue, 14 Feb 2023 16:34:20 +0000
+Message-ID: <216138.r1297974247@nixpkgs.nixlore.dev>
+In-Reply-To: <216138@nixpkgs.nixlore.dev>
+References: <216138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216228#discussion_r1106069634
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216138#pullrequestreview-1297974247
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/graalvm/community-edition/default.nix b/pkgs/development/compilers/graalvm/community-edition/default.nix
-> @@ -44,9 +81,45 @@ rec {
->      products = [ native-image-installable-svm-java17 ];
->    };
->  
-> +  # Mostly available for testing, do not expose in all-packages
+Approved.
 
-Done.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
