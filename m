@@ -1,51 +1,25 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] stdenvAdapters: add useMoldLinker
-Date: Tue, 14 Feb 2023 22:16:29 +0000
-Message-ID: <216383.patch.299a7bd35e55@nixpkgs.nixlore.dev>
-In-Reply-To: <216383@nixpkgs.nixlore.dev>
-References: <216383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify, renpy: fix wrong ffmpeg references
+Date: Tue, 14 Feb 2023 22:18:52 +0000
+Message-ID: <216332.rc1106439068@nixpkgs.nixlore.dev>
+In-Reply-To: <216332.patch.a51f9c5c1ca9@nixpkgs.nixlore.dev>
+References: <216332@nixpkgs.nixlore.dev> <216332.patch.a51f9c5c1ca9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216383/commits/299a7bd35e552fe6e444096658d7e9ebafb038af
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216332#discussion_r1106439068
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/adapters.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+> diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
+> @@ -134,8 +134,8 @@ stdenv.mkDerivation {
+>        ln -s ${nspr.out}/lib/libnspr4.so $libdir/libnspr4.so
+>        ln -s ${nspr.out}/lib/libplc4.so $libdir/libplc4.so
+>  
+> -      ln -s ${ffmpeg.out}/lib/libavcodec.so* $libdir
+> -      ln -s ${ffmpeg.out}/lib/libavformat.so* $libdir
+> +      ln -s ${ffmpeg.lib}/lib/libavcodec.so* $libdir
+> +      ln -s ${ffmpeg.lib}/lib/libavformat.so* $libdir
 
-diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-index 42d19a0fad4b..2ea9a359f07b 100644
---- a/pkgs/stdenv/adapters.nix
-+++ b/pkgs/stdenv/adapters.nix
-@@ -189,6 +189,28 @@ rec {
-       });
-     });
- 
-+  useMoldLinker = stdenv: let
-+    bintools = stdenv.cc.bintools.override {
-+      extraBuildCommands = ''
-+        wrap ld.mold ${../build-support/bintools-wrapper/ld-wrapper.sh} ${pkgs.mold}/bin/ld.mold
-+        wrap ld ${../build-support/bintools-wrapper/ld-wrapper.sh} ${pkgs.mold}/bin/ld.mold
-+      '';
-+    };
-+  in stdenv.override (old: {
-+    cc = stdenv.cc.override {
-+      inherit bintools;
-+    };
-+    allowedRequisites =
-+      lib.mapNullable (rs: rs ++ [ bintools pkgs.mold (lib.getLib pkgs.mimalloc) (lib.getLib pkgs.openssl) ]) (stdenv.allowedRequisites or null);
-+      # gcc >12.1.0 supports '-fuse-ld=mold'
-+      # the wrap ld above in bintools supports gcc <12.1.0 and shouldn't harm >12.1.0
-+    # https://github.com/rui314/mold#how-to-use
-+    } // lib.optionalAttrs (stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12")) {
-+    mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
-+      NIX_CFLAGS_LINK = toString (args.NIX_CFLAGS_LINK or "") + " -fuse-ld=mold";
-+    });
-+  });
-+
- 
-   /* Modify a stdenv so that it builds binaries optimized specifically
-      for the machine they are built on.
+FYI if ``lib.getLib`` would have been used here, this could have been prevented.
