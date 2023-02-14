@@ -1,82 +1,42 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: spotify (failed to create symbolic link)
-Date: Tue, 14 Feb 2023 16:13:10 +0000
-Message-ID: <216330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/kanata: sync with kanata-1.2.0
+Date: Tue, 14 Feb 2023 16:13:36 +0000
+Message-ID: <216331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216330
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216331
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+- use linux-continue-if-no-devs-found instead of path unit activation for simplicity: a kanata service will always run, regardless of the presence of the keyboard devices
+- devices can be an empty list, which means kanata will auto-detect keyboard devices
+- simplify some descriptions
 
-Steps to reproduce the behavior:
-1. build *spotify*
+###### Description of changes
 
-### Build log
+###### Things done
 
-
-```console
-$ NIXPKGS_ALLOW_UNFREE=1 nix-build -A spotify
-this derivation will be built:
-  /nix/store/aqnj1f84mzsghzdbigj38740jmhv34s0-spotify-1.1.84.716.gc5f8b819.drv
-building '/nix/store/aqnj1f84mzsghzdbigj38740jmhv34s0-spotify-1.1.84.716.gc5f8b819.drv'...
-unpacking sources
-Parallel unsquashfs: Using 16 processors
-32 inodes (2300 blocks) to write
-created 31 files
-created 11 directories
-created 1 symlink
-created 0 devices
-created 0 fifos
-created 0 sockets
-created 0 hardlinks
-patching sources
-configuring
-no configure script, doing nothing
-building
-no Makefile or custom buildPhase, doing nothing
-installing
-ln: failed to create symbolic link './spotify': File exists
-error: builder for '/nix/store/aqnj1f84mzsghzdbigj38740jmhv34s0-spotify-1.1.84.716.gc5f8b819.drv' failed with exit code 1;
-       last 10 log lines:
-       > created 0 fifos
-       > created 0 sockets
-       > created 0 hardlinks
-       > patching sources
-       > configuring
-       > no configure script, doing nothing
-       > building
-       > no Makefile or custom buildPhase, doing nothing
-       > installing
-       > ln: failed to create symbolic link './spotify': File exists
-       For full logs, run 'nix log /nix/store/aqnj1f84mzsghzdbigj38740jmhv34s0-spotify-1.1.84.716.gc5f8b819.drv'.
-```
-
-### Additional context
-
-It was building with a few commits behind, but there were no updates to the `spotify` package, so I'm not sure why it fails now.
-
-### Notify maintainers
-
-@eelco @ftrvxmtrx @sheenobu @mudri @timokau @ma27 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.9, NixOS, 23.05 (Stoat)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.2`
- - channels(root): `"nixos-22.05pre343321.78cd22c1b86"`
- - channels(gvolpe): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/216330
+GitHub: https://github.com/NixOS/nixpkgs/pull/216331
+base-commit: d29def375082bdcb224d3c666af93114efe8116f
