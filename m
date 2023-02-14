@@ -1,52 +1,23 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "slinlee" <slinlee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strip-nondeterminism: fix binary functioning on darwin
-Date: Tue, 14 Feb 2023 03:32:31 +0000
-Message-ID: <216259.patch.d707691b3574@nixpkgs.nixlore.dev>
-In-Reply-To: <216259@nixpkgs.nixlore.dev>
-References: <216259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vhs: fix #208002 add chromium dependency
+Date: Tue, 14 Feb 2023 03:44:48 +0000
+Message-ID: <216224.rc1105259108@nixpkgs.nixlore.dev>
+In-Reply-To: <216224.rc1105194298@nixpkgs.nixlore.dev>
+References: <216224@nixpkgs.nixlore.dev> <216224.rc1105194298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216259/commits/d707691b3574998bcd10028c1419ca6695e8713d
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216224#discussion_r1105259108
+X-GitHub-Login: slinlee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-result/bin/strip-nondeterminism: bad interpreter: /nix/store/mym5b5zbzgny17ixqr8kgwmndc3k4y2r-perl-5.36.0/bin/perl -I/nix/store/mym5b5zbzgny17ixqr8kgwmndc3k4y2r-perl-5.36.0/lib: exec format error
----
- .../perl-modules/strip-nondeterminism/default.nix  | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/misc/vhs/default.nix b/pkgs/applications/misc/vhs/default.nix
+> @@ -14,12 +14,12 @@ buildGoModule rec {
+>    vendorHash = "sha256-9nkRr5Jh1nbI+XXbPj9KB0ZbLybv5JUVovpB311fO38=";
+>  
+>    nativeBuildInputs = [ installShellFiles makeWrapper ];
+> -  buildInputs = [ ttyd ffmpeg ];
+> +  buildInputs = [ ttyd ffmpeg chromium ];
 
-diff --git a/pkgs/development/perl-modules/strip-nondeterminism/default.nix b/pkgs/development/perl-modules/strip-nondeterminism/default.nix
-index 806ad65b737b..f867e8437432 100644
---- a/pkgs/development/perl-modules/strip-nondeterminism/default.nix
-+++ b/pkgs/development/perl-modules/strip-nondeterminism/default.nix
-@@ -40,17 +40,25 @@ buildPerlPackage rec {
- 
-   postBuild = ''
-     patchShebangs ./bin
--  '' + lib.optionalString stdenv.isDarwin ''
--    shortenPerlShebang bin/strip-nondeterminism
-   '';
- 
-   postInstall = ''
-     # we don’t need the debhelper script
-     rm $out/bin/dh_strip_nondeterminism
-     rm $out/share/man/man1/dh_strip_nondeterminism.1
-+  '' + lib.optionalString stdenv.isDarwin ''
-+    shortenPerlShebang $out/bin/strip-nondeterminism
-+  '';
-+
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    ($out/bin/strip-nondeterminism --help 2>&1 | grep -q "verbose") || (echo "'$out/bin/strip-nondeterminism --help' failed" && exit 1)
-+    runHook postInstallCheck
-   '';
- 
--  doCheck = true;
-+  # running shortenPerlShebang in postBuild results in non-functioning binary 'exec format error'
-+  doCheck = !stdenv.isDarwin;
-+  doInstallCheck = true;
- 
-   meta = with lib; {
-     description = "A Perl module for stripping bits of non-deterministic information";
+@NickCao Thanks, I removed them, tested and pushed again.
