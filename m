@@ -1,81 +1,28 @@
-From: "Yaya" <github@uwu.is>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab: 15.8.1 -> 15.8.3
-Date: Tue, 14 Feb 2023 20:23:33 +0000
-Message-ID: <216372.patch.85bd334a56a0@nixpkgs.nixlore.dev>
-In-Reply-To: <216372@nixpkgs.nixlore.dev>
-References: <216372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.seaborn: fix sandboxless build
+Date: Tue, 14 Feb 2023 20:25:22 +0000
+Message-ID: <216254.rc1106334371@nixpkgs.nixlore.dev>
+In-Reply-To: <216254.patch.1a49f519488b@nixpkgs.nixlore.dev>
+References: <216254@nixpkgs.nixlore.dev> <216254.patch.1a49f519488b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216372/commits/85bd334a56a0c5fe553e4b9220cd40835017ff17
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216254#discussion_r1106334371
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://about.gitlab.com/releases/2023/02/14/critical-security-release-gitlab-15-8-2-released/
----
- .../applications/version-management/gitlab/data.json | 12 ++++++------
- .../version-management/gitlab/gitaly/default.nix     |  4 ++--
- .../gitlab/gitlab-workhorse/default.nix              |  2 +-
- 3 files changed, 9 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/development/python-modules/seaborn/default.nix b/pkgs/development/python-modules/seaborn/default.nix
+> @@ -49,8 +49,16 @@ buildPythonPackage rec {
+>    ] ++ lib.optionals (!stdenv.hostPlatform.isx86) [
+>      # overly strict float tolerances
+>      "TestDendrogram"
+> +  ] ++ lib.optionals stdenv.isDarwin [
+> +    # Requires internet connection, and, when it's available without darwin
+> +    # sandbox, throws:
+> +    #   OSError: [Errno 30] Read-only file system: '/homeless-shelter'
 
-diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index 06eb8d78f06e..63d22703d284 100644
---- a/pkgs/applications/version-management/gitlab/data.json
-+++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -1,14 +1,14 @@
- {
--  "version": "15.8.1",
--  "repo_hash": "sha256-AdgebB7IY18u/J1F67oNnwVYmmeYJPNCI/yll2eZEiQ=",
-+  "version": "15.8.3",
-+  "repo_hash": "sha256-kODF5qalf8PClbsTgcqm5X2uTXpFA8N9FW+2HCPKxD0=",
-   "yarn_hash": "1famdjvsbhvnkg5sp2vnc3jzaixww41833pb0427s3qpig0fc7az",
-   "owner": "gitlab-org",
-   "repo": "gitlab",
--  "rev": "v15.8.1-ee",
-+  "rev": "v15.8.3-ee",
-   "passthru": {
--    "GITALY_SERVER_VERSION": "15.8.1",
--    "GITLAB_PAGES_VERSION": "15.8.1",
-+    "GITALY_SERVER_VERSION": "15.8.3",
-+    "GITLAB_PAGES_VERSION": "15.8.3",
-     "GITLAB_SHELL_VERSION": "14.15.0",
--    "GITLAB_WORKHORSE_VERSION": "15.8.1"
-+    "GITLAB_WORKHORSE_VERSION": "15.8.3"
-   }
- }
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-index 28452edbfe46..aab5bfbd6a6f 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-@@ -11,7 +11,7 @@ let
-     gemdir = ./.;
-   };
- 
--  version = "15.8.1";
-+  version = "15.8.3";
-   package_version = "v${lib.versions.major version}";
-   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
- 
-@@ -22,7 +22,7 @@ let
-       owner = "gitlab-org";
-       repo = "gitaly";
-       rev = "v${version}";
--      sha256 = "sha256-TolduUm8OhpubHXMCyy0vQhj65lauh5eST5UDvdWNVE=";
-+      sha256 = "sha256-jH5cbhoRgFsWJhXhKvdee4n77W2l+GSHGM2NElJTEy8=";
-     };
- 
-     vendorSha256 = "sha256-8P5X/bqeI1hY45IGsvEWOg3GuetEQF/XtZzUMdX22pA=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index 7a808ee2ff64..252be4e56313 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -5,7 +5,7 @@ in
- buildGoModule rec {
-   pname = "gitlab-workhorse";
- 
--  version = "15.8.1";
-+  version = "15.8.3";
- 
-   src = fetchFromGitLab {
-     owner = data.owner;
+```suggestion
+    # Requires internet connection
+```
+The sandbox should always be enabled, __darwinAllowLocalNetworking is an exception for local networking, but this error can easily be fixed with ``export HOME=$(mktemp -d)``
