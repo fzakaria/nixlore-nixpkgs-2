@@ -1,54 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudatext: 1.183.0 -> 1.184.0
-Date: Tue, 14 Feb 2023 08:12:19 +0000
-Message-ID: <216277.patch.b4fb7ad95ce9@nixpkgs.nixlore.dev>
-In-Reply-To: <216277@nixpkgs.nixlore.dev>
-References: <216277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: Explicitly disable integration tests
+Date: Tue, 14 Feb 2023 08:29:02 +0000
+Message-ID: <216278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216277/commits/b4fb7ad95ce9282b43d395e1d8bbab4a60608b60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216278
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/cudatext/default.nix | 4 ++--
- pkgs/applications/editors/cudatext/deps.json   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/cudatext/default.nix b/pkgs/applications/editors/cudatext/default.nix
-index 98b280f332de..f7af76206976 100644
---- a/pkgs/applications/editors/cudatext/default.nix
-+++ b/pkgs/applications/editors/cudatext/default.nix
-@@ -38,13 +38,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "cudatext";
--  version = "1.183.0";
-+  version = "1.184.0";
- 
-   src = fetchFromGitHub {
-     owner = "Alexey-T";
-     repo = "CudaText";
-     rev = version;
--    hash = "sha256-hfOEL1Qkf8Sk6cNWUBwZXH/DSuo/ObyA5sRLOj9Iw3M=";
-+    hash = "sha256-bRe9yS9CMsBH04oefImSYkd1jUe3SnJU6JZETLwow/0=";
-   };
- 
-   postPatch = ''
-diff --git a/pkgs/applications/editors/cudatext/deps.json b/pkgs/applications/editors/cudatext/deps.json
-index 2c6dcdf29135..7cbb440491ef 100644
---- a/pkgs/applications/editors/cudatext/deps.json
-+++ b/pkgs/applications/editors/cudatext/deps.json
-@@ -16,8 +16,8 @@
-   },
-   "ATSynEdit": {
-     "owner": "Alexey-T",
--    "rev": "2023.02.05",
--    "hash": "sha256-V0mvSuiO5dTztXZ4uvteF0e7B21Ll1uq6o0UHPcZm1o="
-+    "rev": "2023.02.12",
-+    "hash": "sha256-PSRKxKJkX9GlV8JUACYzDZguv8M8jKVxlW7U4Mmla9o="
-   },
-   "ATSynEdit_Cmp": {
-     "owner": "Alexey-T",
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216278
+base-commit: 349eefb89ff88450659384b34596bc3b9f91d6a9
