@@ -1,38 +1,51 @@
-From: "eonpatapon" <eonpatapon@users.noreply.github.com>
+From: "Jean-Philippe Braun" <eon@patapon.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sonixd: package icon and desktop file
-Date: Tue, 14 Feb 2023 08:35:19 +0000
-Message-ID: <216281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sonixd: package icon and desktop file
+Date: Tue, 14 Feb 2023 08:35:20 +0000
+Message-ID: <216281.patch.4a37a5911b55@nixpkgs.nixlore.dev>
+In-Reply-To: <216281@nixpkgs.nixlore.dev>
+References: <216281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216281/commits/4a37a5911b55f568ca65ea4fa7cf7754b82d437b
 X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216281
-base-commit: 349eefb89ff88450659384b34596bc3b9f91d6a9
+ pkgs/applications/audio/sonixd/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/sonixd/default.nix b/pkgs/applications/audio/sonixd/default.nix
+index 38110df29157..49c22a3aa4d7 100644
+--- a/pkgs/applications/audio/sonixd/default.nix
++++ b/pkgs/applications/audio/sonixd/default.nix
+@@ -3,17 +3,25 @@
+ , appimageTools
+ }:
+ 
+-appimageTools.wrapType2 rec {
++let
+   pname = "sonixd";
+   version = "0.15.3";
+-
+   src = fetchurl {
+     url = "https://github.com/jeffvli/sonixd/releases/download/v${version}/Sonixd-${version}-linux-x86_64.AppImage";
+     sha256 = "sha256-+4L3XAuR7T/z5a58SXre6yUiVi7TvSAs8vPgEC7hcIw=";
+   };
++  appimageContents = appimageTools.extractType2 { inherit pname version src; };
++in
++appimageTools.wrapType2 rec {
++  inherit pname version src;
+ 
+   extraInstallCommands = ''
+-    mv $out/bin/sonixd-${version} $out/bin/sonixd
++    mv $out/bin/${pname}-${version} $out/bin/${pname}
++
++    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
++
++    install -m 444 -D ${appimageContents}/${pname}.png \
++      $out/share/icons/hicolor/1024x1024/apps/${pname}.png
+   '';
+ 
+   meta = with lib; {
