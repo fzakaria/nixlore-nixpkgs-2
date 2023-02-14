@@ -1,72 +1,69 @@
-From: "Arthur Outhenin-Chalandre" <arthur.outhenin-chalandre@proton.ch>
+From: "tyler274" <tyler274@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-f-sy-h: init at v1.67
-Date: Tue, 14 Feb 2023 22:44:23 +0000
-Message-ID: <216387.patch.6c53240915d3@nixpkgs.nixlore.dev>
-In-Reply-To: <216387@nixpkgs.nixlore.dev>
-References: <216387@nixpkgs.nixlore.dev>
+Subject: Build failure: opensnitch
+Date: Tue, 14 Feb 2023 22:44:40 +0000
+Message-ID: <216388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216387/commits/6c53240915d3079daf699044d1aa732f892283cd
-X-GitHub-Login: MrFreezeex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216388
+X-GitHub-Login: tyler274
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Arthur Outhenin-Chalandre <arthur.outhenin-chalandre@proton.ch>
----
- pkgs/shells/zsh/zsh-f-sy-h/default.nix | 32 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/shells/zsh/zsh-f-sy-h/default.nix
+### Steps To Reproduce
 
-diff --git a/pkgs/shells/zsh/zsh-f-sy-h/default.nix b/pkgs/shells/zsh/zsh-f-sy-h/default.nix
-new file mode 100644
-index 000000000000..0e18eaa95838
---- /dev/null
-+++ b/pkgs/shells/zsh/zsh-f-sy-h/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenvNoCC, lib, fetchFromGitHub }:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "zsh-f-sy-h";
-+  version = "1.67";
-+
-+  src = fetchFromGitHub {
-+    owner = "z-shell";
-+    repo = "F-Sy-H";
-+    rev = "v${version}";
-+    sha256 = "0bcsc4kgda577fs3bnvymmxdz3z5mf19pn8ngfqsklabnf79f5nf";
-+  };
-+
-+  strictDeps = true;
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    plugindir="$out/share/zsh/site-functions"
-+
-+    mkdir -p "$plugindir"
-+    cp -r -- F-Sy-H.plugin.zsh chroma functions share themes "$plugindir"/
-+  '';
-+
-+  meta = with lib; {
-+    description = "Feature-rich Syntax Highlighting for Zsh";
-+    homepage = "https://github.com/z-shell/F-Sy-H";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ mrfreezeex ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 39405b1a001b..77af29889198 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13890,6 +13890,8 @@ with pkgs;
- 
-   zsh-system-clipboard = callPackage ../shells/zsh/zsh-system-clipboard { };
- 
-+  zsh-f-sy-h = callPackage ../shells/zsh/zsh-f-sy-h { };
-+
-   zsh-fast-syntax-highlighting = callPackage ../shells/zsh/zsh-fast-syntax-highlighting { };
- 
-   zsh-forgit = callPackage ../shells/zsh/zsh-forgit { };
+Steps to reproduce the behavior:
+1. build opensnitch against nixos-unstable 
+
+### Build log
+
+```
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/qaihjyxd6vmg2fxjvbqnx9y9lfaqkl9s-source
+source root is source
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+applying patch /nix/store/z3ikhcsg0hc60sczdc5y0wr8c24055m7-dont-require-config-in-etc.patch
+patching file daemon/ui/config.go
+@nix { "action": "setPhase", "phase": "configurePhase" }
+configuring
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+make: Entering directory '/build/source/proto'
+protoc -I. ui.proto --go_out=../daemon/ui/protocol/ --go-grpc_out=../daemon/ui/protocol/ --go_opt=paths=source_relative --go-grpc_opt=paths=source_relative
+make: Leaving directory '/build/source/proto'
+Building subPackage .
+# github.com/iovisor/gobpf/elf
+cgo: cannot load DWARF output from $WORK/b085//_cgo_.o: zlib: invalid header
+# github.com/evilsocket/opensnitch/daemon/netfilter
+cgo-gcc-prolog: In function '_cgo_aceefaf8538a_Cfunc_stop_reading_packets':
+cgo-gcc-prolog:451:49: warning: unused variable '_cgo_a' [-Wunused-variable]
+```
+
+### Additional context
+
+Probably related to the recent bump to gcc 12. 
+
+### Notify maintainers
+
+@onny 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.11, NixOS, 23.05 (Stoat), 23.05.20230212.d917136`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.2`
+ - channels(luluco): `""`
+ - channels(root): `"nixos-22.11, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/216388
