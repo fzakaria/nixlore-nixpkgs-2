@@ -1,15 +1,25 @@
-From: "camillemndn" <camillemndn@users.noreply.github.com>
+From: "AshleyYakeley" <AshleyYakeley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyseerr: init at 1.2.1
-Date: Sat, 11 Feb 2023 18:15:30 +0000
-Message-ID: <200599.r1294599781@nixpkgs.nixlore.dev>
-In-Reply-To: <200599@nixpkgs.nixlore.dev>
-References: <200599@nixpkgs.nixlore.dev>
+Subject: Re: joplin-desktop: clicking on links does not open a browser
+Date: Tue, 14 Feb 2023 06:17:39 +0000
+Message-ID: <200833.c1429182740@nixpkgs.nixlore.dev>
+In-Reply-To: <200833@nixpkgs.nixlore.dev>
+References: <200833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200599#pullrequestreview-1294599781
-X-GitHub-Login: camillemndn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200833#issuecomment-1429182740
+X-GitHub-Login: AshleyYakeley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I think I found a fix for your problem with sqlite3, but then I had the same with bcrypt and used the same fix. Tell me if it works for you :)
+This worked (on my MATE desktop):
+
+```
+    xdg.portal =
+    {
+        enable = true;
+        xdgOpenUsePortal = true;
+        extraPortals = [pkgs.xdg-desktop-portal-gtk];
+    };
+```
+and then logging out and back in to my session.
