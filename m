@@ -1,25 +1,16 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: publish sbom of rust dependencies
-Date: Tue, 14 Feb 2023 18:38:31 +0000
-Message-ID: <216355.rc1106231569@nixpkgs.nixlore.dev>
-In-Reply-To: <216355.patch.50bc089a03ab@nixpkgs.nixlore.dev>
-References: <216355@nixpkgs.nixlore.dev> <216355.patch.50bc089a03ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gdtoolkit: Use lark_0_8_0 (split from python3Packages.lark) and enable tests
+Date: Tue, 14 Feb 2023 18:40:11 +0000
+Message-ID: <216329.c1430207245@nixpkgs.nixlore.dev>
+In-Reply-To: <216329@nixpkgs.nixlore.dev>
+References: <216329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216355#discussion_r1106231569
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216329#issuecomment-1430207245
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-> @@ -154,7 +155,28 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
->  
->    strictDeps = true;
->  
-> -  passthru = { inherit cargoDeps; } // (args.passthru or {});
-> +  passthru = {
-> +    inherit cargoDeps;
-> +    sbom = stdenv.mkDerivation {
-
-could be worth renaming that like `cyclonedx` or `sbom.cyclonedx`
+@FRidh I've implemented your suggestion. See https://github.com/NixOS/nixpkgs/pull/216329/commits/5c8a28b9276dff5f6d1ba9230108c55851e61c21
+Please let me know if that works for you.
