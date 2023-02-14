@@ -1,27 +1,20 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Tue, 14 Feb 2023 14:28:36 +0000
-Message-ID: <216245.rc1105898045@nixpkgs.nixlore.dev>
-In-Reply-To: <216245.rc1105882854@nixpkgs.nixlore.dev>
-References: <216245@nixpkgs.nixlore.dev> <216245.rc1105882854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] helvum: 0.3.4 -> 0.4.0
+Date: Tue, 14 Feb 2023 14:33:17 +0000
+Message-ID: <216316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#discussion_r1105898045
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216316
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/system/howdy/default.nix b/pkgs/applications/system/howdy/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +stdenvNoCC.mkDerivation {
-> +  inherit (data) pname version src meta;
-> +
-> +  patches = [ ./howdy.patch ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace howdy/src/cli.py --replace '#/usr/bin/env python' '#${pythonInUse}/bin/python'
-> +    substituteInPlace howdy/src/cli/config.py --replace '/bin/nano' '$EDITOR' # may fail if var isn't set
+Bot-based backport to `release-22.11`, triggered by a label in #216167.
 
-Good idea, I'll do that.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216316
+base-commit: 24d8efbdbdc8020f99be23c8e66821ec80b3691f
