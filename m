@@ -1,31 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] graalvmCEPackages.{js,python,wasm,ruby,llvm}-installable-svm: init at 22.3.1
-Date: Tue, 14 Feb 2023 16:39:11 +0000
-Message-ID: <216228.rc1106076638@nixpkgs.nixlore.dev>
-In-Reply-To: <216228.patch.3926d8c482fc@nixpkgs.nixlore.dev>
-References: <216228@nixpkgs.nixlore.dev> <216228.patch.3926d8c482fc@nixpkgs.nixlore.dev>
+Date: Tue, 14 Feb 2023 16:39:25 +0000
+Message-ID: <216228.c1430046502@nixpkgs.nixlore.dev>
+In-Reply-To: <216228@nixpkgs.nixlore.dev>
+References: <216228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216228#discussion_r1106076638
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216228#issuecomment-1430046502
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/graalvm/community-edition/ruby-installable-svm.nix b/pkgs/development/compilers/graalvm/community-edition/ruby-installable-svm.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    patchelf $out/languages/ruby/lib/mri/openssl.so \
-> +      --replace-needed libssl.so.10 libssl.so \
-> +      --replace-needed libcrypto.so.10 libcrypto.so
-> +  '';
-> +
-> +  graalvmPhases.installCheckPhase = ''
-> +    echo "Testing TruffleRuby"
-> +    # Hide warnings about wrong locale
-
-So it should effectively be
-
-```suggestion
-    # Fixup/Silence warnings about wrong locale
-```
+@ofborg build babashka bbin clj-kondo clojure-lsp jet neil zprint dbqn-native dapl-native graalvmCEPackages.graalvm11-ce-full graalvmCEPackages.graalvm17-ce-full
