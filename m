@@ -1,15 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: 1.11.1.1208 -> 1.11.1.1224
-Date: Tue, 14 Feb 2023 16:03:49 +0000
-Message-ID: <216322.merged.1676390629@nixpkgs.nixlore.dev>
-In-Reply-To: <216322@nixpkgs.nixlore.dev>
-References: <216322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] graalvmCEPackages.{js,python,wasm,ruby,llvm}-installable-svm: init at 22.3.1
+Date: Tue, 14 Feb 2023 16:04:48 +0000
+Message-ID: <216228.c1429990023@nixpkgs.nixlore.dev>
+In-Reply-To: <216228@nixpkgs.nixlore.dev>
+References: <216228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216228#issuecomment-1429990023
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6ab076d1674f0f7bd30a7f83be5a4f0e5a7fd53.
+@ofborg build babashka bbin clj-kondo clojure-lsp jet neil zprint dbqn-native dapl-native graalvmCEPackages.graalvm11-ce-full graalvmCEPackages.graalvm17-ce-full
