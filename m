@@ -1,19 +1,15 @@
-From: "kolpav" <kolpav@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steampipe doesn't start
-Date: Tue, 14 Feb 2023 08:23:24 +0000
-Message-ID: <215945.c1429315570@nixpkgs.nixlore.dev>
-In-Reply-To: <215945@nixpkgs.nixlore.dev>
-References: <215945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] podman: remove wrapper
+Date: Tue, 14 Feb 2023 09:22:24 +0000
+Message-ID: <215588.merged.1676366544@nixpkgs.nixlore.dev>
+In-Reply-To: <215588@nixpkgs.nixlore.dev>
+References: <215588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215945#issuecomment-1429315570
-X-GitHub-Login: kolpav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215588
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `steampipe` makes assumptions about filesystem and tries to install packages on its own
-
-https://github.com/turbot/steampipe/blob/e88d75a692ed6f7fb131bd153d1375a6036d53ef/pkg/db/db_local/install.go#L194-L203
-
-maybe there is some obvious patch on nix side so `steampipe` can install its embeded postgre binnary somehow.
+Merged into master as 5ecc72cb5b5e78b30cf10e9510c8e2a82bed1dfa.
