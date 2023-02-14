@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesa: failed to load iris driver due to glibc
-Date: Tue, 14 Feb 2023 19:17:10 +0000
-Message-ID: <216361.c1430255866@nixpkgs.nixlore.dev>
-In-Reply-To: <216361@nixpkgs.nixlore.dev>
-References: <216361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gdtoolkit: Use lark_0_8_0 (split from python3Packages.lark) and enable tests
+Date: Tue, 14 Feb 2023 19:22:21 +0000
+Message-ID: <216329.r1298264993@nixpkgs.nixlore.dev>
+In-Reply-To: <216329@nixpkgs.nixlore.dev>
+References: <216329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216361#issuecomment-1430255866
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216329#pullrequestreview-1298264993
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, I'm not sure if this also affects Steam, but I think it does because games still use llvmpipe instead of the actual gpu driver.
+Approved.
+
+Reviewed-by: FRidh <FRidh@users.noreply.github.com>
