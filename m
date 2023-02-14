@@ -1,28 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdisplay-info: init at 0.1.0
-Date: Tue, 14 Feb 2023 14:48:39 +0000
-Message-ID: <216315.rc1105924798@nixpkgs.nixlore.dev>
-In-Reply-To: <216315.patch.b4c6ce423b98@nixpkgs.nixlore.dev>
-References: <216315@nixpkgs.nixlore.dev> <216315.patch.b4c6ce423b98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: fix autopatching toolchains
+Date: Tue, 14 Feb 2023 14:50:58 +0000
+Message-ID: <216142.rc1105928047@nixpkgs.nixlore.dev>
+In-Reply-To: <216142.patch.93e9aac7dc26@nixpkgs.nixlore.dev>
+References: <216142@nixpkgs.nixlore.dev> <216142.patch.93e9aac7dc26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216315#discussion_r1105924798
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216142#discussion_r1105928047
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libdisplay-info/default.nix b/pkgs/development/libraries/libdisplay-info/default.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/development/mobile/androidenv/ndk-bundle/default.nix b/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
+> @@ -7,13 +7,34 @@ let
 > [...]
-> +    sha256 = "sha256-jfi7RpEtyQicW0WWhrQg28Fta60YWxTbpbmPHmXxDhw=";
-> +  };
+>    autoPatchelfIgnoreMissingDeps = true;
+>    buildInputs = lib.optionals (os == "linux") [ pkgs.zlib ];
+> -  patchInstructions = ''
 > +
-> +  nativeBuildInputs = [ meson pkg-config ninja edid-decode python3 ];
-> +
-> +  buildInputs = [ hwdata ];
-> +
-> +  prePatch = ''
+> +  patchElfBnaries = ''
+> +    # Patch the executables of the toolchains, but not the libraries -- they are needed for crosscompiling
+> +    if [ -d $out/libexec/android-sdk/ndk-bundle/toolchains/renderscript/prebuilt/linux-x86_64/lib64 ]; then
+> +        addAutoPatchelfSearchPath $out/libexec/android-sdk/ndk-bundle/toolchains/renderscript/prebuilt/linux-x86_64/lib64
 
-Please respect phases order. As in, patch phase is after unpack and before configure phase.
-In this case, please, move `prePatch` to after `src` before `nativeBuildInputs`.
+We use 2 spaces in nix files even for shell code. See contributing guide.
