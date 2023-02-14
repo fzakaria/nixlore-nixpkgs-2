@@ -1,47 +1,28 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.76.0 -> 1.77.0
-Date: Tue, 14 Feb 2023 14:47:16 +0000
-Message-ID: <216319.patch.84bb907ec291@nixpkgs.nixlore.dev>
-In-Reply-To: <216319@nixpkgs.nixlore.dev>
-References: <216319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdisplay-info: init at 0.1.0
+Date: Tue, 14 Feb 2023 14:48:39 +0000
+Message-ID: <216315.rc1105924798@nixpkgs.nixlore.dev>
+In-Reply-To: <216315.patch.b4c6ce423b98@nixpkgs.nixlore.dev>
+References: <216315@nixpkgs.nixlore.dev> <216315.patch.b4c6ce423b98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216319/commits/84bb907ec291b1860152baccdd9531537f314bd9
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216315#discussion_r1105924798
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
----
- pkgs/servers/matrix-synapse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/libdisplay-info/default.nix b/pkgs/development/libraries/libdisplay-info/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    sha256 = "sha256-jfi7RpEtyQicW0WWhrQg28Fta60YWxTbpbmPHmXxDhw=";
+> +  };
+> +
+> +  nativeBuildInputs = [ meson pkg-config ninja edid-decode python3 ];
+> +
+> +  buildInputs = [ hwdata ];
+> +
+> +  prePatch = ''
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 55d6bd68135f..9253b93945b1 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -12,20 +12,20 @@ in
- with python3.pkgs;
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.76.0";
-+  version = "1.77.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-kPc6T8yLe1TDxPKLnK/TcU+RUxAVIq8qsr5JQXCXyjM=";
-+    hash = "sha256-//1BTiNH3n2eNjwOADb1OB7xp5QsH6arV5Pg3B7y3r0=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-tXtnVYH9uWu0nHHx53PgML92NWl3qcAcnFKhiijvQBc=";
-+    hash = "sha256-B9Z+7VtbbX/S01aaMFHgXH60sg8Lmwku2XPRnpMpwjo=";
-   };
- 
-   postPatch = ''
+Please respect phases order. As in, patch phase is after unpack and before configure phase.
+In this case, please, move `prePatch` to after `src` before `nativeBuildInputs`.
