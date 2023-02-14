@@ -1,48 +1,104 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "Tobias Markus" <tobias@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.gdtoolkit: Use lark_0_8_0 (split from python3Packages.lark) and enable tests
-Date: Tue, 14 Feb 2023 16:07:12 +0000
-Message-ID: <216329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.gdtoolkit: Enable tests
+Date: Tue, 14 Feb 2023 16:07:13 +0000
+Message-ID: <216329.patch.379da2d00055@nixpkgs.nixlore.dev>
+In-Reply-To: <216329@nixpkgs.nixlore.dev>
+References: <216329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216329/commits/379da2d000555496fec1b64e810b9d2643039321
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Based on my findings in https://github.com/NixOS/nixpkgs/pull/216280#issuecomment-1429521866 (gdtoolkit is broken with lark 1.1.5):
-* ~~Split `python3Packages.lark` into `python3Packages.lark_0_8_0` and `python3Packages.lark_1_1_5` (`python3Packages.lark` points to `python3Packages.lark_1_1_5`)~~
-* ~~Use `python3Packages.lark_0_8_0` for `python3Packages.gdtoolkit`~~
-
-Edit: I've edited the PR based on https://github.com/NixOS/nixpkgs/pull/216329#issuecomment-1430165592:
-* Move `gdtoolkit` from `pkgs/development/python-modules` to `pkgs/development/tools/gdtoolkit` (also, remove gdtoolkit from `pkgs/top-level/python-packages.nix` and add it to `pkgs/top-level/all-packages.nix`)
-* Run gdtoolkit tests
-
-PR is based on #216280.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216329
-base-commit: 0621648513a20d6e6a3be974f396c0cebc1cb48d
+ .../python-modules/gdtoolkit/default.nix      | 64 ++++++++++++++++---
+ 1 file changed, 54 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gdtoolkit/default.nix b/pkgs/development/python-modules/gdtoolkit/default.nix
+index 5323e12e4c55..cc6c9c7ee440 100644
+--- a/pkgs/development/python-modules/gdtoolkit/default.nix
++++ b/pkgs/development/python-modules/gdtoolkit/default.nix
+@@ -1,4 +1,15 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder, lark, docopt, pyyaml, setuptools }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, lark
++, docopt
++, pyyaml
++, setuptools
++, pytestCheckHook
++, godot-server
++, hypothesis
++}:
+ 
+ let lark080 = lark.overrideAttrs (old: rec {
+   # gdtoolkit needs exactly this lark version
+@@ -16,13 +27,6 @@ buildPythonPackage rec {
+   pname = "gdtoolkit";
+   version = "3.3.1";
+ 
+-  propagatedBuildInputs = [
+-    lark080
+-    docopt
+-    pyyaml
+-    setuptools
+-  ];
+-
+   # If we try to get using fetchPypi it requires GeoIP (but the package dont has that dep!?)
+   src = fetchFromGitHub {
+     owner = "Scony";
+@@ -33,8 +37,48 @@ buildPythonPackage rec {
+ 
+   disabled = pythonOlder "3.7";
+ 
+-  # Tests cannot be run because they need network to install additional dependencies using pip and tox
+-  doCheck = false;
++  propagatedBuildInputs = [
++    lark080
++    docopt
++    pyyaml
++    setuptools
++  ];
++
++  doCheck = true;
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    hypothesis
++    godot-server
++  ];
++
++  preCheck =
++    let
++      godotServerMajorVersion = lib.versions.major godot-server.version;
++      gdtoolkitMajorVersion = lib.versions.major version;
++      msg = ''
++        gdtoolkit major version ${gdtoolkitMajorVersion} does not match godot-server major version ${godotServerMajorVersion}!
++        gdtoolkit needs a matching godot-server for its tests.
++        If you see this error, you can either:
++         - disable doCheck for gdtoolkit, or
++         - provide a compatible godot-server version to gdtoolkit"
++      '';
++    in lib.throwIf (godotServerMajorVersion != gdtoolkitMajorVersion) msg ''
++      # The tests want to run the installed executables
++      export PATH=$out/bin:$PATH
++
++      # gdtoolkit tries to write cache variables to $HOME/.cache
++      export HOME=$TMP
++
++      # Work around https://github.com/godotengine/godot/issues/20503
++      # Without this, Godot will complain about a missing project file
++      touch project.godot
++
++      # Remove broken test case
++      # (hard to skip via disabledTests since the test name contains an absolute path)
++      rm tests/potential-godot-bugs/multiline-subscription-expression.gd
++    '';
++
+   pythonImportsCheck = [ "gdtoolkit" "gdtoolkit.formatter" "gdtoolkit.linter" "gdtoolkit.parser" ];
+ 
+   meta = with lib; {
