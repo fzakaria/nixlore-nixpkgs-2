@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.zhwu95.riscv: init at 0.0.8
-Date: Tue, 14 Feb 2023 00:53:54 +0000
-Message-ID: <213607.c1428933098@nixpkgs.nixlore.dev>
-In-Reply-To: <213607@nixpkgs.nixlore.dev>
-References: <213607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] puddletag: fix wrapping
+Date: Tue, 14 Feb 2023 04:34:21 +0000
+Message-ID: <213707.c1429101458@nixpkgs.nixlore.dev>
+In-Reply-To: <213707@nixpkgs.nixlore.dev>
+References: <213707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213607#issuecomment-1428933098
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213707#issuecomment-1429101458
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And there is a typo in the commit message/pr title? hwu95 -> zhwu95
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@ofborg build vscode-extensions.zhwu95.riscv
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1826
