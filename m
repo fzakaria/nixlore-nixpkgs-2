@@ -1,13 +1,13 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] Plasma 5.27
-Date: Tue, 14 Feb 2023 14:17:04 +0000
-Message-ID: <211767.rc1105883012@nixpkgs.nixlore.dev>
+Date: Tue, 14 Feb 2023 14:18:32 +0000
+Message-ID: <211767.rc1105884834@nixpkgs.nixlore.dev>
 In-Reply-To: <211767.rc1105875646@nixpkgs.nixlore.dev>
 References: <211767@nixpkgs.nixlore.dev> <211767.rc1105875646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211767#discussion_r1105883012
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211767#discussion_r1105884834
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    ln -sf ${lib.getExe systemsettings} $out/bin/kinfocenter
 > +    ln -sf ${systemsettings}/bin/systemsettings $out/bin/kinfocenter
 
-Then we probably should do `meta.mainProgram = "systemsettings";`
+What we should really do is to fix wrapQtAppsHook so it doesn't touch symlinks.
