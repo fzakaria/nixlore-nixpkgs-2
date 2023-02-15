@@ -1,49 +1,41 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2023-02-15
-Date: Wed, 15 Feb 2023 16:57:44 +0000
-Message-ID: <216499@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] umockdev: remove obsolete gobject-introspection build input
+Date: Wed, 15 Feb 2023 16:57:45 +0000
+Message-ID: <216499.patch.583a3c8b2a76@nixpkgs.nixlore.dev>
+In-Reply-To: <216499@nixpkgs.nixlore.dev>
+References: <216499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216499/commits/583a3c8b2a764247101495d3ecf7427314850bc8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/214010
+Since b2f9cd34e75 ("gobject-introspection: use wrapper.nix for the
+native package too so we can propagate the dev output"),
+gobject-introspection doesn't need to be included in buildInputs when
+it's in nativeBuildInputs, as it's propagated from the setup hook.
 
-- - - 
-##### Mass breakages
-(will be edited in future)
-- [x] `python3Packages.aiohttp` fail tests
-  On `*-linux` at least.  [aarch64 log](https://hydra.nixos.org/log/sgg5yj8nlyy46qghd03ysymnm7473pwl-python3.10-aiohttp-3.8.3.drv); I did x86_64 locally with the same three tests reported.
-  https://github.com/NixOS/nixpkgs/pull/216499/commits/720a248b4479e7748e942fe1b28d3684bd5baaff
-- [x] `libdeflate` on `x86_64-darwin` (only)
-  https://github.com/NixOS/nixpkgs/pull/216181#issuecomment-1435510711
-  #217067
-- [x] `ruby_3_0` on `*-darwin` (only)
-  [aarch64](https://hydra.nixos.org/build/209780455), same for x86_64 locally.
-  #217024
-- [x] `ibus` (linux)
-  https://hydra.nixos.org/build/209900957  https://hydra.nixos.org/build/209896970
-  maintainers: `@ttuegel` `@yanalunaterra`
-- [x] `python3Packages.uvloop` on x86_64-darwin (some test failure)
-  https://hydra.nixos.org/build/209939576
-- [x] `haskellPackages.gi-harfbuzz` ~waiting for upstream~:
-  https://github.com/haskell-gi/haskell-gi/issues/396#issuecomment-1439131270
-  https://github.com/NixOS/nixpkgs/pull/217111#issuecomment-1445305991
-  
-Current regression list (detailed):
-  https://hydra.nixos.org/eval/1791068?compare=1791059#tabs-now-fail
+Removing the build input fixes evaluation in buildPackages when
+cross-compiling to platforms that gobject-introspection is unsupported
+on, like ghcjs.
 
+Tested building natively on x86_64-linux, in
+pkgsCross.aarch64-multiplatform, and in pkgsCross.ghcjs.buildPackages.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216499
-base-commit: 3d0de0e8c81d097c7bed0e482f47e24089df8ff9
+ pkgs/development/libraries/umockdev/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/umockdev/default.nix b/pkgs/development/libraries/umockdev/default.nix
+index 6b7f58bcd6da..a6d2a9ea00cd 100644
+--- a/pkgs/development/libraries/umockdev/default.nix
++++ b/pkgs/development/libraries/umockdev/default.nix
+@@ -48,7 +48,6 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    gobject-introspection
+     glib
+     systemd
+     libgudev
