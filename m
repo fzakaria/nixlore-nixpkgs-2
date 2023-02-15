@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eccodes: 2.24.2 -> 2.28.0
-Date: Wed, 15 Feb 2023 07:31:22 +0000
-Message-ID: <216326.merged.1676446282@nixpkgs.nixlore.dev>
-In-Reply-To: <216326@nixpkgs.nixlore.dev>
-References: <216326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: expose --disable-bootstrap as disableBootstrap
+Date: Wed, 15 Feb 2023 07:36:58 +0000
+Message-ID: <216136.r1298943302@nixpkgs.nixlore.dev>
+In-Reply-To: <216136@nixpkgs.nixlore.dev>
+References: <216136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216326
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216136#pullrequestreview-1298943302
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6257034e85e9bf96e165fc243b67a32712ede88.
+Approved.
+
+LGTM. Also worth fixing commit and PR description.
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
