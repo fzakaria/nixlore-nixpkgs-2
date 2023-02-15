@@ -1,46 +1,41 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.picodrive: unstable-2022-12-20 -> unstable-2023-02-15
-Date: Wed, 15 Feb 2023 23:09:54 +0000
-Message-ID: <216548.patch.c2f6c80e24d4@nixpkgs.nixlore.dev>
-In-Reply-To: <216548@nixpkgs.nixlore.dev>
-References: <216548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.ncclient: add missing input
+Date: Wed, 15 Feb 2023 23:11:40 +0000
+Message-ID: <216549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216548/commits/c2f6c80e24d4446767fe37e847db8f77a340a248
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216549
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/cores.nix   | 1 +
- pkgs/applications/emulators/retroarch/hashes.json | 4 ++--
- 2 files changed, 3 insertions(+), 2 deletions(-)
+- add changelog to meta
+- disable on unsupported Python releases
 
-diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index c72ff4929b22..ed6b75ad406a 100644
---- a/pkgs/applications/emulators/retroarch/cores.nix
-+++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -734,6 +734,7 @@ in
- 
-   picodrive = mkLibretroCore {
-     core = "picodrive";
-+    version = "unstable-2023-02-15";
-     dontConfigure = true;
-     makeFlags = lib.optionals stdenv.hostPlatform.isAarch64 [ "platform=aarch64" ];
-     meta = {
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index e4198184edc2..08c65a7dbff2 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -352,8 +352,8 @@
-     "picodrive": {
-         "owner": "libretro",
-         "repo": "picodrive",
--        "rev": "62873cab5366999207c197e9f55987daee10be4a",
--        "sha256": "YErmanNczeh6BeanCGllwOoTjXO+9At8l/o4UhIek4o=",
-+        "rev": "b2d43acfbc288038749d8a8fdfbcb0474568e043",
-+        "sha256": "kDSQgF8G/IpZ9NkSwuOjFSkirkum7foRT01qIbNJmJI=",
-         "fetchSubmodules": true
-     },
-     "play": {
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216549
+base-commit: 0617712c14133397dcc7e2dd4cac2c1bdf12ea6a
