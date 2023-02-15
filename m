@@ -1,41 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenvAdapters: add useMoldLinker
-Date: Wed, 15 Feb 2023 20:17:57 +0000
-Message-ID: <216383.c1431974597@nixpkgs.nixlore.dev>
-In-Reply-To: <216383@nixpkgs.nixlore.dev>
-References: <216383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mocket: Resolve test failures
+Date: Wed, 15 Feb 2023 20:19:37 +0000
+Message-ID: <216511.c1431976437@nixpkgs.nixlore.dev>
+In-Reply-To: <216511@nixpkgs.nixlore.dev>
+References: <216511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216383#issuecomment-1431974597
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216511#issuecomment-1431976437
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They install a ld in libexec
-
-https://github.com/rui314/mold/blob/main/CMakeLists.txt#L453
-
-```
-$ tree result
-result
-├── bin
-│   ├── ld.mold -> mold
-│   └── mold
-├── lib
-│   └── mold
-│       └── mold-wrapper.so
-├── libexec
-│   └── mold
-│       └── ld -> ../../bin/mold
-└── share
-    ├── doc
-    │   └── mold
-    │       └── LICENSE
-    └── man
-        └── man1
-            ├── ld.mold.1.gz -> mold.1.gz
-            └── mold.1.gz
-```
-
-perhaps we could just add a `ld` in bin
+After more fiddling, I think the root issue is simply some Python 3.11 incompatibility in the test setup of mocket (althought I'm not sure what the cause is). Anyways, in the newest version of the commits I'm conditionally disabling certain tests on Python >= 3.11 in mocket and geoip2 - the latter has similar 3.11 issues that weren't uncovered previously because mocket didn't build.
