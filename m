@@ -1,20 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenvAdapters: add useMoldLinker
-Date: Wed, 15 Feb 2023 19:51:50 +0000
-Message-ID: <216383.c1431937152@nixpkgs.nixlore.dev>
-In-Reply-To: <216383@nixpkgs.nixlore.dev>
-References: <216383@nixpkgs.nixlore.dev>
+Subject: Re: nodePackages binaries fail because of DOS line endings
+Date: Wed, 15 Feb 2023 19:58:57 +0000
+Message-ID: <216306.c1431946430@nixpkgs.nixlore.dev>
+In-Reply-To: <216306@nixpkgs.nixlore.dev>
+References: <216306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216383#issuecomment-1431937152
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216306#issuecomment-1431946430
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I guess there are two issues:
+I wonder if this was a regression from me making node2nix manually handle bin stuff instead of letting npm (not) handle it
 
-1. Mold doesn't install an `ld`
-2. Mold doesn't support all the flags our wrapper uses yet
+I can maybe make a quick patch to node2nix's node-env to dos2unix all bin scripts with shebangs in a line right after this one:
 
-Right?
+https://github.com/svanderburg/node2nix/blob/315e1b85a6761152f57a41ccea5e2570981ec670/nix/node-env.nix#L537
