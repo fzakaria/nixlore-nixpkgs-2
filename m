@@ -1,40 +1,78 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] curl: add pkg-config metadata for libcurl.pc
-Date: Wed, 15 Feb 2023 12:52:57 +0000
-Message-ID: <216474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] curl: add pkg-config metadata for libcurl.pc
+Date: Wed, 15 Feb 2023 12:52:58 +0000
+Message-ID: <216474.patch.c5a0a5ac5e20@nixpkgs.nixlore.dev>
+In-Reply-To: <216474@nixpkgs.nixlore.dev>
+References: <216474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216474/commits/c5a0a5ac5e205458224755ae194f768f2a8e6d8f
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not add the validatePkgConfig setup hook to curl, as I suspect it may cause trouble when bootstrapping.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I did not add the validatePkgConfig setup hook to curl, as I suspect it
+may cause trouble when bootstrapping.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216474
-base-commit: ef0f472c013c78bbba478238d722ab55f78e22dc
+ doc/languages-frameworks/pkg-config.section.md | 2 +-
+ pkgs/tools/networking/curl/default.nix         | 3 +++
+ pkgs/top-level/pkg-config/pkg-config-data.json | 5 +++++
+ 3 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/doc/languages-frameworks/pkg-config.section.md b/doc/languages-frameworks/pkg-config.section.md
+index eecc84b4c1aa..fb6fee997d6f 100644
+--- a/doc/languages-frameworks/pkg-config.section.md
++++ b/doc/languages-frameworks/pkg-config.section.md
+@@ -6,7 +6,7 @@ Nixpkgs provides a couple of facilities for working with this tool.
+ 
+ ## Writing packages providing pkg-config modules
+ 
+-Packages should set `meta.pkgConfigProvides` with the list of package config modules they provide.
++Packages should set `meta.pkgConfigModules` with the list of package config modules they provide.
+ They should also use `testers.testMetaPkgConfig` to check that the final built package matches that list.
+ Additionally, the [`validatePkgConfig` setup hook](https://nixos.org/manual/nixpkgs/stable/#validatepkgconfig), will do extra checks on to-be-installed pkg-config modules.
+ 
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index 311e9e1b8c76..b91e7733ab23 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -33,6 +33,7 @@
+ , phpExtensions
+ , python3
+ , tests
++, testers
+ , fetchpatch
+ }:
+ 
+@@ -178,6 +179,7 @@ stdenv.mkDerivation (finalAttrs: {
+       # Additional checking with support http3 protocol.
+       # nginx-http3 = useThisCurl nixosTests.nginx-http3;
+       nginx-http3 = nixosTests.nginx-http3;
++      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+     };
+   };
+ 
+@@ -189,5 +191,6 @@ stdenv.mkDerivation (finalAttrs: {
+     platforms = platforms.all;
+     # Fails to link against static brotli or gss
+     broken = stdenv.hostPlatform.isStatic && (brotliSupport || gssSupport);
++    pkgConfigModules = [ "libcurl" ];
+   };
+ })
+diff --git a/pkgs/top-level/pkg-config/pkg-config-data.json b/pkgs/top-level/pkg-config/pkg-config-data.json
+index 61ed9098b919..758986390b22 100644
+--- a/pkgs/top-level/pkg-config/pkg-config-data.json
++++ b/pkgs/top-level/pkg-config/pkg-config-data.json
+@@ -445,6 +445,11 @@
+         "openssl"
+       ]
+     },
++    "libcurl": {
++      "attrPath": [
++        "curl"
++      ]
++    },
+     "libecpg": {
+       "attrPath": [
+         "postgresql"
