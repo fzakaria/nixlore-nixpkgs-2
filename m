@@ -1,31 +1,19 @@
-From: "ajs124" <git@ajs124.de>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixosTests.openldap: fix deprecation warning
-Date: Wed, 15 Feb 2023 13:13:42 +0000
-Message-ID: <216476.patch.3df3c930379d@nixpkgs.nixlore.dev>
-In-Reply-To: <216476@nixpkgs.nixlore.dev>
-References: <216476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: add pkg-config metadata for libcurl.pc
+Date: Wed, 15 Feb 2023 13:18:06 +0000
+Message-ID: <216474.r1299477933@nixpkgs.nixlore.dev>
+In-Reply-To: <216474@nixpkgs.nixlore.dev>
+References: <216474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216476/commits/3df3c930379d26b4c30493a3f4abab8e9d381155
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216474#pullrequestreview-1299477933
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/openldap.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/tests/openldap.nix b/nixos/tests/openldap.nix
-index 075bb5d1f640..47d6a91843f1 100644
---- a/nixos/tests/openldap.nix
-+++ b/nixos/tests/openldap.nix
-@@ -118,7 +118,7 @@ in {
-     };
-   };
-   testScript = { nodes, ... }: let
--    specializations = "${nodes.machine.config.system.build.toplevel}/specialisation";
-+    specializations = "${nodes.machine.system.build.toplevel}/specialisation";
-     changeRootPw = ''
-       dn: olcDatabase={1}mdb,cn=config
-       changetype: modify
+Thanks!
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
