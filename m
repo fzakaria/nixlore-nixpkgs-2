@@ -1,34 +1,31 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] [22.11] rustc: 1.64.0 -> 1.66.1
-Date: Tue, 14 Feb 2023 23:37:33 +0000
-Message-ID: <213287.c1430532896@nixpkgs.nixlore.dev>
+Date: Wed, 15 Feb 2023 00:13:28 +0000
+Message-ID: <213287.c1430564190@nixpkgs.nixlore.dev>
 In-Reply-To: <213287@nixpkgs.nixlore.dev>
 References: <213287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213287#issuecomment-1430532896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213287#issuecomment-1430564190
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On x86_64-linux `fd` fails a test. Issue on my remote builder using ZFS with formD normalization.
-
+aarch64-linux
 ```
-fd> failures:
-fd> 
-fd> ---- test_exec_invalid_utf8 stdout ----
-fd> thread 'test_exec_invalid_utf8' panicked at 'called `Result::unwrap()` on an `Err` value: Os { code: 84, kind: Uncategorized, message: "Invalid or incomplete multibyte or wide character" }', tests/tests.rs:2080:6
-fd> note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-fd> 
-fd> ---- test_invalid_utf8 stdout ----
-fd> thread 'test_invalid_utf8' panicked at 'called `Result::unwrap()` on an `Err` value: Os { code: 84, kind: Uncategorized, message: "Invalid or incomplete multibyte or wide character" }', tests/tests.rs:1756:6
-fd> 
-fd> 
-fd> failures:
-fd>     test_exec_invalid_utf8
-fd>     test_invalid_utf8
-fd> 
-fd> test result: FAILED. 79 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.64s
-fd> 
-fd> error: test failed, to rerun pass `--test tests`
+/nix/store/9s3k2rci116pzvqmd184w6bdw5xkz9qh-fd-8.5.3
+/nix/store/1d7a91ay3h2ypfp1d64zmxb87ypipiqw-synth-0.6.8
+/nix/store/q420wcl3y8j2wsps270gjhzbdcxhlzd4-sqlx-cli-0.6.2
+/nix/store/915f4g9hqvk6rr5xbyw9l2w0zz8pbixd-zee-0.3.2
+/nix/store/691c21xzwp1d09y0hkngq7r89zmvgm8r-httplz-1.12.5
+```
+
+x86_64-linux
+```
+/nix/store/jm00bachpanypihhvdpqhw97ch5yd66q-fd-8.5.3
+/nix/store/7hxamhhv0w5pkl1wqv2nc812smllh28g-synth-0.6.8
+/nix/store/yn3mwf0r4zkvhn6w825lqfvz3zavfrsj-sqlx-cli-0.6.2
+/nix/store/a6vn8xd90svbss0wfv9f6kirg59hzmj0-zee-0.3.2
+/nix/store/8gb37dy0iji5rvxsvn3sqx5yxk390k45-httplz-1.12.5
+```
