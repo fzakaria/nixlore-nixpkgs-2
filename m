@@ -1,24 +1,15 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "pdg137" <pdg137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rPackages.quarto: add quarto dependency
-Date: Wed, 15 Feb 2023 03:01:52 +0000
-Message-ID: <215430.c1430683709@nixpkgs.nixlore.dev>
-In-Reply-To: <215430@nixpkgs.nixlore.dev>
-References: <215430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] discourse: 2.9.0.beta14 -> 3.1.0.beta2
+Date: Wed, 15 Feb 2023 03:08:34 +0000
+Message-ID: <215523.c1430688602@nixpkgs.nixlore.dev>
+In-Reply-To: <215523@nixpkgs.nixlore.dev>
+References: <215523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215430#issuecomment-1430683709
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215523#issuecomment-1430688602
+X-GitHub-Login: pdg137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Much better approach, thanks. Is this version what you had in mind?
-
-```
-> library(quarto)
-> quarto:::find_quarto()
-[1] "/nix/store/4d7b5np89g2hx3dmaiq2wzygwy45g476-quarto-1.2.335/bin/quarto"
-> quarto_render("test.qmd")
-...
-Output created: test.html
-```
+I have deployed this in a couple of small places ([rebased onto a 22.11 release version](https://github.com/pdg137/nixpkgs/tree/discourse-3.1.0.beta2-22.11)) and at first glance it seems to work.
