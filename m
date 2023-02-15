@@ -1,28 +1,27 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "Garmelon" <Garmelon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geogram: init at 1.8.3
-Date: Wed, 15 Feb 2023 00:23:13 +0000
-Message-ID: <215728.rc1106524347@nixpkgs.nixlore.dev>
-In-Reply-To: <215728.rc1106428796@nixpkgs.nixlore.dev>
-References: <215728@nixpkgs.nixlore.dev> <215728.rc1106428796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] godot_4: provide better version information
+Date: Wed, 15 Feb 2023 01:26:53 +0000
+Message-ID: <215829.rc1106554204@nixpkgs.nixlore.dev>
+In-Reply-To: <215829.rc1106408340@nixpkgs.nixlore.dev>
+References: <215829@nixpkgs.nixlore.dev> <215829.rc1106408340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215728#discussion_r1106524347
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215829#discussion_r1106554204
+X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/geogram/default.nix b/pkgs/development/libraries/geogram/default.nix
-> @@ -0,0 +1,91 @@
+> diff --git a/pkgs/development/tools/godot/4/default.nix b/pkgs/development/tools/godot/4/default.nix
+> @@ -86,6 +87,33 @@ stdenv.mkDerivation rec {
 > [...]
-> +
-> +    mkdir -p $bin/bin
-> +    mv -t $bin/bin $out/bin/*
-> +    rmdir $out/bin
-> +  '';
-> +
-> +  # The multiple output hook will remove $out during fixup, so we need to create it again
-> +  # to prevent Nix from complaining it is missing
+>  
+> +  # Usually the version status is set to "stable". However, for betas and rcs,
+> +  # this is set to "beta"/"rc" plus the number of the beta/rc release.
+> +  #
+> +  # Once Godot 4 is released, this no longer has to be specified manually.
+> +  #
+> +  # See also 'godot/methods.py', and 'status' in
+> +  # https://docs.godotengine.org/en/latest/classes/class_engine.html#class-engine-method-get-version-info
 
-I will first need to make sure this is not because of my own fault :slightly_smiling_face:
-Perhaps I misconfigured something, not sure. Parts of the multiple output machinery seem to operate in.. mysterious ways.
+I put the comma there to separate both parts more than usual, to prevent people confusing/combining the two. Guess that didn't work out ^^
