@@ -1,26 +1,27 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tvnamer: fix building on all platforms
-Date: Wed, 15 Feb 2023 11:38:39 +0000
-Message-ID: <215749.rc1107013969@nixpkgs.nixlore.dev>
-In-Reply-To: <215749.rc1106969073@nixpkgs.nixlore.dev>
-References: <215749@nixpkgs.nixlore.dev> <215749.rc1106969073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add fastai
+Date: Wed, 15 Feb 2023 11:41:50 +0000
+Message-ID: <215614.rc1107016902@nixpkgs.nixlore.dev>
+In-Reply-To: <215614.rc1103668203@nixpkgs.nixlore.dev>
+References: <215614@nixpkgs.nixlore.dev> <215614.rc1103668203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215749#discussion_r1107013969
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215614#discussion_r1107016902
+X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/tvnamer/default.nix b/pkgs/tools/misc/tvnamer/default.nix
-> @@ -4,16 +4,20 @@
-> 
->  let
->    python' = python3.override {
-> -    packageOverrides = self: super: rec {
-> +    packageOverrides = final: prev: rec {
->        # tvdb_api v3.1.0 has a hard requirement on requests-cache < 0.6
-> -      requests-cache = super.requests-cache.overridePythonAttrs (super: rec {
-> +      requests-cache = prev.requests-cache.overridePythonAttrs (o: rec {
+> diff --git a/pkgs/development/python-modules/fastai/default.nix b/pkgs/development/python-modules/fastai/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    scikit-learn
+> +    scipy
+> +    spacy
+> +    pandas
+> +    requests
+> +  ];
+> +
+> +  # no real tests
 
-Applied and had to change one more instance. This is way more clear, thanks!
+that doesn't look trivial.
