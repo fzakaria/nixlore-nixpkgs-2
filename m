@@ -1,45 +1,68 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.11] harfbuzz: add patch for CVE-2023-25193
-Date: Wed, 15 Feb 2023 19:06:19 +0000
-Message-ID: <216513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] harfbuzz: add patch for CVE-2023-25193
+Date: Wed, 15 Feb 2023 19:06:20 +0000
+Message-ID: <216513.patch.c226f3fc5cc4@nixpkgs.nixlore.dev>
+In-Reply-To: <216513@nixpkgs.nixlore.dev>
+References: <216513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216513/commits/c226f3fc5cc40acfbb0a609f1dd91a2e964ac76f
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fixes #216392
-
-https://nvd.nist.gov/vuln/detail/CVE-2023-25193
-
-Have only ported the "basic" fix as a fixed backtrack limit is more than good enough IMHO and it has less possibility of going wrong than the algorithm-redesigned version.
-
-Have built `passthru.tests` on the indicated platforms cherry-picked back to release-22.11 for testing.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+using a limit of 256 as proposed in the discussion of
+https://github.com/harfbuzz/harfbuzz/commit/85be877925ddbf34f74a1229f3ca1716bb6170dc
+to reduce any effect on corner cases with unusual fonts
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216513
-base-commit: 650fe579dd638ee6e34a439491fcbe216a172f96
+ .../harfbuzz/5.2.0-CVE-2023-25193.patch       | 26 +++++++++++++++++++
+ .../libraries/harfbuzz/default.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/libraries/harfbuzz/5.2.0-CVE-2023-25193.patch
+
+diff --git a/pkgs/development/libraries/harfbuzz/5.2.0-CVE-2023-25193.patch b/pkgs/development/libraries/harfbuzz/5.2.0-CVE-2023-25193.patch
+new file mode 100644
+index 000000000000..93774cd8bace
+--- /dev/null
++++ b/pkgs/development/libraries/harfbuzz/5.2.0-CVE-2023-25193.patch
+@@ -0,0 +1,26 @@
++Based on upstream 85be877925ddbf34f74a1229f3ca1716bb6170dc, with the
++prior `stop` substitution included, though excluding the more recent
++"unsafe-to-concat" clause as it is only a performance improvement
++and I'm less certain of its portability.
++
++diff --git a/src/hb-ot-layout-gsubgpos.hh b/src/hb-ot-layout-gsubgpos.hh
++index c15a42b0f..baa365e5e 100644
++--- a/src/hb-ot-layout-gsubgpos.hh
+++++ b/src/hb-ot-layout-gsubgpos.hh
++@@ -568,7 +568,15 @@ struct hb_ot_apply_context_t :
++     bool prev (unsigned *unsafe_from = nullptr)
++     {
++       assert (num_items > 0);
++-      while (idx > num_items - 1)
+++      unsigned stop = num_items - 1;
+++
+++      /* When looking back, limit how far we search; this function is mostly
+++       * used for looking back for base glyphs when attaching marks. If we
+++       * don't limit, we can get O(n^2) behavior where n is the number of
+++       * consecutive marks. */
+++      stop = (unsigned) hb_max ((int) stop, (int) idx - 256);
+++
+++      while (idx > stop)
++       {
++ 	idx--;
++ 	hb_glyph_info_t &info = c->buffer->out_info[idx];
+diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
+index 5e892c1681c2..a986d052ef4e 100644
+--- a/pkgs/development/libraries/harfbuzz/default.nix
++++ b/pkgs/development/libraries/harfbuzz/default.nix
+@@ -45,6 +45,8 @@ stdenv.mkDerivation {
+     sha256 = "0b4lpkidwx0lf8slczjji652yll6g5zgmm5lmisnb4s7gf8r8nkk";
+   };
+ 
++  patches = [ ./5.2.0-CVE-2023-25193.patch ];
++
+   postPatch = ''
+     patchShebangs src/*.py test
+   '' + lib.optionalString stdenv.isDarwin ''
