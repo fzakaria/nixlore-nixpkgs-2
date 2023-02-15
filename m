@@ -1,77 +1,74 @@
 From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.pyfume: init at 0.2.25
-Date: Wed, 15 Feb 2023 06:19:53 +0000
-Message-ID: <216442.patch.11f9b1db5637@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.fuzzytm: init at 2.0.5
+Date: Wed, 15 Feb 2023 06:19:54 +0000
+Message-ID: <216442.patch.7e0526a69136@nixpkgs.nixlore.dev>
 In-Reply-To: <216442@nixpkgs.nixlore.dev>
 References: <216442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216442/commits/11f9b1db5637129e3ef2a80ccccff2111ffef5df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216442/commits/7e0526a6913663cc4147666e33c668294c5d5092
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyfume/default.nix         | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyfume/default.nix
+ .../python-modules/fuzzytm/default.nix        | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fuzzytm/default.nix
 
-diff --git a/pkgs/development/python-modules/pyfume/default.nix b/pkgs/development/python-modules/pyfume/default.nix
+diff --git a/pkgs/development/python-modules/fuzzytm/default.nix b/pkgs/development/python-modules/fuzzytm/default.nix
 new file mode 100644
-index 000000000000..5c1502e4b0cf
+index 000000000000..9617464da3c0
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyfume/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/fuzzytm/default.nix
+@@ -0,0 +1,35 @@
 +{ buildPythonPackage
 +, fetchPypi
-+, fst-pso
 +, lib
 +, numpy
 +, pandas
++, pyfume
 +, scipy
-+, simpful
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyFUME";
-+  version = "0.2.25";
++  pname = "FuzzyTM";
++  version = "2.0.5";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-uD1IHFyNd9yv3eyHPZ4pg6X2+rLTY5sYsQysuIXbvfA=";
++    sha256 = "sha256-IELkjd3/yc2lBYsLP6mms9LEcXOfVtNNooEKCMf9BtU=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    fst-pso
 +    numpy
 +    pandas
++    pyfume
 +    scipy
-+    simpful
 +  ];
 +
-+  # has no tests
++  # Circular dependency on gensim
 +  doCheck = false;
-+  pythonImportsCheck = [ "pyfume" ];
 +
 +  meta = with lib; {
-+    description = "Software to estimate fuzzy models from data using the Simpful library.";
-+    license = licenses.gpl3;
-+    homepage = "https://github.com/CaroFuchs/pyFUME";
++    description = "Fuzzy Topic Modeling";
++    homepage = "https://github.com/ERijck/FuzzyTM";
++    license = licenses.gpl2;
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index aa0eac135255..d6a9e8271a15 100644
+index d6a9e8271a15..af5533610504 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7243,6 +7243,8 @@ self: super: with self; {
+@@ -3666,6 +3666,8 @@ self: super: with self; {
  
-   pyfreedompro = callPackage ../development/python-modules/pyfreedompro { };
+   fuzzyfinder = callPackage ../development/python-modules/fuzzyfinder { };
  
-+  pyfume = callPackage ../development/python-modules/pyfume { };
++  fuzzytm = callPackage ../development/python-modules/fuzzytm { };
 +
-   pygments-style-github = callPackage ../development/python-modules/pygments-style-github { };
+   fuzzywuzzy = callPackage ../development/python-modules/fuzzywuzzy { };
  
-   pygti = callPackage ../development/python-modules/pygti { };
+   fvs = callPackage ../development/python-modules/fvs { };
