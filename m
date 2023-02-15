@@ -1,47 +1,39 @@
 From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.clvm-tools-rs: 0.1.25 -> 0.1.30
-Date: Wed, 15 Feb 2023 22:05:51 +0000
-Message-ID: <216538.patch.a930fdc6bcee@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] chia: 1.6.2 -> 1.7.0
+Date: Wed, 15 Feb 2023 22:05:52 +0000
+Message-ID: <216538.patch.8af77c7601c3@nixpkgs.nixlore.dev>
 In-Reply-To: <216538@nixpkgs.nixlore.dev>
 References: <216538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216538/commits/a930fdc6bcee0915b76743862d29e82ec3f14851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216538/commits/8af77c7601c3f39f095fec2af3a60484623e2bf2
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/clvm-tools-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/blockchains/chia/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/clvm-tools-rs/default.nix b/pkgs/development/python-modules/clvm-tools-rs/default.nix
-index 0e82989caadb..1e3a55486156 100644
---- a/pkgs/development/python-modules/clvm-tools-rs/default.nix
-+++ b/pkgs/development/python-modules/clvm-tools-rs/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
+index 99fe1595def1..a07a0ea1e281 100644
+--- a/pkgs/applications/blockchains/chia/default.nix
++++ b/pkgs/applications/blockchains/chia/default.nix
+@@ -6,14 +6,14 @@
  
- buildPythonPackage rec {
-   pname = "clvm-tools-rs";
--  version = "0.1.25";
-+  version = "0.1.30";
-   disabled = pythonOlder "3.7";
-   format = "pyproject";
+ let chia = python3Packages.buildPythonApplication rec {
+   pname = "chia";
+-  version = "1.6.2";
++  version = "1.7.0";
  
-@@ -15,13 +15,13 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "Chia-Network";
-     repo = "clvm_tools_rs";
+     repo = "chia-blockchain";
      rev = version;
--    sha256 = "sha256-s4AeXoLOtEIxCSnW5CWVZoZrAJ+wKQPklEehPAvnHMw=";
-+    sha256 = "sha256-7eGOJgcZcSGmvLJc5BVfWarcu9kQb/uEcnG70JWXDSw=";
+     fetchSubmodules = true;
+-    hash = "sha256-BgUgTYpjFsKisfFni8TzSYQ8+S3P+7m78DuyjWF5xh8=";
++    hash = "sha256-hsh2HHpm103JfUTPwk+8zIkhVrglIP8xMovFIibn8+g=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    sha256 = "sha256-4SjSpEMu6NAPn50u7iyAznTw4AL4+KmBvppMV4+w6Jk=";
-+    sha256 = "sha256-46WEmp1FT6biM9A2M7z5onb45XhWjePKb6NSwLjuemc=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
+   postPatch = ''
