@@ -1,41 +1,54 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.asyncmy: 0.2.6 -> 0.2.7
-Date: Wed, 15 Feb 2023 21:27:21 +0000
-Message-ID: <216526.patch.4807642e23c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python310Packages.minikerberos: 0.3.5 -> 0.4.0
+Date: Wed, 15 Feb 2023 21:27:22 +0000
+Message-ID: <216526.patch.a1ee2e61f7c2@nixpkgs.nixlore.dev>
 In-Reply-To: <216526@nixpkgs.nixlore.dev>
 References: <216526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216526/commits/4807642e23c40cf9e8931f3869d9b474e9b2e2a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216526/commits/a1ee2e61f7c2472afb8d9a25f5fa060a7dc344bd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/long2ice/asyncmy/compare/refs/tags/v0.2.6...v0.2.7
+Changelog: https://github.com/skelsec/minikerberos/releases/tag/0.4.0
 ---
- pkgs/development/python-modules/asyncmy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/minikerberos/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asyncmy/default.nix b/pkgs/development/python-modules/asyncmy/default.nix
-index 7e3129b726c1..c5888f000ee0 100644
---- a/pkgs/development/python-modules/asyncmy/default.nix
-+++ b/pkgs/development/python-modules/asyncmy/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/minikerberos/default.nix b/pkgs/development/python-modules/minikerberos/default.nix
+index 104b9a9149ae..c29a75377d8b 100644
+--- a/pkgs/development/python-modules/minikerberos/default.nix
++++ b/pkgs/development/python-modules/minikerberos/default.nix
+@@ -5,26 +5,28 @@
+ , fetchPypi
+ , oscrypto
+ , pythonOlder
++, six
+ , tqdm
+ , unicrypto
+ }:
  
  buildPythonPackage rec {
-   pname = "asyncmy";
--  version = "0.2.6";
-+  version = "0.2.7";
-   format = "pyproject";
+   pname = "minikerberos";
+-  version = "0.3.5";
++  version = "0.4.0";
+   format = "setuptools";
  
    disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "long2ice";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-UWwqQ0ZYGoOsgRC7ROV9DDBQ/l/vXWB6uHpQ/WaFRAw=";
-+    sha256 = "sha256-mkYh1fmhtBZ2DyL7a2RduTm+ig4Xnk5Ps1Tm0DS/OEc=";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-FjeMtf09I2EksVUwZ2UCndmmqqnyTvtgh58HSrqVShw=";
++    hash = "sha256-uB3J9DRZ23Hf31EkAUyxNTV7Ftgt0yjhEOiiv+Aft+w=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
+     asn1crypto
+     asysocks
+     oscrypto
++    six
+     tqdm
+     unicrypto
+   ];
