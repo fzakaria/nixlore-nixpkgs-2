@@ -1,17 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "seapat" <seapat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "cppcheck: 2.9.3 -> 2.10"
-Date: Wed, 15 Feb 2023 20:33:53 +0000
-Message-ID: <216118.c1431994071@nixpkgs.nixlore.dev>
-In-Reply-To: <216118@nixpkgs.nixlore.dev>
-References: <216118@nixpkgs.nixlore.dev>
+Subject: Package request: mate-window-applets
+Date: Wed, 15 Feb 2023 20:35:34 +0000
+Message-ID: <216521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216118#issuecomment-1431994071
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216521
+X-GitHub-Login: seapat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Upgrade to 2.10 breaks a few packages
+**Project description**
 
-Where those broken because they run cppcheck as a linter? If so, that part should be removed.
+Applets for Mate that add window controls (minimize, maximize, close), the window title or the window menu for the active window to the Mate Panel.
+
+**Metadata**
+
+* homepage URL: https://ubuntu-mate.org/
+* source URL: https://github.com/ubuntu-mate/mate-window-applets
+* license: GPL v3.0
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/216521
