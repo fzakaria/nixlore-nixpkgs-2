@@ -1,17 +1,24 @@
-From: "chessai" <chessai@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simdjson: 3.1.0 -> 3.1.1
-Date: Wed, 15 Feb 2023 03:16:03 +0000
-Message-ID: <216421.r1298736408@nixpkgs.nixlore.dev>
-In-Reply-To: <216421@nixpkgs.nixlore.dev>
-References: <216421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] terraform-providers: update 2023-02-15
+Date: Wed, 15 Feb 2023 03:19:33 +0000
+Message-ID: <216427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216421#pullrequestreview-1298736408
-X-GitHub-Login: chessai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216427
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-Reviewed-by: chessai <chessai@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/actions/runs/4180202882
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216427
+base-commit: 179bff391b21001028b6cc3a3ff6f6de44b897a8
