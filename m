@@ -1,17 +1,23 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "VitalyAnkh" <VitalyAnkh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] holochain-launcher: 0.6.0 -> 0.9.0
-Date: Wed, 15 Feb 2023 09:26:09 +0000
-Message-ID: <216426.r1299113647@nixpkgs.nixlore.dev>
-In-Reply-To: <216426@nixpkgs.nixlore.dev>
-References: <216426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenvAdapters: add useMoldLinker
+Date: Wed, 15 Feb 2023 09:29:57 +0000
+Message-ID: <216383.rc1106872644@nixpkgs.nixlore.dev>
+In-Reply-To: <216383.rc1106475031@nixpkgs.nixlore.dev>
+References: <216383@nixpkgs.nixlore.dev> <216383.rc1106475031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216426#pullrequestreview-1299113647
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216383#discussion_r1106872644
+X-GitHub-Login: VitalyAnkh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+> @@ -192,7 +192,7 @@ stdenv.mkDerivation {
+>        unset ldInner
+>      '') + ''
+>  
+> -      for variant in ld.gold ld.bfd ld.lld; do
+> +      for variant in ld.gold ld.bfd ld.lld ld.mold; do
 
-Reviewed-by: steveej <steveej@users.noreply.github.com>
+It's time to do so! Doing this also makes convenience for more new linkers.
