@@ -1,43 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python310Packages.python-matter-server: 2.0.2 -> 2.1.0
-Date: Wed, 15 Feb 2023 20:45:19 +0000
-Message-ID: <216523.patch.88b16f26057e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python310Packages.reolink-aio: 0.4.0 -> 0.4.2
+Date: Wed, 15 Feb 2023 20:45:20 +0000
+Message-ID: <216523.patch.ef4209a7abe6@nixpkgs.nixlore.dev>
 In-Reply-To: <216523@nixpkgs.nixlore.dev>
 References: <216523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216523/commits/88b16f26057e3d837d9c37a92d8f44a35efa66fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216523/commits/ef4209a7abe68e1b008b8f9add866281a6a80fc1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/python-matter-server/compare/refs/tags/2.0.2...2.1.0
+Diff: https://github.com/starkillerOG/reolink_aio/compare/refs/tags/0.4.0...0.4.2
 
-Changelog: https://github.com/home-assistant-libs/python-matter-server/releases/tag/2.1.0
+Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.4.2
 ---
- .../python-modules/python-matter-server/default.nix           | 4 ++--
+ pkgs/development/python-modules/reolink-aio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
-index d7dfee08633a..e59781180b38 100644
---- a/pkgs/development/python-modules/python-matter-server/default.nix
-+++ b/pkgs/development/python-modules/python-matter-server/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
+index 88d968a8ed26..5f3a22c3a1e0 100644
+--- a/pkgs/development/python-modules/reolink-aio/default.nix
++++ b/pkgs/development/python-modules/reolink-aio/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "python-matter-server";
--  version = "2.0.2";
-+  version = "2.1.0";
-   format = "pyproject";
+   pname = "reolink-aio";
+-  version = "0.4.0";
++  version = "0.4.2";
+   format = "setuptools";
  
    disabled = pythonOlder "3.9";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "python-matter-server";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "starkillerOG";
+     repo = "reolink_aio";
      rev = "refs/tags/${version}";
--    hash = "sha256-9Lb5Q54hPdyqMjrHvwBzVXPk8uKBLNRUl2Bljo64Fpo=";
-+    hash = "sha256-T7afZsrvvJeEfLZm4jopAtfQ0Bhqa+s77SyrJToyUWU=";
+-    hash = "sha256-fMB71fUMtckXiwCXaDHy3jmh0MsdKtamatEL+gYSdXA=";
++    hash = "sha256-7XD8nmuja8BL66OCdflKWiKyR47TRXUjJLSmcgqSl8g=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''
