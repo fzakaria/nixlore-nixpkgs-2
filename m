@@ -1,40 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "colin-heffernan" <colin-heffernan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.yfinance: 0.2.10 -> 0.2.11
-Date: Wed, 15 Feb 2023 07:13:52 +0000
-Message-ID: <216447.patch.a2585e0f5fcb@nixpkgs.nixlore.dev>
-In-Reply-To: <216447@nixpkgs.nixlore.dev>
-References: <216447@nixpkgs.nixlore.dev>
+Subject: MuseScore: "Muse Sampler library is not found"
+Date: Wed, 15 Feb 2023 07:27:28 +0000
+Message-ID: <216448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216447/commits/a2585e0f5fcb2d130f69366fb5d103ae0e50c6ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216448
+X-GitHub-Login: colin-heffernan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yfinance/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+MuseScore's sampler library can't be found/
 
-diff --git a/pkgs/development/python-modules/yfinance/default.nix b/pkgs/development/python-modules/yfinance/default.nix
-index ac8c68239bf7..82d575d45a2f 100644
---- a/pkgs/development/python-modules/yfinance/default.nix
-+++ b/pkgs/development/python-modules/yfinance/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "yfinance";
--  version = "0.2.10";
-+  version = "0.2.11";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "ranaroussi";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-1LRnvyr3QNYR33qTyN/WepGH8InYmXWwO5gQfm20MP4=";
-+    hash = "sha256-Lp8HqXq4PhvpTzFbldk70pU03+qsHzGeHIkaPdedvRo=";
-   };
- 
-   propagatedBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Open MuseScore
+2. On the top bar, select Diagnostic > Muse Sampler > Check Muse Sampler
+3. You should get a popup reading the quote in the issue name, "Muse Sampler library is not found"
+
+### Expected behavior
+MuseScore can find the sampler library/
+
+### Additional context
+I'm trying to install MuseSounds, but they don't work without Muse Sampler.
+
+### Notify maintainers
+@vandenoever @turion @doronbehar 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/cggz3bg1xhx1sfhs5bnq6j7b2jpcdi1d-nix-info
+copying path '/nix/store/cggz3bg1xhx1sfhs5bnq6j7b2jpcdi1d-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.92, NixOS, 23.05 (Stoat), 23.05.20230209.724bfc0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.2`
+ - channels(root): `"nixos"`
+ - channels(obsi): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/216448
