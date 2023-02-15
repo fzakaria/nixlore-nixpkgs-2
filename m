@@ -1,61 +1,37 @@
 From: "Tobias Markus" <tobias@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.mocket: Resolve test failures
-Date: Wed, 15 Feb 2023 18:34:56 +0000
-Message-ID: <216511.patch.e1206492f359@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.geoip2: Disable tests broken on Python 3.11
+Date: Wed, 15 Feb 2023 18:34:57 +0000
+Message-ID: <216511.patch.58fd39a48707@nixpkgs.nixlore.dev>
 In-Reply-To: <216511@nixpkgs.nixlore.dev>
 References: <216511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216511/commits/e1206492f3590511f2c7f8208e07896fb36edc0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216511/commits/58fd39a48707e3ef21c9a0b4bc6dcd70f89a08c4
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add pytest-asyncio in order to allow async tests to run. They were
-previously silently skipped with a warning.
-
-Disable three more tests (test_http*_session) that depend on Internet
-connectivity and thus fail in sandboxed builds.
 ---
- pkgs/development/python-modules/mocket/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/geoip2/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
-index c36747d3ddc7..9e107c2d443a 100644
---- a/pkgs/development/python-modules/mocket/default.nix
-+++ b/pkgs/development/python-modules/mocket/default.nix
-@@ -2,12 +2,14 @@
- , buildPythonPackage
- , fetchPypi
- , pythonOlder
-+, pythonAtLeast
- , isPy3k
- , decorator
- , http-parser
- , python-magic
- , urllib3
- , pytestCheckHook
-+, pytest-asyncio
- , pytest-mock
+diff --git a/pkgs/development/python-modules/geoip2/default.nix b/pkgs/development/python-modules/geoip2/default.nix
+index 0563b8ae997a..cbed31c57220 100644
+--- a/pkgs/development/python-modules/geoip2/default.nix
++++ b/pkgs/development/python-modules/geoip2/default.nix
+@@ -1,4 +1,4 @@
+-{ buildPythonPackage, lib, fetchPypi, pythonOlder
++{ buildPythonPackage, lib, fetchPypi, pythonOlder, pythonAtLeast
  , aiohttp
- , fastapi
-@@ -38,6 +40,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
+ , maxminddb
+ , mocket
+@@ -30,6 +30,8 @@ buildPythonPackage rec {
      pytestCheckHook
-+    pytest-asyncio
-     pytest-mock
-     aiohttp
-     fastapi
-@@ -54,6 +57,10 @@ buildPythonPackage rec {
-   pytestFlagsArray = [
-     # Requires a live Redis instance
-     "--ignore=tests/main/test_redis.py"
-+  ] ++ lib.optionals (pythonAtLeast "3.11") [
-+    # Do not work with newer versions of pytest-asyncio
-+    "--ignore=tests/main/test_http_aiohttp.py"
-+    "--ignore=tests/tests38/test_http_aiohttp.py"
-   ] ++ lib.optionals (pythonOlder "3.8") [
-     # Uses IsolatedAsyncioTestCase which is only available >= 3.8
-     "--ignore=tests/tests38/test_http_aiohttp.py"
+   ];
+ 
++  disabledTests = lib.optional (pythonAtLeast "3.11") "TestAsyncClient";
++
+   pythonImportsCheck = [ "geoip2" ];
+ 
+   meta = with lib; {
