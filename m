@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] graalvmCEPackages.nodejs-installable-svm: init at 22.3.1
-Date: Wed, 15 Feb 2023 22:43:29 +0000
-Message-ID: <216532.c1432171336@nixpkgs.nixlore.dev>
-In-Reply-To: <216532@nixpkgs.nixlore.dev>
-References: <216532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc884.ghc-lib: downgrade to match ghc-lib-parser
+Date: Wed, 15 Feb 2023 22:56:28 +0000
+Message-ID: <216475.c1432188848@nixpkgs.nixlore.dev>
+In-Reply-To: <216475@nixpkgs.nixlore.dev>
+References: <216475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216532#issuecomment-1432171336
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216475#issuecomment-1432188848
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build babashka bbin clj-kondo clojure-lsp jet neil zprint dbqn-native dapl-native graalvmCEPackages.graalvm11-ce-full graalvmCEPackages.graalvm17-ce-full
+Well, then. Sure, let’s fix it. Thank you for your tireless work!
