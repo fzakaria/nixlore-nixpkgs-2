@@ -1,27 +1,27 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: mpv_inhibit_gnome as part of mpv
-Date: Wed, 15 Feb 2023 08:29:15 +0000
-Message-ID: <216455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnss-share: init at 0.6
+Date: Wed, 15 Feb 2023 08:33:17 +0000
+Message-ID: <216445.rc1106803017@nixpkgs.nixlore.dev>
+In-Reply-To: <216445.patch.232006fbe6bb@nixpkgs.nixlore.dev>
+References: <216445@nixpkgs.nixlore.dev> <216445.patch.232006fbe6bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216455
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216445#discussion_r1106803017
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/servers/gnss-share/default.nix b/pkgs/servers/gnss-share/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +      gnss-share is an app that facilitates sharing GNSS location data with multiple
+> +      clients, while providing a way to perform device-specific setup beforehand. For
+> +      some devices, it can also manage loading and storing A-GPS data.
+> +
+> +      This is meant to replace things like gpsd, and gps-share, and work together
+> +      with geoclue* or other clients that support fetching NMEA location data over
+> +      sockets.
+> +    '';
 
-> This mpv plugin prevents screen blanking in GNOME while playing media.
-
-Should fix https://github.com/mpv-player/mpv/issues/5459 on NixOS.
-
-**Metadata**
-
-* homepage URL: https://github.com/Guldoman/mpv_inhibit_gnome
-* source URL: https://github.com/Guldoman/mpv_inhibit_gnome
-* license: MIT
-* platforms: unknown
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/216455
+This results in the failure of the meta check since the expected type for `description` and `longDescription` is string.
