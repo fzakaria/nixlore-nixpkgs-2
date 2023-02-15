@@ -1,48 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "9glenda" <9glenda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microcodeIntel: 20221108 -> 20230214
-Date: Wed, 15 Feb 2023 00:30:01 +0000
-Message-ID: <216406.patch.36c3acef2151@nixpkgs.nixlore.dev>
-In-Reply-To: <216406@nixpkgs.nixlore.dev>
-References: <216406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fixed the broken path in apx
+Date: Wed, 15 Feb 2023 00:33:26 +0000
+Message-ID: <216407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216406/commits/36c3acef215191c09d5be2cac30096e6d127ce38
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216407
+X-GitHub-Login: 9glenda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/releases/tag/microcode-20230214
+changed `/etc/apx/` to the config in the nix store to make apx work without setting up a config in /etc
 
-https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00767.html
-Fixes: CVE-2022-38090
+###### Description of changes
 
-https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00738.html
-Fixes: CVE-2022-33196
+###### Things done
 
-https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00700.html
-Fixes: CVE-2022-21216
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/microcode/intel.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
-index 3683522f04f9..83ad98d1b1d2 100644
---- a/pkgs/os-specific/linux/microcode/intel.nix
-+++ b/pkgs/os-specific/linux/microcode/intel.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "microcode-intel";
--  version = "20221108";
-+  version = "20230214";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "Intel-Linux-Processor-Microcode-Data-Files";
-     rev = "microcode-${version}";
--    hash = "sha256-JZbBrD3fHgJogDw4u2YggDX7OCXCu5/XEZKzHuVJR9k=";
-+    hash = "sha256-SwdE1c7OEg5nncs5QqaTKCL77KddeHw7ZilctQ4L9RA=";
-   };
- 
-   nativeBuildInputs = [ iucode-tool libarchive ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/216407
+base-commit: c9fbcf04164c77ac8a473f984e666d81beef224d
