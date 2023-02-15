@@ -1,37 +1,17 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.packages.ghc884.ghc-lib: downgrade to match ghc-lib-parser
-Date: Wed, 15 Feb 2023 12:56:30 +0000
-Message-ID: <216475.patch.476fea70908d@nixpkgs.nixlore.dev>
-In-Reply-To: <216475@nixpkgs.nixlore.dev>
-References: <216475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/no-x-libs: fix infinite recursion with ffmpeg
+Date: Wed, 15 Feb 2023 12:59:22 +0000
+Message-ID: <216385.c1431330101@nixpkgs.nixlore.dev>
+In-Reply-To: <216385@nixpkgs.nixlore.dev>
+References: <216385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216475/commits/476fea70908d47a1715a6870473b534bf020cf4a
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216385#issuecomment-1431330101
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Shouldn't the proper fix be to use `final`/`self` rather than `prev`/`super` then?
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index 903b177efaff..54ce00760c2c 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -141,11 +141,12 @@ self: super: {
- 
-   hlint = self.hlint_3_2_8;
- 
--  ghc-lib-parser = self.ghc-lib-parser_8_10_7_20220219;
-+  ghc-lib-parser = doDistribute self.ghc-lib-parser_8_10_7_20220219;
-+  ghc-lib = doDistribute self.ghc-lib_8_10_7_20220219;
- 
-   # ghc versions which don’t match the ghc-lib-parser-ex version need the
-   # additional dependency to compile successfully.
--  ghc-lib-parser-ex = addBuildDepend self.ghc-lib-parser self.ghc-lib-parser-ex_8_10_0_24;
-+  ghc-lib-parser-ex = doDistribute (addBuildDepend self.ghc-lib-parser self.ghc-lib-parser-ex_8_10_0_24);
- 
-   # has a restrictive lower bound on Cabal
-   fourmolu = doJailbreak super.fourmolu;
+But I can see where you're coming from and sort of agree with the caveat that we still need to inherit Darwin frameworks and I don't like the idea of duplicating that code for every ffmpeg "invocation".
