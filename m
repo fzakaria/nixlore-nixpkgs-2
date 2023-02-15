@@ -1,36 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] holochain-launcher: 0.6.0 -> 0.9.0
-Date: Wed, 15 Feb 2023 02:51:19 +0000
-Message-ID: <216426.patch.b30f0bcf1277@nixpkgs.nixlore.dev>
-In-Reply-To: <216426@nixpkgs.nixlore.dev>
-References: <216426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use lib.optionals
+Date: Wed, 15 Feb 2023 02:51:53 +0000
+Message-ID: <216360.rc1106593157@nixpkgs.nixlore.dev>
+In-Reply-To: <216360.patch.bc3d5934d7f2@nixpkgs.nixlore.dev>
+References: <216360@nixpkgs.nixlore.dev> <216360.patch.bc3d5934d7f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216426/commits/b30f0bcf1277f1bad9873393ee67972cff1f7a3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216360#discussion_r1106593157
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/holochain-launcher/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/radio/gnuradio/wrapper.nix b/pkgs/applications/radio/gnuradio/wrapper.nix
+> @@ -41,12 +41,9 @@ let
+>      ++ (builtins.map unwrapped.python.pkgs.toPythonModule extraPackages)
+>      ++ lib.flatten (lib.mapAttrsToList (
+>        feat: info: (
+> -        if unwrapped.hasFeature feat then
+> -          (if builtins.hasAttr "pythonRuntime" info then info.pythonRuntime else [])
+> -        else
+> -          []
+> +        lib.optionals ((unwrapped.hasFeature feat) && (builtins.hasAttr "pythonRuntime" info)) info.pythonRuntime
 
-diff --git a/pkgs/applications/misc/holochain-launcher/default.nix b/pkgs/applications/misc/holochain-launcher/default.nix
-index 5a9c5122acc3..3508ff012259 100644
---- a/pkgs/applications/misc/holochain-launcher/default.nix
-+++ b/pkgs/applications/misc/holochain-launcher/default.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "holochain-launcher";
--  version = "0.6.0";
-+  version = "0.9.0";
- 
-   src = fetchurl {
-     url = "https://github.com/holochain/launcher/releases/download/v${version}/holochain-launcher_${version}_amd64.deb";
--    sha256 = "sha256-o9cUFtq5XUkbC3yFRFiV2k4uWjb+szlE8qV+G9Gve5E=";
-+    sha256 = "sha256-uG7EqM2CKDp+mQQp6wKs0yN0OX8N7O53VaiNcFYh6OY=";
-   };
- 
-   nativeBuildInputs = [
+Unnecessary parens
