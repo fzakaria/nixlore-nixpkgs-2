@@ -1,21 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "virusdave" <virusdave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyopenuv: add patch to remove asynctest
-Date: Wed, 15 Feb 2023 23:12:23 +0000
-Message-ID: <216545.c1432207890@nixpkgs.nixlore.dev>
-In-Reply-To: <216545@nixpkgs.nixlore.dev>
-References: <216545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git 2.39.1 -> 2.39.2
+Date: Wed, 15 Feb 2023 23:15:26 +0000
+Message-ID: <216550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216545#issuecomment-1432207890
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216550
+X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 216545` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Advisory:
+https://github.blog/2023-02-14-git-security-vulnerabilities-announced-3/
 
-  3 packages built:
+CVEs:
+CVE-2023-22490
+CVE-2023-23946
 
-- home-assistant-component-tests.openuv
-- python310Packages.pyopenuv
-- python311Packages.pyopenuv
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216550
+base-commit: 0617712c14133397dcc7e2dd4cac2c1bdf12ea6a
