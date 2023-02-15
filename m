@@ -1,19 +1,17 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: dotnet 3.1 is EOL
-Date: Wed, 15 Feb 2023 11:45:24 +0000
-Message-ID: <202572.c1431239674@nixpkgs.nixlore.dev>
+Date: Wed, 15 Feb 2023 11:52:53 +0000
+Message-ID: <202572.c1431248775@nixpkgs.nixlore.dev>
 In-Reply-To: <202572@nixpkgs.nixlore.dev>
 References: <202572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202572#issuecomment-1431239674
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202572#issuecomment-1431248775
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Update on this, it seems like the VSCode live share extension also depends on 3.1:
-> 
-> https://github.com/NixOS/nixpkgs/blob/b096dcbd08536f4b753422c428f35c0cf24d70af/pkgs/applications/editors/vscode/extensions/ms-vsliveshare-vsliveshare/default.nix#L118-L121
+> I updated the todo list. Is there an update or a replacement of that package that bumps the used dotnet version?
 
-I updated the todo list. Is there an update or a replacement of that package that bumps the used dotnet version?
+I have downloaded the latest version of the extension and haven't found the binary being patched, I'm unsure if it is now being downloaded at runtime or if they replaced it entirely with js.
