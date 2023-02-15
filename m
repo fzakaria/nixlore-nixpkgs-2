@@ -1,19 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root: 6.26.10 -> 6.28.06
-Date: Wed, 15 Feb 2023 03:29:55 +0000
-Message-ID: <215187.c1430700317@nixpkgs.nixlore.dev>
-In-Reply-To: <215187@nixpkgs.nixlore.dev>
-References: <215187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] k3s: test all versions
+Date: Wed, 15 Feb 2023 07:35:02 +0000
+Message-ID: <215482.c1430879648@nixpkgs.nixlore.dev>
+In-Reply-To: <215482@nixpkgs.nixlore.dev>
+References: <215482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215187#issuecomment-1430700317
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215482#issuecomment-1430879648
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Yes, that's what I saw.
-> 
-> Is the issue resides in the `llvm_13` package?
+I know this is solved and merged, but there's something that kept me thinking... 🤔 
 
-That is not clear. It could be about how ROOT uses LLVM cmake modules, or something is off with the vendored clang.
+In https://github.com/NixOS/nixpkgs/pull/215482#discussion_r1104640008 (final implementation), we're iterating over keys of an attrset that contains more than 80000 keys, and that's supposed to be OK in performance. But in https://github.com/NixOS/nixpkgs/pull/215482#discussion_r1103631313 we would have been iterating (non recursively) over a directory that contains 4 subdirectories and that was supposed to produce a performance penalty. 
+
+I'm not doubting it, but... could somebody explain to me how 4 iterations over a directory is more expensive that 80000 over an attrset? I'm just trying to learn. 😅
