@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: add pkg-config metadata for libcurl.pc
-Date: Wed, 15 Feb 2023 13:26:47 +0000
-Message-ID: <216474.merged.1676467607@nixpkgs.nixlore.dev>
-In-Reply-To: <216474@nixpkgs.nixlore.dev>
-References: <216474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Kernel updates for 2023-02-14
+Date: Wed, 15 Feb 2023 13:28:51 +0000
+Message-ID: <216359.c1431371071@nixpkgs.nixlore.dev>
+In-Reply-To: <216359@nixpkgs.nixlore.dev>
+References: <216359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216474
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216359#issuecomment-1431371071
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f3282a99762ad55184855c0a548b44bfb781b54.
+@OfBorg test simple
