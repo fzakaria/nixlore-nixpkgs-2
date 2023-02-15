@@ -1,15 +1,17 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mpv_inhibit_gnome as part of mpv
-Date: Wed, 15 Feb 2023 09:22:30 +0000
-Message-ID: <216455.c1431001847@nixpkgs.nixlore.dev>
-In-Reply-To: <216455@nixpkgs.nixlore.dev>
-References: <216455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] holochain-launcher: 0.6.0 -> 0.9.0
+Date: Wed, 15 Feb 2023 09:26:09 +0000
+Message-ID: <216426.r1299113647@nixpkgs.nixlore.dev>
+In-Reply-To: <216426@nixpkgs.nixlore.dev>
+References: <216426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216455#issuecomment-1431001847
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216426#pullrequestreview-1299113647
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/video/mpv/scripts/inhibit-gnome.nix
+Approved.
+
+Reviewed-by: steveej <steveej@users.noreply.github.com>
