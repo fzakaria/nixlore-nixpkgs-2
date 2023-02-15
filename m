@@ -1,40 +1,58 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "Jeff Huffman" <tejing@tejing.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discord: disableBreakingUpdates: create settings.json when missing
-Date: Wed, 15 Feb 2023 22:07:57 +0000
-Message-ID: <216539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discord: disableBreakingUpdates: create settings.json when missing
+Date: Wed, 15 Feb 2023 22:07:58 +0000
+Message-ID: <216539.patch.5e86cc98d713@nixpkgs.nixlore.dev>
+In-Reply-To: <216539@nixpkgs.nixlore.dev>
+References: <216539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216539/commits/5e86cc98d713ff8cf57cc0ae876922ca570aca44
 X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #211197
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216539
-base-commit: 777bc8162088e120fa14638265697fa4394fbe79
+ .../discord/disable-breaking-updates.py       | 26 ++++++++++---------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py b/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py
+index a7217d0ad6e0..5413c93665fe 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py
++++ b/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py
+@@ -22,21 +22,23 @@ XDG_CONFIG_HOME = os.environ.get("XDG_CONFIG_HOME") or os.path.join(
+ 
+ settings_path = Path(f"{XDG_CONFIG_HOME}/@configDirName@/settings.json")
+ settings_path_temp = Path(f"{XDG_CONFIG_HOME}/@configDirName@/settings.json.tmp")
+-try:
++
++if os.path.exists(settings_path):
+     with settings_path.open(encoding="utf-8") as settings_file:
+         settings = json.load(settings_file)
++else:
++    settings = {}
+ 
+-        if settings.get("SKIP_HOST_UPDATE"):
+-            print("[Nix] Disabling updates already done")
+-        else:
+-            skip_host_update = {"SKIP_HOST_UPDATE": True}
+-            settings.update(skip_host_update)
++if settings.get("SKIP_HOST_UPDATE"):
++    print("[Nix] Disabling updates already done")
++else:
++    skip_host_update = {"SKIP_HOST_UPDATE": True}
++    settings.update(skip_host_update)
+ 
+-            with settings_path_temp.open("w", encoding="utf-8") as settings_file_temp:
+-                json.dump(settings, settings_file_temp, indent=2)
++    os.makedirs(os.path.dirname(settings_path), exist_ok=True)
+ 
+-            settings_path_temp.rename(settings_path)
+-            print("[Nix] Disabled updates")
++    with settings_path_temp.open("w", encoding="utf-8") as settings_file_temp:
++        json.dump(settings, settings_file_temp, indent=2)
+ 
+-except IOError:
+-    print("[Nix] settings.json doesn't yet exist, can't disable it yet")
++    settings_path_temp.rename(settings_path)
++    print("[Nix] Disabled updates")
