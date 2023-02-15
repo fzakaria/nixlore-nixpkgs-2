@@ -1,17 +1,17 @@
-From: "catap" <catap@users.noreply.github.com>
+From: "farcaller" <farcaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spidermonkey_102: 102.1.0 -> 102.8.0; spidermonkey_91: 91.12.0 0 -> 91.13.0
-Date: Wed, 15 Feb 2023 15:06:55 +0000
-Message-ID: <216356.r1299683672@nixpkgs.nixlore.dev>
-In-Reply-To: <216356@nixpkgs.nixlore.dev>
-References: <216356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ov: 0.14.1 -> 0.14.2
+Date: Wed, 15 Feb 2023 15:07:33 +0000
+Message-ID: <216486.r1299684930@nixpkgs.nixlore.dev>
+In-Reply-To: <216486@nixpkgs.nixlore.dev>
+References: <216486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216356#pullrequestreview-1299683672
-X-GitHub-Login: catap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216486#pullrequestreview-1299684930
+X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: catap <catap@users.noreply.github.com>
+Reviewed-by: farcaller <farcaller@users.noreply.github.com>
