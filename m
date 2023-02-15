@@ -1,24 +1,23 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Caddy: Caddyfile input is not formatted
-Date: Wed, 15 Feb 2023 22:22:15 +0000
-Message-ID: <216149.c1432136760@nixpkgs.nixlore.dev>
-In-Reply-To: <216149@nixpkgs.nixlore.dev>
-References: <216149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc884.ghc-lib: downgrade to match ghc-lib-parser
+Date: Wed, 15 Feb 2023 22:22:17 +0000
+Message-ID: <216475.c1432136954@nixpkgs.nixlore.dev>
+In-Reply-To: <216475@nixpkgs.nixlore.dev>
+References: <216475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216149#issuecomment-1432136760
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216475#issuecomment-1432136954
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@halictuz that is a different issue.
-Similar, yes, but the context differs.
-OP ran into an error of the nixos module (which is used by the package tests).
+> Does `doDistribute` have any effect in the non-default package set?
 
-You on the other hand, are encountering a runtime warning, not an error.
-Please refer to the official cli documentation at https://caddyserver.com/docs/command-line#caddy-fmt
+Yes, if hydra jobs are created manually (which is the case for ghc-lib), then it matters.
 
-You want to use `caddy fmt --overwrite`
 
-Your issue is not specific to v2.6.3
+
+> Did that have any negative effect?
+
+ghc-lib doesn't compile at the moment due to a mismatch with ghc-lib-parser.
