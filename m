@@ -1,38 +1,96 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python310Packages.paramiko: 2.11.0 -> 3.0.0, python310Packages.ssh-mitm: 3.0.1 -> 3.0.2
-Date: Wed, 15 Feb 2023 22:08:51 +0000
-Message-ID: <216540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.paramiko: 2.11.0 -> 3.0.0
+Date: Wed, 15 Feb 2023 22:08:52 +0000
+Message-ID: <216540.patch.e6dc172c186e@nixpkgs.nixlore.dev>
+In-Reply-To: <216540@nixpkgs.nixlore.dev>
+References: <216540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216540/commits/e6dc172c186ed2734279714d4042f33843d71ddc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/paramiko/paramiko/blob/3.0.0/sites/www/changelog.rst
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216540
-base-commit: c34a05e86ff8c0c7e5c1521f8f1651b86634ee9b
+ .../python-modules/paramiko/default.nix       | 34 ++++++++++---------
+ 1 file changed, 18 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/python-modules/paramiko/default.nix b/pkgs/development/python-modules/paramiko/default.nix
+index 278556fe4885..87dae9843deb 100644
+--- a/pkgs/development/python-modules/paramiko/default.nix
++++ b/pkgs/development/python-modules/paramiko/default.nix
+@@ -5,54 +5,56 @@
+ , fetchpatch
+ , fetchPypi
+ , gssapi
++, icecream
+ , invoke
+ , mock
+ , pyasn1
+ , pynacl
+ , pytest-relaxed
+ , pytestCheckHook
+-, six
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "paramiko";
+-  version = "2.11.0";
++  version = "3.0.0";
+   format = "setuptools";
+ 
++  disabled = pythonOlder "3.7";
++
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-AD5r7nwDTCH7sFG/g9wKnuQQYgTdPFMFTHFFLMTsOTg=";
++    hash = "sha256-/tybHdQ7wdRfZ/HOyhC8M2YFQnpG3N+N7Gv+o+31eWU=";
+   };
+ 
+   patches = [
+-    # Fix usage of dsa keys
+-    # https://github.com/paramiko/paramiko/pull/1606/
++    # Fix usage of dsa keys, https://github.com/paramiko/paramiko/pull/1606/
+     (fetchpatch {
+       url = "https://github.com/paramiko/paramiko/commit/18e38b99f515056071fb27b9c1a4f472005c324a.patch";
+       hash = "sha256-bPDghPeLo3NiOg+JwD5CJRRLv2VEqmSx1rOF2Tf8ZDA=";
+     })
+-    (fetchpatch {
+-      name = "fix-sftp-tests.patch";
+-      url = "https://github.com/paramiko/paramiko/commit/47cfed55575c21ac558e6d00a4ab1814406be651.patch";
+-      hash = "sha256-H3nKT8+4CTEDoiqnlhFfuKnc/65GGfwwAm9H2lwrlK8=";
+-    })
+   ];
+ 
+   propagatedBuildInputs = [
+     bcrypt
+     cryptography
+-    pyasn1
+-    six
+-  ] ++ passthru.optional-dependencies.ed25519; # remove on 3.0 update
++    pynacl
++  ];
+ 
+   passthru.optional-dependencies = {
+-    gssapi = [ pyasn1 gssapi ];
+-    ed25519 = [ pynacl bcrypt ];
+-    invoke = [ invoke ];
++    gssapi = [
++      gssapi
++      pyasn1
++    ];
++    ed25519 = [ ];
++    invoke = [
++      invoke
++    ];
+   };
+ 
+   nativeCheckInputs = [
+     mock
++    icecream
+     pytestCheckHook
+   ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+ 
