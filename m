@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] vim: 9.0.0609 -> 9.0.1275
-Date: Wed, 15 Feb 2023 16:58:14 +0000
-Message-ID: <216499.patch.9e0c9db6c218@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] Merge staging-next into staging
+Date: Wed, 15 Feb 2023 16:58:15 +0000
+Message-ID: <216499.patch.d016f8ed64c5@nixpkgs.nixlore.dev>
 In-Reply-To: <216499@nixpkgs.nixlore.dev>
 References: <216499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216499/commits/9e0c9db6c218b581bfe26187e732dd5caf6824bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216499/commits/d016f8ed64c5df7959a2b9056140097e1f36d3dd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index 66369c266d60..27a92ac659ba 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,12 +1,12 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "9.0.0609";
-+  version = "9.0.1275";
- 
-   src = fetchFromGitHub {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    hash = "sha256-UBj3pXY6rdekKnCX/V/4o8LLBMZkNs1U4Z4KuvisIYQ=";
-+    hash = "sha256-WDnlYi9o2Kv/f3Fh1MHcfTlBTe1fxw4UyKJlKY04fyA=";
-   };
- 
-   enableParallelBuilding = true;
+[nixlore: commit d016f8ed64c5df7959a2b9056140097e1f36d3dd is a merge and has no patch of its own.]
