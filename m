@@ -1,180 +1,23 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Meshroom
-Date: Wed, 15 Feb 2023 18:13:20 +0000
-Message-ID: <216403.c1431803816@nixpkgs.nixlore.dev>
-In-Reply-To: <216403@nixpkgs.nixlore.dev>
-References: <216403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use lib.optionalAttrs
+Date: Wed, 15 Feb 2023 18:26:22 +0000
+Message-ID: <216365.rc1107536029@nixpkgs.nixlore.dev>
+In-Reply-To: <216365.rc1106813966@nixpkgs.nixlore.dev>
+References: <216365@nixpkgs.nixlore.dev> <216365.rc1106813966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216403#issuecomment-1431803816
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216365#discussion_r1107536029
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 216403` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/release/source-tarball.nix b/pkgs/build-support/release/source-tarball.nix
+> @@ -117,7 +117,7 @@ stdenv.mkDerivation (
+>        version = version + versionSuffix;
+>      };
+>  
+> -    meta = (if args ? meta then args.meta else {}) // {
+> +    meta = (lib.optionalAttrs (args ? meta) args.meta) // {
 
-  18 packages marked as broken and skipped:
-
-- gimpPlugins.exposureBlend
-- octavePackages.fem-fenics
-- octavePackages.octproj
-- octavePackages.vibes
-- octavePackages.vrml
-- python310Packages.qiskit
-- python310Packages.qiskit-aer
-- python310Packages.qiskit-finance
-- python310Packages.qiskit-ibmq-provider
-- python310Packages.qiskit-ignis
-- python310Packages.qiskit-nature
-- python310Packages.qiskit-optimization
-- python311Packages.qiskit-aer
-- python311Packages.qiskit-finance
-- python311Packages.qiskit-ibmq-provider
-- python311Packages.qiskit-ignis
-- python311Packages.qiskit-nature
-- python311Packages.qiskit-optimization
-
-  92 packages failed to build:
-
-- alice-vision
-- blender
-- blender-hip
-- cctag
-- cholmod-extra
-- gama
-- gimp-with-plugins
-- gimpPlugins.gmic
-- gnome-photos
-- librsb
-- meshroom
-- minc_widgets
-- octave
-- octaveFull
-- octavePackages.arduino
-- octavePackages.audio
-- octavePackages.bim
-- octavePackages.bsltl
-- octavePackages.cgi
-- octavePackages.communications
-- octavePackages.control
-- octavePackages.data-smoothing
-- octavePackages.database
-- octavePackages.dataframe
-- octavePackages.dicom
-- octavePackages.divand
-- octavePackages.doctest
-- octavePackages.econometrics
-- octavePackages.financial
-- octavePackages.fits
-- octavePackages.fpl
-- octavePackages.fuzzy-logic-toolkit
-- octavePackages.ga
-- octavePackages.general
-- octavePackages.generate_html
-- octavePackages.geometry
-- octavePackages.gsl
-- octavePackages.image
-- octavePackages.image-acquisition
-- octavePackages.instrument-control
-- octavePackages.interval
-- octavePackages.io
-- octavePackages.level-set
-- octavePackages.linear-algebra
-- octavePackages.lssa
-- octavePackages.ltfat
-- octavePackages.mapping
-- octavePackages.matgeom
-- octavePackages.miscellaneous
-- octavePackages.msh
-- octavePackages.mvn
-- octavePackages.nan
-- octavePackages.ncarray
-- octavePackages.netcdf
-- octavePackages.nurbs
-- octavePackages.ocl
-- octavePackages.octclip
-- octavePackages.optics
-- octavePackages.optim
-- octavePackages.optiminterp
-- octavePackages.parallel
-- octavePackages.quaternion
-- octavePackages.queueing
-- octavePackages.signal
-- octavePackages.sockets
-- octavePackages.sparsersb
-- octavePackages.splines
-- octavePackages.statistics
-- octavePackages.stk
-- octavePackages.strings
-- octavePackages.struct
-- octavePackages.symbolic
-- octavePackages.tisean
-- octavePackages.tsa
-- octavePackages.video
-- octavePackages.windows
-- octavePackages.zeromq
-- openems
-- python310Packages.bpycv
-- python310Packages.opensfm
-- python310Packages.python-csxcad
-- python310Packages.python-openems
-- python310Packages.qutip
-- python310Packages.scikit-survival
-- python311Packages.cvxpy
-- python311Packages.opensfm
-- python311Packages.python-csxcad
-- python311Packages.python-openems
-- python311Packages.qutip
-- python311Packages.scikit-survival
-- rtabmap
-- tbb_2021_8
-
-  46 packages built:
-
-- alembic
-- ceres-solver
-- colmap
-- colmapWithCuda
-- g2o
-- gegl
-- geogram
-- gimp (gimpPlugins.gimp)
-- gimpPlugins.bimp
-- gimpPlugins.farbfeld
-- gimpPlugins.fourier
-- gimpPlugins.gap
-- gimpPlugins.gimplensfun
-- gimpPlugins.lightning
-- gimpPlugins.lqrPlugin
-- gimpPlugins.resynthesizer
-- gimpPlugins.texturize
-- gimpPlugins.waveletSharpen
-- hal-hardware-analyzer
-- openmvs
-- openturns
-- python310Packages.cvxopt
-- python310Packages.cvxpy
-- python310Packages.fenics
-- python310Packages.openturns
-- python310Packages.osqp
-- python310Packages.picos
-- python310Packages.pot
-- python310Packages.scikits-odes
-- python311Packages.cvxopt
-- python311Packages.fenics
-- python311Packages.openturns
-- python311Packages.osqp
-- python311Packages.picos
-- python311Packages.scikits-odes
-- sage
-- sageWithDoc
-- suitesparse (suitesparse_5_3)
-- sundials
-- tbb_2020_3
-- toppler
-- trilinos
-- trilinos-mpi
-- xfitter
-- xyce
-- xyce-parallel
+I removed my changes to this file. No idea how to import lib here.
