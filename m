@@ -1,13 +1,13 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "soywod" <soywod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] himalaya: 0.6.0 -> 0.7.1
-Date: Wed, 15 Feb 2023 13:18:57 +0000
-Message-ID: <215330.rc1107115132@nixpkgs.nixlore.dev>
+Date: Wed, 15 Feb 2023 13:46:01 +0000
+Message-ID: <215330.rc1107145286@nixpkgs.nixlore.dev>
 In-Reply-To: <215330.rc1107109259@nixpkgs.nixlore.dev>
 References: <215330@nixpkgs.nixlore.dev> <215330.rc1107109259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215330#discussion_r1107115132
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215330#discussion_r1107145286
+X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  https://github.com/nanotee/zoxide.vim/,,
 > +https://git.sr.ht/~soywod/himalaya-vim,,
 
-For context, I originally added it in here _because_ getting feedback and a merge took too long. It'd be a good idea to leave a note/comment in the `default.nix` though to double check the Vim plugin version or something.
+I see. I will propose sth and let you know!
