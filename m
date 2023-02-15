@@ -1,36 +1,49 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_cvc5:_1.0.3_=E2=86=92_1.0.4?=
-Date: Wed, 15 Feb 2023 06:48:02 +0000
-Message-ID: <216446@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_cvc5:_1.0.3_=E2=86=92_1.0.4?=
+Date: Wed, 15 Feb 2023 06:48:03 +0000
+Message-ID: <216446.patch.647e23485448@nixpkgs.nixlore.dev>
+In-Reply-To: <216446@nixpkgs.nixlore.dev>
+References: <216446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216446/commits/647e2348544811999dfe0ba5f698cfa6a6c1cec4
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216446
-base-commit: bb3879e8774124e43ee8d52ea67d06a03071fa6a
+ pkgs/applications/science/logic/cvc5/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/cvc5/default.nix b/pkgs/applications/science/logic/cvc5/default.nix
+index 5bce776771d3..f0cb044b3beb 100644
+--- a/pkgs/applications/science/logic/cvc5/default.nix
++++ b/pkgs/applications/science/logic/cvc5/default.nix
+@@ -1,18 +1,21 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, cmake, cadical, symfpu, gmp, git, python3, gtest, libantlr3c, antlr3_4, boost, jdk }:
++{ lib, stdenv, fetchFromGitHub, pkg-config, cmake, flex, cadical, symfpu, gmp, python3, gtest, libantlr3c, antlr3_4, boost, jdk }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "cvc5";
+-  version = "1.0.3";
++  version = "1.0.4";
+ 
+   src = fetchFromGitHub {
+     owner  = "cvc5";
+     repo   = "cvc5";
+     rev    = "cvc5-${version}";
+-    sha256 = "sha256-CVXK6yehfUrSbo8R1Dk1oc/siCtmV9DjEp6q+aLuVQA=";
++    hash  = "sha256-1yJZtPZ4nMg9Kn3jHpN8b5XeFZ8ZeVLrKYWh7Rp3/oQ=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config cmake ];
+-  buildInputs = [ cadical.dev symfpu gmp git python3 python3.pkgs.toml gtest libantlr3c antlr3_4 boost jdk ];
++  nativeBuildInputs = [ pkg-config cmake flex ];
++  buildInputs = [
++    cadical.dev symfpu gmp gtest libantlr3c antlr3_4 boost jdk
++    (python3.withPackages (ps: with ps; [ pyparsing toml ]))
++  ];
+ 
+   preConfigure = ''
+     patchShebangs ./src/
