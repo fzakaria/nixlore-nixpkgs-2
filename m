@@ -1,22 +1,23 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cryptsetup: 2.5.0 -> 2.6.1
-Date: Tue, 14 Feb 2023 17:21:41 +0000
-Message-ID: <213990.rc1106128400@nixpkgs.nixlore.dev>
-In-Reply-To: <213990.patch.2c102088fad9@nixpkgs.nixlore.dev>
-References: <213990@nixpkgs.nixlore.dev> <213990.patch.2c102088fad9@nixpkgs.nixlore.dev>
+Date: Wed, 15 Feb 2023 09:04:37 +0000
+Message-ID: <213990.r1299075577@nixpkgs.nixlore.dev>
+In-Reply-To: <213990@nixpkgs.nixlore.dev>
+References: <213990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213990#discussion_r1106128400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213990#pullrequestreview-1299075577
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
-> @@ -75,7 +72,7 @@ stdenv.mkDerivation rec {
->      homepage = "https://gitlab.com/cryptsetup/cryptsetup/";
+Approved.
 
-```suggestion
-    homepage = "https://gitlab.com/cryptsetup/cryptsetup/";
-    changelog = "https://gitlab.com/cryptsetup/cryptsetup/-/raw/v${version}/docs/v${version}-ReleaseNotes";
-```
+Tested after cherry-picking to b6e8ebef1966ec47edc3f1e92f3ccf6f82d0c7c4:
+
+* builds on aarch64-linux
+* fixes build on [armv7l-linux](https://hydra.armv7l.xyz/build/3882)
+* systemd-initrd-luks-tpm2 test is passing on x86_64-linux
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
