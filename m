@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitmproxy2swagger: 0.7.2 -> 0.8.0
-Date: Wed, 15 Feb 2023 21:40:15 +0000
-Message-ID: <216530.c1432073474@nixpkgs.nixlore.dev>
-In-Reply-To: <216530@nixpkgs.nixlore.dev>
-References: <216530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: 0.37.0 -> 0.38.0
+Date: Wed, 15 Feb 2023 21:42:06 +0000
+Message-ID: <216515.c1432075604@nixpkgs.nixlore.dev>
+In-Reply-To: <216515@nixpkgs.nixlore.dev>
+References: <216515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216530#issuecomment-1432073474
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216515#issuecomment-1432075604
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 216530` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mitmproxy2swagger
+Thanks for merging, @zowoq, much appreciated 🙂
