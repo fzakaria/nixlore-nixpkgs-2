@@ -1,15 +1,19 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "cppcheck: 2.9.3 -> 2.10"
-Date: Wed, 15 Feb 2023 20:38:11 +0000
-Message-ID: <216118.c1431999205@nixpkgs.nixlore.dev>
-In-Reply-To: <216118@nixpkgs.nixlore.dev>
-References: <216118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxxy: 0.2.7 -> 0.3.4, add figsoda as a maintainer
+Date: Wed, 15 Feb 2023 20:43:52 +0000
+Message-ID: <216514.c1432006642@nixpkgs.nixlore.dev>
+In-Reply-To: <216514@nixpkgs.nixlore.dev>
+References: <216514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216118#issuecomment-1431999205
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216514#issuecomment-1432006642
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 No, it was the cppcheck package itself that was broken. Something changed in the 2.10 version of cppcheck that will require a bit of extra work in the cppcheck package. See #215462 for a bit more. I'll have a look at fixing it so that we can move it back to 2.10.
+Result of `nixpkgs-review pr 216514` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- boxxy
