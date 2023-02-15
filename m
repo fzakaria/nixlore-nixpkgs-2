@@ -1,60 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.unicrypto: 0.0.9 -> 0.0.10
-Date: Wed, 15 Feb 2023 21:27:20 +0000
-Message-ID: <216526.patch.6a8270323e23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.asyncmy: 0.2.6 -> 0.2.7
+Date: Wed, 15 Feb 2023 21:27:21 +0000
+Message-ID: <216526.patch.4807642e23c4@nixpkgs.nixlore.dev>
 In-Reply-To: <216526@nixpkgs.nixlore.dev>
 References: <216526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216526/commits/6a8270323e23f1084b319b9ec2aa84313f65aea1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216526/commits/4807642e23c40cf9e8931f3869d9b474e9b2e2a1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/skelsec/unicrypto/releases/tag/0.0.10
+Diff: https://github.com/long2ice/asyncmy/compare/refs/tags/v0.2.6...v0.2.7
 ---
- .../python-modules/unicrypto/default.nix            | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/asyncmy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unicrypto/default.nix b/pkgs/development/python-modules/unicrypto/default.nix
-index 0bb9fc4e7b48..5167bc849469 100644
---- a/pkgs/development/python-modules/unicrypto/default.nix
-+++ b/pkgs/development/python-modules/unicrypto/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , pycryptodome
- , pycryptodomex
- , pythonOlder
-@@ -8,14 +8,16 @@
+diff --git a/pkgs/development/python-modules/asyncmy/default.nix b/pkgs/development/python-modules/asyncmy/default.nix
+index 7e3129b726c1..c5888f000ee0 100644
+--- a/pkgs/development/python-modules/asyncmy/default.nix
++++ b/pkgs/development/python-modules/asyncmy/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "unicrypto";
--  version = "0.0.9";
-+  version = "0.0.10";
-   format = "setuptools";
+   pname = "asyncmy";
+-  version = "0.2.6";
++  version = "0.2.7";
+   format = "pyproject";
  
    disabled = pythonOlder "3.7";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-nV3YWK1a1gj6UkmHsX6IVdZNbSRQygyhFjj02S/GyAs=";
-+  src = fetchFromGitHub {
-+    owner = "skelsec";
-+    repo = pname;
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-mZEnYVM5r4utiGwM7bp2SwaDjYsH8AR/Qm5UdPNke0w=";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "long2ice";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-UWwqQ0ZYGoOsgRC7ROV9DDBQ/l/vXWB6uHpQ/WaFRAw=";
++    sha256 = "sha256-mkYh1fmhtBZ2DyL7a2RduTm+ig4Xnk5Ps1Tm0DS/OEc=";
    };
  
-   propagatedBuildInputs = [
-@@ -33,6 +35,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Unified interface for cryptographic libraries";
-     homepage = "https://github.com/skelsec/unicrypto";
-+    changelog = "https://github.com/skelsec/unicrypto/releases/tag/${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+   nativeBuildInputs = [
