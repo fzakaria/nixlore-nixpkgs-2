@@ -1,51 +1,31 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] gnome2: apply dontDistribute on aliases
-Date: Wed, 15 Feb 2023 15:21:54 +0000
-Message-ID: <216488.patch.858c8341cbd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] gather.nix: only warn for unnecessary entries
+Date: Wed, 15 Feb 2023 15:21:55 +0000
+Message-ID: <216488.patch.d4737f1b5eb4@nixpkgs.nixlore.dev>
 In-Reply-To: <216488@nixpkgs.nixlore.dev>
 References: <216488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216488/commits/858c8341cbd67fa4da35f1b638bc597359937413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216488/commits/d4737f1b5eb43c32278c51bee96515876cb7f2cf
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is useful to filter out aliases for defaultPkgConfigPackages and
-mirrors what top-level aliases.nix is doing (partially at least).
 ---
- pkgs/desktops/gnome-2/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/top-level/pkg-config/gather.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
-index b360924dc9ef..2bc30c5b58eb 100644
---- a/pkgs/desktops/gnome-2/default.nix
-+++ b/pkgs/desktops/gnome-2/default.nix
-@@ -1,5 +1,11 @@
- { config, stdenv, pkgs, lib }:
- 
-+let
-+  mapAliases = lib.mapAttrs (_: alias:
-+    if lib.isDerivation alias then lib.dontDistribute alias else alias
-+  );
-+in
-+
- lib.makeScope pkgs.newScope (self: with self; {
- 
- #### PLATFORM
-@@ -41,7 +47,7 @@ lib.makeScope pkgs.newScope (self: with self; {
-     autoreconfHook = pkgs.autoreconfHook269;
-   };
- 
--} // lib.optionalAttrs config.allowAliases {
-+} // lib.optionalAttrs config.allowAliases (mapAliases {
-   inherit (pkgs)
-     # GTK Libs
-     glib glibmm atk atkmm cairo pango pangomm gdk_pixbuf gtkmm2 libcanberra-gtk2
-@@ -74,4 +80,4 @@ lib.makeScope pkgs.newScope (self: with self; {
-   libgnomeprintui = throw "gnome2.libgnomeprintui has been removed"; # 2023-01-15
-   libgtkhtml = throw "gnome2.libgtkhtml has been removed"; # 2023-01-15
-   python_rsvg = throw "gnome2.python_rsvg has been removed"; # 2023-01-14
--})
-+}))
+diff --git a/pkgs/top-level/pkg-config/gather.nix b/pkgs/top-level/pkg-config/gather.nix
+index c23a2a5e16da..a7995564243f 100644
+--- a/pkgs/top-level/pkg-config/gather.nix
++++ b/pkgs/top-level/pkg-config/gather.nix
+@@ -25,7 +25,7 @@ let
+       default = defaultProviders.${pkgConfigModule} or null;
+     in
+     if count == 1 then
+-      assert default == null || throw "yank ${pkgConfigModule}";
++      lib.warnIf (default != null) "Unnecessary entry for ${pkgConfigModule} in ${dataPath}"
+       builtins.head alternatives
+     else
+       if default == null then
