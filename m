@@ -1,41 +1,15 @@
-From: "Tobias Markus" <tobias@miglix.eu>
+From: "refi64" <refi64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ceres-solver: Add and propagate metis dependency
-Date: Tue, 14 Feb 2023 23:59:10 +0000
-Message-ID: <216399.patch.8db2dbb6cb20@nixpkgs.nixlore.dev>
-In-Reply-To: <216399@nixpkgs.nixlore.dev>
-References: <216399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] itamae: init at 1.14.1
+Date: Wed, 15 Feb 2023 00:00:01 +0000
+Message-ID: <216251.c1430550203@nixpkgs.nixlore.dev>
+In-Reply-To: <216251@nixpkgs.nixlore.dev>
+References: <216251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216399/commits/8db2dbb6cb20d9f8d1974f4986fe34858b8a77ec
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216251#issuecomment-1430550203
+X-GitHub-Login: refi64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SuiteSparse depends on METIS anyway, so we might as well enable METIS in
-ceres-solver as well.
----
- pkgs/development/libraries/ceres-solver/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/ceres-solver/default.nix b/pkgs/development/libraries/ceres-solver/default.nix
-index a5119f4a7f65..7052c98d8ef8 100644
---- a/pkgs/development/libraries/ceres-solver/default.nix
-+++ b/pkgs/development/libraries/ceres-solver/default.nix
-@@ -8,6 +8,7 @@
- , gflags
- , glog
- , suitesparse
-+, metis
- , runTests ? false
- , enableStatic ? stdenv.hostPlatform.isStatic
- , withBlas ? true
-@@ -30,7 +31,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake ];
-   buildInputs = lib.optional runTests gflags;
-   propagatedBuildInputs = [ eigen glog ]
--  ++ lib.optionals withBlas [ blas suitesparse ];
-+  ++ lib.optionals withBlas [ blas suitesparse metis ];
- 
-   cmakeFlags = [
-     "-DBUILD_SHARED_LIBS=${if enableStatic then "OFF" else "ON"}"
+uhh I think I accidentally pushed some weird git history that brought in other reviewers :sweat_smile: this was not intended to touch any Python code, I just rebased too far back.
