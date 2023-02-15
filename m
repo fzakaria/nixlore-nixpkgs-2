@@ -1,46 +1,38 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenvAdapters: add useMoldLinker
-Date: Wed, 15 Feb 2023 21:22:40 +0000
-Message-ID: <216383.c1432051438@nixpkgs.nixlore.dev>
-In-Reply-To: <216383@nixpkgs.nixlore.dev>
-References: <216383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python310Packages.asyauth: 0.0.12 -> 0.0.13
+Date: Wed, 15 Feb 2023 21:27:19 +0000
+Message-ID: <216526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216383#issuecomment-1432051438
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216526
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Mold doesn't install an ld
+###### Description of changes
 
-I guess we can just apply this [patch](https://gist.github.com/azahi/184baff55b7dbf9d230000e3ba74f699) in the scope of this PR to avoid opening more PRs.
-```diff
-diff --git i/pkgs/development/tools/mold/default.nix w/pkgs/development/tools/mold/default.nix
-index bb55ba80796..4b2b35fb26f 100644
---- i/pkgs/development/tools/mold/default.nix
-+++ w/pkgs/development/tools/mold/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, makeWrapper
- , cmake
- , mimalloc
- , ninja
-@@ -45,6 +46,10 @@ stdenv.mkDerivation rec {
-     "-faligned-allocation"
-   ];
- 
-+  postInstall = ''
-+    makeWrapper "$out/bin/mold" "$out/bin/ld"
-+  '';
-+
-   passthru.tests.version = testers.testVersion { package = mold; };
- 
-   meta = with lib; {
-```
+###### Things done
 
-> Mold doesn't support all the flags our wrapper uses yet
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I'm not sure about a 100% flag parity to GNU `ld`, but I've used `mold` as a drop-in replacement for it in a few relatively big projects for a while now (not on NixOS) and had alsmost no issues.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216526
+base-commit: afc23f54557eb9671cf4bdb30d64cd3da30622a0
