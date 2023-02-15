@@ -1,19 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] llvmPackages_latest: 14 -> 15
-Date: Wed, 15 Feb 2023 09:19:04 +0000
-Message-ID: <213202.c1430997492@nixpkgs.nixlore.dev>
-In-Reply-To: <213202@nixpkgs.nixlore.dev>
-References: <213202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `mpy-utils`: Init at 0.1.13
+Date: Wed, 15 Feb 2023 11:16:15 +0000
+Message-ID: <213165.rc1106992293@nixpkgs.nixlore.dev>
+In-Reply-To: <213165.patch.7cf9c5dde583@nixpkgs.nixlore.dev>
+References: <213165@nixpkgs.nixlore.dev> <213165.patch.7cf9c5dde583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213202#issuecomment-1430997492
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213165#discussion_r1106992293
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OfBorg still [showed](https://gist.github.com/5ec0c89b02c77fe611a423284164121f) around 4.7k rebuilds (total summed over all platforms).
+> diff --git a/pkgs/tools/misc/mpy-utils/default.nix b/pkgs/tools/misc/mpy-utils/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  propagatedBuildInputs = [ fusepy pyserial ];
+> +
+> +  meta = with lib; {
+> +    description = "MicroPython development utility programs";
+> +    homepage = "https://github.com/nickzoic/mpy-utils";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ aciceri ];
+> +    badPlatforms = [ "aarch64-darwin" "x86_64-darwin" ];
 
-Anyway, for fixing regressions I rebased on an OK `master` commit and here's Hydra's comparison: https://hydra.nixos.org/eval/1790712?compare=1790698  (`*-linux` only, at least for now)
-
-EDIT: marked as "draft" to make it clear that this shouldn't be merged yet (and probably not to `master` anyway).
+Looks like it's supposed to work on darwin, so use `broken` instead
