@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pontos: 23.2.8 -> 23.2.9
-Date: Wed, 15 Feb 2023 22:20:55 +0000
-Message-ID: <216536.c1432128192@nixpkgs.nixlore.dev>
-In-Reply-To: <216536@nixpkgs.nixlore.dev>
-References: <216536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: disableBreakingUpdates: create settings.json when missing
+Date: Wed, 15 Feb 2023 22:21:13 +0000
+Message-ID: <216539.r1300450075@nixpkgs.nixlore.dev>
+In-Reply-To: <216539@nixpkgs.nixlore.dev>
+References: <216539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216536#issuecomment-1432128192
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216539#pullrequestreview-1300450075
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 216536` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  2 packages built:
-
-- python310Packages.pontos
-- python311Packages.pontos
+This needs to describe things better than "fix," as it's not technically broken.
