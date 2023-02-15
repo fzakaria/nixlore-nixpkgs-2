@@ -1,25 +1,17 @@
-From: "seapat" <seapat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: mate-menu
-Date: Wed, 15 Feb 2023 20:32:23 +0000
-Message-ID: <216520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "cppcheck: 2.9.3 -> 2.10"
+Date: Wed, 15 Feb 2023 20:33:53 +0000
+Message-ID: <216118.c1431994071@nixpkgs.nixlore.dev>
+In-Reply-To: <216118@nixpkgs.nixlore.dev>
+References: <216118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216520
-X-GitHub-Login: seapat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216118#issuecomment-1431994071
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> Upgrade to 2.10 breaks a few packages
 
-This is a fork of [MintMenu](https://github.com/linuxmint/mintmenu) (an applet for the mate panel) that removes the Mint specific search options package management features.
-
-**Metadata**
-
-* homepage URL: https://ubuntu-mate.org/
-* source URL: https://github.com/ubuntu-mate/mate-menu
-* license: GPL v2
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/216520
+Where those broken because they run cppcheck as a linter? If so, that part should be removed.
