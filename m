@@ -1,34 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.37 -> 9.2.38
-Date: Wed, 15 Feb 2023 21:46:26 +0000
-Message-ID: <216527.c1432080566@nixpkgs.nixlore.dev>
-In-Reply-To: <216527@nixpkgs.nixlore.dev>
-References: <216527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenvAdapters: add useMoldLinker
+Date: Wed, 15 Feb 2023 21:46:53 +0000
+Message-ID: <216383.c1432081020@nixpkgs.nixlore.dev>
+In-Reply-To: <216383@nixpkgs.nixlore.dev>
+References: <216383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216527#issuecomment-1432080566
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216383#issuecomment-1432081020
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 216527` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  16 packages built:
-
-- python310Packages.ailment
-- python310Packages.angr
-- python310Packages.angrcli
-- python310Packages.angrop
-- python310Packages.archinfo
-- python310Packages.claripy
-- python310Packages.cle
-- python310Packages.pyvex
-- python311Packages.ailment
-- python311Packages.angr
-- python311Packages.angrcli
-- python311Packages.angrop
-- python311Packages.archinfo
-- python311Packages.claripy
-- python311Packages.cle
-- python311Packages.pyvex
+The fact that they have an `ld.mold` indicates to me they at least *intend* to hit feature parity. That is reassuring ;).
