@@ -1,23 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use lib.optionalAttrs
-Date: Wed, 15 Feb 2023 18:26:22 +0000
-Message-ID: <216365.rc1107536029@nixpkgs.nixlore.dev>
-In-Reply-To: <216365.rc1106813966@nixpkgs.nixlore.dev>
-References: <216365@nixpkgs.nixlore.dev> <216365.rc1106813966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Meshroom
+Date: Wed, 15 Feb 2023 18:28:15 +0000
+Message-ID: <216403.c1431822885@nixpkgs.nixlore.dev>
+In-Reply-To: <216403@nixpkgs.nixlore.dev>
+References: <216403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216365#discussion_r1107536029
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216403#issuecomment-1431822885
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/release/source-tarball.nix b/pkgs/build-support/release/source-tarball.nix
-> @@ -117,7 +117,7 @@ stdenv.mkDerivation (
->        version = version + versionSuffix;
->      };
->  
-> -    meta = (if args ? meta then args.meta else {}) // {
-> +    meta = (lib.optionalAttrs (args ? meta) args.meta) // {
-
-I removed my changes to this file. No idea how to import lib here.
+@davidak Interesting - most of the broken packages probably boil down to the failed build of `tbb_2021_8` (which is part of the TBB PR #215689). I'm a little surprised it doesn't build, perhaps I did indeed break something while rebasing yesterday.
