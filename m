@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] opensearch: init at 2.5.0
-Date: Tue, 14 Feb 2023 21:49:56 +0000
-Message-ID: <175000.r1298482512@nixpkgs.nixlore.dev>
+Date: Wed, 15 Feb 2023 02:03:11 +0000
+Message-ID: <175000.r1298692515@nixpkgs.nixlore.dev>
 In-Reply-To: <175000@nixpkgs.nixlore.dev>
 References: <175000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000#pullrequestreview-1298482512
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000#pullrequestreview-1298692515
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Massive work, thanks!
