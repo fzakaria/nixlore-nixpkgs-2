@@ -1,23 +1,36 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions: auto-update
-Date: Wed, 15 Feb 2023 23:08:10 +0000
-Message-ID: <216546.patch.4c6d06732223@nixpkgs.nixlore.dev>
-In-Reply-To: <216546@nixpkgs.nixlore.dev>
-References: <216546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex: 1.30.2.6563-3d4dc0cce -> 1.31.0.6654-02189b09f
+Date: Wed, 15 Feb 2023 23:08:12 +0000
+Message-ID: <216547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216546/commits/4c6d0673222348d912d5cfd2ffa0d099f40ce284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216547
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../desktops/gnome/extensions/extensions.json | 54 ++++++++++---------
- 1 file changed, 29 insertions(+), 25 deletions(-)
-
-[nixlore: this patch is 627775 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/4c6d0673222348d912d5cfd2ffa0d099f40ce284.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/216547
+base-commit: 0617712c14133397dcc7e2dd4cac2c1bdf12ea6a
