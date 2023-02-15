@@ -1,20 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxGTK32: 3.2.2 -> 3.2.2.1
-Date: Wed, 15 Feb 2023 23:19:45 +0000
-Message-ID: <216182.c1432215295@nixpkgs.nixlore.dev>
-In-Reply-To: <216182@nixpkgs.nixlore.dev>
-References: <216182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.picodrive: unstable-2022-12-20 -> unstable-2023-02-15
+Date: Wed, 15 Feb 2023 23:20:42 +0000
+Message-ID: <216548.c1432216113@nixpkgs.nixlore.dev>
+In-Reply-To: <216548@nixpkgs.nixlore.dev>
+References: <216548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216182#issuecomment-1432215295
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216548#issuecomment-1432216113
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR broke `pkgsMusl.wxGTK32`
+Result of `nixpkgs-review pr 216548` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please, when changing source reference, certify that patches still apply.
+  2 packages built:
 
-Also there was a note to test for it at patches:
-> On upgrade, please test building wxwidgets for pkgsMusl, and remove this patch if unnecessary.
+- libretro.picodrive
+- retroarchFull
