@@ -1,36 +1,15 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] libsecret: fix non-deterministic fail of test-collection
-Date: Wed, 15 Feb 2023 16:59:09 +0000
-Message-ID: <216499.patch.54a677092974@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] Merge staging-next into staging
+Date: Wed, 15 Feb 2023 16:59:10 +0000
+Message-ID: <216499.patch.0417b0e54f30@nixpkgs.nixlore.dev>
 In-Reply-To: <216499@nixpkgs.nixlore.dev>
 References: <216499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216499/commits/54a6770929746d4e836cd8ce3cd081bde45bd9da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216499/commits/0417b0e54f3055fbd5d4129b8c57811b9e228f9e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Problem usually happens when all CPUs are busy.
-
-Upstream issue: https://gitlab.gnome.org/GNOME/libsecret/-/issues/80
-
-Logs: https://gist.github.com/superherointj/08d68a9674f695e73bbabcf8c9a1e535
----
- pkgs/development/libraries/libsecret/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
-index 364503b5b10c..4a2ad99af4d9 100644
---- a/pkgs/development/libraries/libsecret/default.nix
-+++ b/pkgs/development/libraries/libsecret/default.nix
-@@ -87,7 +87,7 @@ stdenv.mkDerivation rec {
- 
-     dbus-run-session \
-       --config-file=${dbus}/share/dbus-1/session.conf \
--      meson test --print-errorlogs
-+      meson test --print-errorlogs --timeout-multiplier 0
- 
-     runHook postCheck
-   '';
+[nixlore: commit 0417b0e54f3055fbd5d4129b8c57811b9e228f9e is a merge and has no patch of its own.]
