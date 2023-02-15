@@ -1,33 +1,28 @@
-From: "software-artificer" <software-artificer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mdadm is unconditionally installed, even when the boot.initrd.services.swraid.enable is set to false
-Date: Wed, 15 Feb 2023 08:59:39 +0000
-Message-ID: <215642.c1430970736@nixpkgs.nixlore.dev>
-In-Reply-To: <215642@nixpkgs.nixlore.dev>
-References: <215642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tvnamer: fix building on all platforms
+Date: Wed, 15 Feb 2023 10:54:47 +0000
+Message-ID: <215749.rc1106969073@nixpkgs.nixlore.dev>
+In-Reply-To: <215749.patch.2b0ebb5909a6@nixpkgs.nixlore.dev>
+References: <215749@nixpkgs.nixlore.dev> <215749.patch.2b0ebb5909a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215642#issuecomment-1430970736
-X-GitHub-Login: software-artificer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215749#discussion_r1106969073
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to follow up and hopefully get this issue moving - is my thinking correct here that the fix would be as simple as adding the `lib.mkIf` check, like so:
+> diff --git a/pkgs/tools/misc/tvnamer/default.nix b/pkgs/tools/misc/tvnamer/default.nix
+> @@ -4,16 +4,20 @@
+> 
+>  let
+>    python' = python3.override {
+> -    packageOverrides = self: super: rec {
+> +    packageOverrides = final: prev: rec {
+>        # tvdb_api v3.1.0 has a hard requirement on requests-cache < 0.6
+> -      requests-cache = super.requests-cache.overridePythonAttrs (super: rec {
+> +      requests-cache = prev.requests-cache.overridePythonAttrs (o: rec {
 
-
-```nix
-{
-    # ... snip ...
-    config = {
-        environment.systemPackages = lib.mkIf cfg.enable [ pkgs.mdadm ];
-
-        services.udev.packages = lib.mkIf cfg.enable [ pkgs.mdadm ];
-
-        systemd.packages = lib.mkIf cfg.enable [ pkgs.mdadm ];
-
-        # ... snip ...
-}
+```suggestion
+      requests-cache = prev.requests-cache.overridePythonAttrs (oldAttrs: rec {
 ```
-
-
-If that is the case I am happy to open up a pull request if anyone would be able and willing to review and help merge it.
