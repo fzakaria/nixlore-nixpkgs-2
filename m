@@ -1,24 +1,27 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kicad: 6.0.11 -> 7.0.0
-Date: Wed, 15 Feb 2023 17:04:34 +0000
-Message-ID: <215985.c1431694965@nixpkgs.nixlore.dev>
-In-Reply-To: <215985@nixpkgs.nixlore.dev>
-References: <215985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add fastai
+Date: Wed, 15 Feb 2023 17:41:49 +0000
+Message-ID: <215614.rc1107476670@nixpkgs.nixlore.dev>
+In-Reply-To: <215614.rc1103668203@nixpkgs.nixlore.dev>
+References: <215614@nixpkgs.nixlore.dev> <215614.rc1103668203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215985#issuecomment-1431694965
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215614#discussion_r1107476670
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215985` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/fastai/default.nix b/pkgs/development/python-modules/fastai/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    scikit-learn
+> +    scipy
+> +    spacy
+> +    pandas
+> +    requests
+> +  ];
+> +
+> +  # no real tests
 
-  4 packages built:
-
-- kicad-small
-- kicad-unstable-small
-- python310Packages.kicad
-- python311Packages.kicad
-
-Edit: Note that I actually started this `nixpkgs-review` run before the last force push (it didn't take that long, but I suspended the system in the meantime). If the force push was simply a rebase to a recent master commit then it should be fine I guess.
+I can have a go after this PR is merged.
