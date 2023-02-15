@@ -1,27 +1,25 @@
-From: "teor2345" <teor2345@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2023-01-30 -> 2023-02-06
-Date: Wed, 15 Feb 2023 03:28:00 +0000
-Message-ID: <215923.r1298742715@nixpkgs.nixlore.dev>
-In-Reply-To: <215923@nixpkgs.nixlore.dev>
-References: <215923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc: add callFile to make it more convenient to call files
+Date: Wed, 15 Feb 2023 04:31:30 +0000
+Message-ID: <215751.c1430742487@nixpkgs.nixlore.dev>
+In-Reply-To: <215751@nixpkgs.nixlore.dev>
+References: <215751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215923#pullrequestreview-1298742715
-X-GitHub-Login: teor2345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215751#issuecomment-1430742487
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> There is no lib.newScope
 
-This builds on x86-64 on NixOS 22.05 (with a mix of later packages).
+Sorry I meant `lib.makeScope`.
 
-I checked that it launched and did basic I/O, but didn't test it as a LSP server:
-```sh
-$ rust-analyzer --version
-rust-analyzer 2023-02-06
-$ rust-analyzer
+It is powerful but badly under-documented.  [Here is an example](https://git.sr.ht/~amjoseph/ownerboot/tree/d90863f3/item/src/default.nix#L9) and [its motivation](https://git.sr.ht/~amjoseph/ownerboot/tree/d90863f3/doc/architecture.md#ownerboot).
 
-```
+> because previously you had to pass the arguments manually to all the imports
 
-Reviewed-by: teor2345 <teor2345@users.noreply.github.com>
+Yes, it's definitely an improvement.  Nevermind the revert request.
+
+I think `lib.makeScope` would let us eliminate the list entirely, like @SuperSandro2000 [suggested](https://github.com/NixOS/nixpkgs/pull/215156#discussion_r1099033998).  When I have a working example I'll send a PR.
