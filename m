@@ -1,15 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mskf1383" <mskf1383@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libuv: expand the steaming pile of unsandboxable tests
-Date: Wed, 15 Feb 2023 01:08:35 +0000
-Message-ID: <211896.c1430606969@nixpkgs.nixlore.dev>
-In-Reply-To: <211896@nixpkgs.nixlore.dev>
-References: <211896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scilab-bin: refactor
+Date: Wed, 15 Feb 2023 13:46:02 +0000
+Message-ID: <211867.c1431394968@nixpkgs.nixlore.dev>
+In-Reply-To: <211867@nixpkgs.nixlore.dev>
+References: <211867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211896#issuecomment-1430606969
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211867#issuecomment-1431394968
+X-GitHub-Login: mskf1383
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like you replied as I was editing away the stupidity of my first response :)
+Error of libtinfo5 is back. I also found that this error is available in the compiled binary provided in Scilab website. so I do not think this is a packaging problem. It is a Scilab bug.
+
+I tried to check this bug is also available in NixOS or it is only available in Debian, but in NixOS installed on a virtual machine, it completely does not run!
+![نماگرفت از 2023-02-15 17-15-08](https://user-images.githubusercontent.com/50908329/219044239-1581f9df-33fc-427e-8823-8d09b540625e.png)
+
+Thank you for your efforts.
