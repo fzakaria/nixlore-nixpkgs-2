@@ -1,15 +1,17 @@
-From: "centromere" <centromere@users.noreply.github.com>
+From: "chessai" <chessai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zcash: 5.3.0 -> 5.4.2
-Date: Wed, 15 Feb 2023 02:54:42 +0000
-Message-ID: <216422.c1430678938@nixpkgs.nixlore.dev>
-In-Reply-To: <216422@nixpkgs.nixlore.dev>
-References: <216422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simdjson: 3.1.0 -> 3.1.1
+Date: Wed, 15 Feb 2023 03:16:03 +0000
+Message-ID: <216421.r1298736408@nixpkgs.nixlore.dev>
+In-Reply-To: <216421@nixpkgs.nixlore.dev>
+References: <216421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216422#issuecomment-1430678938
-X-GitHub-Login: centromere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216421#pullrequestreview-1298736408
+X-GitHub-Login: chessai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teor2345, have you seen https://github.com/TartanLlama/expected/pull/117?
+Approved.
+
+Reviewed-by: chessai <chessai@users.noreply.github.com>
