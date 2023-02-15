@@ -1,10 +1,10 @@
 From: "tad-lispy" <tad-lispy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: WebGL stopped working in Firefox
-Date: Wed, 15 Feb 2023 15:33:19 +0000
-Message-ID: <216492@nixpkgs.nixlore.dev>
+Date: Wed, 15 Feb 2023 15:34:39 +0000
+Message-ID: <216493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216493
 X-GitHub-Login: tad-lispy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,6 +13,8 @@ Content-Transfer-Encoding: 8bit
 I've just updated my NixOS and WebGL stopped working in Firefox. It still works in Chromium. Previous generation, where it works is 5 days old. The version of Firefox is the same (109.0.1 (64-bit)).
 
 For example, this page http://webglsamples.org/aquarium/aquarium.html displays this to me:
+
+![image](https://user-images.githubusercontent.com/1684495/219059178-a58589c9-a6a3-4070-853f-2022d6ec3053.png)
 
 > It does not appear your computer supports WebGL.
 >
@@ -152,18 +154,6 @@ Here's a diff of a dump from `about:support` in Firefox on working vs broken gen
 -(#0) Error: glxtest: libEGL initialize failed
 -(#1) Error: glxtest: EGL test failed
 ```
-```
-WebGL warning: <Create>: WebglAllowWindowsNativeGl:false restricts context creation on this system. webgl.js:159:24
-Failed to create WebGL context: WebGL creation failed: 
-* WebglAllowWindowsNativeGl:false restricts context creation on this system. ()
-* Exhausted GL driver options. (FEATURE_FAILURE_WEBGL_EXHAUSTED_DRIVERS) webgl.js:159:24
-WebGL warning: <Create>: WebglAllowWindowsNativeGl:false restricts context creation on this system. webgl.js:159:24
-Failed to create WebGL context: WebGL creation failed: 
-* WebglAllowWindowsNativeGl:false restricts context creation on this system. ()
-* Exhausted GL driver options. (FEATURE_FAILURE_WEBGL_EXHAUSTED_DRIVERS)
-```
-Here is a diff of
-
 @lovesegfault
 @mweinelt
 
@@ -179,4 +169,4 @@ Here is a diff of
  - nixpkgs: `/home/tad/.nix-defexpr/channels/nixpkgs`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/216492
+GitHub: https://github.com/NixOS/nixpkgs/issues/216493
