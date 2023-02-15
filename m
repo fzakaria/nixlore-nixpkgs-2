@@ -1,26 +1,28 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: unlink withNuma from withEmbedded
-Date: Wed, 15 Feb 2023 14:12:01 +0000
-Message-ID: <215334.c1431433391@nixpkgs.nixlore.dev>
-In-Reply-To: <215334@nixpkgs.nixlore.dev>
-References: <215334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyregion: skip failing tests
+Date: Wed, 15 Feb 2023 14:43:53 +0000
+Message-ID: <215426.rc1107218305@nixpkgs.nixlore.dev>
+In-Reply-To: <215426.rc1101302950@nixpkgs.nixlore.dev>
+References: <215426@nixpkgs.nixlore.dev> <215426.rc1101302950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215334#issuecomment-1431433391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215426#discussion_r1107218305
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> forgot about this, 
+> diff --git a/pkgs/development/python-modules/pyregion/default.nix b/pkgs/development/python-modules/pyregion/default.nix
+> @@ -47,6 +47,11 @@ buildPythonPackage rec {
+>  
+>    nativeCheckInputs = [ pytestCheckHook pytest-astropy ];
+>  
+> +  disabledTests = [
 
-No worry. Btw, thanks for reviewing!
+@SuperSandro2000 I have added an explanation and full logs.
 
-> sorry. can't this go to master?
+I don't want to judge on why it is failing. Because I don't have domain knowledge. I only wanted to mark package broken to signal it is broken and is unrelated to my [other] builds.
 
-Last time I checked, it would create a merge conflict in staging, unless maria PR (#214981) is already at master. (which seems to not be yet). See tracker: https://nixpk.gs/pr-tracker.html?pr=214981
+Because I know people are going to ask for a fix or to skip tests, I went for skipping tests instead. But that [fixing python package] is not really what is driving me to do this. 
 
-Cherry-picking `616d1877e39d516d32a3379c197d67d712388072` to staging causes no conflict.
-Cherry-picking to master causes conflict that would have to be manually solved (in staging) by whoever is doing the syncing between staging/staging-next/master.
-
-IMO this should be merged to `staging` to avoid a conflict and lessen work for whoever is doing syncing between staging/master branches in nixpkgs.
+I feel the Python pain everyday despite not using Python. Because it's endless breakage leaks all the time.
