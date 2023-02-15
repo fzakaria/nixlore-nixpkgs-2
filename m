@@ -1,15 +1,15 @@
 From: "thblt" <thblt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auto-multiple-choice: make /nonexistent the default lib dir (fix #214724)
-Date: Wed, 15 Feb 2023 18:03:51 +0000
-Message-ID: <214934.c1431789580@nixpkgs.nixlore.dev>
-In-Reply-To: <214934@nixpkgs.nixlore.dev>
-References: <214934@nixpkgs.nixlore.dev>
+Subject: Re: auto-multiple-choice seems broken
+Date: Wed, 15 Feb 2023 20:28:48 +0000
+Message-ID: <214724.c1431988364@nixpkgs.nixlore.dev>
+In-Reply-To: <214724@nixpkgs.nixlore.dev>
+References: <214724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214934#issuecomment-1431789580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214724#issuecomment-1431988364
 X-GitHub-Login: thblt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#216508 should fix this, the source of the issue has been [reported upstream](https://project.auto-multiple-choice.net/issues/872).
+@rgrunbla #216508 reverted the "fix" to that issue, because it broke everything else (my fault). For the time being you need to make sure there's no `/lib` on your system for AMC to work.
