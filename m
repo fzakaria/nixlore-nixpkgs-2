@@ -1,24 +1,25 @@
 From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.mocket: Resolve test failures
-Date: Wed, 15 Feb 2023 19:22:16 +0000
-Message-ID: <216511.rc1107610318@nixpkgs.nixlore.dev>
-In-Reply-To: <216511.rc1107594646@nixpkgs.nixlore.dev>
-References: <216511@nixpkgs.nixlore.dev> <216511.rc1107594646@nixpkgs.nixlore.dev>
+Date: Wed, 15 Feb 2023 19:22:19 +0000
+Message-ID: <216511.c1431894441@nixpkgs.nixlore.dev>
+In-Reply-To: <216511@nixpkgs.nixlore.dev>
+References: <216511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216511#discussion_r1107610318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216511#issuecomment-1431894441
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
-> @@ -72,6 +74,9 @@ buildPythonPackage rec {
->      "test_real_request_session"
->      "test_asyncio_record_replay"
->      "test_gethostbyname"
-> +    "test_http_session"
-> +    "test_https_session"
-> +    "test_httprettish_session"
+The tests also fail on x86_64-linux for me (even with the sandbox disabled).
+At this point I think it might actually be due to changes to `asyncio.get_event_loop()`, evident in this warning:
+```
+tests/main/test_http_aiohttp.py::AioHttpEntryTestCase::test_http_session
+  /build/mocket-3.10.9/tests/main/test_http_aiohttp.py:35: DeprecationWarning: There is no current event loop
+    loop = asyncio.get_event_loop()
+```
+(printed a couple of times)
 
-Thanks, I didn't know about that! However, I'm not sure if it's even a Darwin-specific issue anymore -see below
+That would mean it's simply an upstream Python 3.11 compatibility issue.
+Running nixpkgs-review reveals similar failures in reverse dependencies of mocket.
