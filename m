@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tad-lispy" <tad-lispy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.87.0 -> 7.88.0
-Date: Wed, 15 Feb 2023 15:36:12 +0000
-Message-ID: <216454.c1431561031@nixpkgs.nixlore.dev>
-In-Reply-To: <216454@nixpkgs.nixlore.dev>
-References: <216454@nixpkgs.nixlore.dev>
+Subject: Re: WebGL stopped working in Firefox
+Date: Wed, 15 Feb 2023 15:36:28 +0000
+Message-ID: <216492.c1431561616@nixpkgs.nixlore.dev>
+In-Reply-To: <216492@nixpkgs.nixlore.dev>
+References: <216492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216454#issuecomment-1431561031
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216492#issuecomment-1431561616
+X-GitHub-Login: tad-lispy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built curl on x86_64-linux, aarch64-linux and aarch64-darwin.
+There was a glitch and I opened this issue twice, here and #216493 . Closing this one.
