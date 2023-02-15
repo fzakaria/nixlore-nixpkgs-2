@@ -1,29 +1,27 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `pkgsCross.aarch64-multiplatform.nix-info` fails to patch the bash shebang
-Date: Wed, 15 Feb 2023 11:18:33 +0000
-Message-ID: <216469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] posteid-seed-extractor: init at unstable-23-02-2022
+Date: Wed, 15 Feb 2023 11:19:01 +0000
+Message-ID: <216218.rc1106995021@nixpkgs.nixlore.dev>
+In-Reply-To: <216218.patch.59d5393967c4@nixpkgs.nixlore.dev>
+References: <216218@nixpkgs.nixlore.dev> <216218.patch.59d5393967c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216469
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216218#discussion_r1106995021
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/tools/security/posteid-seed-extractor/default.nix b/pkgs/tools/security/posteid-seed-extractor/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  ];
+> +
+> +  installPhase = ''
+> +    mkdir -p "$out/bin"
+> +    cp ./extractor.py "$out/bin/"
+> +    chmod +x "$out/bin/extractor.py"
+> +    wrapPythonProgramsIn "$out/bin" "$pythonPath"
+> +  '';
 
-`nix-info` built by `pkgsCross.aarch64-multiplatform.nix-info` fails to patch the shebang.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. cat $(nix-build '<nixpkgs>' -A pkgsCross.aarch64-multiplatform.nix-info)/bin/nix-info | grep '#!'
-
-### Expected behavior
-Build should patch the shebang and the binary should work.
-
----
-
-Note that I have a couple other binaries on the system that are like that. Should I report them all 1-by-1 per issue or rather just create an issue that aggregates all of them in a single place?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/216469
+Add `runHook preInstall` at the beginning and `runHook postInstall` at the end
