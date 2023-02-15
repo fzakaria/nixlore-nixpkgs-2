@@ -2,14 +2,14 @@ From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packagess Replace checkInputs with nativeCheckInputs
 Date: Wed, 15 Feb 2023 20:43:53 +0000
-Message-ID: <216310.c1432006656@nixpkgs.nixlore.dev>
+Message-ID: <216310.closed.1676493833@nixpkgs.nixlore.dev>
 In-Reply-To: <216310@nixpkgs.nixlore.dev>
 References: <216310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216310#issuecomment-1432006656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216310
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing until I fully understand the difference between the two.
+Closed without merging.
