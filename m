@@ -1,15 +1,25 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "seapat" <seapat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenvAdapters: add useMoldLinker
-Date: Wed, 15 Feb 2023 20:28:10 +0000
-Message-ID: <216383.c1431987669@nixpkgs.nixlore.dev>
-In-Reply-To: <216383@nixpkgs.nixlore.dev>
-References: <216383@nixpkgs.nixlore.dev>
+Subject: Package request: mate-dock-applet
+Date: Wed, 15 Feb 2023 20:28:59 +0000
+Message-ID: <216519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216383#issuecomment-1431987669
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216519
+X-GitHub-Login: seapat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That sounds good. The wrapper could also "promote" one of the `ld.*` if there is no `ld`.
+**Project description**
+
+An extra applet for the Mate desktop that resembles the dash-to-panel extension from Gnome. 
+
+**Metadata**
+
+* homepage URL: https://ubuntu-mate.org/
+* source URL: https://github.com/ubuntu-mate/mate-dock-applet
+* license: GPL v3.0
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/216519
