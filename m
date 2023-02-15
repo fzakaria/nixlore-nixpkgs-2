@@ -1,40 +1,56 @@
-From: "ThoFrank" <ThoFrank@users.noreply.github.com>
+From: "Thomas Frank" <thomas.frank@esrlabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add option for ruby gems to not modify RUBYLIB
-Date: Wed, 15 Feb 2023 07:56:20 +0000
-Message-ID: <216452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add option for ruby gems to not modify RUBYLIB
+Date: Wed, 15 Feb 2023 07:56:21 +0000
+Message-ID: <216452.patch.31cfee01560e@nixpkgs.nixlore.dev>
+In-Reply-To: <216452@nixpkgs.nixlore.dev>
+References: <216452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216452/commits/31cfee01560e109bcca57eac86e4969627865feb
 X-GitHub-Login: ThoFrank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Right now each gem is automatically put into $RUBYLIB. This caused some issues for me when I had multiple versions of a gem and different scripts that required different versions of that gem.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216452
-base-commit: d3275974ac960042b7f7e94c4b43cb7045ab481c
+ pkgs/development/ruby-modules/gem/default.nix       | 2 ++
+ pkgs/development/ruby-modules/gem/gem-post-build.rb | 6 ++++--
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
+index dbb9e4f451cc..7764102dde3a 100644
+--- a/pkgs/development/ruby-modules/gem/default.nix
++++ b/pkgs/development/ruby-modules/gem/default.nix
+@@ -46,6 +46,7 @@ lib.makeOverridable (
+ # If you need to apply patches, make sure to set `dontBuild = false`;
+ , dontBuild ? true
+ , dontInstallManpages ? false
++, dontAddToRubylib ? false
+ , propagatedBuildInputs ? []
+ , propagatedUserEnvPkgs ? []
+ , buildFlags ? []
+@@ -87,6 +88,7 @@ stdenv.mkDerivation ((builtins.removeAttrs attrs ["source"]) // {
+   inherit dontBuild;
+   inherit dontStrip;
+   gemType = type;
++  inherit dontAddToRubylib;
+ 
+   nativeBuildInputs = [
+     ruby makeWrapper
+diff --git a/pkgs/development/ruby-modules/gem/gem-post-build.rb b/pkgs/development/ruby-modules/gem/gem-post-build.rb
+index b754f9459861..0fe89950ec95 100644
+--- a/pkgs/development/ruby-modules/gem/gem-post-build.rb
++++ b/pkgs/development/ruby-modules/gem/gem-post-build.rb
+@@ -46,8 +46,10 @@ end
+ # add this gem to the GEM_PATH for dependencies
+ File.open("#{out}/nix-support/setup-hook", "a") do |f|
+   f.puts("addToSearchPath GEM_PATH #{gem_home}")
+-  spec.require_paths.each do |dir|
+-    f.puts("addToSearchPath RUBYLIB #{install_path}/#{dir}")
++  if ENV["dontAddToRubylib"] == "false"
++    spec.require_paths.each do |dir|
++      f.puts("addToSearchPath RUBYLIB #{install_path}/#{dir}")
++    end
+   end
+ end
+ 
