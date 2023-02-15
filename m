@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] searxng: unstable-2022-09-01 -> unstable-2023-03-13, fix build
-Date: Wed, 15 Feb 2023 15:24:58 +0000
-Message-ID: <216335.c1431544445@nixpkgs.nixlore.dev>
-In-Reply-To: <216335@nixpkgs.nixlore.dev>
-References: <216335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spidermonkey_102: 102.1.0 -> 102.8.0; spidermonkey_91: 91.12.0 0 -> 91.13.0
+Date: Wed, 15 Feb 2023 15:25:12 +0000
+Message-ID: <216356.merged.1676474712@nixpkgs.nixlore.dev>
+In-Reply-To: <216356@nixpkgs.nixlore.dev>
+References: <216356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216335#issuecomment-1431544445
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216356
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kranzes did so
-
-In the meantime I tested this on a real deployment and it works again
+Merged into master as 05fe3be94929ce03d16f9872608c6f6ddf0bc353.
