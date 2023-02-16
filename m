@@ -1,44 +1,61 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openocd: 0.11.0 -> 0.12.0
-Date: Thu, 16 Feb 2023 07:35:32 +0000
-Message-ID: <216607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openocd: 0.11.0 -> 0.12.0
+Date: Thu, 16 Feb 2023 07:35:33 +0000
+Message-ID: <216607.patch.59f637dc905a@nixpkgs.nixlore.dev>
+In-Reply-To: <216607@nixpkgs.nixlore.dev>
+References: <216607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216607/commits/59f637dc905a6722e9b6c1b8c55da22876d11b67
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Remove upstreamed patch which now fails to apply.
 
 Fixes https://github.com/NixOS/nixpkgs/issues/190866
-
-[Only build tested.]
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216607
-base-commit: 2d2429bf8a982a8e1a490e2515b2aa21e1f37db7
+ pkgs/development/embedded/openocd/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/embedded/openocd/default.nix b/pkgs/development/embedded/openocd/default.nix
+index c80f5f3dd573..5ffb9071534b 100644
+--- a/pkgs/development/embedded/openocd/default.nix
++++ b/pkgs/development/embedded/openocd/default.nix
+@@ -1,6 +1,5 @@
+ { stdenv
+ , lib
+-, fetchpatch
+ , fetchurl
+ , pkg-config
+ , hidapi
+@@ -11,10 +10,10 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "openocd";
+-  version = "0.11.0";
++  version = "0.12.0";
+   src = fetchurl {
+     url = "mirror://sourceforge/project/${pname}/${pname}/${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "0z8y7mmv0mhn2l5gs3vz6l7cnwak7agklyc7ml33f7gz99rwx8s3";
++    sha256 = "sha256-ryVHiL6Yhh8r2RA/5uYKd07Jaow3R0Tu+Rl/YEMHWvo=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+@@ -22,15 +21,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [ hidapi libftdi1 libusb1 ]
+     ++ lib.optional stdenv.isLinux libgpiod;
+ 
+-  patches = [
+-    # Patch is upstream, so can be removed when OpenOCD 0.12.0 or later is released.
+-    (fetchpatch
+-      {
+-        url = "https://github.com/openocd-org/openocd/commit/cff0e417da58adef1ceef9a63a99412c2cc87ff3.patch";
+-        sha256 = "Xxzf5miWy4S34sbQq8VQdAbY/oqGyhL/AJxiEPRuj3Q=";
+-      })
+-  ];
+-
+   configureFlags = [
+     "--disable-werror"
+     "--enable-jtag_vpi"
