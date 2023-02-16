@@ -1,21 +1,19 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esptool: 4.4 -> 4.5
-Date: Thu, 16 Feb 2023 14:25:55 +0000
-Message-ID: <216397.c1433169293@nixpkgs.nixlore.dev>
-In-Reply-To: <216397@nixpkgs.nixlore.dev>
-References: <216397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/rust/lib: Add `toTargetVendor`
+Date: Thu, 16 Feb 2023 14:32:59 +0000
+Message-ID: <216555.r1301561556@nixpkgs.nixlore.dev>
+In-Reply-To: <216555@nixpkgs.nixlore.dev>
+References: <216555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216397#issuecomment-1433169293
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216555#pullrequestreview-1301561556
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested binary, able to read a chip ID.
+Approved.
 
-Result of `nixpkgs-review pr 216397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thanks!
 
-  1 package built:
-
-- esptool
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
