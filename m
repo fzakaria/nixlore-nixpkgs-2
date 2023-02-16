@@ -1,38 +1,63 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mariadb_1011: init at 10.11.2
-Date: Thu, 16 Feb 2023 21:24:21 +0000
-Message-ID: <216697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mariadb: add more precise EOLs + link
+Date: Thu, 16 Feb 2023 21:24:22 +0000
+Message-ID: <216697.patch.32e59366dbc2@nixpkgs.nixlore.dev>
+In-Reply-To: <216697@nixpkgs.nixlore.dev>
+References: <216697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216697/commits/32e59366dbc261fd8c08f8fcc8e6433273ef3b1d
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Since MariaDB 10.6.x is still supported for >3 years, I'd give it a year or two until we bump the default.
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216697
-base-commit: 92c9c2638c5d730107dea45ac224485e9e44de15
+ pkgs/servers/sql/mariadb/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 11ab668d6378..34c3de338313 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -239,6 +239,7 @@ let
+     };
+ in
+   self: {
++    # see https://mariadb.org/about/#maintenance-policy for EOLs
+     mariadb_104 = self.callPackage generic {
+       # Supported until 2024-06-18
+       version = "10.4.28";
+@@ -254,28 +255,28 @@ in
+       inherit (self.darwin.apple_sdk.frameworks) CoreServices;
+     };
+     mariadb_106 = self.callPackage generic {
+-      # Supported until 2026-07
++      # Supported until 2026-07-06
+       version = "10.6.12";
+       hash = "sha256-PtLrdCnC+uVCPKVcZhdC0QfjUkbxqwwQcJbwxLg5Rjo=";
+       inherit (self.darwin) cctools;
+       inherit (self.darwin.apple_sdk.frameworks) CoreServices;
+     };
+     mariadb_108 = self.callPackage generic {
+-      # Supported until 2023-05. TODO: remove ahead of 23.05 branchoff
++      # Supported until 2023-05-20. TODO: remove ahead of 23.05 branchoff
+       version = "10.8.7";
+       hash = "sha256-A6uqsKMvNTjqZZFbrUBBWf2mHEJE9HZJpC6xdUIGuAI=";
+       inherit (self.darwin) cctools;
+       inherit (self.darwin.apple_sdk.frameworks) CoreServices;
+     };
+     mariadb_109 = self.callPackage generic {
+-      # Supported until 2023-08. TODO: remove ahead of 23.05 branchoff?
++      # Supported until 2023-08-22. TODO: remove ahead of 23.05 branchoff?
+       version = "10.9.5";
+       hash = "sha256-CXYrdcZEuUEukV0w4bJm3tc5ZRf8L9hrvmf+zDcGWtw=";
+       inherit (self.darwin) cctools;
+       inherit (self.darwin.apple_sdk.frameworks) CoreServices;
+     };
+     mariadb_1010 = self.callPackage generic {
+-      # Supported until 2023-11
++      # Supported until 2023-11-17
+       version = "10.10.3";
+       hash = "sha256-DQxF/oUFnY0mxuIp8wQQqLj3KC7C1WVg/JqJMOFO130=";
+       inherit (self.darwin) cctools;
