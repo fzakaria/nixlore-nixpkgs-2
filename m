@@ -1,92 +1,27 @@
-From: "jboynyc" <jboynyc@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.spacy_models.*: add Croatian, Korean, Finnish and Ukrainian language models
-Date: Thu, 16 Feb 2023 16:40:07 +0000
-Message-ID: <215176.c1433379072@nixpkgs.nixlore.dev>
-In-Reply-To: <215176@nixpkgs.nixlore.dev>
-References: <215176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legdur: init at 0.3.0
+Date: Thu, 16 Feb 2023 17:16:04 +0000
+Message-ID: <215172.rc1108791924@nixpkgs.nixlore.dev>
+In-Reply-To: <215172.rc1103697120@nixpkgs.nixlore.dev>
+References: <215172@nixpkgs.nixlore.dev> <215172.rc1103697120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215176#issuecomment-1433379072
-X-GitHub-Login: jboynyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215172#discussion_r1108791924
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The full list of language models after this update is:
+> diff --git a/pkgs/tools/misc/legdur/default.nix b/pkgs/tools/misc/legdur/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  version = "0.3.0";
+> +
+> +  src = fetchCrate {
+> +    inherit pname version;
+> +    sha256 = "sha256-IKwEL5TKDDMX5AunRZI04MNAuv/w1pD39in8+j41P4Q=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-JLiAwgghgaoINEo10My2Tc6vG9iaNL1mOe4fG/udcGw=";
 
-* ca_core_news_lg
-* ca_core_news_md
-* ca_core_news_sm
-* ca_core_news_trf
-* da_core_news_lg
-* da_core_news_md
-* da_core_news_sm
-* da_core_news_trf
-* de_core_news_lg
-* de_core_news_md
-* de_core_news_sm
-* de_dep_news_trf
-* el_core_news_lg
-* el_core_news_md
-* el_core_news_sm
-* en_core_web_lg
-* en_core_web_md
-* en_core_web_sm
-* en_core_web_trf
-* es_core_news_lg
-* es_core_news_md
-* es_core_news_sm
-* es_dep_news_trf
-* fi_core_news_lg
-* fi_core_news_md
-* fi_core_news_sm
-* fr_core_news_lg
-* fr_core_news_md
-* fr_core_news_sm
-* fr_dep_news_trf
-* hr_core_news_lg
-* hr_core_news_md
-* hr_core_news_sm
-* it_core_news_lg
-* it_core_news_md
-* it_core_news_sm
-* ko_core_news_lg
-* ko_core_news_md
-* ko_core_news_sm
-* lt_core_news_lg
-* lt_core_news_md
-* lt_core_news_sm
-* mk_core_news_lg
-* mk_core_news_md
-* mk_core_news_sm
-* nb_core_news_lg
-* nb_core_news_md
-* nb_core_news_sm
-* nl_core_news_lg
-* nl_core_news_md
-* nl_core_news_sm
-* pl_core_news_lg
-* pl_core_news_md
-* pl_core_news_sm
-* pt_core_news_lg
-* pt_core_news_md
-* pt_core_news_sm
-* ro_core_news_lg
-* ro_core_news_md
-* ro_core_news_sm
-* ru_core_news_lg
-* ru_core_news_md
-* ru_core_news_sm
-* sv_core_news_lg
-* sv_core_news_md
-* sv_core_news_sm
-* uk_core_news_lg
-* uk_core_news_md
-* uk_core_news_sm
-* uk_core_news_trf
-* xx_ent_wiki_sm
-* xx_sent_ud_sm                                                                                                                                               
-* zh_core_web_lg                                                                                                                                              
-* zh_core_web_md                                                                                                                                              
-* zh_core_web_sm                                                                                                                                              
-* zh_core_web_trf
+Using `cargoHash` instead.
