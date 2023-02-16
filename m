@@ -1,31 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] hatch: Disable failing test
-Date: Thu, 16 Feb 2023 18:51:57 +0000
-Message-ID: <216674.patch.d337d7e1f453@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python310Packages.gruut: Relax networkx constraints
+Date: Thu, 16 Feb 2023 18:51:58 +0000
+Message-ID: <216674.patch.6d34d4fe7183@nixpkgs.nixlore.dev>
 In-Reply-To: <216674@nixpkgs.nixlore.dev>
 References: <216674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/d337d7e1f45362169f895e30df168d6bfa952a36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/6d34d4fe7183d8d40ca54c26a63139c06aef2aca
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/hatch/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/gruut/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/hatch/default.nix b/pkgs/development/tools/hatch/default.nix
-index f7604220f3aa..026aa6f2fc30 100644
---- a/pkgs/development/tools/hatch/default.nix
-+++ b/pkgs/development/tools/hatch/default.nix
-@@ -63,6 +63,8 @@ python3.pkgs.buildPythonApplication rec {
-     "test_editable_pth"
-     # AssertionError: assert len(extract_installed_requirements(output.splitlines())) > 0
-     "test_creation_allow_system_packages"
-+    # Formatting changes with pygments 2.14.0
-+    "test_create_necessary_directories"
-   ] ++ lib.optionals stdenv.isDarwin [
-     # https://github.com/NixOS/nixpkgs/issues/209358
-     "test_scripts_no_environment"
+diff --git a/pkgs/development/python-modules/gruut/default.nix b/pkgs/development/python-modules/gruut/default.nix
+index 0038a85a3cbb..abe3085ca77d 100644
+--- a/pkgs/development/python-modules/gruut/default.nix
++++ b/pkgs/development/python-modules/gruut/default.nix
+@@ -46,9 +46,9 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace requirements.txt \
+-      --replace "dateparser~=1.0.0" "dateparser" \
+       --replace "gruut_lang_en~=2.0.0" "gruut_lang_en" \
+-      --replace "jsonlines~=1.2.0" "jsonlines"
++      --replace "jsonlines~=1.2.0" "jsonlines" \
++      --replace "networkx>=2.5.0,<3.0.0" "networkx"
+   '';
+ 
+   propagatedBuildInputs = [
