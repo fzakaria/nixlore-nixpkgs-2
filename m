@@ -1,15 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "dark-ether" <dark-ether@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] cargo-binstall: 1.29.0 -> 1.30.0
-Date: Sun, 13 Dec 2026 00:46:17 +0000
-Message-ID: <601610.merged.1797122777@nixpkgs.nixlore.dev>
-In-Reply-To: <601610@nixpkgs.nixlore.dev>
-References: <601610@nixpkgs.nixlore.dev>
+Subject: pkgs.cabal2nix: build against latest Cabal(-syntax) version to support newer syntax
+Date: Thu, 16 Feb 2023 11:00:12 +0000
+Message-ID: <232423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601610
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232423
+X-GitHub-Login: dark-ether
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 9ba6b75a871b82c535a5fcd0f0d729f6c422cb76.
+when creating a project via cabal init -n it generates the cabal file with the latest version of the cabal standard. when running cabal 2nix in with a cabal file generated this way it doesn't produce a nix derivation
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/232423
