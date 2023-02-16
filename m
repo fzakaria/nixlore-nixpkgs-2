@@ -1,15 +1,22 @@
-From: "lasers" <lasers@users.noreply.github.com>
+From: "garaiza-93" <garaiza-93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xemu: init at 0.7.84
-Date: Thu, 16 Feb 2023 03:05:36 +0000
-Message-ID: <216528.r1300683734@nixpkgs.nixlore.dev>
-In-Reply-To: <216528@nixpkgs.nixlore.dev>
-References: <216528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tokyo-night-gtk: init at 2023.01.17
+Date: Thu, 16 Feb 2023 03:22:34 +0000
+Message-ID: <216098.rc1107964743@nixpkgs.nixlore.dev>
+In-Reply-To: <216098.rc1107899947@nixpkgs.nixlore.dev>
+References: <216098@nixpkgs.nixlore.dev> <216098.rc1107899947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216528#pullrequestreview-1300683734
-X-GitHub-Login: lasers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216098#discussion_r1107964743
+X-GitHub-Login: garaiza-93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/data/themes/tokyo-night-gtk/default.nix b/pkgs/data/themes/tokyo-night-gtk/default.nix
+> @@ -0,0 +1,39 @@
+> +{ lib
+> +, stdenvNoCC
+> +, fetchFromGitHub
+> +, gnome-themes-extra
+
+done
