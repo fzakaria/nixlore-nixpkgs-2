@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] librewolf: 109.0.1-2 -> 110.0-1
-Date: Thu, 16 Feb 2023 16:36:28 +0000
-Message-ID: <216656.merged.1676565388@nixpkgs.nixlore.dev>
-In-Reply-To: <216656@nixpkgs.nixlore.dev>
-References: <216656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests: sensible test timeouts
+Date: Thu, 16 Feb 2023 16:36:37 +0000
+Message-ID: <216658.r1301856493@nixpkgs.nixlore.dev>
+In-Reply-To: <216658@nixpkgs.nixlore.dev>
+References: <216658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216656
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216658#pullrequestreview-1301856493
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as a69cb7bf6529c7f1deea1e425709871b88131fc5.
+Approved.
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
