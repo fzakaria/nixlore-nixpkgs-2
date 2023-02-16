@@ -1,15 +1,15 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: xemu
-Date: Wed, 15 Feb 2023 21:32:11 +0000
-Message-ID: <214348.c1432062133@nixpkgs.nixlore.dev>
-In-Reply-To: <214348@nixpkgs.nixlore.dev>
-References: <214348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport: 11.2.3 -> 11.3.4
+Date: Thu, 16 Feb 2023 18:29:29 +0000
+Message-ID: <214425.c1433530613@nixpkgs.nixlore.dev>
+In-Reply-To: <214425@nixpkgs.nixlore.dev>
+References: <214425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214348#issuecomment-1432062133
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214425#issuecomment-1433530613
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got the version stuff to work, also added a desktop item
+Updated to 11.3.4 which fixes the webpack issue, ofborg passed, should be good to go.
