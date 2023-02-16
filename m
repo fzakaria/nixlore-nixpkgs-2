@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "delan" <delan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: fix cross
-Date: Thu, 16 Feb 2023 11:26:03 +0000
-Message-ID: <216596.c1432939541@nixpkgs.nixlore.dev>
-In-Reply-To: <216596@nixpkgs.nixlore.dev>
-References: <216596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer{,-bin}: 2022.1228.0 -> 2023.207.0
+Date: Thu, 16 Feb 2023 11:35:36 +0000
+Message-ID: <216575.c1432950421@nixpkgs.nixlore.dev>
+In-Reply-To: <216575@nixpkgs.nixlore.dev>
+References: <216575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216596#issuecomment-1432939541
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216575#issuecomment-1432950421
+X-GitHub-Login: delan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting a while before merging, also cc @zowoq to see if there are better/generalized solutions.
+@thiagokokada ahh i wasn’t aware it affected that, next time i will separate the commits :)
