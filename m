@@ -1,42 +1,54 @@
-From: "dixslyf" <dixslyf@users.noreply.github.com>
+From: "Dixon Sean Low Yan Feng" <dixonseanlow@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vimPlugins.nvim-ufo: init at 2023-02-03, vimPlugins.promise-async: init at 2023-02-01
-Date: Thu, 16 Feb 2023 04:21:47 +0000
-Message-ID: <216585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins.promise-async: init at 2023-02-01
+Date: Thu, 16 Feb 2023 04:21:48 +0000
+Message-ID: <216585.patch.da1ff3f93c24@nixpkgs.nixlore.dev>
+In-Reply-To: <216585@nixpkgs.nixlore.dev>
+References: <216585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216585/commits/da1ff3f93c24fe5d91b48c3ebacb30d7fa465f45
 X-GitHub-Login: dixslyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/kevinhwang91/nvim-ufo
-
-`nvim-ufo` has a dependency on `promise-async`: https://github.com/kevinhwang91/promise-async, so I added that as well.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216585
-base-commit: 063272c0d839f614d574af5d97338f185a430876
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 739342fc2a45..9ee5ccc99aa9 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -7018,6 +7018,18 @@ final: prev:
+     meta.homepage = "https://github.com/ahmedkhalf/project.nvim/";
+   };
+ 
++  promise-async = buildVimPluginFrom2Nix {
++    pname = "promise-async";
++    version = "2023-02-01";
++    src = fetchFromGitHub {
++      owner = "kevinhwang91";
++      repo = "promise-async";
++      rev = "7fa127fa80e7d4d447e0e2c78e99af4355f4247b";
++      sha256 = "12d7l5b79fj4lpd3gfjqrmy6ffh06cxsr13vaw29rjif57wf0f53";
++    };
++    meta.homepage = "https://github.com/kevinhwang91/promise-async/";
++  };
++
+   psc-ide-vim = buildVimPluginFrom2Nix {
+     pname = "psc-ide-vim";
+     version = "2021-05-31";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 08b63e40389c..07e1e53e556d 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -590,6 +590,7 @@ https://github.com/andweeb/presence.nvim/,,
+ https://github.com/sotte/presenting.vim/,,
+ https://github.com/vim-scripts/prev_indent/,,
+ https://github.com/ahmedkhalf/project.nvim/,,
++https://github.com/kevinhwang91/promise-async/,HEAD,
+ https://github.com/frigoeu/psc-ide-vim/,,
+ https://github.com/purescript-contrib/purescript-vim/,,
+ https://github.com/python-mode/python-mode/,,
