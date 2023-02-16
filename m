@@ -1,22 +1,29 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "lasers" <lasers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mpv_inhibit_gnome as part of mpv
-Date: Thu, 16 Feb 2023 02:45:52 +0000
-Message-ID: <216455.c1432404765@nixpkgs.nixlore.dev>
-In-Reply-To: <216455@nixpkgs.nixlore.dev>
-References: <216455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: init at 0.7.84
+Date: Thu, 16 Feb 2023 03:05:32 +0000
+Message-ID: <216528.rc1107957849@nixpkgs.nixlore.dev>
+In-Reply-To: <216528.patch.379bb7c2afe2@nixpkgs.nixlore.dev>
+References: <216528@nixpkgs.nixlore.dev> <216528.patch.379bb7c2afe2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216455#issuecomment-1432404765
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216528#discussion_r1107957849
+X-GitHub-Login: lasers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it is a "bugfix".
+> diff --git a/pkgs/applications/emulators/xemu/default.nix b/pkgs/applications/emulators/xemu/default.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +    done
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://xemu.app/";
+> +    description = "Original xbox emulator";
 
-It is a plugin, and you are free to include it or not to your particular setup.
-
-- Do you use GNOME? Include it in your list of mpv plugins.
-- Don't you use GNOME? One plugin less to worry.
-
-Or there is another thing we are not catching here?
+```suggestion
+    description = "Original Xbox emulator";
+```
