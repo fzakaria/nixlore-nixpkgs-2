@@ -1,26 +1,15 @@
-From: "camillemndn" <camillemndn@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonixd: package icon and desktop file
-Date: Thu, 16 Feb 2023 12:00:35 +0000
-Message-ID: <216629.rc1108378530@nixpkgs.nixlore.dev>
-In-Reply-To: <216629.rc1108370762@nixpkgs.nixlore.dev>
-References: <216629@nixpkgs.nixlore.dev> <216629.rc1108370762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteto: 2.12.0 -> 2.12.1
+Date: Thu, 16 Feb 2023 12:18:11 +0000
+Message-ID: <216619.merged.1676549891@nixpkgs.nixlore.dev>
+In-Reply-To: <216619@nixpkgs.nixlore.dev>
+References: <216619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216629#discussion_r1108378530
-X-GitHub-Login: camillemndn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216619
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/sonixd/default.nix b/pkgs/applications/audio/sonixd/default.nix
-> @@ -19,9 +19,9 @@ appimageTools.wrapType2 rec {
->      mv $out/bin/${pname}-${version} $out/bin/${pname}
->  
->      install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
-> -
-> -    install -m 444 -D ${appimageContents}/${pname}.png \
-> -      $out/share/icons/hicolor/1024x1024/apps/${pname}.png
-> +    substituteInPlace $out/share/applications/${pname}.desktop \
-> +      --replace 'Exec=AppRun' 'Exec=${pname}'
-
-You're right! Thank you I think it is fixed now.
+Merged into master as 8c66bd1b68f4708c90dcc97c6f7052a5a7b33257.
