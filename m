@@ -1,48 +1,80 @@
-From: "SharzyL" <SharzyL@users.noreply.github.com>
+From: "SharzyL" <me@sharzy.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ghostscript: wrap binaries to add correct PATH
-Date: Thu, 16 Feb 2023 17:15:31 +0000
-Message-ID: <216666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ghostscript: wrap binaries to add correct PATH
+Date: Thu, 16 Feb 2023 17:15:32 +0000
+Message-ID: <216666.patch.d157f42be374@nixpkgs.nixlore.dev>
+In-Reply-To: <216666@nixpkgs.nixlore.dev>
+References: <216666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216666/commits/d157f42be37492c8a6277c8a58cc8187192ca88a
 X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-For scripts in `${ghostscript}/bin`, they are not properly wrapped to put the binaries in PATH. When running them without packages in PATH, the scripts complain command not found. For example,
-```
-env -i nix shell p#ghostscript_headless -c ps2pdf
-/nix/store/qg3n3ncn0hsi94ljr20m7f5w4kpxhqxg-ghostscript-9.56.1/bin/ps2pdf: line 8: dirname: command not found
-/nix/store/qg3n3ncn0hsi94ljr20m7f5w4kpxhqxg-ghostscript-9.56.1/bin/ps2pdf14: line 3: dirname: command not found
-/nix/store/qg3n3ncn0hsi94ljr20m7f5w4kpxhqxg-ghostscript-9.56.1/bin/ps2pdfwr: line 7: dirname: command not found
-/nix/store/qg3n3ncn0hsi94ljr20m7f5w4kpxhqxg-ghostscript-9.56.1/bin/ps2pdfwr: line 24: basename: command not found
-```
-We wrapped these binaries to prefix the necessary packages to PATH.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216666
-base-commit: fc5804e55d0172bffc2255b0cdfa734b7abfadc0
+ pkgs/misc/ghostscript/default.nix | 30 ++++++++++++++++++++++++++++--
+ 1 file changed, 28 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
+index 2588e7e9140a..bc83b5d0f6ca 100644
+--- a/pkgs/misc/ghostscript/default.nix
++++ b/pkgs/misc/ghostscript/default.nix
+@@ -34,6 +34,13 @@
+ , lilypond
+ , pstoedit
+ , python3
++
++, makeWrapper
++, coreutils
++, gnused
++, which
++, gawk
++, texlive
+ }:
+ 
+ let
+@@ -57,6 +64,7 @@ let
+       mv -v * "$out/"
+     '';
+   };
++  dvips = texlive.combine { inherit (texlive) scheme-infraonly dvips; };
+ 
+ in
+ stdenv.mkDerivation rec {
+@@ -81,7 +89,7 @@ stdenv.mkDerivation rec {
+     buildPackages.stdenv.cc
+   ];
+ 
+-  nativeBuildInputs = [ pkg-config autoconf zlib ]
++  nativeBuildInputs = [ pkg-config autoconf zlib makeWrapper ]
+     ++ lib.optional cupsSupport cups;
+ 
+   buildInputs = [
+@@ -139,7 +147,25 @@ stdenv.mkDerivation rec {
+ 
+   # dynamic library name only contains maj.min, eg. '9.53'
+   dylib_version = lib.versions.majorMinor version;
+-  preFixup = lib.optionalString stdenv.isDarwin ''
++  preFixup = ''
++    for bin in $out/bin/{eps2eps,gsbj,gsdj,gsdj500,gslj,gslp,gsnd,printafm,pphs,pdf2ps} $out/bin/pf* ; do
++      wrapProgram $bin --prefix PATH : ${lib.makeBinPath [ coreutils ]}
++    done
++
++    for bin in $out/bin/ps2* ; do
++      wrapProgram $bin --prefix PATH : ${lib.makeBinPath [ coreutils ]}:$out/bin
++    done
++
++    wrapProgram $out/bin/pdf2dsc --prefix PATH : ${lib.makeBinPath [ coreutils gnused ]}
++    wrapProgram $out/bin/lprsetup.sh --prefix PATH : ${lib.makeBinPath [ coreutils which gawk ]}:$out/bin
++
++    substituteInPlace $out/bin/unix-lpr.sh \
++      --replace "PATH=/bin:/usr/bin:/usr/ucb:/usr/etc" ""
++    wrapProgram $out/bin/unix-lpr.sh --prefix PATH : ${lib.makeBinPath [ coreutils gnused ]}:$out/bin
++
++    wrapProgram $out/bin/dvipdf --prefix PATH : ${lib.makeBinPath [ coreutils dvips ]}:$out/bin
++
++  '' + lib.optionalString stdenv.isDarwin ''
+     install_name_tool -change libgs.dylib.$dylib_version $out/lib/libgs.dylib.$dylib_version $out/bin/gs
+   '';
+ 
