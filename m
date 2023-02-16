@@ -1,19 +1,17 @@
-From: "lasers" <lasers@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xemu: init at 0.7.84
-Date: Thu, 16 Feb 2023 21:18:13 +0000
-Message-ID: <216528.r1302292859@nixpkgs.nixlore.dev>
-In-Reply-To: <216528@nixpkgs.nixlore.dev>
-References: <216528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arpack: 3.8.0 -> 3.9.1
+Date: Thu, 16 Feb 2023 21:28:49 +0000
+Message-ID: <216404.c1433737476@nixpkgs.nixlore.dev>
+In-Reply-To: <216404@nixpkgs.nixlore.dev>
+References: <216404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216528#pullrequestreview-1302292859
-X-GitHub-Login: lasers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216404#issuecomment-1433737476
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> configure: error: libhpdf library not foun
 
-Fix title + commit `xemu: init at 0.7.83`. We at 84.
-
-Also, I opened an issue at xemu too about lack of generated build information files.
+The same happens on master.
