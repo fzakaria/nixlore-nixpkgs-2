@@ -1,17 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtrack: 2021.4.35970 -> 2022.3.65371
-Date: Thu, 16 Feb 2023 16:56:28 +0000
-Message-ID: <216643.r1301902336@nixpkgs.nixlore.dev>
-In-Reply-To: <216643@nixpkgs.nixlore.dev>
-References: <216643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos/jellyseerr: init"
+Date: Thu, 16 Feb 2023 16:58:30 +0000
+Message-ID: <216664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216643#pullrequestreview-1301902336
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216664
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Reverts NixOS/nixpkgs#216100. it depends on another PR that wasn't merged yet. let's not leave a module around that doesn't eval, and put it back when #216037 makes it in.
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216664
+base-commit: 36a944b21676b0e412637a48f3c232ab2373d705
