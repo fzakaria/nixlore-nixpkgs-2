@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtrack: 2021.4.35970 -> 2022.3.65371
-Date: Thu, 16 Feb 2023 22:35:36 +0000
-Message-ID: <216643.c1433814364@nixpkgs.nixlore.dev>
-In-Reply-To: <216643@nixpkgs.nixlore.dev>
-References: <216643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vaultwarden.webvault: build from source
+Date: Thu, 16 Feb 2023 22:39:35 +0000
+Message-ID: <216583.c1433822991@nixpkgs.nixlore.dev>
+In-Reply-To: <216583@nixpkgs.nixlore.dev>
+References: <216583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216643#issuecomment-1433814364
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216583#issuecomment-1433822991
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #216709
+I removed the webvault bump because
+
+> Be aware that the latest vaultwarden release is not always forward-compatible with the latest web-vault version, so you might want to [use an older version](https://github.com/dani-garcia/bw_web_builds/releases) of vaultwarden-web to ensure compatibility.
+
+https://github.com/dani-garcia/vaultwarden/wiki/Third-party-packages#unofficial-packaging-status
