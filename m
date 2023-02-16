@@ -1,47 +1,40 @@
-From: "lom" <legendofmiracles@protonmail.com>
+From: "welteki" <welteki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wiki-tui: 0.6.1 -> 0.6.3
-Date: Thu, 16 Feb 2023 23:46:36 +0000
-Message-ID: <216722.patch.5fc03b04a15b@nixpkgs.nixlore.dev>
-In-Reply-To: <216722@nixpkgs.nixlore.dev>
-References: <216722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] faas-cli: 0.15.4 -> 0.15.9
+Date: Thu, 16 Feb 2023 23:57:50 +0000
+Message-ID: <216723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216722/commits/5fc03b04a15b5743f0bb9fcc1a5194a5db376ad4
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216723
+X-GitHub-Login: welteki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/wiki-tui/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/misc/wiki-tui/default.nix b/pkgs/misc/wiki-tui/default.nix
-index 9131f66491d5..332577489faf 100644
---- a/pkgs/misc/wiki-tui/default.nix
-+++ b/pkgs/misc/wiki-tui/default.nix
-@@ -10,13 +10,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wiki-tui";
--  version = "0.6.1";
-+  version = "0.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "Builditluc";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-WiyRBF3rWLpOZ8mxT89ImRL++Oq9+b88oSKjr4tzCGs=";
-+    hash = "sha256-vBfD5SQnVx/UqRoyGJc4PINW/wKuHjpiUEz3WiRCR9A=";
-   };
- 
-   nativeBuildInputs = [
-@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage rec {
-     Security
-   ];
- 
--  cargoHash = "sha256-R9xxIDqkU7FeulpD7PUM6aHgA67PVgqxHKYtdrjdaUo=";
-+  cargoHash = "sha256-xbjUdQs2t+cjplAlNVRN1Zw5CeAYv4+ir4Pvrt+/n9k=";
- 
-   meta = with lib; {
-     description = "A simple and easy to use Wikipedia Text User Interface";
+https://github.com/openfaas/faas-cli/releases/tag/0.15.9
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216723
+base-commit: e95204260063aa90718a94eaccac3591a5c64469
