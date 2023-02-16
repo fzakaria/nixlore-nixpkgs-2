@@ -1,69 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vaultwarden.updateScript: make compatible with webvault built from source
-Date: Thu, 16 Feb 2023 04:15:51 +0000
-Message-ID: <216583.patch.fa644ef34324@nixpkgs.nixlore.dev>
-In-Reply-To: <216583@nixpkgs.nixlore.dev>
-References: <216583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] GNOME updates
+Date: Thu, 16 Feb 2023 04:18:08 +0000
+Message-ID: <216584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216583/commits/fa644ef3432452feaa753bf569acbdbbb905df99
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216584
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/vaultwarden/update.nix   | 11 +++++++++--
- pkgs/tools/security/vaultwarden/webvault.nix |  5 ++++-
- 2 files changed, 13 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/security/vaultwarden/update.nix b/pkgs/tools/security/vaultwarden/update.nix
-index 0fc4b45a1296..44af26ada0d8 100644
---- a/pkgs/tools/security/vaultwarden/update.nix
-+++ b/pkgs/tools/security/vaultwarden/update.nix
-@@ -1,5 +1,7 @@
- { writeShellScript
- , lib
-+, nix
-+, nix-prefetch-git
- , nix-update
- , curl
- , git
-@@ -9,7 +11,7 @@
- }:
- 
- writeShellScript "update-vaultwarden" ''
--  PATH=${lib.makeBinPath [ curl git gnugrep gnused jq nix-update ]}
-+  PATH=${lib.makeBinPath [ curl git gnugrep gnused jq nix nix-prefetch-git nix-update ]}
- 
-   set -euxo pipefail
- 
-@@ -17,6 +19,11 @@ writeShellScript "update-vaultwarden" ''
-   nix-update "vaultwarden" --version "$VAULTWARDEN_VERSION"
- 
-   URL="https://raw.githubusercontent.com/dani-garcia/vaultwarden/''${VAULTWARDEN_VERSION}/docker/Dockerfile.j2"
--  WEBVAULT_VERSION=$(curl --silent "$URL" | grep "set vault_version" | sed -E "s/.*\"([^\"]+)\".*/\\1/")
-+  WEBVAULT_VERSION=$(curl --silent "$URL" | grep "set vault_version" | sed -E "s/.*\"v([^\"]+)\".*/\\1/")
-+  old_hash_bw=$(nix --extra-experimental-features nix-command eval -f default.nix --raw vaultwarden.webvault.src.outputHash)
-+  old_hash_vw=$(nix --extra-experimental-features nix-command eval -f default.nix --raw vaultwarden.webvault.bw_web_builds.outputHash)
-+  new_hash_bw=$(nix --extra-experimental-features nix-command hash to-sri --type sha256 $(nix-prefetch-git https://github.com/bitwarden/clients.git --rev "web-v$WEBVAULT_VERSION" | jq --raw-output ".sha256"))
-+  new_hash_vw=$(nix --extra-experimental-features nix-command hash to-sri --type sha256 $(nix-prefetch-git https://github.com/dani-garcia/bw_web_builds.git --rev "v$WEBVAULT_VERSION" | jq --raw-output ".sha256"))
-+  sed -e "s#$old_hash_bw#$new_hash_bw#" -e "s#$old_hash_vw#$new_hash_vw#" -i pkgs/tools/security/vaultwarden/webvault.nix
-   nix-update "vaultwarden.webvault" --version "$WEBVAULT_VERSION"
- ''
-diff --git a/pkgs/tools/security/vaultwarden/webvault.nix b/pkgs/tools/security/vaultwarden/webvault.nix
-index 4e25c6f572fe..28b60517ad65 100644
---- a/pkgs/tools/security/vaultwarden/webvault.nix
-+++ b/pkgs/tools/security/vaultwarden/webvault.nix
-@@ -58,7 +58,10 @@ in buildNpmPackage' {
-     runHook postInstall
-   '';
- 
--  passthru.tests = nixosTests.vaultwarden;
-+  passthru = {
-+    inherit bw_web_builds;
-+    tests = nixosTests.vaultwarden;
-+  };
- 
-   meta = with lib; {
-     description = "Integrates the web vault into vaultwarden";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of gnome-console and gnome-control-center, verified `${pkgs.gnome.rygel}/etc/rygel.conf` exists
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216584
+base-commit: 063272c0d839f614d574af5d97338f185a430876
