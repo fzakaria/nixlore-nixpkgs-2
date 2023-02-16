@@ -1,30 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python310Packages.zwave-js-server-python: add changelog to meta
-Date: Thu, 16 Feb 2023 18:51:14 +0000
-Message-ID: <216674.patch.e0deabfaa56a@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python310Packages.prometheus-client: add changelog to meta
+Date: Thu, 16 Feb 2023 18:51:15 +0000
+Message-ID: <216674.patch.24c9d800c13f@nixpkgs.nixlore.dev>
 In-Reply-To: <216674@nixpkgs.nixlore.dev>
 References: <216674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/e0deabfaa56a936b78831e32bfd2a2d8af2b447a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/24c9d800c13f97a781326ed0abbcb3aeeb01c7a8
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zwave-js-server-python/default.nix            | 1 +
+ pkgs/development/python-modules/prometheus-client/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/zwave-js-server-python/default.nix b/pkgs/development/python-modules/zwave-js-server-python/default.nix
-index ca8b65b34137..d4c1ebea5107 100644
---- a/pkgs/development/python-modules/zwave-js-server-python/default.nix
-+++ b/pkgs/development/python-modules/zwave-js-server-python/default.nix
-@@ -41,6 +41,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/prometheus-client/default.nix b/pkgs/development/python-modules/prometheus-client/default.nix
+index 029e094d1b3f..0d6c6bb58d8c 100644
+--- a/pkgs/development/python-modules/prometheus-client/default.nix
++++ b/pkgs/development/python-modules/prometheus-client/default.nix
+@@ -30,6 +30,7 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "Python wrapper for zwave-js-server";
-     homepage = "https://github.com/home-assistant-libs/zwave-js-server-python";
-+    changelog = "https://github.com/home-assistant-libs/zwave-js-server-python/releases/tag/${version}";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ fab ];
+     description = "Prometheus instrumentation library for Python applications";
+     homepage = "https://github.com/prometheus/client_python";
++    changelog = "https://github.com/prometheus/client_python/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ ];
    };
