@@ -1,15 +1,20 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpc-qt: 22.02 -> 23.02
-Date: Thu, 16 Feb 2023 20:58:55 +0000
-Message-ID: <216672.merged.1676581135@nixpkgs.nixlore.dev>
-In-Reply-To: <216672@nixpkgs.nixlore.dev>
-References: <216672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] puddletag: fix wrapping
+Date: Thu, 16 Feb 2023 20:59:26 +0000
+Message-ID: <216693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216672
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216693
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e50c431ad49506aef2fde8d2ad693bff9469c81.
+Bot-based backport to `release-22.11`, triggered by a label in #213707.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216693
+base-commit: fd00212f449f62cf5ec51dc782dae36572142140
