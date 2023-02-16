@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packagess Replace checkInputs with nativeCheckInputs
-Date: Thu, 16 Feb 2023 07:59:47 +0000
-Message-ID: <216310.c1432669687@nixpkgs.nixlore.dev>
-In-Reply-To: <216310@nixpkgs.nixlore.dev>
-References: <216310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.87.0 -> 7.88.0
+Date: Thu, 16 Feb 2023 08:00:27 +0000
+Message-ID: <216454.c1432670601@nixpkgs.nixlore.dev>
+In-Reply-To: <216454@nixpkgs.nixlore.dev>
+References: <216454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216310#issuecomment-1432669687
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216454#issuecomment-1432670601
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In principle we would want the test runners and hooks to be `nativeCheckInputs` and libraries under test to be `checkInputs`, the same as we do for regular tools and libraries when cross-compiling. However, consider e.g. `pytest`. The runner/hook need to be `nativeCheckInputs`, however, since the tests also import `pytest` we would want `pytest` to be a `checkInput` as well.
+It seems this upgrade has caused some issues for other distributions https://lore.kernel.org/distributions/e3306ab8-3656-3128-40f8-f76e6871a3a3@footclan.ninja/T/#u
 
-Before going here we probably need to work out how we're going to handle `PYTHONPATH`. For regular `PATH` we also have `HOST_PATH`. Maybe we need the same here, I don't know.
+Alpine reverted https://github.com/curl/curl/commit/8c762f59983a3e9e2b80fdb34aa5e08f1d9a1c7d in their package.
