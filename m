@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.formulaic: init at 0.5.2
-Date: Thu, 16 Feb 2023 21:25:29 +0000
-Message-ID: <215155.rc1109038310@nixpkgs.nixlore.dev>
-In-Reply-To: <215155.patch.77517e108168@nixpkgs.nixlore.dev>
-References: <215155@nixpkgs.nixlore.dev> <215155.patch.77517e108168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add LTS version of GnuPG and update libgcrypt to latest LTS version
+Date: Thu, 16 Feb 2023 21:26:50 +0000
+Message-ID: <215109.c1433735100@nixpkgs.nixlore.dev>
+In-Reply-To: <215109@nixpkgs.nixlore.dev>
+References: <215109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215155#discussion_r1109038310
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215109#issuecomment-1433735100
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4672,6 +4674,8 @@ self: super: with self; {
->  
->    intellifire4py = callPackage ../development/python-modules/intellifire4py { };
->  
-> +  interface_meta = callPackage ../development/python-modules/interface_meta { };
-
-```suggestion
-  interface-meta = callPackage ../development/python-modules/interface-meta { };
-```
+Friendly ping to @lsix, @vrthra, @fpletz about whether you may have more context about the [commented tests](ttps://github.com/NixOS/nixpkgs/pull/215109/files#diff-c0bb3e8e8b06eb65026e7344e056ac3509ce758d8f9f61fa451d04287668700eR13) and whether they can be removed or need to be updated.
