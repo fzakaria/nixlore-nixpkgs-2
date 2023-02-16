@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] microcodeIntel: 20221108 -> 20230214
-Date: Thu, 16 Feb 2023 01:17:07 +0000
-Message-ID: <216503.merged.1676510227@nixpkgs.nixlore.dev>
-In-Reply-To: <216503@nixpkgs.nixlore.dev>
-References: <216503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ihp-new: 1.0.0 -> 1.0.1
+Date: Thu, 16 Feb 2023 01:22:23 +0000
+Message-ID: <216458.merged.1676510543@nixpkgs.nixlore.dev>
+In-Reply-To: <216458@nixpkgs.nixlore.dev>
+References: <216458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216458
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 2b4b304d80e8e98277ce7ed80f5d4af7a1fc9ee1.
+Merged into master as fa466fdf3bac020e51d1283b99b526b3df9dd56f.
