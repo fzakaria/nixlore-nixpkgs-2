@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-mockery: 2.18.0 -> 2.20.0
-Date: Thu, 16 Feb 2023 11:01:51 +0000
-Message-ID: <216563.merged.1676545311@nixpkgs.nixlore.dev>
-In-Reply-To: <216563@nixpkgs.nixlore.dev>
-References: <216563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: fix cross
+Date: Thu, 16 Feb 2023 11:06:10 +0000
+Message-ID: <216596.c1432912295@nixpkgs.nixlore.dev>
+In-Reply-To: <216596@nixpkgs.nixlore.dev>
+References: <216596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216563
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216596#issuecomment-1432912295
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 668020df847b3a5dfec06666de27011143378fac.
+@ofborg build pkgsCross.aarch64-multiplatform.syncthing
