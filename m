@@ -1,15 +1,21 @@
-From: "delan" <delan@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer{,-bin}: 2022.1228.0 -> 2023.207.0
-Date: Thu, 16 Feb 2023 14:56:18 +0000
-Message-ID: <216575.c1433213846@nixpkgs.nixlore.dev>
-In-Reply-To: <216575@nixpkgs.nixlore.dev>
-References: <216575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docs: Building a stdenv package in nix-shell
+Date: Thu, 16 Feb 2023 14:57:50 +0000
+Message-ID: <216650.r1301617951@nixpkgs.nixlore.dev>
+In-Reply-To: <216650@nixpkgs.nixlore.dev>
+References: <216650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216575#issuecomment-1433213846
-X-GitHub-Login: delan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216650#pullrequestreview-1301617951
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thiagokokada thank you for the thorough explanation!
+Approved.
+
+Perfect. Let's remove that sample from the Nix manual then. Feel free to PR.
+
+Terminal docs is an entirely separate issue.
+
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
