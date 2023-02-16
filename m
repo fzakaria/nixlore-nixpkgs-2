@@ -1,39 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python310Packages.requests_ntlm: normalize pname
-Date: Thu, 16 Feb 2023 18:51:41 +0000
-Message-ID: <216674.patch.164e1f16033b@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python310Packages.snitun: add changelog to meta
+Date: Thu, 16 Feb 2023 18:51:42 +0000
+Message-ID: <216674.patch.f158cca1b820@nixpkgs.nixlore.dev>
 In-Reply-To: <216674@nixpkgs.nixlore.dev>
 References: <216674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/164e1f16033b67eaf3fc41d4a5371023e6934bb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/f158cca1b820fcdf89694d94ee6cc4aa6526377a
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/requests_ntlm/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/snitun/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/requests_ntlm/default.nix b/pkgs/development/python-modules/requests_ntlm/default.nix
-index 25db5eaddec3..43a002e1e19e 100644
---- a/pkgs/development/python-modules/requests_ntlm/default.nix
-+++ b/pkgs/development/python-modules/requests_ntlm/default.nix
-@@ -8,13 +8,14 @@
- }:
+diff --git a/pkgs/development/python-modules/snitun/default.nix b/pkgs/development/python-modules/snitun/default.nix
+index 5907260c53c0..a2e9385d7249 100644
+--- a/pkgs/development/python-modules/snitun/default.nix
++++ b/pkgs/development/python-modules/snitun/default.nix
+@@ -43,6 +43,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "snitun" ];
  
- buildPythonPackage rec {
--  pname = "requests_ntlm";
-+  pname = "requests-ntlm";
-   version = "1.2.0";
- 
-   format = "pyproject";
- 
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "requests_ntlm";
-+    inherit version;
-     hash = "sha256-M8KF9QdOMXy90zjRma+kanwBEy5cER02vUFVNOm5Fqg=";
-   };
- 
+   meta = with lib; {
++    changelog = "https://github.com/NabuCasa/snitun/releases/tag/${version}";
+     homepage = "https://github.com/nabucasa/snitun";
+     description = "SNI proxy with TCP multiplexer";
+     license = licenses.gpl3Only;
