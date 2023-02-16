@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "delan" <delan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: 2023-02-05 -> 2023-02-16
-Date: Thu, 16 Feb 2023 14:54:19 +0000
-Message-ID: <216637.merged.1676559259@nixpkgs.nixlore.dev>
-In-Reply-To: <216637@nixpkgs.nixlore.dev>
-References: <216637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer{,-bin}: 2022.1228.0 -> 2023.207.0
+Date: Thu, 16 Feb 2023 14:56:18 +0000
+Message-ID: <216575.c1433213846@nixpkgs.nixlore.dev>
+In-Reply-To: <216575@nixpkgs.nixlore.dev>
+References: <216575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216637
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216575#issuecomment-1433213846
+X-GitHub-Login: delan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05d550b74b1b3362e6342d8420ce6adbb679de44.
+@thiagokokada thank you for the thorough explanation!
