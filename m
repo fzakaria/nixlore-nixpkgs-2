@@ -1,17 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "soywod" <soywod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] transmission_4: init at 4.0.3
-Date: Thu, 16 Feb 2023 13:18:44 +0000
-Message-ID: <215316.r1301417998@nixpkgs.nixlore.dev>
-In-Reply-To: <215316@nixpkgs.nixlore.dev>
-References: <215316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] himalaya: 0.6.0 -> 0.7.1
+Date: Thu, 16 Feb 2023 13:47:04 +0000
+Message-ID: <215330.c1433114006@nixpkgs.nixlore.dev>
+In-Reply-To: <215330@nixpkgs.nixlore.dev>
+References: <215330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215316#pullrequestreview-1301417998
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215330#issuecomment-1433114006
+X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> @soywod It would be nice if you could enable the notmuch-backend feature
 
-Guess we can just leave the alphabetical Foundation thing as is? *shrug*
+@toastal I pushed sth about cargo features, could you check once again?
