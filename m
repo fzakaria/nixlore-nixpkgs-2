@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hydra: wait for network-online before evaluator start
-Date: Thu, 16 Feb 2023 17:59:37 +0000
-Message-ID: <216451.c1433493301@nixpkgs.nixlore.dev>
-In-Reply-To: <216451@nixpkgs.nixlore.dev>
-References: <216451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_19: 1.19.5 -> 1.19.6
+Date: Thu, 16 Feb 2023 18:22:20 +0000
+Message-ID: <216379.c1433521684@nixpkgs.nixlore.dev>
+In-Reply-To: <216379@nixpkgs.nixlore.dev>
+References: <216379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216451#issuecomment-1433493301
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216379#issuecomment-1433521684
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you make this change in the upstream module as well? It would be good to limit divergence between them.
+It could have easily been part of the original evaluation. Now we build one time with the old go version, one time with the new version, something that could've been prevented, if some communication had happened.
