@@ -1,19 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "khaledhosny" <khaledhosny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mpv_inhibit_gnome as part of mpv
-Date: Thu, 16 Feb 2023 19:33:46 +0000
-Message-ID: <216455.c1433609560@nixpkgs.nixlore.dev>
-In-Reply-To: <216455@nixpkgs.nixlore.dev>
-References: <216455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.11] harfbuzz: add patch for CVE-2023-25193
+Date: Thu, 16 Feb 2023 19:54:05 +0000
+Message-ID: <216513.c1433630548@nixpkgs.nixlore.dev>
+In-Reply-To: <216513@nixpkgs.nixlore.dev>
+References: <216513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216455#issuecomment-1433609560
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216513#issuecomment-1433630548
+X-GitHub-Login: khaledhosny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From https://github.com/Guldoman/mpv_inhibit_gnome#flatpak-support:
-
-> This plugin has been integrated into the [Flatpak release of mpv](https://flathub.org/apps/details/io.mpv.Mpv), so you should already be good to go.
-
-I don't know which distros use Flatpak.
+Generally I suggest updating to the latest release. HarfBuzz is API and ABI stable (major version is bumped based on how significant features are added not backward compatibility, 7.0.0 was planned to be 6.1.0 but felt it had enough new features to warrant a major version).
