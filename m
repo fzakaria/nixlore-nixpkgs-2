@@ -1,17 +1,35 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jdk11_webkit: init
-Date: Thu, 16 Feb 2023 08:31:01 +0000
-Message-ID: <216611.c1432703192@nixpkgs.nixlore.dev>
-In-Reply-To: <216611@nixpkgs.nixlore.dev>
-References: <216611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: fix cross
+Date: Thu, 16 Feb 2023 08:39:22 +0000
+Message-ID: <216596.rc1108165679@nixpkgs.nixlore.dev>
+In-Reply-To: <216596.rc1108065884@nixpkgs.nixlore.dev>
+References: <216596@nixpkgs.nixlore.dev> <216596.rc1108065884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216611#issuecomment-1432703192
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216596#discussion_r1108165679
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somebody on Element suggested using `fetchurl` to get the ZIP and replace it's usage with `file://${icu4c-src}`.
+> diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+> @@ -22,7 +48,9 @@ let
+>  
+>        buildPhase = ''
+>          runHook preBuild
+> -        go run build.go -no-upgrade -version v${version} build ${target}
 
-Sadly I don't know Gradle (or any other Java packaging) to know how to replace the lines responsible https://github.com/openjdk/jfx11u/blob/11.0.19%2B0/build.gradle#L3949-L3950
+Can not confirm:
+
+
+```
+syncthing-armv7l-unknown-linux-gnueabihf> building
+syncthing-armv7l-unknown-linux-gnueabihf> ++ export GOOS=linux GOARCH=amd64
+syncthing-armv7l-unknown-linux-gnueabihf> ++ GOOS=linux
+syncthing-armv7l-unknown-linux-gnueabihf> ++ GOARCH=amd64
+syncthing-armv7l-unknown-linux-gnueabihf> ++ go build build.go
+syncthing-armv7l-unknown-linux-gnueabihf> # runtime/cgo
+syncthing-armv7l-unknown-linux-gnueabihf> armv7l-unknown-linux-gnueabihf-gcc: error: unrecognized command-line option '-m64'
+```
+
+It uses the wrong CC / linker
