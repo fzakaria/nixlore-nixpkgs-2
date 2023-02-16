@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: 2.5.0 -> 2.6.1
-Date: Thu, 16 Feb 2023 01:12:23 +0000
-Message-ID: <213990.merged.1676509943@nixpkgs.nixlore.dev>
-In-Reply-To: <213990@nixpkgs.nixlore.dev>
-References: <213990@nixpkgs.nixlore.dev>
+Subject: Re: retroarchFull - build failure of libretro-picodrive-unstable-2022-12-20
+Date: Thu, 16 Feb 2023 10:15:20 +0000
+Message-ID: <213793.c1432845549@nixpkgs.nixlore.dev>
+In-Reply-To: <213793@nixpkgs.nixlore.dev>
+References: <213793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213990
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213793#issuecomment-1432845549
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as decad3ca226ea4193859e0417cdfe2af8e55db4e.
+https://github.com/NixOS/nixpkgs/pull/216548 was merged, closing this issue.
+
+If this is still a problem feel free to reopen it.
