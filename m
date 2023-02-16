@@ -1,30 +1,49 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/tests/pass-secret-service: fix eval
-Date: Thu, 16 Feb 2023 16:19:22 +0000
-Message-ID: <216658.patch.a456da3490fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tests/quake3: fix eval
+Date: Thu, 16 Feb 2023 16:19:23 +0000
+Message-ID: <216658.patch.84434922bcb7@nixpkgs.nixlore.dev>
 In-Reply-To: <216658@nixpkgs.nixlore.dev>
 References: <216658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216658/commits/a456da3490fc245c908654d6efed64a78b67763e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216658/commits/84434922bcb77dda8bdde7818276dc730cfc0af0
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/pass-secret-service.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/quake3.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/pass-secret-service.nix b/nixos/tests/pass-secret-service.nix
-index a85a508bfe16..e0dddf0ad29e 100644
---- a/nixos/tests/pass-secret-service.nix
-+++ b/nixos/tests/pass-secret-service.nix
-@@ -1,6 +1,6 @@
- import ./make-test-python.nix ({ pkgs, lib, ... }: {
-   name = "pass-secret-service";
--  meta.maintainers = with lib; [ aidalgol ];
-+  meta.maintainers = [ lib.maintainers.aidalgol ];
+diff --git a/nixos/tests/quake3.nix b/nixos/tests/quake3.nix
+index 82af1af463d0..ef5fcc41476b 100644
+--- a/nixos/tests/quake3.nix
++++ b/nixos/tests/quake3.nix
+@@ -1,4 +1,4 @@
+-import ./make-test-python.nix ({ pkgs, ...} :
++import ./make-test-python.nix ({ pkgs, lib, ...} :
  
-   nodes.machine = { nodes, pkgs, ... }:
-     {
+ let
+ 
+@@ -11,9 +11,9 @@ let
+     };
+ 
+   # Only allow the demo data to be used (only if it's unfreeRedistributable).
+-  unfreePredicate = pkg: with pkgs.lib; let
++  unfreePredicate = pkg: with lib; let
+     allowPackageNames = [ "quake3-demodata" "quake3-pointrelease" ];
+-    allowLicenses = [ pkgs.lib.licenses.unfreeRedistributable ];
++    allowLicenses = [ lib.licenses.unfreeRedistributable ];
+   in elem pkg.pname allowPackageNames &&
+      elem (pkg.meta.license or null) allowLicenses;
+ 
+@@ -31,7 +31,7 @@ in
+ 
+ rec {
+   name = "quake3";
+-  meta = with pkgs.stdenv.lib.maintainers; {
++  meta = with lib.maintainers; {
+     maintainers = [ domenkozar eelco ];
+   };
+ 
