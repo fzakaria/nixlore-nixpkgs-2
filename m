@@ -1,20 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-mockery: 2.18.0 -> 2.20.0
-Date: Thu, 16 Feb 2023 10:56:55 +0000
-Message-ID: <216563.c1432899204@nixpkgs.nixlore.dev>
-In-Reply-To: <216563@nixpkgs.nixlore.dev>
-References: <216563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] s3fs: fix build on darwin
+Date: Thu, 16 Feb 2023 10:58:47 +0000
+Message-ID: <216625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216563#issuecomment-1432899204
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216625
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 216563` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.11`, triggered by a label in #216252.
 
-  2 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- git-team
-- go-mockery
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216625
+base-commit: 8fd09f8d500eb79db776dc05a2d7346351763e2a
