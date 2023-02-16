@@ -1,15 +1,17 @@
-From: "delan" <delan@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer{,-bin}: 2022.1228.0 -> 2023.207.0
-Date: Thu, 16 Feb 2023 11:35:36 +0000
-Message-ID: <216575.c1432950421@nixpkgs.nixlore.dev>
-In-Reply-To: <216575@nixpkgs.nixlore.dev>
-References: <216575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteto: 2.12.0 -> 2.12.1
+Date: Thu, 16 Feb 2023 11:36:30 +0000
+Message-ID: <216619.r1301264418@nixpkgs.nixlore.dev>
+In-Reply-To: <216619@nixpkgs.nixlore.dev>
+References: <216619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216575#issuecomment-1432950421
-X-GitHub-Login: delan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216619#pullrequestreview-1301264418
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thiagokokada ahh i wasn’t aware it affected that, next time i will separate the commits :)
+Approved.
+
+Reviewed-by: aaronjheng <aaronjheng@users.noreply.github.com>
