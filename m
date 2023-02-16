@@ -1,20 +1,57 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Jordan Isaacs" <mail@jdisaacs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] build-support/rust/lib: Add `toTargetVendor`
-Date: Thu, 16 Feb 2023 14:33:49 +0000
-Message-ID: <216645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-support/rust/lib: Add `toTargetVendor`
+Date: Thu, 16 Feb 2023 14:33:50 +0000
+Message-ID: <216645.patch.b721579c1311@nixpkgs.nixlore.dev>
+In-Reply-To: <216645@nixpkgs.nixlore.dev>
+References: <216645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216645/commits/b721579c1311d219e53e618f0950f53a56099601
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #216555.
+Used in cases where you need to get the vendor of a target. Such as when
+you need to perform dependency resolution outside of Cargo (eg in
+Kolloch's crate2nix).
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 66dccd88b83838c821774e6c8de81c58caf37f65)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216645
-base-commit: 2fb7d749c084890192b2cd08ba264e5e4a14df1b
+ pkgs/build-support/rust/lib/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/rust/lib/default.nix b/pkgs/build-support/rust/lib/default.nix
+index 77397f9b7220..aa5ba14c1397 100644
+--- a/pkgs/build-support/rust/lib/default.nix
++++ b/pkgs/build-support/rust/lib/default.nix
+@@ -30,10 +30,17 @@ rec {
+     else lib.optional platform.isUnix "unix"
+       ++ lib.optional platform.isWindows "windows";
+ 
++  # https://doc.rust-lang.org/reference/conditional-compilation.html#target_vendor
++  toTargetVendor = platform: let
++    inherit (platform.parsed) vendor;
++  in platform.rustc.platform.vendor or {
++    "w64" = "pc";
++  }.${vendor.name} or vendor.name;
++
+   # Returns the name of the rust target, even if it is custom. Adjustments are
+   # because rust has slightly different naming conventions than we do.
+   toRustTarget = platform: let
+-    inherit (platform.parsed) cpu vendor kernel abi;
++    inherit (platform.parsed) cpu kernel abi;
+     cpu_ = platform.rustc.platform.arch or {
+       "armv7a" = "armv7";
+       "armv7l" = "armv7";
+@@ -41,9 +48,7 @@ rec {
+       "armv5tel" = "armv5te";
+       "riscv64" = "riscv64gc";
+     }.${cpu.name} or cpu.name;
+-    vendor_ = platform.rustc.platform.vendor or {
+-      "w64" = "pc";
+-    }.${vendor.name} or vendor.name;
++    vendor_ = toTargetVendor platform;
+   in platform.rustc.config
+     or "${cpu_}-${vendor_}-${kernel.name}${lib.optionalString (abi.name != "unknown") "-${abi.name}"}";
+ 
