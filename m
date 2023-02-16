@@ -1,17 +1,15 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tvnamer: fix building on all platforms
-Date: Thu, 16 Feb 2023 08:54:09 +0000
-Message-ID: <215749.c1432729711@nixpkgs.nixlore.dev>
-In-Reply-To: <215749@nixpkgs.nixlore.dev>
-References: <215749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSUserEnv: fix permissions on /tmp/.X11-unix
+Date: Thu, 16 Feb 2023 09:25:04 +0000
+Message-ID: <215837.merged.1676539504@nixpkgs.nixlore.dev>
+In-Reply-To: <215837@nixpkgs.nixlore.dev>
+References: <215837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215749#issuecomment-1432729711
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215837
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And the update to the python library should be in its own commit. Other than that it looks good to me.
-
-Hi @mweinelt I've split into two different commits, please take a look. Thanks for reviewing!
+Merged into master as 31b278c0a4a5da27c9849d4a6ce35bcfe348015e.
