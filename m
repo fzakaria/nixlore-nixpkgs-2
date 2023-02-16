@@ -1,40 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] Revert "python3Packages.pyzmq: 24.0.1 -> 25.0.0"
-Date: Thu, 16 Feb 2023 18:51:02 +0000
-Message-ID: <216674.patch.d41972fb1a72@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python310Packages.django-extensions: Fix tests with pygments 2.14
+Date: Thu, 16 Feb 2023 18:51:03 +0000
+Message-ID: <216674.patch.0c52a57161fd@nixpkgs.nixlore.dev>
 In-Reply-To: <216674@nixpkgs.nixlore.dev>
 References: <216674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/d41972fb1a72b3967efe49cd46549cc314317008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/0c52a57161fd1e8bfbfb1e27a96083caf0446d43
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit bcc283296af273efec5ad7e4653edea1d7dd7965.
 ---
- pkgs/development/python-modules/pyzmq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/django-extensions/default.nix         | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyzmq/default.nix b/pkgs/development/python-modules/pyzmq/default.nix
-index d76df6d28e73..74f5b3afc1d6 100644
---- a/pkgs/development/python-modules/pyzmq/default.nix
-+++ b/pkgs/development/python-modules/pyzmq/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyzmq";
--  version = "25.0.0";
-+  version = "24.0.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-8zChosf4n9Swqk3Le/UCQ78cjami8e/DHa9XogRrMfI=";
-+    hash = "sha256-IW9dfbtnFmdZ5ZsEebyoK4rPm+1gFbUmuOsQFD+wjnc=";
+diff --git a/pkgs/development/python-modules/django-extensions/default.nix b/pkgs/development/python-modules/django-extensions/default.nix
+index 462c4674c948..7183bc23a01b 100644
+--- a/pkgs/development/python-modules/django-extensions/default.nix
++++ b/pkgs/development/python-modules/django-extensions/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , django
+ , factory_boy
+ , mock
+@@ -23,6 +24,14 @@ buildPythonPackage rec {
+     sha256 = "sha256-i8A/FMba1Lc3IEBzefP3Uu23iGcDGYqo5bNv+u6hKQI=";
    };
  
-   buildInputs = [
++  patches = [
++    (fetchpatch {
++      # pygments 2.14 compat for tests
++      url = "https://github.com/django-extensions/django-extensions/commit/61ebfe38f8fca9225b41bec5418e006e6a8815e1.patch";
++      hash = "sha256-+sxaQMmKi/S4IlfHqARPGhaqc+F1CXUHVFyeU/ArW2U=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace setup.cfg \
+       --replace "--cov=django_extensions --cov-report html --cov-report term" ""
