@@ -1,40 +1,16 @@
-From: "micaplush" <micaplush@users.noreply.github.com>
+From: "busti" <busti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/qemu-vm: allow use without a disk image
-Date: Thu, 16 Feb 2023 01:53:03 +0000
-Message-ID: <206839.c1432356949@nixpkgs.nixlore.dev>
-In-Reply-To: <206839@nixpkgs.nixlore.dev>
-References: <206839@nixpkgs.nixlore.dev>
+Subject: Re: nixos/virtualisation.oci-containers: --cidfile flag breaks podman containers running in rootless mode.
+Date: Thu, 16 Feb 2023 16:29:58 +0000
+Message-ID: <207050.c1433364419@nixpkgs.nixlore.dev>
+In-Reply-To: <207050@nixpkgs.nixlore.dev>
+References: <207050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206839#issuecomment-1432356949
-X-GitHub-Login: micaplush
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207050#issuecomment-1433364419
+X-GitHub-Login: busti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 for diskless VMs. You can already kind of achieve that through the use of `useDefaultFilesystems` like so:
-
-```nix
-{ config, pkgs, lib, ... }:
-{
-  virtualisation.vmVariant = {
-    virtualisation.useDefaultFilesystems = false;
-
-    virtualisation.diskImage = "/dev/null";
-
-    virtualisation.fileSystems = {
-      "/" = {
-        fsType = "tmpfs";
-      };
-    };
-  };
-}
-```
-
-But using `/dev/null` for `diskImage` is a hack, so the changes here make sense.
-
-We should preserve the (slightly awkward) `optionalAttrs` + `//` dance for building `fileSystems` though as that lets users override entries for default filesystems with `useDefaultFilesystems` disabled. (`mkIf` still generates values in that case that would replace user-provided definitions at `mkVMOverride` priority.) Unless I've overlooked something and the `mkIf`-based version from this PR also works with that?
-
----
-
-Also small correction, I've only done `virtualisation.useDefaultFilesystems`, not all of `virtualisation.fileSystems`. :slightly_smiling_face:
+I have gotten to a point where systemd is able to set-up the cidfile permissions correctly, but now podman fails to generate a uidmap. I don't want to let the work I put in go to waste, but I cannot be bothered to continue. This seems to be beyond what I am able to do.
+If anyone want's to have a look at my progress, here is the branch I was experimenting on: https://github.com/busti/nixpkgs/tree/oci-cid-experimentation
