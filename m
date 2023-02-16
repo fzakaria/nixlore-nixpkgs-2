@@ -1,61 +1,20 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openocd: 0.11.0 -> 0.12.0
-Date: Thu, 16 Feb 2023 07:35:33 +0000
-Message-ID: <216607.patch.59f637dc905a@nixpkgs.nixlore.dev>
-In-Reply-To: <216607@nixpkgs.nixlore.dev>
-References: <216607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-22.11] php82: 8.2.2 -> 8.2.3, php81: 8.1.15 -> 8.1.16, php80: 8.0.27 -> 8.0.28
+Date: Thu, 16 Feb 2023 07:35:47 +0000
+Message-ID: <216608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216607/commits/59f637dc905a6722e9b6c1b8c55da22876d11b67
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216608
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove upstreamed patch which now fails to apply.
+Bot-based backport to `release-22.11`, triggered by a label in #216348.
 
-Fixes https://github.com/NixOS/nixpkgs/issues/190866
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- pkgs/development/embedded/openocd/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/development/embedded/openocd/default.nix b/pkgs/development/embedded/openocd/default.nix
-index c80f5f3dd573..5ffb9071534b 100644
---- a/pkgs/development/embedded/openocd/default.nix
-+++ b/pkgs/development/embedded/openocd/default.nix
-@@ -1,6 +1,5 @@
- { stdenv
- , lib
--, fetchpatch
- , fetchurl
- , pkg-config
- , hidapi
-@@ -11,10 +10,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openocd";
--  version = "0.11.0";
-+  version = "0.12.0";
-   src = fetchurl {
-     url = "mirror://sourceforge/project/${pname}/${pname}/${version}/${pname}-${version}.tar.bz2";
--    sha256 = "0z8y7mmv0mhn2l5gs3vz6l7cnwak7agklyc7ml33f7gz99rwx8s3";
-+    sha256 = "sha256-ryVHiL6Yhh8r2RA/5uYKd07Jaow3R0Tu+Rl/YEMHWvo=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -22,15 +21,6 @@ stdenv.mkDerivation rec {
-   buildInputs = [ hidapi libftdi1 libusb1 ]
-     ++ lib.optional stdenv.isLinux libgpiod;
- 
--  patches = [
--    # Patch is upstream, so can be removed when OpenOCD 0.12.0 or later is released.
--    (fetchpatch
--      {
--        url = "https://github.com/openocd-org/openocd/commit/cff0e417da58adef1ceef9a63a99412c2cc87ff3.patch";
--        sha256 = "Xxzf5miWy4S34sbQq8VQdAbY/oqGyhL/AJxiEPRuj3Q=";
--      })
--  ];
--
-   configureFlags = [
-     "--disable-werror"
-     "--enable-jtag_vpi"
+GitHub: https://github.com/NixOS/nixpkgs/pull/216608
+base-commit: 1034a15ff369910f023e9d81b5ee9306cdc3155c
