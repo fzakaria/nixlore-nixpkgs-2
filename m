@@ -1,80 +1,78 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] pifpaf: init at 3.1.5
-Date: Thu, 16 Feb 2023 18:51:25 +0000
-Message-ID: <216674.patch.33a64eb4306c@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python310Packages.daiquiri: init at 3.2.1
+Date: Thu, 16 Feb 2023 18:51:26 +0000
+Message-ID: <216674.patch.3da64a714776@nixpkgs.nixlore.dev>
 In-Reply-To: <216674@nixpkgs.nixlore.dev>
 References: <216674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/33a64eb4306c03aaf24c75b2e27f3a2fdd8fd18f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/3da64a714776919d8fa5fd379d52d8a3073f15ec
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/pifpaf/default.nix | 41 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/tools/pifpaf/default.nix
+ .../python-modules/daiquiri/default.nix       | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/daiquiri/default.nix
 
-diff --git a/pkgs/development/tools/pifpaf/default.nix b/pkgs/development/tools/pifpaf/default.nix
+diff --git a/pkgs/development/python-modules/daiquiri/default.nix b/pkgs/development/python-modules/daiquiri/default.nix
 new file mode 100644
-index 000000000000..0268b90e8b18
+index 000000000000..d28f9a7ee107
 --- /dev/null
-+++ b/pkgs/development/tools/pifpaf/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/daiquiri/default.nix
+@@ -0,0 +1,39 @@
 +{ lib
-+, python3
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++, python-json-logger
++, setuptools-scm
 +}:
 +
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "pifpaf";
-+  version = "3.1.5";
++buildPythonPackage rec {
++  pname = "daiquiri";
++  version = "3.2.1";
 +  format = "setuptools";
 +
-+  src = python3.pkgs.fetchPypi {
++  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-lmixfUP+pq0RdyXeY6MmUQOx1sMLHqojOKUK1mivbaU=";
++    sha256 = "sha256-QIxNKOyPDqI+llN0R5gpvSI2TQwI15HL63u6JFlj4P0=";
 +  };
 +
-+  propagatedBuildInputs = with python3.pkgs; [
-+    click
-+    daiquiri
-+    fixtures
-+    jinja2
-+    pbr
-+    psutil
-+    xattr
++  nativeBuildInputs = [
++    setuptools-scm
 +  ];
 +
-+  preCheck = ''
-+    export PATH=$out/bin:$PATH
-+  '';
-+
-+  nativeCheckInputs = with python3.pkgs; [
-+    requests
++  propagatedBuildInputs = [
++    python-json-logger
 +  ];
 +
-+  pythonImportsCheck = [ "pifpaf" ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "daiquiri" ];
 +
 +  meta = with lib; {
-+    description = "Suite of tools and fixtures to manage daemons for testing";
-+    homepage = "https://github.com/jd/pifpaf";
++    description = "Library to configure Python logging easily";
++    homepage = "https://github.com/Mergifyio/daiquiri";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 93aeb5f68a53..0860008a0005 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17971,6 +17971,8 @@ with pkgs;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 32e95b61f83e..4c0dba77b3be 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2214,6 +2214,8 @@ self: super: with self; {
  
-   gdbgui = python3Packages.callPackage ../development/tools/misc/gdbgui { };
+   daemonocle = callPackage ../development/python-modules/daemonocle { };
  
-+  pifpaf = callPackage ../development/tools/pifpaf { };
++  daiquiri = callPackage ../development/python-modules/daiquiri { };
 +
-   pmd = callPackage ../development/tools/analysis/pmd {
-     openjdk = openjdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-   };
+   dalle-mini = callPackage ../development/python-modules/dalle-mini { };
+ 
+   daphne = callPackage ../development/python-modules/daphne { };
