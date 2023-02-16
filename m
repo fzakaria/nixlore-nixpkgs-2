@@ -1,53 +1,78 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python310Packages.redis: update meta
-Date: Thu, 16 Feb 2023 18:51:05 +0000
-Message-ID: <216674.patch.6047d8063e18@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python310Packages.orjson: 3.8.4 -> 3.8.6
+Date: Thu, 16 Feb 2023 18:51:06 +0000
+Message-ID: <216674.patch.336e692f2a97@nixpkgs.nixlore.dev>
 In-Reply-To: <216674@nixpkgs.nixlore.dev>
 References: <216674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/6047d8063e18ecbf70e58a4d0d2fdee8228d9234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/336e692f2a97cb6ad89003efad06bef9c8597bc8
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- update disabled
----
- pkgs/development/python-modules/redis/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Diff: https://github.com/ijl/orjson/compare/refs/tags/3.8.4...3.8.6
 
-diff --git a/pkgs/development/python-modules/redis/default.nix b/pkgs/development/python-modules/redis/default.nix
-index d0695c557bf2..667531eba6ce 100644
---- a/pkgs/development/python-modules/redis/default.nix
-+++ b/pkgs/development/python-modules/redis/default.nix
-@@ -24,11 +24,11 @@ buildPythonPackage rec {
-   version = "4.5.1";
-   format = "setuptools";
+Changelog: https://github.com/ijl/orjson/blob/3.8.6/CHANGELOG.md
+---
+ .../python-modules/orjson/default.nix         | 20 +++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
+index 4890614ed5a9..2836b39e07a1 100644
+--- a/pkgs/development/python-modules/orjson/default.nix
++++ b/pkgs/development/python-modules/orjson/default.nix
+@@ -16,24 +16,24 @@
  
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
+ buildPythonPackage rec {
+   pname = "orjson";
+-  version = "3.8.4";
++  version = "3.8.6";
++  format = "pyproject";
++
+   disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Huw3Qc2kCNOl+Et40InIuNiV8hs7BQmINR6SX68gKGQ=";
-+    hash = "sha256-Huw3Qc2kCNOl+Et40InIuNiV8hs7BQmINR6SX68gKGQ=";
+   src = fetchFromGitHub {
+     owner = "ijl";
+     repo = pname;
+-    rev = version;
+-    hash = "sha256-XQBiE8hmLC/AIRt0eJri/ilPHUEYiOxd0onRBQsx+pM=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-LwLuMcnAubO7U1/KSe6tHaSP9+bi6gDfvGobixzL2gM=";
    };
  
-   propagatedBuildInputs = [
-@@ -61,12 +61,13 @@ buildPythonPackage rec {
-     "redis.utils"
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-O2W9zO7qHWG+78T+uECICAmecaSIbTTJPktJIPZYElE=";
++    hash = "sha256-8T//q6nQoZhh8oJWDCeQf3gYRew58dXAaxkYELY4CJM=";
+   };
+ 
+-  format = "pyproject";
+-
+   nativeBuildInputs = [
+     cffi
+   ] ++ (with rustPlatform; [
+@@ -41,7 +41,9 @@ buildPythonPackage rec {
+     maturinBuildHook
+   ]);
+ 
+-  buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
++  buildInputs = lib.optionals stdenv.isDarwin [
++    libiconv
++  ];
+ 
+   nativeCheckInputs = [
+     numpy
+@@ -52,7 +54,9 @@ buildPythonPackage rec {
+     xxhash
    ];
  
--  # tests require a running redis
-+  # Tests require a running redis
-   doCheck = false;
+-  pythonImportsCheck = [ pname ];
++  pythonImportsCheck = [
++    "orjson"
++  ];
  
    meta = with lib; {
-     description = "Python client for Redis key-value store";
--    homepage = "https://pypi.python.org/pypi/redis/";
-+    homepage = "https://github.com/redis/redis-py";
-+    changelog = "https://github.com/redis/redis-py/releases/tag/v${version}";
-     license = with licenses; [ mit ];
-   };
- }
+     description = "Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy";
