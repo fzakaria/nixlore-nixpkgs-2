@@ -1,17 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] GitHub runner 2.302.0
-Date: Thu, 16 Feb 2023 04:08:19 +0000
-Message-ID: <216582.r1300720607@nixpkgs.nixlore.dev>
-In-Reply-To: <216582@nixpkgs.nixlore.dev>
-References: <216582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] terraform-providers: update 2023-02-16
+Date: Thu, 16 Feb 2023 04:15:49 +0000
+Message-ID: <216579.merged.1676520949@nixpkgs.nixlore.dev>
+In-Reply-To: <216579@nixpkgs.nixlore.dev>
+References: <216579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216582#pullrequestreview-1300720607
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216579
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Build fails on x86_64-linux, don't have time to investigate right now, maybe someone else does.
+Merged into master as 063272c0d839f614d574af5d97338f185a430876.
