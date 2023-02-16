@@ -1,44 +1,17 @@
-From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-whatsapp: 0.8.1 -> 0.8.2
-Date: Thu, 16 Feb 2023 13:39:47 +0000
-Message-ID: <216640.patch.0ad227500049@nixpkgs.nixlore.dev>
-In-Reply-To: <216640@nixpkgs.nixlore.dev>
-References: <216640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hy: 0.25.0 -> 0.26.0
+Date: Thu, 16 Feb 2023 13:40:43 +0000
+Message-ID: <216612.c1433104416@nixpkgs.nixlore.dev>
+In-Reply-To: <216612@nixpkgs.nixlore.dev>
+References: <216612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216640/commits/0ad2275000493269991fe18677e46d2b2a057104
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216612#issuecomment-1433104416
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mautrix-whatsapp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bumped `hyrule` and removed `colorama` from `hy`.
 
-diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
-index 385fd1a78484..9b5f2c813164 100644
---- a/pkgs/servers/mautrix-whatsapp/default.nix
-+++ b/pkgs/servers/mautrix-whatsapp/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "mautrix-whatsapp";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "whatsapp";
-     rev = "v${version}";
--    hash = "sha256-fLYc0Z9lgNYjv4D+TpKP1+sBuILV1lf1IEDRYc8fUY4=";
-+    hash = "sha256-0hnBqYwFVVlqv+8Cx2qvytDU6I+MPWQIpG4nYd7mPLM=";
-   };
- 
-   buildInputs = [ olm ];
- 
--  vendorSha256 = "sha256-RUTImaiiCsNHZHGTAXPXySP3tlEUJr6DLhmNA3ubgFs=";
-+  vendorSha256 = "sha256-n3DBPI1gjbmP9m+xkGVoTSBcA0ELSokNZb9i3cYmAqc=";
- 
-   doCheck = false;
- 
+This PR should be ready to merge.
