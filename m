@@ -1,47 +1,40 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nixos-containers: add specialArgs option
-Date: Thu, 16 Feb 2023 18:53:51 +0000
-Message-ID: <216677.patch.52ff9d625d01@nixpkgs.nixlore.dev>
-In-Reply-To: <216677@nixpkgs.nixlore.dev>
-References: <216677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exiftool: 12.55 -> 12.57
+Date: Thu, 16 Feb 2023 18:55:43 +0000
+Message-ID: <216678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216677/commits/52ff9d625d015cfbaa9f44dbdf231e5b084f2c54
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216678
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/nixos-containers.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+###### Description of changes
 
-diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-index e1e640c44742..669981da5974 100644
---- a/nixos/modules/virtualisation/nixos-containers.nix
-+++ b/nixos/modules/virtualisation/nixos-containers.nix
-@@ -514,6 +514,7 @@ in
-                       };
-                     in [ extraConfig ] ++ (map (x: x.value) defs);
-                   prefix = [ "containers" name ];
-+                  inherit (config) specialArgs;
-                 }).config;
-               };
-             };
-@@ -555,6 +556,16 @@ in
-               '';
-             };
- 
-+            specialArgs = mkOption {
-+              type = types.attrsOf types.unspecified;
-+              default = {};
-+              description = lib.mdDoc ''
-+                A set of special arguments to be passed to NixOS modules.
-+                This will be merged into the `specialArgs` used to evaluate
-+                the NixOS configurations.
-+              '';
-+            };
-+
-             ephemeral = mkOption {
-               type = types.bool;
-               default = false;
+https://exiftool.org/history.html
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216678
+base-commit: ffd8e57774455e1560e0c7f60c2263e306e3200d
