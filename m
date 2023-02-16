@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-ptb: 0.0.38 -> 0.0.39
-Date: Thu, 16 Feb 2023 17:40:00 +0000
-Message-ID: <215565.closed.1676569200@nixpkgs.nixlore.dev>
-In-Reply-To: <215565@nixpkgs.nixlore.dev>
-References: <215565@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `authenticator-4.1.6`
+Date: Thu, 16 Feb 2023 18:29:37 +0000
+Message-ID: <216020.c1433530765@nixpkgs.nixlore.dev>
+In-Reply-To: <216020@nixpkgs.nixlore.dev>
+References: <216020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215565
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216020#issuecomment-1433530765
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@iclanzan can you open a new issue with the channel and such as the template asks you?
