@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyhocon: 0.3.59 -> 0.3.60
-Date: Thu, 16 Feb 2023 20:34:24 +0000
-Message-ID: <216691.patch.fc24a5407490@nixpkgs.nixlore.dev>
-In-Reply-To: <216691@nixpkgs.nixlore.dev>
-References: <216691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: Add Developing the Test Driver
+Date: Thu, 16 Feb 2023 20:41:31 +0000
+Message-ID: <216660.rc1109002670@nixpkgs.nixlore.dev>
+In-Reply-To: <216660.patch.996489144006@nixpkgs.nixlore.dev>
+References: <216660@nixpkgs.nixlore.dev> <216660.patch.996489144006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216691/commits/fc24a5407490fde4f044fe59cfecf435f59c087a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216660#discussion_r1109002670
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyhocon/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/doc/manual/development/developing-the-test-driver.chapter.md b/nixos/doc/manual/development/developing-the-test-driver.chapter.md
+> @@ -0,0 +1,43 @@
+> [...]
+> +4. Push the PR to `python-test-refactoring` and evaluate the PR on Hydra
+> +5. Create a comparison URL by navigating to the latest build of the PR and adding to the URL `?compare=<previous>`. This is not necessary for the evaluation that comes right after the baseline.
+> +
+> +Review the removed tests and newly failed tests using the constructed URL; otherwise you will accidentally compare iterations of the PR instead of changes to the PR base.
+> +
+> +As we currently have some flaky tests, newly failing tests are expected, but should be reviewed to make sure that
+> + - The number of failures did not increase significantly.
+> + - All failures that do occur can reasonably be assumed to fail for a different reason than the changes.
 
-diff --git a/pkgs/development/python-modules/pyhocon/default.nix b/pkgs/development/python-modules/pyhocon/default.nix
-index d382687e5c27..51c8dae89f0a 100644
---- a/pkgs/development/python-modules/pyhocon/default.nix
-+++ b/pkgs/development/python-modules/pyhocon/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyhocon";
--  version = "0.3.59";
-+  version = "0.3.60";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,8 +18,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "chimpler";
-     repo = pname;
--    rev = version;
--    sha256 = "sha256-0BuDYheURFhtnWIh7Qw4LzZbk5tSqiNejo+08eglIvs=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-H460j/DjY1lltapva3l87oyOJVjzUE9Q/oKti3SsUyU=";
-   };
- 
-   propagatedBuildInputs = [
+The document itself is good.
+
+At the same time, what do you think about rigorously dropping everything what's flaky? Flaky tests are a nuisance to everyone who invests good work to get changes through and have the side-effect of wearing down motivation to painstaking.
