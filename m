@@ -1,47 +1,70 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python310Packages.hahomematic: add orjson
-Date: Thu, 16 Feb 2023 18:51:07 +0000
-Message-ID: <216674.patch.b3aa738742b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python310Packages.voluptuous-serialize: add changelog to meta
+Date: Thu, 16 Feb 2023 18:51:08 +0000
+Message-ID: <216674.patch.0d08004dc9ac@nixpkgs.nixlore.dev>
 In-Reply-To: <216674@nixpkgs.nixlore.dev>
 References: <216674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/b3aa738742b16ef4e3f06597d201a2d0450409f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/0d08004dc9acabce5aaacc2d92142c36612451a4
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- disable on unsupported Python releases
+- add myself as maintainer
+- adjust inputs
 ---
- pkgs/development/python-modules/hahomematic/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../voluptuous-serialize/default.nix           | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
-index 333bcd2fed2e..afcd8841d3bd 100644
---- a/pkgs/development/python-modules/hahomematic/default.nix
-+++ b/pkgs/development/python-modules/hahomematic/default.nix
-@@ -2,6 +2,7 @@
- , aiohttp
+diff --git a/pkgs/development/python-modules/voluptuous-serialize/default.nix b/pkgs/development/python-modules/voluptuous-serialize/default.nix
+index f35ab607a07c..c5e0093f4487 100644
+--- a/pkgs/development/python-modules/voluptuous-serialize/default.nix
++++ b/pkgs/development/python-modules/voluptuous-serialize/default.nix
+@@ -1,7 +1,7 @@
+ { lib
  , buildPythonPackage
  , fetchFromGitHub
-+, orjson
- , pydevccu
- , pytest-aiohttp
+-, isPy3k
++, pythonOlder
  , pytestCheckHook
-@@ -24,7 +25,7 @@ buildPythonPackage rec {
-     owner = "danielperna84";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-Nrq7Bc9Lzdle8/rINp/GPy+DWANgMe7WCLP48gHohIo=";
-+    hash = "sha256-Nrq7Bc9Lzdle8/rINp/GPy+DWANgMe7WCLP48gHohIo=";
-   };
+ , voluptuous
+ }:
+@@ -11,7 +11,7 @@ buildPythonPackage rec  {
+   version = "2.6.0";
+   format = "setuptools";
  
-   nativeBuildInputs = [
-@@ -33,6 +34,7 @@ buildPythonPackage rec {
+-  disabled = !isPy3k;
++  disabled = pythonOlder "3.7";
  
-   propagatedBuildInputs = [
-     aiohttp
-+    orjson
-     python-slugify
+   src = fetchFromGitHub {
+     owner = "home-assistant-libs";
+@@ -24,19 +24,19 @@ buildPythonPackage rec  {
      voluptuous
    ];
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-    voluptuous
+-  ];
+-
+   pythonImportsCheck = [
+     "voluptuous_serialize"
+   ];
+ 
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
+   meta = with lib; {
++    description = "Convert Voluptuous schemas to dictionaries so they can be serialized";
+     homepage = "https://github.com/home-assistant-libs/voluptuous-serialize";
++    changelog = "https://github.com/home-assistant-libs/voluptuous-serialize/releases/tag/${version}";
+     license = licenses.asl20;
+-    description = "Convert Voluptuous schemas to dictionaries so they can be serialized";
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ fab ];
+   };
+ }
