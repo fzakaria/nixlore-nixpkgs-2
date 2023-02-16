@@ -1,19 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmc-utils: unstable-2022-11-09 -> unstable-2023-02-09
-Date: Thu, 16 Feb 2023 17:14:07 +0000
-Message-ID: <216595.c1433430693@nixpkgs.nixlore.dev>
-In-Reply-To: <216595@nixpkgs.nixlore.dev>
-References: <216595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-vkcapture: fix xcursor not rendering
+Date: Thu, 16 Feb 2023 17:14:32 +0000
+Message-ID: <216576.c1433431515@nixpkgs.nixlore.dev>
+In-Reply-To: <216576@nixpkgs.nixlore.dev>
+References: <216576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216595#issuecomment-1433430693
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216576#issuecomment-1433431515
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 216595` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mmc-utils
+You forgot to declare argument `libxcb`... (Won't even build.)
+Always build before publishing a PR. (that way you catch errors beforehand)
