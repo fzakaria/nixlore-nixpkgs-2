@@ -1,42 +1,65 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.compcert:_3.11_=E2=86=92_3.12?=
-Date: Thu, 16 Feb 2023 12:18:33 +0000
-Message-ID: <216633@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_compcert:_3.11_=E2=86=92_3.12?=
+Date: Thu, 16 Feb 2023 12:18:34 +0000
+Message-ID: <216633.patch.38f0fb65f27e@nixpkgs.nixlore.dev>
+In-Reply-To: <216633@nixpkgs.nixlore.dev>
+References: <216633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216633/commits/38f0fb65f27e2b0411eee3e15a9292c3b8bf93a6
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/AbsInt/CompCert/releases/tag/v3.12
-
-The first commit is a quick fix waiting for something more principled.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216633
-base-commit: e8f052a421804bbb08a84ee6a562ef70864247f5
+ pkgs/development/coq-modules/compcert/default.nix | 5 +++--
+ pkgs/top-level/coq-packages.nix                   | 5 ++++-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/coq-modules/compcert/default.nix b/pkgs/development/coq-modules/compcert/default.nix
+index 0e7225a184a2..acde0cdb84c5 100644
+--- a/pkgs/development/coq-modules/compcert/default.nix
++++ b/pkgs/development/coq-modules/compcert/default.nix
+@@ -14,7 +14,7 @@ let compcert = mkCoqDerivation rec {
+   releaseRev = v: "v${v}";
+ 
+   defaultVersion =  with lib.versions; lib.switch coq.version [
+-      { case = range "8.14" "8.16"; out = "3.11"; }
++      { case = range "8.14" "8.16"; out = "3.12"; }
+       { case = isEq "8.13"        ; out = "3.10"; }
+       { case = isEq "8.12"       ; out = "3.9"; }
+       { case = range "8.8" "8.11"; out = "3.8"; }
+@@ -25,6 +25,7 @@ let compcert = mkCoqDerivation rec {
+     "3.9".sha256 = "1srcz2dqrvmbvv5cl66r34zqkm0hsbryk7gd3i9xx4slahc9zvdb";
+     "3.10".sha256 = "sha256:19rmx8r8v46101ij5myfrz60arqjy7q3ra3fb8mxqqi3c8c4l4j6";
+     "3.11".sha256 = "sha256-ZISs/ZAJVWtxp9+Sg5qV5Rss1gI9hK769GnBfawLa6A=";
++    "3.12".sha256 = "sha256-hXkQ8UnAx3k50OJGBmSm4hgrnRFCosu4+PEMrcKfmV0=";
+   };
+ 
+   strictDeps = true;
+@@ -138,7 +139,7 @@ compcert.overrideAttrs (o:
+           })
+         ];
+       }
+-      { cases = [ (isEq "8.16") "3.11" ];
++      { cases = [ (isEq "8.16") (range "3.11" "3.12") ];
+         out = [
+           # Support for Coq 8.16.0
+           (fetchpatch {
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index 64121de7ca40..0b9148d2bb62 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -112,7 +112,10 @@ let
+       trakt = callPackage ../development/coq-modules/trakt {};
+       Velisarios = callPackage ../development/coq-modules/Velisarios {};
+       Verdi = callPackage ../development/coq-modules/Verdi {};
+-      VST = callPackage ../development/coq-modules/VST {};
++      VST = callPackage ../development/coq-modules/VST (lib.optionalAttrs
++        (lib.versionAtLeast self.coq.version "8.14") {
++          compcert = self.compcert.override { version = "3.11"; };
++        });
+       zorns-lemma = callPackage ../development/coq-modules/zorns-lemma {};
+       filterPackages = doesFilter: if doesFilter then filterCoqPackages self else self;
+     };
