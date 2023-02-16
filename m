@@ -1,50 +1,33 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 110.0.5481.77 -> 110.0.5481.100
-Date: Thu, 16 Feb 2023 19:39:34 +0000
-Message-ID: <216683.patch.0419385c7fe3@nixpkgs.nixlore.dev>
-In-Reply-To: <216683@nixpkgs.nixlore.dev>
-References: <216683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.shiboken6, python3.pkgs.pyside6: init at 6.4.2
+Date: Thu, 16 Feb 2023 19:49:34 +0000
+Message-ID: <216651.rc1108952684@nixpkgs.nixlore.dev>
+In-Reply-To: <216651.patch.7e7933867cd7@nixpkgs.nixlore.dev>
+References: <216651@nixpkgs.nixlore.dev> <216651.patch.7e7933867cd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216683/commits/0419385c7fe35823581ee5b2505afeb2c6c09b6a
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216651#discussion_r1108952684
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2023/02/stable-channel-desktop-update_14.html
----
- .../browsers/chromium/upstream-info.json           | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/development/python-modules/shiboken6/0002-fix-include-qt-headers.patch b/pkgs/development/python-modules/shiboken6/0002-fix-include-qt-headers.patch
+> @@ -0,0 +1,80 @@
+> [...]
+> ++                // add using -isystem
+> ++                headerPaths.append(h);
+> ++            } else {
+> ++                if (isNixDebug)
+> ++                    qDebug() << "shiboken compilersupport.cpp: found qt header: " << h.path;
+> ++                headerPaths.append({h.path, HeaderType::Standard});
+> ++            }
+> ++        }
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 25e3cb659086..32542718b3b2 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "110.0.5481.77",
--    "sha256": "1kl1k29sr5qw8pg7shvizw4b37fxjlgah56p57kq641iqhnsnj73",
--    "sha256bin64": "0jjdgfps6siy9hk2r553vvh0jmkn987ad77sv2zqs9gvx0vsrwgp",
-+    "version": "110.0.5481.100",
-+    "sha256": "0czn47gbyp91z6jfgssr2izhg096fm4h26q1i2i42b0z1ilhv1vd",
-+    "sha256bin64": "11g71rr7fcp2bybd9z19lb8pb29yqscffkzn4ybjbhbvd74s4pjr",
-     "deps": {
-       "gn": {
-         "version": "2022-12-12",
-@@ -12,10 +12,10 @@
-       }
-     },
-     "chromedriver": {
--      "version": "110.0.5481.30",
--      "sha256_linux": "08j28ahyahlgmy67hcm8b1vd4kilvf2yvc25746a46gdf8zz0nmw",
--      "sha256_darwin": "0xlq0fi9g15yvd6ysqcfkxpbr37av32h0f3af9vxl8vbywjfsxn4",
--      "sha256_darwin_aarch64": "03j47ha9janbawbjxy9n84sx70iisk6qr0bvb218cq5j1d5x058b"
-+      "version": "110.0.5481.77",
-+      "sha256_linux": "1bdc4n9nz3m6vv0p4qr9v65zarbnkrbh21ivpvl7y7c25m7fxl20",
-+      "sha256_darwin": "1scv9vvy5ybgbgycyz2wrymjhdqnvz0m6lxkax107437anxixs00",
-+      "sha256_darwin_aarch64": "0gqayzhlif6hvsmpx04mxr1bld6kirv5q1n5dg42rc16gv954dkn"
-     }
-   },
-   "beta": {
+probably need to generalize this, shiboken6 is breaking cutter build
+
+branch [cutter-unstable-2023-02-15](https://github.com/milahu/nixpkgs/tree/cutter-unstable-2023-02-15)
+
+build log [iv0d5dv65zasr2r8d33nlhn9j4yf4hsm-cutter-2.1.2-unstable-2023-02-15.drv.log.gz](https://github.com/NixOS/nixpkgs/files/10760095/iv0d5dv65zasr2r8d33nlhn9j4yf4hsm-cutter-2.1.2-unstable-2023-02-15.drv.log.gz)
+
+not fixed by https://github.com/rizinorg/cutter/issues/2942#issuecomment-1433577248
