@@ -1,20 +1,48 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Dave Nicponski" <dave.nicponski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] s3fs: fix build on darwin
-Date: Thu, 16 Feb 2023 10:58:47 +0000
-Message-ID: <216625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] s3fs: fix build on darwin
+Date: Thu, 16 Feb 2023 10:58:48 +0000
+Message-ID: <216625.patch.55ec81b75f71@nixpkgs.nixlore.dev>
+In-Reply-To: <216625@nixpkgs.nixlore.dev>
+References: <216625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216625/commits/55ec81b75f7147909d90b408f7dff8ab578e53d9
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #216252.
+`s3fs` code uses two constants (UTIME_NOW and UTIME_OMIT) that were not
+defined in the darwin sdk headers until sdk version 10.13.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit c0fe996500b4e99742bb2ffd72a3bedd40e4dc7a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216625
-base-commit: 8fd09f8d500eb79db776dc05a2d7346351763e2a
+ pkgs/tools/filesystems/s3fs/default.nix | 1 -
+ pkgs/top-level/all-packages.nix         | 2 +-
+ 2 files changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/s3fs/default.nix b/pkgs/tools/filesystems/s3fs/default.nix
+index d31e466331c0..58ef6442d8d0 100644
+--- a/pkgs/tools/filesystems/s3fs/default.nix
++++ b/pkgs/tools/filesystems/s3fs/default.nix
+@@ -23,7 +23,6 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     description = "Mount an S3 bucket as filesystem through FUSE";
+     license = licenses.gpl2;
+     platforms = platforms.linux ++ platforms.darwin;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 558c9f336176..e132020ec337 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11182,7 +11182,7 @@ with pkgs;
+ 
+   s3bro = callPackage ../tools/admin/s3bro { };
+ 
+-  s3fs = callPackage ../tools/filesystems/s3fs { };
++  s3fs = darwin.apple_sdk_11_0.callPackage ../tools/filesystems/s3fs { };
+ 
+   s3cmd = python3Packages.callPackage ../tools/networking/s3cmd { };
+ 
