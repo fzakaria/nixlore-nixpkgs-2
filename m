@@ -1,61 +1,44 @@
-From: "xieby1" <xieby1@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: blueman fail to apply network settings
-Date: Thu, 16 Feb 2023 07:54:09 +0000
-Message-ID: <216610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] jdk11_webkit: init
+Date: Thu, 16 Feb 2023 08:08:06 +0000
+Message-ID: <216611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216610
-X-GitHub-Login: xieby1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216611
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+###### Description of changes
 
-Fail to apply Network Access Point (NAP) in blueman.
-The error message is
+1. adds webkit-enabled openjfx11 option
 
-```
-g-dbus-error-quark: GDBus.Error:org.freedesktop.DBus.Error.Failed: Traceback (most recent call last):
-  File "/nix/store/md2gipa5vf8g2hgrsjbwj16fibgb37hd-blueman-2.3.4/lib/python3.10/site-packages/blueman/main/DbusService.py", line 156, in _handle_method_call
-    ok(method(*args))
-  File "/nix/store/md2gipa5vf8g2hgrsjbwj16fibgb37hd-blueman-2.3.4/lib/python3.10/site-packages/blueman/plugins/mechanism/Network.py", line 53, in _enable_network
-    nc.apply_settings()
-  File "/nix/store/md2gipa5vf8g2hgrsjbwj16fibgb37hd-blueman-2.3.4/lib/python3.10/site-packages/blueman/main/NetConf.py", line 426, in apply_settings
-    raise NetworkSetupError(
-blueman.main.NetConf.NetworkSetupError: Neither ifconfig or ip commands are found. Please install net-tools or iproute2
- (0)
-```
+loosely inspired by https://github.com/NixOS/nixpkgs/pull/205059
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. enable blueman in configuration.nix by `services.blueman.enable = true;`
-2. blueman -> view -> local services -> Network Access Point (NAP) -> apply
-3. Error message pops out
+###### Things done
 
-### Expected behavior
+**This is still work-in-progress as I failed to build it.**
 
-The bluetooth NAP network should be enabled
-
-### Notify maintainers
-
-@abbradar 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.92, NixOS, 22.11 (Raccoon), 22.11.2523.1b82144edfc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(xieby1): `"nixpkgs-2205-22.05, nixpkgs-unstable"`
- - channels(root): `"home-manager-22.11.tar.gz, nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/216610
+GitHub: https://github.com/NixOS/nixpkgs/pull/216611
+base-commit: 4987c7aacdeeed0b08fcd12ab1c5813b683be7d6
