@@ -1,13 +1,13 @@
-From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xwayland apps on plasma wayland don't do layout switching while pressing caps_lock
-Date: Fri, 03 Feb 2023 12:50:11 +0000
-Message-ID: <166404.closed.1675428611@nixpkgs.nixlore.dev>
-In-Reply-To: <166404@nixpkgs.nixlore.dev>
-References: <166404@nixpkgs.nixlore.dev>
+Subject: Re: networking.wireguard...publicKey fails on newlines
+Date: Thu, 16 Feb 2023 10:56:15 +0000
+Message-ID: <166201.closed.1676544975@nixpkgs.nixlore.dev>
+In-Reply-To: <166201@nixpkgs.nixlore.dev>
+References: <166201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166404
-X-GitHub-Login: NANASHI0X74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166201
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
