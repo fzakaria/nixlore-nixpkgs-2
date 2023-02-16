@@ -1,44 +1,31 @@
 From: "Philipp Bartsch" <phil@grmr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Revert "love: 0.10.2 -> 11.4"
-Date: Thu, 16 Feb 2023 19:18:18 +0000
-Message-ID: <216680.patch.35681340d18d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mrrescue: fix path to love game file
+Date: Thu, 16 Feb 2023 19:18:19 +0000
+Message-ID: <216680.patch.fe18efc37b8c@nixpkgs.nixlore.dev>
 In-Reply-To: <216680@nixpkgs.nixlore.dev>
 References: <216680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216680/commits/35681340d18d3f3dd4d399adc1369f8a0eb004c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216680/commits/fe18efc37b8c7b8d362c23bb559f9bd4cbb1fc1d
 X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are supposed to be different versions of love.
-
-- 0.10.2 in 0.10.nix
-- 11.4 in 11.nix
-
-This reverts commit e8662b6688ff790102b01c3c6c176e98fb1dca88.
 ---
- pkgs/development/interpreters/love/0.10.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/games/mrrescue/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/love/0.10.nix b/pkgs/development/interpreters/love/0.10.nix
-index 5e97e4f003e2..881bc59ccff2 100644
---- a/pkgs/development/interpreters/love/0.10.nix
-+++ b/pkgs/development/interpreters/love/0.10.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/games/mrrescue/default.nix b/pkgs/games/mrrescue/default.nix
+index a873424aa24c..a020a6b34f1b 100644
+--- a/pkgs/games/mrrescue/default.nix
++++ b/pkgs/games/mrrescue/default.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation {
+     mkdir -p $out/bin
+     mkdir -p $out/share/games/lovegames
  
- stdenv.mkDerivation rec {
-   pname = "love";
--  version = "11.4";
-+  version = "0.10.2";
+-    cp -v $src $out/share/${pname}.love
++    cp -v $src $out/share/games/lovegames/${pname}.love
  
-   src = fetchFromGitHub {
-     owner = "love2d";
-     repo = "love";
-     rev = version;
--    sha256 = "sha256-C/Ifd0KjmaM5Y2fxBiDNz1GQoT4GeH/vyUCiira57U4=";
-+    sha256 = "19yfmlcx6w8yi4ndm5lni8lrsvnn77bxw5py0dc293nzzlaqa9ym";
-   };
+     makeWrapper ${love}/bin/love $out/bin/${pname} --add-flags $out/share/games/lovegames/${pname}.love
  
-   nativeBuildInputs = [ pkg-config autoconf automake ];
