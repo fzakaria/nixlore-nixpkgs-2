@@ -1,113 +1,115 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] networkd-dispatcher: init at 2.2.4
-Date: Thu, 16 Feb 2023 09:24:52 +0000
-Message-ID: <216618.patch.cbc457222834@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/networkd-dispatcher: init
+Date: Thu, 16 Feb 2023 09:24:53 +0000
+Message-ID: <216618.patch.f412a37e3557@nixpkgs.nixlore.dev>
 In-Reply-To: <216618@nixpkgs.nixlore.dev>
 References: <216618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216618/commits/cbc457222834df3f126a409eea8e4c9cac1f980c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216618/commits/f412a37e355727d33271f96c3d41548770c192b3
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networkd-dispatcher/default.nix           | 74 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 76 insertions(+)
- create mode 100644 pkgs/tools/networking/networkd-dispatcher/default.nix
+ .../manual/release-notes/rl-2305.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ .../networking/networkd-dispatcher.nix        | 63 +++++++++++++++++++
+ 3 files changed, 66 insertions(+)
+ create mode 100644 nixos/modules/services/networking/networkd-dispatcher.nix
 
-diff --git a/pkgs/tools/networking/networkd-dispatcher/default.nix b/pkgs/tools/networking/networkd-dispatcher/default.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index 22b1fe885cc3..32288e3b94d6 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -38,6 +38,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - [atuin](https://github.com/ellie/atuin), a sync server for shell history. Available as [services.atuin](#opt-services.atuin.enable).
+ 
++- [networkd-dispatcher](https://gitlab.com/craftyguy/networkd-dispatcher), a dispatcher service for systemd-networkd connection status changes. Available as [services.networkd-dispatcher](#opt-services.networkd-dispatcher.enable).
++
+ - [mmsd](https://gitlab.com/kop316/mmsd), a lower level daemon that transmits and recieves MMSes. Available as [services.mmsd](#opt-services.mmsd.enable).
+ 
+ - [QDMR](https://dm3mat.darc.de/qdmr/), a GUI application and command line tool for programming DMR radios [programs.qdmr](#opt-programs.qdmr.enable)
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 74651efc0c5a..9cff026387cb 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -912,6 +912,7 @@
+   ./services/networking/ndppd.nix
+   ./services/networking/nebula.nix
+   ./services/networking/netbird.nix
++  ./services/networking/networkd-dispatcher.nix
+   ./services/networking/networkmanager.nix
+   ./services/networking/nextdns.nix
+   ./services/networking/nftables.nix
+diff --git a/nixos/modules/services/networking/networkd-dispatcher.nix b/nixos/modules/services/networking/networkd-dispatcher.nix
 new file mode 100644
-index 000000000000..b8812cb678de
+index 000000000000..d13ca23368c5
 --- /dev/null
-+++ b/pkgs/tools/networking/networkd-dispatcher/default.nix
-@@ -0,0 +1,74 @@
-+{ lib
-+, stdenv
-+, fetchFromGitLab
-+, python3Packages
-+, asciidoc
-+, makeWrapper
-+, iw
-+}:
++++ b/nixos/modules/services/networking/networkd-dispatcher.nix
+@@ -0,0 +1,63 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "networkd-dispatcher";
-+  version = "2.2.4";
++with lib;
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.com";
-+    owner = "craftyguy";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-yO9/HlUkaQmW/n9N3vboHw//YMzBjxIHA2zAxgZNEv0=";
++let
++  cfg = config.services.networkd-dispatcher;
++in {
++  options = {
++    services.networkd-dispatcher = {
++
++      enable = mkEnableOption (mdDoc ''
++        Networkd-dispatcher service for systemd-networkd connection status
++        change. See [https://gitlab.com/craftyguy/networkd-dispatcher](upstream instructions)
++        for usage.
++      '');
++
++      scriptDir = mkOption {
++        type = types.path;
++        default = "/var/lib/networkd-dispatcher";
++        description = mdDoc ''
++          This directory is used for keeping various scripts read and run by
++          networkd-dispatcher. See [https://gitlab.com/craftyguy/networkd-dispatcher](upstream instructions)
++          for directory structure and script usage.
++        '';
++      };
++
++    };
 +  };
 +
-+  postPatch = ''
-+    # Fix paths in systemd unit file
-+    substituteInPlace networkd-dispatcher.service \
-+      --replace "/usr/bin/networkd-dispatcher" "$out/bin/networkd-dispatcher" \
-+      --replace "/etc/conf.d" "$out/etc/conf.d"
-+    # Remove conditions on existing rules path
-+    sed -i '/ConditionPathExistsGlob/g' networkd-dispatcher.service
-+  '';
++  config = mkIf cfg.enable {
 +
-+  nativeBuildInputs = [
-+    asciidoc
-+    makeWrapper
-+    python3Packages.wrapPython
-+  ];
++    systemd = {
 +
-+  checkInputs = with python3Packages; [
-+    dbus-python
-+    iw
-+    mock
-+    pygobject3
-+    pytestCheckHook
-+  ];
++      packages = [ pkgs.networkd-dispatcher ];
++      services.networkd-dispatcher = {
++        wantedBy = [ "multi-user.target" ];
++        # Override existing ExecStart definition
++        serviceConfig.ExecStart = [
++          ""
++          "${pkgs.networkd-dispatcher}/bin/networkd-dispatcher -v --script-dir ${cfg.scriptDir} $networkd_dispatcher_args"
++        ];
++      };
 +
-+  pythonPath = with python3Packages; [
-+    configparser
-+    dbus-python
-+    pygobject3
-+  ];
++      # Directory structure required according to upstream instructions
++      # https://gitlab.com/craftyguy/networkd-dispatcher
++      tmpfiles.rules = [
++        "d '${cfg.scriptDir}'               0750 root root - -"
++        "d '${cfg.scriptDir}/routable.d'    0750 root root - -"
++        "d '${cfg.scriptDir}/dormant.d'     0750 root root - -"
++        "d '${cfg.scriptDir}/no-carrier.d'  0750 root root - -"
++        "d '${cfg.scriptDir}/off.d'         0750 root root - -"
++        "d '${cfg.scriptDir}/carrier.d'     0750 root root - -"
++        "d '${cfg.scriptDir}/degraded.d'    0750 root root - -"
++        "d '${cfg.scriptDir}/configuring.d' 0750 root root - -"
++        "d '${cfg.scriptDir}/configured.d'  0750 root root - -"
++      ];
 +
-+  installPhase = ''
-+    runHook preInstall
-+    install -D -m755 -t $out/bin networkd-dispatcher
-+    install -Dm644 networkd-dispatcher.service $out/lib/systemd/system/networkd-dispatcher.service
-+    install -Dm644 networkd-dispatcher.conf $out/etc/conf.d/networkd-dispatcher.conf
-+    install -D networkd-dispatcher.8 -t $out/share/man/man8/
-+    runHook postInstall
-+  '';
++    };
 +
-+  doCheck = true;
 +
-+  postFixup = ''
-+    wrapPythonPrograms
-+    wrapProgram $out/bin/networkd-dispatcher --prefix PATH : ${lib.makeBinPath [ iw ]}
-+  '';
-+
-+  meta = with lib; {
-+    description = "Dispatcher service for systemd-networkd connection status changes";
-+    homepage = "https://gitlab.com/craftyguy/networkd-dispatcher";
-+    license = licenses.gpl3Only;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ onny ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 87f6a6d595df..112b3ab0ea55 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37777,6 +37777,8 @@ with pkgs;
- 
-   neo = callPackage ../applications/misc/neo { };
- 
-+  networkd-dispatcher = callPackage ../tools/networking/networkd-dispatcher { };
 +
-   nixVersions = recurseIntoAttrs (callPackage ../tools/package-management/nix {
-     storeDir = config.nix.storeDir or "/nix/store";
-     stateDir = config.nix.stateDir or "/nix/var";
