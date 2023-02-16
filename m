@@ -1,129 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] vimPlugins.no-neck-pain-nvim: init at 2023-02-15
-Date: Thu, 16 Feb 2023 02:34:46 +0000
-Message-ID: <216568.c1432393765@nixpkgs.nixlore.dev>
+Date: Thu, 16 Feb 2023 02:34:47 +0000
+Message-ID: <216568.r1300664378@nixpkgs.nixlore.dev>
 In-Reply-To: <216568@nixpkgs.nixlore.dev>
 References: <216568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216568#issuecomment-1432393765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216568#pullrequestreview-1300664378
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 216568` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  111 packages built:
-
-- vimPlugins.ChatGPT-nvim
-- vimPlugins.FixCursorHold-nvim
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.aerial-nvim
-- vimPlugins.ale
-- vimPlugins.alpha-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.catppuccin-nvim
-- vimPlugins.chad
-- vimPlugins.cmp-clippy
-- vimPlugins.cmp-copilot
-- vimPlugins.cmp-dap
-- vimPlugins.cmp-dictionary
-- vimPlugins.cmp-digraphs
-- vimPlugins.cmp-fish
-- vimPlugins.cmp-fuzzy-buffer
-- vimPlugins.cmp-fuzzy-path
-- vimPlugins.cmp-git
-- vimPlugins.cmp-greek
-- vimPlugins.cmp-look
-- vimPlugins.cmp-neosnippet
-- vimPlugins.cmp-npm
-- vimPlugins.cmp-nvim-lsp-signature-help
-- vimPlugins.cmp-nvim-tags
-- vimPlugins.cmp-pandoc-nvim
-- vimPlugins.cmp-rg
-- vimPlugins.cmp-snippy
-- vimPlugins.cmp-tmux
-- vimPlugins.cmp-vim-lsp
-- vimPlugins.cmp-vimwiki-tags
-- vimPlugins.cmp-zsh
-- vimPlugins.coc-lua
-- vimPlugins.comment-nvim
-- vimPlugins.completion-treesitter
-- vimPlugins.copilot-lua
-- vimPlugins.copilot-vim
-- vimPlugins.dashboard-nvim
-- vimPlugins.flit-nvim
-- vimPlugins.fzf-lua
-- vimPlugins.gitsigns-nvim
-- vimPlugins.glance-nvim
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.himalaya-vim
-- vimPlugins.hotpot-nvim
-- vimPlugins.indent-o-matic
-- vimPlugins.lazy-lsp-nvim
-- vimPlugins.lazy-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.leap-nvim
-- vimPlugins.legendary-nvim
-- vimPlugins.lessspace-vim
-- vimPlugins.lir-nvim
-- vimPlugins.lsp-zero-nvim
-- vimPlugins.lspsaga-nvim-original
-- vimPlugins.lualine-nvim
-- vimPlugins.mason-lspconfig-nvim
-- vimPlugins.mason-nvim
-- vimPlugins.mason-tool-installer-nvim
-- vimPlugins.mini-nvim
-- vimPlugins.neo-tree-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neodev-nvim
-- vimPlugins.neotest
-- vimPlugins.nightfox-nvim
-- vimPlugins.nlsp-settings-nvim
-- vimPlugins.no-neck-pain-nvim
-- vimPlugins.null-ls-nvim
-- vimPlugins.nvim-cmp
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-dap-python
-- vimPlugins.nvim-dap-ui
-- vimPlugins.nvim-dap-virtual-text
-- vimPlugins.nvim-highlite
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-scrollbar
-- vimPlugins.nvim-snippy
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-context
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.nvim-ts-rainbow
-- vimPlugins.nvim-ts-rainbow2
-- vimPlugins.nvim-web-devicons
-- vimPlugins.octo-nvim
-- vimPlugins.onedark-nvim
-- vimPlugins.onedarkpro-nvim
-- vimPlugins.orgmode
-- vimPlugins.playground
-- vimPlugins.refactoring-nvim
-- vimPlugins.rest-nvim
-- vimPlugins.rnvimr
-- vimPlugins.smart-splits-nvim
-- vimPlugins.ssr
-- vimPlugins.telescope-file-browser-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.unison
-- vimPlugins.vifm-vim
-- vimPlugins.vim-addon-actions
-- vimPlugins.vim-addon-manager
-- vimPlugins.vim-addon-nix
-- vimPlugins.vim-clap
-- vimPlugins.vim-fubitive
-- vimPlugins.vim-go
-- vimPlugins.vim-monokai-tasty
-- vimPlugins.vim-snippets
-- vimPlugins.vim-test
-- vimPlugins.vim-trailing-whitespace
-- vimPlugins.vim2nix
-- vimPlugins.vimtex
-- vimPlugins.zig-vim
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
