@@ -1,42 +1,80 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc: Add Developing the Test Driver
-Date: Thu, 16 Feb 2023 16:37:49 +0000
-Message-ID: <216660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc: Add Developing the Test Driver
+Date: Thu, 16 Feb 2023 16:37:50 +0000
+Message-ID: <216660.patch.996489144006@nixpkgs.nixlore.dev>
+In-Reply-To: <216660@nixpkgs.nixlore.dev>
+References: <216660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216660/commits/99648914400685392377abc98f29a0a90a9b48c2
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Describe how to work on the NixOS Test Driver.
-
-Main reason to write this was the test process.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216660
-base-commit: 0b9efd386b9f829d8bddeaaad9224f03b5cbbd42
+ .../developing-the-test-driver.chapter.md     | 43 +++++++++++++++++++
+ nixos/doc/manual/development/development.md   |  1 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 nixos/doc/manual/development/developing-the-test-driver.chapter.md
+
+diff --git a/nixos/doc/manual/development/developing-the-test-driver.chapter.md b/nixos/doc/manual/development/developing-the-test-driver.chapter.md
+new file mode 100644
+index 000000000000..4b70fe00af47
+--- /dev/null
++++ b/nixos/doc/manual/development/developing-the-test-driver.chapter.md
+@@ -0,0 +1,43 @@
++
++# Developing the NixOS Test Driver {#chap-developing-the-test-driver}
++
++The NixOS test framework is a project of its own.
++
++It consists of roughly the following components:
++
++ - `nixos/lib/test-driver`: The Python framework that sets up the test and runs the [`testScript`](#test-opt-testScript)
++ - `nixos/lib/testing`: The Nix code responsible for the wiring, written using the (NixOS) Module System.
++
++These components are exposed publicly through:
++
++ - `nixos/lib/default.nix`: The public interface that exposes the `nixos/lib/testing` entrypoint.
++ - `flake.nix`: Exposes the `lib.nixos`, including the public test interface.
++
++Beyond the test driver itself, its integration into NixOS and Nixpkgs is important.
++
++ - `pkgs/top-level/all-packages.nix`: Defines the `nixosTests` attribute, used
++   by the package `tests` attributes and OfBorg.
++ - `nixos/release.nix`: Defines the `tests` attribute built by Hydra, independently, but analogous to `nixosTests`
++ - `nixos/release-combined.nix`: Defines which tests are channel blockers.
++
++Finally, we have legacy entrypoints that users should move away from, but are cared for on a best effort basis.
++These include `pkgs.nixosTest`, `testing-python.nix` and `make-test-python.nix`.
++
++## Testing changes to the test framework {#sec-test-the-test-framework}
++
++When making significant changes to the test framework, we run the tests on Hydra, to avoid disrupting the larger NixOS project.
++
++For this, we use the `python-test-refactoring` branch in the `NixOS/nixpkgs` repository, and its [corresponding Hydra jobset](https://hydra.nixos.org/jobset/nixos/python-test-refactoring).
++This branch is used as a pointer, and not as a feature branch.
++
++1. Rebase the PR onto a recent, good evaluation of `nixos-unstable`
++2. Create a baseline evaluation by force-pushing this revision of `nixos-unstable` to `python-test-refactoring`.
++3. Note the evaluation number (we'll call it `<previous>`)
++4. Push the PR to `python-test-refactoring` and evaluate the PR on Hydra
++5. Create a comparison URL by navigating to the latest build of the PR and adding to the URL `?compare=<previous>`. This is not necessary for the evaluation that comes right after the baseline.
++
++Review the removed tests and newly failed tests using the constructed URL; otherwise you will accidentally compare iterations of the PR instead of changes to the PR base.
++
++As we currently have some flaky tests, newly failing tests are expected, but should be reviewed to make sure that
++ - The number of failures did not increase significantly.
++ - All failures that do occur can reasonably be assumed to fail for a different reason than the changes.
+diff --git a/nixos/doc/manual/development/development.md b/nixos/doc/manual/development/development.md
+index 6a0dd091b129..76f405c3b29c 100644
+--- a/nixos/doc/manual/development/development.md
++++ b/nixos/doc/manual/development/development.md
+@@ -10,5 +10,6 @@ bootspec.chapter.md
+ what-happens-during-a-system-switch.chapter.md
+ writing-documentation.chapter.md
+ nixos-tests.chapter.md
++developing-the-test-driver.chapter.md
+ testing-installer.chapter.md
+ ```
