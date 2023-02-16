@@ -1,15 +1,20 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-22.11] GNOME updates
-Date: Thu, 16 Feb 2023 20:25:30 +0000
-Message-ID: <215722.c1433671266@nixpkgs.nixlore.dev>
-In-Reply-To: <215722@nixpkgs.nixlore.dev>
-References: <215722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefoxpwa: init at 2.7.3
+Date: Thu, 16 Feb 2023 20:43:14 +0000
+Message-ID: <215905.rc1109003984@nixpkgs.nixlore.dev>
+In-Reply-To: <215905.patch.451bb2173aa3@nixpkgs.nixlore.dev>
+References: <215905@nixpkgs.nixlore.dev> <215905.patch.451bb2173aa3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215722#issuecomment-1433671266
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215905#discussion_r1109003984
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lyndeno According to the GNOME maintainer, no. https://view.matrix.org/room/!XQQVyIbcAcHFvzmcTl:nixos.org/$VDjfSI3FDbz7S0LdGQos_P3sCKmEOSbRs5or5QM8VMg
+> diff --git a/pkgs/tools/networking/firefoxpwa/default.nix b/pkgs/tools/networking/firefoxpwa/default.nix
+> @@ -0,0 +1,90 @@
+> +# <https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=firefox-pwa>
+
+```suggestion
+```
