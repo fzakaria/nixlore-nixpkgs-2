@@ -1,13 +1,13 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "jordanisaacs" <jordanisaacs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] build-support/rust/lib: Add `toTargetVendor`
-Date: Thu, 16 Feb 2023 00:00:53 +0000
-Message-ID: <216555.rc1107868429@nixpkgs.nixlore.dev>
-In-Reply-To: <216555.patch.66dccd88b838@nixpkgs.nixlore.dev>
-References: <216555@nixpkgs.nixlore.dev> <216555.patch.66dccd88b838@nixpkgs.nixlore.dev>
+Date: Thu, 16 Feb 2023 00:02:36 +0000
+Message-ID: <216555.rc1107869349@nixpkgs.nixlore.dev>
+In-Reply-To: <216555.rc1107868429@nixpkgs.nixlore.dev>
+References: <216555@nixpkgs.nixlore.dev> <216555.rc1107868429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216555#discussion_r1107868429
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216555#discussion_r1107869349
+X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    in
 > +      vendor_;
 
-lgtm, just a formatting suggestion because I don't like the 4 line indentation and the name `vendor_` that we can avoid
-```suggestion
-  toTargetVendor = platform:
-    let
-      inherit (platform.parsed) vendor;
-    in
-    platform.rustc.platform.vendor or {
-      "w64" = "pc";
-    }.${vendor.name} or vendor.name;
-```
+I can just run nixpkgs-fmt in a first commit. I was trying to keep it consistent with the rest of the file.
