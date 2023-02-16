@@ -1,27 +1,27 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuckr: init at 0.7.0
-Date: Thu, 16 Feb 2023 14:14:29 +0000
-Message-ID: <216544.rc1108531770@nixpkgs.nixlore.dev>
-In-Reply-To: <216544.rc1108517459@nixpkgs.nixlore.dev>
-References: <216544@nixpkgs.nixlore.dev> <216544.rc1108517459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jellyseerr: init
+Date: Thu, 16 Feb 2023 14:20:53 +0000
+Message-ID: <216100.rc1108539893@nixpkgs.nixlore.dev>
+In-Reply-To: <216100.patch.5889d8a28413@nixpkgs.nixlore.dev>
+References: <216100@nixpkgs.nixlore.dev> <216100.patch.5889d8a28413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216544#discussion_r1108531770
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216100#discussion_r1108539893
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/tuckr/default.nix b/pkgs/applications/misc/tuckr/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/nixos/modules/services/misc/jellyseerr.nix b/nixos/modules/services/misc/jellyseerr.nix
+> @@ -0,0 +1,71 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "RaphGL";
-> +    repo = "Tuckr";
-> +    rev = version;
-> +    sha256 = "sha256-mpI0iAGMIzGGdObH5bfyA3iioNdquzLDZoSWxbAOsJ0=";
-> +  };
-> +
-> +  cargoPatches = [ ./update-cargo-lock.diff ]; # Cargo.lock is not up-to-date
+> +      wantedBy = [ "multi-user.target" ];
+> +      environment.PORT = toString cfg.port;
+> +      serviceConfig = {
+> +        Type = "exec";
+> +        StateDirectory = "jellyseerr";
+> +        WorkingDirectory = "${pkgs.jellyseerr}/libexec/jellyseerr/deps/jellyseerr";
+> +        DynamicUser = true;
+> +        SupplementaryGroups = cfg.extraGroups;
 
-Fixed
+is this *needed* to function? if jellyseer interacts with other services only via network apis it won't be, usually this kind of setting is only necessary if services share data via the filesystem.
