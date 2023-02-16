@@ -1,29 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.types-python-dateutil: 2.8.19.6 -> 2.8.19.7
-Date: Thu, 16 Feb 2023 23:31:11 +0000
-Message-ID: <216716.c1433881300@nixpkgs.nixlore.dev>
-In-Reply-To: <216716@nixpkgs.nixlore.dev>
-References: <216716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.requests-pkcs12: 1.14 -> 1.15
+Date: Thu, 16 Feb 2023 23:33:29 +0000
+Message-ID: <216718.c1433882869@nixpkgs.nixlore.dev>
+In-Reply-To: <216718@nixpkgs.nixlore.dev>
+References: <216718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216716#issuecomment-1433881300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216718#issuecomment-1433882869
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 216716` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 216718` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+  4 packages built:
 
-- python311Packages.cirq
-- python311Packages.cirq-rigetti
-
-  6 packages built:
-
-- python310Packages.cirq
-- python310Packages.cirq-rigetti
-- python310Packages.pyquil
-- python310Packages.types-python-dateutil
-- python311Packages.pyquil
-- python311Packages.types-python-dateutil
+- python310Packages.pytenable
+- python310Packages.requests-pkcs12
+- python311Packages.pytenable
+- python311Packages.requests-pkcs12
