@@ -1,15 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mpv_inhibit_gnome as part of mpv
-Date: Thu, 16 Feb 2023 03:26:27 +0000
-Message-ID: <216455.c1432444492@nixpkgs.nixlore.dev>
-In-Reply-To: <216455@nixpkgs.nixlore.dev>
-References: <216455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GitHub runner 2.302.0
+Date: Thu, 16 Feb 2023 03:35:33 +0000
+Message-ID: <216501.r1300701625@nixpkgs.nixlore.dev>
+In-Reply-To: <216501@nixpkgs.nixlore.dev>
+References: <216501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216455#issuecomment-1432444492
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216501#pullrequestreview-1300701625
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It *is* a workaround for a [bug reported to MPV](https://github.com/mpv-player/mpv/issues/5459), which is still being pinged as unresolved. For convenience it would probably be good to include it iff Wayland is enabled.
+Approved.
+
+Reviewed-by: newAM <newAM@users.noreply.github.com>
