@@ -1,40 +1,100 @@
-From: "calwe" <calwe@users.noreply.github.com>
+From: "Callum Webb" <spikywebb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wofi-wifi-menu: init at 0.18
-Date: Thu, 16 Feb 2023 17:43:35 +0000
-Message-ID: <216668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wofi-wifi-menu: init at 0.18
+Date: Thu, 16 Feb 2023 17:43:36 +0000
+Message-ID: <216668.patch.80d130db46b7@nixpkgs.nixlore.dev>
+In-Reply-To: <216668@nixpkgs.nixlore.dev>
+References: <216668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216668/commits/80d130db46b71c4b02a1dbe3f0cd274bf1bdafc9
 X-GitHub-Login: calwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Attempt to fork https://github.com/zbaylin/rofi-wifi-menu and make it work with wofi.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216668
-base-commit: ac1f5b72a9e95873d1de0233fddcb56f99884b37
+ maintainers/maintainer-list.nix               |  6 +++
+ .../misc/wofi-wifi-menu/default.nix           | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 51 insertions(+)
+ create mode 100644 pkgs/applications/misc/wofi-wifi-menu/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 00a92b32e2bc..eb16531306f3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2334,6 +2334,12 @@
+     githubId = 7435854;
+     name = "Victor Calvert";
+   };
++  calwe = {
++    email = "spikywebb@gmail.com";
++    github = "calwe";
++    githubId = 47675688;
++    name = "Callum Webb";
++  };
+   cameronfyfe = {
+     email = "cameron.j.fyfe@gmail.com";
+     github = "cameronfyfe";
+diff --git a/pkgs/applications/misc/wofi-wifi-menu/default.nix b/pkgs/applications/misc/wofi-wifi-menu/default.nix
+new file mode 100644
+index 000000000000..0ab514297f88
+--- /dev/null
++++ b/pkgs/applications/misc/wofi-wifi-menu/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv, lib, fetchFromGitHub, makeWrapper, wofi, networkmanager, bc, wirelesstools }:
++
++stdenv.mkDerivation rec {
++  pname = "wofi-wifi-menu";
++  version = "0.18";
++
++  src = fetchFromGitHub {
++    owner = "fourstepper";
++    repo = pname;
++    rev = "cb8da9cfd7e10d48ec831410c55104a4857251d3";
++    sha256 = "jp6PKqRrUy9ACwbvLNs3Y7x1P5Ok6rwu8QETsSBGqJE=";
++  };
++
++  buildInputs = [
++    bc
++    networkmanager
++    wirelesstools
++    wofi
++  ];
++
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    mv wofi-wifi-menu.sh $out/bin/wofi-wifi-menu
++    wrapProgram $out/bin/wofi-wifi-menu \
++      --prefix PATH : ${lib.makeBinPath buildInputs}
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A fork of rofi-wifi-menu for wofi";
++    homepage = "https://github.com/fourstepper/wofi-wifi-menu";
++    maintainers = [ maintainers.calwe ];
++    license = licenses.unfree;
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aca6ca3afb46..ad9a8bd0b5f0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33989,6 +33989,8 @@ with pkgs;
+ 
+   wofi-emoji = callPackage ../applications/misc/wofi-emoji { };
+ 
++  wofi-wifi-menu = callPackage ../applications/misc/wofi-wifi-menu { };
++
+   cl-wordle = callPackage ../games/cl-wordle { };
+ 
+   wordbook = callPackage ../applications/misc/wordbook { };
