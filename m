@@ -1,21 +1,22 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.wxGTK32: fix build
-Date: Thu, 16 Feb 2023 02:45:27 +0000
-Message-ID: <216554.r1300670629@nixpkgs.nixlore.dev>
-In-Reply-To: <216554@nixpkgs.nixlore.dev>
-References: <216554@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mpv_inhibit_gnome as part of mpv
+Date: Thu, 16 Feb 2023 02:45:52 +0000
+Message-ID: <216455.c1432404765@nixpkgs.nixlore.dev>
+In-Reply-To: <216455@nixpkgs.nixlore.dev>
+References: <216455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216554#pullrequestreview-1300670629
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216455#issuecomment-1432404765
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I don't think it is a "bugfix".
 
-sorry i missed that
-pkgsMusl.wxGTK32 builds with this
-as does pkgs.kicad (v7) (and runs)
+It is a plugin, and you are free to include it or not to your particular setup.
 
-Reviewed-by: evils <evils@users.noreply.github.com>
+- Do you use GNOME? Include it in your list of mpv plugins.
+- Don't you use GNOME? One plugin less to worry.
+
+Or there is another thing we are not catching here?
