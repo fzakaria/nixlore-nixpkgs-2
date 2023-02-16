@@ -1,74 +1,60 @@
-From: "SharzyL" <me@sharzy.in>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ccal: init at 2.5.3
-Date: Thu, 16 Feb 2023 07:21:13 +0000
-Message-ID: <216604.patch.aac6e9c078e4@nixpkgs.nixlore.dev>
-In-Reply-To: <216604@nixpkgs.nixlore.dev>
-References: <216604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brother-hll6400dw: init at 3.5.1-1
+Date: Thu, 16 Feb 2023 07:28:11 +0000
+Message-ID: <216605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216604/commits/aac6e9c078e4772dc70c86ed33b38960a78abfe5
-X-GitHub-Login: SharzyL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216605
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ccal/default.nix | 35 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/tools/misc/ccal/default.nix
+add printer driver for Brother HL-L6400DW
 
-diff --git a/pkgs/tools/misc/ccal/default.nix b/pkgs/tools/misc/ccal/default.nix
-new file mode 100644
-index 000000000000..55ccb7f774c9
---- /dev/null
-+++ b/pkgs/tools/misc/ccal/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv
-+, lib
-+, fetchurl
-+, makeWrapper
-+, ghostscript_headless  # for ps2pdf binary
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ccal";
-+  version = "2.5.3";
-+  src = fetchurl {
-+    url = "http://ccal.chinesebay.com/ccal/${pname}-${version}.tar.gz";
-+    sha256 = "sha256-PUy9yfkFzgKrSEBB+79/C3oxmuajUMbBbWNuGlpQ35Y=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  makeFlags = [ "CXX:=$(CXX)" "BINDIR=$(out)/bin" "MANDIR=$(out)/share/man" ];
-+  installTargets = [ "install" "install-man" ];
-+
-+  # ccalpdf depends on a `ps2pdf` binary in PATH
-+  postFixup = ''
-+    wrapProgram $out/bin/ccalpdf \
-+      --prefix PATH : ${lib.makeBinPath [ ghostscript_headless ]}:$out/bin
-+  '';
-+
-+  meta = {
-+    homepage = "http://ccal.chinesebay.com/ccal.htm";
-+    description = "Command line Chinese calendar viewer, similar to cal";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ sharzy ];
-+    platforms = lib.platforms.all;
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b3cfb3582c45..3f8a634331ce 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -384,6 +384,8 @@ with pkgs;
- 
-   btdu = callPackage ../tools/misc/btdu { };
- 
-+  ccal = callPackage ../tools/misc/ccal { };
-+
-   cereal = callPackage ../development/libraries/cereal { };
- 
-   certgraph = callPackage ../tools/security/certgraph { };
+limitation: works only with `socket` protocol, does not work with `ipp` protocol
+this is documented in the driver's `meta.longDescription`
+
+i was not 100% sure how to package this
+because brother distributes this as 2 packages: cupswrapper and driver
+
+currently, the cupswrapper is the user-facing package
+```nix
+{
+  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+    "brother-hll6400dw-lpr"
+  ];
+
+  services.printing.drivers = [
+    pkgs.brother-hll6400dw
+  ];
+```
+and the actual "driver" (mostly the filter executable `rawtobr3`)
+is a dependency of the cupswrapper
+
+anyway, works for me
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216605
+base-commit: 74ba886110339ef37e36517d96d94f88c720c508
