@@ -1,32 +1,25 @@
-From: "DavHau" <hsngrmpf+github@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] services.cachix-watch-store: fix description of compressionLevel
-Date: Thu, 16 Feb 2023 12:25:33 +0000
-Message-ID: <216635.patch.731053d8aa16@nixpkgs.nixlore.dev>
-In-Reply-To: <216635@nixpkgs.nixlore.dev>
-References: <216635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dht: 0.25 -> 0.27
+Date: Thu, 16 Feb 2023 12:30:19 +0000
+Message-ID: <216591.c1433015839@nixpkgs.nixlore.dev>
+In-Reply-To: <216591@nixpkgs.nixlore.dev>
+References: <216591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216635/commits/731053d8aa1624475779065ef17294c54af072e4
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216591#issuecomment-1433015839
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By now, zstd is the default.
----
- nixos/modules/services/system/cachix-watch-store.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 216591` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/system/cachix-watch-store.nix b/nixos/modules/services/system/cachix-watch-store.nix
-index ec73c0bcdcfe..85e9509bcc82 100644
---- a/nixos/modules/services/system/cachix-watch-store.nix
-+++ b/nixos/modules/services/system/cachix-watch-store.nix
-@@ -25,7 +25,7 @@ in
- 
-     compressionLevel = mkOption {
-       type = types.nullOr types.int;
--      description = lib.mdDoc "The compression level for XZ compression (between 0 and 9)";
-+      description = lib.mdDoc "The compression level for ZSTD compression (between 0 and 16)";
-       default = null;
-     };
- 
+  7 packages built:
+
+- dht
+- fragments
+- libtransmission
+- torrential
+- transmission
+- transmission-gtk
+- transmission-qt
