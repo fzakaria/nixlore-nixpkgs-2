@@ -1,74 +1,40 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.datasets: 2.6.1 -> 2.9.0
-Date: Thu, 16 Feb 2023 18:44:17 +0000
-Message-ID: <216663.c1433556521@nixpkgs.nixlore.dev>
-In-Reply-To: <216663@nixpkgs.nixlore.dev>
-References: <216663@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] bundler: 2.4.6 -> 2.4.7
+Date: Thu, 16 Feb 2023 18:50:23 +0000
+Message-ID: <216674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216663#issuecomment-1433556521
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested whisper and got an error. It does work in master.
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-216663]$ ./results/openai-whisper/bin/whisper
-Traceback (most recent call last):
-  File "/nix/store/1g6bf72d5gna2kz1s1jqb5h8a8bpd9ac-python3.11-numpy-1.23.5/lib/python3.11/site-packages/numpy/core/__init__.py", line 23, in <module>
-    from . import multiarray
-  File "/nix/store/1g6bf72d5gna2kz1s1jqb5h8a8bpd9ac-python3.11-numpy-1.23.5/lib/python3.11/site-packages/numpy/core/multiarray.py", line 10, in <module>
-    from . import overrides
-  File "/nix/store/1g6bf72d5gna2kz1s1jqb5h8a8bpd9ac-python3.11-numpy-1.23.5/lib/python3.11/site-packages/numpy/core/overrides.py", line 6, in <module>
-    from numpy.core._multiarray_umath import (
-ModuleNotFoundError: No module named 'numpy.core._multiarray_umath'
+###### Description of changes
 
-During handling of the above exception, another exception occurred:
+https://github.com/rubygems/rubygems/blob/master/bundler/CHANGELOG.md#247-february-15-2023
 
-Traceback (most recent call last):
-  File "/nix/store/vknljf8gzxhh7xl4aarq0qzckl927msg-python3.10-whisper-20230124/bin/.whisper-wrapped", line 6, in <module>
-    from whisper.transcribe import cli
-  File "/nix/store/vknljf8gzxhh7xl4aarq0qzckl927msg-python3.10-whisper-20230124/lib/python3.10/site-packages/whisper/__init__.py", line 8, in <module>
-    import torch
-  File "/nix/store/lm94ilqm99blscrsyfx2kvbs5ja4qvxj-python3.10-torch-1.13.1/lib/python3.10/site-packages/torch/__init__.py", line 676, in <module>
-    from .storage import _StorageBase, TypedStorage, _LegacyStorage, UntypedStorage
-  File "/nix/store/lm94ilqm99blscrsyfx2kvbs5ja4qvxj-python3.10-torch-1.13.1/lib/python3.10/site-packages/torch/storage.py", line 11, in <module>
-    import numpy as np
-  File "/nix/store/1g6bf72d5gna2kz1s1jqb5h8a8bpd9ac-python3.11-numpy-1.23.5/lib/python3.11/site-packages/numpy/__init__.py", line 140, in <module>
-    from . import core
-  File "/nix/store/1g6bf72d5gna2kz1s1jqb5h8a8bpd9ac-python3.11-numpy-1.23.5/lib/python3.11/site-packages/numpy/core/__init__.py", line 49, in <module>
-    raise ImportError(msg)
-ImportError: 
+###### Things done
 
-IMPORTANT: PLEASE READ THIS FOR ADVICE ON HOW TO SOLVE THIS ISSUE!
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Importing the numpy C-extensions failed. This error can happen for
-many reasons, often due to issues with your setup or how NumPy was
-installed.
-
-We have compiled some common reasons and troubleshooting tips at:
-
-    https://numpy.org/devdocs/user/troubleshooting-importerror.html
-
-Please note and check the following:
-
-  * The Python version is: Python3.10 from "/nix/store/0pyymzxf7n0fzpaqnvwv92ab72v3jq8d-python3-3.10.9/bin/python3.10"
-  * The NumPy version is: "1.23.5"
-
-and make sure that they are the versions you expect.
-Please carefully study the documentation linked above for further help.
-
-Original error was: No module named 'numpy.core._multiarray_umath'
-```
-Looks like Python 3.10 and 3.11 is mixed up there somehow.
-
-I get the same issue when build from previous commit (63b5955814db30d2e2ff7157aaa5665b502ed2f4), so not caused by this change.
-
-The packages
-
-- python310Packages.dalle-mini
-- python310Packages.spacy-transformers
-- python310Packages.shap
-
-also fail on master, so no blocker
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216674
+base-commit: d446aa877efe92ab8dd4acbaf0db672827647f98
