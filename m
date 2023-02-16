@@ -1,15 +1,15 @@
-From: "benxiao" <benxiao@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add fastai
-Date: Thu, 16 Feb 2023 22:54:25 +0000
-Message-ID: <215614.c1433847084@nixpkgs.nixlore.dev>
-In-Reply-To: <215614@nixpkgs.nixlore.dev>
-References: <215614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texinfo: 6.8 -> 7.0.2
+Date: Thu, 16 Feb 2023 23:20:40 +0000
+Message-ID: <215699.c1433872915@nixpkgs.nixlore.dev>
+In-Reply-To: <215699@nixpkgs.nixlore.dev>
+References: <215699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215614#issuecomment-1433847084
-X-GitHub-Login: benxiao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215699#issuecomment-1433872915
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-at the moment, fastai is not able to build, because spacy-loggers uses wandb. and wandb direct dep boken version is reveted recently, which causes wandb hardcoded value no longer to be valid. to fix that someone just need to set BOKEN_CD_VERSION= version of the boken currently being used.
+I did not fine any regression so far. Should be fine to merge. Worst case we'll pin back the previous version of texinfo for those packages that end up failing to build.
