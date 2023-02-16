@@ -1,30 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.pynobo: add changelog to meta
-Date: Thu, 16 Feb 2023 23:29:36 +0000
-Message-ID: <216719.patch.705658bf9920@nixpkgs.nixlore.dev>
-In-Reply-To: <216719@nixpkgs.nixlore.dev>
-References: <216719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-python-dateutil: 2.8.19.6 -> 2.8.19.7
+Date: Thu, 16 Feb 2023 23:31:11 +0000
+Message-ID: <216716.c1433881300@nixpkgs.nixlore.dev>
+In-Reply-To: <216716@nixpkgs.nixlore.dev>
+References: <216716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216719/commits/705658bf99204f650978e2c14f16d1aa863c2dd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216716#issuecomment-1433881300
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pynobo/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 216716` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pynobo/default.nix b/pkgs/development/python-modules/pynobo/default.nix
-index 5c29c580d9a1..1be7a78c44f3 100644
---- a/pkgs/development/python-modules/pynobo/default.nix
-+++ b/pkgs/development/python-modules/pynobo/default.nix
-@@ -28,6 +28,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python TCP/IP interface for Nobo Hub/Nobo Energy Control devices";
-     homepage = "https://github.com/echoromeo/pynobo";
-+    changelog = "https://github.com/echoromeo/pynobo/releases/tag/v${version}";
-     license = with licenses; [ gpl3Plus ];
-     maintainers = with maintainers; [ fab ];
-   };
+  2 packages failed to build:
+
+- python311Packages.cirq
+- python311Packages.cirq-rigetti
+
+  6 packages built:
+
+- python310Packages.cirq
+- python310Packages.cirq-rigetti
+- python310Packages.pyquil
+- python310Packages.types-python-dateutil
+- python311Packages.pyquil
+- python311Packages.types-python-dateutil
