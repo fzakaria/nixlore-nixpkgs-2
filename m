@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "Lyndeno" <Lyndeno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyseerr: init at 1.4.1
-Date: Thu, 16 Feb 2023 19:42:22 +0000
-Message-ID: <216037.c1433618517@nixpkgs.nixlore.dev>
-In-Reply-To: <216037@nixpkgs.nixlore.dev>
-References: <216037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-22.11] GNOME updates
+Date: Thu, 16 Feb 2023 19:48:11 +0000
+Message-ID: <215722.c1433624661@nixpkgs.nixlore.dev>
+In-Reply-To: <215722@nixpkgs.nixlore.dev>
+References: <215722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216037#issuecomment-1433618517
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215722#issuecomment-1433624661
+X-GitHub-Login: Lyndeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you could include your module into this pull request to have both merged, if you want to. it's pretty common practice too when the program isn't present in nixpkgs yet.
+Gnome console was updated to 43 in the referenced PR but not backported. Is it something that can be backported?
