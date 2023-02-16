@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.plaid-python: 11.4.0 -> 11.5.0
-Date: Thu, 16 Feb 2023 10:52:54 +0000
-Message-ID: <216600.merged.1676544774@nixpkgs.nixlore.dev>
-In-Reply-To: <216600@nixpkgs.nixlore.dev>
-References: <216600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-mockery: 2.18.0 -> 2.20.0
+Date: Thu, 16 Feb 2023 10:52:55 +0000
+Message-ID: <216563.c1432894267@nixpkgs.nixlore.dev>
+In-Reply-To: <216563@nixpkgs.nixlore.dev>
+References: <216563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216600
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216563#issuecomment-1432894267
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a57a5c77e2e709aa268080e4e4a61514d4c1fa2.
+@ofborg build git-team
