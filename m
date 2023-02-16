@@ -1,36 +1,17 @@
-From: "Ember Keske" <ember.keske@wobcom.de>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtrack: 2021.4.35970 -> 2022.3.65371
-Date: Thu, 16 Feb 2023 14:19:25 +0000
-Message-ID: <216643.patch.f79e8d64423a@nixpkgs.nixlore.dev>
-In-Reply-To: <216643@nixpkgs.nixlore.dev>
-References: <216643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashrom: 1.2.1 -> 1.3.0
+Date: Thu, 16 Feb 2023 14:21:18 +0000
+Message-ID: <216623.r1301538767@nixpkgs.nixlore.dev>
+In-Reply-To: <216623@nixpkgs.nixlore.dev>
+References: <216623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216643/commits/f79e8d64423a59de656ee324f65a9b2bb7213e0f
-X-GitHub-Login: n0emis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216623#pullrequestreview-1301538767
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jetbrains/youtrack.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/jetbrains/youtrack.nix b/pkgs/servers/jetbrains/youtrack.nix
-index 19a82bd8b939..31b4a457ec86 100644
---- a/pkgs/servers/jetbrains/youtrack.nix
-+++ b/pkgs/servers/jetbrains/youtrack.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "youtrack";
--  version = "2021.4.35970";
-+  version = "2022.3.65371";
- 
-   jar = fetchurl {
-     url = "https://download.jetbrains.com/charisma/${pname}-${version}.jar";
--    sha256 = "sha256-HB515TS0XXEAiT463nVHP/naeoF7nmeB+6EK0NJ+5c0=";
-+    sha256 = "sha256-NQKWmKEq5ljUXd64zY27Nj8TU+uLdA37chbFVdmwjNs=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Reviewed-by: mattmelling <mattmelling@users.noreply.github.com>
