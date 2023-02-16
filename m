@@ -1,20 +1,31 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Jeff Huffman" <tejing@tejing.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] puddletag: fix wrapping
-Date: Thu, 16 Feb 2023 20:59:26 +0000
-Message-ID: <216693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] puddletag: fix wrapping
+Date: Thu, 16 Feb 2023 20:59:27 +0000
+Message-ID: <216693.patch.2cd8036a5f9c@nixpkgs.nixlore.dev>
+In-Reply-To: <216693@nixpkgs.nixlore.dev>
+References: <216693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216693/commits/2cd8036a5f9cf132d87552319833c25b58a46295
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #213707.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit e608e04f3c5d1db8f583eb053ad7d6b6aca80ae4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216693
-base-commit: fd00212f449f62cf5ec51dc782dae36572142140
+ pkgs/applications/audio/puddletag/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/audio/puddletag/default.nix b/pkgs/applications/audio/puddletag/default.nix
+index 705820950b0d..128d5c59c78e 100644
+--- a/pkgs/applications/audio/puddletag/default.nix
++++ b/pkgs/applications/audio/puddletag/default.nix
+@@ -62,6 +62,7 @@ python3.pkgs.buildPythonApplication rec {
+   # the file should be executable but it isn't so our wrapper doesn't run
+   preFixup = ''
+     chmod 555 $out/bin/puddletag
++    wrapQtApp $out/bin/puddletag
+   '';
+ 
+   doCheck = false; # there are no tests
