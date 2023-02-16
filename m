@@ -1,30 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python310Packages.prometheus-client: add changelog to meta
-Date: Thu, 16 Feb 2023 18:51:15 +0000
-Message-ID: <216674.patch.24c9d800c13f@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python310Packages.cmd2: add changelog to meta
+Date: Thu, 16 Feb 2023 18:51:16 +0000
+Message-ID: <216674.patch.5f8f6e7d9886@nixpkgs.nixlore.dev>
 In-Reply-To: <216674@nixpkgs.nixlore.dev>
 References: <216674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/24c9d800c13f97a781326ed0abbcb3aeeb01c7a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/5f8f6e7d98866478801e2ceb3fa7bab406597cba
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/prometheus-client/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/cmd2/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/prometheus-client/default.nix b/pkgs/development/python-modules/prometheus-client/default.nix
-index 029e094d1b3f..0d6c6bb58d8c 100644
---- a/pkgs/development/python-modules/prometheus-client/default.nix
-+++ b/pkgs/development/python-modules/prometheus-client/default.nix
-@@ -30,6 +30,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/cmd2/default.nix b/pkgs/development/python-modules/cmd2/default.nix
+index 99115a4c1cfc..996c11955b92 100644
+--- a/pkgs/development/python-modules/cmd2/default.nix
++++ b/pkgs/development/python-modules/cmd2/default.nix
+@@ -18,12 +18,13 @@
+ buildPythonPackage rec {
+   pname = "cmd2";
+   version = "2.4.3";
++  format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-cYc8Efcr0Z4rHbV4IUcW8NT3yPolAJPGASZamnF97lI=";
++    hash = "sha256-cYc8Efcr0Z4rHbV4IUcW8NT3yPolAJPGASZamnF97lI=";
+   };
+ 
+   LC_ALL = "en_US.UTF-8";
+@@ -49,7 +50,7 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [
+-    # don't require vim for tests, it causes lots of rebuilds
++    # Don't require vim for tests, it causes lots of rebuilds
+     "test_find_editor_not_specified"
+     "test_transcript"
+   ];
+@@ -67,11 +68,14 @@ buildPythonPackage rec {
+ 
+   doCheck = !stdenv.isDarwin;
+ 
+-  pythonImportsCheck = [ "cmd2" ];
++  pythonImportsCheck = [
++    "cmd2"
++  ];
+ 
    meta = with lib; {
-     description = "Prometheus instrumentation library for Python applications";
-     homepage = "https://github.com/prometheus/client_python";
-+    changelog = "https://github.com/prometheus/client_python/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ];
+     description = "Enhancements for standard library's cmd module";
+     homepage = "https://github.com/python-cmd2/cmd2";
++    changelog = "https://github.com/python-cmd2/cmd2/releases/tag/${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ teto ];
    };
