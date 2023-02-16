@@ -1,12 +1,12 @@
 From: "hugosenari" <hugosenari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Dont run cppcheck linter
-Date: Thu, 16 Feb 2023 04:31:51 +0000
-Message-ID: <216543.rc1107992923@nixpkgs.nixlore.dev>
+Date: Thu, 16 Feb 2023 04:45:17 +0000
+Message-ID: <216543.rc1107998254@nixpkgs.nixlore.dev>
 In-Reply-To: <216543.patch.02124bbb7ea7@nixpkgs.nixlore.dev>
 References: <216543@nixpkgs.nixlore.dev> <216543.patch.02124bbb7ea7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216543#discussion_r1107992923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216543#discussion_r1107998254
 X-GitHub-Login: hugosenari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +19,10 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  doCheck = true;
 > +  # just runs cppcheck linter
+> +  doCheck = false;
 
-**💭 thought:**
-```suggestion
-  # there no test, only Zuul
-```
-Reading this comment without the context of this PR is crypt, because what we are saying is that. "We won't run test, because there is no test, only linter"
+**❔ question:**
+
+Sorry I'm newbie here, but sometimes we set it to false (this), sometimes isn't defined (migraphx), and in sqlitecpp is true.
+migraphx will check it?
+sqlitecpp will not fail?
