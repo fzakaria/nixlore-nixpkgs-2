@@ -1,13 +1,13 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] deepin.deepin-voice-note: init at 5.10.22
-Date: Thu, 16 Feb 2023 02:00:21 +0000
-Message-ID: <216424.rc1107928638@nixpkgs.nixlore.dev>
+Date: Thu, 16 Feb 2023 02:01:33 +0000
+Message-ID: <216424.rc1107929197@nixpkgs.nixlore.dev>
 In-Reply-To: <216424.rc1107915112@nixpkgs.nixlore.dev>
 References: <216424@nixpkgs.nixlore.dev> <216424.rc1107915112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216424#discussion_r1107928638
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216424#discussion_r1107929197
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "--prefix QT_PLUGIN_PATH : ${qt5integration}/${qtbase.qtPluginPrefix}"
 > +    "--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : ${gstPluginPath}"
 
-We need `wrapGAppsHook` to set `GST_PLUGIN_SYSTEM_PATH_1_0`, but this application only use `wrapQtAppsHook`
+`GST_PLUGIN_SYSTEM_PATH_1_0` is used by `wrapGAppsHook`, but set by `gstreamer` setup hooks.
