@@ -1,93 +1,40 @@
-From: "Martino Fontana" <tinozzo123@tutanota.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flycast: 2.0 -> 2.1
-Date: Thu, 16 Feb 2023 18:52:19 +0000
-Message-ID: <216675.patch.ba1078beb5c5@nixpkgs.nixlore.dev>
-In-Reply-To: <216675@nixpkgs.nixlore.dev>
-References: <216675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] usql: 0.13.8 -> 0.13.9
+Date: Thu, 16 Feb 2023 18:52:38 +0000
+Message-ID: <216676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216675/commits/ba1078beb5c5957158b786c2c6c5c2b19b4f7408
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216676
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emulators/flycast/default.nix             | 40 ++++++++++++++-----
- 1 file changed, 31 insertions(+), 9 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/emulators/flycast/default.nix b/pkgs/applications/emulators/flycast/default.nix
-index b597abc7b069..f1874d62fba4 100644
---- a/pkgs/applications/emulators/flycast/default.nix
-+++ b/pkgs/applications/emulators/flycast/default.nix
-@@ -5,25 +5,36 @@
- , pkg-config
- , makeWrapper
- , alsa-lib
--, libX11
-+, curl
-+, egl-wayland
-+, libao
-+, libdecor
- , libevdev
--, udev
-+, libffi
-+, libGL
- , libpulseaudio
--, SDL2
-+, libX11
-+, libXext
-+, libxkbcommon
- , libzip
-+, mesa
- , miniupnpc
-+, udev
-+, vulkan-headers
- , vulkan-loader
-+, wayland
-+, zlib
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "flycast";
--  version = "2.0";
-+  version = "2.1";
- 
-   src = fetchFromGitHub {
-     owner = "flyinghead";
-     repo = "flycast";
--    rev = "v${version}";
--    sha256 = "sha256-vSyLg2lAJBV7crKVbGRbi1PUuCwHF9GB/8pjMTlaigA=";
-+    rev = "V${version}";
-+    sha256 = "sha256-PRInOqg9OpaUVLwSj1lOxDtjpVaYehkRsp0jLrVKPyY=";
-     fetchSubmodules = true;
-   };
- 
-@@ -35,13 +46,24 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     alsa-lib
--    libX11
-+    curl
-+    egl-wayland
-+    libao
-+    libdecor
-     libevdev
--    udev
-+    libffi
-+    libGL
-     libpulseaudio
--    SDL2
-+    libX11
-+    libXext
-+    libxkbcommon
-     libzip
-+    mesa # for libgbm
-     miniupnpc
-+    udev
-+    vulkan-headers
-+    wayland
-+    zlib
-   ];
- 
-   postFixup = ''
+https://github.com/xo/usql/releases/tag/v0.13.9
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216676
+base-commit: 772ed5c1a27de4135c68ddc5dc066c2e57150785
