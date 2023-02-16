@@ -1,34 +1,42 @@
-From: "Gabriella Gonzalez" <gabriella@mercury.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python3Packages.curio: Fix Linux build
-Date: Thu, 16 Feb 2023 18:51:54 +0000
-Message-ID: <216674.patch.cfefc5c537b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python310Packages.babel: 2.11.0 -> 2.12.1
+Date: Thu, 16 Feb 2023 18:51:55 +0000
+Message-ID: <216674.patch.04852817060b@nixpkgs.nixlore.dev>
 In-Reply-To: <216674@nixpkgs.nixlore.dev>
 References: <216674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/cfefc5c537b45592e232be56884c33b9abe1c2e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/04852817060b7295c77d0ee6e00062f8d19e4809
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In one of our internal mass rebuilds at work we noticed this package
-fail on Linux and the two tests that failed were exactly the ones that
-had already been disabled on macOS, so this also disables them on
-Linux.
 ---
- pkgs/development/python-modules/curio/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/python-modules/babel/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/curio/default.nix b/pkgs/development/python-modules/curio/default.nix
-index 19a09d100e25..d484dc985976 100644
---- a/pkgs/development/python-modules/curio/default.nix
-+++ b/pkgs/development/python-modules/curio/default.nix
-@@ -30,7 +30,6 @@ buildPythonPackage rec {
-      "test_write_timeout" # flaky, does not always time out
-      "test_aside_cancel" # fails because modifies PYTHONPATH and cant find pytest
-      "test_ssl_outgoing" # touches network
--   ] ++ lib.optionals stdenv.isDarwin [
-      "test_unix_echo" # socket bind error on hydra when built with other packages
-      "test_unix_ssl_server" # socket bind error on hydra when built with other packages
-    ];
+diff --git a/pkgs/development/python-modules/babel/default.nix b/pkgs/development/python-modules/babel/default.nix
+index e9f9f7bdfc4c..6a47fd9543f2 100644
+--- a/pkgs/development/python-modules/babel/default.nix
++++ b/pkgs/development/python-modules/babel/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "babel";
+-  version = "2.11.0";
++  version = "2.12.1";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     pname = "Babel";
+     inherit version;
+-    sha256 = "sha256-XvSzImsBgN7d7UIpZRyLDho6aig31FoHMnLzE+TPl/Y=";
++    sha256 = "sha256-zC2ZmZzQHURCCuclohyeNxGzqtx5dtYUf2IthYGWNFU=";
+   };
+ 
+-  propagatedBuildInputs = [ pytz ];
++  propagatedBuildInputs = lib.optional (pythonOlder "3.9") pytz;
+ 
+   nativeCheckInputs = [ pytestCheckHook freezegun ];
+ 
