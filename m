@@ -1,42 +1,32 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python310Packages.babel: 2.11.0 -> 2.12.1
-Date: Thu, 16 Feb 2023 18:51:55 +0000
-Message-ID: <216674.patch.04852817060b@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python310Packages.databases: Mark broken with sqlalchemy>=2.0
+Date: Thu, 16 Feb 2023 18:51:56 +0000
+Message-ID: <216674.patch.c04327690b73@nixpkgs.nixlore.dev>
 In-Reply-To: <216674@nixpkgs.nixlore.dev>
 References: <216674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/04852817060b7295c77d0ee6e00062f8d19e4809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/c04327690b7362b5d6dcb0c37e4a480a4aa93431
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The upstream indicated that they have no resources to develop support
+themselves.
 ---
- pkgs/development/python-modules/babel/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/databases/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/babel/default.nix b/pkgs/development/python-modules/babel/default.nix
-index e9f9f7bdfc4c..6a47fd9543f2 100644
---- a/pkgs/development/python-modules/babel/default.nix
-+++ b/pkgs/development/python-modules/babel/default.nix
-@@ -2,16 +2,16 @@
- 
- buildPythonPackage rec {
-   pname = "babel";
--  version = "2.11.0";
-+  version = "2.12.1";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     pname = "Babel";
-     inherit version;
--    sha256 = "sha256-XvSzImsBgN7d7UIpZRyLDho6aig31FoHMnLzE+TPl/Y=";
-+    sha256 = "sha256-zC2ZmZzQHURCCuclohyeNxGzqtx5dtYUf2IthYGWNFU=";
+diff --git a/pkgs/development/python-modules/databases/default.nix b/pkgs/development/python-modules/databases/default.nix
+index b01564c7eeb3..f3bbe6ace9d5 100644
+--- a/pkgs/development/python-modules/databases/default.nix
++++ b/pkgs/development/python-modules/databases/default.nix
+@@ -78,5 +78,7 @@ buildPythonPackage rec {
+     changelog = "https://github.com/encode/databases/releases/tag/${version}";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ costrouc ];
++    # https://github.com/encode/databases/issues/530
++    broken = lib.versionAtLeast sqlalchemy.version "2.0.0";
    };
- 
--  propagatedBuildInputs = [ pytz ];
-+  propagatedBuildInputs = lib.optional (pythonOlder "3.9") pytz;
- 
-   nativeCheckInputs = [ pytestCheckHook freezegun ];
- 
+ }
