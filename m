@@ -1,15 +1,15 @@
-From: "camillemndn" <camillemndn@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jellyseerr: init
-Date: Thu, 16 Feb 2023 17:01:14 +0000
-Message-ID: <216100.c1433411802@nixpkgs.nixlore.dev>
-In-Reply-To: <216100@nixpkgs.nixlore.dev>
-References: <216100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxxy: 0.2.7 -> 0.3.4, add figsoda as a maintainer
+Date: Thu, 16 Feb 2023 17:23:08 +0000
+Message-ID: <216514.c1433446014@nixpkgs.nixlore.dev>
+In-Reply-To: <216514@nixpkgs.nixlore.dev>
+References: <216514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216100#issuecomment-1433411802
-X-GitHub-Login: camillemndn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216514#issuecomment-1433446014
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pennae It is my bad, I should not have edited my first message because then you didn't see it!
+Couldn't fix it, might be an upstream issue, marked broken on aarch64-linux
