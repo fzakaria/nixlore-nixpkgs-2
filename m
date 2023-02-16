@@ -1,38 +1,58 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python310Packages.flask-limiter: normalize pname, complete meta
-Date: Thu, 16 Feb 2023 18:51:27 +0000
-Message-ID: <216674.patch.606b753724ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] home-assistant: Relax pip, voluptuous-serialize, override sqlalchemy
+Date: Thu, 16 Feb 2023 18:51:28 +0000
+Message-ID: <216674.patch.06145517c07b@nixpkgs.nixlore.dev>
 In-Reply-To: <216674@nixpkgs.nixlore.dev>
 References: <216674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/606b753724abc004ee7482bb8f4eaa1c3e4a4195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/06145517c07b5673967decad45fde157291de0ae
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flask-limiter/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 18 ++----------------
+ 1 file changed, 2 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-limiter/default.nix b/pkgs/development/python-modules/flask-limiter/default.nix
-index d0971ee26da5..f30598797a75 100644
---- a/pkgs/development/python-modules/flask-limiter/default.nix
-+++ b/pkgs/development/python-modules/flask-limiter/default.nix
-@@ -18,7 +18,7 @@
- }:
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 1dc02b8914b5..e9961f3838f2 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -180,22 +180,6 @@ let
+         doCheck = false;
+       });
  
- buildPythonPackage rec {
--  pname = "Flask-Limiter";
-+  pname = "flask-limiter";
-   version = "3.1.0";
-   format = "setuptools";
- 
-@@ -88,5 +88,6 @@ buildPythonPackage rec {
-     description = "Rate limiting for flask applications";
-     homepage = "https://flask-limiter.readthedocs.org/";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-   };
- }
+-      sqlalchemy = super.sqlalchemy.overridePythonAttrs (oldAttrs: rec {
+-        version = "2.0.4";
+-        src = super.fetchPypi {
+-          pname = "SQLAlchemy";
+-          inherit version;
+-          hash = "sha256-laGOGmryEU29nuTxaK0zBw1jF+Ebr6KNmDzHtYX+kAs=";
+-        };
+-        nativeCheckInputs = oldAttrs.nativeCheckInputs ++ (with super; [
+-          pytest-xdist
+-        ]);
+-        disabledTestPaths = (oldAttrs.disabledTestPaths or []) ++ [
+-          "test/aaa_profiling"
+-          "test/ext/mypy"
+-        ];
+-      });
+-
+       # Pinned due to API changes in 0.3.0
+       tailscale = super.tailscale.overridePythonAttrs (oldAttrs: rec {
+         version = "0.2.0";
+@@ -320,10 +304,12 @@ in python.pkgs.buildPythonApplication rec {
+       "httpx"
+       "ifaddr"
+       "orjson"
++      "pip"
+       "PyJWT"
+       "pyOpenSSL"
+       "requests"
+       "typing-extensions"
++      "voluptuous-serialize"
+       "yarl"
+     ];
+   in ''
