@@ -1,26 +1,21 @@
 From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.aioguardian: drop asynctest
-Date: Thu, 16 Feb 2023 20:38:48 +0000
-Message-ID: <216197.c1433685759@nixpkgs.nixlore.dev>
+Date: Thu, 16 Feb 2023 20:39:40 +0000
+Message-ID: <216197.r1302244759@nixpkgs.nixlore.dev>
 In-Reply-To: <216197@nixpkgs.nixlore.dev>
 References: <216197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216197#issuecomment-1433685759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216197#pullrequestreview-1302244759
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 216197` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
+Change looks good
 
-- home-assistant-component-tests.guardian
-- home-assistant-component-tests.minecraft_server
-- mcstatus (python310Packages.mcstatus)
-- python310Packages.aioguardian
-- python310Packages.asyncio-dgram
-- python311Packages.aioguardian
-- python311Packages.asyncio-dgram
-- python311Packages.mcstatus
+Build successful
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
