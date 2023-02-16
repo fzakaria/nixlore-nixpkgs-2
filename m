@@ -1,24 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fakeredis: 2.8.0 -> 2.9.0
-Date: Thu, 16 Feb 2023 12:49:51 +0000
-Message-ID: <216636.c1433040235@nixpkgs.nixlore.dev>
-In-Reply-To: <216636@nixpkgs.nixlore.dev>
-References: <216636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 1.3.3 -> 1.3.4
+Date: Thu, 16 Feb 2023 12:54:54 +0000
+Message-ID: <216567.c1433046157@nixpkgs.nixlore.dev>
+In-Reply-To: <216567@nixpkgs.nixlore.dev>
+References: <216567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216636#issuecomment-1433040235
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216567#issuecomment-1433046157
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 216636` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 216567` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages built:
+  1 package built:
 
-- baserow
-- python310Packages.celery-redbeat
-- python310Packages.fakeredis
-- python310Packages.fastapi-mail
-- python311Packages.fakeredis
-- python311Packages.fastapi-mail
+- talosctl
