@@ -1,43 +1,38 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: Add Developing the Test Driver
-Date: Thu, 16 Feb 2023 21:21:49 +0000
-Message-ID: <216660.rc1109035338@nixpkgs.nixlore.dev>
-In-Reply-To: <216660.rc1109002670@nixpkgs.nixlore.dev>
-References: <216660@nixpkgs.nixlore.dev> <216660.rc1109002670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mariadb_1011: init at 10.11.2
+Date: Thu, 16 Feb 2023 21:24:21 +0000
+Message-ID: <216697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216660#discussion_r1109035338
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216697
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/developing-the-test-driver.chapter.md b/nixos/doc/manual/development/developing-the-test-driver.chapter.md
-> @@ -0,0 +1,43 @@
-> [...]
-> +4. Push the PR to `python-test-refactoring` and evaluate the PR on Hydra
-> +5. Create a comparison URL by navigating to the latest build of the PR and adding to the URL `?compare=<previous>`. This is not necessary for the evaluation that comes right after the baseline.
-> +
-> +Review the removed tests and newly failed tests using the constructed URL; otherwise you will accidentally compare iterations of the PR instead of changes to the PR base.
-> +
-> +As we currently have some flaky tests, newly failing tests are expected, but should be reviewed to make sure that
-> + - The number of failures did not increase significantly.
-> + - All failures that do occur can reasonably be assumed to fail for a different reason than the changes.
+###### Description of changes
+Since MariaDB 10.6.x is still supported for >3 years, I'd give it a year or two until we bump the default.
 
-As long as we don't mistake flaky Hydra for flaky tests, this would absolutely be a win.
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-We could perhaps move them to a `flaky` attrset, so that they can be fixed and moved back when they have a record of being reliable again.
-
-Reasons to prefer dropping over moving:
- - less is more
- - satisfying
-
-Reasons to prefer moving:
- - the state of the test remains visible, so that someone can pick it up and debug it
- - some tests need to evolve to a non-flaky state, as race conditions are discovered
- - no loss of coverage
- - [Hermit](https://developers.facebook.com/blog/post/2022/11/22/hermit-deterministic-linux-testing/)
-
-Hermit emulates the scheduler deterministically. This should let us find debuggable counterexamples, I think. Might be too new/experimental, and might not support KVM. We'll want to run it only on the flaky tests, because it is slower by an order of magnitude, but NixOS isn't poor so that's not a reason to avoid it.
-
-So yeah, I think moving those tests would be great!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216697
+base-commit: 92c9c2638c5d730107dea45ac224485e9e44de15
