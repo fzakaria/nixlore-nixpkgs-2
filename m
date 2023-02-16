@@ -1,43 +1,414 @@
-From: "bolives-hax" <bolives-hax@users.noreply.github.com>
+From: "bolives-hax" <flandre@no.where>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] Add rutorrent service
-Date: Thu, 16 Feb 2023 23:03:50 +0000
-Message-ID: <216713@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] updated rutorrent version
+Date: Thu, 16 Feb 2023 23:03:51 +0000
+Message-ID: <216713.patch.7c55eed58963@nixpkgs.nixlore.dev>
+In-Reply-To: <216713@nixpkgs.nixlore.dev>
+References: <216713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216713/commits/7c55eed58963b98c86d4330039433570c7ba489e
 X-GitHub-Login: bolives-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-based on: https://github.com/NixOS/nixpkgs/pull/85613
-
--fixed use of deprecated way of calling stdenv
--using newest release of rutorrent
--fixed a bug related regarding phpEnv that would render the module not usable with a pluginless (default) setup
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216713
-base-commit: 22633445435d753c51844d657604bce52044e6da
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/torrent/rtorrent.nix   |  10 +-
+ nixos/modules/services/web-apps/rutorrent.nix | 300 ++++++++++++++++++
+ .../networking/p2p/rutorrent/default.nix      |  25 ++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 5 files changed, 337 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/services/web-apps/rutorrent.nix
+ create mode 100644 pkgs/applications/networking/p2p/rutorrent/default.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index ec022713e12e..23d769a029d6 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1348,6 +1348,7 @@
+   ./services/web-apps/pretalx.nix
+   ./services/web-apps/prosody-filer.nix
+   ./services/web-apps/rimgo.nix
++  ./services/web-apps/rutorrent.nix
+   ./services/web-apps/sftpgo.nix
+   ./services/web-apps/suwayomi-server.nix
+   ./services/web-apps/rss-bridge.nix
+diff --git a/nixos/modules/services/torrent/rtorrent.nix b/nixos/modules/services/torrent/rtorrent.nix
+index 699f3be82a9d..90cb9d980d17 100644
+--- a/nixos/modules/services/torrent/rtorrent.nix
++++ b/nixos/modules/services/torrent/rtorrent.nix
+@@ -80,6 +80,14 @@ in {
+       '';
+     };
+ 
++    rpcGroup = mkOption {
++      type = types.str;
++      default = "rtorrent";
++      description = ''
++        The group owning the RPC socket.
++      '';
++    };
++
+     configText = mkOption {
+       type = types.lines;
+       default = "";
+@@ -180,7 +188,7 @@ in {
+ 
+       # XMLRPC
+       scgi_local = (cfg.rpcsock)
+-      schedule = scgi_group,0,0,"execute.nothrow=chown,\":rtorrent\",(cfg.rpcsock)"
++      schedule = scgi_group,0,0,"execute.nothrow=chown,\":${cfg.rpcGroup}\",(cfg.rpcsock)"
+       schedule = scgi_permission,0,0,"execute.nothrow=chmod,\"g+w,o=\",(cfg.rpcsock)"
+     '';
+ 
+diff --git a/nixos/modules/services/web-apps/rutorrent.nix b/nixos/modules/services/web-apps/rutorrent.nix
+new file mode 100644
+index 000000000000..eea200ca8d22
+--- /dev/null
++++ b/nixos/modules/services/web-apps/rutorrent.nix
+@@ -0,0 +1,300 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.services.rutorrent;
++
++  rtorrentPluginDependencies = with pkgs; {
++    _task = [ procps ];
++    unpack = [ unzip unrar ];
++    rss = [ curl ];
++    mediainfo = [ mediainfo ];
++    spectrogram = [ sox ];
++    screenshots = [ ffmpeg ];
++  };
++
++  phpPluginDependencies = with pkgs; {
++    _cloudflare = [ python3 ];
++  };
++
++  getPluginDependencies = dependencies: concatMap (p: attrByPath [ p ] [] dependencies);
++
++in {
++  options = {
++    services.rutorrent = {
++      enable = mkEnableOption "ruTorrent";
++
++      hostName = mkOption {
++        type = types.str;
++        description = "FQDN for the ruTorrent instance.";
++      };
++
++      dataDir = mkOption {
++        type = types.str;
++        default = "/var/lib/rutorrent";
++        description = "Storage path of ruTorrent.";
++      };
++
++      user = mkOption {
++        type = types.str;
++        default = "rutorrent";
++        description = ''
++          User which runs the ruTorrent service.
++        '';
++      };
++
++      group = mkOption {
++        type = types.str;
++        default = "rutorrent";
++        description = ''
++          Group which runs the ruTorrent service.
++        '';
++      };
++
++      rpcSocket = mkOption {
++        type = types.str;
++        default = config.services.rtorrent.rpcSocket;
++        defaultText = "config.services.rtorrent.rpcSocket";
++        description = ''
++          Path to rtorrent rpc socket.
++        '';
++      };
++
++      plugins = mkOption {
++        type = with types; listOf (either str package);
++        default = [ "httprpc" ];
++        example = literalExample ''[ "httprpc" "data" "diskspace" "edit" "erasedata" "theme" "trafic" ]'';
++        description = ''
++          List of plugins to enable. See the list of <link xlink:href="https://github.com/Novik/ruTorrent/wiki/Plugins#currently-there-are-the-following-plugins">available plugins</link>. Note: the <literal>unpack</literal> plugin needs the nonfree <literal>unrar</literal> package.
++          You need to either enable one of the <literal>rpc</literal> or <literal>httprpc</literal> plugin or enable the <xref linkend="opt-services.rutorrent.nginx.exposeInsecureRPC2mount"/> option.
++        '';
++      };
++
++      poolSettings = mkOption {
++        type = with types; attrsOf (oneOf [ str int bool ]);
++        default = {
++          "pm" = "dynamic";
++          "pm.max_children" = 32;
++          "pm.start_servers" = 2;
++          "pm.min_spare_servers" = 2;
++          "pm.max_spare_servers" = 4;
++          "pm.max_requests" = 500;
++        };
++        description = ''
++          Options for ruTorrent's PHP pool. See the documentation on <literal>php-fpm.conf</literal> for details on configuration directives.
++        '';
++      };
++
++      nginx = {
++        enable = mkOption {
++          type = types.bool;
++          default = false;
++          description = ''
++            Whether to enable nginx virtual host management.
++            Further nginx configuration can be done by adapting <literal>services.nginx.virtualHosts.&lt;name&gt;</literal>.
++            See <xref linkend="opt-services.nginx.virtualHosts"/> for further information.
++          '';
++        };
++
++        exposeInsecureRPC2mount = mkOption {
++          type = types.bool;
++          default = false;
++          description = ''
++            If you do not enable one of the <literal>rpc</literal> or <literal>httprpc</literal> plugins you need to expose an RPC mount through scgi using this option.
++            Warning: This allow to run arbitrary commands, as the rtorrent user, so make sure to use authentification. The simplest way would be to use the <literal>services.nginx.virtualHosts.&lt;name&gt;.basicAuth</literal> option.
++          '';
++        };
++      };
++    };
++  };
++
++  config = mkIf cfg.enable (mkMerge [
++    { assertions = let
++        usedRpcPlugins = intersectLists cfg.plugins [ "httprpc" "rpc" ];
++      in [
++        { assertion = (length usedRpcPlugins < 2);
++          message = "Please specify only one of httprpc or rpc plugins";
++        }
++        { assertion = !(length usedRpcPlugins > 0 && cfg.nginx.exposeInsecureRPC2mount);
++          message = "Please do not use exposeInsecureRPC2mount if you use one of httprpc or rpc plugins";
++        }
++      ];
++
++      warnings = let
++        nginxVhostCfg = config.services.nginx.virtualHosts."${cfg.hostName}";
++      in []
++        ++ (optional (cfg.nginx.exposeInsecureRPC2mount && (nginxVhostCfg.basicAuth == {} || nginxVhostCfg.basicAuthFile == null )) ''
++          You are using exposeInsecureRPC2mount without using basic auth on the virtual host. The exposed rpc mount allow for remote command execution.
++
++          Please make sure it is not accessible from the outside.
++        '');
++
++      systemd = {
++        services = {
++          rtorrent.path = getPluginDependencies rtorrentPluginDependencies cfg.plugins;
++          rutorrent-setup = let
++            rutorrentConfig = pkgs.writeText "rutorrent-config.php" ''
++              <?php
++                // configuration parameters
++
++                // for snoopy client
++                @define('HTTP_USER_AGENT', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.87 Safari/537.36', true);
++                @define('HTTP_TIME_OUT', 30, true);	// in seconds
++                @define('HTTP_USE_GZIP', true, true);
++                $httpIP = null;				// IP string. Or null for any.
++                $httpProxy = array
++                (
++                  'use' 	=> false,
++                  'proto'	=> 'http',		// 'http' or 'https'
++                  'host'	=> 'PROXY_HOST_HERE',
++                  'port'	=> 3128
++                );
++
++                @define('RPC_TIME_OUT', 5, true);	// in seconds
++
++                @define('LOG_RPC_CALLS', false, true);
++                @define('LOG_RPC_FAULTS', true, true);
++
++                // for php
++                @define('PHP_USE_GZIP', false, true);
++                @define('PHP_GZIP_LEVEL', 2, true);
++
++                $schedule_rand = 10;			// rand for schedulers start, +0..X seconds
++
++                $do_diagnostic = true;
++                $log_file = '${cfg.dataDir}/logs/errors.log';		// path to log file (comment or leave blank to disable logging)
++
++                $saveUploadedTorrents = true;		// Save uploaded torrents to profile/torrents directory or not
++                $overwriteUploadedTorrents = false;     // Overwrite existing uploaded torrents in profile/torrents directory or make unique name
++
++                $topDirectory = '/';			// Upper available directory. Absolute path with trail slash.
++                $forbidUserSettings = false;
++
++                $scgi_port = 0;
++                $scgi_host = "unix://${cfg.rpcSocket}";
++
++                $XMLRPCMountPoint = "/RPC2";		// DO NOT DELETE THIS LINE!!! DO NOT COMMENT THIS LINE!!!
++
++                $pathToExternals = array(
++                  "php" 	=> "${pkgs.php}/bin/php",			// Something like /usr/bin/php. If empty, will be found in PATH.
++                  "curl"	=> "${pkgs.curl}/bin/curl",			// Something like /usr/bin/curl. If empty, will be found in PATH.
++                  "gzip"	=> "${pkgs.gzip}/bin/gzip",			// Something like /usr/bin/gzip. If empty, will be found in PATH.
++                  "id"	=> "${pkgs.coreutils}/bin/id",			// Something like /usr/bin/id. If empty, will be found in PATH.
++                  "stat"	=> "${pkgs.coreutils}/bin/stat",			// Something like /usr/bin/stat. If empty, will be found in PATH.
++                  "pgrep" => "${pkgs.procps}/bin/pgrep",  // TODO why can't we use phpEnv.PATH
++                );
++
++                $localhosts = array( 			// list of local interfaces
++                  "127.0.0.1",
++                  "localhost",
++                );
++
++                $profilePath = '${cfg.dataDir}/share';		// Path to user profiles
++                $profileMask = 0770;			// Mask for files and directory creation in user profiles.
++                // Both Webserver and rtorrent users must have read-write access to it.
++                // For example, if Webserver and rtorrent users are in the same group then the value may be 0770.
++
++                $tempDirectory = null;			// Temp directory. Absolute path with trail slash. If null, then autodetect will be used.
++
++                $canUseXSendFile = false;		// If true then use X-Sendfile feature if it exist
++
++                $locale = "UTF8";
++            '';
++          in {
++            wantedBy = [ "multi-user.target" ];
++            before = [ "phpfpm-rutorrent.service" ];
++            script = ''
++              ln -sf ${pkgs.rutorrent}/{css,images,js,lang,index.html} ${cfg.dataDir}/
++              mkdir -p ${cfg.dataDir}/{conf,logs,plugins} ${cfg.dataDir}/share/{settings,torrents,users}
++              ln -sf ${pkgs.rutorrent}/conf/{access.ini,plugins.ini} ${cfg.dataDir}/conf/
++              ln -sf ${rutorrentConfig} ${cfg.dataDir}/conf/config.php
++
++              cp -r ${pkgs.rutorrent}/php ${cfg.dataDir}/
++
++              ${optionalString (cfg.plugins != [])
++                ''cp -r ${concatMapStringsSep " " (p: "${pkgs.rutorrent}/plugins/${p}") cfg.plugins} ${cfg.dataDir}/plugins/''}
++
++              chown -R ${cfg.user}:${cfg.group} ${cfg.dataDir}/{conf,share,logs,plugins}
++              chmod -R 755 ${cfg.dataDir}/{conf,share,logs,plugins}
++            '';
++            serviceConfig.Type = "oneshot";
++          };
++        };
++
++        tmpfiles.rules = [ "d '${cfg.dataDir}' 0775 ${cfg.user} ${cfg.group} -" ];
++      };
++
++      users.groups."${cfg.group}" = {};
++
++      users.users = {
++        "${cfg.user}" = {
++          home = cfg.dataDir;
++          group = cfg.group;
++          extraGroups = [ config.services.rtorrent.group ];
++          description = "ruTorrent Daemon user";
++          isSystemUser = true;
++        };
++
++        "${config.services.rtorrent.user}" = {
++          extraGroups = [ cfg.group ];
++        };
++      };
++    }
++
++    (mkIf cfg.nginx.enable (mkMerge [
++      { services = {
++        phpfpm.pools.rutorrent = let
++          envPath = lib.makeBinPath (getPluginDependencies phpPluginDependencies cfg.plugins);
++          pool = {
++            user = cfg.user;
++            group = config.services.rtorrent.group;
++            settings = mapAttrs (name: mkDefault) {
++              "listen.owner" = config.services.nginx.user;
++              "listen.group" = config.services.nginx.group;
++            } // cfg.poolSettings;
++          };
++        in if (envPath == "") then pool else pool // { phpEnv.PATH = envPath; };
++
++          nginx = {
++            enable = true;
++            virtualHosts = {
++              ${cfg.hostName} = {
++                root = cfg.dataDir;
++                locations = {
++                  "~ [^/]\.php(/|$)" = {
++                    extraConfig = ''
++                      fastcgi_split_path_info ^(.+?\.php)(/.*)$;
++                      if (!-f $document_root$fastcgi_script_name) {
++                        return 404;
++                      }
++
++                      # Mitigate https://httpoxy.org/ vulnerabilities
++                      fastcgi_param HTTP_PROXY "";
++
++                      fastcgi_pass unix:${config.services.phpfpm.pools.rutorrent.socket};
++                      fastcgi_index index.php;
++
++                      include ${pkgs.nginx}/conf/fastcgi.conf;
++                    '';
++                  };
++                };
++              };
++            };
++          };
++        };
++      }
++
++      (mkIf cfg.nginx.exposeInsecureRPC2mount {
++        services.nginx.virtualHosts."${cfg.hostName}".locations."/RPC2" = {
++          extraConfig = ''
++            include ${pkgs.nginx}/conf/scgi_params;
++            scgi_pass unix:${cfg.rpcSocket};
++          '';
++        };
++
++        services.rtorrent.rpcGroup = "nginx";
++      })
++    ]))
++  ]);
++}
+diff --git a/pkgs/applications/networking/p2p/rutorrent/default.nix b/pkgs/applications/networking/p2p/rutorrent/default.nix
+new file mode 100644
+index 000000000000..3d7fc10d8247
+--- /dev/null
++++ b/pkgs/applications/networking/p2p/rutorrent/default.nix
+@@ -0,0 +1,25 @@
++{stdenv, lib, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "rutorrent";
++  version = "4.2.10-hotfix";
++
++  src = fetchFromGitHub {
++    owner = "Novik";
++    repo = "ruTorrent";
++    rev = "v${version}";
++    sha256 = "GmAF1doqkEX2xyu+hsvchwNuXs8xvtYs4s14MPcxKKk=";
++  };
++
++  installPhase = ''
++    mkdir -p $out/
++    cp -r . $out/
++  '';
++
++  meta = with lib; {
++    description = "Yet another web front-end for rTorrent";
++    homepage = "https://github.com/Novik/ruTorrent";
++    license = licenses.gpl3Plus;
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e9439ffe2464..da4d125faa60 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34985,6 +34985,8 @@ with pkgs;
+ 
+   rusty-psn-gui = rusty-psn.override { withGui = true; };
+ 
++  rutorrent = callPackage ../applications/networking/p2p/rutorrent {};
++
+   rymcast = callPackage ../applications/audio/rymcast {
+     inherit (gnome) zenity;
+   };
