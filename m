@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireguard: make publicKeys singleLineStrs
-Date: Thu, 16 Feb 2023 10:56:13 +0000
-Message-ID: <216138.merged.1676544973@nixpkgs.nixlore.dev>
-In-Reply-To: <216138@nixpkgs.nixlore.dev>
-References: <216138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s3fs: fix build on darwin
+Date: Thu, 16 Feb 2023 10:58:04 +0000
+Message-ID: <216252.merged.1676545084@nixpkgs.nixlore.dev>
+In-Reply-To: <216252@nixpkgs.nixlore.dev>
+References: <216252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216138
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216252
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 047bd73c5e05e8f60abb0ea2a3b22c845404f9cd.
+Merged into master as 714e12c41a8c291215905ca8da06eb04f0c23068.
