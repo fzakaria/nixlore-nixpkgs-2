@@ -1,44 +1,55 @@
 From: "one-d-wide" <one-d-wide@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] nixos/i2pd: add auto restart option
-Date: Thu, 16 Feb 2023 14:18:38 +0000
-Message-ID: <216642.patch.bdd4da7332f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nixos/i2pd: add systemd service hardening
+Date: Thu, 16 Feb 2023 14:18:39 +0000
+Message-ID: <216642.patch.8c4713fdcfce@nixpkgs.nixlore.dev>
 In-Reply-To: <216642@nixpkgs.nixlore.dev>
 References: <216642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216642/commits/bdd4da7332f8831f55b90404650b4de8cb12a805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216642/commits/8c4713fdcfce24c282bc1c723f4376a5a9a77171
 X-GitHub-Login: one-d-wide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/i2pd.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ nixos/modules/services/networking/i2pd.nix | 26 ++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
 diff --git a/nixos/modules/services/networking/i2pd.nix b/nixos/modules/services/networking/i2pd.nix
-index c2871c0b9cf4..fc0f282bf9e7 100644
+index fc0f282bf9e7..ae5bd0e1ce84 100644
 --- a/nixos/modules/services/networking/i2pd.nix
 +++ b/nixos/modules/services/networking/i2pd.nix
-@@ -751,6 +751,10 @@ in
-         If true, i2pd will be wait for closing transit connections.
-         Enabling this option may delay system shutdown/reboot up to 10 minutes!
-       '');
-+
-+      autoRestart = mkEnableOption (lib.mdDoc ''
-+        If true, i2pd will be restarted on failure (does not affect clean exit).
-+      '');
-     };
-   };
- 
-@@ -777,8 +781,9 @@ in
-       {
-         User = "i2pd";
-         WorkingDirectory = homeDir;
--        Restart = "on-abort";
-         ExecStart = "${cfg.package}/bin/i2pd ${i2pdFlags}";
-+        ## Auto restart
-+        Restart = if cfg.autoRestart then "on-failure" else "no";
-         ## Graceful shutdown
+@@ -788,6 +788,32 @@ in
          KillSignal = if cfg.gracefulShutdown then "SIGINT" else "SIGTERM";
          TimeoutStopSec = if cfg.gracefulShutdown then "10m" else "30s";
+         SendSIGKILL = true;
++        ## Hardening
++        # Taken from https://github.com/archlinux/svntogit-community/blob/packages/i2pd/trunk/030-i2pd-systemd-service-hardening.patch
++        PrivateTmp = true;
++        ProtectSystem = "strict";
++        ProtectHome = true;
++        PrivateDevices = true;
++        ProtectKernelTunables = true;
++        ProtectControlGroups = true;
++        NoNewPrivileges = true;
++        MemoryDenyWriteExecute = true;
++        LockPersonality = true;
++        SystemCallFilter = "@system-service";
++        RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6 AF_NETLINK";
++        ProtectHostname = true;
++        ProtectClock = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectProc = "invisible";
++        ProcSubset = "pid";
++        PrivateMounts = true;
++        PrivateUsers = true;
++        ReadWritePaths = homeDir;
++        RemoveIPC = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        SystemCallArchitectures = "native";
+       };
+     };
+   };
