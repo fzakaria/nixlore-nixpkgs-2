@@ -1,16 +1,17 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/programs/firefox: fixed link to Mozilla's documentation
-Date: Thu, 16 Feb 2023 06:48:58 +0000
-Message-ID: <216471.c1432605925@nixpkgs.nixlore.dev>
-In-Reply-To: <216471@nixpkgs.nixlore.dev>
-References: <216471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.picodrive: unstable-2022-12-20 -> unstable-2023-02-15
+Date: Thu, 16 Feb 2023 07:25:22 +0000
+Message-ID: <216548.r1300885831@nixpkgs.nixlore.dev>
+In-Reply-To: <216548@nixpkgs.nixlore.dev>
+References: <216548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216471#issuecomment-1432605925
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216548#pullrequestreview-1300885831
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just to be a nice person and not other persons thinking about the same:
-this is already fixed for master as a non related side change from this commit: https://github.com/NixOS/nixpkgs/commit/8153ba84caad90ddf1d74e7b95d97f1504a568b7
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
