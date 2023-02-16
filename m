@@ -1,19 +1,15 @@
-From: "yangm97" <yangm97@users.noreply.github.com>
+From: "joachimschmidt557" <joachimschmidt557@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coder: fix web frontend building
-Date: Thu, 16 Feb 2023 02:42:53 +0000
-Message-ID: <197613.r1300669157@nixpkgs.nixlore.dev>
-In-Reply-To: <197613@nixpkgs.nixlore.dev>
-References: <197613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhk-agent: 1.5.17 -> 2.0.2
+Date: Thu, 16 Feb 2023 15:40:07 +0000
+Message-ID: <198022.c1433288136@nixpkgs.nixlore.dev>
+In-Reply-To: <198022@nixpkgs.nixlore.dev>
+References: <198022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#pullrequestreview-1300669157
-X-GitHub-Login: yangm97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198022#issuecomment-1433288136
+X-GitHub-Login: joachimschmidt557
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: yangm97 <yangm97@users.noreply.github.com>
+Superseded by https://github.com/NixOS/nixpkgs/pull/210932
