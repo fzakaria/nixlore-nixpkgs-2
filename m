@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] subtitleedit: init at 3.6.11
-Date: Thu, 16 Feb 2023 21:17:59 +0000
-Message-ID: <215877.merged.1676582279@nixpkgs.nixlore.dev>
-In-Reply-To: <215877@nixpkgs.nixlore.dev>
-References: <215877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invoice2data: 0.3.6 -> 0.4.2
+Date: Thu, 16 Feb 2023 21:19:53 +0000
+Message-ID: <215853.merged.1676582393@nixpkgs.nixlore.dev>
+In-Reply-To: <215853@nixpkgs.nixlore.dev>
+References: <215853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215853
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2c3a4dd65917ba979f4461d965f5e4fec415868.
+Merged into master as 69f36ea49ec52e17e8bc8eb6dcac422aff7df2ae.
