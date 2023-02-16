@@ -1,23 +1,27 @@
 From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bitwarden: build from source
-Date: Thu, 16 Feb 2023 03:02:26 +0000
-Message-ID: <212712.rc1107956495@nixpkgs.nixlore.dev>
-In-Reply-To: <212712.rc1107879149@nixpkgs.nixlore.dev>
-References: <212712@nixpkgs.nixlore.dev> <212712.rc1107879149@nixpkgs.nixlore.dev>
+Date: Thu, 16 Feb 2023 03:02:38 +0000
+Message-ID: <212712.rc1107956593@nixpkgs.nixlore.dev>
+In-Reply-To: <212712.rc1107899127@nixpkgs.nixlore.dev>
+References: <212712@nixpkgs.nixlore.dev> <212712.rc1107899127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212712#discussion_r1107956495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212712#discussion_r1107956593
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/core/gnome-keyring/default.nix b/pkgs/desktops/gnome/core/gnome-keyring/default.nix
-> @@ -78,7 +79,7 @@ stdenv.mkDerivation rec {
->    '';
->  
->    # Use wrapped gnome-keyring-daemon with cap_ipc_lock=ep
-> -  postFixup = ''
-> +  postFixup = lib.optional useWrappedDaemon ''
+> diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
+> @@ -1,73 +1,139 @@
+> [...]
+> -    name = "bitwarden";
+> -    exec = "bitwarden %U";
+> -    icon = "bitwarden";
+> -    comment = "A secure and free password manager for all of your devices";
+> -    desktopName = "Bitwarden";
+> -    categories = [ "Utility" ];
+> +  patches = [
+> +    ./remove-flaky-tests.patch
 
-Amended, thanks!
+Amended and removed patch, thanks!
