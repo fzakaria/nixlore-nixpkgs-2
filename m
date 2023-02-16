@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] adi1090x-plymouth-themes: init at 2020-12-28
-Date: Thu, 16 Feb 2023 20:10:51 +0000
-Message-ID: <215693.rc1108976587@nixpkgs.nixlore.dev>
+Date: Thu, 16 Feb 2023 20:11:10 +0000
+Message-ID: <215693.rc1108976838@nixpkgs.nixlore.dev>
 In-Reply-To: <215693.patch.d8747030598e@nixpkgs.nixlore.dev>
 References: <215693@nixpkgs.nixlore.dev> <215693.patch.d8747030598e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215693#discussion_r1108976587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215693#discussion_r1108976838
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,5 +18,8 @@ Content-Transfer-Encoding: 8bit
 > +#! nix-shell -i bash -p nix-prefetch jq
 > +
 > +theme_archives=$(curl --silent https://api.github.com/repos/adi1090x/files/git/trees/master\?recursive=1 \
+> +  | jq '.tree | map(select(.path| test("^plymouth-themes/themes/pack_.*tar.gz$"))| .path)')
+> +
+> +version="unstable-$(date +%Y-%m-%d)"
 
-This needs to optionally take a GITHUB_TOKEN because we easily run into api rate limits
+This is wrong, the date should be the date of the commit, not when the script was rung
