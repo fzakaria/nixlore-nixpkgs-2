@@ -1,27 +1,1395 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "ThoFrank" <ThoFrank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xemu: init at 0.7.84
-Date: Thu, 16 Feb 2023 09:58:56 +0000
-Message-ID: <216528.rc1108255694@nixpkgs.nixlore.dev>
-In-Reply-To: <216528.rc1108224146@nixpkgs.nixlore.dev>
-References: <216528@nixpkgs.nixlore.dev> <216528.rc1108224146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add option for ruby gems to not modify RUBYLIB
+Date: Thu, 16 Feb 2023 10:06:02 +0000
+Message-ID: <216452.c1432831919@nixpkgs.nixlore.dev>
+In-Reply-To: <216452@nixpkgs.nixlore.dev>
+References: <216452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216528#discussion_r1108255694
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216452#issuecomment-1432831919
+X-GitHub-Login: ThoFrank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/xemu/default.nix b/pkgs/applications/emulators/xemu/default.nix
-> @@ -0,0 +1,136 @@
-> [...]
-> +, vte
-> +}:
-> +
-> +let
-> +
-> +
-> +
-> +in stdenv.mkDerivation rec {
+Result of `nixpkgs-review pr 216452` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-yes, fixed it
+  9 packages marked as broken and skipped:
+
+- calligra
+- linuxKernel.packages.hardkernel_4_14.prl-tools
+- linuxPackages_hardkernel_latest.prl-tools
+- oni2
+- rubyPackages.libv8
+- rubyPackages_2_7.libv8
+- rubyPackages_3_0.libv8
+- rubyPackages_3_1.libv8
+- trojita
+
+  14 packages failed to build:
+
+- linuxPackages_testing_bcachefs.prl-tools (linuxKernel.packages.linux_testing_bcachefs.prl-tools)
+- mikutter
+- mpdcron
+- plausible
+- python311Packages.pyshark
+- rubyPackages.gpgme (rubyPackages_2_7.gpgme)
+- rubyPackages.gtk2 (rubyPackages_2_7.gtk2)
+- rubyPackages_3_0.gpgme
+- rubyPackages_3_0.gtk2
+- rubyPackages_3_0.ruby-terminfo
+- rubyPackages_3_1.gpgme
+- rubyPackages_3_1.gtk2
+- rubyPackages_3_1.ruby-terminfo
+- showoff
+
+  1348 packages built:
+
+- _3llo
+- actionlint
+- akkoma
+- alttab
+- anystyle-cli
+- arcanPackages.all-wrapped
+- arcanPackages.arcan
+- arcanPackages.arcan-wrapped
+- arcanPackages.cat9-wrapped
+- arcanPackages.durden-wrapped
+- espeak (arcanPackages.espeak ,espeak-ng)
+- arcanPackages.pipeworld-wrapped
+- arcanPackages.prio-wrapped
+- arcanPackages.xarcan
+- asciidoctor
+- asciidoctor-with-extensions
+- asmrepl
+- asn
+- astroid
+- atinout
+- automirror
+- awesome
+- bash-preexec
+- bat-extras.batgrep
+- bats
+- bitbucket-server-cli
+- blightmud-tts
+- blogc
+- bluespec
+- bpftrace (linuxKernel.packages.hardkernel_4_14.bpftrace ,linuxKernel.packages.linux_4_14.bpftrace ,linuxKernel.packages.linux_4_14_hardened.bpftrace ,linuxKernel.packages.linux_4_19.bpftrace ,linuxKernel.packages.linux_4_19_hardened.bpftrace ,linuxKernel.packages.linux_5_10.bpftrace ,linuxKernel.packages.linux_5_10_hardened.bpftrace ,linuxKernel.packages.linux_5_15.bpftrace ,linuxKernel.packages.linux_5_15_hardened.bpftrace ,linuxKernel.packages.linux_5_4.bpftrace ,linuxKernel.packages.linux_5_4_hardened.bpftrace ,linuxKernel.packages.linux_6_1.bpftrace ,linuxKernel.packages.linux_6_1_hardened.bpftrace ,linuxKernel.packages.linux_hardened.bpftrace ,linuxKernel.packages.linux_latest_libre.bpftrace ,linuxKernel.packages.linux_libre.bpftrace ,linuxKernel.packages.linux_lqx.bpftrace ,linuxKernel.packages.linux_testing_bcachefs.bpftrace ,linuxKernel.packages.linux_xanmod.bpftrace ,linuxKernel.packages.linux_xanmod_latest.bpftrace ,linuxKernel.packages.linux_xanmod_stable.bpftrace ,linuxKernel.packages.linux_zen.bpftrace ,linuxPackages-libre.bpftrace ,linuxPackages.bpftrace ,linuxPackages_4_14_hardened.bpftrace ,linuxPackages_4_19_hardened.bpftrace ,linuxPackages_5_10_hardened.bpftrace ,linuxPackages_5_15_hardened.bpftrace ,linuxPackages_5_4_hardened.bpftrace ,linuxPackages_6_1_hardened.bpftrace ,linuxPackages_hardened.bpftrace ,linuxPackages_hardkernel_latest.bpftrace ,linuxPackages_latest-libre.bpftrace ,linuxPackages_latest.bpftrace ,linuxPackages_lqx.bpftrace ,linuxPackages_testing_bcachefs.bpftrace ,linuxPackages_xanmod.bpftrace ,linuxPackages_xanmod_latest.bpftrace ,linuxPackages_xanmod_stable.bpftrace ,linuxPackages_zen.bpftrace)
+- brakeman
+- btrbk
+- bundix
+- bundler
+- bundler-audit
+- bupstash
+- cabal2nix
+- cached-nix-shell
+- cadre
+- calibre
+- cargo-update
+- castget
+- cbor-diag
+- ccache
+- ccacheStdenv
+- ccacheWrapper
+- cddl
+- cewl
+- cfn-nag
+- chefdk
+- chromium
+- cinnamon.mint-themes
+- cockpit
+- code-server
+- colorls
+- compactor
+- compass
+- completely
+- corundum
+- cpcfs
+- crate2nix
+- credslayer
+- crystal2nix
+- cucumber
+- danger-gitlab
+- dasher
+- dbmonster
+- dep2nix
+- digikam
+- direwolf
+- discourse
+- discourseAllPlugins
+- docker-sync
+- doing
+- drake
+- drbd
+- dwarfs
+- ejabberd
+- ejson
+- elixir_ls
+- elm-github-install
+- emacsPackages.emacspeak
+- esh
+- espeakup
+- evil-winrm
+- fast-cli
+- fastlane
+- flock
+- fluentd
+- foreman
+- fpm
+- fusuma
+- fvwm3
+- gemstash
+- geteltorito
+- gist
+- git-fame
+- git-lfs
+- gitaly
+- github-backup
+- github-changelog-generator
+- gitlab
+- gitlab-ee
+- gitlab-triage
+- gnvim
+- go2nix
+- godot_4
+- gollum
+- google-chrome
+- google-chrome-beta
+- google-chrome-dev
+- google-guest-agent
+- google-guest-configs
+- gruut (python310Packages.gruut)
+- gruut-ipa (python310Packages.gruut-ipa)
+- haka
+- haskellPackages.cabal2nix-unstable
+- haskellPackages.update-nix-fetchgit
+- haste-client
+- hfinger
+- hiera-eyaml
+- homesick
+- hss
+- html-proofer
+- httplz
+- hue-cli
+- hydra_unstable
+- image_optim
+- ipcalc
+- ipp-usb
+- iruby
+- jekyll
+- jsduck
+- jsonnet
+- keepassxc
+- kile
+- klavaro
+- kmymoney
+- kramdown-asciidoc
+- krane
+- krunvm
+- larynx
+- larynx-train (python310Packages.larynx-train)
+- ledger-web
+- libsForQt5.akonadi-calendar (plasma5Packages.akonadi-calendar)
+- libsForQt5.akonadi-calendar-tools (plasma5Packages.akonadi-calendar-tools)
+- libsForQt5.akonadi-contacts (plasma5Packages.akonadi-contacts)
+- libsForQt5.akonadi-import-wizard (plasma5Packages.akonadi-import-wizard)
+- libsForQt5.akonadiconsole (plasma5Packages.akonadiconsole)
+- libsForQt5.akregator (plasma5Packages.akregator)
+- libsForQt5.calendarsupport (plasma5Packages.calendarsupport)
+- libsForQt5.eventviews (plasma5Packages.eventviews)
+- libsForQt5.incidenceeditor (plasma5Packages.incidenceeditor)
+- libsForQt5.kaddressbook (plasma5Packages.kaddressbook)
+- libsForQt5.kalarm (plasma5Packages.kalarm)
+- libsForQt5.kalendar (plasma5Packages.kalendar)
+- libsForQt5.kcalutils (plasma5Packages.kcalutils)
+- libsForQt5.kde-gtk-config (plasma5Packages.kde-gtk-config)
+- libsForQt5.kdepim-addons (plasma5Packages.kdepim-addons)
+- libsForQt5.kdepim-runtime (plasma5Packages.kdepim-runtime)
+- libsForQt5.kgpg (plasma5Packages.kgpg)
+- libsForQt5.kidentitymanagement (plasma5Packages.kidentitymanagement)
+- libsForQt5.kleopatra (plasma5Packages.kleopatra)
+- libsForQt5.kmail (plasma5Packages.kmail)
+- libsForQt5.kmail-account-wizard (plasma5Packages.kmail-account-wizard)
+- libsForQt5.knotes (plasma5Packages.knotes)
+- libsForQt5.kontact (plasma5Packages.kontact)
+- libsForQt5.korganizer (plasma5Packages.korganizer)
+- libsForQt5.kpimtextedit (plasma5Packages.kpimtextedit)
+- libsForQt5.ktnef (plasma5Packages.ktnef)
+- libsForQt5.libgravatar (plasma5Packages.libgravatar)
+- libsForQt5.libkdepim (plasma5Packages.libkdepim)
+- libsForQt5.libkleo (plasma5Packages.libkleo)
+- libsForQt5.libksieve (plasma5Packages.libksieve)
+- libsForQt5.mailcommon (plasma5Packages.mailcommon)
+- libsForQt5.mailimporter (plasma5Packages.mailimporter)
+- libsForQt5.mauikit-calendar (plasma5Packages.mauikit-calendar)
+- libsForQt5.mbox-importer (plasma5Packages.mbox-importer)
+- libsForQt5.messagelib (plasma5Packages.messagelib)
+- libsForQt5.okular (plasma5Packages.okular)
+- libsForQt5.pim-data-exporter (plasma5Packages.pim-data-exporter)
+- libsForQt5.pim-sieve-editor (plasma5Packages.pim-sieve-editor)
+- libsForQt5.pimcommon (plasma5Packages.pimcommon)
+- qt5.qtspeech (libsForQt5.qtspeech)
+- libsForQt5.tokodon (plasma5Packages.tokodon)
+- libsForQt5.zanshin (plasma5Packages.zanshin)
+- license_finder
+- licensee
+- linux-router
+- linux-router-without-wifi
+- linux-wifi-hotspot
+- linuxKernel.packages.linux_4_14.prl-tools
+- linuxPackages_4_14_hardened.prl-tools (linuxKernel.packages.linux_4_14_hardened.prl-tools)
+- linuxKernel.packages.linux_4_19.prl-tools
+- linuxPackages_4_19_hardened.prl-tools (linuxKernel.packages.linux_4_19_hardened.prl-tools)
+- linuxKernel.packages.linux_5_10.prl-tools
+- linuxPackages_5_10_hardened.prl-tools (linuxKernel.packages.linux_5_10_hardened.prl-tools)
+- linuxPackages.prl-tools (linuxKernel.packages.linux_5_15.prl-tools)
+- linuxPackages_hardened.prl-tools (linuxPackages_5_15_hardened.prl-tools)
+- linuxKernel.packages.linux_5_4.prl-tools
+- linuxPackages_latest.prl-tools (linuxKernel.packages.linux_6_1.prl-tools)
+- linuxPackages_6_1_hardened.prl-tools (linuxKernel.packages.linux_6_1_hardened.prl-tools)
+- linuxPackages_latest-libre.prl-tools (linuxKernel.packages.linux_latest_libre.prl-tools)
+- linuxPackages-libre.prl-tools (linuxKernel.packages.linux_libre.prl-tools)
+- linuxPackages_lqx.prl-tools (linuxKernel.packages.linux_lqx.prl-tools)
+- linuxPackages_xanmod.prl-tools (linuxKernel.packages.linux_xanmod.prl-tools)
+- linuxPackages_xanmod_latest.prl-tools (linuxKernel.packages.linux_xanmod_latest.prl-tools ,linuxPackages_xanmod_stable.prl-tools)
+- linuxPackages_zen.prl-tools (linuxKernel.packages.linux_zen.prl-tools)
+- locate-dominating-file
+- lolcat
+- lua51Packages.luarocks-nix
+- luarocks-nix (luaPackages.luarocks-nix)
+- lua53Packages.luarocks-nix
+- lua54Packages.luarocks-nix
+- luajitPackages.luarocks-nix
+- lvmsync
+- mailcatcher
+- maphosts
+- mastodon
+- matter-compiler
+- maui-shell
+- mdcat
+- mdl
+- metasploit
+- mkvtoolnix
+- mkvtoolnix-cli
+- mob
+- mpvScripts.convert
+- mruby
+- msfpc
+- neovim-qt
+- neovim-remote
+- netflix
+- newsboat
+- nix-prefetch-git
+- nix-prefetch-scripts
+- nix-update-source
+- npins
+- numix-gtk-theme
+- nux
+- nvimpager
+- ocf-resource-agents
+- ocserv
+- one_gadget
+- openvscode-server
+- openwebrx
+- orca
+- ostinato
+- overcommit
+- oxidized
+- pacemaker
+- packcc
+- pantheon.elementary-session-settings
+- papertrail
+- pgsync
+- phonemizer (python310Packages.phonemizer)
+- pistol
+- pleroma
+- polar
+- prefetch-yarn-deps
+- procodile
+- pru
+- pry
+- pt
+- puppet-bolt
+- puppet-lint
+- puppeteer-cli
+- pws
+- python310Packages.espeak-phonemizer
+- python310Packages.pyshark
+- python310Packages.pytest-playwright
+- python311Packages.espeak-phonemizer
+- python311Packages.gruut
+- python311Packages.gruut-ipa
+- python311Packages.phonemizer
+- python311Packages.pytest-playwright
+- qgroundcontrol
+- qt6.qtspeech (qt6Packages.qtspeech)
+- r10k
+- radicle-cli
+- rake
+- reckon
+- redis-dump
+- redmine
+- reposurgeon
+- reveal-md
+- rhvoice
+- riemann-dash
+- riemann-tools
+- ripgrep
+- ripgrep-all
+- rnp
+- ronn
+- roundup
+- rubocop (rubyPackages.rubocop ,rubyPackages_2_7.rubocop)
+- ruby-zoom
+- rubyPackages.CFPropertyList (rubyPackages_2_7.CFPropertyList)
+- rubyPackages.actionview (rubyPackages_2_7.actionview)
+- rubyPackages.activesupport (rubyPackages_2_7.activesupport)
+- rubyPackages.addressable (rubyPackages_2_7.addressable)
+- rubyPackages.algoliasearch (rubyPackages_2_7.algoliasearch)
+- rubyPackages.ansi (rubyPackages_2_7.ansi)
+- rubyPackages.ast (rubyPackages_2_7.ast)
+- rubyPackages.atk (rubyPackages_2_7.atk)
+- rubyPackages.atomos (rubyPackages_2_7.atomos)
+- rubyPackages.awesome_print (rubyPackages_2_7.awesome_print)
+- rubyPackages.backport (rubyPackages_2_7.backport)
+- rubyPackages.bacon (rubyPackages_2_7.bacon)
+- rubyPackages.benchmark (rubyPackages_2_7.benchmark)
+- rubyPackages.builder (rubyPackages_2_7.builder)
+- rubyPackages.byebug (rubyPackages_2_7.byebug)
+- rubyPackages.cairo (rubyPackages_2_7.cairo)
+- rubyPackages.cairo-gobject (rubyPackages_2_7.cairo-gobject)
+- rubyPackages.camping (rubyPackages_2_7.camping)
+- rubyPackages.certified (rubyPackages_2_7.certified)
+- rubyPackages.charlock_holmes (rubyPackages_2_7.charlock_holmes)
+- rubyPackages.claide (rubyPackages_2_7.claide)
+- rubyPackages.clamp (rubyPackages_2_7.clamp)
+- rubyPackages.cld3 (rubyPackages_2_7.cld3)
+- rubyPackages.cocoapods (rubyPackages_2_7.cocoapods)
+- rubyPackages.cocoapods-acknowledgements (rubyPackages_2_7.cocoapods-acknowledgements)
+- rubyPackages.cocoapods-art (rubyPackages_2_7.cocoapods-art)
+- rubyPackages.cocoapods-browser (rubyPackages_2_7.cocoapods-browser)
+- rubyPackages.cocoapods-clean (rubyPackages_2_7.cocoapods-clean)
+- rubyPackages.cocoapods-clean_build_phases_scripts (rubyPackages_2_7.cocoapods-clean_build_phases_scripts)
+- rubyPackages.cocoapods-core (rubyPackages_2_7.cocoapods-core)
+- rubyPackages.cocoapods-coverage (rubyPackages_2_7.cocoapods-coverage)
+- rubyPackages.cocoapods-deintegrate (rubyPackages_2_7.cocoapods-deintegrate)
+- rubyPackages.cocoapods-dependencies (rubyPackages_2_7.cocoapods-dependencies)
+- rubyPackages.cocoapods-deploy (rubyPackages_2_7.cocoapods-deploy)
+- rubyPackages.cocoapods-disable-podfile-validations (rubyPackages_2_7.cocoapods-disable-podfile-validations)
+- rubyPackages.cocoapods-downloader (rubyPackages_2_7.cocoapods-downloader)
+- rubyPackages.cocoapods-expert-difficulty (rubyPackages_2_7.cocoapods-expert-difficulty)
+- rubyPackages.cocoapods-fix-react-native (rubyPackages_2_7.cocoapods-fix-react-native)
+- rubyPackages.cocoapods-generate (rubyPackages_2_7.cocoapods-generate)
+- rubyPackages.cocoapods-git_url_rewriter (rubyPackages_2_7.cocoapods-git_url_rewriter)
+- rubyPackages.cocoapods-keys (rubyPackages_2_7.cocoapods-keys)
+- rubyPackages.cocoapods-open (rubyPackages_2_7.cocoapods-open)
+- rubyPackages.cocoapods-plugins (rubyPackages_2_7.cocoapods-plugins)
+- rubyPackages.cocoapods-search (rubyPackages_2_7.cocoapods-search)
+- rubyPackages.cocoapods-testing (rubyPackages_2_7.cocoapods-testing)
+- rubyPackages.cocoapods-trunk (rubyPackages_2_7.cocoapods-trunk)
+- rubyPackages.cocoapods-try (rubyPackages_2_7.cocoapods-try)
+- rubyPackages.cocoapods-try-release-fix (rubyPackages_2_7.cocoapods-try-release-fix)
+- rubyPackages.cocoapods-update-if-you-dare (rubyPackages_2_7.cocoapods-update-if-you-dare)
+- rubyPackages.cocoapods-whitelist (rubyPackages_2_7.cocoapods-whitelist)
+- rubyPackages.cocoapods-wholemodule (rubyPackages_2_7.cocoapods-wholemodule)
+- rubyPackages.coderay (rubyPackages_2_7.coderay)
+- rubyPackages.coffee-script (rubyPackages_2_7.coffee-script)
+- rubyPackages.coffee-script-source (rubyPackages_2_7.coffee-script-source)
+- rubyPackages.colorator (rubyPackages_2_7.colorator)
+- rubyPackages.colored2 (rubyPackages_2_7.colored2)
+- rubyPackages.commonmarker (rubyPackages_2_7.commonmarker)
+- rubyPackages.concurrent-ruby (rubyPackages_2_7.concurrent-ruby)
+- rubyPackages.connection_pool (rubyPackages_2_7.connection_pool)
+- rubyPackages.crass (rubyPackages_2_7.crass)
+- rubyPackages.curb (rubyPackages_2_7.curb)
+- rubyPackages.curses (rubyPackages_2_7.curses)
+- rubyPackages.daemons (rubyPackages_2_7.daemons)
+- rubyPackages.data_objects (rubyPackages_2_7.data_objects)
+- rubyPackages.date (rubyPackages_2_7.date)
+- rubyPackages.dep-selector-libgecode (rubyPackages_2_7.dep-selector-libgecode)
+- rubyPackages.diff-lcs (rubyPackages_2_7.diff-lcs)
+- rubyPackages.digest-sha3 (rubyPackages_2_7.digest-sha3)
+- rubyPackages.dip (rubyPackages_2_7.dip)
+- rubyPackages.dnsruby (rubyPackages_2_7.dnsruby)
+- rubyPackages.do_sqlite3 (rubyPackages_2_7.do_sqlite3)
+- rubyPackages.docile (rubyPackages_2_7.docile)
+- rubyPackages.domain_name (rubyPackages_2_7.domain_name)
+- rubyPackages.dotenv (rubyPackages_2_7.dotenv)
+- rubyPackages.e2mmap (rubyPackages_2_7.e2mmap)
+- rubyPackages.em-websocket (rubyPackages_2_7.em-websocket)
+- rubyPackages.erubi (rubyPackages_2_7.erubi)
+- rubyPackages.escape (rubyPackages_2_7.escape)
+- rubyPackages.ethon (rubyPackages_2_7.ethon)
+- rubyPackages.eventmachine (rubyPackages_2_7.eventmachine)
+- rubyPackages.excon (rubyPackages_2_7.excon)
+- rubyPackages.execjs (rubyPackages_2_7.execjs)
+- rubyPackages.faraday (rubyPackages_2_7.faraday)
+- rubyPackages.faraday-net_http (rubyPackages_2_7.faraday-net_http)
+- rubyPackages.ffi (rubyPackages_2_7.ffi)
+- rubyPackages.ffi-compiler (rubyPackages_2_7.ffi-compiler)
+- rubyPackages.ffi-rzmq-core (rubyPackages_2_7.ffi-rzmq-core)
+- rubyPackages.fog-core (rubyPackages_2_7.fog-core)
+- rubyPackages.fog-dnsimple (rubyPackages_2_7.fog-dnsimple)
+- rubyPackages.fog-json (rubyPackages_2_7.fog-json)
+- rubyPackages.formatador (rubyPackages_2_7.formatador)
+- rubyPackages.forwardable-extended (rubyPackages_2_7.forwardable-extended)
+- rubyPackages.fourflusher (rubyPackages_2_7.fourflusher)
+- rubyPackages.fuzzy_match (rubyPackages_2_7.fuzzy_match)
+- rubyPackages.gdk_pixbuf2 (rubyPackages_2_7.gdk_pixbuf2)
+- rubyPackages.gemoji (rubyPackages_2_7.gemoji)
+- rubyPackages.gh_inspector (rubyPackages_2_7.gh_inspector)
+- rubyPackages.gio2 (rubyPackages_2_7.gio2)
+- rubyPackages.git (rubyPackages_2_7.git)
+- rubyPackages.github-pages (rubyPackages_2_7.github-pages)
+- rubyPackages.github-pages-health-check (rubyPackages_2_7.github-pages-health-check)
+- rubyPackages.gitlab-markup (rubyPackages_2_7.gitlab-markup)
+- rubyPackages.glib2 (rubyPackages_2_7.glib2)
+- rubyPackages.gobject-introspection (rubyPackages_2_7.gobject-introspection)
+- rubyPackages.haml (rubyPackages_2_7.haml)
+- rubyPackages.hashie (rubyPackages_2_7.hashie)
+- rubyPackages.highline (rubyPackages_2_7.highline)
+- rubyPackages.hike (rubyPackages_2_7.hike)
+- rubyPackages.hitimes (rubyPackages_2_7.hitimes)
+- rubyPackages.hpricot (rubyPackages_2_7.hpricot)
+- rubyPackages.html-pipeline (rubyPackages_2_7.html-pipeline)
+- rubyPackages.htmlbeautifier (rubyPackages_2_7.htmlbeautifier)
+- rubyPackages.http-accept (rubyPackages_2_7.http-accept)
+- rubyPackages.http-cookie (rubyPackages_2_7.http-cookie)
+- rubyPackages.httparty (rubyPackages_2_7.httparty)
+- rubyPackages.httpclient (rubyPackages_2_7.httpclient)
+- rubyPackages.i18n (rubyPackages_2_7.i18n)
+- rubyPackages.iconv (rubyPackages_2_7.iconv)
+- rubyPackages.idn-ruby (rubyPackages_2_7.idn-ruby)
+- rubyPackages.ipaddr (rubyPackages_2_7.ipaddr)
+- rubyPackages.jaro_winkler (rubyPackages_2_7.jaro_winkler)
+- rubyPackages.jbuilder (rubyPackages_2_7.jbuilder)
+- rubyPackages.jekyll (rubyPackages_2_7.jekyll)
+- rubyPackages.jekyll-avatar (rubyPackages_2_7.jekyll-avatar)
+- rubyPackages.jekyll-coffeescript (rubyPackages_2_7.jekyll-coffeescript)
+- rubyPackages.jekyll-commonmark (rubyPackages_2_7.jekyll-commonmark)
+- rubyPackages.jekyll-commonmark-ghpages (rubyPackages_2_7.jekyll-commonmark-ghpages)
+- rubyPackages.jekyll-default-layout (rubyPackages_2_7.jekyll-default-layout)
+- rubyPackages.jekyll-favicon (rubyPackages_2_7.jekyll-favicon)
+- rubyPackages.jekyll-feed (rubyPackages_2_7.jekyll-feed)
+- rubyPackages.jekyll-gist (rubyPackages_2_7.jekyll-gist)
+- rubyPackages.jekyll-github-metadata (rubyPackages_2_7.jekyll-github-metadata)
+- rubyPackages.jekyll-include-cache (rubyPackages_2_7.jekyll-include-cache)
+- rubyPackages.jekyll-mentions (rubyPackages_2_7.jekyll-mentions)
+- rubyPackages.jekyll-optional-front-matter (rubyPackages_2_7.jekyll-optional-front-matter)
+- rubyPackages.jekyll-paginate (rubyPackages_2_7.jekyll-paginate)
+- rubyPackages.jekyll-readme-index (rubyPackages_2_7.jekyll-readme-index)
+- rubyPackages.jekyll-redirect-from (rubyPackages_2_7.jekyll-redirect-from)
+- rubyPackages.jekyll-relative-links (rubyPackages_2_7.jekyll-relative-links)
+- rubyPackages.jekyll-remote-theme (rubyPackages_2_7.jekyll-remote-theme)
+- rubyPackages.jekyll-sass-converter (rubyPackages_2_7.jekyll-sass-converter)
+- rubyPackages.jekyll-seo-tag (rubyPackages_2_7.jekyll-seo-tag)
+- rubyPackages.jekyll-sitemap (rubyPackages_2_7.jekyll-sitemap)
+- rubyPackages.jekyll-swiss (rubyPackages_2_7.jekyll-swiss)
+- rubyPackages.jekyll-theme-architect (rubyPackages_2_7.jekyll-theme-architect)
+- rubyPackages.jekyll-theme-cayman (rubyPackages_2_7.jekyll-theme-cayman)
+- rubyPackages.jekyll-theme-dinky (rubyPackages_2_7.jekyll-theme-dinky)
+- rubyPackages.jekyll-theme-hacker (rubyPackages_2_7.jekyll-theme-hacker)
+- rubyPackages.jekyll-theme-leap-day (rubyPackages_2_7.jekyll-theme-leap-day)
+- rubyPackages.jekyll-theme-merlot (rubyPackages_2_7.jekyll-theme-merlot)
+- rubyPackages.jekyll-theme-midnight (rubyPackages_2_7.jekyll-theme-midnight)
+- rubyPackages.jekyll-theme-minimal (rubyPackages_2_7.jekyll-theme-minimal)
+- rubyPackages.jekyll-theme-modernist (rubyPackages_2_7.jekyll-theme-modernist)
+- rubyPackages.jekyll-theme-primer (rubyPackages_2_7.jekyll-theme-primer)
+- rubyPackages.jekyll-theme-slate (rubyPackages_2_7.jekyll-theme-slate)
+- rubyPackages.jekyll-theme-tactile (rubyPackages_2_7.jekyll-theme-tactile)
+- rubyPackages.jekyll-theme-time-machine (rubyPackages_2_7.jekyll-theme-time-machine)
+- rubyPackages.jekyll-titles-from-headings (rubyPackages_2_7.jekyll-titles-from-headings)
+- rubyPackages.jekyll-watch (rubyPackages_2_7.jekyll-watch)
+- rubyPackages.jekyll-webmention_io (rubyPackages_2_7.jekyll-webmention_io)
+- rubyPackages.jemoji (rubyPackages_2_7.jemoji)
+- rubyPackages.jmespath (rubyPackages_2_7.jmespath)
+- rubyPackages.json (rubyPackages_2_7.json)
+- rubyPackages.json_pure (rubyPackages_2_7.json_pure)
+- rubyPackages.jwt (rubyPackages_2_7.jwt)
+- rubyPackages.kramdown (rubyPackages_2_7.kramdown)
+- rubyPackages.kramdown-parser-gfm (rubyPackages_2_7.kramdown-parser-gfm)
+- rubyPackages.kramdown-rfc2629 (rubyPackages_2_7.kramdown-rfc2629)
+- rubyPackages.libxml-ruby (rubyPackages_2_7.libxml-ruby)
+- rubyPackages.link_header (rubyPackages_2_7.link_header)
+- rubyPackages.liquid (rubyPackages_2_7.liquid)
+- rubyPackages.listen (rubyPackages_2_7.listen)
+- rubyPackages.loofah (rubyPackages_2_7.loofah)
+- rubyPackages.mab (rubyPackages_2_7.mab)
+- rubyPackages.magic (rubyPackages_2_7.magic)
+- rubyPackages.mail (rubyPackages_2_7.mail)
+- rubyPackages.markaby (rubyPackages_2_7.markaby)
+- rubyPackages.matrix (rubyPackages_2_7.matrix)
+- rubyPackages.mercenary (rubyPackages_2_7.mercenary)
+- rubyPackages.method_source (rubyPackages_2_7.method_source)
+- rubyPackages.mime-types (rubyPackages_2_7.mime-types)
+- rubyPackages.mime-types-data (rubyPackages_2_7.mime-types-data)
+- rubyPackages.mini_magick (rubyPackages_2_7.mini_magick)
+- rubyPackages.mini_mime (rubyPackages_2_7.mini_mime)
+- rubyPackages.mini_portile2 (rubyPackages_2_7.mini_portile2)
+- rubyPackages.minima (rubyPackages_2_7.minima)
+- rubyPackages.minitest (rubyPackages_2_7.minitest)
+- rubyPackages.molinillo (rubyPackages_2_7.molinillo)
+- rubyPackages.msgpack (rubyPackages_2_7.msgpack)
+- rubyPackages.multi_json (rubyPackages_2_7.multi_json)
+- rubyPackages.multi_xml (rubyPackages_2_7.multi_xml)
+- rubyPackages.mustermann (rubyPackages_2_7.mustermann)
+- rubyPackages.mysql2 (rubyPackages_2_7.mysql2)
+- rubyPackages.nanaimo (rubyPackages_2_7.nanaimo)
+- rubyPackages.nap (rubyPackages_2_7.nap)
+- rubyPackages.native-package-installer (rubyPackages_2_7.native-package-installer)
+- rubyPackages.ncursesw (rubyPackages_2_7.ncursesw)
+- rubyPackages.net-imap (rubyPackages_2_7.net-imap)
+- rubyPackages.net-pop (rubyPackages_2_7.net-pop)
+- rubyPackages.net-protocol (rubyPackages_2_7.net-protocol)
+- rubyPackages.net-scp (rubyPackages_2_7.net-scp)
+- rubyPackages.net-smtp (rubyPackages_2_7.net-smtp)
+- rubyPackages.net-ssh (rubyPackages_2_7.net-ssh)
+- rubyPackages.netrc (rubyPackages_2_7.netrc)
+- rubyPackages.nio4r (rubyPackages_2_7.nio4r)
+- rubyPackages.nokogiri (rubyPackages_2_7.nokogiri)
+- rubyPackages.octokit (rubyPackages_2_7.octokit)
+- rubyPackages.og-corefoundation (rubyPackages_2_7.og-corefoundation)
+- rubyPackages.openssl (rubyPackages_2_7.openssl)
+- rubyPackages.optimist (rubyPackages_2_7.optimist)
+- rubyPackages.opus-ruby (rubyPackages_2_7.opus-ruby)
+- rubyPackages.ovirt-engine-sdk (rubyPackages_2_7.ovirt-engine-sdk)
+- rubyPackages.pandocomatic (rubyPackages_2_7.pandocomatic)
+- rubyPackages.pango (rubyPackages_2_7.pango)
+- rubyPackages.parallel (rubyPackages_2_7.parallel)
+- rubyPackages.parser (rubyPackages_2_7.parser)
+- rubyPackages.paru (rubyPackages_2_7.paru)
+- rubyPackages.pastel (rubyPackages_2_7.pastel)
+- rubyPackages.pathutil (rubyPackages_2_7.pathutil)
+- rubyPackages.patron (rubyPackages_2_7.patron)
+- rubyPackages.pcaprub (rubyPackages_2_7.pcaprub)
+- rubyPackages.pg (rubyPackages_2_7.pg)
+- rubyPackages.pkg-config (rubyPackages_2_7.pkg-config)
+- rubyPackages.polyglot (rubyPackages_2_7.polyglot)
+- rubyPackages.prettier (rubyPackages_2_7.prettier)
+- rubyPackages.prettier_print (rubyPackages_2_7.prettier_print)
+- rubyPackages.pry (rubyPackages_2_7.pry)
+- rubyPackages.pry-byebug (rubyPackages_2_7.pry-byebug)
+- rubyPackages.pry-doc (rubyPackages_2_7.pry-doc)
+- rubyPackages.public_suffix (rubyPackages_2_7.public_suffix)
+- rubyPackages.puma (rubyPackages_2_7.puma)
+- rubyPackages.racc (rubyPackages_2_7.racc)
+- rubyPackages.rack (rubyPackages_2_7.rack)
+- rubyPackages.rack-protection (rubyPackages_2_7.rack-protection)
+- rubyPackages.rails-dom-testing (rubyPackages_2_7.rails-dom-testing)
+- rubyPackages.rails-html-sanitizer (rubyPackages_2_7.rails-html-sanitizer)
+- rubyPackages.rainbow (rubyPackages_2_7.rainbow)
+- rubyPackages.rake (rubyPackages_2_7.rake)
+- rubyPackages.rb-fsevent (rubyPackages_2_7.rb-fsevent)
+- rubyPackages.rb-inotify (rubyPackages_2_7.rb-inotify)
+- rubyPackages.rb-readline (rubyPackages_2_7.rb-readline)
+- rubyPackages.rbnacl (rubyPackages_2_7.rbnacl)
+- rubyPackages.rbs (rubyPackages_2_7.rbs)
+- rubyPackages.rchardet (rubyPackages_2_7.rchardet)
+- rubyPackages.re2 (rubyPackages_2_7.re2)
+- rubyPackages.red-colors (rubyPackages_2_7.red-colors)
+- rubyPackages.redcarpet (rubyPackages_2_7.redcarpet)
+- rubyPackages.redis (rubyPackages_2_7.redis)
+- rubyPackages.redis-client (rubyPackages_2_7.redis-client)
+- rubyPackages.redis-rack (rubyPackages_2_7.redis-rack)
+- rubyPackages.redis-store (rubyPackages_2_7.redis-store)
+- rubyPackages.regexp_parser (rubyPackages_2_7.regexp_parser)
+- rubyPackages.rest-client (rubyPackages_2_7.rest-client)
+- rubyPackages.reverse_markdown (rubyPackages_2_7.reverse_markdown)
+- rubyPackages.rexml (rubyPackages_2_7.rexml)
+- rubyPackages.rmagick (rubyPackages_2_7.rmagick)
+- rubyPackages.rouge (rubyPackages_2_7.rouge)
+- rubyPackages.rpam2 (rubyPackages_2_7.rpam2)
+- rubyPackages.rspec (rubyPackages_2_7.rspec)
+- rubyPackages.rspec-core (rubyPackages_2_7.rspec-core)
+- rubyPackages.rspec-expectations (rubyPackages_2_7.rspec-expectations)
+- rubyPackages.rspec-mocks (rubyPackages_2_7.rspec-mocks)
+- rubyPackages.rspec-support (rubyPackages_2_7.rspec-support)
+- rubyPackages.rubocop-ast (rubyPackages_2_7.rubocop-ast)
+- rubyPackages.rubocop-performance (rubyPackages_2_7.rubocop-performance)
+- rubyPackages.ruby-graphviz (rubyPackages_2_7.ruby-graphviz)
+- rubyPackages.ruby-keychain (rubyPackages_2_7.ruby-keychain)
+- rubyPackages.ruby-libvirt (rubyPackages_2_7.ruby-libvirt)
+- rubyPackages.ruby-lxc (rubyPackages_2_7.ruby-lxc)
+- rubyPackages.ruby-macho (rubyPackages_2_7.ruby-macho)
+- rubyPackages.ruby-progressbar (rubyPackages_2_7.ruby-progressbar)
+- rubyPackages.ruby-terminfo (rubyPackages_2_7.ruby-terminfo)
+- rubyPackages.ruby-vips (rubyPackages_2_7.ruby-vips)
+- rubyPackages.ruby2_keywords (rubyPackages_2_7.ruby2_keywords)
+- rubyPackages.rubyzip (rubyPackages_2_7.rubyzip)
+- rubyPackages.rugged (rubyPackages_2_7.rugged)
+- rubyPackages.safe_yaml (rubyPackages_2_7.safe_yaml)
+- rubyPackages.sass (rubyPackages_2_7.sass)
+- rubyPackages.sass-listen (rubyPackages_2_7.sass-listen)
+- rubyPackages.sassc (rubyPackages_2_7.sassc)
+- rubyPackages.sawyer (rubyPackages_2_7.sawyer)
+- rubyPackages.scrypt (rubyPackages_2_7.scrypt)
+- rubyPackages.semian (rubyPackages_2_7.semian)
+- rubyPackages.sequel (rubyPackages_2_7.sequel)
+- rubyPackages.sequel_pg (rubyPackages_2_7.sequel_pg)
+- rubyPackages.simplecov (rubyPackages_2_7.simplecov)
+- rubyPackages.simplecov-html (rubyPackages_2_7.simplecov-html)
+- rubyPackages.simplecov_json_formatter (rubyPackages_2_7.simplecov_json_formatter)
+- rubyPackages.simpleidn (rubyPackages_2_7.simpleidn)
+- rubyPackages.sinatra (rubyPackages_2_7.sinatra)
+- rubyPackages.slather (rubyPackages_2_7.slather)
+- rubyPackages.slop (rubyPackages_2_7.slop)
+- rubyPackages.snappy (rubyPackages_2_7.snappy)
+- rubyPackages.snmp (rubyPackages_2_7.snmp)
+- solargraph (rubyPackages.solargraph)
+- rubyPackages.sqlite3 (rubyPackages_2_7.sqlite3)
+- rubyPackages.string_inflection (rubyPackages_2_7.string_inflection)
+- rubyPackages.syntax_tree (rubyPackages_2_7.syntax_tree)
+- rubyPackages.syntax_tree-haml (rubyPackages_2_7.syntax_tree-haml)
+- rubyPackages.syntax_tree-rbs (rubyPackages_2_7.syntax_tree-rbs)
+- rubyPackages.taglib-ruby (rubyPackages_2_7.taglib-ruby)
+- rubyPackages.temple (rubyPackages_2_7.temple)
+- rubyPackages.terminal-table (rubyPackages_2_7.terminal-table)
+- rubyPackages.thor (rubyPackages_2_7.thor)
+- rubyPackages.thrift (rubyPackages_2_7.thrift)
+- rubyPackages.tilt (rubyPackages_2_7.tilt)
+- rubyPackages.timeout (rubyPackages_2_7.timeout)
+- rubyPackages.tiny_tds (rubyPackages_2_7.tiny_tds)
+- rubyPackages.treetop (rubyPackages_2_7.treetop)
+- rubyPackages.tty-color (rubyPackages_2_7.tty-color)
+- rubyPackages.tty-command (rubyPackages_2_7.tty-command)
+- rubyPackages.tty-option (rubyPackages_2_7.tty-option)
+- rubyPackages.typhoeus (rubyPackages_2_7.typhoeus)
+- rubyPackages.tzinfo (rubyPackages_2_7.tzinfo)
+- rubyPackages.uglifier (rubyPackages_2_7.uglifier)
+- rubyPackages.unf (rubyPackages_2_7.unf)
+- rubyPackages.unf_ext (rubyPackages_2_7.unf_ext)
+- rubyPackages.unicode-display_width (rubyPackages_2_7.unicode-display_width)
+- rubyPackages.uuid4r (rubyPackages_2_7.uuid4r)
+- rubyPackages.webmention (rubyPackages_2_7.webmention)
+- rubyPackages.webrick (rubyPackages_2_7.webrick)
+- rubyPackages.whois (rubyPackages_2_7.whois)
+- rubyPackages.xcodeproj (rubyPackages_2_7.xcodeproj)
+- rubyPackages.xctasks (rubyPackages_2_7.xctasks)
+- rubyPackages.yard (rubyPackages_2_7.yard)
+- rubyPackages.zeitwerk (rubyPackages_2_7.zeitwerk)
+- rubyPackages.zookeeper (rubyPackages_2_7.zookeeper)
+- rubyPackages_3_0.CFPropertyList
+- rubyPackages_3_0.actionview
+- rubyPackages_3_0.activesupport
+- rubyPackages_3_0.addressable
+- rubyPackages_3_0.algoliasearch
+- rubyPackages_3_0.ansi
+- rubyPackages_3_0.ast
+- rubyPackages_3_0.atk
+- rubyPackages_3_0.atomos
+- rubyPackages_3_0.awesome_print
+- rubyPackages_3_0.backport
+- rubyPackages_3_0.bacon
+- rubyPackages_3_0.benchmark
+- rubyPackages_3_0.builder
+- rubyPackages_3_0.byebug
+- rubyPackages_3_0.cairo
+- rubyPackages_3_0.cairo-gobject
+- rubyPackages_3_0.camping
+- rubyPackages_3_0.certified
+- rubyPackages_3_0.charlock_holmes
+- rubyPackages_3_0.claide
+- rubyPackages_3_0.clamp
+- rubyPackages_3_0.cld3
+- rubyPackages_3_0.cocoapods
+- rubyPackages_3_0.cocoapods-acknowledgements
+- rubyPackages_3_0.cocoapods-art
+- rubyPackages_3_0.cocoapods-browser
+- rubyPackages_3_0.cocoapods-clean
+- rubyPackages_3_0.cocoapods-clean_build_phases_scripts
+- rubyPackages_3_0.cocoapods-core
+- rubyPackages_3_0.cocoapods-coverage
+- rubyPackages_3_0.cocoapods-deintegrate
+- rubyPackages_3_0.cocoapods-dependencies
+- rubyPackages_3_0.cocoapods-deploy
+- rubyPackages_3_0.cocoapods-disable-podfile-validations
+- rubyPackages_3_0.cocoapods-downloader
+- rubyPackages_3_0.cocoapods-expert-difficulty
+- rubyPackages_3_0.cocoapods-fix-react-native
+- rubyPackages_3_0.cocoapods-generate
+- rubyPackages_3_0.cocoapods-git_url_rewriter
+- rubyPackages_3_0.cocoapods-keys
+- rubyPackages_3_0.cocoapods-open
+- rubyPackages_3_0.cocoapods-plugins
+- rubyPackages_3_0.cocoapods-search
+- rubyPackages_3_0.cocoapods-testing
+- rubyPackages_3_0.cocoapods-trunk
+- rubyPackages_3_0.cocoapods-try
+- rubyPackages_3_0.cocoapods-try-release-fix
+- rubyPackages_3_0.cocoapods-update-if-you-dare
+- rubyPackages_3_0.cocoapods-whitelist
+- rubyPackages_3_0.cocoapods-wholemodule
+- rubyPackages_3_0.coderay
+- rubyPackages_3_0.coffee-script
+- rubyPackages_3_0.coffee-script-source
+- rubyPackages_3_0.colorator
+- rubyPackages_3_0.colored2
+- rubyPackages_3_0.commonmarker
+- rubyPackages_3_0.concurrent-ruby
+- rubyPackages_3_0.connection_pool
+- rubyPackages_3_0.crass
+- rubyPackages_3_0.curb
+- rubyPackages_3_0.curses
+- rubyPackages_3_0.daemons
+- rubyPackages_3_0.data_objects
+- rubyPackages_3_0.date
+- rubyPackages_3_0.dep-selector-libgecode
+- rubyPackages_3_0.diff-lcs
+- rubyPackages_3_0.digest-sha3
+- rubyPackages_3_0.dip
+- rubyPackages_3_0.dnsruby
+- rubyPackages_3_0.do_sqlite3
+- rubyPackages_3_0.docile
+- rubyPackages_3_0.domain_name
+- rubyPackages_3_0.dotenv
+- rubyPackages_3_0.e2mmap
+- rubyPackages_3_0.em-websocket
+- rubyPackages_3_0.erubi
+- rubyPackages_3_0.escape
+- rubyPackages_3_0.ethon
+- rubyPackages_3_0.eventmachine
+- rubyPackages_3_0.excon
+- rubyPackages_3_0.execjs
+- rubyPackages_3_0.faraday
+- rubyPackages_3_0.faraday-net_http
+- rubyPackages_3_0.ffi
+- rubyPackages_3_0.ffi-compiler
+- rubyPackages_3_0.ffi-rzmq-core
+- rubyPackages_3_0.fog-core
+- rubyPackages_3_0.fog-dnsimple
+- rubyPackages_3_0.fog-json
+- rubyPackages_3_0.formatador
+- rubyPackages_3_0.forwardable-extended
+- rubyPackages_3_0.fourflusher
+- rubyPackages_3_0.fuzzy_match
+- rubyPackages_3_0.gdk_pixbuf2
+- rubyPackages_3_0.gemoji
+- rubyPackages_3_0.gh_inspector
+- rubyPackages_3_0.gio2
+- rubyPackages_3_0.git
+- rubyPackages_3_0.github-pages
+- rubyPackages_3_0.github-pages-health-check
+- rubyPackages_3_0.gitlab-markup
+- rubyPackages_3_0.glib2
+- rubyPackages_3_0.gobject-introspection
+- rubyPackages_3_0.haml
+- rubyPackages_3_0.hashie
+- rubyPackages_3_0.highline
+- rubyPackages_3_0.hike
+- rubyPackages_3_0.hitimes
+- rubyPackages_3_0.hpricot
+- rubyPackages_3_0.html-pipeline
+- rubyPackages_3_0.htmlbeautifier
+- rubyPackages_3_0.http-accept
+- rubyPackages_3_0.http-cookie
+- rubyPackages_3_0.httparty
+- rubyPackages_3_0.httpclient
+- rubyPackages_3_0.i18n
+- rubyPackages_3_0.iconv
+- rubyPackages_3_0.idn-ruby
+- rubyPackages_3_0.ipaddr
+- rubyPackages_3_0.jaro_winkler
+- rubyPackages_3_0.jbuilder
+- rubyPackages_3_0.jekyll
+- rubyPackages_3_0.jekyll-avatar
+- rubyPackages_3_0.jekyll-coffeescript
+- rubyPackages_3_0.jekyll-commonmark
+- rubyPackages_3_0.jekyll-commonmark-ghpages
+- rubyPackages_3_0.jekyll-default-layout
+- rubyPackages_3_0.jekyll-favicon
+- rubyPackages_3_0.jekyll-feed
+- rubyPackages_3_0.jekyll-gist
+- rubyPackages_3_0.jekyll-github-metadata
+- rubyPackages_3_0.jekyll-include-cache
+- rubyPackages_3_0.jekyll-mentions
+- rubyPackages_3_0.jekyll-optional-front-matter
+- rubyPackages_3_0.jekyll-paginate
+- rubyPackages_3_0.jekyll-readme-index
+- rubyPackages_3_0.jekyll-redirect-from
+- rubyPackages_3_0.jekyll-relative-links
+- rubyPackages_3_0.jekyll-remote-theme
+- rubyPackages_3_0.jekyll-sass-converter
+- rubyPackages_3_0.jekyll-seo-tag
+- rubyPackages_3_0.jekyll-sitemap
+- rubyPackages_3_0.jekyll-swiss
+- rubyPackages_3_0.jekyll-theme-architect
+- rubyPackages_3_0.jekyll-theme-cayman
+- rubyPackages_3_0.jekyll-theme-dinky
+- rubyPackages_3_0.jekyll-theme-hacker
+- rubyPackages_3_0.jekyll-theme-leap-day
+- rubyPackages_3_0.jekyll-theme-merlot
+- rubyPackages_3_0.jekyll-theme-midnight
+- rubyPackages_3_0.jekyll-theme-minimal
+- rubyPackages_3_0.jekyll-theme-modernist
+- rubyPackages_3_0.jekyll-theme-primer
+- rubyPackages_3_0.jekyll-theme-slate
+- rubyPackages_3_0.jekyll-theme-tactile
+- rubyPackages_3_0.jekyll-theme-time-machine
+- rubyPackages_3_0.jekyll-titles-from-headings
+- rubyPackages_3_0.jekyll-watch
+- rubyPackages_3_0.jekyll-webmention_io
+- rubyPackages_3_0.jemoji
+- rubyPackages_3_0.jmespath
+- rubyPackages_3_0.json
+- rubyPackages_3_0.json_pure
+- rubyPackages_3_0.jwt
+- rubyPackages_3_0.kramdown
+- rubyPackages_3_0.kramdown-parser-gfm
+- rubyPackages_3_0.kramdown-rfc2629
+- rubyPackages_3_0.libxml-ruby
+- rubyPackages_3_0.link_header
+- rubyPackages_3_0.liquid
+- rubyPackages_3_0.listen
+- rubyPackages_3_0.loofah
+- rubyPackages_3_0.mab
+- rubyPackages_3_0.magic
+- rubyPackages_3_0.mail
+- rubyPackages_3_0.markaby
+- rubyPackages_3_0.matrix
+- rubyPackages_3_0.mercenary
+- rubyPackages_3_0.method_source
+- rubyPackages_3_0.mime-types
+- rubyPackages_3_0.mime-types-data
+- rubyPackages_3_0.mini_magick
+- rubyPackages_3_0.mini_mime
+- rubyPackages_3_0.mini_portile2
+- rubyPackages_3_0.minima
+- rubyPackages_3_0.minitest
+- rubyPackages_3_0.molinillo
+- rubyPackages_3_0.msgpack
+- rubyPackages_3_0.multi_json
+- rubyPackages_3_0.multi_xml
+- rubyPackages_3_0.mustermann
+- rubyPackages_3_0.mysql2
+- rubyPackages_3_0.nanaimo
+- rubyPackages_3_0.nap
+- rubyPackages_3_0.native-package-installer
+- rubyPackages_3_0.ncursesw
+- rubyPackages_3_0.net-imap
+- rubyPackages_3_0.net-pop
+- rubyPackages_3_0.net-protocol
+- rubyPackages_3_0.net-scp
+- rubyPackages_3_0.net-smtp
+- rubyPackages_3_0.net-ssh
+- rubyPackages_3_0.netrc
+- rubyPackages_3_0.nio4r
+- rubyPackages_3_0.nokogiri
+- rubyPackages_3_0.octokit
+- rubyPackages_3_0.og-corefoundation
+- rubyPackages_3_0.openssl
+- rubyPackages_3_0.optimist
+- rubyPackages_3_0.opus-ruby
+- rubyPackages_3_0.ovirt-engine-sdk
+- rubyPackages_3_0.pandocomatic
+- rubyPackages_3_0.pango
+- rubyPackages_3_0.parallel
+- rubyPackages_3_0.parser
+- rubyPackages_3_0.paru
+- rubyPackages_3_0.pastel
+- rubyPackages_3_0.pathutil
+- rubyPackages_3_0.patron
+- rubyPackages_3_0.pcaprub
+- rubyPackages_3_0.pg
+- rubyPackages_3_0.pkg-config
+- rubyPackages_3_0.polyglot
+- rubyPackages_3_0.prettier
+- rubyPackages_3_0.prettier_print
+- rubyPackages_3_0.pry
+- rubyPackages_3_0.pry-byebug
+- rubyPackages_3_0.pry-doc
+- rubyPackages_3_0.public_suffix
+- rubyPackages_3_0.puma
+- rubyPackages_3_0.racc
+- rubyPackages_3_0.rack
+- rubyPackages_3_0.rack-protection
+- rubyPackages_3_0.rails-dom-testing
+- rubyPackages_3_0.rails-html-sanitizer
+- rubyPackages_3_0.rainbow
+- rubyPackages_3_0.rake
+- rubyPackages_3_0.rb-fsevent
+- rubyPackages_3_0.rb-inotify
+- rubyPackages_3_0.rb-readline
+- rubyPackages_3_0.rbnacl
+- rubyPackages_3_0.rbs
+- rubyPackages_3_0.rchardet
+- rubyPackages_3_0.re2
+- rubyPackages_3_0.red-colors
+- rubyPackages_3_0.redcarpet
+- rubyPackages_3_0.redis
+- rubyPackages_3_0.redis-client
+- rubyPackages_3_0.redis-rack
+- rubyPackages_3_0.redis-store
+- rubyPackages_3_0.regexp_parser
+- rubyPackages_3_0.rest-client
+- rubyPackages_3_0.reverse_markdown
+- rubyPackages_3_0.rexml
+- rubyPackages_3_0.rmagick
+- rubyPackages_3_0.rouge
+- rubyPackages_3_0.rpam2
+- rubyPackages_3_0.rspec
+- rubyPackages_3_0.rspec-core
+- rubyPackages_3_0.rspec-expectations
+- rubyPackages_3_0.rspec-mocks
+- rubyPackages_3_0.rspec-support
+- rubyPackages_3_0.rubocop
+- rubyPackages_3_0.rubocop-ast
+- rubyPackages_3_0.rubocop-performance
+- rubyPackages_3_0.ruby-graphviz
+- rubyPackages_3_0.ruby-keychain
+- rubyPackages_3_0.ruby-libvirt
+- rubyPackages_3_0.ruby-lxc
+- rubyPackages_3_0.ruby-macho
+- rubyPackages_3_0.ruby-progressbar
+- rubyPackages_3_0.ruby-vips
+- rubyPackages_3_0.ruby2_keywords
+- rubyPackages_3_0.rubyzip
+- rubyPackages_3_0.rugged
+- rubyPackages_3_0.safe_yaml
+- rubyPackages_3_0.sass
+- rubyPackages_3_0.sass-listen
+- rubyPackages_3_0.sassc
+- rubyPackages_3_0.sawyer
+- rubyPackages_3_0.scrypt
+- rubyPackages_3_0.semian
+- rubyPackages_3_0.sequel
+- rubyPackages_3_0.sequel_pg
+- rubyPackages_3_0.simplecov
+- rubyPackages_3_0.simplecov-html
+- rubyPackages_3_0.simplecov_json_formatter
+- rubyPackages_3_0.simpleidn
+- rubyPackages_3_0.sinatra
+- rubyPackages_3_0.slather
+- rubyPackages_3_0.slop
+- rubyPackages_3_0.snappy
+- rubyPackages_3_0.snmp
+- rubyPackages_3_0.solargraph
+- rubyPackages_3_0.sqlite3
+- rubyPackages_3_0.string_inflection
+- rubyPackages_3_0.syntax_tree
+- rubyPackages_3_0.syntax_tree-haml
+- rubyPackages_3_0.syntax_tree-rbs
+- rubyPackages_3_0.taglib-ruby
+- rubyPackages_3_0.temple
+- rubyPackages_3_0.terminal-table
+- rubyPackages_3_0.thor
+- rubyPackages_3_0.thrift
+- rubyPackages_3_0.tilt
+- rubyPackages_3_0.timeout
+- rubyPackages_3_0.tiny_tds
+- rubyPackages_3_0.treetop
+- rubyPackages_3_0.tty-color
+- rubyPackages_3_0.tty-command
+- rubyPackages_3_0.tty-option
+- rubyPackages_3_0.typhoeus
+- rubyPackages_3_0.tzinfo
+- rubyPackages_3_0.uglifier
+- rubyPackages_3_0.unf
+- rubyPackages_3_0.unf_ext
+- rubyPackages_3_0.unicode-display_width
+- rubyPackages_3_0.uuid4r
+- rubyPackages_3_0.webmention
+- rubyPackages_3_0.webrick
+- rubyPackages_3_0.whois
+- rubyPackages_3_0.xcodeproj
+- rubyPackages_3_0.xctasks
+- rubyPackages_3_0.yard
+- rubyPackages_3_0.zeitwerk
+- rubyPackages_3_0.zookeeper
+- rubyPackages_3_1.CFPropertyList
+- rubyPackages_3_1.actionview
+- rubyPackages_3_1.activesupport
+- rubyPackages_3_1.addressable
+- rubyPackages_3_1.algoliasearch
+- rubyPackages_3_1.ansi
+- rubyPackages_3_1.ast
+- rubyPackages_3_1.atk
+- rubyPackages_3_1.atomos
+- rubyPackages_3_1.awesome_print
+- rubyPackages_3_1.backport
+- rubyPackages_3_1.bacon
+- rubyPackages_3_1.benchmark
+- rubyPackages_3_1.builder
+- rubyPackages_3_1.byebug
+- rubyPackages_3_1.cairo
+- rubyPackages_3_1.cairo-gobject
+- rubyPackages_3_1.camping
+- rubyPackages_3_1.certified
+- rubyPackages_3_1.charlock_holmes
+- rubyPackages_3_1.claide
+- rubyPackages_3_1.clamp
+- rubyPackages_3_1.cld3
+- rubyPackages_3_1.cocoapods
+- rubyPackages_3_1.cocoapods-acknowledgements
+- rubyPackages_3_1.cocoapods-art
+- rubyPackages_3_1.cocoapods-browser
+- rubyPackages_3_1.cocoapods-clean
+- rubyPackages_3_1.cocoapods-clean_build_phases_scripts
+- rubyPackages_3_1.cocoapods-core
+- rubyPackages_3_1.cocoapods-coverage
+- rubyPackages_3_1.cocoapods-deintegrate
+- rubyPackages_3_1.cocoapods-dependencies
+- rubyPackages_3_1.cocoapods-deploy
+- rubyPackages_3_1.cocoapods-disable-podfile-validations
+- rubyPackages_3_1.cocoapods-downloader
+- rubyPackages_3_1.cocoapods-expert-difficulty
+- rubyPackages_3_1.cocoapods-fix-react-native
+- rubyPackages_3_1.cocoapods-generate
+- rubyPackages_3_1.cocoapods-git_url_rewriter
+- rubyPackages_3_1.cocoapods-keys
+- rubyPackages_3_1.cocoapods-open
+- rubyPackages_3_1.cocoapods-plugins
+- rubyPackages_3_1.cocoapods-search
+- rubyPackages_3_1.cocoapods-testing
+- rubyPackages_3_1.cocoapods-trunk
+- rubyPackages_3_1.cocoapods-try
+- rubyPackages_3_1.cocoapods-try-release-fix
+- rubyPackages_3_1.cocoapods-update-if-you-dare
+- rubyPackages_3_1.cocoapods-whitelist
+- rubyPackages_3_1.cocoapods-wholemodule
+- rubyPackages_3_1.coderay
+- rubyPackages_3_1.coffee-script
+- rubyPackages_3_1.coffee-script-source
+- rubyPackages_3_1.colorator
+- rubyPackages_3_1.colored2
+- rubyPackages_3_1.commonmarker
+- rubyPackages_3_1.concurrent-ruby
+- rubyPackages_3_1.connection_pool
+- rubyPackages_3_1.crass
+- rubyPackages_3_1.curb
+- rubyPackages_3_1.curses
+- rubyPackages_3_1.daemons
+- rubyPackages_3_1.data_objects
+- rubyPackages_3_1.date
+- rubyPackages_3_1.dep-selector-libgecode
+- rubyPackages_3_1.diff-lcs
+- rubyPackages_3_1.digest-sha3
+- rubyPackages_3_1.dip
+- rubyPackages_3_1.dnsruby
+- rubyPackages_3_1.do_sqlite3
+- rubyPackages_3_1.docile
+- rubyPackages_3_1.domain_name
+- rubyPackages_3_1.dotenv
+- rubyPackages_3_1.e2mmap
+- rubyPackages_3_1.em-websocket
+- rubyPackages_3_1.erubi
+- rubyPackages_3_1.escape
+- rubyPackages_3_1.ethon
+- rubyPackages_3_1.eventmachine
+- rubyPackages_3_1.excon
+- rubyPackages_3_1.execjs
+- rubyPackages_3_1.faraday
+- rubyPackages_3_1.faraday-net_http
+- rubyPackages_3_1.ffi
+- rubyPackages_3_1.ffi-compiler
+- rubyPackages_3_1.ffi-rzmq-core
+- rubyPackages_3_1.fog-core
+- rubyPackages_3_1.fog-dnsimple
+- rubyPackages_3_1.fog-json
+- rubyPackages_3_1.formatador
+- rubyPackages_3_1.forwardable-extended
+- rubyPackages_3_1.fourflusher
+- rubyPackages_3_1.fuzzy_match
+- rubyPackages_3_1.gdk_pixbuf2
+- rubyPackages_3_1.gemoji
+- rubyPackages_3_1.gh_inspector
+- rubyPackages_3_1.gio2
+- rubyPackages_3_1.git
+- rubyPackages_3_1.github-pages
+- rubyPackages_3_1.github-pages-health-check
+- rubyPackages_3_1.gitlab-markup
+- rubyPackages_3_1.glib2
+- rubyPackages_3_1.gobject-introspection
+- rubyPackages_3_1.haml
+- rubyPackages_3_1.hashie
+- rubyPackages_3_1.highline
+- rubyPackages_3_1.hike
+- rubyPackages_3_1.hitimes
+- rubyPackages_3_1.hpricot
+- rubyPackages_3_1.html-pipeline
+- rubyPackages_3_1.htmlbeautifier
+- rubyPackages_3_1.http-accept
+- rubyPackages_3_1.http-cookie
+- rubyPackages_3_1.httparty
+- rubyPackages_3_1.httpclient
+- rubyPackages_3_1.i18n
+- rubyPackages_3_1.iconv
+- rubyPackages_3_1.idn-ruby
+- rubyPackages_3_1.ipaddr
+- rubyPackages_3_1.jaro_winkler
+- rubyPackages_3_1.jbuilder
+- rubyPackages_3_1.jekyll
+- rubyPackages_3_1.jekyll-avatar
+- rubyPackages_3_1.jekyll-coffeescript
+- rubyPackages_3_1.jekyll-commonmark
+- rubyPackages_3_1.jekyll-commonmark-ghpages
+- rubyPackages_3_1.jekyll-default-layout
+- rubyPackages_3_1.jekyll-favicon
+- rubyPackages_3_1.jekyll-feed
+- rubyPackages_3_1.jekyll-gist
+- rubyPackages_3_1.jekyll-github-metadata
+- rubyPackages_3_1.jekyll-include-cache
+- rubyPackages_3_1.jekyll-mentions
+- rubyPackages_3_1.jekyll-optional-front-matter
+- rubyPackages_3_1.jekyll-paginate
+- rubyPackages_3_1.jekyll-readme-index
+- rubyPackages_3_1.jekyll-redirect-from
+- rubyPackages_3_1.jekyll-relative-links
+- rubyPackages_3_1.jekyll-remote-theme
+- rubyPackages_3_1.jekyll-sass-converter
+- rubyPackages_3_1.jekyll-seo-tag
+- rubyPackages_3_1.jekyll-sitemap
+- rubyPackages_3_1.jekyll-swiss
+- rubyPackages_3_1.jekyll-theme-architect
+- rubyPackages_3_1.jekyll-theme-cayman
+- rubyPackages_3_1.jekyll-theme-dinky
+- rubyPackages_3_1.jekyll-theme-hacker
+- rubyPackages_3_1.jekyll-theme-leap-day
+- rubyPackages_3_1.jekyll-theme-merlot
+- rubyPackages_3_1.jekyll-theme-midnight
+- rubyPackages_3_1.jekyll-theme-minimal
+- rubyPackages_3_1.jekyll-theme-modernist
+- rubyPackages_3_1.jekyll-theme-primer
+- rubyPackages_3_1.jekyll-theme-slate
+- rubyPackages_3_1.jekyll-theme-tactile
+- rubyPackages_3_1.jekyll-theme-time-machine
+- rubyPackages_3_1.jekyll-titles-from-headings
+- rubyPackages_3_1.jekyll-watch
+- rubyPackages_3_1.jekyll-webmention_io
+- rubyPackages_3_1.jemoji
+- rubyPackages_3_1.jmespath
+- rubyPackages_3_1.json
+- rubyPackages_3_1.json_pure
+- rubyPackages_3_1.jwt
+- rubyPackages_3_1.kramdown
+- rubyPackages_3_1.kramdown-parser-gfm
+- rubyPackages_3_1.kramdown-rfc2629
+- rubyPackages_3_1.libxml-ruby
+- rubyPackages_3_1.link_header
+- rubyPackages_3_1.liquid
+- rubyPackages_3_1.listen
+- rubyPackages_3_1.loofah
+- rubyPackages_3_1.mab
+- rubyPackages_3_1.magic
+- rubyPackages_3_1.mail
+- rubyPackages_3_1.markaby
+- rubyPackages_3_1.matrix
+- rubyPackages_3_1.mercenary
+- rubyPackages_3_1.method_source
+- rubyPackages_3_1.mime-types
+- rubyPackages_3_1.mime-types-data
+- rubyPackages_3_1.mini_magick
+- rubyPackages_3_1.mini_mime
+- rubyPackages_3_1.mini_portile2
+- rubyPackages_3_1.minima
+- rubyPackages_3_1.minitest
+- rubyPackages_3_1.molinillo
+- rubyPackages_3_1.msgpack
+- rubyPackages_3_1.multi_json
+- rubyPackages_3_1.multi_xml
+- rubyPackages_3_1.mustermann
+- rubyPackages_3_1.mysql2
+- rubyPackages_3_1.nanaimo
+- rubyPackages_3_1.nap
+- rubyPackages_3_1.native-package-installer
+- rubyPackages_3_1.ncursesw
+- rubyPackages_3_1.net-imap
+- rubyPackages_3_1.net-pop
+- rubyPackages_3_1.net-protocol
+- rubyPackages_3_1.net-scp
+- rubyPackages_3_1.net-smtp
+- rubyPackages_3_1.net-ssh
+- rubyPackages_3_1.netrc
+- rubyPackages_3_1.nio4r
+- rubyPackages_3_1.nokogiri
+- rubyPackages_3_1.octokit
+- rubyPackages_3_1.og-corefoundation
+- rubyPackages_3_1.openssl
+- rubyPackages_3_1.optimist
+- rubyPackages_3_1.opus-ruby
+- rubyPackages_3_1.ovirt-engine-sdk
+- rubyPackages_3_1.pandocomatic
+- rubyPackages_3_1.pango
+- rubyPackages_3_1.parallel
+- rubyPackages_3_1.parser
+- rubyPackages_3_1.paru
+- rubyPackages_3_1.pastel
+- rubyPackages_3_1.pathutil
+- rubyPackages_3_1.patron
+- rubyPackages_3_1.pcaprub
+- rubyPackages_3_1.pg
+- rubyPackages_3_1.pkg-config
+- rubyPackages_3_1.polyglot
+- rubyPackages_3_1.prettier
+- rubyPackages_3_1.prettier_print
+- rubyPackages_3_1.pry
+- rubyPackages_3_1.pry-byebug
+- rubyPackages_3_1.pry-doc
+- rubyPackages_3_1.public_suffix
+- rubyPackages_3_1.puma
+- rubyPackages_3_1.racc
+- rubyPackages_3_1.rack
+- rubyPackages_3_1.rack-protection
+- rubyPackages_3_1.rails-dom-testing
+- rubyPackages_3_1.rails-html-sanitizer
+- rubyPackages_3_1.rainbow
+- rubyPackages_3_1.rake
+- rubyPackages_3_1.rb-fsevent
+- rubyPackages_3_1.rb-inotify
+- rubyPackages_3_1.rb-readline
+- rubyPackages_3_1.rbnacl
+- rubyPackages_3_1.rbs
+- rubyPackages_3_1.rchardet
+- rubyPackages_3_1.re2
+- rubyPackages_3_1.red-colors
+- rubyPackages_3_1.redcarpet
+- rubyPackages_3_1.redis
+- rubyPackages_3_1.redis-client
+- rubyPackages_3_1.redis-rack
+- rubyPackages_3_1.redis-store
+- rubyPackages_3_1.regexp_parser
+- rubyPackages_3_1.rest-client
+- rubyPackages_3_1.reverse_markdown
+- rubyPackages_3_1.rexml
+- rubyPackages_3_1.rmagick
+- rubyPackages_3_1.rouge
+- rubyPackages_3_1.rpam2
+- rubyPackages_3_1.rspec
+- rubyPackages_3_1.rspec-core
+- rubyPackages_3_1.rspec-expectations
+- rubyPackages_3_1.rspec-mocks
+- rubyPackages_3_1.rspec-support
+- rubyPackages_3_1.rubocop
+- rubyPackages_3_1.rubocop-ast
+- rubyPackages_3_1.rubocop-performance
+- rubyPackages_3_1.ruby-graphviz
+- rubyPackages_3_1.ruby-keychain
+- rubyPackages_3_1.ruby-libvirt
+- rubyPackages_3_1.ruby-lxc
+- rubyPackages_3_1.ruby-macho
+- rubyPackages_3_1.ruby-progressbar
+- rubyPackages_3_1.ruby-vips
+- rubyPackages_3_1.ruby2_keywords
+- rubyPackages_3_1.rubyzip
+- rubyPackages_3_1.rugged
+- rubyPackages_3_1.safe_yaml
+- rubyPackages_3_1.sass
+- rubyPackages_3_1.sass-listen
+- rubyPackages_3_1.sassc
+- rubyPackages_3_1.sawyer
+- rubyPackages_3_1.scrypt
+- rubyPackages_3_1.semian
+- rubyPackages_3_1.sequel
+- rubyPackages_3_1.sequel_pg
+- rubyPackages_3_1.simplecov
+- rubyPackages_3_1.simplecov-html
+- rubyPackages_3_1.simplecov_json_formatter
+- rubyPackages_3_1.simpleidn
+- rubyPackages_3_1.sinatra
+- rubyPackages_3_1.slather
+- rubyPackages_3_1.slop
+- rubyPackages_3_1.snappy
+- rubyPackages_3_1.snmp
+- rubyPackages_3_1.solargraph
+- rubyPackages_3_1.sqlite3
+- rubyPackages_3_1.string_inflection
+- rubyPackages_3_1.syntax_tree
+- rubyPackages_3_1.syntax_tree-haml
+- rubyPackages_3_1.syntax_tree-rbs
+- rubyPackages_3_1.taglib-ruby
+- rubyPackages_3_1.temple
+- rubyPackages_3_1.terminal-table
+- rubyPackages_3_1.thor
+- rubyPackages_3_1.thrift
+- rubyPackages_3_1.tilt
+- rubyPackages_3_1.timeout
+- rubyPackages_3_1.tiny_tds
+- rubyPackages_3_1.treetop
+- rubyPackages_3_1.tty-color
+- rubyPackages_3_1.tty-command
+- rubyPackages_3_1.tty-option
+- rubyPackages_3_1.typhoeus
+- rubyPackages_3_1.tzinfo
+- rubyPackages_3_1.uglifier
+- rubyPackages_3_1.unf
+- rubyPackages_3_1.unf_ext
+- rubyPackages_3_1.unicode-display_width
+- rubyPackages_3_1.uuid4r
+- rubyPackages_3_1.webmention
+- rubyPackages_3_1.webrick
+- rubyPackages_3_1.whois
+- rubyPackages_3_1.xcodeproj
+- rubyPackages_3_1.xctasks
+- rubyPackages_3_1.yard
+- rubyPackages_3_1.zeitwerk
+- rubyPackages_3_1.zookeeper
+- rufo
+- sass
+- schleuder
+- schleuder-cli
+- scss-lint
+- sdrangel
+- sensu
+- sharedown
+- shopify-cli
+- snmpcheck
+- social-engineer-toolkit
+- spacevim
+- sparkleshare
+- speechd
+- sqlint
+- stellar-core
+- styx
+- swiftpm2nix
+- sycl-info
+- t
+- taoup
+- tapview
+- taskjuggler
+- td
+- teamocil
+- termshark
+- terraform-landscape
+- terraforming
+- terraspace
+- timetrap
+- timewarrior
+- tmuxinator
+- travis
+- tree-from-tags
+- tshark (wireshark-cli)
+- tts
+- twurl
+- ungoogled-chromium
+- uniffi-bindgen
+- uniscribe
+- update-nix-fetchgit
+- vagrant
+- vhs
+- vimPlugins.cmp-rg
+- vimgolf
+- vpsfree-client
+- vscode-extensions.asciidoctor.asciidoctor-vscode
+- vulnix
+- warzone2100
+- watson-ruby
+- wayback_machine_downloader
+- webcat
+- weechat
+- weechat-unwrapped
+- whatweb
+- wifite2
+- wireshark (wireshark-qt)
+- wordbook
+- wpscan
+- wsjtx
+- xcode-install
+- xcpretty
+- yadm
+- yamlpath
+- yarn2nix
+- yosys-bluespec
+- zammad
+- zerotierone
+- zram-generator
+- zsteg
+- zynaddsubfx
