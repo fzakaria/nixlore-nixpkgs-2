@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_19: 1.19.5 -> 1.19.6
-Date: Thu, 16 Feb 2023 22:39:30 +0000
-Message-ID: <216379.c1433822834@nixpkgs.nixlore.dev>
-In-Reply-To: <216379@nixpkgs.nixlore.dev>
-References: <216379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: init at 0.7.84
+Date: Thu, 16 Feb 2023 22:43:35 +0000
+Message-ID: <216528.c1433831089@nixpkgs.nixlore.dev>
+In-Reply-To: <216528@nixpkgs.nixlore.dev>
+References: <216528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216379#issuecomment-1433822834
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216528#issuecomment-1433831089
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you'd like prevention and communication, how about improving the notification for the start of the new cycle?
+Done
