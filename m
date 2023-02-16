@@ -1,15 +1,15 @@
-From: "khaledhosny" <khaledhosny@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.11] harfbuzz: add patch for CVE-2023-25193
-Date: Thu, 16 Feb 2023 19:54:05 +0000
-Message-ID: <216513.c1433630548@nixpkgs.nixlore.dev>
-In-Reply-To: <216513@nixpkgs.nixlore.dev>
-References: <216513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 15.8.1 -> 15.8.3
+Date: Thu, 16 Feb 2023 19:55:55 +0000
+Message-ID: <216372.merged.1676577355@nixpkgs.nixlore.dev>
+In-Reply-To: <216372@nixpkgs.nixlore.dev>
+References: <216372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216513#issuecomment-1433630548
-X-GitHub-Login: khaledhosny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216372
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generally I suggest updating to the latest release. HarfBuzz is API and ABI stable (major version is bumped based on how significant features are added not backward compatibility, 7.0.0 was planned to be 6.1.0 but felt it had enough new features to warrant a major version).
+Merged into master as 4183f105245a18d2cc45c756f5329b5248767622.
