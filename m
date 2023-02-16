@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hy: 0.25.0 -> 0.26.0
-Date: Thu, 16 Feb 2023 13:21:26 +0000
-Message-ID: <216612.c1433080584@nixpkgs.nixlore.dev>
-In-Reply-To: <216612@nixpkgs.nixlore.dev>
-References: <216612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roxctl: 3.73.1 -> 3.73.2
+Date: Thu, 16 Feb 2023 13:21:36 +0000
+Message-ID: <216615.merged.1676553696@nixpkgs.nixlore.dev>
+In-Reply-To: <216615@nixpkgs.nixlore.dev>
+References: <216615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216612#issuecomment-1433080584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216615
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.hyrule
+Merged into master as 97ecd07666632895562934c343291cbb305960df.
