@@ -1,42 +1,50 @@
-From: "Daniel Hill" <daniel@gluo.nz>
+From: "ryanswrt" <ryanswrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-vkcapture: fix xcursor not rendering
-Date: Thu, 16 Feb 2023 02:55:58 +0000
-Message-ID: <216576.patch.83aa89faa9e3@nixpkgs.nixlore.dev>
-In-Reply-To: <216576@nixpkgs.nixlore.dev>
-References: <216576@nixpkgs.nixlore.dev>
+Subject: Build failure: openmm
+Date: Thu, 16 Feb 2023 03:03:46 +0000
+Message-ID: <216577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216576/commits/83aa89faa9e31442c26e106b7bcb1cb2d866441b
-X-GitHub-Login: YellowOnion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216577
+X-GitHub-Login: ryanswrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-obs-vkcapture has an optional dependency on libxcb which is required for
-rendering the cursor for x11 clients.
+### Steps To Reproduce
 
-Signed-off-by: Daniel Hill <daniel@gluo.nz>
+Steps to reproduce the behavior:
+1. `nix build github:nixos/nixpkgs#openmm`
+or 
+1. `nix build github:nixos/nixpkgs/nixos-unstable#openmm`
+
+### Build log
+
+https://gist.github.com/ryanswrt/757f4b9e6fab558793c86da372437b1a
+
+### Additional context
+
+Still works around  fab09085df1b60d6a0870c8a89ce26d5a4a708c2 - but has been broken for at least 3 days in nixos-unstable
+
+### Notify maintainers
+
+@sheepforce 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[nix-shell -p nix-info --run "nix-info -m"                                                               feat/qscore-workflow * ] 10:59 AM
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.9-zen1, SnowflakeOS, 23.05 (Stoat), 23.05.20230204.0591d6b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.2`
+ - channels(ryanswart): `"nixos, nixpkgs"`
+ - nixpkgs: `/home/ryanswart/.nix-defexpr/channels/nixpkgs`
+```
+
 ---
- pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix b/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
-index ba0e8a818263..c156ac288b66 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
-@@ -8,6 +8,7 @@
- , wayland-scanner
- , obs-studio
- , libX11
-+, libxcb
- , vulkan-headers
- , vulkan-loader
- , libGL
-@@ -35,6 +36,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     libGL
-     libX11
-+    libxcb
-     vulkan-headers
-     vulkan-loader
-     wayland
+GitHub: https://github.com/NixOS/nixpkgs/issues/216577
