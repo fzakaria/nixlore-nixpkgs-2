@@ -1,15 +1,24 @@
-From: "SharzyL" <SharzyL@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccal: init at 2.5.3
-Date: Thu, 16 Feb 2023 12:46:02 +0000
-Message-ID: <216604.c1433034453@nixpkgs.nixlore.dev>
-In-Reply-To: <216604@nixpkgs.nixlore.dev>
-References: <216604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fakeredis: 2.8.0 -> 2.9.0
+Date: Thu, 16 Feb 2023 12:49:51 +0000
+Message-ID: <216636.c1433040235@nixpkgs.nixlore.dev>
+In-Reply-To: <216636@nixpkgs.nixlore.dev>
+References: <216636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216604#issuecomment-1433034453
-X-GitHub-Login: SharzyL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216636#issuecomment-1433040235
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now switching to upstream `make install install-man`, and sets the PATH in `ccalpdf` via `makeWrapper`.
+Result of `nixpkgs-review pr 216636` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- baserow
+- python310Packages.celery-redbeat
+- python310Packages.fakeredis
+- python310Packages.fastapi-mail
+- python311Packages.fakeredis
+- python311Packages.fastapi-mail
