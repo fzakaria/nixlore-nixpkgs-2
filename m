@@ -1,15 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] volantes-cursors: init at 2022-08-27
-Date: Thu, 16 Feb 2023 05:44:20 +0000
-Message-ID: <210309.merged.1676526260@nixpkgs.nixlore.dev>
-In-Reply-To: <210309@nixpkgs.nixlore.dev>
-References: <210309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xidel: update
+Date: Thu, 16 Feb 2023 11:55:10 +0000
+Message-ID: <210451.rc1108373651@nixpkgs.nixlore.dev>
+In-Reply-To: <210451.rc1068961078@nixpkgs.nixlore.dev>
+References: <210451@nixpkgs.nixlore.dev> <210451.rc1068961078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210309
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210451#discussion_r1108373651
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07ce7b2f5b110c28b48c9690c5be130f5b19e6e6.
+> diff --git a/pkgs/tools/text/xidel/default.nix b/pkgs/tools/text/xidel/default.nix
+> @@ -72,20 +80,11 @@ in stdenv.mkDerivation rec {
+> [...]
+> -    # As of 2021-08-15, all of 37 failed tests are linked with the lack of network access.
+>      ./tests/tests.sh
+>    '';
+>  
+> -  doInstallCheck = true;
+> -
+> -  installCheckPhase = ''
+> -    $out/bin/xidel --version | grep "${version}"
+
+done. anything else to do here?
