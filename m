@@ -1,30 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python310Packages.requests_ntlm: add changelog to meta
-Date: Thu, 16 Feb 2023 18:51:35 +0000
-Message-ID: <216674.patch.bf960201d0c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python310Packages.send2trash: add changelog to meta
+Date: Thu, 16 Feb 2023 18:51:36 +0000
+Message-ID: <216674.patch.61fd991e621d@nixpkgs.nixlore.dev>
 In-Reply-To: <216674@nixpkgs.nixlore.dev>
 References: <216674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/bf960201d0c021dd8df2036d8426d91165aa47de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216674/commits/61fd991e621d8544495418ce7017ca82d4aec279
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/requests_ntlm/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/send2trash/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/requests_ntlm/default.nix b/pkgs/development/python-modules/requests_ntlm/default.nix
-index be615ccc63cc..25db5eaddec3 100644
---- a/pkgs/development/python-modules/requests_ntlm/default.nix
-+++ b/pkgs/development/python-modules/requests_ntlm/default.nix
-@@ -36,6 +36,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/send2trash/default.nix b/pkgs/development/python-modules/send2trash/default.nix
+index 4cc3b44a9ac0..890a38e63e9d 100644
+--- a/pkgs/development/python-modules/send2trash/default.nix
++++ b/pkgs/development/python-modules/send2trash/default.nix
+@@ -43,6 +43,8 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "HTTP NTLM authentication support for python-requests";
-     homepage = "https://github.com/requests/requests-ntlm";
-+    changelog = "https://github.com/requests/requests-ntlm/releases/tag/v${version}";
-     license = licenses.isc;
-     maintainers = with maintainers; [ elasticdog ];
-     platforms = platforms.all;
+     description = "Send file to trash natively under macOS, Windows and Linux";
+     homepage = "https://github.com/hsoft/send2trash";
++    changelog = "https://github.com/arsenetar/send2trash/blob/${version}/CHANGES.rst";
+     license = licenses.bsd3;
++    maintainers = with maintainers; [ ];
+   };
+ }
