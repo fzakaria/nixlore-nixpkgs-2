@@ -1,49 +1,92 @@
-From: "ajs124" <git@ajs124.de>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mariadb_1011: init at 10.11.2
-Date: Thu, 16 Feb 2023 21:24:23 +0000
-Message-ID: <216697.patch.351e8a51c490@nixpkgs.nixlore.dev>
-In-Reply-To: <216697@nixpkgs.nixlore.dev>
-References: <216697@nixpkgs.nixlore.dev>
+Subject: wireshark: Cannot compile plugins due to incorrect PACKAGE_PREFIX_DIR in WiresharkConfig.cmake
+Date: Thu, 16 Feb 2023 21:34:38 +0000
+Message-ID: <216698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216697/commits/351e8a51c490befe7d623a0c178b0b9aa928c439
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216698
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mariadb.org/mariadb-10-11-2-ga-now-available/
-new LTS release!
----
- pkgs/servers/sql/mariadb/default.nix | 7 +++++++
- pkgs/top-level/all-packages.nix      | 1 +
- 2 files changed, 8 insertions(+)
+### Describe the bug
+In trying to build a plugin against wireshark I am seeing the following in WiresharkConfig.cmake:
+```cmake
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 34c3de338313..4f3a19db7fea 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -282,4 +282,11 @@ in
-       inherit (self.darwin) cctools;
-       inherit (self.darwin.apple_sdk.frameworks) CoreServices;
-     };
-+    mariadb_1011 = self.callPackage generic {
-+      # Supported until 2028-02-16
-+      version = "10.11.2";
-+      hash = "sha256-HIne4MrtD2i8Kh0gPrmKEjFQ5qF59u4PH8C6Pwjccdw=";
-+      inherit (self.darwin) cctools;
-+      inherit (self.darwin.apple_sdk.frameworks) CoreServices;
-+    };
-   }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 84007288e933..719a0eab4804 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24907,6 +24907,7 @@ with pkgs;
-     mariadb_108
-     mariadb_109
-     mariadb_1010
-+    mariadb_1011
-   ;
-   mariadb = mariadb_106;
-   mariadb-embedded = mariadb.override { withEmbedded = true; };
+[jkolb@nixos:~/ara/mrak-robot-2/nix/nixpkgs-overlay/packages]$ cat /nix/store/v58pkmvj1rl6m7cz6asy70h3rhbcnjcd-wireshark-qt-3.4.7-dev/lib/wireshark/cmake/WiresharkConfig.cmake 
+set(Wireshark_MAJOR_VERSION 3)
+set(Wireshark_MINOR_VERSION 4)
+set(Wireshark_PATCH_VERSION 7)
+set(Wireshark_VERSION "3.4.7")
+
+set(Wireshark_PLUGINS_ENABLED 1)
+
+
+####### Expanded from @PACKAGE_INIT@ by configure_package_config_file() #######
+####### Any changes to this file will be overwritten by the next CMake run ####
+####### The input file was WiresharkConfig.cmake.in                            ########
+
+get_filename_component(PACKAGE_PREFIX_DIR "${CMAKE_CURRENT_LIST_DIR}/../../../" ABSOLUTE)
+
+# ... Further down the file:
+
+if(Wireshark_PLUGINS_ENABLED)
+    set_and_check(Wireshark_PLUGIN_INSTALL_DIR "${PACKAGE_PREFIX_DIR}/lib/wireshark/plugins/3.4")
+endif()
+```
+This points to the `wireshark.dev` package and not `wireshark` so the path is not found.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+I'm using this derivation:
+```nix
+wireshark-plugin = stdenv.mkDerivation {
+    pname = "jaustoolset-wireshark";
+    version = "2.0";
+
+    src = fetchFromGitHub {
+      owner = "jaustoolset";
+      repo = "jaustoolset";
+      rev = "d0944394ac12068169d643dd13d5ca017e5aa78d";
+      sha256 = "2jzvsIbAkJvgb9SiOnb7gbdpCqDHNOhJeEC2XntkMvg=";
+  };
+
+    patches = [
+      (fetchpatch {
+        url = "https://github.com/jaustoolset/jaustoolset/pull/88.patch";
+        sha256 = "0vdj1cb9l17rrgppv14y5jbdybfvry3rmrxk0lm77hwn70br3qvl";
+      })
+    ];
+
+    postPatch = ''
+      cd wiresharkPlugin/packet-jaus/src/Wireshark-3.2.x
+    '';
+
+    nativeBuildInputs = [ cmake ];
+    buildInputs = [ libxml2 wireshark ];
+  };
+
+```
+### Notify maintainers
+
+@bjornfor
+@fpletz
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.92, NixOS, 23.05 (Stoat), 23.05.20230207.fab0908`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.2`
+ - channels(root): `"nixos"`
+ - channels(jkolb): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/216698
