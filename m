@@ -1,27 +1,38 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snekim: init at 1.2.0
-Date: Mon, 13 Feb 2023 01:42:30 +0000
-Message-ID: <199681.rc1103924535@nixpkgs.nixlore.dev>
-In-Reply-To: <199681.rc1054785576@nixpkgs.nixlore.dev>
-References: <199681@nixpkgs.nixlore.dev> <199681.rc1054785576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cvxpy: 1.2.3 -> 1.3.0
+Date: Thu, 16 Feb 2023 10:08:22 +0000
+Message-ID: <199813.c1432835528@nixpkgs.nixlore.dev>
+In-Reply-To: <199813@nixpkgs.nixlore.dev>
+References: <199813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199681#discussion_r1103924535
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199813#issuecomment-1432835528
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/snekim/default.nix b/pkgs/games/snekim/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    domain = "codeberg.org";
-> +    owner = "annaaurora";
-> +    repo = "snekim";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-Qgvq4CkGvNppYFpITCCifOHtVQYRQJPEK3rTJXQkTvI=";
-> +  };
-> +
-> +  buildInputs = [
+Result of `nixpkgs-review pr 199813` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Actually, this package doesn't need to specify xorg dependencies because raylib's package already does so.
+  15 packages marked as broken and skipped:
+
+- python310Packages.qiskit
+- python310Packages.qiskit-aer
+- python310Packages.qiskit-finance
+- python310Packages.qiskit-ibmq-provider
+- python310Packages.qiskit-ignis
+- python310Packages.qiskit-nature
+- python310Packages.qiskit-optimization
+- python310Packages.qutip
+- python311Packages.qiskit-aer
+- python311Packages.qiskit-finance
+- python311Packages.qiskit-ibmq-provider
+- python311Packages.qiskit-ignis
+- python311Packages.qiskit-nature
+- python311Packages.qiskit-optimization
+- python311Packages.qutip
+
+  2 packages built:
+
+- python310Packages.cvxpy
+- python311Packages.cvxpy
