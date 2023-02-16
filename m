@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.1.10-unstable-2023-01-24_?= =?utf-8?q?=E2=86=92_2.1.10-unstable-2023-03-02?=
-Date: Thu, 16 Feb 2023 04:39:37 +0000
-Message-ID: <215259.c1432502254@nixpkgs.nixlore.dev>
-In-Reply-To: <215259@nixpkgs.nixlore.dev>
-References: <215259@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.torch:_0.15_=E2=86=92_0.17?=
+Date: Thu, 16 Feb 2023 07:36:24 +0000
+Message-ID: <215458.merged.1676532984@nixpkgs.nixlore.dev>
+In-Reply-To: <215458@nixpkgs.nixlore.dev>
+References: <215458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215259#issuecomment-1432502254
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215458
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @jcumming @globin @jonringer @wizeman
+Merged into master as c1f110eef4c301ebe00cd6b0d8df5ea06f361a75.
