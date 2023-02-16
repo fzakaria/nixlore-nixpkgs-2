@@ -1,78 +1,38 @@
-From: "one-d-wide" <one-d-wide@protonmail.com>
+From: "n0emis" <n0emis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nixos/i2pd: fix options `services.i2pd.*Tunnels.<name>.i2cp.leaseSetClient.*`
-Date: Thu, 16 Feb 2023 14:18:43 +0000
-Message-ID: <216642.patch.d54587e0301d@nixpkgs.nixlore.dev>
-In-Reply-To: <216642@nixpkgs.nixlore.dev>
-References: <216642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtrack: 2021.4.35970 -> 2022.3.65371
+Date: Thu, 16 Feb 2023 14:19:24 +0000
+Message-ID: <216643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216642/commits/d54587e0301d2349578816025afb7e7baa16befe
-X-GitHub-Login: one-d-wide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216643
+X-GitHub-Login: n0emis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/i2pd.nix | 41 +++++++++++++++-------
- 1 file changed, 29 insertions(+), 12 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/networking/i2pd.nix b/nixos/modules/services/networking/i2pd.nix
-index 0b44a6bcfa96..c5c6a6639bbf 100644
---- a/nixos/modules/services/networking/i2pd.nix
-+++ b/nixos/modules/services/networking/i2pd.nix
-@@ -147,15 +147,27 @@ let
-       description = lib.mdDoc "Authentication type for encrypted LeaseSet.";
-       default = null;
-     };
--    i2cp.leaseSetClient.dh.nnn = mkOption {
--      type = with types; nullOr str;
--      description = lib.mdDoc "Client name:client's public DH in base64, for authentication type DH.";
--      default = null;
-+    i2cp.leaseSetClient.dh = mkOption {
-+      type = with types; attrsOf str;
-+      description = lib.mdDoc "Client's public DHs in base64, for authentication type DH.";
-+      default = {};
-+      example = ''
-+        {
-+          "Bob" = "Bob's public DH key in base64";
-+          "Alice" = "Alice's public DH key in base64";
-+        }
-+      '';
-     };
--    i2cp.leaseSetClient.psk.nnn = mkOption {
--      type = with types; nullOr str;
--      description = lib.mdDoc "Client name:client's PSK in base64, for authentication type PSK.";
--      default = null;
-+    i2cp.leaseSetClient.psk = mkOption {
-+      type = with types; attrsOf str;
-+      description = lib.mdDoc "Client's PSKs in base64, for authentication type PSK.";
-+      default = {};
-+      example = ''
-+        {
-+          "Bob" = "Bob's password in base64";
-+          "Alice" = "Alice's password in base64";
-+        }
-+      '';
-     };
-     destination = mkOption {
-       type = types.str;
-@@ -300,10 +312,15 @@ let
-             optionalNullString "i2cp.leaseSetPrivKey" tun.i2cp.leaseSetPrivKey else [])
-         ++ (if tun ? i2cp.leaseSetAuthType then
-             optionalNullInt "i2cp.leaseSetAuthType" tun.i2cp.leaseSetAuthType else [])
--        ++ (if tun ? i2cp.leaseSetClient.dh.nnn then
--            optionalNullString "i2cp.leaseSetClient.dh.nnn" tun.i2cp.leaseSetClient.dh.nnn else [])
--        ++ (if tun ? i2cp.leaseSetClient.psk.nnn then
--            optionalNullString "i2cp.leaseSetClient.psk.nnn" tun.i2cp.leaseSetClient.psk.nnn else []);
-+        ++ (let
-+              # Format: i2cp.leaseSetClient.(dh/psk).(unique integer) = (client's name):(key in base64)
-+              formatter = prefix: attrset:
-+                flip genList (length (attrNames attrset))
-+                  (n: "${prefix}.${toString n} = ${elemAt (attrNames attrset) n}:${elemAt (attrValues attrset) n}");
-+            in
-+              (if tun ? i2cp.leaseSetClient.dh then formatter "i2cp.leaseSetClient.dh" tun.i2cp.leaseSetClient.dh else []) ++
-+              (if tun ? i2cp.leaseSetClient.psk then formatter "i2cp.leaseSetClient.psk" tun.i2cp.leaseSetClient.psk else [])
-+          );
-         in concatStringsSep "\n" outTunOpts))
-     (flip map
-       (collect (tun: tun ? port && tun ? address) cfg.inTunnels)
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216643
+base-commit: cdcfb1e18e62083d4dbcc5a2fb97641c1a06d7e1
