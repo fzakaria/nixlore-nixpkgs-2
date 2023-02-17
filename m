@@ -1,83 +1,44 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] touchosc: make updateScript more readable and robust
-Date: Fri, 17 Feb 2023 19:13:25 +0000
-Message-ID: <216850.patch.c10b1e44b815@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_touchosc:_1.1.6.150_=E2=86=92_1.1.9.163?=
+Date: Fri, 17 Feb 2023 19:13:26 +0000
+Message-ID: <216850.patch.428b4eb573e0@nixpkgs.nixlore.dev>
 In-Reply-To: <216850@nixpkgs.nixlore.dev>
 References: <216850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216850/commits/c10b1e44b815247204f8c7d59ce2f7becdcc41d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216850/commits/428b4eb573e0d88c1a116bc851a1f86181c9cf7a
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-* factor out different system attrs for nixeval function
-* factor out narhash function
-* avoid doing work if version has not actually changed
-* better support running script directly instead of via
-  maintainers/scripts/update.nix
 ---
- pkgs/applications/audio/touchosc/update.sh | 31 ++++++++++++++++++----
- 1 file changed, 26 insertions(+), 5 deletions(-)
+ pkgs/applications/audio/touchosc/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/audio/touchosc/update.sh b/pkgs/applications/audio/touchosc/update.sh
-index f656a1df72d4..dc3e2f088878 100755
---- a/pkgs/applications/audio/touchosc/update.sh
-+++ b/pkgs/applications/audio/touchosc/update.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p nix curl libxml2 jq common-updater-scripts
-+#!nix-shell -i bash -p nix curl libxml2 jq
+diff --git a/pkgs/applications/audio/touchosc/default.nix b/pkgs/applications/audio/touchosc/default.nix
+index dff52d125704..2e755dab5048 100644
+--- a/pkgs/applications/audio/touchosc/default.nix
++++ b/pkgs/applications/audio/touchosc/default.nix
+@@ -45,7 +45,7 @@ in
  
- set -euo pipefail
+ stdenv.mkDerivation rec {
+   pname = "touchosc";
+-  version = "1.1.6.150";
++  version = "1.1.9.163";
  
-@@ -8,6 +8,20 @@ nixpkgs="$(git rev-parse --show-toplevel || (printf 'Could not find root of nixp
- attr="${UPDATE_NIX_ATTR_PATH:-touchosc}"
- version="$(curl -sSL https://hexler.net/touchosc/appcast/linux | xmllint --xpath '/rss/channel/item/enclosure/@*[local-name()="version"]' - | cut -d= -f2- | tr -d '"' | head -n1)"
+   suffix = {
+     aarch64-linux = "linux-arm64";
+@@ -56,9 +56,9 @@ stdenv.mkDerivation rec {
+   src = fetchurl {
+     url = "https://hexler.net/pub/${pname}/${pname}-${version}-${suffix}.deb";
+     hash = {
+-      aarch64-linux = "sha256-sYkAFyXnmzgSzo68OF0oiv8tUvY+g1WCcY783OZO+RM=";
+-      armv7l-linux  = "sha256-GWpYW1262plxIzPVzBEh4Z3fQIhSmy0N9xAgwnjXrQE=";
+-      x86_64-linux  = "sha256-LUWlLEsTUqVoWAkjXC/zOziPqO85H8iIlwJU7eqLRcY=";
++      aarch64-linux = "sha256-LhF0pgMRbEXeLt5g56VBNuCssaTjsczx/+C76ckmGZo=";
++      armv7l-linux  = "sha256-T4AzXIbhO6fNN8xDFwz6M2lSH6hLgNjVyDsSt8m+Mr4=";
++      x86_64-linux  = "sha256-LJ36kHx8PPzfLpJMx1ANSmifS84saCQ8pF0quhgzdt0=";
+     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   };
  
-+narhash() {
-+    nix --extra-experimental-features nix-command store prefetch-file --json "$url" | jq -r .hash
-+}
-+
-+nixeval() {
-+    if [ "$#" -ge 2 ]; then
-+        systemargs=(--argstr system "$2")
-+    else
-+        systemargs=()
-+    fi
-+
-+    nix --extra-experimental-features nix-command eval --json --impure "${systemargs[@]}" -f "$nixpkgs" "$1" | jq -r .
-+}
-+
- findpath() {
-     path="$(nix --extra-experimental-features nix-command eval --json --impure -f "$nixpkgs" "$1.meta.position" | jq -r . | cut -d: -f1)"
-     outpath="$(nix --extra-experimental-features nix-command eval --json --impure --expr "builtins.fetchGit \"$nixpkgs\"")"
-@@ -19,15 +33,22 @@ findpath() {
-     echo "$path"
- }
- 
-+oldversion="${UPDATE_NIX_OLD_VERSION:-$(nixeval "$attr".version)}"
-+
- pkgpath="$(findpath "$attr")"
- 
--sed -i -e "/version\s*=/ s|\"$UPDATE_NIX_OLD_VERSION\"|\"$version\"|" "$pkgpath"
-+if [ "$version" = "$oldversion" ]; then
-+    echo 'update.sh: New version same as old version, nothing to do.'
-+    exit 0
-+fi
-+
-+sed -i -e "/version\s*=/ s|\"$oldversion\"|\"$version\"|" "$pkgpath"
- 
- for system in aarch64-linux armv7l-linux x86_64-linux; do
--    url="$(nix --extra-experimental-features nix-command eval --json --impure --argstr system "$system" -f "$nixpkgs" "$attr".src.url | jq -r .)"
-+    url="$(nixeval "$attr".src.url "$system")"
- 
--    curhash="$(nix --extra-experimental-features nix-command eval --json --impure --argstr system "$system" -f "$nixpkgs" "$attr".src.outputHash | jq -r .)"
--    newhash="$(nix --extra-experimental-features nix-command store prefetch-file --json "$url" | jq -r .hash)"
-+    curhash="$(nixeval "$attr".src.outputHash "$system")"
-+    newhash="$(narhash "$url")"
- 
-     sed -i -e "s|\"$curhash\"|\"$newhash\"|" "$pkgpath"
- done
