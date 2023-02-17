@@ -1,15 +1,17 @@
-From: "dcarosone" <dcarosone@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rapid-photo-downloader: 0.9.18 -> 0.9.34
-Date: Thu, 16 Feb 2023 22:10:16 +0000
-Message-ID: <207166.c1433783947@nixpkgs.nixlore.dev>
-In-Reply-To: <207166@nixpkgs.nixlore.dev>
-References: <207166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golden-cheetah: add AppImage derivation
+Date: Fri, 17 Feb 2023 12:55:28 +0000
+Message-ID: <207081.c1434609921@nixpkgs.nixlore.dev>
+In-Reply-To: <207081@nixpkgs.nixlore.dev>
+References: <207081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207166#issuecomment-1433783947
-X-GitHub-Login: dcarosone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207081#issuecomment-1434609921
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is necessary to get this approved / merged?  @FRidh @jonringer @jfrankenau
+> That is only done if there is a real difference and the compiled binary cannot match the precompiled one. Is that the case here?
+
+The pre compiled binary only exists for x86_64-linux. The app compiles and runs on aarch64 but there is no app image.
