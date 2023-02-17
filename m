@@ -1,42 +1,36 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "tyler274" <tyler274@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] Sloth: init at 3.2; osu! for both darwin and linux
-Date: Fri, 17 Feb 2023 02:12:18 +0000
-Message-ID: <216732@nixpkgs.nixlore.dev>
+Subject: Re: syncoid: unable to destroy snapshots
+Date: Fri, 17 Feb 2023 02:13:32 +0000
+Message-ID: <216614.c1433999352@nixpkgs.nixlore.dev>
+In-Reply-To: <216614@nixpkgs.nixlore.dev>
+References: <216614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216732
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216614#issuecomment-1433999352
+X-GitHub-Login: tyler274
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Try setting the `services.syncoid.localTargetAllow` as I did. I should have been more descriptive in my notes on this issue for my own benefit too. I think the issue was that the snapshots are technically a target rather than a source to syncoid. The defaults for that are 
+```
+[
+  "change-key"
+  "compression"
+  "create"
+  "mount"
+  "mountpoint"
+  "receive"
+  "rollback"
+]
+```
 
-Added a missing package for `x86_64-darwin` and `aarch64-darwin`: <https://github.com/sveinbjornt/Sloth>.
+I grabbed the permissions from [this section of the documentation](https://github.com/jimsalterjrs/sanoid/wiki/Syncoid#running-without-root) and made some guesses at the time.
 
-Added osu! <https://github.com/ppy/osu> for darwin systems, linux support copied from <https://github.com/NixOS/nixpkgs/tree/nixos-22.11/pkgs/games/osu-lazer>.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/216732
-base-commit: 82aac498ce9e87d3332dd205f690238a55a67f5e
+I had also run into some missing dependencies that I needed to make sure were available. Point being this package needs some love in more ways than one. 
+```
+    pv
+    mbuffer
+    lzop
+    zstd
+```
