@@ -1,19 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openimagedenoise: fix cmake tbb discovery
-Date: Fri, 17 Feb 2023 19:49:00 +0000
-Message-ID: <216853.c1435155754@nixpkgs.nixlore.dev>
-In-Reply-To: <216853@nixpkgs.nixlore.dev>
-References: <216853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] embree, openimagedenoise: Fix build failure due to TBB split
+Date: Fri, 17 Feb 2023 19:49:42 +0000
+Message-ID: <216844.c1435156401@nixpkgs.nixlore.dev>
+In-Reply-To: <216844@nixpkgs.nixlore.dev>
+References: <216844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216853#issuecomment-1435155754
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216844#issuecomment-1435156401
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My system runs NixOS 22.11.2568.c43f676c938 with Nix 2.11.1.
+@MultisampledNight @davidak It turns out that openimagedenoise can be fixed by the exact same flags. I added a commit to fix openimagedenoise as well. That should resolve all breakage due to #212787
 
-It's the same change you did, right?
-
-Can you try `nixpkgs-review pr 216853` on your system?
+@davidak the reason your change didn't work was that you used `TBB_ROOT_DIR` (vs `TBB_ROOT`)
