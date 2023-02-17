@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.30.2.6563-3d4dc0cce -> 1.31.0.6654-02189b09f
-Date: Fri, 17 Feb 2023 18:37:22 +0000
-Message-ID: <216547.merged.1676659042@nixpkgs.nixlore.dev>
-In-Reply-To: <216547@nixpkgs.nixlore.dev>
-References: <216547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.z3c-checkversions: 1.2 -> 2.0
+Date: Fri, 17 Feb 2023 18:38:20 +0000
+Message-ID: <216370.c1435083230@nixpkgs.nixlore.dev>
+In-Reply-To: <216370@nixpkgs.nixlore.dev>
+References: <216370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216547
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216370#issuecomment-1435083230
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e75e759637e1cdeaef604ac50b879e29b46a1c9.
+@ofborg build python310Packages.z3c-checkversions
