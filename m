@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.simpleeval: 0.9.12 -> 0.9.13
-Date: Fri, 17 Feb 2023 13:59:11 +0000
-Message-ID: <216805.patch.61f8e0511f27@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.simpleeval: add changelog to meta
+Date: Fri, 17 Feb 2023 13:59:12 +0000
+Message-ID: <216805.patch.f14e3fef033f@nixpkgs.nixlore.dev>
 In-Reply-To: <216805@nixpkgs.nixlore.dev>
 References: <216805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216805/commits/61f8e0511f279599f340eec22a8f967e2bfc376a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216805/commits/f14e3fef033f1b6048a951f7395db841c18cdd64
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/simpleeval/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/simpleeval/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/simpleeval/default.nix b/pkgs/development/python-modules/simpleeval/default.nix
-index 28e5c2578602..6c570419aa20 100644
+index 6c570419aa20..57693fb3791c 100644
 --- a/pkgs/development/python-modules/simpleeval/default.nix
 +++ b/pkgs/development/python-modules/simpleeval/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "simpleeval";
--  version = "0.9.12";
-+  version = "0.9.13";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
      owner = "danthedeckie";
      repo = pname;
--    rev = version;
--    sha256 = "0khgl729q5133fgc00d550f4r77707rkkn7r56az4v8bvx0q8xp4";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-I1GILYPE6OyotgRe0Ek/iHHv6q9/b/MlcTxMAtfZD80=";
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-I1GILYPE6OyotgRe0Ek/iHHv6q9/b/MlcTxMAtfZD80=";
++    hash = "sha256-I1GILYPE6OyotgRe0Ek/iHHv6q9/b/MlcTxMAtfZD80=";
    };
  
    nativeBuildInputs = [
+@@ -36,6 +36,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Simple, safe single expression evaluator library";
+     homepage = "https://github.com/danthedeckie/simpleeval";
++    changelog = "https://github.com/danthedeckie/simpleeval/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ johbo ];
+   };
