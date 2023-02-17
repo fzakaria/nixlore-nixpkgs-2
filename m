@@ -1,70 +1,65 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.python-lz4: add changelog to meta
-Date: Fri, 17 Feb 2023 23:31:04 +0000
-Message-ID: <216884.patch.4dc28559924c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.databricks-sql-connector: add changelog to meta
+Date: Fri, 17 Feb 2023 23:31:05 +0000
+Message-ID: <216884.patch.827995378da3@nixpkgs.nixlore.dev>
 In-Reply-To: <216884@nixpkgs.nixlore.dev>
 References: <216884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216884/commits/4dc28559924cd13be1a7b6d8b0f7ce526f7c3205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216884/commits/827995378da3eee0f783c36de36cbed6cda2ca65
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/lz4/default.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ .../databricks-sql-connector/default.nix           | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lz4/default.nix b/pkgs/development/python-modules/lz4/default.nix
-index 863ed3ccc221..041420187a94 100644
---- a/pkgs/development/python-modules/lz4/default.nix
-+++ b/pkgs/development/python-modules/lz4/default.nix
-@@ -1,16 +1,12 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, pythonOlder
--, python
--
--# native inputs
- , pkgconfig
--, setuptools-scm
--
--# tests
- , psutil
+diff --git a/pkgs/development/python-modules/databricks-sql-connector/default.nix b/pkgs/development/python-modules/databricks-sql-connector/default.nix
+index e698d53f433d..9c23e39c4871 100644
+--- a/pkgs/development/python-modules/databricks-sql-connector/default.nix
++++ b/pkgs/development/python-modules/databricks-sql-connector/default.nix
+@@ -6,6 +6,7 @@
+ , pyarrow
+ , poetry-core
  , pytestCheckHook
-+, python
 +, pythonOlder
-+, setuptools-scm
  }:
  
  buildPythonPackage rec {
-@@ -35,8 +31,8 @@ buildPythonPackage rec {
-   '';
+@@ -13,11 +14,13 @@ buildPythonPackage rec {
+   version = "2.2.1";
+   format = "pyproject";
  
-   nativeBuildInputs = [
--    setuptools-scm
-     pkgconfig
-+    setuptools-scm
++  disabled = pythonOlder "3.7";
++
+   src = fetchFromGitHub {
+     owner = "databricks";
+     repo = "databricks-sql-python";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-EMLUXGeVGIXFeaMvaJ+crivRZtOt7W/LCycIO2gwqXA=";
++    hash = "sha256-EMLUXGeVGIXFeaMvaJ+crivRZtOt7W/LCycIO2gwqXA=";
+   };
+ 
+   postPatch = ''
+@@ -39,11 +42,18 @@ buildPythonPackage rec {
+     pytestCheckHook
    ];
  
-   pythonImportsCheck = [
-@@ -47,8 +43,8 @@ buildPythonPackage rec {
-   ];
+-  pytestFlagsArray = [ "tests/unit" ];
++  pytestFlagsArray = [
++    "tests/unit"
++  ];
++
++  pythonImportsCheck = [
++    "databricks"
++  ];
  
-   nativeCheckInputs = [
--    pytestCheckHook
-     psutil
-+    pytestCheckHook
-   ];
- 
-   # for lz4.steam
-@@ -63,6 +59,7 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "LZ4 Bindings for Python";
-     homepage = "https://github.com/python-lz4/python-lz4";
-+    changelog = "https://github.com/python-lz4/python-lz4/releases/tag/v${version}";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ costrouc ];
+     description = "Databricks SQL Connector for Python";
+     homepage = "https://docs.databricks.com/dev-tools/python-sql-connector.html";
++    changelog = "https://github.com/databricks/databricks-sql-python/blob/v${version}/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ harvidsen ];
    };
