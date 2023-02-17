@@ -1,16 +1,46 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.38.4_=E2=86=92_2.38.5?=
+Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk:_2.38.4_=E2=86=92_2.38.5?=
 Date: Fri, 17 Feb 2023 16:11:21 +0000
-Message-ID: <216808.c1434861330@nixpkgs.nixlore.dev>
-In-Reply-To: <216808@nixpkgs.nixlore.dev>
-References: <216808@nixpkgs.nixlore.dev>
+Message-ID: <216820.patch.8e78ed4872d8@nixpkgs.nixlore.dev>
+In-Reply-To: <216820@nixpkgs.nixlore.dev>
+References: <216820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216808#issuecomment-1434861330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216820/commits/8e78ed4872d804ccad3da4e90dafeb92526e2bc3
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #216820
+https://webkitgtk.org/2023/02/15/webkitgtk2.38.5-released.html
+https://webkitgtk.org/security/WSA-2023-0002.html
+
+CVE-2023-23529
+
+(cherry picked from commit 6ebfe7e1c28b7b702a90ebaa2ca97fa2f4a9e037)
+---
+ pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index 68f3ac3f5d77..3c1b0655cdee 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -68,7 +68,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "webkitgtk";
+-  version = "2.38.4";
++  version = "2.38.5";
+   name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${if lib.versionAtLeast gtk3.version "4.0" then "5.0" else "4.${if lib.versions.major libsoup.version == "2" then "0" else "1"}"}";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-T0fqKaLU1fFe7z3J4tbG8Gfo3oY6P2RFXhzPlpPMHTY=";
++    hash = "sha256-QMIMQwIidN9Yk/IrEFT6iUw+6gVzibsIruCMWwuwwac=";
+   };
+ 
+   patches = lib.optionals stdenv.isLinux [
