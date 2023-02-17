@@ -1,21 +1,80 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Budgie Desktop
-Date: Fri, 17 Feb 2023 12:20:05 +0000
-Message-ID: <216737.c1434564572@nixpkgs.nixlore.dev>
-In-Reply-To: <216737@nixpkgs.nixlore.dev>
-References: <216737@nixpkgs.nixlore.dev>
+Subject: buildGraalvmNativeImage causing overrideAttrs to be ignored
+Date: Fri, 17 Feb 2023 12:20:12 +0000
+Message-ID: <216787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216737#issuecomment-1434564572
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216787
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- ~~I decided at the last moment to rewrite the whole module and kind of left theming for later, I'll add back Qogir as we were using in `budgie-nix`. As for the wallpaper I guess we can keep using the (cooler) nineish-dark-gr{a,e}y instead of the one used in the other desktops.~~ DONE.
+### Describe the bug
+While trying to upgrade `zprint` Clojure formatting tool using `overrideAttrs` I discovered that it's not effective when changing `src`. The `buildGraalvmNativeImage` builder from [`pkgs/build-support/build-graalvm-native-image/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/build-graalvm-native-image/default.nix) simply ignores it and builds the old version provided to it. Another wrapper which has this behavior is `buildGoModule` from [`pkgs/build-support/go/module.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/go/module.nix), except in that case build fails due to wrong versions in `vendor` folder.
 
-- I forgot the plugin support stuff in the heat of the moment, I will add it back. `budgie-nix` has a few plugins for testing until they land in Nixpkgs.
+It seems like those builders/wrappers around `mkDerivation` make it impossible to override things like `src` via `overrideAttrs` like for projects that simply use `mkDerivation` without using special syntax specific for those wrappers. Not sure if this is intentional, but it certainly is a surprise when you expect `overrideAttrs` to work.
 
-- ~~`budgie-desktop-view` can be put into a separate module as it is in `budgie-nix`, since there's nothing Budgie-specific on it (as far as I know) that wouldn't allow it to run in, for example, a standalone WM. I'm not sure if that's something upstream wants to support (@JoshStrobl).~~
+### Steps To Reproduce
 
-- Some MATE apps require a patch to show up on Budgie, last time I checked those were merged upstream, should I add the patches or wait for the stable releases?
+Steps to reproduce the behavior:
+1. Attempt to override `version` and `src` of `gomobile` package:
+    ```nix
+    zprint = super.zprint.overrideAttrs (old: rec {
+      inherit (old) pname;
+      version = "1.2.5";
+      src = self.fetchurl {
+        url = "https://github.com/kkinnear/${pname}/releases/download/${version}/${pname}-filter-${version}";
+        sha256 = "sha256-PWdR5jqyzvTk9HoxqDldwtZNik34dmebBtZZ5vtva4A=";
+      };
+    });
+    ```
+3. Build the overridden derivation:
+    ```
+     > nix-build
+    /nix/store/8qb7p2k0d53llarndkdjz5n25lly8777-zprint-1.2.5
+    ```
+4. Check binary version:
+    ```
+     > /nix/store/8qb7p2k0d53llarndkdjz5n25lly8777-zprint-1.2.5/bin/zprint --version
+    zprint-1.2.4
+    ```
+4. Check the inputs for the derivation:
+    ```
+     > nix show-derivation /nix/store/8qb7p2k0d53llarndkdjz5n25lly8777-zprint-1.2.5 | grep nativeImageBuildArgs
+          "buildPhase": "runHook preBuild\n\nnative-image ${nativeImageBuildArgs[@]}\n\nrunHook postBuild\n",
+          "extraNativeImageBuildArgs": "--no-server -H:EnableURLProtocols=https,http -H:+ReportExceptionStackTraces --report-unsupported-elements-at-runtime --initialize-at-build-time --no-fallback",
+          "nativeImageBuildArgs": "-jar /nix/store/qnbb6926l2v7b11hwbhksxchxmjr8c23-zprint-filter-1.2.4 -H:CLibraryPath=/nix/store/6jg566zdnvpd65i0llrblki0qiyqcsnx-graalvm11-ce-22.2.0-lib/lib  -H:Name=zprint --verbose --no-server -H:EnableURLProtocols=https,http -H:+ReportExceptionStackTraces --report-unsupported-elements-at-runtime --initialize-at-build-time --no-fallback -J-Xmx6g",
+    ```
+6. See that the JAR used is still that of `1.2.4` version.
+    ```
+    -jar /nix/store/qnbb6926l2v7b11hwbhksxchxmjr8c23-zprint-filter-1.2.4
+    ```
+
+### Expected behavior
+I'd expect the `overrideAttrs` to work for all packages, but it doesn't.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+The workaround in those cases is to use `override` and apply the change to the builder directly, for example:
+```nix
+zprint = super.zprint.override rec {
+  buildGraalvmNativeImage = args: super.buildGraalvmNativeImage ( args // rec {
+    inherit (args) pname;
+    version = "1.2.5";
+    src = self.fetchurl {
+      url = "https://github.com/kkinnear/${pname}/releases/download/${version}/${pname}-filter-${version}";
+      sha256 = "sha256-PWdR5jqyzvTk9HoxqDldwtZNik34dmebBtZZ5vtva4A=";
+    };
+  });
+};
+```
+Which builds correctly, but is an unintuitive and surprising way of doing this.
+
+### Notify maintainers
+@thiagokokada
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/216787
