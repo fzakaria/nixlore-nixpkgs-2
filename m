@@ -1,17 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remove myself as maintainer for now as I switched to another distro
-Date: Fri, 17 Feb 2023 20:16:22 +0000
-Message-ID: <216411.r1304147314@nixpkgs.nixlore.dev>
-In-Reply-To: <216411@nixpkgs.nixlore.dev>
-References: <216411@nixpkgs.nixlore.dev>
+Subject: Re: Mesa: failed to load iris driver due to glibc
+Date: Fri, 17 Feb 2023 20:17:36 +0000
+Message-ID: <216361.c1435220764@nixpkgs.nixlore.dev>
+In-Reply-To: <216361@nixpkgs.nixlore.dev>
+References: <216361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216411#pullrequestreview-1304147314
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216361#issuecomment-1435220764
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+~~So I had switched to stable nixos, and today I updated the system (still stable) and I'm getting hit by this~~
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+No, something similar, because steam out of nowhere can't open proton games.
