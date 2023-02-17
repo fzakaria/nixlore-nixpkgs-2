@@ -1,15 +1,17 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintaniers: remove dizfer
-Date: Fri, 17 Feb 2023 12:51:58 +0000
-Message-ID: <216776.c1434603973@nixpkgs.nixlore.dev>
-In-Reply-To: <216776@nixpkgs.nixlore.dev>
-References: <216776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp: 2023.1.6 -> 2023.2.17 (thereby unbreaking YouTube downloads)
+Date: Fri, 17 Feb 2023 12:52:39 +0000
+Message-ID: <216793.c1434605228@nixpkgs.nixlore.dev>
+In-Reply-To: <216793@nixpkgs.nixlore.dev>
+References: <216793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216776#issuecomment-1434603973
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216793#issuecomment-1434605228
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your work on tbb in NixOS! :-)
+> Per the comment in the file, this needs to be backported to the latest stable release. I am not familiar with the process for doing that.
+
+For simple cases, it is as simple as adding a proper label to the PR. I'll do it
