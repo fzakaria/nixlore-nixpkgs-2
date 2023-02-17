@@ -1,22 +1,25 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-kde: unstable-2022-11-26 -> 0.2.2
-Date: Fri, 17 Feb 2023 18:09:48 +0000
-Message-ID: <215569.rc1110167235@nixpkgs.nixlore.dev>
-In-Reply-To: <215569.rc1102004334@nixpkgs.nixlore.dev>
-References: <215569@nixpkgs.nixlore.dev> <215569.rc1102004334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] tbb: Split into tbb_2020_3 and tbb_2021_8
+Date: Fri, 17 Feb 2023 18:15:49 +0000
+Message-ID: <215689.c1435060127@nixpkgs.nixlore.dev>
+In-Reply-To: <215689@nixpkgs.nixlore.dev>
+References: <215689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215569#discussion_r1110167235
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689#issuecomment-1435060127
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/catppuccin-kde/default.nix b/pkgs/data/themes/catppuccin-kde/default.nix
-> @@ -1,24 +1,47 @@
->  { lib
->  , stdenvNoCC
->  , fetchFromGitHub
-> +, flavour ? [ "frappe" ]
+Result of `nixpkgs-review pr 215689` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Got it, my bad. Thanks.
+  1 package failed to build:
+
+- tbb_2021_8
+
+  1 package built:
+
+- tbb_2020_3
+
+See build log: `curl https://termbin.com/y7w3m`
