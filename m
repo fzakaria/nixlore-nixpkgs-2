@@ -1,27 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] playwright: fix firefox
-Date: Fri, 17 Feb 2023 13:01:25 +0000
-Message-ID: <197899.rc1109776905@nixpkgs.nixlore.dev>
+Date: Fri, 17 Feb 2023 13:01:35 +0000
+Message-ID: <197899.rc1109777103@nixpkgs.nixlore.dev>
 In-Reply-To: <197899.patch.7a2a84f74a48@nixpkgs.nixlore.dev>
 References: <197899@nixpkgs.nixlore.dev> <197899.patch.7a2a84f74a48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197899#discussion_r1109776905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197899#discussion_r1109777103
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
-> @@ -21,7 +22,10 @@
->  }:
+> @@ -79,6 +83,22 @@ let
+>      };
+>    };
 >  
->  let
-> +  inherit (builtins) fromJSON readFile listToAttrs;
->    inherit (stdenv.hostPlatform) system;
-> +  selectSystem = attrs:
-> +  attrs.${system} or (throw "Unsupported system: ${system}");
+> +    browser_revs =
+> +    let
+> +      file = fetchurl {
+> +        url =
+> +          "https://raw.githubusercontent.com/microsoft/playwright/v${driverVersion}/packages/playwright-core/browsers.json";
 
 ```suggestion
-  selectSystem = attrs: attrs.${system} or (throw "Unsupported system: ${system}");
+        url = "https://raw.githubusercontent.com/microsoft/playwright/v${driverVersion}/packages/playwright-core/browsers.json";
 ```
