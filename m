@@ -1,15 +1,17 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: "atemp" <atemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Setuptools rust hook for cross compilation
-Date: Fri, 17 Feb 2023 09:16:42 +0000
-Message-ID: <212795.c1434358470@nixpkgs.nixlore.dev>
-In-Reply-To: <212795@nixpkgs.nixlore.dev>
-References: <212795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddnet: 16.5 -> 16.7.2
+Date: Fri, 17 Feb 2023 23:08:19 +0000
+Message-ID: <212735.c1435380857@nixpkgs.nixlore.dev>
+In-Reply-To: <212735@nixpkgs.nixlore.dev>
+References: <212735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212795#issuecomment-1434358470
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212735#issuecomment-1435380857
+X-GitHub-Login: atemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It took me some time to get back to it, but now it contains the hook, hopefully in the correct location, and it also fixes the cryptography build. I left out the fix of other packages this time.
+it seems that this update https://github.com/NixOS/nixpkgs/pull/212229 broke this version of DDNet for me, but when manually adding this https://github.com/NixOS/nixpkgs/pull/216391 it works again
+
+the problem seems to be related to this: https://github.com/ddnet/ddnet/issues/6157
