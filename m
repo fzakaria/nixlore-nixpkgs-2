@@ -1,27 +1,20 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] root: separateDebugInfo = true
-Date: Fri, 17 Feb 2023 22:41:13 +0000
-Message-ID: <216864.c1435360098@nixpkgs.nixlore.dev>
-In-Reply-To: <216864@nixpkgs.nixlore.dev>
-References: <216864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-22.11] nixos/tests: sensible test timeouts
+Date: Fri, 17 Feb 2023 22:45:23 +0000
+Message-ID: <216875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216864#issuecomment-1435360098
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216875
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.11`, triggered by a label in #216658.
 
-  1 package failed to build:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- python311Packages.hepmc3
-
-  5 packages built:
-
-- hepmc3
-- python310Packages.hepmc3
-- root
-- xfitter
-- yoda-with-root
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216875
+base-commit: 8a3f39ad8c03aa91f7de41ea5d854d0a985e0e9b
