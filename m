@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdtoolkit: Replace lark080 override
-Date: Fri, 17 Feb 2023 07:42:32 +0000
-Message-ID: <216243.closed.1676619752@nixpkgs.nixlore.dev>
-In-Reply-To: <216243@nixpkgs.nixlore.dev>
-References: <216243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: Explicitly disable integration tests
+Date: Fri, 17 Feb 2023 08:57:50 +0000
+Message-ID: <216278.c1434332896@nixpkgs.nixlore.dev>
+In-Reply-To: <216278@nixpkgs.nixlore.dev>
+References: <216278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216243
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216278#issuecomment-1434332896
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+No I think they weren't disabled, but `vscode` isn't even run on ofborg afaict because it's unfree.
