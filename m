@@ -1,41 +1,32 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "Tobias Markus" <tobias@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] embree, openimagedenoise: Fix build failure due to TBB split
-Date: Fri, 17 Feb 2023 18:52:20 +0000
-Message-ID: <216844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] embree: Fix build failure due to TBB split
+Date: Fri, 17 Feb 2023 18:52:21 +0000
+Message-ID: <216844.patch.28c3001bf01f@nixpkgs.nixlore.dev>
+In-Reply-To: <216844@nixpkgs.nixlore.dev>
+References: <216844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216844/commits/28c3001bf01f1485c0669653943fd1f7a8d0a0f8
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes #216390
-Fixes #216580
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes #216390.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216844
-base-commit: 9d344df50a6130917791e851ecb75ba5c6a5112d
+ pkgs/development/libraries/embree/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/embree/default.nix b/pkgs/development/libraries/embree/default.nix
+index e4509d058dae..5cab69db676f 100644
+--- a/pkgs/development/libraries/embree/default.nix
++++ b/pkgs/development/libraries/embree/default.nix
+@@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [
+     "-DEMBREE_TUTORIALS=OFF"
+     "-DEMBREE_RAY_MASK=ON"
++    "-DTBB_ROOT=${tbb}"
++    "-DTBB_INCLUDE_DIR=${tbb.dev}/include"
+   ];
+ 
+ 
