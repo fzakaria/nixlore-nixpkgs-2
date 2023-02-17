@@ -1,23 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some optional features of the systemd package are not exposed as configurable options
-Date: Fri, 17 Feb 2023 13:52:27 +0000
-Message-ID: <216461.c1434681099@nixpkgs.nixlore.dev>
-In-Reply-To: <216461@nixpkgs.nixlore.dev>
-References: <216461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: init at 0.7.84
+Date: Fri, 17 Feb 2023 14:16:24 +0000
+Message-ID: <216528.rc1109871739@nixpkgs.nixlore.dev>
+In-Reply-To: <216528.rc1109172692@nixpkgs.nixlore.dev>
+References: <216528@nixpkgs.nixlore.dev> <216528.rc1109172692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216461#issuecomment-1434681099
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216528#discussion_r1109871739
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey! There already is a `systemdMinimal` and a `systemdStage`.
+> diff --git a/pkgs/applications/emulators/xemu/default.nix b/pkgs/applications/emulators/xemu/default.nix
+> @@ -0,0 +1,132 @@
+> +{ stdenv
+> +, fetchFromGitHub
+> +, lib
+> +, qemu
 
-The former one is used as udev for many packages, and also to bootstrap the full `systemd` build itself itself (as cryptsetup needs `udev`/`systemd` during build).
-
-The latter one is used to link stage1 things against.
-
-I'd guess there won't be much objection to also expose these additional configuration knobs in the systemd package definition, and maybe also trim `systemdMinimal` further by setting these to false.
-
-Would you be up to open a PR to propose these changes?
+Yes, please.
