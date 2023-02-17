@@ -1,12 +1,12 @@
 From: "aaronArinder" <aaronArinder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] `rover` 0.5.1 -> 0.11.0, with darwin support
-Date: Fri, 17 Feb 2023 16:27:00 +0000
-Message-ID: <215180.rc1110042847@nixpkgs.nixlore.dev>
+Date: Fri, 17 Feb 2023 16:30:14 +0000
+Message-ID: <215180.rc1110046144@nixpkgs.nixlore.dev>
 In-Reply-To: <215180.rc1109986754@nixpkgs.nixlore.dev>
 References: <215180@nixpkgs.nixlore.dev> <215180.rc1109986754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215180#discussion_r1110042847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215180#discussion_r1110046144
 X-GitHub-Login: aaronArinder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [
 
-shoot, it's not! that was a sloppy copy/paste 😬
+waiting for a build on another machine to doublecheck x86 builds and then I'll push a commit removing `openssl`
