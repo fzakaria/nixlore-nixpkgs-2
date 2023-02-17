@@ -1,12 +1,12 @@
 From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] protonup-qt: init at 2.7.4
-Date: Fri, 17 Feb 2023 18:13:56 +0000
-Message-ID: <199294.rc1110171372@nixpkgs.nixlore.dev>
+Date: Fri, 17 Feb 2023 18:47:27 +0000
+Message-ID: <199294.rc1110207045@nixpkgs.nixlore.dev>
 In-Reply-To: <199294.rc1110127417@nixpkgs.nixlore.dev>
 References: <199294@nixpkgs.nixlore.dev> <199294.rc1110127417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199294#discussion_r1110171372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199294#discussion_r1110207045
 X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = [ "x86_64-linux" ];
 > +    maintainers = with maintainers; [ quasigod-io ];
 
-I had updated my name in the maintainer list since I created this pr and never updated, mb. Creating new PR now.
+Opened PR #216838
