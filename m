@@ -1,34 +1,34 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nodejs-18_x: 18.14.0 -> 18.14.1
-Date: Fri, 17 Feb 2023 10:27:40 +0000
-Message-ID: <216771.patch.cfdcb8d7fa7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nodejs-19_x: 19.6.0 -> 19.6.1
+Date: Fri, 17 Feb 2023 10:27:41 +0000
+Message-ID: <216771.patch.d42631d6c59f@nixpkgs.nixlore.dev>
 In-Reply-To: <216771@nixpkgs.nixlore.dev>
 References: <216771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216771/commits/cfdcb8d7fa7ae40616ec304eac07048d5a9e28ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216771/commits/d42631d6c59fabbb3b4a6109cce8f22e75761b2f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v18.14.1
+https://github.com/nodejs/node/releases/tag/v19.6.1
 ---
- pkgs/development/web/nodejs/v18.nix | 4 ++--
+ pkgs/development/web/nodejs/v19.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index 86accf5977b3..2a5a5ae3f677 100644
---- a/pkgs/development/web/nodejs/v18.nix
-+++ b/pkgs/development/web/nodejs/v18.nix
+diff --git a/pkgs/development/web/nodejs/v19.nix b/pkgs/development/web/nodejs/v19.nix
+index 85739c36c132..f344324291c3 100644
+--- a/pkgs/development/web/nodejs/v19.nix
++++ b/pkgs/development/web/nodejs/v19.nix
 @@ -9,8 +9,8 @@ let
  in
  buildNodejs {
    inherit enableNpm;
--  version = "18.14.0";
--  sha256 = "sha256-Qu+d0xmT1cjoKwqwlpE1CT5qKW76J7G+mvwErADwJno=";
-+  version = "18.14.1";
-+  sha256 = "sha256-7sNTQ4Jm/QrvU6lEa+ELMu5udNCOMt1UVLOC/2eT2gQ=";
+-  version = "19.6.0";
+-  sha256 = "sha256-UZxtVCqfmW8AwaPTsuXPUrfbmY2V9s7VqJPRagPeM+o=";
++  version = "19.6.1";
++  sha256 = "sha256-dxDmwoUclWvkkm/CVAZ48/3fjm04Juo6qbjCjW6omps=";
    patches = [
-     ./disable-darwin-v8-system-instrumentation.patch
-     ./bypass-darwin-xcrun-node16.patch
+     ./revert-arm64-pointer-auth.patch
+     ./disable-darwin-v8-system-instrumentation-node19.patch
