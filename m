@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixosTests.nar-serve: fix failure
-Date: Thu, 16 Feb 2023 20:56:59 +0000
-Message-ID: <179492.rc1109015501@nixpkgs.nixlore.dev>
+Date: Fri, 17 Feb 2023 17:24:51 +0000
+Message-ID: <179492.rc1110113108@nixpkgs.nixlore.dev>
 In-Reply-To: <179492.rc909376146@nixpkgs.nixlore.dev>
 References: <179492@nixpkgs.nixlore.dev> <179492.rc909376146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179492#discussion_r1109015501
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179492#discussion_r1110113108
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,7 @@ Content-Transfer-Encoding: 8bit
 > -          "curl -o hello -f http://localhost:8383/nix/store/{}/bin/hello".format(drvHash)
 > +          "curl -o hello -f http://localhost:8383/{}/bin/hello".format(drvHash)
 
-I think the 3rd one is correct.
+You'd want the first one to work though, because with it, things like documentation with absolute path links just work.
+In a web context `href="/nix/store/.../index.html"` leads to that url pattern.
+
+I think around the Nix 2.4 release sort of time frame Nix's internal store path representation dropped the storeDir part, so perhaps this regression is a remnant of that change?
