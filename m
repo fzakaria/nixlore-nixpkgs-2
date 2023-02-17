@@ -1,17 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "shiryel" <shiryel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_19: 1.19.5 -> 1.19.6
-Date: Fri, 17 Feb 2023 07:34:20 +0000
-Message-ID: <216379.c1434239281@nixpkgs.nixlore.dev>
-In-Reply-To: <216379@nixpkgs.nixlore.dev>
-References: <216379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gdtoolkit: Use lark_0_8_0 (split from python3Packages.lark) and enable tests
+Date: Fri, 17 Feb 2023 07:36:26 +0000
+Message-ID: <216329.r1302817447@nixpkgs.nixlore.dev>
+In-Reply-To: <216329@nixpkgs.nixlore.dev>
+References: <216329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216379#issuecomment-1434239281
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216329#pullrequestreview-1302817447
+X-GitHub-Login: shiryel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But I don't have reliable predictions when to start a new cycle. Hydra's load isn't so easy to predict
+Approved.
 
-Treat the warning as a minimum notice period. Can always start it a bit later, just don't start it any earlier than the stated time.
+`nix-review pr 216329` building and running as expected.
+
+Reviewed-by: shiryel <shiryel@users.noreply.github.com>
