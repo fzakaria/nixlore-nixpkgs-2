@@ -1,21 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_19: 1.19.5 -> 1.19.6
-Date: Fri, 17 Feb 2023 22:09:05 +0000
-Message-ID: <216379.c1435330734@nixpkgs.nixlore.dev>
-In-Reply-To: <216379@nixpkgs.nixlore.dev>
-References: <216379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-render-docs: use multiprocessing for options
+Date: Fri, 17 Feb 2023 22:24:35 +0000
+Message-ID: <216333.rc1110417501@nixpkgs.nixlore.dev>
+In-Reply-To: <216333.patch.9430bdf722fd@nixpkgs.nixlore.dev>
+References: <216333@nixpkgs.nixlore.dev> <216333.patch.9430bdf722fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216379#issuecomment-1435330734
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216333#discussion_r1110417501
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's a good thing to do, yeah (for non-staging PRs too), because it means we can have an overview of all the security stuff going on.
+> diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/options.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/options.py
+> @@ -148,15 +151,36 @@ def _convert_one(self, option: dict[str, Any]) -> list[str]:
+> [...]
+>      def _render_option(self, name: str, option: dict[str, Any]) -> RenderedOption:
+>          try:
+>              return RenderedOption(option['loc'], self._convert_one(option))
+>          except Exception as e:
+>              raise Exception(f"Failed to render option {name}") from e
+>  
+> +    @classmethod
+> +    def _init_parallel_render(cls, arg: Any) -> Any:
 
-Right, so this bottom-up communication, I still want better top-down communication.
-___
-> Well yes, that's what `staging` is for. People "preemptively" make PRs and merge them there. Including most of the security ones.
-
-Sorry, I don't understand what you mean by this? I know how the staging cycle works, I was talking about having to pre-emptively post the PRs in #security?
+Should not this return `BaseConverter` too? Or maybe use rename `_finish_fork` to this and drop this?
