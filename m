@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc961: init at 9.6.1
-Date: Tue, 14 Feb 2023 19:39:13 +0000
-Message-ID: <210973.c1430280417@nixpkgs.nixlore.dev>
-In-Reply-To: <210973@nixpkgs.nixlore.dev>
-References: <210973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cemu: 2.0-22 -> 2.0-26
+Date: Fri, 17 Feb 2023 02:55:13 +0000
+Message-ID: <211052.c1434025050@nixpkgs.nixlore.dev>
+In-Reply-To: <211052@nixpkgs.nixlore.dev>
+References: <211052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210973#issuecomment-1430280417
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211052#issuecomment-1434025050
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@guibou Thanks, did so on my branch as well. Also tested `ghcWithPackages` which seems to work after rebasing.
+```
+/nix/store/r2b9k28c6aghczpqfvh71y9xavm7rr68-binutils-2.39/bin/ld: warning: type of symbol `glObjectLabel' changed from 2 to 1 in /build/ccWdPRgV.ltrans16.ltrans.o
+```
+
+what even
