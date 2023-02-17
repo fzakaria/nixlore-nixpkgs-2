@@ -1,15 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] godot: fix NIX_* environment propagations to scons
-Date: Fri, 17 Feb 2023 02:43:17 +0000
-Message-ID: <213030.c1434017813@nixpkgs.nixlore.dev>
+Date: Fri, 17 Feb 2023 07:35:34 +0000
+Message-ID: <213030.c1434241535@nixpkgs.nixlore.dev>
 In-Reply-To: <213030@nixpkgs.nixlore.dev>
 References: <213030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213030#issuecomment-1434017813
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213030#issuecomment-1434241535
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! We were trying to decipher the previous version of this patch in https://github.com/NixOS/nixpkgs/pull/177578#discussion_r1002525665, but @Rotaerk brings up a good point: even without this patch, Godot builds fine -- why is that? Seemingly even without this patch, our environment variables are being propagated properly... did you run into a scenario where this doesn't happen? Thanks.
+https://github.com/NixOS/nixpkgs/pull/210004 exposed variable filtering in many `scons` packages. `godot` was one of them: https://github.com/NixOS/nixpkgs/pull/210004#issuecomment-1406760748
+
+The PR was reverted since and might not fail `godot` build anymore. But it still does variable filtering for some crucial `$NIX_*` variables. Or did upstream introduce do full `ENV` propagation to every command call?
