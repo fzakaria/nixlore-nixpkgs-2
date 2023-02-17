@@ -1,130 +1,42 @@
-From: "Candy Cloud" <candyc1oud@outlook.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clash-for-windows: init at 0.20.16
-Date: Fri, 17 Feb 2023 12:39:41 +0000
-Message-ID: <216792.patch.06ffea0845d7@nixpkgs.nixlore.dev>
-In-Reply-To: <216792@nixpkgs.nixlore.dev>
-References: <216792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yt-dlp: 2023.1.6 -> 2023.2.17 (thereby unbreaking YouTube downloads)
+Date: Fri, 17 Feb 2023 12:42:35 +0000
+Message-ID: <216793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216792/commits/06ffea0845d7fe146ef4ac7b70891177b22c85c9
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216793
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/clash-for-windows/default.nix  | 91 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 93 insertions(+)
- create mode 100644 pkgs/applications/networking/clash-for-windows/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/clash-for-windows/default.nix b/pkgs/applications/networking/clash-for-windows/default.nix
-new file mode 100644
-index 000000000000..d2881cd693ea
---- /dev/null
-+++ b/pkgs/applications/networking/clash-for-windows/default.nix
-@@ -0,0 +1,91 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, copyDesktopItems
-+, makeDesktopItem
-+, nodePackages
-+, autoPatchelfHook
-+, wrapGAppsHook
-+, nss
-+, nspr
-+, cups
-+, libdrm
-+, alsa-lib
-+, mesa
-+, nix-update-script
-+}:
-+
-+let
-+  version = "0.20.16";
-+  srcs = {
-+    x86_64-linux = fetchurl {
-+      url = "https://github.com/Fndroid/clash_for_windows_pkg/releases/download/${version}/Clash.for.Windows-${version}-x64-linux.tar.gz";
-+      sha256 = "1yz0sgm1csf0n8wrx1gsnhm557qdlyljw76hln0g3h4bmlypkkm5";
-+    };
-+    aarch64-linux = fetchurl {
-+      url = "https://github.com/Fndroid/clash_for_windows_pkg/releases/download/${version}/Clash.for.Windows-${version}-arm64-linux.tar.gz";
-+      sha256 = "11r8yxi148g8dash6ksd1zahlv81s5z58qfrmm7y9cprplxnfdz1";
-+    };
-+  };
-+in
-+stdenv.mkDerivation rec {
-+  pname = "clash-for-windows";
-+  inherit version;
-+
-+  src = srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    wrapGAppsHook
-+    copyDesktopItems
-+    nodePackages.asar
-+  ];
-+
-+  buildInputs = [
-+    nss
-+    nspr
-+    cups
-+    libdrm
-+    alsa-lib
-+    mesa
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/opt
-+    cp -r . $out/opt/${pname}
-+
-+    mkdir -p $out/bin
-+    ln -s $out/opt/${pname}/cfw $out/bin/cfw
-+
-+    mkdir app-extract
-+    asar extract resources/app.asar app-extract
-+    mkdir -p $out/share/icons/hicolor/512x512/apps
-+    cp app-extract/dist/electron/static/imgs/icon_512.png "$out/share/icons/hicolor/512x512/apps/${pname}.png"
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = pname;
-+      exec = "cfw";
-+      icon = pname;
-+      comment = meta.description;
-+      desktopName = "Clash For Windows";
-+      categories = [ "Network" ];
-+    })
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/Fndroid/clash_for_windows_pkg";
-+    description = "A Windows/macOS/Linux GUI based on Clash and Electron";
-+    platforms = [ "x86_64-linux" "aarch64-linux" ];
-+    license = licenses.unfree;
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    maintainers = with maintainers; [ candyc1oud ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ed6900f8f3db..78559b4ca5d8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4010,6 +4010,8 @@ with pkgs;
- 
-   clash-geoip = callPackage ../data/misc/clash-geoip { };
- 
-+  clash-for-windows = callPackage ../applications/networking/clash-for-windows { };
-+
-   clevercsv = with python3Packages; toPythonApplication clevercsv;
- 
-   clevis = callPackage ../tools/security/clevis {
+Less than one day ago, downloading YouTube videos with yt-dlp stopped working. A patch was [quickly contributed](https://github.com/yt-dlp/yt-dlp/issues/6253) and just a couple of minutes ago a new release was cut.
+
+Per the comment in the file, this needs to be backported to the latest stable release. I am not familiar with the process for doing that.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216793
+base-commit: 67d25834fbde69da2180942a356819f8a97d696f
