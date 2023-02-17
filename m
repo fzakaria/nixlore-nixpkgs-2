@@ -1,42 +1,44 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "R-VdP" <141248+R-VdP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flashrom: use a udev uaccess tag instead of introducing a custom flashrom group
-Date: Fri, 17 Feb 2023 14:58:51 +0000
-Message-ID: <216815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flashrom: use a udev uaccess tag instead of introducing a custom flashrom group
+Date: Fri, 17 Feb 2023 14:58:52 +0000
+Message-ID: <216815.patch.8467c6374935@nixpkgs.nixlore.dev>
+In-Reply-To: <216815@nixpkgs.nixlore.dev>
+References: <216815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216815/commits/8467c637493595a2023a1285100c7636c89f9217
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 See https://wiki.archlinux.org/title/Udev#Allowing_regular_users_to_use_devices for more info about the uaccess tag. The udev-acl tag is a legacy implementation, we add it purely for backwards compatibility.
-
-Ping: @felixsinger
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216815
-base-commit: 3eb7e88e736b149c1d4e9b294afc31bbde42b556
+ nixos/modules/programs/flashrom.nix  | 1 -
+ pkgs/tools/misc/flashrom/default.nix | 2 +-
+ 2 files changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/nixos/modules/programs/flashrom.nix b/nixos/modules/programs/flashrom.nix
+index 294b208a3720..9f8faff14e47 100644
+--- a/nixos/modules/programs/flashrom.nix
++++ b/nixos/modules/programs/flashrom.nix
+@@ -22,6 +22,5 @@ in
+   config = mkIf cfg.enable {
+     services.udev.packages = [ cfg.package ];
+     environment.systemPackages = [ cfg.package ];
+-    users.groups.flashrom = { };
+   };
+ }
+diff --git a/pkgs/tools/misc/flashrom/default.nix b/pkgs/tools/misc/flashrom/default.nix
+index 615cca201814..a76074918a66 100644
+--- a/pkgs/tools/misc/flashrom/default.nix
++++ b/pkgs/tools/misc/flashrom/default.nix
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     substituteInPlace util/flashrom_udev.rules \
+-      --replace "plugdev" "flashrom"
++      --replace 'GROUP="plugdev"' 'TAG+="uaccess", TAG+="udev-acl"'
+   '';
+ 
+   makeFlags = [ "PREFIX=$(out)" "libinstall" ]
