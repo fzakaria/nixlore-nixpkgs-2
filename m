@@ -1,15 +1,22 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "therishidesai" <therishidesai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/luksroot: add tryEmptyPassphrase option
-Date: Fri, 17 Feb 2023 19:21:37 +0000
-Message-ID: <176828.r1304076750@nixpkgs.nixlore.dev>
-In-Reply-To: <176828@nixpkgs.nixlore.dev>
-References: <176828@nixpkgs.nixlore.dev>
+Date: Fri, 17 Feb 2023 20:06:25 +0000
+Message-ID: <176828.rc1110305280@nixpkgs.nixlore.dev>
+In-Reply-To: <176828.rc1110237132@nixpkgs.nixlore.dev>
+References: <176828@nixpkgs.nixlore.dev> <176828.rc1110237132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176828#pullrequestreview-1304076750
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176828#discussion_r1110305280
+X-GitHub-Login: therishidesai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -649,6 +650,7 @@ in {
+>    systemd-initrd-btrfs-raid = handleTest ./systemd-initrd-btrfs-raid.nix {};
+>    systemd-initrd-luks-fido2 = handleTest ./systemd-initrd-luks-fido2.nix {};
+>    systemd-initrd-luks-keyfile = handleTest ./systemd-initrd-luks-keyfile.nix {};
+> +  systemd-initrd-luks-empty-passphrase = handleTest ./systemd-initrd-luks-empty-passphrase.nix {};
+
+Yeah my mistake, will fix
