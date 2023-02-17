@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] yt-dlp: 2023.1.6 -> 2023.2.17 (thereby unbreaking YouTube downloads)
-Date: Fri, 17 Feb 2023 17:54:55 +0000
-Message-ID: <216801.merged.1676656495@nixpkgs.nixlore.dev>
-In-Reply-To: <216801@nixpkgs.nixlore.dev>
-References: <216801@nixpkgs.nixlore.dev>
+Subject: Re: p7zip source is gone
+Date: Fri, 17 Feb 2023 17:55:40 +0000
+Message-ID: <216766.c1435037066@nixpkgs.nixlore.dev>
+In-Reply-To: <216766@nixpkgs.nixlore.dev>
+References: <216766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216801
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216766#issuecomment-1435037066
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 8a3f39ad8c03aa91f7de41ea5d854d0a985e0e9b.
+Current master, that is 2abea38e0824edd57a3dcfe02f84e09a3a3734c5 sets `rev` to `v17.04`. There is no such tag at https://github.com/jinfeihan57/p7zip/tags
+
+https://github.com/NixOS/nixpkgs/blob/2abea38e0824edd57a3dcfe02f84e09a3a3734c5/pkgs/tools/archivers/p7zip/default.nix#L10
