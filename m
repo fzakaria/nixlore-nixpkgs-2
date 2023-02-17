@@ -1,15 +1,35 @@
-From: "revuwa" <revuwa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] theforceengine: init at 1.09.100
-Date: Fri, 17 Feb 2023 20:07:42 +0000
-Message-ID: <215428.c1435184415@nixpkgs.nixlore.dev>
-In-Reply-To: <215428@nixpkgs.nixlore.dev>
-References: <215428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/imaginary: init
+Date: Fri, 17 Feb 2023 22:03:51 +0000
+Message-ID: <215222.rc1110407147@nixpkgs.nixlore.dev>
+In-Reply-To: <215222.rc1103909178@nixpkgs.nixlore.dev>
+References: <215222@nixpkgs.nixlore.dev> <215222.rc1103909178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215428#issuecomment-1435184415
-X-GitHub-Login: revuwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215222#discussion_r1110407147
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for using the source (code) and may the Force (engine) be with you ❤️
+> diff --git a/nixos/modules/services/networking/imaginary.nix b/nixos/modules/services/networking/imaginary.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +  cfg = config.services.imaginary;
+> +in {
+> +  options.services.imaginary = {
+> +    enable = mkEnableOption (mdDoc "imaginary image processing microservice");
+> +
+> +    address = mkOption {
+> +      type = types.str;
+> +      default = "";
+
+> `localhost` usually includes `::1` as well, at least if the application doesn't toss all but the first result of `getaddrinfo`
+
+Doesn't work in this case:
+```
+$ curl 127.0.0.1:8088
+{"imaginary":"1.2.4","bimg":"1.1.4","libvips":"8.14.1"}
+$ curl [::1]:8088
+curl: (7) Failed to connect to ::1 port 8088 after 0 ms: Couldn't connect to server
+```
