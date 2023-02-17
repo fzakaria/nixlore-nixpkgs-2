@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] protonup-qt: init at 2.7.4
-Date: Fri, 17 Feb 2023 17:36:30 +0000
-Message-ID: <199294.rc1110127417@nixpkgs.nixlore.dev>
-In-Reply-To: <199294.patch.75fae935dc08@nixpkgs.nixlore.dev>
-References: <199294@nixpkgs.nixlore.dev> <199294.patch.75fae935dc08@nixpkgs.nixlore.dev>
+Date: Fri, 17 Feb 2023 18:13:56 +0000
+Message-ID: <199294.rc1110171372@nixpkgs.nixlore.dev>
+In-Reply-To: <199294.rc1110127417@nixpkgs.nixlore.dev>
+References: <199294@nixpkgs.nixlore.dev> <199294.rc1110127417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199294#discussion_r1110127417
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199294#discussion_r1110171372
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = [ "x86_64-linux" ];
 > +    maintainers = with maintainers; [ quasigod-io ];
 
-This has broken CI in the past hour. Fixed in f427d0b71b6f788769320391cb779f6387d1ecd9c. Please re-add yourself to the maintainers list in `maintainers/maintainer-list.nix` and in the package, in a new PR.
+I had updated my name in the maintainer list since I created this pr and never updated, mb. Creating new PR now.
