@@ -1,46 +1,35 @@
 From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] clippy: fix on darwin
-Date: Fri, 17 Feb 2023 05:15:39 +0000
-Message-ID: <216747.patch.b626233f0311@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] clippy: drop rustc from buildInputs
+Date: Fri, 17 Feb 2023 05:15:40 +0000
+Message-ID: <216747.patch.ae66361cafa3@nixpkgs.nixlore.dev>
 In-Reply-To: <216747@nixpkgs.nixlore.dev>
 References: <216747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216747/commits/b626233f0311fc0ddd882c5a9de346842e071fe5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216747/commits/ae66361cafa3d41cddf29f508974805bb8a5e890
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of Rust 1.67.0, the cargo-clippy binary now relies on the rustc_private
-libraries [0], so let's do the RPATH fixup to it too.
+This may have been required when the package was originally added [0],
+but it builds and runs just fine without it now.
 
-I've also added a comment to explain the RPATH situation, as it took me
-a bit to figure out.
-
-[0]: https://github.com/rust-lang/rust-clippy/pull/9541
+[0]: 682e6fafa427e592610d1cac406c038bb206c183
 ---
- pkgs/development/compilers/rust/clippy.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/rust/clippy.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/compilers/rust/clippy.nix b/pkgs/development/compilers/rust/clippy.nix
-index 23b8e7effe12..8edec88a9192 100644
+index 8edec88a9192..e02a47ddac11 100644
 --- a/pkgs/development/compilers/rust/clippy.nix
 +++ b/pkgs/development/compilers/rust/clippy.nix
-@@ -20,8 +20,15 @@ rustPlatform.buildRustPackage {
-   #   (/private/tmp/nix-build-clippy-1.36.0.drv-0/rustc-1.36.0-src/src/librustc_llvm)
-   doCheck = false;
+@@ -10,7 +10,7 @@ rustPlatform.buildRustPackage {
+   # changes hash of vendor directory otherwise
+   dontUpdateAutotoolsGnuConfigScripts = true;
  
-+  # Clippy uses the rustc_driver and std private libraries, and Rust's build process forces them to have
-+  # an install name of `@rpath/...` [0] [1] instead of the standard on macOS, which is an absolute path
-+  # to itself.
-+  #
-+  # [0]: https://github.com/rust-lang/rust/blob/f77f4d55bdf9d8955d3292f709bd9830c2fdeca5/src/bootstrap/builder.rs#L1543
-+  # [1]: https://github.com/rust-lang/rust/blob/f77f4d55bdf9d8955d3292f709bd9830c2fdeca5/compiler/rustc_codegen_ssa/src/back/linker.rs#L323-L331
-   preFixup = lib.optionalString stdenv.isDarwin ''
--    install_name_tool -add_rpath "${rustc}/lib" $out/bin/clippy-driver
-+    install_name_tool -add_rpath "${rustc}/lib" "$out/bin/clippy-driver"
-+    install_name_tool -add_rpath "${rustc}/lib" "$out/bin/cargo-clippy"
-   '';
+-  buildInputs = [ rustc rustc.llvm ] ++ lib.optionals stdenv.isDarwin [ Security ];
++  buildInputs = [ rustc.llvm ] ++ lib.optionals stdenv.isDarwin [ Security ];
  
-   meta = with lib; {
+   # fixes: error: the option `Z` is only accepted on the nightly compiler
+   RUSTC_BOOTSTRAP = 1;
