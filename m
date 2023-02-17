@@ -1,29 +1,24 @@
-From: "cx405" <cx405@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_libaal_1.0.6_=E2=86=92_1.0.7?=
-Date: Fri, 17 Feb 2023 16:50:07 +0000
-Message-ID: <216825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cwl-utils: 0.22 -> 0.23
+Date: Fri, 17 Feb 2023 17:04:06 +0000
+Message-ID: <216822.c1434933263@nixpkgs.nixlore.dev>
+In-Reply-To: <216822@nixpkgs.nixlore.dev>
+References: <216822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216825
-X-GitHub-Login: cx405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216822#issuecomment-1434933263
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: libaal
-- Latest released version: 1.0.7 released in 2017
+Result of `nixpkgs-review pr 216822` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- Current version on the unstable channel: 1.0.6
-- Current version on the stable/release channel: 1.0.6
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+  1 package failed to build:
 
-**Notify maintainers**
+- python311Packages.cwl-utils
 
-Please backport the changes into stable, its used for out of tree reiser4fs. Thank you!
+  2 packages built:
 
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/216825
+- cwltool
+- python310Packages.cwl-utils
