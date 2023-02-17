@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yswtrue" <yswtrue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.canonicaljson: 1.6.4 -> 1.6.5
-Date: Fri, 17 Feb 2023 09:33:14 +0000
-Message-ID: <216767.patch.c61122727df9@nixpkgs.nixlore.dev>
-In-Reply-To: <216767@nixpkgs.nixlore.dev>
-References: <216767@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_apx_1.4.2_=E2=86=92_1.7.0-1?=
+Date: Fri, 17 Feb 2023 09:38:48 +0000
+Message-ID: <216768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216767/commits/c61122727df9ce68487cad499008e711a3663af6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216768
+X-GitHub-Login: yswtrue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/canonicaljson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: apx
+- Latest released version: 1.7.0-1
 
-diff --git a/pkgs/development/python-modules/canonicaljson/default.nix b/pkgs/development/python-modules/canonicaljson/default.nix
-index 46ceee80c0f5..1b2d63ec45a6 100644
---- a/pkgs/development/python-modules/canonicaljson/default.nix
-+++ b/pkgs/development/python-modules/canonicaljson/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "canonicaljson";
--  version = "1.6.4";
-+  version = "1.6.5";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-bAmyEZUR8w6xEmz82XOhCCTiDxz9JQOc3j0SGN2cjY8=";
-+    hash = "sha256-aN/BV7AR4H2Uv3S11MzAGVhYTtlC2d/V/dcGYJ6BzUs=";
-   };
- 
-   nativeBuildInputs = [
+- Current version on the unstable channel:  1.4.2
+- Current version on the stable/release channel:
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: @dit7ya
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/216768
