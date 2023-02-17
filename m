@@ -1,40 +1,37 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gl3w: add updateScript
-Date: Fri, 17 Feb 2023 19:13:20 +0000
-Message-ID: <216848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gl3w: add updateScript
+Date: Fri, 17 Feb 2023 19:13:21 +0000
+Message-ID: <216848.patch.5f5bdf86d793@nixpkgs.nixlore.dev>
+In-Reply-To: <216848@nixpkgs.nixlore.dev>
+References: <216848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216848/commits/5f5bdf86d7939a24469c678a4fe8cba8fcef3870
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added an unstable `updateScript` to a package I maintain
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216848
-base-commit: 958dbd6c08c7e276451704409ebc7cb0d8bc94c7
+ pkgs/development/libraries/gl3w/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/gl3w/default.nix b/pkgs/development/libraries/gl3w/default.nix
+index b79c83cbf155..617d51d85ed5 100644
+--- a/pkgs/development/libraries/gl3w/default.nix
++++ b/pkgs/development/libraries/gl3w/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, python3, cmake, libglvnd, libGLU }:
++{ lib, stdenv, fetchFromGitHub, python3, cmake, libglvnd, libGLU, unstableGitUpdater }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "gl3w";
+@@ -27,6 +27,8 @@ stdenv.mkDerivation rec {
+     cp ${libglvnd.dev}/include/KHR/khrplatform.h include/KHR/khrplatform.h
+   '';
+ 
++  passthru.updateScript = unstableGitUpdater { };
++
+   meta = with lib; {
+     description = "Simple OpenGL core profile loading";
+     homepage = "https://github.com/skaslev/gl3w";
