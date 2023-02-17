@@ -1,15 +1,27 @@
 From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/kanata: sync with kanata-1.2.0
-Date: Fri, 17 Feb 2023 21:34:39 +0000
-Message-ID: <216331.merged.1676669679@nixpkgs.nixlore.dev>
-In-Reply-To: <216331@nixpkgs.nixlore.dev>
-References: <216331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-render-docs: use multiprocessing for options
+Date: Fri, 17 Feb 2023 21:42:20 +0000
+Message-ID: <216333.rc1110393800@nixpkgs.nixlore.dev>
+In-Reply-To: <216333.rc1110388981@nixpkgs.nixlore.dev>
+References: <216333@nixpkgs.nixlore.dev> <216333.rc1110388981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216333#discussion_r1110393800
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 405919c6c9eafd5efab75910acddb4f757d9d51c.
+> diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/options.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/options.py
+> @@ -148,15 +151,36 @@ def _convert_one(self, option: dict[str, Any]) -> list[str]:
+> [...]
+> +    @abstractmethod
+> +    def _prepare_fork(self) -> Any: raise NotImplementedError()
+> +    # this should return python 3.11's Self instead to ensure that a prepare+finish
+> +    # round-trip ends up with an object of the same type. for now we'll use BaseConverter
+> +    # since it's good enough so far.
+> +    @classmethod
+> +    @abstractmethod
+> +    def _finish_fork(cls, a: Any) -> BaseConverter: raise NotImplementedError()
+
+sending data across process boundaries pickles the values, and lambdas cannot be pickled. our initial attempt was a lot less hacky than the current state, using local functions for isolation and other niceities, but pickle comprehensively refused to work with any of them. :slightly_frowning_face:
