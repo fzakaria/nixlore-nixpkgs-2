@@ -1,48 +1,37 @@
 From: =?utf-8?q?=D0=94=D0=B0=D0=BC=D1=98=D0=B0=D0=BD_=D0=93=D0=B5=D0=BE=D1=80?= =?utf-8?q?=D0=B3=D0=B8=D0=B5=D0=B2=D1=81=D0=BA=D0=B8?= <gdamjan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/systemd: systemd-growfs* units are real files now
-Date: Fri, 17 Feb 2023 17:04:59 +0000
-Message-ID: <216826.patch.83f65146ab1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] systemd: disable the ukify tool
+Date: Fri, 17 Feb 2023 17:05:00 +0000
+Message-ID: <216826.patch.91dd01a3065d@nixpkgs.nixlore.dev>
 In-Reply-To: <216826@nixpkgs.nixlore.dev>
 References: <216826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216826/commits/83f65146ab1d5d55548d1dbe87a93d9ee8081ee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216826/commits/91dd01a3065dbf60df1725681899b02afa444f18
 X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`systemd-growfs@.service` and `systemd-growfs-root.service` became real units since:
-https://github.com/systemd/systemd/pull/25006/commits/50072ccf1bfee8a53563a083a3a52b26f0d5678f
+disable it just temporarily, until a solution is found for the
+cross-compilation dependency on python
 
-we need to add them to the nixos module so growfs works again
+see https://github.com/NixOS/nixpkgs/pull/216826#issuecomment-1465228824
+for more context
 ---
- nixos/modules/system/boot/systemd.nix        | 2 ++
- nixos/modules/system/boot/systemd/initrd.nix | 1 +
- 2 files changed, 3 insertions(+)
+ pkgs/os-specific/linux/systemd/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 679a663362b6..895766a33610 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -79,6 +79,8 @@ let
-       # Filesystems.
-       "systemd-fsck@.service"
-       "systemd-fsck-root.service"
-+      "systemd-growfs@.service"
-+      "systemd-growfs-root.service"
-       "systemd-remount-fs.service"
-       "systemd-pstore.service"
-       "local-fs.target"
-diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index 1ec460714691..ffe96f3ad9c3 100644
---- a/nixos/modules/system/boot/systemd/initrd.nix
-+++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -56,6 +56,7 @@ let
-     "systemd-ask-password-console.path"
-     "systemd-ask-password-console.service"
-     "systemd-fsck@.service"
-+    "systemd-growfs@.service"
-     "systemd-halt.service"
-     "systemd-hibernate-resume@.service"
-     "systemd-journald-audit.socket"
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 3c0104d5d7cb..f5c64fa68e2b 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -502,6 +502,9 @@ stdenv.mkDerivation (finalAttrs: {
+     # more frequent development builds
+     "-Dman=true"
+ 
++    # Temporary disable the ukify tool. see https://github.com/NixOS/nixpkgs/pull/216826#issuecomment-1465228824
++    "-Dukify=false"
++
+     "-Defi=${lib.boolToString withEfi}"
+     "-Dgnu-efi=${lib.boolToString withEfi}"
+   ] ++ lib.optionals withEfi [
