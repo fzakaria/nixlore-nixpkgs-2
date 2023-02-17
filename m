@@ -1,15 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.48.158 -> 1.48.164
-Date: Fri, 17 Feb 2023 18:38:33 +0000
-Message-ID: <216509.closed.1676659113@nixpkgs.nixlore.dev>
-In-Reply-To: <216509@nixpkgs.nixlore.dev>
-References: <216509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.seaborn: fix sandboxless build
+Date: Fri, 17 Feb 2023 18:39:54 +0000
+Message-ID: <216254.c1435084821@nixpkgs.nixlore.dev>
+In-Reply-To: <216254@nixpkgs.nixlore.dev>
+References: <216254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216509
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216254#issuecomment-1435084821
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Seeing this issue on linux as well
