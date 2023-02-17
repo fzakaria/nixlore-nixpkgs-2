@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.devito: 4.7.1 -> 4.8.0
-Date: Fri, 17 Feb 2023 03:46:48 +0000
-Message-ID: <216742.patch.525d87e53081@nixpkgs.nixlore.dev>
-In-Reply-To: <216742@nixpkgs.nixlore.dev>
-References: <216742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Budgie Desktop
+Date: Fri, 17 Feb 2023 04:14:42 +0000
+Message-ID: <216737.rc1109287768@nixpkgs.nixlore.dev>
+In-Reply-To: <216737.rc1109247859@nixpkgs.nixlore.dev>
+References: <216737@nixpkgs.nixlore.dev> <216737.rc1109247859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216742/commits/525d87e530817a4bd57390d1acbe57013651bb18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216737#discussion_r1109287768
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/devito/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/budgie/budgie-control-center/paths.patch b/pkgs/desktops/budgie/budgie-control-center/paths.patch
+> @@ -0,0 +1,198 @@
+> [...]
+> +--- a/panels/user-accounts/user-utils.c
+> ++++ b/panels/user-accounts/user-utils.c
+> +@@ -497,7 +497,7 @@ is_valid_username_async (const gchar *username,
+> +          * future, so it would be nice to have some official way for this
+> +          * instead of relying on the current "--login" implementation.
+> +          */
+> +-        argv[0] = "/usr/sbin/usermod";
+> ++        argv[0] = "@shadow@/bin/usermod";
 
-diff --git a/pkgs/development/python-modules/devito/default.nix b/pkgs/development/python-modules/devito/default.nix
-index c437a1b56585..e349151f316c 100644
---- a/pkgs/development/python-modules/devito/default.nix
-+++ b/pkgs/development/python-modules/devito/default.nix
-@@ -25,7 +25,7 @@
- 
- buildPythonPackage rec {
-   pname = "devito";
--  version = "4.7.1";
-+  version = "4.8.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-     owner = "devitocodes";
-     repo = "devito";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-crKTxlueE8NGjAqu625iFvp35UK2U7+9kl8rpbzf0gs=";
-+    hash = "sha256-Wuq49deZKhIHHhxgxgzxxY/3aQcJVCJ0ofGwDrUcHkY=";
-   };
- 
-   postPatch = ''
+Hmm, maybe it was removed accidentally, though it does not look like the surrounding code changed to cause a merge conflict.
