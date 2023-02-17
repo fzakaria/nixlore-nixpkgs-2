@@ -1,39 +1,48 @@
 From: =?utf-8?q?=D0=94=D0=B0=D0=BC=D1=98=D0=B0=D0=BD_=D0=93=D0=B5=D0=BE=D1=80?= =?utf-8?q?=D0=B3=D0=B8=D0=B5=D0=B2=D1=81=D0=BA=D0=B8?= <gdamjan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/systemd-initrd: create the /tmp mount point in the initrd
-Date: Fri, 17 Feb 2023 17:04:58 +0000
-Message-ID: <216826.patch.d2837a9cb3d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/systemd: systemd-growfs* units are real files now
+Date: Fri, 17 Feb 2023 17:04:59 +0000
+Message-ID: <216826.patch.83f65146ab1d@nixpkgs.nixlore.dev>
 In-Reply-To: <216826@nixpkgs.nixlore.dev>
 References: <216826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216826/commits/d2837a9cb3d11187e12db193becffe4cb7c8d1ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216826/commits/83f65146ab1d5d55548d1dbe87a93d9ee8081ee0
 X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd now requires the /tmp mount point in the initrd cpio archive
-since https://github.com/systemd/systemd/pull/25723
+`systemd-growfs@.service` and `systemd-growfs-root.service` became real units since:
+https://github.com/systemd/systemd/pull/25006/commits/50072ccf1bfee8a53563a083a3a52b26f0d5678f
 
-setting `"/tmp/.keep".text` will create the directory.
-
-this fixes a boot failure:
-```
-(sd-gens): Failed to overmount /tmp/: No such file or directory
-```
+we need to add them to the nixos module so growfs works again
 ---
+ nixos/modules/system/boot/systemd.nix        | 2 ++
  nixos/modules/system/boot/systemd/initrd.nix | 1 +
- 1 file changed, 1 insertion(+)
+ 2 files changed, 3 insertions(+)
 
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 679a663362b6..895766a33610 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -79,6 +79,8 @@ let
+       # Filesystems.
+       "systemd-fsck@.service"
+       "systemd-fsck-root.service"
++      "systemd-growfs@.service"
++      "systemd-growfs-root.service"
+       "systemd-remount-fs.service"
+       "systemd-pstore.service"
+       "local-fs.target"
 diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index f937581b76f6..1ec460714691 100644
+index 1ec460714691..ffe96f3ad9c3 100644
 --- a/nixos/modules/system/boot/systemd/initrd.nix
 +++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -371,6 +371,7 @@ in {
-       managerEnvironment.PATH = "/bin:/sbin";
- 
-       contents = {
-+        "/tmp/.keep".text = "systemd requires the /tmp mount point in the initrd cpio archive";
-         "/init".source = "${cfg.package}/lib/systemd/systemd";
-         "/etc/systemd/system".source = stage1Units;
- 
+@@ -56,6 +56,7 @@ let
+     "systemd-ask-password-console.path"
+     "systemd-ask-password-console.service"
+     "systemd-fsck@.service"
++    "systemd-growfs@.service"
+     "systemd-halt.service"
+     "systemd-hibernate-resume@.service"
+     "systemd-journald-audit.socket"
