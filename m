@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages_12: 12.0.0 -> 12.0.1
-Date: Thu, 16 Feb 2023 22:25:25 +0000
-Message-ID: <215229.c1433798218@nixpkgs.nixlore.dev>
-In-Reply-To: <215229@nixpkgs.nixlore.dev>
-References: <215229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-coredump: fix group id
+Date: Fri, 17 Feb 2023 01:29:15 +0000
+Message-ID: <215345.c1433968844@nixpkgs.nixlore.dev>
+In-Reply-To: <215345@nixpkgs.nixlore.dev>
+References: <215345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215229#issuecomment-1433798218
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215345#issuecomment-1433968844
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python310Packages.tensorflow-datasets` fails for the same reason as `python310Packages.dm-sonnet`. See https://github.com/NixOS/nixpkgs/pull/215229#issuecomment-1433784145.
+In the future, it'd be helpful if you included the rationale in the commit description, as you did in the PR description. Thanks!
