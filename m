@@ -1,45 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.voluptuous-serialize: 2.5.0 -> 2.6.0
-Date: Fri, 17 Feb 2023 20:26:13 +0000
-Message-ID: <216861.patch.74563ad7428d@nixpkgs.nixlore.dev>
-In-Reply-To: <216861@nixpkgs.nixlore.dev>
-References: <216861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wambo: init at 0.3.1
+Date: Fri, 17 Feb 2023 20:27:58 +0000
+Message-ID: <216862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216861/commits/74563ad7428d46962c025026b2f76d594085e2ec
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216862
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/voluptuous-serialize/compare/refs/tags/2.5.0...2.6.0
+###### Description of changes
 
-Changelog: https://github.com/home-assistant-libs/voluptuous-serialize/releases/tag/2.6.0
+Add [wambo](https://crates.io/crates/wambo) at 0.3.1 to nixpkgs.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/voluptuous-serialize/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/voluptuous-serialize/default.nix b/pkgs/development/python-modules/voluptuous-serialize/default.nix
-index 108673bc5b92..1e2049360647 100644
---- a/pkgs/development/python-modules/voluptuous-serialize/default.nix
-+++ b/pkgs/development/python-modules/voluptuous-serialize/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec  {
-   pname = "voluptuous-serialize";
--  version = "2.5.0";
-+  version = "2.6.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -16,8 +16,8 @@ buildPythonPackage rec  {
-   src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = pname;
--    rev = version;
--    sha256 = "sha256-8rWMz8tBanxHdU/F4HhBxxz3ltqbdRoP4JED2dmZfTk=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-vvreXSQDkA3JkZpOKZqJgMRyObJX/cSR8r+A26h9fNE=";
-   };
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/216862
+base-commit: 6c611e8ff04e83aec60f6f2d1bf4e6e1eac5c935
