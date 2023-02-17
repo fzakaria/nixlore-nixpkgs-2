@@ -1,27 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "WhiteBlackGoose" <WhiteBlackGoose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.seaborn: fix sandboxless build
-Date: Fri, 17 Feb 2023 18:41:50 +0000
-Message-ID: <216254.rc1110201185@nixpkgs.nixlore.dev>
-In-Reply-To: <216254.rc1106334564@nixpkgs.nixlore.dev>
-References: <216254@nixpkgs.nixlore.dev> <216254.rc1106334564@nixpkgs.nixlore.dev>
+Subject: Re: Discussion: General Global DotNet Tools Mechanism
+Date: Fri, 17 Feb 2023 18:42:46 +0000
+Message-ID: <216285.c1435087771@nixpkgs.nixlore.dev>
+In-Reply-To: <216285@nixpkgs.nixlore.dev>
+References: <216285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216254#discussion_r1110201185
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216285#issuecomment-1435087771
+X-GitHub-Login: WhiteBlackGoose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/seaborn/default.nix b/pkgs/development/python-modules/seaborn/default.nix
-> @@ -49,8 +49,16 @@ buildPythonPackage rec {
-> [...]
-> +    # Requires internet connection, and, when it's available without darwin
-> +    # sandbox, throws:
-> +    #   OSError: [Errno 30] Read-only file system: '/homeless-shelter'
-> +    "test_load_dataset_string_error"
->    ];
->  
-> +  # Avoid using MacOSX backend to prevent crashing in darwin sandbox
-> +  MPLBACKEND="Agg";
+And even shorter repo if `dotnet-tool.nix` is located in the same place as for me `/etc/nixos/envs`:
+```nix
+nix-shell -p "let dt = callPackage "/etc/nixos/envs/dotnet-tool.nix" {}; in dt.combineTools pkgs.dotnet-sdk_7 [ dt.tools.dotnet-repl ]"
+```
 
-Agg the correct backend for every platform, should be used for tests, can't hurt the build.
+That doesn't even put dotnet package in $PATH, so it could be used for normal packages, basically, without dotnet in sight.
