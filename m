@@ -1,19 +1,19 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-vkcapture: fix xcursor not rendering
-Date: Fri, 17 Feb 2023 11:20:57 +0000
-Message-ID: <216576.r1303215605@nixpkgs.nixlore.dev>
-In-Reply-To: <216576@nixpkgs.nixlore.dev>
-References: <216576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clamav: 1.0.0 -> 1.0.1
+Date: Fri, 17 Feb 2023 11:21:56 +0000
+Message-ID: <216762.r1303217729@nixpkgs.nixlore.dev>
+In-Reply-To: <216762@nixpkgs.nixlore.dev>
+References: <216762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216576#pullrequestreview-1303215605
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216762#pullrequestreview-1303217729
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Changes: https://github.com/Cisco-Talos/clamav/compare/clamav-1.0.0...clamav-1.0.1
 
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
