@@ -1,13 +1,13 @@
-From: "JoshStrobl" <JoshStrobl@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Budgie Desktop
-Date: Fri, 17 Feb 2023 17:32:41 +0000
-Message-ID: <216737.rc1110122254@nixpkgs.nixlore.dev>
+Date: Fri, 17 Feb 2023 17:35:26 +0000
+Message-ID: <216737.rc1110125967@nixpkgs.nixlore.dev>
 In-Reply-To: <216737.rc1110027545@nixpkgs.nixlore.dev>
 References: <216737@nixpkgs.nixlore.dev> <216737.rc1110027545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216737#discussion_r1110122254
-X-GitHub-Login: JoshStrobl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216737#discussion_r1110125967
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 
-Sound effects are in /usr/share/sounds/budgie/default/alerts
+Thanks 😁
+
+Adapt from this: https://github.com/NixOS/nixpkgs/blob/2abea38e0824edd57a3dcfe02f84e09a3a3734c5/pkgs/desktops/gnome/core/gnome-control-center/default.nix#L143-L166
