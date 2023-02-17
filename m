@@ -1,33 +1,23 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qscintilla: fix darwin builds
-Date: Fri, 17 Feb 2023 13:30:47 +0000
-Message-ID: <216802.patch.900e57fab288@nixpkgs.nixlore.dev>
-In-Reply-To: <216802@nixpkgs.nixlore.dev>
-References: <216802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Budgie Desktop
+Date: Fri, 17 Feb 2023 13:30:57 +0000
+Message-ID: <216737.c1434654650@nixpkgs.nixlore.dev>
+In-Reply-To: <216737@nixpkgs.nixlore.dev>
+References: <216737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216802/commits/900e57fab288551efc8739fe486fd5337ea2455e
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216737#issuecomment-1434654650
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> Per its readme:
+> 
+> > Budgie Desktop View is designed for the Budgie Desktop. Usage outside of Budgie is not supported and is outside this project's scope.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3965e4224ed9..d42c881f17cb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11303,7 +11303,9 @@ with pkgs;
- 
-   qprint = callPackage ../tools/text/qprint { };
- 
--  qscintilla = libsForQt5.callPackage ../development/libraries/qscintilla { };
-+  qscintilla = darwin.apple_sdk_11_0.callPackage ../development/libraries/qscintilla {
-+    inherit (libsForQt5) qmake qtbase qtmacextras;
-+  };
- 
-   qscintilla-qt4 = callPackage ../development/libraries/qscintilla-qt4 { };
- 
+Welp, I could've just RTFM I guess 😆. I'm going to leave it as is then.
+
+> Caja has the tendency to trigger its desktop icons implementation and their background / wallpaper rendering uses their own schemas, so there is a chance that can get triggered and doesn't make for an amazing experience. Mind you this was also with their implementation "disabled" and it didn't seem to respect it.
+
+That's marvelous.
