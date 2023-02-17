@@ -1,17 +1,17 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: use sudo when whoami != root
-Date: Fri, 17 Feb 2023 06:53:15 +0000
-Message-ID: <216710.c1434175543@nixpkgs.nixlore.dev>
-In-Reply-To: <216710@nixpkgs.nixlore.dev>
-References: <216710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-secrets: 3.8.3 -> 4.2.2
+Date: Fri, 17 Feb 2023 06:54:55 +0000
+Message-ID: <216752.c1434176636@nixpkgs.nixlore.dev>
+In-Reply-To: <216752@nixpkgs.nixlore.dev>
+References: <216752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216710#issuecomment-1434175543
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216752#issuecomment-1434176636
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's fair enough.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Although, that said, `nixos-rebuild switch/boot/test` requires quite a lot more permissions then just write access to `/nix/var/nix/profiles/system`.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1837
