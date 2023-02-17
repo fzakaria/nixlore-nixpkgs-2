@@ -1,40 +1,83 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.debugpy: aarch64-darwin support
-Date: Fri, 17 Feb 2023 06:20:23 +0000
-Message-ID: <216750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.debugpy: lldb support
+Date: Fri, 17 Feb 2023 06:20:24 +0000
+Message-ID: <216750.patch.9b54e8abdef0@nixpkgs.nixlore.dev>
+In-Reply-To: <216750@nixpkgs.nixlore.dev>
+References: <216750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216750/commits/9b54e8abdef0ae7389c6fefa7ff2d27461950169
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-debugpy prefers lldb on macOS; gdb does not support aarch64-darwin - blocking the debugpy build. Hard coded the LLDB path on Darwin and made the gdb dependency Linux-only fixing the debugpy build on aarch64-darwin.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216750
-base-commit: 815a21e9f16ed11a2dd8051d29ac2385625b539a
+ .../python-modules/debugpy/default.nix        | 19 +++++++++++++------
+ .../debugpy/hardcode-lldb.patch               | 13 +++++++++++++
+ 2 files changed, 26 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/development/python-modules/debugpy/hardcode-lldb.patch
+
+diff --git a/pkgs/development/python-modules/debugpy/default.nix b/pkgs/development/python-modules/debugpy/default.nix
+index c45d6621398f..4035cc52328e 100644
+--- a/pkgs/development/python-modules/debugpy/default.nix
++++ b/pkgs/development/python-modules/debugpy/default.nix
+@@ -13,6 +13,7 @@
+ , pytest-xdist
+ , pytestCheckHook
+ , requests
++, llvmPackages
+ }:
+ 
+ buildPythonPackage rec {
+@@ -30,12 +31,6 @@ buildPythonPackage rec {
+   };
+ 
+   patches = [
+-    # Hard code GDB path (used to attach to process)
+-    (substituteAll {
+-      src = ./hardcode-gdb.patch;
+-      inherit gdb;
+-    })
+-
+     # Use nixpkgs version instead of versioneer
+     (substituteAll {
+       src = ./hardcode-version.patch;
+@@ -51,6 +46,18 @@ buildPythonPackage rec {
+     # To avoid this issue, debugpy should be installed using python.withPackages:
+     # python.withPackages (ps: with ps; [ debugpy ])
+     ./fix-test-pythonpath.patch
++  ] ++ lib.optionals stdenv.isLinux [
++    # Hard code GDB path (used to attach to process)
++    (substituteAll {
++      src = ./hardcode-gdb.patch;
++      inherit gdb;
++    })
++  ] ++ lib.optionals stdenv.isDarwin [
++    # Hard code LLDB path (used to attach to process)
++    (substituteAll {
++      src = ./hardcode-lldb.patch;
++      inherit (llvmPackages) lldb;
++    })
+   ];
+ 
+   # Remove pre-compiled "attach" libraries and recompile for host platform
+diff --git a/pkgs/development/python-modules/debugpy/hardcode-lldb.patch b/pkgs/development/python-modules/debugpy/hardcode-lldb.patch
+new file mode 100644
+index 000000000000..43ededa083cf
+--- /dev/null
++++ b/pkgs/development/python-modules/debugpy/hardcode-lldb.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/debugpy/_vendored/pydevd/pydevd_attach_to_process/add_code_to_python_process.py b/src/debugpy/_vendored/pydevd/pydevd_attach_to_process/add_code_to_python_process.py
++index ed43e370..b28ab453 100644
++--- a/src/debugpy/_vendored/pydevd/pydevd_attach_to_process/add_code_to_python_process.py
+++++ b/src/debugpy/_vendored/pydevd/pydevd_attach_to_process/add_code_to_python_process.py
++@@ -494,7 +494,7 @@ def run_python_code_mac(pid, python_code, connect_debugger_tracing=False, show_d
++     is_debug = 0
++     # Note that the space in the beginning of each line in the multi-line is important!
++     cmd = [
++-        'lldb',
+++        '@lldb@/bin/lldb',
++         '--no-lldbinit',  # Do not automatically parse any '.lldbinit' files.
++         # '--attach-pid',
++         # str(pid),
