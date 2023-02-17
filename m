@@ -1,15 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: fix NIX_* environment propagations to scons
-Date: Fri, 17 Feb 2023 07:38:08 +0000
-Message-ID: <213030.c1434246227@nixpkgs.nixlore.dev>
-In-Reply-To: <213030@nixpkgs.nixlore.dev>
-References: <213030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] colima: use lima-bin on darwin for native macOS virtualization support
+Date: Fri, 17 Feb 2023 10:21:36 +0000
+Message-ID: <212980.rc1109580049@nixpkgs.nixlore.dev>
+In-Reply-To: <212980.patch.06a3791603d0@nixpkgs.nixlore.dev>
+References: <212980@nixpkgs.nixlore.dev> <212980.patch.06a3791603d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213030#issuecomment-1434246227
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212980#discussion_r1109580049
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Specifically, does `NIX_CFLAGS_COMPILE_BEFORE` get passed to `cc` if you remove the patch?
+> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
+> @@ -1,12 +1,17 @@
+> [...]
+> +, lima-bin
+>  , makeWrapper
+>  , qemu
+>  , testers
+>  , colima
+> +  # use lima-bin on darwin to support native macOS virtualization
+> +  # https://github.com/NixOS/nixpkgs/pull/209171
+> +, lima-drv ? if stdenv.isDarwin then lima-bin else lima
+
+nit I would probably inline this unless it is desirable to be overwritable
