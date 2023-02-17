@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: use sudo when whoami != root
-Date: Fri, 17 Feb 2023 14:20:57 +0000
-Message-ID: <216710.c1434716352@nixpkgs.nixlore.dev>
-In-Reply-To: <216710@nixpkgs.nixlore.dev>
-References: <216710@nixpkgs.nixlore.dev>
+Subject: Re: buildGraalvmNativeImage causing overrideAttrs to be ignored
+Date: Fri, 17 Feb 2023 14:52:58 +0000
+Message-ID: <216787.c1434756215@nixpkgs.nixlore.dev>
+In-Reply-To: <216787@nixpkgs.nixlore.dev>
+References: <216787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216710#issuecomment-1434716352
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216787#issuecomment-1434756215
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn't related to the change itself, but why use a branch on NixOS/nixpkgs?
+I  actually stumbled this while developing #216228. Decided not to fix there but it should be a fairly easy fix.
