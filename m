@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildGraalvmNativeImage causing overrideAttrs to be ignored
-Date: Fri, 17 Feb 2023 14:52:58 +0000
-Message-ID: <216787.c1434756215@nixpkgs.nixlore.dev>
-In-Reply-To: <216787@nixpkgs.nixlore.dev>
-References: <216787@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pgsync:_0.7.2_=E2=86=92_0.7.3?=
+Date: Fri, 17 Feb 2023 15:01:04 +0000
+Message-ID: <216721.rc1109934453@nixpkgs.nixlore.dev>
+In-Reply-To: <216721.rc1109610744@nixpkgs.nixlore.dev>
+References: <216721@nixpkgs.nixlore.dev> <216721.rc1109610744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216787#issuecomment-1434756215
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216721#discussion_r1109934453
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I  actually stumbled this while developing #216228. Decided not to fix there but it should be a fairly easy fix.
+> diff --git a/pkgs/development/tools/database/pgsync/Gemfile.lock b/pkgs/development/tools/database/pgsync/Gemfile.lock
+> @@ -2,19 +2,19 @@ GEM
+> [...]
+> +    slop (4.10.0)
+>      tty-cursor (0.7.1)
+>      tty-spinner (0.9.3)
+>        tty-cursor (~> 0.7)
+>  
+>  PLATFORMS
+> -  ruby
+> +  x86_64-linux
+
+Thanks for the review, amended the mistaken change of platform! :+1:
