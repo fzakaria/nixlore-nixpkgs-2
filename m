@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ncclient: add missing input
-Date: Thu, 16 Feb 2023 23:43:26 +0000
-Message-ID: <216549.merged.1676591006@nixpkgs.nixlore.dev>
-In-Reply-To: <216549@nixpkgs.nixlore.dev>
-References: <216549@nixpkgs.nixlore.dev>
+Subject: Re: nodePackages binaries fail because of DOS line endings
+Date: Fri, 17 Feb 2023 00:31:57 +0000
+Message-ID: <216306.c1433927773@nixpkgs.nixlore.dev>
+In-Reply-To: <216306@nixpkgs.nixlore.dev>
+References: <216306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216549
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216306#issuecomment-1433927773
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e95204260063aa90718a94eaccac3591a5c64469.
+I've opened #216728 with a fix
