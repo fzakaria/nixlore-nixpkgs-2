@@ -1,40 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.voluptuous-serialize: 2.5.0 -> 2.6.0
-Date: Fri, 17 Feb 2023 20:26:11 +0000
-Message-ID: <216861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.voluptuous-serialize: add changelog to meta
+Date: Fri, 17 Feb 2023 20:26:12 +0000
+Message-ID: <216861.patch.2f6ad8a3ce83@nixpkgs.nixlore.dev>
+In-Reply-To: <216861@nixpkgs.nixlore.dev>
+References: <216861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216861/commits/2f6ad8a3ce83fdc9e2d16779dcdc2877486e16cc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/voluptuous-serialize/compare/2.5.0...2.6.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- disable on unsupported Python releases
+- add myself as maintainer
+- adjust inputs
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216861
-base-commit: 8260d35eb9212c4803a3c612a9f7e29c3434fde2
+ .../voluptuous-serialize/default.nix          | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/voluptuous-serialize/default.nix b/pkgs/development/python-modules/voluptuous-serialize/default.nix
+index 2cb55c69cec7..108673bc5b92 100644
+--- a/pkgs/development/python-modules/voluptuous-serialize/default.nix
++++ b/pkgs/development/python-modules/voluptuous-serialize/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, isPy3k
++, pythonOlder
+ , pytestCheckHook
+ , voluptuous
+ }:
+@@ -9,8 +9,9 @@
+ buildPythonPackage rec  {
+   pname = "voluptuous-serialize";
+   version = "2.5.0";
++  format = "setuptools";
+ 
+-  disabled = !isPy3k;
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "home-assistant-libs";
+@@ -19,19 +20,23 @@ buildPythonPackage rec  {
+     sha256 = "sha256-8rWMz8tBanxHdU/F4HhBxxz3ltqbdRoP4JED2dmZfTk=";
+   };
+ 
+-  propagatedBuildInputs = [ voluptuous ];
++  propagatedBuildInputs = [
++    voluptuous
++  ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-    voluptuous
+   ];
+ 
+-  pythonImportsCheck = [ "voluptuous_serialize" ];
++  pythonImportsCheck = [
++    "voluptuous_serialize"
++  ];
+ 
+   meta = with lib; {
++    description = "Convert Voluptuous schemas to dictionaries so they can be serialized";
+     homepage = "https://github.com/home-assistant-libs/voluptuous-serialize";
++    changelog = "https://github.com/home-assistant-libs/voluptuous-serialize/releases/tag/${version}";
+     license = licenses.asl20;
+-    description = "Convert Voluptuous schemas to dictionaries so they can be serialized";
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ fab ];
+   };
+ }
