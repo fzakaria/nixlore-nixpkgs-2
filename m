@@ -1,35 +1,40 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firejail: Fix double-dash usage on non-POSIX shells
-Date: Fri, 17 Feb 2023 11:09:44 +0000
-Message-ID: <216778.patch.a0b5bbb0fd8e@nixpkgs.nixlore.dev>
-In-Reply-To: <216778@nixpkgs.nixlore.dev>
-References: <216778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtomcrypt,StormLib: fix darwin arm build
+Date: Fri, 17 Feb 2023 11:13:11 +0000
+Message-ID: <216779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216778/commits/a0b5bbb0fd8e29aa592d0fb0f2403b7ad5917590
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216779
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/firejail/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/firejail/default.nix b/pkgs/os-specific/linux/firejail/default.nix
-index 9ab8eac772ce..64607c5653eb 100644
---- a/pkgs/os-specific/linux/firejail/default.nix
-+++ b/pkgs/os-specific/linux/firejail/default.nix
-@@ -47,6 +47,12 @@ stdenv.mkDerivation rec {
-     # Fix the path to 'xdg-dbus-proxy' hardcoded in the 'common.h' file
-     substituteInPlace src/include/common.h \
-       --replace '/usr/bin/xdg-dbus-proxy' '${xdg-dbus-proxy}/bin/xdg-dbus-proxy'
-+
-+    # Workaround for regression introduced in 0.9.72 preventing usage of
-+    # end-of-options indicator "--"
-+    # See https://github.com/netblue30/firejail/issues/5659
-+    substituteInPlace src/firejail/sandbox.c \
-+      --replace " && !arg_doubledash" ""
-   '';
- 
-   preConfigure = ''
+Move the incorrect fix from StormLib to proper place in libtomcrypt.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216779
+base-commit: 94a50428cd76ae16e11425ce080f7bc09c1fba5d
