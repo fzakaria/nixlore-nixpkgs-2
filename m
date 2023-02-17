@@ -1,27 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pgsync:_0.7.2_=E2=86=92_0.7.3?=
-Date: Fri, 17 Feb 2023 15:01:04 +0000
-Message-ID: <216721.rc1109934453@nixpkgs.nixlore.dev>
-In-Reply-To: <216721.rc1109610744@nixpkgs.nixlore.dev>
-References: <216721@nixpkgs.nixlore.dev> <216721.rc1109610744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fnc: fix clang build
+Date: Fri, 17 Feb 2023 15:07:26 +0000
+Message-ID: <216781.c1434777780@nixpkgs.nixlore.dev>
+In-Reply-To: <216781@nixpkgs.nixlore.dev>
+References: <216781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216721#discussion_r1109934453
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216781#issuecomment-1434777780
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/database/pgsync/Gemfile.lock b/pkgs/development/tools/database/pgsync/Gemfile.lock
-> @@ -2,19 +2,19 @@ GEM
-> [...]
-> +    slop (4.10.0)
->      tty-cursor (0.7.1)
->      tty-spinner (0.9.3)
->        tty-cursor (~> 0.7)
->  
->  PLATFORMS
-> -  ruby
-> +  x86_64-linux
+Result of `nixpkgs-review pr 216781` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for the review, amended the mistaken change of platform! :+1:
+  1 package built:
+
+- fnc
