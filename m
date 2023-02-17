@@ -1,40 +1,43 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "R-VdP" <141248+R-VdP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Via 2.0.5 -> 2.1.0
-Date: Fri, 17 Feb 2023 14:31:53 +0000
-Message-ID: <216811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Via 2.0.5 -> 2.1.0
+Date: Fri, 17 Feb 2023 14:31:54 +0000
+Message-ID: <216811.patch.dd65018d4ebb@nixpkgs.nixlore.dev>
+In-Reply-To: <216811@nixpkgs.nixlore.dev>
+References: <216811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216811/commits/dd65018d4ebbcad268e1e72b94ad5184189dcde9
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Changelog: https://github.com/the-via/releases/releases/tag/v2.1.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216811
-base-commit: 835425849185b3ca120c6abd5f1bdd6ff9f3f9f9
+ pkgs/tools/misc/via/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/via/default.nix b/pkgs/tools/misc/via/default.nix
+index 3a7d51f4c7c3..4d1783b53acc 100644
+--- a/pkgs/tools/misc/via/default.nix
++++ b/pkgs/tools/misc/via/default.nix
+@@ -2,15 +2,16 @@
+ 
+ let
+   pname = "via";
+-  version = "2.0.5";
++  version = "2.1.0";
+   name = "${pname}-${version}";
+   src = fetchurl {
+     url = "https://github.com/the-via/releases/releases/download/v${version}/via-${version}-linux.AppImage";
+     name = "via-${version}-linux.AppImage";
+-    sha256 = "sha256-APNtzfeV6z8IF20bomcgMq7mwcK1fbDdFF77Xr0UPOs=";
++    sha256 = "sha256-eVmaVD3W+ZEw3HkuZWKsd9XYhASP5+dxzVW64fOhqwk=";
+   };
+   appimageContents = appimageTools.extractType2 { inherit name src; };
+-in appimageTools.wrapType2 {
++in
++appimageTools.wrapType2 {
+   inherit name src;
+ 
+   profile = ''
