@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.datashader: 0.14.3 -> 0.14.4
-Date: Fri, 17 Feb 2023 05:46:59 +0000
-Message-ID: <216749.patch.f66b21731df4@nixpkgs.nixlore.dev>
-In-Reply-To: <216749@nixpkgs.nixlore.dev>
-References: <216749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Budgie Desktop
+Date: Fri, 17 Feb 2023 05:54:06 +0000
+Message-ID: <216737.c1434138599@nixpkgs.nixlore.dev>
+In-Reply-To: <216737@nixpkgs.nixlore.dev>
+References: <216737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216749/commits/f66b21731df425ab1d8b42f632b53bf0e370f19f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216737#issuecomment-1434138599
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datashader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ofborg test budgie
+@ofborg eval
 
-diff --git a/pkgs/development/python-modules/datashader/default.nix b/pkgs/development/python-modules/datashader/default.nix
-index f526438afafc..d9c5b1b4464d 100644
---- a/pkgs/development/python-modules/datashader/default.nix
-+++ b/pkgs/development/python-modules/datashader/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage rec {
-   pname = "datashader";
--  version = "0.14.3";
-+  version = "0.14.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zHbo03Ll40H8okBIaqrWSJby4aQAg7ukETNHerUPX28=";
-+    hash = "sha256-AkHmEflRvjJFlycI5adpuxg6+/zu7Dzy7vbYCvd1b70=";
-   };
- 
-   propagatedBuildInputs = [
+VM starts. This is much more vanilla than my last try on [budgie-nix](https://github.com/FedericoSchonborn/budgie-nix) flake, I will try to do some comparison :laughing: Do you have a preference (on the defaults) here? (since looks like upstream does not like e.g. Adwaita [gtk theme](https://github.com/BuddiesOfBudgie/budgie-desktop/commit/fa28f74728fb81e9de9b0a548799f7e22ff97c70) and [icon theme](https://github.com/BuddiesOfBudgie/budgie-desktop/commit/27b944769ada26e4d8c60252a4602f7b15b2688f))
+
+Edit: having a default wallpaper will also be nice :-)
