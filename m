@@ -1,22 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xemu: init at 0.7.84
-Date: Fri, 17 Feb 2023 14:16:24 +0000
-Message-ID: <216528.rc1109871739@nixpkgs.nixlore.dev>
-In-Reply-To: <216528.rc1109172692@nixpkgs.nixlore.dev>
-References: <216528@nixpkgs.nixlore.dev> <216528.rc1109172692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Dont run cppcheck linter
+Date: Fri, 17 Feb 2023 14:18:33 +0000
+Message-ID: <216543.merged.1676643513@nixpkgs.nixlore.dev>
+In-Reply-To: <216543@nixpkgs.nixlore.dev>
+References: <216543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216528#discussion_r1109871739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216543
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/xemu/default.nix b/pkgs/applications/emulators/xemu/default.nix
-> @@ -0,0 +1,132 @@
-> +{ stdenv
-> +, fetchFromGitHub
-> +, lib
-> +, qemu
-
-Yes, please.
+Merged into master as 835425849185b3ca120c6abd5f1bdd6ff9f3f9f9.
