@@ -1,95 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.txtorcon: add changelog to meta
-Date: Fri, 17 Feb 2023 10:28:36 +0000
-Message-ID: <216772.patch.82224be8a204@nixpkgs.nixlore.dev>
-In-Reply-To: <216772@nixpkgs.nixlore.dev>
-References: <216772@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pgsync:_0.7.2_=E2=86=92_0.7.3?=
+Date: Fri, 17 Feb 2023 10:44:09 +0000
+Message-ID: <216721.rc1109610744@nixpkgs.nixlore.dev>
+In-Reply-To: <216721.patch.13be52bef65b@nixpkgs.nixlore.dev>
+References: <216721@nixpkgs.nixlore.dev> <216721.patch.13be52bef65b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216772/commits/82224be8a2046ad8cc744e63496ae83f5fa86c48
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216721#discussion_r1109610744
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on older Python releases
-- update ordering
----
- .../python-modules/txtorcon/default.nix       | 41 +++++++++++--------
- 1 file changed, 25 insertions(+), 16 deletions(-)
+> diff --git a/pkgs/development/tools/database/pgsync/Gemfile.lock b/pkgs/development/tools/database/pgsync/Gemfile.lock
+> @@ -2,19 +2,19 @@ GEM
+> [...]
+> +    slop (4.10.0)
+>      tty-cursor (0.7.1)
+>      tty-spinner (0.9.3)
+>        tty-cursor (~> 0.7)
+>  
+>  PLATFORMS
+> -  ruby
+> +  x86_64-linux
 
-diff --git a/pkgs/development/python-modules/txtorcon/default.nix b/pkgs/development/python-modules/txtorcon/default.nix
-index a329e0965cc8..e412b9a87027 100644
---- a/pkgs/development/python-modules/txtorcon/default.nix
-+++ b/pkgs/development/python-modules/txtorcon/default.nix
-@@ -1,30 +1,33 @@
- { lib
- , stdenv
--, python
-+, automat
- , buildPythonPackage
--, pythonOlder
--, fetchPypi
- , cryptography
--, incremental
--, twisted
--, automat
--, zope_interface
-+, fetchPypi
-+, GeoIP
- , idna
-+, incremental
-+, lsof
-+, mock
- , pyopenssl
--, service-identity
- , pytestCheckHook
--, mock
--, lsof
--, GeoIP
-+, python
-+, pythonOlder
-+, service-identity
-+, twisted
-+, zope_interface
- }:
- 
- buildPythonPackage rec {
-   pname = "txtorcon";
-   version = "23.0.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-AiX/rWdokTeEmtmtNK21abDYj5rwRQMABnpfkB6ZQyU=";
-+    hash = "sha256-AiX/rWdokTeEmtmtNK21abDYj5rwRQMABnpfkB6ZQyU=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -35,14 +38,20 @@ buildPythonPackage rec {
-     zope_interface
-   ] ++ twisted.optional-dependencies.tls;
- 
--  nativeCheckInputs = [ pytestCheckHook mock lsof GeoIP ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    mock
-+    lsof
-+    GeoIP
-+  ];
- 
-   doCheck = !(stdenv.isDarwin && stdenv.isAarch64);
- 
--  meta = {
-+  meta = with lib; {
-     description = "Twisted-based Tor controller client, with state-tracking and configuration abstractions";
-     homepage = "https://github.com/meejah/txtorcon";
--    maintainers = with lib.maintainers; [ jluttine exarkun ];
--    license = lib.licenses.mit;
-+    changelog = "https://github.com/meejah/txtorcon/releases/tag/v${version}";
-+    maintainers = with maintainers; [ jluttine exarkun ];
-+    license = licenses.mit;
-   };
- }
+This should be `ruby`, otherwise it won't be usable on other platforms
+```suggestion
+  ruby
+```
