@@ -1,40 +1,86 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: =?utf-8?q?Vojt=C4=9Bch_K=C3=A1n=C4=9B?= <vojtech.kane@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paperjam: init at 1.2
-Date: Fri, 17 Feb 2023 11:33:09 +0000
-Message-ID: <216782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paperjam: init at 1.2
+Date: Fri, 17 Feb 2023 11:33:10 +0000
+Message-ID: <216782.patch.4dc6fa5a7685@nixpkgs.nixlore.dev>
+In-Reply-To: <216782@nixpkgs.nixlore.dev>
+References: <216782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216782/commits/4dc6fa5a7685d68cfd027e4ca81d122b34445f27
 X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Paperjam](https://mj.ucw.cz/sw/paperjam/) is a simple command line tool for manipulating PDF files (rotate pages, reorder them, put multiple pages on one for cheaper printing…). It is similar to `pspdftool`, but maintained (can correctly handle compressed PDFs for example).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216782
-base-commit: 109142f96320d06580273a41fbc325ca813f48a1
+ pkgs/applications/misc/paperjam/default.nix | 47 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/applications/misc/paperjam/default.nix
+
+diff --git a/pkgs/applications/misc/paperjam/default.nix b/pkgs/applications/misc/paperjam/default.nix
+new file mode 100644
+index 000000000000..fb46d80d7c51
+--- /dev/null
++++ b/pkgs/applications/misc/paperjam/default.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  stdenv,
++  fetchgit,
++  qpdf,
++  libpaper,
++  asciidoc,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "paperjam";
++  version = "1.2";
++
++  src = fetchgit {
++    url = "git://git.ucw.cz/paperjam.git";
++    #rev = "v${finalAttrs.version}";
++    # this is v1.2 + build fix
++    rev = "65444824e308470f49b5e4f98fd1763b7da3bd24";
++    hash = "sha256-AMoSiHDKbnVtmNR07sniXruVKH7p/Pl5aey4SF8aMWA=";
++  };
++
++  buildInputs = [
++    qpdf
++    libpaper
++    asciidoc
++  ];
++
++  makeFlags = [
++    "PREFIX=$(out)"
++    # prevent real build date which is impure
++    "BUILD_DATE=\\<unknown\\>"
++    "BUILD_COMMIT=${finalAttrs.src.rev}"
++  ];
++
++  meta = {
++    homepage = "https://mj.ucw.cz/sw/paperjam/";
++    description = "A program for transforming PDF files";
++    longDescription = ''
++      PaperJam is a program for transforming PDF files. It can re-arrange
++      pages, scale and rotate them, put multiple pages on a single sheet, draw
++      cropmarks, and many other tricks.
++    '';
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ vojta001 ];
++    platforms = lib.platforms.all;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 418a9422a95c..9c9e8cdeb273 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11582,6 +11582,8 @@ with pkgs;
+ 
+   pamtester = callPackage ../tools/security/pamtester { };
+ 
++  paperjam = callPackage ../applications/misc/paperjam { };
++
+   paperless-ngx = callPackage ../applications/office/paperless-ngx { };
+ 
+   paperoni = callPackage ../tools/text/paperoni { };
