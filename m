@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-secrets: 3.8.3 -> 4.2.2
-Date: Fri, 17 Feb 2023 17:13:50 +0000
-Message-ID: <216752.merged.1676654030@nixpkgs.nixlore.dev>
-In-Reply-To: <216752@nixpkgs.nixlore.dev>
-References: <216752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_ivm: 1.4 -> 1.5
+Date: Fri, 17 Feb 2023 17:13:55 +0000
+Message-ID: <216790.r1303874349@nixpkgs.nixlore.dev>
+In-Reply-To: <216790@nixpkgs.nixlore.dev>
+References: <216790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216752
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216790#pullrequestreview-1303874349
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b9efd386b9f829d8bddeaaad9224f03b5cbbd42.
+Approved.
+
+I tested this with PostgreSQL 15.2 on x86_64 NixOS 22.11 and my pg_ivm table kept updating as expected.
+
+Reviewed-by: ivan <ivan@users.noreply.github.com>
