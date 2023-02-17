@@ -1,40 +1,69 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "Philipp Schuster" <phip1611@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wambo: init at 0.3.1
-Date: Fri, 17 Feb 2023 20:27:58 +0000
-Message-ID: <216862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wambo: init at 0.3.1
+Date: Fri, 17 Feb 2023 20:27:59 +0000
+Message-ID: <216862.patch.cd413c3abe98@nixpkgs.nixlore.dev>
+In-Reply-To: <216862@nixpkgs.nixlore.dev>
+References: <216862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216862/commits/cd413c3abe98ea02a4d7ec67869ba1961ad2f0bb
 X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add [wambo](https://crates.io/crates/wambo) at 0.3.1 to nixpkgs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216862
-base-commit: 6c611e8ff04e83aec60f6f2d1bf4e6e1eac5c935
+ pkgs/development/tools/wambo/default.nix | 30 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/tools/wambo/default.nix
+
+diff --git a/pkgs/development/tools/wambo/default.nix b/pkgs/development/tools/wambo/default.nix
+new file mode 100644
+index 000000000000..f5e277d415ef
+--- /dev/null
++++ b/pkgs/development/tools/wambo/default.nix
+@@ -0,0 +1,30 @@
++{ fetchCrate
++, lib
++, rustPlatform
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "wambo";
++  version = "0.3.1";
++
++  src = fetchCrate {
++    inherit pname version;
++    hash = "sha256-WZQgQmoFmsWLgPYRWonJmyKq9IIJ+a6J+O19XPppJG4=";
++  };
++
++  cargoHash = "sha256-ghUdhWW5gURWxj/OhbcKPNeLzeJvndqAxEZmwKBATUk=";
++
++  meta = {
++    description = "All-in-one tool to convert decimal/bin/oct/hex and interpret bits as integers";
++    longDescription = ''
++      wambo is a binary that can easily shows you a numeric value in all important numeral systems
++      (bin, hex, dec) + interprets the input as both signed and unsigned values (from i8 to i64,
++      including f32 and f64). It also easily calculates you mibibytes to bytes, kilobytes to gibibytes,
++      and so on.
++    '';
++    homepage = "https://github.com/phip1611/wambo";
++    changelog = "https://github.com/phip1611/wambo/blob/v${version}/CHANGELOG.md";
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [ phip1611 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8e691cacef64..c0f44e4f0547 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13107,6 +13107,8 @@ with pkgs;
+ 
+   wakatime = python2Packages.callPackage ../tools/misc/wakatime { };
+ 
++  wambo = callPackage ../development/tools/wambo { };
++
+   weather = callPackage ../applications/misc/weather { };
+ 
+   wego = callPackage ../applications/misc/wego { };
