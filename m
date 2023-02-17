@@ -1,23 +1,27 @@
 From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] androidenv: Fix avdmanager create avd
-Date: Fri, 17 Feb 2023 18:52:24 +0000
-Message-ID: <213871.rc1110212110@nixpkgs.nixlore.dev>
-In-Reply-To: <213871.rc1110198678@nixpkgs.nixlore.dev>
-References: <213871@nixpkgs.nixlore.dev> <213871.rc1110198678@nixpkgs.nixlore.dev>
+Date: Fri, 17 Feb 2023 18:55:53 +0000
+Message-ID: <213871.rc1110215988@nixpkgs.nixlore.dev>
+In-Reply-To: <213871.rc1110104104@nixpkgs.nixlore.dev>
+References: <213871@nixpkgs.nixlore.dev> <213871.rc1110104104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213871#discussion_r1110212110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213871#discussion_r1110215988
 X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/test-suite.nix b/pkgs/development/mobile/androidenv/test-suite.nix
-> @@ -1,16 +1,20 @@
-> -{ stdenv, callPackage }:
-> +{}:
->  let
-> -  examples-shell = callPackage ./examples/shell.nix {};
-> +  pkgs = import ../../../.. {};
+> diff --git a/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix b/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix
+> @@ -0,0 +1,150 @@
+> [...]
+> +  pkgs ? import nixpkgsSource {
+> +    config.allowUnfree = true;
+> +  },
+> +  */
+> +
+> +  # If you want to use the in-tree version of nixpkgs:
+> +  pkgs ? import ../../../../.. {
+> +    config.allowUnfree = true;
 
-To make sure the tests are only depending on the current reversion of the repository, and avoid injecting other possible ones! Does this make sense? :D If not, no problem! I'm going to remove this.
+when for the first time I saw the `shell.nix` example, personally, it was helpful for me to get the point. However, if you think it needs more clarification, just let me know more about it. Thanks!
