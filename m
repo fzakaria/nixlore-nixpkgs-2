@@ -1,12 +1,12 @@
 From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <fdschonborn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] budgie.budgie-backgrounds: init at 0.1
-Date: Fri, 17 Feb 2023 03:06:26 +0000
-Message-ID: <216737.patch.946e725671c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] budgie.budgie-gsettings-overrides: init
+Date: Fri, 17 Feb 2023 03:06:27 +0000
+Message-ID: <216737.patch.297cfa71e64a@nixpkgs.nixlore.dev>
 In-Reply-To: <216737@nixpkgs.nixlore.dev>
 References: <216737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216737/commits/946e725671c7fdaee8913727a8aeef6c065671d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216737/commits/297cfa71e64a53016f17d4aedf8b312843200b7c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,66 +14,103 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Federico Damián Schonborn <fdschonborn@gmail.com>
 ---
- .../budgie/budgie-backgrounds/default.nix     | 40 +++++++++++++++++++
+ .../budgie-gsettings-overrides/default.nix    | 78 +++++++++++++++++++
  pkgs/desktops/budgie/default.nix              |  1 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/desktops/budgie/budgie-backgrounds/default.nix
+ 2 files changed, 79 insertions(+)
+ create mode 100644 pkgs/desktops/budgie/budgie-gsettings-overrides/default.nix
 
-diff --git a/pkgs/desktops/budgie/budgie-backgrounds/default.nix b/pkgs/desktops/budgie/budgie-backgrounds/default.nix
+diff --git a/pkgs/desktops/budgie/budgie-gsettings-overrides/default.nix b/pkgs/desktops/budgie/budgie-gsettings-overrides/default.nix
 new file mode 100644
-index 000000000000..67456ca4ff20
+index 000000000000..c9e2632b62f9
 --- /dev/null
-+++ b/pkgs/desktops/budgie/budgie-backgrounds/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/desktops/budgie/budgie-gsettings-overrides/default.nix
+@@ -0,0 +1,78 @@
 +{ lib
-+, stdenv
-+, fetchFromGitHub
-+, imagemagick
-+, jhead
-+, meson
-+, ninja
++, runCommand
++, budgie-desktop
++, budgie-desktop-view
++, glib
++, gnome
++, gsettings-desktop-schemas
++, mate
++, nixos-artwork
++, nixos-background-light ? nixos-artwork.wallpapers.nineish
++, nixos-background-dark ? nixos-artwork.wallpapers.nineish-dark-gray
++, extraGSettingsOverrides ? ""
++, extraGSettingsOverridePackages ? []
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "budgie-backgrounds";
-+  version = "0.1";
++let
++  inherit (lib) concatMapStringsSep;
 +
-+  src = fetchFromGitHub {
-+    owner = "BuddiesOfBudgie";
-+    repo = "budgie-backgrounds";
-+    rev = "v${version}";
-+    hash = "sha256-pDFd+WvWOPgDoSffmX9mzjDQbhePsJV1wGqmPDcnOlw=";
-+  };
++  gsettingsOverrides = ''
++    [org.gnome.desktop.background:Budgie]
++    picture-uri="file://${nixos-background-light.gnomeFilePath}"
++    picture-uri-dark="file://${nixos-background-dark.gnomeFilePath}"
 +
-+  nativeBuildInputs = [
-+    imagemagick
-+    jhead
-+    meson
-+    ninja
-+  ];
++    [org.gnome.desktop.screensaver:Budgie]
++    picture-uri="file://${nixos-background-dark.gnomeFilePath}"
 +
-+  preConfigure = ''
-+    chmod +x ./scripts/optimizeImage.sh
-+    patchShebangs ./scripts/optimizeImage.sh
++    [org.gnome.desktop.interface:Budgie]
++    gtk-theme="Qogir"
++    icon-theme="Qogir"
++    cursor-theme="Qogir"
++    font-name="Noto Sans 10"
++    document-font-name="Noto Sans 10"
++    monospace-font-name="Hack 10"
++    enable-hot-corners=true
++
++    [org.gnome.desktop.wm.preferences:Budgie]
++    titlebar-font="Noto Sans Bold 10"
++
++    [org.gnome.mutter:Budgie]
++    workspaces-only-on-primary=true
++
++    [com.solus-project.budgie-panel:Budgie]
++    dark-theme=false
++    builtin-theme=false
++
++    [com.solus-project.icon-tasklist:Budgie]
++    pinned-launchers=["nemo.desktop", "vlc.desktop", "mate-terminal.desktop"]
++
++    [org.buddiesofbudgie.budgie-desktop-view:Budgie]
++    show=true
++    click-policy="double"
++    terminal="${mate.mate-terminal}/bin/mate-terminal"
++
++    ${extraGSettingsOverrides}
 +  '';
 +
-+  meta = with lib; {
-+    description = "The default background set for the Budgie Desktop";
-+    homepage = "https://github.com/BuddiesOfBudgie/budgie-backgrounds";
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.federicoschonborn ];
-+    license = licenses.cc0;
-+  };
-+}
++  gsettingsOverridePackages = [
++      budgie-desktop
++      budgie-desktop-view
++      gsettings-desktop-schemas
++      gnome.mutter
++  ] ++ extraGSettingsOverridePackages;
++
++in
++  runCommand "budgie-gsettings-overrides" { preferLocalBuild = true; } ''
++    data_dir="$out/share/gsettings-schemas/nixos-gsettings-overrides"
++    schema_dir="$data_dir/glib-2.0/schemas"
++    mkdir -p "$schema_dir"
++
++    ${concatMapStringsSep "\n" (pkg: "cp -rf \"${glib.getSchemaPath pkg}\"/*.xml \"${glib.getSchemaPath pkg}\"/*.gschema.override \"$schema_dir\"") gsettingsOverridePackages}
++
++    chmod -R a+w "$data_dir"
++    cat - > "$schema_dir/zz-nixos-defaults.gschema.override" <<- EOF
++    ${gsettingsOverrides}
++    EOF
++
++    ${glib.dev}/bin/glib-compile-schemas --strict "$schema_dir"
++  ''
 diff --git a/pkgs/desktops/budgie/default.nix b/pkgs/desktops/budgie/default.nix
-index 51da56e99b0e..9d6ede5595b5 100644
+index 9d6ede5595b5..24a461a16703 100644
 --- a/pkgs/desktops/budgie/default.nix
 +++ b/pkgs/desktops/budgie/default.nix
-@@ -1,6 +1,7 @@
- { lib, pkgs }:
- 
- lib.makeScope pkgs.newScope (self: with self; {
-+  budgie-backgrounds = callPackage ./budgie-backgrounds { };
+@@ -5,5 +5,6 @@ lib.makeScope pkgs.newScope (self: with self; {
    budgie-control-center = callPackage ./budgie-control-center { };
    budgie-desktop = callPackage ./budgie-desktop { };
    budgie-desktop-view = callPackage ./budgie-desktop-view { };
++  budgie-gsettings-overrides = callPackage ./budgie-gsettings-overrides { };
+   budgie-screensaver = callPackage ./budgie-screensaver { };
+ })
