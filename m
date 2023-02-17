@@ -1,50 +1,40 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] supercolliderPlugins.sc3-plugins: add updateScript and enable strictDeps
-Date: Fri, 17 Feb 2023 19:13:13 +0000
-Message-ID: <216846.patch.fb4b504b0028@nixpkgs.nixlore.dev>
-In-Reply-To: <216846@nixpkgs.nixlore.dev>
-References: <216846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] platform-folders: add updateScript
+Date: Fri, 17 Feb 2023 19:13:17 +0000
+Message-ID: <216847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216846/commits/fb4b504b0028afe51e0699bbf11ca85f013d90cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216847
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/supercollider/plugins/sc3-plugins.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix b/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix
-index a596d6d770ae..c7058817722e 100644
---- a/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix
-+++ b/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, cmake, supercollider, fftw }:
-+{ stdenv, lib, fetchurl, cmake, supercollider, fftw, gitUpdater }:
- 
- stdenv.mkDerivation rec {
-   pname = "sc3-plugins";
-@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-JjUmu7PJ+x3yRibr+Av2gTREng51fPo7Rk+B4y2JvkQ=";
-   };
- 
-+  strictDeps = true;
-+
-   nativeBuildInputs = [ cmake ];
- 
-   buildInputs = [
-@@ -23,6 +25,12 @@ stdenv.mkDerivation rec {
- 
-   stripDebugList = [ "lib" "share" ];
- 
-+  passthru.updateScript = gitUpdater {
-+    url = "https://github.com/supercollider/sc3-plugins.git";
-+    rev-prefix = "Version-";
-+    ignoredVersions = "rc|beta";
-+  };
-+
-   meta = with lib; {
-     description = "Community plugins for SuperCollider";
-     homepage = "https://supercollider.github.io/sc3-plugins/";
+Added basic git `updateScript` to a package I maintain
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216847
+base-commit: 958dbd6c08c7e276451704409ebc7cb0d8bc94c7
