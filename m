@@ -1,15 +1,15 @@
 From: "centromere" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tl-expected: 2019-11-11 -> 2023-02-15
-Date: Fri, 17 Feb 2023 11:16:30 +0000
-Message-ID: <216551.c1434496328@nixpkgs.nixlore.dev>
-In-Reply-To: <216551@nixpkgs.nixlore.dev>
-References: <216551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zcash: 5.3.0 -> 5.4.2
+Date: Fri, 17 Feb 2023 11:18:12 +0000
+Message-ID: <216422.c1434498250@nixpkgs.nixlore.dev>
+In-Reply-To: <216422@nixpkgs.nixlore.dev>
+References: <216422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216551#issuecomment-1434496328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216422#issuecomment-1434498250
 X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the speedy turnaround!
+The aforementioned changes were merged to master a few minutes ago, so you should be clear to rebase.
