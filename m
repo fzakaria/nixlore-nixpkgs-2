@@ -1,43 +1,29 @@
-From: =?utf-8?q?=D0=94=D0=B0=D0=BC=D1=98=D0=B0=D0=BD_=D0=93=D0=B5=D0=BE=D1=80?= =?utf-8?q?=D0=B3=D0=B8=D0=B5=D0=B2=D1=81=D0=BA=D0=B8?= <gdamjan@gmail.com>
+From: "cx405" <cx405@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: 251.11 -> 251.12
-Date: Fri, 17 Feb 2023 16:26:29 +0000
-Message-ID: <216824.patch.40bc3334541a@nixpkgs.nixlore.dev>
-In-Reply-To: <216824@nixpkgs.nixlore.dev>
-References: <216824@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_libaal_1.0.6_=E2=86=92_1.0.7?=
+Date: Fri, 17 Feb 2023 16:50:07 +0000
+Message-ID: <216825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216824/commits/40bc3334541a8ac8a277c5365640c6a28504529d
-X-GitHub-Login: gdamjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216825
+X-GitHub-Login: cx405
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/systemd/systemd-stable/compare/v251.11...v251.12
-Commits: 48
-Files changed: 48
----
- pkgs/os-specific/linux/systemd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: libaal
+- Latest released version: 1.0.7 released in 2017
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index a78105013232..22cb8f7cb0a2 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -122,7 +122,7 @@ assert withHomed -> withCryptsetup;
- let
-   wantCurl = withRemote || withImportd;
-   wantGcrypt = withResolved || withImportd;
--  version = "251.11";
-+  version = "251.12";
- 
-   # Bump this variable on every (major) version change. See below (in the meson options list) for why.
-   # command:
-@@ -139,7 +139,7 @@ stdenv.mkDerivation {
-     owner = "systemd";
-     repo = "systemd-stable";
-     rev = "v${version}";
--    sha256 = "sha256-eT0n8q/nYeDhQrFwDf/U0g7MyWDuV+c4LhFdkbqUPGA=";
-+    sha256 = "sha256-WZl9xVVIUW9hgtklZrSgwQhdpKgomEdNFeosV8DR3mI=";
-   };
- 
-   # On major changes, or when otherwise required, you *must* reformat the patches,
+- Current version on the unstable channel: 1.0.6
+- Current version on the stable/release channel: 1.0.6
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+Please backport the changes into stable, its used for out of tree reiser4fs. Thank you!
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/216825
