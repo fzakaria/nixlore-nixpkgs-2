@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] transmission_4: init at 4.0.3
-Date: Fri, 17 Feb 2023 14:24:12 +0000
-Message-ID: <215316.c1434720328@nixpkgs.nixlore.dev>
-In-Reply-To: <215316@nixpkgs.nixlore.dev>
-References: <215316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-fonts: split into 1618 packages
+Date: Fri, 17 Feb 2023 14:33:00 +0000
+Message-ID: <215335.c1434731098@nixpkgs.nixlore.dev>
+In-Reply-To: <215335@nixpkgs.nixlore.dev>
+References: <215335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215316#issuecomment-1434720328
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215335#issuecomment-1434731098
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we mark `fragments` as broken?  It's trying to patch `transmission` which fails to apply now.  (otherwise it would build but no idea if it would work)
-
-`torrential` breaks also, and it has maintainers which we haven't pinged (?): @xiorcale @davidak @bobby285271.
+What other options do we have than over 1500 packages?
