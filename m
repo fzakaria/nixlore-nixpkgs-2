@@ -1,15 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.38.4_=E2=86=92_2.38.5?=
-Date: Fri, 17 Feb 2023 16:10:44 +0000
-Message-ID: <216808.c1434860520@nixpkgs.nixlore.dev>
-In-Reply-To: <216808@nixpkgs.nixlore.dev>
-References: <216808@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-22.11]_webkitgtk:_2.38.4_?= =?utf-8?q?=E2=86=92_2.38.5?=
+Date: Fri, 17 Feb 2023 16:11:20 +0000
+Message-ID: <216820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216808#issuecomment-1434860520
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216820
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+Bot-based backport to `release-22.11`, triggered by a label in #216808.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216820
+base-commit: de5448dab588ad41aef40f8c7c0c230981656698
