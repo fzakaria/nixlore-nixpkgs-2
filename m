@@ -1,55 +1,40 @@
-From: "Elian Doran" <contact@eliandoran.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trilium-{desktop,server}: 0.58.7 -> 0.58.8
-Date: Fri, 17 Feb 2023 17:51:10 +0000
-Message-ID: <216831.patch.9aa9c5e79279@nixpkgs.nixlore.dev>
-In-Reply-To: <216831@nixpkgs.nixlore.dev>
-References: <216831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.python-ipmi: 0.5.3 -> 0.5.4
+Date: Fri, 17 Feb 2023 18:02:40 +0000
+Message-ID: <216832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216831/commits/9aa9c5e79279b025892dcf347c329938b22bf17f
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216832
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/trilium/desktop.nix | 6 +++---
- pkgs/applications/office/trilium/server.nix  | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+Diff: https://github.com/kontron/python-ipmi/compare/0.5.3...0.5.4
 
-diff --git a/pkgs/applications/office/trilium/desktop.nix b/pkgs/applications/office/trilium/desktop.nix
-index 03e88a7816d6..e48355660cb2 100644
---- a/pkgs/applications/office/trilium/desktop.nix
-+++ b/pkgs/applications/office/trilium/desktop.nix
-@@ -6,13 +6,13 @@
- 
- let
-   pname = "trilium-desktop";
--  version = "0.58.7";
-+  version = "0.58.8";
- 
-   linuxSource.url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.tar.xz";
--  linuxSource.sha256 = "1xr8fx5m6p9z18al1iigf45acn7b69vhbc6z6q1v933bvkwry16c";
-+  linuxSource.sha256 = "03v4a135brj2z1gj2y611pi7szfhr62xxj0qhki0mychypvdfx7i";
- 
-   darwinSource.url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-mac-x64-${version}.zip";
--  darwinSource.sha256 = "1khywd77j4f745fvxln01li8qxnhlqqsirhm75kbi24bxlcpxfpa";
-+  darwinSource.sha256 = "0ncf2cl62hn2ja72fw10s40rzkgcwy77ggs29zpgjjlp9hkk3v8q";
- 
-   meta = metaCommon // {
-     mainProgram = "trilium";
-diff --git a/pkgs/applications/office/trilium/server.nix b/pkgs/applications/office/trilium/server.nix
-index 349ae7f4c331..78bae4f4655b 100644
---- a/pkgs/applications/office/trilium/server.nix
-+++ b/pkgs/applications/office/trilium/server.nix
-@@ -3,8 +3,8 @@
- 
- let
-   serverSource.url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-server-${version}.tar.xz";
--  serverSource.sha256 = "0xr474z7wz0z4rqvk5rhv6xh51mdysr8zw86fs8fk7av0fdqxyka";
--  version = "0.58.7";
-+  serverSource.sha256 = "0mkbmb26y99rc22bpxlc3gdgv84rj7wvsva741gw2z0cb3jh4ziv";
-+  version = "0.58.8";
- in stdenv.mkDerivation rec {
-   pname = "trilium-server";
-   inherit version;
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216832
+base-commit: 2abea38e0824edd57a3dcfe02f84e09a3a3734c5
