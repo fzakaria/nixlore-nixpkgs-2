@@ -1,26 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-render-docs: use multiprocessing for options
-Date: Fri, 17 Feb 2023 22:25:52 +0000
-Message-ID: <216333.rc1110418095@nixpkgs.nixlore.dev>
-In-Reply-To: <216333.patch.9430bdf722fd@nixpkgs.nixlore.dev>
-References: <216333@nixpkgs.nixlore.dev> <216333.patch.9430bdf722fd@nixpkgs.nixlore.dev>
+Date: Fri, 17 Feb 2023 22:33:45 +0000
+Message-ID: <216333.rc1110421899@nixpkgs.nixlore.dev>
+In-Reply-To: <216333.rc1110417501@nixpkgs.nixlore.dev>
+References: <216333@nixpkgs.nixlore.dev> <216333.rc1110417501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216333#discussion_r1110418095
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216333#discussion_r1110421899
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/options.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/options.py
 > @@ -148,15 +151,36 @@ def _convert_one(self, option: dict[str, Any]) -> list[str]:
+> [...]
+>      def _render_option(self, name: str, option: dict[str, Any]) -> RenderedOption:
+>          try:
+>              return RenderedOption(option['loc'], self._convert_one(option))
+>          except Exception as e:
+>              raise Exception(f"Failed to render option {name}") from e
 >  
->          return [ l for part in blocks for l in part ]
->  
-> +    # this could return a TState parameter, but that does not allow dependent types and
-> +    # will cause headaches when using BaseConverter as a type bound anywhere. Any is the
-> +    # next best thing we can use, and since this is internal it will be mostly safe.
-> +    @abstractmethod
-> +    def _prepare_fork(self) -> Any: raise NotImplementedError()
+> +    @classmethod
+> +    def _init_parallel_render(cls, arg: Any) -> Any:
 
-Maybe something `_prepare_args_for_fork_initializer`?
+you're right. probably a relic of previous, more complicated ways of doing this.
