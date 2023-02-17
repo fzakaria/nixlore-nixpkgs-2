@@ -1,20 +1,27 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-fonts: split into 1618 packages
-Date: Fri, 17 Feb 2023 15:27:27 +0000
-Message-ID: <215335.c1434805112@nixpkgs.nixlore.dev>
-In-Reply-To: <215335@nixpkgs.nixlore.dev>
-References: <215335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] `rover` 0.5.1 -> 0.11.0, with darwin support
+Date: Fri, 17 Feb 2023 15:34:17 +0000
+Message-ID: <215180.rc1109986754@nixpkgs.nixlore.dev>
+In-Reply-To: <215180.patch.db8170d30796@nixpkgs.nixlore.dev>
+References: <215180@nixpkgs.nixlore.dev> <215180.patch.db8170d30796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215335#issuecomment-1434805112
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215180#discussion_r1109986754
+X-GitHub-Login: ivanbrennan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no package needs all the fonts
+> diff --git a/pkgs/development/tools/rover/default.nix b/pkgs/development/tools/rover/default.nix
+> @@ -3,32 +3,47 @@
+> [...]
+> -    sha256 = "sha256-wBHMND/xpm9o7pkWMUj9lEtEkzy3mX+E4Dt7qDn6auY=";
+> +    sha256 = "sha256-Ei6EeM0+b3EsMoRo38nHO79onT9Oq/cfbiCZhyDYQrc=";
+>    };
+>  
+> -  cargoSha256 = "sha256-n0R2MdAYGsOsYt4x1N1KdGvBZYTALyhSzCGW29bnFU4=";
+> +  cargoSha256 = "sha256-+iDU8LPb7P4MNQ8MB5ldbWq4wWRcnbgOmSZ93Z//5O0=";
+> +
+> +  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [
 
-so we could remove 99% and add a `add-font-family.sh` script (similar to `update.sh`)
-which would fetch checksums of TTF files, and add the font to `srcs.nix`
-
-fetching TTF files is more efficient than sparse checkout
+Why is openssl needed?
