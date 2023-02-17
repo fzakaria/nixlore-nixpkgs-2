@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-render-docs: use multiprocessing for options
-Date: Fri, 17 Feb 2023 20:52:31 +0000
-Message-ID: <216333.rc1110345575@nixpkgs.nixlore.dev>
-In-Reply-To: <216333.patch.9430bdf722fd@nixpkgs.nixlore.dev>
-References: <216333@nixpkgs.nixlore.dev> <216333.patch.9430bdf722fd@nixpkgs.nixlore.dev>
+Date: Fri, 17 Feb 2023 20:57:14 +0000
+Message-ID: <216333.rc1110350960@nixpkgs.nixlore.dev>
+In-Reply-To: <216333.rc1110345575@nixpkgs.nixlore.dev>
+References: <216333@nixpkgs.nixlore.dev> <216333.rc1110345575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216333#discussion_r1110345575
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216333#discussion_r1110350960
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,20 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        if not state:
 > +            state.append(cls.state_fn(cls.state_arg))
 
-Ugh, TIL:
-
-```python
-def foo(state = []):
-    print(state)
-    state.append(5)
-
-foo()
-foo()
-```
-
-```
-[]
-[5]
-```
-
-That’s just evil.
+it is. very useful for *exactly* this kind of hack though. wouldn't even be necessary if multiprocessing.Pool didn't get into an infinite loop if the passed initializer throws ... :unamused:
