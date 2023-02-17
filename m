@@ -1,39 +1,42 @@
-From: "Bheesham Persaud" <me@bheesham.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] publicsuffix-list: unstable-2021-09-03 -> unstable-2023-02-16
-Date: Fri, 17 Feb 2023 00:08:41 +0000
-Message-ID: <216725.patch.c41884241c0a@nixpkgs.nixlore.dev>
-In-Reply-To: <216725@nixpkgs.nixlore.dev>
-References: <216725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.elastic-apm: 6.14.0 -> 6.15.0
+Date: Fri, 17 Feb 2023 00:17:23 +0000
+Message-ID: <216726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216725/commits/c41884241c0ac8973a4be5b54925c7f7b21e46dd
-X-GitHub-Login: bheesham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216726
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/publicsuffix-list/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/elastic/apm-agent-python/releases/tag/v6.15.0
 
-diff --git a/pkgs/data/misc/publicsuffix-list/default.nix b/pkgs/data/misc/publicsuffix-list/default.nix
-index 063e120d3c4b..9c6a5029d0c4 100644
---- a/pkgs/data/misc/publicsuffix-list/default.nix
-+++ b/pkgs/data/misc/publicsuffix-list/default.nix
-@@ -2,13 +2,13 @@
- 
- let
-   pname = "publicsuffix-list";
--  version = "2021-09-03";
-+  version = "2023-02-16";
- in fetchFromGitHub {
-   name = "${pname}-${version}";
-   owner = "publicsuffix";
-   repo = "list";
--  rev = "2533d032871e1ef1f410fc0754b848d4587c8021";
--  sha256 = "sha256-Q8uIXM1CMu8dlWcVoL17M1XRGu3kG7Y7jpx0oHQh+2I=";
-+  rev = "8ec4d3049fe139f92937b6137155c33b81dcaf18";
-+  sha256 = "sha256-wA8zk0iADFNP33veIf+Mfx22zdMzHsMNWEizMp1SnuA=";
- 
-   postFetch = ''
-     install -Dm0444 $out/public_suffix_list.dat $out/tests/test_psl.txt -t $out/share/publicsuffix
+###### Description of changes
+
+Remove asynctest. Related #216168
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216726
+base-commit: e95204260063aa90718a94eaccac3591a5c64469
