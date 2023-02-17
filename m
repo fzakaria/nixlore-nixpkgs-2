@@ -1,15 +1,26 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] posteid-seed-extractor: init at unstable-23-02-2022
-Date: Fri, 17 Feb 2023 10:26:34 +0000
-Message-ID: <216218.merged.1676629594@nixpkgs.nixlore.dev>
-In-Reply-To: <216218@nixpkgs.nixlore.dev>
-References: <216218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: publish sbom of rust dependencies
+Date: Fri, 17 Feb 2023 10:43:52 +0000
+Message-ID: <216355.rc1109610415@nixpkgs.nixlore.dev>
+In-Reply-To: <216355.rc1106355746@nixpkgs.nixlore.dev>
+References: <216355@nixpkgs.nixlore.dev> <216355.rc1106355746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216218
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216355#discussion_r1109610415
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16415ac875d2abee1f11b1f263d4407abf2bc75b.
+> diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+> @@ -154,7 +155,28 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
+>  
+>    strictDeps = true;
+>  
+> -  passthru = { inherit cargoDeps; } // (args.passthru or {});
+> +  passthru = {
+> +    inherit cargoDeps;
+> +    sbom = stdenv.mkDerivation {
+> +      name = "${name}-sbom.json";
+
+According to the contributing guide, every package should use pname+version.
