@@ -1,17 +1,24 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: fix impurities for Zig compiler and Zig outputs
-Date: Fri, 17 Feb 2023 13:05:19 +0000
-Message-ID: <214440.c1434625621@nixpkgs.nixlore.dev>
-In-Reply-To: <214440@nixpkgs.nixlore.dev>
-References: <214440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: don't reference build bash & disallowedReferences nativeBuildInputs & cross to passthru.tests
+Date: Fri, 17 Feb 2023 14:02:22 +0000
+Message-ID: <214207.rc1109853317@nixpkgs.nixlore.dev>
+In-Reply-To: <214207.patch.1db242213092@nixpkgs.nixlore.dev>
+References: <214207@nixpkgs.nixlore.dev> <214207.patch.1db242213092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214440#issuecomment-1434625621
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214207#discussion_r1109853317
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @strager, please see https://github.com/NixOS/nixpkgs/pull/214440#issuecomment-1421655194 and the surrounding discussion for ideas with regards to the problem of what the compiler outputs. Do you have any thoughts on the matter?
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -695,6 +699,10 @@ stdenv.mkDerivation {
+>      mv $out/dont-strip-me $out/lib/systemd/boot/efi
+>    '';
+>  
+> +  disallowedReferences = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform)
+> +    # 'or p' is for manually specified buildPackages as they dont have __spliced
+> +    (builtins.map (p: p.__spliced.buildHost or p) finalAttrs.nativeBuildInputs);
 
-(Lastly, [I was waiting until some time passed](https://github.com/NixOS/nixpkgs/pull/214440#issuecomment-1423471493) before submitting my own PR with just the Zig compiler fix as a courtesy towards you for starting this work, but I assume the author of the other PR didn't see that there was a discussion here -- sorry about that.)
+A bit odd we have to interact with `__spliced` directly here, but ugh, fair enough. Thanks for fixing!
