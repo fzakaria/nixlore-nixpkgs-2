@@ -1,37 +1,115 @@
-From: "ruby0b" <ruby0b@users.noreply.github.com>
+From: "ruby0b" <106119328+ruby0b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ruff-lsp: init at 0.0.18
-Date: Fri, 17 Feb 2023 18:39:40 +0000
-Message-ID: <216841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.ruff: init at 0.0.244
+Date: Fri, 17 Feb 2023 18:39:41 +0000
+Message-ID: <216841.patch.d1491d0199c0@nixpkgs.nixlore.dev>
+In-Reply-To: <216841@nixpkgs.nixlore.dev>
+References: <216841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216841/commits/d1491d0199c0f3990563b01fc95de73f3ac75468
 X-GitHub-Login: ruby0b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-A Language Server Protocol implementation for Ruff: https://github.com/charliermarsh/ruff-lsp
-
-I had to package the ruff python "library" (useless python package building the actual rust program using maturin) as well even though ruff itself is [already in nixpkgs](https://github.com/NixOS/nixpkgs/blob/2abea38e0824edd57a3dcfe02f84e09a3a3734c5/pkgs/development/tools/ruff/default.nix).
-This is because ruff-lsp [depends on the python package of ruff](https://github.com/charliermarsh/ruff-lsp/blob/7ae1a6ebde33453214481e8af2554afbd087bba6/pyproject.toml#L38) to ensure that the rust binary is installed when using pip.
-
-This means that the ruff repo/cargo package is now referenced in 2 separate packages, [ruff](https://github.com/NixOS/nixpkgs/blob/2abea38e0824edd57a3dcfe02f84e09a3a3734c5/pkgs/development/tools/ruff/default.nix#L10-L20) and [pythonPackages.ruff](https://github.com/ruby0b/nixpkgs/blob/000babf8839c07aecd191ddaed2edf8755481538/pkgs/development/python-modules/ruff/default.nix#L26-L30).
-I am unsure if this is a problem.
-If it is then it would of course be possible to define ruff as `ruff = with python3Packages; toPythonApplication ruff;` since the binary should be the same anyway (except that the pythonPackages one is [stripped](https://github.com/charliermarsh/ruff/blob/5c987874c48e6ed5d0ef7f9a09c4cb1940bd4018/pyproject.toml#L48)).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216841
-base-commit: 958dbd6c08c7e276451704409ebc7cb0d8bc94c7
+ maintainers/maintainer-list.nix               |  5 ++
+ .../python-modules/ruff/default.nix           | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ruff/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ff7d1a669179..52b1a5ae7c27 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12800,6 +12800,11 @@
+     githubId = 61306;
+     name = "Rene Treffer";
+   };
++  ruby0b = {
++    github = "ruby0b";
++    githubId = 106119328;
++    name = "ruby0b";
++  };
+   rumpelsepp = {
+     name = "Stefan Tatschner";
+     email = "stefan@rumpelsepp.org";
+diff --git a/pkgs/development/python-modules/ruff/default.nix b/pkgs/development/python-modules/ruff/default.nix
+new file mode 100644
+index 000000000000..5a37d147be0a
+--- /dev/null
++++ b/pkgs/development/python-modules/ruff/default.nix
+@@ -0,0 +1,59 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, rustPlatform
++, stdenv
++, darwin
++, fetchFromGitHub
++, installShellFiles
++}:
++
++buildPythonPackage rec {
++  pname = "ruff";
++  version = "0.0.244";
++
++  disabled = pythonOlder "3.7";
++
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "charliermarsh";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-oQBNVs7hoiXNqz5lYq5YNKHfpQ/c8LZAvNvtFqpTM2E=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-61kypAXWfUZLfTbSp+b0gCKwuWtxAYVtKIwfVOcJ2o8=";
++  };
++
++  nativeBuildInputs = [
++    installShellFiles
++  ] ++ (with rustPlatform; [
++    cargoSetupHook
++    maturinBuildHook
++    rust.cargo
++    rust.rustc
++  ]);
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.CoreServices
++  ];
++
++  postInstall = ''
++    installShellCompletion --cmd ruff \
++      --bash <($out/bin/ruff generate-shell-completion bash) \
++      --fish <($out/bin/ruff generate-shell-completion fish) \
++      --zsh <($out/bin/ruff generate-shell-completion zsh)
++  '';
++
++  meta = with lib; {
++    description = "Python library wrapping ruff, an extremely fast Python linter";
++    homepage = "https://github.com/charliermarsh/ruff";
++    changelog = "https://github.com/charliermarsh/ruff/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ruby0b ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 22f1620332f7..ac51ac33c2a3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10235,6 +10235,8 @@ self: super: with self; {
+ 
+   rubymarshal = callPackage ../development/python-modules/rubymarshal { };
+ 
++  ruff = callPackage ../development/python-modules/ruff { };
++
+   ruffus = callPackage ../development/python-modules/ruffus { };
+ 
+   runway-python = callPackage ../development/python-modules/runway-python { };
