@@ -1,17 +1,17 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-valgrind: 2.1.0 -> 2.1.1
-Date: Fri, 17 Feb 2023 11:43:36 +0000
-Message-ID: <216773.r1303262578@nixpkgs.nixlore.dev>
-In-Reply-To: <216773@nixpkgs.nixlore.dev>
-References: <216773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docs: Building a stdenv package in nix-shell
+Date: Fri, 17 Feb 2023 11:51:49 +0000
+Message-ID: <216650.c1434532268@nixpkgs.nixlore.dev>
+In-Reply-To: <216650@nixpkgs.nixlore.dev>
+References: <216650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216773#pullrequestreview-1303262578
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216650#issuecomment-1434532268
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+https://discourse.nixos.org/t/tweag-nix-dev-update-44/25546/1
