@@ -1,38 +1,55 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hologram: 1.2.1 -> 1.3
-Date: Fri, 17 Feb 2023 03:45:19 +0000
-Message-ID: <216741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hologram: 1.2.1 -> 1.3
+Date: Fri, 17 Feb 2023 03:45:20 +0000
+Message-ID: <216741.patch.f1ce9607fe91@nixpkgs.nixlore.dev>
+In-Reply-To: <216741@nixpkgs.nixlore.dev>
+References: <216741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216741/commits/f1ce9607fe917cd768e4fac278d9c31e9da9ac99
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216741
-base-commit: dcd759fe65b0c85dc60a0c9d3cb7d071d44a973f
+ pkgs/tools/security/hologram/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/hologram/default.nix b/pkgs/tools/security/hologram/default.nix
+index 8f5e48ee37ec..1a7e45c8024d 100644
+--- a/pkgs/tools/security/hologram/default.nix
++++ b/pkgs/tools/security/hologram/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "hologram";
+-  version = "1.2.1";
++  version = "1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "AdRoll";
+     repo = "hologram";
+     rev = version;
+-    sha256 = "sha256-rdV/oVo+M5ALyU3a3XlA4kt+TLg0Rnr7/qDyZ9iuIb4=";
++    hash = "sha256-b65mplfDuwk8lEfJLKBY7BF0yGRksxHjwbEW6A7moo4=";
+   };
+ 
+   postPatch = ''
+@@ -17,14 +17,14 @@ buildGoModule rec {
+     rm -f agent/metadata_service_test.go server/persistent_ldap_test.go server/server_test.go
+   '';
+ 
+-  vendorSha256 = "sha256-pEYMpBiNbq5eSDiFT+9gMjGHDeTzWIej802Zz6Xtays=";
++  vendorHash = "sha256-HI5+02qSQVLy6ZKaFjy1bWtvVk5bqMBg1umu2ic5HuY=";
+ 
+   ldflags = [ "-s" "-w" ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/AdRoll/hologram/";
+     description = "Easy, painless AWS credentials on developer laptops";
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ aaronjheng ];
+     license = licenses.asl20;
+   };
+ }
