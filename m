@@ -1,15 +1,15 @@
-From: "reedrw" <reedrw@users.noreply.github.com>
+From: "sanderhollaar" <sanderhollaar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: p7zip source is gone
-Date: Fri, 17 Feb 2023 16:28:34 +0000
-Message-ID: <216766.c1434881149@nixpkgs.nixlore.dev>
-In-Reply-To: <216766@nixpkgs.nixlore.dev>
-References: <216766@nixpkgs.nixlore.dev>
+Subject: Re: `authenticator-4.1.6`: Failed to retrieve template child
+Date: Fri, 17 Feb 2023 16:53:52 +0000
+Message-ID: <216770.c1434912211@nixpkgs.nixlore.dev>
+In-Reply-To: <216770@nixpkgs.nixlore.dev>
+References: <216770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216766#issuecomment-1434881149
-X-GitHub-Login: reedrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216770#issuecomment-1434912211
+X-GitHub-Login: sanderhollaar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What commit are you having the issue from? it works for me at https://github.com/NixOS/nixpkgs/commit/9657e4f57ca49e2647353f9d5876b704ca640774
+I was looking at fractal-next as well, and found possibly related https://github.com/gtk-rs/gtk4-rs/issues/1201 - _[HELP] "Failed to retrieve template child" for Rust 1.67.0-nightly_ - Dec 4, 2022 - closed with _Fixed in 0.5.3_ a day later.
