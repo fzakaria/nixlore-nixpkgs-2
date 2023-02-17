@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eartag: 0.3.1 -> 0.3.2
-Date: Fri, 17 Feb 2023 11:24:24 +0000
-Message-ID: <216756.r1303222971@nixpkgs.nixlore.dev>
+Date: Fri, 17 Feb 2023 11:24:31 +0000
+Message-ID: <216756.merged.1676633071@nixpkgs.nixlore.dev>
 In-Reply-To: <216756@nixpkgs.nixlore.dev>
 References: <216756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216756#pullrequestreview-1303222971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216756
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 4f1cb092da8bc3de8ee9d48c31c5f7f566d47e4e.
