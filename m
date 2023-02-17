@@ -1,20 +1,15 @@
-From: "WhiteBlackGoose" <WhiteBlackGoose@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discussion: General Global DotNet Tools Mechanism
-Date: Fri, 17 Feb 2023 18:42:46 +0000
-Message-ID: <216285.c1435087771@nixpkgs.nixlore.dev>
-In-Reply-To: <216285@nixpkgs.nixlore.dev>
-References: <216285@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: embree 3.13.5
+Date: Fri, 17 Feb 2023 18:51:52 +0000
+Message-ID: <216390.c1435096307@nixpkgs.nixlore.dev>
+In-Reply-To: <216390@nixpkgs.nixlore.dev>
+References: <216390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216285#issuecomment-1435087771
-X-GitHub-Login: WhiteBlackGoose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216390#issuecomment-1435096307
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And even shorter repo if `dotnet-tool.nix` is located in the same place as for me `/etc/nixos/envs`:
-```nix
-nix-shell -p "let dt = callPackage "/etc/nixos/envs/dotnet-tool.nix" {}; in dt.combineTools pkgs.dotnet-sdk_7 [ dt.tools.dotnet-repl ]"
-```
-
-That doesn't even put dotnet package in $PATH, so it could be used for normal packages, basically, without dotnet in sight.
+https://github.com/NixOS/nixpkgs/pull/216842 cmake is such a mess, why don't they just use pkg-config as that seems to be the best dependency finding system
