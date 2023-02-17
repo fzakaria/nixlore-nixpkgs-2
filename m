@@ -1,17 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: fix impurities for Zig compiler and Zig outputs
-Date: Fri, 17 Feb 2023 10:01:27 +0000
-Message-ID: <214440.c1434409206@nixpkgs.nixlore.dev>
-In-Reply-To: <214440@nixpkgs.nixlore.dev>
-References: <214440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin: pin flask-babel to fix build failure
+Date: Fri, 17 Feb 2023 10:22:04 +0000
+Message-ID: <214311.rc1109580634@nixpkgs.nixlore.dev>
+In-Reply-To: <214311.rc1097938968@nixpkgs.nixlore.dev>
+References: <214311@nixpkgs.nixlore.dev> <214311.rc1097938968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214440#issuecomment-1434409206
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214311#discussion_r1109580634
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it ready to merge? All tests are passing.
+> diff --git a/pkgs/tools/admin/pgadmin/default.nix b/pkgs/tools/admin/pgadmin/default.nix
+> @@ -74,6 +75,17 @@ let
+> [...]
+> +      version = "2.0.0";
+> +      src = fetchPypi {
+> +        inherit pname version;
+> +        sha256 = "f9faf45cdb2e1a32ea2ec14403587d4295108f35017a7821a2b1acb8cfd9257d";
+> +      };
+> +      nativeBuildInputs = [ ];
+> +      format = "setuptools";
+> +      outputs = [ "out" ];
 
-Is it ready to merge? All tests are passing.
+Didn't know that, then it is necessary.
