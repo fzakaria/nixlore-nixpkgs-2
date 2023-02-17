@@ -1,83 +1,46 @@
-From: "Chris Roberts" <chris.roberts@flightaware.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] supercronic: init at 0.2.27
-Date: Fri, 17 Feb 2023 05:11:55 +0000
-Message-ID: <216746.patch.4a6ce1efede1@nixpkgs.nixlore.dev>
-In-Reply-To: <216746@nixpkgs.nixlore.dev>
-References: <216746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] clippy: fix on darwin
+Date: Fri, 17 Feb 2023 05:15:38 +0000
+Message-ID: <216747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216746/commits/4a6ce1efede1f89a857e0cc514d5d11e56621527
-X-GitHub-Login: NasaGeek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216747
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A handy cron-alike that is well-suited for running in a container for
-the following reasons:
-* Does not daemonize by default
-* Preserves container environment for crontab
-* Runs as non-root
-* Logs crontab output to stdout
----
- pkgs/tools/system/supercronic/default.nix | 38 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/tools/system/supercronic/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/system/supercronic/default.nix b/pkgs/tools/system/supercronic/default.nix
-new file mode 100644
-index 000000000000..3b3f285a0865
---- /dev/null
-+++ b/pkgs/tools/system/supercronic/default.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, python3
-+, bash
-+, coreutils
-+}:
-+
-+buildGoModule rec {
-+  pname = "supercronic";
-+  version = "0.2.27";
-+
-+  src = fetchFromGitHub {
-+    owner = "aptible";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-sgKvE8Ze2qKPgdaAwN1sB0wX7k5VRx8+llkT54xXvrM=";
-+  };
-+
-+  vendorHash = "sha256-j1iduvu+dKmhvPN8pe50fGQU5cC9N3gfoMh9gSQDbf8=";
-+
-+  excludedPackages = [ "cronexpr/cronexpr" ];
-+
-+  nativeCheckInputs = [ python3 bash coreutils ];
-+
-+  postConfigure = ''
-+    # There are tests that set the shell to various paths
-+    substituteInPlace cron/cron_test.go --replace /bin/sh ${bash}/bin/sh
-+    substituteInPlace cron/cron_test.go --replace /bin/false ${coreutils}/bin/false
-+  '';
-+
-+  meta = with lib; {
-+    description = "Cron tool designed for use in containers";
-+    homepage = "https://github.com/aptible/supercronic";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ nasageek ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5ce382334eff..da0bbed15f31 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1566,6 +1566,8 @@ with pkgs;
- 
-   steamtinkerlaunch = callPackage ../tools/games/steamtinkerlaunch {};
- 
-+  supercronic = callPackage ../tools/system/supercronic { };
-+
-   supermin = callPackage ../tools/virtualization/supermin { };
- 
-   sx-go = callPackage ../tools/security/sx-go { };
+For whatever reason, on Darwin, `clippy-driver` has always pointed to
+RPATH for `rustc_driver`, requiring us to add `${rustc}/lib` to RPATH
+during fixup with `install_name_tool`. I wish I knew why (the linker
+arguments rustc passes are sane), and I wish I knew why this didn't
+occur on Linux. Either way, this is now required for `cargo-clippy` to
+run, so let's do the same thing for it until we get a better sense of
+what's going on here.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216747
+base-commit: 1c60c2a81301a3b4d07ebfc3cbf7dcee7344d67c
