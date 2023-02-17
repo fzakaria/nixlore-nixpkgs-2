@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-fonts: split into 1618 packages
-Date: Fri, 17 Feb 2023 14:33:00 +0000
-Message-ID: <215335.c1434731098@nixpkgs.nixlore.dev>
-In-Reply-To: <215335@nixpkgs.nixlore.dev>
-References: <215335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/imaginary: init
+Date: Fri, 17 Feb 2023 14:58:38 +0000
+Message-ID: <215222.rc1109930992@nixpkgs.nixlore.dev>
+In-Reply-To: <215222.rc1103909178@nixpkgs.nixlore.dev>
+References: <215222@nixpkgs.nixlore.dev> <215222.rc1103909178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215335#issuecomment-1434731098
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215222#discussion_r1109930992
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What other options do we have than over 1500 packages?
+> diff --git a/nixos/modules/services/networking/imaginary.nix b/nixos/modules/services/networking/imaginary.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +  cfg = config.services.imaginary;
+> +in {
+> +  options.services.imaginary = {
+> +    enable = mkEnableOption (mdDoc "imaginary image processing microservice");
+> +
+> +    address = mkOption {
+> +      type = types.str;
+> +      default = "";
+
+We can but what's the argument for one rather than the other?
