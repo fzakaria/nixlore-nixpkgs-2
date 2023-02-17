@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eartag: 0.3.1 -> 0.3.2
-Date: Fri, 17 Feb 2023 11:24:31 +0000
-Message-ID: <216756.merged.1676633071@nixpkgs.nixlore.dev>
-In-Reply-To: <216756@nixpkgs.nixlore.dev>
-References: <216756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faas-cli: 0.15.4 -> 0.15.9
+Date: Fri, 17 Feb 2023 11:27:09 +0000
+Message-ID: <216723.r1303228736@nixpkgs.nixlore.dev>
+In-Reply-To: <216723@nixpkgs.nixlore.dev>
+References: <216723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216723#pullrequestreview-1303228736
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f1cb092da8bc3de8ee9d48c31c5f7f566d47e4e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
