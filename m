@@ -1,56 +1,35 @@
-From: "camelpunch" <camelpunch@users.noreply.github.com>
+From: "Andrew Bruce" <me@andrewbruce.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] shuriken: init at 0.5.2
-Date: Fri, 17 Feb 2023 18:08:46 +0000
-Message-ID: <216837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: add andrewb
+Date: Fri, 17 Feb 2023 18:08:47 +0000
+Message-ID: <216837.patch.20ab3b5414c2@nixpkgs.nixlore.dev>
+In-Reply-To: <216837@nixpkgs.nixlore.dev>
+References: <216837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216837/commits/20ab3b5414c20d907dbf053bd02975b8e9420e65
 X-GitHub-Login: camelpunch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-A new derivation for [shuriken](https://github.com/rock-hopper/shuriken), an audio beat-slicer.
-
-This is my first nix contribution, and I'm new to nix. It's a Qt app, and I'm having great difficulty getting the plugin paths in order. I run into the `qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""` error when running the app, unless I explicitly set the `QT_QPA_PLATFORM_PLUGIN_PATH`, with something like:
-
-```
-QT_QPA_PLATFORM_PLUGIN_PATH="/nix/store/k306l2gzs92hwmjbmm0qwhg37w6nv0fk-qtbase-5.15.7-bin/lib/qt-5.15.7/plugins" shuriken
-```
-
-I've tried:
-
-- using the bare `mkDerivation` [as recommended in this part of the manual](https://hydra.nixos.org/build/96804884/download/1/nixpkgs/manual.html#sec-language-qt)
-- using `stdenv.mkDerivation` setting `qtWrapperArgs` to  `--set QT_QPA_PLATFORM_PLUGIN_PATH /nix/store/*qtbase*bin*/lib/qt-*/plugins/platforms` (even if  this worked, I realise I should be using a variable from another package, but don't know which - `qtbase` doesn't show up in the repl as a package?)
-- using `dontWrapQtApps` and various hooks
-
-All of the above attempts have failed to change the executable, and it continues to be  an apparently unwrapped binary file.
-
-Any help appreciated!
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216837
-base-commit: 2abea38e0824edd57a3dcfe02f84e09a3a3734c5
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 04658beb7f81..95b987e3c4cd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -920,6 +920,12 @@
+     githubId = 1079173;
+     name = "Andrew Dunham";
+   };
++  andrewb = {
++    email = "me@andrewbruce.net";
++    github = "camelpunch";
++    githubId = 141733;
++    name = "Andrew Bruce";
++  };
+   andrewchambers = {
+     email = "ac@acha.ninja";
+     github = "andrewchambers";
