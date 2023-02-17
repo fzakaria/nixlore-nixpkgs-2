@@ -1,40 +1,46 @@
-From: "1sixth" <1sixth@users.noreply.github.com>
+From: "1sixth" <1sixth@shinta.ro>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/polkit: set static gid for polkituser
-Date: Fri, 17 Feb 2023 12:18:53 +0000
-Message-ID: <216785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/polkit: set static gid for polkituser
+Date: Fri, 17 Feb 2023 12:18:54 +0000
+Message-ID: <216785.patch.e56db577a1f6@nixpkgs.nixlore.dev>
+In-Reply-To: <216785@nixpkgs.nixlore.dev>
+References: <216785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216785/commits/e56db577a1f69c02e80d8bc26d514c01a2c5cc61
 X-GitHub-Login: 1sixth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The comment said "polkitd doesn't need a group", but that's no longer the case since <https://github.com/NixOS/nixpkgs/pull/130522>.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+polkituser needs a group since https://github.com/NixOS/nixpkgs/pull/130522.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216785
-base-commit: d38506c5ffdf1469a0959bb6a69106b66a838f5d
+ nixos/modules/misc/ids.nix        | 2 +-
+ nixos/modules/security/polkit.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index a434932497d9..108ab5d4f318 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -392,7 +392,7 @@ in
+       tape = 25;
+       video = 26;
+       dialout = 27;
+-      #polkituser = 28; # currently unused, polkitd doesn't need a group
++      polkituser = 28;
+       utmp = 29;
+       # ddclient = 30; # converted to DynamicUser = true
+       davfs2 = 31;
+diff --git a/nixos/modules/security/polkit.nix b/nixos/modules/security/polkit.nix
+index de427ccb295b..903bbbcab072 100644
+--- a/nixos/modules/security/polkit.nix
++++ b/nixos/modules/security/polkit.nix
+@@ -113,7 +113,7 @@ in
+       group = "polkituser";
+     };
+ 
+-    users.groups.polkituser = {};
++    users.groups.polkituser.gid = config.ids.gids.polkituser;
+   };
+ 
+ }
