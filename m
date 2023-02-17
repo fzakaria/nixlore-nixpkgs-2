@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: fix cross
-Date: Fri, 17 Feb 2023 10:56:55 +0000
-Message-ID: <216596.merged.1676631415@nixpkgs.nixlore.dev>
-In-Reply-To: <216596@nixpkgs.nixlore.dev>
-References: <216596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docs: borg expects --rsh, not -rsh
+Date: Fri, 17 Feb 2023 11:01:59 +0000
+Message-ID: <216775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216596
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216775
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6936dd06b0a117ef0ca5e5af822b4e41bfca674.
+Small documentation typo fix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216775
+base-commit: 94a50428cd76ae16e11425ce080f7bc09c1fba5d
