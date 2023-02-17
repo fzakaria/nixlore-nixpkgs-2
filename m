@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/imaginary: init
-Date: Fri, 17 Feb 2023 10:44:35 +0000
-Message-ID: <215222.rc1109611286@nixpkgs.nixlore.dev>
-In-Reply-To: <215222.rc1103909178@nixpkgs.nixlore.dev>
-References: <215222@nixpkgs.nixlore.dev> <215222.rc1103909178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv: fixup #212642
+Date: Fri, 17 Feb 2023 11:51:40 +0000
+Message-ID: <215114.c1434532124@nixpkgs.nixlore.dev>
+In-Reply-To: <215114@nixpkgs.nixlore.dev>
+References: <215114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215222#discussion_r1109611286
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215114#issuecomment-1434532124
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/imaginary.nix b/nixos/modules/services/networking/imaginary.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +  cfg = config.services.imaginary;
-> +in {
-> +  options.services.imaginary = {
-> +    enable = mkEnableOption (mdDoc "imaginary image processing microservice");
-> +
-> +    address = mkOption {
-> +      type = types.str;
-> +      default = "";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Can we use ``[::1]``?
+https://discourse.nixos.org/t/tweag-nix-dev-update-44/25546/1
