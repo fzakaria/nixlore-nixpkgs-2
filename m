@@ -1,27 +1,25 @@
 From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-render-docs: use multiprocessing for options
-Date: Fri, 17 Feb 2023 20:57:14 +0000
-Message-ID: <216333.rc1110350960@nixpkgs.nixlore.dev>
-In-Reply-To: <216333.rc1110345575@nixpkgs.nixlore.dev>
-References: <216333@nixpkgs.nixlore.dev> <216333.rc1110345575@nixpkgs.nixlore.dev>
+Date: Fri, 17 Feb 2023 20:59:41 +0000
+Message-ID: <216333.rc1110354006@nixpkgs.nixlore.dev>
+In-Reply-To: <216333.rc1110322440@nixpkgs.nixlore.dev>
+References: <216333@nixpkgs.nixlore.dev> <216333.rc1110322440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216333#discussion_r1110350960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216333#discussion_r1110354006
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/parallel.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/parallel.py
-> @@ -0,0 +1,42 @@
-> [...]
-> +        (cls.fn, cls.state_fn, cls.state_arg) = args
-> +
-> +    @classmethod
-> +    def map(cls: Any, arg: Any, state: Any = []) -> Any:
-> +        # if a Pool initializer throws it'll just be retried, leading to endless loops.
-> +        # doing the proper initialization only on first use avoids this.
-> +        if not state:
-> +            state.append(cls.state_fn(cls.state_arg))
+> diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/options.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/options.py
+> @@ -148,15 +149,34 @@ def _convert_one(self, option: dict[str, Any]) -> list[str]:
+>  
+>          return [ l for part in blocks for l in part ]
+>  
+> +    # in the absence of a Self type we'll type both of these as Any.
+> +    # in 3.11 we get Self, at which point _prepare_fork can return a typevar and
+> +    # _finish_fork can return another, both bound by the deriving classes to
+> +    # (whatever) and Self.
 
-it is. very useful for *exactly* this kind of hack though. wouldn't even be necessary if multiprocessing.Pool didn't get into an infinite loop if the passed initializer throws ... :unamused:
+ah, nope, it's not having it. we can parametrize the state, but that will cause grief with the upcoming html renderer. just added comments about using Self at some point then :(
