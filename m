@@ -1,74 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.voluptuous-serialize: add changelog to meta
-Date: Fri, 17 Feb 2023 20:26:12 +0000
-Message-ID: <216861.patch.2f6ad8a3ce83@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.voluptuous-serialize: 2.5.0 -> 2.6.0
+Date: Fri, 17 Feb 2023 20:26:13 +0000
+Message-ID: <216861.patch.74563ad7428d@nixpkgs.nixlore.dev>
 In-Reply-To: <216861@nixpkgs.nixlore.dev>
 References: <216861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216861/commits/2f6ad8a3ce83fdc9e2d16779dcdc2877486e16cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216861/commits/74563ad7428d46962c025026b2f76d594085e2ec
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsupported Python releases
-- add myself as maintainer
-- adjust inputs
+Diff: https://github.com/home-assistant-libs/voluptuous-serialize/compare/refs/tags/2.5.0...2.6.0
+
+Changelog: https://github.com/home-assistant-libs/voluptuous-serialize/releases/tag/2.6.0
 ---
- .../voluptuous-serialize/default.nix          | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ .../python-modules/voluptuous-serialize/default.nix         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/voluptuous-serialize/default.nix b/pkgs/development/python-modules/voluptuous-serialize/default.nix
-index 2cb55c69cec7..108673bc5b92 100644
+index 108673bc5b92..1e2049360647 100644
 --- a/pkgs/development/python-modules/voluptuous-serialize/default.nix
 +++ b/pkgs/development/python-modules/voluptuous-serialize/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, isPy3k
-+, pythonOlder
- , pytestCheckHook
- , voluptuous
- }:
-@@ -9,8 +9,9 @@
+@@ -8,7 +8,7 @@
+ 
  buildPythonPackage rec  {
    pname = "voluptuous-serialize";
-   version = "2.5.0";
-+  format = "setuptools";
+-  version = "2.5.0";
++  version = "2.6.0";
+   format = "setuptools";
  
--  disabled = !isPy3k;
-+  disabled = pythonOlder "3.7";
- 
+   disabled = pythonOlder "3.7";
+@@ -16,8 +16,8 @@ buildPythonPackage rec  {
    src = fetchFromGitHub {
      owner = "home-assistant-libs";
-@@ -19,19 +20,23 @@ buildPythonPackage rec  {
-     sha256 = "sha256-8rWMz8tBanxHdU/F4HhBxxz3ltqbdRoP4JED2dmZfTk=";
+     repo = pname;
+-    rev = version;
+-    sha256 = "sha256-8rWMz8tBanxHdU/F4HhBxxz3ltqbdRoP4JED2dmZfTk=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-vvreXSQDkA3JkZpOKZqJgMRyObJX/cSR8r+A26h9fNE=";
    };
  
--  propagatedBuildInputs = [ voluptuous ];
-+  propagatedBuildInputs = [
-+    voluptuous
-+  ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
--    voluptuous
-   ];
- 
--  pythonImportsCheck = [ "voluptuous_serialize" ];
-+  pythonImportsCheck = [
-+    "voluptuous_serialize"
-+  ];
- 
-   meta = with lib; {
-+    description = "Convert Voluptuous schemas to dictionaries so they can be serialized";
-     homepage = "https://github.com/home-assistant-libs/voluptuous-serialize";
-+    changelog = "https://github.com/home-assistant-libs/voluptuous-serialize/releases/tag/${version}";
-     license = licenses.asl20;
--    description = "Convert Voluptuous schemas to dictionaries so they can be serialized";
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ fab ];
-   };
- }
+   propagatedBuildInputs = [
