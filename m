@@ -1,19 +1,15 @@
-From: "hardselius" <hardselius@users.noreply.github.com>
+From: "sloane-shark" <sloane-shark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steampipe: 0.16.4 -> 0.18.2
-Date: Thu, 16 Feb 2023 08:58:31 +0000
-Message-ID: <184053.c1432737062@nixpkgs.nixlore.dev>
-In-Reply-To: <184053@nixpkgs.nixlore.dev>
-References: <184053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add cabal-paths patch for ghc 9.2.x
+Date: Fri, 17 Feb 2023 18:03:19 +0000
+Message-ID: <184041.c1435046335@nixpkgs.nixlore.dev>
+In-Reply-To: <184041@nixpkgs.nixlore.dev>
+References: <184041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184053#issuecomment-1432737062
-X-GitHub-Login: hardselius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184041#issuecomment-1435046335
+X-GitHub-Login: sloane-shark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @ryantm What can we do to "get your bot to fix the patch issue", so to speak? sweat_smile
-> 
-> Fixing patches sounds hard. If you know some tool that does it automatically, we could try integrating it...
-
-It was only half-serious. I don't know of a specific tool but it sounds cool. Maybe posting a proper patch in the comments which gets picked up by the bot? Anyways, I think the last time we had a situation like this I couldn't push a patch to the PR.
+@domenkozar sorry, ended up being busier than i expected. i can spend some time now working on this. just double checking there haven't been any changes in nixpkgs or GHC recently that would affect how I should approach this
