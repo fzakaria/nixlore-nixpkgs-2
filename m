@@ -1,28 +1,44 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_webkitgtk:_2.38.4_=E2=86=92_2.38.5?=
-Date: Fri, 17 Feb 2023 14:19:08 +0000
-Message-ID: <216808@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk:_2.38.4_=E2=86=92_2.38.5?=
+Date: Fri, 17 Feb 2023 14:19:09 +0000
+Message-ID: <216808.patch.6ebfe7e1c28b@nixpkgs.nixlore.dev>
+In-Reply-To: <216808@nixpkgs.nixlore.dev>
+References: <216808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216808/commits/6ebfe7e1c28b7b702a90ebaa2ca97fa2f4a9e037
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 https://webkitgtk.org/2023/02/15/webkitgtk2.38.5-released.html
 https://webkitgtk.org/security/WSA-2023-0002.html
 
 CVE-2023-23529
-
-###### Things done
-
-- [x] Viewed `cmake` changes in [diff](https://salsa.debian.org/webkit-team/webkit/-/commit/a52b55ddc16d5.diff).
-- [x] [`configurePhase` runs](https://github.com/NixOS/nixpkgs/blob/a44f389aaef18a7d5435bbc6d9b0a01f17ad06dd/doc/stdenv/stdenv.chapter.md#building-a-stdenv-package-in-nix-shell-sec-building-stdenv-package-in-nix-shell).
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216808
-base-commit: 835425849185b3ca120c6abd5f1bdd6ff9f3f9f9
+ pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index fdefeb86a046..73073a6b7117 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -69,7 +69,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "webkitgtk";
+-  version = "2.38.4";
++  version = "2.38.5";
+   name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${if lib.versionAtLeast gtk3.version "4.0" then "5.0" else "4.${if lib.versions.major libsoup.version == "2" then "0" else "1"}"}";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+@@ -80,7 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-T0fqKaLU1fFe7z3J4tbG8Gfo3oY6P2RFXhzPlpPMHTY=";
++    hash = "sha256-QMIMQwIidN9Yk/IrEFT6iUw+6gVzibsIruCMWwuwwac=";
+   };
+ 
+   patches = lib.optionals stdenv.isLinux [
