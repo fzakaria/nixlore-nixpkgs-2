@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-render-docs: use multiprocessing for options
-Date: Fri, 17 Feb 2023 21:07:29 +0000
-Message-ID: <216333.rc1110363460@nixpkgs.nixlore.dev>
-In-Reply-To: <216333.patch.9430bdf722fd@nixpkgs.nixlore.dev>
-References: <216333@nixpkgs.nixlore.dev> <216333.patch.9430bdf722fd@nixpkgs.nixlore.dev>
+Date: Fri, 17 Feb 2023 21:11:40 +0000
+Message-ID: <216333.rc1110370176@nixpkgs.nixlore.dev>
+In-Reply-To: <216333.rc1110363460@nixpkgs.nixlore.dev>
+References: <216333@nixpkgs.nixlore.dev> <216333.rc1110363460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216333#discussion_r1110363460
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216333#discussion_r1110370176
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    def _prepare_fork(self) -> Any: raise NotImplementedError()
 > +    # this should return python 3.11's Self instead of Any to ensure that a prepare+finish
 
-Not returning `Any` any more.
+oop :facepalm:
