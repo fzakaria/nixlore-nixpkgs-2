@@ -1,39 +1,44 @@
-From: "Zhong Jianxin" <azuwis@gmail.com>
+From: "avakhrenev" <avakhrenev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pianotrans: 1.0 -> 1.0.1
-Date: Fri, 17 Feb 2023 07:49:44 +0000
-Message-ID: <216757.patch.830ddba077a9@nixpkgs.nixlore.dev>
-In-Reply-To: <216757@nixpkgs.nixlore.dev>
-References: <216757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redpanda: 22.3.11 -> 22.3.13
+Date: Fri, 17 Feb 2023 07:50:10 +0000
+Message-ID: <216758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216757/commits/830ddba077a93bd4177d7aafc394429d7d86d462
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216758
+X-GitHub-Login: avakhrenev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pianotrans/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Build `rpk` redpanda client from source.
 
-diff --git a/pkgs/applications/audio/pianotrans/default.nix b/pkgs/applications/audio/pianotrans/default.nix
-index 89e0716a0adc..e5848de03dac 100644
---- a/pkgs/applications/audio/pianotrans/default.nix
-+++ b/pkgs/applications/audio/pianotrans/default.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "pianotrans";
--  version = "1.0";
-+  version = "1.0.1";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "azuwis";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-6Otup1Yat1dBZdSoR4lDfpytUQ2RbDXC6ieo835Nw+U=";
-+    hash = "sha256-gRbyUQmPtGvx5QKAyrmeJl0stp7hwLBWwjSbJajihdE=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+Add `redpanda` server, which is also built from source. It works only on `linux` (because of [`dpdk`](https://github.com/spdk/spdk/issues/2#issuecomment-276127149) dependency), but on MacOS one can run redpanda via `rpk container start `.
+
+###### Description of changes
+
+[`redpanda 22.3.13` Release Notes](https://github.com/redpanda-data/redpanda/releases/tag/v22.3.13)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216758
+base-commit: 1668ab99ae518b071762f6ca2444a378028a7450
