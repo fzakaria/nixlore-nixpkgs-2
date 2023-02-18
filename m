@@ -1,37 +1,27 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "wraithm" <wraithm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_scala:_3.2.0_=E2=86=92_3.2.2?=
-Date: Sat, 18 Feb 2023 02:24:10 +0000
-Message-ID: <216906.patch.57283500506e@nixpkgs.nixlore.dev>
-In-Reply-To: <216906@nixpkgs.nixlore.dev>
-References: <216906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grafana-dash-n-grab: init at 0.3.1
+Date: Sat, 18 Feb 2023 02:25:05 +0000
+Message-ID: <216905.rc1110512836@nixpkgs.nixlore.dev>
+In-Reply-To: <216905.patch.92b71b5be970@nixpkgs.nixlore.dev>
+References: <216905@nixpkgs.nixlore.dev> <216905.patch.92b71b5be970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216906/commits/57283500506eff05bd7dc4244e21ca3cb2643416
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216905#discussion_r1110512836
+X-GitHub-Login: wraithm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/scala/bare.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/monitoring/grafana-dash-n-grab/default.nix b/pkgs/servers/monitoring/grafana-dash-n-grab/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X main.Version=${version}"
+> +    "-X github.com/esnet/gdg/version.GitCommit=${src.rev}"
+> +  ];
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/development/compilers/scala/bare.nix b/pkgs/development/compilers/scala/bare.nix
-index 1914156e59d6..0bcfe7bef7c4 100644
---- a/pkgs/development/compilers/scala/bare.nix
-+++ b/pkgs/development/compilers/scala/bare.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, makeWrapper, jre, ncurses }:
- 
- stdenv.mkDerivation rec {
--  version = "3.2.0";
-+  version = "3.2.2";
-   pname = "scala-bare";
- 
-   src = fetchurl {
-     url = "https://github.com/lampepfl/dotty/releases/download/${version}/scala3-${version}.tar.gz";
--    sha256 = "sha256-GUvQMICPb8feCDv9fHUjDXGa7cIPPLdWLcZdGLShcng=";
-+    hash = "sha256-t8Xt70LozePoDXE3IHejWOTWCEYcOZytRDKz/QxgmZg=";
-   };
- 
-   propagatedBuildInputs = [ jre ncurses.dev ] ;
+The test suite tries to communicate with a running version of grafana locally... It fails if you don't have grafana running.
