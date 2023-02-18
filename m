@@ -1,17 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] tbb: Split into tbb_2020_3 and tbb_2021_8
-Date: Sat, 18 Feb 2023 18:12:30 +0000
-Message-ID: <215689.c1435731136@nixpkgs.nixlore.dev>
-In-Reply-To: <215689@nixpkgs.nixlore.dev>
-References: <215689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: remove issue #56943 workarounds
+Date: Sat, 18 Feb 2023 18:12:58 +0000
+Message-ID: <215715.merged.1676743978@nixpkgs.nixlore.dev>
+In-Reply-To: <215715@nixpkgs.nixlore.dev>
+References: <215715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689#issuecomment-1435731136
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215715
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I followed the rebase instructions, but somehow everything is messed up. That is not intentional!
-
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging
+Merged into staging as cdcca1cdcdbc57fcb0ec2c523236d1e0ad9a7826.
