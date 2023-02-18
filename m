@@ -1,55 +1,42 @@
-From: "Philipp Schuster" <phip1611@gmail.com>
+From: "sielicki" <sielicki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ttfb: cleanup
-Date: Sat, 18 Feb 2023 19:23:21 +0000
-Message-ID: <216995.patch.dc17f0ae4eaa@nixpkgs.nixlore.dev>
-In-Reply-To: <216995@nixpkgs.nixlore.dev>
-References: <216995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.asyncssh: unbroken on darwin
+Date: Sat, 18 Feb 2023 19:27:11 +0000
+Message-ID: <216996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216995/commits/dc17f0ae4eaab11f4f7d07d4578a15de3159743b
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216996
+X-GitHub-Login: sielicki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ttfb/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/ttfb/default.nix b/pkgs/development/tools/ttfb/default.nix
-index a3b8898eacf4..abfc5440734c 100644
---- a/pkgs/development/tools/ttfb/default.nix
-+++ b/pkgs/development/tools/ttfb/default.nix
-@@ -13,10 +13,10 @@ rustPlatform.buildRustPackage rec {
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-o7kzQ8jtAqDwTUPtjeNqgotxREeWl7jQG+EDrYWJL/Q=";
-+    hash = "sha256-o7kzQ8jtAqDwTUPtjeNqgotxREeWl7jQG+EDrYWJL/Q=";
-   };
- 
--  cargoSha256 = "sha256-ayyYrrFDVOYVjVo5TLaRn2mvmywe5BjQ7kRVV2r0iK8=";
-+  cargoHash = "sha256-ayyYrrFDVOYVjVo5TLaRn2mvmywe5BjQ7kRVV2r0iK8=";
- 
-   # The bin feature activates all dependencies of the binary. Otherwise,
-   # only the library is build.
-@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage rec {
-     darwin.apple_sdk.frameworks.Security
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "CLI-Tool to measure the TTFB (time to first byte) of HTTP(S) requests";
-     longDescription = ''
-       This crate measures the times of DNS lookup, TCP connect, TLS handshake, and HTTP's TTFB
-@@ -38,8 +38,8 @@ rustPlatform.buildRustPackage rec {
-     '';
-     homepage = "https://github.com/phip1611/ttfb";
-     changelog = "https://github.com/phip1611/ttfb/blob/v${version}/CHANGELOG.md";
--    license = with licenses; [ mit ];
--    maintainers = with maintainers; [ phip1611 ];
-+    license = with lib.licenses; [ mit ];
-+    maintainers = with lib.maintainers; [ phip1611 ];
-   };
- }
- 
+Marked as broken via bulk commit: 65db3b1
+
+Found to build, pass tests, and function properly on darwin-x86_64.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216996
+base-commit: 5a83c39a2e52d53080528a30c77db8f5af341e58
