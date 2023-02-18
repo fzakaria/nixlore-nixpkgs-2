@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.check-manifest: 0.48 -> 0.49
-Date: Sat, 18 Feb 2023 00:03:04 +0000
-Message-ID: <216139.merged.1676678584@nixpkgs.nixlore.dev>
-In-Reply-To: <216139@nixpkgs.nixlore.dev>
-References: <216139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparrow: 1.7.1 -> 1.7.2
+Date: Sat, 18 Feb 2023 00:44:57 +0000
+Message-ID: <216478.c1435427326@nixpkgs.nixlore.dev>
+In-Reply-To: <216478@nixpkgs.nixlore.dev>
+References: <216478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216139
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216478#issuecomment-1435427326
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f3ed68ea76bcf3066e343fa03b6c6f1aa4587ad.
+OK, this can be closed since it's replaced by #216893
