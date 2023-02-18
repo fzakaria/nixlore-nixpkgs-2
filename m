@@ -1,27 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell.packages.*.cabal-install*: unify overrides, haskellPackages.guardian: fix build
-Date: Sat, 18 Feb 2023 20:33:14 +0000
-Message-ID: <216997.rc1111108023@nixpkgs.nixlore.dev>
-In-Reply-To: <216997.rc1111105958@nixpkgs.nixlore.dev>
-References: <216997@nixpkgs.nixlore.dev> <216997.rc1111105958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ploticus: Fix PREFAB settings, add test
+Date: Sat, 18 Feb 2023 20:34:53 +0000
+Message-ID: <216926.merged.1676752493@nixpkgs.nixlore.dev>
+In-Reply-To: <216926@nixpkgs.nixlore.dev>
+References: <216926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216997#discussion_r1111108023
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216926
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -1053,10 +1053,12 @@ self: super: builtins.intersectAttrs super {
-> [...]
-> -  Cabal_3_8_1_0 = doDistribute (super.Cabal_3_8_1_0.override {
-> +  Cabal_3_8_1_0 = doDistribute (super.Cabal_3_8_1_0.override ({
->      Cabal-syntax = self.Cabal-syntax_3_8_1_0;
-> +  } // lib.optionalAttrs (lib.versionOlder self.ghc.version "9.2.5") {
-> +    # Use process core package when possible
->      process = self.process_1_6_16_0;
-> -  });
-> +  }));
-
-I agree. I’m fine either way.
+Merged into master as ea4d2f7e6110b7016e9f2ef41cfd7df945877078.
