@@ -1,39 +1,116 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sing-geosite: init at 20230202101858
-Date: Sat, 18 Feb 2023 11:54:15 +0000
-Message-ID: <216943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sing-geosite: init at 20230202101858
+Date: Sat, 18 Feb 2023 11:54:16 +0000
+Message-ID: <216943.patch.99892e9bfb14@nixpkgs.nixlore.dev>
+In-Reply-To: <216943@nixpkgs.nixlore.dev>
+References: <216943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216943/commits/99892e9bfb144dbb3aa2b2dae336e7472206c9e1
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Sing-geosite is generated from v2ray-domain-list-community. The upstream script fetch the latest release from github so I patch it to consume local file.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216943
-base-commit: f372255aaa3567e883215d51551bb6b6ccf4834c
+ pkgs/data/misc/sing-geosite/default.nix | 50 +++++++++++++++++++++++++
+ pkgs/data/misc/sing-geosite/main.go     | 19 ++++++++++
+ pkgs/top-level/all-packages.nix         |  2 +
+ 3 files changed, 71 insertions(+)
+ create mode 100644 pkgs/data/misc/sing-geosite/default.nix
+ create mode 100644 pkgs/data/misc/sing-geosite/main.go
+
+diff --git a/pkgs/data/misc/sing-geosite/default.nix b/pkgs/data/misc/sing-geosite/default.nix
+new file mode 100644
+index 000000000000..55ba01c61559
+--- /dev/null
++++ b/pkgs/data/misc/sing-geosite/default.nix
+@@ -0,0 +1,50 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, substituteAll
++, v2ray-domain-list-community
++}:
++
++let
++  patch = substituteAll {
++    src = ./main.go;
++    geosite_data = "${v2ray-domain-list-community}/share/v2ray/geosite.dat";
++  };
++in
++buildGoModule rec {
++  pname = "sing-geosite";
++  inherit (v2ray-domain-list-community) version;
++
++  src = fetchFromGitHub {
++    owner = "SagerNet";
++    repo = "sing-geosite";
++    rev = "4a32d56c1705f77668beb5828df0b0a051efdeb9";
++    hash = "sha256-P/EBcwJI2G9327BNi84R+q6BABx9DEKpN6ETTp8Q4NU=";
++  };
++
++  vendorHash = "sha256-uQOmUXT2wd40DwwTCMnFFKd47eu+BPBDjiCGtUNFoKY=";
++
++  patchPhase = ''
++    sed -i -e '/func main()/,/^}/d' -e '/"io"/a "io/ioutil"' main.go
++    cat ${patch} >> main.go
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++    go run -v .
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm644 geosite.db $out/share/sing-box/geosite.db
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "community managed domain list";
++    homepage = "https://github.com/SagerNet/sing-geosite";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ linsui ];
++  };
++}
+diff --git a/pkgs/data/misc/sing-geosite/main.go b/pkgs/data/misc/sing-geosite/main.go
+new file mode 100644
+index 000000000000..d059d99ffe1e
+--- /dev/null
++++ b/pkgs/data/misc/sing-geosite/main.go
+@@ -0,0 +1,19 @@
++func main() {
++	outputFile, err := os.Create("geosite.db")
++	if err != nil {
++		panic(err)
++	}
++	defer outputFile.Close()
++	vData, err := ioutil.ReadFile("@geosite_data@")
++	if err != nil {
++		panic(err)
++	}
++	domainMap, err := parse(vData)
++	if err != nil {
++		panic(err)
++	}
++	err = geosite.Write(outputFile, domainMap)
++	if err != nil {
++		panic(err)
++	}
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5ce382334eff..f84cc61e1525 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11957,6 +11957,8 @@ with pkgs;
+ 
+   sing-box = callPackage ../tools/networking/sing-box { };
+ 
++  sing-geosite = callPackage ../data/misc/sing-geosite { };
++
+   sipcalc = callPackage ../tools/networking/sipcalc { };
+ 
+   skribilo = callPackage ../tools/typesetting/skribilo {
