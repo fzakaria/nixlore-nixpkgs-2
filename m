@@ -1,10 +1,12 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_nethack:_3.6.6_=E2=86=92_3.6.7?=
-Date: Sat, 18 Feb 2023 13:35:57 +0000
-Message-ID: <216959@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_nethack:_3.6.6_=E2=86=92_3.6.7?=
+Date: Sat, 18 Feb 2023 13:35:58 +0000
+Message-ID: <216959.patch.381cc6132f39@nixpkgs.nixlore.dev>
+In-Reply-To: <216959@nixpkgs.nixlore.dev>
+References: <216959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216959/commits/381cc6132f397d072cf48ade9da38a798ff74b90
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,32 +17,43 @@ Release notes: https://www.nethack.org/v367/release.html
 > This release primarily corrects a security issue present in NetHack versions 3.6.2, 3.6.3, 3.6.4, 3.6.5, and 3.6.6
 
 More info: https://www.nethack.org/security/CVE-2023-24809.html
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Because of security issues this should probably be backported.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216959
-base-commit: b5fa92b2e663b6b699482c8d7839fb3675a8b397
+ pkgs/games/nethack/default.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/games/nethack/default.nix b/pkgs/games/nethack/default.nix
+index f6de3d57c130..08599cccb212 100644
+--- a/pkgs/games/nethack/default.nix
++++ b/pkgs/games/nethack/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, coreutils, ncurses, gzip, flex, bison, fetchpatch
++{ stdenv, lib, fetchurl, coreutils, ncurses, gzip, flex, bison
+ , less
+ , buildPackages
+ , x11Mode ? false, qtMode ? false, libXaw, libXext, libXpm, bdftopcf, mkfontdir, pkg-config, qt5
+@@ -19,23 +19,14 @@ let
+   binPath = lib.makeBinPath [ coreutils less ];
+ 
+ in stdenv.mkDerivation rec {
+-  version = "3.6.6";
++  version = "3.6.7";
+   pname = if x11Mode then "nethack-x11"
+          else if qtMode then "nethack-qt"
+          else "nethack";
+ 
+-  patches = [
+-    # Don't unset `__warn_unused_result__`, breaks on glibc-2.34
+-    (fetchpatch {
+-      url = "https://github.com/NetHack/NetHack/commit/81d73ce417dda6a98e2e918e06922e68b67c53f7.patch";
+-      sha256 = "sha256-PX9XtJTEE3K1yg/IwIzEIT+EZWi02gU+9msrsG9ZWQY=";
+-      revert = true;
+-    })
+-  ];
+-
+   src = fetchurl {
+     url = "https://nethack.org/download/${version}/nethack-${lib.replaceStrings ["."] [""] version}-src.tgz";
+-    sha256 = "1liyckjp34j354qnxc1zn9730lh1p2dabrg1hap24z6xnqx0rpng";
++    sha256 = "sha256-mM9n323r+WaKYXRaqEwJvKs2Ll0z9blE7FFV1E0qrLI=";
+   };
+ 
+   buildInputs = [ ncurses ]
