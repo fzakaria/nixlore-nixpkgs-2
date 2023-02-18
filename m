@@ -1,15 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quickgui: init at 1.2.8
-Date: Sat, 18 Feb 2023 03:11:42 +0000
-Message-ID: <216843.r1304468603@nixpkgs.nixlore.dev>
-In-Reply-To: <216843@nixpkgs.nixlore.dev>
-References: <216843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] terraform-providers: update 2023-02-18
+Date: Sat, 18 Feb 2023 03:19:46 +0000
+Message-ID: <216908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216843#pullrequestreview-1304468603
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216908
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
+
+https://github.com/NixOS/nixpkgs/actions/runs/4209325677
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216908
+base-commit: 63d3f5aec33089127df3e19a4db6368568d8d3e1
