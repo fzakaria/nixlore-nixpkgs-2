@@ -1,49 +1,36 @@
-From: "figsoda" <figsoda@pm.me>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-tally: 1.0.22 -> 1.0.23
-Date: Sat, 18 Feb 2023 04:45:23 +0000
-Message-ID: <216910.patch.9e9a2124cff6@nixpkgs.nixlore.dev>
-In-Reply-To: <216910@nixpkgs.nixlore.dev>
-References: <216910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kotatogram-desktop/tg_owt: Fix build by adding include headers.
+Date: Sat, 18 Feb 2023 04:59:05 +0000
+Message-ID: <216911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216910/commits/9e9a2124cff6edf577711df8a673df293ac974cd
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216911
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/dtolnay/cargo-tally/releases/tag/1.0.23
----
- pkgs/development/tools/rust/cargo-tally/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Things done
 
-diff --git a/pkgs/development/tools/rust/cargo-tally/default.nix b/pkgs/development/tools/rust/cargo-tally/default.nix
-index 55b63dadad97..a582ce805a91 100644
---- a/pkgs/development/tools/rust/cargo-tally/default.nix
-+++ b/pkgs/development/tools/rust/cargo-tally/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-tally";
--  version = "1.0.22";
-+  version = "1.0.23";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-h3w9xxzExDojJw2OIPMT9lQ/lzYQNf9WJVHBP+tOnPw=";
-+    sha256 = "sha256-H8odIEGtAMP1SQMdlgvFbduoLEaze89MFarN8AxBkK4=";
-   };
- 
--  cargoSha256 = "sha256-EPYfmRms00AE4NkmOJBnIKYOCFbjd2qwRi6/i09hQ6U=";
-+  cargoSha256 = "sha256-pVHBFub5OTkL6e8ftI0nNisH+vJBOlcq4W0gwzz7vtA=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk_11_0.frameworks; [
-     DiskArbitration
-@@ -20,6 +20,7 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     description = "Graph the number of crates that depend on your crate over time";
-     homepage = "https://github.com/dtolnay/cargo-tally";
-+    changelog = "https://github.com/dtolnay/cargo-tally/releases/tag/${version}";
-     license = with licenses; [ asl20 /* or */ mit ];
-     maintainers = with maintainers; [ figsoda ];
-   };
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216911
+base-commit: 63d3f5aec33089127df3e19a4db6368568d8d3e1
