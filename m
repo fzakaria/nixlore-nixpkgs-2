@@ -1,15 +1,20 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "slwst" <slwst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] tbb: Split into tbb_2020_3 and tbb_2021_8
-Date: Sat, 18 Feb 2023 17:37:36 +0000
-Message-ID: <215689.c1435724419@nixpkgs.nixlore.dev>
-In-Reply-To: <215689@nixpkgs.nixlore.dev>
-References: <215689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adi1090x-plymouth-themes: init at 2020-12-28
+Date: Sat, 18 Feb 2023 17:41:45 +0000
+Message-ID: <215693.rc1111065038@nixpkgs.nixlore.dev>
+In-Reply-To: <215693.rc1108977364@nixpkgs.nixlore.dev>
+References: <215693@nixpkgs.nixlore.dev> <215693.rc1108977364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689#issuecomment-1435724419
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215693#discussion_r1111065038
+X-GitHub-Login: slwst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This leads to rebuild of about 800 packages including multiple linux kernels, so i think it should go through staging.
+> diff --git a/pkgs/data/themes/adi1090x-plymouth-themes/shas.nix b/pkgs/data/themes/adi1090x-plymouth-themes/shas.nix
+> @@ -0,0 +1,322 @@
+> +{
+> +  "abstract_ring" = {
+
+Ahh great find.  Modified `update.sh` to retrieve the last master ref and make all calls using the ref-specific endpoints.  This should  guarantee that `shas.nix` will always be accurate regardless if upstream has been updated and the package has not.
