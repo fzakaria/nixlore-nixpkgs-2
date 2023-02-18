@@ -1,19 +1,17 @@
-From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] `rover` 0.5.1 -> 0.11.0, with darwin support
-Date: Fri, 17 Feb 2023 22:50:28 +0000
-Message-ID: <215180.r1304289066@nixpkgs.nixlore.dev>
-In-Reply-To: <215180@nixpkgs.nixlore.dev>
-References: <215180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binfmt: Don't create invalid service with no registrations
+Date: Sat, 18 Feb 2023 01:24:05 +0000
+Message-ID: <215188.c1435439971@nixpkgs.nixlore.dev>
+In-Reply-To: <215188@nixpkgs.nixlore.dev>
+References: <215188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215180#pullrequestreview-1304289066
-X-GitHub-Login: ivanbrennan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215188#issuecomment-1435439971
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks!
-
-Reviewed-by: ivanbrennan <ivanbrennan@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1839
