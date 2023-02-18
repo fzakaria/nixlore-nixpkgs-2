@@ -1,43 +1,49 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wezterm: fix build against rust 1.67, remove outdated checkFlags
-Date: Sat, 18 Feb 2023 15:13:06 +0000
-Message-ID: <216973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wezterm: fix build against rust 1.67, remove outdated checkFlags
+Date: Sat, 18 Feb 2023 15:13:07 +0000
+Message-ID: <216973.patch.561edf318962@nixpkgs.nixlore.dev>
+In-Reply-To: <216973@nixpkgs.nixlore.dev>
+References: <216973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216973/commits/561edf3189624e67c529c6cda3d2ef9e19db8133
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #216394
-
-- [x] build locally and opened
-- [x] rebuild system with it
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216973
-base-commit: 4cfe784858ab650a24caf0ebf2f9e7b044c180aa
+ .../terminal-emulators/wezterm/default.nix          | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
+index cece7cb8a01e..88120c26a178 100644
+--- a/pkgs/applications/terminal-emulators/wezterm/default.nix
++++ b/pkgs/applications/terminal-emulators/wezterm/default.nix
+@@ -2,6 +2,7 @@
+ , rustPlatform
+ , lib
+ , fetchFromGitHub
++, fetchpatch
+ , ncurses
+ , perl
+ , pkg-config
+@@ -40,12 +41,12 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "sha256-1gnP2Dn4nkhxelUsXMay2VGvgvMjkdEKhFK5AAST++s=";
+   };
+ 
+-  # Rust 1.65 does better at enum packing (according to
+-  # 40e08fafe2f6e5b0c70d55996a0814d6813442ef), but Nixpkgs doesn't have 1.65
+-  # yet (still in staging), so skip these tests for now.
+-  checkFlags = [
+-    "--skip=escape::action_size"
+-    "--skip=surface::line::storage::test::memory_usage"
++  patches = [
++    # fix build with rust 1.67
++    (fetchpatch {
++      url = "https://github.com/wez/wezterm/commit/36519f0d90e1875fb4b3f11f6cbf94c7d716ef78.patch";
++      sha256 = "sha256-sOGFmDan1uO1xOBCpvlGrSotjfw01MjRg0KVqa5omig=";
++    })
+   ];
+ 
+   postPatch = ''
