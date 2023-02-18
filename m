@@ -1,25 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ploticus: Fix PREFAB settings, add test
-Date: Sat, 18 Feb 2023 17:06:16 +0000
-Message-ID: <216926.rc1111061207@nixpkgs.nixlore.dev>
-In-Reply-To: <216926.patch.c7e4b3c96929@nixpkgs.nixlore.dev>
-References: <216926@nixpkgs.nixlore.dev> <216926.patch.c7e4b3c96929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyrfxtrx: 0.30.0 -> 0.30.1
+Date: Sat, 18 Feb 2023 17:06:53 +0000
+Message-ID: <216903.merged.1676740013@nixpkgs.nixlore.dev>
+In-Reply-To: <216903@nixpkgs.nixlore.dev>
+References: <216903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216926#discussion_r1111061207
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216903
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/ploticus/default.nix b/pkgs/tools/graphics/ploticus/default.nix
-> @@ -62,6 +63,14 @@ stdenv.mkDerivation rec {
->      ln -s "pl" "$out/bin/ploticus"
->    '';
->  
-> +  passthru.tests = {
-> +    simple = runCommand "${pname}-test" {} ''
-
-```suggestion
-    prefab = runCommand "ploticus-prefab-test" {} ''
-```
+Merged into master as 45f2df84e0d47cd028d3bc4d4a940676eb1e3af4.
