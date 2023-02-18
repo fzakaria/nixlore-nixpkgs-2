@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jami: 20221220.0956.79e1207 -> 20230206.0
-Date: Sat, 18 Feb 2023 16:05:53 +0000
-Message-ID: <216456.rc1111054658@nixpkgs.nixlore.dev>
-In-Reply-To: <216456.patch.efe1c91cc1d6@nixpkgs.nixlore.dev>
-References: <216456@nixpkgs.nixlore.dev> <216456.patch.efe1c91cc1d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab-runner: fix shell syntax preventing build
+Date: Sat, 18 Feb 2023 16:18:44 +0000
+Message-ID: <216159.c1435709392@nixpkgs.nixlore.dev>
+In-Reply-To: <216159@nixpkgs.nixlore.dev>
+References: <216159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216456#discussion_r1111054658
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216159#issuecomment-1435709392
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/jami/default.nix b/pkgs/applications/networking/instant-messengers/jami/default.nix
-> @@ -78,11 +100,107 @@ rec {
-> [...]
-> +      secp256k1
-> +      speex
-> +      udev
-> +      webrtc-audio-processing
-> +      zlib
-> +    ];
-> +
-> +    doCheck = false; # The tests fail to compile due to missing headers.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Which ones? and it that our problem or an upstream one?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1842
