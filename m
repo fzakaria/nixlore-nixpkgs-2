@@ -1,15 +1,15 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvisual: fails to build when cross-compiling to aarch64
-Date: Sat, 18 Feb 2023 20:53:20 +0000
-Message-ID: <217006.closed.1676753600@nixpkgs.nixlore.dev>
-In-Reply-To: <217006@nixpkgs.nixlore.dev>
-References: <217006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell.packages.*.cabal-install*: unify overrides, haskellPackages.guardian: fix build
+Date: Sat, 18 Feb 2023 20:55:25 +0000
+Message-ID: <216997.merged.1676753725@nixpkgs.nixlore.dev>
+In-Reply-To: <216997@nixpkgs.nixlore.dev>
+References: <216997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217006
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216997
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into haskell-updates as 9d78495066a70da40308658f05cedb11c3be1de1.
