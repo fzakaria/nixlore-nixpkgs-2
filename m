@@ -1,17 +1,43 @@
-From: "Dettorer" <Dettorer@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] transmission: patch to load legacy openssl provider
-Date: Sat, 18 Feb 2023 13:50:31 +0000
-Message-ID: <216953.c1435673601@nixpkgs.nixlore.dev>
-In-Reply-To: <216953@nixpkgs.nixlore.dev>
-References: <216953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dotnet-sdk_7: 7.0.102 -> 7.0.200
+Date: Sat, 18 Feb 2023 13:51:07 +0000
+Message-ID: <216963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216953#issuecomment-1435673601
-X-GitHub-Login: Dettorer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216963
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good.
+###### Description of changes
 
-I ran `nix shell '.#transmission' '.#transmission-qt' --command transmission-qt` both on master and on this PR's branch. I confirm adding a torrent file with master's version segfaults while it doesn't anymore with this PR. I tried a few times back and forth between the two branches to make sure the apparent fix wasn't because of some kind of state saved by transmission.
+Release notes: https://github.com/dotnet/core/blob/main/release-notes/7.0/7.0.3/7.0.3.md
+Fixes: CVE-2023-21808
+
+This update unfortunately contains a [breaking change](https://github.com/dotnet/core/blob/main/release-notes/7.0/known-issues.md#70200-using-the---output-option-fails-for-many-commands-when-targeting-a-solution) when using `dotnet publish --output`. This requires a workaround in the `dotnetPublish` and `dotnetPack` hooks. This workaround can be removed the next time this package is updated, since [Microsoft has said they'll revert it](https://github.com/dotnet/sdk/issues/30624#issuecomment-1432118204).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216963
+base-commit: 8b396456b0b2afd2b74987d2db5dda3abd0efcb8
