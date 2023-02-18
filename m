@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xkbcomp: 1.4.5 -> 1.4.6
-Date: Sat, 18 Feb 2023 09:49:18 +0000
-Message-ID: <215938.merged.1676713758@nixpkgs.nixlore.dev>
-In-Reply-To: <215938@nixpkgs.nixlore.dev>
-References: <215938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setup-hooks/reproducible-builds.sh: NIX_OUTPATH_USED_AS_RANDOM_SEED
+Date: Sat, 18 Feb 2023 10:29:33 +0000
+Message-ID: <216016.c1435636976@nixpkgs.nixlore.dev>
+In-Reply-To: <216016@nixpkgs.nixlore.dev>
+References: <216016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215938
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216016#issuecomment-1435636976
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9b0c789970deb87c8a78b20949b25c825c9e0d72.
+This was accidentally merged into master?
