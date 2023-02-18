@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.9.21 -> 2.10.0
-Date: Sat, 18 Feb 2023 02:58:49 +0000
-Message-ID: <216679.merged.1676689129@nixpkgs.nixlore.dev>
-In-Reply-To: <216679@nixpkgs.nixlore.dev>
-References: <216679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperjam: init at 1.2
+Date: Sat, 18 Feb 2023 03:01:30 +0000
+Message-ID: <216782.rc1110534006@nixpkgs.nixlore.dev>
+In-Reply-To: <216782.patch.4dc6fa5a7685@nixpkgs.nixlore.dev>
+References: <216782@nixpkgs.nixlore.dev> <216782.patch.4dc6fa5a7685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216679
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216782#discussion_r1110534006
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as adc41db18f43ecac5b910f030d80c6f63070c065.
+> diff --git a/pkgs/applications/misc/paperjam/default.nix b/pkgs/applications/misc/paperjam/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    asciidoc
+> +  ];
+> +
+> +  makeFlags = [
+> +    "DESTDIR=$(out)"
+> +    "PREFIX=/"
+> +    # prevent real build date which is impure
+> +    "BUILD_DATE=\\<unknown\\>"
+
+Why not use Epoch, 1970-01-01?
