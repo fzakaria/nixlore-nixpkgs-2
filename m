@@ -1,38 +1,37 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_scala:_3.2.0_=E2=86=92_3.2.2?=
-Date: Sat, 18 Feb 2023 02:24:09 +0000
-Message-ID: <216906@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_scala:_3.2.0_=E2=86=92_3.2.2?=
+Date: Sat, 18 Feb 2023 02:24:10 +0000
+Message-ID: <216906.patch.57283500506e@nixpkgs.nixlore.dev>
+In-Reply-To: <216906@nixpkgs.nixlore.dev>
+References: <216906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216906/commits/57283500506eff05bd7dc4244e21ca3cb2643416
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216906
-base-commit: bbe2cf62a823a197d0ff1a9f31c369d0e1edb004
+ pkgs/development/compilers/scala/bare.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/scala/bare.nix b/pkgs/development/compilers/scala/bare.nix
+index 1914156e59d6..0bcfe7bef7c4 100644
+--- a/pkgs/development/compilers/scala/bare.nix
++++ b/pkgs/development/compilers/scala/bare.nix
+@@ -1,12 +1,12 @@
+ { lib, stdenv, fetchurl, makeWrapper, jre, ncurses }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.2.0";
++  version = "3.2.2";
+   pname = "scala-bare";
+ 
+   src = fetchurl {
+     url = "https://github.com/lampepfl/dotty/releases/download/${version}/scala3-${version}.tar.gz";
+-    sha256 = "sha256-GUvQMICPb8feCDv9fHUjDXGa7cIPPLdWLcZdGLShcng=";
++    hash = "sha256-t8Xt70LozePoDXE3IHejWOTWCEYcOZytRDKz/QxgmZg=";
+   };
+ 
+   propagatedBuildInputs = [ jre ncurses.dev ] ;
