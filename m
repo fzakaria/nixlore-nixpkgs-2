@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop: 4.6.2 -> 4.6.3
-Date: Sat, 18 Feb 2023 07:52:30 +0000
-Message-ID: <216598.merged.1676706750@nixpkgs.nixlore.dev>
-In-Reply-To: <216598@nixpkgs.nixlore.dev>
-References: <216598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-22.11] go_1_19: 1.19.5 -> 1.19.6
+Date: Sat, 18 Feb 2023 08:47:26 +0000
+Message-ID: <216561.merged.1676710046@nixpkgs.nixlore.dev>
+In-Reply-To: <216561@nixpkgs.nixlore.dev>
+References: <216561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216598
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216561
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2373e77aa202503531f0c063718046e734c1b365.
+Merged into staging-22.11 as e67e716e66a354a1447d4ca9135e1f9c9a0f78b2.
