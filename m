@@ -1,46 +1,45 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rustc: add ripgrep and wezterm to passthru.tests
-Date: Sat, 18 Feb 2023 15:13:08 +0000
-Message-ID: <216973.patch.cc839e6b983c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] wezterm: cleanup meta, format
+Date: Sat, 18 Feb 2023 15:13:09 +0000
+Message-ID: <216973.patch.ba948164d35d@nixpkgs.nixlore.dev>
 In-Reply-To: <216973@nixpkgs.nixlore.dev>
 References: <216973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216973/commits/cc839e6b983c3d30801170674ab3b7e70a102e61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216973/commits/ba948164d35d75e3ff107d90ca9e6cea77194118
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ripgrep is a very popular grep replacement (similar to fd and find)
-and wezterm is a popular terminal emulator which has a big codebase with
-lots of features tested (it also broke in the past multiple times on
-rustc upgrades.).
 ---
- pkgs/development/compilers/rust/rustc.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/applications/terminal-emulators/wezterm/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index 60f07a64299a..130cb8326115 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -11,6 +11,8 @@
- , sha256
- , patches ? []
- , fd
-+, ripgrep
-+, wezterm
- , firefox
- , thunderbird
- }:
-@@ -204,7 +206,9 @@ in stdenv.mkDerivation rec {
-   passthru = {
-     llvm = llvmShared;
-     inherit llvmPackages;
--    tests = { inherit fd; } // lib.optionalAttrs stdenv.hostPlatform.isLinux { inherit firefox thunderbird; };
-+    tests = {
-+      inherit fd ripgrep wezterm;
-+    } // lib.optionalAttrs stdenv.hostPlatform.isLinux { inherit firefox thunderbird; };
+diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
+index 88120c26a178..74de8d070750 100644
+--- a/pkgs/applications/terminal-emulators/wezterm/default.nix
++++ b/pkgs/applications/terminal-emulators/wezterm/default.nix
+@@ -123,9 +123,7 @@ rustPlatform.buildRustPackage rec {
+     };
+     terminfo = runCommand "wezterm-terminfo"
+       {
+-        nativeBuildInputs = [
+-          ncurses
+-        ];
++        nativeBuildInputs = [ ncurses ];
+       } ''
+       mkdir -p $out/share/terminfo $out/nix-support
+       tic -x -o $out/share/terminfo ${src}/termwiz/data/wezterm.terminfo
+@@ -133,10 +131,9 @@ rustPlatform.buildRustPackage rec {
    };
  
    meta = with lib; {
+-    description = "A GPU-accelerated cross-platform terminal emulator and multiplexer written by @wez and implemented in Rust";
++    description = "GPU-accelerated cross-platform terminal emulator and multiplexer written by @wez and implemented in Rust";
+     homepage = "https://wezfurlong.org/wezterm";
+     license = licenses.mit;
+     maintainers = with maintainers; [ SuperSandro2000 ];
+-    platforms = platforms.unix;
+   };
+ }
