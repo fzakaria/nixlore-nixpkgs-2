@@ -1,18 +1,23 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda: 2.6.2.2 -> 2.6.3
-Date: Sat, 18 Feb 2023 16:59:33 +0000
-Message-ID: <213896.c1435716963@nixpkgs.nixlore.dev>
-In-Reply-To: <213896@nixpkgs.nixlore.dev>
-References: <213896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] androidenv: Fix avdmanager create avd
+Date: Sat, 18 Feb 2023 18:52:52 +0000
+Message-ID: <213871.rc1111082895@nixpkgs.nixlore.dev>
+In-Reply-To: <213871.rc1110198678@nixpkgs.nixlore.dev>
+References: <213871@nixpkgs.nixlore.dev> <213871.rc1110198678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213896#issuecomment-1435716963
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213871#discussion_r1111082895
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fallout from this seems to be bladga – not sure if anyone cares though:
+> diff --git a/pkgs/development/mobile/androidenv/test-suite.nix b/pkgs/development/mobile/androidenv/test-suite.nix
+> @@ -1,16 +1,20 @@
+> -{ stdenv, callPackage }:
+> +{}:
+>  let
+> -  examples-shell = callPackage ./examples/shell.nix {};
+> +  pkgs = import ../../../.. {};
 
-- https://hydra.nixos.org/build/209371026/nixlog/1
-- https://github.com/isovector/blagda/issues/2
+We can't use callPackage to inherit the already evaluated packages?
