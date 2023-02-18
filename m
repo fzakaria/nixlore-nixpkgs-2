@@ -1,15 +1,15 @@
-From: "covert8" <covert8@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: 16.2.10 -> 17.2.5
-Date: Thu, 16 Feb 2023 16:09:39 +0000
-Message-ID: <206396.c1433333956@nixpkgs.nixlore.dev>
-In-Reply-To: <206396@nixpkgs.nixlore.dev>
-References: <206396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openrgb-plugin-hardwaresync,openrgb-plugin-effects: init at 0.8
+Date: Sat, 18 Feb 2023 02:14:49 +0000
+Message-ID: <206404.merged.1676686489@nixpkgs.nixlore.dev>
+In-Reply-To: <206404@nixpkgs.nixlore.dev>
+References: <206404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206396#issuecomment-1433333956
-X-GitHub-Login: covert8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206404
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @name-snrl could you rebase this?
+Merged into master as bbe2cf62a823a197d0ff1a9f31c369d0e1edb004.
