@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Sat, 18 Feb 2023 16:44:51 +0000
-Message-ID: <209870.c1435714237@nixpkgs.nixlore.dev>
-In-Reply-To: <209870@nixpkgs.nixlore.dev>
-References: <209870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable ACPI_FPDT, ACPI_HMAT, ACPI_APEI, ACPI_APEI_GHES, ACPI_DPTF
+Date: Sat, 18 Feb 2023 20:50:54 +0000
+Message-ID: <209667.c1435766513@nixpkgs.nixlore.dev>
+In-Reply-To: <209667@nixpkgs.nixlore.dev>
+References: <209667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1435714237
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209667#issuecomment-1435766513
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's why I generally recommend to base such branches on some well-tested commit, e.g. from master branch. Otherwise you end up simultaneously debugging your changes and `staging` stuff.
-
-I can't use master because #206907 hasn't merged back to master yet.
+Is there anything else required to get this merged?
