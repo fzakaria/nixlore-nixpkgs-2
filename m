@@ -1,29 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] displaycal: init at 3.9.10
-Date: Thu, 16 Feb 2023 12:26:02 +0000
-Message-ID: <187303.rc1108403161@nixpkgs.nixlore.dev>
-In-Reply-To: <187303.patch.8e89e1cd8bca@nixpkgs.nixlore.dev>
-References: <187303@nixpkgs.nixlore.dev> <187303.patch.8e89e1cd8bca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zf: init at 0.7.0
+Date: Sat, 18 Feb 2023 21:54:51 +0000
+Message-ID: <187403.c1435777365@nixpkgs.nixlore.dev>
+In-Reply-To: <187403@nixpkgs.nixlore.dev>
+References: <187403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187303#discussion_r1108403161
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187403#issuecomment-1435777365
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/displaycal/default.nix b/pkgs/applications/graphics/displaycal/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +  pythonImportsCheck = [ "DisplayCAL" ];
-> +
-> +  doCheck = false; # Tests try to access an X11 session.
-> +
-> +  # no idea why it looks there - symlink .json lang (everything)
-> +  postInstall = ''
-> +    for x in $out/share/DisplayCAL/*; do
-> +      ln -s $x $out/lib/python3.10/site-packages/DisplayCAL
-
-```suggestion
-      ln -s $x $out/${python3.sitePackages}/DisplayCAL
-```
+hey @dit7ya. With #216736 and #215994 merged, you should be good to rebase and update
