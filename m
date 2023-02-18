@@ -1,52 +1,40 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pikepdf: 7.0.0 -> 7.1.1
-Date: Sat, 18 Feb 2023 17:28:40 +0000
-Message-ID: <216900.c1435722711@nixpkgs.nixlore.dev>
-In-Reply-To: <216900@nixpkgs.nixlore.dev>
-References: <216900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.packages.*.ghc-tags: pick compatible version
+Date: Sat, 18 Feb 2023 17:29:02 +0000
+Message-ID: <216984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216900#issuecomment-1435722711
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216984
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 216900` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Since there is probably more movement going forward, testing this on Hydra for multiple GHC versions seems sensible.
 
-  2 packages failed to build:
+###### Description of changes
 
-- python311Packages.buildbot-full
-- python311Packages.graphite-web
+###### Things done
 
-  29 packages built:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- buildbot-full (python310Packages.buildbot-full)
-- glaxnimate
-- img2pdf (python310Packages.img2pdf)
-- manga-cli
-- mirage-im
-- ocrmypdf (python310Packages.ocrmypdf)
-- paperless-ngx
-- pdfarranger
-- python310Packages.Nikola
-- python310Packages.buildbot-plugins.badges
-- python310Packages.cairocffi
-- python310Packages.cairosvg
-- python310Packages.graphite-web
-- python310Packages.pikepdf
-- python310Packages.pygal
-- python310Packages.wavedrom
-- python311Packages.Nikola
-- python311Packages.buildbot-plugins.badges
-- python311Packages.cairocffi
-- python311Packages.cairosvg
-- python311Packages.img2pdf
-- python311Packages.ocrmypdf
-- python311Packages.pikepdf
-- python311Packages.pygal
-- python311Packages.wavedrom
-- qtile
-- skytemple
-- streamdeck-ui
-- xsser
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216984
+base-commit: faa46049d247872d0ac5c48e6b371c2263bb7e95
