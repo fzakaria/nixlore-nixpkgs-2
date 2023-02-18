@@ -1,40 +1,68 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] base16-schemes: init at unstable-2022-12-16
-Date: Sat, 18 Feb 2023 09:35:24 +0000
-Message-ID: <216929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] base16-schemes: init at unstable-2022-12-16
+Date: Sat, 18 Feb 2023 09:35:25 +0000
+Message-ID: <216929.patch.1c26aaab3a2f@nixpkgs.nixlore.dev>
+In-Reply-To: <216929@nixpkgs.nixlore.dev>
+References: <216929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216929/commits/1c26aaab3a2f674f5bdb47fcb249d06e36321ef9
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The package provides a list of yaml files to be used as color schemes: https://github.com/tinted-theming/base16-schemes.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216929
-base-commit: 48c2331991048c74452fbe1f17236d7ab7597a5d
+ pkgs/data/themes/base16-schemes/default.nix | 29 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/data/themes/base16-schemes/default.nix
+
+diff --git a/pkgs/data/themes/base16-schemes/default.nix b/pkgs/data/themes/base16-schemes/default.nix
+new file mode 100644
+index 000000000000..b4e3b1c87d6f
+--- /dev/null
++++ b/pkgs/data/themes/base16-schemes/default.nix
+@@ -0,0 +1,29 @@
++{ lib, stdenv, fetchFromGitHub, ... }:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "base16-schemes";
++  version = "unstable-2022-12-16";
++
++  src = fetchFromGitHub {
++    owner = "tinted-theming";
++    repo = "base16-schemes";
++    rev = "cf6bc892a24af19e11383adedc6ce7901f133ea7";
++    sha256 = "sha256-U9pfie3qABp5sTr3M9ga/jX8C807FeiXlmEZnC4ZM58=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/themes/
++    install *.yaml $out/share/themes/
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "All the color schemes for use in base16 packages";
++    homepage = finalAttrs.src.meta.homepage;
++    maintainers = [ maintainers.DamienCassou ];
++    license = licenses.mit;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8670703eaa05..c82048ffd0b7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26978,6 +26978,8 @@ with pkgs;
+ 
+   barlow = callPackage ../data/fonts/barlow { };
+ 
++  base16-schemes = callPackage ../data/themes/base16-schemes { };
++
+   bgnet = callPackage ../data/documentation/bgnet { };
+ 
+   bibata-cursors = callPackage ../data/icons/bibata-cursors { attrs = python3Packages.attrs; };
