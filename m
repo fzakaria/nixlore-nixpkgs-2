@@ -1,37 +1,40 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "polygon" <polygon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGraalvmNativeImage: allow overriding attributes
-Date: Sat, 18 Feb 2023 12:03:25 +0000
-Message-ID: <216855.c1435654223@nixpkgs.nixlore.dev>
-In-Reply-To: <216855@nixpkgs.nixlore.dev>
-References: <216855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitwig-studio: 4.4.6 -> 4.4.8
+Date: Sat, 18 Feb 2023 12:06:34 +0000
+Message-ID: <216944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216855#issuecomment-1435654223
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216944
+X-GitHub-Login: polygon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, the issue might be caused by a similar reason, and I'd agree it's a common pitfall for new users, but I'd say most docs/tutorials point out the src update requirement. I think the core issue is that you need to come up with special tricks like overriding `buildGraalvmNativeImage` with `override` which is not something a newbie can figure out by themselves for sure, unlike the `src` thing.
+###### Description of changes
 
-Ok, there was a dumb issue that needed all the `override`+`overrideAttrs` workaround that is now fixed.
+Update bitwig-studio 4.4.6 -> 4.4.8
 
-With [94c485b](https://github.com/NixOS/nixpkgs/pull/216855/commits/94c485bcd414f091693f511b46e5f10f68915ef7), no need to `override` the derivations from `buildGraalvmNativeImage`. `overrideAttrs` should be enough:
+###### Things done
 
-```nix
-pkgs.zprint.overrideAttrs (old: rec {
-  inherit (old) pname;
-  version = "1.2.4";
-  src = pkgs.fetchurl {
-    url = "https://github.com/kkinnear/${pname}/releases/download/${version}/${pname}-filter-${version}";
-    sha256 = "sha256-PWdR5jqyzvTk9HoxqDldwtZNik34dmebBtZZ5vtva4A=";
-  };
-  jar = src;
-})
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-This works for me and there is no need for weird hacks or complicating this derivation further.
-
-Also, this is more inline what I was thinking when overriding. I don't like having too much magic for setting `jar` because this will probably cause some issues in derivations that uses both set to different things, like `clojure-lsp`.
-
-Does this like a good solution @jakubgs?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216944
+base-commit: 5f4e07deb7c44f27d498f8df9c5f34750acf52d2
