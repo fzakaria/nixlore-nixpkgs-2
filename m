@@ -1,15 +1,46 @@
-From: "software-artificer" <software-artificer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some optional features of the systemd package are not exposed as configurable options
-Date: Sat, 18 Feb 2023 01:41:19 +0000
-Message-ID: <216461.c1435445028@nixpkgs.nixlore.dev>
-In-Reply-To: <216461@nixpkgs.nixlore.dev>
-References: <216461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle: add 8
+Date: Sat, 18 Feb 2023 02:05:24 +0000
+Message-ID: <216307.c1435451470@nixpkgs.nixlore.dev>
+In-Reply-To: <216307@nixpkgs.nixlore.dev>
+References: <216307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216461#issuecomment-1435445028
-X-GitHub-Login: software-artificer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216307#issuecomment-1435451470
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much @flokli, this is exactly what I was thinking myself. I am more than happy to open up a PR and work through this. I am new to Nix/NixOS, so it might take me some time to get my head around all the things, but I will start working on it as time permits and open up a draft PR with the progress I get for early feedback.
+Result of `nixpkgs-review pr 216307` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- jabref
+
+  9 packages failed to build:
+
+- apksigcopier
+- apksigner
+- cie-middleware-linux
+- diffoscope
+- fastddsgen
+- fdroidserver
+- ghidra
+- ma1sd
+- scenic-view
+
+  12 packages built:
+
+- apkleaks
+- gradle (gradle_8)
+- gscan2pdf
+- jadx
+- kotlin-language-server
+- mindustry
+- mindustry-server
+- mindustry-wayland
+- pdfchain
+- pdftk
+- purple-signald
+- signald
