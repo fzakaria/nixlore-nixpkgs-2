@@ -1,40 +1,39 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "Mostly Void" <7rat13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apx: 1.4.2 -> 1.7.0-1
-Date: Sat, 18 Feb 2023 13:49:42 +0000
-Message-ID: <216962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apx: 1.4.2 -> 1.7.0-1
+Date: Sat, 18 Feb 2023 13:49:43 +0000
+Message-ID: <216962.patch.86dcd967a818@nixpkgs.nixlore.dev>
+In-Reply-To: <216962@nixpkgs.nixlore.dev>
+References: <216962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216962/commits/86dcd967a8186f44f13a35e60fe785ade46f82f6
 X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #216768.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216962
-base-commit: 8b396456b0b2afd2b74987d2db5dda3abd0efcb8
+ pkgs/tools/package-management/apx/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/package-management/apx/default.nix b/pkgs/tools/package-management/apx/default.nix
+index 77fed6e67e7d..c7e9581d99b2 100644
+--- a/pkgs/tools/package-management/apx/default.nix
++++ b/pkgs/tools/package-management/apx/default.nix
+@@ -9,13 +9,13 @@
+ 
+ buildGoModule rec {
+   pname = "apx";
+-  version = "1.4.2";
++  version = "1.7.0-1";
+ 
+   src = fetchFromGitHub {
+     owner = "Vanilla-OS";
+     repo = pname;
+-    rev = version;
+-    sha256 = "sha256-BswX4Jo/RReM/tXo29V9rIvKjN8ylECPe0oo0FCQcGY=";
++    rev = "v${version}";
++    hash = "sha256-tonI3S0a08MbR369qaKS2BoWc3QzXWzTuGx/zSgUz7s=";
+   };
+ 
+   vendorSha256 = null;
