@@ -1,24 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: fix cross compilation
-Date: Sat, 18 Feb 2023 05:57:57 +0000
-Message-ID: <216613.rc1110675261@nixpkgs.nixlore.dev>
-In-Reply-To: <216613.patch.2ce66cf3798d@nixpkgs.nixlore.dev>
-References: <216613@nixpkgs.nixlore.dev> <216613.patch.2ce66cf3798d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: 4.6.2 -> 4.6.3
+Date: Sat, 18 Feb 2023 07:52:30 +0000
+Message-ID: <216598.merged.1676706750@nixpkgs.nixlore.dev>
+In-Reply-To: <216598@nixpkgs.nixlore.dev>
+References: <216598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216613#discussion_r1110675261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216598
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-> @@ -53,6 +53,7 @@ rustPlatform.buildRustPackage rec {
->      wrapProgram $out/bin/broot \
->        --set BR_INSTALL no
->  
-> +  '' + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
->      # Install shell function for bash.
->      $out/bin/broot --print-shell-function bash > br.bash
-
-You can use `stdenv.hostPlatform.emulator buildPackages` to run the binary with qemu-user, and keep cross compiled packages feature on par with native ones.
+Merged into master as 2373e77aa202503531f0c063718046e734c1b365.
