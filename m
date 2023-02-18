@@ -1,13 +1,13 @@
-From: "heyimnova" <heyimnova@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] quickgui: init at 1.2.8
-Date: Sat, 18 Feb 2023 05:11:57 +0000
-Message-ID: <216843.rc1110615371@nixpkgs.nixlore.dev>
+Date: Sat, 18 Feb 2023 05:16:07 +0000
+Message-ID: <216843.rc1110620340@nixpkgs.nixlore.dev>
 In-Reply-To: <216843.rc1110537698@nixpkgs.nixlore.dev>
 References: <216843@nixpkgs.nixlore.dev> <216843.rc1110537698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216843#discussion_r1110615371
-X-GitHub-Login: heyimnova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216843#discussion_r1110620340
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = platforms.linux;
 > +    sourceProvenance = [ sourceTypes.binaryNativeCode ];
 
-I did try to use mkFlutterApp but it didn't work and there seems to be no documentation for building Flutter applications with Nix, I did find two threads in the NixOS forums however neither of them could work out what to do in their own cases.
+Good to know. I will backlog this on issues.
