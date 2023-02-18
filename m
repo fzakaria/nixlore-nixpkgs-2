@@ -1,41 +1,38 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nflz: init at 1.0.2
-Date: Sat, 18 Feb 2023 12:55:35 +0000
-Message-ID: <216867.rc1111014357@nixpkgs.nixlore.dev>
-In-Reply-To: <216867.rc1110531567@nixpkgs.nixlore.dev>
-References: <216867@nixpkgs.nixlore.dev> <216867.rc1110531567@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_martin:_0.6.2_=E2=86=92_0.7.0?=
+Date: Sat, 18 Feb 2023 12:58:02 +0000
+Message-ID: <216948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216867#discussion_r1111014357
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216948
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/nflz/default.nix b/pkgs/misc/nflz/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "nflz";
-> +  version = "1.0.2";
-> +
-> +  src = fetchCrate {
-> +    inherit pname version;
-> +    sha256 = "sha256-c9+79zrIU/M1Rh+DiaLJzbrNSa4IKrYk1gP0dsabUiw=";
+###### Description of changes
+[Changelog](https://github.com/maplibre/martin/releases/tag/v0.7.0)
 
-Both compile, so both are right in this sense. Under the code they are mostly interchangeable, or more precisely there is a legacy compatibility layer.
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-My intention here in this specific request is to be future-proof.
-
-Not a long time ago we employed MD5 hashes, but nowadays we use SHA256 (and there is some support for SHA512).
-
-When in the future a new super duper hash algorithm arrives, it will be better to write, say,
-
-`hash = "sha1024-xxxxxxxx";`
-
-instead of
-
-`sha1024 = "sha1024-xxxxxxxx";`
-
-(Indeed, NetBSD is already using a new hash algo, Blake2. This is not a too distant future, after all...)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216948
+base-commit: f47ea8fbf7e638167dc045d34e820b8516c1683e
