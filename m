@@ -1,80 +1,61 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "tennox" <tennox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thrift: 0.17.0 -> 0.18.0
-Date: Sat, 18 Feb 2023 14:41:24 +0000
-Message-ID: <216968.patch.482dfddc233f@nixpkgs.nixlore.dev>
-In-Reply-To: <216968@nixpkgs.nixlore.dev>
-References: <216968@nixpkgs.nixlore.dev>
+Subject: Meteor: Missing shared libraries: libcurl.so.4 & liblzma.so.5
+Date: Sat, 18 Feb 2023 14:41:51 +0000
+Message-ID: <216969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216968/commits/482dfddc233f5aecefbdb8f5d50cfc3f5fbdae36
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216969
+X-GitHub-Login: tennox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/thrift/default.nix | 11 ++++++++---
- pkgs/top-level/all-packages.nix               |  4 +---
- 2 files changed, 9 insertions(+), 6 deletions(-)
+### Describe the bug
+For some older project I need to run *meteor* (was pretty cool back then), which thinks it's extra special and downloads dependencies on it's own, which are not correctly set up in the [`meteor package`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/servers/meteor/default.nix#L95):
+```
+/nix/store/yn2k3lf820n6rhi6rm1mbrrnbn88sc0p-meteor-2.7.3/packages/meteor-tool/.2.7.3.1mjjp3y.wu0o++os.linux.x86_64+web.browser+web.browser.legacy+web.cordova/mt-os.linux.x86_64/dev_bundle/mongodb/bin/mongod:
+error while loading shared libraries: libcurl.so.4: cannot open shared object file: No such file or directory
+Unexpected mongo exit code 127. Restarting.
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. (optional, for reproducibility) set up clean environment inside `docker run --rm -it ubuntu`:
+```
+apt update &&  apt install -y curl xz-utils
+sh <(curl -L https://nixos.org/nix/install) --daemon
+exec $SHELL
+nix-shell -p meteor
+cd /tmp
+export METEOR_ALLOW_SUPERUSER=1
+```
+3. Create example meteor app: `meteor create test && cd test/`
+4. Run meteor: `meteor`
 
-diff --git a/pkgs/development/libraries/thrift/default.nix b/pkgs/development/libraries/thrift/default.nix
-index 92063eb1400a..fd6b21a94f72 100644
---- a/pkgs/development/libraries/thrift/default.nix
-+++ b/pkgs/development/libraries/thrift/default.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "thrift";
--  version = "0.17.0";
-+  version = "0.18.0";
- 
-   src = fetchurl {
-     url = "https://archive.apache.org/dist/thrift/${version}/${pname}-${version}.tar.gz";
--    hash = "sha256-snLBeIuxZdmVIaJZmzG5f6aeWTHQmQFdka4QegsMxY8=";
-+    hash = "sha256-fBk4nLeRCiDli45GkDyMGjY1MAj5/MGwP3SKzPm18+E=";
-   };
- 
-   # Workaround to make the Python wrapper not drop this package:
-@@ -74,6 +74,11 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/apache/thrift/commit/2ab850824f75d448f2ba14a468fb77d2594998df.diff";
-       hash = "sha256-ejMKFG/cJgoPlAFzVDPI4vIIL7URqaG06/IWdQ2NkhY=";
-     })
-+    (fetchpatch {
-+      name = "thrift-fix-tests-OpenSSL3.patch"; # https://github.com/apache/thrift/pull/2760
-+      url = "https://github.com/apache/thrift/commit/eae3ac418f36c73833746bcd53e69ed8a12f0e1a.diff";
-+      hash = "sha256-0jlN4fo94cfGFUKcLFQgVMI/x7uxn5OiLiFk6txVPzs=";
-+    })
-   ];
- 
-   cmakeFlags = [
-@@ -90,6 +95,7 @@ stdenv.mkDerivation rec {
- 
-   disabledTests = [
-     "PythonTestSSLSocket"
-+    "PythonThriftTNonblockingServer"
-   ] ++ lib.optionals stdenv.isDarwin [
-     # Tests that hang up in the Darwin sandbox
-     "SecurityTest"
-@@ -106,7 +112,6 @@ stdenv.mkDerivation rec {
-     "StressTest"
-     "StressTestConcurrent"
-     "StressTestNonBlocking"
--    "PythonThriftTNonblockingServer"
-   ];
- 
-   doCheck = !static;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1f46e94edd40..e215807969d6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23517,9 +23517,7 @@ with pkgs;
- 
-   theft = callPackage ../development/libraries/theft { };
- 
--  thrift = callPackage ../development/libraries/thrift {
--    openssl = openssl_1_1;
--  };
-+  thrift = callPackage ../development/libraries/thrift { };
- 
-   thrift-0_10 = callPackage ../development/libraries/thrift/0.10.nix { };
- 
+### How to fix
+
+I figured out how to do this manually:
+(in addition to curl, it needs `liblzma.so.5`)
+```
+nix-shell -p meteor curl xz
+export LD_LIBRARY_PATH='/nix/store/3rib24hxx729n6wjg3s464wmiahlazx4-curl-7.87.0/lib:/nix/store/502zrfyc2agh928111zhwy6959bqd8m0-xz-5.4.1/lib'
+meteor
+```
+... this works, but I have no idea how to properly do this :shrug:
+
+### Notify maintainers
+@cstrahan @sikmir
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.11-200.fc37.x86_64, Ubuntu, 22.04.1 LTS (Jammy Jellyfish), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.13.2`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/root/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/216969
