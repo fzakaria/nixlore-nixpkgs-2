@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use optionalString
-Date: Sat, 18 Feb 2023 21:51:20 +0000
-Message-ID: <214996.c1435776842@nixpkgs.nixlore.dev>
-In-Reply-To: <214996@nixpkgs.nixlore.dev>
-References: <214996@nixpkgs.nixlore.dev>
+Subject: Re: pkgsMusl.xterm: build fails
+Date: Sat, 18 Feb 2023 22:49:07 +0000
+Message-ID: <214842.c1435785863@nixpkgs.nixlore.dev>
+In-Reply-To: <214842@nixpkgs.nixlore.dev>
+References: <214842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214996#issuecomment-1435776842
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214842#issuecomment-1435785863
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not just undefined `lib` variable (like in the other file), but also using `not` instead of `!`.
+This _can_ be fixed by a `NIX_CFLAGS_COMPILE = "-D_GNU_SOURCE";`, but I'm not sure if we want this?
