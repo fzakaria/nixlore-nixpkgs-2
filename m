@@ -1,43 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mkDerivation: show meaningful error when version is set to null
-Date: Sat, 18 Feb 2023 18:46:49 +0000
-Message-ID: <216992.patch.b0ee79f9fddd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cc-wrapper: don't set env to null when nativeTools is used
+Date: Sat, 18 Feb 2023 18:46:50 +0000
+Message-ID: <216992.patch.a7dbdb7644ec@nixpkgs.nixlore.dev>
 In-Reply-To: <216992@nixpkgs.nixlore.dev>
 References: <216992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216992/commits/b0ee79f9fdddb40a2bceb34c2578b349aa09425e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216992/commits/a7dbdb7644ec27782b35a8dc07e3b0070c5232ed
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-instead of `Cannot coerce null to string`
+This is not allowed and fails fatal
 ---
- pkgs/stdenv/generic/make-derivation.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/build-support/cc-wrapper/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 3d60934557c6..4131067cb423 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -300,6 +300,7 @@ else let
-           hostSuffix = lib.optionalString
-             (stdenv.hostPlatform != stdenv.buildPlatform && !dontAddHostSuffix)
-             "-${stdenv.hostPlatform.config}";
-+
-           # Disambiguate statically built packages. This was originally
-           # introduce as a means to prevent nix-env to get confused between
-           # nix and nixStatic. This should be also achieved by moving the
-@@ -310,7 +311,10 @@ else let
-         lib.strings.sanitizeDerivationName (
-           if attrs ? name
-           then attrs.name + hostSuffix
--          else "${attrs.pname}${staticMarker}${hostSuffix}-${attrs.version}"
-+          else
-+            # we cannot coerce null to a string below
-+            assert lib.assertMsg (attrs ? version && attrs.version != null) "The ‘version’ attribute cannot be null.";
-+            "${attrs.pname}${staticMarker}${hostSuffix}-${attrs.version}"
-         );
-     }) // lib.optionalAttrs __structuredAttrs { env = checkedEnv; } // {
-       builder = attrs.realBuilder or stdenv.shell;
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 6520c04f5e8a..c614fe0d287a 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -550,8 +550,11 @@ stdenv.mkDerivation {
+     expandResponseParams = "${expand-response-params}/bin/expand-response-params";
+     shell = getBin shell + shell.shellPath or "";
+     gnugrep_bin = if nativeTools then "" else gnugrep;
++    # stdenv.cc.cc should not be null and we have nothing better for now.
++    # if the native impure bootstrap is gotten rid of this can become `inherit cc;` again.
++    cc = if nativeTools then "" else cc;
+     wrapperName = "CC_WRAPPER";
+-    inherit suffixSalt coreutils_bin bintools cc;
++    inherit suffixSalt coreutils_bin bintools;
+     inherit libc_bin libc_dev libc_lib;
+     inherit darwinPlatformForCC darwinMinVersion darwinMinVersionVariable;
+   };
