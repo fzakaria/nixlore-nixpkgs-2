@@ -1,29 +1,122 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xcaddy: 0.3.1 -> 0.3.2, add indeednotjames as maintainer
-Date: Sat, 18 Feb 2023 17:16:50 +0000
-Message-ID: <215133.c1435720512@nixpkgs.nixlore.dev>
-In-Reply-To: <215133@nixpkgs.nixlore.dev>
-References: <215133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_12: 12.0.0 -> 12.0.1
+Date: Sat, 18 Feb 2023 17:31:55 +0000
+Message-ID: <215229.c1435723373@nixpkgs.nixlore.dev>
+In-Reply-To: <215229@nixpkgs.nixlore.dev>
+References: <215229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215133#issuecomment-1435720512
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215229#issuecomment-1435723373
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We usually only backport bug and security fixes, not regular patch updates. I didn't find anything in the PR body that justified the backport so I removed the backport label as usual.
+Result of `nixpkgs-review pr 215229` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That's *just not true*. We backport more or less anything that wants to be backported that isn't breaking.
+  7 packages marked as broken and skipped:
 
-> We don't need to be to strict about commit messages. If people split it then that's fine, if not and the changes are small enough, then that's fine, too. I don't expect people to have the time and motivation to fix their commit messages multiple times unless they are really not that great or completely wrong.
+- cudaPackages.nvidia_driver
+- python310Packages.distrax
+- python310Packages.mask-rcnn
+- python310Packages.optuna
+- python310Packages.rl-coach
+- python310Packages.rlax
+- truecrack-cuda
 
-I will simply restate my previous statement, as it is still true:
+  18 packages failed to build:
 
-Hard disagree. We're a large enough project and things like confusing commits that don't focus on what they state they do are not acceptable, IMO.
+- cudaPackages.cudnn
+- katagoWithCuda
+- mathematica-cuda
+- python310Packages.TheanoWithCuda
+- python310Packages.cupy
+- python310Packages.dalle-mini
+- python310Packages.dm-sonnet
+- python310Packages.elegy
+- python310Packages.jaxlibWithCuda
+- python310Packages.scikit-tda
+- python310Packages.tensorflow-datasets
+- python310Packages.tensorflowWithCuda
+- python310Packages.torchWithCuda
+- python310Packages.treex
+- python311Packages.TheanoWithCuda
+- python311Packages.cupy
+- python311Packages.jaxlibWithCuda
+- xgboostWithCuda
 
-Oh, and also: every time I've asked people to fix their commits, they not only do it, but also mostly agree with me! 
+  73 packages built:
 
-> Mostly because the changes are uncontroversial and I didn't want to leave the author in limbo state with their PR.
-
-Doesn't mean you have to go and merge something that I touched not even hours before, but you already apologized for this, so shrug.
+- colmapWithCuda
+- cudaPackages.cuda-samples
+- cudaPackages.cuda_cccl
+- cudaPackages.cuda_cudart
+- cudaPackages.cuda_cuobjdump
+- cudaPackages.cuda_cupti
+- cudaPackages.cuda_cuxxfilt
+- cudaPackages.cuda_demo_suite
+- cudaPackages.cuda_documentation
+- cudaPackages.cuda_gdb
+- cudaPackages.cuda_memcheck
+- cudaPackages.cuda_nsight
+- cudaPackages.cuda_nvcc
+- cudaPackages.cuda_nvdisasm
+- cudaPackages.cuda_nvml_dev
+- cudaPackages.cuda_nvprof
+- cudaPackages.cuda_nvprune
+- cudaPackages.cuda_nvrtc
+- cudaPackages.cuda_nvtx
+- cudaPackages.cuda_nvvp
+- cudaPackages.cuda_profiler_api
+- cudaPackages.cuda_sanitizer_api
+- cudaPackages.cudatoolkit
+- cudaPackages.cudnn_8_6_0
+- cudaPackages.cudnn_8_7_0
+- cudaPackages.cutensor
+- cudaPackages.fabricmanager
+- cudaPackages.libcublas
+- cudaPackages.libcufft
+- cudaPackages.libcufile
+- cudaPackages.libcurand
+- cudaPackages.libcusolver
+- cudaPackages.libcusparse
+- cudaPackages.libnpp
+- cudaPackages.libnvidia_nscq
+- cudaPackages.libnvjpeg
+- cudaPackages.nccl
+- cudaPackages.nsight_compute
+- cudaPackages.nsight_systems
+- cudaPackages.nvidia_fs
+- forge
+- gpt2tc
+- gpu-burn
+- gromacsCudaMpi
+- gwe
+- hip-nvidia
+- librealsenseWithCuda
+- libtensorflow
+- magma (magma-cuda)
+- nvtop
+- nvtop-nvidia
+- python310Packages.baselines
+- python310Packages.edward
+- python310Packages.flax
+- python310Packages.gpt-2-simple
+- python310Packages.n3fit
+- python310Packages.numbaWithCuda
+- python310Packages.pot
+- python310Packages.pycuda
+- python310Packages.pymanopt
+- python310Packages.pynvml
+- python310Packages.pyrealsense2WithCuda
+- python310Packages.tensorflow (python310Packages.tensorflow-build ,python310Packages.tensorflowWithoutCuda)
+- python310Packages.tensorflow-probability
+- python310Packages.tflearn
+- python310Packages.trfl
+- python310Packages.umap-learn
+- python310Packages.vqgan-jax
+- python311Packages.pycuda
+- python311Packages.pynvml
+- python311Packages.pyrealsense2WithCuda
+- tts
+- xpraWithNvenc
