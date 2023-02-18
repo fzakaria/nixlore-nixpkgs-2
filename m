@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.selenium: 4.7.0 -> 4.8.0
-Date: Fri, 17 Feb 2023 16:35:10 +0000
-Message-ID: <213587.merged.1676651710@nixpkgs.nixlore.dev>
-In-Reply-To: <213587@nixpkgs.nixlore.dev>
-References: <213587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.email-validator: 1.3.0 -> 1.3.1
+Date: Sat, 18 Feb 2023 00:03:29 +0000
+Message-ID: <213582.merged.1676678609@nixpkgs.nixlore.dev>
+In-Reply-To: <213582@nixpkgs.nixlore.dev>
+References: <213582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213587
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213582
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb1fa5f53990c75f8310b1661d69c02ff09fa88c.
+Merged into staging as ebacc5ca63409a518e8a2ad22363cc9fc9dd8170.
