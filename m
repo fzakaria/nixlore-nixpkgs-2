@@ -1,42 +1,76 @@
-From: "dalpd" <dalpd@users.noreply.github.com>
+From: "dalpd" <denizalpd@ogr.iu.edu.tr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] haskellPackages.espial: Use latest on GitHub (0.0.16) to unbreak
-Date: Sat, 18 Feb 2023 21:45:03 +0000
-Message-ID: <217010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] haskellPackages.espial: Jailbreak to avoid upper bound on bytestring
+Date: Sat, 18 Feb 2023 21:45:04 +0000
+Message-ID: <217010.patch.b5b5a192108e@nixpkgs.nixlore.dev>
+In-Reply-To: <217010@nixpkgs.nixlore.dev>
+References: <217010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217010/commits/b5b5a192108e201f19a3923564a86f93bf15035e
 X-GitHub-Login: dalpd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Espial was broken because the version being tracked had a restrictive upper
-bound on bytestring, but upstream doesn't have that constraint anymore.
-
-###### Things done
-Replacing the espial source with the latest available upstream. Also putting myself down as the maintainer for this package and patat.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+bound on bytestring that isn't neccessary. Here we jailbreak after asserting
+the version is 0.0.11 so that it fails once we there's a new release.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217010
-base-commit: b7e41b825ea3b2f897112c7f0810508b0e8b9d5e
+ .../haskell-modules/configuration-common.nix    | 17 ++++++++++++-----
+ .../configuration-hackage2nix/broken.yaml       |  1 -
+ .../haskell-modules/hackage-packages.nix        |  2 --
+ 3 files changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 012c992d80e3..5f513654a00f 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1260,11 +1260,18 @@ self: super: {
+   ] super.svgcairo;
+ 
+   # Espial is waiting for a hackage release to be compatible with GHC 9.X.
+-  espial = appendPatch (fetchpatch {
+-    url = "https://github.com/jonschoning/espial/commit/70177f9efb9666c3616e8a474681d3eb763d0e84.patch";
+-    sha256 = "sha256-aJtwZGp9DUpACBV0WYRL7k32m6qWf5vq6eKBFq/G23s=";
+-    excludes = ["package.yaml" "stack.yaml" "stack.yaml.lock"];
+-  }) super.espial;
++  # [This issue](https://github.com/jonschoning/espial/issues/49) can be followed
++  # to track the status of the new release.
++  espial =
++    let ghc9-compat = fetchpatch {
++          url = "https://github.com/jonschoning/espial/commit/70177f9efb9666c3616e8a474681d3eb763d0e84.patch";
++          sha256 = "sha256-aJtwZGp9DUpACBV0WYRL7k32m6qWf5vq6eKBFq/G23s=";
++          excludes = ["package.yaml" "stack.yaml" "stack.yaml.lock"];
++        };
++    in overrideCabal (drv: {
++      jailbreak = assert super.espial.version == "0.0.11"; true;
++      patches = [ ghc9-compat ];
++    }) super.espial;
+ 
+   # Upstream PR: https://github.com/jkff/splot/pull/9
+   splot = appendPatch (fetchpatch {
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 3cb0b0a9a3e3..ff087e4e5ece 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1383,7 +1383,6 @@ broken-packages:
+   - ert
+   - escape-artist
+   - escoger
+-  - espial
+   - esqueleto-pgcrypto
+   - ess
+   - essence-of-live-coding
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index f5ec9671f412..2dd6babe4277 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -92837,8 +92837,6 @@ self: {
+        ];
+        description = "Espial is an open-source, web-based bookmarking server";
+        license = lib.licenses.agpl3Only;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "esqueleto" = callPackage
