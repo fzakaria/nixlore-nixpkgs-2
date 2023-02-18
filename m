@@ -1,30 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.python-kasa: add changelog to meta
-Date: Sat, 18 Feb 2023 23:18:39 +0000
-Message-ID: <217029.patch.05da7b243c56@nixpkgs.nixlore.dev>
-In-Reply-To: <217029@nixpkgs.nixlore.dev>
-References: <217029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.soco: 0.29.0 -> 0.29.1
+Date: Sat, 18 Feb 2023 23:22:02 +0000
+Message-ID: <217030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217029/commits/05da7b243c56b6aea0d4f6f8e30787f7cdec7363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217030
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-kasa/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Diff: https://github.com/SoCo/SoCo/compare/refs/tags/v0.29.0...v0.29.1
 
-diff --git a/pkgs/development/python-modules/python-kasa/default.nix b/pkgs/development/python-modules/python-kasa/default.nix
-index de0bb8faf533..e348b2b80b0e 100644
---- a/pkgs/development/python-modules/python-kasa/default.nix
-+++ b/pkgs/development/python-modules/python-kasa/default.nix
-@@ -59,6 +59,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python API for TP-Link Kasa Smarthome products";
-     homepage = "https://python-kasa.readthedocs.io/";
-+    changelog = "https://github.com/python-kasa/python-kasa/blob/${version}/CHANGELOG.md";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ fab ];
-   };
+Changelog: https://github.com/SoCo/SoCo/releases/tag/v0.29.1
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217030
+base-commit: 7fac81ab46cb6bb4d859217893ffa61f011c1b72
