@@ -1,26 +1,15 @@
-From: "Dettorer" <Dettorer@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: 1.9.12p2 -> 1.9.13
-Date: Sat, 18 Feb 2023 20:50:25 +0000
-Message-ID: <216463.c1435766433@nixpkgs.nixlore.dev>
-In-Reply-To: <216463@nixpkgs.nixlore.dev>
-References: <216463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpdecimal: split C++ library into separate output
+Date: Sat, 18 Feb 2023 21:26:59 +0000
+Message-ID: <216534.c1435772645@nixpkgs.nixlore.dev>
+In-Reply-To: <216534@nixpkgs.nixlore.dev>
+References: <216534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216463#issuecomment-1435766433
-X-GitHub-Login: Dettorer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216534#issuecomment-1435772645
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good.
-
-mysql-workbench fails to build in the same way on master.
-
-##### Reviewed points
-
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64-linux (non-nixos)
-- [x] executables tested on x86_64-linux (non-nixos)
-    - tested only the basic functionalities of `sudo`, `sudoedit`, `visudo`, and checked that the other executables could be invoked without obvious problem.
-- [x] all depending packages build
+Not really intentional, I'd say it is okay. Headers are quite small and probably do not warrant another output to separate C library and headers. C++ library, on other hand, pulls gcc into the closure, so I'd rather have it separately.
