@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup-hooks/reproducible-builds.sh: NIX_OUTPATH_USED_AS_RANDOM_SEED
-Date: Sat, 18 Feb 2023 11:03:39 +0000
-Message-ID: <216016.c1435643719@nixpkgs.nixlore.dev>
-In-Reply-To: <216016@nixpkgs.nixlore.dev>
-References: <216016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.ciscoconfparse: 1.6.50 -> 1.7.15
+Date: Sat, 18 Feb 2023 11:40:05 +0000
+Message-ID: <215984.merged.1676720405@nixpkgs.nixlore.dev>
+In-Reply-To: <215984@nixpkgs.nixlore.dev>
+References: <215984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216016#issuecomment-1435643719
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215984
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gah, you are right! Thank you for a prompt revert!
+Merged into master as d76f7245abd36df11d0c6feed666223f38f775ba.
