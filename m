@@ -1,68 +1,39 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unable to remote cross-build NixOS configuration from computer to Raspberry Pi using nixos-rebuild
-Date: Sat, 18 Feb 2023 09:41:33 +0000
-Message-ID: <216930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librtlsdr: remove
+Date: Sat, 18 Feb 2023 09:54:41 +0000
+Message-ID: <216931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216930
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216931
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Description of changes
+The same package was packaged twice, so removing one of them.
 
-I have a Raspberry 3A+ and a (quite beefy) computer, both running NixOS. I am trying to be able to do the following:
-- From my computer, build and update the NixOS configuration of my Raspberry Pi (my computer doing most of the heavy work)
+###### Things done
 
-### Steps to reproduce
-
-I have the following `flake.nix` (inspired by [this blog post](https://blog.thalheim.io/2022/11/27/cross-compiling-and-deploying-nixos/)):
-```nix
-{
-  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-
-  outputs = { self, nixpkgs }: {
-    nixosConfigurations = {
-      rpi = nixpkgs.lib.nixosSystem {
-        modules = [ ./configuration.nix {
-            # This is the architecture we build from (pkgs.system from above)
-            nixpkgs.buildPlatform = "x86_64-linux";
-            # pkgsCross.<yourtarget>.system
-            nixpkgs.hostPlatform = "aarch64-linux";
-          }];
-      };
-    };
-  };
-}
-```
-And the rest of the configuration in `configuration.nix`.
-
-I try to run the following command: `nixos-rebuild switch --fast --build-host localhost --target-host $target_host --flake .#rpi` (where `$target_host` is the IP of my Raspberry Pi, which I manage to connect using SSH), but I get the following error:
-```
-building the system configuration...
-error:
-       Failed assertions:
-       - Only Raspberry Pi >= 3 supports aarch64.
-```
-In my computer's NixOS configuration, I have already the following to allow cross-compiling: `boot.binfmt.emulatedSystems = [ "aarch64-linux" ];`.
-
-So I have the following questions:
-- Why is nixos-rebuild not able to cross-build the configuration, even though I enabled system emulation?
-- What do I need to modify to be able to remote cross-build the NixOS configuration to my Raspberry Pi?
-
-## Technical details
-```
-nix shell nixpkgs#nix-info -c sh -c "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.94, NixOS, 23.05 (Stoat), 23.05.20230216.ac1f5b7`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.2`
- - channels(root): `""`
- - channels(nicomem): `""`
- - nixpkgs: `not found`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/216930
+GitHub: https://github.com/NixOS/nixpkgs/pull/216931
+base-commit: 5a83c39a2e52d53080528a30c77db8f5af341e58
