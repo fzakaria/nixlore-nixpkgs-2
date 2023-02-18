@@ -1,43 +1,15 @@
-From: "Moritz Angermann" <moritz.angermann@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssl: allow disabling ktls
-Date: Sat, 18 Feb 2023 13:22:57 +0000
-Message-ID: <216957.patch.52a64f715e33@nixpkgs.nixlore.dev>
-In-Reply-To: <216957@nixpkgs.nixlore.dev>
-References: <216957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxd: 5.10 -> 5.11
+Date: Sat, 18 Feb 2023 13:25:05 +0000
+Message-ID: <216898.merged.1676726705@nixpkgs.nixlore.dev>
+In-Reply-To: <216898@nixpkgs.nixlore.dev>
+References: <216898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216957/commits/52a64f715e33bf7ed2926b350bf6aeb756a6e2b7
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216898
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows disabling ktls on demand. E.g. for platforms where building with ktls
-fails.
-
-Co-authored-by: John Ericson <git@JohnEricson.me>
----
- pkgs/development/libraries/openssl/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index efa19a2ce197..30124d10e798 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -3,6 +3,7 @@
- , withZlib ? false, zlib
- , enableSSL2 ? false
- , enableSSL3 ? false
-+, enableKTLS ? stdenv.isLinux
- , static ? stdenv.hostPlatform.isStatic
- # Used to avoid cross compiling perl, for example, in darwin bootstrap tools.
- # This will cause c_rehash to refer to perl via the environment, but otherwise
-@@ -134,7 +135,7 @@ let
-       ++ lib.optional enableSSL3 "enable-ssl3"
-       # We select KTLS here instead of the configure-time detection (which we patch out).
-       # KTLS should work on FreeBSD 13+ as well, so we could enable it if someone tests it.
--      ++ lib.optional (stdenv.isLinux && lib.versionAtLeast version "3.0.0") "enable-ktls"
-+      ++ lib.optional (lib.versionAtLeast version "3.0.0" && enableKTLS) "enable-ktls"
-       ++ lib.optional (lib.versionAtLeast version "1.1.1" && stdenv.hostPlatform.isAarch64) "no-afalgeng"
-       # OpenSSL needs a specific `no-shared` configure flag.
-       # See https://wiki.openssl.org/index.php/Compilation_and_Installation#Configure_Options
+Merged into master as 8b396456b0b2afd2b74987d2db5dda3abd0efcb8.
