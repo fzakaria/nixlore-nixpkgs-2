@@ -1,40 +1,39 @@
-From: "Camille M. (genesis)" <camillemondon@free.fr>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] overleaf: 4.2 -> 5.1
-Date: Sat, 18 Feb 2023 00:19:25 +0000
-Message-ID: <216889.patch.eea12fedd7a3@nixpkgs.nixlore.dev>
-In-Reply-To: <216889@nixpkgs.nixlore.dev>
-References: <216889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.jaconv: 0.3.1 -> 0.3.4
+Date: Sat, 18 Feb 2023 00:23:35 +0000
+Message-ID: <216890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216889/commits/eea12fedd7a388b994a34a59dcd623ad816c047f
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216890
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update script 2
+###### Description of changes
+https://github.com/ikegami-yukino/jaconv/blob/v0.3.4/CHANGES.rst
 
-update script 3
+###### Things done
 
-update script 4
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-update script 5
 ---
- pkgs/by-name/ov/overleaf/git-deps.json     |     67 +
- pkgs/by-name/ov/overleaf/package-lock.json | 150686 ++++++++++++------
- pkgs/by-name/ov/overleaf/package.nix       |     79 +-
- pkgs/by-name/ov/overleaf/patch-git-deps.py |    194 +
- pkgs/by-name/ov/overleaf/update.sh         |     23 +-
- 5 files changed, 98890 insertions(+), 52159 deletions(-)
- create mode 100644 pkgs/by-name/ov/overleaf/git-deps.json
- create mode 100755 pkgs/by-name/ov/overleaf/patch-git-deps.py
-
-[nixlore: this patch is 6952470 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/by-name/ov/overleaf/git-deps.json b/pkgs/by-name/ov/overleaf/git-deps.json
-diff --git a/pkgs/by-name/ov/overleaf/package-lock.json b/pkgs/by-name/ov/overleaf/package-lock.json
-diff --git a/pkgs/by-name/ov/overleaf/package.nix b/pkgs/by-name/ov/overleaf/package.nix
-diff --git a/pkgs/by-name/ov/overleaf/patch-git-deps.py b/pkgs/by-name/ov/overleaf/patch-git-deps.py
-diff --git a/pkgs/by-name/ov/overleaf/update.sh b/pkgs/by-name/ov/overleaf/update.sh
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/eea12fedd7a388b994a34a59dcd623ad816c047f.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/216890
+base-commit: 313b84933167115bc398776318f48aabdf902c81
