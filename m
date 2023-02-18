@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos-render-docs: add more options format converters
-Date: Sat, 18 Feb 2023 12:43:24 +0000
-Message-ID: <214709.c1435661856@nixpkgs.nixlore.dev>
-In-Reply-To: <214709@nixpkgs.nixlore.dev>
-References: <214709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iotas: init at 0.1.9
+Date: Sat, 18 Feb 2023 16:39:07 +0000
+Message-ID: <214729.merged.1676738347@nixpkgs.nixlore.dev>
+In-Reply-To: <214729@nixpkgs.nixlore.dev>
+References: <214729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214709#issuecomment-1435661856
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214729
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated for multiprocessing and retested, no notable differences observed.
+Merged into master as c954a09fb832dab15dff73465a64136625876912.
