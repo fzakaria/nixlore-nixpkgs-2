@@ -1,12 +1,12 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages_12: 12.0.0 -> 12.0.1
-Date: Sat, 18 Feb 2023 17:31:55 +0000
-Message-ID: <215229.c1435723373@nixpkgs.nixlore.dev>
+Date: Sat, 18 Feb 2023 18:46:56 +0000
+Message-ID: <215229.c1435737803@nixpkgs.nixlore.dev>
 In-Reply-To: <215229@nixpkgs.nixlore.dev>
 References: <215229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215229#issuecomment-1435723373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215229#issuecomment-1435737803
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,13 +24,9 @@ Result of `nixpkgs-review pr 215229` run on x86_64-linux [1](https://github.com/
 - python310Packages.rlax
 - truecrack-cuda
 
-  18 packages failed to build:
+  11 packages failed to build:
 
-- cudaPackages.cudnn
-- katagoWithCuda
 - mathematica-cuda
-- python310Packages.TheanoWithCuda
-- python310Packages.cupy
 - python310Packages.dalle-mini
 - python310Packages.dm-sonnet
 - python310Packages.elegy
@@ -38,14 +34,11 @@ Result of `nixpkgs-review pr 215229` run on x86_64-linux [1](https://github.com/
 - python310Packages.scikit-tda
 - python310Packages.tensorflow-datasets
 - python310Packages.tensorflowWithCuda
-- python310Packages.torchWithCuda
 - python310Packages.treex
-- python311Packages.TheanoWithCuda
-- python311Packages.cupy
 - python311Packages.jaxlibWithCuda
 - xgboostWithCuda
 
-  73 packages built:
+  80 packages built:
 
 - colmapWithCuda
 - cudaPackages.cuda-samples
@@ -70,6 +63,7 @@ Result of `nixpkgs-review pr 215229` run on x86_64-linux [1](https://github.com/
 - cudaPackages.cuda_profiler_api
 - cudaPackages.cuda_sanitizer_api
 - cudaPackages.cudatoolkit
+- cudaPackages.cudnn
 - cudaPackages.cudnn_8_6_0
 - cudaPackages.cudnn_8_7_0
 - cudaPackages.cutensor
@@ -93,12 +87,15 @@ Result of `nixpkgs-review pr 215229` run on x86_64-linux [1](https://github.com/
 - gromacsCudaMpi
 - gwe
 - hip-nvidia
+- katagoWithCuda
 - librealsenseWithCuda
 - libtensorflow
 - magma (magma-cuda)
 - nvtop
 - nvtop-nvidia
+- python310Packages.TheanoWithCuda
 - python310Packages.baselines
+- python310Packages.cupy
 - python310Packages.edward
 - python310Packages.flax
 - python310Packages.gpt-2-simple
@@ -112,9 +109,12 @@ Result of `nixpkgs-review pr 215229` run on x86_64-linux [1](https://github.com/
 - python310Packages.tensorflow (python310Packages.tensorflow-build ,python310Packages.tensorflowWithoutCuda)
 - python310Packages.tensorflow-probability
 - python310Packages.tflearn
+- python310Packages.torchWithCuda
 - python310Packages.trfl
 - python310Packages.umap-learn
 - python310Packages.vqgan-jax
+- python311Packages.TheanoWithCuda
+- python311Packages.cupy
 - python311Packages.pycuda
 - python311Packages.pynvml
 - python311Packages.pyrealsense2WithCuda
