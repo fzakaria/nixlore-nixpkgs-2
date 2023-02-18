@@ -1,15 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tests: sensible test timeouts
-Date: Fri, 17 Feb 2023 22:47:42 +0000
-Message-ID: <216658.c1435365788@nixpkgs.nixlore.dev>
-In-Reply-To: <216658@nixpkgs.nixlore.dev>
-References: <216658@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pgsync:_0.7.2_=E2=86=92_0.7.3?=
+Date: Sat, 18 Feb 2023 00:30:51 +0000
+Message-ID: <216721.r1304345964@nixpkgs.nixlore.dev>
+In-Reply-To: <216721@nixpkgs.nixlore.dev>
+References: <216721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216658#issuecomment-1435365788
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216721#pullrequestreview-1304345964
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backporting per [discussion in `#infra`](https://matrix.to/#/!RROtHmAaQIkiJzJZZE:nixos.org/$9alSW7VLd7oYjeXL8BTh2JXunISMSEECgm7sYi8y52g?via=nixos.org&via=matrix.org&via=nixos.dev).
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
