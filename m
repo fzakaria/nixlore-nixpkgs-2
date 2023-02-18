@@ -1,17 +1,31 @@
-From: "zecakeh" <zecakeh@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `authenticator-4.1.6`: Failed to retrieve template child
-Date: Sat, 18 Feb 2023 18:02:55 +0000
-Message-ID: <216770.c1435729166@nixpkgs.nixlore.dev>
-In-Reply-To: <216770@nixpkgs.nixlore.dev>
-References: <216770@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_iosevka:_17.1.0_=E2=86=92_19.0.0?=
+Date: Sat, 18 Feb 2023 18:11:16 +0000
+Message-ID: <216565.c1435730888@nixpkgs.nixlore.dev>
+In-Reply-To: <216565@nixpkgs.nixlore.dev>
+References: <216565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216770#issuecomment-1435729166
-X-GitHub-Login: zecakeh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216565#issuecomment-1435730888
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In `Cargo.toml` it is the minimum version we want to use. The pinned version (the one that is compiled) is in `Cargo.lock`, and it is currently [`0.5.5`](https://gitlab.gnome.org/GNOME/fractal/-/blob/main/Cargo.lock#L2002) on `main`. This issue should have been fixed in `gtk-rs 0.5.3`.
+Result of `nixpkgs-review pr 216565` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't know much about packaging for Nix but looking at the diff you posted , have you tried with the whole commit hash? Also don't you need to update the sha256 hash?
+  9 packages failed to build:
+
+- iosevka-comfy.comfy
+- iosevka-comfy.comfy-duo
+- iosevka-comfy.comfy-fixed
+- iosevka-comfy.comfy-motion
+- iosevka-comfy.comfy-motion-duo
+- iosevka-comfy.comfy-motion-fixed
+- iosevka-comfy.comfy-wide
+- iosevka-comfy.comfy-wide-duo
+- iosevka-comfy.comfy-wide-fixed
+
+  1 package built:
+
+- iosevka
