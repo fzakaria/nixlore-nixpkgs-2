@@ -1,40 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-ptb: 0.0.38 -> 0.0.39
-Date: Sat, 18 Feb 2023 09:06:54 +0000
-Message-ID: <216928.patch.4ec06cdd7dcb@nixpkgs.nixlore.dev>
-In-Reply-To: <216928@nixpkgs.nixlore.dev>
-References: <216928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGraalvmNativeImage: allow overriding attributes
+Date: Sat, 18 Feb 2023 09:10:59 +0000
+Message-ID: <216855.c1435527896@nixpkgs.nixlore.dev>
+In-Reply-To: <216855@nixpkgs.nixlore.dev>
+References: <216855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216928/commits/4ec06cdd7dcb03cc9d4010d2ab0c8693d2121fa7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216855#issuecomment-1435527896
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for the fix, but it doesn't seem to work:
+```nix
+{ pkgs ? import /home/jakubgs/work/nixpkgs { } }:
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 87eb241686c6..63c0d66f4f09 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -2,7 +2,7 @@
- let
-   versions = if stdenv.isLinux then {
-     stable = "0.0.24";
--    ptb = "0.0.38";
-+    ptb = "0.0.39";
-     canary = "0.0.148";
-   } else {
-     stable = "0.0.264";
-@@ -18,7 +18,7 @@ let
-       };
-       ptb = fetchurl {
-         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
--        sha256 = "bPg7ZNQQxEpRSpp8j5/XLBDEJyId8mDGxS6tqkzzI1s=";
-+        sha256 = "LoDg3iwK18rDszU/dQEK0/J8DIxrqydsfflZo8IARks=";
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+pkgs.zprint.overrideAttrs (old: rec {
+  inherit (old) pname;
+  version = "1.2.4";
+  src = pkgs.fetchurl {
+    url = "https://github.com/kkinnear/${pname}/releases/download/${version}/${pname}-filter-${version}";
+    sha256 = "sha256-PWdR5jqyzvTk9HoxqDldwtZNik34dmebBtZZ5vtva4A=";
+  };
+})
+```
+```
+~/work/nixpkgs PR-216855*
+ > nix-build zprint_1.2.4_override.nix
+/nix/store/w76qf33scn7yf9dadmp1pck4cj3x8qss-zprint-1.2.4
+
+~/work/nixpkgs PR-216855*
+ > /nix/store/w76qf33scn7yf9dadmp1pck4cj3x8qss-zprint-1.2.4/bin/zprint --version
+zprint-1.2.5
+```
+I believe the issue is in the `jar ? args.src` part. Because if I look at the input derivation:
+```
+ > nix show-derivation /nix/store/gzrpcjkykvp9pdsysflvf55rh9lcrmjg-zprint-1.2.4 | grep 1.2.5
+      "/nix/store/8094v9qvrxzhd366li739vi275qs6kqk-zprint-filter-1.2.5.drv": [
+      "nativeImageBuildArgs": "-jar /nix/store/b61ykgm8rzz6w47r5h0w9blr6yn11q6d-zprint-filter-1.2.5  -H:Name=zprint --verbose --no-server -H:EnableURLProtocols=https,http -H:+ReportExceptionStackTraces --report-unsupported-elements-at-runtime --initialize-at-build-time --no-fallback -J-Xmx6g",
+
+```
+We can see the wrong JAR is still being used.
