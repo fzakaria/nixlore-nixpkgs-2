@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pantheon: cleanup unused clutter dep
-Date: Sat, 18 Feb 2023 02:50:26 +0000
-Message-ID: <216586.merged.1676688626@nixpkgs.nixlore.dev>
-In-Reply-To: <216586@nixpkgs.nixlore.dev>
-References: <216586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btcpayserver: 1.7.7 -> 1.7.12
+Date: Sat, 18 Feb 2023 02:50:57 +0000
+Message-ID: <216794.r1304466545@nixpkgs.nixlore.dev>
+In-Reply-To: <216794@nixpkgs.nixlore.dev>
+References: <216794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216586
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216794#pullrequestreview-1304466545
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54c86ebc9861871ff9b67fdb105cc2719a21819e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
