@@ -1,32 +1,22 @@
-From: "Boey Maun Suang" <boeyms@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] acpica-tools: Fix build on Darwin
-Date: Sat, 18 Feb 2023 16:58:22 +0000
-Message-ID: <216982.patch.23c58893126d@nixpkgs.nixlore.dev>
-In-Reply-To: <216982@nixpkgs.nixlore.dev>
-References: <216982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ploticus: Fix PREFAB settings, add test
+Date: Sat, 18 Feb 2023 16:59:29 +0000
+Message-ID: <216926.rc1111060422@nixpkgs.nixlore.dev>
+In-Reply-To: <216926.patch.c7e4b3c96929@nixpkgs.nixlore.dev>
+References: <216926@nixpkgs.nixlore.dev> <216926.patch.c7e4b3c96929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216982/commits/23c58893126dc088dc1b45c4e7c5eece82fc7436
-X-GitHub-Login: boeyms
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216926#discussion_r1111060422
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/acpica-tools/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/graphics/ploticus/default.nix b/pkgs/tools/graphics/ploticus/default.nix
+> @@ -44,6 +43,8 @@ stdenv.mkDerivation rec {
+>  
+>    preBuild = ''
+>      cd src
+> +    # Set the location of the PREFABS directory.
 
-diff --git a/pkgs/tools/system/acpica-tools/default.nix b/pkgs/tools/system/acpica-tools/default.nix
-index 92f30e4ddbc9..71624486743f 100644
---- a/pkgs/tools/system/acpica-tools/default.nix
-+++ b/pkgs/tools/system/acpica-tools/default.nix
-@@ -31,7 +31,8 @@ stdenv.mkDerivation rec {
- 
-   env.NIX_CFLAGS_COMPILE = toString [
-     "-O3"
--    # Needed with GCC 12
-+  ] ++ lib.optionals stdenv.cc.isGNU [
-+    # Needed with GCC 12, but causes errors with Clang
-     "-Wno-dangling-pointer"
-   ];
- 
+Ugh, looks like I forgot to add the `postPatch` section for the patch to work. Example: https://github.com/NixOS/nixpkgs/blob/c954a09fb832dab15dff73465a64136625876912/pkgs/applications/misc/udiskie/default.nix#L32-L34
