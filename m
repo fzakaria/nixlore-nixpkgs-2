@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iotas: init at 0.1.9
-Date: Sat, 18 Feb 2023 09:15:11 +0000
-Message-ID: <214729.c1435528591@nixpkgs.nixlore.dev>
-In-Reply-To: <214729@nixpkgs.nixlore.dev>
-References: <214729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos-render-docs: add more options format converters
+Date: Sat, 18 Feb 2023 12:43:24 +0000
+Message-ID: <214709.c1435661856@nixpkgs.nixlore.dev>
+In-Reply-To: <214709@nixpkgs.nixlore.dev>
+References: <214709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214729#issuecomment-1435528591
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214709#issuecomment-1435661856
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1840
+updated for multiprocessing and retested, no notable differences observed.
