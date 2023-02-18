@@ -1,15 +1,28 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.netchannel:_2.1.1_=E2=86=92_2.1.2?=
-Date: Sat, 18 Feb 2023 12:26:46 +0000
-Message-ID: <215933.merged.1676723206@nixpkgs.nixlore.dev>
-In-Reply-To: <215933@nixpkgs.nixlore.dev>
-References: <215933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] tbb: Split into tbb_2020_3 and tbb_2021_8
+Date: Sat, 18 Feb 2023 13:35:08 +0000
+Message-ID: <215689.rc1111028605@nixpkgs.nixlore.dev>
+In-Reply-To: <215689.patch.aad02ff7be7e@nixpkgs.nixlore.dev>
+References: <215689@nixpkgs.nixlore.dev> <215689.patch.aad02ff7be7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215933
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689#discussion_r1111028605
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b965765e5d025980f78e7d1329aecc103bcf496b.
+> diff --git a/pkgs/development/libraries/tbb/2021_8.nix b/pkgs/development/libraries/tbb/2021_8.nix
+> @@ -0,0 +1,38 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, fetchpatch
+> +, cmake
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+```suggestion
+gcc11Stdenv.mkDerivation rec {
+```
