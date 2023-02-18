@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xidel: update
-Date: Thu, 16 Feb 2023 15:26:25 +0000
-Message-ID: <210451.merged.1676561185@nixpkgs.nixlore.dev>
-In-Reply-To: <210451@nixpkgs.nixlore.dev>
-References: <210451@nixpkgs.nixlore.dev>
+Subject: Re: openssl_1_1 mark as insecure/remove before 23.05 branchoff
+Date: Sat, 18 Feb 2023 11:51:07 +0000
+Message-ID: <210452.c1435651461@nixpkgs.nixlore.dev>
+In-Reply-To: <210452@nixpkgs.nixlore.dev>
+References: <210452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210451
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210452#issuecomment-1435651461
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a1953eab2f9005821c3da0e2750066060762ac6.
+Related: https://github.com/NixOS/nixpkgs/pull/214843, which is blocked by removal of .NET 3.1 (https://github.com/NixOS/nixpkgs/issues/202572)
