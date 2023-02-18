@@ -1,17 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: remove issue #56943 workarounds
-Date: Sat, 18 Feb 2023 05:37:26 +0000
-Message-ID: <215715.c1435490762@nixpkgs.nixlore.dev>
-In-Reply-To: <215715@nixpkgs.nixlore.dev>
-References: <215715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add fastai
+Date: Sat, 18 Feb 2023 06:19:50 +0000
+Message-ID: <215614.rc1110704316@nixpkgs.nixlore.dev>
+In-Reply-To: <215614.rc1110461672@nixpkgs.nixlore.dev>
+References: <215614@nixpkgs.nixlore.dev> <215614.rc1110461672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215715#issuecomment-1435490762
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215614#discussion_r1110704316
+X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would not it make more sense to keep the test failing until it is properly fixed (e.g. using emulator to generate the loaders), rather than mask the broken runtime behaviour?
+> diff --git a/pkgs/development/python-modules/nbdev/default.nix b/pkgs/development/python-modules/nbdev/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-ITMCmuAb1lXONbP5MREpk8vfNSztoTEmT87W1o+fbIU=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ fastprogress fastcore asttokens astunparse watchdog execnb ghapi ];
+> +  # no real tests
+> +  doCheck = false;
 
-fixed it
+nbdev is used in the fastai jupyter notebooks. and that package is also from fastai.
