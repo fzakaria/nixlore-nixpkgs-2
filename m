@@ -1,38 +1,21 @@
-From: "Antoine Pietri" <antoine.pietri1@gmail.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] transmission: use gentoo patch to load legacy openssl provider
-Date: Sat, 18 Feb 2023 13:15:15 +0000
-Message-ID: <216953.patch.e49dc2676140@nixpkgs.nixlore.dev>
-In-Reply-To: <216953@nixpkgs.nixlore.dev>
-References: <216953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-shutdown: use prebuilt shutdown ramfs derivation
+Date: Sat, 18 Feb 2023 13:16:05 +0000
+Message-ID: <216866.c1435667674@nixpkgs.nixlore.dev>
+In-Reply-To: <216866@nixpkgs.nixlore.dev>
+References: <216866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216953/commits/e49dc267614001cfa1e492a2f0a4934f301435f3
-X-GitHub-Login: seirl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216866#issuecomment-1435667674
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous patch had a memory leak, see:
-https://github.com/NixOS/nixpkgs/issues/207047
+> So, funny thing about this... It _does_ remove the need to cross compile `make-initrd-ng`. But a cross-targeting rustc is still in the build graph because of #214153
 
-The gentoo downstream patch is a lot simpler and does not seem to cause
-a memory leak.
----
- pkgs/applications/networking/p2p/transmission/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Ah, neat (guess I waited too long to actually open this PR...). Well I'll probably rethink this change then if that's no longer a motivation
 
-diff --git a/pkgs/applications/networking/p2p/transmission/default.nix b/pkgs/applications/networking/p2p/transmission/default.nix
-index 0bb11affed22..8f44d79f817d 100644
---- a/pkgs/applications/networking/p2p/transmission/default.nix
-+++ b/pkgs/applications/networking/p2p/transmission/default.nix
-@@ -50,8 +50,8 @@ in stdenv.mkDerivation {
-   patches = [
-     # fix build with openssl 3.0
-     (fetchurl {
--      url = "https://salsa.debian.org/debian/transmission/-/raw/debian/3.00-2.1/debian/patches/openssl3-compat.patch";
--      hash = "sha256-v+SDTW/lCtc8B3TuhQB1pmjW/QRAGLtYncaImNNwpes=";
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/net-p2p/transmission/files/transmission-3.00-openssl-3.patch";
-+      hash = "sha256-peVrkGck8AfbC9uYNfv1CIu1alIewpca7A6kRXjVlVs=";
-     })
-   ];
- 
+What we really should be doing anyway is pivoting back to booted initrd
+
+Do you think we could keep the unpacked version of the initrd somewhere or at least the contents file reachable from toplevel? Or is there a reliable way to unpack an arbitrary `/run/booted-system/initrd`?
