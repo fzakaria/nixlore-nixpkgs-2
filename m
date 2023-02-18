@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/5]_terraform-providers.huaweicloud:_1.44.1_=E2=86=92_1?= =?utf-8?q?.44.2?=
-Date: Sat, 18 Feb 2023 03:19:49 +0000
-Message-ID: <216908.patch.c46fdf78839b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/5]_terraform-providers.azurerm:_3.44.0_=E2=86=92_3.44.?= =?utf-8?q?1?=
+Date: Sat, 18 Feb 2023 03:19:50 +0000
+Message-ID: <216908.patch.2addee5f4653@nixpkgs.nixlore.dev>
 In-Reply-To: <216908@nixpkgs.nixlore.dev>
 References: <216908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216908/commits/c46fdf78839b621b7c541f31ba23a3bb1ec4919d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216908/commits/2addee5f46531383242d7b5b2616ac879adbce4f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index bda33a8a0bc6..abbccf73bafc 100644
+index abbccf73bafc..c932630d5d33 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -540,11 +540,11 @@
-     "vendorHash": "sha256-rxh8Me+eOKPCbfHFT3tRsbM7JU67dBqv2JOiWArI/2Y="
+@@ -128,11 +128,11 @@
+     "vendorHash": null
    },
-   "huaweicloud": {
--    "hash": "sha256-8H9DgpZukJ6K78H6YITPgWai8lPPb8O1tITRTl/azHw=",
-+    "hash": "sha256-oZUPfhndpht9EuBiltLknblGaMX2M/dD1iOiwDJKgWY=",
-     "homepage": "https://registry.terraform.io/providers/huaweicloud/huaweicloud",
-     "owner": "huaweicloud",
-     "repo": "terraform-provider-huaweicloud",
--    "rev": "v1.44.1",
-+    "rev": "v1.44.2",
+   "azurerm": {
+-    "hash": "sha256-40oarnfSdA2Sif40C1gi+SupY4bNsp78TBfgNDCFf7U=",
++    "hash": "sha256-FPgq/BsciisMhdSYsYiHnMQJFaTAa/llQ1RVS/sOzhQ=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/azurerm",
+     "owner": "hashicorp",
+     "repo": "terraform-provider-azurerm",
+-    "rev": "v3.44.0",
++    "rev": "v3.44.1",
      "spdx": "MPL-2.0",
      "vendorHash": null
    },
