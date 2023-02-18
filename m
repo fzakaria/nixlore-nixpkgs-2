@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvisual: disable building examples when cross compiling
-Date: Sat, 18 Feb 2023 07:52:59 +0000
-Message-ID: <216302.merged.1676706779@nixpkgs.nixlore.dev>
-In-Reply-To: <216302@nixpkgs.nixlore.dev>
-References: <216302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: expose --disable-bootstrap as disableBootstrap
+Date: Sat, 18 Feb 2023 08:51:38 +0000
+Message-ID: <216136.merged.1676710298@nixpkgs.nixlore.dev>
+In-Reply-To: <216136@nixpkgs.nixlore.dev>
+References: <216136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216302
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216136
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54a954d251d7b28633db1c7cdda5849f7e9a3390.
+Merged into staging as 2ea34825020a74e5d62fb1a2fe819b165803ffd1.
