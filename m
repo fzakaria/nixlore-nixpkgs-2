@@ -1,27 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add cabal-paths patch for ghc 9.2.x
-Date: Sat, 18 Feb 2023 21:04:10 +0000
-Message-ID: <216857.rc1111111156@nixpkgs.nixlore.dev>
-In-Reply-To: <216857.rc1110318972@nixpkgs.nixlore.dev>
-References: <216857@nixpkgs.nixlore.dev> <216857.rc1110318972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] nixos/rpcbind: Add dependency for systemd-tmpfiles-setup
+Date: Sat, 18 Feb 2023 21:19:00 +0000
+Message-ID: <217008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216857#discussion_r1111111156
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217008
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/cabal-paths-9.2.x.patch b/pkgs/development/compilers/ghc/cabal-paths-9.2.x.patch
-> @@ -0,0 +1,278 @@
-> [...]
-> ++    dirs = [ (flat_libdir, "LibDir")
-> ++           , (flat_dynlibdir, "DynLibDir")
-> ++           , (flat_datadir, "DataDir")
-> ++           , (flat_libexecdir, "LibexecDir")
-> ++           , (flat_sysconfdir, "SysconfDir") ];
-> ++    shouldEmitPath p
-> ++      | (splitPath flat_prefix) `isPrefixOf` (splitPath flat_bindir) = True
-> ++      | (splitPath flat_prefix) `isPrefixOf` (splitPath p) = False
+Bot-based backport to `release-22.11`, triggered by a label in #202245.
 
-Yes, I think so.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217008
+base-commit: a0995268af8ba0336a81344a3bf6a50d6d6481b2
