@@ -1,40 +1,39 @@
-From: "werner291" <werner291@users.noreply.github.com>
+From: "werner291" <werner.kroneman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] factorio: 1.1.74->1.1.76
-Date: Sat, 18 Feb 2023 14:10:42 +0000
-Message-ID: <216966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Updated stable version to 1.1.76
+Date: Sat, 18 Feb 2023 14:10:43 +0000
+Message-ID: <216966.patch.e37b8db40315@nixpkgs.nixlore.dev>
+In-Reply-To: <216966@nixpkgs.nixlore.dev>
+References: <216966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216966/commits/e37b8db403154b3c421c6bc21afd725a5ad2df3e
 X-GitHub-Login: werner291
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updated the URL, version number and sha256 of the Factorio game package non-experimental stable (aka alpha) to 1.176
-
-###### Things done
-
-- Built on platform(s)
-  - [* ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216966
-base-commit: 571a705593d451e412377e4b1f40ea7c5025d5b0
+ pkgs/games/factorio/versions.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
+index 2dceedf776ba..51fa5b0c5c6a 100644
+--- a/pkgs/games/factorio/versions.json
++++ b/pkgs/games/factorio/versions.json
+@@ -10,12 +10,12 @@
+         "version": "1.1.76"
+       },
+       "stable": {
+-        "name": "factorio_alpha_x64-1.1.74.tar.xz",
++        "name": "factorio_alpha_x64-1.1.76.tar.xz",
+         "needsAuth": true,
+-        "sha256": "0ygnqlw92gz2s2c4pdhb11lvh86d7byhw5l3qw1fjsx0xv3qnxrs",
++        "sha256": "1kz93imyddivpp8zslggldm8zyb9j0zdj67pgkxazn8fd9avrq1p",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.74/alpha/linux64",
+-        "version": "1.1.74"
++        "url": "https://factorio.com/get-download/1.1.76/alpha/linux64",
++        "version": "1.1.76"
+       }
+     },
+     "demo": {
