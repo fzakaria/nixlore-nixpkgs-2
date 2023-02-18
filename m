@@ -1,20 +1,48 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mailutils: 3.14 -> 3.15, add options, tests, parallel build
-Date: Sat, 18 Feb 2023 20:43:04 +0000
-Message-ID: <217005.c1435765259@nixpkgs.nixlore.dev>
-In-Reply-To: <217005@nixpkgs.nixlore.dev>
-References: <217005@nixpkgs.nixlore.dev>
+Subject: libvisual: fails to build when cross-compiling to aarch64
+Date: Sat, 18 Feb 2023 20:47:13 +0000
+Message-ID: <217006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217005#issuecomment-1435765259
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217006
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217005` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  2 packages built:
+Cross-compiling `libvisual` fails due to being unable to execute `sdl-config`.
 
-- automysqlbackup
-- mailutils
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-build '<nixpkgs>' -A pkgsCross.aarch64-multiplatform.libvisual`
+
+### Expected behavior
+
+A working package should get produced.
+
+### Screenshots
+
+N/A
+
+### Additional context
+
+Today `SDL` is in `buildInputs` which would usually make sense, but on the build platform that isn’t pulling in a correct executable `sdl-config`.
+
+### Notify maintainers
+
+N/A
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.93, NixOS, 23.05 (Stoat), 23.05.20230213.f1f9ae6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.2`
+ - channels(root): `""`
+ - nixpkgs: `/run/current-system/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/217006
