@@ -1,10 +1,12 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "Joachim Breitner" <mail@joachim-breitner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] ploticus: Fix PREFAB settings, add test
-Date: Sat, 18 Feb 2023 08:42:21 +0000
-Message-ID: <216926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] ploticus: Fix PREFAB settings, add test
+Date: Sat, 18 Feb 2023 08:42:22 +0000
+Message-ID: <216926.patch.18cfd15b9e79@nixpkgs.nixlore.dev>
+In-Reply-To: <216926@nixpkgs.nixlore.dev>
+References: <216926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216926/commits/18cfd15b9e79b05d088d57ef546e5376107144c2
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,31 +17,78 @@ previous, I would get
 pl: error 22: Cannot open specified scriptfile (@out@/share/ploticus/prefabs/chron.pl)
 ```
 and it seems the PREFAB setting last changed in
-https://github.com/NixOS/nixpkgs/commit/fbc4b41e692f04511f063d1ec2b438c4d47775eb didn't quite work.
+https://github.com/NixOS/nixpkgs/commit/fbc4b41e692f04511f063d1ec2b438c4d47775eb
+didn't quite work.
 
-So this adds a test to demonstrate the issue, and fixes it by using `sed` (with access to `$out`) instead of a patch.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+So this adds a test to demonstrate the issue, and fixes it by using
+`sed` (with access to `$out`) instead of a patch.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216926
-base-commit: dd48301e0d3d771c64eefd56472cc128883186ef
+ pkgs/tools/graphics/ploticus/default.nix          | 15 ++++++++++++---
+ .../tools/graphics/ploticus/set-prefabs-dir.patch | 11 -----------
+ 2 files changed, 12 insertions(+), 14 deletions(-)
+ delete mode 100644 pkgs/tools/graphics/ploticus/set-prefabs-dir.patch
+
+diff --git a/pkgs/tools/graphics/ploticus/default.nix b/pkgs/tools/graphics/ploticus/default.nix
+index 3ee17eb630a1..f55b23d030ac 100644
+--- a/pkgs/tools/graphics/ploticus/default.nix
++++ b/pkgs/tools/graphics/ploticus/default.nix
+@@ -7,6 +7,8 @@
+ , libjpeg
+ , gd
+ , freetype
++, runCommand
++, ploticus
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -22,9 +24,6 @@ stdenv.mkDerivation rec {
+     # Replace hardcoded FHS path with $out.
+     ./ploticus-install.patch
+ 
+-    # Set the location of the PREFABS directory.
+-    ./set-prefabs-dir.patch
+-
+     # Use gd from Nixpkgs instead of the vendored one.
+     # This is required for non-ASCII fonts to work:
+     # https://ploticus.sourceforge.net/doc/fonts.html
+@@ -44,6 +43,8 @@ stdenv.mkDerivation rec {
+ 
+   preBuild = ''
+     cd src
++    # Set the location of the PREFABS directory.
++    sed -i -e 's,PREFABS_DIR "",PREFABS_DIR "'$out'/share/ploticus/prefabs",' pl.h
+   '';
+   makeFlags = [ "CC=cc" ];
+ 
+@@ -62,6 +63,14 @@ stdenv.mkDerivation rec {
+     ln -s "pl" "$out/bin/ploticus"
+   '';
+ 
++  passthru.tests = {
++    simple = runCommand "${pname}-test" {} ''
++      # trivial test to see if the prefab path munging works
++      mkdir $out/
++      ${ploticus}/bin/pl pl -prefab scat inlinedata="A 1 2" x=2 y=3 -png -o $out/out.png
++    '';
++  };
++
+   meta = with lib; {
+     description = "A non-interactive software package for producing plots and charts";
+     longDescription = ''
+diff --git a/pkgs/tools/graphics/ploticus/set-prefabs-dir.patch b/pkgs/tools/graphics/ploticus/set-prefabs-dir.patch
+deleted file mode 100644
+index 82871654fdea..000000000000
+--- a/pkgs/tools/graphics/ploticus/set-prefabs-dir.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- a/src/pl.h
+-+++ b/src/pl.h
+-@@ -8,7 +8,7 @@
+- #include <stdlib.h>
+- #include "plg.h"
+- 
+--#define PREFABS_DIR ""  	 /* INSTALLERS can set this to a valid pathname, so that users don't need to set PLOTICUS_PREFABS env var */
+-+#define PREFABS_DIR "@out@/share/ploticus/prefabs"  	 /* INSTALLERS can set this to a valid pathname, so that users don't need to set PLOTICUS_PREFABS env var */
+- 
+- #define PLVERSION "2.42-May2013" /* see also the Copyright page, and page headers and footers */
+- 
