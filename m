@@ -1,22 +1,38 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "MaskedBelgian" <MaskedBelgian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librtlsdr: remove
-Date: Sat, 18 Feb 2023 10:52:49 +0000
-Message-ID: <216931.rc1110981209@nixpkgs.nixlore.dev>
-In-Reply-To: <216931.patch.e9de8b97840b@nixpkgs.nixlore.dev>
-References: <216931@nixpkgs.nixlore.dev> <216931.patch.e9de8b97840b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.deepl: init at 1.13.0
+Date: Sat, 18 Feb 2023 11:06:53 +0000
+Message-ID: <216937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216931#discussion_r1110981209
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216937
+X-GitHub-Login: MaskedBelgian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -813,6 +813,7 @@ mapAliases ({
->    libressl_3_2 = throw "'libressl_3_2' has reached end-of-life "; # Added 2022-03-19
->    librevisa = throw "librevisa has been removed because its website and source have disappeared upstream"; # Added 2022-09-23
->    librsync_0_9 = throw "librsync_0_9 has been removed"; # Added 2021-07-24
-> +  librtlsdr = throw "librtlsdr is now called rtl-sdr";
+###### Description of changes
 
-The EditorConfig check is failing due to a trailing whitespace.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216937
+base-commit: e8c05fe2e1a31a92731b92b6f78c2ff997d25e61
