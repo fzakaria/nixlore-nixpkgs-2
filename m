@@ -1,12 +1,12 @@
 From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_iosevka:_17.1.0_=E2=86=92_19.0.0?=
-Date: Sat, 18 Feb 2023 18:11:16 +0000
-Message-ID: <216565.c1435730888@nixpkgs.nixlore.dev>
+Date: Sat, 18 Feb 2023 18:29:33 +0000
+Message-ID: <216565.c1435734602@nixpkgs.nixlore.dev>
 In-Reply-To: <216565@nixpkgs.nixlore.dev>
 References: <216565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216565#issuecomment-1435730888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216565#issuecomment-1435734602
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
