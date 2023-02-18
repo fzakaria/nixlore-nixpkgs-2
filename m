@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Change clickhouse's module conf directory to permit overrides
-Date: Tue, 14 Feb 2023 14:58:09 +0000
-Message-ID: <186660.merged.1676386689@nixpkgs.nixlore.dev>
-In-Reply-To: <186660@nixpkgs.nixlore.dev>
-References: <186660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.spacy_models: add updateScript
+Date: Sat, 18 Feb 2023 17:00:02 +0000
+Message-ID: <186633.c1435717079@nixpkgs.nixlore.dev>
+In-Reply-To: <186633@nixpkgs.nixlore.dev>
+References: <186633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186660
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186633#issuecomment-1435717079
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d53723112c6045bd6534ebeb536056fec5a16f8.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1843
