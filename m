@@ -1,41 +1,127 @@
-From: "poweredbypie" <poweredbypie@users.noreply.github.com>
+From: "PoweredByPie" <poweredbypie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] zls 0.9.0 -> 0.10.0
-Date: Sat, 18 Feb 2023 07:53:05 +0000
-Message-ID: <216923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] zls: Move zls to pkgs/development/tools/language-servers
+Date: Sat, 18 Feb 2023 07:53:06 +0000
+Message-ID: <216923.patch.d796cb807f79@nixpkgs.nixlore.dev>
+In-Reply-To: <216923@nixpkgs.nixlore.dev>
+References: <216923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216923/commits/d796cb807f795458c87dd2de389070576db85f26
 X-GitHub-Login: poweredbypie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bumps zls from 0.9.0 to 0.10.0.
-https://github.com/zigtools/zls/releases/tag/0.10.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Follows convention of commit e4d0f455fa2df56d852385196c377765e3758118.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216923
-base-commit: 54a954d251d7b28633db1c7cdda5849f7e9a3390
+ .../tools/language-servers/zls/default.nix    | 33 +++++++++++++++++++
+ pkgs/development/tools/zls/default.nix        | 33 -------------------
+ pkgs/top-level/all-packages.nix               |  8 ++---
+ 3 files changed, 37 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/development/tools/language-servers/zls/default.nix
+ delete mode 100644 pkgs/development/tools/zls/default.nix
+
+diff --git a/pkgs/development/tools/language-servers/zls/default.nix b/pkgs/development/tools/language-servers/zls/default.nix
+new file mode 100644
+index 000000000000..8cb041b90b2e
+--- /dev/null
++++ b/pkgs/development/tools/language-servers/zls/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, lib, fetchFromGitHub, zig }:
++
++stdenv.mkDerivation rec {
++  pname = "zls";
++  version = "0.9.0";
++
++  src = fetchFromGitHub {
++    owner = "zigtools";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-MVo21qNCZop/HXBqrPcosGbRY+W69KNCc1DfnH47GsI=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [ zig ];
++
++  preBuild = ''
++    export HOME=$TMPDIR
++  '';
++
++  installPhase = ''
++    zig build -Drelease-safe -Dcpu=baseline --prefix $out install
++  '';
++
++  meta = with lib; {
++    description = "Zig LSP implementation + Zig Language Server";
++    changelog = "https://github.com/zigtools/zls/releases/tag/${version}";
++    homepage = "https://github.com/zigtools/zls";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fortuneteller2k ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/development/tools/zls/default.nix b/pkgs/development/tools/zls/default.nix
+deleted file mode 100644
+index 8cb041b90b2e..000000000000
+--- a/pkgs/development/tools/zls/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ stdenv, lib, fetchFromGitHub, zig }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "zls";
+-  version = "0.9.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "zigtools";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-MVo21qNCZop/HXBqrPcosGbRY+W69KNCc1DfnH47GsI=";
+-    fetchSubmodules = true;
+-  };
+-
+-  nativeBuildInputs = [ zig ];
+-
+-  preBuild = ''
+-    export HOME=$TMPDIR
+-  '';
+-
+-  installPhase = ''
+-    zig build -Drelease-safe -Dcpu=baseline --prefix $out install
+-  '';
+-
+-  meta = with lib; {
+-    description = "Zig LSP implementation + Zig Language Server";
+-    changelog = "https://github.com/zigtools/zls/releases/tag/${version}";
+-    homepage = "https://github.com/zigtools/zls";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ fortuneteller2k ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0bf35d5c279d..4171ef847846 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17053,6 +17053,10 @@ with pkgs;
+ 
+   verible = callPackage ../development/tools/language-servers/verible { };
+ 
++  zls = callPackage ../development/tools/language-servers/zls {
++    zig = zig_0_9;
++  };
++
+   ansible-later = with python3.pkgs; toPythonApplication ansible-later;
+ 
+   ansible-lint = with python3.pkgs; toPythonApplication ansible-lint;
+@@ -18876,10 +18880,6 @@ with pkgs;
+ 
+   ytt = callPackage ../development/tools/ytt {};
+ 
+-  zls = callPackage ../development/tools/zls {
+-    zig = zig_0_9;
+-  };
+-
+   zydis = callPackage ../development/libraries/zydis { };
+ 
+   grabserial = callPackage ../development/tools/grabserial { };
