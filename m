@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sloane-shark" <sloane-shark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spleen: 1.9.1 -> 1.9.2
-Date: Sat, 18 Feb 2023 00:53:34 +0000
-Message-ID: <216896.patch.b41995fe5178@nixpkgs.nixlore.dev>
-In-Reply-To: <216896@nixpkgs.nixlore.dev>
-References: <216896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add cabal-paths patch for ghc 9.2.x
+Date: Sat, 18 Feb 2023 01:01:48 +0000
+Message-ID: <216857.c1435433550@nixpkgs.nixlore.dev>
+In-Reply-To: <216857@nixpkgs.nixlore.dev>
+References: <216857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216896/commits/b41995fe5178827cc1f87118371636916e76d57f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216857#issuecomment-1435433550
+X-GitHub-Login: sloane-shark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/spleen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Confirmed that `haskell.compilers.{ghc924,ghc925}` both build.
 
-diff --git a/pkgs/data/fonts/spleen/default.nix b/pkgs/data/fonts/spleen/default.nix
-index ec2a1da08489..89d189f4f8b1 100644
---- a/pkgs/data/fonts/spleen/default.nix
-+++ b/pkgs/data/fonts/spleen/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "spleen";
--  version = "1.9.1";
-+  version = "1.9.2";
- 
-   src = fetchurl {
-     url = "https://github.com/fcambus/spleen/releases/download/${version}/spleen-${version}.tar.gz";
--    hash = "sha256-fvWcTgKkXp3e1ryhi1Oc3w8OtJ5svLJXhY2lasXapiI=";
-+    hash = "sha256-AOGgGJLye0Yg3QTlNZPgRdtRim8atn+ZIm8aPpUnivY=";
-   };
- 
-   nativeBuildInputs = [ xorg.mkfontscale ];
+`jacinda` still fails, by way of `regex-rure`.
+
+I've tried `nix run .#haskell.packages.{ghc924,ghc925}.{ormolu,ghcid.bin}`, and while both failed, it was for two different reasons, neither related to the error that occurs without the patch.
