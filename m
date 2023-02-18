@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell.packages.*.cabal-install*: unify overrides, haskellPackages.guardian: fix build
-Date: Sat, 18 Feb 2023 20:55:25 +0000
-Message-ID: <216997.merged.1676753725@nixpkgs.nixlore.dev>
-In-Reply-To: <216997@nixpkgs.nixlore.dev>
-References: <216997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepassxc: fix build on Darwin, fix test timeout
+Date: Sat, 18 Feb 2023 21:00:07 +0000
+Message-ID: <217000.c1435768015@nixpkgs.nixlore.dev>
+In-Reply-To: <217000@nixpkgs.nixlore.dev>
+References: <217000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216997
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217000#issuecomment-1435768015
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 9d78495066a70da40308658f05cedb11c3be1de1.
+Result of `nixpkgs-review pr 217000` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
