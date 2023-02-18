@@ -1,28 +1,41 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "poweredbypie" <poweredbypie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mautrix-telegram: unstable-2023-01-28 -> unstable-2023-02-16, with dependency and module updates
-Date: Sat, 18 Feb 2023 07:50:30 +0000
-Message-ID: <216922.c1435515130@nixpkgs.nixlore.dev>
-In-Reply-To: <216922@nixpkgs.nixlore.dev>
-References: <216922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] zls 0.9.0 -> 0.10.0
+Date: Sat, 18 Feb 2023 07:53:05 +0000
+Message-ID: <216923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216922#issuecomment-1435515130
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216923
+X-GitHub-Login: poweredbypie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 216922` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  1 package blacklisted:
+Bumps zls from 0.9.0 to 0.10.0.
+https://github.com/zigtools/zls/releases/tag/0.10.0
 
-- nixos-install-tools
+###### Things done
 
-  6 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- mautrix-facebook
-- mautrix-googlechat
-- mautrix-signal
-- mautrix-telegram
-- python310Packages.mautrix (python310Packages.mautrix-appservice)
-- python311Packages.mautrix (python311Packages.mautrix-appservice)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/216923
+base-commit: 54a954d251d7b28633db1c7cdda5849f7e9a3390
