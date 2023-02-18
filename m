@@ -1,38 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.tensorflow: remove ? null from inputs
-Date: Sat, 18 Feb 2023 02:38:25 +0000
-Message-ID: <216907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.tensorflow: remove ? null from inputs
+Date: Sat, 18 Feb 2023 02:38:26 +0000
+Message-ID: <216907.patch.a7deb859a892@nixpkgs.nixlore.dev>
+In-Reply-To: <216907@nixpkgs.nixlore.dev>
+References: <216907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216907/commits/a7deb859a892e7fbb91307f6c256ee6e30f1980b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/216907
-base-commit: 3b85f2623367b579493299cf59fcbebb71e0a027
+ pkgs/development/python-modules/tensorflow/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+index bbc7087ba2c1..8cd3231bea07 100644
+--- a/pkgs/development/python-modules/tensorflow/default.nix
++++ b/pkgs/development/python-modules/tensorflow/default.nix
+@@ -18,7 +18,7 @@
+ # it would also make the default tensorflow package unfree. See
+ # https://groups.google.com/a/tensorflow.org/forum/#!topic/developers/iRCt5m4qUz0
+ , cudaSupport ? false, cudaPackages ? {}
+-, mklSupport ? false, mkl ? null
++, mklSupport ? false, mkl
+ , tensorboardSupport ? true
+ # XLA without CUDA is broken
+ , xlaSupport ? cudaSupport
+@@ -39,8 +39,6 @@ assert cudaSupport -> cudatoolkit != null
+ # unsupported combination
+ assert ! (stdenv.isDarwin && cudaSupport);
+ 
+-assert mklSupport -> mkl != null;
+-
+ let
+   withTensorboard = (pythonOlder "3.6") || tensorboardSupport;
+ 
