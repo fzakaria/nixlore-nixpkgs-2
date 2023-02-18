@@ -1,45 +1,63 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mailutils: 3.14 -> 3.15
-Date: Sat, 18 Feb 2023 20:35:16 +0000
-Message-ID: <217005.patch.4c16406089ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] mailutils: make Python and Guile support optional
+Date: Sat, 18 Feb 2023 20:35:17 +0000
+Message-ID: <217005.patch.027f21971490@nixpkgs.nixlore.dev>
 In-Reply-To: <217005@nixpkgs.nixlore.dev>
 References: <217005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217005/commits/4c16406089abc2229410971793c38e4381693fc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217005/commits/027f21971490d62f8aecada5412dbe444b0a68ce
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: http://savannah.gnu.org/forum/forum.php?forum_id=10160
+Disabling both reduces the closure size from 232MB -> 92MB.
 ---
- pkgs/tools/networking/mailutils/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/mailutils/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/tools/networking/mailutils/default.nix b/pkgs/tools/networking/mailutils/default.nix
-index 3d15124b7d26..c930119493dd 100644
+index c930119493dd..215f7e5291a4 100644
 --- a/pkgs/tools/networking/mailutils/default.nix
 +++ b/pkgs/tools/networking/mailutils/default.nix
-@@ -27,11 +27,11 @@
+@@ -23,6 +23,9 @@
+ , sasl
+ , system-sendmail
+ , libxcrypt
++
++, pythonSupport ? true
++, guileSupport ? true
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "mailutils";
--  version = "3.14";
-+  version = "3.15";
+@@ -56,16 +59,16 @@ stdenv.mkDerivation rec {
+     gdbm
+     gnutls
+     gss
+-    guile
+     libmysqlclient
+     mailcap
+     ncurses
+     pam
+-    python3
+     readline
+     sasl
+     libxcrypt
+-  ] ++ lib.optionals stdenv.isLinux [ nettools ];
++  ] ++ lib.optionals stdenv.isLinux [ nettools ]
++  ++ lib.optionals pythonSupport [ python3 ]
++  ++ lib.optionals guileSupport [ guile ];
  
-   src = fetchurl {
-     url = "mirror://gnu/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-wMWzj+qLRaSvzUNkh/Knb9VSUJLQN4gTputVQsIScTk=";
-+    hash = "sha256-t9DChsNS/MfaeXjP1hfMZnNrIfqJGqT4iFX1FjVPLds=";
-   };
+   patches = [
+     ./fix-build-mb-len-max.patch
+@@ -88,7 +91,8 @@ stdenv.mkDerivation rec {
+     "--with-path-sendmail=${system-sendmail}/bin/sendmail"
+     "--with-mail-rc=/etc/mail.rc"
+     "DEFAULT_CUPS_CONFDIR=${mailcap}/etc" # provides mime.types to mimeview
+-  ];
++  ] ++ lib.optional (!pythonSupport) "--without-python"
++    ++ lib.optional (!guileSupport) "--without-guile";
  
-   separateDebugInfo = true;
-@@ -154,6 +154,7 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ orivej vrthra ];
- 
-     homepage = "https://www.gnu.org/software/mailutils/";
-+    changelog = "https://git.savannah.gnu.org/cgit/mailutils.git/tree/NEWS";
- 
-     # Some of the dependencies fail to build on {cyg,dar}win.
-     platforms = platforms.gnu ++ platforms.unix;
+   readmsg-tests = let
+     p = "https://raw.githubusercontent.com/gentoo/gentoo/9c921e89d51876fd876f250324893fd90c019326/net-mail/mailutils/files";
