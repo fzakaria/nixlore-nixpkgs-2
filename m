@@ -1,48 +1,31 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libvisual: fails to build when cross-compiling to aarch64
-Date: Sat, 18 Feb 2023 20:47:13 +0000
-Message-ID: <217006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] steam-small: init
+Date: Sat, 18 Feb 2023 20:48:24 +0000
+Message-ID: <216972.c1435766100@nixpkgs.nixlore.dev>
+In-Reply-To: <216972@nixpkgs.nixlore.dev>
+References: <216972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217006
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216972#issuecomment-1435766100
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 216972` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Cross-compiling `libvisual` fails due to being unable to execute `sdl-config`.
+  13 packages built:
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-build '<nixpkgs>' -A pkgsCross.aarch64-multiplatform.libvisual`
-
-### Expected behavior
-
-A working package should get produced.
-
-### Screenshots
-
-N/A
-
-### Additional context
-
-Today `SDL` is in `buildInputs` which would usually make sense, but on the build platform that isn’t pulling in a correct executable `sdl-config`.
-
-### Notify maintainers
-
-N/A
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.93, NixOS, 23.05 (Stoat), 23.05.20230213.f1f9ae6`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.2`
- - channels(root): `""`
- - nixpkgs: `/run/current-system/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/217006
+- kodiPackages.steam-launcher
+- lutris
+- minigalaxy
+- playonlinux
+- protontricks
+- steam
+- steam-run
+- steam-small
+- steam-tui
+- steamcmd
+- wpsoffice
+- wpsoffice-cn
+- xivlauncher
