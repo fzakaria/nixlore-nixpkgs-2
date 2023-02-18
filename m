@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hologram: 1.2.1 -> 1.3
-Date: Sat, 18 Feb 2023 19:17:56 +0000
-Message-ID: <216741.merged.1676747876@nixpkgs.nixlore.dev>
-In-Reply-To: <216741@nixpkgs.nixlore.dev>
-References: <216741@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_iosevka:_17.1.0_=E2=86=92_19.0.0?=
+Date: Sat, 18 Feb 2023 19:18:04 +0000
+Message-ID: <216565.c1435744331@nixpkgs.nixlore.dev>
+In-Reply-To: <216565@nixpkgs.nixlore.dev>
+References: <216565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216741
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216565#issuecomment-1435744331
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96c6658c7b4e0c37754bf52a7144e03c09813817.
+I reported the [issue to the iosevka-comfy package](https://github.com/protesilaos/iosevka-comfy/issues/4).
