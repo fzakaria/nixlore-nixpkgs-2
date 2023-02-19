@@ -1,25 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sloane-shark" <sloane-shark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wezterm: fix build against rust 1.67, remove outdated checkFlags
-Date: Sun, 19 Feb 2023 22:53:36 +0000
-Message-ID: <216973.rc1111337733@nixpkgs.nixlore.dev>
-In-Reply-To: <216973.rc1111127131@nixpkgs.nixlore.dev>
-References: <216973@nixpkgs.nixlore.dev> <216973.rc1111127131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add cabal-paths patch for ghc 9.2.x
+Date: Sun, 19 Feb 2023 22:55:01 +0000
+Message-ID: <216857.c1436120281@nixpkgs.nixlore.dev>
+In-Reply-To: <216857@nixpkgs.nixlore.dev>
+References: <216857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216973#discussion_r1111337733
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216857#issuecomment-1436120281
+X-GitHub-Login: sloane-shark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
-> @@ -122,9 +123,7 @@ rustPlatform.buildRustPackage rec {
->      };
->      terminfo = runCommand "wezterm-terminfo"
->        {
-> -        nativeBuildInputs = [
-> -          ncurses
-> -        ];
-> +        nativeBuildInputs = [ ncurses ];
+another strange error for ormolu: 
 
-I have put it into an extra commit together with some meta cleanup since I want to keep it. Diff size shouldn't be a problem when reviewing commit by commit.
+```bash
+❯ nix run .#haskell.packages.ghc924.ormolu
+error: unable to execute '/nix/store/1y4bg6lk0qqlrpqhnxw1j83bgw5c2rds-ormolu-0.5.0.1/bin/ormolu': No such file or directory
+
+❯ ls /nix/store/1y4bg6lk0qqlrpqhnxw1j83bgw5c2rds-ormolu-0.5.0.1/
+lib  nix-support
+```
