@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_3_0: fix build on darwin
-Date: Sun, 19 Feb 2023 10:19:00 +0000
-Message-ID: <217024.merged.1676801940@nixpkgs.nixlore.dev>
-In-Reply-To: <217024@nixpkgs.nixlore.dev>
-References: <217024@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_scala:_3.2.0_=E2=86=92_3.2.2?=
+Date: Sun, 19 Feb 2023 10:21:22 +0000
+Message-ID: <216906.merged.1676802082@nixpkgs.nixlore.dev>
+In-Reply-To: <216906@nixpkgs.nixlore.dev>
+References: <216906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217024
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216906
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as c9849777e3fe2cae9f61b2e602ae0af654b5d0e9.
+Merged into master as 6fd802152a7077c94fa8241ac087be20d5d46022.
