@@ -1,40 +1,68 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mozwire: 0.8.0 -> 0.8.1
-Date: Sun, 19 Feb 2023 23:04:14 +0000
-Message-ID: <217240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mozwire: 0.8.0 -> 0.8.1
+Date: Sun, 19 Feb 2023 23:04:15 +0000
+Message-ID: <217240.patch.c03b73f2ec89@nixpkgs.nixlore.dev>
+In-Reply-To: <217240@nixpkgs.nixlore.dev>
+References: <217240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217240/commits/c03b73f2ec89f35c0f3f017b1e0f8adbe5583250
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Supersedes #217054.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217240
-base-commit: 4cfe784858ab650a24caf0ebf2f9e7b044c180aa
+ pkgs/tools/networking/mozwire/default.nix | 12 ++++++++----
+ pkgs/top-level/all-packages.nix           |  2 +-
+ 2 files changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/networking/mozwire/default.nix b/pkgs/tools/networking/mozwire/default.nix
+index f8d615b525ef..d0e59e1fd838 100644
+--- a/pkgs/tools/networking/mozwire/default.nix
++++ b/pkgs/tools/networking/mozwire/default.nix
+@@ -2,23 +2,27 @@
+ , lib
+ , stdenv
+ , fetchFromGitHub
++, CoreServices
+ , Security
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "MozWire";
+-  version = "0.8.0";
++  version = "0.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "NilsIrl";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-vC8HmwJCHMKQUsYBwRmr88tmZxPKNvI6hxlcjG2AV3Q=";
++    hash = "sha256-2i8C1XgfI3MXnwXZzY6n8tIcw45G9h3vZqRlFaVoLH0=";
+   };
+ 
+-  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
++  buildInputs = lib.optionals stdenv.isDarwin [
++    CoreServices
++    Security
++  ];
+ 
+-  cargoHash = "sha256-9qXoMugmL6B9vC/yrMJxZ5p792ZJmrTzk/khRVTkHf4=";
++  cargoHash = "sha256-YXVH7kx5CiurTeXiphjDgcYxxovKtTF3Q9y/XOyVPUA=";
+ 
+   meta = with lib; {
+     description = "MozillaVPN configuration manager giving Linux, macOS users (among others), access to MozillaVPN";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a2d9e8c44625..da0eb6270690 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6816,7 +6816,7 @@ with pkgs;
+   mozillavpn = qt6Packages.callPackage ../tools/networking/mozillavpn { };
+ 
+   mozwire = callPackage ../tools/networking/mozwire {
+-    inherit (darwin.apple_sdk.frameworks) Security;
++    inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+   };
+ 
+   pax = callPackage ../tools/archivers/pax {
