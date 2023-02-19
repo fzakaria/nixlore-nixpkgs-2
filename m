@@ -1,15 +1,28 @@
-From: "athre0z" <athre0z@users.noreply.github.com>
+From: "mrene" <mrene@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] localsend: init at 1.8.0
-Date: Sun, 19 Feb 2023 20:19:50 +0000
-Message-ID: <217135.c1436083843@nixpkgs.nixlore.dev>
-In-Reply-To: <217135@nixpkgs.nixlore.dev>
-References: <217135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: add wrapper to run command line with grammar sources
+Date: Sun, 19 Feb 2023 20:19:57 +0000
+Message-ID: <217216.c1436083862@nixpkgs.nixlore.dev>
+In-Reply-To: <217216@nixpkgs.nixlore.dev>
+References: <217216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217135#issuecomment-1436083843
-X-GitHub-Login: athre0z
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217216#issuecomment-1436083862
+X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be mostly working on my machine: I was able to send a file to my phone (iOS), though the other way around didn't appear to be working (PC didn't show up on phone). Might very well be a general problem of localsend / my network or firewall config and unrelated to this derivation.
+> * why is the wrapper called tree-sitter-wrapper instead of tree-sitter ?
+> * this needs documentation
+> * I'm trying to use the tags feature that you cite in motivation on a nix file and this fails:
+> 
+> ```
+> /nix/store/x02kmfg127iy5sfxrkwkdfrybj6b40bq-tree-sitter-wrapper/bin/tree-sitter-wrapper tags test.nix
+> No tags config found for path "test.nix"
+> ```
+> 
+> am I holding it wrong?
+
+The nix grammar doesn't implement tags, but you can use it to get a parse tree with `tree-sitter-wrapper parse ./flake.nix`.
+
+Where would you suggest this be documented?
