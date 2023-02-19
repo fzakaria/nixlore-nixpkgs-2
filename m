@@ -1,15 +1,24 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spandsp: fix cross compilation
-Date: Sun, 19 Feb 2023 15:40:51 +0000
-Message-ID: <216686.merged.1676821251@nixpkgs.nixlore.dev>
-In-Reply-To: <216686@nixpkgs.nixlore.dev>
-References: <216686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Cardinal: 22.11 -> 22.12
+Date: Sun, 19 Feb 2023 16:10:19 +0000
+Message-ID: <216673.rc1111270528@nixpkgs.nixlore.dev>
+In-Reply-To: <216673.rc1111247670@nixpkgs.nixlore.dev>
+References: <216673@nixpkgs.nixlore.dev> <216673.rc1111247670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216686
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216673#discussion_r1111270528
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a3b7b70d5a0a89e002adf845bcc21e9136838c7.
+> diff --git a/pkgs/applications/audio/cardinal/default.nix b/pkgs/applications/audio/cardinal/default.nix
+> @@ -48,6 +59,7 @@ stdenv.mkDerivation rec {
+>      libarchive
+>      liblo
+>      libsamplerate
+> +    libsndfile
+>      mesa
+>      python3
+
+ I figured mesa is one as well.
