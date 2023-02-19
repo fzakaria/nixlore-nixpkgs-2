@@ -1,32 +1,49 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] gmic: fix update script
-Date: Sun, 19 Feb 2023 17:02:42 +0000
-Message-ID: <217187.patch.c4d80af5bd57@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/8]_gmic:_3.2.0_=E2=86=92_3.2.1?=
+Date: Sun, 19 Feb 2023 17:02:43 +0000
+Message-ID: <217187.patch.8e9e60c48366@nixpkgs.nixlore.dev>
 In-Reply-To: <217187@nixpkgs.nixlore.dev>
 References: <217187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217187/commits/c4d80af5bd57db5c10a992ea8d7b6b4acdd557b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217187/commits/8e9e60c483665fb523554dc2e9eeed34d1c2f8c3
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It got broken by the 3.2.0 bump: https://github.com/NixOS/nixpkgs/commit/2dd0b25e164946e597c1f8a1309d73f1bff03f53
 ---
- pkgs/tools/graphics/gmic/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/graphics/gmic/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/graphics/gmic/default.nix b/pkgs/tools/graphics/gmic/default.nix
-index f9e5311b64d2..c462bcb77980 100644
+index c462bcb77980..52499196bba4 100644
 --- a/pkgs/tools/graphics/gmic/default.nix
 +++ b/pkgs/tools/graphics/gmic/default.nix
-@@ -101,7 +101,7 @@ stdenv.mkDerivation rec {
-       for component in src gmic_stdlib; do
-           # The script will not perform an update when the version attribute is up to date from previous platform run
-           # We need to clear it before each run
--          update-source-version "--source-key=$component" "gmic" 0 "$(printf '0%.0s' {1..64})"
-+          update-source-version "--source-key=$component" "gmic" 0 "${lib.fakeHash}"
-           update-source-version "--source-key=$component" "gmic" $latestVersion
-       done
-     '';
+@@ -26,7 +26,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gmic";
+-  version = "3.2.0";
++  version = "3.2.1";
+ 
+   outputs = [ "out" "lib" "dev" "man" ];
+ 
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+     owner = "dtschump";
+     repo = "gmic";
+     rev = "v.${version}";
+-    hash = "sha256-lrIlzxXWqv046G5uRkBQnjvysaIcv+iDKxjuUEJWqcs=";
++    hash = "sha256-oEH4GlSV+642TGSJJhV4yzydh1hAQZfzwaiPAZFNQtI=";
+   };
+ 
+   # TODO: build this from source
+@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+   gmic_stdlib = fetchurl {
+     name = "gmic_stdlib.h";
+     url = "http://gmic.eu/gmic_stdlib${lib.replaceStrings ["."] [""] version}.h";
+-    hash = "sha256-kWHzA1Dk7F4IROq/gk+RJllry3BABMbssJxhkQ6Cp2M=";
++    hash = "sha256-f8d9jTVnHwSoyMuiM+Qv86e/BYX9SSx9cl3borihxnc=";
+   };
+ 
+   nativeBuildInputs = [
