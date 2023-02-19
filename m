@@ -1,34 +1,32 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.systemtap: 4.5 -> 4.8
-Date: Sun, 19 Feb 2023 17:33:34 +0000
-Message-ID: <217191.patch.b3b79fc41eba@nixpkgs.nixlore.dev>
-In-Reply-To: <217191@nixpkgs.nixlore.dev>
-References: <217191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.boltons: disable failing test on Python 3.11
+Date: Sun, 19 Feb 2023 17:39:21 +0000
+Message-ID: <217178.c1436048521@nixpkgs.nixlore.dev>
+In-Reply-To: <217178@nixpkgs.nixlore.dev>
+References: <217178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217191/commits/b3b79fc41eba5f31467bd5aa568ee52a5202ca7a
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217178#issuecomment-1436048521
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes the build with debuginfod-enabled elfutils
----
- pkgs/development/tools/profiling/systemtap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 217178` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/profiling/systemtap/default.nix b/pkgs/development/tools/profiling/systemtap/default.nix
-index 8799fbd62d39..36cc5cfab2fd 100644
---- a/pkgs/development/tools/profiling/systemtap/default.nix
-+++ b/pkgs/development/tools/profiling/systemtap/default.nix
-@@ -6,8 +6,8 @@ let
-   ## fetchgit info
-   url = "git://sourceware.org/git/systemtap.git";
-   rev = "release-${version}";
--  sha256 = "sha256-3LgqMBCnUG2UmsekaIvV43lBpSPEocEXmFV9WpE7wE0=";
--  version = "4.5";
-+  sha256 = "sha256-UiUMoqdfkk6mzaPGctpQW3dvOWKhNBNuScJ5BpCykVg=";
-+  version = "4.8";
- 
-   inherit (kernel) stdenv;
- 
+  14 packages built:
+
+- dinghy (python310Packages.dinghy)
+- eliot-tree
+- ghdorker
+- python310Packages.boltons
+- python310Packages.eliot
+- python310Packages.face
+- python310Packages.glom
+- python311Packages.boltons
+- python311Packages.dinghy
+- python311Packages.eliot
+- python311Packages.face
+- python311Packages.glom
+- semgrep
+- tahoe-lafs
