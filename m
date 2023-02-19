@@ -1,19 +1,15 @@
-From: "mrene" <mrene@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: add wrapper to run command line with grammar sources
-Date: Sun, 19 Feb 2023 23:21:57 +0000
-Message-ID: <217216.c1436128647@nixpkgs.nixlore.dev>
-In-Reply-To: <217216@nixpkgs.nixlore.dev>
-References: <217216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.webauthn: 1.7.0 -> 1.7.2
+Date: Sun, 19 Feb 2023 23:22:05 +0000
+Message-ID: <217112.merged.1676848925@nixpkgs.nixlore.dev>
+In-Reply-To: <217112@nixpkgs.nixlore.dev>
+References: <217112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217216#issuecomment-1436128647
-X-GitHub-Login: mrene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217112
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I should've tested that a pure environment (weirdly enough even in a pure shell I always have GCC available), but I can repro that in docker.
-
-I checked out the code and there is some caching support so it doesn't recompile at every run,  but it would require some code changes for this not to be a giant hack.
-
-The binary is really made as a development tool to write the grammar themselves, so I understand the decisions made to compile things just in time. It does set a preprocessor definition so that the grammars can change their behaviour when running inside their CLI, for example.
+Merged into master as 2d1fff0b54e47f67870fe16b4e207fb9bf627a81.
