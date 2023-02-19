@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.screed: init at 1.1.1
-Date: Thu, 16 Feb 2023 21:49:51 +0000
-Message-ID: <205878.merged.1676584191@nixpkgs.nixlore.dev>
-In-Reply-To: <205878@nixpkgs.nixlore.dev>
-References: <205878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] v2raya: v2rayA should start after nftables
+Date: Sun, 19 Feb 2023 06:46:44 +0000
+Message-ID: <205784.c1435907457@nixpkgs.nixlore.dev>
+In-Reply-To: <205784@nixpkgs.nixlore.dev>
+References: <205784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205878
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205784#issuecomment-1435907457
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fc472a147d9f5cb22d7f7f509c6f57749cee50f.
+ping @NickCao .
