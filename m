@@ -1,13 +1,13 @@
-From: "therishidesai" <therishidesai@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/luksroot: add tryEmptyPassphrase option
-Date: Sat, 18 Feb 2023 16:21:29 +0000
-Message-ID: <176828.rc1111056290@nixpkgs.nixlore.dev>
+Date: Sun, 19 Feb 2023 04:21:06 +0000
+Message-ID: <176828.rc1111147057@nixpkgs.nixlore.dev>
 In-Reply-To: <176828.rc1110472504@nixpkgs.nixlore.dev>
 References: <176828@nixpkgs.nixlore.dev> <176828.rc1110472504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176828#discussion_r1111056290
-X-GitHub-Login: therishidesai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176828#discussion_r1111147057
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          tryEmptyPassphrase = true;
 > +          fallbackToPassword = !systemdStage1;
 
-It was failing for me since there is an assertion for systemd stage1 where fallbackToPassword is implied in systems stage 1
+It fails if you *set it* to `true`, but if you just leave it out entirely it's fine and defaults to the right thing.
