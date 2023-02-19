@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nextcloud-notify-push: init at 0.5.0
-Date: Sun, 19 Feb 2023 01:02:55 +0000
-Message-ID: <201780.c1435805420@nixpkgs.nixlore.dev>
-In-Reply-To: <201780@nixpkgs.nixlore.dev>
-References: <201780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] kodi: 19.4 -> 20.0
+Date: Sun, 19 Feb 2023 13:35:12 +0000
+Message-ID: <201835.c1435991152@nixpkgs.nixlore.dev>
+In-Reply-To: <201835@nixpkgs.nixlore.dev>
+References: <201835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201780#issuecomment-1435805420
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201835#issuecomment-1435991152
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/kodi-add-on-and-python-dependency/21927/11
