@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.rokuecp: 0.17.0 -> 0.17.1
-Date: Sun, 19 Feb 2023 09:29:05 +0000
-Message-ID: <217109.patch.d6865fa8f5f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.rokuecp: add changelog to meta
+Date: Sun, 19 Feb 2023 09:29:06 +0000
+Message-ID: <217109.patch.9f67569096d7@nixpkgs.nixlore.dev>
 In-Reply-To: <217109@nixpkgs.nixlore.dev>
 References: <217109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217109/commits/d6865fa8f5f4989b325a0d27e61df0d4f9f290b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217109/commits/9f67569096d7dde25878397532567e4d4a399546
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rokuecp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/rokuecp/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/rokuecp/default.nix b/pkgs/development/python-modules/rokuecp/default.nix
-index 44ea38934b9f..9ce035ea88b3 100644
+index 9ce035ea88b3..d272d07ff19f 100644
 --- a/pkgs/development/python-modules/rokuecp/default.nix
 +++ b/pkgs/development/python-modules/rokuecp/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "rokuecp";
--  version = "0.17.0";
-+  version = "0.17.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -25,8 +25,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "ctalkington";
-     repo = "python-rokuecp";
--    rev = version;
--    hash = "sha256-M4eZzFphhc96Pf1bspD+Hvl9SUN1N72xnxdtVFiPc78=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-3GHG4FBGMiF5kNk2gl05xiX9+5tcrUyi4SUCXTa6Qco=";
+@@ -73,6 +73,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Asynchronous Python client for Roku (ECP)";
+     homepage = "https://github.com/ctalkington/python-rokuecp";
++    changelog = "https://github.com/ctalkington/python-rokuecp/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
    };
- 
-   nativeBuildInputs = [
