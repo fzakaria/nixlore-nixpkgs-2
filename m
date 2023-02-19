@@ -1,18 +1,25 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nextcloud-notify-push: init at 0.5.0
-Date: Sat, 18 Feb 2023 22:44:40 +0000
-Message-ID: <201780.c1435785186@nixpkgs.nixlore.dev>
+Date: Sun, 19 Feb 2023 00:56:24 +0000
+Message-ID: <201780.c1435804404@nixpkgs.nixlore.dev>
 In-Reply-To: <201780@nixpkgs.nixlore.dev>
 References: <201780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201780#issuecomment-1435785186
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201780#issuecomment-1435804404
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure if this was already mentioned but should we set `services.nextcloud.caching.redis` to true?
+~~Ah, forgot that already. I think I am going to add a setting for that after this PR got merged.~~
 
-That alone is sadly not enough beside that config there is additional setup needed. I already tried to point that here https://github.com/NixOS/nixpkgs/pull/201780#discussion_r1050265272 
-On my opinion it's not quite nicely setup-able by the nextcloud module, so that it can be "just used here". A clean solution (on my opinion) would be to have a "enableRedis" option on the nextcloud module level, so that we can just force enable it when notify-push is enabled and in that case we can also require the redid service for startup of notify-push.
+ToDo for myself:
+- add option to automatically enable redis for nextcloud
+- add a option to use networking.hosts to directory connet to nginx when no static ip for trusted_proxies can be set and configure nextcloud trusted_proxies for localhost
+
+```
+'trusted_proxies' => array('127.0.0.1', '::1'),
+```
+
+Edit: Please see https://github.com/SuperSandro2000/nixpkgs/commit/f420c3649524e9cdb84205e2d3c83dd42f3aa1fe for an initial implementation of those options. Feedback and cherry-picking is welcome.
