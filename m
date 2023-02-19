@@ -1,44 +1,32 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "IndeedNotJames" <git@indeednotjames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] caddy: install man pages
-Date: Sun, 19 Feb 2023 16:54:12 +0000
-Message-ID: <217184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] caddy: install man pages
+Date: Sun, 19 Feb 2023 16:54:13 +0000
+Message-ID: <217184.patch.0f7018513587@nixpkgs.nixlore.dev>
+In-Reply-To: <217184@nixpkgs.nixlore.dev>
+References: <217184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217184/commits/0f701851358739d8703ba4dcc29b6ef339f24203
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I only just noticed that caddy was missing man pages due to some activity in https://github.com/caddyserver/dist
-
-This change generates the man pages using `caddy manpages` and installs them using `installManPage`.
-Also added shell completions for fish, which were missing.
-Technically, `caddy` can generate them for powershell as well, but `installShellCompletion` does not support that afaik
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217184
-base-commit: 679f619cfc0727f6b798242a3517fc7abc0bb069
+ pkgs/servers/caddy/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/servers/caddy/default.nix b/pkgs/servers/caddy/default.nix
+index b4cd637d3d02..dfba1d0f4927 100644
+--- a/pkgs/servers/caddy/default.nix
++++ b/pkgs/servers/caddy/default.nix
+@@ -43,6 +43,9 @@ buildGoModule {
+     substituteInPlace $out/lib/systemd/system/caddy.service --replace "/usr/bin/caddy" "$out/bin/caddy"
+     substituteInPlace $out/lib/systemd/system/caddy-api.service --replace "/usr/bin/caddy" "$out/bin/caddy"
+ 
++    $out/bin/caddy manpage --directory manpages
++    installManPage manpages/*
++
+     installShellCompletion --cmd metal \
+       --bash <($out/bin/caddy completion bash) \
+       --zsh <($out/bin/caddy completion zsh)
