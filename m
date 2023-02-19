@@ -1,54 +1,89 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/31] doc/stdenv: Document __structuredAttrs
-Date: Sun, 19 Feb 2023 23:31:19 +0000
-Message-ID: <217243.patch.b38a3649fc63@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/31] pkgs.tests.stdenv: Test __cleanAttrs
+Date: Sun, 19 Feb 2023 23:31:20 +0000
+Message-ID: <217243.patch.854693c49316@nixpkgs.nixlore.dev>
 In-Reply-To: <217243@nixpkgs.nixlore.dev>
 References: <217243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243/commits/b38a3649fc6311cf7d193424fd9a8aad9654f01a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243/commits/854693c49316988e720cd2e72dedfafb46f45109
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/stdenv/stdenv.chapter.md | 11 +++++++++++
- pkgs/top-level/config.nix    |  2 +-
- 2 files changed, 12 insertions(+), 1 deletion(-)
+ pkgs/test/stdenv/default.nix | 55 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
 
-diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-index 38d7b424e4ea..b12652937089 100644
---- a/doc/stdenv/stdenv.chapter.md
-+++ b/doc/stdenv/stdenv.chapter.md
-@@ -377,6 +377,17 @@ Benefits of `__cleanAttrs`:
-  - Package authors know which variables are intended for use by the builder. They can change the builder environment with confidence that they don't break consumers of their package.
-  - It is a little bit more efficient in terms of CPU cycles and memory use.
+diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
+index c7bb07f625ed..00df0e156500 100644
+--- a/pkgs/test/stdenv/default.nix
++++ b/pkgs/test/stdenv/default.nix
+@@ -6,6 +6,7 @@
+ , lib
+ , runCommand
+ , testers
++, emptyFile
+ }:
  
-+#### `__structuredAttrs` {#var-__structuredAttrs}
-+
-+When `__structuredAttrs = true` is passed to `mkDerivation`, derivation attributes are serialized in JSON format and made available to the builder through a `.attrs.json` file. This will
-+
-+ - allow large values to be passed,
-+ - eliminate the need for `passAsFile`,
-+ - allow for finer grained settings such as [`outputChecks`](https://nixos.org/manual/nix/unstable/language/advanced-attributes.html?highlight=__struct#adv-attr-outputChecks),
-+ - turn non-nested arrays into bash arrays rather than a concatenated string.
-+
-+See [`__structuredAttrs` in the Nix manual](https://nixos.org/manual/nix/unstable/language/advanced-attributes.html#adv-attr-structuredAttrs).
-+
- #### `passthru` {#var-stdenv-passthru}
+ let
+@@ -273,4 +274,58 @@ in
+       };
  
- This is an attribute set which can be filled with arbitrary values. For example:
-diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-index 1de93a9f3fde..f75a4167bd84 100644
---- a/pkgs/top-level/config.nix
-+++ b/pkgs/top-level/config.nix
-@@ -48,7 +48,7 @@ let
-     };
- 
-     structuredAttrsByDefault = mkMassRebuild {
--      feature = "set `__structuredAttrs` to true by default";
-+      feature = "set [`__structuredAttrs`](#var-__structuredAttrs) to true by default";
-     };
- 
-     enableParallelBuildingByDefault = mkMassRebuild {
+   };
++
++  cleanAttrs_version_is_optional =
++    assert (stdenv.mkDerivation {
++      __cleanAttrs = true;
++      name = "hi";
++    })?version == false;
++
++    # test ok, now make nix-build happy.
++    emptyFile;
++
++  /*
++    Changes to mkDerivation and friends must not cause attributes to be added
++    unless absolutely necessary.
++   */
++  cleanAttrs_does_not_leak_impl_details_and_is_lazy =
++    assert builtins.attrNames (stdenv.mkDerivation {
++      name = "hello";
++      version = "1.0";
++      __cleanAttrs = true;
++      outputs = ["out" "dev"];
++      passthru.my-foo = throw "no need to eval this passthru.foo value";
++      someNonStandardAttr = throw "no need to eval most derivation attributes";
++      meta.maintainers = with lib.maintainers; [ roberth ];
++    }) == [
++      "all"
++      "dev"
++
++      # drvPath is an implementation detail, but still required by Nix as of 2023
++      # https://github.com/NixOS/nix/issues/6507
++      "drvPath"
++
++      "internals"
++      "meta"
++
++      # a public attribute from passthru
++      "my-foo"
++
++      "name"
++      "out" "outPath" "outputName" "outputs"
++
++      # overriding is always messing with internals, but not
++                       # covered by cleanAttrs. It would be disproportionately
++                       # disruptive.
++      "overrideAttrs"
++
++      # type = "derivation";
++      "type"
++
++      # optional, but specified in our case
++      "version"
++    ];
++
++    # test ok, now make nix-build happy.
++    emptyFile;
+ }
