@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-22.11] pipewire: fix pipewire-rs builds
-Date: Sun, 19 Feb 2023 08:49:00 +0000
-Message-ID: <217105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xrootd: 5.5.2 -> 5.5.3
+Date: Sun, 19 Feb 2023 08:49:01 +0000
+Message-ID: <217104.patch.c7ba69b1f80d@nixpkgs.nixlore.dev>
+In-Reply-To: <217104@nixpkgs.nixlore.dev>
+References: <217104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217105
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217104/commits/c7ba69b1f80dc0e8da82ba40eea95c78aa48d082
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-22.11`, triggered by a label in #214387.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217105
-base-commit: 8c2b767f975c86057f6343c0c4027d9fa0b719ff
+ pkgs/tools/networking/xrootd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/xrootd/default.nix b/pkgs/tools/networking/xrootd/default.nix
+index 586e726b3d4a..5f9a2ec98f6b 100644
+--- a/pkgs/tools/networking/xrootd/default.nix
++++ b/pkgs/tools/networking/xrootd/default.nix
+@@ -24,14 +24,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xrootd";
+-  version = "5.5.2";
++  version = "5.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "xrootd";
+     repo = "xrootd";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-2zVCOcjL8TUbo38Dx7W8431ziouzuAdCfogsIMSOOmQ=";
++    hash = "sha256-61+8M6ubKX/GnsPLTql6XzGw/PTljpiXoDa1YoECya4=";
+   };
+ 
+   outputs = [ "bin" "out" "dev" "man" ];
