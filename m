@@ -1,38 +1,110 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] SDL2_image_2_0: use finalAttrs, remove version,hash from inputs, remove patch version from attr
-Date: Sun, 19 Feb 2023 15:18:47 +0000
-Message-ID: <217164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] SDL2_image_2_0: use finalAttrs, remove version,hash from inputs, remove patch version from attr
+Date: Sun, 19 Feb 2023 15:18:48 +0000
+Message-ID: <217164.patch.267373a696d4@nixpkgs.nixlore.dev>
+In-Reply-To: <217164@nixpkgs.nixlore.dev>
+References: <217164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217164/commits/267373a696d4b48facd0fbc987de8ca55b8e521a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217164
-base-commit: 5776198f66e7594da134dc7a19d987ddf3573629
+ .../libraries/SDL2_image/default.nix          | 15 +++++--------
+ pkgs/top-level/all-packages.nix               | 21 ++++++++++++-------
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 3 files changed, 20 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/libraries/SDL2_image/default.nix b/pkgs/development/libraries/SDL2_image/default.nix
+index a472083c2569..03b3f146ca93 100644
+--- a/pkgs/development/libraries/SDL2_image/default.nix
++++ b/pkgs/development/libraries/SDL2_image/default.nix
+@@ -1,20 +1,15 @@
+ { lib, stdenv, fetchurl
+ , pkg-config
+ , SDL2, libpng, libjpeg, libtiff, giflib, libwebp, libXpm, zlib, Foundation
+-, version ? "2.8.2"
+-, hash ? "sha256-j0hrv7z4Rk3VjJ5dkzlKsCVc5otRxalmqRgkSCCnbdw="
+ }:
+ 
+-let
++stdenv.mkDerivation (finalAttrs: {
+   pname = "SDL2_image";
+-in
+-
+-stdenv.mkDerivation {
+-  inherit pname version;
++  version = "2.8.2";
+ 
+   src = fetchurl {
+-    url = "https://www.libsdl.org/projects/SDL_image/release/${pname}-${version}.tar.gz";
+-    inherit hash;
++    url = "https://www.libsdl.org/projects/SDL_image/release/SDL2_image-${finalAttrs.version}.tar.gz";
++    hash = "sha256-j0hrv7z4Rk3VjJ5dkzlKsCVc5otRxalmqRgkSCCnbdw=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+@@ -44,4 +39,4 @@ stdenv.mkDerivation {
+     license = licenses.zlib;
+     maintainers = with maintainers; [ cpages ];
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dadc9464cea4..af195b1cedeb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24890,15 +24890,22 @@ with pkgs;
+   SDL2_image = callPackage ../development/libraries/SDL2_image {
+     inherit (darwin.apple_sdk.frameworks) Foundation;
+   };
+-  SDL2_image_2_0_5 = SDL2_image.override({ # Pinned for pygame, toppler
++  # Pinned for pygame, toppler
++  SDL2_image_2_0 = SDL2_image.overrideAttrs (oldAttrs: {
+     version = "2.0.5";
+-    hash = "sha256-vdX24CZoL31+G+C2BRsgnaL0AqLdi9HEvZwlrSYxCNA";
++    src = fetchurl {
++      inherit (oldAttrs.src) url;
++      hash = "sha256-vdX24CZoL31+G+C2BRsgnaL0AqLdi9HEvZwlrSYxCNA";
++    };
+   });
+-  SDL2_image_2_6 = SDL2_image.override({
+-    # Pinned for hedgewars:
+-    #   https://github.com/NixOS/nixpkgs/pull/274185#issuecomment-1856764786
++  # Pinned for hedgewars:
++  #   https://github.com/NixOS/nixpkgs/pull/274185#issuecomment-1856764786
++  SDL2_image_2_6 = SDL2_image.overrideAttrs (oldAttrs: {
+     version = "2.6.3";
+-    hash = "sha256-kxyb5b8dfI+um33BV4KLfu6HTiPH8ktEun7/a0g2MSw=";
++    src = fetchurl {
++      inherit (oldAttrs.src) url;
++      hash = "sha256-kxyb5b8dfI+um33BV4KLfu6HTiPH8ktEun7/a0g2MSw=";
++    };
+   });
+ 
+   SDL2_mixer = callPackage ../development/libraries/SDL2_mixer {
+@@ -38383,7 +38390,7 @@ with pkgs;
+   tome4 = callPackage ../games/tome4 { };
+ 
+   toppler = callPackage ../games/toppler {
+-    SDL2_image = SDL2_image_2_0_5;
++    SDL2_image = SDL2_image_2_0;
+   };
+ 
+   torus-trooper = callPackage ../games/torus-trooper { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6c11dc55902b..da53f6aef81a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10444,7 +10444,7 @@ self: super: with self; {
+ 
+   pygame = callPackage ../development/python-modules/pygame {
+     inherit (pkgs.darwin.apple_sdk.frameworks) AppKit;
+-    SDL2_image = pkgs.SDL2_image_2_0_5;
++    SDL2_image = pkgs.SDL2_image_2_0;
+   };
+ 
+   pygame-sdl2 = callPackage ../development/python-modules/pygame-sdl2 { };
