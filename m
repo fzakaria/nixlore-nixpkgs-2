@@ -1,15 +1,27 @@
 From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.slstatus: fix build
-Date: Sun, 19 Feb 2023 18:00:45 +0000
-Message-ID: <216541.c1436053197@nixpkgs.nixlore.dev>
-In-Reply-To: <216541@nixpkgs.nixlore.dev>
-References: <216541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpdecimal: split C++ library into separate output
+Date: Sun, 19 Feb 2023 18:11:23 +0000
+Message-ID: <216534.c1436056009@nixpkgs.nixlore.dev>
+In-Reply-To: <216534@nixpkgs.nixlore.dev>
+References: <216534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216541#issuecomment-1436053197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216534#issuecomment-1436056009
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is curious, it builds find for me and libX11 pulls everything else. I can add Xaux and Xdmcp explicity into buildDepends, jus tin case
+I guess you need to add `-p mpdecimal.out` explicitly to get headers in nix-shell. It works when you put `mpdecimal` into `buildInputs`, though:
+
+```test.nix
+with (import ./. { });
+stdenv.mkDerivation {
+  name = "whatever";
+  buildInputs = [ mpdecimal ];
+}
+```
+
+And with `nix-shell test.nix` `g++` can find headers.
+
+Re `libmpdecimalxx`: can you elaborate? You suggest to have extra name in `all-packages.nix`, in addition to just `mpdecimal`?
