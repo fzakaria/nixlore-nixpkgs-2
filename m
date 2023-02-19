@@ -1,17 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {bintools,cc}-wrapper: don't fallback to version = null
-Date: Sun, 19 Feb 2023 18:08:41 +0000
-Message-ID: <216992.r1304846740@nixpkgs.nixlore.dev>
-In-Reply-To: <216992@nixpkgs.nixlore.dev>
-References: <216992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.espial: Use latest on GitHub (0.0.16) to unbreak
+Date: Sun, 19 Feb 2023 18:25:12 +0000
+Message-ID: <217010.rc1111297528@nixpkgs.nixlore.dev>
+In-Reply-To: <217010.rc1111138379@nixpkgs.nixlore.dev>
+References: <217010@nixpkgs.nixlore.dev> <217010.rc1111138379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216992#pullrequestreview-1304846740
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217010#discussion_r1111297528
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1260,10 +1260,13 @@ self: super: {
+> [...]
+> -    excludes = ["package.yaml" "stack.yaml" "stack.yaml.lock"];
+> +  espial = overrideCabal (drv: {
+> +    src = pkgs.fetchFromGitHub {
+> +      owner = "jonschoning";
+> +      repo = "espial";
+> +      rev = "6654213418461df7addac8a1bc2d271c23cf82cb";
+> +      sha256 = "sha256-JXuk3d92/dnyL6d7LQDARD/U4nDw2vUCvpLgGrprB10=";
+> +    };
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+In general: When a patch is not feasible a jailbreak + an assert on the current version is probably the right way to go.
