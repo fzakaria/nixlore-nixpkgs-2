@@ -1,23 +1,39 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] RFC: Migrate all Rust packages to `importCargoLock`
-Date: Sun, 19 Feb 2023 09:36:12 +0000
-Message-ID: <217084.c1435938663@nixpkgs.nixlore.dev>
-In-Reply-To: <217084@nixpkgs.nixlore.dev>
-References: <217084@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/42] haskellPackages: update stackage and hackage
+Date: Sun, 19 Feb 2023 09:36:46 +0000
+Message-ID: <217111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217084#issuecomment-1435938663
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217111
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another benefit of doing this is that it makes it easier for us to do things like upgrade a particular Rust dependency across the board in Nixpkgs if a vulnerability is found.  (This would be a lot more feasible to do for Rust than for other language ecosystems because so much is checked at compile time with Rust, and generally Rust libraries are good at not making other breaking changes in security updates.)  We could technically do this currently too, but it's too hard.  It [requires some fiddly scripting](https://github.com/NixOS/nixpkgs/issues/141368), and actually updating a dependency for a package is quite annoying — we'd have to either commit the lockfile anyway, or generate a patch and update the `cargoSha256`.  In practice this doesn't happen.
+### This Merge
 
-> We don't have to download the ~170 MiB registry each time we want to fetch a package's dependencies.
+This PR is the regular merge of the `haskell-updates` branch into `master`.
 
-I also want to highlight how important this one is.  If you're on a plane/train, or more importantly if you're in a part of the world where internet is slow or expensive, this can make it infeasible to build Rust packages from Nixpkgs for no real reason — each individual crate is probably <1MB to download, but the Cargo FOD fetcher as currently implemented has to download the whole huge registry every time it's used.  (It would possibly be possible for us to fix this, by having a separate derivation for the crate registry, that could be shared between invocations of the FOD fetcher, but it would be yet another layer on the Jenga tower of the FOD system, and it wouldn't be simple to implement — we'd need to update it extremely frequently so that it was likely to have whatever crates somebody might be using indexed at the time they wanted to use it.)
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+  
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+  
+### haskellPackages Workflow Summary
+  
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+  
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer ha
+s been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
 
-> With it, Cargo will introduce a change that will [break our FODs for packages that use Git dependencies](https://github.com/rust-lang/cargo/pull/11414).
+---
+    
+This is the follow-up to #215925. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
 
-This isn't an isolated incident — it has happened repeatedly over the last few years.  Every time it requires a lot of work to fix (we're lucky to even have advance notice this time), and there's nothing we can do for out-of-tree users.  For other abuses of the FOD mechanism, we don't really have good alternatives (at least for now), but as Winter points out, Cargo is designed basically perfectly so that we don't need to.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217111
+base-commit: a08d6979dd7c82c4cef0dcc6ac45ab16051c1169
