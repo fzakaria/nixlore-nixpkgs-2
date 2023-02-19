@@ -1,15 +1,26 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus: Don't use systemd with clang
-Date: Sun, 19 Feb 2023 02:55:50 +0000
-Message-ID: <195977.closed.1676775350@nixpkgs.nixlore.dev>
-In-Reply-To: <195977@nixpkgs.nixlore.dev>
-References: <195977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiofile: Don't pass '-lgcc' if using LLVM env
+Date: Sun, 19 Feb 2023 17:41:55 +0000
+Message-ID: <195971.rc1111290574@nixpkgs.nixlore.dev>
+In-Reply-To: <195971.rc995978532@nixpkgs.nixlore.dev>
+References: <195971@nixpkgs.nixlore.dev> <195971.rc995978532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195971#discussion_r1111290574
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/libraries/audiofile/default.nix b/pkgs/development/libraries/audiofile/default.nix
+> @@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+>    };
+>  
+>    # fix build with gcc9
+> -  NIX_CFLAGS_LINK = lib.optional (stdenv.system == "i686-linux") "-lgcc";
+> +  NIX_CFLAGS_LINK = lib.optional (stdenv.system == "i686-linux" && !(stdenv.hostPlatform.useLLVM or false)) "-lgcc";
+
+```
+nix-repl> llvmPackages.stdenv.cc.isClang
+true
+```
