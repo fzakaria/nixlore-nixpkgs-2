@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Make kodi overrideAttrs and withPackages composable
-Date: Sun, 19 Feb 2023 03:25:28 +0000
-Message-ID: <209580.c1435832579@nixpkgs.nixlore.dev>
-In-Reply-To: <209580@nixpkgs.nixlore.dev>
-References: <209580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-language-server: remove
+Date: Sun, 19 Feb 2023 06:28:41 +0000
+Message-ID: <209586.c1435905449@nixpkgs.nixlore.dev>
+In-Reply-To: <209586@nixpkgs.nixlore.dev>
+References: <209586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209580#issuecomment-1435832579
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209586#issuecomment-1435905449
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Linking `kodi` update PR for visibility: https://github.com/NixOS/nixpkgs/pull/201835
+I've rebased and updated the alias message.
