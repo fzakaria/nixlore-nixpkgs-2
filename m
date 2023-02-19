@@ -1,41 +1,40 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitlab-runner: do not pull in Docker if gitlab-runner-clear-docker-cache is disabled
-Date: Sun, 19 Feb 2023 17:26:26 +0000
-Message-ID: <217190.patch.44d6a5ad0c1d@nixpkgs.nixlore.dev>
-In-Reply-To: <217190@nixpkgs.nixlore.dev>
-References: <217190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.systemtap: 4.5 -> 4.8
+Date: Sun, 19 Feb 2023 17:33:33 +0000
+Message-ID: <217191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217190/commits/44d6a5ad0c1d47c617b6aa58c1c393f9901a3051
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217191
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only create the service if the option is enabled and if any docker executors exist.
----
- .../modules/services/continuous-integration/gitlab-runner.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+fixes the build with debuginfod-enabled elfutils
 
-diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
-index 6b44d39c224e..53f39f40daa5 100644
---- a/nixos/modules/services/continuous-integration/gitlab-runner.nix
-+++ b/nixos/modules/services/continuous-integration/gitlab-runner.nix
-@@ -577,7 +577,7 @@ in {
-       };
-     };
-     # Enable periodic clear-docker-cache script
--    systemd.services.gitlab-runner-clear-docker-cache = {
-+    systemd.services.gitlab-runner-clear-docker-cache = mkIf (cfg.clear-docker-cache.enable && (any (s: s.executor == "docker") (attrValues cfg.services))) {
-       description = "Prune gitlab-runner docker resources";
-       restartIfChanged = false;
-       unitConfig.X-StopOnRemoval = false;
-@@ -590,7 +590,7 @@ in {
-         ${pkgs.gitlab-runner}/bin/clear-docker-cache ${toString cfg.clear-docker-cache.flags}
-       '';
- 
--      startAt = optional cfg.clear-docker-cache.enable cfg.clear-docker-cache.dates;
-+      startAt = cfg.clear-docker-cache.dates;
-     };
-     # Enable docker if `docker` executor is used in any service
-     virtualisation.docker.enable = mkIf (
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217191
+base-commit: bbf15314774ba7c3ebea19c17af460dcae4de434
