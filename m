@@ -1,45 +1,26 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Highlight important options in the module system documentation
-Date: Sun, 19 Feb 2023 09:59:25 +0000
-Message-ID: <217116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] ploticus: Fix PREFAB settings, add test
+Date: Sun, 19 Feb 2023 10:09:34 +0000
+Message-ID: <217117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217116
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217117
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the feature
+Previously, I would get
 
-Some modules come with so many options that it's hard to get a feel for which ones typically need to be set.
+    pl: error 22: Cannot open specified scriptfile (@out@/share/ploticus/prefabs/chron.pl)
 
-### Proposed solution
+and it seems the PREFAB setting last changed in
+https://github.com/NixOS/nixpkgs/commit/fbc4b41e692f04511f063d1ec2b438c4d47775eb didn't quite work.
 
-Add another boolean flag to `mkOption` to indicate that an option is important.
+So this adds a test to demonstrate the issue, and fixes it by substituting the placeholder.
 
-Render important options with a highlight in search
-
-Sort them to the top of the list in rendered documentation, like we do for `enable`.
-
-### Alternatives
-
-Require everyone to write "guide" documentation for setting up a configuration for the first time.
-While this would be great, it's not feasible to force everyone, and the visibility of this documentation would still be limited.
-With relatively low effort (a couple of bools) we get most of the benefit of such guide docs, and all of the benefit for simple modules that do not need a bunch of explanation and caveats in their setup.
-
-Also note that this is a module system feature. This will be a useful feature for non-NixOS module system applications.
-
-### Additional context
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+(cherry picked from commit ea4d2f7e6110b7016e9f2ef41cfd7df945877078, backport of https://github.com/NixOS/nixpkgs/pull/216926)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/217116
+GitHub: https://github.com/NixOS/nixpkgs/pull/217117
+base-commit: e19f25b587f15871d26442cfa1abe4418a815d7d
