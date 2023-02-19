@@ -1,15 +1,19 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-22.11] ploticus: Fix PREFAB settings, add test
-Date: Sun, 19 Feb 2023 09:09:19 +0000
-Message-ID: <217012.closed.1676797759@nixpkgs.nixlore.dev>
-In-Reply-To: <217012@nixpkgs.nixlore.dev>
-References: <217012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio-client: 2023-01-28T20-29-38Z -> 2023-02-16T19-20-11Z
+Date: Sun, 19 Feb 2023 09:26:33 +0000
+Message-ID: <217041.c1435936089@nixpkgs.nixlore.dev>
+In-Reply-To: <217041@nixpkgs.nixlore.dev>
+References: <217041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217012
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217041#issuecomment-1435936089
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 217041` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- minio-client
