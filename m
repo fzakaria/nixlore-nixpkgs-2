@@ -1,39 +1,40 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/5]_gnome.gnome-backgrounds:_43_=E2=86=92_43.1?=
-Date: Sun, 19 Feb 2023 02:56:49 +0000
-Message-ID: <217068.patch.ef2b498eadc5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/5]_gnome.gnome-boxes:_43.2_=E2=86=92_43.3?=
+Date: Sun, 19 Feb 2023 02:56:50 +0000
+Message-ID: <217068.patch.dd405d1b0ca5@nixpkgs.nixlore.dev>
 In-Reply-To: <217068@nixpkgs.nixlore.dev>
 References: <217068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217068/commits/ef2b498eadc5df388fedba8d932a2c35174905bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217068/commits/dd405d1b0ca5b74295a29ae0a5baa52bbf8a9d19
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-backgrounds/-/compare/43...43.1
+https://gitlab.gnome.org/GNOME/gnome-boxes/-/compare/43.2...43.3
 
-No changes (https://gitlab.gnome.org/GNOME/gnome-backgrounds/-/issues/33).
+- Add OVF to list of supported install media formats.
+- Use mime-type when validating OVA file.
 ---
- pkgs/desktops/gnome/core/gnome-backgrounds/default.nix | 4 ++--
+ pkgs/desktops/gnome/apps/gnome-boxes/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-backgrounds/default.nix b/pkgs/desktops/gnome/core/gnome-backgrounds/default.nix
-index 61a367222b68..eeee846ad190 100644
---- a/pkgs/desktops/gnome/core/gnome-backgrounds/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-backgrounds/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/desktops/gnome/apps/gnome-boxes/default.nix b/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
+index 78f5f059d156..8b7a94668f23 100644
+--- a/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
+@@ -51,11 +51,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-backgrounds";
--  version = "43";
-+  version = "43.1";
+   pname = "gnome-boxes";
+-  version = "43.2";
++  version = "43.3";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-backgrounds/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "GfdJ2MN/hy8VW7aaK756yjgRdeaSnxmYBH13XLxjckQ=";
-+    sha256 = "jkWcrTinV0aDpV5ed2kOZYxvn+ruycuCA5qyW6K8oF0=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "nD4OlDPBhTqZ7VLt7BMmP0Q/hW28o7IWXC46cLhjKzA=";
++    sha256 = "7tu69YDZuC20vmV7k7zuXzioe3hScPxJVcC/OGIs7ZM=";
    };
  
    patches = [
