@@ -1,15 +1,17 @@
 From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gmic:_3.2.0_=E2=86=92_3.2.1?=
-Date: Sun, 19 Feb 2023 13:21:19 +0000
-Message-ID: <217086.c1435988054@nixpkgs.nixlore.dev>
-In-Reply-To: <217086@nixpkgs.nixlore.dev>
-References: <217086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "cimg: 3.2.0 -> 3.2.1"
+Date: Sun, 19 Feb 2023 13:22:23 +0000
+Message-ID: <217118.c1435988309@nixpkgs.nixlore.dev>
+In-Reply-To: <217118@nixpkgs.nixlore.dev>
+References: <217118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217086#issuecomment-1435988054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217118#issuecomment-1435988309
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, this fixes darktable + photoprism, but there are lingering issues elsewhere. Someone on Matrix says Krita and GIMP are reliant on gmic-qt working which is a pretty big deal--otherwise I'd shrug and just mark gmic-qt as broken.
+> I believe it is better to leave the master branch in a consistent, buildable state. After that, we can do all the experimentation we need.
+
+Someone from Matrix noted that anytime CImg is updated, gmic _&_ gmic-qt should be upgraded in lock-step or there will almost certainly be issues. For this reason, I'd agree that it likely _should_ be backed out even if I like to see upgrades trickle in.
