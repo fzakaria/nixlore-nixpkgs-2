@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ovftool: 4.4.1-16812187 -> 4.5.0-20459872
-Date: Sat, 18 Feb 2023 23:38:36 +0000
-Message-ID: <214663.c1435792736@nixpkgs.nixlore.dev>
-In-Reply-To: <214663@nixpkgs.nixlore.dev>
-References: <214663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sunshine: 0.16.0 -> 0.18.4
+Date: Sun, 19 Feb 2023 09:10:23 +0000
+Message-ID: <214799.c1435932373@nixpkgs.nixlore.dev>
+In-Reply-To: <214799@nixpkgs.nixlore.dev>
+References: <214799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214663#issuecomment-1435792736
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214799#issuecomment-1435932373
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1846
+Something doesn't seem to work properly, running it with: `nix run github:devusb/nixpkgs/sunshine#sunshine` leads to: [log.txt](https://github.com/NixOS/nixpkgs/files/10776498/log.txt)
