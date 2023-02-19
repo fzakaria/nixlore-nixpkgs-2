@@ -1,21 +1,62 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytibber: 0.27.0 -> 0.27.1
-Date: Sun, 19 Feb 2023 20:11:09 +0000
-Message-ID: <217208.c1436082002@nixpkgs.nixlore.dev>
-In-Reply-To: <217208@nixpkgs.nixlore.dev>
-References: <217208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.phonenumbers: 8.13.3 -> 8.13.6
+Date: Sun, 19 Feb 2023 20:11:32 +0000
+Message-ID: <217209.c1436082075@nixpkgs.nixlore.dev>
+In-Reply-To: <217209@nixpkgs.nixlore.dev>
+References: <217209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217208#issuecomment-1436082002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217209#issuecomment-1436082075
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217208` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 217209` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built:
+  12 packages failed to build:
 
-- home-assistant-component-tests.tibber
-- python310Packages.pytibber
-- python311Packages.pytibber
+- apache-airflow (python310Packages.apache-airflow)
+- dvc
+- dvc-with-remotes
+- python310Packages.flask-admin
+- python310Packages.flask-appbuilder
+- python310Packages.ihatemoney
+- python310Packages.sqlalchemy-continuum
+- python311Packages.apache-airflow
+- python311Packages.flask-admin
+- python311Packages.flask-appbuilder
+- python311Packages.ihatemoney
+- python311Packages.sqlalchemy-continuum
+
+  29 packages built:
+
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- mautrix-signal
+- mautrix-telegram
+- pgadmin4
+- pgadmin4-desktopmode
+- python310Packages.django-phonenumber-field
+- python310Packages.flask-security-too
+- python310Packages.phonenumbers
+- python310Packages.python-benedict
+- python310Packages.sqlalchemy-i18n
+- python310Packages.sqlalchemy-utils
+- python311Packages.django-phonenumber-field
+- python311Packages.phonenumbers
+- python311Packages.python-benedict
+- python311Packages.sqlalchemy-i18n
+- python311Packages.sqlalchemy-utils
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+- sqlite3-to-mysql
