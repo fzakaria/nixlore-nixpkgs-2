@@ -1,15 +1,15 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-22.11] ploticus: Fix PREFAB settings, add test
-Date: Sun, 19 Feb 2023 07:59:03 +0000
-Message-ID: <217012.c1435918776@nixpkgs.nixlore.dev>
-In-Reply-To: <217012@nixpkgs.nixlore.dev>
-References: <217012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] thunderbird*: 102.7.2 -> 102.8.0
+Date: Sun, 19 Feb 2023 08:35:53 +0000
+Message-ID: <216981.merged.1676795753@nixpkgs.nixlore.dev>
+In-Reply-To: <216981@nixpkgs.nixlore.dev>
+References: <216981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217012#issuecomment-1435918776
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216981
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can squash it later.
+Merged into master as efc59894b1ba73cb745676616c56c780383d6788.
