@@ -1,22 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waydroid: fix icon, shell and iptables
-Date: Sun, 19 Feb 2023 04:17:46 +0000
-Message-ID: <216473.rc1111146778@nixpkgs.nixlore.dev>
-In-Reply-To: <216473.rc1111054493@nixpkgs.nixlore.dev>
-References: <216473@nixpkgs.nixlore.dev> <216473.rc1111054493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.seaborn: fix sandboxless build
+Date: Sun, 19 Feb 2023 05:25:15 +0000
+Message-ID: <216254.merged.1676784315@nixpkgs.nixlore.dev>
+In-Reply-To: <216254@nixpkgs.nixlore.dev>
+References: <216254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216473#discussion_r1111146778
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216254
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/waydroid/default.nix b/pkgs/os-specific/linux/waydroid/default.nix
-> @@ -56,8 +58,9 @@ python3Packages.buildPythonApplication rec {
->    preFixup = ''
->      makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
->  
-> +    patchShebangs $out/lib/waydroid/data/scripts
-
-Applied.
+Merged into master as 03057aa1fd4762137877036e954e62b13c9fae76.
