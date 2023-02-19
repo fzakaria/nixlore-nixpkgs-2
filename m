@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-hookshot: init at 2.7.0
-Date: Sun, 19 Feb 2023 16:17:30 +0000
-Message-ID: <217134.merged.1676823450@nixpkgs.nixlore.dev>
-In-Reply-To: <217134@nixpkgs.nixlore.dev>
-References: <217134@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gmic:_3.2.0_=E2=86=92_3.2.1?=
+Date: Sun, 19 Feb 2023 16:18:42 +0000
+Message-ID: <217086.c1436029614@nixpkgs.nixlore.dev>
+In-Reply-To: <217086@nixpkgs.nixlore.dev>
+References: <217086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217134
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217086#issuecomment-1436029614
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b467aaa8c820f7a24bb55b0afbb3441d3fb793f4.
+@lilyinstarlight thanks for popping in. You're clearly more knowledgeable than I at the topic!
