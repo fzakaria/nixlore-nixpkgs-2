@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nanum: 20170925 -> 20200506
-Date: Sun, 19 Feb 2023 16:11:35 +0000
-Message-ID: <217176.patch.318498c4edf3@nixpkgs.nixlore.dev>
-In-Reply-To: <217176@nixpkgs.nixlore.dev>
-References: <217176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] tevent: copy cross fix from talloc
+Date: Sun, 19 Feb 2023 16:12:21 +0000
+Message-ID: <217177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217176/commits/318498c4edf30649f77eff149d44847bb5fba712
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217177
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/nanum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #215839.
 
-diff --git a/pkgs/data/fonts/nanum/default.nix b/pkgs/data/fonts/nanum/default.nix
-index 8f432edf4196..64575a131029 100644
---- a/pkgs/data/fonts/nanum/default.nix
-+++ b/pkgs/data/fonts/nanum/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "nanum";
--  version = "20170925";
-+  version = "20200506";
- 
-   src = fetchurl {
-     url = "mirror://ubuntu/pool/universe/f/fonts-${pname}/fonts-${pname}_${version}.orig.tar.xz";
--    hash = "sha256-GlVXH9YUU3wHMkNoz5miBv7N2oUEbwUXlcVoElQ9++4=";
-+    hash = "sha256-FXgDdIGYFRJQo898sDrvhE5AjpyYhJ3YieGRhGqsrUs=";
-   };
- 
-   installPhase = ''
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217177
+base-commit: 0cf4274b5d06325bd16dbf879a30981bc283e58a
