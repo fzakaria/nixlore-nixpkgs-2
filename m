@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] treewide: use toString on list NIX_CFLAGS_COMPILE
-Date: Sun, 19 Feb 2023 19:26:17 +0000
-Message-ID: <217206.patch.6f6cc4a22db3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] treewide: move NIX_CFLAGS_COMPILE to the env attrset
+Date: Sun, 19 Feb 2023 19:26:18 +0000
+Message-ID: <217206.patch.f9fdf2d4028e@nixpkgs.nixlore.dev>
 In-Reply-To: <217206@nixpkgs.nixlore.dev>
 References: <217206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217206/commits/6f6cc4a22db345c66bcb69c26469b0140ca3be44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217206/commits/f9fdf2d4028eac28a074c9ad75d309b3dcbf8e7a
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,2676 +14,1499 @@ Content-Transfer-Encoding: 8bit
 
 with structuredAttrs lists will be bash arrays which cannot be exported
 which will be a issue with some patches and some wrappers like cc-wrapper
----
- pkgs/applications/audio/aether-lv2/default.nix         |  2 +-
- pkgs/applications/audio/giada/default.nix              |  2 +-
- pkgs/applications/audio/guitarix/default.nix           |  2 +-
- pkgs/applications/audio/littlegptracker/default.nix    |  2 +-
- pkgs/applications/audio/mi2ly/default.nix              |  2 +-
- pkgs/applications/audio/mimic/default.nix              |  2 +-
- pkgs/applications/audio/muse/default.nix               |  2 +-
- pkgs/applications/audio/oxefmsynth/default.nix         |  2 +-
- pkgs/applications/audio/picoloop/default.nix           |  2 +-
- pkgs/applications/editors/hexcurse/default.nix         |  2 +-
- pkgs/applications/editors/ht/default.nix               |  2 +-
- pkgs/applications/emulators/dosbox-staging/default.nix |  2 +-
- pkgs/applications/emulators/mame/default.nix           |  2 +-
- pkgs/applications/emulators/simh/default.nix           |  2 +-
- pkgs/applications/emulators/tilem/default.nix          |  2 +-
- pkgs/applications/emulators/zsnes/2.x.nix              |  2 +-
- pkgs/applications/graphics/foxotron/default.nix        |  2 +-
- pkgs/applications/graphics/goxel/default.nix           |  2 +-
- pkgs/applications/graphics/krita/generic.nix           |  2 +-
- pkgs/applications/misc/klayout/default.nix             |  2 +-
- pkgs/applications/misc/mysql-workbench/default.nix     |  2 +-
- pkgs/applications/misc/nut/default.nix                 |  2 +-
- pkgs/applications/misc/pw-viz/default.nix              |  2 +-
- pkgs/applications/misc/tilemaker/default.nix           |  2 +-
- .../networking/browsers/ladybird/default.nix           |  2 +-
- pkgs/applications/networking/freefilesync/default.nix  |  2 +-
- pkgs/applications/networking/ids/snort/default.nix     |  2 +-
- .../instant-messengers/fractal-next/default.nix        |  2 +-
- .../networking/sniffers/ettercap/default.nix           |  2 +-
- .../networking/sniffers/wireshark/default.nix          |  2 +-
- pkgs/applications/office/libreoffice/default.nix       |  2 +-
- pkgs/applications/office/teapot/default.nix            |  2 +-
- pkgs/applications/science/biology/bayescan/default.nix |  2 +-
- pkgs/applications/science/biology/cmtk/default.nix     |  2 +-
- pkgs/applications/science/biology/minia/default.nix    |  2 +-
- pkgs/applications/science/biology/niftyreg/default.nix |  2 +-
- pkgs/applications/science/biology/octopus/default.nix  |  2 +-
- pkgs/applications/science/biology/strelka/default.nix  |  2 +-
- pkgs/applications/science/logic/klee/default.nix       |  2 +-
- pkgs/applications/science/math/calculix/default.nix    |  2 +-
- pkgs/applications/science/math/mxnet/default.nix       |  2 +-
- pkgs/applications/science/math/perseus/default.nix     |  2 +-
- pkgs/applications/science/misc/fityk/default.nix       |  2 +-
- pkgs/applications/search/recoll/default.nix            |  2 +-
- .../version-management/rapidsvn/default.nix            |  2 +-
- pkgs/applications/video/ogmtools/default.nix           |  2 +-
- .../virtualization/libnvidia-container/default.nix     |  2 +-
- .../applications/window-managers/cardboard/default.nix |  2 +-
- .../gnome/core/gnome-online-miners/default.nix         |  2 +-
- pkgs/desktops/plasma-5/ksystemstats.nix                |  2 +-
- pkgs/desktops/plasma-5/plasma-workspace/default.nix    |  2 +-
- .../compilers/llvm/10/compiler-rt/default.nix          |  2 +-
- .../compilers/llvm/11/compiler-rt/default.nix          |  2 +-
- .../compilers/llvm/12/compiler-rt/default.nix          |  2 +-
- .../compilers/llvm/13/compiler-rt/default.nix          |  2 +-
- .../compilers/llvm/14/compiler-rt/default.nix          |  2 +-
- .../compilers/llvm/15/compiler-rt/default.nix          |  2 +-
- .../compilers/llvm/5/compiler-rt/default.nix           |  2 +-
- .../compilers/llvm/6/compiler-rt/default.nix           |  2 +-
- .../compilers/llvm/7/compiler-rt/default.nix           |  2 +-
- .../compilers/llvm/8/compiler-rt/default.nix           |  2 +-
- .../compilers/llvm/9/compiler-rt/default.nix           |  2 +-
- .../compilers/llvm/git/compiler-rt/default.nix         |  2 +-
- pkgs/development/compilers/mit-scheme/default.nix      |  2 +-
- pkgs/development/compilers/openjdk/12.nix              |  2 +-
- pkgs/development/compilers/openjdk/openjfx/15.nix      |  2 +-
- pkgs/development/compilers/ponyc/default.nix           |  2 +-
- pkgs/development/compilers/urweb/default.nix           |  2 +-
- pkgs/development/libraries/ace/default.nix             |  2 +-
- pkgs/development/libraries/assimp/default.nix          |  2 +-
- pkgs/development/libraries/aws-sdk-cpp/default.nix     |  2 +-
- pkgs/development/libraries/belle-sip/default.nix       |  2 +-
- pkgs/development/libraries/bzrtp/default.nix           |  2 +-
- pkgs/development/libraries/clucene-core/default.nix    |  2 +-
- .../libraries/cpp-ipfs-http-client/default.nix         |  2 +-
- pkgs/development/libraries/flatcc/default.nix          |  2 +-
- pkgs/development/libraries/folly/default.nix           |  2 +-
- pkgs/development/libraries/gsmlib/default.nix          |  2 +-
- pkgs/development/libraries/iqueue/default.nix          |  2 +-
- pkgs/development/libraries/libbladeRF/default.nix      |  2 +-
- pkgs/development/libraries/libchop/default.nix         |  2 +-
- pkgs/development/libraries/libcli/default.nix          |  2 +-
- pkgs/development/libraries/libcutl/default.nix         |  2 +-
- pkgs/development/libraries/libgaminggear/default.nix   |  2 +-
- pkgs/development/libraries/libicns/default.nix         |  2 +-
- pkgs/development/libraries/libjson/default.nix         |  2 +-
- pkgs/development/libraries/libpulsar/default.nix       |  2 +-
- pkgs/development/libraries/librsb/default.nix          |  2 +-
- pkgs/development/libraries/libvirt-glib/default.nix    |  2 +-
- .../libraries/libxkbcommon/libxkbcommon_7.nix          |  2 +-
- pkgs/development/libraries/loki/default.nix            |  2 +-
- pkgs/development/libraries/nss/generic.nix             |  2 +-
- pkgs/development/libraries/octomap/default.nix         |  2 +-
- pkgs/development/libraries/opae/default.nix            |  2 +-
- pkgs/development/libraries/opendbx/default.nix         |  2 +-
- pkgs/development/libraries/openldap/default.nix        |  2 +-
- pkgs/development/libraries/opensaml-cpp/default.nix    |  2 +-
- pkgs/development/libraries/pipewire/0.2.nix            |  2 +-
- pkgs/development/libraries/poly2tri-c/default.nix      |  2 +-
- pkgs/development/libraries/prime-server/default.nix    |  2 +-
- pkgs/development/libraries/qt-5/modules/qtwebkit.nix   |  2 +-
- pkgs/development/libraries/qt-6/modules/qttools.nix    |  2 +-
- pkgs/development/libraries/roctracer/default.nix       |  2 +-
- .../libraries/science/math/nccl/default.nix            |  2 +-
- pkgs/development/libraries/shibboleth-sp/default.nix   |  2 +-
- pkgs/development/libraries/smesh/default.nix           |  2 +-
- pkgs/development/libraries/swiftshader/default.nix     |  2 +-
- pkgs/development/libraries/uri/default.nix             |  2 +-
- pkgs/development/libraries/xml-tooling-c/default.nix   |  2 +-
- pkgs/development/misc/msp430/mspds/default.nix         |  2 +-
- pkgs/development/python-modules/pystemmer/default.nix  |  2 +-
- pkgs/development/python-modules/tensorflow/default.nix |  2 +-
- pkgs/development/tools/ashpd-demo/default.nix          |  2 +-
- pkgs/development/tools/misc/dbench/default.nix         |  2 +-
- .../development/tools/misc/intel-gpu-tools/default.nix |  2 +-
- pkgs/development/tools/misc/xxdiff/default.nix         |  2 +-
- .../tools/poetry2nix/poetry2nix/overrides/default.nix  |  2 +-
- pkgs/development/tools/profiling/systemtap/default.nix |  2 +-
- pkgs/development/tools/tracy/default.nix               |  2 +-
- pkgs/development/tools/wlcs/default.nix                |  2 +-
- pkgs/games/azimuth/default.nix                         |  2 +-
- pkgs/games/blobwars/default.nix                        |  2 +-
- pkgs/games/cataclysm-dda/stable.nix                    |  2 +-
- pkgs/games/cdogs-sdl/default.nix                       |  2 +-
- pkgs/games/dxx-rebirth/default.nix                     |  2 +-
- pkgs/games/gimx/default.nix                            |  2 +-
- pkgs/games/iortcw/sp.nix                               |  2 +-
- pkgs/games/keeperrl/default.nix                        |  2 +-
- pkgs/games/liquidwar/5.nix                             |  2 +-
- pkgs/games/openrct2/default.nix                        |  2 +-
- pkgs/games/opensupaplex/default.nix                    |  2 +-
- pkgs/games/pinball/default.nix                         |  2 +-
- pkgs/games/rott/default.nix                            |  2 +-
- pkgs/misc/cups/drivers/cups-bjnp/default.nix           |  2 +-
- pkgs/misc/drivers/utsushi/default.nix                  |  2 +-
- pkgs/os-specific/bsd/netbsd/default.nix                | 10 +++++-----
- .../apple-source-releases/system_cmds/default.nix      |  2 +-
- pkgs/os-specific/darwin/moltenvk/default.nix           |  2 +-
- pkgs/os-specific/linux/autofs/default.nix              |  2 +-
- pkgs/os-specific/linux/digimend/default.nix            |  2 +-
- .../linux/firmware/raspberrypi/armstubs.nix            |  2 +-
- pkgs/os-specific/linux/libsemanage/default.nix         |  2 +-
- pkgs/os-specific/linux/netatop/default.nix             |  2 +-
- pkgs/os-specific/linux/nvidia-x11/persistenced.nix     |  2 +-
- pkgs/os-specific/linux/odp-dpdk/default.nix            |  2 +-
- pkgs/os-specific/linux/pktgen/default.nix              |  2 +-
- pkgs/os-specific/linux/roccat-tools/default.nix        |  2 +-
- pkgs/os-specific/linux/usbip/default.nix               |  2 +-
- pkgs/servers/foundationdb/cmake.nix                    |  2 +-
- pkgs/servers/gemini/gmnisrv/default.nix                |  2 +-
- pkgs/servers/http/mini-httpd/default.nix               |  2 +-
- pkgs/servers/mail/archiveopteryx/default.nix           |  2 +-
- pkgs/servers/memcached/default.nix                     |  2 +-
- pkgs/servers/mpd/default.nix                           |  2 +-
- pkgs/servers/osrm-backend/default.nix                  |  2 +-
- pkgs/servers/tvheadend/default.nix                     |  2 +-
- pkgs/servers/varnish/digest.nix                        |  2 +-
- pkgs/servers/x11/xorg/overrides.nix                    |  6 +++---
- pkgs/tools/X11/nx-libs/default.nix                     |  2 +-
- pkgs/tools/admin/tigervnc/default.nix                  |  2 +-
- pkgs/tools/archivers/bomutils/default.nix              |  2 +-
- pkgs/tools/audio/mpris-scrobbler/default.nix           |  2 +-
- pkgs/tools/backup/zbackup/default.nix                  |  2 +-
- pkgs/tools/filesystems/blobfuse/default.nix            |  2 +-
- pkgs/tools/filesystems/reiserfsprogs/default.nix       |  2 +-
- pkgs/tools/filesystems/zkfuse/default.nix              |  2 +-
- pkgs/tools/misc/coreutils/default.nix                  |  2 +-
- pkgs/tools/misc/lockfile-progs/default.nix             |  2 +-
- pkgs/tools/misc/pipelight/default.nix                  |  2 +-
- pkgs/tools/misc/shim/default.nix                       |  2 +-
- pkgs/tools/misc/wimboot/default.nix                    |  2 +-
- pkgs/tools/networking/argus-clients/default.nix        |  2 +-
- pkgs/tools/networking/cjdns/default.nix                |  2 +-
- pkgs/tools/networking/dsniff/default.nix               |  2 +-
- pkgs/tools/networking/nfstrace/default.nix             |  2 +-
- pkgs/tools/networking/packetdrill/default.nix          |  2 +-
- pkgs/tools/networking/tgt/default.nix                  |  2 +-
- pkgs/tools/networking/trickle/default.nix              |  2 +-
- pkgs/tools/package-management/apk-tools/default.nix    |  2 +-
- pkgs/tools/security/aflplusplus/default.nix            |  2 +-
- pkgs/tools/security/chipsec/default.nix                |  2 +-
- pkgs/tools/security/iaito/default.nix                  |  2 +-
- pkgs/tools/security/trousers/default.nix               |  2 +-
- pkgs/tools/system/acpica-tools/default.nix             |  2 +-
- pkgs/tools/system/vboot_reference/default.nix          |  2 +-
- .../virtualization/google-guest-oslogin/default.nix    |  2 +-
- pkgs/top-level/php-packages.nix                        |  2 +-
- 187 files changed, 193 insertions(+), 193 deletions(-)
 
+this makes it clearer that NIX_CFLAGS_COMPILE must be a string as lists
+in env cause a eval failure
+---
+ pkgs/applications/audio/aacgain/default.nix   |  2 +-
+ pkgs/applications/audio/adlplug/default.nix   |  2 +-
+ .../applications/audio/aether-lv2/default.nix |  2 +-
+ .../audio/audio-recorder/default.nix          |  2 +-
+ .../audio/bespokesynth/default.nix            |  2 +-
+ pkgs/applications/audio/bristol/default.nix   |  2 +-
+ pkgs/applications/audio/fire/default.nix      |  2 +-
+ .../audio/freewheeling/default.nix            |  2 +-
+ pkgs/applications/audio/furnace/default.nix   |  2 +-
+ pkgs/applications/audio/giada/default.nix     |  2 +-
+ pkgs/applications/audio/gnaural/default.nix   |  2 +-
+ .../applications/audio/grandorgue/default.nix |  2 +-
+ pkgs/applications/audio/gtkpod/default.nix    |  2 +-
+ pkgs/applications/audio/guitarix/default.nix  |  2 +-
+ pkgs/applications/audio/jamin/default.nix     |  2 +-
+ pkgs/applications/audio/klystrack/default.nix |  2 +-
+ .../audio/littlegptracker/default.nix         |  2 +-
+ .../audio/lsp-plugins/default.nix             |  2 +-
+ pkgs/applications/audio/mi2ly/default.nix     |  2 +-
+ pkgs/applications/audio/mimic/default.nix     |  2 +-
+ .../applications/audio/mp3blaster/default.nix |  2 +-
+ pkgs/applications/audio/mpc123/default.nix    |  2 +-
+ pkgs/applications/audio/mpg321/default.nix    |  2 +-
+ pkgs/applications/audio/muse/default.nix      |  2 +-
+ .../applications/audio/oxefmsynth/default.nix |  2 +-
+ pkgs/applications/audio/picoloop/default.nix  |  2 +-
+ pkgs/applications/audio/pragha/default.nix    |  2 +-
+ pkgs/applications/audio/sayonara/default.nix  |  2 +-
+ .../audio/soundscape-renderer/default.nix     |  2 +-
+ pkgs/applications/audio/tenacity/default.nix  |  2 +-
+ pkgs/applications/audio/transcode/default.nix |  2 +-
+ pkgs/applications/audio/ympd/default.nix      |  2 +-
+ .../audio/zynaddsubfx/mruby-zest/default.nix  |  2 +-
+ .../blockchains/cgminer/default.nix           |  2 +-
+ .../display-managers/greetd/gtkgreet.nix      |  2 +-
+ .../emacs/elisp-packages/melpa-packages.nix   |  2 +-
+ .../editors/gnome-latex/default.nix           |  2 +-
+ .../applications/editors/hexcurse/default.nix |  2 +-
+ pkgs/applications/editors/ht/default.nix      |  2 +-
+ .../emulators/bsnes/ares/default.nix          |  2 +-
+ .../emulators/dosbox-staging/default.nix      |  2 +-
+ .../emulators/gens-gs/default.nix             |  2 +-
+ pkgs/applications/emulators/mame/default.nix  |  2 +-
+ .../applications/emulators/np2kai/default.nix |  2 +-
+ pkgs/applications/emulators/pcsxr/default.nix |  2 +-
+ pkgs/applications/emulators/simh/default.nix  |  2 +-
+ pkgs/applications/emulators/tilem/default.nix |  2 +-
+ pkgs/applications/emulators/uae/default.nix   |  2 +-
+ pkgs/applications/emulators/zsnes/2.x.nix     |  2 +-
+ pkgs/applications/emulators/zsnes/default.nix |  2 +-
+ .../file-managers/nnn/default.nix             |  2 +-
+ .../file-managers/spacefm/default.nix         |  2 +-
+ .../graphics/foxotron/default.nix             |  2 +-
+ pkgs/applications/graphics/freepv/default.nix |  2 +-
+ pkgs/applications/graphics/gimp/default.nix   |  2 +-
+ .../graphics/gimp/plugins/default.nix         |  2 +-
+ .../applications/graphics/gnuclad/default.nix |  2 +-
+ pkgs/applications/graphics/goxel/default.nix  |  2 +-
+ pkgs/applications/graphics/gqview/default.nix |  2 +-
+ pkgs/applications/graphics/grafx2/default.nix |  2 +-
+ pkgs/applications/graphics/hugin/default.nix  |  2 +-
+ pkgs/applications/graphics/imgcat/default.nix |  2 +-
+ .../graphics/jpeg-archive/default.nix         |  2 +-
+ pkgs/applications/graphics/krita/generic.nix  |  2 +-
+ .../graphics/luminance-hdr/default.nix        |  2 +-
+ .../graphics/photoflare/default.nix           |  2 +-
+ pkgs/applications/kde/print-manager.nix       |  2 +-
+ pkgs/applications/misc/apvlv/default.nix      |  2 +-
+ pkgs/applications/misc/bb/default.nix         |  2 +-
+ pkgs/applications/misc/blender/default.nix    |  2 +-
+ pkgs/applications/misc/cataract/build.nix     |  2 +-
+ pkgs/applications/misc/getxbook/default.nix   |  2 +-
+ pkgs/applications/misc/gmtp/default.nix       |  2 +-
+ pkgs/applications/misc/gpsbabel/default.nix   |  2 +-
+ pkgs/applications/misc/gxneur/default.nix     |  2 +-
+ pkgs/applications/misc/keepassxc/default.nix  |  2 +-
+ pkgs/applications/misc/klayout/default.nix    |  2 +-
+ pkgs/applications/misc/lsd2dsl/default.nix    |  2 +-
+ .../misc/mysql-workbench/default.nix          |  2 +-
+ pkgs/applications/misc/nut/default.nix        |  2 +-
+ pkgs/applications/misc/opencpn/default.nix    |  2 +-
+ pkgs/applications/misc/opentrack/aruco.nix    |  2 +-
+ pkgs/applications/misc/opentrack/default.nix  |  2 +-
+ pkgs/applications/misc/osm2xmap/default.nix   |  2 +-
+ .../misc/prusa-slicer/default.nix             |  2 +-
+ pkgs/applications/misc/pw-viz/default.nix     |  2 +-
+ pkgs/applications/misc/qlcplus/default.nix    |  2 +-
+ pkgs/applications/misc/sdcv/default.nix       |  2 +-
+ pkgs/applications/misc/slade/default.nix      |  2 +-
+ pkgs/applications/misc/slade/git.nix          |  2 +-
+ .../misc/syncthingtray/default.nix            |  2 +-
+ pkgs/applications/misc/synergy/default.nix    |  2 +-
+ pkgs/applications/misc/tilemaker/default.nix  |  2 +-
+ pkgs/applications/misc/xmr-stak/default.nix   |  2 +-
+ pkgs/applications/misc/xsw/default.nix        |  2 +-
+ .../networking/browsers/chromium/common.nix   |  2 +-
+ .../networking/browsers/dillo/default.nix     |  2 +-
+ .../networking/browsers/dillong/default.nix   |  2 +-
+ .../networking/browsers/ladybird/default.nix  |  2 +-
+ .../browsers/netsurf/libwapcaplet.nix         |  2 +-
+ .../applications/networking/calls/default.nix |  2 +-
+ .../networking/freefilesync/default.nix       |  2 +-
+ .../networking/ids/snort/default.nix          |  2 +-
+ .../instant-messengers/baresip/default.nix    |  2 +-
+ .../fractal-next/default.nix                  |  2 +-
+ .../pidgin-plugins/purple-matrix/default.nix  |  2 +-
+ .../pidgin-plugins/tdlib-purple/default.nix   |  2 +-
+ .../instant-messengers/pidgin/default.nix     |  2 +-
+ .../networking/irc/bip/default.nix            |  2 +-
+ .../networking/irc/quassel/default.nix        |  2 +-
+ .../networking/irc/weechat/default.nix        |  2 +-
+ .../networking/mumble/default.nix             |  2 +-
+ .../networking/offrss/default.nix             |  2 +-
+ .../networking/remote/freerdp/default.nix     |  2 +-
+ .../networking/remote/putty/default.nix       |  2 +-
+ .../networking/sniffers/ettercap/default.nix  |  2 +-
+ .../networking/sniffers/wireshark/default.nix |  2 +-
+ pkgs/applications/office/calligra/default.nix |  2 +-
+ pkgs/applications/office/gnucash/default.nix  |  2 +-
+ pkgs/applications/office/kmymoney/default.nix |  2 +-
+ .../office/libreoffice/default.nix            |  2 +-
+ pkgs/applications/office/mmex/default.nix     |  2 +-
+ pkgs/applications/office/teapot/default.nix   |  2 +-
+ .../office/treesheets/default.nix             |  2 +-
+ .../office/wordgrinder/default.nix            |  2 +-
+ pkgs/applications/radio/dump1090/default.nix  |  2 +-
+ pkgs/applications/radio/freedv/default.nix    |  2 +-
+ pkgs/applications/radio/sdrpp/default.nix     |  2 +-
+ .../radio/soapyremote/default.nix             |  2 +-
+ pkgs/applications/radio/xlog/default.nix      |  2 +-
+ .../science/astronomy/astrolog/default.nix    |  2 +-
+ .../science/astronomy/gildas/default.nix      |  2 +-
+ .../science/astronomy/xplanet/default.nix     |  2 +-
+ .../science/biology/bayescan/default.nix      |  2 +-
+ .../science/biology/cmtk/default.nix          |  2 +-
+ .../science/biology/freebayes/default.nix     |  2 +-
+ .../science/biology/minia/default.nix         |  2 +-
+ .../science/biology/niftyreg/default.nix      |  2 +-
+ .../science/biology/octopus/default.nix       |  2 +-
+ .../science/biology/paml/default.nix          |  2 +-
+ .../science/biology/strelka/default.nix       |  2 +-
+ .../science/biology/svaba/default.nix         |  2 +-
+ .../science/chemistry/avogadro/default.nix    |  2 +-
+ .../science/chemistry/chemtool/default.nix    |  2 +-
+ .../science/chemistry/pymol/default.nix       |  2 +-
+ .../timeloop/default.nix                      |  2 +-
+ .../science/electronics/fped/default.nix      |  2 +-
+ .../science/electronics/fritzing/default.nix  |  2 +-
+ .../electronics/magic-vlsi/default.nix        |  2 +-
+ .../science/logic/avy/default.nix             |  2 +-
+ .../science/logic/cbmc/default.nix            |  2 +-
+ .../science/logic/klee/default.nix            |  2 +-
+ .../science/logic/satallax/default.nix        |  2 +-
+ .../science/math/calculix/default.nix         |  2 +-
+ .../science/math/cntk/default.nix             |  2 +-
+ .../science/math/eukleides/default.nix        |  2 +-
+ .../science/math/mxnet/default.nix            |  2 +-
+ .../science/math/perseus/default.nix          |  2 +-
+ .../science/misc/fityk/default.nix            |  2 +-
+ .../science/physics/xfitter/default.nix       |  2 +-
+ pkgs/applications/search/recoll/default.nix   |  2 +-
+ .../version-management/fnc/default.nix        |  2 +-
+ .../version-management/rapidsvn/default.nix   |  2 +-
+ .../version-management/rcs/default.nix        |  2 +-
+ pkgs/applications/video/aegisub/default.nix   |  2 +-
+ pkgs/applications/video/byzanz/default.nix    |  2 +-
+ pkgs/applications/video/coriander/default.nix |  2 +-
+ .../video/gnome-mplayer/default.nix           |  2 +-
+ .../obs-studio/plugins/looking-glass-obs.nix  |  2 +-
+ pkgs/applications/video/ogmtools/default.nix  |  2 +-
+ pkgs/applications/video/shotcut/default.nix   |  2 +-
+ .../applications/video/vokoscreen/default.nix |  2 +-
+ pkgs/applications/video/w_scan/default.nix    |  2 +-
+ .../virtualization/OVMF/default.nix           |  2 +-
+ .../virtualization/docker/default.nix         |  2 +-
+ .../virtualization/libgovirt/default.nix      |  2 +-
+ .../libnvidia-container/default.nix           |  2 +-
+ .../virtualization/spice-vdagent/default.nix  |  2 +-
+ .../virtualization/tini/default.nix           |  2 +-
+ .../virtualbox/guest-additions/default.nix    |  2 +-
+ pkgs/applications/virtualization/xen/4.10.nix |  2 +-
+ .../window-managers/cardboard/default.nix     |  2 +-
+ .../window-managers/fbpanel/default.nix       |  2 +-
+ .../window-managers/hyprwm/hypr/default.nix   |  2 +-
+ .../window-managers/oroborus/default.nix      |  2 +-
+ .../windowmaker/dockapps/wmsm-app.nix         |  2 +-
+ .../window-managers/yeahwm/default.nix        |  2 +-
+ pkgs/build-support/flutter/default.nix        |  2 +-
+ pkgs/data/misc/scowl/default.nix              |  2 +-
+ .../budgie/budgie-screensaver/default.nix     |  2 +-
+ pkgs/desktops/cdesktopenv/default.nix         |  2 +-
+ .../deepin/apps/deepin-voice-note/default.nix |  2 +-
+ pkgs/desktops/gnome/apps/vinagre/default.nix  |  2 +-
+ pkgs/desktops/gnome/core/evince/default.nix   |  2 +-
+ .../core/gnome-online-miners/default.nix      |  2 +-
+ .../gnome-settings-daemon/3.38/default.nix    |  2 +-
+ .../core/gnome-settings-daemon/default.nix    |  2 +-
+ pkgs/desktops/mate/atril/default.nix          |  2 +-
+ pkgs/desktops/mate/marco/default.nix          |  2 +-
+ pkgs/desktops/mate/mate-applets/default.nix   |  2 +-
+ .../mate/mate-notification-daemon/default.nix |  2 +-
+ pkgs/desktops/mate/mate-panel/default.nix     |  2 +-
+ .../mate/mate-settings-daemon/default.nix     |  2 +-
+ pkgs/desktops/mate/mate-utils/default.nix     |  2 +-
+ pkgs/desktops/plasma-5/ksystemstats.nix       |  2 +-
+ .../plasma-5/plasma-workspace/default.nix     |  2 +-
+ .../xfce/applications/ristretto/default.nix   |  2 +-
+ .../applications/xfce4-notifyd/default.nix    |  2 +-
+ .../applications/xfce4-terminal/default.nix   |  2 +-
+ pkgs/desktops/xfce/core/exo/default.nix       |  2 +-
+ .../xfce/core/xfce4-session/default.nix       |  2 +-
+ pkgs/development/compilers/alan/2.nix         |  2 +-
+ .../compilers/bs-platform/ocaml.nix           |  2 +-
+ .../compilers/chez-racket/shared.nix          |  2 +-
+ pkgs/development/compilers/chez/default.nix   |  2 +-
+ pkgs/development/compilers/edk2/default.nix   |  2 +-
+ pkgs/development/compilers/eli/default.nix    |  2 +-
+ pkgs/development/compilers/eql/default.nix    |  2 +-
+ pkgs/development/compilers/gcc/7/default.nix  |  2 +-
+ pkgs/development/compilers/gcl/default.nix    |  2 +-
+ pkgs/development/compilers/gerbil/build.nix   |  2 +-
+ .../compilers/llvm/10/compiler-rt/default.nix |  2 +-
+ .../compilers/llvm/11/compiler-rt/default.nix |  2 +-
+ .../compilers/llvm/12/compiler-rt/default.nix |  2 +-
+ .../compilers/llvm/13/compiler-rt/default.nix |  2 +-
+ .../compilers/llvm/14/compiler-rt/default.nix |  2 +-
+ .../compilers/llvm/15/compiler-rt/default.nix |  2 +-
+ .../compilers/llvm/5/compiler-rt/default.nix  |  2 +-
+ .../compilers/llvm/6/compiler-rt/default.nix  |  2 +-
+ .../compilers/llvm/7/compiler-rt/default.nix  |  2 +-
+ .../compilers/llvm/7/lldb/default.nix         |  2 +-
+ .../compilers/llvm/8/compiler-rt/default.nix  |  2 +-
+ .../compilers/llvm/9/compiler-rt/default.nix  |  2 +-
+ .../llvm/git/compiler-rt/default.nix          |  2 +-
+ .../compilers/minimacy/default.nix            |  2 +-
+ .../development/compilers/miranda/default.nix |  2 +-
+ .../compilers/mit-scheme/default.nix          |  2 +-
+ pkgs/development/compilers/ocaml/4.00.1.nix   |  2 +-
+ pkgs/development/compilers/ocaml/4.01.0.nix   |  2 +-
+ pkgs/development/compilers/ocaml/4.02.nix     |  2 +-
+ pkgs/development/compilers/ocaml/4.03.nix     |  2 +-
+ pkgs/development/compilers/ocaml/4.04.nix     |  2 +-
+ pkgs/development/compilers/ocaml/4.05.nix     |  2 +-
+ pkgs/development/compilers/ocaml/4.06.nix     |  2 +-
+ pkgs/development/compilers/ocaml/4.07.nix     |  2 +-
+ pkgs/development/compilers/ocaml/4.08.nix     |  2 +-
+ pkgs/development/compilers/openjdk/11.nix     |  2 +-
+ pkgs/development/compilers/openjdk/12.nix     |  2 +-
+ pkgs/development/compilers/openjdk/13.nix     |  2 +-
+ pkgs/development/compilers/openjdk/14.nix     |  2 +-
+ pkgs/development/compilers/openjdk/15.nix     |  2 +-
+ pkgs/development/compilers/openjdk/16.nix     |  2 +-
+ pkgs/development/compilers/openjdk/17.nix     |  2 +-
+ pkgs/development/compilers/openjdk/18.nix     |  2 +-
+ pkgs/development/compilers/openjdk/19.nix     |  2 +-
+ pkgs/development/compilers/openjdk/8.nix      |  2 +-
+ .../compilers/openjdk/openjfx/15.nix          |  4 +-
+ pkgs/development/compilers/ponyc/default.nix  |  2 +-
+ pkgs/development/compilers/rgbds/default.nix  |  2 +-
+ pkgs/development/compilers/sbcl/2.x.nix       |  2 +-
+ pkgs/development/compilers/squeak/default.nix |  2 +-
+ pkgs/development/compilers/teyjus/default.nix |  2 +-
+ pkgs/development/compilers/urweb/default.nix  |  2 +-
+ pkgs/development/compilers/yap/default.nix    |  2 +-
+ pkgs/development/compilers/z88dk/default.nix  |  2 +-
+ pkgs/development/embedded/bossa/default.nix   |  2 +-
+ pkgs/development/embedded/openocd/default.nix |  2 +-
+ .../embedded/stm8/stm8flash/default.nix       |  2 +-
+ pkgs/development/embedded/uisp/default.nix    |  2 +-
+ .../interpreters/clisp/default.nix            |  2 +-
+ pkgs/development/interpreters/clisp/hg.nix    |  2 +-
+ .../interpreters/falcon/default.nix           |  2 +-
+ .../interpreters/gnu-apl/default.nix          |  2 +-
+ pkgs/development/interpreters/io/default.nix  |  2 +-
+ .../development/interpreters/kerf/default.nix |  2 +-
+ pkgs/development/interpreters/love/0.10.nix   |  2 +-
+ pkgs/development/interpreters/love/11.nix     |  2 +-
+ .../interpreters/luajit/default.nix           |  2 +-
+ .../python/cpython/2.7/default.nix            |  2 +-
+ .../interpreters/renpy/default.nix            |  2 +-
+ .../interpreters/spidermonkey/common.nix      |  2 +-
+ .../interpreters/unicon-lang/default.nix      |  2 +-
+ .../development/java-modules/jogl/default.nix |  2 +-
+ pkgs/development/libraries/ace/default.nix    |  2 +-
+ pkgs/development/libraries/assimp/default.nix |  2 +-
+ .../libraries/audio/qm-dsp/default.nix        |  2 +-
+ .../libraries/aws-sdk-cpp/default.nix         |  2 +-
+ pkgs/development/libraries/bamf/default.nix   |  2 +-
+ .../libraries/belle-sip/default.nix           |  2 +-
+ .../libraries/boringssl/default.nix           |  2 +-
+ pkgs/development/libraries/bullet/default.nix |  2 +-
+ pkgs/development/libraries/bzrtp/default.nix  |  2 +-
+ .../libraries/classads/default.nix            |  2 +-
+ .../libraries/clucene-core/2.x.nix            |  2 +-
+ .../libraries/clucene-core/default.nix        |  2 +-
+ .../libraries/cpp-hocon/default.nix           |  2 +-
+ .../cpp-ipfs-http-client/default.nix          |  2 +-
+ pkgs/development/libraries/cppdb/default.nix  |  2 +-
+ pkgs/development/libraries/crc32c/default.nix |  2 +-
+ .../libraries/easyloggingpp/default.nix       |  2 +-
+ pkgs/development/libraries/ffms/default.nix   |  2 +-
+ pkgs/development/libraries/flatcc/default.nix |  2 +-
+ pkgs/development/libraries/folly/default.nix  |  2 +-
+ pkgs/development/libraries/gegl/default.nix   |  2 +-
+ pkgs/development/libraries/geis/default.nix   |  2 +-
+ pkgs/development/libraries/glib/default.nix   |  2 +-
+ pkgs/development/libraries/glibc/default.nix  |  2 +-
+ pkgs/development/libraries/glm/default.nix    |  2 +-
+ .../gnome-online-accounts/default.nix         |  2 +-
+ .../libraries/gperftools/default.nix          |  2 +-
+ pkgs/development/libraries/gpgme/default.nix  |  2 +-
+ pkgs/development/libraries/grpc/default.nix   |  2 +-
+ pkgs/development/libraries/gsl/default.nix    |  2 +-
+ pkgs/development/libraries/gsmlib/default.nix |  2 +-
+ .../libraries/gtk-frdp/default.nix            |  2 +-
+ pkgs/development/libraries/gtk/3.x.nix        |  2 +-
+ pkgs/development/libraries/gtk/4.x.nix        |  2 +-
+ .../libraries/http-parser/default.nix         |  2 +-
+ .../libraries/intel-media-driver/default.nix  |  2 +-
+ pkgs/development/libraries/iqueue/default.nix |  2 +-
+ .../libraries/jemalloc/default.nix            |  2 +-
+ .../libraries/leatherman/default.nix          |  2 +-
+ .../libraries/libagar/libagar_test.nix        |  2 +-
+ .../libraries/libbladeRF/default.nix          |  2 +-
+ .../development/libraries/libcaca/default.nix |  2 +-
+ .../libraries/libcamera/default.nix           |  2 +-
+ .../development/libraries/libchop/default.nix |  2 +-
+ pkgs/development/libraries/libcli/default.nix |  2 +-
+ .../libraries/libclxclient/default.nix        |  2 +-
+ .../development/libraries/libcutl/default.nix |  2 +-
+ .../development/libraries/libdynd/default.nix |  2 +-
+ .../libraries/libe-book/default.nix           |  2 +-
+ .../libraries/libepoxy/default.nix            |  2 +-
+ .../libraries/libfaketime/default.nix         |  2 +-
+ pkgs/development/libraries/libfpx/default.nix |  2 +-
+ .../libraries/libgaminggear/default.nix       |  2 +-
+ .../libraries/libglvnd/default.nix            |  2 +-
+ .../development/libraries/libicns/default.nix |  2 +-
+ .../libraries/libipfix/default.nix            |  2 +-
+ .../libraries/libiscsi/default.nix            |  2 +-
+ .../libraries/libjson-rpc-cpp/default.nix     |  2 +-
+ .../development/libraries/libjson/default.nix |  2 +-
+ .../libraries/liblastfm/default.nix           |  2 +-
+ .../libraries/libmemcached/default.nix        |  2 +-
+ .../libraries/libomxil-bellagio/default.nix   |  2 +-
+ .../libraries/liboping/default.nix            |  2 +-
+ pkgs/development/libraries/libpfm/default.nix |  2 +-
+ .../libraries/libpulsar/default.nix           |  2 +-
+ pkgs/development/libraries/librsb/default.nix |  2 +-
+ .../libraries/libsoundio/default.nix          |  2 +-
+ .../development/libraries/libsoup/default.nix |  2 +-
+ .../libraries/libtomcrypt/default.nix         |  2 +-
+ .../libraries/libtommath/default.nix          |  2 +-
+ .../libraries/libunique/default.nix           |  2 +-
+ .../libraries/libvirt-glib/default.nix        |  2 +-
+ .../libraries/libwhereami/default.nix         |  2 +-
+ pkgs/development/libraries/libwps/default.nix |  2 +-
+ .../libraries/libxkbcommon/libxkbcommon_7.nix |  2 +-
+ pkgs/development/libraries/loki/default.nix   |  2 +-
+ .../libraries/mapbox-gl-native/default.nix    |  2 +-
+ .../libraries/maplibre-gl-native/default.nix  |  2 +-
+ pkgs/development/libraries/mesa/default.nix   |  2 +-
+ pkgs/development/libraries/mp4v2/default.nix  |  2 +-
+ pkgs/development/libraries/mps/default.nix    |  2 +-
+ pkgs/development/libraries/nss/generic.nix    |  2 +-
+ pkgs/development/libraries/ntrack/default.nix |  2 +-
+ .../development/libraries/octomap/default.nix |  2 +-
+ pkgs/development/libraries/opae/default.nix   |  2 +-
+ pkgs/development/libraries/opencv/3.x.nix     |  2 +-
+ pkgs/development/libraries/opencv/4.x.nix     |  2 +-
+ pkgs/development/libraries/opencv/default.nix |  2 +-
+ .../development/libraries/opendbx/default.nix |  2 +-
+ .../libraries/openldap/default.nix            |  2 +-
+ .../libraries/opensaml-cpp/default.nix        |  2 +-
+ pkgs/development/libraries/ortp/default.nix   |  2 +-
+ .../libraries/phonon/backends/gstreamer.nix   |  2 +-
+ pkgs/development/libraries/phonon/default.nix |  2 +-
+ .../libraries/physics/cernlib/default.nix     |  2 +-
+ .../libraries/physics/nlojet/default.nix      |  2 +-
+ pkgs/development/libraries/pipewire/0.2.nix   |  2 +-
+ pkgs/development/libraries/pmdk/default.nix   |  2 +-
+ .../libraries/poly2tri-c/default.nix          |  2 +-
+ .../libraries/portaudio/default.nix           |  2 +-
+ .../development/libraries/precice/default.nix |  2 +-
+ .../libraries/prime-server/default.nix        |  2 +-
+ .../libraries/prometheus-client-c/default.nix |  2 +-
+ pkgs/development/libraries/qoauth/default.nix |  2 +-
+ .../libraries/qt-4.x/4.8/default.nix          |  2 +-
+ .../libraries/qt-5/modules/qt3d.nix           |  2 +-
+ .../libraries/qt-5/modules/qtbase.nix         |  2 +-
+ .../libraries/qt-5/modules/qtserialport.nix   |  2 +-
+ .../libraries/qt-5/modules/qttools.nix        |  2 +-
+ .../libraries/qt-5/modules/qtwebengine.nix    |  2 +-
+ .../libraries/qt-5/modules/qtwebkit.nix       |  2 +-
+ .../libraries/qt-6/modules/qtmultimedia.nix   |  2 +-
+ .../qt-6/modules/qtquick3dphysics.nix         |  2 +-
+ .../libraries/qt-6/modules/qttools.nix        |  2 +-
+ .../development/libraries/rdkafka/default.nix |  2 +-
+ .../development/libraries/rlottie/default.nix |  2 +-
+ .../development/libraries/rocksdb/default.nix |  2 +-
+ .../libraries/roctracer/default.nix           |  2 +-
+ .../libraries/science/math/nccl/default.nix   |  2 +-
+ .../libraries/science/math/osi/default.nix    |  2 +-
+ .../science/math/suitesparse/4.4.nix          |  2 +-
+ .../libraries/shibboleth-sp/default.nix       |  2 +-
+ pkgs/development/libraries/smesh/default.nix  |  2 +-
+ pkgs/development/libraries/spdk/default.nix   |  2 +-
+ .../libraries/speech-tools/default.nix        |  2 +-
+ pkgs/development/libraries/spice/default.nix  |  2 +-
+ pkgs/development/libraries/sqlite/default.nix |  4 +-
+ .../libraries/swiftshader/default.nix         |  2 +-
+ pkgs/development/libraries/tinyxml/2.6.2.nix  |  2 +-
+ pkgs/development/libraries/ucl/default.nix    |  2 +-
+ pkgs/development/libraries/uri/default.nix    |  2 +-
+ pkgs/development/libraries/ustr/default.nix   |  2 +-
+ pkgs/development/libraries/v8/8_x.nix         |  2 +-
+ pkgs/development/libraries/v8/default.nix     |  2 +-
+ .../libraries/vaapi-intel-hybrid/default.nix  |  2 +-
+ pkgs/development/libraries/vigra/default.nix  |  2 +-
+ pkgs/development/libraries/vte/default.nix    |  2 +-
+ .../libraries/wxwidgets/wxmac30.nix           |  2 +-
+ .../libraries/xml-tooling-c/default.nix       |  2 +-
+ pkgs/development/libraries/zlib/default.nix   |  2 +-
+ .../development/misc/msp430/mspds/default.nix |  2 +-
+ pkgs/development/mobile/webos/novacomd.nix    |  2 +-
+ pkgs/development/mobile/xpwn/default.nix      |  2 +-
+ .../ocaml-modules/curses/default.nix          |  2 +-
+ .../ocaml-modules/eigen/default.nix           |  2 +-
+ .../ocaml-modules/lablgtk/default.nix         |  4 +-
+ .../development/ocaml-modules/num/default.nix |  2 +-
+ pkgs/development/pharo/vm/build-vm-legacy.nix |  2 +-
+ pkgs/development/pharo/vm/build-vm.nix        |  2 +-
+ .../python-modules/cffi/default.nix           |  2 +-
+ .../python-modules/cld2-cffi/default.nix      |  2 +-
+ .../python-modules/datatable/default.nix      |  2 +-
+ .../python-modules/kivy/default.nix           |  2 +-
+ .../python-modules/kiwisolver/default.nix     |  2 +-
+ .../python-modules/levenshtein/default.nix    |  2 +-
+ .../python-modules/mayavi/default.nix         |  2 +-
+ .../python-modules/numba/default.nix          |  2 +-
+ .../python-modules/pivy/default.nix           |  2 +-
+ .../python-modules/py3exiv2/default.nix       |  2 +-
+ .../python-modules/pyscard/default.nix        |  2 +-
+ .../python-modules/pyside2/default.nix        |  2 +-
+ .../python-modules/pystemmer/default.nix      |  2 +-
+ .../python-modules/rapidfuzz/default.nix      |  2 +-
+ .../python-modules/tensorflow/default.nix     |  2 +-
+ .../python-modules/torch/default.nix          |  2 +-
+ .../python-modules/vmprof/default.nix         |  2 +-
+ .../python2-modules/pygtk/default.nix         |  2 +-
+ pkgs/development/r-modules/default.nix        |  6 +--
+ .../development/r-modules/generic-builder.nix |  2 +-
+ .../ruby-modules/gem-config/default.nix       |  2 +-
+ pkgs/development/ruby-modules/gem/default.nix |  2 +-
+ .../development/tools/analysis/rr/default.nix |  2 +-
+ pkgs/development/tools/ashpd-demo/default.nix |  2 +-
+ .../tools/documentation/doxygen/default.nix   |  2 +-
+ .../literate-programming/nuweb/default.nix    |  2 +-
+ .../tools/misc/binutils/2.38/default.nix      |  2 +-
+ .../tools/misc/binutils/default.nix           |  2 +-
+ .../development/tools/misc/dbench/default.nix |  2 +-
+ pkgs/development/tools/misc/ddd/default.nix   |  2 +-
+ pkgs/development/tools/misc/gdb/default.nix   |  2 +-
+ .../development/tools/misc/hydra/unstable.nix |  2 +-
+ .../development/tools/misc/indent/default.nix |  2 +-
+ .../tools/misc/intel-gpu-tools/default.nix    |  2 +-
+ .../tools/misc/kconfig-frontends/default.nix  |  2 +-
+ .../development/tools/misc/rocgdb/default.nix |  2 +-
+ .../tools/misc/tcptrack/default.nix           |  2 +-
+ .../development/tools/misc/xxdiff/default.nix |  2 +-
+ pkgs/development/tools/mmixware/default.nix   |  2 +-
+ pkgs/development/tools/mold/default.nix       |  2 +-
+ .../tools/parsing/ragel/default.nix           |  2 +-
+ .../poetry2nix/overrides/default.nix          |  6 +--
+ .../tools/profiling/systemtap/default.nix     |  2 +-
+ pkgs/development/tools/py-spy/default.nix     |  2 +-
+ pkgs/development/tools/shadered/default.nix   |  2 +-
+ pkgs/development/tools/tora/default.nix       |  2 +-
+ pkgs/development/tools/tracy/default.nix      |  2 +-
+ pkgs/development/tools/wlcs/default.nix       |  2 +-
+ pkgs/development/tools/xcbuild/default.nix    |  2 +-
+ pkgs/development/web/kore/default.nix         |  2 +-
+ pkgs/development/web/wml/default.nix          |  2 +-
+ pkgs/games/0ad/game.nix                       |  2 +-
+ pkgs/games/0verkill/default.nix               |  2 +-
+ pkgs/games/azimuth/default.nix                |  2 +-
+ pkgs/games/blobwars/default.nix               |  2 +-
+ pkgs/games/btanks/default.nix                 |  2 +-
+ pkgs/games/cataclysm-dda/stable.nix           |  2 +-
+ pkgs/games/cdogs-sdl/default.nix              |  2 +-
+ pkgs/games/dxx-rebirth/default.nix            |  2 +-
+ pkgs/games/eboard/default.nix                 |  2 +-
+ pkgs/games/egoboo/default.nix                 |  2 +-
+ .../garden-of-coloured-lights/default.nix     |  2 +-
+ pkgs/games/gargoyle/default.nix               |  2 +-
+ pkgs/games/gimx/default.nix                   |  2 +-
+ pkgs/games/iortcw/sp.nix                      |  2 +-
+ pkgs/games/ivan/default.nix                   |  2 +-
+ pkgs/games/keeperrl/default.nix               |  2 +-
+ pkgs/games/lincity/default.nix                |  2 +-
+ pkgs/games/liquidwar/5.nix                    |  2 +-
+ pkgs/games/liquidwar/default.nix              |  2 +-
+ pkgs/games/macopix/default.nix                |  2 +-
+ pkgs/games/minetest/default.nix               |  2 +-
+ pkgs/games/npush/default.nix                  |  2 +-
+ pkgs/games/openlierox/default.nix             |  2 +-
+ pkgs/games/openmw/tes3mp.nix                  |  2 +-
+ pkgs/games/openrct2/default.nix               |  2 +-
+ pkgs/games/opensupaplex/default.nix           |  2 +-
+ pkgs/games/pinball/default.nix                |  2 +-
+ pkgs/games/pokerth/default.nix                |  2 +-
+ pkgs/games/quake3/quake3e/default.nix         |  2 +-
+ pkgs/games/rott/default.nix                   |  2 +-
+ pkgs/games/sgt-puzzles/default.nix            |  2 +-
+ pkgs/games/sil/default.nix                    |  2 +-
+ pkgs/games/t4kcommon/default.nix              |  2 +-
+ pkgs/games/tome4/default.nix                  |  2 +-
+ pkgs/games/typespeed/default.nix              |  2 +-
+ pkgs/games/ufoai/default.nix                  |  2 +-
+ pkgs/games/vvvvvv/default.nix                 |  2 +-
+ pkgs/games/warsow/engine.nix                  |  2 +-
+ pkgs/games/xsokoban/default.nix               |  2 +-
+ pkgs/games/zoom/default.nix                   |  2 +-
+ pkgs/misc/cups/drivers/cups-bjnp/default.nix  |  2 +-
+ .../misc/drivers/foomatic-filters/default.nix |  2 +-
+ pkgs/misc/drivers/utsushi/default.nix         |  2 +-
+ pkgs/misc/logging/pacemaker/default.nix       |  2 +-
+ pkgs/misc/screensavers/rss-glx/default.nix    |  2 +-
+ .../screensavers/xscreensaver/default.nix     |  2 +-
+ pkgs/os-specific/bsd/freebsd/default.nix      |  2 +-
+ pkgs/os-specific/bsd/netbsd/default.nix       | 16 ++++----
+ .../Security/default.nix                      |  2 +-
+ .../developer_cmds/default.nix                |  2 +-
+ .../diskdev_cmds/default.nix                  |  2 +-
+ .../apple-source-releases/dtrace/default.nix  |  2 +-
+ .../file_cmds/default.nix                     |  2 +-
+ .../network_cmds/default.nix                  |  2 +-
+ .../system_cmds/default.nix                   |  4 +-
+ .../apple-source-releases/top/default.nix     |  2 +-
+ .../apple-source-releases/xnu/default.nix     |  2 +-
+ pkgs/os-specific/darwin/maloader/default.nix  |  2 +-
+ pkgs/os-specific/darwin/moltenvk/default.nix  |  2 +-
+ pkgs/os-specific/linux/anbox/default.nix      |  2 +-
+ pkgs/os-specific/linux/autofs/default.nix     |  2 +-
+ pkgs/os-specific/linux/digimend/default.nix   |  2 +-
+ pkgs/os-specific/linux/ebtables/default.nix   |  2 +-
+ pkgs/os-specific/linux/ena/default.nix        |  2 +-
+ pkgs/os-specific/linux/evdi/default.nix       |  2 +-
+ .../linux/firmware/ath9k/default.nix          |  2 +-
+ .../linux/firmware/raspberrypi/armstubs.nix   |  2 +-
+ pkgs/os-specific/linux/g15daemon/default.nix  |  2 +-
+ .../os-specific/linux/kernel/perf/default.nix |  2 +-
+ pkgs/os-specific/linux/kmscon/default.nix     |  2 +-
+ pkgs/os-specific/linux/libselinux/default.nix |  2 +-
+ .../os-specific/linux/libsemanage/default.nix |  2 +-
+ pkgs/os-specific/linux/libsepol/default.nix   |  2 +-
+ pkgs/os-specific/linux/lockdep/default.nix    |  2 +-
+ .../linux/lttng-modules/default.nix           |  2 +-
+ pkgs/os-specific/linux/mceinject/default.nix  |  2 +-
+ pkgs/os-specific/linux/netatop/default.nix    |  2 +-
+ .../linux/nvidia-x11/persistenced.nix         |  2 +-
+ .../linux/ocf-resource-agents/default.nix     |  2 +-
+ pkgs/os-specific/linux/odp-dpdk/default.nix   |  2 +-
+ pkgs/os-specific/linux/pktgen/default.nix     |  2 +-
+ .../linux/roccat-tools/default.nix            |  2 +-
+ .../linux/sgx/azure-dcap-client/default.nix   |  2 +-
+ pkgs/os-specific/linux/sssd/default.nix       |  2 +-
+ pkgs/os-specific/linux/sysdig/default.nix     |  2 +-
+ pkgs/os-specific/linux/sysklogd/default.nix   |  2 +-
+ pkgs/os-specific/linux/systemd/default.nix    |  2 +-
+ pkgs/os-specific/linux/tinyalsa/default.nix   |  2 +-
+ pkgs/os-specific/linux/tiptop/default.nix     |  2 +-
+ pkgs/os-specific/linux/usbip/default.nix      |  2 +-
+ pkgs/os-specific/linux/usermount/default.nix  |  2 +-
+ pkgs/servers/amqp/qpid-cpp/default.nix        |  2 +-
+ pkgs/servers/computing/torque/default.nix     |  2 +-
+ pkgs/servers/coturn/default.nix               |  2 +-
+ pkgs/servers/dict/libmaa.nix                  |  2 +-
+ pkgs/servers/dns/pdns/default.nix             |  2 +-
+ pkgs/servers/fcgiwrap/default.nix             |  2 +-
+ pkgs/servers/foundationdb/cmake.nix           |  2 +-
+ pkgs/servers/gemini/gmnisrv/default.nix       |  2 +-
+ pkgs/servers/geospatial/mapcache/default.nix  |  2 +-
+ pkgs/servers/http/mini-httpd/default.nix      |  2 +-
+ pkgs/servers/http/nginx/generic.nix           |  2 +-
+ pkgs/servers/http/tengine/default.nix         |  2 +-
+ pkgs/servers/mail/archiveopteryx/default.nix  |  2 +-
+ pkgs/servers/mail/dspam/default.nix           |  2 +-
+ pkgs/servers/mail/mlmmj/default.nix           |  2 +-
+ pkgs/servers/mail/opensmtpd/extras.nix        |  2 +-
+ pkgs/servers/mail/postfix/pfixtools.nix       |  2 +-
+ pkgs/servers/memcached/default.nix            |  2 +-
+ .../monitoring/grafana-agent/default.nix      |  2 +-
+ pkgs/servers/mpd/default.nix                  |  2 +-
+ pkgs/servers/nosql/arangodb/default.nix       |  2 +-
+ pkgs/servers/nosql/mongodb/mongodb.nix        |  2 +-
+ pkgs/servers/nosql/redis/default.nix          |  2 +-
+ pkgs/servers/openbgpd/default.nix             |  2 +-
+ pkgs/servers/osrm-backend/default.nix         |  2 +-
+ pkgs/servers/search/qdrant/default.nix        |  2 +-
+ pkgs/servers/sip/freeswitch/default.nix       |  2 +-
+ pkgs/servers/sql/cockroachdb/default.nix      |  2 +-
+ pkgs/servers/sql/postgresql/default.nix       |  2 +-
+ pkgs/servers/tvheadend/default.nix            |  2 +-
+ pkgs/servers/ucarp/default.nix                |  2 +-
+ pkgs/servers/varnish/default.nix              |  2 +-
+ pkgs/servers/varnish/digest.nix               |  2 +-
+ pkgs/servers/x11/xorg/overrides.nix           |  6 +--
+ pkgs/shells/bash/5.nix                        |  2 +-
+ pkgs/stdenv/adapters.nix                      |  8 ++--
+ pkgs/test/stdenv/hooks.nix                    |  2 +-
+ pkgs/tools/X11/nx-libs/default.nix            |  2 +-
+ pkgs/tools/X11/xbindkeys-config/default.nix   |  2 +-
+ pkgs/tools/X11/xpra/default.nix               |  2 +-
+ pkgs/tools/admin/adtool/default.nix           |  2 +-
+ pkgs/tools/admin/tigervnc/default.nix         |  2 +-
+ pkgs/tools/archivers/7zz/default.nix          |  2 +-
+ pkgs/tools/archivers/bomutils/default.nix     |  2 +-
+ pkgs/tools/archivers/p7zip/default.nix        |  2 +-
+ pkgs/tools/audio/darkice/default.nix          |  2 +-
+ pkgs/tools/audio/gvolicon/default.nix         |  2 +-
+ pkgs/tools/audio/mpris-scrobbler/default.nix  |  2 +-
+ pkgs/tools/audio/pa-applet/default.nix        |  2 +-
+ pkgs/tools/backup/btar/default.nix            |  2 +-
+ pkgs/tools/backup/zbackup/default.nix         |  2 +-
+ pkgs/tools/cd-dvd/cdrdao/default.nix          |  2 +-
+ pkgs/tools/cd-dvd/cdrkit/default.nix          |  2 +-
+ pkgs/tools/cd-dvd/vobsub2srt/default.nix      |  2 +-
+ pkgs/tools/compression/pbzip2/default.nix     |  2 +-
+ pkgs/tools/filesystems/9pfs/default.nix       |  2 +-
+ pkgs/tools/filesystems/afpfs-ng/default.nix   |  2 +-
+ pkgs/tools/filesystems/blobfuse/default.nix   |  2 +-
+ pkgs/tools/filesystems/djmount/default.nix    |  2 +-
+ pkgs/tools/filesystems/idsk/default.nix       |  2 +-
+ pkgs/tools/filesystems/irods/default.nix      |  2 +-
+ pkgs/tools/filesystems/jfsutils/default.nix   |  2 +-
+ .../filesystems/reiserfsprogs/default.nix     |  2 +-
+ pkgs/tools/filesystems/sasquatch/default.nix  |  2 +-
+ pkgs/tools/filesystems/sshfs-fuse/common.nix  |  2 +-
+ pkgs/tools/filesystems/udftools/default.nix   |  2 +-
+ pkgs/tools/filesystems/zkfuse/default.nix     |  2 +-
+ pkgs/tools/graphics/asymptote/default.nix     |  2 +-
+ pkgs/tools/graphics/cuneiform/default.nix     |  2 +-
+ pkgs/tools/graphics/fim/default.nix           |  2 +-
+ pkgs/tools/graphics/hobbits/default.nix       |  2 +-
+ pkgs/tools/graphics/icoutils/default.nix      |  2 +-
+ pkgs/tools/graphics/ifm/default.nix           |  2 +-
+ pkgs/tools/graphics/qrcode/default.nix        |  2 +-
+ pkgs/tools/graphics/quirc/default.nix         |  2 +-
+ pkgs/tools/graphics/zbar/default.nix          |  2 +-
+ .../fcitx-engines/fcitx-unikey/default.nix    |  2 +-
+ pkgs/tools/misc/coreutils/default.nix         |  2 +-
+ pkgs/tools/misc/edk2-uefi-shell/default.nix   |  2 +-
+ pkgs/tools/misc/fluent-bit/default.nix        |  2 +-
+ pkgs/tools/misc/fontforge/default.nix         |  2 +-
+ pkgs/tools/misc/grub/2.0x.nix                 |  2 +-
+ pkgs/tools/misc/grub/trusted.nix              |  2 +-
+ pkgs/tools/misc/gtklp/default.nix             |  2 +-
+ pkgs/tools/misc/ipxe/default.nix              |  2 +-
+ pkgs/tools/misc/ldmtool/default.nix           |  2 +-
+ pkgs/tools/misc/lilo/default.nix              |  2 +-
+ pkgs/tools/misc/lockfile-progs/default.nix    |  2 +-
+ pkgs/tools/misc/pipelight/default.nix         |  2 +-
+ pkgs/tools/misc/rockbox-utility/default.nix   |  2 +-
+ pkgs/tools/misc/sfeed/default.nix             |  2 +-
+ pkgs/tools/misc/shallot/default.nix           |  2 +-
+ pkgs/tools/misc/shim/default.nix              |  2 +-
+ pkgs/tools/misc/snapper/default.nix           |  2 +-
+ pkgs/tools/misc/topgrade/default.nix          |  2 +-
+ pkgs/tools/misc/toybox/default.nix            |  2 +-
+ pkgs/tools/misc/wimboot/default.nix           |  2 +-
+ pkgs/tools/misc/wv2/default.nix               |  2 +-
+ pkgs/tools/networking/altermime/default.nix   |  2 +-
+ .../networking/argus-clients/default.nix      |  2 +-
+ pkgs/tools/networking/atftp/default.nix       |  2 +-
+ pkgs/tools/networking/atinout/default.nix     |  2 +-
+ pkgs/tools/networking/bsd-finger/default.nix  |  2 +-
+ pkgs/tools/networking/cjdns/default.nix       |  2 +-
+ .../connman/connman-ncurses/default.nix       |  2 +-
+ pkgs/tools/networking/dhcp/default.nix        |  2 +-
+ pkgs/tools/networking/dibbler/default.nix     |  2 +-
+ pkgs/tools/networking/dirb/default.nix        |  2 +-
+ pkgs/tools/networking/dsniff/default.nix      |  2 +-
+ pkgs/tools/networking/iftop/default.nix       |  2 +-
+ pkgs/tools/networking/iodine/default.nix      |  2 +-
+ pkgs/tools/networking/iouyap/default.nix      |  2 +-
+ pkgs/tools/networking/jwhois/default.nix      |  2 +-
+ pkgs/tools/networking/lsh/default.nix         |  2 +-
+ pkgs/tools/networking/ncftp/default.nix       |  2 +-
+ .../networkmanager/iodine/default.nix         |  2 +-
+ pkgs/tools/networking/nfstrace/default.nix    |  2 +-
+ pkgs/tools/networking/oonf-olsrd2/default.nix |  2 +-
+ pkgs/tools/networking/packetdrill/default.nix |  2 +-
+ pkgs/tools/networking/ppp/default.nix         |  2 +-
+ pkgs/tools/networking/reaver-wps/default.nix  |  2 +-
+ pkgs/tools/networking/redfang/default.nix     |  2 +-
+ pkgs/tools/networking/sipsak/default.nix      |  2 +-
+ pkgs/tools/networking/termscp/default.nix     |  2 +-
+ pkgs/tools/networking/tgt/default.nix         |  2 +-
+ pkgs/tools/networking/trickle/default.nix     |  2 +-
+ pkgs/tools/networking/uqmi/default.nix        |  2 +-
+ pkgs/tools/networking/uwimap/default.nix      |  2 +-
+ pkgs/tools/networking/webalizer/default.nix   |  2 +-
+ pkgs/tools/networking/wrk/default.nix         |  2 +-
+ .../package-management/apk-tools/default.nix  |  2 +-
+ .../appimagekit/default.nix                   |  2 +-
+ pkgs/tools/package-management/cde/default.nix |  2 +-
+ pkgs/tools/package-management/rpm/default.nix |  2 +-
+ .../tools/package-management/xbps/default.nix |  2 +-
+ pkgs/tools/security/aflplusplus/default.nix   |  2 +-
+ pkgs/tools/security/chipsec/default.nix       |  2 +-
+ pkgs/tools/security/dieharder/default.nix     |  2 +-
+ pkgs/tools/security/gnupg/1.nix               |  2 +-
+ pkgs/tools/security/haka/default.nix          |  2 +-
+ pkgs/tools/security/iaito/default.nix         |  2 +-
+ pkgs/tools/security/opensc/default.nix        |  2 +-
+ pkgs/tools/security/ossec/default.nix         |  2 +-
+ .../tools/security/pcsc-cyberjack/default.nix |  2 +-
+ pkgs/tools/security/super/default.nix         |  2 +-
+ pkgs/tools/security/trousers/default.nix      |  2 +-
+ pkgs/tools/security/truecrack/default.nix     |  2 +-
+ pkgs/tools/system/acpica-tools/default.nix    |  2 +-
+ pkgs/tools/system/ddrutility/default.nix      |  2 +-
+ pkgs/tools/system/facter/default.nix          |  2 +-
+ pkgs/tools/system/foremost/default.nix        |  2 +-
+ pkgs/tools/system/ipmiutil/default.nix        |  2 +-
+ pkgs/tools/system/mac-fdisk/default.nix       |  2 +-
+ pkgs/tools/system/netdata/default.nix         |  2 +-
+ pkgs/tools/system/pdisk/default.nix           |  2 +-
+ pkgs/tools/system/rowhammer-test/default.nix  |  2 +-
+ pkgs/tools/system/stress-ng/default.nix       |  2 +-
+ pkgs/tools/system/vboot_reference/default.nix |  2 +-
+ pkgs/tools/text/kytea/default.nix             |  2 +-
+ pkgs/tools/text/qgrep/default.nix             |  2 +-
+ pkgs/tools/text/sgml/jade/default.nix         |  2 +-
+ pkgs/tools/text/silver-searcher/default.nix   |  2 +-
+ pkgs/tools/text/smu/default.nix               |  2 +-
+ pkgs/tools/video/mjpegtools/default.nix       |  2 +-
+ pkgs/tools/video/swfmill/default.nix          |  2 +-
+ .../google-guest-oslogin/default.nix          |  2 +-
+ pkgs/tools/wayland/wlrctl/default.nix         |  2 +-
+ pkgs/top-level/perl-packages.nix              | 38 +++++++++----------
+ pkgs/top-level/php-packages.nix               |  2 +-
+ 743 files changed, 781 insertions(+), 781 deletions(-)
+
+[nixlore: this patch is 492538 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/audio/aacgain/default.nix b/pkgs/applications/audio/aacgain/default.nix
+diff --git a/pkgs/applications/audio/adlplug/default.nix b/pkgs/applications/audio/adlplug/default.nix
 diff --git a/pkgs/applications/audio/aether-lv2/default.nix b/pkgs/applications/audio/aether-lv2/default.nix
-index 179c656968ce..2d8a6e5003a1 100644
---- a/pkgs/applications/audio/aether-lv2/default.nix
-+++ b/pkgs/applications/audio/aether-lv2/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     lv2 libX11 libGL libGLU mesa
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=array-bounds"
-     "-Wno-error=stringop-overflow"
+diff --git a/pkgs/applications/audio/audio-recorder/default.nix b/pkgs/applications/audio/audio-recorder/default.nix
+diff --git a/pkgs/applications/audio/bespokesynth/default.nix b/pkgs/applications/audio/bespokesynth/default.nix
+diff --git a/pkgs/applications/audio/bristol/default.nix b/pkgs/applications/audio/bristol/default.nix
+diff --git a/pkgs/applications/audio/fire/default.nix b/pkgs/applications/audio/fire/default.nix
+diff --git a/pkgs/applications/audio/freewheeling/default.nix b/pkgs/applications/audio/freewheeling/default.nix
+diff --git a/pkgs/applications/audio/furnace/default.nix b/pkgs/applications/audio/furnace/default.nix
 diff --git a/pkgs/applications/audio/giada/default.nix b/pkgs/applications/audio/giada/default.nix
-index 15eccc46943f..7ab91f28533f 100644
---- a/pkgs/applications/audio/giada/default.nix
-+++ b/pkgs/applications/audio/giada/default.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-w"
-     "-Wno-error"
-   ];
+diff --git a/pkgs/applications/audio/gnaural/default.nix b/pkgs/applications/audio/gnaural/default.nix
+diff --git a/pkgs/applications/audio/grandorgue/default.nix b/pkgs/applications/audio/grandorgue/default.nix
+diff --git a/pkgs/applications/audio/gtkpod/default.nix b/pkgs/applications/audio/gtkpod/default.nix
 diff --git a/pkgs/applications/audio/guitarix/default.nix b/pkgs/applications/audio/guitarix/default.nix
-index 870f4b216f51..6742e14174f2 100644
---- a/pkgs/applications/audio/guitarix/default.nix
-+++ b/pkgs/applications/audio/guitarix/default.nix
-@@ -97,7 +97,7 @@ stdenv.mkDerivation rec {
-     "--install-roboto-font"
-   ] ++ optional optimizationSupport "--optimization";
- 
--  NIX_CFLAGS_COMPILE = [ "-fpermissive" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-fpermissive" ];
- 
-   meta = with lib; {
-     description = "A virtual guitar amplifier for Linux running with JACK";
+diff --git a/pkgs/applications/audio/jamin/default.nix b/pkgs/applications/audio/jamin/default.nix
+diff --git a/pkgs/applications/audio/klystrack/default.nix b/pkgs/applications/audio/klystrack/default.nix
 diff --git a/pkgs/applications/audio/littlegptracker/default.nix b/pkgs/applications/audio/littlegptracker/default.nix
-index abeaa7dff427..5d8d57dff6ef 100644
---- a/pkgs/applications/audio/littlegptracker/default.nix
-+++ b/pkgs/applications/audio/littlegptracker/default.nix
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals stdenv.isLinux  [ "PLATFORM=DEB" ]
-     ++ lib.optionals stdenv.isDarwin [ "PLATFORM=OSX" ];
- 
--  NIX_CFLAGS_COMPILE = [ "-fpermissive" ] ++
-+  NIX_CFLAGS_COMPILE = toString [ "-fpermissive" ] ++
-     lib.optional stdenv.hostPlatform.isAarch64 "-Wno-error=narrowing";
- 
-   NIX_LDFLAGS = lib.optional stdenv.isDarwin "-framework Foundation";
+diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
 diff --git a/pkgs/applications/audio/mi2ly/default.nix b/pkgs/applications/audio/mi2ly/default.nix
-index 9a046a2e11aa..dd9919ebc517 100644
---- a/pkgs/applications/audio/mi2ly/default.nix
-+++ b/pkgs/applications/audio/mi2ly/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
- 
-   hardeningDisable = [ "format" ];
- 
--  NIX_CFLAGS_COMPILE = [ "-fgnu89-inline" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-fgnu89-inline" ];
- 
-   buildPhase = "./cc";
-   installPhase = ''
 diff --git a/pkgs/applications/audio/mimic/default.nix b/pkgs/applications/audio/mimic/default.nix
-index 47e043f5d467..dfdeecd8541b 100644
---- a/pkgs/applications/audio/mimic/default.nix
-+++ b/pkgs/applications/audio/mimic/default.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-     pcre2
-   ] ++ lib.optional pulseaudioSupport libpulseaudio;
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=free-nonheap-object"
-   ];
+diff --git a/pkgs/applications/audio/mp3blaster/default.nix b/pkgs/applications/audio/mp3blaster/default.nix
+diff --git a/pkgs/applications/audio/mpc123/default.nix b/pkgs/applications/audio/mpc123/default.nix
+diff --git a/pkgs/applications/audio/mpg321/default.nix b/pkgs/applications/audio/mpg321/default.nix
 diff --git a/pkgs/applications/audio/muse/default.nix b/pkgs/applications/audio/muse/default.nix
-index 065c943764ea..c1ccd532813e 100644
---- a/pkgs/applications/audio/muse/default.nix
-+++ b/pkgs/applications/audio/muse/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-     libsamplerate libsndfile lilv lrdf lv2 qtsvg rtaudio rubberband sord
-   ];
- 
--  NIX_CFLAGS_COMPILE = [ "-I${lib.getDev serd}/include/serd-0" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${lib.getDev serd}/include/serd-0" ];
- 
-   meta = with lib; {
-     homepage = "https://muse-sequencer.github.io/";
 diff --git a/pkgs/applications/audio/oxefmsynth/default.nix b/pkgs/applications/audio/oxefmsynth/default.nix
-index 59ed1ce21f5f..c867db1d8cf6 100644
---- a/pkgs/applications/audio/oxefmsynth/default.nix
-+++ b/pkgs/applications/audio/oxefmsynth/default.nix
-@@ -22,7 +22,7 @@ in stdenv.mkDerivation rec {
-     sha256 = "1rk71ls33a38wx8i22plsi7d89cqqxrfxknq5i4f9igsw1ipm4gn";
-   };
- 
--  NIX_CFLAGS_COMPILE = [ "-Wno-narrowing" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-narrowing" ];
- 
-   buildFlags = [ "VSTSDK_PATH=${vst-sdk}/VST2_SDK" ];
- 
 diff --git a/pkgs/applications/audio/picoloop/default.nix b/pkgs/applications/audio/picoloop/default.nix
-index bd956963a468..171a09011925 100644
---- a/pkgs/applications/audio/picoloop/default.nix
-+++ b/pkgs/applications/audio/picoloop/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = [ "-f Makefile.PatternPlayer_debian_RtAudio_sdl20" ];
- 
--  NIX_CFLAGS_COMPILE = [ "-I${SDL2.dev}/include/SDL2" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${SDL2.dev}/include/SDL2" ];
- 
-   hardeningDisable = [ "format" ];
- 
+diff --git a/pkgs/applications/audio/pragha/default.nix b/pkgs/applications/audio/pragha/default.nix
+diff --git a/pkgs/applications/audio/sayonara/default.nix b/pkgs/applications/audio/sayonara/default.nix
+diff --git a/pkgs/applications/audio/soundscape-renderer/default.nix b/pkgs/applications/audio/soundscape-renderer/default.nix
+diff --git a/pkgs/applications/audio/tenacity/default.nix b/pkgs/applications/audio/tenacity/default.nix
+diff --git a/pkgs/applications/audio/transcode/default.nix b/pkgs/applications/audio/transcode/default.nix
+diff --git a/pkgs/applications/audio/ympd/default.nix b/pkgs/applications/audio/ympd/default.nix
+diff --git a/pkgs/applications/audio/zynaddsubfx/mruby-zest/default.nix b/pkgs/applications/audio/zynaddsubfx/mruby-zest/default.nix
+diff --git a/pkgs/applications/blockchains/cgminer/default.nix b/pkgs/applications/blockchains/cgminer/default.nix
+diff --git a/pkgs/applications/display-managers/greetd/gtkgreet.nix b/pkgs/applications/display-managers/greetd/gtkgreet.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+diff --git a/pkgs/applications/editors/gnome-latex/default.nix b/pkgs/applications/editors/gnome-latex/default.nix
 diff --git a/pkgs/applications/editors/hexcurse/default.nix b/pkgs/applications/editors/hexcurse/default.nix
-index 9adce387f407..0e6e15e6d6ec 100644
---- a/pkgs/applications/editors/hexcurse/default.nix
-+++ b/pkgs/applications/editors/hexcurse/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     sha256 = "17ckkxfzbqvvfdnh10if4aqdcq98q3vl6dn1v6f4lhr4ifnyjdlk";
-   };
-   buildInputs = [ ncurses ];
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=stringop-overflow" "-Wno-error=stringop-truncation" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-error=stringop-overflow" "-Wno-error=stringop-truncation" ];
-   patches = [
-     # gcc7 compat
-     (fetchpatch {
 diff --git a/pkgs/applications/editors/ht/default.nix b/pkgs/applications/editors/ht/default.nix
-index 0460065fe875..f470542961e5 100644
---- a/pkgs/applications/editors/ht/default.nix
-+++ b/pkgs/applications/editors/ht/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   patches = [ ./gcc7.patch ];
- 
--  NIX_CFLAGS_COMPILE = [ "-Wno-narrowing" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-narrowing" ];
- 
-   meta = with lib; {
-     description = "File editor/viewer/analyzer for executables";
+diff --git a/pkgs/applications/emulators/bsnes/ares/default.nix b/pkgs/applications/emulators/bsnes/ares/default.nix
 diff --git a/pkgs/applications/emulators/dosbox-staging/default.nix b/pkgs/applications/emulators/dosbox-staging/default.nix
-index f26fb7c9d76c..2fd5e873036e 100644
---- a/pkgs/applications/emulators/dosbox-staging/default.nix
-+++ b/pkgs/applications/emulators/dosbox-staging/default.nix
-@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
-     speexdsp
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-I${SDL2_image}/include/SDL2"
-     "-I${SDL2_net}/include/SDL2"
-   ];
+diff --git a/pkgs/applications/emulators/gens-gs/default.nix b/pkgs/applications/emulators/gens-gs/default.nix
 diff --git a/pkgs/applications/emulators/mame/default.nix b/pkgs/applications/emulators/mame/default.nix
-index aedf42ee126b..84aab8b03303 100644
---- a/pkgs/applications/emulators/mame/default.nix
-+++ b/pkgs/applications/emulators/mame/default.nix
-@@ -117,7 +117,7 @@ stdenv.mkDerivation rec {
-       --subst-var-by mamePath "$out/opt/mame"
-   '';
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=use-after-free"
-   ];
- 
+diff --git a/pkgs/applications/emulators/np2kai/default.nix b/pkgs/applications/emulators/np2kai/default.nix
+diff --git a/pkgs/applications/emulators/pcsxr/default.nix b/pkgs/applications/emulators/pcsxr/default.nix
 diff --git a/pkgs/applications/emulators/simh/default.nix b/pkgs/applications/emulators/simh/default.nix
-index 6f3409ec0637..0b09f8aae5a7 100644
---- a/pkgs/applications/emulators/simh/default.nix
-+++ b/pkgs/applications/emulators/simh/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-   # Workaround to build against upstream gcc-10 and clang-11.
-   # Can be removed when next release contains
-   #    https://github.com/simh/simh/issues/794
--  NIX_CFLAGS_COMPILE = [ "-fcommon" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-fcommon" ];
- 
-   makeFlags = [ "GCC=${stdenv.cc.targetPrefix}cc" "CC_STD=-std=c99" "LDFLAGS=-lm" ];
- 
 diff --git a/pkgs/applications/emulators/tilem/default.nix b/pkgs/applications/emulators/tilem/default.nix
-index bde706e23040..93d07c1198d0 100644
---- a/pkgs/applications/emulators/tilem/default.nix
-+++ b/pkgs/applications/emulators/tilem/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-   };
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ glib gtk2 libticonv libtifiles2 libticables2 libticalcs2 ];
--  NIX_CFLAGS_COMPILE = [ "-lm" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-lm" ];
-   meta = with lib; {
-     homepage = "http://lpg.ticalc.org/prj_tilem/";
-     description = "Emulator and debugger for Texas Instruments Z80-based graphing calculators";
+diff --git a/pkgs/applications/emulators/uae/default.nix b/pkgs/applications/emulators/uae/default.nix
 diff --git a/pkgs/applications/emulators/zsnes/2.x.nix b/pkgs/applications/emulators/zsnes/2.x.nix
-index fdb4ad9fa139..8602e2809b66 100644
---- a/pkgs/applications/emulators/zsnes/2.x.nix
-+++ b/pkgs/applications/emulators/zsnes/2.x.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   dontConfigure = true;
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Until upstream fixes the issues...
-     "-Wp,-D_FORTIFY_SOURCE=0"
-   ];
+diff --git a/pkgs/applications/emulators/zsnes/default.nix b/pkgs/applications/emulators/zsnes/default.nix
+diff --git a/pkgs/applications/file-managers/nnn/default.nix b/pkgs/applications/file-managers/nnn/default.nix
+diff --git a/pkgs/applications/file-managers/spacefm/default.nix b/pkgs/applications/file-managers/spacefm/default.nix
 diff --git a/pkgs/applications/graphics/foxotron/default.nix b/pkgs/applications/graphics/foxotron/default.nix
-index ca2aa96bea14..9990cd328c8d 100644
---- a/pkgs/applications/graphics/foxotron/default.nix
-+++ b/pkgs/applications/graphics/foxotron/default.nix
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals stdenv.hostPlatform.isLinux [ libX11 libXrandr libXinerama libXcursor libXi libXext alsa-lib fontconfig libGLU ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [ AVFoundation Carbon Cocoa CoreAudio Kernel OpenGL ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=array-bounds"
-   ];
+diff --git a/pkgs/applications/graphics/freepv/default.nix b/pkgs/applications/graphics/freepv/default.nix
+diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
+diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
+diff --git a/pkgs/applications/graphics/gnuclad/default.nix b/pkgs/applications/graphics/gnuclad/default.nix
 diff --git a/pkgs/applications/graphics/goxel/default.nix b/pkgs/applications/graphics/goxel/default.nix
-index 8f70d9273b7a..90203a9d47ee 100644
---- a/pkgs/applications/graphics/goxel/default.nix
-+++ b/pkgs/applications/graphics/goxel/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ scons pkg-config wrapGAppsHook ];
-   buildInputs = [ glfw3 gtk3 libpng12 ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=format-truncation"
-   ];
+diff --git a/pkgs/applications/graphics/gqview/default.nix b/pkgs/applications/graphics/gqview/default.nix
+diff --git a/pkgs/applications/graphics/grafx2/default.nix b/pkgs/applications/graphics/grafx2/default.nix
+diff --git a/pkgs/applications/graphics/hugin/default.nix b/pkgs/applications/graphics/hugin/default.nix
+diff --git a/pkgs/applications/graphics/imgcat/default.nix b/pkgs/applications/graphics/imgcat/default.nix
+diff --git a/pkgs/applications/graphics/jpeg-archive/default.nix b/pkgs/applications/graphics/jpeg-archive/default.nix
 diff --git a/pkgs/applications/graphics/krita/generic.nix b/pkgs/applications/graphics/krita/generic.nix
-index 86d8de46f992..95245b29ae7a 100644
---- a/pkgs/applications/graphics/krita/generic.nix
-+++ b/pkgs/applications/graphics/krita/generic.nix
-@@ -33,7 +33,7 @@ mkDerivation rec {
-     xsimd
-   ];
- 
--  NIX_CFLAGS_COMPILE = [ "-I${ilmbase.dev}/include/OpenEXR" ]
-+  NIX_CFLAGS_COMPILE = toString [ "-I${ilmbase.dev}/include/OpenEXR" ]
-     ++ lib.optional stdenv.cc.isGNU "-Wno-deprecated-copy";
- 
-   # Krita runs custom python scripts in CMake with custom PYTHONPATH which krita determined in their CMake script.
+diff --git a/pkgs/applications/graphics/luminance-hdr/default.nix b/pkgs/applications/graphics/luminance-hdr/default.nix
+diff --git a/pkgs/applications/graphics/photoflare/default.nix b/pkgs/applications/graphics/photoflare/default.nix
+diff --git a/pkgs/applications/kde/print-manager.nix b/pkgs/applications/kde/print-manager.nix
+diff --git a/pkgs/applications/misc/apvlv/default.nix b/pkgs/applications/misc/apvlv/default.nix
+diff --git a/pkgs/applications/misc/bb/default.nix b/pkgs/applications/misc/bb/default.nix
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+diff --git a/pkgs/applications/misc/cataract/build.nix b/pkgs/applications/misc/cataract/build.nix
+diff --git a/pkgs/applications/misc/getxbook/default.nix b/pkgs/applications/misc/getxbook/default.nix
+diff --git a/pkgs/applications/misc/gmtp/default.nix b/pkgs/applications/misc/gmtp/default.nix
+diff --git a/pkgs/applications/misc/gpsbabel/default.nix b/pkgs/applications/misc/gpsbabel/default.nix
+diff --git a/pkgs/applications/misc/gxneur/default.nix b/pkgs/applications/misc/gxneur/default.nix
+diff --git a/pkgs/applications/misc/keepassxc/default.nix b/pkgs/applications/misc/keepassxc/default.nix
 diff --git a/pkgs/applications/misc/klayout/default.nix b/pkgs/applications/misc/klayout/default.nix
-index 4348afb0205b..34100357f5ab 100644
---- a/pkgs/applications/misc/klayout/default.nix
-+++ b/pkgs/applications/misc/klayout/default.nix
-@@ -45,7 +45,7 @@ mkDerivation rec {
-     mv $out/lib/klayout $out/bin/
-   '';
- 
--  NIX_CFLAGS_COMPILE = [ "-Wno-parentheses" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-parentheses" ];
- 
-   dontInstall = true; # Installation already happens as part of "build.sh"
- 
+diff --git a/pkgs/applications/misc/lsd2dsl/default.nix b/pkgs/applications/misc/lsd2dsl/default.nix
 diff --git a/pkgs/applications/misc/mysql-workbench/default.nix b/pkgs/applications/misc/mysql-workbench/default.nix
-index e5e0f92ed1da..02d702643df7 100644
---- a/pkgs/applications/misc/mysql-workbench/default.nix
-+++ b/pkgs/applications/misc/mysql-workbench/default.nix
-@@ -140,7 +140,7 @@ in stdenv.mkDerivation rec {
-     patchShebangs tools/get_wb_version.sh
-   '';
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # error: 'OGRErr OGRSpatialReference::importFromWkt(char**)' is deprecated
-     "-Wno-error=deprecated-declarations"
-   ] ++ lib.optionals stdenv.isAarch64 [
 diff --git a/pkgs/applications/misc/nut/default.nix b/pkgs/applications/misc/nut/default.nix
-index 4a3025cec55c..453af86b600d 100644
---- a/pkgs/applications/misc/nut/default.nix
-+++ b/pkgs/applications/misc/nut/default.nix
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  NIX_CFLAGS_COMPILE = [ "-std=c++14" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
- 
-   meta = with lib; {
-     description = "Network UPS Tools";
+diff --git a/pkgs/applications/misc/opencpn/default.nix b/pkgs/applications/misc/opencpn/default.nix
+diff --git a/pkgs/applications/misc/opentrack/aruco.nix b/pkgs/applications/misc/opentrack/aruco.nix
+diff --git a/pkgs/applications/misc/opentrack/default.nix b/pkgs/applications/misc/opentrack/default.nix
+diff --git a/pkgs/applications/misc/osm2xmap/default.nix b/pkgs/applications/misc/osm2xmap/default.nix
+diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
 diff --git a/pkgs/applications/misc/pw-viz/default.nix b/pkgs/applications/misc/pw-viz/default.nix
-index f32f60bac1ac..ce16b2ececb9 100644
---- a/pkgs/applications/misc/pw-viz/default.nix
-+++ b/pkgs/applications/misc/pw-viz/default.nix
-@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage rec {
- 
-   # enables pipewire API deprecated in 0.3.64
-   # fixes error caused by https://gitlab.freedesktop.org/pipewire/pipewire-rs/-/issues/55
--  NIX_CFLAGS_COMPILE = [ "-DPW_ENABLE_DEPRECATED" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-DPW_ENABLE_DEPRECATED" ];
- 
-   meta = with lib; {
-     description = "A simple and elegant pipewire graph editor ";
+diff --git a/pkgs/applications/misc/qlcplus/default.nix b/pkgs/applications/misc/qlcplus/default.nix
+diff --git a/pkgs/applications/misc/sdcv/default.nix b/pkgs/applications/misc/sdcv/default.nix
+diff --git a/pkgs/applications/misc/slade/default.nix b/pkgs/applications/misc/slade/default.nix
+diff --git a/pkgs/applications/misc/slade/git.nix b/pkgs/applications/misc/slade/git.nix
+diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
+diff --git a/pkgs/applications/misc/synergy/default.nix b/pkgs/applications/misc/synergy/default.nix
 diff --git a/pkgs/applications/misc/tilemaker/default.nix b/pkgs/applications/misc/tilemaker/default.nix
-index dd05604501e9..90d7aa487509 100644
---- a/pkgs/applications/misc/tilemaker/default.nix
-+++ b/pkgs/applications/misc/tilemaker/default.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
-     "-DPROTOBUF_PROTOC_EXECUTABLE=${buildPackages.protobuf}/bin/protoc";
- 
--  NIX_CFLAGS_COMPILE = [ "-DTM_VERSION=${finalAttrs.version}" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-DTM_VERSION=${finalAttrs.version}" ];
- 
-   postInstall = ''
-     installManPage ../docs/man/tilemaker.1
+diff --git a/pkgs/applications/misc/xmr-stak/default.nix b/pkgs/applications/misc/xmr-stak/default.nix
+diff --git a/pkgs/applications/misc/xsw/default.nix b/pkgs/applications/misc/xsw/default.nix
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+diff --git a/pkgs/applications/networking/browsers/dillo/default.nix b/pkgs/applications/networking/browsers/dillo/default.nix
+diff --git a/pkgs/applications/networking/browsers/dillong/default.nix b/pkgs/applications/networking/browsers/dillong/default.nix
 diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
-index 0683b5210cbc..b6fbe57897d3 100644
---- a/pkgs/applications/networking/browsers/ladybird/default.nix
-+++ b/pkgs/applications/networking/browsers/ladybird/default.nix
-@@ -49,7 +49,7 @@ stdenv.mkDerivation {
-     "-DENABLE_UNICODE_DATABASE_DOWNLOAD=false"
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error"
-   ] ++ lib.optionals (stdenv.isDarwin && lib.versionOlder stdenv.targetPlatform.darwinSdkVersion "11.0") [
-     # error: use of undeclared identifier 'aligned_alloc'
+diff --git a/pkgs/applications/networking/browsers/netsurf/libwapcaplet.nix b/pkgs/applications/networking/browsers/netsurf/libwapcaplet.nix
+diff --git a/pkgs/applications/networking/calls/default.nix b/pkgs/applications/networking/calls/default.nix
 diff --git a/pkgs/applications/networking/freefilesync/default.nix b/pkgs/applications/networking/freefilesync/default.nix
-index 49bc342724e0..4ca50ab87dbd 100644
---- a/pkgs/applications/networking/freefilesync/default.nix
-+++ b/pkgs/applications/networking/freefilesync/default.nix
-@@ -57,7 +57,7 @@ gcc12Stdenv.mkDerivation rec {
-     wxGTK32
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Undef g_object_ref on GLib 2.56+
-     "-DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_54"
-     "-DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_54"
 diff --git a/pkgs/applications/networking/ids/snort/default.nix b/pkgs/applications/networking/ids/snort/default.nix
-index f83a0757b26b..6fd301002d30 100644
---- a/pkgs/applications/networking/ids/snort/default.nix
-+++ b/pkgs/applications/networking/ids/snort/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ makeWrapper pkg-config ];
-   buildInputs = [ luajit openssl libpcap pcre libdnet daq zlib flex bison libtirpc ];
- 
--  NIX_CFLAGS_COMPILE = [ "-I${libtirpc.dev}/include/tirpc" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${libtirpc.dev}/include/tirpc" ];
- 
-   enableParallelBuilding = true;
- 
+diff --git a/pkgs/applications/networking/instant-messengers/baresip/default.nix b/pkgs/applications/networking/instant-messengers/baresip/default.nix
 diff --git a/pkgs/applications/networking/instant-messengers/fractal-next/default.nix b/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
-index 9203850b6388..cf2a139ac1bc 100644
---- a/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
-@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
- 
-   # enables pipewire API deprecated in 0.3.64
-   # fixes error caused by https://gitlab.freedesktop.org/pipewire/pipewire-rs/-/issues/55
--  NIX_CFLAGS_COMPILE = [ "-DPW_ENABLE_DEPRECATED" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-DPW_ENABLE_DEPRECATED" ];
- 
-   meta = with lib; {
-     description = "Matrix group messaging app (development version)";
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-matrix/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-matrix/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/tdlib-purple/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/tdlib-purple/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
+diff --git a/pkgs/applications/networking/irc/bip/default.nix b/pkgs/applications/networking/irc/bip/default.nix
+diff --git a/pkgs/applications/networking/irc/quassel/default.nix b/pkgs/applications/networking/irc/quassel/default.nix
+diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+diff --git a/pkgs/applications/networking/offrss/default.nix b/pkgs/applications/networking/offrss/default.nix
+diff --git a/pkgs/applications/networking/remote/freerdp/default.nix b/pkgs/applications/networking/remote/freerdp/default.nix
+diff --git a/pkgs/applications/networking/remote/putty/default.nix b/pkgs/applications/networking/remote/putty/default.nix
 diff --git a/pkgs/applications/networking/sniffers/ettercap/default.nix b/pkgs/applications/networking/sniffers/ettercap/default.nix
-index a3c79fd9560b..d711a9bd0b4f 100644
---- a/pkgs/applications/networking/sniffers/ettercap/default.nix
-+++ b/pkgs/applications/networking/sniffers/ettercap/default.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   # TODO: Remove after the next release (0.8.4 should work without this):
--  NIX_CFLAGS_COMPILE = [ "-I${harfbuzz.dev}/include/harfbuzz" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${harfbuzz.dev}/include/harfbuzz" ];
- 
-   meta = with lib; {
-     description = "Comprehensive suite for man in the middle attacks";
 diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-index 1dabe93728c0..7ace1fad8c9e 100644
---- a/pkgs/applications/networking/sniffers/wireshark/default.nix
-+++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
-@@ -34,7 +34,7 @@ in stdenv.mkDerivation {
-   ];
- 
-   # Avoid referencing -dev paths because of debug assertions.
--  NIX_CFLAGS_COMPILE = [ "-DQT_NO_DEBUG" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-DQT_NO_DEBUG" ];
- 
-   nativeBuildInputs = [ asciidoctor bison cmake flex makeWrapper pkg-config python3 perl ]
-     ++ lib.optionals withQt [ qt5.wrapQtAppsHook wrapGAppsHook ];
+diff --git a/pkgs/applications/office/calligra/default.nix b/pkgs/applications/office/calligra/default.nix
+diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
+diff --git a/pkgs/applications/office/kmymoney/default.nix b/pkgs/applications/office/kmymoney/default.nix
 diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
-index 6590e6255770..6ca853b32c55 100644
---- a/pkgs/applications/office/libreoffice/default.nix
-+++ b/pkgs/applications/office/libreoffice/default.nix
-@@ -176,7 +176,7 @@ in
- 
-   outputs = [ "out" "dev" ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-I${librdf_rasqal}/include/rasqal" # librdf_redland refers to rasqal.h instead of rasqal/rasqal.h
-     "-fno-visibility-inlines-hidden" # https://bugs.documentfoundation.org/show_bug.cgi?id=78174#c10
-   ];
+diff --git a/pkgs/applications/office/mmex/default.nix b/pkgs/applications/office/mmex/default.nix
 diff --git a/pkgs/applications/office/teapot/default.nix b/pkgs/applications/office/teapot/default.nix
-index d2d44511bc63..77b8f825a653 100644
---- a/pkgs/applications/office/teapot/default.nix
-+++ b/pkgs/applications/office/teapot/default.nix
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   # By no known reason libtirpc is not detected
--  NIX_CFLAGS_COMPILE = [ "-I${libtirpc.dev}/include/tirpc" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${libtirpc.dev}/include/tirpc" ];
-   NIX_LDFLAGS = [ "-ltirpc" ];
- 
-   cmakeConfigureFlags = [
+diff --git a/pkgs/applications/office/treesheets/default.nix b/pkgs/applications/office/treesheets/default.nix
+diff --git a/pkgs/applications/office/wordgrinder/default.nix b/pkgs/applications/office/wordgrinder/default.nix
+diff --git a/pkgs/applications/radio/dump1090/default.nix b/pkgs/applications/radio/dump1090/default.nix
+diff --git a/pkgs/applications/radio/freedv/default.nix b/pkgs/applications/radio/freedv/default.nix
+diff --git a/pkgs/applications/radio/sdrpp/default.nix b/pkgs/applications/radio/sdrpp/default.nix
+diff --git a/pkgs/applications/radio/soapyremote/default.nix b/pkgs/applications/radio/soapyremote/default.nix
+diff --git a/pkgs/applications/radio/xlog/default.nix b/pkgs/applications/radio/xlog/default.nix
+diff --git a/pkgs/applications/science/astronomy/astrolog/default.nix b/pkgs/applications/science/astronomy/astrolog/default.nix
+diff --git a/pkgs/applications/science/astronomy/gildas/default.nix b/pkgs/applications/science/astronomy/gildas/default.nix
+diff --git a/pkgs/applications/science/astronomy/xplanet/default.nix b/pkgs/applications/science/astronomy/xplanet/default.nix
 diff --git a/pkgs/applications/science/biology/bayescan/default.nix b/pkgs/applications/science/biology/bayescan/default.nix
-index cd5bb3210364..d33b27048ac5 100644
---- a/pkgs/applications/science/biology/bayescan/default.nix
-+++ b/pkgs/applications/science/biology/bayescan/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-     cp -r ../*pdf ../input_examples ../"R functions" $out/share/doc/bayescan
-   '';
- 
--  NIX_CFLAGS_COMPILE = [ "-std=c++14" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
- 
-   meta = with lib; {
-     description = "Detecting natural selection from population-based genetic data";
 diff --git a/pkgs/applications/science/biology/cmtk/default.nix b/pkgs/applications/science/biology/cmtk/default.nix
-index 42ce5f934e82..b0944d1370a0 100644
---- a/pkgs/applications/science/biology/cmtk/default.nix
-+++ b/pkgs/applications/science/biology/cmtk/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-std=c++11"
-     (lib.optional stdenv.cc.isClang "-Wno-error=c++11-narrowing")
-   ];
+diff --git a/pkgs/applications/science/biology/freebayes/default.nix b/pkgs/applications/science/biology/freebayes/default.nix
 diff --git a/pkgs/applications/science/biology/minia/default.nix b/pkgs/applications/science/biology/minia/default.nix
-index 6b6bc300e0d9..13347b2148d3 100644
---- a/pkgs/applications/science/biology/minia/default.nix
-+++ b/pkgs/applications/science/biology/minia/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
- 
-   patches = [ ./no-bundle.patch ];
- 
--  NIX_CFLAGS_COMPILE = [ "-Wformat" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-Wformat" ];
- 
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ hdf5 boost ];
 diff --git a/pkgs/applications/science/biology/niftyreg/default.nix b/pkgs/applications/science/biology/niftyreg/default.nix
-index d5f625893e92..58ad9db7f4e2 100644
---- a/pkgs/applications/science/biology/niftyreg/default.nix
-+++ b/pkgs/applications/science/biology/niftyreg/default.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "07v9v9s41lvw72wpb1jgh2nzanyc994779bd35p76vg8mzifmprl";
-   };
- 
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=narrowing" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-error=narrowing" ];
- 
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ zlib ];
 diff --git a/pkgs/applications/science/biology/octopus/default.nix b/pkgs/applications/science/biology/octopus/default.nix
-index b7c8c138cb82..2289a3969561 100644
---- a/pkgs/applications/science/biology/octopus/default.nix
-+++ b/pkgs/applications/science/biology/octopus/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-VaUr63v7mzhh4VBghH7a7qrqOYwl6vucmmKzTi9yAjY=";
-   }) ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=deprecated-declarations"
-   ];
+diff --git a/pkgs/applications/science/biology/paml/default.nix b/pkgs/applications/science/biology/paml/default.nix
 diff --git a/pkgs/applications/science/biology/strelka/default.nix b/pkgs/applications/science/biology/strelka/default.nix
-index 8585f3770fbc..4063669116ed 100644
---- a/pkgs/applications/science/biology/strelka/default.nix
-+++ b/pkgs/applications/science/biology/strelka/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ zlib python2 ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=maybe-uninitialized"
-     "-Wno-error=pessimizing-move"
-   ];
+diff --git a/pkgs/applications/science/biology/svaba/default.nix b/pkgs/applications/science/biology/svaba/default.nix
+diff --git a/pkgs/applications/science/chemistry/avogadro/default.nix b/pkgs/applications/science/chemistry/avogadro/default.nix
+diff --git a/pkgs/applications/science/chemistry/chemtool/default.nix b/pkgs/applications/science/chemistry/chemtool/default.nix
+diff --git a/pkgs/applications/science/chemistry/pymol/default.nix b/pkgs/applications/science/chemistry/pymol/default.nix
+diff --git a/pkgs/applications/science/computer-architecture/timeloop/default.nix b/pkgs/applications/science/computer-architecture/timeloop/default.nix
+diff --git a/pkgs/applications/science/electronics/fped/default.nix b/pkgs/applications/science/electronics/fped/default.nix
+diff --git a/pkgs/applications/science/electronics/fritzing/default.nix b/pkgs/applications/science/electronics/fritzing/default.nix
+diff --git a/pkgs/applications/science/electronics/magic-vlsi/default.nix b/pkgs/applications/science/electronics/magic-vlsi/default.nix
+diff --git a/pkgs/applications/science/logic/avy/default.nix b/pkgs/applications/science/logic/avy/default.nix
+diff --git a/pkgs/applications/science/logic/cbmc/default.nix b/pkgs/applications/science/logic/cbmc/default.nix
 diff --git a/pkgs/applications/science/logic/klee/default.nix b/pkgs/applications/science/logic/klee/default.nix
-index 024e6e526c4e..bbe0b11cd403 100644
---- a/pkgs/applications/science/logic/klee/default.nix
-+++ b/pkgs/applications/science/logic/klee/default.nix
-@@ -96,7 +96,7 @@ in stdenv.mkDerivation rec {
-   ];
- 
-   # Silence various warnings during the compilation of fortified bitcode.
--  NIX_CFLAGS_COMPILE = ["-Wno-macro-redefined"];
-+  NIX_CFLAGS_COMPILE = toString ["-Wno-macro-redefined"];
- 
-   prePatch = ''
-     patchShebangs .
+diff --git a/pkgs/applications/science/logic/satallax/default.nix b/pkgs/applications/science/logic/satallax/default.nix
 diff --git a/pkgs/applications/science/math/calculix/default.nix b/pkgs/applications/science/math/calculix/default.nix
-index 4b0ae6f8ac9d..2d2fb0a92d93 100644
---- a/pkgs/applications/science/math/calculix/default.nix
-+++ b/pkgs/applications/science/math/calculix/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ arpack spooles blas lapack ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-I${spooles}/include/spooles"
-     "-std=legacy"
-   ];
+diff --git a/pkgs/applications/science/math/cntk/default.nix b/pkgs/applications/science/math/cntk/default.nix
+diff --git a/pkgs/applications/science/math/eukleides/default.nix b/pkgs/applications/science/math/eukleides/default.nix
 diff --git a/pkgs/applications/science/math/mxnet/default.nix b/pkgs/applications/science/math/mxnet/default.nix
-index 021593124a37..3f0c5511c201 100644
---- a/pkgs/applications/science/math/mxnet/default.nix
-+++ b/pkgs/applications/science/math/mxnet/default.nix
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-     ] else [ "-DUSE_CUDA=OFF" ])
-     ++ lib.optional (!cudnnSupport) "-DUSE_CUDNN=OFF";
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=maybe-uninitialized"
-     "-Wno-error=uninitialized"
 diff --git a/pkgs/applications/science/math/perseus/default.nix b/pkgs/applications/science/math/perseus/default.nix
-index d9921e68edb1..d0a9298cebd3 100644
---- a/pkgs/applications/science/math/perseus/default.nix
-+++ b/pkgs/applications/science/math/perseus/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation {
-   };
- 
-   sourceRoot = ".";
--  NIX_CFLAGS_COMPILE = [ "-std=c++14" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
-   buildPhase = ''
-     g++ Pers.cpp -O3 -fpermissive -o perseus
-   '';
 diff --git a/pkgs/applications/science/misc/fityk/default.nix b/pkgs/applications/science/misc/fityk/default.nix
-index a4aa6457d608..0aeaf714806d 100644
---- a/pkgs/applications/science/misc/fityk/default.nix
-+++ b/pkgs/applications/science/misc/fityk/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-     swig3
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-std=c++11"
-   ];
- 
+diff --git a/pkgs/applications/science/physics/xfitter/default.nix b/pkgs/applications/science/physics/xfitter/default.nix
 diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
-index 09ad299d10de..db15e5b6aac0 100644
---- a/pkgs/applications/search/recoll/default.nix
-+++ b/pkgs/applications/search/recoll/default.nix
-@@ -57,7 +57,7 @@ mkDerivation rec {
-     "--without-inotify"
-   ]);
- 
--  NIX_CFLAGS_COMPILE = [ "-DNIXPKGS" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-DNIXPKGS" ];
- 
-   patches = [
-     # fix "No/bad main configuration file" error
+diff --git a/pkgs/applications/version-management/fnc/default.nix b/pkgs/applications/version-management/fnc/default.nix
 diff --git a/pkgs/applications/version-management/rapidsvn/default.nix b/pkgs/applications/version-management/rapidsvn/default.nix
-index 0027af3defe9..0b3c3fab8d4a 100644
---- a/pkgs/applications/version-management/rapidsvn/default.nix
-+++ b/pkgs/applications/version-management/rapidsvn/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ wxGTK30 subversion apr aprutil python3 ];
- 
--  NIX_CFLAGS_COMPILE = [ "-std=c++14" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
- 
-   configureFlags = [
-     "--with-svn-include=${subversion.dev}/include"
+diff --git a/pkgs/applications/version-management/rcs/default.nix b/pkgs/applications/version-management/rcs/default.nix
+diff --git a/pkgs/applications/video/aegisub/default.nix b/pkgs/applications/video/aegisub/default.nix
+diff --git a/pkgs/applications/video/byzanz/default.nix b/pkgs/applications/video/byzanz/default.nix
+diff --git a/pkgs/applications/video/coriander/default.nix b/pkgs/applications/video/coriander/default.nix
+diff --git a/pkgs/applications/video/gnome-mplayer/default.nix b/pkgs/applications/video/gnome-mplayer/default.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/looking-glass-obs.nix b/pkgs/applications/video/obs-studio/plugins/looking-glass-obs.nix
 diff --git a/pkgs/applications/video/ogmtools/default.nix b/pkgs/applications/video/ogmtools/default.nix
-index 48f1b98f6e53..df3daa72109d 100644
---- a/pkgs/applications/video/ogmtools/default.nix
-+++ b/pkgs/applications/video/ogmtools/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ libogg libvorbis libdvdread ];
- 
--  NIX_CFLAGS_COMPILE = [ "-std=c++14" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
- 
-   meta = {
-     description = "Tools for modifying and inspecting OGG media streams";
+diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
+diff --git a/pkgs/applications/video/vokoscreen/default.nix b/pkgs/applications/video/vokoscreen/default.nix
+diff --git a/pkgs/applications/video/w_scan/default.nix b/pkgs/applications/video/w_scan/default.nix
+diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+diff --git a/pkgs/applications/virtualization/libgovirt/default.nix b/pkgs/applications/virtualization/libgovirt/default.nix
 diff --git a/pkgs/applications/virtualization/libnvidia-container/default.nix b/pkgs/applications/virtualization/libnvidia-container/default.nix
-index d718c61066f2..c2271791a679 100644
---- a/pkgs/applications/virtualization/libnvidia-container/default.nix
-+++ b/pkgs/applications/virtualization/libnvidia-container/default.nix
-@@ -84,7 +84,7 @@ stdenv.mkDerivation rec {
-     HOME="$(mktemp -d)"
-   '';
- 
--  NIX_CFLAGS_COMPILE = [ "-I${libtirpc.dev}/include/tirpc" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${libtirpc.dev}/include/tirpc" ];
-   NIX_LDFLAGS = [ "-L${libtirpc.dev}/lib" "-ltirpc" ];
- 
-   nativeBuildInputs = [ pkg-config go rpcsvc-proto makeWrapper removeReferencesTo ];
+diff --git a/pkgs/applications/virtualization/spice-vdagent/default.nix b/pkgs/applications/virtualization/spice-vdagent/default.nix
+diff --git a/pkgs/applications/virtualization/tini/default.nix b/pkgs/applications/virtualization/tini/default.nix
+diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+diff --git a/pkgs/applications/virtualization/xen/4.10.nix b/pkgs/applications/virtualization/xen/4.10.nix
 diff --git a/pkgs/applications/window-managers/cardboard/default.nix b/pkgs/applications/window-managers/cardboard/default.nix
-index 6e483a40ef51..182cc72e20bf 100644
---- a/pkgs/applications/window-managers/cardboard/default.nix
-+++ b/pkgs/applications/window-managers/cardboard/default.nix
-@@ -110,7 +110,7 @@ stdenv.mkDerivation rec {
-     "-Dwlroots:libseat=disabled"
-   ];
- 
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=array-bounds" ]; # gcc12
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-error=array-bounds" ]; # gcc12
- 
-   meta = with lib; {
-     homepage = "https://gitlab.com/cardboardwm/cardboard";
+diff --git a/pkgs/applications/window-managers/fbpanel/default.nix b/pkgs/applications/window-managers/fbpanel/default.nix
+diff --git a/pkgs/applications/window-managers/hyprwm/hypr/default.nix b/pkgs/applications/window-managers/hyprwm/hypr/default.nix
+diff --git a/pkgs/applications/window-managers/oroborus/default.nix b/pkgs/applications/window-managers/oroborus/default.nix
+diff --git a/pkgs/applications/window-managers/windowmaker/dockapps/wmsm-app.nix b/pkgs/applications/window-managers/windowmaker/dockapps/wmsm-app.nix
+diff --git a/pkgs/applications/window-managers/yeahwm/default.nix b/pkgs/applications/window-managers/yeahwm/default.nix
+diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
+diff --git a/pkgs/data/misc/scowl/default.nix b/pkgs/data/misc/scowl/default.nix
+diff --git a/pkgs/desktops/budgie/budgie-screensaver/default.nix b/pkgs/desktops/budgie/budgie-screensaver/default.nix
+diff --git a/pkgs/desktops/cdesktopenv/default.nix b/pkgs/desktops/cdesktopenv/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-voice-note/default.nix b/pkgs/desktops/deepin/apps/deepin-voice-note/default.nix
+diff --git a/pkgs/desktops/gnome/apps/vinagre/default.nix b/pkgs/desktops/gnome/apps/vinagre/default.nix
+diff --git a/pkgs/desktops/gnome/core/evince/default.nix b/pkgs/desktops/gnome/core/evince/default.nix
 diff --git a/pkgs/desktops/gnome/core/gnome-online-miners/default.nix b/pkgs/desktops/gnome/core/gnome-online-miners/default.nix
-index 95fdf35b8831..cd732954e546 100644
---- a/pkgs/desktops/gnome/core/gnome-online-miners/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-online-miners/default.nix
-@@ -93,7 +93,7 @@ stdenv.mkDerivation rec {
-     dleyna-server
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=format-security" # https://gitlab.gnome.org/GNOME/gnome-online-miners/merge_requests/3/diffs#note_942747
-   ];
- 
+diff --git a/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix b/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix
+diff --git a/pkgs/desktops/gnome/core/gnome-settings-daemon/default.nix b/pkgs/desktops/gnome/core/gnome-settings-daemon/default.nix
+diff --git a/pkgs/desktops/mate/atril/default.nix b/pkgs/desktops/mate/atril/default.nix
+diff --git a/pkgs/desktops/mate/marco/default.nix b/pkgs/desktops/mate/marco/default.nix
+diff --git a/pkgs/desktops/mate/mate-applets/default.nix b/pkgs/desktops/mate/mate-applets/default.nix
+diff --git a/pkgs/desktops/mate/mate-notification-daemon/default.nix b/pkgs/desktops/mate/mate-notification-daemon/default.nix
+diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
+diff --git a/pkgs/desktops/mate/mate-settings-daemon/default.nix b/pkgs/desktops/mate/mate-settings-daemon/default.nix
+diff --git a/pkgs/desktops/mate/mate-utils/default.nix b/pkgs/desktops/mate/mate-utils/default.nix
 diff --git a/pkgs/desktops/plasma-5/ksystemstats.nix b/pkgs/desktops/plasma-5/ksystemstats.nix
-index 6b04d055eac7..fead4deca6bb 100644
---- a/pkgs/desktops/plasma-5/ksystemstats.nix
-+++ b/pkgs/desktops/plasma-5/ksystemstats.nix
-@@ -9,7 +9,7 @@
- 
- mkDerivation {
-   pname = "ksystemstats";
--  NIX_CFLAGS_COMPILE = [ "-I${lib.getBin libksysguard}/share" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${lib.getBin libksysguard}/share" ];
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [ libksysguard libnl lm_sensors networkmanager-qt ];
- }
 diff --git a/pkgs/desktops/plasma-5/plasma-workspace/default.nix b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-index 252b6a9fac55..4996280f5e71 100644
---- a/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-@@ -162,7 +162,7 @@ mkDerivation {
-     ln -sf $out/bin/kcminit $out/bin/kcminit_startup
-   '';
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     ''-DNIXPKGS_XMESSAGE="${getBin xmessage}/bin/xmessage"''
-     ''-DNIXPKGS_XSETROOT="${getBin xsetroot}/bin/xsetroot"''
-     ''-DNIXPKGS_START_KDEINIT_WRAPPER="${getLib kinit}/libexec/kf5/start_kdeinit_wrapper"''
+diff --git a/pkgs/desktops/xfce/applications/ristretto/default.nix b/pkgs/desktops/xfce/applications/ristretto/default.nix
+diff --git a/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix b/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
+diff --git a/pkgs/desktops/xfce/applications/xfce4-terminal/default.nix b/pkgs/desktops/xfce/applications/xfce4-terminal/default.nix
+diff --git a/pkgs/desktops/xfce/core/exo/default.nix b/pkgs/desktops/xfce/core/exo/default.nix
+diff --git a/pkgs/desktops/xfce/core/xfce4-session/default.nix b/pkgs/desktops/xfce/core/xfce4-session/default.nix
+diff --git a/pkgs/development/compilers/alan/2.nix b/pkgs/development/compilers/alan/2.nix
+diff --git a/pkgs/development/compilers/bs-platform/ocaml.nix b/pkgs/development/compilers/bs-platform/ocaml.nix
+diff --git a/pkgs/development/compilers/chez-racket/shared.nix b/pkgs/development/compilers/chez-racket/shared.nix
+diff --git a/pkgs/development/compilers/chez/default.nix b/pkgs/development/compilers/chez/default.nix
+diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
+diff --git a/pkgs/development/compilers/eli/default.nix b/pkgs/development/compilers/eli/default.nix
+diff --git a/pkgs/development/compilers/eql/default.nix b/pkgs/development/compilers/eql/default.nix
+diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
+diff --git a/pkgs/development/compilers/gcl/default.nix b/pkgs/development/compilers/gcl/default.nix
+diff --git a/pkgs/development/compilers/gerbil/build.nix b/pkgs/development/compilers/gerbil/build.nix
 diff --git a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
-index 7a4d3f06150c..7afdc91c2fa3 100644
---- a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ cmake python3 libllvm.dev ];
-   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libcxxabi;
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
-   ];
- 
 diff --git a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
-index aa725afdb8b4..eff635f55a47 100644
---- a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ cmake python3 libllvm.dev ]
-      ++ lib.optional stdenv.isDarwin xcbuild.xcrun;
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
-   ];
- 
 diff --git a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
-index d0b02c3aaeb8..f5e9a5676547 100644
---- a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation {
-     ++ lib.optional stdenv.isDarwin xcbuild.xcrun;
-   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libcxxabi;
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
-   ];
- 
 diff --git a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
-index 52aa9ffe11f5..2dfbfb54e115 100644
---- a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation {
-     ++ lib.optional stdenv.isDarwin xcbuild.xcrun;
-   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libcxxabi;
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
-   ];
- 
 diff --git a/pkgs/development/compilers/llvm/14/compiler-rt/default.nix b/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
-index 4351c56ef530..21224a829edb 100644
---- a/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation {
-     ++ lib.optional stdenv.isDarwin xcbuild.xcrun;
-   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libcxxabi;
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
-   ];
- 
 diff --git a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
-index 3eb3903f1670..ad52fc5bef57 100644
---- a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation {
-     ++ lib.optional stdenv.isDarwin xcbuild.xcrun;
-   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libcxxabi;
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
-   ];
- 
 diff --git a/pkgs/development/compilers/llvm/5/compiler-rt/default.nix b/pkgs/development/compilers/llvm/5/compiler-rt/default.nix
-index 6a9aa416f47b..6e5246aa3ba3 100644
---- a/pkgs/development/compilers/llvm/5/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/5/compiler-rt/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ cmake python3 libllvm.dev ];
-   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libcxxabi;
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
-   ];
- 
 diff --git a/pkgs/development/compilers/llvm/6/compiler-rt/default.nix b/pkgs/development/compilers/llvm/6/compiler-rt/default.nix
-index c8841b479d1f..2b2e460deef1 100644
---- a/pkgs/development/compilers/llvm/6/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/6/compiler-rt/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ cmake python3 libllvm.dev ];
-   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libcxxabi;
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
-   ];
- 
 diff --git a/pkgs/development/compilers/llvm/7/compiler-rt/default.nix b/pkgs/development/compilers/llvm/7/compiler-rt/default.nix
-index ff960c89a9c5..de77e86f321c 100644
---- a/pkgs/development/compilers/llvm/7/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/7/compiler-rt/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ cmake python3 libllvm.dev ];
-   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libcxxabi;
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
-   ];
- 
+diff --git a/pkgs/development/compilers/llvm/7/lldb/default.nix b/pkgs/development/compilers/llvm/7/lldb/default.nix
 diff --git a/pkgs/development/compilers/llvm/8/compiler-rt/default.nix b/pkgs/development/compilers/llvm/8/compiler-rt/default.nix
-index 209c70f83416..e916df40be16 100644
---- a/pkgs/development/compilers/llvm/8/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/8/compiler-rt/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ cmake python3 libllvm.dev ];
-   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libcxxabi;
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
-   ];
- 
 diff --git a/pkgs/development/compilers/llvm/9/compiler-rt/default.nix b/pkgs/development/compilers/llvm/9/compiler-rt/default.nix
-index b4e83d3c3014..bf5ba2f97821 100644
---- a/pkgs/development/compilers/llvm/9/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/9/compiler-rt/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ cmake python3 libllvm.dev ];
-   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libcxxabi;
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
-   ];
- 
 diff --git a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
-index ae4a7f1244ef..721599c4431e 100644
---- a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation {
-     ++ lib.optional stdenv.isDarwin xcbuild.xcrun;
-   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libcxxabi;
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
-   ];
- 
+diff --git a/pkgs/development/compilers/minimacy/default.nix b/pkgs/development/compilers/minimacy/default.nix
+diff --git a/pkgs/development/compilers/miranda/default.nix b/pkgs/development/compilers/miranda/default.nix
 diff --git a/pkgs/development/compilers/mit-scheme/default.nix b/pkgs/development/compilers/mit-scheme/default.nix
-index da668b51e278..7387b3253f48 100644
---- a/pkgs/development/compilers/mit-scheme/default.nix
-+++ b/pkgs/development/compilers/mit-scheme/default.nix
-@@ -49,7 +49,7 @@ stdenv.mkDerivation {
-     runHook postConfigure
-   '';
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=array-parameter"
-     "-Wno-error=use-after-free"
+diff --git a/pkgs/development/compilers/ocaml/4.00.1.nix b/pkgs/development/compilers/ocaml/4.00.1.nix
+diff --git a/pkgs/development/compilers/ocaml/4.01.0.nix b/pkgs/development/compilers/ocaml/4.01.0.nix
+diff --git a/pkgs/development/compilers/ocaml/4.02.nix b/pkgs/development/compilers/ocaml/4.02.nix
+diff --git a/pkgs/development/compilers/ocaml/4.03.nix b/pkgs/development/compilers/ocaml/4.03.nix
+diff --git a/pkgs/development/compilers/ocaml/4.04.nix b/pkgs/development/compilers/ocaml/4.04.nix
+diff --git a/pkgs/development/compilers/ocaml/4.05.nix b/pkgs/development/compilers/ocaml/4.05.nix
+diff --git a/pkgs/development/compilers/ocaml/4.06.nix b/pkgs/development/compilers/ocaml/4.06.nix
+diff --git a/pkgs/development/compilers/ocaml/4.07.nix b/pkgs/development/compilers/ocaml/4.07.nix
+diff --git a/pkgs/development/compilers/ocaml/4.08.nix b/pkgs/development/compilers/ocaml/4.08.nix
+diff --git a/pkgs/development/compilers/openjdk/11.nix b/pkgs/development/compilers/openjdk/11.nix
 diff --git a/pkgs/development/compilers/openjdk/12.nix b/pkgs/development/compilers/openjdk/12.nix
-index bd3defbd6b98..f0b4f5f2efec 100644
---- a/pkgs/development/compilers/openjdk/12.nix
-+++ b/pkgs/development/compilers/openjdk/12.nix
-@@ -77,7 +77,7 @@ let
- 
-     separateDebugInfo = true;
- 
--    NIX_CFLAGS_COMPILE = [ "-Wno-error" ];
-+    NIX_CFLAGS_COMPILE = toString [ "-Wno-error" ];
- 
-     NIX_LDFLAGS = lib.optionals (!headless) [
-       "-lfontconfig" "-lcups" "-lXinerama" "-lXrandr" "-lmagic"
+diff --git a/pkgs/development/compilers/openjdk/13.nix b/pkgs/development/compilers/openjdk/13.nix
+diff --git a/pkgs/development/compilers/openjdk/14.nix b/pkgs/development/compilers/openjdk/14.nix
+diff --git a/pkgs/development/compilers/openjdk/15.nix b/pkgs/development/compilers/openjdk/15.nix
+diff --git a/pkgs/development/compilers/openjdk/16.nix b/pkgs/development/compilers/openjdk/16.nix
+diff --git a/pkgs/development/compilers/openjdk/17.nix b/pkgs/development/compilers/openjdk/17.nix
+diff --git a/pkgs/development/compilers/openjdk/18.nix b/pkgs/development/compilers/openjdk/18.nix
+diff --git a/pkgs/development/compilers/openjdk/19.nix b/pkgs/development/compilers/openjdk/19.nix
+diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
 diff --git a/pkgs/development/compilers/openjdk/openjfx/15.nix b/pkgs/development/compilers/openjdk/openjfx/15.nix
-index 788baabde848..0260493efb32 100644
---- a/pkgs/development/compilers/openjdk/openjfx/15.nix
-+++ b/pkgs/development/compilers/openjdk/openjfx/15.nix
-@@ -31,7 +31,7 @@ let
-       JDK_HOME = ${openjdk11_headless.home}
-     '' + args.gradleProperties or "");
- 
--    NIX_CFLAGS_COMPILE = [
-+    NIX_CFLAGS_COMPILE = toString [
-       #avoids errors about deprecation of GTypeDebugFlags, GTimeVal, etc.
-       "-DGLIB_DISABLE_DEPRECATION_WARNINGS"
- 
 diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-index fbb457359149..050099075142 100644
---- a/pkgs/development/compilers/ponyc/default.nix
-+++ b/pkgs/development/compilers/ponyc/default.nix
-@@ -73,7 +73,7 @@ stdenv.mkDerivation (rec {
- 
-   doCheck = true;
- 
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=redundant-move" "-Wno-error=implicit-fallthrough" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-error=redundant-move" "-Wno-error=implicit-fallthrough" ];
- 
-   installPhase = "make config=release prefix=$out "
-     + lib.optionalString stdenv.isDarwin "bits=64 "
+diff --git a/pkgs/development/compilers/rgbds/default.nix b/pkgs/development/compilers/rgbds/default.nix
+diff --git a/pkgs/development/compilers/sbcl/2.x.nix b/pkgs/development/compilers/sbcl/2.x.nix
+diff --git a/pkgs/development/compilers/squeak/default.nix b/pkgs/development/compilers/squeak/default.nix
+diff --git a/pkgs/development/compilers/teyjus/default.nix b/pkgs/development/compilers/teyjus/default.nix
 diff --git a/pkgs/development/compilers/urweb/default.nix b/pkgs/development/compilers/urweb/default.nix
-index a881b2f1badb..7c88fbec8997 100644
---- a/pkgs/development/compilers/urweb/default.nix
-+++ b/pkgs/development/compilers/urweb/default.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-                    -L${sqlite.out}/lib";
-   '';
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=use-after-free"
-   ];
+diff --git a/pkgs/development/compilers/yap/default.nix b/pkgs/development/compilers/yap/default.nix
+diff --git a/pkgs/development/compilers/z88dk/default.nix b/pkgs/development/compilers/z88dk/default.nix
+diff --git a/pkgs/development/embedded/bossa/default.nix b/pkgs/development/embedded/bossa/default.nix
+diff --git a/pkgs/development/embedded/openocd/default.nix b/pkgs/development/embedded/openocd/default.nix
+diff --git a/pkgs/development/embedded/stm8/stm8flash/default.nix b/pkgs/development/embedded/stm8/stm8flash/default.nix
+diff --git a/pkgs/development/embedded/uisp/default.nix b/pkgs/development/embedded/uisp/default.nix
+diff --git a/pkgs/development/interpreters/clisp/default.nix b/pkgs/development/interpreters/clisp/default.nix
+diff --git a/pkgs/development/interpreters/clisp/hg.nix b/pkgs/development/interpreters/clisp/hg.nix
+diff --git a/pkgs/development/interpreters/falcon/default.nix b/pkgs/development/interpreters/falcon/default.nix
+diff --git a/pkgs/development/interpreters/gnu-apl/default.nix b/pkgs/development/interpreters/gnu-apl/default.nix
+diff --git a/pkgs/development/interpreters/io/default.nix b/pkgs/development/interpreters/io/default.nix
+diff --git a/pkgs/development/interpreters/kerf/default.nix b/pkgs/development/interpreters/kerf/default.nix
+diff --git a/pkgs/development/interpreters/love/0.10.nix b/pkgs/development/interpreters/love/0.10.nix
+diff --git a/pkgs/development/interpreters/love/11.nix b/pkgs/development/interpreters/love/11.nix
+diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
+diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+diff --git a/pkgs/development/interpreters/renpy/default.nix b/pkgs/development/interpreters/renpy/default.nix
+diff --git a/pkgs/development/interpreters/spidermonkey/common.nix b/pkgs/development/interpreters/spidermonkey/common.nix
+diff --git a/pkgs/development/interpreters/unicon-lang/default.nix b/pkgs/development/interpreters/unicon-lang/default.nix
+diff --git a/pkgs/development/java-modules/jogl/default.nix b/pkgs/development/java-modules/jogl/default.nix
 diff --git a/pkgs/development/libraries/ace/default.nix b/pkgs/development/libraries/ace/default.nix
-index 2e617ef9e0ad..27e5afddd5e0 100644
---- a/pkgs/development/libraries/ace/default.nix
-+++ b/pkgs/development/libraries/ace/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config libtool ];
-   buildInputs = [ perl ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=format-security"
-   ];
- 
 diff --git a/pkgs/development/libraries/assimp/default.nix b/pkgs/development/libraries/assimp/default.nix
-index ed0476fea642..4e10fd31c0e5 100644
---- a/pkgs/development/libraries/assimp/default.nix
-+++ b/pkgs/development/libraries/assimp/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [ "-DASSIMP_BUILD_ASSIMP_TOOLS=ON" ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=array-bounds"
-   ];
+diff --git a/pkgs/development/libraries/audio/qm-dsp/default.nix b/pkgs/development/libraries/audio/qm-dsp/default.nix
 diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-index 5fb65ffa1811..c72347a2b7d1 100644
---- a/pkgs/development/libraries/aws-sdk-cpp/default.nix
-+++ b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-@@ -105,7 +105,7 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optional (apis != ["*"])
-     "-DBUILD_ONLY=${lib.concatStringsSep ";" apis}";
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # openssl 3 generates several deprecation warnings
-     "-Wno-error=deprecated-declarations"
-   ];
+diff --git a/pkgs/development/libraries/bamf/default.nix b/pkgs/development/libraries/bamf/default.nix
 diff --git a/pkgs/development/libraries/belle-sip/default.nix b/pkgs/development/libraries/belle-sip/default.nix
-index 44e5a4aa2de6..9a64002d83b8 100644
---- a/pkgs/development/libraries/belle-sip/default.nix
-+++ b/pkgs/development/libraries/belle-sip/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-   # Do not build static libraries
-   cmakeFlags = [ "-DENABLE_STATIC=NO" ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=cast-function-type"
-     "-Wno-error=deprecated-declarations"
-     "-Wno-error=format-truncation"
+diff --git a/pkgs/development/libraries/boringssl/default.nix b/pkgs/development/libraries/boringssl/default.nix
+diff --git a/pkgs/development/libraries/bullet/default.nix b/pkgs/development/libraries/bullet/default.nix
 diff --git a/pkgs/development/libraries/bzrtp/default.nix b/pkgs/development/libraries/bzrtp/default.nix
-index 5791924ad14a..dc1d9e7e788b 100644
---- a/pkgs/development/libraries/bzrtp/default.nix
-+++ b/pkgs/development/libraries/bzrtp/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-   # Do not build static libraries
-   cmakeFlags = [ "-DENABLE_STATIC=NO" "-DCMAKE_C_FLAGS=-Wno-error=cast-function-type" ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=stringop-overflow"
-   ];
+diff --git a/pkgs/development/libraries/classads/default.nix b/pkgs/development/libraries/classads/default.nix
+diff --git a/pkgs/development/libraries/clucene-core/2.x.nix b/pkgs/development/libraries/clucene-core/2.x.nix
 diff --git a/pkgs/development/libraries/clucene-core/default.nix b/pkgs/development/libraries/clucene-core/default.nix
-index 7687694d0f68..59b5db69b632 100644
---- a/pkgs/development/libraries/clucene-core/default.nix
-+++ b/pkgs/development/libraries/clucene-core/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
- 
-   patches = [ ./gcc6.patch ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-std=c++11"
-   ];
- 
+diff --git a/pkgs/development/libraries/cpp-hocon/default.nix b/pkgs/development/libraries/cpp-hocon/default.nix
 diff --git a/pkgs/development/libraries/cpp-ipfs-http-client/default.nix b/pkgs/development/libraries/cpp-ipfs-http-client/default.nix
-index 38acb5def4a3..0388dd584cdf 100644
---- a/pkgs/development/libraries/cpp-ipfs-http-client/default.nix
-+++ b/pkgs/development/libraries/cpp-ipfs-http-client/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation {
-   buildInputs = [ curl ];
-   propagatedBuildInputs = [ nlohmann_json ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=range-loop-construct"
-     # Needed with GCC 12
-     "-Wno-error=deprecated-declarations"
+diff --git a/pkgs/development/libraries/cppdb/default.nix b/pkgs/development/libraries/cppdb/default.nix
+diff --git a/pkgs/development/libraries/crc32c/default.nix b/pkgs/development/libraries/crc32c/default.nix
+diff --git a/pkgs/development/libraries/easyloggingpp/default.nix b/pkgs/development/libraries/easyloggingpp/default.nix
+diff --git a/pkgs/development/libraries/ffms/default.nix b/pkgs/development/libraries/ffms/default.nix
 diff --git a/pkgs/development/libraries/flatcc/default.nix b/pkgs/development/libraries/flatcc/default.nix
-index 4f7fc14ee7b5..9928a98e3719 100644
---- a/pkgs/development/libraries/flatcc/default.nix
-+++ b/pkgs/development/libraries/flatcc/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-     "-DCMAKE_BUILD_TYPE=Release"
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=misleading-indentation"
-     "-Wno-error=stringop-overflow"
-   ];
 diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
-index 9f54350e4e22..e509ea79704d 100644
---- a/pkgs/development/libraries/folly/default.nix
-+++ b/pkgs/development/libraries/folly/default.nix
-@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
-   # jemalloc headers are required in include/folly/portability/Malloc.h
-   propagatedBuildInputs = lib.optional stdenv.isLinux jemalloc;
- 
--  NIX_CFLAGS_COMPILE = [ "-DFOLLY_MOBILE=${if follyMobile then "1" else "0"}" "-fpermissive" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-DFOLLY_MOBILE=${if follyMobile then "1" else "0"}" "-fpermissive" ];
-   cmakeFlags = [
-     "-DBUILD_SHARED_LIBS=ON"
- 
+diff --git a/pkgs/development/libraries/gegl/default.nix b/pkgs/development/libraries/gegl/default.nix
+diff --git a/pkgs/development/libraries/geis/default.nix b/pkgs/development/libraries/geis/default.nix
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+diff --git a/pkgs/development/libraries/glm/default.nix b/pkgs/development/libraries/glm/default.nix
+diff --git a/pkgs/development/libraries/gnome-online-accounts/default.nix b/pkgs/development/libraries/gnome-online-accounts/default.nix
+diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
+diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
+diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
+diff --git a/pkgs/development/libraries/gsl/default.nix b/pkgs/development/libraries/gsl/default.nix
 diff --git a/pkgs/development/libraries/gsmlib/default.nix b/pkgs/development/libraries/gsmlib/default.nix
-index f993eeedc33b..190fc1374792 100644
---- a/pkgs/development/libraries/gsmlib/default.nix
-+++ b/pkgs/development/libraries/gsmlib/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ autoreconfHook ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-std=c++14"
-   ];
+diff --git a/pkgs/development/libraries/gtk-frdp/default.nix b/pkgs/development/libraries/gtk-frdp/default.nix
+diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
+diff --git a/pkgs/development/libraries/http-parser/default.nix b/pkgs/development/libraries/http-parser/default.nix
+diff --git a/pkgs/development/libraries/intel-media-driver/default.nix b/pkgs/development/libraries/intel-media-driver/default.nix
 diff --git a/pkgs/development/libraries/iqueue/default.nix b/pkgs/development/libraries/iqueue/default.nix
-index ab873f82c579..33570c8aea5a 100644
---- a/pkgs/development/libraries/iqueue/default.nix
-+++ b/pkgs/development/libraries/iqueue/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ libbsd microsoft_gsl ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=array-parameter"
-     "-Wno-error=misleading-indentation"
+diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
+diff --git a/pkgs/development/libraries/leatherman/default.nix b/pkgs/development/libraries/leatherman/default.nix
+diff --git a/pkgs/development/libraries/libagar/libagar_test.nix b/pkgs/development/libraries/libagar/libagar_test.nix
 diff --git a/pkgs/development/libraries/libbladeRF/default.nix b/pkgs/development/libraries/libbladeRF/default.nix
-index e5e51a447b48..3363ffa35042 100644
---- a/pkgs/development/libraries/libbladeRF/default.nix
-+++ b/pkgs/development/libraries/libbladeRF/default.nix
-@@ -46,7 +46,7 @@ in stdenv.mkDerivation rec {
-     "-DBLADERF_GROUP=bladerf"
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=array-bounds"
-   ];
+diff --git a/pkgs/development/libraries/libcaca/default.nix b/pkgs/development/libraries/libcaca/default.nix
+diff --git a/pkgs/development/libraries/libcamera/default.nix b/pkgs/development/libraries/libcamera/default.nix
 diff --git a/pkgs/development/libraries/libchop/default.nix b/pkgs/development/libraries/libchop/default.nix
-index 22cf5068f393..753911936ee6 100644
---- a/pkgs/development/libraries/libchop/default.nix
-+++ b/pkgs/development/libraries/libchop/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkg-config gperf rpcsvc-proto ];
- 
--  NIX_CFLAGS_COMPILE = [ "-I${libtirpc.dev}/include/tirpc" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${libtirpc.dev}/include/tirpc" ];
-   NIX_LDFLAGS = [ "-ltirpc" ];
- 
-   buildInputs =
 diff --git a/pkgs/development/libraries/libcli/default.nix b/pkgs/development/libraries/libcli/default.nix
-index 6e38c1ab84f1..04bea476d703 100644
---- a/pkgs/development/libraries/libcli/default.nix
-+++ b/pkgs/development/libraries/libcli/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" "AR=${stdenv.cc.targetPrefix}ar" "PREFIX=$(out)" ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=address"
-   ];
+diff --git a/pkgs/development/libraries/libclxclient/default.nix b/pkgs/development/libraries/libclxclient/default.nix
 diff --git a/pkgs/development/libraries/libcutl/default.nix b/pkgs/development/libraries/libcutl/default.nix
-index dca7a6148f22..110e12cf5ef8 100644
---- a/pkgs/development/libraries/libcutl/default.nix
-+++ b/pkgs/development/libraries/libcutl/default.nix
-@@ -28,5 +28,5 @@ stdenv.mkDerivation rec {
-   buildInputs = [ xercesc ];
-   enableParallelBuilding = true;
- 
--  NIX_CFLAGS_COMPILE = [ "-std=c++14" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
- }
+diff --git a/pkgs/development/libraries/libdynd/default.nix b/pkgs/development/libraries/libdynd/default.nix
+diff --git a/pkgs/development/libraries/libe-book/default.nix b/pkgs/development/libraries/libe-book/default.nix
+diff --git a/pkgs/development/libraries/libepoxy/default.nix b/pkgs/development/libraries/libepoxy/default.nix
+diff --git a/pkgs/development/libraries/libfaketime/default.nix b/pkgs/development/libraries/libfaketime/default.nix
+diff --git a/pkgs/development/libraries/libfpx/default.nix b/pkgs/development/libraries/libfpx/default.nix
 diff --git a/pkgs/development/libraries/libgaminggear/default.nix b/pkgs/development/libraries/libgaminggear/default.nix
-index f059d6c73a2f..c8bcddbe7883 100644
---- a/pkgs/development/libraries/libgaminggear/default.nix
-+++ b/pkgs/development/libraries/libgaminggear/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   # https://sourceforge.net/p/libgaminggear/discussion/general/thread/b43a776b3a/
--  NIX_CFLAGS_COMPILE = [ "-I${harfbuzz.dev}/include/harfbuzz" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${harfbuzz.dev}/include/harfbuzz" ];
- 
-   postFixup = ''
-     moveToOutput bin "$bin"
+diff --git a/pkgs/development/libraries/libglvnd/default.nix b/pkgs/development/libraries/libglvnd/default.nix
 diff --git a/pkgs/development/libraries/libicns/default.nix b/pkgs/development/libraries/libicns/default.nix
-index 1df2a8abb82c..21ef0df743cb 100644
---- a/pkgs/development/libraries/libicns/default.nix
-+++ b/pkgs/development/libraries/libicns/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [ libpng openjpeg ];
--  NIX_CFLAGS_COMPILE = [ "-I${openjpeg.dev}/include/${openjpeg.incDir}" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${openjpeg.dev}/include/${openjpeg.incDir}" ];
- 
-   meta = with lib; {
-     description = "Library for manipulation of the Mac OS icns resource format";
+diff --git a/pkgs/development/libraries/libipfix/default.nix b/pkgs/development/libraries/libipfix/default.nix
+diff --git a/pkgs/development/libraries/libiscsi/default.nix b/pkgs/development/libraries/libiscsi/default.nix
+diff --git a/pkgs/development/libraries/libjson-rpc-cpp/default.nix b/pkgs/development/libraries/libjson-rpc-cpp/default.nix
 diff --git a/pkgs/development/libraries/libjson/default.nix b/pkgs/development/libraries/libjson/default.nix
-index 0a1a631a6b93..74ba19541a26 100644
---- a/pkgs/development/libraries/libjson/default.nix
-+++ b/pkgs/development/libraries/libjson/default.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-   patches = [ ./install-fix.patch ];
-   nativeBuildInputs = [ unzip ];
-   makeFlags = [ "prefix=$(out)" ];
--  NIX_CFLAGS_COMPILE = [ "-std=c++11" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-std=c++11" ];
-   preInstall = "mkdir -p $out/lib";
- 
-   meta = with lib; {
+diff --git a/pkgs/development/libraries/liblastfm/default.nix b/pkgs/development/libraries/liblastfm/default.nix
+diff --git a/pkgs/development/libraries/libmemcached/default.nix b/pkgs/development/libraries/libmemcached/default.nix
+diff --git a/pkgs/development/libraries/libomxil-bellagio/default.nix b/pkgs/development/libraries/libomxil-bellagio/default.nix
+diff --git a/pkgs/development/libraries/liboping/default.nix b/pkgs/development/libraries/liboping/default.nix
+diff --git a/pkgs/development/libraries/libpfm/default.nix b/pkgs/development/libraries/libpfm/default.nix
 diff --git a/pkgs/development/libraries/libpulsar/default.nix b/pkgs/development/libraries/libpulsar/default.nix
-index 76e379b45a6e..11a146c62b95 100644
---- a/pkgs/development/libraries/libpulsar/default.nix
-+++ b/pkgs/development/libraries/libpulsar/default.nix
-@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
-     ++ defaultOptionals;
- 
-   # Needed for GCC on Linux
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=return-type" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-error=return-type" ];
- 
-   cmakeFlags = [
-     "-DBUILD_TESTS=${enableCmakeFeature gtestSupport}"
 diff --git a/pkgs/development/libraries/librsb/default.nix b/pkgs/development/libraries/librsb/default.nix
-index cc80655c1f99..a656d6a33899 100644
---- a/pkgs/development/libraries/librsb/default.nix
-+++ b/pkgs/development/libraries/librsb/default.nix
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   # Ensure C/Fortran code is position-independent.
--  NIX_CFLAGS_COMPILE = [ "-fPIC" "-Ofast" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-fPIC" "-Ofast" ];
-   FCFLAGS = [ "-fPIC" "-Ofast" ];
- 
-   enableParallelBuilding = true;
+diff --git a/pkgs/development/libraries/libsoundio/default.nix b/pkgs/development/libraries/libsoundio/default.nix
+diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
+diff --git a/pkgs/development/libraries/libtomcrypt/default.nix b/pkgs/development/libraries/libtomcrypt/default.nix
+diff --git a/pkgs/development/libraries/libtommath/default.nix b/pkgs/development/libraries/libtommath/default.nix
+diff --git a/pkgs/development/libraries/libunique/default.nix b/pkgs/development/libraries/libunique/default.nix
 diff --git a/pkgs/development/libraries/libvirt-glib/default.nix b/pkgs/development/libraries/libvirt-glib/default.nix
-index 566a1c1b83fa..8c8ce4f88606 100644
---- a/pkgs/development/libraries/libvirt-glib/default.nix
-+++ b/pkgs/development/libraries/libvirt-glib/default.nix
-@@ -71,7 +71,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   # https://gitlab.com/libvirt/libvirt-glib/-/issues/4
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=pointer-sign" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-error=pointer-sign" ];
- 
-   meta = with lib; {
-     description = "Library for working with virtual machines";
+diff --git a/pkgs/development/libraries/libwhereami/default.nix b/pkgs/development/libraries/libwhereami/default.nix
+diff --git a/pkgs/development/libraries/libwps/default.nix b/pkgs/development/libraries/libwps/default.nix
 diff --git a/pkgs/development/libraries/libxkbcommon/libxkbcommon_7.nix b/pkgs/development/libraries/libxkbcommon/libxkbcommon_7.nix
-index 3997ceb623f3..5095b06b9cd9 100644
---- a/pkgs/development/libraries/libxkbcommon/libxkbcommon_7.nix
-+++ b/pkgs/development/libraries/libxkbcommon/libxkbcommon_7.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     "--with-x-locale-root=${libX11.out}/share/X11/locale"
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=array-bounds"
-   ];
 diff --git a/pkgs/development/libraries/loki/default.nix b/pkgs/development/libraries/loki/default.nix
-index cfb2ccf9ae6e..bb275b38b8c2 100644
---- a/pkgs/development/libraries/loki/default.nix
-+++ b/pkgs/development/libraries/loki/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-     make build-shared
-   '';
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-std=c++11"
-   ];
- 
+diff --git a/pkgs/development/libraries/mapbox-gl-native/default.nix b/pkgs/development/libraries/mapbox-gl-native/default.nix
+diff --git a/pkgs/development/libraries/maplibre-gl-native/default.nix b/pkgs/development/libraries/maplibre-gl-native/default.nix
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+diff --git a/pkgs/development/libraries/mp4v2/default.nix b/pkgs/development/libraries/mp4v2/default.nix
+diff --git a/pkgs/development/libraries/mps/default.nix b/pkgs/development/libraries/mps/default.nix
 diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
-index e1b6abc5b253..7384413d7719 100644
---- a/pkgs/development/libraries/nss/generic.nix
-+++ b/pkgs/development/libraries/nss/generic.nix
-@@ -103,7 +103,7 @@ stdenv.mkDerivation rec {
-       runHook postBuild
-     '';
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error"
-     "-DNIX_NSS_LIBDIR=\"${placeholder "out"}/lib/\""
-   ] ++ lib.optionals stdenv.hostPlatform.is64bit [
+diff --git a/pkgs/development/libraries/ntrack/default.nix b/pkgs/development/libraries/ntrack/default.nix
 diff --git a/pkgs/development/libraries/octomap/default.nix b/pkgs/development/libraries/octomap/default.nix
-index 5a2064eb595d..8326fe53da7a 100644
---- a/pkgs/development/libraries/octomap/default.nix
-+++ b/pkgs/development/libraries/octomap/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=deprecated-declarations"
-   ];
 diff --git a/pkgs/development/libraries/opae/default.nix b/pkgs/development/libraries/opae/default.nix
-index 4e9e4d79dd2f..e28d8763b330 100644
---- a/pkgs/development/libraries/opae/default.nix
-+++ b/pkgs/development/libraries/opae/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
- 
-   doCheck = false;
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=format-truncation"
-     "-Wno-error=address-of-packed-member"
-     "-Wno-array-bounds"
+diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
+diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+diff --git a/pkgs/development/libraries/opencv/default.nix b/pkgs/development/libraries/opencv/default.nix
 diff --git a/pkgs/development/libraries/opendbx/default.nix b/pkgs/development/libraries/opendbx/default.nix
-index ce8064cdc1eb..f96032825e1d 100644
---- a/pkgs/development/libraries/opendbx/default.nix
-+++ b/pkgs/development/libraries/opendbx/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ readline libmysqlclient postgresql sqlite ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-std=c++14"
-   ];
 diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
-index ad4654d88b3e..7b79f7d40e03 100644
---- a/pkgs/development/libraries/openldap/default.nix
-+++ b/pkgs/development/libraries/openldap/default.nix
-@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
-     "ac_cv_func_memcmp_working=yes"
-   ] ++ lib.optional stdenv.isFreeBSD "--with-pic";
- 
--  NIX_CFLAGS_COMPILE = [ "-DLDAPI_SOCK=\"/run/openldap/ldapi\"" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-DLDAPI_SOCK=\"/run/openldap/ldapi\"" ];
- 
-   makeFlags= [
-     "CC=${stdenv.cc.targetPrefix}cc"
 diff --git a/pkgs/development/libraries/opensaml-cpp/default.nix b/pkgs/development/libraries/opensaml-cpp/default.nix
-index 1f4ad96c2977..28af08b3d430 100644
---- a/pkgs/development/libraries/opensaml-cpp/default.nix
-+++ b/pkgs/development/libraries/opensaml-cpp/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [ "--with-xmltooling=${xml-tooling-c}" ];
- 
--  NIX_CFLAGS_COMPILE = [ "-std=c++14" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
- 
-   enableParallelBuilding = true;
- 
+diff --git a/pkgs/development/libraries/ortp/default.nix b/pkgs/development/libraries/ortp/default.nix
+diff --git a/pkgs/development/libraries/phonon/backends/gstreamer.nix b/pkgs/development/libraries/phonon/backends/gstreamer.nix
+diff --git a/pkgs/development/libraries/phonon/default.nix b/pkgs/development/libraries/phonon/default.nix
+diff --git a/pkgs/development/libraries/physics/cernlib/default.nix b/pkgs/development/libraries/physics/cernlib/default.nix
+diff --git a/pkgs/development/libraries/physics/nlojet/default.nix b/pkgs/development/libraries/physics/nlojet/default.nix
 diff --git a/pkgs/development/libraries/pipewire/0.2.nix b/pkgs/development/libraries/pipewire/0.2.nix
-index 422bcb3e675b..1929f59bfa27 100644
---- a/pkgs/development/libraries/pipewire/0.2.nix
-+++ b/pkgs/development/libraries/pipewire/0.2.nix
-@@ -31,7 +31,7 @@ in stdenv.mkDerivation rec {
-   # Workaround build on gcc-10+ and clang11+:
-   #  spa/plugins/bluez5/libspa-bluez5.so.p/bluez5-monitor.c.o:(.bss+0x0):
-   #    multiple definition of `spa_a2dp_sink_factory'
--  NIX_CFLAGS_COMPILE = [ "-fcommon" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-fcommon" ];
- 
-   mesonFlags = [
-     "-Ddocs=true"
+diff --git a/pkgs/development/libraries/pmdk/default.nix b/pkgs/development/libraries/pmdk/default.nix
 diff --git a/pkgs/development/libraries/poly2tri-c/default.nix b/pkgs/development/libraries/poly2tri-c/default.nix
-index cdfd376add1c..d2c5f7383caa 100644
---- a/pkgs/development/libraries/poly2tri-c/default.nix
-+++ b/pkgs/development/libraries/poly2tri-c/default.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-     glib
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "--std=gnu99"
-     "-Wno-error"
-   ];
+diff --git a/pkgs/development/libraries/portaudio/default.nix b/pkgs/development/libraries/portaudio/default.nix
+diff --git a/pkgs/development/libraries/precice/default.nix b/pkgs/development/libraries/precice/default.nix
 diff --git a/pkgs/development/libraries/prime-server/default.nix b/pkgs/development/libraries/prime-server/default.nix
-index 4f30a9f005c9..61c027368649 100644
---- a/pkgs/development/libraries/prime-server/default.nix
-+++ b/pkgs/development/libraries/prime-server/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ curl zeromq czmq libsodium ];
- 
-   # https://github.com/kevinkreiser/prime_server/issues/95
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=unused-variable" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-error=unused-variable" ];
- 
-   meta = with lib; {
-     description = "Non-blocking (web)server API for distributed computing and SOA based on zeromq";
+diff --git a/pkgs/development/libraries/prometheus-client-c/default.nix b/pkgs/development/libraries/prometheus-client-c/default.nix
+diff --git a/pkgs/development/libraries/qoauth/default.nix b/pkgs/development/libraries/qoauth/default.nix
+diff --git a/pkgs/development/libraries/qt-4.x/4.8/default.nix b/pkgs/development/libraries/qt-4.x/4.8/default.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qt3d.nix b/pkgs/development/libraries/qt-5/modules/qt3d.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtserialport.nix b/pkgs/development/libraries/qt-5/modules/qtserialport.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qttools.nix b/pkgs/development/libraries/qt-5/modules/qttools.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
 diff --git a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-index cc2644edd4e6..e67d7e5d34d3 100644
---- a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-@@ -35,7 +35,7 @@ qtModule {
-       "-DMACOS_FORCE_SYSTEM_XML_LIBRARIES=OFF"
-     ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # with gcc7 this warning blows the log over Hydra's limit
-     "-Wno-expansion-to-defined"
-   ]
+diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix
+diff --git a/pkgs/development/libraries/qt-6/modules/qtquick3dphysics.nix b/pkgs/development/libraries/qt-6/modules/qtquick3dphysics.nix
 diff --git a/pkgs/development/libraries/qt-6/modules/qttools.nix b/pkgs/development/libraries/qt-6/modules/qttools.nix
-index 16a7fc0c89d3..194ec130f939 100644
---- a/pkgs/development/libraries/qt-6/modules/qttools.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qttools.nix
-@@ -14,7 +14,7 @@ qtModule {
-   patches = [
-     ../patches/qttools-paths.patch
-   ];
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-DNIX_OUTPUT_DEV=\"${placeholder "dev"}\""
-   ];
- 
+diff --git a/pkgs/development/libraries/rdkafka/default.nix b/pkgs/development/libraries/rdkafka/default.nix
+diff --git a/pkgs/development/libraries/rlottie/default.nix b/pkgs/development/libraries/rlottie/default.nix
+diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
 diff --git a/pkgs/development/libraries/roctracer/default.nix b/pkgs/development/libraries/roctracer/default.nix
-index 74d32f443062..c235efa6ff49 100644
---- a/pkgs/development/libraries/roctracer/default.nix
-+++ b/pkgs/development/libraries/roctracer/default.nix
-@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DCMAKE_INSTALL_INCLUDEDIR=include"
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=array-bounds"
-   ];
 diff --git a/pkgs/development/libraries/science/math/nccl/default.nix b/pkgs/development/libraries/science/math/nccl/default.nix
-index 34c18cde23c5..6d5f54288d09 100644
---- a/pkgs/development/libraries/science/math/nccl/default.nix
-+++ b/pkgs/development/libraries/science/math/nccl/default.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-     addOpenGLRunpath $out/lib/lib*.so
-   '';
- 
--  NIX_CFLAGS_COMPILE = [ "-Wno-unused-function" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-unused-function" ];
- 
-   enableParallelBuilding = true;
- 
+diff --git a/pkgs/development/libraries/science/math/osi/default.nix b/pkgs/development/libraries/science/math/osi/default.nix
+diff --git a/pkgs/development/libraries/science/math/suitesparse/4.4.nix b/pkgs/development/libraries/science/math/suitesparse/4.4.nix
 diff --git a/pkgs/development/libraries/shibboleth-sp/default.nix b/pkgs/development/libraries/shibboleth-sp/default.nix
-index 5dd997352f13..fa0d6b8bcb63 100644
---- a/pkgs/development/libraries/shibboleth-sp/default.nix
-+++ b/pkgs/development/libraries/shibboleth-sp/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-     "--with-fastcgi"
-   ];
- 
--  NIX_CFLAGS_COMPILE = [ "-std=c++14" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
- 
-   enableParallelBuilding = true;
- 
 diff --git a/pkgs/development/libraries/smesh/default.nix b/pkgs/development/libraries/smesh/default.nix
-index 0181977873a9..ddbdc47169ca 100644
---- a/pkgs/development/libraries/smesh/default.nix
-+++ b/pkgs/development/libraries/smesh/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake ninja ];
-   buildInputs = [ opencascade ] ++ lib.optionals stdenv.isDarwin [ Cocoa ];
- 
--  NIX_CFLAGS_COMPILE = [ "-std=c++11" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-std=c++11" ];
- 
-   meta = with lib; {
-     description = "Extension to OCE providing advanced meshing features";
+diff --git a/pkgs/development/libraries/spdk/default.nix b/pkgs/development/libraries/spdk/default.nix
+diff --git a/pkgs/development/libraries/speech-tools/default.nix b/pkgs/development/libraries/speech-tools/default.nix
+diff --git a/pkgs/development/libraries/spice/default.nix b/pkgs/development/libraries/spice/default.nix
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
 diff --git a/pkgs/development/libraries/swiftshader/default.nix b/pkgs/development/libraries/swiftshader/default.nix
-index 28aabc03682b..424ff7bff930 100644
---- a/pkgs/development/libraries/swiftshader/default.nix
-+++ b/pkgs/development/libraries/swiftshader/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake python3 jq ];
-   buildInputs = [ libX11 libXext zlib ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=array-bounds"
-     "-Wno-error=uninitialized"
+diff --git a/pkgs/development/libraries/tinyxml/2.6.2.nix b/pkgs/development/libraries/tinyxml/2.6.2.nix
+diff --git a/pkgs/development/libraries/ucl/default.nix b/pkgs/development/libraries/ucl/default.nix
 diff --git a/pkgs/development/libraries/uri/default.nix b/pkgs/development/libraries/uri/default.nix
-index 6189fcf016de..2434e2878ef7 100644
---- a/pkgs/development/libraries/uri/default.nix
-+++ b/pkgs/development/libraries/uri/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     sha256 = "148361pixrm94q6v04k13s1msa04bx9yc3djb0lxpa7dlw19vhcd";
-   };
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=parentheses"
-     # Needed with GCC 12
-     "-Wno-error=deprecated-declarations"
+diff --git a/pkgs/development/libraries/ustr/default.nix b/pkgs/development/libraries/ustr/default.nix
+diff --git a/pkgs/development/libraries/v8/8_x.nix b/pkgs/development/libraries/v8/8_x.nix
+diff --git a/pkgs/development/libraries/v8/default.nix b/pkgs/development/libraries/v8/default.nix
+diff --git a/pkgs/development/libraries/vaapi-intel-hybrid/default.nix b/pkgs/development/libraries/vaapi-intel-hybrid/default.nix
+diff --git a/pkgs/development/libraries/vigra/default.nix b/pkgs/development/libraries/vigra/default.nix
+diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
+diff --git a/pkgs/development/libraries/wxwidgets/wxmac30.nix b/pkgs/development/libraries/wxwidgets/wxmac30.nix
 diff --git a/pkgs/development/libraries/xml-tooling-c/default.nix b/pkgs/development/libraries/xml-tooling-c/default.nix
-index 39e25241c943..6ceb58065f22 100644
---- a/pkgs/development/libraries/xml-tooling-c/default.nix
-+++ b/pkgs/development/libraries/xml-tooling-c/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ boost curl openssl log4shib xercesc xml-security-c ];
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
- 
--  NIX_CFLAGS_COMPILE = [ "-std=c++14" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
- 
-   enableParallelBuilding = true;
- 
+diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
 diff --git a/pkgs/development/misc/msp430/mspds/default.nix b/pkgs/development/misc/msp430/mspds/default.nix
-index ec0ac507a46d..c8116fa596f5 100644
---- a/pkgs/development/misc/msp430/mspds/default.nix
-+++ b/pkgs/development/misc/msp430/mspds/default.nix
-@@ -25,7 +25,7 @@ in stdenv.mkDerivation {
-   libName = "libmsp430${stdenv.hostPlatform.extensions.sharedLibrary}";
-   makeFlags = [ "OUTPUT=$(libName)" "HIDOBJ=" ];
-   NIX_LDFLAGS = [ "-lpugixml" "-lhidapi${hidapiDriver}" ];
--  NIX_CFLAGS_COMPILE = [ "-I${hidapi}/include/hidapi" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${hidapi}/include/hidapi" ];
- 
-   patches = [ ./bsl430.patch ];
- 
+diff --git a/pkgs/development/mobile/webos/novacomd.nix b/pkgs/development/mobile/webos/novacomd.nix
+diff --git a/pkgs/development/mobile/xpwn/default.nix b/pkgs/development/mobile/xpwn/default.nix
+diff --git a/pkgs/development/ocaml-modules/curses/default.nix b/pkgs/development/ocaml-modules/curses/default.nix
+diff --git a/pkgs/development/ocaml-modules/eigen/default.nix b/pkgs/development/ocaml-modules/eigen/default.nix
+diff --git a/pkgs/development/ocaml-modules/lablgtk/default.nix b/pkgs/development/ocaml-modules/lablgtk/default.nix
+diff --git a/pkgs/development/ocaml-modules/num/default.nix b/pkgs/development/ocaml-modules/num/default.nix
+diff --git a/pkgs/development/pharo/vm/build-vm-legacy.nix b/pkgs/development/pharo/vm/build-vm-legacy.nix
+diff --git a/pkgs/development/pharo/vm/build-vm.nix b/pkgs/development/pharo/vm/build-vm.nix
+diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
+diff --git a/pkgs/development/python-modules/cld2-cffi/default.nix b/pkgs/development/python-modules/cld2-cffi/default.nix
+diff --git a/pkgs/development/python-modules/datatable/default.nix b/pkgs/development/python-modules/datatable/default.nix
+diff --git a/pkgs/development/python-modules/kivy/default.nix b/pkgs/development/python-modules/kivy/default.nix
+diff --git a/pkgs/development/python-modules/kiwisolver/default.nix b/pkgs/development/python-modules/kiwisolver/default.nix
+diff --git a/pkgs/development/python-modules/levenshtein/default.nix b/pkgs/development/python-modules/levenshtein/default.nix
+diff --git a/pkgs/development/python-modules/mayavi/default.nix b/pkgs/development/python-modules/mayavi/default.nix
+diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+diff --git a/pkgs/development/python-modules/pivy/default.nix b/pkgs/development/python-modules/pivy/default.nix
+diff --git a/pkgs/development/python-modules/py3exiv2/default.nix b/pkgs/development/python-modules/py3exiv2/default.nix
+diff --git a/pkgs/development/python-modules/pyscard/default.nix b/pkgs/development/python-modules/pyscard/default.nix
+diff --git a/pkgs/development/python-modules/pyside2/default.nix b/pkgs/development/python-modules/pyside2/default.nix
 diff --git a/pkgs/development/python-modules/pystemmer/default.nix b/pkgs/development/python-modules/pystemmer/default.nix
-index dd258c380c6f..8d19494885de 100644
---- a/pkgs/development/python-modules/pystemmer/default.nix
-+++ b/pkgs/development/python-modules/pystemmer/default.nix
-@@ -44,7 +44,7 @@ buildPythonPackage rec {
-     export PYSTEMMER_SYSTEM_LIBSTEMMER="${lib.getDev libstemmer}/include"
-   '';
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-I${lib.getDev libstemmer}/include"
-   ];
- 
+diff --git a/pkgs/development/python-modules/rapidfuzz/default.nix b/pkgs/development/python-modules/rapidfuzz/default.nix
 diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-index 8cd3231bea07..6008bf405c2f 100644
---- a/pkgs/development/python-modules/tensorflow/default.nix
-+++ b/pkgs/development/python-modules/tensorflow/default.nix
-@@ -317,7 +317,7 @@ let
-     '';
- 
-     # https://github.com/tensorflow/tensorflow/pull/39470
--    NIX_CFLAGS_COMPILE = [ "-Wno-stringop-truncation" ];
-+    NIX_CFLAGS_COMPILE = toString [ "-Wno-stringop-truncation" ];
- 
-     preConfigure = let
-       opt_flags = []
+diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+diff --git a/pkgs/development/python-modules/vmprof/default.nix b/pkgs/development/python-modules/vmprof/default.nix
+diff --git a/pkgs/development/python2-modules/pygtk/default.nix b/pkgs/development/python2-modules/pygtk/default.nix
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+diff --git a/pkgs/development/r-modules/generic-builder.nix b/pkgs/development/r-modules/generic-builder.nix
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
+diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
 diff --git a/pkgs/development/tools/ashpd-demo/default.nix b/pkgs/development/tools/ashpd-demo/default.nix
-index f8e1a36a993e..01f1d5d8c2c9 100644
---- a/pkgs/development/tools/ashpd-demo/default.nix
-+++ b/pkgs/development/tools/ashpd-demo/default.nix
-@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
- 
-   # FIXME: workaround for Pipewire 0.3.64 deprecated API change, remove when fixed upstream
-   # https://gitlab.freedesktop.org/pipewire/pipewire-rs/-/issues/55
--  NIX_CFLAGS_COMPILE = [ "-DPW_ENABLE_DEPRECATED" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-DPW_ENABLE_DEPRECATED" ];
- 
-   passthru = {
-     updateScript = nix-update-script { };
+diff --git a/pkgs/development/tools/documentation/doxygen/default.nix b/pkgs/development/tools/documentation/doxygen/default.nix
+diff --git a/pkgs/development/tools/literate-programming/nuweb/default.nix b/pkgs/development/tools/literate-programming/nuweb/default.nix
+diff --git a/pkgs/development/tools/misc/binutils/2.38/default.nix b/pkgs/development/tools/misc/binutils/2.38/default.nix
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
 diff --git a/pkgs/development/tools/misc/dbench/default.nix b/pkgs/development/tools/misc/dbench/default.nix
-index 78b743ef9f1b..4e390ac06f03 100644
---- a/pkgs/development/tools/misc/dbench/default.nix
-+++ b/pkgs/development/tools/misc/dbench/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ autoconf rpcsvc-proto ];
-   buildInputs = [ popt zlib libtirpc ];
--  NIX_CFLAGS_COMPILE = [ "-I${libtirpc.dev}/include/tirpc" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${libtirpc.dev}/include/tirpc" ];
-   NIX_LDFLAGS = [ "-ltirpc" ];
- 
-   patches = [
+diff --git a/pkgs/development/tools/misc/ddd/default.nix b/pkgs/development/tools/misc/ddd/default.nix
+diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+diff --git a/pkgs/development/tools/misc/hydra/unstable.nix b/pkgs/development/tools/misc/hydra/unstable.nix
+diff --git a/pkgs/development/tools/misc/indent/default.nix b/pkgs/development/tools/misc/indent/default.nix
 diff --git a/pkgs/development/tools/misc/intel-gpu-tools/default.nix b/pkgs/development/tools/misc/intel-gpu-tools/default.nix
-index 40cf1e14e94d..8483e72827b0 100644
---- a/pkgs/development/tools/misc/intel-gpu-tools/default.nix
-+++ b/pkgs/development/tools/misc/intel-gpu-tools/default.nix
-@@ -82,7 +82,7 @@ stdenv.mkDerivation rec {
-     liboping
-   ];
- 
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=array-bounds" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-error=array-bounds" ];
- 
-   preConfigure = ''
-     patchShebangs tests man
+diff --git a/pkgs/development/tools/misc/kconfig-frontends/default.nix b/pkgs/development/tools/misc/kconfig-frontends/default.nix
+diff --git a/pkgs/development/tools/misc/rocgdb/default.nix b/pkgs/development/tools/misc/rocgdb/default.nix
+diff --git a/pkgs/development/tools/misc/tcptrack/default.nix b/pkgs/development/tools/misc/tcptrack/default.nix
 diff --git a/pkgs/development/tools/misc/xxdiff/default.nix b/pkgs/development/tools/misc/xxdiff/default.nix
-index c187ad42c0e9..58fa8dc6f8c3 100644
---- a/pkgs/development/tools/misc/xxdiff/default.nix
-+++ b/pkgs/development/tools/misc/xxdiff/default.nix
-@@ -20,7 +20,7 @@ mkDerivation rec {
-   dontUseQmakeConfigure = true;
- 
-   # c++11 and above is needed for building with Qt 5.9+
--  NIX_CFLAGS_COMPILE = [ "-std=c++14" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
- 
-   sourceRoot = "source/src";
- 
+diff --git a/pkgs/development/tools/mmixware/default.nix b/pkgs/development/tools/mmixware/default.nix
+diff --git a/pkgs/development/tools/mold/default.nix b/pkgs/development/tools/mold/default.nix
+diff --git a/pkgs/development/tools/parsing/ragel/default.nix b/pkgs/development/tools/parsing/ragel/default.nix
 diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
-index 60a45f606f6b..e1bac06b9f69 100644
---- a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
-+++ b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
-@@ -1383,7 +1383,7 @@ lib.composeManyExtensions [
-       openexr = super.openexr.overridePythonAttrs (
-         old: {
-           buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.openexr pkgs.ilmbase ];
--          NIX_CFLAGS_COMPILE = [ "-I${pkgs.openexr.dev}/include/OpenEXR" "-I${pkgs.ilmbase.dev}/include/OpenEXR" ];
-+          NIX_CFLAGS_COMPILE = toString [ "-I${pkgs.openexr.dev}/include/OpenEXR" "-I${pkgs.ilmbase.dev}/include/OpenEXR" ];
-         }
-       );
- 
 diff --git a/pkgs/development/tools/profiling/systemtap/default.nix b/pkgs/development/tools/profiling/systemtap/default.nix
-index 8799fbd62d39..c47fd1604d26 100644
---- a/pkgs/development/tools/profiling/systemtap/default.nix
-+++ b/pkgs/development/tools/profiling/systemtap/default.nix
-@@ -19,7 +19,7 @@ let
-     nativeBuildInputs = [ pkg-config cpio python3 python3.pkgs.setuptools ];
-     buildInputs = [ elfutils gettext ];
-     enableParallelBuilding = true;
--    NIX_CFLAGS_COMPILE = [ "-Wno-error=deprecated-declarations" ]; # Needed with GCC 12
-+    NIX_CFLAGS_COMPILE = toString [ "-Wno-error=deprecated-declarations" ]; # Needed with GCC 12
-   };
- 
-   ## a kernel build dir as expected by systemtap
+diff --git a/pkgs/development/tools/py-spy/default.nix b/pkgs/development/tools/py-spy/default.nix
+diff --git a/pkgs/development/tools/shadered/default.nix b/pkgs/development/tools/shadered/default.nix
+diff --git a/pkgs/development/tools/tora/default.nix b/pkgs/development/tools/tora/default.nix
 diff --git a/pkgs/development/tools/tracy/default.nix b/pkgs/development/tools/tracy/default.nix
-index 210700fb8c30..5b5aac2d03c1 100644
---- a/pkgs/development/tools/tracy/default.nix
-+++ b/pkgs/development/tools/tracy/default.nix
-@@ -21,7 +21,7 @@ in stdenv.mkDerivation rec {
-     ++ lib.optionals stdenv.isDarwin [ Carbon AppKit freetype ]
-     ++ lib.optionals stdenv.isLinux [ gtk3 tbb dbus ];
- 
--  NIX_CFLAGS_COMPILE = [ ]
-+  NIX_CFLAGS_COMPILE = toString [ ]
-     # Apple's compiler finds a format string security error on
-     # ../../../server/TracyView.cpp:649:34, preventing building.
-     ++ lib.optional stdenv.isDarwin "-Wno-format-security"
 diff --git a/pkgs/development/tools/wlcs/default.nix b/pkgs/development/tools/wlcs/default.nix
-index 4ec4403987a3..3b27d1bbca6f 100644
---- a/pkgs/development/tools/wlcs/default.nix
-+++ b/pkgs/development/tools/wlcs/default.nix
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
-     wayland
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=maybe-uninitialized"
-   ];
+diff --git a/pkgs/development/tools/xcbuild/default.nix b/pkgs/development/tools/xcbuild/default.nix
+diff --git a/pkgs/development/web/kore/default.nix b/pkgs/development/web/kore/default.nix
+diff --git a/pkgs/development/web/wml/default.nix b/pkgs/development/web/wml/default.nix
+diff --git a/pkgs/games/0ad/game.nix b/pkgs/games/0ad/game.nix
+diff --git a/pkgs/games/0verkill/default.nix b/pkgs/games/0verkill/default.nix
 diff --git a/pkgs/games/azimuth/default.nix b/pkgs/games/azimuth/default.nix
-index 301fa231122d..16e8f1adf0f9 100644
---- a/pkgs/games/azimuth/default.nix
-+++ b/pkgs/games/azimuth/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ which ];
-   buildInputs = [ SDL ];
- 
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=maybe-uninitialized" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-error=maybe-uninitialized" ];
- 
-   preConfigure = ''
-     substituteInPlace data/azimuth.desktop \
 diff --git a/pkgs/games/blobwars/default.nix b/pkgs/games/blobwars/default.nix
-index b99c9f2b8e36..aea42471999c 100644
---- a/pkgs/games/blobwars/default.nix
-+++ b/pkgs/games/blobwars/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkg-config gettext ];
-   buildInputs = [ SDL2 SDL2_image SDL2_mixer SDL2_net SDL2_ttf zlib ];
--  NIX_CFLAGS_COMPILE = [ "-Wno-error" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-error" ];
- 
-   makeFlags = [ "PREFIX=$(out)" "RELEASE=1" ];
- 
+diff --git a/pkgs/games/btanks/default.nix b/pkgs/games/btanks/default.nix
 diff --git a/pkgs/games/cataclysm-dda/stable.nix b/pkgs/games/cataclysm-dda/stable.nix
-index da84422308cc..32b233fffb0e 100644
---- a/pkgs/games/cataclysm-dda/stable.nix
-+++ b/pkgs/games/cataclysm-dda/stable.nix
-@@ -44,7 +44,7 @@ let
-       "VERSION=${version}"
-     ];
- 
--    NIX_CFLAGS_COMPILE = [
-+    NIX_CFLAGS_COMPILE = toString [
-       # Needed with GCC 12
-       "-Wno-error=array-bounds"
-     ];
 diff --git a/pkgs/games/cdogs-sdl/default.nix b/pkgs/games/cdogs-sdl/default.nix
-index a4943187dd69..c551a36a35dc 100644
---- a/pkgs/games/cdogs-sdl/default.nix
-+++ b/pkgs/games/cdogs-sdl/default.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-     "-DCMAKE_C_FLAGS=-Wno-error=array-bounds"
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=stringop-overflow"
-   ];
 diff --git a/pkgs/games/dxx-rebirth/default.nix b/pkgs/games/dxx-rebirth/default.nix
-index f949cf69835d..fed36b682cfe 100644
---- a/pkgs/games/dxx-rebirth/default.nix
-+++ b/pkgs/games/dxx-rebirth/default.nix
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
- 
-   sconsFlags = [ "sdl2=1" ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-Wno-format-nonliteral"
-     "-Wno-format-truncation"
-   ];
+diff --git a/pkgs/games/eboard/default.nix b/pkgs/games/eboard/default.nix
+diff --git a/pkgs/games/egoboo/default.nix b/pkgs/games/egoboo/default.nix
+diff --git a/pkgs/games/garden-of-coloured-lights/default.nix b/pkgs/games/garden-of-coloured-lights/default.nix
+diff --git a/pkgs/games/gargoyle/default.nix b/pkgs/games/gargoyle/default.nix
 diff --git a/pkgs/games/gimx/default.nix b/pkgs/games/gimx/default.nix
-index 410228c4f02f..38347b23522a 100644
---- a/pkgs/games/gimx/default.nix
-+++ b/pkgs/games/gimx/default.nix
-@@ -39,7 +39,7 @@ in stdenv.mkDerivation rec {
- 
-   makeFlags = [ "build-core" ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=address"
-     "-Wno-error=deprecated-declarations"
 diff --git a/pkgs/games/iortcw/sp.nix b/pkgs/games/iortcw/sp.nix
-index ba8a4dd10bd3..f192538e30b6 100644
---- a/pkgs/games/iortcw/sp.nix
-+++ b/pkgs/games/iortcw/sp.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-   ];
-   nativeBuildInputs = [ makeWrapper ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-I${SDL2.dev}/include/SDL2"
-     "-I${opusfile.dev}/include/opus"
-   ];
+diff --git a/pkgs/games/ivan/default.nix b/pkgs/games/ivan/default.nix
 diff --git a/pkgs/games/keeperrl/default.nix b/pkgs/games/keeperrl/default.nix
-index 94eeb46376a6..ca4e1ee4e8a8 100644
---- a/pkgs/games/keeperrl/default.nix
-+++ b/pkgs/games/keeperrl/default.nix
-@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
-     openal curl libogg libvorbis libtheora SDL2 SDL2_image zlib clang
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-I${SDL2.dev}/include/SDL2"
-   ];
- 
+diff --git a/pkgs/games/lincity/default.nix b/pkgs/games/lincity/default.nix
 diff --git a/pkgs/games/liquidwar/5.nix b/pkgs/games/liquidwar/5.nix
-index eab7941cbd1c..ef7a42f0829c 100644
---- a/pkgs/games/liquidwar/5.nix
-+++ b/pkgs/games/liquidwar/5.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
- 
-   hardeningDisable = [ "format" ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Workaround build failure on -fno-common toolchains like upstream
-     # gcc-10. Otherwise build fails as:
-     #   ld: random.o:(.bss+0x0): multiple definition of `LW_RANDOM_ON'; game.o:(.bss+0x4): first defined here
+diff --git a/pkgs/games/liquidwar/default.nix b/pkgs/games/liquidwar/default.nix
+diff --git a/pkgs/games/macopix/default.nix b/pkgs/games/macopix/default.nix
+diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
+diff --git a/pkgs/games/npush/default.nix b/pkgs/games/npush/default.nix
+diff --git a/pkgs/games/openlierox/default.nix b/pkgs/games/openlierox/default.nix
+diff --git a/pkgs/games/openmw/tes3mp.nix b/pkgs/games/openmw/tes3mp.nix
 diff --git a/pkgs/games/openrct2/default.nix b/pkgs/games/openrct2/default.nix
-index 10914d410774..e04e93403d30 100644
---- a/pkgs/games/openrct2/default.nix
-+++ b/pkgs/games/openrct2/default.nix
-@@ -94,7 +94,7 @@ stdenv.mkDerivation {
-     "-DDOWNLOAD_TITLE_SEQUENCES=OFF"
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=maybe-uninitialized"
-   ];
 diff --git a/pkgs/games/opensupaplex/default.nix b/pkgs/games/opensupaplex/default.nix
-index dc5d9aae690c..fdf3bd4b36db 100644
---- a/pkgs/games/opensupaplex/default.nix
-+++ b/pkgs/games/opensupaplex/default.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-DFILE_DATA_PATH=${placeholder "out"}/lib/opensupaplex"
-     "-DFILE_FHS_XDG_DIRS"
-   ];
 diff --git a/pkgs/games/pinball/default.nix b/pkgs/games/pinball/default.nix
-index b7abf1dac8cb..9b1cd7477b36 100644
---- a/pkgs/games/pinball/default.nix
-+++ b/pkgs/games/pinball/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     "--with-sdl-prefix=${lib.getDev SDL}"
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-I${lib.getDev SDL_image}/include/SDL"
-     "-I${lib.getDev SDL_mixer}/include/SDL"
-   ];
+diff --git a/pkgs/games/pokerth/default.nix b/pkgs/games/pokerth/default.nix
+diff --git a/pkgs/games/quake3/quake3e/default.nix b/pkgs/games/quake3/quake3e/default.nix
 diff --git a/pkgs/games/rott/default.nix b/pkgs/games/rott/default.nix
-index 131745ac03eb..b2f20cfe2596 100644
---- a/pkgs/games/rott/default.nix
-+++ b/pkgs/games/rott/default.nix
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
- 
-   # when using SDL_compat instead of SDL_classic, SDL_mixer isn't correctly
-   # detected, but there is no harm just specifying it
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-I${lib.getDev SDL_mixer}/include/SDL"
-   ];
- 
+diff --git a/pkgs/games/sgt-puzzles/default.nix b/pkgs/games/sgt-puzzles/default.nix
+diff --git a/pkgs/games/sil/default.nix b/pkgs/games/sil/default.nix
+diff --git a/pkgs/games/t4kcommon/default.nix b/pkgs/games/t4kcommon/default.nix
+diff --git a/pkgs/games/tome4/default.nix b/pkgs/games/tome4/default.nix
+diff --git a/pkgs/games/typespeed/default.nix b/pkgs/games/typespeed/default.nix
+diff --git a/pkgs/games/ufoai/default.nix b/pkgs/games/ufoai/default.nix
+diff --git a/pkgs/games/vvvvvv/default.nix b/pkgs/games/vvvvvv/default.nix
+diff --git a/pkgs/games/warsow/engine.nix b/pkgs/games/warsow/engine.nix
+diff --git a/pkgs/games/xsokoban/default.nix b/pkgs/games/xsokoban/default.nix
+diff --git a/pkgs/games/zoom/default.nix b/pkgs/games/zoom/default.nix
 diff --git a/pkgs/misc/cups/drivers/cups-bjnp/default.nix b/pkgs/misc/cups/drivers/cups-bjnp/default.nix
-index 5a6ea08a8e16..bfa3973101b6 100644
---- a/pkgs/misc/cups/drivers/cups-bjnp/default.nix
-+++ b/pkgs/misc/cups/drivers/cups-bjnp/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   preConfigure = ''configureFlags="--with-cupsbackenddir=$out/lib/cups/backend"'';
- 
-   buildInputs = [cups];
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-include stdio.h"
-     "-Wno-error=stringop-truncation"
-     "-Wno-error=deprecated-declarations"
+diff --git a/pkgs/misc/drivers/foomatic-filters/default.nix b/pkgs/misc/drivers/foomatic-filters/default.nix
 diff --git a/pkgs/misc/drivers/utsushi/default.nix b/pkgs/misc/drivers/utsushi/default.nix
-index 464bc12f491a..983335cf9aca 100644
---- a/pkgs/misc/drivers/utsushi/default.nix
-+++ b/pkgs/misc/drivers/utsushi/default.nix
-@@ -56,7 +56,7 @@ in stdenv.mkDerivation rec {
-     libusb1.dev
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=deprecated-declarations"
-     "-Wno-error=parentheses"
-     "-Wno-error=unused-variable"
+diff --git a/pkgs/misc/logging/pacemaker/default.nix b/pkgs/misc/logging/pacemaker/default.nix
+diff --git a/pkgs/misc/screensavers/rss-glx/default.nix b/pkgs/misc/screensavers/rss-glx/default.nix
+diff --git a/pkgs/misc/screensavers/xscreensaver/default.nix b/pkgs/misc/screensavers/xscreensaver/default.nix
+diff --git a/pkgs/os-specific/bsd/freebsd/default.nix b/pkgs/os-specific/bsd/freebsd/default.nix
 diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index 1033927ce675..9caaf3f90ecb 100644
---- a/pkgs/os-specific/bsd/netbsd/default.nix
-+++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -550,7 +550,7 @@ in makeScopeWithSplicing
-     path = "usr.bin/config";
-     version = "9.2";
-     sha256 = "1yz3n4hncdkk6kp595fh2q5lg150vpqg8iw2dccydkyw4y3hgsjj";
--    NIX_CFLAGS_COMPILE = [ "-DMAKE_BOOTSTRAP" ];
-+    NIX_CFLAGS_COMPILE = toString [ "-DMAKE_BOOTSTRAP" ];
-     nativeBuildInputs = with buildPackages.netbsd; [
-       bsdSetupHook netbsdSetupHook
-       makeMinimal install mandoc byacc flex rsync
-@@ -636,7 +636,7 @@ in makeScopeWithSplicing
-     makeFlags = defaultMakeFlags ++ [ "FIRMWAREDIR=$(out)/libdata/firmware" ];
-     hardeningDisable = [ "pic" ];
-     MKKMOD = "no";
--    NIX_CFLAGS_COMPILE = [ "-Wa,--no-warn" ];
-+    NIX_CFLAGS_COMPILE = toString [ "-Wa,--no-warn" ];
- 
-     postBuild = ''
-       make -C arch/$MACHINE/compile/$CONFIG $makeFlags
-@@ -715,7 +715,7 @@ in makeScopeWithSplicing
-         --replace "#define HAVE_STRUCT_DIRENT_D_NAMLEN 1" ""
-       substituteInPlace $COMPONENT_PATH/readline/Makefile --replace /usr/include "$out/include"
-     '';
--    NIX_CFLAGS_COMPILE = [
-+    NIX_CFLAGS_COMPILE = toString [
-       "-D__noinline="
-       "-D__scanflike(a,b)="
-       "-D__va_list=va_list"
-@@ -753,7 +753,7 @@ in makeScopeWithSplicing
-     version = "9.2";
-     sha256 = "0pd0dggl3w4bv5i5h0s1wrc8hr66n4hkv3zlklarwfdhc692fqal";
-     buildInputs = with self; [ libterminfo ];
--    NIX_CFLAGS_COMPILE = [
-+    NIX_CFLAGS_COMPILE = toString [
-       "-D__scanflike(a,b)="
-       "-D__va_list=va_list"
-       "-D__warn_references(a,b)="
-@@ -821,7 +821,7 @@ in makeScopeWithSplicing
-     path = "lib/libpci";
-     version = "9.2";
-     sha256 = "+IOEO1Bw3/H3iCp3uk3bwsFZbvCqN5Ciz70irnPl8E8=";
--    NIX_CFLAGS_COMPILE = [ "-I." ];
-+    NIX_CFLAGS_COMPILE = toString [ "-I." ];
-     meta.platforms = lib.platforms.netbsd;
-     extraPaths = with self; [ sys.src ];
-   };
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Security/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Security/default.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/default.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/diskdev_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/diskdev_cmds/default.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/dtrace/default.nix b/pkgs/os-specific/darwin/apple-source-releases/dtrace/default.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/file_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/file_cmds/default.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/system_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/system_cmds/default.nix
-index d42d142ef6ee..e4f2fa49ee03 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/system_cmds/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/system_cmds/default.nix
-@@ -12,7 +12,7 @@ appleDerivation {
-   # NIX_CFLAGS_COMPILE = lib.optionalString hostPlatform.isi686 "-D__i386__"
-   #                    + lib.optionalString hostPlatform.isx86_64 "-D__x86_64__"
-   #                    + lib.optionalString hostPlatform.isAarch32 "-D__arm__";
--  NIX_CFLAGS_COMPILE = [ "-DDAEMON_UID=1"
-+  NIX_CFLAGS_COMPILE = toString [ "-DDAEMON_UID=1"
-                          "-DDAEMON_GID=1"
-                          "-DDEFAULT_AT_QUEUE='a'"
-                          "-DDEFAULT_BATCH_QUEUE='b'"
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/top/default.nix b/pkgs/os-specific/darwin/apple-source-releases/top/default.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix b/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
+diff --git a/pkgs/os-specific/darwin/maloader/default.nix b/pkgs/os-specific/darwin/maloader/default.nix
 diff --git a/pkgs/os-specific/darwin/moltenvk/default.nix b/pkgs/os-specific/darwin/moltenvk/default.nix
-index 07645c5e61c6..622912d43bff 100644
---- a/pkgs/os-specific/darwin/moltenvk/default.nix
-+++ b/pkgs/os-specific/darwin/moltenvk/default.nix
-@@ -73,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   dontConfigure = true;
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-isystem ${lib.getDev libcxx}/include/c++/v1"
-     "-I${lib.getDev spirv-cross}/include/spirv_cross"
-     "-I${lib.getDev spirv-headers}/include/spirv/unified1/"
+diff --git a/pkgs/os-specific/linux/anbox/default.nix b/pkgs/os-specific/linux/anbox/default.nix
 diff --git a/pkgs/os-specific/linux/autofs/default.nix b/pkgs/os-specific/linux/autofs/default.nix
-index 5e552301fe48..87a94ef04ca8 100644
---- a/pkgs/os-specific/linux/autofs/default.nix
-+++ b/pkgs/os-specific/linux/autofs/default.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   # configure script is not finding the right path
--  NIX_CFLAGS_COMPILE = [ "-I${libtirpc.dev}/include/tirpc" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${libtirpc.dev}/include/tirpc" ];
- 
-   installPhase = ''
-     make install SUBDIRS="lib daemon modules man" # all but samples
 diff --git a/pkgs/os-specific/linux/digimend/default.nix b/pkgs/os-specific/linux/digimend/default.nix
-index 70fc58232ab4..f3c3e8fd20b0 100644
---- a/pkgs/os-specific/linux/digimend/default.nix
-+++ b/pkgs/os-specific/linux/digimend/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   # Fix build on Linux kernel >= 5.18
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=implicit-fallthrough" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-error=implicit-fallthrough" ];
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
- 
+diff --git a/pkgs/os-specific/linux/ebtables/default.nix b/pkgs/os-specific/linux/ebtables/default.nix
+diff --git a/pkgs/os-specific/linux/ena/default.nix b/pkgs/os-specific/linux/ena/default.nix
+diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
+diff --git a/pkgs/os-specific/linux/firmware/ath9k/default.nix b/pkgs/os-specific/linux/firmware/ath9k/default.nix
 diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix b/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
-index d6b951a7f55c..f63169152dcd 100644
---- a/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
-+++ b/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation {
-     hash = "sha512-KMHgj73eXHT++IE8DbCsFeJ87ngc9R3XxMUJy4Z3s4/MtMeB9zblADHkyJqz9oyeugeJTrDtuVETPBRo7M4Y8A==";
-   };
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-march=armv8-a+crc"
-   ];
- 
+diff --git a/pkgs/os-specific/linux/g15daemon/default.nix b/pkgs/os-specific/linux/g15daemon/default.nix
+diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
+diff --git a/pkgs/os-specific/linux/kmscon/default.nix b/pkgs/os-specific/linux/kmscon/default.nix
+diff --git a/pkgs/os-specific/linux/libselinux/default.nix b/pkgs/os-specific/linux/libselinux/default.nix
 diff --git a/pkgs/os-specific/linux/libsemanage/default.nix b/pkgs/os-specific/linux/libsemanage/default.nix
-index 18586afcd013..1ddc284e2fe0 100644
---- a/pkgs/os-specific/linux/libsemanage/default.nix
-+++ b/pkgs/os-specific/linux/libsemanage/default.nix
-@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
-   #  1278 |  int i;
-   #       |      ^
-   # cc1: all warnings being treated as errors
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=clobbered" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-error=clobbered" ];
- 
-   installTargets = [ "install" ] ++ optionals enablePython [ "install-pywrap" ];
- 
+diff --git a/pkgs/os-specific/linux/libsepol/default.nix b/pkgs/os-specific/linux/libsepol/default.nix
+diff --git a/pkgs/os-specific/linux/lockdep/default.nix b/pkgs/os-specific/linux/lockdep/default.nix
+diff --git a/pkgs/os-specific/linux/lttng-modules/default.nix b/pkgs/os-specific/linux/lttng-modules/default.nix
+diff --git a/pkgs/os-specific/linux/mceinject/default.nix b/pkgs/os-specific/linux/mceinject/default.nix
 diff --git a/pkgs/os-specific/linux/netatop/default.nix b/pkgs/os-specific/linux/netatop/default.nix
-index b892292477ce..3e2c1be8b711 100644
---- a/pkgs/os-specific/linux/netatop/default.nix
-+++ b/pkgs/os-specific/linux/netatop/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation {
-   buildInputs = [ kmod zlib ];
- 
-   hardeningDisable = [ "pic" ];
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=implicit-fallthrough" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-error=implicit-fallthrough" ];
- 
-   patches = [
-     # fix paths in netatop.service
 diff --git a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-index 5276dfd2aff4..a2545ac2ad65 100644
---- a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-       $out/bin/nvidia-persistenced
-   '';
- 
--  NIX_CFLAGS_COMPILE = [ "-I${libtirpc.dev}/include/tirpc" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${libtirpc.dev}/include/tirpc" ];
-   NIX_LDFLAGS = [ "-ltirpc" ];
- 
-   meta = with lib; {
+diff --git a/pkgs/os-specific/linux/ocf-resource-agents/default.nix b/pkgs/os-specific/linux/ocf-resource-agents/default.nix
 diff --git a/pkgs/os-specific/linux/odp-dpdk/default.nix b/pkgs/os-specific/linux/odp-dpdk/default.nix
-index 7cb364597bb6..004f4c9d8f5b 100644
---- a/pkgs/os-specific/linux/odp-dpdk/default.nix
-+++ b/pkgs/os-specific/linux/odp-dpdk/default.nix
-@@ -39,7 +39,7 @@ in stdenv.mkDerivation rec {
-     libbpf
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=maybe-uninitialized"
-     "-Wno-error=uninitialized"
 diff --git a/pkgs/os-specific/linux/pktgen/default.nix b/pkgs/os-specific/linux/pktgen/default.nix
-index 60a55096b446..fab3a62ef50b 100644
---- a/pkgs/os-specific/linux/pktgen/default.nix
-+++ b/pkgs/os-specific/linux/pktgen/default.nix
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
-   RTE_SDK = dpdk;
-   GUI = lib.optionalString withGtk "true";
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=address"
-     "-Wno-error=use-after-free"
 diff --git a/pkgs/os-specific/linux/roccat-tools/default.nix b/pkgs/os-specific/linux/roccat-tools/default.nix
-index 38cbabad520e..ac85df75f7a0 100644
---- a/pkgs/os-specific/linux/roccat-tools/default.nix
-+++ b/pkgs/os-specific/linux/roccat-tools/default.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-     "-DLIBDIR=lib"
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-I${harfbuzz.dev}/include/harfbuzz"
- 
-     # Workaround build failure on -fno-common toolchains:
+diff --git a/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix b/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix
+diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
+diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
+diff --git a/pkgs/os-specific/linux/sysklogd/default.nix b/pkgs/os-specific/linux/sysklogd/default.nix
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+diff --git a/pkgs/os-specific/linux/tinyalsa/default.nix b/pkgs/os-specific/linux/tinyalsa/default.nix
+diff --git a/pkgs/os-specific/linux/tiptop/default.nix b/pkgs/os-specific/linux/tiptop/default.nix
 diff --git a/pkgs/os-specific/linux/usbip/default.nix b/pkgs/os-specific/linux/usbip/default.nix
-index cadf38b106cc..c39edaa6f01b 100644
---- a/pkgs/os-specific/linux/usbip/default.nix
-+++ b/pkgs/os-specific/linux/usbip/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ autoconf automake libtool ];
-   buildInputs = [ udev ];
- 
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=address-of-packed-member" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-error=address-of-packed-member" ];
- 
-   preConfigure = ''
-     cd tools/usb/usbip
+diff --git a/pkgs/os-specific/linux/usermount/default.nix b/pkgs/os-specific/linux/usermount/default.nix
+diff --git a/pkgs/servers/amqp/qpid-cpp/default.nix b/pkgs/servers/amqp/qpid-cpp/default.nix
+diff --git a/pkgs/servers/computing/torque/default.nix b/pkgs/servers/computing/torque/default.nix
+diff --git a/pkgs/servers/coturn/default.nix b/pkgs/servers/coturn/default.nix
+diff --git a/pkgs/servers/dict/libmaa.nix b/pkgs/servers/dict/libmaa.nix
+diff --git a/pkgs/servers/dns/pdns/default.nix b/pkgs/servers/dns/pdns/default.nix
+diff --git a/pkgs/servers/fcgiwrap/default.nix b/pkgs/servers/fcgiwrap/default.nix
 diff --git a/pkgs/servers/foundationdb/cmake.nix b/pkgs/servers/foundationdb/cmake.nix
-index 436f0a7fc4d1..b49f73a4e3ca 100644
---- a/pkgs/servers/foundationdb/cmake.nix
-+++ b/pkgs/servers/foundationdb/cmake.nix
-@@ -60,7 +60,7 @@ let
-             (lib.optionalString (!useClang) "-DUSE_LD=GOLD")
-           ];
- 
--        NIX_CFLAGS_COMPILE = [
-+        NIX_CFLAGS_COMPILE = toString [
-           # Needed with GCC 12
-           "-Wno-error=missing-template-keyword"
-         ];
 diff --git a/pkgs/servers/gemini/gmnisrv/default.nix b/pkgs/servers/gemini/gmnisrv/default.nix
-index d37a7247ecf4..a330de62cf67 100644
---- a/pkgs/servers/gemini/gmnisrv/default.nix
-+++ b/pkgs/servers/gemini/gmnisrv/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-V9HXXYQIo3zeqZjJEn+dhemNg6AU+ee3FRmBmXgLuYQ=";
-   };
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=deprecated-declarations"
-   ];
- 
+diff --git a/pkgs/servers/geospatial/mapcache/default.nix b/pkgs/servers/geospatial/mapcache/default.nix
 diff --git a/pkgs/servers/http/mini-httpd/default.nix b/pkgs/servers/http/mini-httpd/default.nix
-index 258eacf768c7..e5e957c3f121 100644
---- a/pkgs/servers/http/mini-httpd/default.nix
-+++ b/pkgs/servers/http/mini-httpd/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  NIX_CFLAGS_COMPILE = [ "-std=c++14" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
- 
-   meta = {
-     homepage = "http://mini-httpd.nongnu.org/";
+diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+diff --git a/pkgs/servers/http/tengine/default.nix b/pkgs/servers/http/tengine/default.nix
 diff --git a/pkgs/servers/mail/archiveopteryx/default.nix b/pkgs/servers/mail/archiveopteryx/default.nix
-index 2bcd87c3b84d..0b7a1573fe4e 100644
---- a/pkgs/servers/mail/archiveopteryx/default.nix
-+++ b/pkgs/servers/mail/archiveopteryx/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   # fix build on gcc7+ and gcc11+
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-std=c++11" # c++17+ has errors
-     "-Wno-error=builtin-declaration-mismatch"
-     "-Wno-error=deprecated-copy"
+diff --git a/pkgs/servers/mail/dspam/default.nix b/pkgs/servers/mail/dspam/default.nix
+diff --git a/pkgs/servers/mail/mlmmj/default.nix b/pkgs/servers/mail/mlmmj/default.nix
+diff --git a/pkgs/servers/mail/opensmtpd/extras.nix b/pkgs/servers/mail/opensmtpd/extras.nix
+diff --git a/pkgs/servers/mail/postfix/pfixtools.nix b/pkgs/servers/mail/postfix/pfixtools.nix
 diff --git a/pkgs/servers/memcached/default.nix b/pkgs/servers/memcached/default.nix
-index 83721ed601d1..c108d4775b6f 100644
---- a/pkgs/servers/memcached/default.nix
-+++ b/pkgs/servers/memcached/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   hardeningEnable = [ "pie" ];
- 
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=deprecated-declarations" ]
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-error=deprecated-declarations" ]
-     ++ lib.optional stdenv.isDarwin "-Wno-error";
- 
-   meta = with lib; {
+diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
 diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
-index d1d94b3a82c8..3da8c2232fcd 100644
---- a/pkgs/servers/mpd/default.nix
-+++ b/pkgs/servers/mpd/default.nix
-@@ -166,7 +166,7 @@ let
-         ++ lib.optional (builtins.elem "documentation" features_) "man";
- 
-       # FIXME: workaround for Pipewire 0.3.64 deprecated API change, remove when fixed upstream
--      NIX_CFLAGS_COMPILE = [ "-DPW_ENABLE_DEPRECATED" ];
-+      NIX_CFLAGS_COMPILE = toString [ "-DPW_ENABLE_DEPRECATED" ];
- 
-       CXXFLAGS = lib.optionals stdenv.isDarwin [
-         "-D__ASSERT_MACROS_DEFINE_VERSIONS_WITHOUT_UNDERSCORES=0"
+diff --git a/pkgs/servers/nosql/arangodb/default.nix b/pkgs/servers/nosql/arangodb/default.nix
+diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
+diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
+diff --git a/pkgs/servers/openbgpd/default.nix b/pkgs/servers/openbgpd/default.nix
 diff --git a/pkgs/servers/osrm-backend/default.nix b/pkgs/servers/osrm-backend/default.nix
-index cddda5d399f2..77d30ff4ffa5 100644
---- a/pkgs/servers/osrm-backend/default.nix
-+++ b/pkgs/servers/osrm-backend/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ bzip2 libxml2 libzip boost lua luabind tbb expat ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=stringop-overflow"
-     "-Wno-error=uninitialized"
+diff --git a/pkgs/servers/search/qdrant/default.nix b/pkgs/servers/search/qdrant/default.nix
+diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
+diff --git a/pkgs/servers/sql/cockroachdb/default.nix b/pkgs/servers/sql/cockroachdb/default.nix
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
 diff --git a/pkgs/servers/tvheadend/default.nix b/pkgs/servers/tvheadend/default.nix
-index 325632da48ce..d0e05d8a4859 100644
---- a/pkgs/servers/tvheadend/default.nix
-+++ b/pkgs/servers/tvheadend/default.nix
-@@ -75,7 +75,7 @@ in stdenv.mkDerivation {
- 
-   enableParallelBuilding = true;
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=format-truncation"
-     "-Wno-error=stringop-truncation"
-   ] ++ lib.optionals (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12") [
+diff --git a/pkgs/servers/ucarp/default.nix b/pkgs/servers/ucarp/default.nix
+diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
 diff --git a/pkgs/servers/varnish/digest.nix b/pkgs/servers/varnish/digest.nix
-index 31aaad835bdb..650f437186d8 100644
---- a/pkgs/servers/varnish/digest.nix
-+++ b/pkgs/servers/varnish/digest.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [ "VMOD_DIR=$(out)/lib/varnish/vmods" ];
- 
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=deprecated-declarations" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-Wno-error=deprecated-declarations" ];
- 
-   doCheck = true;
- 
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index d0a2ec881219..d01eb0d5ab89 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -458,7 +458,7 @@ self: super:
-   xf86videowsfb    = super.xf86videowsfb.overrideAttrs    (attrs: { meta = attrs.meta // { broken = true; }; });
- 
-   xf86videoomap    = super.xf86videoomap.overrideAttrs (attrs: {
--    NIX_CFLAGS_COMPILE = [ "-Wno-error=format-overflow" ];
-+    NIX_CFLAGS_COMPILE = toString [ "-Wno-error=format-overflow" ];
-   });
- 
-   xf86videoamdgpu = super.xf86videoamdgpu.overrideAttrs (attrs: {
-@@ -592,7 +592,7 @@ self: super:
- 
-   xf86videovmware = super.xf86videovmware.overrideAttrs (attrs: {
-     buildInputs =  attrs.buildInputs ++ [ mesa mesa.driversdev llvm ]; # for libxatracker
--    NIX_CFLAGS_COMPILE = [ "-Wno-error=address" ]; # gcc12
-+    NIX_CFLAGS_COMPILE = toString [ "-Wno-error=address" ]; # gcc12
-     meta = attrs.meta // {
-       platforms = ["i686-linux" "x86_64-linux"];
-     };
-@@ -893,7 +893,7 @@ self: super:
-           "--disable-tls"
-         ];
- 
--        NIX_CFLAGS_COMPILE = [
-+        NIX_CFLAGS_COMPILE = toString [
-           # Needed with GCC 12
-           "-Wno-error=array-bounds"
-         ];
+diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+diff --git a/pkgs/test/stdenv/hooks.nix b/pkgs/test/stdenv/hooks.nix
 diff --git a/pkgs/tools/X11/nx-libs/default.nix b/pkgs/tools/X11/nx-libs/default.nix
-index 64fa84ba4a19..bec99dd2d390 100644
---- a/pkgs/tools/X11/nx-libs/default.nix
-+++ b/pkgs/tools/X11/nx-libs/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-     xorg.xkbcomp xorg.xkeyboardconfig libtirpc
-   ];
- 
--  NIX_CFLAGS_COMPILE = [ "-I${libtirpc.dev}/include/tirpc" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${libtirpc.dev}/include/tirpc" ];
-   NIX_LDFLAGS = [ "-ltirpc" ];
- 
-   postPatch = ''
+diff --git a/pkgs/tools/X11/xbindkeys-config/default.nix b/pkgs/tools/X11/xbindkeys-config/default.nix
+diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
+diff --git a/pkgs/tools/admin/adtool/default.nix b/pkgs/tools/admin/adtool/default.nix
 diff --git a/pkgs/tools/admin/tigervnc/default.nix b/pkgs/tools/admin/tigervnc/default.nix
-index 2c282514d330..504170174170 100644
---- a/pkgs/tools/admin/tigervnc/default.nix
-+++ b/pkgs/tools/admin/tigervnc/default.nix
-@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
-     "-DCMAKE_INSTALL_LIBEXECDIR=${placeholder "out"}/bin"
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=array-bounds"
-   ];
- 
+diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
 diff --git a/pkgs/tools/archivers/bomutils/default.nix b/pkgs/tools/archivers/bomutils/default.nix
-index 90a97af03678..dc251a724961 100644
---- a/pkgs/tools/archivers/bomutils/default.nix
-+++ b/pkgs/tools/archivers/bomutils/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-   # fix
-   # src/lsbom.cpp:70:10: error: reference to 'data' is ambiguous
-   # which refers to std::data from C++17
--  NIX_CFLAGS_COMPILE = [ "-std=c++14" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/hogliux/bomutils";
+diff --git a/pkgs/tools/archivers/p7zip/default.nix b/pkgs/tools/archivers/p7zip/default.nix
+diff --git a/pkgs/tools/audio/darkice/default.nix b/pkgs/tools/audio/darkice/default.nix
+diff --git a/pkgs/tools/audio/gvolicon/default.nix b/pkgs/tools/audio/gvolicon/default.nix
 diff --git a/pkgs/tools/audio/mpris-scrobbler/default.nix b/pkgs/tools/audio/mpris-scrobbler/default.nix
-index 0c051047c0fc..0e621b32e10a 100644
---- a/pkgs/tools/audio/mpris-scrobbler/default.nix
-+++ b/pkgs/tools/audio/mpris-scrobbler/default.nix
-@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
-     "-Dversion=${version}"
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=address"
-   ] ++ lib.optionals stdenv.isDarwin [
+diff --git a/pkgs/tools/audio/pa-applet/default.nix b/pkgs/tools/audio/pa-applet/default.nix
+diff --git a/pkgs/tools/backup/btar/default.nix b/pkgs/tools/backup/btar/default.nix
 diff --git a/pkgs/tools/backup/zbackup/default.nix b/pkgs/tools/backup/zbackup/default.nix
-index 9b618ccec505..f1dd30249fb5 100644
---- a/pkgs/tools/backup/zbackup/default.nix
-+++ b/pkgs/tools/backup/zbackup/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
- 
-   # zbackup uses dynamic exception specifications which are not
-   # allowed in C++17
--  NIX_CFLAGS_COMPILE = [ "--std=c++14" ];
-+  NIX_CFLAGS_COMPILE = toString [ "--std=c++14" ];
- 
-   buildInputs = [ zlib openssl protobuf lzo libunwind ];
-   nativeBuildInputs = [ cmake protobufc ];
+diff --git a/pkgs/tools/cd-dvd/cdrdao/default.nix b/pkgs/tools/cd-dvd/cdrdao/default.nix
+diff --git a/pkgs/tools/cd-dvd/cdrkit/default.nix b/pkgs/tools/cd-dvd/cdrkit/default.nix
+diff --git a/pkgs/tools/cd-dvd/vobsub2srt/default.nix b/pkgs/tools/cd-dvd/vobsub2srt/default.nix
+diff --git a/pkgs/tools/compression/pbzip2/default.nix b/pkgs/tools/compression/pbzip2/default.nix
+diff --git a/pkgs/tools/filesystems/9pfs/default.nix b/pkgs/tools/filesystems/9pfs/default.nix
+diff --git a/pkgs/tools/filesystems/afpfs-ng/default.nix b/pkgs/tools/filesystems/afpfs-ng/default.nix
 diff --git a/pkgs/tools/filesystems/blobfuse/default.nix b/pkgs/tools/filesystems/blobfuse/default.nix
-index b9bed9cc20c0..668553a8054a 100644
---- a/pkgs/tools/filesystems/blobfuse/default.nix
-+++ b/pkgs/tools/filesystems/blobfuse/default.nix
-@@ -24,7 +24,7 @@ in stdenv.mkDerivation rec {
-   pname = "blobfuse";
-   inherit version src;
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=deprecated-declarations"
-     "-Wno-error=catch-value"
+diff --git a/pkgs/tools/filesystems/djmount/default.nix b/pkgs/tools/filesystems/djmount/default.nix
+diff --git a/pkgs/tools/filesystems/idsk/default.nix b/pkgs/tools/filesystems/idsk/default.nix
+diff --git a/pkgs/tools/filesystems/irods/default.nix b/pkgs/tools/filesystems/irods/default.nix
+diff --git a/pkgs/tools/filesystems/jfsutils/default.nix b/pkgs/tools/filesystems/jfsutils/default.nix
 diff --git a/pkgs/tools/filesystems/reiserfsprogs/default.nix b/pkgs/tools/filesystems/reiserfsprogs/default.nix
-index c6583410ff3c..07ee46a02b78 100644
---- a/pkgs/tools/filesystems/reiserfsprogs/default.nix
-+++ b/pkgs/tools/filesystems/reiserfsprogs/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [ libuuid ];
- 
--  NIX_CFLAGS_COMPILE = [ "-std=gnu90" "-D_GNU_SOURCE" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-std=gnu90" "-D_GNU_SOURCE" ];
- 
-   meta = {
-     inherit version;
+diff --git a/pkgs/tools/filesystems/sasquatch/default.nix b/pkgs/tools/filesystems/sasquatch/default.nix
+diff --git a/pkgs/tools/filesystems/sshfs-fuse/common.nix b/pkgs/tools/filesystems/sshfs-fuse/common.nix
+diff --git a/pkgs/tools/filesystems/udftools/default.nix b/pkgs/tools/filesystems/udftools/default.nix
 diff --git a/pkgs/tools/filesystems/zkfuse/default.nix b/pkgs/tools/filesystems/zkfuse/default.nix
-index 98c9ae525f4e..ef3642304304 100644
---- a/pkgs/tools/filesystems/zkfuse/default.nix
-+++ b/pkgs/tools/filesystems/zkfuse/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
- 
-   # c++17 (gcc-11's default) breaks the build as:
-   #   zkadapter.h:616:33: error: ISO C++17 does not allow dynamic exception specifications
--  NIX_CFLAGS_COMPILE = [ "-std=c++14" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
- 
-   installPhase = ''
-     mkdir -p $out/bin
+diff --git a/pkgs/tools/graphics/asymptote/default.nix b/pkgs/tools/graphics/asymptote/default.nix
+diff --git a/pkgs/tools/graphics/cuneiform/default.nix b/pkgs/tools/graphics/cuneiform/default.nix
+diff --git a/pkgs/tools/graphics/fim/default.nix b/pkgs/tools/graphics/fim/default.nix
+diff --git a/pkgs/tools/graphics/hobbits/default.nix b/pkgs/tools/graphics/hobbits/default.nix
+diff --git a/pkgs/tools/graphics/icoutils/default.nix b/pkgs/tools/graphics/icoutils/default.nix
+diff --git a/pkgs/tools/graphics/ifm/default.nix b/pkgs/tools/graphics/ifm/default.nix
+diff --git a/pkgs/tools/graphics/qrcode/default.nix b/pkgs/tools/graphics/qrcode/default.nix
+diff --git a/pkgs/tools/graphics/quirc/default.nix b/pkgs/tools/graphics/quirc/default.nix
+diff --git a/pkgs/tools/graphics/zbar/default.nix b/pkgs/tools/graphics/zbar/default.nix
+diff --git a/pkgs/tools/inputmethods/fcitx-engines/fcitx-unikey/default.nix b/pkgs/tools/inputmethods/fcitx-engines/fcitx-unikey/default.nix
 diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index a89621e8fe5f..29870d680b20 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -149,7 +149,7 @@ stdenv.mkDerivation rec {
- 
-   NIX_LDFLAGS = optionalString selinuxSupport "-lsepol";
-   FORCE_UNSAFE_CONFIGURE = optionalString stdenv.hostPlatform.isSunOS "1";
--  NIX_CFLAGS_COMPILE = []
-+  NIX_CFLAGS_COMPILE = toString []
-     # Work around a bogus warning in conjunction with musl.
-     ++ optional stdenv.hostPlatform.isMusl "-Wno-error"
-     ++ optional stdenv.hostPlatform.isAndroid "-D__USE_FORTIFY_LEVEL=0";
+diff --git a/pkgs/tools/misc/edk2-uefi-shell/default.nix b/pkgs/tools/misc/edk2-uefi-shell/default.nix
+diff --git a/pkgs/tools/misc/fluent-bit/default.nix b/pkgs/tools/misc/fluent-bit/default.nix
+diff --git a/pkgs/tools/misc/fontforge/default.nix b/pkgs/tools/misc/fontforge/default.nix
+diff --git a/pkgs/tools/misc/grub/2.0x.nix b/pkgs/tools/misc/grub/2.0x.nix
+diff --git a/pkgs/tools/misc/grub/trusted.nix b/pkgs/tools/misc/grub/trusted.nix
+diff --git a/pkgs/tools/misc/gtklp/default.nix b/pkgs/tools/misc/gtklp/default.nix
+diff --git a/pkgs/tools/misc/ipxe/default.nix b/pkgs/tools/misc/ipxe/default.nix
+diff --git a/pkgs/tools/misc/ldmtool/default.nix b/pkgs/tools/misc/ldmtool/default.nix
+diff --git a/pkgs/tools/misc/lilo/default.nix b/pkgs/tools/misc/lilo/default.nix
 diff --git a/pkgs/tools/misc/lockfile-progs/default.nix b/pkgs/tools/misc/lockfile-progs/default.nix
-index 8fdee47befbf..43f1a0967c70 100644
---- a/pkgs/tools/misc/lockfile-progs/default.nix
-+++ b/pkgs/tools/misc/lockfile-progs/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ liblockfile ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=format-overflow"
-   ];
 diff --git a/pkgs/tools/misc/pipelight/default.nix b/pkgs/tools/misc/pipelight/default.nix
-index 9cabb74b231d..2f70ea677b62 100644
---- a/pkgs/tools/misc/pipelight/default.nix
-+++ b/pkgs/tools/misc/pipelight/default.nix
-@@ -19,7 +19,7 @@ in stdenv.mkDerivation rec {
- 
-   buildInputs = [ wine_custom libX11 libGLU libGL curl ];
- 
--  NIX_CFLAGS_COMPILE = [ "-fpermissive" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-fpermissive" ];
- 
-   patches = [
-     ./pipelight.patch
+diff --git a/pkgs/tools/misc/rockbox-utility/default.nix b/pkgs/tools/misc/rockbox-utility/default.nix
+diff --git a/pkgs/tools/misc/sfeed/default.nix b/pkgs/tools/misc/sfeed/default.nix
+diff --git a/pkgs/tools/misc/shallot/default.nix b/pkgs/tools/misc/shallot/default.nix
 diff --git a/pkgs/tools/misc/shim/default.nix b/pkgs/tools/misc/shim/default.nix
-index a988d496276f..9bb7c59c7b7c 100644
---- a/pkgs/tools/misc/shim/default.nix
-+++ b/pkgs/tools/misc/shim/default.nix
-@@ -24,7 +24,7 @@ in stdenv.mkDerivation rec {
- 
-   buildInputs = [ elfutils ];
- 
--  NIX_CFLAGS_COMPILE = [ "-I${toString elfutils.dev}/include" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${toString elfutils.dev}/include" ];
- 
-   makeFlags =
-     lib.optional (vendorCertFile != null) "VENDOR_CERT_FILE=${vendorCertFile}"
+diff --git a/pkgs/tools/misc/snapper/default.nix b/pkgs/tools/misc/snapper/default.nix
+diff --git a/pkgs/tools/misc/topgrade/default.nix b/pkgs/tools/misc/topgrade/default.nix
+diff --git a/pkgs/tools/misc/toybox/default.nix b/pkgs/tools/misc/toybox/default.nix
 diff --git a/pkgs/tools/misc/wimboot/default.nix b/pkgs/tools/misc/wimboot/default.nix
-index 267272b0b664..c6fd76d09662 100644
---- a/pkgs/tools/misc/wimboot/default.nix
-+++ b/pkgs/tools/misc/wimboot/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libbfd zlib libiberty ];
-   makeFlags = [ "wimboot.x86_64.efi" ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=array-bounds"
-   ];
+diff --git a/pkgs/tools/misc/wv2/default.nix b/pkgs/tools/misc/wv2/default.nix
+diff --git a/pkgs/tools/networking/altermime/default.nix b/pkgs/tools/networking/altermime/default.nix
 diff --git a/pkgs/tools/networking/argus-clients/default.nix b/pkgs/tools/networking/argus-clients/default.nix
-index 30367eb14e45..f1ea8cba5c19 100644
---- a/pkgs/tools/networking/argus-clients/default.nix
-+++ b/pkgs/tools/networking/argus-clients/default.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-uNTvi6zbrYHAivQMPkhlNCoqRW9GOkgKvCf3mInds80=";
-   };
- 
--  NIX_CFLAGS_COMPILE = [ "-I${libtirpc.dev}/include/tirpc" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${libtirpc.dev}/include/tirpc" ];
- 
-   postPatch = ''
-     for file in ./examples/*/*.pl; do
+diff --git a/pkgs/tools/networking/atftp/default.nix b/pkgs/tools/networking/atftp/default.nix
+diff --git a/pkgs/tools/networking/atinout/default.nix b/pkgs/tools/networking/atinout/default.nix
+diff --git a/pkgs/tools/networking/bsd-finger/default.nix b/pkgs/tools/networking/bsd-finger/default.nix
 diff --git a/pkgs/tools/networking/cjdns/default.nix b/pkgs/tools/networking/cjdns/default.nix
-index d46d8bd2c576..d564846d47d9 100644
---- a/pkgs/tools/networking/cjdns/default.nix
-+++ b/pkgs/tools/networking/cjdns/default.nix
-@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage rec {
-     libuv
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-O2"
-     "-Wno-error=array-bounds"
-     "-Wno-error=stringop-overflow"
+diff --git a/pkgs/tools/networking/connman/connman-ncurses/default.nix b/pkgs/tools/networking/connman/connman-ncurses/default.nix
+diff --git a/pkgs/tools/networking/dhcp/default.nix b/pkgs/tools/networking/dhcp/default.nix
+diff --git a/pkgs/tools/networking/dibbler/default.nix b/pkgs/tools/networking/dibbler/default.nix
+diff --git a/pkgs/tools/networking/dirb/default.nix b/pkgs/tools/networking/dirb/default.nix
 diff --git a/pkgs/tools/networking/dsniff/default.nix b/pkgs/tools/networking/dsniff/default.nix
-index 5d0c92f2bfb5..a85f22567011 100644
---- a/pkgs/tools/networking/dsniff/default.nix
-+++ b/pkgs/tools/networking/dsniff/default.nix
-@@ -61,7 +61,7 @@ in gcc9Stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoreconfHook rpcsvc-proto ];
-   buildInputs = [ glib pcap libtirpc libnsl ];
-   NIX_CFLAGS_LINK = "-lglib-2.0 -lpthread -ltirpc";
--  NIX_CFLAGS_COMPILE = [ "-I${libtirpc.dev}/include/tirpc" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${libtirpc.dev}/include/tirpc" ];
-   postPatch = ''
-     for patch in debian/patches/*.patch; do
-       patch < $patch
+diff --git a/pkgs/tools/networking/iftop/default.nix b/pkgs/tools/networking/iftop/default.nix
+diff --git a/pkgs/tools/networking/iodine/default.nix b/pkgs/tools/networking/iodine/default.nix
+diff --git a/pkgs/tools/networking/iouyap/default.nix b/pkgs/tools/networking/iouyap/default.nix
+diff --git a/pkgs/tools/networking/jwhois/default.nix b/pkgs/tools/networking/jwhois/default.nix
+diff --git a/pkgs/tools/networking/lsh/default.nix b/pkgs/tools/networking/lsh/default.nix
+diff --git a/pkgs/tools/networking/ncftp/default.nix b/pkgs/tools/networking/ncftp/default.nix
+diff --git a/pkgs/tools/networking/networkmanager/iodine/default.nix b/pkgs/tools/networking/networkmanager/iodine/default.nix
 diff --git a/pkgs/tools/networking/nfstrace/default.nix b/pkgs/tools/networking/nfstrace/default.nix
-index 7e2b938e4c8b..a8d8c2cff6b7 100644
---- a/pkgs/tools/networking/nfstrace/default.nix
-+++ b/pkgs/tools/networking/nfstrace/default.nix
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
-   # To build with GCC 8+ it needs:
-   CXXFLAGS = "-Wno-class-memaccess -Wno-ignored-qualifiers";
-   # CMake can't find json_c without:
--  NIX_CFLAGS_COMPILE = [ "-I${json_c.dev}/include/json-c" "-Wno-error=address-of-packed-member" "-I${libtirpc.dev}/include/tirpc" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${json_c.dev}/include/json-c" "-Wno-error=address-of-packed-member" "-I${libtirpc.dev}/include/tirpc" ];
-   NIX_LDFLAGS = [ "-ltirpc" ];
- 
-   doCheck = false; # requires network access
+diff --git a/pkgs/tools/networking/oonf-olsrd2/default.nix b/pkgs/tools/networking/oonf-olsrd2/default.nix
 diff --git a/pkgs/tools/networking/packetdrill/default.nix b/pkgs/tools/networking/packetdrill/default.nix
-index b06e4558fbbf..e9b67edcf3d1 100644
---- a/pkgs/tools/networking/packetdrill/default.nix
-+++ b/pkgs/tools/networking/packetdrill/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     export sourceRoot=$(realpath */gtests/net/packetdrill)
-   '';
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=unused-result"
-     "-Wno-error=stringop-truncation"
-     "-Wno-error=address-of-packed-member"
+diff --git a/pkgs/tools/networking/ppp/default.nix b/pkgs/tools/networking/ppp/default.nix
+diff --git a/pkgs/tools/networking/reaver-wps/default.nix b/pkgs/tools/networking/reaver-wps/default.nix
+diff --git a/pkgs/tools/networking/redfang/default.nix b/pkgs/tools/networking/redfang/default.nix
+diff --git a/pkgs/tools/networking/sipsak/default.nix b/pkgs/tools/networking/sipsak/default.nix
+diff --git a/pkgs/tools/networking/termscp/default.nix b/pkgs/tools/networking/termscp/default.nix
 diff --git a/pkgs/tools/networking/tgt/default.nix b/pkgs/tools/networking/tgt/default.nix
-index bf2587d8c658..031e9b029268 100644
---- a/pkgs/tools/networking/tgt/default.nix
-+++ b/pkgs/tools/networking/tgt/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     "SD_NOTIFY=1"
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=maybe-uninitialized"
-   ];
 diff --git a/pkgs/tools/networking/trickle/default.nix b/pkgs/tools/networking/trickle/default.nix
-index f07bf5bdca3a..0dafd86dd1ad 100644
---- a/pkgs/tools/networking/trickle/default.nix
-+++ b/pkgs/tools/networking/trickle/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   NIX_LDFLAGS = [ "-levent" "-ltirpc" ];
--  NIX_CFLAGS_COMPILE = [ "-I${libtirpc.dev}/include/tirpc" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${libtirpc.dev}/include/tirpc" ];
- 
-   configureFlags = [ "--with-libevent" ];
- 
+diff --git a/pkgs/tools/networking/uqmi/default.nix b/pkgs/tools/networking/uqmi/default.nix
+diff --git a/pkgs/tools/networking/uwimap/default.nix b/pkgs/tools/networking/uwimap/default.nix
+diff --git a/pkgs/tools/networking/webalizer/default.nix b/pkgs/tools/networking/webalizer/default.nix
+diff --git a/pkgs/tools/networking/wrk/default.nix b/pkgs/tools/networking/wrk/default.nix
 diff --git a/pkgs/tools/package-management/apk-tools/default.nix b/pkgs/tools/package-management/apk-tools/default.nix
-index db114d6b98f3..d6279900aae0 100644
---- a/pkgs/tools/package-management/apk-tools/default.nix
-+++ b/pkgs/tools/package-management/apk-tools/default.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-     "PKGCONFIGDIR=$(out)/lib/pkgconfig"
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=unused-result"
-     "-Wno-error=deprecated-declarations"
-   ];
+diff --git a/pkgs/tools/package-management/appimagekit/default.nix b/pkgs/tools/package-management/appimagekit/default.nix
+diff --git a/pkgs/tools/package-management/cde/default.nix b/pkgs/tools/package-management/cde/default.nix
+diff --git a/pkgs/tools/package-management/rpm/default.nix b/pkgs/tools/package-management/rpm/default.nix
+diff --git a/pkgs/tools/package-management/xbps/default.nix b/pkgs/tools/package-management/xbps/default.nix
 diff --git a/pkgs/tools/security/aflplusplus/default.nix b/pkgs/tools/security/aflplusplus/default.nix
-index 7817329f06de..acbaf00036ef 100644
---- a/pkgs/tools/security/aflplusplus/default.nix
-+++ b/pkgs/tools/security/aflplusplus/default.nix
-@@ -51,7 +51,7 @@ let
-         --replace '"clang++"' '"clang++-UNSUPPORTED"'
-     '';
- 
--    NIX_CFLAGS_COMPILE = [
-+    NIX_CFLAGS_COMPILE = toString [
-       # Needed with GCC 12
-       "-Wno-error=use-after-free"
-     ];
 diff --git a/pkgs/tools/security/chipsec/default.nix b/pkgs/tools/security/chipsec/default.nix
-index b897fe618710..f16849ce6374 100644
---- a/pkgs/tools/security/chipsec/default.nix
-+++ b/pkgs/tools/security/chipsec/default.nix
-@@ -40,7 +40,7 @@ python3.pkgs.buildPythonApplication rec {
-     mkdir -p $CHIPSEC_BUILD_LIB/chipsec/helper/linux
-   '';
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # Needed with GCC 12
-     "-Wno-error=dangling-pointer"
-   ];
+diff --git a/pkgs/tools/security/dieharder/default.nix b/pkgs/tools/security/dieharder/default.nix
+diff --git a/pkgs/tools/security/gnupg/1.nix b/pkgs/tools/security/gnupg/1.nix
+diff --git a/pkgs/tools/security/haka/default.nix b/pkgs/tools/security/haka/default.nix
 diff --git a/pkgs/tools/security/iaito/default.nix b/pkgs/tools/security/iaito/default.nix
-index 95b126bce0cf..f5825d2e18f9 100644
---- a/pkgs/tools/security/iaito/default.nix
-+++ b/pkgs/tools/security/iaito/default.nix
-@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   # the radare2 binary package seems to not install all necessary headers.
--  NIX_CFLAGS_COMPILE = [ "-I" "${radare2.src}/shlr/sdb/include/sdb" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I" "${radare2.src}/shlr/sdb/include/sdb" ];
- 
-   postBuild = ''
-     pushd ../../../iaito-translations
+diff --git a/pkgs/tools/security/opensc/default.nix b/pkgs/tools/security/opensc/default.nix
+diff --git a/pkgs/tools/security/ossec/default.nix b/pkgs/tools/security/ossec/default.nix
+diff --git a/pkgs/tools/security/pcsc-cyberjack/default.nix b/pkgs/tools/security/pcsc-cyberjack/default.nix
+diff --git a/pkgs/tools/security/super/default.nix b/pkgs/tools/security/super/default.nix
 diff --git a/pkgs/tools/security/trousers/default.nix b/pkgs/tools/security/trousers/default.nix
-index bec2084fd140..06f8d2dfe250 100644
---- a/pkgs/tools/security/trousers/default.nix
-+++ b/pkgs/tools/security/trousers/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [ "--disable-usercheck" ];
- 
--  NIX_CFLAGS_COMPILE = [ "-DALLOW_NON_TSS_CONFIG_FILE" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-DALLOW_NON_TSS_CONFIG_FILE" ];
-   enableParallelBuilding = true;
- 
-   meta = with lib; {
+diff --git a/pkgs/tools/security/truecrack/default.nix b/pkgs/tools/security/truecrack/default.nix
 diff --git a/pkgs/tools/system/acpica-tools/default.nix b/pkgs/tools/system/acpica-tools/default.nix
-index 98ac2254fb6e..0493a7b78560 100644
---- a/pkgs/tools/system/acpica-tools/default.nix
-+++ b/pkgs/tools/system/acpica-tools/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-     "iasl"
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     "-O3"
-     # Needed with GCC 12
-     "-Wno-dangling-pointer"
+diff --git a/pkgs/tools/system/ddrutility/default.nix b/pkgs/tools/system/ddrutility/default.nix
+diff --git a/pkgs/tools/system/facter/default.nix b/pkgs/tools/system/facter/default.nix
+diff --git a/pkgs/tools/system/foremost/default.nix b/pkgs/tools/system/foremost/default.nix
+diff --git a/pkgs/tools/system/ipmiutil/default.nix b/pkgs/tools/system/ipmiutil/default.nix
+diff --git a/pkgs/tools/system/mac-fdisk/default.nix b/pkgs/tools/system/mac-fdisk/default.nix
+diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+diff --git a/pkgs/tools/system/pdisk/default.nix b/pkgs/tools/system/pdisk/default.nix
+diff --git a/pkgs/tools/system/rowhammer-test/default.nix b/pkgs/tools/system/rowhammer-test/default.nix
+diff --git a/pkgs/tools/system/stress-ng/default.nix b/pkgs/tools/system/stress-ng/default.nix
 diff --git a/pkgs/tools/system/vboot_reference/default.nix b/pkgs/tools/system/vboot_reference/default.nix
-index 77e030eb086c..c60228fd3ee4 100644
---- a/pkgs/tools/system/vboot_reference/default.nix
-+++ b/pkgs/tools/system/vboot_reference/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   patches = [ ./dont_static_link.patch ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = toString [
-     # fix build with gcc9
-     "-Wno-error"
-     # workaround build failure on -fno-common toolchains:
+diff --git a/pkgs/tools/text/kytea/default.nix b/pkgs/tools/text/kytea/default.nix
+diff --git a/pkgs/tools/text/qgrep/default.nix b/pkgs/tools/text/qgrep/default.nix
+diff --git a/pkgs/tools/text/sgml/jade/default.nix b/pkgs/tools/text/sgml/jade/default.nix
+diff --git a/pkgs/tools/text/silver-searcher/default.nix b/pkgs/tools/text/silver-searcher/default.nix
+diff --git a/pkgs/tools/text/smu/default.nix b/pkgs/tools/text/smu/default.nix
+diff --git a/pkgs/tools/video/mjpegtools/default.nix b/pkgs/tools/video/mjpegtools/default.nix
+diff --git a/pkgs/tools/video/swfmill/default.nix b/pkgs/tools/video/swfmill/default.nix
 diff --git a/pkgs/tools/virtualization/google-guest-oslogin/default.nix b/pkgs/tools/virtualization/google-guest-oslogin/default.nix
-index 7e1fcff3984a..0249052fc26b 100644
---- a/pkgs/tools/virtualization/google-guest-oslogin/default.nix
-+++ b/pkgs/tools/virtualization/google-guest-oslogin/default.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ curl.dev pam json_c ];
- 
--  NIX_CFLAGS_COMPILE = [ "-I${json_c.dev}/include/json-c" ];
-+  NIX_CFLAGS_COMPILE = toString [ "-I${json_c.dev}/include/json-c" ];
- 
-   makeFlags = [
-     "VERSION=${version}"
+diff --git a/pkgs/tools/wayland/wlrctl/default.nix b/pkgs/tools/wayland/wlrctl/default.nix
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 3f1aa277de99..3ee736a523e5 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -563,7 +563,7 @@ lib.makeScope pkgs.newScope (self: with self; {
-           name = "xmlreader";
-           buildInputs = [ libxml2 ];
-           internalDeps = [ php.extensions.dom ];
--          NIX_CFLAGS_COMPILE = [ "-I../.." "-DHAVE_DOM" ];
-+          NIX_CFLAGS_COMPILE = toString [ "-I../.." "-DHAVE_DOM" ];
-           doCheck = false;
-           configureFlags = [
-             "--enable-xmlreader"
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/f9fdf2d4028eac28a074c9ad75d309b3dcbf8e7a.patch
