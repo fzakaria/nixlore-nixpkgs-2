@@ -1,100 +1,31 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pptpd: add patch for ppp 2.5.0 compatibility
-Date: Sun, 19 Feb 2023 11:49:38 +0000
-Message-ID: <217132.patch.17fee4dad5e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/release-notes: add note on rp-pppoe plugin rename
+Date: Sun, 19 Feb 2023 11:49:39 +0000
+Message-ID: <217132.patch.8d79982344ea@nixpkgs.nixlore.dev>
 In-Reply-To: <217132@nixpkgs.nixlore.dev>
 References: <217132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217132/commits/17fee4dad5e9e659bf1ff83fb246d296385d5237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217132/commits/8d79982344ea997d7c411a50c3bb34ad3d64eb6d
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/pptpd/default.nix       |  4 ++
- .../networking/pptpd/ppp-2.5.0-compat.patch   | 59 +++++++++++++++++++
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/tools/networking/pptpd/ppp-2.5.0-compat.patch
+ nixos/doc/manual/release-notes/rl-2305.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/networking/pptpd/default.nix b/pkgs/tools/networking/pptpd/default.nix
-index c7bd929b1812..3c24d2ac0715 100644
---- a/pkgs/tools/networking/pptpd/default.nix
-+++ b/pkgs/tools/networking/pptpd/default.nix
-@@ -9,6 +9,10 @@ stdenv.mkDerivation rec {
-     sha256 = "1h06gyxj51ba6kbbnf6hyivwjia0i6gsmjz8kyggaany8a58pkcg";
-   };
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index c411ecb6dcb6..a2713da00e2e 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -227,6 +227,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+   [upstream's release notes](https://github.com/iputils/iputils/releases/tag/20221126)
+   for more details and available replacements.
  
-+  patches = [
-+    ./ppp-2.5.0-compat.patch
-+  ];
++- The ppp plugin `rp-pppoe.so` has been renamed to `pppoe.so` in ppp 2.4.9. Starting from ppp 2.5.0, there is no longer a alias for backwards compatiblity. Configurations that use this plugin must be updated accordingly from `plugin rp-pppoe.so` to `plugin pppoe.so`. See [upstream change](https://github.com/ppp-project/ppp/commit/610a7bd76eb1f99f22317541b35001b1e24877ed).
 +
-   buildInputs = [ ppp ];
+ - [services.xserver.videoDrivers](options.html#opt-services.xserver.videoDrivers) now defaults to the `modesetting` driver over device-specific ones. The `radeon`, `amdgpu` and `nouveau` drivers are still available, but effectively unmaintained and not recommended for use.
  
-   postPatch = ''
-diff --git a/pkgs/tools/networking/pptpd/ppp-2.5.0-compat.patch b/pkgs/tools/networking/pptpd/ppp-2.5.0-compat.patch
-new file mode 100644
-index 000000000000..33c4a828067e
---- /dev/null
-+++ b/pkgs/tools/networking/pptpd/ppp-2.5.0-compat.patch
-@@ -0,0 +1,59 @@
-+diff --git a/plugins/pptpd-logwtmp.c b/plugins/pptpd-logwtmp.c
-+index ac5ecc2..9745177 100644
-+--- a/plugins/pptpd-logwtmp.c
-++++ b/plugins/pptpd-logwtmp.c
-+@@ -12,9 +12,18 @@
-+ #include <unistd.h>
-+ #include <utmp.h>
-+ #include <string.h>
-++
-++#define HAVE_STDARG_H 1
-++#define HAVE_STDBOOL_H 1
-++#define HAVE_STDDEF_H 1
-+ #include <pppd/pppd.h>
-++#include <pppd/options.h>
-++#include <linux/ppp_defs.h>
-++#include <linux/limits.h>
-++
-++int debug = 0;
-+ 
-+-char pppd_version[] = VERSION;
-++char pppd_version[] = PPPD_VERSION;
-+ 
-+ static char pptpd_original_ip[PATH_MAX+1];
-+ static bool pptpd_logwtmp_strip_domain = 0;
-+@@ -42,25 +51,27 @@ static char *reduce(char *user)
-+ 
-+ static void ip_up(void *opaque, int arg)
-+ {
-++  char peer_authname[MAXNAMELEN];
-++  ppp_peer_authname(peer_authname, MAXNAMELEN);
-+   char *user = reduce(peer_authname);
-+   if (debug)
-+-    notice("pptpd-logwtmp.so ip-up %s %s %s", ifname, user, 
-++    notice("pptpd-logwtmp.so ip-up %s %s %s", ppp_ifname(), user, 
-+ 	   pptpd_original_ip);
-+-  logwtmp(ifname, user, pptpd_original_ip);
-++  logwtmp(ppp_ifname(), user, pptpd_original_ip);
-+ }
-+ 
-+ static void ip_down(void *opaque, int arg)
-+ {
-+   if (debug) 
-+-    notice("pptpd-logwtmp.so ip-down %s", ifname);
-+-  logwtmp(ifname, "", "");
-++    notice("pptpd-logwtmp.so ip-down %s", ppp_ifname());
-++  logwtmp(ppp_ifname(), "", "");
-+ }
-+ 
-+ void plugin_init(void)
-+ {
-+-  add_options(options);
-+-  add_notifier(&ip_up_notifier, ip_up, NULL);
-+-  add_notifier(&ip_down_notifier, ip_down, NULL);
-++  ppp_add_options(options);
-++  ppp_add_notify(NF_IP_UP, ip_up, NULL);
-++  ppp_add_notify(NF_IP_DOWN, ip_down, NULL);
-+   if (debug) 
-+     notice("pptpd-logwtmp: $Version$");
-+ }
+ - To enable the HTTP3 (QUIC) protocol for a nginx virtual host, set the `quic` attribute on it to true, e.g. `services.nginx.virtualHosts.<name>.quic = true;`.
