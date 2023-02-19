@@ -1,19 +1,15 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.spacy-transformers: 1.1.9 -> 1.2.2
-Date: Sun, 19 Feb 2023 09:23:03 +0000
-Message-ID: <214555.c1435935231@nixpkgs.nixlore.dev>
-In-Reply-To: <214555@nixpkgs.nixlore.dev>
-References: <214555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gprbuild: try
+Date: Sun, 19 Feb 2023 14:29:45 +0000
+Message-ID: <214432.c1436004211@nixpkgs.nixlore.dev>
+In-Reply-To: <214432@nixpkgs.nixlore.dev>
+References: <214432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214555#issuecomment-1435935231
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214432#issuecomment-1436004211
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 214555` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- python310Packages.spacy-transformers
+@ofborg build gnatcoll-core
