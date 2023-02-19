@@ -1,38 +1,40 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetch-npm-deps: add nix to PATH
-Date: Sun, 19 Feb 2023 19:36:36 +0000
-Message-ID: <217215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prefetch-npm-deps: add nix to PATH
+Date: Sun, 19 Feb 2023 19:36:37 +0000
+Message-ID: <217215.patch.b09f7d43cb64@nixpkgs.nixlore.dev>
+In-Reply-To: <217215@nixpkgs.nixlore.dev>
+References: <217215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217215/commits/b09f7d43cb6430985c5ffa6725008a18340b9d35
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes "No such file or directory" error when running prefetch-npm-deps
+in its default mode (print hashes, for update scripts etc),
+in an environment that doesn't have a `nix` binary (for `nix hash`).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217215
-base-commit: 5eadc0557597fde56f87c8a703f8b8ac803b1de5
+ pkgs/build-support/node/fetch-npm-deps/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/node/fetch-npm-deps/default.nix b/pkgs/build-support/node/fetch-npm-deps/default.nix
+index 7d6277df987f..d87071d8559f 100644
+--- a/pkgs/build-support/node/fetch-npm-deps/default.nix
++++ b/pkgs/build-support/node/fetch-npm-deps/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenvNoCC, rustPlatform, makeWrapper, Security, gnutar, gzip, testers, fetchurl, prefetch-npm-deps, fetchNpmDeps }:
++{ lib, stdenvNoCC, rustPlatform, makeWrapper, Security, gnutar, gzip, nix, testers, fetchurl, prefetch-npm-deps, fetchNpmDeps }:
+ 
+ {
+   prefetch-npm-deps = rustPlatform.buildRustPackage {
+@@ -20,7 +20,7 @@
+     buildInputs = lib.optional stdenvNoCC.isDarwin Security;
+ 
+     postInstall = ''
+-      wrapProgram "$out/bin/prefetch-npm-deps" --prefix PATH : ${lib.makeBinPath [ gnutar gzip ]}
++      wrapProgram "$out/bin/prefetch-npm-deps" --prefix PATH : ${lib.makeBinPath [ gnutar gzip nix ]}
+     '';
+ 
+     passthru.tests =
