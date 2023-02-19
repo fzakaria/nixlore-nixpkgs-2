@@ -1,26 +1,25 @@
-From: "sloane-shark" <sloane-shark@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add cabal-paths patch for ghc 9.2.x
-Date: Sun, 19 Feb 2023 22:30:07 +0000
-Message-ID: <216857.c1436115078@nixpkgs.nixlore.dev>
-In-Reply-To: <216857@nixpkgs.nixlore.dev>
-References: <216857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wezterm: fix build against rust 1.67, remove outdated checkFlags
+Date: Sun, 19 Feb 2023 22:53:36 +0000
+Message-ID: <216973.rc1111337733@nixpkgs.nixlore.dev>
+In-Reply-To: <216973.rc1111127131@nixpkgs.nixlore.dev>
+References: <216973@nixpkgs.nixlore.dev> <216973.rc1111127131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216857#issuecomment-1436115078
-X-GitHub-Login: sloane-shark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216973#discussion_r1111337733
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@srid @domenkozar if either of you has an x86_64-darwin machine to test this PR, I think that would help make it a bit more convincing for merging. maybe `nixpkgs-review`, but primarily running `ormolu` or `ghcid`.
+> diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
+> @@ -122,9 +123,7 @@ rustPlatform.buildRustPackage rec {
+>      };
+>      terminfo = runCommand "wezterm-terminfo"
+>        {
+> -        nativeBuildInputs = [
+> -          ncurses
+> -        ];
+> +        nativeBuildInputs = [ ncurses ];
 
-for reference, when I try to run `ghcid` on my `aarch64-darwin` machine, I get this failure:
-```bash
-❯ nix run .#haskell.packages.ghc924.ghcid.bin
-Loading ghci -fno-code -fno-break-on-exception -fno-break-on-error -v1 -ferror-spans -j ...
-GHCi, version 9.2.4: https://www.haskell.org/ghc/  :? for help
-
-No files loaded, GHCi is not working properly.
-Command: ghci -fno-code -fno-break-on-exception -fno-break-on-error -v1 -ferror-spans -j
-```
-can't tell if this is due to the patch, or some unrelated issue.
+I have put it into an extra commit together with some meta cleanup since I want to keep it. Diff size shouldn't be a problem when reviewing commit by commit.
