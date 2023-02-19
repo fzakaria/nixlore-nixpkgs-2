@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: downgrade to 11 when cross-compiling on aarch64-darwin
-Date: Sun, 19 Feb 2023 00:37:09 +0000
-Message-ID: <217033.c1435802097@nixpkgs.nixlore.dev>
-In-Reply-To: <217033@nixpkgs.nixlore.dev>
-References: <217033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm_15: reenable libclang_rt.profile-....a build on musl
+Date: Sun, 19 Feb 2023 00:37:21 +0000
+Message-ID: <217042.c1435802126@nixpkgs.nixlore.dev>
+In-Reply-To: <217042@nixpkgs.nixlore.dev>
+References: <217042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217033#issuecomment-1435802097
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217042#issuecomment-1435802126
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, can't test those platforms (neither armv8/aarch64 nor darwin; much less cross from aarch64-darwin)
+I notice this when I build pkgsMusl.firefox with PGO enabled
