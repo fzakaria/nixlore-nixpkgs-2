@@ -1,57 +1,65 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/42] haskellPackages.haskell-gi: move temporary upgrade into overlay
-Date: Sun, 19 Feb 2023 09:37:19 +0000
-Message-ID: <217111.patch.b8442a653abc@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/42] haskellPackages.cabal2nix-unstable: 2023-02-25 -> 2023-02-27
+Date: Sun, 19 Feb 2023 09:37:20 +0000
+Message-ID: <217111.patch.8a5af8e2b8b4@nixpkgs.nixlore.dev>
 In-Reply-To: <217111@nixpkgs.nixlore.dev>
 References: <217111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217111/commits/b8442a653abcfa0806b2eb213a078db95a9fd8a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217111/commits/8a5af8e2b8b4f776945488b4b9d51d43de9303e5
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This achieves the same as 1af0d67ebe17baaa14029379e430f21a3507a53b, but
-prevents it being rolled back by package set regeneration.
 ---
- .../haskell-modules/configuration-common.nix           | 10 ++++++++++
- pkgs/development/haskell-modules/hackage-packages.nix  |  4 ++--
- 2 files changed, 12 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/cabal2nix-unstable.nix | 6 +++---
+ pkgs/development/haskell-modules/hackage-packages.nix   | 8 ++++----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 1e5ddafd461d..af232e6b3ec5 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2235,6 +2235,16 @@ self: super: {
-   # Too strict bounds on chell: https://github.com/fpco/haskell-filesystem/issues/24
-   system-fileio = doJailbreak super.system-fileio;
- 
-+  # Temporarily upgrade haskell-gi until our hackage pin advances
-+  # Fixes build of gi-harfbuzz with harfbuzz >= 7.0
-+  # https://github.com/haskell-gi/haskell-gi/issues/396#issuecomment-1445181362
-+  haskell-gi =
-+    assert super.haskell-gi.version == "0.26.2";
-+    overrideCabal {
-+      version = "0.26.3";
-+      sha256 = "sha256-jsAb3JCSHCmi2dp9bpi/J3NRO/EQFB8ar4GpxAuBGOo=";
-+    } super.haskell-gi;
-+
-   # Bounds too strict on base and ghc-prim: https://github.com/tibbe/ekg-core/pull/43 (merged); waiting on hackage release
-   ekg-core = assert super.ekg-core.version == "0.1.1.7"; doJailbreak super.ekg-core;
-   hasura-ekg-core = doJailbreak super.hasura-ekg-core;
+diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable.nix b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
+index faab9f8391e0..ed48a5e1dbc2 100644
+--- a/pkgs/development/haskell-modules/cabal2nix-unstable.nix
++++ b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
+@@ -8,10 +8,10 @@
+ }:
+ mkDerivation {
+   pname = "cabal2nix";
+-  version = "unstable-2023-02-25";
++  version = "unstable-2023-02-27";
+   src = fetchzip {
+-    url = "https://github.com/NixOS/cabal2nix/archive/6c1dc8908ba4d3c81549b3131539d0ce289cb92c.tar.gz";
+-    sha256 = "0b83phblqrw659n0bzf6z3255xlgf9yhl95axrsl3mlvhdjmv79b";
++    url = "https://github.com/NixOS/cabal2nix/archive/5e183d1ac819ea1beec3da6229d76d4185b026d0.tar.gz";
++    sha256 = "0picq2zzr3hnwzv86p07xymrp84kdb4q5b373a07xgqqqql1wn52";
+   };
+   postUnpack = "sourceRoot+=/cabal2nix; echo source root reset to $sourceRoot";
+   isLibrary = true;
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 9230ef3e4cfa..c13331175e14 100644
+index c13331175e14..91e5ab75df19 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -129480,8 +129480,8 @@ self: {
+@@ -113343,8 +113343,8 @@ self: {
+ 
+   "gi-harfbuzz" = callPackage
+     ({ mkDerivation, base, bytestring, Cabal, containers, gi-freetype2
+-     , gi-glib, gi-gobject, harfbuzz, harfbuzz-gobject, haskell-gi
+-     , haskell-gi-base, haskell-gi-overloading, text, transformers
++     , gi-glib, gi-gobject, harfbuzz, haskell-gi, haskell-gi-base
++     , haskell-gi-overloading, text, transformers
       }:
       mkDerivation {
-        pname = "haskell-gi";
--       version = "0.26.3";
--       sha256 = "sha256-jsAb3JCSHCmi2dp9bpi/J3NRO/EQFB8ar4GpxAuBGOo=";
-+       version = "0.26.2";
-+       sha256 = "05r84czb05n69g7p7jazljh95yzdh2lpzgjjypgpg75mh83igr2w";
-        setupHaskellDepends = [ base Cabal cabal-doctest ];
-        libraryHaskellDepends = [
-          ansi-terminal attoparsec base bytestring Cabal containers directory
+        pname = "gi-harfbuzz";
+@@ -113357,10 +113357,10 @@ self: {
+          base bytestring containers gi-freetype2 gi-glib gi-gobject
+          haskell-gi haskell-gi-base haskell-gi-overloading text transformers
+        ];
+-       libraryPkgconfigDepends = [ harfbuzz harfbuzz-gobject ];
++       libraryPkgconfigDepends = [ harfbuzz ];
+        description = "HarfBuzz bindings";
+        license = lib.licenses.lgpl21Only;
+-     }) {inherit (pkgs) harfbuzz; harfbuzz-gobject = null;};
++     }) {inherit (pkgs) harfbuzz;};
+ 
+   "gi-ibus" = callPackage
+     ({ mkDerivation, base, bytestring, Cabal, containers, gi-gio
