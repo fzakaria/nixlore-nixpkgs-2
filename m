@@ -1,27 +1,19 @@
-From: "dalpd" <dalpd@users.noreply.github.com>
+From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.espial: Use latest on GitHub (0.0.16) to unbreak
-Date: Sun, 19 Feb 2023 19:03:20 +0000
-Message-ID: <217010.rc1111302798@nixpkgs.nixlore.dev>
-In-Reply-To: <217010.rc1111138379@nixpkgs.nixlore.dev>
-References: <217010@nixpkgs.nixlore.dev> <217010.rc1111138379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edencommon: 2023.01.30.00 -> 2023.02.13.00
+Date: Sun, 19 Feb 2023 19:13:15 +0000
+Message-ID: <216892.r1304856810@nixpkgs.nixlore.dev>
+In-Reply-To: <216892@nixpkgs.nixlore.dev>
+References: <216892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217010#discussion_r1111302798
-X-GitHub-Login: dalpd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216892#pullrequestreview-1304856810
+X-GitHub-Login: kylesferrazza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1260,10 +1260,13 @@ self: super: {
-> [...]
-> -    excludes = ["package.yaml" "stack.yaml" "stack.yaml.lock"];
-> +  espial = overrideCabal (drv: {
-> +    src = pkgs.fetchFromGitHub {
-> +      owner = "jonschoning";
-> +      repo = "espial";
-> +      rev = "6654213418461df7addac8a1bc2d271c23cf82cb";
-> +      sha256 = "sha256-JXuk3d92/dnyL6d7LQDARD/U4nDw2vUCvpLgGrprB10=";
-> +    };
+Approved.
 
-Alright, that's good know! Updated to assert the current version and jailbreak.
+`watchman` builds and runs.
+
+Reviewed-by: kylesferrazza <kylesferrazza@users.noreply.github.com>
