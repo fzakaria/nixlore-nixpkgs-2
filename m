@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AnatolyPopov" <AnatolyPopov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openrgb-plugin-hardwaresync,openrgb-plugin-effects: init at 0.8
-Date: Sat, 18 Feb 2023 02:14:49 +0000
-Message-ID: <206404.merged.1676686489@nixpkgs.nixlore.dev>
-In-Reply-To: <206404@nixpkgs.nixlore.dev>
-References: <206404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-toolbox: init at 1.27.2.13801
+Date: Sun, 19 Feb 2023 22:44:32 +0000
+Message-ID: <206288.c1436118038@nixpkgs.nixlore.dev>
+In-Reply-To: <206288@nixpkgs.nixlore.dev>
+References: <206288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206404
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206288#issuecomment-1436118038
+X-GitHub-Login: AnatolyPopov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbe2cf62a823a197d0ff1a9f31c369d0e1edb004.
+@skykanin Yes, that's expected. Otherwise the Fleet binaries are need to be patched or sufficient environment needs to be provided(e.g. LD_LIBRARY_PATH and etc.)
