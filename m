@@ -1,94 +1,463 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] RFC: Migrate all Rust packages to `importCargoLock`
-Date: Sun, 19 Feb 2023 05:17:52 +0000
-Message-ID: <217084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/scripts/convert-to-import-cargo-lock: init
+Date: Sun, 19 Feb 2023 05:17:53 +0000
+Message-ID: <217084.patch.8cef35b0fd46@nixpkgs.nixlore.dev>
+In-Reply-To: <217084@nixpkgs.nixlore.dev>
+References: <217084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217084/commits/8cef35b0fd460b894e07d24da1ae77a358d325fc
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR proposes converting all Rust packages in Nixpkgs to using `importCargoLock` instead of `fetchCargoTarball` whenever possible, which [parses the lock file to generate independent FODs, per dependency, using the hashes from it](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/rust/import-cargo-lock.nix).
-
-## Why now?
-
-*Alternatively: "why isn't this a proper RFC?"*
-
-On March 9th, 2023, [Rust 1.68.0 will be released](https://forge.rust-lang.org/#current-release-versions). With it, Cargo will introduce a change that will [break our FODs for packages that use Git dependencies](https://github.com/rust-lang/cargo/pull/11414).
-
-We just **don't have time** to go through the RFC process, unless we want to fix all affected hashes.
-
-@alyssais thought that this oppertunity was perfect to just vendor the lockfiles, and after some discussion, I agree.
-
-## Benefits
-
-1. We don't have to download the ~170 MiB registry each time we want to fetch a package's dependencies.
-2. We can share crates between packages in the Nix store, as the resulting vendor directories just contain symlinks.
-3. We can eventually do fancy things such as automatically include required libraries for crates into package's build inputs, or per-crate build artifact caching, which -- until now -- would require IFD.
-
-## Drawbacks
-
-1. Repo size inflation. The PoC conversion adds ~32.6 MiB to the repo's size. I believe this is justifiable because of the above space-saving changes.
-2. Eval performance will naturally decrease. However, not by a lot:
-
-|            stat            |     before     |     after      |       Δ       |  Δ%   |
-|:---------------------------|---------------:|---------------:|:--------------|------:|
-| **cpuTime**                |          73.86 |          74.78 | ↗ 0.92        | 1.24% |
-| **envs-bytes**             |  2,999,282,224 |  3,040,232,472 | ↗ 40,950,248  | 1.37% |
-| **envs-elements**          |    162,064,778 |    164,196,713 | ↗ 2,131,935   | 1.32% |
-| **envs-number**            |    106,422,750 |    107,916,173 | ↗ 1,493,423   | 1.40% |
-| **gc-heapSize**            |  9,681,682,432 |  9,883,009,024 | ↗ 201,326,592 | 2.08% |
-| **gc-totalBytes**          | 17,666,947,056 | 17,862,112,352 | ↗ 195,165,296 | 1.10% |
-| **list-bytes**             |    429,334,344 |    435,001,192 | ↗ 5,666,848   | 1.32% |
-| **list-concats**           |      2,021,476 |      2,186,700 | ↗ 165,224     | 8.17% |
-| **list-elements**          |     53,666,793 |     54,375,149 | ↗ 708,356     | 1.32% |
-| **nrAvoided**              |    148,568,027 |    150,413,380 | ↗ 1,845,353   | 1.24% |
-| **nrFunctionCalls**        |     88,721,432 |     90,120,887 | ↗ 1,399,455   | 1.58% |
-| **nrLookups**              |     45,592,738 |     46,857,868 | ↗ 1,265,130   | 2.77% |
-| **nrOpUpdateValuesCopied** |    248,764,456 |    250,934,019 | ↗ 2,169,563   | 0.87% |
-| **nrOpUpdates**            |     10,805,375 |     10,967,351 | ↗ 161,976     | 1.50% |
-| **nrPrimOpCalls**          |     70,154,155 |     70,923,773 | ↗ 769,618     | 1.10% |
-| **nrThunks**               |    149,433,291 |    151,489,250 | ↗ 2,055,959   | 1.38% |
-| **sets-bytes**             |  5,943,511,488 |  5,992,796,432 | ↗ 49,284,944  | 0.83% |
-| **sets-elements**          |    341,296,918 |    344,142,502 | ↗ 2,845,584   | 0.83% |
-| **sets-number**            |     30,172,550 |     30,407,275 | ↗ 234,725     | 0.78% |
-| **sizes-Attr**             |             16 |             16 | 0             |       |
-| **sizes-Bindings**         |             16 |             16 | 0             |       |
-| **sizes-Env**              |             16 |             16 | 0             |       |
-| **sizes-Value**            |             24 |             24 | 0             |       |
-| **symbols-bytes**          |      1,828,318 |      1,842,339 | ↗ 14,021      | 0.77% |
-| **symbols-number**         |        146,044 |        146,738 | ↗ 694         | 0.48% |
-| **values-bytes**           |  4,585,180,872 |  4,639,916,904 | ↗ 54,736,032  | 1.19% |
-| **values-number**          |    191,049,203 |    193,329,871 | ↗ 2,280,668   | 1.19% |
-
-```bash
-# pre-conversion:
-________________________________________________________
-Executed in   86.59 secs    fish           external
-   usr time   73.89 secs    0.27 millis   73.89 secs
-   sys time    7.61 secs    2.88 millis    7.61 secs
-
-# post-conversion:
-________________________________________________________
-Executed in   87.57 secs    fish           external
-   usr time   74.85 secs   55.14 millis   74.80 secs
-   sys time    7.38 secs    7.21 millis    7.37 secs
-```
-
-## What about other languages?
-
-*Alternatively: "you maintain a FOD-based builder, are you going to push vendoring their lockfiles?"*
-
-Rust's lockfile format is uniquely suitable to this type of vendoring because they turn out to be pretty small (unlike npm or Yarn's), and we can use the hashes from them directly (unlike Go's).
-
-All in all, this PR merely exists as a stopgap until [computed derivations](https://github.com/NixOS/rfcs/blob/master/rfcs/0092-plan-dynamism.md) are in a state where we can use them. Once they are, they will obviously be superior to anything vendoring can do.
-
-Assuming the consensus is that we want to move forward with this, I will update this PR to include [my PoC branch](https://github.com/winterqt/nixpkgs/tree/import-cargo-lock-migration-poc), which is where you can take a look at what this will end up looking like. This branch converts 879 packages, which were all done with the script I've added in this PR. When the actual conversion happens, I'll go through and do the rest manually. I also need to update documentation.
-
-I appreciate any and all thoughts on this, thanks!
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217084
-base-commit: 5b25704f2d1e9f6a1fe75946c05cd0dfbcff07fc
+ .../scripts/convert-to-import-cargo-lock.sh   |   4 +
+ .../convert-to-import-cargo-lock/.gitignore   |   1 +
+ .../convert-to-import-cargo-lock/Cargo.lock   | 106 ++++++++
+ .../convert-to-import-cargo-lock/Cargo.toml   |  12 +
+ .../convert-to-import-cargo-lock/default.nix  |  16 ++
+ .../convert-to-import-cargo-lock/shell.nix    |   5 +
+ .../convert-to-import-cargo-lock/src/main.rs  | 246 ++++++++++++++++++
+ 7 files changed, 390 insertions(+)
+ create mode 100755 maintainers/scripts/convert-to-import-cargo-lock.sh
+ create mode 100644 maintainers/scripts/convert-to-import-cargo-lock/.gitignore
+ create mode 100644 maintainers/scripts/convert-to-import-cargo-lock/Cargo.lock
+ create mode 100644 maintainers/scripts/convert-to-import-cargo-lock/Cargo.toml
+ create mode 100644 maintainers/scripts/convert-to-import-cargo-lock/default.nix
+ create mode 100644 maintainers/scripts/convert-to-import-cargo-lock/shell.nix
+ create mode 100644 maintainers/scripts/convert-to-import-cargo-lock/src/main.rs
+
+diff --git a/maintainers/scripts/convert-to-import-cargo-lock.sh b/maintainers/scripts/convert-to-import-cargo-lock.sh
+new file mode 100755
+index 000000000000..b38825d4d3e0
+--- /dev/null
++++ b/maintainers/scripts/convert-to-import-cargo-lock.sh
+@@ -0,0 +1,4 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -I nixpkgs=. -i bash -p "import ./maintainers/scripts/convert-to-import-cargo-lock" nix-prefetch-git
++
++convert-to-import-cargo-lock "$@"
+diff --git a/maintainers/scripts/convert-to-import-cargo-lock/.gitignore b/maintainers/scripts/convert-to-import-cargo-lock/.gitignore
+new file mode 100644
+index 000000000000..ea8c4bf7f35f
+--- /dev/null
++++ b/maintainers/scripts/convert-to-import-cargo-lock/.gitignore
+@@ -0,0 +1 @@
++/target
+diff --git a/maintainers/scripts/convert-to-import-cargo-lock/Cargo.lock b/maintainers/scripts/convert-to-import-cargo-lock/Cargo.lock
+new file mode 100644
+index 000000000000..b69fbc59ae84
+--- /dev/null
++++ b/maintainers/scripts/convert-to-import-cargo-lock/Cargo.lock
+@@ -0,0 +1,106 @@
++# This file is automatically @generated by Cargo.
++# It is not intended for manual editing.
++version = 3
++
++[[package]]
++name = "anyhow"
++version = "1.0.69"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "224afbd727c3d6e4b90103ece64b8d1b67fbb1973b1046c2281eed3f3803f800"
++
++[[package]]
++name = "basic-toml"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2e819b667739967cd44d308b8c7b71305d8bb0729ac44a248aa08f33d01950b4"
++dependencies = [
++ "serde",
++]
++
++[[package]]
++name = "convert-to-import-cargo-lock"
++version = "0.1.0"
++dependencies = [
++ "anyhow",
++ "basic-toml",
++ "serde",
++ "serde_json",
++]
++
++[[package]]
++name = "itoa"
++version = "1.0.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fad582f4b9e86b6caa621cabeb0963332d92eea04729ab12892c2533951e6440"
++
++[[package]]
++name = "proc-macro2"
++version = "1.0.51"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5d727cae5b39d21da60fa540906919ad737832fe0b1c165da3a34d6548c849d6"
++dependencies = [
++ "unicode-ident",
++]
++
++[[package]]
++name = "quote"
++version = "1.0.23"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8856d8364d252a14d474036ea1358d63c9e6965c8e5c1885c18f73d70bff9c7b"
++dependencies = [
++ "proc-macro2",
++]
++
++[[package]]
++name = "ryu"
++version = "1.0.12"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7b4b9743ed687d4b4bcedf9ff5eaa7398495ae14e61cba0a295704edbc7decde"
++
++[[package]]
++name = "serde"
++version = "1.0.152"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bb7d1f0d3021d347a83e556fc4683dea2ea09d87bccdf88ff5c12545d89d5efb"
++dependencies = [
++ "serde_derive",
++]
++
++[[package]]
++name = "serde_derive"
++version = "1.0.152"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "af487d118eecd09402d70a5d72551860e788df87b464af30e5ea6a38c75c541e"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn",
++]
++
++[[package]]
++name = "serde_json"
++version = "1.0.93"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "cad406b69c91885b5107daf2c29572f6c8cdb3c66826821e286c533490c0bc76"
++dependencies = [
++ "itoa",
++ "ryu",
++ "serde",
++]
++
++[[package]]
++name = "syn"
++version = "1.0.107"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1f4064b5b16e03ae50984a5a8ed5d4f8803e6bc1fd170a3cda91a1be4b18e3f5"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "unicode-ident",
++]
++
++[[package]]
++name = "unicode-ident"
++version = "1.0.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "84a22b9f218b40614adcb3f4ff08b703773ad44fa9423e4e0d346d5db86e4ebc"
+diff --git a/maintainers/scripts/convert-to-import-cargo-lock/Cargo.toml b/maintainers/scripts/convert-to-import-cargo-lock/Cargo.toml
+new file mode 100644
+index 000000000000..41f5729f01a2
+--- /dev/null
++++ b/maintainers/scripts/convert-to-import-cargo-lock/Cargo.toml
+@@ -0,0 +1,12 @@
++[package]
++name = "convert-to-import-cargo-lock"
++version = "0.1.0"
++edition = "2021"
++
++# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
++
++[dependencies]
++anyhow = { version = "1.0.69" }
++basic-toml = "0.1.1"
++serde = { version = "1.0.152", features = ["derive"] }
++serde_json = "1.0.93"
+diff --git a/maintainers/scripts/convert-to-import-cargo-lock/default.nix b/maintainers/scripts/convert-to-import-cargo-lock/default.nix
+new file mode 100644
+index 000000000000..f4c1f553d64f
+--- /dev/null
++++ b/maintainers/scripts/convert-to-import-cargo-lock/default.nix
+@@ -0,0 +1,16 @@
++with import ../../../. { };
++
++rustPlatform.buildRustPackage {
++  name = "convert-to-import-cargo-lock";
++
++  src = lib.cleanSourceWith {
++    src = ./.;
++    filter = name: type:
++      let
++        name' = builtins.baseNameOf name;
++      in
++      name' != "default.nix" && name' != "target";
++  };
++
++  cargoLock.lockFile = ./Cargo.lock;
++}
+diff --git a/maintainers/scripts/convert-to-import-cargo-lock/shell.nix b/maintainers/scripts/convert-to-import-cargo-lock/shell.nix
+new file mode 100644
+index 000000000000..8e913fdcd8be
+--- /dev/null
++++ b/maintainers/scripts/convert-to-import-cargo-lock/shell.nix
+@@ -0,0 +1,5 @@
++with import ../../../. { };
++
++mkShell {
++  packages = [ rustc cargo clippy rustfmt ] ++ lib.optional stdenv.isDarwin libiconv;
++}
+diff --git a/maintainers/scripts/convert-to-import-cargo-lock/src/main.rs b/maintainers/scripts/convert-to-import-cargo-lock/src/main.rs
+new file mode 100644
+index 000000000000..3b9bef83e683
+--- /dev/null
++++ b/maintainers/scripts/convert-to-import-cargo-lock/src/main.rs
+@@ -0,0 +1,246 @@
++#![warn(clippy::pedantic)]
++#![allow(clippy::too_many_lines)]
++
++use anyhow::anyhow;
++use serde::Deserialize;
++use std::{collections::HashMap, env, fs, path::PathBuf, process::Command};
++
++#[derive(Deserialize)]
++struct CargoLock<'a> {
++    #[serde(rename = "package", borrow)]
++    packages: Vec<Package<'a>>,
++    metadata: Option<HashMap<&'a str, &'a str>>,
++}
++
++#[derive(Deserialize)]
++struct Package<'a> {
++    name: &'a str,
++    version: &'a str,
++    source: Option<&'a str>,
++    checksum: Option<&'a str>,
++}
++
++#[derive(Deserialize)]
++struct PrefetchOutput {
++    sha256: String,
++}
++
++fn main() -> anyhow::Result<()> {
++    let mut hashes = HashMap::new();
++
++    let attr_count = env::args().len() - 1;
++
++    for (i, attr) in env::args().skip(1).enumerate() {
++        println!("converting {attr} ({}/{attr_count})", i + 1);
++
++        convert(&attr, &mut hashes)?;
++    }
++
++    Ok(())
++}
++
++fn convert(attr: &str, hashes: &mut HashMap<String, String>) -> anyhow::Result<()> {
++    let package_path = nix_eval(format!("{attr}.meta.position"))?
++        .and_then(|p| p.split_once(':').map(|(f, _)| PathBuf::from(f)));
++
++    if package_path.is_none() {
++        eprintln!("can't automatically convert {attr}: doesn't exist");
++        return Ok(());
++    }
++
++    let package_path = package_path.unwrap();
++
++    if package_path.with_file_name("Cargo.lock").exists() {
++        eprintln!("skipping {attr}: already has a vendored Cargo.lock");
++        return Ok(());
++    }
++
++    let mut src = PathBuf::from(
++        String::from_utf8(
++            Command::new("nix-build")
++                .arg("-A")
++                .arg(format!("{attr}.src"))
++                .output()?
++                .stdout,
++        )?
++        .trim(),
++    );
++
++    if !src.exists() {
++        eprintln!("can't automatically convert {attr}: src doesn't exist (bad attr?)");
++        return Ok(());
++    } else if !src.metadata()?.is_dir() {
++        eprintln!("can't automatically convert {attr}: src isn't a directory");
++        return Ok(());
++    }
++
++    if let Some(mut source_root) = nix_eval(format!("{attr}.sourceRoot"))?.map(PathBuf::from) {
++        source_root = source_root.components().skip(1).collect();
++        src.push(source_root);
++    }
++
++    let cargo_lock_path = src.join("Cargo.lock");
++
++    if !cargo_lock_path.exists() {
++        eprintln!("can't automatically convert {attr}: src doesn't contain Cargo.lock");
++        return Ok(());
++    }
++
++    let cargo_lock_content = fs::read_to_string(cargo_lock_path)?;
++
++    let cargo_lock: CargoLock = basic_toml::from_str(&cargo_lock_content)?;
++
++    let mut git_dependencies = Vec::new();
++
++    for package in cargo_lock.packages.iter().filter(|p| {
++        p.source.is_some()
++            && p.checksum
++                .or_else(|| {
++                    cargo_lock
++                        .metadata
++                        .as_ref()?
++                        .get(
++                            format!("checksum {} {} ({})", p.name, p.version, p.source.unwrap())
++                                .as_str(),
++                        )
++                        .copied()
++                })
++                .is_none()
++    }) {
++        let (typ, original_url) = package
++            .source
++            .unwrap()
++            .split_once('+')
++            .expect("dependency should have well-formed source url");
++
++        if let Some(hash) = hashes.get(original_url) {
++            git_dependencies.push((
++                format!("{}-{}", package.name, package.version),
++                hash.clone(),
++            ));
++
++            continue;
++        }
++
++        assert_eq!(
++            typ, "git",
++            "packages without checksums should be git dependencies"
++        );
++
++        let (mut url, rev) = original_url
++            .split_once('#')
++            .expect("git dependency should have commit");
++
++        // TODO: improve
++        if let Some((u, _)) = url.split_once('?') {
++            url = u;
++        }
++
++        let prefetch_output: PrefetchOutput = serde_json::from_slice(
++            &Command::new("nix-prefetch-git")
++                .args(["--url", url, "--rev", rev, "--quiet"])
++                .output()?
++                .stdout,
++        )?;
++
++        let output_hash = String::from_utf8(
++            Command::new("nix")
++                .args([
++                    "--extra-experimental-features",
++                    "nix-command",
++                    "hash",
++                    "to-sri",
++                    "--type",
++                    "sha256",
++                    &prefetch_output.sha256,
++                ])
++                .output()?
++                .stdout,
++        )?;
++
++        let hash = output_hash.trim().to_string();
++
++        git_dependencies.push((
++            format!("{}-{}", package.name, package.version),
++            output_hash.trim().to_string().clone(),
++        ));
++
++        hashes.insert(original_url.to_string(), hash);
++    }
++
++    fs::write(
++        package_path.with_file_name("Cargo.lock"),
++        cargo_lock_content,
++    )?;
++
++    let mut package_lines: Vec<_> = fs::read_to_string(&package_path)?
++        .lines()
++        .map(String::from)
++        .collect();
++
++    let (cargo_deps_line_index, cargo_deps_line) = package_lines
++        .iter_mut()
++        .enumerate()
++        .find(|(_, l)| {
++            l.trim_start().starts_with("cargoHash") || l.trim_start().starts_with("cargoSha256")
++        })
++        .expect("package should contain cargoHash/cargoSha256");
++
++    let spaces = " ".repeat(cargo_deps_line.len() - cargo_deps_line.trim_start().len());
++
++    if git_dependencies.is_empty() {
++        *cargo_deps_line = format!("{spaces}cargoLock.lockFile = ./Cargo.lock;");
++    } else {
++        *cargo_deps_line = format!("{spaces}cargoLock = {{");
++
++        let mut index_iter = cargo_deps_line_index + 1..;
++
++        package_lines.insert(
++            index_iter.next().unwrap(),
++            format!("{spaces}  lockFile = ./Cargo.lock;"),
++        );
++
++        package_lines.insert(
++            index_iter.next().unwrap(),
++            format!("{spaces}  outputHashes = {{"),
++        );
++
++        for ((dep, hash), index) in git_dependencies.drain(..).zip(&mut index_iter) {
++            package_lines.insert(index, format!("{spaces}    {dep:?} = {hash:?};"));
++        }
++
++        package_lines.insert(index_iter.next().unwrap(), format!("{spaces}  }};"));
++        package_lines.insert(index_iter.next().unwrap(), format!("{spaces}}};"));
++    }
++
++    if package_lines.last().map(String::as_str) != Some("") {
++        package_lines.push(String::new());
++    }
++
++    fs::write(package_path, package_lines.join("\n"))?;
++
++    Ok(())
++}
++
++fn nix_eval(attr: impl AsRef<str>) -> anyhow::Result<Option<String>> {
++    let output = String::from_utf8(
++        Command::new("nix-instantiate")
++            .args(["--eval", "-A", attr.as_ref()])
++            .output()?
++            .stdout,
++    )?;
++
++    let trimmed = output.trim();
++
++    if trimmed.is_empty() || trimmed == "null" {
++        Ok(None)
++    } else {
++        Ok(Some(
++            trimmed
++                .strip_prefix('"')
++                .and_then(|p| p.strip_suffix('"'))
++                .ok_or_else(|| anyhow!("couldn't parse nix-instantiate output: {output:?}"))?
++                .to_string(),
++        ))
++    }
++}
