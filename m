@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apksigcopier: 1.1.0 -> 1.1.1
-Date: Sun, 19 Feb 2023 22:25:32 +0000
-Message-ID: <217129.merged.1676845532@nixpkgs.nixlore.dev>
-In-Reply-To: <217129@nixpkgs.nixlore.dev>
-References: <217129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: set environment variables in zshenv instead of zprofile
+Date: Sun, 19 Feb 2023 22:26:04 +0000
+Message-ID: <217205.c1436114247@nixpkgs.nixlore.dev>
+In-Reply-To: <217205@nixpkgs.nixlore.dev>
+References: <217205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217129
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217205#issuecomment-1436114247
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb6e2c9431d8a4f4612008ed907c1486dfd3c268.
+An explanation for home-manager issues: https://github.com/nix-community/home-manager/issues/3681#issuecomment-1436054233.
