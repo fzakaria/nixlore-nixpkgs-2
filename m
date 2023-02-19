@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/8]_gmic,gmic-qt:_3.2.0_=E2=86=92_3.2.1,_mark_the_l?= =?utf-8?q?atter_as_broken?=
-Date: Sun, 19 Feb 2023 19:53:19 +0000
-Message-ID: <217187.r1304863613@nixpkgs.nixlore.dev>
-In-Reply-To: <217187@nixpkgs.nixlore.dev>
-References: <217187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetch-npm-deps: add nix to PATH
+Date: Sun, 19 Feb 2023 19:55:35 +0000
+Message-ID: <217215.c1436078017@nixpkgs.nixlore.dev>
+In-Reply-To: <217215@nixpkgs.nixlore.dev>
+References: <217215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217187#pullrequestreview-1304863613
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217215#issuecomment-1436078017
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Done
