@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.frozendict: 2.3.4 -> 2.3.5
-Date: Sun, 19 Feb 2023 02:39:13 +0000
-Message-ID: <217065.patch.26351db9a8c1@nixpkgs.nixlore.dev>
-In-Reply-To: <217065@nixpkgs.nixlore.dev>
-References: <217065@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] darwin.apple_sdk.frameworks.IOKit: fix on x86_64-darwin
+Date: Sun, 19 Feb 2023 02:39:14 +0000
+Message-ID: <217064.patch.66f6a8490400@nixpkgs.nixlore.dev>
+In-Reply-To: <217064@nixpkgs.nixlore.dev>
+References: <217064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217065/commits/26351db9a8c1638c98bc3ad721d660be5e43e71c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217064/commits/66f6a849040005375f9b9c3e20b7bcb9dca60656
+X-GitHub-Login: software-artificer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+7abd144913c65a637d3d17a700dd0fb5c422d136 switched the source releases to
+pull from GitHub. This resulted in the IOUSBFamily installation failing,
+as the extracted directory's name changed from `IOUSBFamily-630.4.5` to
+`IOUSBFamily-IOUSBFamily-630.4.5`. This didn't occur for any other frameworks
+because we used wildcards for copying them already.
 ---
- pkgs/development/python-modules/frozendict/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../darwin/apple-source-releases/IOKit/default.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/frozendict/default.nix b/pkgs/development/python-modules/frozendict/default.nix
-index 8c6c79c3ec6e..6e3aac99828e 100644
---- a/pkgs/development/python-modules/frozendict/default.nix
-+++ b/pkgs/development/python-modules/frozendict/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/IOKit/default.nix b/pkgs/os-specific/darwin/apple-source-releases/IOKit/default.nix
+index 74f1160e4306..aeeb5c06b34c 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/IOKit/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/IOKit/default.nix
+@@ -172,10 +172,10 @@ appleDerivation' stdenv {
+     # stream: missing altogether
  
- buildPythonPackage rec {
-   pname = "frozendict";
--  version = "2.3.4";
-+  version = "2.3.5";
-   format = "setuptools";
+     # usb: complete
+-    cp IOUSBFamily-630.4.5/IOUSBFamily/Headers/IOUSBLib.h            $dest/usb
+-    cp IOUSBFamily-630.4.5/IOUSBUserClient/Headers/IOUSBUserClient.h $dest/usb
+-    cp IOUSBFamily-560.4.2/IOUSBFamily/Headers/USB.h                 $dest/usb # This file is empty in 630.4.5!
+-    cp IOUSBFamily-630.4.5/IOUSBFamily/Headers/USBSpec.h             $dest/usb
++    cp IOUSBFamily*-630.4.5/IOUSBFamily/Headers/IOUSBLib.h            $dest/usb
++    cp IOUSBFamily*-630.4.5/IOUSBUserClient/Headers/IOUSBUserClient.h $dest/usb
++    cp IOUSBFamily*-560.4.2/IOUSBFamily/Headers/USB.h                 $dest/usb # This file is empty in 630.4.5!
++    cp IOUSBFamily*-630.4.5/IOUSBFamily/Headers/USBSpec.h             $dest/usb
  
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "Marco-Sulla";
-     repo = "python-frozendict";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-rDorFoVHiwbkRsIIA2MLKPHJ9HWJw2FKZ5iFHEiqzhg=";
-+    hash = "sha256-IlKhqQvNaYz4+U8UJ/fGUNNTC3RjyGKCJUzJ6J431Vw=";
-   };
- 
-   postPatch = ''
+     # video: missing altogether
+   '';
