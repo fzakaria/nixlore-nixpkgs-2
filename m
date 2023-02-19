@@ -1,34 +1,50 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/31] cutomisation.nix: Remove a `//`
-Date: Sun, 19 Feb 2023 23:31:07 +0000
-Message-ID: <217243.patch.b7477b933255@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/31] lib/customisation.nix: Refactor: convert if to or
+Date: Sun, 19 Feb 2023 23:31:08 +0000
+Message-ID: <217243.patch.bc10d5956aee@nixpkgs.nixlore.dev>
 In-Reply-To: <217243@nixpkgs.nixlore.dev>
 References: <217243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243/commits/b7477b9332556d90f834806fb839e3071ad35c34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243/commits/bc10d5956aeedc8c6352eda9e07db1137df42444
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Should be faster.
 ---
- lib/customisation.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ lib/customisation.nix | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
 diff --git a/lib/customisation.nix b/lib/customisation.nix
-index d820dc140c4f..ea7e234e79a2 100644
+index ea7e234e79a2..9c00d2e04766 100644
 --- a/lib/customisation.nix
 +++ b/lib/customisation.nix
-@@ -256,8 +256,9 @@ rec {
-       outputs = drv.outputs or ["out"];
- 
-       commonAttrs =
--        { inherit (drv) name meta; inherit outputs; }
--        // lib.optionalAttrs (drv?system) { inherit (drv) system; }
-+        { inherit (drv) name meta; inherit outputs;
-+          ${if drv?system then "system" else null} = drv.system;
-+        }
-         // lib.optionalAttrs (drv._hydraAggregate or false) {
-           _hydraAggregate = true;
-           constituents = map hydraJob (lib.flatten drv.constituents);
+@@ -218,19 +218,15 @@ rec {
+             inherit outputName;
+             outputSpecified = true;
+             drvPath = assert condition;
+-              if isAttrs drv.${outputName}
+-              then
+-                drv.${outputName}.drvPath
+-              else
+-                assert isString drv.${outputName};
+-                drv.${outputName};
++              drv.${outputName}.drvPath or (
++                assert isString drv.drvPath;
++                drv.drvPath
++              );
+             outPath = assert condition;
+-              if isAttrs drv.${outputName}
+-              then
+-                drv.${outputName}.outPath
+-              else
++              drv.${outputName}.outPath or (
+                 assert isString drv.${outputName};
+-                drv.${outputName};
++                drv.${outputName}
++              );
+           } //
+             # TODO: give the derivation control over the outputs.
+             #       `overrideAttrs` may not be the only attribute that needs
