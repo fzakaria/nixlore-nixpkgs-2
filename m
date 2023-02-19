@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox: fix desktop file and icon for variants
-Date: Sun, 19 Feb 2023 02:11:53 +0000
-Message-ID: <208315.c1435818326@nixpkgs.nixlore.dev>
+Date: Sun, 19 Feb 2023 04:12:24 +0000
+Message-ID: <208315.c1435838775@nixpkgs.nixlore.dev>
 In-Reply-To: <208315@nixpkgs.nixlore.dev>
 References: <208315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208315#issuecomment-1435818326
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208315#issuecomment-1435838775
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-on plasma:
-
-before:
-![image](https://user-images.githubusercontent.com/7258858/219908399-d834f237-8c90-4191-87c1-75fc2b614157.png)
-after:
-![image](https://user-images.githubusercontent.com/7258858/219908400-5509a3aa-fb7c-458d-ae91-220f4cf628de.png)
-
-not sure what is with the icon but could be on my icon theme or stale desktop entries cache.
+@SuperSandro2000 thanks for trying it out. I'm not familiar with Plasma, but are the two entries in the "after" because you have both Firefox and Firefox Dev Edition installed? If so, is the "before" combining both versions into one?
