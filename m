@@ -1,16 +1,15 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux-firmware: 20221214 -> 20230210
-Date: Sun, 19 Feb 2023 21:26:02 +0000
-Message-ID: <217196.c1436097771@nixpkgs.nixlore.dev>
-In-Reply-To: <217196@nixpkgs.nixlore.dev>
-References: <217196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab-runner: do not pull in Docker if gitlab-runner-clear-docker-cache is disabled
+Date: Sun, 19 Feb 2023 21:36:23 +0000
+Message-ID: <217190.c1436099678@nixpkgs.nixlore.dev>
+In-Reply-To: <217190@nixpkgs.nixlore.dev>
+References: <217190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217196#issuecomment-1436097771
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217190#issuecomment-1436099678
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[rtw89-firmware](https://github.com/NixOS/nixpkgs/tree/nixos-unstable/pkgs/os-specific/linux/firmware/rtw89-firmware) should be removed:
-https://github.com/NixOS/nixpkgs/blob/5f4e07deb7c44f27d498f8df9c5f34750acf52d2/pkgs/os-specific/linux/firmware/rtw89-firmware/default.nix#L6-L7
+Yeah makes sense, thank you :) I don't have the power to merge but I am happy with this
