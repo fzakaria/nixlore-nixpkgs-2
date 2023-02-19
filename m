@@ -1,15 +1,17 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] sudo: 1.9.12p2 -> 1.9.13
-Date: Sun, 19 Feb 2023 14:37:49 +0000
-Message-ID: <217121.merged.1676817469@nixpkgs.nixlore.dev>
-In-Reply-To: <217121@nixpkgs.nixlore.dev>
-References: <217121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 5.6.2867.62 -> 5.7.2921.53
+Date: Sun, 19 Feb 2023 14:38:10 +0000
+Message-ID: <217156.c1436006059@nixpkgs.nixlore.dev>
+In-Reply-To: <217156@nixpkgs.nixlore.dev>
+References: <217156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217121
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217156#issuecomment-1436006059
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 0cf4274b5d06325bd16dbf879a30981bc283e58a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1849
