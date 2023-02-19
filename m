@@ -1,12 +1,12 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell.packages.ghc94.gi-gtk: unbreak dependencies and package
-Date: Sun, 19 Feb 2023 12:38:21 +0000
-Message-ID: <205814.rc1111228657@nixpkgs.nixlore.dev>
+Date: Sun, 19 Feb 2023 12:38:56 +0000
+Message-ID: <205814.rc1111228753@nixpkgs.nixlore.dev>
 In-Reply-To: <205814.patch.cd0bfaf0c6cd@nixpkgs.nixlore.dev>
 References: <205814@nixpkgs.nixlore.dev> <205814.patch.cd0bfaf0c6cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205814#discussion_r1111228657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205814#discussion_r1111228753
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,9 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
 > @@ -214,4 +214,20 @@ in {
-> [...]
-> +  gi-atk = __CabalEagerPkgConfigWorkaround super.gi-atk;
-> +  gi-cairo = __CabalEagerPkgConfigWorkaround super.gi-cairo;
-> +  gi-gdk = __CabalEagerPkgConfigWorkaround super.gi-gdk;
-> +  gi-gdkpixbuf = __CabalEagerPkgConfigWorkaround super.gi-gdkpixbuf;
-> +  gi-gdk_4_0_5 = __CabalEagerPkgConfigWorkaround super.gi-gdk_4_0_5;
-> +  gi-gio = __CabalEagerPkgConfigWorkaround super.gi-gio;
-> +  gi-glib = __CabalEagerPkgConfigWorkaround super.gi-glib;
-> +  gi-gmodule = __CabalEagerPkgConfigWorkaround (overrideCabal (drv: {libraryPkgconfigDepends = [pkgs.glib];}) super.gi-gmodule);
+>    # failing during the Setup.hs phase: https://github.com/gtk2hs/gtk2hs/issues/323.
+>    gtk2hs-buildtools = appendPatch ./patches/gtk2hs-buildtools-fix-ghc-9.4.x.patch super.gtk2hs-buildtools;
+>  
+> +  haskell-gi-base = __CabalEagerPkgConfigWorkaround super.haskell-gi-base;
 
-What's going on here?
+Still should be moved to be grouped with the other `__CabalEagerPkgConfigWorkaround` overrides above.
