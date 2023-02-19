@@ -1,26 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.itanium-demangler: remove whitespaces
-Date: Sun, 19 Feb 2023 10:28:18 +0000
-Message-ID: <217120.c1435950440@nixpkgs.nixlore.dev>
-In-Reply-To: <217120@nixpkgs.nixlore.dev>
-References: <217120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] sudo: 1.9.12p2 -> 1.9.13
+Date: Sun, 19 Feb 2023 10:28:32 +0000
+Message-ID: <217121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217120#issuecomment-1435950440
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217121
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217120` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.11`, triggered by a label in #216463.
 
-  8 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- python310Packages.angr
-- python310Packages.angrcli
-- python310Packages.angrop
-- python310Packages.itanium-demangler
-- python311Packages.angr
-- python311Packages.angrcli
-- python311Packages.angrop
-- python311Packages.itanium-demangler
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217121
+base-commit: 95043dc713d94d913ca1087f543e185a76e46cd5
