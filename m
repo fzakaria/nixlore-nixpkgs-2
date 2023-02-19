@@ -1,34 +1,27 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tdesktop.tg_owt: additional fix for GCC 12 + musl
-Date: Sun, 19 Feb 2023 00:35:47 +0000
-Message-ID: <217048.patch.e8de6a730c15@nixpkgs.nixlore.dev>
-In-Reply-To: <217048@nixpkgs.nixlore.dev>
-References: <217048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm_15: reenable libclang_rt.profile-....a build on musl
+Date: Sun, 19 Feb 2023 00:36:14 +0000
+Message-ID: <217042.r1304681124@nixpkgs.nixlore.dev>
+In-Reply-To: <217042@nixpkgs.nixlore.dev>
+References: <217042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217048/commits/e8de6a730c1554c8d34d0fe5719067f566d819b1
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217042#pullrequestreview-1304681124
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/telegram/tdesktop/tg_owt.nix          | 5 +++++
- 1 file changed, 5 insertions(+)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
-index 9feb5ff10a07..713069ff95a3 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
-@@ -37,6 +37,11 @@ stdenv.mkDerivation {
-       url = "https://github.com/desktop-app/tg_owt/pull/101/commits/86d2bcd7afb8706663d29e30f65863de5a626142.patch";
-       hash = "sha256-iWS0mB8R0vqPU/0qf6Ax54UCAKYDVCPac2mi/VHbFm0=";
-     })
-+    # additional fix for GCC 12 + musl
-+    (fetchpatch {
-+      url = "https://git.alpinelinux.org/aports/plain/community/tg_owt/gcc12.patch?id=8120df03fa3b6db5b8ff92c7a52b680290ad6e20";
-+      hash = "sha256-ikgxUH1e7pz0n0pKUemrPXXa4UkECX+w467M9gU68zs=";
-+    })
-   ];
- 
-   cmakeFlags = [
+ahh, sorry, I bungled this in https://github.com/rrbutani/nixpkgs/commit/8c4b8b5244c353c2696fd5818e52af172fcd89e2; thanks for the fix!
+
+---
+
+Definitely doesn't need to be part of this PR or anything but it'd be great to have a regression test for this!
+
+I'm not sure the best way to go about adding one though; @yu-re-ka do you generally notice errors like this because those `compiler-rt` files are missing or does this manifest as link errors when you try to use `-fprofile-instr-generate` or something similar?
+
+Edit: nvm, just saw in your original PR that this gets tested as part of the `pkgsMusl.firefox` build.
+
+Reviewed-by: rrbutani <rrbutani@users.noreply.github.com>
