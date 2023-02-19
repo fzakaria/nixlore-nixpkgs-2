@@ -1,67 +1,38 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildFHSEnv: binaries with capabilities cannot make use of them
-Date: Sun, 19 Feb 2023 10:21:54 +0000
-Message-ID: <217119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.itanium-demangler: remove whitespaces
+Date: Sun, 19 Feb 2023 10:22:50 +0000
+Message-ID: <217120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217119
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217120
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-SteamVR has the capability to use asynchronous reprojection to increase the perceived frame rate in VR applications.
-To achieve this, it needs to request a VkDevice with a high priority queue.
-AMDGPU requires applications to have the `CAP_SYS_NICE` capability [[1]], which is usually requested when starting SteamVR for the first time.
-Making sure that `~/.steam/steam/steamapps/common/SteamVR/bin/linux64/vrcompositor-launcher` has the necessary capability:
-```
-$ getcap ~/.steam/steam/steamapps/common/SteamVR/bin/linux64/vrcompositor-launcher
-/home/scrumplex/.steam/steam/steamapps/common/SteamVR/bin/linux64/vrcompositor-launcher cap_sys_nice=eip
-```
-But SteamVR still fails to acquire a high-priority queue and disables asynchronous reprojection.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install SteamVR
-2. Make sure `vrcompositor-launcher` has `CAP_SYS_NICE`: `setcap getcap ~/.steam/steam/steamapps/common/SteamVR/bin/linux64/vrcompositor-launcher ~/.steam/steam/steamapps/common/SteamVR/bin/linux64/vrcompositor-launcher`
-4. Start SteamVR
+###### Things done
 
-### Expected behavior
-SteamVR is able to acquire a high priority queue and continues to use async reprojection.
-
-### Logs
-vrcompositor.log:
-```
-Fri Feb 03 2023 11:18:22.618439 - Attempting to enable async support...
-Fri Feb 03 2023 11:18:22.618446 - Enabling async support!
-Fri Feb 03 2023 11:18:22.618708 - Insufficient permission to create high priority queue.
-Fri Feb 03 2023 11:18:22.618720 - Failed to create VkDevice with high priority queue.
-Fri Feb 03 2023 11:18:22.618729 - Disabling async support and retrying.
-```
-### Additional context
-My hardware supports this feature, as I have been using SteamVR with async reprojection on Arch Linux before.
-
-### Notify maintainers
-
-@mkg20001 @jagajaga
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.12-zen1, NixOS, 23.05 (Stoat), 23.05.20230218.5f4e07d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.2`
- - channels(scrumplex): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-[1]: https://github.com/torvalds/linux/blob/925cf0457d7e62ce08878ffb789189ac08ca8677/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c#L94-L111
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/217119
+GitHub: https://github.com/NixOS/nixpkgs/pull/217120
+base-commit: 6fd802152a7077c94fa8241ac087be20d5d46022
