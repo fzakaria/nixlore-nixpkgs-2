@@ -1,66 +1,44 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix build blocked by deadlocked python tests
-Date: Sat, 18 Feb 2023 05:22:35 +0000
-Message-ID: <217247.c1436138190@nixpkgs.nixlore.dev>
-In-Reply-To: <217247@nixpkgs.nixlore.dev>
-References: <217247@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/35] python310Packages: Normalize attribute names, pnames, dirnames
+Date: Sun, 19 Feb 2023 20:07:25 +0000
+Message-ID: <217217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217247#issuecomment-1436138190
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217217
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the issue again with https://github.com/NixOS/nixpkgs/pull/216399. 2 package builds where blocked. They did only `sched_yield` calls.
+###### Description of changes
 
-python310Packages.opensfm
-python311Packages.opensfm
+This PR takes care of most libraries that have uppercase letters in attribute/pname/dirname/
 
-Build not finished after 3.5 hours! Killing one build did not help to unblock the other.
+> Attribute names in python-packages.nix as well as pnames should match the library's name on PyPI, but be normalized according to [PEP 0503](https://www.python.org/dev/peps/pep-0503/#normalized-names). This means that characters should be converted to lowercase and . and _ should be replaced by a single - (foo-bar-baz instead of Foo__Bar.baz). If necessary, pname has to be given a different value within fetchPypi.
 
-The issue is also reproducible when building one package alone!
+via https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#contributing-guidelines-contributing-guidelines
 
-`nix-build . -A python310Packages.opensfm`
+###### Things done
 
-The pytests get stuck at 75%:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-...
-opensfm/test/test_dense.py ..                                            [ 55%]
-opensfm/test/test_geo.py .....                                           [ 57%]
-opensfm/test/test_geometry.py ....                                       [ 59%]
-opensfm/test/test_io.py .........                                        [ 62%]
-opensfm/test/test_matching.py ......                                     [ 65%]
-opensfm/test/test_multiview.py .........                                 [ 68%]
-opensfm/test/test_pairs_selection.py .........                           [ 72%]
-opensfm/test/test_reconstruction_alignment.py ........                   [ 75%]
-opensfm/test/test_reconstruction_incremental.py Terminated
-```
-
-When i look into it with strace, it has 5 threads. Maybe they create the deadlock.
-
-```
-[root@gaming:~]# strace -f -c -p 2468163
-strace: Process 2468163 attached with 5 threads
-^Cstrace: Process 2468163 detached
-strace: Process 2468290 detached
-strace: Process 2468291 detached
-strace: Process 2468292 detached
-strace: Process 2475812 detached
-% time     seconds  usecs/call     calls    errors syscall
------- ----------- ----------- --------- --------- ----------------
-100.00   20.227928           7   2786017           sched_yield
------- ----------- ----------- --------- --------- ----------------
-100.00   20.227928           7   2786017           total
-```
-
-When i started the build again, it worked successfully.
-
-I also learned that deadlocks are a common issue in Python. So maybe we have to report them to the affected packages.
-
-https://pythonspeed.com/articles/python-multiprocessing/
-https://rachelbythebay.com/w/2011/06/07/forked/
-https://github.com/python/cpython/issues/50970
-https://docs.python.org/3/library/multiprocessing.html#contexts-and-start-methods
-https://github.com/orgs/python/projects/12/views/1
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217217
+base-commit: b3557e8e31eb012b283bc41e65689e09706b905f
