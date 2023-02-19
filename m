@@ -1,38 +1,25 @@
-From: "Alvar Penning" <post@0x21.biz>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spdx-license-list-data: 3.19 -> 3.20
-Date: Sun, 19 Feb 2023 14:52:30 +0000
-Message-ID: <217159.patch.0c203a7386ab@nixpkgs.nixlore.dev>
-In-Reply-To: <217159@nixpkgs.nixlore.dev>
-References: <217159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc12: fix building foreign toolchain on aarch64-darwin
+Date: Sun, 19 Feb 2023 14:54:19 +0000
+Message-ID: <217058.c1436009575@nixpkgs.nixlore.dev>
+In-Reply-To: <217058@nixpkgs.nixlore.dev>
+References: <217058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217159/commits/0c203a7386ab973585ded55cdc92d3b71a5d84c1
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217058#issuecomment-1436009575
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/spdx-license-list-data/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I am on aarch64 Ventura 13.0 too, worrying that it works for me and not you. Are you sure you are building it at this PR's nixpkgs commit? I am building derivation `/nix/store/vdhp6m366jwfyk39arjyhpw0qs6i53qq-simavr-1.7.drv`
 
-diff --git a/pkgs/data/misc/spdx-license-list-data/default.nix b/pkgs/data/misc/spdx-license-list-data/default.nix
-index 93405fb788ef..2cbcad3fb880 100644
---- a/pkgs/data/misc/spdx-license-list-data/default.nix
-+++ b/pkgs/data/misc/spdx-license-list-data/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "spdx-license-list-data";
--  version = "3.19";
-+  version = "3.20";
- 
-   src = fetchFromGitHub {
-     owner = "spdx";
-     repo = "license-list-data";
-     rev = "v${version}";
--    hash = "sha256-qT9Q6Mntnt9lOhYmGFJlkDyAHQ0CGQpWr1rLF08FGeg=";
-+    hash = "sha256-qMVUP1EpeeO+i5RfnAt/Idz+pR9dVyCT4Ss9lEJgj6k=";
-   };
- 
-   # List of file formats to package.
+You can fix the flags issue in a shell by adding something like
+```
+shellHook = ''
+  # unbreak nixpkgs-wrapped compilers on Darwin
+  export NIX_CFLAGS_COMPILE_FOR_TARGET=
+  export NIX_CFLAGS_COMPILE=
+'';
+```
+to a `pkgs.mkShell` (or manually running the above commands). There might be a better way to solve that issue globally that someone more familiar with the guts of nixpkgs can contribute.
