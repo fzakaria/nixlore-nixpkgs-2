@@ -1,29 +1,15 @@
-From: "figsoda" <figsoda@pm.me>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erdtree: set meta.mainProgram
-Date: Sun, 19 Feb 2023 16:42:14 +0000
-Message-ID: <217182.patch.3ba21fc8f82d@nixpkgs.nixlore.dev>
-In-Reply-To: <217182@nixpkgs.nixlore.dev>
-References: <217182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] RFC: Migrate all Rust packages to `importCargoLock`
+Date: Sun, 19 Feb 2023 16:44:10 +0000
+Message-ID: <217084.r1304820070@nixpkgs.nixlore.dev>
+In-Reply-To: <217084@nixpkgs.nixlore.dev>
+References: <217084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217182/commits/3ba21fc8f82db02887963450b71262528e72be2a
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217084#pullrequestreview-1304820070
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/erdtree/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/system/erdtree/default.nix b/pkgs/tools/system/erdtree/default.nix
-index ddca2f106b49..7cd1deb3ced6 100644
---- a/pkgs/tools/system/erdtree/default.nix
-+++ b/pkgs/tools/system/erdtree/default.nix
-@@ -21,5 +21,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/solidiquis/erdtree";
-     license = licenses.mit;
-     maintainers = with maintainers; [ zendo ];
-+    mainProgram = "et";
-   };
- }
+Is this going to be a user-visible change in policy? If so, we should document it in the manual.
