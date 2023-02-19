@@ -1,17 +1,22 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: fix-build on i686
-Date: Sun, 19 Feb 2023 20:17:05 +0000
-Message-ID: <217218.r1304869045@nixpkgs.nixlore.dev>
-In-Reply-To: <217218@nixpkgs.nixlore.dev>
-References: <217218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: add wrapper to run command line with grammar sources
+Date: Sun, 19 Feb 2023 20:17:35 +0000
+Message-ID: <217216.c1436083439@nixpkgs.nixlore.dev>
+In-Reply-To: <217216@nixpkgs.nixlore.dev>
+References: <217216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217218#pullrequestreview-1304869045
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217216#issuecomment-1436083439
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+* why is the wrapper called tree-sitter-wrapper instead of tree-sitter ?
+* this needs documentation
+* I'm trying to use the tags feature that you cite in motivation on a nix file and this fails:
+```
+/nix/store/x02kmfg127iy5sfxrkwkdfrybj6b40bq-tree-sitter-wrapper/bin/tree-sitter-wrapper tags test.nix
+No tags config found for path "test.nix"
+```
+am I holding it wrong?
