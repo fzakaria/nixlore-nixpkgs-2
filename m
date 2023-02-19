@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/doc: Add Developing the Test Driver
-Date: Sun, 19 Feb 2023 00:15:18 +0000
-Message-ID: <216660.rc1111128232@nixpkgs.nixlore.dev>
+Date: Sun, 19 Feb 2023 00:38:42 +0000
+Message-ID: <216660.rc1111129976@nixpkgs.nixlore.dev>
 In-Reply-To: <216660.rc1109002670@nixpkgs.nixlore.dev>
 References: <216660@nixpkgs.nixlore.dev> <216660.rc1109002670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216660#discussion_r1111128232
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216660#discussion_r1111129976
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > + - The number of failures did not increase significantly.
 > + - All failures that do occur can reasonably be assumed to fail for a different reason than the changes.
 
-FWIW, @JulienMalka wanted to explore Hermit usage in NixOS tests, I don't know if he has something to share, but just mentioning him as it can be interesting.
+Indeed I think it'd be very interesting to deep a little further into Hermit, see what improvements in test reproducibility we can get and at what cost. I'll certainly work on that subject soon, available to chat more about it.
