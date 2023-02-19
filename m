@@ -1,40 +1,40 @@
-From: "johnjameswhitman" <johnjameswhitman@users.noreply.github.com>
+From: "John Whitman" <john@s2sq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] todoman: skip flaky test
-Date: Sun, 19 Feb 2023 17:18:35 +0000
-Message-ID: <217189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] todoman: skip flaky test
+Date: Sun, 19 Feb 2023 17:18:36 +0000
+Message-ID: <217189.patch.864ce60ec130@nixpkgs.nixlore.dev>
+In-Reply-To: <217189@nixpkgs.nixlore.dev>
+References: <217189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217189/commits/864ce60ec130998600566d7104353854640026cb
 X-GitHub-Login: johnjameswhitman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 The `icalendar` dependency of `todoman` changed how it serializes datetimes, which broke one of its tests (but didn't break any functionality). `todoman` [updated the test back in November](https://github.com/pimutils/todoman/commit/b3f3b635520756f9e7c3032f8f2548f09b689515) but hasn't pushed a new release yet, so figure it's worth skipping the broken test for now.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux  - `nix-shell -I nixpkgs=. -p todoman` works
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217189
-base-commit: 2853567de5ac05d5079c328490259099b4af9ebe
+ pkgs/applications/office/todoman/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/todoman/default.nix b/pkgs/applications/office/todoman/default.nix
+index 50db368073d1..7794116ecd46 100644
+--- a/pkgs/applications/office/todoman/default.nix
++++ b/pkgs/applications/office/todoman/default.nix
+@@ -67,6 +67,7 @@ python3.pkgs.buildPythonApplication rec {
+     # Testing of the CLI part and output
+     "test_color_due_dates"
+     "test_color_flag"
++    "test_datetime_serialization"  # Will be fixed in versions after 4.1.0
+     "test_default_command"
+     "test_main"
+     "test_missing_cache_dir"
+@@ -74,8 +75,6 @@ python3.pkgs.buildPythonApplication rec {
+     "test_xdg_existant"
+     # Tests are sensitive to performance
+     "test_sorting_fields"
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    "test_sorting_fields"
+   ];
+ 
+   pythonImportsCheck = [
