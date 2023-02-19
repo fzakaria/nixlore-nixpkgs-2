@@ -1,30 +1,32 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gwc: Add changelog
-Date: Sun, 19 Feb 2023 00:04:26 +0000
-Message-ID: <217039.patch.e28ebd6780f5@nixpkgs.nixlore.dev>
-In-Reply-To: <217039@nixpkgs.nixlore.dev>
-References: <217039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] overleaf: init at 4.2 & nixos/overleaf: init
+Date: Sun, 19 Feb 2023 00:05:39 +0000
+Message-ID: <216889.rc1111127420@nixpkgs.nixlore.dev>
+In-Reply-To: <216889.patch.fdf5d705fea9@nixpkgs.nixlore.dev>
+References: <216889@nixpkgs.nixlore.dev> <216889.patch.fdf5d705fea9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217039/commits/e28ebd6780f5f2b8b38aa8ef92c946b06a501e38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216889#discussion_r1111127420
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/gwc/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/services/web-apps/overleaf.nix b/nixos/modules/services/web-apps/overleaf.nix
+> @@ -0,0 +1,194 @@
+> [...]
+> +        "project-history"
+> +        "real-time"
+> +        "spelling"
+> +        "track-changes"
+> +        "web"
+> +      ]) ++
+> +      [{
+> +        ferretdb = mkIf (cfg.mongoDB == "ferretdb") {
 
-diff --git a/pkgs/applications/audio/gwc/default.nix b/pkgs/applications/audio/gwc/default.nix
-index 9b73e17a038d..29bfc047e199 100644
---- a/pkgs/applications/audio/gwc/default.nix
-+++ b/pkgs/applications/audio/gwc/default.nix
-@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "GUI application for removing noise (hiss, pops and clicks) from audio files";
-     homepage = "https://github.com/AlisterH/gwc/";
-+    changelog = "https://github.com/AlisterH/gwc/blob/${version}/Changelog";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ magnetophon ];
-     platforms = platforms.linux;
+Early nitpick: I would probably split up the FerretDB specific stuff into another module in the following way:
+```
+config = mkMerge [{ general configuration ... } (mkIf cfg.mongoDB == "ferretdb" { FerretDB specific customizations... }]
+```
+
+this way, you would have less if-guards
