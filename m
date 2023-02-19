@@ -1,43 +1,42 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "GGG" <gggkiller2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg: fix RUNPATH patching
-Date: Sun, 19 Feb 2023 00:24:30 +0000
-Message-ID: <217044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg: fix RUNPATH patching
+Date: Sun, 19 Feb 2023 00:24:31 +0000
+Message-ID: <217044.patch.c83dc8d05054@nixpkgs.nixlore.dev>
+In-Reply-To: <217044@nixpkgs.nixlore.dev>
+References: <217044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217044/commits/c83dc8d0505452818fb2913b0e7d469995b08223
 X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+ffmpeg was having issues while trying to use the nvenc encodings due to
+not finding libcuda.so.1
 
-Fixes the `addOpenGLRunpath` so libnvcuvid and libcuda can be found once more.
-Thanks to @Myaats for helping me come up with a solution.
+this was because addOpenGLRunpath was pointing to $out/lib instead of
+using the placeholder path of the lib output
 
-Fixes #216628.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Mats <mats@mats.sh>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217044
-base-commit: 8c0220980d71e55a20aaa6007b3c92a6f2537215
+ pkgs/development/libraries/ffmpeg/generic.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index d0374c74901e..402a25d86259 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -653,9 +653,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   # Set RUNPATH so that libnvcuvid and libcuda in /run/opengl-driver(-32)/lib can be found.
+   # See the explanation in addOpenGLRunpath.
+-  postFixup = optionalString stdenv.isLinux ''
+-    addOpenGLRunpath $out/lib/libavcodec.so
+-    addOpenGLRunpath $out/lib/libavutil.so
++  postFixup = optionalString (stdenv.isLinux && withLib) ''
++    addOpenGLRunpath ${placeholder "lib"}/lib/libavcodec.so
++    addOpenGLRunpath ${placeholder "lib"}/lib/libavutil.so
+   '';
+ 
+   enableParallelBuilding = true;
