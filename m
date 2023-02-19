@@ -1,15 +1,17 @@
-From: "hw-lunemann" <hw-lunemann@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mullvad-vpn: add binaries to PATH for GUI launcher script
-Date: Sun, 19 Feb 2023 16:33:41 +0000
-Message-ID: <217167.c1436033075@nixpkgs.nixlore.dev>
-In-Reply-To: <217167@nixpkgs.nixlore.dev>
-References: <217167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erdtree: 1.0.0 -> 1.1.0
+Date: Sun, 19 Feb 2023 16:40:11 +0000
+Message-ID: <217174.r1304819974@nixpkgs.nixlore.dev>
+In-Reply-To: <217174@nixpkgs.nixlore.dev>
+References: <217174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217167#issuecomment-1436033075
-X-GitHub-Login: hw-lunemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217174#pullrequestreview-1304819974
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks good!
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
