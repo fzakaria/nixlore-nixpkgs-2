@@ -1,27 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Cardinal: 22.11 -> 22.12
-Date: Sat, 18 Feb 2023 23:19:56 +0000
-Message-ID: <216673.rc1111123796@nixpkgs.nixlore.dev>
-In-Reply-To: <216673.rc1111094882@nixpkgs.nixlore.dev>
-References: <216673@nixpkgs.nixlore.dev> <216673.rc1111094882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: Add Developing the Test Driver
+Date: Sun, 19 Feb 2023 00:15:18 +0000
+Message-ID: <216660.rc1111128232@nixpkgs.nixlore.dev>
+In-Reply-To: <216660.rc1109002670@nixpkgs.nixlore.dev>
+References: <216660@nixpkgs.nixlore.dev> <216660.rc1109002670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216673#discussion_r1111123796
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216660#discussion_r1111128232
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/cardinal/default.nix b/pkgs/applications/audio/cardinal/default.nix
-> @@ -21,22 +25,26 @@
+> diff --git a/nixos/doc/manual/development/developing-the-test-driver.chapter.md b/nixos/doc/manual/development/developing-the-test-driver.chapter.md
+> @@ -0,0 +1,43 @@
 > [...]
->    '';
->  
-> +  dontUseCmakeConfigure = true;
->    enableParallelBuilding = true;
->  
->    nativeBuildInputs = [ pkg-config ];
->    buildInputs = [
-> +    cmake
+> +4. Push the PR to `python-test-refactoring` and evaluate the PR on Hydra
+> +5. Create a comparison URL by navigating to the latest build of the PR and adding to the URL `?compare=<previous>`. This is not necessary for the evaluation that comes right after the baseline.
+> +
+> +Review the removed tests and newly failed tests using the constructed URL; otherwise you will accidentally compare iterations of the PR instead of changes to the PR base.
+> +
+> +As we currently have some flaky tests, newly failing tests are expected, but should be reviewed to make sure that
+> + - The number of failures did not increase significantly.
+> + - All failures that do occur can reasonably be assumed to fail for a different reason than the changes.
 
-Thanks!
+FWIW, @JulienMalka wanted to explore Hermit usage in NixOS tests, I don't know if he has something to share, but just mentioning him as it can be interesting.
