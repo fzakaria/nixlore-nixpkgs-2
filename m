@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apptainer: always specify either --with-suid or --without-suid build flag
-Date: Sun, 19 Feb 2023 12:23:15 +0000
-Message-ID: <216428.merged.1676809395@nixpkgs.nixlore.dev>
-In-Reply-To: <216428@nixpkgs.nixlore.dev>
-References: <216428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fixed the broken path in apx
+Date: Sun, 19 Feb 2023 13:22:00 +0000
+Message-ID: <216407.c1435988228@nixpkgs.nixlore.dev>
+In-Reply-To: <216407@nixpkgs.nixlore.dev>
+References: <216407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216428
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216407#issuecomment-1435988228
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c7a1272a28217ed59c0ea31049e580c82b28582.
+@9glenda Does this patch allow for editing the configuration file at all after installation? If not I this creates more restriction on the users as the configuration file cannot be customized?
