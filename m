@@ -1,126 +1,49 @@
-From: "Lin Jian" <me@linj.tech>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh: set environment variables in zshenv instead of zprofile
-Date: Sun, 19 Feb 2023 19:24:56 +0000
-Message-ID: <217205.patch.8e2e741ab5bd@nixpkgs.nixlore.dev>
-In-Reply-To: <217205@nixpkgs.nixlore.dev>
-References: <217205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] treewide: move NIX_CFLAGS_COMPILE to the env attrset
+Date: Sun, 19 Feb 2023 19:26:15 +0000
+Message-ID: <217206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217205/commits/8e2e741ab5bdea119a34013b1387eb3f281841cb
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217206
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch fixes two issues:
+###### Description of changes
 
-1. The file in which environment variables are set is inconsistent.
-  - This file sets them in zprofile when programs.zsh.enable is not
-  set.
-  - Zsh module sets them in zshenv when programs.zsh.enable is set.
+with structuredAttrs lists will be bash arrays which cannot be exported
+which will be a issue with some patches and some wrappers like cc-wrapper
 
-2. Setting environment variables in zprofile overrides what users set
-in .zshenv.  See these[1] home-manager[2] issues[3].
+Previous unmerged structuredAttrs and env PRs have done the same thing https://github.com/NixOS/nixpkgs/pull/76732
 
-/etc/profile is also changed to /etc/set-environment. Here is a
-comparison:
+other variables that will have to be transferred (in separate PRs)
+```
+NIX_CFLAGS_LINK
+NIX_LDFLAGS
+NIX_PATH
+```
+###### Things done
 
-Using /etc/profile:
-- Pros
-  - config.environment.shellInit is sourced in all zsh
-- Cons
-  - config.environment.loginShellInit is also sourced in non-login zsh
-  - config.programs.bash.shellInit is also sourced in all zsh
-  - config.programs.bash.loginShellInit is also sourced in all zsh
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Using /etc/set-environment:
-- Pros
-  - config.programs.bash.shellInit is not sourced in any zsh
-  - config.programs.bash.loginShellInit is not sourced in any zsh
-- Cons
-  - config.environment.shellInit is not sourced in any zsh
-  - config.environment.loginShellInit is not sourced in any zsh
-
-[1]: https://github.com/nix-community/home-manager/issues/2751#issuecomment-1048682643
-[2]: https://github.com/nix-community/home-manager/issues/2991
-[3]: https://github.com/nix-community/home-manager/issues/3681#issuecomment-1436054233
 ---
- .../manual/release-notes/rl-2305.section.md   |  2 ++
- pkgs/shells/zsh/default.nix                   | 28 ++++++++++---------
- 2 files changed, 17 insertions(+), 13 deletions(-)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index 3e63ddced611..b3bf583236de 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -187,6 +187,8 @@ In addition to numerous new and upgraded packages, this release has the followin
-   The `{aclUse,superUser,disableActions}` attributes have been renamed, `pluginsConfig` now also accepts an attribute set of booleans, passing plain PHP is deprecated.
-   Same applies to `acl` which now also accepts structured settings.
- 
-+- The `zsh` package changes the way to set environment variables on NixOS systems where `programs.zsh.enable` equals `false`.  It now sources `/etc/set-environment` when reading the system-level `zshenv` file.  Before, it sourced `/etc/profile` when reading the system-level `zprofile` file.
-+
- - The `wordpress` service now takes configuration via the `services.wordpress.sites.<name>.settings` attribute set, `extraConfig` is still available to append  additional text to `wp-config.php`.
- 
- - To reduce closure size in `nixos/modules/profiles/minimal.nix` profile disabled installation documentations and manuals. Also disabled `logrotate` and `udisks2` services.
-diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
-index 5a003b889a04..3a5a83ad1f8c 100644
---- a/pkgs/shells/zsh/default.nix
-+++ b/pkgs/shells/zsh/default.nix
-@@ -42,7 +42,7 @@ stdenv.mkDerivation {
-     "--enable-multibyte"
-     "--with-tcsetpgrp"
-     "--enable-pcre"
--    "--enable-zprofile=${placeholder "out"}/etc/zprofile"
-+    "--enable-zshenv=${placeholder "out"}/etc/zshenv"
-     "--disable-site-fndir"
-   ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform && !stdenv.hostPlatform.isStatic) [
-     # Also see: https://github.com/buildroot/buildroot/commit/2f32e668aa880c2d4a2cce6c789b7ca7ed6221ba
-@@ -64,34 +64,36 @@ stdenv.mkDerivation {
-   postInstall = ''
-     make install.info install.html
-     mkdir -p $out/etc/
--    cat > $out/etc/zprofile <<EOF
-+    cat > $out/etc/zshenv <<EOF
- if test -e /etc/NIXOS; then
--  if test -r /etc/zprofile; then
--    . /etc/zprofile
-+  if test -r /etc/zshenv; then
-+    . /etc/zshenv
-   else
-     emulate bash
-     alias shopt=false
--    . /etc/profile
-+    if [ -z "$__NIXOS_SET_ENVIRONMENT_DONE" ]; then
-+      . /etc/set-environment
-+    fi
-     unalias shopt
-     emulate zsh
-   fi
--  if test -r /etc/zprofile.local; then
--    . /etc/zprofile.local
-+  if test -r /etc/zshenv.local; then
-+    . /etc/zshenv.local
-   fi
- else
--  # on non-nixos we just source the global /etc/zprofile as if we did
-+  # on non-nixos we just source the global /etc/zshenv as if we did
-   # not use the configure flag
--  if test -r /etc/zprofile; then
--    . /etc/zprofile
-+  if test -r /etc/zshenv; then
-+    . /etc/zshenv
-   fi
- fi
- EOF
-     ${if stdenv.hostPlatform == stdenv.buildPlatform then ''
--      $out/bin/zsh -c "zcompile $out/etc/zprofile"
-+      $out/bin/zsh -c "zcompile $out/etc/zshenv"
-     '' else ''
--      ${lib.getBin buildPackages.zsh}/bin/zsh -c "zcompile $out/etc/zprofile"
-+      ${lib.getBin buildPackages.zsh}/bin/zsh -c "zcompile $out/etc/zshenv"
-     ''}
--    mv $out/etc/zprofile $out/etc/zprofile_zwc_is_used
-+    mv $out/etc/zshenv $out/etc/zshenv_zwc_is_used
- 
-     rm $out/bin/zsh-${version}
-     mkdir -p $out/share/doc/
+GitHub: https://github.com/NixOS/nixpkgs/pull/217206
+base-commit: d0c43b82f91b83aa4e294e4788916b2a38007e64
