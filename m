@@ -1,24 +1,19 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wezterm: fix build against rust 1.67, remove outdated checkFlags
-Date: Sun, 19 Feb 2023 18:45:31 +0000
-Message-ID: <216973.rc1111300029@nixpkgs.nixlore.dev>
-In-Reply-To: <216973.rc1111239899@nixpkgs.nixlore.dev>
-References: <216973@nixpkgs.nixlore.dev> <216973.rc1111239899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb: Split into tbb_2020_3 and tbb_2021_8
+Date: Sun, 19 Feb 2023 18:54:54 +0000
+Message-ID: <216991.c1436064922@nixpkgs.nixlore.dev>
+In-Reply-To: <216991@nixpkgs.nixlore.dev>
+References: <216991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216973#discussion_r1111300029
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216991#issuecomment-1436064922
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -204,7 +206,9 @@ in stdenv.mkDerivation rec {
->    passthru = {
->      llvm = llvmShared;
->      inherit llvmPackages;
-> -    tests = { inherit fd; } // lib.optionalAttrs stdenv.hostPlatform.isLinux { inherit firefox thunderbird; };
-> +    tests = {
-> +      inherit fd ripgrep wezterm;
+tbb_2021_8 fails on i686-linux (32-bit) (https://github.com/oneapi-src/oneTBB/issues/1030) as reported before (https://github.com/NixOS/nixpkgs/pull/214762#issuecomment-1418288171)
 
-Firefox at least is a channel blocker: https://github.com/NixOS/nixpkgs/blob/01a88ede6a2b64bd15b3b0fdcee30afb0b237edb/pkgs/top-level/release.nix#L111
+this potential fix does not help, so i removed it again: 
+
+https://github.com/davidak/nixpkgs/commit/317b125cfca0f0b62e347c87e33c40cd5cae6fed#diff-91a76027dc94eb552c6b234f638302d4e71d33b932bb3a5f61d70b7fbc185ed3R31-R33
