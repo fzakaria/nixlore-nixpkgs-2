@@ -1,23 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: enable dns in default bridge
-Date: Sun, 19 Feb 2023 22:16:15 +0000
-Message-ID: <217225.r1304886489@nixpkgs.nixlore.dev>
-In-Reply-To: <217225@nixpkgs.nixlore.dev>
-References: <217225@nixpkgs.nixlore.dev>
+Subject: libX11 1.8.3 breaks video rendering in some games, please patch/upgrade
+Date: Sun, 19 Feb 2023 22:18:35 +0000
+Message-ID: <217237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217225#pullrequestreview-1304886489
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217237
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+### Describe the bug
 
-> have reasonable defaults 
+Here's the upstream bug in libX11 (https://gitlab.freedesktop.org/xorg/lib/libx11/-/issues/174) which includes a link to a merged patch (https://gitlab.freedesktop.org/xorg/lib/libx11/-/merge_requests/180.patch).
 
-Want to follow upstream defaults so I'm a strong no on changing this.
+This is a request to either patch or upgrade libX11 in nixpkgs.
 
-> don't need to research a lot first
+### Notify maintainers
 
-Could make a convenience option for this so it is visible on https://search.nixos.org/options?channel=unstable?
+@trofi was the last person to upgrade xorg.libX11
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/217237
