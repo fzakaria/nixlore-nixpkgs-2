@@ -1,65 +1,45 @@
-From: "Dixon Sean Low Yan Feng" <dixonseanlow@protonmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mullvad-vpn: format with nixpkgs-fmt
-Date: Sun, 19 Feb 2023 15:40:10 +0000
-Message-ID: <217167.patch.9dcb0f711272@nixpkgs.nixlore.dev>
-In-Reply-To: <217167@nixpkgs.nixlore.dev>
-References: <217167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] haskell.compiler.ghcHEAD: 9.7.20221224 -> 9.7.20230217
+Date: Sun, 19 Feb 2023 15:41:13 +0000
+Message-ID: <217168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217167/commits/9dcb0f711272f2abde6d0e0e55f419aeacd82d8d
-X-GitHub-Login: dixslyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217168
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mullvad-vpn/default.nix        | 37 ++++++++++++++++---
- 1 file changed, 31 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
-index 4c437611d61b..b55cb681a42b 100644
---- a/pkgs/applications/networking/mullvad-vpn/default.nix
-+++ b/pkgs/applications/networking/mullvad-vpn/default.nix
-@@ -1,11 +1,36 @@
--{ stdenv, lib, fetchurl, dpkg
--, alsa-lib, atk, cairo, cups, dbus, expat, fontconfig, freetype
--, gdk-pixbuf, glib, pango, nspr, nss, gtk3, mesa
--, libGL, wayland, xorg, autoPatchelfHook, systemd, libnotify, libappindicator
--, makeWrapper, coreutils, gnugrep
-+{ stdenv
-+, lib
-+, fetchurl
-+, dpkg
-+, alsa-lib
-+, atk
-+, cairo
-+, cups
-+, dbus
-+, expat
-+, fontconfig
-+, freetype
-+, gdk-pixbuf
-+, glib
-+, pango
-+, nspr
-+, nss
-+, gtk3
-+, mesa
-+, libGL
-+, wayland
-+, xorg
-+, autoPatchelfHook
-+, systemd
-+, libnotify
-+, libappindicator
-+, makeWrapper
-+, coreutils
-+, gnugrep
- }:
- 
--let deps = [
-+let
-+  deps = [
-     alsa-lib
-     atk
-     cairo
+- [ ] test js backend
+- [ ] test cross build on linux
+- [x] test cross build on darwin
+- [x] test normal build
+- [ ] (test static build)
+- [x] changelog entry for js rename
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217168
+base-commit: 7587e059acaf29dd529decd3c769b53567cbccfa
