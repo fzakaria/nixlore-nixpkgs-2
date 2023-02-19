@@ -1,15 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python-language-server: remove
-Date: Sun, 19 Feb 2023 06:28:41 +0000
-Message-ID: <209586.c1435905449@nixpkgs.nixlore.dev>
+Date: Sun, 19 Feb 2023 06:37:41 +0000
+Message-ID: <209586.r1304724414@nixpkgs.nixlore.dev>
 In-Reply-To: <209586@nixpkgs.nixlore.dev>
 References: <209586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209586#issuecomment-1435905449
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209586#pullrequestreview-1304724414
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've rebased and updated the alias message.
+Approved.
+
+Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>
