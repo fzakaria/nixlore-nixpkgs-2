@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphviz: 7.0.2 -> 7.1.0
-Date: Sun, 19 Feb 2023 15:43:31 +0000
-Message-ID: <209461.c1436021361@nixpkgs.nixlore.dev>
-In-Reply-To: <209461@nixpkgs.nixlore.dev>
-References: <209461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse-plugins.matrix-synapse-mjolnir-antispam: 1.6.1 -> 1.6.4
+Date: Sun, 19 Feb 2023 23:55:28 +0000
+Message-ID: <209410.merged.1676850928@nixpkgs.nixlore.dev>
+In-Reply-To: <209410@nixpkgs.nixlore.dev>
+References: <209410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209461#issuecomment-1436021361
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209410
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as 9428c8ee880ad35d131829705cec58f5f630bdca.
