@@ -1,50 +1,35 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/31] lib/customisation.nix: Refactor: convert if to or
-Date: Sun, 19 Feb 2023 23:31:08 +0000
-Message-ID: <217243.patch.bc10d5956aee@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/31] make-derivation.nix: Inline genAttrs
+Date: Sun, 19 Feb 2023 23:31:09 +0000
+Message-ID: <217243.patch.2db600e96b63@nixpkgs.nixlore.dev>
 In-Reply-To: <217243@nixpkgs.nixlore.dev>
 References: <217243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243/commits/bc10d5956aeedc8c6352eda9e07db1137df42444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243/commits/2db600e96b636773d003202a73ca9b72372a0160
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be faster.
+Hoping to squeeze some performance out of this.
 ---
- lib/customisation.nix | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ pkgs/stdenv/generic/make-derivation.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index ea7e234e79a2..9c00d2e04766 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -218,19 +218,15 @@ rec {
-             inherit outputName;
-             outputSpecified = true;
-             drvPath = assert condition;
--              if isAttrs drv.${outputName}
--              then
--                drv.${outputName}.drvPath
--              else
--                assert isString drv.${outputName};
--                drv.${outputName};
-+              drv.${outputName}.drvPath or (
-+                assert isString drv.drvPath;
-+                drv.drvPath
-+              );
-             outPath = assert condition;
--              if isAttrs drv.${outputName}
--              then
--                drv.${outputName}.outPath
--              else
-+              drv.${outputName}.outPath or (
-                 assert isString drv.${outputName};
--                drv.${outputName};
-+                drv.${outputName}
-+              );
-           } //
-             # TODO: give the derivation control over the outputs.
-             #       `overrideAttrs` may not be the only attribute that needs
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 80b47d0d631f..562b9aebcc5a 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -601,7 +601,10 @@ lib.extendDerivation
+         then builtins.intersectAttrs { version = null; } drvAttrs
+         else drvAttrs // { inherit drvAttrs; }
+       )
+-      // lib.genAttrs outputs (o: strict.${o})
++      // builtins.listToAttrs (map (outputName: {
++          name = outputName;
++          value = strict.${outputName};
++        }) outputs)
+       // {
+         type = "derivation";
+         inherit outputName outputs;
