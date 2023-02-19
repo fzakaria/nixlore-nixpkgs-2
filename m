@@ -1,12 +1,12 @@
 From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Replace lisp-modules with implementation based on github:uthar/nix-cl
-Date: Sun, 19 Feb 2023 16:57:41 +0000
-Message-ID: <216051.rc1111278377@nixpkgs.nixlore.dev>
-In-Reply-To: <216051.rc1111266776@nixpkgs.nixlore.dev>
-References: <216051@nixpkgs.nixlore.dev> <216051.rc1111266776@nixpkgs.nixlore.dev>
+Date: Sun, 19 Feb 2023 17:03:00 +0000
+Message-ID: <216051.rc1111279126@nixpkgs.nixlore.dev>
+In-Reply-To: <216051.rc1111266700@nixpkgs.nixlore.dev>
+References: <216051@nixpkgs.nixlore.dev> <216051.rc1111266700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216051#discussion_r1111278377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216051#discussion_r1111279126
 X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/languages-frameworks/lisp.section.md b/doc/languages-frameworks/lisp.section.md
 > @@ -0,0 +1,225 @@
 > [...]
+> +to query the dependency graphs using SQL, if you're interested.
 > +
-> +## Importing from Quicklisp {#lisp-importing-from-quicklisp}
+> +### Choosing a Quicklisp release {#lisp-choosing-a-quicklisp-release}
 > +
-> +### The `ql-import` script {#lisp-ql-import}
+> +Quicklisp release URL is configured in the `import/main.lisp` file.
 > +
-> +There is a Common Lisp program in the `import` directory, which downloads the
-> +`systems.txt` and `releases.txt` files from `quicklisp.org` and creates a Nix
-> +expression with package definitions in a file called `imported.nix`.
+> +Change the `:dist-url` keyword argument to `make-instance 'quicklisp-repository`
+> +before running `ql-import.lisp` to upgrade to a newer release.
 
-It does trust the QL data - any manual fixes (missing native libraries, extra ASDF systems to compile, patches) can be put in ql.nix or packages.nix.
-
-In practice, most packages imported like that just work, the most common issue is missing native libraries.
+correct,
+Do you think there should be checksumming  and auto update mechanism? It would be easy to add
