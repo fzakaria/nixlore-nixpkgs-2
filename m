@@ -1,27 +1,25 @@
 From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jami: 20221220.0956.79e1207 -> 20230206.0
-Date: Sun, 19 Feb 2023 04:05:49 +0000
-Message-ID: <216456.rc1111145797@nixpkgs.nixlore.dev>
-In-Reply-To: <216456.rc1111054658@nixpkgs.nixlore.dev>
-References: <216456@nixpkgs.nixlore.dev> <216456.rc1111054658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waydroid: fix icon, shell and iptables
+Date: Sun, 19 Feb 2023 04:17:39 +0000
+Message-ID: <216473.rc1111146766@nixpkgs.nixlore.dev>
+In-Reply-To: <216473.rc1111054353@nixpkgs.nixlore.dev>
+References: <216473@nixpkgs.nixlore.dev> <216473.rc1111054353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216456#discussion_r1111145797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216473#discussion_r1111146766
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/jami/default.nix b/pkgs/applications/networking/instant-messengers/jami/default.nix
-> @@ -78,11 +100,107 @@ rec {
-> [...]
-> +      secp256k1
-> +      speex
-> +      udev
-> +      webrtc-audio-processing
-> +      zlib
-> +    ];
-> +
-> +    doCheck = false; # The tests fail to compile due to missing headers.
+> diff --git a/pkgs/os-specific/linux/waydroid/default.nix b/pkgs/os-specific/linux/waydroid/default.nix
+> @@ -56,8 +58,9 @@ python3Packages.buildPythonApplication rec {
+>    preFixup = ''
+>      makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+>  
+> +    patchShebangs $out/lib/waydroid/data/scripts
+>      wrapProgram $out/lib/waydroid/data/scripts/waydroid-net.sh \
+> -       --prefix PATH ":" ${lib.makeBinPath [ dnsmasq getent iproute2 nftables ]}
+> +      --prefix PATH ":" ${lib.makeBinPath [ dnsmasq getent iproute2 iptables nftables ]}
 
-Good catch, thanks! It was an upstream issue due to the patched ffmpeg but now we use the original ffmpeg so the tests works now.
+I removed nftables.
