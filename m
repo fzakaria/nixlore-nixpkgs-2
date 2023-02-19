@@ -1,17 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] haskellPackages: update stackage and hackage
-Date: Sun, 19 Feb 2023 09:30:16 +0000
-Message-ID: <215925.c1435937000@nixpkgs.nixlore.dev>
-In-Reply-To: <215925@nixpkgs.nixlore.dev>
-References: <215925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mbpfan: refactor
+Date: Sun, 19 Feb 2023 14:23:24 +0000
+Message-ID: <215789.c1436002713@nixpkgs.nixlore.dev>
+In-Reply-To: <215789@nixpkgs.nixlore.dev>
+References: <215789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215925#issuecomment-1435937000
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215789#issuecomment-1436002713
+X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Known issue: GHC 9.2.6 panics when compiling some profiling objects: https://gitlab.haskell.org/ghc/ghc/-/issues/23000
+> Can you please drop the formatting changes in this PR? They go against the norm for NixOS modules and make the diff impossible to read.
 
-Workaround is disabling profiling for affected packages (which we should do for type-naturals probably in the next PR).
+Sure. You can review again now.
