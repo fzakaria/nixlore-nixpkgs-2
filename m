@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.rns: 0.4.8 -> 0.4.9
-Date: Sun, 19 Feb 2023 01:48:24 +0000
-Message-ID: <217059.patch.dd5df8e44956@nixpkgs.nixlore.dev>
-In-Reply-To: <217059@nixpkgs.nixlore.dev>
-References: <217059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc12: fix building foreign toolchain on aarch64-darwin
+Date: Sun, 19 Feb 2023 01:50:01 +0000
+Message-ID: <217058.c1435812844@nixpkgs.nixlore.dev>
+In-Reply-To: <217058@nixpkgs.nixlore.dev>
+References: <217058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217059/commits/dd5df8e449568eb2d5a018f529117e1a20f3f9e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217058#issuecomment-1435812844
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
-index cd646dd1c4a4..453a6e8e953f 100644
---- a/pkgs/development/python-modules/rns/default.nix
-+++ b/pkgs/development/python-modules/rns/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "rns";
--  version = "0.4.8";
-+  version = "0.4.9";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "markqvist";
-     repo = "Reticulum";
-     rev = "refs/tags/${version}";
--    hash = "sha256-dEEo1KHtxj+xcp/2plIP2+c2jf5nFDg/mEq05T2Tpj0=";
-+    hash = "sha256-6hv85lWr2/qRzLrER6IYdmcvgiPKi1tt4fQaiqGwFQY=";
-   };
- 
-   propagatedBuildInputs = [
+@Patryk27 Can you please test this? I was able to build the AVR toolchain, but just want to confirm that it isn't broken in some weird way or anything :)
