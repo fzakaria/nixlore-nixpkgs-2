@@ -1,19 +1,22 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Replace lisp-modules with implementation based on github:uthar/nix-cl
-Date: Sun, 19 Feb 2023 17:28:46 +0000
-Message-ID: <216051.c1436046110@nixpkgs.nixlore.dev>
-In-Reply-To: <216051@nixpkgs.nixlore.dev>
-References: <216051@nixpkgs.nixlore.dev>
+Date: Sun, 19 Feb 2023 17:32:27 +0000
+Message-ID: <216051.rc1111288933@nixpkgs.nixlore.dev>
+In-Reply-To: <216051.patch.005a65ded9f1@nixpkgs.nixlore.dev>
+References: <216051@nixpkgs.nixlore.dev> <216051.patch.005a65ded9f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216051#issuecomment-1436046110
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216051#discussion_r1111288933
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) when naming your commits.
-> 
-> Also putting everything into one giant commit makes it harder to review this.
+> diff --git a/pkgs/development/lisp-modules/builder.lisp b/pkgs/development/lisp-modules/builder.lisp
+> @@ -0,0 +1,14 @@
+> +(in-package :cl-user)
+> +(load "@asdf@")
+> +
+> +(defun load-systems ()
 
-true, sorry about that
+Should we put this into :cl-user and not into something like :nix-cl-user ?
