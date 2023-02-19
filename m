@@ -1,13 +1,13 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] wezterm: fix build against rust 1.67, remove outdated checkFlags
-Date: Sun, 19 Feb 2023 13:58:26 +0000
-Message-ID: <216973.rc1111241951@nixpkgs.nixlore.dev>
+Date: Sun, 19 Feb 2023 14:05:23 +0000
+Message-ID: <216973.rc1111243461@nixpkgs.nixlore.dev>
 In-Reply-To: <216973.rc1111239899@nixpkgs.nixlore.dev>
 References: <216973@nixpkgs.nixlore.dev> <216973.rc1111239899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216973#discussion_r1111241951
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216973#discussion_r1111243461
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,8 @@ Content-Transfer-Encoding: 8bit
 > +    tests = {
 > +      inherit fd ripgrep wezterm;
 
-@zowoq You added the `passthru.tests` relatively recently in 9c26b06a5db9b47b7bbede202873b26effb668ce, what do you think? Do you build all of these when testing a bump? Because OfBorg certainly doesn't 😄
+> OfBorg has never actually ran these tests. It times out with firefox and thunderbird but usually the information is still useful
+
+for example in https://github.com/NixOS/nixpkgs/pull/215530, IIUC this log means thunderbird and firefox are the only two derivations failed in `rustc.passthru.tests`
+
+> error: build of '/nix/store/1zgrh3nwhjs4v2ssn8rzlcny08f177aj-firefox-109.0.1.drv', '/nix/store/vdvr7x4drs1p46h8b9hkn1kirmgzmwyk-thunderbird-102.7.2.drv' failed
