@@ -1,110 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/35] python310Packages.yapsi: Normalize attribute & pname
-Date: Sun, 19 Feb 2023 20:08:00 +0000
-Message-ID: <217217.patch.1a6bc9db7457@nixpkgs.nixlore.dev>
-In-Reply-To: <217217@nixpkgs.nixlore.dev>
-References: <217217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.sybil: 4.0.0 -> 4.0.1
+Date: Sun, 19 Feb 2023 20:33:28 +0000
+Message-ID: <217220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217217/commits/1a6bc9db7457d227d7f6d01b2edd0b4b1a198b41
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217220
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ludios_wpull/default.nix | 4 ++--
- pkgs/development/python-modules/nikola/default.nix       | 4 ++--
- pkgs/development/python-modules/yapsy/default.nix        | 5 +++--
- pkgs/top-level/python-aliases.nix                        | 1 +
- pkgs/top-level/python-packages.nix                       | 2 +-
- 5 files changed, 9 insertions(+), 7 deletions(-)
+Changelog: https://github.com/simplistix/sybil/blob/4.0.1/CHANGELOG.rst
 
-diff --git a/pkgs/development/python-modules/ludios_wpull/default.nix b/pkgs/development/python-modules/ludios_wpull/default.nix
-index 0045f4b3e0fa..eae9f78b26ae 100644
---- a/pkgs/development/python-modules/ludios_wpull/default.nix
-+++ b/pkgs/development/python-modules/ludios_wpull/default.nix
-@@ -8,7 +8,7 @@
- , namedlist
- , sqlalchemy
- , tornado
--, Yapsy
-+, yapsy
- , pythonAtLeast
- }:
- 
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     sha256 = "0j4dir0dgg8pkf4d1znicz6wyyi1wzij50r21z838cycsdr54j4c";
-   };
- 
--  propagatedBuildInputs = [ chardet dnspython html5-parser lxml namedlist sqlalchemy tornado Yapsy ];
-+  propagatedBuildInputs = [ chardet dnspython html5-parser lxml namedlist sqlalchemy tornado yapsy ];
- 
-   # Test suite has tests that fail on all platforms
-   doCheck = false;
-diff --git a/pkgs/development/python-modules/nikola/default.nix b/pkgs/development/python-modules/nikola/default.nix
-index 9ef37e156ac5..66525404523b 100644
---- a/pkgs/development/python-modules/nikola/default.nix
-+++ b/pkgs/development/python-modules/nikola/default.nix
-@@ -36,7 +36,7 @@
- , typogrify
- , unidecode
- , watchdog
--, Yapsy
-+, yapsy
- }:
- 
- buildPythonPackage rec {
-@@ -80,7 +80,7 @@ buildPythonPackage rec {
-     typogrify
-     unidecode
-     watchdog
--    Yapsy
-+    yapsy
-   ];
- 
-   nativeCheckInputs = [
-diff --git a/pkgs/development/python-modules/yapsy/default.nix b/pkgs/development/python-modules/yapsy/default.nix
-index 278712019592..a58c14150a35 100644
---- a/pkgs/development/python-modules/yapsy/default.nix
-+++ b/pkgs/development/python-modules/yapsy/default.nix
-@@ -5,11 +5,12 @@
- }:
- 
- buildPythonPackage rec {
--  pname = "Yapsy";
-+  pname = "yapsy";
-   version = "1.12.2";
- 
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "Yapsy";
-+    inherit version;
-     sha256 = "12rznbnswfw0w7qfbvmmffr9r317gl1rqg36nijwzsklkjgks4fq";
-   };
- 
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 2ad94ba910c3..692730fb61de 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -277,6 +277,7 @@ mapAliases ({
-   WSME = wsme; # added 2023-02-19
-   xenomapper = throw "xenomapper was moved to pkgs.xenomapper"; # added 2021-12-31
-   XlsxWriter = xlsxwriter; # added 2023-02-19
-+  Yapsy = yapsy; # added 2023-02-19
-   zc-buildout221 = zc-buildout; # added 2021-07-21
-   zc_buildout_nix = throw "zc_buildout_nix was pinned to a version no longer compatible with other modules";
- })
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f8cd6eaea123..cdb387de29ba 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12576,7 +12576,7 @@ self: super: with self; {
- 
-   yappi = callPackage ../development/python-modules/yappi { };
- 
--  Yapsy = callPackage ../development/python-modules/yapsy { };
-+  yapsy = callPackage ../development/python-modules/yapsy { };
- 
-   yara-python = callPackage ../development/python-modules/yara-python { };
- 
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217220
+base-commit: e029dad941ecc1012851615bae3c63455b3705f0
