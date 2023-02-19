@@ -1,19 +1,17 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slstatus: update to unstable-2022-12-19
-Date: Sun, 19 Feb 2023 14:28:19 +0000
-Message-ID: <216032.r1304789280@nixpkgs.nixlore.dev>
-In-Reply-To: <216032@nixpkgs.nixlore.dev>
-References: <216032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Replace lisp-modules with implementation based on github:uthar/nix-cl
+Date: Sun, 19 Feb 2023 14:33:27 +0000
+Message-ID: <216051.c1436005006@nixpkgs.nixlore.dev>
+In-Reply-To: <216051@nixpkgs.nixlore.dev>
+References: <216051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216032#pullrequestreview-1304789280
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216051#issuecomment-1436005006
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) when naming your commits.
 
-Thanks for your PR. Works for me.
-
-Reviewed-by: oxzi <oxzi@users.noreply.github.com>
+Also putting everything into one giant commit makes it harder to review this.
