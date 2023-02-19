@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: 6.0.0 -> 7.0.0
-Date: Sun, 19 Feb 2023 10:02:02 +0000
-Message-ID: <216225.c1435944417@nixpkgs.nixlore.dev>
-In-Reply-To: <216225@nixpkgs.nixlore.dev>
-References: <216225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libgnome-keyring: don't set name
+Date: Sun, 19 Feb 2023 10:15:55 +0000
+Message-ID: <216386.merged.1676801755@nixpkgs.nixlore.dev>
+In-Reply-To: <216386@nixpkgs.nixlore.dev>
+References: <216386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216225#issuecomment-1435944417
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216386
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`haskellPackages.gi-harfbuzz` [fails](https://hydra.nixos.org/build/209755095) because https://github.com/haskell-gi/haskell-gi/issues/396
-/cc #216499
+Merged into master as 81e8a8cd149d1bda42c033cbc0e7899082038c19.
