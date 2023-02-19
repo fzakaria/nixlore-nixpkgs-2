@@ -1,12 +1,12 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] tdesktop: 4.5.3 -> 4.6.0
-Date: Sun, 19 Feb 2023 14:10:09 +0000
-Message-ID: <217154.patch.c0468b50aa19@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] tdesktop: 4.6.0 -> 4.6.1
+Date: Sun, 19 Feb 2023 14:10:10 +0000
+Message-ID: <217154.patch.0cc02c225c0a@nixpkgs.nixlore.dev>
 In-Reply-To: <217154@nixpkgs.nixlore.dev>
 References: <217154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217154/commits/c0468b50aa1940d647d5994bd14e378ecbcedf6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217154/commits/0cc02c225c0adffee930d4ed72b66254021af994
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-index a62bf67790bc..ffb5fbb895eb 100644
+index ffb5fbb895eb..f2e9deb98160 100644
 --- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
 @@ -75,7 +75,7 @@ let
  in
  env.mkDerivation rec {
    pname = "telegram-desktop";
--  version = "4.5.3";
-+  version = "4.6.0";
+-  version = "4.6.0";
++  version = "4.6.1";
    # Note: Update via pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py
  
    # Telegram-Desktop with submodules
@@ -33,8 +33,8 @@ index a62bf67790bc..ffb5fbb895eb 100644
      repo = "tdesktop";
      rev = "v${version}";
      fetchSubmodules = true;
--    sha256 = "060ajv9dd87qs202jr09i842vww1x25mg7vriyvmyw6rz0qf0d8l";
-+    sha256 = "1kwg286mbpf0gj57702fqddmyn5iihzny3da425psnwa10s217yf";
+-    sha256 = "1kwg286mbpf0gj57702fqddmyn5iihzny3da425psnwa10s217yf";
++    sha256 = "1df9rx3a6xvgipgzn5h4jc46nsdkypl4255si606bkrccdz8bcrl";
    };
  
    postPatch = ''
