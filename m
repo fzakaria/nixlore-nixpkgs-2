@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop.tg_owt: additional fix for GCC 12 + musl
-Date: Sun, 19 Feb 2023 01:43:49 +0000
-Message-ID: <217048.c1435811838@nixpkgs.nixlore.dev>
-In-Reply-To: <217048@nixpkgs.nixlore.dev>
-References: <217048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-capacity: 0.7.3 -> 0.7.4
+Date: Sun, 19 Feb 2023 01:43:52 +0000
+Message-ID: <217049.r1304684512@nixpkgs.nixlore.dev>
+In-Reply-To: <217049@nixpkgs.nixlore.dev>
+References: <217049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217048#issuecomment-1435811838
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217049#pullrequestreview-1304684512
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-<del>beware, tg_owt depends on webkitgtk</del>
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
