@@ -1,19 +1,24 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authenticator: 4.1.6 -> 4.2.0
-Date: Sun, 19 Feb 2023 03:13:40 +0000
-Message-ID: <217069.c1435831058@nixpkgs.nixlore.dev>
-In-Reply-To: <217069@nixpkgs.nixlore.dev>
-References: <217069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] terraform-providers: update 2023-02-19
+Date: Sun, 19 Feb 2023 03:14:05 +0000
+Message-ID: <217070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217069#issuecomment-1435831058
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217070
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217069` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-  1 package built:
+https://github.com/NixOS/nixpkgs/actions/runs/4214281083
 
-- authenticator
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217070
+base-commit: a3c24f953573af4e6964f2f0099a34a9dc4ba236
