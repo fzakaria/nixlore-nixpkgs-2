@@ -1,30 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: fix libdbusmenu on kde
-Date: Thu, 16 Feb 2023 20:48:38 +0000
-Message-ID: <210593.rc1109008277@nixpkgs.nixlore.dev>
-In-Reply-To: <210593.patch.d40141c72740@nixpkgs.nixlore.dev>
-References: <210593@nixpkgs.nixlore.dev> <210593.patch.d40141c72740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/github-runner: allow adding custom runner name suffix
+Date: Sun, 19 Feb 2023 03:14:19 +0000
+Message-ID: <210576.c1435831144@nixpkgs.nixlore.dev>
+In-Reply-To: <210576@nixpkgs.nixlore.dev>
+References: <210576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210593#discussion_r1109008277
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210576#issuecomment-1435831144
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-> @@ -135,6 +138,9 @@ let
->  
->        # this fixes bundled ripgrep
->        chmod +x resources/app/node_modules/@vscode/ripgrep/bin/rg
-> +      # this fixes "Node Debugger:Attach to process"
-> +      substituteInPlace resources/app/extensions/ms-vscode.js-debug/src/extension.js --replace "/bin/ps" "${procps}/bin/ps"
-> +
+If there was a `github-runner@.service` template you could use any mechanism you wanted say runtime to fire off additional instances of the service using data that isn't available at build time. Additionally, using `overrideStrategy` would allow us to continue to define runners at build time as we currently do. I'm not sure what part of the problem isn't solved by this.
 
-```suggestion
-      chmod +x resources/app/node_modules/@vscode/ripgrep/bin/rg
-
-      # this fixes "Node Debugger:Attach to process"
-      substituteInPlace resources/app/extensions/ms-vscode.js-debug/src/extension.js --replace "/bin/ps" "${procps}/bin/ps"
-
-```
+Maybe you're not understanding what I'm proposing?
