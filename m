@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] RFC: Migrate all Rust packages to `importCargoLock`
-Date: Sun, 19 Feb 2023 18:54:20 +0000
-Message-ID: <217084.c1436064836@nixpkgs.nixlore.dev>
-In-Reply-To: <217084@nixpkgs.nixlore.dev>
-References: <217084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] haskellPackages: update stackage and hackage
+Date: Sun, 19 Feb 2023 18:58:00 +0000
+Message-ID: <217111.c1436065573@nixpkgs.nixlore.dev>
+In-Reply-To: <217111@nixpkgs.nixlore.dev>
+References: <217111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217084#issuecomment-1436064836
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217111#issuecomment-1436065573
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Speaking of, we should determine some sort of size threshold that warrants not vendoring the lock file... 1 MiB? 5 MiB?
+@ofborg build haskellPackages.bytepatch
