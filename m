@@ -1,40 +1,48 @@
-From: "nathanruiz" <nathanruiz@users.noreply.github.com>
+From: "Nathan Ruiz" <nathanruiz@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snowsql: 1.2.21 -> 1.2.23
-Date: Sun, 19 Feb 2023 21:42:39 +0000
-Message-ID: <217234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snowsql: 1.2.21 -> 1.2.23
+Date: Sun, 19 Feb 2023 21:42:40 +0000
+Message-ID: <217234.patch.112924de490c@nixpkgs.nixlore.dev>
+In-Reply-To: <217234@nixpkgs.nixlore.dev>
+References: <217234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217234/commits/112924de490c593fc6fa031935ab3632c68d5831
 X-GitHub-Login: nathanruiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgraded snowsql to the latest version. The main goal for this is to fix connections issues caused by it's reliance on openssl 1.1. The new version no longer requires openssl 1.1.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217234
-base-commit: 1c60c2a81301a3b4d07ebfc3cbf7dcee7344d67c
+ pkgs/applications/misc/snowsql/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/snowsql/default.nix b/pkgs/applications/misc/snowsql/default.nix
+index 90aab7987b38..b6198a909598 100644
+--- a/pkgs/applications/misc/snowsql/default.nix
++++ b/pkgs/applications/misc/snowsql/default.nix
+@@ -5,21 +5,22 @@
+ , patchelf
+ , makeWrapper
+ , openssl
++, libxcrypt
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "snowsql";
+   majorVersion = "1.2";
+-  version = "${majorVersion}.21";
++  version = "${majorVersion}.23";
+ 
+   src = fetchurl {
+     url = "https://sfc-repo.snowflakecomputing.com/snowsql/bootstrap/${majorVersion}/linux_x86_64/snowflake-snowsql-${version}-1.x86_64.rpm";
+-    sha256 = "10pzxqk71amvaz951jl666ia6v0z22bgpvr108l3q62950hhhwmn";
++    sha256 = "16zx30l3g5i5ndgxsqlkmkrfzswbczpb3jcya3psq5170i8cfm8f";
+   };
+ 
+   nativeBuildInputs = [ rpmextract makeWrapper ];
+ 
+-  libPath = lib.makeLibraryPath [ openssl ];
++  libPath = lib.makeLibraryPath [ openssl libxcrypt ];
+ 
+   buildCommand = ''
+     mkdir -p $out/bin/
