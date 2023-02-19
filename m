@@ -1,40 +1,44 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/8]_gmic,gmic-qt:_3.2.0_=E2=86=92_3.2.1,_mark_the_latte?= =?utf-8?q?r_as_broken?=
-Date: Sun, 19 Feb 2023 17:02:39 +0000
-Message-ID: <217187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] cimg: Add gmic and gmic-qt to passthru.tests
+Date: Sun, 19 Feb 2023 17:02:40 +0000
+Message-ID: <217187.patch.6ea702f2a01e@nixpkgs.nixlore.dev>
+In-Reply-To: <217187@nixpkgs.nixlore.dev>
+References: <217187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217187/commits/6ea702f2a01e25ddec443736146b736d6aee9b69
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes #217082
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+They often need to be updated in lockstep.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217187
-base-commit: 1c60c2a81301a3b4d07ebfc3cbf7dcee7344d67c
+ pkgs/development/libraries/cimg/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/libraries/cimg/default.nix b/pkgs/development/libraries/cimg/default.nix
+index 566c427d46a6..941abaf0ba0b 100644
+--- a/pkgs/development/libraries/cimg/default.nix
++++ b/pkgs/development/libraries/cimg/default.nix
+@@ -1,6 +1,8 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, gmic
++, gmic-qt
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -28,6 +30,11 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru.tests = {
++    # Need to update in lockstep.
++    inherit gmic gmic-qt;
++  };
++
+   meta = with lib; {
+     homepage = "http://cimg.eu/";
+     description = "A small, open source, C++ toolkit for image processing";
