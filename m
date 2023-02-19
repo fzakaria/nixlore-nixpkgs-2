@@ -1,59 +1,61 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/31] make-derivation.nix: Remove intermediate derivation output wrappers
-Date: Sun, 19 Feb 2023 23:30:54 +0000
-Message-ID: <217243.patch.3cbfa159bdc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/31] mkDerivation: Add __cleanAttrs ? false
+Date: Sun, 19 Feb 2023 23:30:55 +0000
+Message-ID: <217243.patch.59db5a55570a@nixpkgs.nixlore.dev>
 In-Reply-To: <217243@nixpkgs.nixlore.dev>
 References: <217243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243/commits/3cbfa159bdc4d4739daad616f8b023245dfbf654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243/commits/59db5a55570a16ab678a0b81766470043c5f5789
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This removes unnecessary implementation details from the package
+attrset.
 ---
- pkgs/stdenv/generic/make-derivation.nix | 30 +++++++++----------------
- 1 file changed, 11 insertions(+), 19 deletions(-)
+ pkgs/applications/misc/hello/default.nix | 2 ++
+ pkgs/stdenv/generic/make-derivation.nix  | 4 +++-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
+diff --git a/pkgs/applications/misc/hello/default.nix b/pkgs/applications/misc/hello/default.nix
+index e9b9e4f4b96e..37f718d71cae 100644
+--- a/pkgs/applications/misc/hello/default.nix
++++ b/pkgs/applications/misc/hello/default.nix
+@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = true;
+ 
++  __cleanAttrs = true;
++
+   passthru.tests = {
+     version = testers.testVersion { package = hello; };
+ 
 diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 9f0fe1bb4531..81803f2052e6 100644
+index 81803f2052e6..6bdff2e8e6bc 100644
 --- a/pkgs/stdenv/generic/make-derivation.nix
 +++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -588,25 +588,17 @@ lib.extendDerivation
-     let
-       drvAttrs = derivationArg // lib.optionalAttrs envIsExportable checkedEnv;
-       strict = builtins.derivationStrict drvAttrs;
--
--      commonAttrs = drvAttrs // (builtins.listToAttrs outputsList) //
--        { all = map (x: x.value) outputsList;
--          inherit drvAttrs;
--        };
--
--      outputToAttrListElement = outputName:
--        { name = outputName;
--          value = commonAttrs // {
--            outPath = builtins.getAttr outputName strict;
--            drvPath = strict.drvPath;
--            type = "derivation";
--            inherit outputName;
--          };
--        };
--
--      outputsList = map outputToAttrListElement outputs;
--
--    in (builtins.head outputsList).value
-+      outputs = drvAttrs.outputs or ["out"];
-+      outputName = lib.head outputs;
-+    in
-+      drvAttrs
-+      // lib.genAttrs outputs (o: strict.${o})
-+      // {
-+        type = "derivation";
-+        inherit drvAttrs outputName;
-+        inherit (strict) drvPath;
-+        outPath = strict.${outputName};
-+      }
+@@ -288,6 +288,7 @@ else let
+        "nativeCheckInputs" "nativeInstallCheckInputs"
+        "__darwinAllowLocalNetworking"
+        "__impureHostDeps" "__propagatedImpureHostDeps"
++       "__cleanAttrs"
+        "sandboxProfile" "propagatedSandboxProfile"]
+        ++ lib.optional (__structuredAttrs || envIsExportable) "env"))
+     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+@@ -591,12 +592,13 @@ lib.extendDerivation
+       outputs = drvAttrs.outputs or ["out"];
+       outputName = lib.head outputs;
+     in
+-      drvAttrs
++      lib.optionalAttrs (! attrs.__cleanAttrs or false) drvAttrs
+       // lib.genAttrs outputs (o: strict.${o})
+       // {
+         type = "derivation";
+         inherit drvAttrs outputName;
+         inherit (strict) drvPath;
++        inherit (drvAttrs) name;
+         outPath = strict.${outputName};
+       }
    );
- 
- in
