@@ -1,42 +1,85 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python311Packages.datadog: add changelog to meta
-Date: Sun, 19 Feb 2023 16:56:30 +0000
-Message-ID: <217185.patch.d575718cc354@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python311Packages.datadog: disable on unsupported Python releases
+Date: Sun, 19 Feb 2023 16:56:31 +0000
+Message-ID: <217185.patch.734f32268669@nixpkgs.nixlore.dev>
 In-Reply-To: <217185@nixpkgs.nixlore.dev>
 References: <217185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217185/commits/d575718cc35456aab00fd6ea25c5f6a1038f9c2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217185/commits/734f322686694ee0a43ece28954394c3b355ed98
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/datadog/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/datadog/default.nix        | 29 +++++++++----------
+ 1 file changed, 13 insertions(+), 16 deletions(-)
 
 diff --git a/pkgs/development/python-modules/datadog/default.nix b/pkgs/development/python-modules/datadog/default.nix
-index 6a258cf73036..af48a042714b 100644
+index af48a042714b..223bdff816a8 100644
 --- a/pkgs/development/python-modules/datadog/default.nix
 +++ b/pkgs/development/python-modules/datadog/default.nix
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+@@ -1,18 +1,15 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
+-, pythonOlder
+-, hatchling
+-, decorator
+-, requests
+-, typing ? null
+-, configparser
+ , click
++, fetchPypi
+ , freezegun
++, hatchling
+ , mock
+-, pytestCheckHook
+ , pytest-vcr
++, pytestCheckHook
+ , python-dateutil
++, pythonOlder
++, requests
+ , vcrpy
+ }:
  
+@@ -21,22 +18,20 @@ buildPythonPackage rec {
+   version = "0.44.0";
+   format = "pyproject";
+ 
++  disabled = pythonOlder "3.7";
++
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-BxFw8MfvIlEdv3+b12xL5QDuLT1SBykApch7VJXSxzM=";
-+    hash = "sha256-BxFw8MfvIlEdv3+b12xL5QDuLT1SBykApch7VJXSxzM=";
+     hash = "sha256-BxFw8MfvIlEdv3+b12xL5QDuLT1SBykApch7VJXSxzM=";
    };
  
-   postPatch = ''
-@@ -60,7 +60,9 @@ buildPythonPackage rec {
+-  postPatch = ''
+-    find . -name '*.pyc' -exec rm {} \;
+-  '';
+-
+   nativeBuildInputs = [
+     hatchling
+   ];
+ 
+-  propagatedBuildInputs = [ decorator requests ]
+-    ++ lib.optional (pythonOlder "3.5") typing
+-    ++ lib.optional (pythonOlder "3.0") configparser;
++  propagatedBuildInputs = [
++    requests
++  ];
+ 
+   nativeCheckInputs = [
+     click
+@@ -56,7 +51,9 @@ buildPythonPackage rec {
+     "test_default_settings_set"
+   ];
+ 
+-  pythonImportsCheck = [ "datadog" ];
++  pythonImportsCheck = [
++    "datadog"
++  ];
  
    meta = with lib; {
      description = "The Datadog Python library";
--    license = licenses.bsd3;
-     homepage = "https://github.com/DataDog/datadogpy";
-+    changelog = "https://github.com/DataDog/datadogpy/blob/v${version}/CHANGELOG.md";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ ];
-   };
- }
