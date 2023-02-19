@@ -1,39 +1,53 @@
-From: "tranquillity-codes" <tranquillity-codes@users.noreply.github.com>
+From: "tranquillity-codes" <dev@itycodes.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] conky: 1.13.1 -> 1.18.0
-Date: Sun, 19 Feb 2023 20:41:16 +0000
-Message-ID: <217224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] conky: 1.13.1 -> 1.18.0
+Date: Sun, 19 Feb 2023 20:41:17 +0000
+Message-ID: <217224.patch.1ed537a2a375@nixpkgs.nixlore.dev>
+In-Reply-To: <217224@nixpkgs.nixlore.dev>
+References: <217224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217224/commits/1ed537a2a375b1df7b9448e90f85047806573c78
 X-GitHub-Login: tranquillity-codes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/brndnmtthws/conky/releases
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217224
-base-commit: d4cf6fb8e85cb101aaaaa1a78a9fa75433e337f2
+ pkgs/os-specific/linux/conky/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/conky/default.nix b/pkgs/os-specific/linux/conky/default.nix
+index a5fbc2817db0..4fdef260e212 100644
+--- a/pkgs/os-specific/linux/conky/default.nix
++++ b/pkgs/os-specific/linux/conky/default.nix
+@@ -67,22 +67,25 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "conky";
+-  version = "1.13.1";
++  version = "1.18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "brndnmtthws";
+     repo = "conky";
+     rev = "v${version}";
+-    sha256 = "sha256-3eCRzjfHGFiKuxmRHvnzqAg/+ApUKnHhsumWnio/Qxg=";
++    sha256 = "sha256-a0RGgX325NztDcQwg9+ibxOstU0MSS3eSTaljgt9qPQ=";
+   };
+ 
++  # For some reason -Werror is on by default, causing the project to fail compilation.
++  buildPhase = ''
++    make
++  '';
++  NIX_CFLAGS_COMPILE = "-Wno-error";
++
+   postPatch = ''
+     sed -i -e '/include.*CheckIncludeFile)/i include(CheckIncludeFiles)' \
+       cmake/ConkyPlatformChecks.cmake
+   '' + optionalString docsSupport ''
+-    # Drop examples, since they contain non-ASCII characters that break docbook2x :(
+-    sed -i 's/ Example: .*$//' doc/config_settings.xml
+-
+     substituteInPlace cmake/Conky.cmake --replace "# set(RELEASE true)" "set(RELEASE true)"
+ 
+     cp ${catch2}/include/catch2/catch.hpp tests/catch2/catch.hpp
