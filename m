@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pysoundfile: 0.11.0 -> 0.12.1
-Date: Sun, 19 Feb 2023 04:44:31 +0000
-Message-ID: <217080.patch.2f33066fe3d9@nixpkgs.nixlore.dev>
-In-Reply-To: <217080@nixpkgs.nixlore.dev>
-References: <217080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers: update 2023-02-19
+Date: Sun, 19 Feb 2023 04:46:35 +0000
+Message-ID: <217070.merged.1676781995@nixpkgs.nixlore.dev>
+In-Reply-To: <217070@nixpkgs.nixlore.dev>
+References: <217070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217080/commits/2f33066fe3d952a5c05bb96045290b647ecd9266
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217070
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/soundfile/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/soundfile/default.nix b/pkgs/development/python-modules/soundfile/default.nix
-index 91b4e2ec7a42..27b25de942ed 100644
---- a/pkgs/development/python-modules/soundfile/default.nix
-+++ b/pkgs/development/python-modules/soundfile/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage rec {
-   pname = "soundfile";
--  version = "0.11.0";
-+  version = "0.12.1";
-   # https://github.com/bastibe/python-soundfile/issues/157
-   disabled = isPyPy || stdenv.isi686;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-kxc4ock+hoTC0+HVFKxjRAzoJ+x4PqCi0+RzDj3FjBg=";
-+    sha256 = "sha256-6OEBeyzx3adnrvGdL9nuXr4H4FDUMPd6Cnxmugi4za4=";
-   };
- 
-   postPatch = ''
+Merged into master as 406e78e5ae3485245b437a41fd7c2923c17e8976.
