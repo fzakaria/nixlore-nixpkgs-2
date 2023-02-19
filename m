@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] python310Packages: Normalize attribute names, pnames, dirnames
-Date: Sun, 19 Feb 2023 23:40:57 +0000
-Message-ID: <217217.merged.1676850057@nixpkgs.nixlore.dev>
-In-Reply-To: <217217@nixpkgs.nixlore.dev>
-References: <217217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc94.ormolu: fix eval by bumping version
+Date: Sun, 19 Feb 2023 23:47:40 +0000
+Message-ID: <217238.c1436134626@nixpkgs.nixlore.dev>
+In-Reply-To: <217238@nixpkgs.nixlore.dev>
+References: <217238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217217
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217238#issuecomment-1436134626
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 64704a961fd90b89cd1dc236903219f616c2170f.
+Thank you for this PR! Content looks fine.
+
+Can you please reword the commit to something like `haskell.packages.ghc94.ormolu: Fix eval by bumping version`. (The part in front of the colon is the important one to fit our contributing guidelines.)
+
+The PR framing might be a bit misleading. ormolu is not a dependency of ghc, so it does not break its build.
+Most likely you are using a dev-environment which depends on ormolu.
