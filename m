@@ -1,29 +1,28 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] RFC: Migrate all Rust packages to `importCargoLock`
-Date: Sun, 19 Feb 2023 21:44:08 +0000
-Message-ID: <217084.c1436104635@nixpkgs.nixlore.dev>
-In-Reply-To: <217084@nixpkgs.nixlore.dev>
-References: <217084@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/8]_gmic,gmic-qt:_3.2.0_=E2=86=92_3.2.1,_mark_the_l?= =?utf-8?q?atter_as_broken?=
+Date: Sun, 19 Feb 2023 21:52:07 +0000
+Message-ID: <217187.rc1111328192@nixpkgs.nixlore.dev>
+In-Reply-To: <217187.patch.63e4a922175a@nixpkgs.nixlore.dev>
+References: <217187@nixpkgs.nixlore.dev> <217187.patch.63e4a922175a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217084#issuecomment-1436104635
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217187#discussion_r1111328192
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Cargo will introduce a change that will  break our FODs for packages that use Git dependencies.
-> 
-> Unrelated to this proposal, but we should probably backport this change to `importCargoLock`, as this is currently blocking updates of ruff and probably more packages in the future
+> diff --git a/pkgs/tools/graphics/gmic-qt/default.nix b/pkgs/tools/graphics/gmic-qt/default.nix
+> @@ -97,7 +99,17 @@ mkDerivation rec {
+>      wrapQtApp "$out/${gimp.targetPluginDir}/gmic_gimp_qt/gmic_gimp_qt"
+>    '';
+>  
+> +  passthru = {
+> +    tests = {
+> +      gimp-plugin = gimpPlugins.gmic-qt;
 
-[Even better, let's do it before them 😉](https://github.com/NixOS/nixpkgs/pull/217232)
+```suggestion
+      gimp-plugin = gimpPlugins.gmic;
+```
 
-> > Speaking of, we should determine some sort of size threshold that warrants not vendoring the lock file... 1 MiB? 5 MiB?
-> 
-> Are there any packages we know of for which this might be an issue?
-
-I'm unsure off the top of my head, though I'm sure we can run the numbers on the PoC branch.
-
-> (Also compressed size is probably what matters — not sure how far we want to do down ease-of-check vs accuracy.)
-
-What do you mean by the latter, considering everything is losslessly compressed?
+I'm pretty sure it's just `gimpPlugins.gmic`, right?
