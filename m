@@ -1,17 +1,24 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] systemd: optional dependencies
-Date: Sun, 19 Feb 2023 21:55:48 +0000
-Message-ID: <217064.c1436107067@nixpkgs.nixlore.dev>
-In-Reply-To: <217064@nixpkgs.nixlore.dev>
-References: <217064@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/8]_gmic,gmic-qt:_3.2.0_=E2=86=92_3.2.1,_mark_the_l?= =?utf-8?q?atter_as_broken?=
+Date: Sun, 19 Feb 2023 21:56:34 +0000
+Message-ID: <217187.rc1111328873@nixpkgs.nixlore.dev>
+In-Reply-To: <217187.rc1111328192@nixpkgs.nixlore.dev>
+References: <217187@nixpkgs.nixlore.dev> <217187.rc1111328192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217064#issuecomment-1436107067
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217187#discussion_r1111328873
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR! This unfortunately didn't target `staging`, but the `master` branch, but due to the number of rebuilds the PR needs to target `staging`. 
+> diff --git a/pkgs/tools/graphics/gmic-qt/default.nix b/pkgs/tools/graphics/gmic-qt/default.nix
+> @@ -97,7 +99,17 @@ mkDerivation rec {
+>      wrapQtApp "$out/${gimp.targetPluginDir}/gmic_gimp_qt/gmic_gimp_qt"
+>    '';
+>  
+> +  passthru = {
+> +    tests = {
+> +      gimp-plugin = gimpPlugins.gmic-qt;
 
-Changing the base branch to `staging` via the GH interface mass-subscribes many people, so please follow the instructions for https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging and retarget `staging` (or simply close, rebase locally, and open a new PR targeting staging).
+Good catch.
