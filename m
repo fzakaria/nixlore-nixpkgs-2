@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: Support GTK 4
-Date: Sun, 19 Feb 2023 22:34:46 +0000
-Message-ID: <217144.merged.1676846086@nixpkgs.nixlore.dev>
-In-Reply-To: <217144@nixpkgs.nixlore.dev>
-References: <217144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nip2: 8.7.1 -> 8.9.1
+Date: Sun, 19 Feb 2023 22:35:02 +0000
+Message-ID: <217095.merged.1676846102@nixpkgs.nixlore.dev>
+In-Reply-To: <217095@nixpkgs.nixlore.dev>
+References: <217095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217144
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217095
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 449c37147874b119583940881b2f7b7b5dcd037d.
+Merged into master as 12143f43ee1717ba349da81af82784b3553684c5.
