@@ -1,29 +1,52 @@
-From: "weiren2" <weiren2@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outline: fix broken links to public assets
-Date: Sun, 19 Feb 2023 05:28:28 +0000
-Message-ID: <217025.c1435874527@nixpkgs.nixlore.dev>
-In-Reply-To: <217025@nixpkgs.nixlore.dev>
-References: <217025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet-sdk_7: 7.0.102 -> 7.0.200
+Date: Sun, 19 Feb 2023 06:37:24 +0000
+Message-ID: <216963.c1435906297@nixpkgs.nixlore.dev>
+In-Reply-To: <216963@nixpkgs.nixlore.dev>
+References: <216963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217025#issuecomment-1435874527
-X-GitHub-Login: weiren2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216963#issuecomment-1435906297
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So why either the email template or the public assets breaks? Are we incorrectly setting the working directory?
+Result of `nixpkgs-review pr 216963` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm not entirely sure. I think it's likely due to the working directory different from upstream.
+  34 packages built:
 
-Since I don't use any SMTP service in Outline, it's hard for me to test the issue related to email (as mentioned 06a70ad). Maybe @xanderio can elaborate more on this.
-
-> Can we change:
-> 
-> https://github.com/NixOS/nixpkgs/blob/042598f1989709751cab749a94dffdba9e926593/nixos/modules/services/web-apps/outline.nix#L784
-> 
-> To `${cfg.package}/share/outline`
-> 
-> Move everything in `build` up a level and revert [06a70ad](https://github.com/NixOS/nixpkgs/commit/06a70adfa9c6f303306a595bb675465e40080311).
-
-Actually this was my initial fix. I would prefer reverting changes in 06a70ad if we can resolve the email notification issue in some other way.
+- ArchiSteamFarm
+- BeatSaberModManager
+- alttpr-opentracker
+- baget
+- boogie (dotnetPackages.Boogie)
+- btcpayserver
+- btcpayserver-altcoins
+- denaro
+- depotdownloader
+- discordchatexporter-cli
+- dotnet-aspnetcore_7 (dotnetCorePackages.aspnetcore_7_0)
+- dotnet-runtime_7 (dotnetCorePackages.runtime_7_0)
+- dotnet-sdk_7 (dotnetCorePackages.sdk_7_0)
+- eventstore
+- formula
+- galaxy-buds-client
+- inklecate
+- jackett
+- jellyfin
+- marksman
+- msbuild
+- nbxplorer
+- netcoredbg
+- omnisharp-roslyn
+- opentabletdriver
+- osu-lazer
+- pinta
+- ps3-disc-dumper
+- python-language-server
+- roslyn
+- ryujinx
+- scarab
+- wasabibackend
+- xivlauncher
