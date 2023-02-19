@@ -1,49 +1,15 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ldb: fix cross & add libxcrypt
-Date: Sun, 19 Feb 2023 16:12:23 +0000
-Message-ID: <217177.patch.7840aefcdb0c@nixpkgs.nixlore.dev>
-In-Reply-To: <217177@nixpkgs.nixlore.dev>
-References: <217177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-hookshot: init at 2.7.0
+Date: Sun, 19 Feb 2023 16:17:30 +0000
+Message-ID: <217134.merged.1676823450@nixpkgs.nixlore.dev>
+In-Reply-To: <217134@nixpkgs.nixlore.dev>
+References: <217134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217177/commits/7840aefcdb0c599936af0803732737d78e37415c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217134
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ERROR: Python module pytdb of version 1.4.7 not found, and bundling disabled
-(cherry picked from commit 0d4a49af8670cf2adf2e23a65830ca4e0bdbe4b2)
----
- pkgs/development/libraries/ldb/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/libraries/ldb/default.nix b/pkgs/development/libraries/ldb/default.nix
-index 37856f5a0130..bdd630103e37 100644
---- a/pkgs/development/libraries/ldb/default.nix
-+++ b/pkgs/development/libraries/ldb/default.nix
-@@ -12,6 +12,7 @@
- , docbook_xml_dtd_42
- , cmocka
- , wafHook
-+, libxcrypt
- }:
- 
- stdenv.mkDerivation rec {
-@@ -32,6 +33,8 @@ stdenv.mkDerivation rec {
-     libxslt
-     docbook-xsl-nons
-     docbook_xml_dtd_42
-+    tdb
-+    tevent
-   ];
- 
-   buildInputs = [
-@@ -42,6 +45,7 @@ stdenv.mkDerivation rec {
-     tevent
-     popt
-     cmocka
-+    libxcrypt
-   ];
- 
-   # otherwise the configure script fails with
+Merged into master as b467aaa8c820f7a24bb55b0afbb3441d3fb793f4.
