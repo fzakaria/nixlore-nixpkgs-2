@@ -1,54 +1,61 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/31] make-derivation.nix: Inline the call to derivation
-Date: Sun, 19 Feb 2023 23:30:52 +0000
-Message-ID: <217243.patch.ef06fe8e50cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/31] lib.extendDerivation: Allow derivationStrict-style simple outputs
+Date: Sun, 19 Feb 2023 23:30:53 +0000
+Message-ID: <217243.patch.db2571bbc9da@nixpkgs.nixlore.dev>
 In-Reply-To: <217243@nixpkgs.nixlore.dev>
 References: <217243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243/commits/ef06fe8e50ccc3b3d0077d1066623dfefc0d0d78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243/commits/db2571bbc9da8634d6dd141820d1e40c9e8e106c
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/make-derivation.nix | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+ lib/customisation.nix | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 6bf319d07308..9f0fe1bb4531 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -584,7 +584,30 @@ lib.extendDerivation
-    # should be made available to Nix expressions using the
-    # derivation (e.g., in assertions).
-    passthru)
--  (derivation (derivationArg // lib.optionalAttrs envIsExportable checkedEnv));
-+  (
-+    let
-+      drvAttrs = derivationArg // lib.optionalAttrs envIsExportable checkedEnv;
-+      strict = builtins.derivationStrict drvAttrs;
-+
-+      commonAttrs = drvAttrs // (builtins.listToAttrs outputsList) //
-+        { all = map (x: x.value) outputsList;
-+          inherit drvAttrs;
-+        };
-+
-+      outputToAttrListElement = outputName:
-+        { name = outputName;
-+          value = commonAttrs // {
-+            outPath = builtins.getAttr outputName strict;
-+            drvPath = strict.drvPath;
-+            type = "derivation";
-+            inherit outputName;
-+          };
-+        };
-+
-+      outputsList = map outputToAttrListElement outputs;
-+
-+    in (builtins.head outputsList).value
-+  );
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index cb3a4b561151..20fea784fe32 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -1,5 +1,10 @@
+ { lib }:
+-
++let
++  inherit (lib)
++    isAttrs
++    isString
++    ;
++in
+ rec {
  
- in
-   fnOrAttrs:
+ 
+@@ -209,10 +214,23 @@ rec {
+       outputToAttrListElement = outputName:
+         { name = outputName;
+           value = commonAttrs // {
+-            inherit (drv.${outputName}) type outputName;
++            type = drv.${outputName}.type or "derivation";
++            inherit outputName;
+             outputSpecified = true;
+-            drvPath = assert condition; drv.${outputName}.drvPath;
+-            outPath = assert condition; drv.${outputName}.outPath;
++            drvPath = assert condition;
++              if isAttrs drv.${outputName}
++              then
++                drv.${outputName}.drvPath
++              else
++                assert isString drv.${outputName};
++                drv.${outputName};
++            outPath = assert condition;
++              if isAttrs drv.${outputName}
++              then
++                drv.${outputName}.outPath
++              else
++                assert isString drv.${outputName};
++                drv.${outputName};
+           } //
+             # TODO: give the derivation control over the outputs.
+             #       `overrideAttrs` may not be the only attribute that needs
