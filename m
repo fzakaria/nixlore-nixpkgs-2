@@ -1,25 +1,17 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: KShutdown
-Date: Sun, 19 Feb 2023 05:30:13 +0000
-Message-ID: <217090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.tdlib: unbreak
+Date: Sun, 19 Feb 2023 05:31:03 +0000
+Message-ID: <217091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217090
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217091
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-KShutdown™ is a graphical shutdown utility for Linux and Windows. It allows you to turn off or suspend a computer at a specified time. It features various time and delay options, command-line support, and notifications.
-
-**Metadata**
-
-* homepage URL: https://kshutdown.sourceforge.io/
-* source URL: https://kshutdown.sourceforge.io/download.html
-* license: GPL 2
-* platforms:
+Unbreak tdlib and its dependencies by same upstream (tdlib-types, tdlib-gen, language-tl). Builds succesfully on x64_64, but I see no reason for it to not build elsewhere.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/217090
+GitHub: https://github.com/NixOS/nixpkgs/pull/217091
+base-commit: 2534cd7dad20997989f20b6e1bafc99d5fe53642
