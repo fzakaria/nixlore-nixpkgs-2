@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Lillecarl" <Lillecarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: 6.0.0 -> 7.0.0
-Date: Sun, 19 Feb 2023 11:20:23 +0000
-Message-ID: <216225.c1435961316@nixpkgs.nixlore.dev>
-In-Reply-To: <216225@nixpkgs.nixlore.dev>
-References: <216225@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: amdvlk
+Date: Sun, 19 Feb 2023 11:31:44 +0000
+Message-ID: <216294.c1435963427@nixpkgs.nixlore.dev>
+In-Reply-To: <216294@nixpkgs.nixlore.dev>
+References: <216294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216225#issuecomment-1435961316
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216294#issuecomment-1435963427
+X-GitHub-Login: Lillecarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--> `passthru.tests` when someone gets the time.
+amdvlk is enabled by default if you're using nixos-hardware AMD modules, and figuring that out isn't entirely obvious for newer NixOS users.
