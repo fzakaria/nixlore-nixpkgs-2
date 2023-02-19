@@ -1,30 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.rokuecp: add changelog to meta
-Date: Sun, 19 Feb 2023 09:29:06 +0000
-Message-ID: <217109.patch.9f67569096d7@nixpkgs.nixlore.dev>
-In-Reply-To: <217109@nixpkgs.nixlore.dev>
-References: <217109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc12: fix building foreign toolchain on aarch64-darwin
+Date: Sun, 19 Feb 2023 09:31:20 +0000
+Message-ID: <217058.c1435937264@nixpkgs.nixlore.dev>
+In-Reply-To: <217058@nixpkgs.nixlore.dev>
+References: <217058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217109/commits/9f67569096d7dde25878397532567e4d4a399546
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217058#issuecomment-1435937264
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rokuecp/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+I can confirm this works as well :tada:
 
-diff --git a/pkgs/development/python-modules/rokuecp/default.nix b/pkgs/development/python-modules/rokuecp/default.nix
-index 9ce035ea88b3..d272d07ff19f 100644
---- a/pkgs/development/python-modules/rokuecp/default.nix
-+++ b/pkgs/development/python-modules/rokuecp/default.nix
-@@ -73,6 +73,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Asynchronous Python client for Roku (ECP)";
-     homepage = "https://github.com/ctalkington/python-rokuecp";
-+    changelog = "https://github.com/ctalkington/python-rokuecp/releases/tag/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
+Although actually running avr-gcc returns:
+```
+avr-gcc: error: unrecognized command-line option '-iframework'
+```
+🤔 
+
+`avr-gcc --help` seems to work, but it displays this message first anyway:
+```
+bash-5.2$ avr-gcc --help
+avr-gcc: error: unrecognized command-line option '-iframework'
+Usage: avr-gcc [options] file...
+Options:
+  -pass-exit-codes         Exit with highest error code from a phase.
+  --help                   Display this information.
+  --target-help            Display target specific command line options.
+  --help={common|optimizers|params|target|warnings|[^]{joined|separate|undocumented}}[,...].
+                           Display specific types of command line options.
+  /* ... */
+```
