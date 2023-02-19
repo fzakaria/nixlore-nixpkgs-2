@@ -1,32 +1,25 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/tests/home-assistant: Resolve deprecation warning
-Date: Sun, 19 Feb 2023 05:29:23 +0000
-Message-ID: <217089.patch.f98462a27d09@nixpkgs.nixlore.dev>
-In-Reply-To: <217089@nixpkgs.nixlore.dev>
-References: <217089@nixpkgs.nixlore.dev>
+Subject: Package request: KShutdown
+Date: Sun, 19 Feb 2023 05:30:13 +0000
+Message-ID: <217090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217089/commits/f98462a27d097f1b8397ed07ca545b26009bf6c9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217090
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> trace: warning: Module argument `nodes.hass.config` is deprecated. Use `nodes.hass` instead.
----
- nixos/tests/home-assistant.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Project description**
 
-diff --git a/nixos/tests/home-assistant.nix b/nixos/tests/home-assistant.nix
-index aec4784e9c5f..8585cb3585fe 100644
---- a/nixos/tests/home-assistant.nix
-+++ b/nixos/tests/home-assistant.nix
-@@ -112,7 +112,7 @@ in {
-   };
- 
-   testScript = { nodes, ... }: let
--    system = nodes.hass.config.system.build.toplevel;
-+    system = nodes.hass.system.build.toplevel;
-   in
-   ''
-     import json
+KShutdown™ is a graphical shutdown utility for Linux and Windows. It allows you to turn off or suspend a computer at a specified time. It features various time and delay options, command-line support, and notifications.
+
+**Metadata**
+
+* homepage URL: https://kshutdown.sourceforge.io/
+* source URL: https://kshutdown.sourceforge.io/download.html
+* license: GPL 2
+* platforms:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/217090
