@@ -1,25 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop.tg_owt: additional fix for GCC 12 + musl
-Date: Sun, 19 Feb 2023 10:31:48 +0000
-Message-ID: <217048.c1435951148@nixpkgs.nixlore.dev>
-In-Reply-To: <217048@nixpkgs.nixlore.dev>
-References: <217048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certstrap: 1.2.0 -> 1.3.0
+Date: Sun, 19 Feb 2023 10:32:23 +0000
+Message-ID: <216876.merged.1676802743@nixpkgs.nixlore.dev>
+In-Reply-To: <216876@nixpkgs.nixlore.dev>
+References: <216876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217048#issuecomment-1435951148
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216876
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Together with #217073 cherry-picked on staging-next it builds
-
-```
-3e6ba8d316e (HEAD) tdesktop.tg_owt: additional fix for GCC 12 + musl
-f919894b06c ell: disable tests on musl
-c9849777e3f (nixos/staging-next) Merge #217024: ruby_3_0: fix build on darwin
-
-$ nix build -f . pkgsMusl.tdesktop.tg_owt
-
-$
-```
+Merged into master as a6b4f078a4b4a8a2967574d4a818e7edccf5bcc1.
