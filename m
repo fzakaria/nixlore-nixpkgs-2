@@ -1,15 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "yanganto" <yanganto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [nix-darwin/home-manager] manual-combined.xml fails to validate
-Date: Mon, 06 Feb 2023 11:43:46 +0000
-Message-ID: <196651.c1418950377@nixpkgs.nixlore.dev>
-In-Reply-To: <196651@nixpkgs.nixlore.dev>
-References: <196651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leftwm: fix to also patchelf lefthk-worker
+Date: Mon, 20 Feb 2023 01:11:16 +0000
+Message-ID: <197018.r1304935250@nixpkgs.nixlore.dev>
+In-Reply-To: <197018@nixpkgs.nixlore.dev>
+References: <197018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196651#issuecomment-1418950377
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197018#pullrequestreview-1304935250
+X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you provide the complete error log please? Also, what revision of nixpkgs?
+Approved.
+
+Reviewed-by: yanganto <yanganto@users.noreply.github.com>
