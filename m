@@ -1,94 +1,46 @@
-From: "figsoda" <figsoda@pm.me>
+From: "mart-w" <mart-w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xh: 0.17.0 -> 0.18.0, add figsoda as a maintainer
-Date: Mon, 20 Feb 2023 22:09:29 +0000
-Message-ID: <217375.patch.c04117d475f6@nixpkgs.nixlore.dev>
-In-Reply-To: <217375@nixpkgs.nixlore.dev>
-References: <217375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lens: Change lens' listed license from MIT to their own proprietary license
+Date: Mon, 20 Feb 2023 22:11:00 +0000
+Message-ID: <217376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217375/commits/c04117d475f60154029660d0e52b7b0a4f55bcd8
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217376
+X-GitHub-Login: mart-w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ducaale/xh/compare/v0.17.0...v0.18.0
+Although Lens is based on a free core component ("OpenLens"), the tarballs provided by Mirantis include a proprietary version of Lens that requires a subscription.
 
-Changelog: https://github.com/ducaale/xh/blob/v0.18.0/CHANGELOG.md
+As the proprietary option offers additional features, it would not be wise to simply rewrite the derivation and base it on the FOSS source code. Instead, implementing a new derivation for OpenLens is likely the better approach.
+
+###### Description of changes
+
+ The license listed for the lens derivation has been changed from MIT to Mirantis' own proprietary one in order to reflect the license of the tarball being used.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+CC maintainers: @dbirks @RossComputerGuy
+
 ---
- pkgs/tools/networking/xh/default.nix | 26 ++++++++++++--------------
- 1 file changed, 12 insertions(+), 14 deletions(-)
-
-diff --git a/pkgs/tools/networking/xh/default.nix b/pkgs/tools/networking/xh/default.nix
-index f806b46b6944..06cda8490021 100644
---- a/pkgs/tools/networking/xh/default.nix
-+++ b/pkgs/tools/networking/xh/default.nix
-@@ -1,41 +1,40 @@
--{ stdenv
--, lib
--, pkg-config
-+{ lib
- , rustPlatform
- , fetchFromGitHub
- , installShellFiles
-+, pkg-config
- , withNativeTls ? true
-+, stdenv
- , Security
--, libiconv
--, openssl }:
-+, openssl
-+}:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "xh";
--  version = "0.17.0";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "ducaale";
-     repo = "xh";
-     rev = "v${version}";
--    sha256 = "sha256-4rFtbCfx6QFdp62FPjOYAhSWM03g3rXsF4pD22+EhcA=";
-+    sha256 = "sha256-2qZ+FGc8Y8HLJaQluVv036NG77lvaqsc3I5cmkD+r/M=";
-   };
- 
--  cargoSha256 = "sha256-av/F1FHMd0o9NvwA2Q9mqSd89ZEqmUaVxC+JmSwEHhI=";
-+  cargoSha256 = "sha256-0lPEZ8Th3PAw6AEnb+ciKMhi5wysFCvYwiHd9/o8VVc=";
- 
-   buildFeatures = lib.optional withNativeTls "native-tls";
- 
-   nativeBuildInputs = [ installShellFiles pkg-config ];
- 
-   buildInputs = lib.optionals withNativeTls
--    (if stdenv.isDarwin then [ Security libiconv ] else [ openssl ]);
-+    (if stdenv.isDarwin then [ Security ] else [ openssl ]);
- 
-   # Get openssl-sys to use pkg-config
-   OPENSSL_NO_VENDOR = 1;
- 
-   postInstall = ''
--    installShellCompletion --cmd xh \
--      --bash completions/xh.bash \
--      --fish completions/xh.fish \
-+    installShellCompletion \
-+      completions/xh.{bash,fish} \
-       --zsh completions/_xh
- 
-     installManPage doc/xh.1
-@@ -43,7 +42,6 @@ rustPlatform.buildRustPackage rec {
- 
-     install -m444 -Dt $out/share/doc/xh README.md CHANGELOG.md
- 
--    # https://github.com/ducaale/xh#xh-and-xhs
-     ln -s $out/bin/xh $out/bin/xhs
-   '';
- 
-@@ -61,6 +59,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/ducaale/xh";
-     changelog = "https://github.com/ducaale/xh/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
--    maintainers = with maintainers; [ payas ];
-+    maintainers = with maintainers; [ figsoda payas ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/217376
+base-commit: 5352e8999e21e62f3180d841cf5f9e6c77f39959
