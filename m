@@ -1,60 +1,58 @@
-From: "mainrs" <mainrs@users.noreply.github.com>
+From: "hauleth" <hauleth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: unityhub: cannot create new project
-Date: Mon, 20 Feb 2023 15:50:53 +0000
-Message-ID: <217326@nixpkgs.nixlore.dev>
+Subject: Using Ruby `withPackages` disallows usage of built-in Gems
+Date: Mon, 20 Feb 2023 15:51:21 +0000
+Message-ID: <217327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217326
-X-GitHub-Login: mainrs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217327
+X-GitHub-Login: hauleth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-I installed the Unity game engine through the Unityhub program. However, when creating a new project, the hub closes/crashes.
-I cannot find a way to actually create a project and use unity. The engine cannot be started without creating a project first.
+
+When `ruby.withPackages` is used then one cannot use built-in gems.
 
 ### Steps To Reproduce
-1. Install unityhub
-2. Login and download 2022.1.23f1
-3. Create a new project
+
+Run
+
+```
+nix-shell -p "ruby_3_1.withPackages (ps: [])" --run "ruby -e 'require \"minitest\"'"
+```
 
 ### Expected behavior
-A new project gets created and the engine opens.
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+Above snipped should execute properly and print nothing.
 
 ### Additional context
-```console
-❱ unityhub-2.3.2
-Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
-Checking for update
-Found version 3.4.1 (url: UnityHub.AppImage)
-Downloading update from UnityHub.AppImage
-updater cache dir: /home/me/.cache/unityhub-updater
-No cached update info available
-Error: Error: APPIMAGE env is not defined
-    at newError (/nix/store/ywdfa4rmvnnjkqzxy0x97g05nbygzf00-unityhub-2.3.2-extracted/resources/app.asar/node_modules/builder-util-runtime/out/index.js:212:17)
-    at Object.task (/nix/store/ywdfa4rmvnnjkqzxy0x97g05nbygzf00-unityhub-2.3.2-extracted/resources/app.asar/node_modules/electron-updater/out/AppImageUpdater.js:106:52)
-    at AppImageUpdater.executeDownload (/nix/store/ywdfa4rmvnnjkqzxy0x97g05nbygzf00-unityhub-2.3.2-extracted/resources/app.asar/node_modules/electron-updater/out/AppUpdater.js:741:25)
-```
+
+It seems that `GEM_PATH` is overwritten instead of being prefixed with paths to the extra modules.
+
 ### Notify maintainers
 
-@tesq0
+@vrthra @manveru @marsam
 
 ### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+
  - system: `"x86_64-linux"`
- - host os: `Linux 6.1.9, NixOS, 22.11 (Raccoon), 22.11.20230204.8e82401`
+ - host os: `Linux 5.15.85, NixOS, 23.05 (Stoat), 23.05.19700101.dirty`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
+ - version: `nix-env (Nix) 2.12.0`
  - channels(root): `"nixos-22.05"`
- - nixpkgs: `/nix/store/f30dcvgm875ksqbhmp97wqvxmrzlbbjc-source`
-```
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+And
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 22.3.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/217326
+GitHub: https://github.com/NixOS/nixpkgs/issues/217327
