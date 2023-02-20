@@ -1,13 +1,13 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] keepassxc: fix build on Darwin, fix test timeout
-Date: Mon, 20 Feb 2023 20:09:23 +0000
-Message-ID: <217000.rc1112291329@nixpkgs.nixlore.dev>
-In-Reply-To: <217000.rc1112283968@nixpkgs.nixlore.dev>
-References: <217000@nixpkgs.nixlore.dev> <217000.rc1112283968@nixpkgs.nixlore.dev>
+Date: Mon, 20 Feb 2023 20:13:19 +0000
+Message-ID: <217000.rc1112293115@nixpkgs.nixlore.dev>
+In-Reply-To: <217000.rc1112283601@nixpkgs.nixlore.dev>
+References: <217000@nixpkgs.nixlore.dev> <217000.rc1112283601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217000#discussion_r1112291329
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217000#discussion_r1112293115
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,5 +20,9 @@ Content-Transfer-Encoding: 8bit
 > -  keepassxc = libsForQt5.callPackage ../applications/misc/keepassx/community.nix { };
 > +  keepassxc = libsForQt5.callPackage ../applications/misc/keepassx/community.nix {
 > +    inherit (darwin.apple_sdk_11_0.frameworks) LocalAuthentication;
+> +    stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
+> +  };
 
-@turion , agreed. Probably a repository-wide change will be made when a new SDK will come along, since multiple packages are using the same pattern. I'm not aware of any other solution than using SDK 11 to avoid the build errors.
+Maybe there is a difference between overriding `libsForQt5.callPackage` and `callPackage`, but if there is I don't know it.
+
+Ok, then let's keep it consistent and hope that whoever will update the SDK eventually will also remember to search for that code :sweat_smile:
