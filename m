@@ -1,31 +1,26 @@
-From: "alejandro-angulo" <alejandro-angulo@users.noreply.github.com>
+From: "Alejandro Angulo" <iam@alejandr0angul0.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ldb: copy cross fix from tevent
-Date: Mon, 20 Feb 2023 18:02:16 +0000
-Message-ID: <217341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ldb: copy cross fix from tevent
+Date: Mon, 20 Feb 2023 18:02:17 +0000
+Message-ID: <217341.patch.4c296f58dff8@nixpkgs.nixlore.dev>
+In-Reply-To: <217341@nixpkgs.nixlore.dev>
+References: <217341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217341/commits/4c296f58dff81cabe74ab6ac82e5edfef4e25916
 X-GitHub-Login: alejandro-angulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Saw the following while building on an x86_64-linux host for an
+armv6l-linux target:
 
-There's an issue with building for 32 bit targets on a 64 bit host.
-
-The following commands failed for me on an `x86_64` host:
-
-- `nix build .#pkgsCross.raspberryPi.ldb`
-- `nix build .#pkgsCross.gnu32.ldb`
-
-I can't test at the moment but I think the same issue would be encountered on an `aarch64` host.
-
-Saw the following on my failed builds
 ```
 Testing pyembed configuration: Could not build a python embedded interpreter
 ```
+
 I dug into the config log and this seemed to be cause of the issue:
+
 ```
 ['armv6l-unknown-linux-gnueabihf-gcc', '-MMD', '-D_GNU_SOURCE=1', '-D_XOPEN_SOURCE_EXTENDED=1', '-g', '-fwrapv', '-O3',
  '-I/nix/store/0pyymzxf7n0fzpaqnvwv92ab72v3jq8d-python3-3.10.9/include/python3.10', '-I/nix/store/kaiinm7cjirmv4zd3pdqa
@@ -64,29 +59,23 @@ In file included from /nix/store/0pyymzxf7n0fzpaqnvwv92ab72v3jq8d-python3-3.10.9
   746 | #error "LONG_BIT definition appears wrong for platform (bad gcc/glibc config?)."
       |  ^~~~~
 ```
-I'm gonna be honest I don't quite understand what setting `PYTHON_CONFIG` does so I'd appreciate if someone more knowledgeable could chime in with an explanation. I _think_ what ends up happening here is that by setting `PYTHON_CONFIG` we guarantee to use the python defined in `buildInputs` instead of the python defined in `nativeBuildInputs`. I'm out of my depth here so I could be way off in my explanation.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217341
-base-commit: 91625cdce9ae647452569a9bd3ce893386a06acf
+ pkgs/development/libraries/ldb/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/ldb/default.nix b/pkgs/development/libraries/ldb/default.nix
+index bdd630103e37..234ec77a4a5d 100644
+--- a/pkgs/development/libraries/ldb/default.nix
++++ b/pkgs/development/libraries/ldb/default.nix
+@@ -63,6 +63,11 @@ stdenv.mkDerivation rec {
+     "--without-ldb-lmdb"
+   ];
+ 
++  # python-config from build Python gives incorrect values when cross-compiling.
++  # If python-config is not found, the build falls back to using the sysconfig
++  # module, which works correctly in all cases.
++  PYTHON_CONFIG = "/invalid";
++
+   stripDebugList = [ "bin" "lib" "modules" ];
+ 
+   meta = with lib; {
