@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zigmod: init at 90
-Date: Mon, 20 Feb 2023 16:14:43 +0000
-Message-ID: <217229.rc1112139528@nixpkgs.nixlore.dev>
-In-Reply-To: <217229@nixpkgs.nixlore.dev>
-References: <217229@nixpkgs.nixlore.dev>
+Date: Mon, 20 Feb 2023 16:14:48 +0000
+Message-ID: <217229.rc1112139631@nixpkgs.nixlore.dev>
+In-Reply-To: <217229.r1306061390@nixpkgs.nixlore.dev>
+References: <217229@nixpkgs.nixlore.dev> <217229.r1306061390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217229#discussion_r1112139528
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217229#discussion_r1112139631
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,15 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/zigmod/default.nix b/pkgs/development/tools/zigmod/default.nix
 > @@ -0,0 +1,163 @@
 > [...]
-> +      cp -r ${store_path}/* $dep_path
-> +    '';
 > +
-> +  copyDeps = lib.concatMapStrings copyDep deps;
-> +in
-> +stdenv.mkDerivation rec {
-> +  pname = "zigmod";
-> +  version = "r83";
+> +  meta = with lib; {
+> +    description = "A package manager for the Zig programming language";
+> +    homepage = "https://github.com/nektro/zigmod";
+> +    changelog = "https://github.com/nektro/zigmod/releases/tag/${version}";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ paveloom ];
+> +    platforms = platforms.all;
 
 ```suggestion
-  version = "83";
+    platforms = lib.platforms.unix;
 ```
+
+Zig does not run in all platforms (yet).
