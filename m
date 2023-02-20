@@ -1,27 +1,19 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] overleaf: init at 4.2 & nixos/overleaf: init
-Date: Mon, 20 Feb 2023 11:33:48 +0000
-Message-ID: <216889.rc1111829226@nixpkgs.nixlore.dev>
-In-Reply-To: <216889.rc1111127597@nixpkgs.nixlore.dev>
-References: <216889@nixpkgs.nixlore.dev> <216889.rc1111127597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-shutdown: use prebuilt shutdown ramfs derivation
+Date: Mon, 20 Feb 2023 12:57:23 +0000
+Message-ID: <216866.c1436978248@nixpkgs.nixlore.dev>
+In-Reply-To: <216866@nixpkgs.nixlore.dev>
+References: <216866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216889#discussion_r1111829226
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216866#issuecomment-1436978248
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/overleaf/default.nix b/pkgs/servers/overleaf/default.nix
-> @@ -0,0 +1,145 @@
-> [...]
-> +    chmod +rw yarn.lock
-> +    cp ${./package.json} package.json
-> +
-> +    # Replace hard-coded values in settings by environment variables
-> +    find . -type f -not -path '*/\.*' -exec sed -E -i "s|SHARELATEX_|OVERLEAF_|g" {} +
-> +    (
-> +      cd server-ce/config
-> +      sed -E -i "s!'dockerhost',!undefined,\n      path: process.env.OVERLEAF_REDIS_PATH || undefined,!" ./settings.js
+> I don't like the idea of keeping shutdown-ramfs in memory all the time, even after cherry picking some of them from original initrd (~22M systemd-shutdown closure for me, larger if `zfs` is also inside). Memories are much expensive than even high end SSDs. Users, especially with no swap enabled, don't want a permanent memory usage during the whole uptime just for "a more graceful shutdown".
 
-I've submitted a patch upstream to avoid ``versions.patch``, we'll see if they are interested.
+Noted. Thinking about it more, maybe just doing best-effort `/run/booted-system/initrd` decompression isn't that bad of an idea, since failure to create `/run/initramfs` is non-fatal
+
+Status-quo isn't the most terrible too, since I mean it is effectively equivalent to what mkinitcpio does (mkinitcpio just sketches me out a lot in general, so I'm pretty apprehensive about replicating any decisions it makes...)
