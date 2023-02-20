@@ -1,63 +1,25 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudatoolkit: prune broken symlinks in `postFixup`
-Date: Mon, 20 Feb 2023 20:43:13 +0000
-Message-ID: <217322.c1437523020@nixpkgs.nixlore.dev>
-In-Reply-To: <217322@nixpkgs.nixlore.dev>
-References: <217322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixelpulse2: init at 1.0.5
+Date: Mon, 20 Feb 2023 20:43:47 +0000
+Message-ID: <217223.rc1112306127@nixpkgs.nixlore.dev>
+In-Reply-To: <217223.patch.e588d640718b@nixpkgs.nixlore.dev>
+References: <217223@nixpkgs.nixlore.dev> <217223.patch.e588d640718b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217322#issuecomment-1437523020
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217223#discussion_r1112306127
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/libsmu/default.nix b/pkgs/development/libraries/libsmu/default.nix
+> @@ -0,0 +1,68 @@
+> +{ stdenv
+> +, lib
+> +, fetchFromGitHub
+> +, cmake
+> +, pkgconfig
 
-  2 packages marked as broken and skipped:
-
-- python310Packages.caffeWithCuda
-- truecrack-cuda
-
-  2 packages failed to build:
-
-- python310Packages.tensorflowWithCuda
-- python311Packages.tensorrt
-
-  35 packages built:
-
-- caffeWithCuda
-- colmapWithCuda
-- cudatoolkit (cudaPackages.cudatoolkit ,cudatoolkit_11)
-- cudaPackages.cutensor
-- cudaPackages.nccl
-- cudaPackages.tensorrt (cudaPackages.tensorrt_8_4_0)
-- forge
-- gpu-burn
-- gpu-screen-recorder
-- gpu-screen-recorder-gtk
-- gromacsCudaMpi
-- gwe
-- hip-nvidia
-- katagoWithCuda
-- librealsenseWithCuda
-- magma (magma-cuda)
-- nvtop
-- nvtop-nvidia
-- python310Packages.TheanoWithCuda
-- python310Packages.cupy
-- python310Packages.jaxlibWithCuda
-- python310Packages.numbaWithCuda
-- python310Packages.pycuda
-- python310Packages.pynvml
-- python310Packages.pyrealsense2WithCuda
-- python310Packages.tensorrt
-- python310Packages.torchWithCuda
-- python311Packages.TheanoWithCuda
-- python311Packages.cupy
-- python311Packages.jaxlibWithCuda
-- python311Packages.pycuda
-- python311Packages.pynvml
-- python311Packages.pyrealsense2WithCuda
-- xgboostWithCuda
-- xpraWithNvenc
+```suggestion
+, pkg-config
+```
