@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.python-novaclient: 18.2.0 -> 18.3.0
-Date: Mon, 20 Feb 2023 06:29:39 +0000
-Message-ID: <217277.patch.f70068f86dfb@nixpkgs.nixlore.dev>
-In-Reply-To: <217277@nixpkgs.nixlore.dev>
-References: <217277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: fix incorrect Matrix for toastal
+Date: Mon, 20 Feb 2023 06:30:43 +0000
+Message-ID: <217274.merged.1676874643@nixpkgs.nixlore.dev>
+In-Reply-To: <217274@nixpkgs.nixlore.dev>
+References: <217274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217277/commits/f70068f86dfb78408ceeff3d2595dbfcddba2643
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217274
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-novaclient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/python-novaclient/default.nix b/pkgs/development/python-modules/python-novaclient/default.nix
-index 6731aa873b53..8cdc62e8c0f5 100644
---- a/pkgs/development/python-modules/python-novaclient/default.nix
-+++ b/pkgs/development/python-modules/python-novaclient/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-novaclient";
--  version = "18.2.0";
-+  version = "18.3.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-GFu/LK+189dh8nLj4YSnAMx7pc99UWGQZb5/XEtbfPQ=";
-+    hash = "sha256-UPdYfHorJSj3NQWBf5Q3rFwdBNV26b4mTS3u/9t0WnY=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 74b9f34847723c27de6b832e2138ce83168471f3.
