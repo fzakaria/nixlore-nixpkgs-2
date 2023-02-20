@@ -1,13 +1,13 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] keepassxc: fix build on Darwin, fix test timeout
-Date: Mon, 20 Feb 2023 19:50:40 +0000
-Message-ID: <217000.rc1112283234@nixpkgs.nixlore.dev>
-In-Reply-To: <217000.patch.6e877eb770a1@nixpkgs.nixlore.dev>
-References: <217000@nixpkgs.nixlore.dev> <217000.patch.6e877eb770a1@nixpkgs.nixlore.dev>
+Date: Mon, 20 Feb 2023 19:51:25 +0000
+Message-ID: <217000.rc1112283548@nixpkgs.nixlore.dev>
+In-Reply-To: <217000.rc1112283234@nixpkgs.nixlore.dev>
+References: <217000@nixpkgs.nixlore.dev> <217000.rc1112283234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217000#discussion_r1112283234
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217000#discussion_r1112283548
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    ]
 > -  ++ lib.optional (stdenv.isDarwin && withKeePassTouchID) darwin.apple_sdk.frameworks.LocalAuthentication
 
-Are we still using the `darwin` input to this package after this change?
+@turion , good point. Let me check.
