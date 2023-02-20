@@ -1,38 +1,67 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ligo: 0.59.0 -> 0.60.0
-Date: Mon, 20 Feb 2023 08:57:26 +0000
-Message-ID: <217288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.simple-diff: init at 0.3
+Date: Mon, 20 Feb 2023 08:57:27 +0000
+Message-ID: <217288.patch.eb7016d96187@nixpkgs.nixlore.dev>
+In-Reply-To: <217288@nixpkgs.nixlore.dev>
+References: <217288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217288/commits/eb7016d9618713f072d264d500f27e715d38052b
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217288
-base-commit: d69bb82f566b1af133c13c941ad6f9ca312b0f6b
+ .../ocaml-modules/simple-diff/default.nix     | 28 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/simple-diff/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/simple-diff/default.nix b/pkgs/development/ocaml-modules/simple-diff/default.nix
+new file mode 100644
+index 000000000000..a87026fb4a0b
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/simple-diff/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, lib, fetchFromGitHub, ocaml, findlib, topkg, ocamlbuild, re }:
++
++stdenv.mkDerivation rec {
++  pname = "ocaml${ocaml.version}-simple-diff";
++  version = "0.3";
++
++  src = fetchFromGitHub {
++    owner = "gjaldon";
++    repo = "simple_diff";
++    rev = "v${version}";
++    sha256 = "sha256-OaKECUBCCt9KfdRJf3HcXTUJVxKKdYtnzOHpMPOllrk=";
++  };
++
++  nativeBuildInputs = [ ocaml findlib ocamlbuild topkg ];
++  buildInputs = [ topkg ];
++  propagatedBuildInputs = [ re ];
++
++  strictDeps = true;
++
++  inherit (topkg) buildPhase installPhase;
++
++  meta = with lib; {
++    homepage = "https://github.com/gjaldon/simple_diff";
++    description = "Simple_diff is a pure OCaml diffing algorithm";
++    license = licenses.isc;
++    maintainers = with maintainers; [ ulrikstrid ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 0e704ce26af8..b91c1ae009ba 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1260,6 +1260,8 @@ let
+       inherit (pkgs) shine;
+     };
+ 
++    simple-diff = callPackage ../development/ocaml-modules/simple-diff { };
++
+     sosa = callPackage ../development/ocaml-modules/sosa { };
+ 
+     soundtouch = callPackage ../development/ocaml-modules/soundtouch {
