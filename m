@@ -1,58 +1,17 @@
-From: "hauleth" <hauleth@users.noreply.github.com>
+From: "meain" <meain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Using Ruby `withPackages` disallows usage of built-in Gems
-Date: Mon, 20 Feb 2023 15:51:21 +0000
-Message-ID: <217327@nixpkgs.nixlore.dev>
+Subject: Re: Incorrect timezone reported in logseq
+Date: Mon, 20 Feb 2023 15:52:34 +0000
+Message-ID: <217320.c1437229402@nixpkgs.nixlore.dev>
+In-Reply-To: <217320@nixpkgs.nixlore.dev>
+References: <217320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217327
-X-GitHub-Login: hauleth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217320#issuecomment-1437229402
+X-GitHub-Login: meain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Just for more context, reverting back to the old commit works, as well as just applying the version bump without the appimage run changes also report the correct time. So, it is possible that you are probably correct about the following.
 
-When `ruby.withPackages` is used then one cannot use built-in gems.
-
-### Steps To Reproduce
-
-Run
-
-```
-nix-shell -p "ruby_3_1.withPackages (ps: [])" --run "ruby -e 'require \"minitest\"'"
-```
-
-### Expected behavior
-
-Above snipped should execute properly and print nothing.
-
-### Additional context
-
-It seems that `GEM_PATH` is overwritten instead of being prefixed with paths to the extra modules.
-
-### Notify maintainers
-
-@vrthra @manveru @marsam
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.85, NixOS, 23.05 (Stoat), 23.05.19700101.dirty`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.12.0`
- - channels(root): `"nixos-22.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-And
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 22.3.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/217327
+> I'm curious if there's an extra wrapper that appimage-run generates that isn't setting the timezone correctly, but that would be an appimage-run problem. Maybe somebody who's more intimate with the script might know.
