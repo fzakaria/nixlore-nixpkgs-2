@@ -1,17 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-shutdown: use prebuilt shutdown ramfs derivation
-Date: Mon, 20 Feb 2023 08:46:19 +0000
-Message-ID: <216866.c1436559253@nixpkgs.nixlore.dev>
+Date: Mon, 20 Feb 2023 08:47:21 +0000
+Message-ID: <216866.c1436560353@nixpkgs.nixlore.dev>
 In-Reply-To: <216866@nixpkgs.nixlore.dev>
 References: <216866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216866#issuecomment-1436559253
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216866#issuecomment-1436560353
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's unfortunate. Maybe it's time to make cross-targeting rustc more fast to compile instead, if it's required anyway? Only the std and friends need recompilation actually.
+I'm pretty sure (and/or hopeful) more rust will end up in low-level system services, so having to have a rustc in the build closure is probably not too bad after all :-)
 
-Yea `rustc` definitely has the chops to use the same build for a lot of targets, so it would be great if we could separate stuff like `std` into separate target-specific derivations. AFAIK though, that's basically unsupported by the build system. So the actual binary can do it just fine, but the tooling is not so friendly.
+Agreed that we should probably see how we can get this to be a bit more enjoyable, and maybe have it in the binary caches for the most part.
