@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadowsocks-rust: enable more optional features
-Date: Mon, 20 Feb 2023 02:31:50 +0000
-Message-ID: <214126.c1436218754@nixpkgs.nixlore.dev>
-In-Reply-To: <214126@nixpkgs.nixlore.dev>
-References: <214126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.scipy: 1.9.3 -> 1.10.1
+Date: Mon, 20 Feb 2023 08:00:19 +0000
+Message-ID: <214549.c1436504697@nixpkgs.nixlore.dev>
+In-Reply-To: <214549@nixpkgs.nixlore.dev>
+References: <214549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214126#issuecomment-1436218754
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214549#issuecomment-1436504697
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixing in https://github.com/NixOS/nixpkgs/pull/217267
+I wonder if there's anything I can do to test this update, without rebuilding the world.. I tested the update on branch `master`.
