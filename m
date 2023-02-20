@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Remove bqn mode
-Date: Mon, 20 Feb 2023 14:47:57 +0000
-Message-ID: <217317.c1437135806@nixpkgs.nixlore.dev>
-In-Reply-To: <217317@nixpkgs.nixlore.dev>
-References: <217317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-novaclient: 18.2.0 -> 18.3.0
+Date: Mon, 20 Feb 2023 14:52:19 +0000
+Message-ID: <217277.merged.1676904739@nixpkgs.nixlore.dev>
+In-Reply-To: <217277@nixpkgs.nixlore.dev>
+References: <217277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217317#issuecomment-1437135806
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217277
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, there is the problem the [Emacs overlay](https://github.com/nix-community/emacs-overlay) is not updated to the latest MELPA (https://github.com/melpa/melpa/commit/17711a1d747932e9be1ccd1d0a3adb64fa6cf1ef)...
+Merged into master as 1991009a1a77b4d6ec5303071d49653171c4c645.
