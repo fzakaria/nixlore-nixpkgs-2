@@ -1,15 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ansible-lint: 6.13.0 -> 6.13.1
-Date: Mon, 20 Feb 2023 07:44:49 +0000
-Message-ID: <217265.merged.1676879089@nixpkgs.nixlore.dev>
-In-Reply-To: <217265@nixpkgs.nixlore.dev>
-References: <217265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-machete: 3.15.0 -> 3.15.2
+Date: Mon, 20 Feb 2023 07:47:46 +0000
+Message-ID: <217276.c1436492559@nixpkgs.nixlore.dev>
+In-Reply-To: <217276@nixpkgs.nixlore.dev>
+References: <217276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217276#issuecomment-1436492559
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3b59568f3bd980bf82cc840a9f8d34fd4bbb5f2.
+Result of `nixpkgs-review pr 217276` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- git-machete
