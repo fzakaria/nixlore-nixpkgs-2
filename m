@@ -1,8 +1,8 @@
 From: "name-snrl" <name-snrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ceph: 16.2.10 -> 17.2.5
-Date: Mon, 20 Feb 2023 08:18:33 +0000
-Message-ID: <206396.closed.1676881113@nixpkgs.nixlore.dev>
+Date: Mon, 20 Feb 2023 09:17:52 +0000
+Message-ID: <206396.reopened.1676884672@nixpkgs.nixlore.dev>
 In-Reply-To: <206396@nixpkgs.nixlore.dev>
 References: <206396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
