@@ -1,27 +1,35 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustPlatform.importCargoLock: add support for git dependencies that use workspace inheritance
-Date: Mon, 20 Feb 2023 22:35:58 +0000
-Message-ID: <217232.rc1112371553@nixpkgs.nixlore.dev>
-In-Reply-To: <217232.patch.838ec97df739@nixpkgs.nixlore.dev>
-References: <217232@nixpkgs.nixlore.dev> <217232.patch.838ec97df739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudnn: init 8.8.0; rewrite to assist maintainability
+Date: Mon, 20 Feb 2023 22:41:13 +0000
+Message-ID: <217363.c1437639279@nixpkgs.nixlore.dev>
+In-Reply-To: <217363@nixpkgs.nixlore.dev>
+References: <217363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217232#discussion_r1112371553
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217363#issuecomment-1437639279
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/replace-workspace-values.py b/pkgs/build-support/rust/replace-workspace-values.py
-> @@ -0,0 +1,84 @@
-> [...]
-> +def main() -> None:
-> +    crate_manifest = load_file(sys.argv[1])
-> +    workspace_manifest = load_file(sys.argv[2])["workspace"]
-> +
-> +    if "workspace" in crate_manifest:
-> +        return
-> +
-> +    orig_crate_manifest = copy.deepcopy(crate_manifest)
+Result of `nixpkgs-review pr 217363` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-is this really worth it?
+  2 packages failed to build:
+
+- python310Packages.tensorflowWithCuda
+- python311Packages.tensorrt
+
+  12 packages built:
+
+- cudaPackages.cudnn
+- cudaPackages.cudnn_8_7_0
+- cudaPackages.tensorrt
+- katagoWithCuda
+- python310Packages.TheanoWithCuda
+- python310Packages.cupy
+- python310Packages.jaxlibWithCuda
+- python310Packages.tensorrt
+- python310Packages.torchWithCuda
+- python311Packages.TheanoWithCuda
+- python311Packages.cupy
+- python311Packages.jaxlibWithCuda
