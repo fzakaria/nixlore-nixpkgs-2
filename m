@@ -1,15 +1,16 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pinn3" <pinn3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add a verify progress option in the settings menu PLEASE
-Date: Mon, 20 Feb 2023 01:26:40 +0000
-Message-ID: <217261.closed.1676856400@nixpkgs.nixlore.dev>
-In-Reply-To: <217261@nixpkgs.nixlore.dev>
-References: <217261@nixpkgs.nixlore.dev>
+Subject: Re: Package request: photoview
+Date: Mon, 20 Feb 2023 01:33:50 +0000
+Message-ID: <217236.c1436175888@nixpkgs.nixlore.dev>
+In-Reply-To: <217236@nixpkgs.nixlore.dev>
+References: <217236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217261
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217236#issuecomment-1436175888
+X-GitHub-Login: pinn3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+It looks like you use `buildNpmPackage` and not `node2nix`. It accepts a `patches` list so you should just be able to provide it there:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/node/build-npm-package/default.nix#L8
