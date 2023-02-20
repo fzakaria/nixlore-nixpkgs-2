@@ -1,74 +1,31 @@
 From: "Garry Filakhtov" <filakhtov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] systemd: disable dependencies for minimal build
-Date: Mon, 20 Feb 2023 00:10:18 +0000
-Message-ID: <217249.patch.38bdc13b6dae@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] systemdStage1: disable PAM
+Date: Mon, 20 Feb 2023 00:10:19 +0000
+Message-ID: <217249.patch.68cd5bdc83d0@nixpkgs.nixlore.dev>
 In-Reply-To: <217249@nixpkgs.nixlore.dev>
 References: <217249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217249/commits/38bdc13b6dae2c99a83f389639fee44bf2d3e766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217249/commits/68cd5bdc83d0e2c77895a1e6747e0db6cc291019
 X-GitHub-Login: software-artificer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `systemdMinimal` build is used purely for Udev and therefore does
-not require all the extra dependencies that are needed for normal
-operation. As more flags were exposed to allow disabling additional
-opional dependencies the `systemdMinimal` will now take advantage of
-those.
+When PAM was made optional initially, we decided to keep it enabled for stage 1, but as was later pointed out during the code review it is unnecessary, because we never use PAM in stage 1, even in network-enabled stage 1 with OpenSSH we have `UsePAM` set to `no`, so disabling it now.
 ---
- pkgs/top-level/all-packages.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/top-level/all-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 99611ae1cfa5..5064548b20c5 100644
+index 5064548b20c5..a03562b58965 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26880,8 +26880,10 @@ with pkgs;
-   };
-   systemdMinimal = systemd.override {
-     pname = "systemd-minimal";
-+    withAcl = false;
-     withAnalyze = false;
-     withApparmor = false;
-+    withAudit = false;
-     withCompression = false;
-     withCoredump = false;
-     withCryptsetup = false;
-@@ -26892,7 +26894,9 @@ with pkgs;
-     withHomed = false;
-     withHwdb = false;
-     withImportd = false;
-+    withKmod = false;
-     withLibBPF = false;
-+    withLibidn2 = false;
-     withLocaled = false;
-     withLogind = false;
-     withMachined = false;
-@@ -26900,6 +26904,7 @@ with pkgs;
-     withNss = false;
-     withOomd = false;
-     withPCRE2 = false;
-+    withPam = false;
-     withPolkit = false;
-     withPortabled = false;
-     withRemote = false;
-@@ -26912,13 +26917,17 @@ with pkgs;
-   };
-   systemdStage1 = systemdMinimal.override {
-     pname = "systemd-stage-1";
-+    withAcl = true;
+@@ -26921,7 +26921,6 @@ with pkgs;
      withCryptsetup = true;
      withFido2 = true;
-+    withKmod = true;
-+    withPam = true;
+     withKmod = true;
+-    withPam = true;
      withTpm2Tss = true;
    };
    systemdStage1Network = systemdStage1.override {
-     pname = "systemd-stage-1-network";
-     withNetworkd = true;
-+    withLibidn2 = true;
-   };
- 
- 
