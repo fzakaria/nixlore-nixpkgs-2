@@ -1,20 +1,36 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: backport tpm fixes
-Date: Mon, 20 Feb 2023 00:27:35 +0000
-Message-ID: <214383.c1436147874@nixpkgs.nixlore.dev>
-In-Reply-To: <214383@nixpkgs.nixlore.dev>
-References: <214383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadowsocks-rust: enable more optional features
+Date: Mon, 20 Feb 2023 02:23:54 +0000
+Message-ID: <214126.c1436211233@nixpkgs.nixlore.dev>
+In-Reply-To: <214126@nixpkgs.nixlore.dev>
+References: <214126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214383#issuecomment-1436147874
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214126#issuecomment-1436211233
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli I created a new NixOS test `systemd-credentials-tpm2`.
-PRs:
-* #217254 (against `release-22.11`): fails (as expected) with "TPM2 driver name 'device' not valid, refusing"
-* #217255 (against `master`): succeeds
+@NickCao I believe this commit brakes optional features.
 
-Not sure if it makes sense to actually backport the test to stable, but I created the PR anyway so anyone can test it easily.
+After:
+
+```
+$ nix path-info github:nixos/nixpkgs/794d06eca234ba2c1a75e37b8f9c11d7cf9e100b#shadowsocks-rust
+/nix/store/s7ih29d44fn9ihhybvc9vyqdjysl3qjm-shadowsocks-rust-1.15.2
+$ sudo /nix/store/s7ih29d44fn9ihhybvc9vyqdjysl3qjm-shadowsocks-rust-1.15.2/bin/sslocal -c /etc/shadowsocks/config.json
+loading config "/etc/shadowsocks/config.json", `protocol` invalid, unrecognized protocol tun
+```
+
+Before:
+
+```
+~/src/nixpkgs $ git rev-parse 794d06eca234ba2c1a75e37b8f9c11d7cf9e100b~                                     
+55df49ae73c3144350f131c1f3c86b61c4b5c881
+$ nix path-info github:nixos/nixpkgs/55df49ae73c3144350f131c1f3c86b61c4b5c881#shadowsocks-rust
+/nix/store/r1j9p3s01aqw8l3hsb5n5mfjgxiv1fas-shadowsocks-rust-1.15.2
+$ sudo /nix/store/r1j9p3s01aqw8l3hsb5n5mfjgxiv1fas-shadowsocks-rust-1.15.2/bin/sslocal -c /etc/shadowsocks/config.json
+2023-02-20T10:22:18.342192+08:00 INFO  shadowsocks local 1.15.2 build 2023-01-29T18:55:04.569495+00:00
+2023-02-20T10:22:18.343002+08:00 INFO  shadowsocks tun device utun99, mode tcp_only
+```
