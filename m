@@ -1,32 +1,63 @@
-From: "deftdawg" <deftdawg@gmail.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Expected file name is bcm2837-rpi-zero-2-w.dtb
-Date: Mon, 20 Feb 2023 20:41:38 +0000
-Message-ID: <217355.patch.e6a5319577e1@nixpkgs.nixlore.dev>
-In-Reply-To: <217355@nixpkgs.nixlore.dev>
-References: <217355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudatoolkit: prune broken symlinks in `postFixup`
+Date: Mon, 20 Feb 2023 20:43:13 +0000
+Message-ID: <217322.c1437523020@nixpkgs.nixlore.dev>
+In-Reply-To: <217322@nixpkgs.nixlore.dev>
+References: <217322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217355/commits/e6a5319577e14e0299bf7b66c6742809b714d09f
-X-GitHub-Login: deftdawg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217322#issuecomment-1437523020
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The expected dtb file name is `bcm2837-rpi-zero-2-w.dtb` on Raspberry Pi Zero 2 W; the current code is missing the `-w` from the file name which results in u-boot failing to load.  see #216886
----
- pkgs/os-specific/linux/kernel/linux-rpi.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 217322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
-index da3fa88469d0..075c48d8e9f4 100644
---- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
-@@ -75,7 +75,7 @@ lib.overrideDerivation (buildLinux (args // {
-   '' + lib.optionalString (lib.elem stdenv.hostPlatform.system ["armv7l-linux"]) ''
-     copyDTB bcm2709-rpi-2-b.dtb bcm2836-rpi-2-b.dtb
-   '' + lib.optionalString (lib.elem stdenv.hostPlatform.system ["armv7l-linux" "aarch64-linux"]) ''
--    copyDTB bcm2710-rpi-zero-2.dtb bcm2837-rpi-zero-2.dtb
-+    copyDTB bcm2710-rpi-zero-2.dtb bcm2837-rpi-zero-2-w.dtb
-     copyDTB bcm2710-rpi-3-b.dtb bcm2837-rpi-3-b.dtb
-     copyDTB bcm2710-rpi-3-b-plus.dtb bcm2837-rpi-3-a-plus.dtb
-     copyDTB bcm2710-rpi-3-b-plus.dtb bcm2837-rpi-3-b-plus.dtb
+  2 packages marked as broken and skipped:
+
+- python310Packages.caffeWithCuda
+- truecrack-cuda
+
+  2 packages failed to build:
+
+- python310Packages.tensorflowWithCuda
+- python311Packages.tensorrt
+
+  35 packages built:
+
+- caffeWithCuda
+- colmapWithCuda
+- cudatoolkit (cudaPackages.cudatoolkit ,cudatoolkit_11)
+- cudaPackages.cutensor
+- cudaPackages.nccl
+- cudaPackages.tensorrt (cudaPackages.tensorrt_8_4_0)
+- forge
+- gpu-burn
+- gpu-screen-recorder
+- gpu-screen-recorder-gtk
+- gromacsCudaMpi
+- gwe
+- hip-nvidia
+- katagoWithCuda
+- librealsenseWithCuda
+- magma (magma-cuda)
+- nvtop
+- nvtop-nvidia
+- python310Packages.TheanoWithCuda
+- python310Packages.cupy
+- python310Packages.jaxlibWithCuda
+- python310Packages.numbaWithCuda
+- python310Packages.pycuda
+- python310Packages.pynvml
+- python310Packages.pyrealsense2WithCuda
+- python310Packages.tensorrt
+- python310Packages.torchWithCuda
+- python311Packages.TheanoWithCuda
+- python311Packages.cupy
+- python311Packages.jaxlibWithCuda
+- python311Packages.pycuda
+- python311Packages.pynvml
+- python311Packages.pyrealsense2WithCuda
+- xgboostWithCuda
+- xpraWithNvenc
