@@ -1,38 +1,127 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] temporal-cli: combine temporal-cli and tctl
-Date: Mon, 20 Feb 2023 07:04:35 +0000
-Message-ID: <217280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] temporal-cli: combine temporal-cli and tctl
+Date: Mon, 20 Feb 2023 07:04:36 +0000
+Message-ID: <217280.patch.f326911cb926@nixpkgs.nixlore.dev>
+In-Reply-To: <217280@nixpkgs.nixlore.dev>
+References: <217280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217280/commits/f326911cb926d264d784186219f4608bf557170f
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217280
-base-commit: 055a2f470bced98bb34a5d94b775c410e1594cc2
+ .../cluster/temporal-cli/default.nix          | 88 +++++++++++++++----
+ 1 file changed, 69 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/temporal-cli/default.nix b/pkgs/applications/networking/cluster/temporal-cli/default.nix
+index a78aaf4b56da..fb3268ab55a9 100644
+--- a/pkgs/applications/networking/cluster/temporal-cli/default.nix
++++ b/pkgs/applications/networking/cluster/temporal-cli/default.nix
+@@ -1,35 +1,85 @@
+-{ lib, fetchFromGitHub, buildGoModule, testers, temporal-cli }:
++{ lib, fetchFromGitHub, buildGoModule, installShellFiles, symlinkJoin }:
+ 
+-buildGoModule rec {
+-  pname = "temporal-cli";
+-  version = "1.18.0";
++let
++  tctl-next = buildGoModule rec {
++    pname = "tctl-next";
++    version = "0.8.0";
++
++    src = fetchFromGitHub {
++      owner = "temporalio";
++      repo = "cli";
++      rev = "v${version}";
++      hash = "sha256-yQnFw3uYGKrTevGFVZNgkWwKCCWiGy0qwJJOmnMpTJQ=";
++    };
++
++    vendorHash = "sha256-ld59ADHnlgsCA2mzVhdq6Vb2aa9rApvFxs3NpHiCKxo=";
++
++    nativeBuildInputs = [ installShellFiles ];
++
++    excludedPackages = [ "./cmd/docgen" ];
++
++    ldflags = [
++      "-s"
++      "-w"
++      "-X github.com/temporalio/cli/headers.Version=${version}"
++    ];
++
++    preCheck = ''
++      export HOME=$(mktemp -d)
++    '';
+ 
+-  src = fetchFromGitHub {
+-    owner = "temporalio";
+-    repo = "tctl";
+-    rev = "v${version}";
+-    hash = "sha256-LcBKkx3mcDOrGT6yJx98CSgxbwskqGPWqOzHWOu6cig=";
++    postInstall = ''
++      installShellCompletion --cmd temporal \
++        --bash <($out/bin/temporal completion bash) \
++        --zsh <($out/bin/temporal completion zsh)
++    '';
+   };
+ 
+-  vendorHash = "sha256-BUYEeC5zli++OxVFgECJGqJkbDwglLppSxgo+4AqOb0=";
++  tctl = buildGoModule rec {
++    pname = "tctl";
++    version = "1.18.0";
+ 
+-  ldflags = [ "-s" "-w" ];
++    src = fetchFromGitHub {
++      owner = "temporalio";
++      repo = "tctl";
++      rev = "v${version}";
++      hash = "sha256-LcBKkx3mcDOrGT6yJx98CSgxbwskqGPWqOzHWOu6cig=";
++    };
+ 
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
++    vendorHash = "sha256-BUYEeC5zli++OxVFgECJGqJkbDwglLppSxgo+4AqOb0=";
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = temporal-cli;
+-    # the app writes a default config file at startup
+-    command = "HOME=$(mktemp -d) ${meta.mainProgram} --version";
++    nativeBuildInputs = [ installShellFiles ];
++
++    excludedPackages = [ "./cmd/copyright" ];
++
++    ldflags = [ "-s" "-w" ];
++
++    preCheck = ''
++      export HOME=$(mktemp -d)
++    '';
++
++    postInstall = ''
++      installShellCompletion --cmd tctl \
++        --bash <($out/bin/tctl completion bash) \
++        --zsh <($out/bin/tctl completion zsh)
++    '';
+   };
++in
++symlinkJoin rec {
++  pname = "temporal-cli";
++  inherit (tctl) version;
++  name = "${pname}-${version}";
++
++  paths = [
++    tctl-next
++    tctl
++  ];
+ 
+   meta = with lib; {
+     description = "Temporal CLI";
+     homepage = "https://temporal.io";
+     license = licenses.mit;
+     maintainers = with maintainers; [ aaronjheng ];
+-    mainProgram = "tctl";
++    mainProgram = "temporal";
+   };
+ }
