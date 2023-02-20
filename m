@@ -1,139 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python310Packages.python-fx: init at 0.2.0
-Date: Mon, 20 Feb 2023 08:51:17 +0000
-Message-ID: <217287.patch.e04006869b09@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python310Packages.qiling: 1.4.4 -> 1.4.5
+Date: Mon, 20 Feb 2023 08:51:18 +0000
+Message-ID: <217287.patch.2da2df387370@nixpkgs.nixlore.dev>
 In-Reply-To: <217287@nixpkgs.nixlore.dev>
 References: <217287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217287/commits/e04006869b09a3beb45fb7825282a043a6bedd82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217287/commits/2da2df387370a860fb8aeb34c03485f12fb19d64
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/qilingframework/qiling/releases/tag/1.4.5
 ---
- .../python-modules/python-fx/default.nix      | 100 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 102 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-fx/default.nix
+ pkgs/development/python-modules/qiling/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-fx/default.nix b/pkgs/development/python-modules/python-fx/default.nix
-new file mode 100644
-index 000000000000..729c5ed9a180
---- /dev/null
-+++ b/pkgs/development/python-modules/python-fx/default.nix
-@@ -0,0 +1,100 @@
-+{ lib
-+, antlr4-python3-runtime
-+, asciimatics
-+, buildPythonPackage
-+, click
-+, dacite
-+, decorator
-+, fetchFromGitHub
-+, future
-+, first
-+, jsonpath-ng
-+, loguru
-+, overrides
-+, pillow
-+, ply
-+, pyfiglet
-+, pyperclip
-+, pytestCheckHook
-+, pythonOlder
-+, antlr4
-+, pythonRelaxDepsHook
-+, pyyaml
-+, setuptools
-+, six
-+, urwid
-+, parameterized
-+, wcwidth
-+, yamale
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "python-fx";
-+  version = "0.2.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "cielong";
-+    repo = "pyfx";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-nRMeYL0JGvCtUQBUMXUsZ4+F2KX+x/CbZ61sAidT9so=";
-+  };
-+
-+  postPatch = ''
-+    rm src/pyfx/model/common/jsonpath/*.{g4,interp,tokens}
-+    antlr -Dlanguage=Python3 -visitor -o src/pyfx/model/common/jsonpath/ *.g4
-+  '';
-+
-+  pythonRelaxDeps = true;
-+
-+  nativeBuildInputs = [
-+    antlr4
-+    pythonRelaxDepsHook
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    antlr4-python3-runtime
-+    asciimatics
-+    click
-+    dacite
-+    decorator
-+    first
-+    future
-+    jsonpath-ng
-+    loguru
-+    overrides
-+    pillow
-+    ply
-+    pyfiglet
-+    pyperclip
-+    pyyaml
-+    six
-+    urwid
-+    wcwidth
-+    yamale
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    parameterized
-+  ];
-+
-+  # antlr4 issue prevents us from running the tests
-+  # https://github.com/antlr/antlr4/issues/4041
-+  doCheck = false;
-+
-+  # pythonImportsCheck = [
-+  #   "pyfx"
-+  # ];
-+
-+  meta = with lib; {
-+    description = "Module to view JSON in a TUI";
-+    homepage = "https://github.com/cielong/pyfx";
-+    changelog = "https://github.com/cielong/pyfx/releases/tag/v${version}";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 483937c1d623..4afee569903a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7300,6 +7300,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/qiling/default.nix b/pkgs/development/python-modules/qiling/default.nix
+index 42247e4b33ef..0b008f86f884 100644
+--- a/pkgs/development/python-modules/qiling/default.nix
++++ b/pkgs/development/python-modules/qiling/default.nix
+@@ -9,21 +9,24 @@
+ , pefile
+ , pyelftools
+ , pythonOlder
++, python-fx
+ , python-registry
+ , pyyaml
++, questionary
++, termcolor
+ , unicorn
+ }:
  
-   python-fullykiosk = callPackage ../development/python-modules/python-fullykiosk { };
+ buildPythonPackage rec {
+   pname = "qiling";
+-  version = "1.4.4";
++  version = "1.4.5";
+   format = "setuptools";
  
-+  python-fx = callPackage ../development/python-modules/python-fx { };
-+
-   python-glanceclient = callPackage ../development/python-modules/python-glanceclient { };
+   disabled = pythonOlder "3.7";
  
-   python-google-nest = callPackage ../development/python-modules/python-google-nest { };
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-gtPYwmQ96+jz6XrqU0ufaN7Ht6gqrtxGrDoaTWce7/U=";
++    hash = "sha256-MEafxry/ewqlzOMu9TJMQodXLChGMYjS2jX3yv7FZJk=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -33,8 +36,11 @@ buildPythonPackage rec {
+     multiprocess
+     pefile
+     pyelftools
++    python-fx
+     python-registry
+     pyyaml
++    termcolor
++    questionary
+     unicorn
+   ];
+ 
