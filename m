@@ -1,43 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python310Packages.quantities: add nativeBuildInputs
-Date: Mon, 20 Feb 2023 09:09:33 +0000
-Message-ID: <217290.patch.e4b420716f8f@nixpkgs.nixlore.dev>
-In-Reply-To: <217290@nixpkgs.nixlore.dev>
-References: <217290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/systemd-credentials-tpm2: Add tests for systemd credentials
+Date: Mon, 20 Feb 2023 09:12:25 +0000
+Message-ID: <217255.r1305358810@nixpkgs.nixlore.dev>
+In-Reply-To: <217255@nixpkgs.nixlore.dev>
+References: <217255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217290/commits/e4b420716f8fd98dd54867662fb30872a002106b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217255#pullrequestreview-1305358810
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/quantities/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/quantities/default.nix b/pkgs/development/python-modules/quantities/default.nix
-index b40df5420d70..937d03125353 100644
---- a/pkgs/development/python-modules/quantities/default.nix
-+++ b/pkgs/development/python-modules/quantities/default.nix
-@@ -4,6 +4,8 @@
- , numpy
- , pytestCheckHook
- , pythonOlder
-+, setuptools
-+, setuptools-scm
- }:
- 
- buildPythonPackage rec {
-@@ -18,6 +20,11 @@ buildPythonPackage rec {
-     hash = "sha256-7+r//AwDZPiRqTJyOc0SSWvMtVzQN6bRv0TecG9yKHc=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-   propagatedBuildInputs = [
-     numpy
-   ];
+Nice! That's what I had in mind :-)
+
+Can you undraft this, so it can be merged?
+
+Reviewed-by: flokli <flokli@users.noreply.github.com>
