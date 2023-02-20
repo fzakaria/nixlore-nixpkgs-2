@@ -1,42 +1,93 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "lunik1" <ch.gpg@themaw.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Pin Iosevka when building iosevka-comfy
-Date: Mon, 20 Feb 2023 22:59:26 +0000
-Message-ID: <217383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iosevka-comfy: pin iosevka
+Date: Mon, 20 Feb 2023 22:59:27 +0000
+Message-ID: <217383.patch.b68a2fc6d4b2@nixpkgs.nixlore.dev>
+In-Reply-To: <217383@nixpkgs.nixlore.dev>
+References: <217383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217383/commits/b68a2fc6d4b2725513e67ddd10b21cc8b59d60b3
 X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Following on from #216565
-
-Pins the version of `iosevka` used to build `iosevka-comfy` to the commit listed on `iosevka-comfy`'s README. This way we are following upstream's intended build process and don't have to worry about `iosevka`'s frequent breaking changes causing build failures for -comfy.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Pins the version of iosevka used to build iosevka-comfy to the commit
+listed on iosevka-comfy's README. Other iosevka versions may have
+breaking changes or stylistic regressions.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217383
-base-commit: 5be19d43a20d64e179b9fd5e6b480711702dcff3
+ pkgs/data/fonts/iosevka/comfy.nix | 59 +++++++++++++++++++------------
+ 1 file changed, 37 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/data/fonts/iosevka/comfy.nix b/pkgs/data/fonts/iosevka/comfy.nix
+index d544c1624bca..8f4e0464032d 100644
+--- a/pkgs/data/fonts/iosevka/comfy.nix
++++ b/pkgs/data/fonts/iosevka/comfy.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, lib, fetchFromSourcehut }:
++{ lib, iosevka, fetchFromSourcehut, fetchFromGitHub, buildNpmPackage }:
+ 
+ let
+   sets = [
+@@ -23,25 +23,40 @@ let
+     sha256 = "1h72my1s9pvxww6yijrvhy7hj9dspnshya60i60p1wlzr6d18v3p";
+   };
+   privateBuildPlan = src.outPath + "/private-build-plans.toml";
+-  overrideAttrs = (attrs: {
+-    inherit version;
+-
+-    meta = with lib; {
+-      inherit (src.meta) homepage;
+-      description = ''
+-        Customised build of the Iosevka typeface, with a consistent
+-        rounded style and overrides for almost all individual glyphs
+-        in both roman (upright) and italic (slanted) variants.
+-      '';
+-      license = licenses.ofl;
+-      platforms = attrs.meta.platforms;
+-      maintainers = [ maintainers.DamienCassou ];
+-    };
+-  });
+   makeIosevkaFont = set:
+-    (callPackage ./. { inherit set privateBuildPlan; }).overrideAttrs
+-    overrideAttrs;
+-in builtins.listToAttrs (builtins.map (set: {
+-  name = set;
+-  value = makeIosevkaFont set;
+-}) sets)
++    let superBuildNpmPackage = buildNpmPackage; in
++    (iosevka.override rec {
++      inherit set privateBuildPlan;
++      buildNpmPackage = args: superBuildNpmPackage
++        (args // {
++          inherit version;
++
++          src = fetchFromGitHub {
++            owner = "be5invis";
++            repo = "iosevka";
++            rev = "ad1e247a3fb8d2e2561122e8e57dcdc86a23df77";
++            hash = "sha256-sfItIMl9HOUykoZPsNKRGKwgkSWvNGUe3czHE8qFG5w=";
++          };
++
++          npmDepsHash = "sha256-HaO2q1f+hX3LjccuVCQaqQZCdUH9r7+jiFOR+3m8Suw=";
++
++          meta = with lib; {
++            inherit (src.meta) homepage;
++            description = ''
++              Customised build of the Iosevka typeface, with a consistent
++              rounded style and overrides for almost all individual glyphs
++              in both roman (upright) and italic (slanted) variants.
++            '';
++            license = licenses.ofl;
++            platforms = iosevka.meta.platforms;
++            maintainers = [ maintainers.DamienCassou ];
++          };
++        });
++    });
++in
++builtins.listToAttrs (builtins.map
++  (set: {
++    name = set;
++    value = makeIosevkaFont set;
++  })
++  sets)
