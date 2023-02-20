@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slop: fix build
-Date: Mon, 20 Feb 2023 11:07:50 +0000
-Message-ID: <216371.c1436762944@nixpkgs.nixlore.dev>
-In-Reply-To: <216371@nixpkgs.nixlore.dev>
-References: <216371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/howdy: init
+Date: Mon, 20 Feb 2023 13:47:21 +0000
+Message-ID: <216245.rc1111981621@nixpkgs.nixlore.dev>
+In-Reply-To: <216245@nixpkgs.nixlore.dev>
+References: <216245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216371#issuecomment-1436762944
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#discussion_r1111981621
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC there were multiple packages regressing with failure to find glew, in that rebuild batch (PR #214010).
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -30118,6 +30120,9 @@ with pkgs;
+>  
+>    howl = callPackage ../applications/editors/howl { };
+>  
+> +  howdy = callPackage ../applications/system/howdy { };
+> +  howdy-pam = callPackage ../applications/system/howdy/pam.nix { };
+
+That file is missing
