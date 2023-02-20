@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml: remove spaceTimeSupport after 4.12
-Date: Mon, 20 Feb 2023 09:14:17 +0000
-Message-ID: <217183.merged.1676884457@nixpkgs.nixlore.dev>
-In-Reply-To: <217183@nixpkgs.nixlore.dev>
-References: <217183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nchat: init at 3.17
+Date: Mon, 20 Feb 2023 09:29:06 +0000
+Message-ID: <217108.c1436622089@nixpkgs.nixlore.dev>
+In-Reply-To: <217108@nixpkgs.nixlore.dev>
+References: <217108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217183
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217108#issuecomment-1436622089
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff3802ebf416645ad249eec968dbd5ce33748386.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1854
