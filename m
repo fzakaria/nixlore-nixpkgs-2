@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-plugins.matrix-synapse-mjolnir-antispam: 1.6.1 -> 1.6.4
-Date: Sun, 19 Feb 2023 23:55:28 +0000
-Message-ID: <209410.merged.1676850928@nixpkgs.nixlore.dev>
-In-Reply-To: <209410@nixpkgs.nixlore.dev>
-References: <209410@nixpkgs.nixlore.dev>
+Subject: Re: Chromium - NVIDIA - unable to use hardware acceleration on X11.
+Date: Mon, 20 Feb 2023 05:35:02 +0000
+Message-ID: <209101.c1436361066@nixpkgs.nixlore.dev>
+In-Reply-To: <209101@nixpkgs.nixlore.dev>
+References: <209101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209410
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209101#issuecomment-1436361066
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9428c8ee880ad35d131829705cec58f5f630bdca.
+Also my NVENC encoder broken in OBS after recentlly nixos-unstable channel update, maybe related.
