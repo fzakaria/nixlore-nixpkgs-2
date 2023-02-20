@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] home-assistant: Load optional deps from PYTHONPATH
-Date: Mon, 20 Feb 2023 17:04:54 +0000
-Message-ID: <217089.rc1112188249@nixpkgs.nixlore.dev>
-In-Reply-To: <217089.patch.f98462a27d09@nixpkgs.nixlore.dev>
-References: <217089@nixpkgs.nixlore.dev> <217089.patch.f98462a27d09@nixpkgs.nixlore.dev>
+Date: Mon, 20 Feb 2023 17:08:11 +0000
+Message-ID: <217089.rc1112190565@nixpkgs.nixlore.dev>
+In-Reply-To: <217089.rc1112188249@nixpkgs.nixlore.dev>
+References: <217089@nixpkgs.nixlore.dev> <217089.rc1112188249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217089#discussion_r1112188249
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217089#discussion_r1112190565
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        assert "ERROR" not in output_log
 > +        output_log = hass.fail("grep -q ERROR '${configDir}/home-assistant.log'")
 
-This doesn't make sure that the log file actually exists.
+Means we wouldn't notice, if home-assistant stopped logging to that. Why do we look at the log file at all? Can't we get the same information from the journal?
