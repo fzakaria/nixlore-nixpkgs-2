@@ -1,40 +1,169 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "Anna Aurora" <anna@annaaurora.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] filius: init at 2.2.0
-Date: Mon, 20 Feb 2023 20:21:19 +0000
-Message-ID: <217353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] filius: init at 2.4.1
+Date: Mon, 20 Feb 2023 20:21:20 +0000
+Message-ID: <217353.patch.6fc8eaa363f2@nixpkgs.nixlore.dev>
+In-Reply-To: <217353@nixpkgs.nixlore.dev>
+References: <217353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217353/commits/6fc8eaa363f25bae8ee5a6763a30ba201d037ac9
 X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added package filius
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217353
-base-commit: 58aa6737113478177ad861c2ff20e10bc8ce12af
+ .../networking/filius/default.nix             | 130 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 132 insertions(+)
+ create mode 100644 pkgs/applications/networking/filius/default.nix
+
+diff --git a/pkgs/applications/networking/filius/default.nix b/pkgs/applications/networking/filius/default.nix
+new file mode 100644
+index 000000000000..902e1e5b7b29
+--- /dev/null
++++ b/pkgs/applications/networking/filius/default.nix
+@@ -0,0 +1,130 @@
++{ stdenv
++, lib
++, fetchFromGitLab
++, maven
++, jdk11
++, makeDesktopItem
++, makeWrapper
++, copyDesktopItems
++, wrapGAppsHook
++}:
++
++let
++  version = "2.4.1";
++  src = fetchFromGitLab {
++    owner = "filius1";
++    repo = "filius";
++    rev = "v${version}";
++    hash = "sha256-Mgw/qpylZysgfmpWk+iRuQZZrkqXDFfiMHh7jgGbpLA=";
++  };
++  repository = stdenv.mkDerivation rec {
++    pname = "filius-repository";
++    inherit version;
++
++    inherit src;
++
++    strictDeps = true;
++
++    nativeBuildInputs = [ maven ];
++
++    buildPhase = ''
++      runHook preBuild
++
++      # Skip tests because one test requires an X11 display
++      mvn -X clean site install -Dmaven.repo.local=$out -Plinux -DskipTests
++
++      runHook postBuild
++    '';
++
++    # keep only *.{pom,jar,sha1,nbm} and delete all ephemeral files with lastModified timestamps inside
++    installPhase = ''
++      runHook preInstall
++
++      find $out -type f \
++        -name \*.lastUpdated -or \
++        -name resolver-status.properties -or \
++        -name _remote.repositories \
++        -delete
++
++      runHook postInstall
++    '';
++
++    outputHashAlgo = "sha256";
++    outputHashMode = "recursive";
++    outputHash = "sha256-q/Cbyh1MId+POKheTTpcGlDIuuP23Q+6yiPx9I/v7+M=";
++  };
++in stdenv.mkDerivation rec {
++  pname = "filius";
++  inherit version;
++
++  /*desktopItems = [
++    (makeDesktopItem {
++      type = "Application";
++      name = "Filius";
++      desktopName = "Filius";
++      genericName = "Network simulator";
++      comment = meta.description;
++      icon = pname;
++      exec = pname;
++      terminal = false;
++      mimeTypes = [ "application/filius-project" ];
++      categories = [
++        "Education"
++        "Network"
++        "ComputerScience"
++      ];
++      startupNotify = false;
++      extraConfig = {
++        "GenericName[en]" = "Network simulator";
++        "GenericName[de]" = "Netzwerksimulator";
++        "Comment[en]" = meta.description;
++        "Comment[de]" = "Ein Netzwerksimulator für Bildungszwecke";
++      };
++    })
++  ];*/
++
++  inherit src;
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ maven makeWrapper copyDesktopItems wrapGAppsHook ];
++
++  postPatch = ''
++    substituteInPlace pom.xml --replace '/usr' "$out/share"
++  '';
++
++  buildPhase = ''
++    echo "Using repository ${repository}"
++    mvn -X clean site install --offline -Dmaven.repo.local=${repository} -Plinux -DskipTests;
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    ls -al target
++
++    #install -d $out/bin $out/share/mime/packages
++
++    #classpath=$(find ${repository} -name "*.jar" -printf ':%h/%f');
++    #install -D target/${pname}.jar -t $out/share/${pname}
++    #makeWrapper ${jdk11}/bin/java $out/bin/${pname} \
++    #  --add-flags "-classpath $out/share/${pname}/${pname}.jar:''${classpath#:}" \
++    #  --add-flags "${pname}.Main"
++
++    #cp -r src/main/resources/* $out/share/${pname}/
++
++    #install -D src/deb/application-filius-project.xml $out/share/mime/packages/${pname}.xml
++
++    #install -D src/deb/${pname}32.png $out/share/icons/hicolor/80x56/apps/${pname}.png
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A network simulator for educational purpose";
++    homepage = "https://www.lernsoftware-filius.de";
++    license = with licenses; [ gpl2Only gpl3Only ];
++    platforms = platforms.all;
++    maintainers = with maintainers; [ annaaurora ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d531984c0652..1a6b5d2a5224 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4319,6 +4319,8 @@ with pkgs;
+   metricbeat = metricbeat7;
+   packetbeat = packetbeat7;
+ 
++  filius = callPackage ../applications/networking/filius { };
++
+   bfr = callPackage ../tools/misc/bfr { };
+ 
+   bfscripts = callPackage ../tools/misc/bfscripts { };
