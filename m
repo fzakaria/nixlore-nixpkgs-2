@@ -1,20 +1,30 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openmm
-Date: Mon, 20 Feb 2023 16:00:33 +0000
-Message-ID: <216577.c1437239867@nixpkgs.nixlore.dev>
-In-Reply-To: <216577@nixpkgs.nixlore.dev>
-References: <216577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urbit: remove old urbit; init at 1.20
+Date: Mon, 20 Feb 2023 16:54:36 +0000
+Message-ID: <216731.rc1112180127@nixpkgs.nixlore.dev>
+In-Reply-To: <216731.r1306128526@nixpkgs.nixlore.dev>
+References: <216731@nixpkgs.nixlore.dev> <216731.r1306128526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216577#issuecomment-1437239867
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216731#discussion_r1112180127
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be connected to the Fortran compiler. This works:
-```
-openmm = callPackage ../development/libraries/science/chemistry/openmm {
-  gfortran = gfortran11;
- };
+> diff --git a/pkgs/misc/vere/default.nix b/pkgs/misc/vere/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    name = "vere";
+> +    homepage = "https://urbit.org";
+> +    description = "An operating function";
+> +    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin"];
+> +    maintainers = [ maintainers.matthew-levan ];
+> +  };
+
+```suggestion
+    license = licenses.mit;
+  };
 ```
