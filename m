@@ -1,48 +1,40 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libomxil-bellagio: fix stack overred
-Date: Mon, 20 Feb 2023 22:21:45 +0000
-Message-ID: <217379.patch.1475f90ab220@nixpkgs.nixlore.dev>
-In-Reply-To: <217379@nixpkgs.nixlore.dev>
-References: <217379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curl: 7.88.0 -> 7.88.1
+Date: Mon, 20 Feb 2023 22:22:28 +0000
+Message-ID: <217380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217379/commits/1475f90ab220f69cb06e16a33adb1f43de1875e2
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217380
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`-DFORTIFY_SOURCE=3` managed to expose stack overread problem as:
-    https://github.com/NixOS/nixpkgs/pull/212498#issuecomment-1435357971
+https://curl.se/changes.html#7_88_1
 
-The change pull fix proposed upstream to avoid stack overread.
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../libraries/libomxil-bellagio/default.nix           | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/libomxil-bellagio/default.nix b/pkgs/development/libraries/libomxil-bellagio/default.nix
-index 67d9ec29b207..b8f8feb5ddc8 100644
---- a/pkgs/development/libraries/libomxil-bellagio/default.nix
-+++ b/pkgs/development/libraries/libomxil-bellagio/default.nix
-@@ -1,4 +1,7 @@
--{ lib, stdenv, fetchurl }:
-+{ lib
-+, stdenv
-+, fetchurl
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "libomxil-bellagio";
-@@ -15,6 +18,12 @@ stdenv.mkDerivation rec {
-   patches = [
-     ./fedora-fixes.patch
-     ./fno-common.patch
-+    # Fix stack overread: https://sourceforge.net/p/omxil/patches/8/
-+    (fetchurl {
-+      name = "no-overread.patch";
-+      url = "https://sourceforge.net/p/omxil/patches/8/attachment/0001-src-base-omx_base_component.c-fix-stack-overread.patch";
-+      hash = "sha256-ElpiDxU0Ii4Ou8ebVx4Ne9UnB6mesC8cRj77N7LdovA=";
-+    })
-   ];
- 
-   # Disable parallel build as it fails as:
+GitHub: https://github.com/NixOS/nixpkgs/pull/217380
+base-commit: e579b2b641d68248acaa2cd0669f96e2b6cb85d0
