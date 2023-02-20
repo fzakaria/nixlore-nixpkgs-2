@@ -1,169 +1,29 @@
-From: "Anna Aurora" <anna@annaaurora.eu>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] filius: init at 2.4.1
-Date: Mon, 20 Feb 2023 20:21:20 +0000
-Message-ID: <217353.patch.6fc8eaa363f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filius: init at 2.2.0
+Date: Mon, 20 Feb 2023 20:23:51 +0000
+Message-ID: <217353.c1437512451@nixpkgs.nixlore.dev>
 In-Reply-To: <217353@nixpkgs.nixlore.dev>
 References: <217353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217353/commits/6fc8eaa363f25bae8ee5a6763a30ba201d037ac9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217353#issuecomment-1437512451
 X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/filius/default.nix             | 130 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 2 files changed, 132 insertions(+)
- create mode 100644 pkgs/applications/networking/filius/default.nix
-
-diff --git a/pkgs/applications/networking/filius/default.nix b/pkgs/applications/networking/filius/default.nix
-new file mode 100644
-index 000000000000..902e1e5b7b29
---- /dev/null
-+++ b/pkgs/applications/networking/filius/default.nix
-@@ -0,0 +1,130 @@
-+{ stdenv
-+, lib
-+, fetchFromGitLab
-+, maven
-+, jdk11
-+, makeDesktopItem
-+, makeWrapper
-+, copyDesktopItems
-+, wrapGAppsHook
-+}:
-+
-+let
-+  version = "2.4.1";
-+  src = fetchFromGitLab {
-+    owner = "filius1";
-+    repo = "filius";
-+    rev = "v${version}";
-+    hash = "sha256-Mgw/qpylZysgfmpWk+iRuQZZrkqXDFfiMHh7jgGbpLA=";
-+  };
-+  repository = stdenv.mkDerivation rec {
-+    pname = "filius-repository";
-+    inherit version;
-+
-+    inherit src;
-+
-+    strictDeps = true;
-+
-+    nativeBuildInputs = [ maven ];
-+
-+    buildPhase = ''
-+      runHook preBuild
-+
-+      # Skip tests because one test requires an X11 display
-+      mvn -X clean site install -Dmaven.repo.local=$out -Plinux -DskipTests
-+
-+      runHook postBuild
-+    '';
-+
-+    # keep only *.{pom,jar,sha1,nbm} and delete all ephemeral files with lastModified timestamps inside
-+    installPhase = ''
-+      runHook preInstall
-+
-+      find $out -type f \
-+        -name \*.lastUpdated -or \
-+        -name resolver-status.properties -or \
-+        -name _remote.repositories \
-+        -delete
-+
-+      runHook postInstall
-+    '';
-+
-+    outputHashAlgo = "sha256";
-+    outputHashMode = "recursive";
-+    outputHash = "sha256-q/Cbyh1MId+POKheTTpcGlDIuuP23Q+6yiPx9I/v7+M=";
-+  };
-+in stdenv.mkDerivation rec {
-+  pname = "filius";
-+  inherit version;
-+
-+  /*desktopItems = [
-+    (makeDesktopItem {
-+      type = "Application";
-+      name = "Filius";
-+      desktopName = "Filius";
-+      genericName = "Network simulator";
-+      comment = meta.description;
-+      icon = pname;
-+      exec = pname;
-+      terminal = false;
-+      mimeTypes = [ "application/filius-project" ];
-+      categories = [
-+        "Education"
-+        "Network"
-+        "ComputerScience"
-+      ];
-+      startupNotify = false;
-+      extraConfig = {
-+        "GenericName[en]" = "Network simulator";
-+        "GenericName[de]" = "Netzwerksimulator";
-+        "Comment[en]" = meta.description;
-+        "Comment[de]" = "Ein Netzwerksimulator für Bildungszwecke";
-+      };
-+    })
-+  ];*/
-+
-+  inherit src;
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ maven makeWrapper copyDesktopItems wrapGAppsHook ];
-+
-+  postPatch = ''
-+    substituteInPlace pom.xml --replace '/usr' "$out/share"
-+  '';
-+
-+  buildPhase = ''
-+    echo "Using repository ${repository}"
-+    mvn -X clean site install --offline -Dmaven.repo.local=${repository} -Plinux -DskipTests;
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    ls -al target
-+
-+    #install -d $out/bin $out/share/mime/packages
-+
-+    #classpath=$(find ${repository} -name "*.jar" -printf ':%h/%f');
-+    #install -D target/${pname}.jar -t $out/share/${pname}
-+    #makeWrapper ${jdk11}/bin/java $out/bin/${pname} \
-+    #  --add-flags "-classpath $out/share/${pname}/${pname}.jar:''${classpath#:}" \
-+    #  --add-flags "${pname}.Main"
-+
-+    #cp -r src/main/resources/* $out/share/${pname}/
-+
-+    #install -D src/deb/application-filius-project.xml $out/share/mime/packages/${pname}.xml
-+
-+    #install -D src/deb/${pname}32.png $out/share/icons/hicolor/80x56/apps/${pname}.png
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "A network simulator for educational purpose";
-+    homepage = "https://www.lernsoftware-filius.de";
-+    license = with licenses; [ gpl2Only gpl3Only ];
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ annaaurora ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d531984c0652..1a6b5d2a5224 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4319,6 +4319,8 @@ with pkgs;
-   metricbeat = metricbeat7;
-   packetbeat = packetbeat7;
- 
-+  filius = callPackage ../applications/networking/filius { };
-+
-   bfr = callPackage ../tools/misc/bfr { };
- 
-   bfscripts = callPackage ../tools/misc/bfscripts { };
+```console
+> ./result/bin/filius
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/nix/store/30nlhqiz2k5jgl1kyxqnqyd49bzgiwww-filius-repositor-2.2.0/org/slf4j/slf4j-jdk14/1.5.6/slf4j-jdk14-1.5.6.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/nix/store/30nlhqiz2k5jgl1kyxqnqyd49bzgiwww-filius-repositor-2.2.0/ch/qos/logback/logback-classic/1.2.3/logback-classic-1.2.3.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.JDK14LoggerFactory]
+SLF4J: The requested version 1.5.6 by your slf4j binding is not compatible with [1.6, 1.7]
+SLF4J: See http://www.slf4j.org/codes.html#version_mismatch for further details.
+Exception in thread "main" java.lang.NullPointerException
+	at filius.rahmenprogramm.Information.loadIni(Information.java:609)
+	at filius.Main.starten(Main.java:93)
+	at filius.Main.main(Main.java:276)
+```
+This is the error I'm getting when I try to run the executable. I don't understand why there can't be multiple bindings and if it is even failing because of that or because of something else.
