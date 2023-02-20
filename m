@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwufetch: 2.0 -> 2.1
-Date: Mon, 20 Feb 2023 02:51:12 +0000
-Message-ID: <216340.c1436234200@nixpkgs.nixlore.dev>
-In-Reply-To: <216340@nixpkgs.nixlore.dev>
-References: <216340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dde-polkit-agent: init at 5.5.22; dpa-ext-gnomekeyring: init at 5.0.11
+Date: Mon, 20 Feb 2023 03:23:31 +0000
+Message-ID: <216283.r1305015387@nixpkgs.nixlore.dev>
+In-Reply-To: <216283@nixpkgs.nixlore.dev>
+References: <216283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216340#issuecomment-1436234200
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216283#pullrequestreview-1305015387
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/839
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
