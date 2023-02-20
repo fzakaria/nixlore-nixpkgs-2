@@ -1,23 +1,27 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caffe: use pre-CUDNN 8.x
-Date: Mon, 20 Feb 2023 16:35:50 +0000
-Message-ID: <217330.c1437290841@nixpkgs.nixlore.dev>
-In-Reply-To: <217330@nixpkgs.nixlore.dev>
-References: <217330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigmod: init at 90
+Date: Mon, 20 Feb 2023 16:50:43 +0000
+Message-ID: <217229.rc1112176863@nixpkgs.nixlore.dev>
+In-Reply-To: <217229.rc1112135011@nixpkgs.nixlore.dev>
+References: <217229@nixpkgs.nixlore.dev> <217229.rc1112135011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217330#issuecomment-1437290841
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217229#discussion_r1112176863
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217330` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/zigmod/default.nix b/pkgs/development/tools/zigmod/default.nix
+> @@ -0,0 +1,163 @@
+> [...]
+> +    }
+> +    {
+> +      url = "https://github.com/ziglibs/known-folders";
+> +      rev = "24845b0103e611c108d6bc334231c464e699742c";
+> +      sha256 = "sha256-xMgdOKwWqBmw7avcioqQQrrPU1MjzlBMtNjqPfOEtDQ=";
+> +    }
+> +    {
+> +      url = "https://github.com/yaml/libyaml";
 
-  1 package marked as broken and skipped:
-
-- python310Packages.caffeWithCuda
-
-  1 package built:
-
-- caffeWithCuda
+What do you mean?
