@@ -1,53 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.mocket: 3.10.9 -> 3.11.0
-Date: Mon, 20 Feb 2023 11:05:02 +0000
-Message-ID: <217295.c1436758828@nixpkgs.nixlore.dev>
-In-Reply-To: <217295@nixpkgs.nixlore.dev>
-References: <217295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.screed: 1.1.1 -> 1.1.2
+Date: Mon, 20 Feb 2023 11:05:21 +0000
+Message-ID: <217269.rc1111795976@nixpkgs.nixlore.dev>
+In-Reply-To: <217269.patch.d83759c1af24@nixpkgs.nixlore.dev>
+References: <217269@nixpkgs.nixlore.dev> <217269.patch.d83759c1af24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217295#issuecomment-1436758828
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217269#discussion_r1111795976
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217295` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/screed/default.nix b/pkgs/development/python-modules/screed/default.nix
+> @@ -32,11 +32,12 @@ buildPythonPackage rec {
+>      "Test_fq_shell_command"
+>    ];
+>  
+> -  propagatedBuildInputs = [ bz2file setuptools ];
+> +  propagatedBuildInputs = [ setuptools ];
 
-  2 packages marked as broken and skipped:
-
-- python310Packages.pytest-ansible
-- python311Packages.pytest-ansible
-
-  1 package failed to build:
-
-- python311Packages.sopel
-
-  26 packages built:
-
-- ansible (python310Packages.ansible-core)
-- ansible-later (python310Packages.ansible-later)
-- ansible-lint (python310Packages.ansible-lint)
-- ansible_2_12
-- ansible_2_13
-- kargo
-- parsedmarc (python310Packages.parsedmarc)
-- python310Packages.ansible
-- python310Packages.ansible-compat
-- python310Packages.ansible-kernel
-- python310Packages.ansible-runner
-- python310Packages.geoip2
-- python310Packages.mocket
-- python310Packages.sopel
-- ttp (python310Packages.ttp)
-- python311Packages.ansible
-- python311Packages.ansible-compat
-- python311Packages.ansible-core
-- python311Packages.ansible-kernel
-- python311Packages.ansible-later
-- python311Packages.ansible-lint
-- python311Packages.ansible-runner
-- python311Packages.geoip2
-- python311Packages.mocket
-- python311Packages.parsedmarc
-- python311Packages.ttp
+Maybe `setuptools` can auto be removed? Upstream has replaced uses of `pkg_resources`.
