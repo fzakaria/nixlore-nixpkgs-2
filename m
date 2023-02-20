@@ -1,129 +1,15 @@
-From: "Tobias Markus" <tobias@miglix.eu>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/systemd-credentials-tpm2: Add tests for systemd credentials
-Date: Mon, 20 Feb 2023 00:23:04 +0000
-Message-ID: <217255.patch.430f8da01a52@nixpkgs.nixlore.dev>
-In-Reply-To: <217255@nixpkgs.nixlore.dev>
-References: <217255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-glanceclient: 4.2.0 -> 4.3.0
+Date: Mon, 20 Feb 2023 00:36:32 +0000
+Message-ID: <217241.merged.1676853392@nixpkgs.nixlore.dev>
+In-Reply-To: <217241@nixpkgs.nixlore.dev>
+References: <217241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217255/commits/430f8da01a5292825cd52bf5b2cb877b67f876c4
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217241
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a test that checks whether systemd can access the TPM in order
-access credentials requested via Load/SetCredentialEncrypted.
----
- nixos/tests/all-tests.nix                |  1 +
- nixos/tests/systemd-credentials-tpm2.nix | 89 ++++++++++++++++++++++++
- 2 files changed, 90 insertions(+)
- create mode 100644 nixos/tests/systemd-credentials-tpm2.nix
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 2939b58404a7..36ab9ab6af54 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -614,6 +614,7 @@ in {
-   systemd-confinement = handleTest ./systemd-confinement.nix {};
-   systemd-coredump = handleTest ./systemd-coredump.nix {};
-   systemd-cryptenroll = handleTest ./systemd-cryptenroll.nix {};
-+  systemd-credentials-tpm2 = handleTest ./systemd-credentials-tpm2.nix {};
-   systemd-escaping = handleTest ./systemd-escaping.nix {};
-   systemd-initrd-btrfs-raid = handleTest ./systemd-initrd-btrfs-raid.nix {};
-   systemd-initrd-luks-fido2 = handleTest ./systemd-initrd-luks-fido2.nix {};
-diff --git a/nixos/tests/systemd-credentials-tpm2.nix b/nixos/tests/systemd-credentials-tpm2.nix
-new file mode 100644
-index 000000000000..fe1dece6f527
---- /dev/null
-+++ b/nixos/tests/systemd-credentials-tpm2.nix
-@@ -0,0 +1,89 @@
-+import ./make-test-python.nix ({ lib, pkgs, ... }: {
-+  name = "systemd-credentials-tpm2";
-+
-+  nodes.machine = { pkgs, ... }: {
-+    virtualisation = {
-+      #diskSize = 1024;
-+      # vlans = [ ];
-+      # memorySize = 128;
-+      qemu.options = ["-chardev socket,id=chrtpm,path=/tmp/mytpm1/swtpm-sock -tpmdev emulator,id=tpm0,chardev=chrtpm -device tpm-tis,tpmdev=tpm0"];
-+    };
-+
-+    boot.initrd.availableKernelModules = [ "tpm_tis" ];
-+
-+    environment.systemPackages = with pkgs; [ diffutils ];
-+  };
-+
-+  testScript = ''
-+    import subprocess
-+    import os
-+
-+    # From systemd-initrd-luks-tpm2.nix
-+    class Tpm:
-+        def __init__(self):
-+            os.mkdir("/tmp/mytpm1")
-+            self.start()
-+
-+        def start(self):
-+            self.proc = subprocess.Popen(["${pkgs.swtpm}/bin/swtpm",
-+                "socket",
-+                "--tpmstate", "dir=/tmp/mytpm1",
-+                "--ctrl", "type=unixio,path=/tmp/mytpm1/swtpm-sock",
-+                "--tpm2"
-+                ])
-+
-+    CRED_NAME = "testkey"
-+    CRED_RAW_FILE = f"/root/{CRED_NAME}"
-+    CRED_FILE = f"/root/{CRED_NAME}.cred"
-+
-+    def systemd_run(machine, cmd):
-+        machine.log(f"Executing command (via systemd-run): \"{cmd}\"")
-+
-+        (status, out) = machine.execute( " ".join([
-+            "systemd-run",
-+            "--service-type=exec",
-+            "--quiet",
-+            "--wait",
-+            "-E PATH=\"$PATH\"",
-+            "-p StandardOutput=journal",
-+            "-p StandardError=journal",
-+            f"-p LoadCredentialEncrypted={CRED_NAME}:{CRED_FILE}",
-+            f"$SHELL -c '{cmd}'"
-+            ]) )
-+
-+        if status != 0:
-+            raise Exception(f"systemd_run failed (status {status})")
-+
-+        machine.log("systemd-run finished successfully")
-+
-+
-+
-+    tpm = Tpm()
-+
-+    machine.wait_for_unit("multi-user.target")
-+
-+    with subtest("Check whether systemd-creds detects TPM2 correctly"):
-+        cmd = "systemd-creds has-tpm2"
-+        machine.log(f"Running \"{cmd}\"")
-+        (status, _) = machine.execute(cmd)
-+
-+        # Check exit code equals 0 or 1 (1 means firmware support is missing, which is OK here)
-+        if status != 0 and status != 1:
-+            raise Exception("systemd-creds failed to detect TPM2")
-+
-+    with subtest("Encrypt credential using systemd-creds"):
-+        machine.succeed(f"dd if=/dev/urandom of={CRED_RAW_FILE} bs=1k count=16")
-+        machine.succeed(f"systemd-creds --with-key=host+tpm2 encrypt --name=testkey {CRED_RAW_FILE} {CRED_FILE}")
-+
-+    with subtest("Write provided credential and check for equality"):
-+        CRED_OUT_FILE = f"/root/{CRED_NAME}.out"
-+        systemd_run(machine, f"systemd-creds cat testkey > {CRED_OUT_FILE}")
-+        machine.succeed(f"cmp --silent -- {CRED_RAW_FILE} {CRED_OUT_FILE}")
-+
-+    with subtest("Check whether systemd service can see credential in systemd-creds list"):
-+        systemd_run(machine, f"systemd-creds list | grep {CRED_NAME}")
-+
-+    with subtest("Check whether systemd service can access credential in $CREDENTIALS_DIRECTORY"):
-+        systemd_run(machine, f"cmp --silent -- $CREDENTIALS_DIRECTORY/{CRED_NAME} {CRED_RAW_FILE}")
-+  '';
-+})
+Merged into master as 891df32e1e0f089a5418fe08079dda6b1a2c86d4.
