@@ -1,15 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell.compiler.ghcHEAD: 9.7.20221224 -> 9.7.20230217
-Date: Mon, 20 Feb 2023 11:32:18 +0000
-Message-ID: <217168.c1436807327@nixpkgs.nixlore.dev>
-In-Reply-To: <217168@nixpkgs.nixlore.dev>
-References: <217168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icinga2: 2.13.6 -> 2.13.7
+Date: Mon, 20 Feb 2023 11:35:05 +0000
+Message-ID: <217169.c1436814312@nixpkgs.nixlore.dev>
+In-Reply-To: <217169@nixpkgs.nixlore.dev>
+References: <217169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217168#issuecomment-1436807327
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217169#issuecomment-1436814312
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @alyssais, @amjoseph-nixpkgs, @Ericson2314 for lib/platform changes.
+Result of `nixpkgs-review pr 217169` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- icinga2
+- icinga2-agent
