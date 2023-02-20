@@ -1,26 +1,29 @@
-From: "MasterMind2k" <MasterMind2k@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS channels very slow on IPv6 network
-Date: Mon, 20 Feb 2023 17:31:30 +0000
-Message-ID: <217137.c1437353678@nixpkgs.nixlore.dev>
-In-Reply-To: <217137@nixpkgs.nixlore.dev>
-References: <217137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] home-assistant: Load optional deps from PYTHONPATH
+Date: Mon, 20 Feb 2023 17:43:48 +0000
+Message-ID: <217089.rc1112214358@nixpkgs.nixlore.dev>
+In-Reply-To: <217089.rc1112188249@nixpkgs.nixlore.dev>
+References: <217089@nixpkgs.nixlore.dev> <217089.rc1112188249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217137#issuecomment-1437353678
-X-GitHub-Login: MasterMind2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217089#discussion_r1112214358
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right now I have issue with NixOS mirrors. Connectivity to google.com works from my side.
+> diff --git a/nixos/tests/home-assistant.nix b/nixos/tests/home-assistant.nix
+> @@ -169,25 +175,28 @@ in {
+> [...]
+> +        journal = get_journal_since(cursor)
+> +        for domain in ["esphome"]:
+> +            assert f"Setup of domain {domain} took" in journal, f"{domain} setup missing"
+>  
+>      with subtest("Check that no errors were logged"):
+> -        output_log = hass.succeed("cat ${configDir}/home-assistant.log")
+> -        assert "ERROR" not in output_log
+> +        output_log = hass.fail("grep -q ERROR '${configDir}/home-assistant.log'")
 
-Interesting is also that http responds faster than https.
+> Can't we get the same information from the journal?
 
-```
-$ time curl -6 http://channels.nixos.org/nixos-unstable
-curl -6 http://channels.nixos.org/nixos-unstable  0,00s user 0,00s system 7% cpu 0,046 total
-$ time curl -6 https://channels.nixos.org/nixos-unstable
-curl -6 https://channels.nixos.org/nixos-unstable  0,03s user 0,00s system 0% cpu 10,622 total
-```
-
-I executed these commands 18:31:06 CET.
+Yes that sounds like the better option.
