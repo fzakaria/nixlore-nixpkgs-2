@@ -1,19 +1,19 @@
 From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: runCommand fails when using __structuredAttrs
-Date: Mon, 20 Feb 2023 15:46:20 +0000
-Message-ID: <213641.c1437222235@nixpkgs.nixlore.dev>
+Date: Mon, 20 Feb 2023 18:05:28 +0000
+Message-ID: <213641.c1437388076@nixpkgs.nixlore.dev>
 In-Reply-To: <213641@nixpkgs.nixlore.dev>
 References: <213641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213641#issuecomment-1437222235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213641#issuecomment-1437388076
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Idk why it would be the case, but the error itself sounds like the $stdenv var is empty when trying to run default-builder.sh:
+I ended up here because someone reported a slightly different message on matrix (`/nix/store/6xg259477c90a229xwmb53pdfkn6ig3g-default-builder.sh: line 6: genericBuild: command not found` while rebuilding on NixOS) that sounds like it might also be caused by `$stdenv` being unset if `errexit` was enabled in the running script in your case but not in theirs.
 
-https://github.com/NixOS/nixpkgs/blob/92247c104e4363e6dbb2ebb794cbfd7165b3031d/pkgs/stdenv/generic/default-builder.sh#L1-L6
+That said, someone [suggested](https://matrix.to/#/!KqkRjyTEzAGRiZFBYT:nixos.org/$cdZ2o5bkqJQyk7wOhyMOlmaH9yj_gcHZt7vXhhdYEjA?via=nixos.org&via=matrix.org&via=tchncs.de) that they try verifying the store, and they eventually [reported](https://matrix.to/#/!KqkRjyTEzAGRiZFBYT:nixos.org/$UKCgdu-1ZIvw7cKbfXM143c5qAoQWHCcE--CKtgMoHo?via=nixos.org&via=matrix.org&via=tchncs.de) that repairing the store solved the problem for then.
 
-Not sure if this might be related to https://github.com/NixOS/nixpkgs/commit/238a6053c43f7ac2e3dcc3d3c7f29f1e0c0be589 or if that's a red herring.
+I suspect this means their case isn't actually related to the issue here, but I decided to document it just in case it helps connect dots later.
