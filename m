@@ -1,15 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: How to use `pkgs.yarn2nix-moretea.linkNodeModulesHook`
-Date: Mon, 20 Feb 2023 10:24:14 +0000
-Message-ID: <217252.c1436702403@nixpkgs.nixlore.dev>
-In-Reply-To: <217252@nixpkgs.nixlore.dev>
-References: <217252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.testcontainers: 3.7.0 -> 3.7.1
+Date: Mon, 20 Feb 2023 10:25:23 +0000
+Message-ID: <217221.c1436704057@nixpkgs.nixlore.dev>
+In-Reply-To: <217221@nixpkgs.nixlore.dev>
+References: <217221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217252#issuecomment-1436702403
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217221#issuecomment-1436704057
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't touched this for a while. I recommend looking at npmlock2nix v2, if you can switch back to npm: https://github.com/nix-community/npmlock2nix/blob/master/API.md
+Result of `nixpkgs-review pr 217221` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- python310Packages.apache-beam
+- python310Packages.dm-sonnet
+- python310Packages.tensorflow-datasets
+- python311Packages.apache-beam
+
+  2 packages built:
+
+- python310Packages.testcontainers
+- python311Packages.testcontainers
