@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erdtree: set meta.mainProgram
-Date: Mon, 20 Feb 2023 00:41:07 +0000
-Message-ID: <217182.merged.1676853667@nixpkgs.nixlore.dev>
-In-Reply-To: <217182@nixpkgs.nixlore.dev>
-References: <217182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] q: 0.8.4 -> 0.9.0
+Date: Mon, 20 Feb 2023 00:42:04 +0000
+Message-ID: <217175.r1304923742@nixpkgs.nixlore.dev>
+In-Reply-To: <217175@nixpkgs.nixlore.dev>
+References: <217175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217175#pullrequestreview-1304923742
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87d57633eda414d024715ed0023a52e9bfdbe4e3.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
