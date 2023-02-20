@@ -1,62 +1,48 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] emacs.pkgs.bqn-mode: remove
-Date: Mon, 20 Feb 2023 14:06:44 +0000
-Message-ID: <217317.patch.e72f4061e515@nixpkgs.nixlore.dev>
-In-Reply-To: <217317@nixpkgs.nixlore.dev>
-References: <217317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] languagetool: allow adding custom wordlists
+Date: Mon, 20 Feb 2023 14:11:25 +0000
+Message-ID: <217318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217317/commits/e72f4061e5150896fe7593d32a67772216c08629
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217318
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now bqn-mode is provided by MELPA, and can be retrieved automagically.
----
- .../emacs/elisp-packages/manual-packages.nix  |  2 --
- .../manual-packages/bqn-mode/default.nix      | 22 -------------------
- 2 files changed, 24 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/bqn-mode/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index 22f60c8fd88a..5e70f86f1228 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -6,8 +6,6 @@ self: with self; {
- 
-   agda2-mode = callPackage ./manual-packages/agda2-mode { };
- 
--  bqn-mode = callPackage ./manual-packages/bqn-mode { };
--
-   cask = callPackage ./manual-packages/cask { };
- 
-   control-lock = callPackage ./manual-packages/control-lock { };
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/bqn-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/bqn-mode/default.nix
-deleted file mode 100644
-index 6430e56ef730..000000000000
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/bqn-mode/default.nix
-+++ /dev/null
-@@ -1,22 +0,0 @@
--{ lib
--, trivialBuild
--, fetchFromGitHub
--}:
--
--trivialBuild {
--  pname = "bqn-mode";
--  version = "0.pre+date=2022-09-14";
--
--  src = fetchFromGitHub {
--    owner = "museoa";
--    repo = "bqn-mode";
--    rev = "3e3d4758c0054b35f047bf6d9e03b1bea425d013";
--    hash = "sha256:0pz3m4jp4dn8bsmc9n51sxwdk6g52mxb6y6f6a4g4hggb35shy2a";
--  };
--
--  meta = with lib; {
--    description = "Emacs mode for BQN programming language";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ sternenseemann AndersonTorres ];
--  };
--}
+Bump languagetool and add option to add custom words
+```nix
+  pkgs.languagetool.override {
+    extraSpelling = {
+      global = ["Nix" "NixOS" "CUDA" "GPGPU" "InfluxDB" "Nginx" "SystemD"];
+      en = ["multithreading" "quadtree"];
+      nl = ["telprobleem" "modulorekenen"];
+    };
+  }
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217318
+base-commit: 6a758e1182472360ea18946eb064fef36041d744
