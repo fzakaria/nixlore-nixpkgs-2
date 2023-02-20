@@ -1,38 +1,56 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-synapse.plugins.matrix-synapse-ldap3: 0.1.5 -> 0.2.2
-Date: Mon, 20 Feb 2023 00:42:04 +0000
-Message-ID: <217257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse.plugins.matrix-synapse-ldap3: 0.1.5 -> 0.2.2
+Date: Mon, 20 Feb 2023 00:42:05 +0000
+Message-ID: <217257.patch.bbc8fd76c93f@nixpkgs.nixlore.dev>
+In-Reply-To: <217257@nixpkgs.nixlore.dev>
+References: <217257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217257/commits/bbc8fd76c93fec20db36787bee0c88ded9802697
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217257
-base-commit: f7e98223c28a3cb42fc9cc36898fbad8ccbd79a5
+ pkgs/servers/matrix-synapse/plugins/ldap3.nix | 22 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/plugins/ldap3.nix b/pkgs/servers/matrix-synapse/plugins/ldap3.nix
+index 0f816164cbee..22c187059cb9 100644
+--- a/pkgs/servers/matrix-synapse/plugins/ldap3.nix
++++ b/pkgs/servers/matrix-synapse/plugins/ldap3.nix
+@@ -1,17 +1,27 @@
+-{ isPy3k, buildPythonPackage, fetchPypi, service-identity, ldap3, twisted, ldaptor, mock }:
++{ lib, buildPythonPackage, fetchPypi, ldap3, ldaptor, matrix-synapse, pytestCheckHook, service-identity, setuptools, twisted }:
+ 
+ buildPythonPackage rec {
+   pname = "matrix-synapse-ldap3";
+-  version = "0.1.5";
++  version = "0.2.2";
++  format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "9fdf8df7c8ec756642aa0fea53b31c0b2f1924f70d7f049a2090b523125456fe";
++    sha256 = "sha256-s4jZVpNIbu9pra79D9noRGPVL+F7AhSgDvyqZptzy3Q=";
+   };
+ 
++  nativeBuildInputs = [ setuptools ];
++
+   propagatedBuildInputs = [ service-identity ldap3 twisted ];
+ 
+-  # ldaptor is not ready for py3 yet
+-  doCheck = !isPy3k;
+-  nativeCheckInputs = [ ldaptor mock ];
++  nativeCheckInputs = [ ldaptor matrix-synapse pytestCheckHook ];
++
++  pythonImportsCheck = [ "ldap_auth_provider" ];
++
++  meta = with lib; {
++    description = "LDAP3 auth provider for Synapse";
++    homepage = "https://github.com/matrix-org/matrix-synapse-ldap3";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ ];
++  };
+ }
