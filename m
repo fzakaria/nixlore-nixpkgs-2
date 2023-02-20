@@ -1,40 +1,87 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_framac:_25.0_(Manganese)_=E2=86=92_26.1_(Iron)?=
-Date: Mon, 20 Feb 2023 07:36:31 +0000
-Message-ID: <217282@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_framac:_25.0_(Manganese)_=E2=86=92_26.1_(Iron)?=
+Date: Mon, 20 Feb 2023 07:36:32 +0000
+Message-ID: <217282.patch.26efc8b6974b@nixpkgs.nixlore.dev>
+In-Reply-To: <217282@nixpkgs.nixlore.dev>
+References: <217282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217282/commits/26efc8b6974b5fcacd7d524e4f76a0612f3cd78f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://frama-c.com/html/changelog.html#Iron-26.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217282
-base-commit: ab28fd0173ba84e355118e4761c1acb900654369
+ .../tools/analysis/frama-c/default.nix        | 31 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/frama-c/default.nix b/pkgs/development/tools/analysis/frama-c/default.nix
+index 761662053c1d..1039a549d93e 100644
+--- a/pkgs/development/tools/analysis/frama-c/default.nix
++++ b/pkgs/development/tools/analysis/frama-c/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, makeWrapper, writeText
+-, autoconf, ncurses, graphviz, doxygen
++, graphviz, doxygen
+ , ocamlPackages, ltl2ba, coq, why3
+ , gdk-pixbuf, wrapGAppsHook
+ }:
+@@ -17,6 +17,7 @@ let
+     num
+     ocamlgraph
+     ppx_deriving
++    ppx_deriving_yojson
+     ppx_import
+     stdlib-shims
+     why3
+@@ -35,32 +36,38 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "frama-c";
+-  version = "25.0";
+-  slang   = "Manganese";
++  version = "26.1";
++  slang   = "Iron";
+ 
+   src = fetchurl {
+-    url    = "https://frama-c.com/download/frama-c-${version}-${slang}.tar.gz";
+-    sha256 = "sha256-Ii3O/NJyBTVAv1ts/zae/Ee4HCjzYOthZmnD8wqLwp8=";
++    url  = "https://frama-c.com/download/frama-c-${version}-${slang}.tar.gz";
++    hash = "sha256-UT7ajIyu8e5vzrz2oBKDDrtZqUacgUP/TRi0/kz9Qkg=";
+   };
+ 
+-  preConfigure = lib.optionalString stdenv.cc.isClang "configureFlagsArray=(\"--with-cpp=clang -E -C\")";
+-  postConfigure = "patchShebangs src/plugins/value/gen-api.sh";
++  postConfigure = "patchShebangs src/plugins/eva/gen-api.sh";
+ 
+   strictDeps = true;
+ 
+-  nativeBuildInputs = [ autoconf wrapGAppsHook ] ++ (with ocamlPackages; [ ocaml findlib ]);
++  nativeBuildInputs = [ wrapGAppsHook ] ++ (with ocamlPackages; [ ocaml findlib dune_3 ]);
+ 
+   buildInputs = with ocamlPackages; [
+-    ncurses ltl2ba ocamlgraph yojson menhirLib camlzip
++    dune-site dune-configurator
++    ltl2ba ocamlgraph yojson menhirLib camlzip
+     lablgtk3 lablgtk3-sourceview3 coq graphviz zarith apron why3 mlgmpidl doxygen
+-    ppx_deriving ppx_import
++    ppx_deriving ppx_import ppx_deriving_yojson
+     gdk-pixbuf
+   ];
+ 
+-  enableParallelBuilding = true;
++  buildPhase = ''
++    runHook preBuild
++    dune build -j$NIX_BUILD_CORES --release @install
++    runHook postBuild
++  '';
++
++  installFlags = [ "PREFIX=$(out)" ];
+ 
+   preFixup = ''
+-     gappsWrapperArgs+=(--prefix OCAMLPATH ':' ${ocamlpath})
++     gappsWrapperArgs+=(--prefix OCAMLPATH ':' ${ocamlpath}:$out/lib/)
+   '';
+ 
+   # Allow loading of external Frama-C plugins
