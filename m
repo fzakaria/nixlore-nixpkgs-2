@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpunit: init at 10.0.11
-Date: Mon, 20 Feb 2023 16:55:50 +0000
-Message-ID: <217207.c1437312149@nixpkgs.nixlore.dev>
-In-Reply-To: <217207@nixpkgs.nixlore.dev>
-References: <217207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] home-assistant: Load optional deps from PYTHONPATH
+Date: Mon, 20 Feb 2023 17:04:54 +0000
+Message-ID: <217089.rc1112188249@nixpkgs.nixlore.dev>
+In-Reply-To: <217089.patch.f98462a27d09@nixpkgs.nixlore.dev>
+References: <217089@nixpkgs.nixlore.dev> <217089.patch.f98462a27d09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217207#issuecomment-1437312149
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217089#discussion_r1112188249
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A new phpunit has been released. We need to update this pr
+> diff --git a/nixos/tests/home-assistant.nix b/nixos/tests/home-assistant.nix
+> @@ -169,25 +175,28 @@ in {
+> [...]
+> +        journal = get_journal_since(cursor)
+> +        for domain in ["esphome"]:
+> +            assert f"Setup of domain {domain} took" in journal, f"{domain} setup missing"
+>  
+>      with subtest("Check that no errors were logged"):
+> -        output_log = hass.succeed("cat ${configDir}/home-assistant.log")
+> -        assert "ERROR" not in output_log
+> +        output_log = hass.fail("grep -q ERROR '${configDir}/home-assistant.log'")
+
+This doesn't make sure that the log file actually exists.
