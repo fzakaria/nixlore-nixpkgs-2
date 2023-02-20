@@ -1,27 +1,44 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zammad: 5.1.1 -> 5.3.1
-Date: Mon, 20 Feb 2023 16:12:43 +0000
-Message-ID: <217329.rc1112137540@nixpkgs.nixlore.dev>
-In-Reply-To: <217329.patch.145984afa4a4@nixpkgs.nixlore.dev>
-References: <217329@nixpkgs.nixlore.dev> <217329.patch.145984afa4a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlxtend: fix tests
+Date: Mon, 20 Feb 2023 16:12:59 +0000
+Message-ID: <217278.rc1112137805@nixpkgs.nixlore.dev>
+In-Reply-To: <217278.patch.358b60c804af@nixpkgs.nixlore.dev>
+References: <217278@nixpkgs.nixlore.dev> <217278.patch.358b60c804af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217329#discussion_r1112137540
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217278#discussion_r1112137805
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/misc/zammad/default.nix b/pkgs/applications/networking/misc/zammad/default.nix
-> @@ -30,9 +30,9 @@ let
+> diff --git a/pkgs/development/python-modules/mlxtend/default.nix b/pkgs/development/python-modules/mlxtend/default.nix
+> @@ -24,28 +24,48 @@ buildPythonPackage rec {
 > [...]
->  
->      postPatch = ''
-> -      sed -i -e "s|ruby '2.7.4'|ruby '${ruby_2_7.version}'|" Gemfile
-> -      sed -i -e "s|ruby 2.7.4p191|ruby ${ruby_2_7.version}|" Gemfile.lock
-> -      sed -i -e "s|2.7.4|${ruby_2_7.version}|" .ruby-version
-> +      sed -i -e "s|ruby '3.0.4'|ruby '${ruby_3_0.version}'|" Gemfile
-> +      sed -i -e "s|ruby 3.0.4p208|ruby ${ruby_3_0.version}|" Gemfile.lock
-> +      sed -i -e "s|3.0.4|${ruby_3_0.version}|" .ruby-version
+> +    "--ignore=mlxtend/image"
+> +
+> +    # tests that import deprecated sklearn datasets
+> +    "--ignore=mlxtend/evaluate/f_test.py"
+> +    "--ignore=mlxtend/feature_selection/tests/test_column_selector.py"
+> +    "--ignore=mlxtend/feature_selection/tests/test_exhaustive_feature_selector.py"
+> +    "--ignore=mlxtend/feature_selection/tests/test_sequential_feature_selector.py"
+> +    "--ignore=mlxtend/feature_selection/tests/test_sequential_feature_selector_feature_groups.py"
 
-Please use wildcard to match this.
+Using `disabledTestPaths` is the modern way ([17.27.1.2.5. Using pytestCheckHook](https://nixos.org/manual/nixpkgs/stable/#user-guide)).
+
+```suggestion
+  pytestFlagsArray = [
+    "-sv"
+  ];
+  
+  disabledTestPaths = [
+    # image tests download files over the network
+    "mlxtend/image"
+    # tests that import deprecated sklearn datasets
+    "mlxtend/evaluate/f_test.py"
+    "mlxtend/feature_selection/tests/test_column_selector.py"
+    "mlxtend/feature_selection/tests/test_exhaustive_feature_selector.py"
+    "mlxtend/feature_selection/tests/test_sequential_feature_selector.py"
+    "mlxtend/feature_selection/tests/test_sequential_feature_selector_feature_groups.py"
+  ];
+```
