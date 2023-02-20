@@ -1,15 +1,20 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc94.ormolu: fix eval by bumping version
-Date: Mon, 20 Feb 2023 11:12:25 +0000
-Message-ID: <217238.merged.1676891545@nixpkgs.nixlore.dev>
-In-Reply-To: <217238@nixpkgs.nixlore.dev>
-References: <217238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] caddy: install man pages
+Date: Mon, 20 Feb 2023 11:12:37 +0000
+Message-ID: <217299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217238
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217299
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as fd2bb264fc1c3dfa7ad89ddcff18511cd0cb1dd6.
+Bot-based backport to `release-22.11`, triggered by a label in #217184.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217299
+base-commit: 3824b383c8680f0a86eefb51e843bfce3000a713
