@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: add system-wide configuration file
-Date: Sat, 18 Feb 2023 19:53:32 +0000
-Message-ID: <213244.merged.1676750012@nixpkgs.nixlore.dev>
-In-Reply-To: <213244@nixpkgs.nixlore.dev>
-References: <213244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffutils: 3.8 -> 3.9
+Date: Mon, 20 Feb 2023 09:05:20 +0000
+Message-ID: <213421.c1436583832@nixpkgs.nixlore.dev>
+In-Reply-To: <213421@nixpkgs.nixlore.dev>
+References: <213421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213244
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213421#issuecomment-1436583832
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 515591bb4cfd16496e8149e5a5591576fbd2c819.
+`diffutils` regression https://git.savannah.gnu.org/cgit/groff.git/commit/?id=10274fb69e517b2c4b10fcd0ba3347e5bd0eefd7. Will try to backport today.
