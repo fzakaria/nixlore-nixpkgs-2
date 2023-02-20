@@ -1,15 +1,38 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/systemd-credentials-tpm2: Add tests for systemd credentials
-Date: Mon, 20 Feb 2023 09:13:59 +0000
-Message-ID: <217255.c1436598164@nixpkgs.nixlore.dev>
-In-Reply-To: <217255@nixpkgs.nixlore.dev>
-References: <217255@nixpkgs.nixlore.dev>
+Subject: Build failure: hplipWithPlugin
+Date: Mon, 20 Feb 2023 09:16:43 +0000
+Message-ID: <217291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217255#issuecomment-1436598164
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217291
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's close this one, and once https://github.com/NixOS/nixpkgs/pull/217254 is merged, cherry-pick it into https://github.com/NixOS/nixpkgs/pull/214383.
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. build hplipWithPlugin
+
+### Build log
+
+https://gist.github.com/ilya-fedin/bf53fcc07bdfdd628ec72f735cf7bb96
+
+### Notify maintainers
+
+@ttuegel
+
+### Metadata
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.12-zen1, NixOS, 23.05 (Stoat), 23.05.19700101.dirty`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.13.2`
+ - nixpkgs: `/etc/static/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/217291
