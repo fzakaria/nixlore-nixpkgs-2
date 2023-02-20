@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-shutdown: use prebuilt shutdown ramfs derivation
-Date: Mon, 20 Feb 2023 19:14:32 +0000
-Message-ID: <216866.c1437447860@nixpkgs.nixlore.dev>
-In-Reply-To: <216866@nixpkgs.nixlore.dev>
-References: <216866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepassxc: fix build on Darwin, fix test timeout
+Date: Mon, 20 Feb 2023 19:44:12 +0000
+Message-ID: <217000.c1437481535@nixpkgs.nixlore.dev>
+In-Reply-To: <217000@nixpkgs.nixlore.dev>
+References: <217000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216866#issuecomment-1437447860
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217000#issuecomment-1437481535
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that what we currently have is probably better than a "best effort" sort of thing.
+@ofborg test keepassxc
