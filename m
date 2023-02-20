@@ -1,17 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.lupupy: 0.2.8 -> 0.3.0
+Subject: Re: [PATCH 0/1] python310Packages.sanic: unbreak on Darwin
 Date: Mon, 20 Feb 2023 13:23:52 +0000
-Message-ID: <217301.r1305796080@nixpkgs.nixlore.dev>
-In-Reply-To: <217301@nixpkgs.nixlore.dev>
-References: <217301@nixpkgs.nixlore.dev>
+Message-ID: <217311.c1437021487@nixpkgs.nixlore.dev>
+In-Reply-To: <217311@nixpkgs.nixlore.dev>
+References: <217311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217301#pullrequestreview-1305796080
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217311#issuecomment-1437021487
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+You probably want
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+```patch
+-, doCheck ? true
++, doCheck ? !stdenv.isDarwin
+```
