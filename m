@@ -1,63 +1,27 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudatoolkit: prune broken symlinks in `postFixup`
-Date: Mon, 20 Feb 2023 16:57:27 +0000
-Message-ID: <217322.c1437313957@nixpkgs.nixlore.dev>
-In-Reply-To: <217322@nixpkgs.nixlore.dev>
-References: <217322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigmod: init at 90
+Date: Mon, 20 Feb 2023 16:59:08 +0000
+Message-ID: <217229.rc1112183656@nixpkgs.nixlore.dev>
+In-Reply-To: <217229.rc1112140810@nixpkgs.nixlore.dev>
+References: <217229@nixpkgs.nixlore.dev> <217229.rc1112140810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217322#issuecomment-1437313957
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217229#discussion_r1112183656
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/zigmod/default.nix b/pkgs/development/tools/zigmod/default.nix
+> @@ -0,0 +1,163 @@
+> [...]
+> +  '';
+> +
+> +  postUnpack = ''
+> +    ${copyDeps}
+> +  '';
+> +
+> +  preBuild = ''
+> +    export XDG_CACHE_HOME="$(mktemp -d)"
 
-  2 packages marked as broken and skipped:
-
-- python310Packages.caffeWithCuda
-- truecrack-cuda
-
-  7 packages failed to build:
-
-- caffeWithCuda
-- cudaPackages.tensorrt
-- python310Packages.tensorflowWithCuda
-- python310Packages.tensorrt
-- python311Packages.jaxlibWithCuda
-- python311Packages.tensorrt
-- xgboostWithCuda
-
-  30 packages built:
-
-- colmapWithCuda
-- cudaPackages.cudatoolkit
-- cudaPackages.cutensor
-- cudaPackages.nccl
-- forge
-- gpu-burn
-- gpu-screen-recorder
-- gpu-screen-recorder-gtk
-- gromacsCudaMpi
-- gwe
-- hip-nvidia
-- katagoWithCuda
-- librealsenseWithCuda
-- magma (magma-cuda)
-- nvtop
-- nvtop-nvidia
-- python310Packages.TheanoWithCuda
-- python310Packages.cupy
-- python310Packages.jaxlibWithCuda
-- python310Packages.numbaWithCuda
-- python310Packages.pycuda
-- python310Packages.pynvml
-- python310Packages.pyrealsense2WithCuda
-- python310Packages.torchWithCuda
-- python311Packages.TheanoWithCuda
-- python311Packages.cupy
-- python311Packages.pycuda
-- python311Packages.pynvml
-- python311Packages.pyrealsense2WithCuda
-- xpraWithNvenc
+Is that a prerequisite? Otherwise, I can add a `FIXME` comment here if you'd like.
