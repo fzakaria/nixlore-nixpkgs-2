@@ -1,29 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-geoip: init at 20230112
-Date: Mon, 20 Feb 2023 13:40:23 +0000
-Message-ID: <217181.rc1111974403@nixpkgs.nixlore.dev>
-In-Reply-To: <217181.patch.560c3389f4fe@nixpkgs.nixlore.dev>
-References: <217181@nixpkgs.nixlore.dev> <217181.patch.560c3389f4fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flipperzero-udev-rules: init at 1.2.2; nixos/flipperzero: init
+Date: Mon, 20 Feb 2023 13:52:30 +0000
+Message-ID: <217142.rc1111986916@nixpkgs.nixlore.dev>
+In-Reply-To: <217142.patch.ad29cfac5386@nixpkgs.nixlore.dev>
+References: <217142@nixpkgs.nixlore.dev> <217142.patch.ad29cfac5386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217181#discussion_r1111974403
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217142#discussion_r1111986916
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/sing-geoip/default.nix b/pkgs/data/misc/sing-geoip/default.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/nixos/modules/hardware/flipperzero.nix b/nixos/modules/hardware/flipperzero.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm644 geoip.db $out/share/sing-box/geoip.db
-> +    install -Dm644 geoip-cn.db $out/share/sing-box/geoip-cn.db
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru.generator = generator;
+> +    enable = mkOption {
+> +      type = types.bool;
+> +      default = false;
+> +      description = lib.mdDoc ''
+> +        Enables udev rules and software for Flipper Zero devices.
+> +      '';
+> +    };
+> +  };
 
 ```suggestion
-  passthru = { inherit generator; };
+  options.hardware.flipperzero.enable = mkEnableOption (mdDoc "udev rules and software for Flipper Zero devices");
 ```
