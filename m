@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: fix-build on i686
-Date: Mon, 20 Feb 2023 08:56:37 +0000
-Message-ID: <217218.r1305331725@nixpkgs.nixlore.dev>
-In-Reply-To: <217218@nixpkgs.nixlore.dev>
-References: <217218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml: remove spaceTimeSupport after 4.12
+Date: Mon, 20 Feb 2023 09:14:17 +0000
+Message-ID: <217183.merged.1676884457@nixpkgs.nixlore.dev>
+In-Reply-To: <217183@nixpkgs.nixlore.dev>
+References: <217183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217218#pullrequestreview-1305331725
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217183
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks OK to me, and `pkgsi686Linux.linux` builds again.  (Default x86_64 NixOS suffices for that, by the way.)
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Merged into master as ff3802ebf416645ad249eec968dbd5ce33748386.
