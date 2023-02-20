@@ -1,18 +1,19 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkYarnPackage: fix uncopied resolutions field
-Date: Mon, 20 Feb 2023 16:34:57 +0000
-Message-ID: <214952.c1437289925@nixpkgs.nixlore.dev>
-In-Reply-To: <214952@nixpkgs.nixlore.dev>
-References: <214952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] playwright: 1.27.1 -> 1.31.1
+Date: Mon, 20 Feb 2023 23:54:55 +0000
+Message-ID: <214939.c1437676746@nixpkgs.nixlore.dev>
+In-Reply-To: <214939@nixpkgs.nixlore.dev>
+References: <214939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214952#issuecomment-1437289925
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214939#issuecomment-1437676746
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 thanks for alerting me. This package was not added by me, nor `mkYarnPackage`, I'm merely fixing a bug there. Or am I missing something and my changes add IFD?
+I agree. For the record, it might be possible to extract the information [from here](https://github.com/microsoft/playwright/blob/main/browser_patches/firefox/UPSTREAM_CONFIG.sh), but this is still no guarantee that the result will work as expected.
 
-What's the impact for my PR?
-I'm all for fixing the IFD issue, but I'd be sad if it blocked this PR, which fixes a bug that is hard to fix on your own.
+Accordingly we should remove firefox from the derivation and only enable chromium as this is the only browser that currently works.
+
+Still - I have no idea what the situation on darwin is as the derivation looks completely different. @SuperSandro2000 have you tested your initial work on darwin?
