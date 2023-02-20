@@ -1,40 +1,109 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mlxtend: fix tests
-Date: Mon, 20 Feb 2023 06:55:35 +0000
-Message-ID: <217278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mlxtend: fix test configuration
+Date: Mon, 20 Feb 2023 06:55:36 +0000
+Message-ID: <217278.patch.358b60c804af@nixpkgs.nixlore.dev>
+In-Reply-To: <217278@nixpkgs.nixlore.dev>
+References: <217278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217278/commits/358b60c804af0fc3cfa497126d4d78215092588f
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updated the pytest configuration & added missing dependencies to fix the mlxtend build.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217278
-base-commit: 5a1dc8acd977ff3dccd1328b7c4a6995429a656b
+ .../python-modules/mlxtend/default.nix        | 55 +++++++++++++------
+ 1 file changed, 37 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mlxtend/default.nix b/pkgs/development/python-modules/mlxtend/default.nix
+index d8b2a5212eef..1043b472dc8d 100644
+--- a/pkgs/development/python-modules/mlxtend/default.nix
++++ b/pkgs/development/python-modules/mlxtend/default.nix
+@@ -1,20 +1,20 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, isPy27
+ , pytestCheckHook
+-, scipy
++, joblib
++, keras
++, matplotlib
+ , numpy
+-, scikit-learn
+ , pandas
+-, matplotlib
+-, joblib
++, scikit-learn
++, scipy
++, tensorflow
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "mlxtend";
+   version = "0.21.0";
+-  disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+     owner = "rasbt";
+@@ -24,28 +24,47 @@ buildPythonPackage rec {
+   };
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+-  # image tests download files over the network
+-  pytestFlagsArray = [ "-sv" "--ignore=mlxtend/image" ];
+-  # Fixed in master, but failing in release version
+-  # see: https://github.com/rasbt/mlxtend/pull/721
+-  disabledTests = [ "test_variance_explained_ratio" ];
++  pytestFlagsArray = [ "-sv" ];
++  disabledTestPaths = [
++    # tests download files over the network
++    "mlxtend/image"
++    "mlxtend/evaluate/tests/test_feature_importance.py"
++    # tests that import deprecated sklearn datasets
++    "mlxtend/evaluate/f_test.py"
++    "mlxtend/feature_selection/tests/test_column_selector.py"
++    "mlxtend/feature_selection/tests/test_exhaustive_feature_selector.py"
++    "mlxtend/feature_selection/tests/test_sequential_feature_selector.py"
++    "mlxtend/feature_selection/tests/test_sequential_feature_selector_feature_groups.py"
++  ];
++  disabledTests = [
++    # Fixed in master, but failing in release version
++    # see: https://github.com/rasbt/mlxtend/pull/721
++    "test_variance_explained_ratio"
++
++    # Unmaintained - TypeError: LinearRegression.__init__() got an unexpected keyword argument 'normalize'
++    "test_sparsedataframe_notzero_column"
++    "test_multivariate_class"
++  ];
+ 
+   propagatedBuildInputs = [
+-    scipy
++    joblib
++    matplotlib
+     numpy
+-    scikit-learn
+     pandas
+-    matplotlib
+-    joblib
++    scikit-learn
++    scipy
++  ];
++
++  checkInputs = [
++    keras
++    tensorflow
+   ];
+ 
+   meta = with lib; {
+     description = "A library of Python tools and extensions for data science";
+     homepage = "https://github.com/rasbt/mlxtend";
+-    license= licenses.bsd3;
++    license = licenses.bsd3;
+     maintainers = with maintainers; [ evax ];
+     platforms = platforms.unix;
+-    # incompatible with nixpkgs scikit-learn version
+-    broken = true;
+   };
+ }
