@@ -1,62 +1,38 @@
-From: "RodneyBrown" <RodneyBrown@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pkgs.gnomeExtensions.bing-wallpaper-changer missing deps
-Date: Mon, 20 Feb 2023 14:05:55 +0000
-Message-ID: <217316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Remove bqn mode
+Date: Mon, 20 Feb 2023 14:06:40 +0000
+Message-ID: <217317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217316
-X-GitHub-Login: RodneyBrown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217317
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After installing and activating the Bing Wallpaper Gnome extension, it mostly works but the settings GUI throws the following error:
+###### Description of changes
 
-The settings of extension BingWallpaper@ineffable-gmail.com had an error:
-```
-Error: Requiring Soup, version 2.4: Typelib file for namespace 'Soup', version '2.4' not found
-```
-Stack trace:
-```
-@/etc/profiles/per-user/rbrown/share/gnome-shell/extensions/BingWallpaper@ineffable-gmail.com/prefs.js:12:48
-_init@resource:///org/gnome/Shell/Extensions/js/extensionPrefsDialog.js:23:33
-ExtensionPrefsDialog@resource:///org/gnome/Shell/Extensions/js/extensionPrefsDialog.js:10:4
-OpenExtensionPrefsAsync@resource:///org/gnome/Shell/Extensions/js/extensionsService.js:124:33
-async*_handleMethodCall@resource:///org/gnome/gjs/modules/core/overrides/Gio.js:368:35
-_wrapJSObject/<@resource:///org/gnome/gjs/modules/core/overrides/Gio.js:401:34
-run@resource:///org/gnome/Shell/Extensions/js/dbusService.js:186:20
-main@resource:///org/gnome/Shell/Extensions/js/main.js:22:13
-run@resource:///org/gnome/gjs/modules/script/package.js:206:19
-start@resource:///org/gnome/gjs/modules/script/package.js:190:8
-@/nix/store/c67yk7q7wzihbnwjarmaw0fwy4pj950h-gnome-shell-43.2/share/gnome-shell/.org.gnome.Shell.Extensions-wrapped:7:17
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install the package
-2. Activate the extension
-3. Attempt to access the extensions settings
+###### Things done
 
-### Expected behavior
-The settings GUI for the extension should appear
-
-### Additional context
-This seems to only be an issue in NixOS.  I've used this extension in Fedora and other Linux distros without issue.
-
-Seems to be very similar to #141937
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.12, NixOS, 22.11 (Raccoon), 22.11.20230219.0cf4274`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `"home-manager-22.11.tar.gz, nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/217316
+GitHub: https://github.com/NixOS/nixpkgs/pull/217317
+base-commit: fbb9bb536d12ddcac39255df9ece19f88e1710eb
