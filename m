@@ -1,89 +1,92 @@
-From: "iivvaannxx" <iivvaannxx@users.noreply.github.com>
+From: "alejandro-angulo" <alejandro-angulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `nix eval` fails on a very simple example expression of the runCommand builder.
-Date: Mon, 20 Feb 2023 17:58:20 +0000
-Message-ID: <217340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ldb: copy cross fix from tevent
+Date: Mon, 20 Feb 2023 18:02:16 +0000
+Message-ID: <217341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217340
-X-GitHub-Login: iivvaannxx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217341
+X-GitHub-Login: alejandro-angulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I am new to NIxOS. I was experimenting a little with some Nix commands, in this case the `nix eval` command. I was trying to execute a very simple expression which i found on this [Nix guide](https://ryantm.github.io/nixpkgs/builders/trivial-builders/) about how to use the `runCommand` function. The expression is the example given in the guide, I have this in a `test.nix` file:
-```nix
-let 
+###### Description of changes
 
-    # Import the Nixpkgs package set
-    nixpkgs = import <nixpkgs> {};
+There's an issue with building for 32 bit targets on a 64 bit host.
 
-in {
+The following commands failed for me on an `x86_64` host:
 
-    # Define a new derivation
-    my-example = nixpkgs.runCommand "my-example" {} ''
-        echo My example command is running
+- `nix build .#pkgsCross.raspberryPi.ldb`
+- `nix build .#pkgsCross.gnu32.ldb`
 
-        mkdir $out
+I can't test at the moment but I think the same issue would be encountered on an `aarch64` host.
 
-        echo I can write data to the Nix store > $out/message
-
-        echo I can also run basic commands like:
-
-        echo ls
-        ls
-
-        echo whoami
-        whoami
-
-        echo date
-        date
-    '';
-}
-
+Saw the following on my failed builds
 ```
-Then, when I run `nix eval -f test.nix` or `nix-instantiate --eval --strict test.nix` I receive the following error:
+Testing pyembed configuration: Could not build a python embedded interpreter
 ```
-error: anonymous function at /nix/store/snmvj8cfmdn8s2zrj81w7x7z04i9mhj9-nixos-22.11/nixos/pkgs/build-support/fetchurl/boot.nix:5:1 called with unexpected argument 'postFetch'
-
-       at /nix/store/snmvj8cfmdn8s2zrj81w7x7z04i9mhj9-nixos-22.11/nixos/pkgs/build-support/fetchpatch/default.nix:28:1:
-
-           27| in
-           28| lib.throwIfNot (excludes == [] || includes == [])
-             | ^
-           29|   "fetchpatch: cannot use excludes and includes simultaneously"
-(use '--show-trace' to show detailed location information)
+I dug into the config log and this seemed to be cause of the issue:
 ```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Copy the code snippet into a file and name it `whatevername.nix`.
-2. Run `nix eval -f whatevername.nix` and see the error.
-
-### Expected behavior
-I don't know exactly what should happen but I think that I should get the path of the resulting derivation to the nix store.
-
-### Screenshots
-![image](https://user-images.githubusercontent.com/47715589/220172272-bc7d2ab2-0d2b-4a48-a0a3-181951a048c7.png)
-
-### Additional context
-I spent quite some time searching for anything or anyone who had the same problem but the closest thing that I found was an issue from almost 3 years ago [#100863](https://github.com/NixOS/nixpkgs/issues/100863). As I just jumped into NixOS about only a week ago, I apologize if it's some kind of trivial issue or if it's someway my fault.
-
-### Notify maintainers
-Didn't find any maintainers. Not sure if I looked in the [right place](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/trivial-builders.nix) though.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.94, NixOS, 22.11 (Raccoon), 22.11.20230217.de5448d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(ivan): `"home-manager-22.11.tar.gz"`
- - channels(root): `"nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+['armv6l-unknown-linux-gnueabihf-gcc', '-MMD', '-D_GNU_SOURCE=1', '-D_XOPEN_SOURCE_EXTENDED=1', '-g', '-fwrapv', '-O3',
+ '-I/nix/store/0pyymzxf7n0fzpaqnvwv92ab72v3jq8d-python3-3.10.9/include/python3.10', '-I/nix/store/kaiinm7cjirmv4zd3pdqa
+r23rsypfqlh-libxcrypt-4.4.33/include', '-DNDEBUG', '../../test.c', '-c', '-o/build/ldb-2.6.1/bin/.conf_check_59d3a0a5b9
+6e327858e281d280fec4ed/testbuild/default/test.c.1.o']
+err: In file included from /nix/store/0pyymzxf7n0fzpaqnvwv92ab72v3jq8d-python3-3.10.9/include/python3.10/Python.h:8,
+                 from ../../test.c:432:
+/nix/store/0pyymzxf7n0fzpaqnvwv92ab72v3jq8d-python3-3.10.9/include/python3.10/pyconfig.h:1480: warning: "SIZEOF_LONG" r
+edefined
+ 1480 | #define SIZEOF_LONG 8
+      |
+../../test.c:154: note: this is the location of the previous definition
+  154 | #define SIZEOF_LONG 4
+      |
+/nix/store/0pyymzxf7n0fzpaqnvwv92ab72v3jq8d-python3-3.10.9/include/python3.10/pyconfig.h:1504: warning: "SIZEOF_SIZE_T"
+ redefined
+ 1504 | #define SIZEOF_SIZE_T 8
+      |
+../../test.c:156: note: this is the location of the previous definition
+  156 | #define SIZEOF_SIZE_T 4
+      |
+/nix/store/0pyymzxf7n0fzpaqnvwv92ab72v3jq8d-python3-3.10.9/include/python3.10/pyconfig.h:1507: warning: "SIZEOF_TIME_T" redefined
+ 1507 | #define SIZEOF_TIME_T 8
+      |
+../../test.c:170: note: this is the location of the previous definition
+  170 | #define SIZEOF_TIME_T 4
+      |
+/nix/store/0pyymzxf7n0fzpaqnvwv92ab72v3jq8d-python3-3.10.9/include/python3.10/pyconfig.h:1513: warning: "SIZEOF_VOID_P" redefined
+ 1513 | #define SIZEOF_VOID_P 8
+      |
+../../test.c:166: note: this is the location of the previous definition
+  166 | #define SIZEOF_VOID_P 4
+      |
+In file included from /nix/store/0pyymzxf7n0fzpaqnvwv92ab72v3jq8d-python3-3.10.9/include/python3.10/Python.h:50:
+/nix/store/0pyymzxf7n0fzpaqnvwv92ab72v3jq8d-python3-3.10.9/include/python3.10/pyport.h:746:2: error: #error "LONG_BIT definition appears wrong for platform (bad gcc/glibc config?)."
+  746 | #error "LONG_BIT definition appears wrong for platform (bad gcc/glibc config?)."
+      |  ^~~~~
 ```
+I'm gonna be honest I don't quite understand what setting `PYTHON_CONFIG` does so I'd appreciate if someone more knowledgeable could chime in with an explanation. I _think_ what ends up happening here is that by setting `PYTHON_CONFIG` we guarantee to use the python defined in `buildInputs` instead of the python defined in `nativeBuildInputs`. I'm out of my depth here so I could be way off in my explanation.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/217340
+GitHub: https://github.com/NixOS/nixpkgs/pull/217341
+base-commit: 91625cdce9ae647452569a9bd3ce893386a06acf
