@@ -1,43 +1,29 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] golangci-lint: 1.51.1 -> 1.51.2
-Date: Mon, 20 Feb 2023 17:02:02 +0000
-Message-ID: <217334.patch.5455a9deb2d6@nixpkgs.nixlore.dev>
-In-Reply-To: <217334@nixpkgs.nixlore.dev>
-References: <217334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigmod: init at 90
+Date: Mon, 20 Feb 2023 17:04:25 +0000
+Message-ID: <217229.rc1112187876@nixpkgs.nixlore.dev>
+In-Reply-To: <217229.rc1112149661@nixpkgs.nixlore.dev>
+References: <217229@nixpkgs.nixlore.dev> <217229.rc1112149661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217334/commits/5455a9deb2d650f6d1d25c6095c30e74c06fdaa8
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217229#discussion_r1112187876
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/golangci/golangci-lint/compare/v1.51.1...v1.51.2
----
- pkgs/development/tools/golangci-lint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/zigmod/default.nix b/pkgs/development/tools/zigmod/default.nix
+> @@ -0,0 +1,163 @@
+> [...]
+> +      sha256 = "sha256-xMgdOKwWqBmw7avcioqQQrrPU1MjzlBMtNjqPfOEtDQ=";
+> +    }
+> +    {
+> +      url = "https://github.com/yaml/libyaml";
+> +      rev = "2c891fc7a770e8ba2fec34fc6b545c672beb37e6";
+> +      sha256 = "sha256-S7PnooyfyAsIiRAlEPGYkgkVACGaBaCItuqOwrq2+qM=";
+> +    }
+> +  ];
 
-diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
-index f3a54a83a636..b3d122043678 100644
---- a/pkgs/development/tools/golangci-lint/default.nix
-+++ b/pkgs/development/tools/golangci-lint/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "golangci-lint";
--  version = "1.51.1";
-+  version = "1.51.2";
- 
-   src = fetchFromGitHub {
-     owner = "golangci";
-     repo = "golangci-lint";
-     rev = "v${version}";
--    hash = "sha256-BkkC23dO40gnEQ6sJcbLR2UzdigMrta2+NnZA2bk3E8=";
-+    hash = "sha256-F2rkVZ5ia9/wyTw1WIeizFnuaHoS2A8VzVOGDcshy64=";
-   };
- 
--  vendorHash = "sha256-CS9Z3nvOleKTYjw89IKybsUI33w0If/mYDUpQHLO58U=";
-+  vendorHash = "sha256-JO/mRJB3gRTtBj6pW1267/xXUtalTJo0p3q5e34vqTs=";
- 
-   doCheck = false;
- 
+Basically, implementing a vendoring mechanism (similar to that of Cargo) for packages that use Zigmod either inside `nixpkgs` or in Zigmod itself. Since Zigmod is a third-party package manager, and there is an official one [in the works](https://github.com/ziglang/zig/pull/14265), I'm not sure how practical it would be to create one right now.
+
+Unless someone is really eager to start adding packages to `nixpkgs` that use Zigmod.
