@@ -1,39 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RodneyBrown" <RodneyBrown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prospector: 1.8.4 -> 1.9.0
-Date: Mon, 20 Feb 2023 14:04:30 +0000
-Message-ID: <217315.patch.e12c28553181@nixpkgs.nixlore.dev>
-In-Reply-To: <217315@nixpkgs.nixlore.dev>
-References: <217315@nixpkgs.nixlore.dev>
+Subject: pkgs.gnomeExtensions.bing-wallpaper-changer missing deps
+Date: Mon, 20 Feb 2023 14:05:55 +0000
+Message-ID: <217316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217315/commits/e12c28553181183686812f0c58e7464807e1008b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217316
+X-GitHub-Login: RodneyBrown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/prospector/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+After installing and activating the Bing Wallpaper Gnome extension, it mostly works but the settings GUI throws the following error:
 
-diff --git a/pkgs/development/tools/prospector/default.nix b/pkgs/development/tools/prospector/default.nix
-index e53760f54afa..598b2570600e 100644
---- a/pkgs/development/tools/prospector/default.nix
-+++ b/pkgs/development/tools/prospector/default.nix
-@@ -9,14 +9,14 @@ in
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "prospector";
--  version = "1.8.4";
-+  version = "1.9.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "PyCQA";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-g7tyn6pj5I/+b28wIitqDapR5ffk1xDEAtcYs2TpIUk=";
-+    hash = "sha256-94JGKX91d2kul+KMYohga9KCOj6RN/YKpD8e4nWSOOM=";
-   };
- 
-   pythonRelaxDeps = [
+The settings of extension BingWallpaper@ineffable-gmail.com had an error:
+```
+Error: Requiring Soup, version 2.4: Typelib file for namespace 'Soup', version '2.4' not found
+```
+Stack trace:
+```
+@/etc/profiles/per-user/rbrown/share/gnome-shell/extensions/BingWallpaper@ineffable-gmail.com/prefs.js:12:48
+_init@resource:///org/gnome/Shell/Extensions/js/extensionPrefsDialog.js:23:33
+ExtensionPrefsDialog@resource:///org/gnome/Shell/Extensions/js/extensionPrefsDialog.js:10:4
+OpenExtensionPrefsAsync@resource:///org/gnome/Shell/Extensions/js/extensionsService.js:124:33
+async*_handleMethodCall@resource:///org/gnome/gjs/modules/core/overrides/Gio.js:368:35
+_wrapJSObject/<@resource:///org/gnome/gjs/modules/core/overrides/Gio.js:401:34
+run@resource:///org/gnome/Shell/Extensions/js/dbusService.js:186:20
+main@resource:///org/gnome/Shell/Extensions/js/main.js:22:13
+run@resource:///org/gnome/gjs/modules/script/package.js:206:19
+start@resource:///org/gnome/gjs/modules/script/package.js:190:8
+@/nix/store/c67yk7q7wzihbnwjarmaw0fwy4pj950h-gnome-shell-43.2/share/gnome-shell/.org.gnome.Shell.Extensions-wrapped:7:17
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install the package
+2. Activate the extension
+3. Attempt to access the extensions settings
+
+### Expected behavior
+The settings GUI for the extension should appear
+
+### Additional context
+This seems to only be an issue in NixOS.  I've used this extension in Fedora and other Linux distros without issue.
+
+Seems to be very similar to #141937
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.12, NixOS, 22.11 (Raccoon), 22.11.20230219.0cf4274`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"home-manager-22.11.tar.gz, nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/217316
