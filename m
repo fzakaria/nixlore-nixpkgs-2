@@ -1,113 +1,110 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] nixos-render-docs: check book structure
-Date: Mon, 20 Feb 2023 18:06:19 +0000
-Message-ID: <217342.patch.768794d6c11b@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] nixos-render-docs: allow for options in include blocks
+Date: Mon, 20 Feb 2023 18:06:20 +0000
+Message-ID: <217342.patch.23dc31a9755c@nixpkgs.nixlore.dev>
 In-Reply-To: <217342@nixpkgs.nixlore.dev>
 References: <217342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217342/commits/768794d6c11b5e37f954405a3f03d63ef45897f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217342/commits/23dc31a9755cf34a2040fe574798c09d1c857df0
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-text content in the toplevel file of a book will not render properly.
-the first proper element will be a preface, part, or chapter anyway, and
-those require includes to produce.
-
-parts do not currently allow headings in the part file itself, but
-that's mainly a renderer limitation. we can add support for headings in
-part intros when we need them
-
-in all other cases includes must be followed by either another include,
-a heading, or end of file. text content could not be properly linked to
-from a TOC without a preceding heading.
+while docbook relies on external chunk-toc info to do chunking of the
+rendered manual we have nothing of the sort for html. there it seems
+easiest to add annotations to blocks to create new chunks. such
+annotations could be extended to docbook to create the chunk-toc instead
+of passing it in externally, but with docbook on the way out that seems
+like a waste of effort.
 ---
- .../src/nixos_render_docs/manual.py           |  6 +--
- .../src/nixos_render_docs/manual_structure.py | 43 ++++++++++++++++++-
- 2 files changed, 45 insertions(+), 4 deletions(-)
+ .../src/nixos_render_docs/manual.py           | 36 +++++++++++++++----
+ 1 file changed, 30 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual.py
-index 7e1923f35ec4..858ecad9c11a 100644
+index 858ecad9c11a..8d7bf4a102f3 100644
 --- a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual.py
 +++ b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual.py
-@@ -12,7 +12,7 @@ from markdown_it.token import Token
+@@ -4,7 +4,7 @@ import json
+ from abc import abstractmethod
+ from collections.abc import Mapping, Sequence
+ from pathlib import Path
+-from typing import Any, cast, Generic, get_args, NamedTuple, Optional, Union
++from typing import Any, cast, ClassVar, Generic, get_args, NamedTuple, Optional, Union
+ from xml.sax.saxutils import escape, quoteattr
  
- from . import md, options
- from .docbook import DocBookRenderer, Heading
--from .manual_structure import check_titles, FragmentType, TocEntryType
-+from .manual_structure import check_structure, FragmentType, is_include, TocEntryType
+ import markdown_it
+@@ -16,6 +16,14 @@ from .manual_structure import check_structure, FragmentType, is_include, TocEntr
  from .md import Converter
  
  class BaseConverter(Converter[md.TR], Generic[md.TR]):
-@@ -30,9 +30,9 @@ class BaseConverter(Converter[md.TR], Generic[md.TR]):
++    # per-converter configuration for ns:arg=value arguments to include blocks, following
++    # the include type. html converters need something like this to support chunking, or
++    # another external method like the chunktocs docbook uses (but block options seem like
++    # a much nicer of doing this).
++    INCLUDE_ARGS_NS: ClassVar[str]
++    INCLUDE_FRAGMENT_ALLOWED_ARGS: ClassVar[set[str]] = set()
++    INCLUDE_OPTIONS_ALLOWED_ARGS: ClassVar[set[str]] = set()
++
+     _base_paths: list[Path]
+     _current_type: list[TocEntryType]
  
-     def _parse(self, src: str) -> list[Token]:
-         tokens = super()._parse(src)
--        check_titles(self._current_type[-1], tokens)
-+        check_structure(self._current_type[-1], tokens)
+@@ -34,21 +42,35 @@ class BaseConverter(Converter[md.TR], Generic[md.TR]):
          for token in tokens:
--            if token.type != "fence" or not token.info.startswith("{=include=} "):
-+            if not is_include(token):
+             if not is_include(token):
                  continue
-             typ = token.info[12:].strip()
+-            typ = token.info[12:].strip()
++            directive = token.info[12:].split()
++            if not directive:
++                continue
++            args = { k: v for k, _sep, v in map(lambda s: s.partition('='), directive[1:]) }
++            typ = directive[0]
              if typ == 'options':
-diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual_structure.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual_structure.py
-index 32b6287b34ad..93a8ecc3f935 100644
---- a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual_structure.py
-+++ b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual_structure.py
-@@ -8,7 +8,41 @@ FragmentType = Literal['preface', 'part', 'chapter', 'section', 'appendix']
- # in the TOC all fragments are allowed, plus the all-encompassing book.
- TocEntryType = Literal['book', 'preface', 'part', 'chapter', 'section', 'appendix']
+                 token.type = 'included_options'
+-                self._parse_options(token)
++                self._process_include_args(token, args, self.INCLUDE_OPTIONS_ALLOWED_ARGS)
++                self._parse_options(token, args)
+             else:
+                 fragment_type = typ.removesuffix('s')
+                 if fragment_type not in get_args(FragmentType):
+                     raise RuntimeError(f"unsupported structural include type '{typ}'")
+                 self._current_type.append(cast(FragmentType, fragment_type))
+                 token.type = 'included_' + typ
+-                self._parse_included_blocks(token)
++                self._process_include_args(token, args, self.INCLUDE_FRAGMENT_ALLOWED_ARGS)
++                self._parse_included_blocks(token, args)
+                 self._current_type.pop()
+         return tokens
  
--def check_titles(kind: TocEntryType, tokens: Sequence[Token]) -> None:
-+def is_include(token: Token) -> bool:
-+    return token.type == "fence" and token.info.startswith("{=include=} ")
-+
-+# toplevel file must contain only the title headings and includes, anything else
-+# would cause strange rendering.
-+def _check_book_structure(tokens: Sequence[Token]) -> None:
-+    for token in tokens[6:]:
-+        if not is_include(token):
+-    def _parse_included_blocks(self, token: Token) -> None:
++    def _process_include_args(self, token: Token, args: dict[str, str], allowed: set[str]) -> None:
++        ns = self.INCLUDE_ARGS_NS + ":"
++        args = { k[len(ns):]: v for k, v in args.items() if k.startswith(ns) }
++        if unknown := set(args.keys()) - allowed:
 +            assert token.map
-+            raise RuntimeError(f"unexpected content in line {token.map[0] + 1}, "
-+                               "expected structural include")
++            raise RuntimeError(f"unrecognized include argument in line {token.map[0] + 1}", unknown)
++        token.meta['include-args'] = args
 +
-+# much like books, parts may not contain headings other than their title heading.
-+# this is a limitation of the current renderers that do not handle this case well
-+# even though it is supported in docbook (and probably supportable anywhere else).
-+def _check_part_structure(tokens: Sequence[Token]) -> None:
-+    _check_fragment_structure(tokens)
-+    for token in tokens[3:]:
-+        if token.type == 'heading_open':
-+            assert token.map
-+            raise RuntimeError(f"unexpected heading in line {token.map[0] + 1}")
++    def _parse_included_blocks(self, token: Token, block_args: dict[str, str]) -> None:
+         assert token.map
+         included = token.meta['included'] = []
+         for (lnum, line) in enumerate(token.content.splitlines(), token.map[0] + 2):
+@@ -65,7 +87,7 @@ class BaseConverter(Converter[md.TR], Generic[md.TR]):
+             except Exception as e:
+                 raise RuntimeError(f"processing included file {path} from line {lnum}") from e
+ 
+-    def _parse_options(self, token: Token) -> None:
++    def _parse_options(self, token: Token, block_args: dict[str, str]) -> None:
+         assert token.map
+ 
+         items = {}
+@@ -176,6 +198,8 @@ class ManualDocBookRenderer(DocBookRenderer):
+         return f"<programlisting{info}>\n{escape(token.content)}</programlisting>"
+ 
+ class DocBookConverter(BaseConverter[ManualDocBookRenderer]):
++    INCLUDE_ARGS_NS = "docbook"
 +
-+# two include blocks must either be adjacent or separated by a heading, otherwise
-+# we cannot generate a correct TOC (since there'd be nothing to link to between
-+# the two includes).
-+def _check_fragment_structure(tokens: Sequence[Token]) -> None:
-+    for i, token in enumerate(tokens):
-+        if is_include(token) \
-+           and i + 1 < len(tokens) \
-+           and not (is_include(tokens[i + 1]) or tokens[i + 1].type == 'heading_open'):
-+            assert token.map
-+            raise RuntimeError(f"unexpected content in line {token.map[0] + 1}, "
-+                               "expected heading or structural include")
-+
-+def check_structure(kind: TocEntryType, tokens: Sequence[Token]) -> None:
-     wanted = { 'h1': 'title' }
-     wanted |= { 'h2': 'subtitle' } if kind == 'book' else {}
-     for (i, (tag, role)) in enumerate(wanted.items()):
-@@ -46,3 +80,10 @@ def check_titles(kind: TocEntryType, tokens: Sequence[Token]) -> None:
-             raise RuntimeError(f"heading in line {token.map[0] + 1} skips one or more heading levels, "
-                                "which is currently not allowed")
-         last_heading_level = level
-+
-+    if kind == 'book':
-+        _check_book_structure(tokens)
-+    elif kind == 'part':
-+        _check_part_structure(tokens)
-+    else:
-+        _check_fragment_structure(tokens)
+     def __init__(self, manpage_urls: Mapping[str, str], revision: str):
+         super().__init__()
+         self._renderer = ManualDocBookRenderer('book', revision, manpage_urls)
