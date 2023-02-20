@@ -1,26 +1,40 @@
-From: "jradxl" <jradxl@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: VirtualBox Guest Additions 7.0.6
-Date: Mon, 20 Feb 2023 20:58:59 +0000
-Message-ID: <217358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cuda-samples: init 11.8
+Date: Mon, 20 Feb 2023 21:00:07 +0000
+Message-ID: <217359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217358
-X-GitHub-Login: jradxl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217359
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After installing the latest stable NixOs into Virtualbox as a Guest, I find that the default Guest Additions version provided by Nixpkgs is 6.1.40, which does in fact work but now old.
+###### Description of changes
 
-Surely there should be the Nix equivalent of mounting the Guest Additions CD and running VBoxLinuxAdditions.run
+Adds hash for 11.8 tag of CUDA samples.
 
-Such as shown in this Gist
-https://gist.github.com/cleverca22/85f6d2cd680139f7c6c8b6c2844cb132
+###### Things done
 
-But this is out of date and I am not skilled enough to revise it.
-Can nixpkgs incorporate a generic way for a new user to NixOs bring the Guest Additions to the version of VBox in use?
-
-Or is there some other method?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/217358
+GitHub: https://github.com/NixOS/nixpkgs/pull/217359
+base-commit: dde4603b489f5f8877942f6f6931ca839844e6e7
