@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wiki-js: 2.5.296 -> 2.5.297
-Date: Mon, 20 Feb 2023 21:03:34 +0000
-Message-ID: <217361.patch.02d0a6deddec@nixpkgs.nixlore.dev>
-In-Reply-To: <217361@nixpkgs.nixlore.dev>
-References: <217361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.18.3 -> 1.18.4
+Date: Mon, 20 Feb 2023 21:03:35 +0000
+Message-ID: <217319.merged.1676927015@nixpkgs.nixlore.dev>
+In-Reply-To: <217319@nixpkgs.nixlore.dev>
+References: <217319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217361/commits/02d0a6deddecbf18820acff99742709284004a1c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217319
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 93218068b2620cee8afcdb28bdf05dfa5a03c1cd)
----
- pkgs/servers/web-apps/wiki-js/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/web-apps/wiki-js/default.nix b/pkgs/servers/web-apps/wiki-js/default.nix
-index 17714ada38cc..cf1167798dd6 100644
---- a/pkgs/servers/web-apps/wiki-js/default.nix
-+++ b/pkgs/servers/web-apps/wiki-js/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wiki-js";
--  version = "2.5.296";
-+  version = "2.5.297";
- 
-   src = fetchurl {
-     url = "https://github.com/Requarks/wiki/releases/download/v${version}/${pname}.tar.gz";
--    sha256 = "sha256-05rGNKL7K4FgEUXH34jl9h4diCdwFRY98qDO+w9B52s=";
-+    sha256 = "sha256-58TAlioeBjNYRk2Ku6kFxHLffcDq3HwlqklqBkEIhLM=";
-   };
- 
-   sourceRoot = ".";
+Merged into master as ae71193b88a9fe7731c76e005331cdfc95d47956.
