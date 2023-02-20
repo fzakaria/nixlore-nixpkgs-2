@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] home-assistant: Load optional deps from PYTHONPATH
-Date: Mon, 20 Feb 2023 17:43:48 +0000
-Message-ID: <217089.rc1112214358@nixpkgs.nixlore.dev>
+Date: Mon, 20 Feb 2023 17:45:54 +0000
+Message-ID: <217089.rc1112215601@nixpkgs.nixlore.dev>
 In-Reply-To: <217089.rc1112188249@nixpkgs.nixlore.dev>
 References: <217089@nixpkgs.nixlore.dev> <217089.rc1112188249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217089#discussion_r1112214358
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217089#discussion_r1112215601
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        assert "ERROR" not in output_log
 > +        output_log = hass.fail("grep -q ERROR '${configDir}/home-assistant.log'")
 
-> Can't we get the same information from the journal?
-
-Yes that sounds like the better option.
+Great, applied that in the latest version.
