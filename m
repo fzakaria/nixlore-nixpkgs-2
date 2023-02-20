@@ -1,23 +1,21 @@
-From: "zaporter" <zaporter@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] pithos: add gdk-pixbuf2.0 dependency, update maintainers
-Date: Mon, 20 Feb 2023 05:19:46 +0000
-Message-ID: <217273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: fix incorrect Matrix for toastal
+Date: Mon, 20 Feb 2023 05:23:44 +0000
+Message-ID: <217274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217273
-X-GitHub-Login: zaporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217274
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ###### Description of changes
 
-This updates pithos to use gdk-pixbuf2.0. Without this package, pithos crashes when trying to load album art (on x11 and wayland). This commit also sets myself as the maintainer. I reached out to the previous maintainer (obadz) over email and he says that he has not used pithos in around 5 years and that the package also crashes on his system. I am a big fan of the pithos project and would be interested in helping to maintain this package.
-
 ###### Things done
 
 - Built on platform(s)
-  - [X] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -28,13 +26,13 @@ This updates pithos to use gdk-pixbuf2.0. Without this package, pithos crashes w
   - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
   - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
 - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
 - [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217273
-base-commit: 5fcb8660ddddb1ec92ebcfa048f7ef4f11260a27
+GitHub: https://github.com/NixOS/nixpkgs/pull/217274
+base-commit: 8545b2b098933a331f9c08d1c62c08af33b74fae
