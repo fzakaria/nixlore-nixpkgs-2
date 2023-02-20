@@ -1,34 +1,38 @@
-From: "ajs124" <git@ajs124.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-support/vm/deb/deb-closure: quote generated urls
-Date: Mon, 20 Feb 2023 00:40:40 +0000
-Message-ID: <217256.patch.3f8ad50f9afc@nixpkgs.nixlore.dev>
-In-Reply-To: <217256@nixpkgs.nixlore.dev>
-References: <217256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse.plugins.matrix-synapse-ldap3: 0.1.5 -> 0.2.2
+Date: Mon, 20 Feb 2023 00:42:04 +0000
+Message-ID: <217257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217256/commits/3f8ad50f9afc077784c260f0e3c948c926f0d402
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217257
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise, eval fails when the experimental no-url-literals feature is activated
+###### Description of changes
 
-unquoted urls are discouraged after https://github.com/NixOS/rfcs/pull/45
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/vm/deb/deb-closure.pl | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/vm/deb/deb-closure.pl b/pkgs/build-support/vm/deb/deb-closure.pl
-index fe23025df1d8..2d331e18dfeb 100644
---- a/pkgs/build-support/vm/deb/deb-closure.pl
-+++ b/pkgs/build-support/vm/deb/deb-closure.pl
-@@ -156,7 +156,7 @@ foreach my $pkgName (@order) {
-     $cleanedName =~ s/~//g;
- 
-     print "    (fetchurl {\n";
--    print "      url = $urlPrefix/$cdata->{Filename};\n";
-+    print "      url = \"$urlPrefix/$cdata->{Filename}\";\n";
-     print "      sha256 = \"$cdata->{SHA256}\";\n";
-     print "      name = \"$cleanedName\";\n" if $cleanedName ne $origName;
-     print "    })\n";
+GitHub: https://github.com/NixOS/nixpkgs/pull/217257
+base-commit: f7e98223c28a3cb42fc9cc36898fbad8ccbd79a5
