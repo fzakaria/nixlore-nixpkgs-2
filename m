@@ -1,24 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wezterm: fix build against rust 1.67, remove outdated checkFlags
-Date: Mon, 20 Feb 2023 14:51:20 +0000
-Message-ID: <216973.rc1112049453@nixpkgs.nixlore.dev>
-In-Reply-To: <216973.rc1111239899@nixpkgs.nixlore.dev>
-References: <216973@nixpkgs.nixlore.dev> <216973.rc1111239899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet-sdk_7: 7.0.102 -> 7.0.200
+Date: Mon, 20 Feb 2023 15:07:02 +0000
+Message-ID: <216963.c1437163908@nixpkgs.nixlore.dev>
+In-Reply-To: <216963@nixpkgs.nixlore.dev>
+References: <216963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216973#discussion_r1112049453
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216963#issuecomment-1437163908
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -204,7 +206,9 @@ in stdenv.mkDerivation rec {
->    passthru = {
->      llvm = llvmShared;
->      inherit llvmPackages;
-> -    tests = { inherit fd; } // lib.optionalAttrs stdenv.hostPlatform.isLinux { inherit firefox thunderbird; };
-> +    tests = {
-> +      inherit fd ripgrep wezterm;
+> > Maybe we should consider waiting for the 7.0.201 update due to this breaking change?
+> 
+> 
+> 
+> I'd rather not skip the security update though. I see the following options:
+> 
+> 
+> 
+> * Update to 7.0.200 (this PR as of now)
+> 
+> * Update to 7.0.103 - this includes the security update but not the breaking change. It would require a change to the update script since it can't update to this version as of now. And then update to 7.0.201 when that one comes out.
+> 
+> * Wait for next month's update
+> 
+> 
+> 
+> I can attempt option 2 later today.
 
-I wanted to say that we don't care if ofborg fails to build firefox/thunderbird if that is a channel blocker.
+Maybe better leave the 7.0.200 version, 7.0.103 is a downgrade and may cause problems.
