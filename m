@@ -1,21 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "joerdav" <joerdav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openmm
-Date: Mon, 20 Feb 2023 14:16:03 +0000
-Message-ID: <216577.c1437091875@nixpkgs.nixlore.dev>
-In-Reply-To: <216577@nixpkgs.nixlore.dev>
-References: <216577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xc: init at 0.0.154
+Date: Mon, 20 Feb 2023 14:49:33 +0000
+Message-ID: <216638.c1437139324@nixpkgs.nixlore.dev>
+In-Reply-To: <216638@nixpkgs.nixlore.dev>
+References: <216638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216577#issuecomment-1437091875
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216638#issuecomment-1437139324
+X-GitHub-Login: joerdav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, it is specifically cb572732360 that breaks it. Not too surprising, its the update from GCC 11 -> GCC 12. The best fix for the moment seems to be to use the GCC 11 until OpenCL and vectorisation problems are resolved. Very much to my surprise
-```nix
-openmm = callPackage ../development/libraries/science/chemistry/openmm {
-    stdenv = gcc11Stdenv;
-  };
-```
-(and all lower gccXStdenv versions) still give me the GCC 12. @markuskowa do you know why this does not work?
+@Zaechus Hey, from your experience how long does it talke for a PR like this to get merged?
