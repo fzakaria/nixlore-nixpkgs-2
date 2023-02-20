@@ -1,17 +1,30 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "gdamjan" <gdamjan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keepassxc: fix build on Darwin, fix test timeout
-Date: Mon, 20 Feb 2023 14:05:55 +0000
-Message-ID: <217000.c1437075676@nixpkgs.nixlore.dev>
-In-Reply-To: <217000@nixpkgs.nixlore.dev>
-References: <217000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] systemd: 252.5 -> 253
+Date: Mon, 20 Feb 2023 14:12:53 +0000
+Message-ID: <216826.c1437086816@nixpkgs.nixlore.dev>
+In-Reply-To: <216826@nixpkgs.nixlore.dev>
+References: <216826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217000#issuecomment-1437075676
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216826#issuecomment-1437086816
+X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately the darwin tests don't even evaluate: `The following builds were skipped because they don't evaluate on aarch64-darwin: keepassxc.passthru.tests` (https://github.com/NixOS/nixpkgs/pull/217000/checks?check_run_id=11441322114)
+A live upgrade (or "switch" in nixos parlance) will need to trigger the udev rules, so lets block the merging of this PR before we investigate how Nixos does that.
 
-Ofborg reports a false success here.
+One of outcomes of the daemon-reexec is the change of boot.mount (for example) to use new style per-partition diskseq symlinks:
+```
+[Mount]
+What=/dev/disk/by-diskseq/1-part1
+Where=/boot
+Type=vfat
+Options=umask=0077,noexec,nosuid,nodev,rw
+```
+this will make subsequent mounting of the boot partition (or the ESP) to fail, because only the new udevd will create those symlinks.
+
+
+ps.
+here's the relevant change in Archlinux
+https://github.com/archlinux/svntogit-packages/commit/cf15dcc297bcef0ce9f2b5566e542b84f75d08d3
