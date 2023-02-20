@@ -1,27 +1,23 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "0xSbock" <0xSbock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigmod: init at 90
-Date: Mon, 20 Feb 2023 16:50:43 +0000
-Message-ID: <217229.rc1112176863@nixpkgs.nixlore.dev>
-In-Reply-To: <217229.rc1112135011@nixpkgs.nixlore.dev>
-References: <217229@nixpkgs.nixlore.dev> <217229.rc1112135011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zammad: 5.1.1 -> 5.3.1
+Date: Mon, 20 Feb 2023 16:50:59 +0000
+Message-ID: <217329.rc1112177105@nixpkgs.nixlore.dev>
+In-Reply-To: <217329.rc1112137353@nixpkgs.nixlore.dev>
+References: <217329@nixpkgs.nixlore.dev> <217329.rc1112137353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217229#discussion_r1112176863
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217329#discussion_r1112177105
+X-GitHub-Login: 0xSbock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/zigmod/default.nix b/pkgs/development/tools/zigmod/default.nix
-> @@ -0,0 +1,163 @@
-> [...]
-> +    }
-> +    {
-> +      url = "https://github.com/ziglibs/known-folders";
-> +      rev = "24845b0103e611c108d6bc334231c464e699742c";
-> +      sha256 = "sha256-xMgdOKwWqBmw7avcioqQQrrPU1MjzlBMtNjqPfOEtDQ=";
-> +    }
-> +    {
-> +      url = "https://github.com/yaml/libyaml";
+> diff --git a/pkgs/applications/networking/misc/zammad/default.nix b/pkgs/applications/networking/misc/zammad/default.nix
+> @@ -94,6 +94,8 @@ let
+>      yarnLock = ./yarn.lock;
+>      yarnNix = ./yarn.nix;
+>      packageJSON = ./package.json;
+> +    #FIXME: packageResolutions should be remove when https://github.com/NixOS/nixpkgs/pull/214952/ is merged
+> +    packageResolutions = (lib.importJSON ./package.json).resolutions;
 
-What do you mean?
+without the `packageResolutions` key this wouldn't build. i wanted to make it easier in the future to remove this line again if it isn't needed anymore. should i refer to the open issue in some other way?
