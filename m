@@ -1,17 +1,19 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outline: fix broken links to public assets
-Date: Mon, 20 Feb 2023 10:23:41 +0000
-Message-ID: <217025.c1436701576@nixpkgs.nixlore.dev>
-In-Reply-To: <217025@nixpkgs.nixlore.dev>
-References: <217025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet-sdk_7: 7.0.102 -> 7.0.200
+Date: Mon, 20 Feb 2023 10:33:04 +0000
+Message-ID: <216963.r1305502415@nixpkgs.nixlore.dev>
+In-Reply-To: <216963@nixpkgs.nixlore.dev>
+References: <216963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217025#issuecomment-1436701576
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216963#pullrequestreview-1305502415
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's go with the symlink option, that was in fact the first way I patched the package for me internally. I wasn't aware that the `public` directory needs this specially placement in the filesystem tree and as such I switch from a symlink to moving the directory.
+Approved.
 
-I just didn't notices that static images were broken after moving the `public` directory. (Presumably my browsers cache got in the way)
+Maybe we should consider waiting for the 7.0.201 update due to this breaking change?
+
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
