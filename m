@@ -1,67 +1,45 @@
 From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.simple-diff: init at 0.3
-Date: Mon, 20 Feb 2023 08:57:27 +0000
-Message-ID: <217288.patch.eb7016d96187@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ligo: 0.59.0 -> 0.60.0
+Date: Mon, 20 Feb 2023 08:57:28 +0000
+Message-ID: <217288.patch.e8da1605450d@nixpkgs.nixlore.dev>
 In-Reply-To: <217288@nixpkgs.nixlore.dev>
 References: <217288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217288/commits/eb7016d9618713f072d264d500f27e715d38052b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217288/commits/e8da1605450d222d80e672a80f63106b2d0b92cb
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/simple-diff/default.nix     | 28 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/simple-diff/default.nix
+ pkgs/development/compilers/ligo/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/simple-diff/default.nix b/pkgs/development/ocaml-modules/simple-diff/default.nix
-new file mode 100644
-index 000000000000..a87026fb4a0b
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/simple-diff/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, lib, fetchFromGitHub, ocaml, findlib, topkg, ocamlbuild, re }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ocaml${ocaml.version}-simple-diff";
-+  version = "0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "gjaldon";
-+    repo = "simple_diff";
-+    rev = "v${version}";
-+    sha256 = "sha256-OaKECUBCCt9KfdRJf3HcXTUJVxKKdYtnzOHpMPOllrk=";
-+  };
-+
-+  nativeBuildInputs = [ ocaml findlib ocamlbuild topkg ];
-+  buildInputs = [ topkg ];
-+  propagatedBuildInputs = [ re ];
-+
-+  strictDeps = true;
-+
-+  inherit (topkg) buildPhase installPhase;
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/gjaldon/simple_diff";
-+    description = "Simple_diff is a pure OCaml diffing algorithm";
-+    license = licenses.isc;
-+    maintainers = with maintainers; [ ulrikstrid ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 0e704ce26af8..b91c1ae009ba 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1260,6 +1260,8 @@ let
-       inherit (pkgs) shine;
-     };
+diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
+index 72f4a9591184..93ef913b4a7d 100644
+--- a/pkgs/development/compilers/ligo/default.nix
++++ b/pkgs/development/compilers/ligo/default.nix
+@@ -10,12 +10,12 @@
  
-+    simple-diff = callPackage ../development/ocaml-modules/simple-diff { };
-+
-     sosa = callPackage ../development/ocaml-modules/sosa { };
+ ocamlPackages.buildDunePackage rec {
+   pname = "ligo";
+-  version = "0.59.0";
++  version = "0.60.0";
+   src = fetchFromGitLab {
+     owner = "ligolang";
+     repo = "ligo";
+     rev = version;
+-    sha256 = "sha256-JwFFreUV70W5soXY0UF8/4QlN2oWejdxqwh4KT5VDoQ=";
++    sha256 = "sha256-gyMSpy+F3pF2Kv1ygUs20mrspJ6GtJ6ySyZD7zfZj2w=";
+     fetchSubmodules = true;
+   };
  
-     soundtouch = callPackage ../development/ocaml-modules/soundtouch {
+@@ -94,6 +94,7 @@ ocamlPackages.buildDunePackage rec {
+     data-encoding
+     pure-splitmix
+     zarith_stubs_js
++    simple-diff
+   ];
+ 
+   nativeCheckInputs = [
