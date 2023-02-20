@@ -1,19 +1,17 @@
-From: "Slabity" <Slabity@users.noreply.github.com>
+From: "MasterMind2k" <MasterMind2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Radeon RX 7900 XTX not supported
-Date: Mon, 20 Feb 2023 07:09:00 +0000
-Message-ID: <207552.c1436457042@nixpkgs.nixlore.dev>
+Date: Mon, 20 Feb 2023 17:33:10 +0000
+Message-ID: <207552.c1437355161@nixpkgs.nixlore.dev>
 In-Reply-To: <207552@nixpkgs.nixlore.dev>
 References: <207552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207552#issuecomment-1436457042
-X-GitHub-Login: Slabity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207552#issuecomment-1437355161
+X-GitHub-Login: MasterMind2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just want to report that other than the kernel console and USB-C port oddities, I have had no issues running my 7900 XTX on NixOS now that LLVM15 and the updated Mesa builds are in Nixpkgs. Though I am running Wayland with Sway, so not sure about Xorg.
+> @MasterMind2k the invisible cursor issue is fixed in the xorg amdgpu driver repo but they've not cut a release for it.
 
-OpenGL and Vulkan programs both work perfectly, and Blender properly detects it as a HIP device (using `blender-hip` package). The only problems I'm having appear to be issues upstream (both in `mesa` and `amdvlk`). Steam games (both native and Proton) seem to work fine as well.
-
-Just wanted to add my 2-cents in case people are still waiting for further reports to close this ticket.
+Is there a ticket I could track? I would like to test it as soon as it hits nixos-unstable.
