@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.entrance: 1.1.17 -> 1.1.20
-Date: Mon, 20 Feb 2023 09:36:22 +0000
-Message-ID: <217293.patch.201a78e51cc1@nixpkgs.nixlore.dev>
-In-Reply-To: <217293@nixpkgs.nixlore.dev>
-References: <217293@nixpkgs.nixlore.dev>
+Subject: Re: Nix build blocked by deadlocked python tests
+Date: Mon, 20 Feb 2023 09:40:02 +0000
+Message-ID: <217247.c1436635434@nixpkgs.nixlore.dev>
+In-Reply-To: <217247@nixpkgs.nixlore.dev>
+References: <217247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217293/commits/201a78e51cc1242343cb9dba05b4481fff60fb42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217247#issuecomment-1436635434
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/entrance/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It can already cancel a build after log lines stop appearing, with [max-silent-time](https://nixos.org/manual/nix/stable/command-ref/conf-file.html?highlight=log%20timeout#conf-max-silent-time).
 
-diff --git a/pkgs/development/python-modules/entrance/default.nix b/pkgs/development/python-modules/entrance/default.nix
-index 215e69138d05..4bce72125e31 100644
---- a/pkgs/development/python-modules/entrance/default.nix
-+++ b/pkgs/development/python-modules/entrance/default.nix
-@@ -18,11 +18,11 @@ in
- 
- buildPythonPackage rec {
-   pname = "entrance";
--  version = "1.1.17";
-+  version = "1.1.20";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "dee5b4f3330f633fcd4e665f1781bf6e53b375ffdc7a24434257dfba6b1c2d7f";
-+    sha256 = "sha256-PvsP6HXCllW102h3o7abz9uC2AZTwvg5qIqP+rdkk6Y=";
-   };
- 
-   # The versions of `sanic` and `websockets` in nixpkgs only support 3.6 or later
+I don't think detecting the deadlock itself is feasible without significant overhead.
