@@ -1,27 +1,23 @@
-From: "simonchatts" <simonchatts@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sanic: unbreak on Darwin
-Date: Mon, 20 Feb 2023 21:20:18 +0000
-Message-ID: <217311.rc1112327034@nixpkgs.nixlore.dev>
-In-Reply-To: <217311.rc1112324785@nixpkgs.nixlore.dev>
-References: <217311@nixpkgs.nixlore.dev> <217311.rc1112324785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/systemd-credentials-tpm2: Add tests for systemd credentials
+Date: Mon, 20 Feb 2023 21:24:11 +0000
+Message-ID: <217254.rc1112329930@nixpkgs.nixlore.dev>
+In-Reply-To: <217254.patch.e83babd4939e@nixpkgs.nixlore.dev>
+References: <217254@nixpkgs.nixlore.dev> <217254.patch.e83babd4939e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217311#discussion_r1112327034
-X-GitHub-Login: simonchatts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217254#discussion_r1112329930
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
-> @@ -3,13 +3,13 @@
-> [...]
-> +, doCheck ? !stdenv.isDarwin # on Darwin, tests fail but pkg still works
->  , fetchFromGitHub
->  , gunicorn
->  , httptools
->  , multidict
->  , pytest-asyncio
-> - ,pytestCheckHook
-> + , pytestCheckHook
+> diff --git a/nixos/tests/systemd-credentials-tpm2.nix b/nixos/tests/systemd-credentials-tpm2.nix
+> @@ -0,0 +1,124 @@
+> +import ./make-test-python.nix ({ lib, pkgs, system, ... }:
+> +
+> +let
+> +  tpmSocketPath = "/tmp/swtpm-sock";
+> +  tpmDeviceModels = {
 
-There are actually two whitespace corrections to make - I wasn't sure whether to include them, but I've pushed them both now. Thanks for the review!!
+@JJJollyjim would you be interested in backporting the aarch64 fixes into the other tpm-related tests? Maybe we can also move the Tpm class to a more central place, so less needs to be copypasted.
