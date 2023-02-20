@@ -1,62 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.apispec: add optional-dependencies
-Date: Mon, 20 Feb 2023 09:52:07 +0000
-Message-ID: <217294.patch.605b230af97b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python310Packages.flask-sqlalchemy: 3.0.2 -> 3.0.3
+Date: Mon, 20 Feb 2023 09:52:08 +0000
+Message-ID: <217294.patch.9d3aa1d2e9ef@nixpkgs.nixlore.dev>
 In-Reply-To: <217294@nixpkgs.nixlore.dev>
 References: <217294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217294/commits/605b230af97bba3c294077ada2be263fe055008c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217294/commits/9d3aa1d2e9ef2eca6ea02880b3f5fa65faa84a2a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/pallets-eco/flask-sqlalchemy/blob/3.0.3/CHANGES.rst
 ---
- .../python-modules/apispec/default.nix        | 21 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/flask-sqlalchemy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/apispec/default.nix b/pkgs/development/python-modules/apispec/default.nix
-index 1a85922e5dd5..d7fc0929ec43 100644
---- a/pkgs/development/python-modules/apispec/default.nix
-+++ b/pkgs/development/python-modules/apispec/default.nix
-@@ -4,6 +4,7 @@
- , marshmallow
+diff --git a/pkgs/development/python-modules/flask-sqlalchemy/default.nix b/pkgs/development/python-modules/flask-sqlalchemy/default.nix
+index 6b0ed16586bd..550d9adf416f 100644
+--- a/pkgs/development/python-modules/flask-sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/flask-sqlalchemy/default.nix
+@@ -1,12 +1,12 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, pdm-pep517
+ , flask
  , mock
- , openapi-spec-validator
-+, packaging
- , prance
+-, sqlalchemy
++, pdm-pep517
  , pytestCheckHook
  , pythonOlder
-@@ -23,16 +24,26 @@ buildPythonPackage rec {
-   };
++, sqlalchemy
+ }:
  
-   propagatedBuildInputs = [
--    pyyaml
--    prance
-+    packaging
-   ];
- 
-+  passthru.optional-dependencies = {
-+    marshmallow = [
-+      marshmallow
-+    ];
-+    yaml = [
-+      pyyaml
-+    ];
-+    validation = [
-+      openapi-spec-validator
-+      prance
-+    ];
-+  };
-+
-   nativeCheckInputs = [
--    openapi-spec-validator
--    marshmallow
-     mock
-     pytestCheckHook
--  ];
-+  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
- 
-   pythonImportsCheck = [
-     "apispec"
+ buildPythonPackage rec {
