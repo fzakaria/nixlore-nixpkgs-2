@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foxitreader: drop
-Date: Mon, 20 Feb 2023 19:17:07 +0000
-Message-ID: <213422.merged.1676920627@nixpkgs.nixlore.dev>
-In-Reply-To: <213422@nixpkgs.nixlore.dev>
-References: <213422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffutils: 3.8 -> 3.9
+Date: Mon, 20 Feb 2023 19:20:54 +0000
+Message-ID: <213421.c1437453379@nixpkgs.nixlore.dev>
+In-Reply-To: <213421@nixpkgs.nixlore.dev>
+References: <213421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213422
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213421#issuecomment-1437453379
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e913ad8b17d40a12d982384372f387b63f3b5812.
+Can build `groff` now. Ready for review.
