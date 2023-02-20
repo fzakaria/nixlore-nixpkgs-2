@@ -1,58 +1,15 @@
-From: "Martin Puppe" <dev@mpuppe.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/yggdrasil: correct documentation
-Date: Mon, 20 Feb 2023 21:33:21 +0000
-Message-ID: <217366.patch.8bc615d0e089@nixpkgs.nixlore.dev>
-In-Reply-To: <217366@nixpkgs.nixlore.dev>
-References: <217366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sanic: unbreak on Darwin
+Date: Mon, 20 Feb 2023 21:34:08 +0000
+Message-ID: <217311.merged.1676928848@nixpkgs.nixlore.dev>
+In-Reply-To: <217311@nixpkgs.nixlore.dev>
+References: <217311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217366/commits/8bc615d0e089f302f787a115f907105a367f0300
-X-GitHub-Login: puppe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217311
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The option `LinkLocalTCPPort` does not exist anymore in recent versions
-of Yggdrasil. The port for incoming link-local connections is now
-configured as part of the `MulticastInterfaces` option. Our
-documentation should reflect that.
----
- .../modules/services/networking/yggdrasil.nix  | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/nixos/modules/services/networking/yggdrasil.nix b/nixos/modules/services/networking/yggdrasil.nix
-index 0af78327b207..55a6002d61af 100644
---- a/nixos/modules/services/networking/yggdrasil.nix
-+++ b/nixos/modules/services/networking/yggdrasil.nix
-@@ -46,7 +46,7 @@ in
- 
-           If no keys are specified then ephemeral keys are generated
-           and the Yggdrasil interface will have a random IPv6 address
--          each time the service is started, this is the default.
-+          each time the service is started. This is the default.
- 
-           If both {option}`configFile` and {option}`settings`
-           are supplied, they will be combined, with values from
-@@ -83,14 +83,14 @@ in
-         type = bool;
-         default = false;
-         description = lib.mdDoc ''
--          Whether to open the UDP port used for multicast peer
--          discovery. The NixOS firewall blocks link-local
--          communication, so in order to make local peering work you
--          will also need to set `LinkLocalTCPPort` in your
--          yggdrasil configuration ({option}`settings` or
--          {option}`configFile`) to a port number other than 0,
--          and then add that port to
--          {option}`networking.firewall.allowedTCPPorts`.
-+          Whether to open the UDP port used for multicast peer discovery. The
-+          NixOS firewall blocks link-local communication, so in order to make
-+          incoming local peering work you will also need to configure
-+          `MulticastInterfaces` in your Yggdrasil configuration
-+          ({option}`settings` or {option}`configFile`). You will then have to
-+          add the ports that you configure there to your firewall configuration
-+          ({option}`networking.firewall.allowedTCPPorts` or
-+          {option}`networking.firewall.interfaces.<name>.allowedTCPPorts`).
-         '';
-       };
- 
+Merged into master as 5ab8b5ae26e6a4b781bdebdfd131c054f0b96e70.
