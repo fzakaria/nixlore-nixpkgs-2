@@ -1,93 +1,121 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.geoip2: add changelog to meta
-Date: Mon, 20 Feb 2023 10:11:48 +0000
-Message-ID: <217295.patch.65f898d6e419@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.mocket: 3.10.9 -> 3.11.0
+Date: Mon, 20 Feb 2023 10:11:49 +0000
+Message-ID: <217295.patch.8eee919c90f1@nixpkgs.nixlore.dev>
 In-Reply-To: <217295@nixpkgs.nixlore.dev>
 References: <217295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217295/commits/65f898d6e4195214230707b00fb34c30b910ee70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217295/commits/8eee919c90f19fadf4b14693525078845a48ddec
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python310Packages.geoip2: remove postPatch section
-
-python311Packages.geoip2: disable failing tests
 ---
- .../python-modules/geoip2/default.nix         | 37 ++++++++++++++-----
- 1 file changed, 27 insertions(+), 10 deletions(-)
+ .../python-modules/mocket/default.nix         | 46 +++++++++----------
+ 1 file changed, 23 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/development/python-modules/geoip2/default.nix b/pkgs/development/python-modules/geoip2/default.nix
-index 0563b8ae997a..c821c5a0cda3 100644
---- a/pkgs/development/python-modules/geoip2/default.nix
-+++ b/pkgs/development/python-modules/geoip2/default.nix
-@@ -1,28 +1,35 @@
--{ buildPythonPackage, lib, fetchPypi, pythonOlder
-+{ lib
- , aiohttp
-+, buildPythonPackage
-+, fetchPypi
- , maxminddb
- , mocket
-+, pytestCheckHook
-+, pythonAtLeast
-+, pythonOlder
- , requests
- , requests-mock
- , urllib3
+diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
+index 3e2294bfd564..ff8d2856cc99 100644
+--- a/pkgs/development/python-modules/mocket/default.nix
++++ b/pkgs/development/python-modules/mocket/default.nix
+@@ -1,40 +1,40 @@
+ { lib
++, aiohttp
++, asgiref
+ , buildPythonPackage
+-, fetchPypi
+-, pythonOlder
+-, isPy3k
+ , decorator
+-, http-parser
+-, python-magic
+-, urllib3
 -, pytestCheckHook
+-, pytest-mock
+-, aiohttp
+ , fastapi
++, fetchPypi
+ , gevent
++, httptools
+ , httpx
++, isPy3k
++, pook
++, pytest-mock
++, pytestCheckHook
++, python-magic
++, pythonOlder
+ , redis
+ , requests
+ , sure
+-, pook
+-, pythonOlder
++, urllib3
  }:
  
  buildPythonPackage rec {
--  version = "4.6.0";
-   pname = "geoip2";
-+  version = "4.6.0";
-+  format = "setuptools";
-+
-   disabled = pythonOlder "3.6";
+   pname = "mocket";
+-  version = "3.10.9";
++  version = "3.11.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-8OgLzoCwa7OL0Iv0h31ahONU6TIJXmzPtNJ7tZj6T4M=";
-+    hash = "sha256-8OgLzoCwa7OL0Iv0h31ahONU6TIJXmzPtNJ7tZj6T4M=";
+-    hash = "sha256-fAVw5WvpJOITQWqA8Y6Xi7QbaunZ1WGXxAuUMXbh+Aw=";
++    hash = "sha256-OIdLP3hHnPZ9MqrHt6G5t2SSO342+jTACgzxM6RjVYM=";
    };
  
--  patchPhase = ''
--    substituteInPlace requirements.txt --replace "requests>=2.24.0,<3.0.0" "requests"
--  '';
--
--  propagatedBuildInputs = [ aiohttp maxminddb requests urllib3 ];
-+  propagatedBuildInputs = [
-+    aiohttp
-+    maxminddb
-+    requests
-+    urllib3
-+  ];
+   propagatedBuildInputs = [
+     decorator
+-    http-parser
++    httptools
+     python-magic
+     urllib3
+   ];
+@@ -46,26 +46,24 @@ buildPythonPackage rec {
+   };
  
    nativeCheckInputs = [
-     mocket
-@@ -30,11 +37,21 @@ buildPythonPackage rec {
-     pytestCheckHook
+-    pytestCheckHook
+-    pytest-mock
+     aiohttp
++    asgiref
+     fastapi
+     gevent
+     httpx
++    pytest-mock
++    pytestCheckHook
+     redis
+     requests
+     sure
+   ] ++ passthru.optional-dependencies.pook;
+ 
+-  # skip http tests
++  # Skip http tests
+   SKIP_TRUE_HTTP = true;
+ 
+-  pytestFlagsArray = [
++  disabledTestPaths = [
+     # Requires a live Redis instance
+-    "--ignore=tests/main/test_redis.py"
+-  ] ++ lib.optionals (pythonOlder "3.8") [
+-    # Uses IsolatedAsyncioTestCase which is only available >= 3.8
+-    "--ignore=tests/tests38/test_http_aiohttp.py"
++    "tests/main/test_redis.py"
    ];
  
--  pythonImportsCheck = [ "geoip2" ];
+   disabledTests = [
+@@ -83,7 +81,9 @@ buildPythonPackage rec {
+     "test_gethostbyname"
+   ];
+ 
+-  pythonImportsCheck = [ "mocket" ];
 +  pythonImportsCheck = [
-+    "geoip2"
-+  ];
-+
-+  disabledTests = lib.optionals (pythonAtLeast "3.11") [
-+    # https://github.com/maxmind/GeoIP2-python/pull/136
-+    "TestAsyncClient"
-+  ] ++ lib.optionals (pythonAtLeast "3.10") [
-+    "test_request"
++    "mocket"
 +  ];
  
    meta = with lib; {
-     description = "GeoIP2 webservice client and database reader";
-     homepage = "https://github.com/maxmind/GeoIP2-python";
-+    changelog = "https://github.com/maxmind/GeoIP2-python/blob/v${version}/HISTORY.rst";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ];
-   };
+     description = "A socket mock framework for all kinds of sockets including web-clients";
