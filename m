@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.lupupy: 0.2.8 -> 0.3.0
-Date: Mon, 20 Feb 2023 11:32:30 +0000
-Message-ID: <217301.patch.3092bd8a790e@nixpkgs.nixlore.dev>
-In-Reply-To: <217301@nixpkgs.nixlore.dev>
-References: <217301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/systemd-credentials-tpm2: Add tests for systemd credentials
+Date: Mon, 20 Feb 2023 11:33:37 +0000
+Message-ID: <217254.c1436811252@nixpkgs.nixlore.dev>
+In-Reply-To: <217254@nixpkgs.nixlore.dev>
+References: <217254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217301/commits/3092bd8a790e4b3950f70594d81dd93903a328e6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217254#issuecomment-1436811252
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/majuss/lupupy/releases/tag/v0.3.0
----
- pkgs/development/python-modules/lupupy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/lupupy/default.nix b/pkgs/development/python-modules/lupupy/default.nix
-index 1b064d46b68e..b3c82f707f0d 100644
---- a/pkgs/development/python-modules/lupupy/default.nix
-+++ b/pkgs/development/python-modules/lupupy/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "lupupy";
--  version = "0.2.8";
-+  version = "0.3.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-UIfv5lt9Vcyes9VYXkaQyBzfkcRiIE4It7q/CMJc7go=";
-+    hash = "sha256-g2EEyPhsQZ+VKP/kSjZdQ9ns0NlptH8l2h0vTTLpF54=";
-   };
- 
-   propagatedBuildInputs = [
+@flokli Sure, just let me remove some debugging leftovers and add a `meta.maintainers` entry.
