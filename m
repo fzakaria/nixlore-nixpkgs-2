@@ -1,20 +1,74 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-22.11] discourse: 2.9.0.beta14 -> 3.1.0.beta2
-Date: Mon, 20 Feb 2023 12:58:46 +0000
-Message-ID: <217310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] discourse: Reformat function arguments
+Date: Mon, 20 Feb 2023 12:58:47 +0000
+Message-ID: <217310.patch.b4c127941254@nixpkgs.nixlore.dev>
+In-Reply-To: <217310@nixpkgs.nixlore.dev>
+References: <217310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217310/commits/b4c1279412542c36a709901091ec6d1aeb644366
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #215523.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit aef5ef01089eb39c4abea5d1cf05866a57cc444a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217310
-base-commit: e19f25b587f15871d26442cfa1abe4418a815d7d
+ pkgs/servers/web-apps/discourse/default.nix | 47 ++++++++++++++++++---
+ 1 file changed, 40 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
+index 7a9b390d014e..977e438fa0cd 100644
+--- a/pkgs/servers/web-apps/discourse/default.nix
++++ b/pkgs/servers/web-apps/discourse/default.nix
+@@ -1,10 +1,43 @@
+-{ stdenv, pkgs, makeWrapper, runCommand, lib, writeShellScript
+-, fetchFromGitHub, bundlerEnv, callPackage
+-
+-, ruby, replace, gzip, gnutar, git, cacert, util-linux, gawk, nettools
+-, imagemagick, optipng, pngquant, libjpeg, jpegoptim, gifsicle, jhead
+-, oxipng, libpsl, redis, postgresql, which, brotli, procps, rsync, icu
+-, fetchYarnDeps, yarn, fixup_yarn_lock, nodePackages, nodejs-14_x
++{ stdenv
++, pkgs
++, makeWrapper
++, runCommand
++, lib
++, writeShellScript
++, fetchFromGitHub
++, bundlerEnv
++, callPackage
++
++, ruby
++, replace
++, gzip
++, gnutar
++, git
++, cacert
++, util-linux
++, gawk
++, nettools
++, imagemagick
++, optipng
++, pngquant
++, libjpeg
++, jpegoptim
++, gifsicle
++, jhead
++, oxipng
++, libpsl
++, redis
++, postgresql
++, which
++, brotli
++, procps
++, rsync
++, icu
++, fetchYarnDeps
++, yarn
++, fixup_yarn_lock
++, nodePackages
++, nodejs-14_x
+ , nodejs-16_x
+ 
+ , plugins ? []
