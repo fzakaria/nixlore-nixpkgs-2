@@ -1,15 +1,15 @@
-From: "Slackadays" <Slackadays@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipboard-jh: init at 0.3.2
-Date: Sat, 18 Feb 2023 15:26:01 +0000
-Message-ID: <207928.c1435699754@nixpkgs.nixlore.dev>
-In-Reply-To: <207928@nixpkgs.nixlore.dev>
-References: <207928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Peertube: add aarch64-linux support
+Date: Mon, 20 Feb 2023 08:58:07 +0000
+Message-ID: <207982.c1436572918@nixpkgs.nixlore.dev>
+In-Reply-To: <207982@nixpkgs.nixlore.dev>
+References: <207982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207928#issuecomment-1435699754
-X-GitHub-Login: Slackadays
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207982#issuecomment-1436572918
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rename it `clipboard-jh` @dit7ya
+It would be great to get this merged. Is there anything I can do to help push it along?
