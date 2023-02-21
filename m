@@ -1,19 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-kvantum: init at unstable-2022-07-04
-Date: Tue, 21 Feb 2023 13:43:17 +0000
-Message-ID: <216661.r1307453924@nixpkgs.nixlore.dev>
-In-Reply-To: <216661@nixpkgs.nixlore.dev>
-References: <216661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urbit: remove old urbit; init at 1.20
+Date: Tue, 21 Feb 2023 14:23:32 +0000
+Message-ID: <216731.r1307531570@nixpkgs.nixlore.dev>
+In-Reply-To: <216731@nixpkgs.nixlore.dev>
+References: <216731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216661#pullrequestreview-1307453924
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216731#pullrequestreview-1307531570
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
