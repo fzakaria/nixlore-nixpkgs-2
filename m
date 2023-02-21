@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.azure-mgmt-containerregistry: 10.0.0 -> 10.1.0
-Date: Tue, 21 Feb 2023 06:17:06 +0000
-Message-ID: <217442.patch.765a1ab24b17@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.azure-mgmt-containerregistry: disable on unsupported Python releases
+Date: Tue, 21 Feb 2023 06:17:07 +0000
+Message-ID: <217442.patch.25aa98a67a2a@nixpkgs.nixlore.dev>
 In-Reply-To: <217442@nixpkgs.nixlore.dev>
 References: <217442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217442/commits/765a1ab24b170cbfa59330ae24a95dc1cf5b5871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217442/commits/25aa98a67a2a2c8d2cb13c50b62825dd0e2738bd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-containerregistry/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../azure-mgmt-containerregistry/default.nix          | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
-index dc86f5acd738..433635b29e41 100644
+index 433635b29e41..2d312ba3e7a5 100644
 --- a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
 +++ b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
-@@ -6,13 +6,13 @@
+@@ -1,4 +1,7 @@
+-{ lib, buildPythonPackage, fetchPypi, isPy27
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
+ , azure-common
+ , azure-mgmt-core
+ , msrest
+@@ -6,9 +9,11 @@
  }:
  
  buildPythonPackage rec {
--  version = "10.0.0";
-+  version = "10.1.0";
+-  version = "10.1.0";
    pname = "azure-mgmt-containerregistry";
-   disabled = isPy27;
+-  disabled = isPy27;
++  version = "10.1.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-HjejK28Em5AeoQ20o4fucnXTlAwADF/SEpVfHn9anZk=";
-+    sha256 = "sha256-VrX9YfYNvlA8+eNqHCp35BAeQZzQKakZs7ZZKwT8oYc=";
-     extension = "zip";
-   };
- 
