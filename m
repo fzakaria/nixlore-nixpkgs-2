@@ -1,12 +1,12 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] s9fes: disable install parallelism
-Date: Tue, 21 Feb 2023 21:54:14 +0000
-Message-ID: <217568.patch.b3d8d75db86e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] vpnc: disable install parallelism
+Date: Tue, 21 Feb 2023 21:54:15 +0000
+Message-ID: <217568.patch.49000d52e01f@nixpkgs.nixlore.dev>
 In-Reply-To: <217568@nixpkgs.nixlore.dev>
 References: <217568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217568/commits/b3d8d75db86efe821d80f86d986d3c7808fa11aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217568/commits/49000d52e01fd1caf6490f8148bd270c3563a4f9
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Without the change parallel installs fail as:
 
-    install flags: -j16
-    install -d -m 0755 ...-s9fes-20181205/share/s9fes
-    sed -e "s|^#! /usr/local|#! ...-s9fes-20181205|" <prog/s9help.scm >...-s9fes-20181205/bin/s9help
-    ...-bash-5.2-p15/bin/bash: line 1: ...-s9fes-20181205/bin/s9help: No such file or directory
-    make: *** [Makefile:157: install-util] Error 1
-    make: *** Waiting for unfinished jobs....
+    install flags: -j1
+    ...
+    install -m644 src/doc/*.md ...-vpnc-unstable-2021-11-04/share/doc/vpnc
+    install: target '...-vpnc-unstable-2021-11-04/share/doc/vpnc': No such file or directory
 ---
- pkgs/development/interpreters/s9fes/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/tools/networking/vpnc/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/interpreters/s9fes/default.nix b/pkgs/development/interpreters/s9fes/default.nix
-index a05dde8f1f51..7cf60b00eb9b 100644
---- a/pkgs/development/interpreters/s9fes/default.nix
-+++ b/pkgs/development/interpreters/s9fes/default.nix
-@@ -24,6 +24,9 @@ stdenv.mkDerivation rec {
-   buildInputs = [ ncurses ];
-   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" "PREFIX=$(out)" ];
+diff --git a/pkgs/tools/networking/vpnc/default.nix b/pkgs/tools/networking/vpnc/default.nix
+index 4fbb26eba21d..f9507cf459c7 100644
+--- a/pkgs/tools/networking/vpnc/default.nix
++++ b/pkgs/tools/networking/vpnc/default.nix
+@@ -32,6 +32,10 @@ stdenv.mkDerivation {
+   '';
+ 
    enableParallelBuilding = true;
-+  # ...-bash-5.2-p15/bin/bash: line 1: ...-s9fes-20181205/bin/s9help: No such file or directory
-+  # make: *** [Makefile:157: install-util] Error 1
++  # Missing install depends:
++  #   install: target '...-vpnc-unstable-2021-11-04/share/doc/vpnc': No such file or directory
++  #   make: *** [Makefile:149: install-doc] Error 1
 +  enableParallelInstalling = false;
  
    meta = with lib; {
-     description = "Scheme 9 From Empty Space, an interpreter for R4RS Scheme";
+     homepage = "https://davidepucci.it/doc/vpnc/";
