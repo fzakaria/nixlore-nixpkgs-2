@@ -1,40 +1,35 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openmm: use gfortran11 and gcc11Stdenv
-Date: Tue, 21 Feb 2023 09:54:49 +0000
-Message-ID: <217481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openmm: use gfortran11 and gcc11Stdenv
+Date: Tue, 21 Feb 2023 09:54:50 +0000
+Message-ID: <217481.patch.f93735d7bd13@nixpkgs.nixlore.dev>
+In-Reply-To: <217481@nixpkgs.nixlore.dev>
+References: <217481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217481/commits/f93735d7bd139d1f27106ab2e5fd742bbcf9811c
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #216577
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+openmm: pin stdenv and gfortran
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217481
-base-commit: d8687b3788ea477a5414dc4ea39219078afd4508
+ pkgs/top-level/all-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 42895e8977ad..9a5dd2c8d3f8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31736,7 +31736,10 @@ with pkgs;
+ 
+   open-policy-agent = callPackage ../development/tools/open-policy-agent { };
+ 
+-  openmm = callPackage ../development/libraries/science/chemistry/openmm { };
++  openmm = callPackage ../development/libraries/science/chemistry/openmm {
++    stdenv = if stdenv.targetPlatform.isAarch64 then gcc9Stdenv else gcc11Stdenv;
++    gfortran = if stdenv.targetPlatform.isAarch64 then gfortran9 else gfortran11;
++  };
+ 
+   openshift = callPackage ../applications/networking/cluster/openshift { };
+ 
