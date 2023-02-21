@@ -1,46 +1,96 @@
-From: "AtnNn" <AtnNn@users.noreply.github.com>
+From: "Etienne Laurin" <etienne@atnnn.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] 7zz: cross-compile for mingw
-Date: Tue, 21 Feb 2023 08:54:18 +0000
-Message-ID: <217472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] 7zz: cross-compile for mingw
+Date: Tue, 21 Feb 2023 08:54:19 +0000
+Message-ID: <217472.patch.d3f8d98df7e2@nixpkgs.nixlore.dev>
+In-Reply-To: <217472@nixpkgs.nixlore.dev>
+References: <217472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217472/commits/d3f8d98df7e2afb5f264a46f526cf21db0b22b58
 X-GitHub-Login: AtnNn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes all build errors in `pkgsCross.mingwW64._7zz` on x86_64 Linux.
-```
-$ nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"
-$ wine result/bin/7zz.exe
-7-Zip (z) 22.01 (x64) : Copyright (c) 1999-2022 Igor Pavlov : 2022-07-15
-Usage: 7zz <command> [<switches>...] <archive_name> [<file_names>...] [@listfile]
-[...]
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217472
-base-commit: 1ad58fd33b129f13fe0e1af44ff0a8ff27210a76
+ pkgs/tools/archivers/7zz/default.nix | 44 ++++++++++++++++++++++++++--
+ 1 file changed, 41 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
+index 150230f775a4..841d2acc2017 100644
+--- a/pkgs/tools/archivers/7zz/default.nix
++++ b/pkgs/tools/archivers/7zz/default.nix
+@@ -56,8 +56,45 @@ stdenv.mkDerivation rec {
+   patches = [ ./fix-build-on-darwin.patch ];
+   patchFlags = [ "-p0" ];
+ 
++  postPatch = lib.optionalString stdenv.hostPlatform.isMinGW ''
++    find . \( -iname '*.cpp' -o -iname '*.h' -o -iname '*.c' -o -iname '*.rc' \) -print0 \
++      | xargs -0 sed -i '
++        s/<Windows.h>/<windows.h>/
++        s/<WinIoCtl.h>/<winioctl.h>/
++        s/<ShlObj.h>/<shlobj.h>/
++        s/<CommCtrl.h>/<commctrl.h>/
++        s/<Shlwapi.h>/<shlwapi.h>/
++        s/<ShObjIdl.h>/<shobjidl.h>/
++        s/<Psapi.h>/<psapi.h>/
++        s/<WindowsX.h>/<windowsx.h>/
++        s/<WinBase.h>/<winbase.h>/
++        s/<TlHelp32.h>/<tlhelp32.h>/
++        s/<PrSht.h>/<prsht.h>/
++        s/<OleCtl.h>/<olectl.h>/
++        s/<NTSecAPI.h>/<ntsecapi.h>/
++        s/<MAPI.h>/<mapi.h>/
++        s/<InitGuid.h>/<initguid.h>/
++        s/<HtmlHelp.h>/<htmlhelp.h>/
++        s/<WinVer.h>/<winver.h>/
++        /#include/ s|\\|/|g
++      '
++    find . -iname '*mak*' -print0 \
++      | xargs -0 sed -i '
++        s/-lUser32/-luser32/g
++        s/-lOle32/-lole32/g
++        s/-lGdi32/-lgdi32/g
++        s/-lComctl32/-lcomctl32/g
++        s/-lComdlg32/-lcomdlg32/g
++      '
++    substituteInPlace CPP/7zip/7zip_gcc.mak C/7zip_gcc_c.mak \
++      --replace windres.exe ${stdenv.cc.targetPrefix}windres
++  '';
++
+   NIX_CFLAGS_COMPILE = lib.optionals stdenv.isDarwin [
+     "-Wno-deprecated-copy-dtor"
++  ] ++ lib.optionals stdenv.hostPlatform.isMinGW [
++    "-Wno-conversion"
++    "-Wno-unused-macros"
+   ];
+ 
+   inherit makefile;
+@@ -73,7 +110,8 @@ stdenv.mkDerivation rec {
+     # aarch64-darwin so we don't need additional changes for it
+     ++ lib.optionals stdenv.isDarwin [ "MACOSX_DEPLOYMENT_TARGET=10.16" ]
+     # it's the compression code with the restriction, see DOC/License.txt
+-    ++ lib.optionals (!enableUnfree) [ "DISABLE_RAR_COMPRESS=true" ];
++    ++ lib.optionals (!enableUnfree) [ "DISABLE_RAR_COMPRESS=true" ]
++    ++ lib.optionals (stdenv.hostPlatform.isMinGW) [ "IS_MINGW=1" "MSYSTEM=1" ];
+ 
+   nativeBuildInputs = lib.optionals useUasm [ uasm ];
+ 
+@@ -84,7 +122,7 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -Dm555 -t $out/bin b/*/7zz
++    install -Dm555 -t $out/bin b/*/7zz${stdenv.hostPlatform.extensions.executable}
+     install -Dm444 -t $out/share/doc/${pname} ../../../../DOC/*.txt
+ 
+     runHook postInstall
+@@ -109,7 +147,7 @@ stdenv.mkDerivation rec {
+       # the unRAR compression code is disabled by default
+       lib.optionals enableUnfree [ unfree ];
+     maintainers = with maintainers; [ anna328p peterhoeg jk ];
+-    platforms = platforms.unix;
++    platforms = platforms.unix ++ platforms.windows;
+     mainProgram = "7zz";
+   };
+ }
