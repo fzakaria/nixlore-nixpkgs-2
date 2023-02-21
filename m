@@ -1,103 +1,56 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: 11.5.8 -> 12.0.3
-Date: Tue, 21 Feb 2023 02:37:24 +0000
-Message-ID: <217407.patch.ecf693017480@nixpkgs.nixlore.dev>
-In-Reply-To: <217407@nixpkgs.nixlore.dev>
-References: <217407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.lektor: 3.4.0b2 -> 3.4.0b4
+Date: Tue, 21 Feb 2023 02:44:44 +0000
+Message-ID: <217408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217407/commits/ecf69301748002f2d372b5f3ff84cf64d79a0467
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217408
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://blog.torproject.org/new-release-tor-browser-120/
-* https://blog.torproject.org/new-release-tor-browser-1201/
-* https://blog.torproject.org/new-release-tor-browser-1202/
-* https://blog.torproject.org/new-release-tor-browser-1203/
+###### Description of changes
 
-Fix an issue in 12.0.x where TBB fails to connect to its Tor socket, by
-cleaning up $XDG_RUNTIME_DIR/Tor*.
+Package is currently broken:
+```console
+❯ lektor --help
+Traceback (most recent call last):
+  File "/nix/store/wcv8s6zsnk3zn0hknpxhbnga4bp0xa1c-python3.9-lektor-3.4.0b2/bin/.lektor-wrapped", line 6, in <module>
+    from lektor.cli import main
+  File "/nix/store/wcv8s6zsnk3zn0hknpxhbnga4bp0xa1c-python3.9-lektor-3.4.0b2/lib/python3.9/site-packages/lektor/cli.py", line 11, in <module>
+    from lektor.cli_utils import AliasedGroup
+  File "/nix/store/wcv8s6zsnk3zn0hknpxhbnga4bp0xa1c-python3.9-lektor-3.4.0b2/lib/python3.9/site-packages/lektor/cli_utils.py", line 8, in <module>
+    from lektor.i18n import get_default_lang
+  File "/nix/store/wcv8s6zsnk3zn0hknpxhbnga4bp0xa1c-python3.9-lektor-3.4.0b2/lib/python3.9/site-packages/lektor/i18n.py", line 9, in <module>
+    x[:-5] for x in os.listdir(translations_path) if x.endswith(".json")
+FileNotFoundError: [Errno 2] No such file or directory: '/nix/store/wcv8s6zsnk3zn0hknpxhbnga4bp0xa1c-python3.9-lektor-3.4.0b2/lib/python3.9/site-packages/lektor/translations'
+```
+This fixes that and updates to latest.
 
-(cherry picked from commit 4ca106a6a033ad7acb13c27bf53b5476e8a443fe)
+https://github.com/lektor/lektor/blob/v3.4.0b4/CHANGES.md#340b4-2022-11-05
+
+###### Things don
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../tor-browser-bundle-bin/default.nix        | 21 ++++++++++---------
- 1 file changed, 11 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 56bf61aa03bf..f857befa4f36 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -26,6 +26,7 @@
- , pulseaudioSupport ? mediaSupport
- , libpulseaudio
- , apulse
-+, alsa-lib
- 
- # Media support (implies audio support)
- , mediaSupport ? true
-@@ -59,6 +60,7 @@ let
-   libPath = makeLibraryPath libPkgs;
- 
-   libPkgs = [
-+    alsa-lib
-     atk
-     cairo
-     dbus
-@@ -87,9 +89,9 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
- 
-   # Upstream source
--  version = "11.5.8";
-+  version = "12.0.3";
- 
--  lang = "en-US";
-+  lang = "ALL";
- 
-   srcs = {
-     x86_64-linux = fetchurl {
-@@ -99,7 +101,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "sha256-/KK9oTijk5dEziAwp5966NaM2V4k1mtBjTJq88Ct7N0=";
-+      hash = "sha256-bOGY/RdwD6O7QIuOiBw7OVnZfpumGGso6hwMJJwN2g0=";
-     };
- 
-     i686-linux = fetchurl {
-@@ -109,7 +111,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "sha256-TGdJ5yIeo0YQ4XSsb9lv3vuW6qEjhFe7KBmkjYO6fAc=";
-+      hash = "sha256-t1tnEZtiRig2r8GNJpqT+J0XoxCLMyUsI9tX6aa0lYk=";
-     };
-   };
- in
-@@ -293,13 +295,9 @@ stdenv.mkDerivation rec {
-     # TBB will fail if ownership is too permissive
-     chmod 0700 "\$HOME/TorBrowser/Data/Tor"
- 
--    # Initialize the browser profile state.  Note that the only data
--    # copied from the Store payload is the initial bookmark file, which is
--    # never updated once created.  All other files under user's profile
--    # dir are generated by TBB.
-+    # Initialize the browser profile state.
-+    # All files under user's profile dir are generated by TBB.
-     mkdir -p "\$HOME/TorBrowser/Data/Browser/profile.default"
--    cp -u --no-preserve=mode,owner "$TBB_IN_STORE/TorBrowser/Data/Browser/profile.default/bookmarks.html" \
--      "\$HOME/TorBrowser/Data/Browser/profile.default/bookmarks.html"
- 
-     # Clear some files if the last known store path is different from the new one
-     : "\''${KNOWN_STORE_PATH:=\$HOME/known-store-path}"
-@@ -327,6 +325,9 @@ stdenv.mkDerivation rec {
-     # chance that TBB would continue using old font files.
-     rm -rf "\$HOME/.cache/fontconfig"
- 
-+    # Workaround a bug in 12.0.X that Tor directories are not cleaned up and tor gets confused where its socket is
-+    rm -rf \$XDG_RUNTIME_DIR/Tor*
-+
-     # Manually specify data paths (by default TB attempts to create these in the store)
-     {
-       echo "user_pref(\"extensions.torlauncher.toronionauthdir_path\", \"\$HOME/TorBrowser/Data/Tor/onion-auth\");"
+GitHub: https://github.com/NixOS/nixpkgs/pull/217408
+base-commit: a1970c010db531ccc21b742079d7dff5d4fb1842
