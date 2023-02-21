@@ -1,25 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "mrene" <mrene@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] GNOME updates
-Date: Tue, 21 Feb 2023 01:14:38 +0000
-Message-ID: <217068.rc1112439161@nixpkgs.nixlore.dev>
-In-Reply-To: <217068.patch.602cb132de41@nixpkgs.nixlore.dev>
-References: <217068@nixpkgs.nixlore.dev> <217068.patch.602cb132de41@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: add wrapper to run command line with grammar sources
+Date: Tue, 21 Feb 2023 04:15:01 +0000
+Message-ID: <217216.c1437836897@nixpkgs.nixlore.dev>
+In-Reply-To: <217216@nixpkgs.nixlore.dev>
+References: <217216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217068#discussion_r1112439161
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217216#issuecomment-1437836897
+X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/core/mutter/default.nix b/pkgs/desktops/gnome/core/mutter/default.nix
-> @@ -65,6 +65,13 @@ stdenv.mkDerivation (finalAttrs: {
->        url = "https://gitlab.gnome.org/GNOME/mutter/-/commit/285a5a4d54ca83b136b787ce5ebf1d774f9499d5.patch";
->        sha256 = "/npUE3idMSTVlFptsDpZmGWjZ/d2gqruVlJKq4eF4xU=";
->      })
-> +
-> +    # Fix focus regression.
+I refactored the existing code a bit (and confirmed the outputs were the same) in order to expose a mechanism to select which sources would be included with the wrapper, since getting all grammar sources can end up pulling up a lot of dependencies (my laptop started compiling ghc while I was testing).
 
-Unfortunately looks like there is more than one "focus regression": https://gitlab.gnome.org/GNOME/mutter/-/issues/2626. Can someone (specifically ibus + GNOME xorg users) try this PR and decide how bad the issue is? I wonder if I should revert the series of "Do not update focus" commits or even revert the whole mutter bump.
+You can now pick a language with `tree-sitter.withGrammarSources(p: [p.tree-sitter-rust])` and still use it via `nix run` with `tree-sitter.withAllGrammarSources`.
 
-Otherwise I might just watch for upstream fixes since **I** am not affected.
+The sources themselves are now exported as a passthru attribute `grammarSources` along with the built grammars, it should be easier to reference them directly.
+
+I included gcc as a runtime dependency considering the tool itself forks into the compiler to dynamically compile and load any parser source, and passes down some preprocessor directives.
+
+Docs were added on top of the relevant attributes, and in the package's long description.
