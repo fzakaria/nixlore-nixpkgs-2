@@ -1,15 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos-render-docs: add more options format converters
-Date: Tue, 21 Feb 2023 17:19:00 +0000
-Message-ID: <214709.merged.1676999940@nixpkgs.nixlore.dev>
-In-Reply-To: <214709@nixpkgs.nixlore.dev>
-References: <214709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb: 2020.3 -> 2021.8.0
+Date: Tue, 21 Feb 2023 23:20:47 +0000
+Message-ID: <214762.rc1113669238@nixpkgs.nixlore.dev>
+In-Reply-To: <214762.rc1111990017@nixpkgs.nixlore.dev>
+References: <214762@nixpkgs.nixlore.dev> <214762.rc1111990017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214709
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214762#discussion_r1113669238
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 417dd2ad16040e43f14705d99298318708848b3e.
+> diff --git a/pkgs/development/libraries/tbb/default.nix b/pkgs/development/libraries/tbb/default.nix
+> @@ -1,90 +1,37 @@
+> [...]
+> -    substitute "${pcTemplate}" "$out/lib/pkgconfig/tbb.pc" \
+> -      --subst-var-by CMAKE_INSTALL_PREFIX "$out" \
+> -      --subst-var-by CMAKE_INSTALL_LIBDIR "lib" \
+> -      --subst-var-by CMAKE_INSTALL_INCLUDEDIR "include" \
+> -      --subst-var-by TBB_VERSION "${version}" \
+> -      --subst-var-by TBB_LIB_NAME "tbb"
+> -  '';
+> +  enableParallelBuilding = true;
+
+changed in my pr
