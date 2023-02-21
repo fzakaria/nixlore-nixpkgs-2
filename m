@@ -1,43 +1,68 @@
-From: "icewind1991" <icewind1991@users.noreply.github.com>
+From: "Robin Appelman" <robin@icewind.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openloco: init at 23.02
-Date: Tue, 21 Feb 2023 20:23:25 +0000
-Message-ID: <217559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] span-lite: init at 0.10.3
+Date: Tue, 21 Feb 2023 20:23:26 +0000
+Message-ID: <217559.patch.0f74c6432279@nixpkgs.nixlore.dev>
+In-Reply-To: <217559@nixpkgs.nixlore.dev>
+References: <217559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217559/commits/0f74c643227974d445a942973efc4ca7f1f7ca3e
 X-GitHub-Login: icewind1991
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- [span-lite](https://github.com/martinmoene/span-lite): init at 0.10.3
-- [openloco](https://github.com/OpenLoco/OpenLoco): init at 23.02
-
-Add OpenLoco, "An open source re-implementation of Chris Sawyer's Locomotion"
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217559
-base-commit: 53624ccbd13d02b4981fde10768f879d0eb7922a
+ .../libraries/span-lite/default.nix           | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/libraries/span-lite/default.nix
+
+diff --git a/pkgs/development/libraries/span-lite/default.nix b/pkgs/development/libraries/span-lite/default.nix
+new file mode 100644
+index 000000000000..1af8466a4d07
+--- /dev/null
++++ b/pkgs/development/libraries/span-lite/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++}:
++
++stdenv.mkDerivation rec {
++  pname = "span-lite";
++  version = "0.10.3";
++
++  src = fetchFromGitHub {
++    owner = "martinmoene";
++    repo = "span-lite";
++    rev = "v${version}";
++    hash = "sha256-WfoyyPLBqXSGGATWN/wny6P++3aCmQMOMLCARhB+R3c=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  meta = {
++    description = "A C++20-like span for C++98, C++11 and later in a single-file header-only library";
++    homepage = "https://github.com/martinmoene/span-lite";
++    license = lib.licenses.bsd1;
++    maintainers = with lib.maintainers; [ icewind1991 ];
++    platforms = lib.platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 33e3f7fd1601..f9b87077f817 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23360,6 +23360,8 @@ with pkgs;
+ 
+   soundtouch = callPackage ../development/libraries/soundtouch {};
+ 
++  span-lite = callPackage ../development/libraries/span-lite { };
++
+   spandsp = callPackage ../development/libraries/spandsp {};
+   spandsp3 = callPackage ../development/libraries/spandsp/3.nix {};
+ 
