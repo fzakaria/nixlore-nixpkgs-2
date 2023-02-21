@@ -1,40 +1,41 @@
-From: "eduarrrd" <eduarrrd@users.noreply.github.com>
+From: "Eduard Bachmakov" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] PAM service fixups for plasma5 and sddm
-Date: Tue, 21 Feb 2023 22:21:58 +0000
-Message-ID: <217578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/plasma5: remove non-existant/unused PAM service configs.
+Date: Tue, 21 Feb 2023 22:21:59 +0000
+Message-ID: <217578.patch.2ca5a88f8e73@nixpkgs.nixlore.dev>
+In-Reply-To: <217578@nixpkgs.nixlore.dev>
+References: <217578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217578/commits/2ca5a88f8e7396b022ae7345f6a2592cb0301187
 X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This removes two unused service configs from /etc/pam.d/ and, more
+importantly, reduces confusion.
 
-See commit messages. Summary: pam_kwallet now *actually* used by GDM, LightDM, matching stated intent. Fewer actively misleading PAM service configs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* kdm no longer exists in nixpkgs
+* `pam.d/gdm` is not used by gdm
+* `pam.d/lightdm` IS used by lightdm but hardcoded using .text rather
+  than attrset+template.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217578
-base-commit: 5b7d323435a352fbeca4e2f7166e49aa3593a306
+ nixos/modules/services/x11/desktop-managers/plasma5.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+index ab666ba39490..9a26681d1f92 100644
+--- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
++++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+@@ -379,11 +379,6 @@ in
+ 
+       security.pam.services.kde = { allowNullPassword = true; };
+ 
+-      # Doing these one by one seems silly, but we currently lack a better
+-      # construct for handling common pam configs.
+-      security.pam.services.gdm.enableKwallet = true;
+-      security.pam.services.kdm.enableKwallet = true;
+-      security.pam.services.lightdm.enableKwallet = true;
+       security.pam.services.sddm.enableKwallet = true;
+ 
+       systemd.user.services = {
