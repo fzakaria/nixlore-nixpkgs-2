@@ -1,44 +1,20 @@
-From: "Sylvain Fankhauser" <sephi@fhtagn.top>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/caddy: remove admin check
-Date: Tue, 21 Feb 2023 18:12:38 +0000
-Message-ID: <217536.patch.27b7132e811a@nixpkgs.nixlore.dev>
-In-Reply-To: <217536@nixpkgs.nixlore.dev>
-References: <217536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] vscode-extensions.matthewpi.caddyfile-support: init at 0.2.4
+Date: Tue, 21 Feb 2023 18:16:15 +0000
+Message-ID: <217537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217536/commits/27b7132e811addbe6dad8e07daf90b23bc86d3a1
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217537
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since it introduces IFD.
----
- nixos/modules/services/web-servers/caddy/default.nix | 7 -------
- 1 file changed, 7 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #216707.
 
-diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
-index 1056b9525ac9..5cc9ef6dd6d9 100644
---- a/nixos/modules/services/web-servers/caddy/default.nix
-+++ b/nixos/modules/services/web-servers/caddy/default.nix
-@@ -41,10 +41,6 @@ let
-     in
-       "${if pkgs.stdenv.buildPlatform == pkgs.stdenv.hostPlatform then Caddyfile-formatted else Caddyfile}/Caddyfile";
- 
--  adminDisabled = lib.fileContents (pkgs.runCommand "caddy-config-adapted" {} ''
--    ${cfg.package}/bin/caddy adapt --config ${configFile} ${optionalString (cfg.adapter != null) "--adapter ${cfg.adapter}"} | ${pkgs.jq}/bin/jq .admin.disabled > $out
--  '') == "true";
--
-   etcConfigFile = "caddy/caddy_config";
- 
-   configPath = "/etc/${etcConfigFile}";
-@@ -312,9 +308,6 @@ in
-       { assertion = cfg.configFile == configFile -> cfg.adapter == "caddyfile" || cfg.adapter == null;
-         message = "To specify an adapter other than 'caddyfile' please provide your own configuration via `services.caddy.configFile`";
-       }
--      { assertion = cfg.enableReload -> !adminDisabled;
--        message = "You need to remove `admin off` from your Caddy configuration in order to use `services.caddy.enableReload`";
--      }
-     ] ++ map (name: mkCertOwnershipAssertion {
-       inherit (cfg) group user;
-       cert = config.security.acme.certs.${name};
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217537
+base-commit: a3d745e701c337e65ef467d5a9400d9336a303a1
