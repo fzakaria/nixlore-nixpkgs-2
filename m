@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] prowlarr: 1.1.1.2377 -> 1.1.2.2453
-Date: Tue, 21 Feb 2023 22:14:13 +0000
-Message-ID: <217573.patch.3c83606cdb73@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] jackett: 0.20.2782 -> 0.20.2916
+Date: Tue, 21 Feb 2023 22:14:14 +0000
+Message-ID: <217573.patch.539c10a73724@nixpkgs.nixlore.dev>
 In-Reply-To: <217573@nixpkgs.nixlore.dev>
 References: <217573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217573/commits/3c83606cdb734ed183a92132063dcd855ccd4b6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217573/commits/539c10a7372434329f20754ca84a0903eca16200
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a60eb7bf542f4719f3ce5161021655165f880a47)
+(cherry picked from commit 2d9ce2b132c83c329b207ddc28f0611b7cbd6bd9)
 ---
- pkgs/servers/prowlarr/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/jackett/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/prowlarr/default.nix b/pkgs/servers/prowlarr/default.nix
-index 01eeb6fcb1aa..6dde194f92ea 100644
---- a/pkgs/servers/prowlarr/default.nix
-+++ b/pkgs/servers/prowlarr/default.nix
-@@ -16,14 +16,14 @@ let
-   }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+index f3624dc2ef07..65d7558e1bbc 100644
+--- a/pkgs/servers/jackett/default.nix
++++ b/pkgs/servers/jackett/default.nix
+@@ -9,13 +9,13 @@
  
-   hash = {
--    x64-linux_hash = "sha256-w9je2dcVMDhUCG2zK9uQWpTXQh3zw+0yL/qVrl3DqzE=";
--    arm64-linux_hash = "sha256-j5pxMTLE2Mk91q76Y1n8j3pG/1aPrGkkvSjzAI8nJro=";
--    x64-osx_hash = "sha256-ILz3zNQNUwFGMLvz4sqZMzsN+tw/HNpr5mFLSIKQ4Gg=";
-+    x64-linux_hash = "sha256-0JeZaHaAJ0Z+wcEPGA8yidiKsU/lxEgC6BGpFEzjO0A=";
-+    arm64-linux_hash = "sha256-/N8SY0JS3yX2MARb7MN68CWEZQ8mIXM5zmg96r8hVsw=";
-+    x64-osx_hash = "sha256-kcD6ATOGYJULk6g+v4uISDtnzr0c1y2BntIt3MWUR0Q=";
-   }."${arch}-${os}_hash";
+ buildDotnetModule rec {
+   pname = "jackett";
+-  version = "0.20.2782";
++  version = "0.20.2916";
  
- in stdenv.mkDerivation rec {
-   pname = "prowlarr";
--  version = "1.1.1.2377";
-+  version = "1.1.2.2453";
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha512-qBstaZfBts2EfYVt+iU9QqIEVRfPIqt122NAMlS42yoV7iLqeXfK989Wm6FoYtTvvgtNpVJ9rLPNMSSH3AX3TQ==";
++    hash = "sha512-tYIPpEAqN+ENYN/NJcGWnk3NpJm0MeTBwAp7nu21QWED88sKkHatM/z+puibWxM46WMb7kyPtCmyA//aP08mJQ==";
+   };
  
-   src = fetchurl {
-     url = "https://github.com/Prowlarr/Prowlarr/releases/download/v${version}/Prowlarr.develop.${version}.${os}-core-${arch}.tar.gz";
+   projectFile = "src/Jackett.Server/Jackett.Server.csproj";
