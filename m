@@ -1,46 +1,19 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_epiphany:_43.0_=E2=86=92_43.1?=
-Date: Tue, 21 Feb 2023 09:05:57 +0000
-Message-ID: <217474.patch.1f64c9ca16c0@nixpkgs.nixlore.dev>
-In-Reply-To: <217474@nixpkgs.nixlore.dev>
-References: <217474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.27.2 -> 0.27.3
+Date: Tue, 21 Feb 2023 09:07:04 +0000
+Message-ID: <217430.r1306988543@nixpkgs.nixlore.dev>
+In-Reply-To: <217430@nixpkgs.nixlore.dev>
+References: <217430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217474/commits/1f64c9ca16c089e28df3cddc9ba795dd2016fcbf
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217430#pullrequestreview-1306988543
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/epiphany/-/compare/43.0...43.1
+Approved.
 
-- Hide bookmark star in application mode.
-- Fix type error when displaying about:overview empty state.
-- Fix thumbnails when loading about:overview from session state.
-- Properly %-encode URLs copied from address bar.
-- Fix minor memory leaks.
-- Fix double free when file monitor for user JavaScript fails.
-- Don't autofill passwords in sandboxed contexts (CVE-2023-26081).
-- Updated translations.
----
- pkgs/desktops/gnome/core/epiphany/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff and ofborg LGTM.
 
-diff --git a/pkgs/desktops/gnome/core/epiphany/default.nix b/pkgs/desktops/gnome/core/epiphany/default.nix
-index 2a7c0323e091..8b5f935f4914 100644
---- a/pkgs/desktops/gnome/core/epiphany/default.nix
-+++ b/pkgs/desktops/gnome/core/epiphany/default.nix
-@@ -38,11 +38,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "epiphany";
--  version = "43.0";
-+  version = "43.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "tm1Jn57nJpbYPPhEElN3GBqVRVSkuzeFtzKTOArAwic=";
-+    sha256 = "6G6tJ8uZgoFRUGZN478g+vN193uAZbArMRgMZba767Q=";
-   };
- 
-   patches = lib.optionals withPantheon [
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
