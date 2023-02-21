@@ -1,44 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.django_4: 4.1.6 -> 4.1.7
-Date: Tue, 21 Feb 2023 00:54:33 +0000
-Message-ID: <217398.patch.c0dfe2f7eada@nixpkgs.nixlore.dev>
-In-Reply-To: <217398@nixpkgs.nixlore.dev>
-References: <217398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] citrix_workspace: 22.12.0 -> 23.02.0
+Date: Tue, 21 Feb 2023 00:55:59 +0000
+Message-ID: <217281.c1437715580@nixpkgs.nixlore.dev>
+In-Reply-To: <217281@nixpkgs.nixlore.dev>
+References: <217281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217398/commits/c0dfe2f7eadaaea525c76cd810a6b7f9493f1f46
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217281#issuecomment-1437715580
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/4.1/releases/4.1.7/
-https://www.djangoproject.com/weblog/2023/feb/14/security-releases/
-
-Fixes: CVE=2023=24580
-(cherry picked from commit 9fc6149defc78ed3b459194b9acb7d53ace95aa3)
----
- pkgs/development/python-modules/django/4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
-index 47ac3e2f1c1e..f8defa57242b 100644
---- a/pkgs/development/python-modules/django/4.nix
-+++ b/pkgs/development/python-modules/django/4.nix
-@@ -43,14 +43,14 @@
- 
- buildPythonPackage rec {
-   pname = "Django";
--  version = "4.1.6";
-+  version = "4.1.7";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-vOsP4aOGeBrweIyuQQhiJ1bNBed3VEje7ASnHd+HaF0=";
-+    hash = "sha256-RPcUuBxfGQ2dLdrQGlMv5QL6AcTLj68dCB9CZO0V3Ng=";
-   };
- 
-   patches = [
+Can we remove older, vulnerable versions?
