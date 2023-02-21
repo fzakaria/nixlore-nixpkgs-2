@@ -1,19 +1,17 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] playwright: 1.27.1 -> 1.31.1
-Date: Mon, 20 Feb 2023 23:54:55 +0000
-Message-ID: <214939.c1437676746@nixpkgs.nixlore.dev>
-In-Reply-To: <214939@nixpkgs.nixlore.dev>
-References: <214939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkYarnPackage: fix uncopied resolutions field
+Date: Tue, 21 Feb 2023 14:16:43 +0000
+Message-ID: <214952.c1438569411@nixpkgs.nixlore.dev>
+In-Reply-To: <214952@nixpkgs.nixlore.dev>
+References: <214952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214939#issuecomment-1437676746
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214952#issuecomment-1438569411
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree. For the record, it might be possible to extract the information [from here](https://github.com/microsoft/playwright/blob/main/browser_patches/firefox/UPSTREAM_CONFIG.sh), but this is still no guarantee that the result will work as expected.
+This doesn't use IFD on its own, but if something calls these functions with a `packageJSON` that's from a derivation (for instance, if it's from a `fetchurl`-like source), it will be IFD. Presumably SuperSandro2000 is saying this is something that happens in NIxpkgs.
 
-Accordingly we should remove firefox from the derivation and only enable chromium as this is the only browser that currently works.
-
-Still - I have no idea what the situation on darwin is as the derivation looks completely different. @SuperSandro2000 have you tested your initial work on darwin?
+The way I see around this is to add in the `resolutions`  field at build time, probably using `jq`.
