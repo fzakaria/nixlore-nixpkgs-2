@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.dde-calendar: init at 5.8.30
-Date: Tue, 21 Feb 2023 07:07:47 +0000
-Message-ID: <217446.c1437956648@nixpkgs.nixlore.dev>
-In-Reply-To: <217446@nixpkgs.nixlore.dev>
-References: <217446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.insteon-frontend-home-assistant: 0.3.1 -> 0.3.2
+Date: Tue, 21 Feb 2023 07:08:11 +0000
+Message-ID: <217440.merged.1676963291@nixpkgs.nixlore.dev>
+In-Reply-To: <217440@nixpkgs.nixlore.dev>
+References: <217440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217446#issuecomment-1437956648
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217440
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build deepin.dde-calendar
+Merged into master as c322b3ea376d0c46014b87b20716134bc3845bc2.
