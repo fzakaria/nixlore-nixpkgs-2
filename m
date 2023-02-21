@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cryptonite: fix compilation with avx
-Date: Sun, 19 Feb 2023 20:27:32 +0000
-Message-ID: <204239.c1436085306@nixpkgs.nixlore.dev>
-In-Reply-To: <204239@nixpkgs.nixlore.dev>
-References: <204239@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser: Process xxx (QtWebEngineProc) of user xxx dumped core.
+Date: Tue, 21 Feb 2023 19:56:23 +0000
+Message-ID: <204541.c1439017084@nixpkgs.nixlore.dev>
+In-Reply-To: <204541@nixpkgs.nixlore.dev>
+References: <204541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204239#issuecomment-1436085306
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204541#issuecomment-1439017084
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/best-practice-to-automaticly-build-all-installed-packages-to-put-them-into-a-binary-cache/25527/14
+Since I updated nixpkgs to 0cf4274b5d06325bd16dbf879a30981bc283e58a (2023-02-19), qutebrowser/QtWebEngine didn’t crash a single time, so this seems to be resolved for me.
+@emmanuelrosa can you confirm this?
