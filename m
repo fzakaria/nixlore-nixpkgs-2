@@ -1,45 +1,60 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.azure-mgmt-containerregistry: disable on unsupported Python releases
-Date: Tue, 21 Feb 2023 06:17:07 +0000
-Message-ID: <217442.patch.25aa98a67a2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.azure-mgmt-containerregistry: adjust inputs
+Date: Tue, 21 Feb 2023 06:17:08 +0000
+Message-ID: <217442.patch.ec0589328603@nixpkgs.nixlore.dev>
 In-Reply-To: <217442@nixpkgs.nixlore.dev>
 References: <217442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217442/commits/25aa98a67a2a2c8d2cb13c50b62825dd0e2738bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217442/commits/ec0589328603824881ff25181ac749c35709d9b0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../azure-mgmt-containerregistry/default.nix          | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../azure-mgmt-containerregistry/default.nix    | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
-index 433635b29e41..2d312ba3e7a5 100644
+index 2d312ba3e7a5..f75b262df3a0 100644
 --- a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
 +++ b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
-@@ -1,4 +1,7 @@
--{ lib, buildPythonPackage, fetchPypi, isPy27
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
+@@ -5,7 +5,7 @@
  , azure-common
  , azure-mgmt-core
  , msrest
-@@ -6,9 +9,11 @@
+-, msrestazure
++, typing-extensions
  }:
  
  buildPythonPackage rec {
--  version = "10.1.0";
-   pname = "azure-mgmt-containerregistry";
--  disabled = isPy27;
-+  version = "10.1.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
+@@ -17,16 +17,25 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
+-    sha256 = "sha256-VrX9YfYNvlA8+eNqHCp35BAeQZzQKakZs7ZZKwT8oYc=";
++    hash = "sha256-VrX9YfYNvlA8+eNqHCp35BAeQZzQKakZs7ZZKwT8oYc=";
+     extension = "zip";
+   };
+ 
+-  propagatedBuildInputs = [ azure-common azure-mgmt-core msrest msrestazure ];
++  propagatedBuildInputs = [
++    azure-common
++    azure-mgmt-core
++    msrest
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    typing-extensions
++  ];
+ 
+   # no tests included
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "azure.common" "azure.mgmt.containerregistry" ];
++  pythonImportsCheck = [
++    "azure.common"
++    "azure.mgmt.containerregistry"
++  ];
+ 
+   meta = with lib; {
+     description = "Microsoft Azure Container Registry Client Library for Python";
