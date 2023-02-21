@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] localsend: init at 1.8.0
-Date: Tue, 21 Feb 2023 19:52:34 +0000
-Message-ID: <217135.c1439013065@nixpkgs.nixlore.dev>
-In-Reply-To: <217135@nixpkgs.nixlore.dev>
-References: <217135@nixpkgs.nixlore.dev>
+Date: Tue, 21 Feb 2023 20:09:38 +0000
+Message-ID: <217135.rc1113520319@nixpkgs.nixlore.dev>
+In-Reply-To: <217135.rc1113505899@nixpkgs.nixlore.dev>
+References: <217135@nixpkgs.nixlore.dev> <217135.rc1113505899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217135#issuecomment-1439013065
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217135#discussion_r1113520319
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Turned out to be a firewall issue: disabling all firewalling makes it work in both directions NixOS<->iOS!
+> diff --git a/pkgs/applications/networking/localsend/default.nix b/pkgs/applications/networking/localsend/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +      hash = "sha256-C0mHKIdvh0PjiP+lTPiBu8M675WywhIgRwBjGKqWOLw=";
+> +    };
+> +    x86_64-darwin = fetchurl {
+> +      url = "https://github.com/localsend/localsend/releases/download/v${version}/LocalSend-${version}.dmg";
+> +      hash = "sha256-B6t8T7MSUOD6nTzjEA7TX/IdK5RM+GORVDfrS4HSAQw=";
+> +    };
+> +  };
+> +  src = srcs.${stdenv.hostPlatform.system};
 
-Sounds to me like we want a nixos module named programs.localsend
+Added.
