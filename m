@@ -1,40 +1,116 @@
-From: "ElnuDev" <ElnuDev@users.noreply.github.com>
+From: "ElnuDev" <elnu@elnu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xborders: init at 3.4
-Date: Tue, 21 Feb 2023 01:24:51 +0000
-Message-ID: <217402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xborders: init at 3.4
+Date: Tue, 21 Feb 2023 01:24:52 +0000
+Message-ID: <217402.patch.3d173e9635eb@nixpkgs.nixlore.dev>
+In-Reply-To: <217402@nixpkgs.nixlore.dev>
+References: <217402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217402/commits/3d173e9635eb413cf1cf4744b02de6551e342718
 X-GitHub-Login: ElnuDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Init xborders at 3.4. xborders (https://github.com/deter0/xborder) is a program that provides an active window border replacement for window managers. Despite the repository being called xborder not xborders and inconsistent naming, the owner has confirmed that the name is https://github.com/deter0/xborder/issues/36#issuecomment-1244355598. In `preBuild`, I'm replacing the contents of the `get_version` function with the version number, because otherwise xborders requires a version.txt file to be next to the executable to fetch the version number from.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217402
-base-commit: af9b7e6e946ebb0e10ec942ed6261d7010f9618a
+ pkgs/tools/X11/xborders/default.nix | 57 +++++++++++++++++++++++++++++
+ pkgs/tools/X11/xborders/setup.py    | 12 ++++++
+ pkgs/top-level/all-packages.nix     |  2 +
+ 3 files changed, 71 insertions(+)
+ create mode 100644 pkgs/tools/X11/xborders/default.nix
+ create mode 100644 pkgs/tools/X11/xborders/setup.py
+
+diff --git a/pkgs/tools/X11/xborders/default.nix b/pkgs/tools/X11/xborders/default.nix
+new file mode 100644
+index 000000000000..f9e78034c3c0
+--- /dev/null
++++ b/pkgs/tools/X11/xborders/default.nix
+@@ -0,0 +1,57 @@
++{ lib
++, python3Packages
++, fetchFromGitHub
++, libwnck
++, gtk3
++, libnotify
++, wrapGAppsHook
++, gobject-introspection
++, substituteAll
++}:
++
++python3Packages.buildPythonPackage rec {
++  pname = "xborders";
++  version = "3.4"; # in version.txt
++
++  src = fetchFromGitHub {
++    owner = "deter0";
++    repo = "xborder";
++    rev = "e74ae532b9555c59d195537934fa355b3fea73c5";
++    hash = "sha256-UKsseNkXest6npPqJKvKL0iBWeK+S7zynrDlyXIOmF4=";
++  };
++
++  buildInputs = [
++    libwnck
++    gtk3
++    libnotify
++  ];
++
++  nativeBuildInputs = [
++    wrapGAppsHook
++    gobject-introspection
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    pycairo
++    requests
++    pygobject3
++  ];
++
++  postPatch = let
++    setup = substituteAll {
++      src = ./setup.py;
++      desc = meta.description; # "description" is reserved
++      inherit pname version;
++    };
++  in ''
++    ln -s ${setup} setup.py
++  '';
++
++  meta = with lib; {
++    description = "Active window border replacement for window managers";
++    homepage = "https://github.com/deter0/xborder";
++    license = licenses.unlicense;
++    maintainers = with maintainers; [ elnudev ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/tools/X11/xborders/setup.py b/pkgs/tools/X11/xborders/setup.py
+new file mode 100644
+index 000000000000..a002625fa064
+--- /dev/null
++++ b/pkgs/tools/X11/xborders/setup.py
+@@ -0,0 +1,12 @@
++from setuptools import setup
++
++setup(
++    name='@pname@',
++    version='@version@',
++    author='deter0',
++    description='@desc@',
++    install_requires=['pycairo', 'requests', 'PyGObject'],
++    scripts=[
++        'xborders',
++    ],
++)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8cf952910163..326536404500 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33956,6 +33956,8 @@ with pkgs;
+     gtk = gtk2;
+   };
+ 
++  xborders = callPackage ../tools/X11/xborders { };
++
+   xxh = callPackage ../tools/networking/xxh { };
+ 
+   kodiPackages = recurseIntoAttrs (kodi.packages);
