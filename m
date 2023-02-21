@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.types-pyyaml: 6.0.12.6 -> 6.0.12.8
-Date: Tue, 21 Feb 2023 14:05:41 +0000
-Message-ID: <217501.c1438552701@nixpkgs.nixlore.dev>
-In-Reply-To: <217501@nixpkgs.nixlore.dev>
-References: <217501@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_epiphany:_43.0_=E2=86=92_43.1?=
+Date: Tue, 21 Feb 2023 14:07:08 +0000
+Message-ID: <217474.merged.1676988428@nixpkgs.nixlore.dev>
+In-Reply-To: <217474@nixpkgs.nixlore.dev>
+References: <217474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217501#issuecomment-1438552701
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217474
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gphotos-sync
+Merged into master as 8722d4e4b2c2049e2472001a3fb724b4d197853b.
