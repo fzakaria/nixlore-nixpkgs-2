@@ -1,63 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.axis: 46 -> 47
-Date: Tue, 21 Feb 2023 08:02:27 +0000
-Message-ID: <217465.patch.0f2d17280217@nixpkgs.nixlore.dev>
-In-Reply-To: <217465@nixpkgs.nixlore.dev>
-References: <217465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.dbus-fast: 1.84.1 -> 1.84.2
+Date: Tue, 21 Feb 2023 08:02:45 +0000
+Message-ID: <217466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217465/commits/0f2d172802172dad72e30c32b2373d6757b5e2b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217466
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Kane610/axis/compare/refs/tags/v46...v47
+Changelog: https://github.com/Bluetooth-Devices/dbus-fast/releases/tag/v1.84.2
 
-Changelog: https://github.com/Kane610/axis/releases/tag/v47
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/axis/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/axis/default.nix b/pkgs/development/python-modules/axis/default.nix
-index e09a1fa7d4bc..2ac4a7be1d3f 100644
---- a/pkgs/development/python-modules/axis/default.nix
-+++ b/pkgs/development/python-modules/axis/default.nix
-@@ -6,19 +6,22 @@
- , httpx
- , orjson
- , packaging
-+, pythonOlder
- , xmltodict
- }:
- 
- buildPythonPackage rec {
-   pname = "axis";
--  version = "46";
-+  version = "47";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchFromGitHub {
-     owner = "Kane610";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-alhezwRPag+6JoC4zbusWdxFyZQ2dZl04Uj1PkiN4qo=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-a8YvFX3IcbX4Sm75GzGv7vIyMmSHxwGejyq6nE7foOE=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -32,7 +35,10 @@ buildPythonPackage rec {
- 
-   # Tests requires a server on localhost
-   doCheck = false;
--  pythonImportsCheck = [ "axis" ];
-+
-+  pythonImportsCheck = [
-+    "axis"
-+  ];
- 
-   meta = with lib; {
-     description = "Python library for communicating with devices from Axis Communications";
+GitHub: https://github.com/NixOS/nixpkgs/pull/217466
+base-commit: 4dd9993355fcc64fb68b63ca0669e654b8cb0ade
