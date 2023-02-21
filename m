@@ -1,44 +1,62 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python{2,3}Packages.bootstrapped-pip: remove extraneous entry from PYTHONPATH
-Date: Tue, 21 Feb 2023 21:28:01 +0000
-Message-ID: <217565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python{2,3}Packages.bootstrapped-pip: remove extraneous entry from PYTHONPATH
+Date: Tue, 21 Feb 2023 21:28:02 +0000
+Message-ID: <217565.patch.e59046bc48bd@nixpkgs.nixlore.dev>
+In-Reply-To: <217565@nixpkgs.nixlore.dev>
+References: <217565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217565/commits/e59046bc48bd57a15b99b92be55520af4923f5c3
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-From my testing, wheel is only retrieved from its installation in $out, and removing it doesn't break anything. I'm unsure if it was required when bootstrapping was initially added [0], but it definitely isn't now.
+From my testing, wheel is only retrieved from its installation in $out,
+and removing it doesn't break anything. I'm unsure if it was required when
+bootstrapping was initially added [0], but it definitely isn't now.
 
 I also took the chance to clarify the comment a bit.
 
 [0]: 56727dc1ff430bc2d39b08601e03094de4ab189e
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217565
-base-commit: 4f4c53e467b4476825e196f083dcbe95714919b1
+ .../python-modules/bootstrapped-pip/default.nix            | 7 ++++---
+ .../python2-modules/bootstrapped-pip/default.nix           | 7 ++++---
+ 2 files changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bootstrapped-pip/default.nix b/pkgs/development/python-modules/bootstrapped-pip/default.nix
+index d2cefade9c44..182153fe293c 100644
+--- a/pkgs/development/python-modules/bootstrapped-pip/default.nix
++++ b/pkgs/development/python-modules/bootstrapped-pip/default.nix
+@@ -38,9 +38,10 @@ stdenv.mkDerivation rec {
+     mv pip* pip
+     mv setuptools* setuptools
+     mv wheel* wheel
+-    # Set up PYTHONPATH. The above folders need to be on PYTHONPATH
+-    # $out is where we are installing to and takes precedence
+-    export PYTHONPATH="$out/${python.sitePackages}:$(pwd)/pip/src:$(pwd)/setuptools:$(pwd)/setuptools/pkg_resources:$(pwd)/wheel:$PYTHONPATH"
++    # Set up PYTHONPATH:
++    # - pip and setuptools need to be in PYTHONPATH to install setuptools, wheel, and pip.
++    # - $out is where we are installing to and takes precedence, and is where wheel will end so we can install pip.
++    export PYTHONPATH="$out/${python.sitePackages}:$(pwd)/pip/src:$(pwd)/setuptools:$(pwd)/setuptools/pkg_resources:$PYTHONPATH"
+ 
+     echo "Building setuptools wheel..."
+     pushd setuptools
+diff --git a/pkgs/development/python2-modules/bootstrapped-pip/default.nix b/pkgs/development/python2-modules/bootstrapped-pip/default.nix
+index 2fc8b8b8d4b7..314bf0048c8a 100644
+--- a/pkgs/development/python2-modules/bootstrapped-pip/default.nix
++++ b/pkgs/development/python2-modules/bootstrapped-pip/default.nix
+@@ -38,9 +38,10 @@ stdenv.mkDerivation rec {
+     mv pip* pip
+     mv setuptools* setuptools
+     mv wheel* wheel
+-    # Set up PYTHONPATH. The above folders need to be on PYTHONPATH
+-    # $out is where we are installing to and takes precedence
+-    export PYTHONPATH="$out/${python.sitePackages}:$(pwd)/pip/src:$(pwd)/setuptools:$(pwd)/setuptools/pkg_resources:$(pwd)/wheel:$PYTHONPATH"
++    # Set up PYTHONPATH:
++    # - pip and setuptools need to be in PYTHONPATH to install setuptools, wheel, and pip.
++    # - $out is where we are installing to and takes precedence, and is where wheel will end so we can install pip.
++    export PYTHONPATH="$out/${python.sitePackages}:$(pwd)/pip/src:$(pwd)/setuptools:$(pwd)/setuptools/pkg_resources:$PYTHONPATH"
+ 
+     echo "Building setuptools wheel..."
+     pushd setuptools
