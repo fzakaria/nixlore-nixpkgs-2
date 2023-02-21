@@ -1,22 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "matthew-levan" <matthew-levan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "podman: remove wrapper"
-Date: Mon, 20 Feb 2023 22:14:51 +0000
-Message-ID: <216769.rc1112363387@nixpkgs.nixlore.dev>
-In-Reply-To: <216769.rc1111310280@nixpkgs.nixlore.dev>
-References: <216769@nixpkgs.nixlore.dev> <216769.rc1111310280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urbit: remove old urbit; init at 1.20
+Date: Tue, 21 Feb 2023 00:43:35 +0000
+Message-ID: <216731.rc1112412520@nixpkgs.nixlore.dev>
+In-Reply-To: <216731.rc1112344735@nixpkgs.nixlore.dev>
+References: <216731@nixpkgs.nixlore.dev> <216731.rc1112344735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216769#discussion_r1112363387
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216731#discussion_r1112412520
+X-GitHub-Login: matthew-levan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
-> @@ -9,8 +9,7 @@ let
->      extraPackages = cfg.extraPackages
->        # setuid shadow
->        ++ [ "/run/wrappers" ]
-> -      # include pkgs.zfs by default in the wrapped podman used by the module so it is cached
+> diff --git a/pkgs/misc/vere/default.nix b/pkgs/misc/vere/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +  passthru.updateScript = writeScript "update-urbit" ''
+> +    #!/usr/bin/env nix-shell
+> +    #!nix-shell -i bash -p curl common-updater-scripts
+> +
+> +    set -eu -o pipefail
+> +
+> +    version="$(curl https://bootstrap.urbit.org/vere/live/last)
 
-It is cached: /nix/store/iyn7r3k5csm8kwbw1nddmgpqxncfkahb-podman-4.4.1
+Thanks again-- how's this look? I tested the update script, works on my machine (and it should on yours too, thanks to `nix` :).
