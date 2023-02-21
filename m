@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gcc/common: add disableGdbPlugin option
-Date: Tue, 21 Feb 2023 21:44:24 +0000
-Message-ID: <216237.rc1113599086@nixpkgs.nixlore.dev>
+Date: Tue, 21 Feb 2023 21:45:12 +0000
+Message-ID: <216237.rc1113599984@nixpkgs.nixlore.dev>
 In-Reply-To: <216237.patch.24b07fc9e521@nixpkgs.nixlore.dev>
 References: <216237@nixpkgs.nixlore.dev> <216237.patch.24b07fc9e521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216237#discussion_r1113599086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216237#discussion_r1113599984
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,8 +21,10 @@ Content-Transfer-Encoding: 8bit
 > -      (lib.enableFeature enablePlugin "plugin")
 > -    ]
 > +    ++ [ (lib.enableFeature enablePlugin "plugin") ]
+> +    ++ lib.optional (disableGdbPlugin) "--disable-libcc1"  # used only by GDB
 
 ```suggestion
-    ++ lib.singleton (lib.enableFeature enablePlugin "plugin")
+    # Libcc1 is the GCC cc1 plugin for the GDB debugger which is only used by gdb
+    ++ lib.optional disableGdbPlugin "--disable-libcc1"
 ```
-nit
+I think the comment belongs more to here and I think the code is easier to understand this way
