@@ -1,16 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmocka: 1.1.5 -> 1.1.6
-Date: Tue, 21 Feb 2023 08:37:03 +0000
-Message-ID: <217469.c1438048932@nixpkgs.nixlore.dev>
-In-Reply-To: <217469@nixpkgs.nixlore.dev>
-References: <217469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pglast: 4.1 -> 5.0
+Date: Tue, 21 Feb 2023 08:44:45 +0000
+Message-ID: <217432.rc1112737701@nixpkgs.nixlore.dev>
+In-Reply-To: <217432.patch.cb3a27940cf1@nixpkgs.nixlore.dev>
+References: <217432@nixpkgs.nixlore.dev> <217432.patch.cb3a27940cf1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217469#issuecomment-1438048932
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217432#discussion_r1112737701
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if this would fix the aarch64-darwin failure: https://hydra.nixos.org/build/209830359#tabs-buildsteps
-@ofBorg build cmocka
+> diff --git a/pkgs/development/python-modules/pglast/default.nix b/pkgs/development/python-modules/pglast/default.nix
+> @@ -43,5 +43,6 @@ buildPythonPackage rec {
+>      changelog = "https://github.com/lelit/pglast/raw/v${version}/CHANGES.rst";
+>      license = licenses.gpl3Plus;
+>      maintainers = with maintainers; [ marsam ];
+> +    mainProgram = "pgpp";
+
+Would it make sense to have `pgpp` with `toPythonApplication` in `all-packages.nix`?
