@@ -1,29 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "virusdave" <virusdave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] trivial-builders: replace writeReferencesToFile with writeClosure
-Date: Tue, 14 Feb 2023 03:46:28 +0000
-Message-ID: <178717.rc1105259858@nixpkgs.nixlore.dev>
-In-Reply-To: <178717.rc1105151025@nixpkgs.nixlore.dev>
-References: <178717@nixpkgs.nixlore.dev> <178717.rc1105151025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim-utils: remove vim-addon-manager support
+Date: Tue, 21 Feb 2023 23:05:31 +0000
+Message-ID: <179039.c1439207575@nixpkgs.nixlore.dev>
+In-Reply-To: <179039@nixpkgs.nixlore.dev>
+References: <179039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717#discussion_r1105259858
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179039#issuecomment-1439207575
+X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -777,6 +777,36 @@ rec {
-> [...]
->  
-> +  /**
-> +   * Write the references (i.e. the runtime dependencies in the Nix store) of the elements in `paths' to a file.
-> +   * The elements are sorted according to their hashes, and duplicated lines are removed.
-> +   */
-> +  writeMultipleReferencesToFile = paths: runCommand "runtime-deps-multiple" {
-> +    # Uniquely sort input paths to reduce unnessesary packages
-> +    referencesFiles = map writeReferencesToFile (builtins.unique (builtins.sort paths));
+@teto sorry for the thread necromancy, but i just wanted to point out that the [`vim-utils.nix` comments](https://github.com/NixOS/nixpkgs/blob/nixos-22.11/pkgs/applications/editors/vim/plugins/vim-utils.nix#L83-L126) still (as of both `nixos-22.11` [and `master`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vim/plugins/vim-utils.nix#L83-L126)) reference adding plugins via `vam`.  Might want to update those examples.  I'm willing to try, but i admittedly don't understand how the current plugin options work, so it'll take me some time to learn it.
 
-The `lib.unique` here means to and prevent unnecessary rebuilds to reduce the build time. `builtins.sort` is not needed.
-
-Besides, I think that I might accidentally pushed an older version up here. `builtins.unique` should be `lib.unique`, and `builtins.sort` takes two arguments.
+(Ran into this updating my (private repo) system flake to nixos-22.11 and it suddenly is warning about my use of `vam`).
