@@ -1,40 +1,77 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gst_all_1: make overwritable
-Date: Tue, 21 Feb 2023 20:06:03 +0000
-Message-ID: <217554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gst_all_1: make overwritable
+Date: Tue, 21 Feb 2023 20:06:04 +0000
+Message-ID: <217554.patch.94fd00cf02c5@nixpkgs.nixlore.dev>
+In-Reply-To: <217554@nixpkgs.nixlore.dev>
+References: <217554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217554/commits/94fd00cf02c532562c779789617ab467c7acd718
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I want to use override on ``gst_all_1.gst-plugins-base``.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217554
-base-commit: 52a8797a68c15a28e23ff9f45409de28ce5672ef
+ nixos/modules/config/no-x-libs.nix               |  6 +++---
+ pkgs/development/libraries/gstreamer/default.nix | 11 +++++++++--
+ pkgs/top-level/all-packages.nix                  |  5 ++---
+ 3 files changed, 14 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
+index eb1e41a3d8dc..4a0d59f19c59 100644
+--- a/nixos/modules/config/no-x-libs.nix
++++ b/nixos/modules/config/no-x-libs.nix
+@@ -37,9 +37,9 @@ with lib;
+       gobject-introspection = super.gobject-introspection.override { x11Support = false; };
+       gpsd = super.gpsd.override { guiSupport = false; };
+       graphviz = super.graphviz-nox;
+-      gst_all_1 = super.gst_all_1 // {
+-        gst-plugins-base = super.gst_all_1.gst-plugins-base.override { enableX11 = false; };
+-      };
++      gst_all_1 = super.gst_all_1.overrideScope' (const (super': {
++        gst-plugins-base = super'.gst-plugins-base.override { enableX11 = false; };
++      }));
+       imagemagick = super.imagemagick.override { libX11Support = false; libXtSupport = false; };
+       imagemagickBig = super.imagemagickBig.override { libX11Support = false; libXtSupport = false; };
+       libdevil = super.libdevil-nox;
+diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
+index 9b67dd49c82b..659c25d58d4c 100644
+--- a/pkgs/development/libraries/gstreamer/default.nix
++++ b/pkgs/development/libraries/gstreamer/default.nix
+@@ -1,5 +1,12 @@
+-{ callPackage, AudioToolbox, AVFoundation, Cocoa, CoreFoundation, CoreMedia, CoreServices, CoreVideo, DiskArbitration, Foundation, IOKit, MediaToolbox, OpenGL, VideoToolbox }:
++{ lib, pkgs }:
+ 
++(lib.makeScope pkgs.newScope (self:
++
++let
++  callPackage = self.callPackage;
++  # TODO: clean this up
++  inherit (pkgs.darwin.apple_sdk.frameworks) AudioToolbox AVFoundation Cocoa CoreFoundation CoreMedia CoreServices CoreVideo DiskArbitration Foundation IOKit MediaToolbox OpenGL VideoToolbox;
++in
+ {
+   gstreamer = callPackage ./core { inherit CoreServices; };
+ 
+@@ -26,4 +33,4 @@
+   gst-vaapi = callPackage ./vaapi { };
+ 
+   # note: gst-python is in ./python/default.nix - called under pythonPackages
+-}
++} // { libav = pkgs.ffmpeg; }))
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 33e3f7fd1601..ef727ef23b0b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20130,9 +20130,8 @@ with pkgs;
+ 
+   gsettings-qt = libsForQt5.callPackage ../development/libraries/gsettings-qt { };
+ 
+-  gst_all_1 = recurseIntoAttrs(callPackage ../development/libraries/gstreamer {
+-    callPackage = newScope (gst_all_1 // { libav = pkgs.ffmpeg-headless; });
+-    inherit (darwin.apple_sdk.frameworks) AudioToolbox AVFoundation Cocoa CoreFoundation CoreMedia CoreServices CoreVideo DiskArbitration Foundation IOKit MediaToolbox OpenGL VideoToolbox;
++  gst_all_1 = recurseIntoAttrs (import ../development/libraries/gstreamer {
++    inherit lib pkgs;
+   });
+ 
+   gusb = callPackage ../development/libraries/gusb { };
