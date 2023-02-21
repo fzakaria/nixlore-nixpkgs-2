@@ -1,117 +1,105 @@
-From: "Xavier Detant" <1016863+FaustXVI@users.noreply.github.com>
+From: "FaustXVI" <1016863+FaustXVI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/26] pythonPackages.manim-voiceover: init at version 0.3.0
-Date: Tue, 21 Feb 2023 17:55:03 +0000
-Message-ID: <217532.patch.7170c495c1eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/26] Add hacky way to get dotenv to a version expected by manim voiceover
+Date: Tue, 21 Feb 2023 17:55:04 +0000
+Message-ID: <217532.patch.bf5d7f2cc497@nixpkgs.nixlore.dev>
 In-Reply-To: <217532@nixpkgs.nixlore.dev>
 References: <217532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217532/commits/7170c495c1eb11bcfb1bdee53454aeac8e7cfa2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217532/commits/bf5d7f2cc49703e9dc167d910d3ad1175021413c
 X-GitHub-Login: FaustXVI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-User still have to add following dependencies to their environment :
-sox gst_all_1.gstreamer intltool gobject-introspection gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good
 ---
- .../manim-voiceover/default.nix               | 76 +++++++++++++++++++
+ .../manim-voiceover/default.nix               |  4 +-
+ .../python-dotenv-0_21/default.nix            | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 78 insertions(+)
- create mode 100644 pkgs/development/python-modules/manim-voiceover/default.nix
+ 3 files changed, 47 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/python-modules/python-dotenv-0_21/default.nix
 
 diff --git a/pkgs/development/python-modules/manim-voiceover/default.nix b/pkgs/development/python-modules/manim-voiceover/default.nix
-new file mode 100644
-index 000000000000..79917019195f
---- /dev/null
+index 79917019195f..f6c0037d03f3 100644
+--- a/pkgs/development/python-modules/manim-voiceover/default.nix
 +++ b/pkgs/development/python-modules/manim-voiceover/default.nix
-@@ -0,0 +1,76 @@
+@@ -9,7 +9,7 @@
+ , humanhash3
+ , sox
+ , pip
+-, python-dotenv
++, python-dotenv-0_21
+ , gtts
+ , pynput
+ , pyaudio
+@@ -55,7 +55,7 @@ buildPythonPackage rec {
+     mutagen
+     pydub
+     humanhash3
+-    python-dotenv
++    python-dotenv-0_21
+     sox
+     pygobject3
+     intltool
+diff --git a/pkgs/development/python-modules/python-dotenv-0_21/default.nix b/pkgs/development/python-modules/python-dotenv-0_21/default.nix
+new file mode 100644
+index 000000000000..85e5034d6ebc
+--- /dev/null
++++ b/pkgs/development/python-modules/python-dotenv-0_21/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
++, click
++, fetchPypi
++, ipython
++, mock
++, pytestCheckHook
 +, pythonOlder
-+, poetry-core
-+, manim
-+, mutagen
-+, pydub
-+, humanhash3
-+, sox
-+, pip
-+, python-dotenv
-+, gtts
-+, pynput
-+, pyaudio
-+, playsound
-+, stable-ts
-+, pygobject3
-+, gst_all_1
-+, wrapGAppsHook
-+, intltool
-+, ffmpeg
-+, pkgs
++, sh
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "manim-voiceover";
-+  format = "pyproject";
-+  version = "0.3.0";
-+  disabled = pythonOlder "3.7";
++  pname = "python-dotenv";
++  version = "0.21.0";
++  disabled = pythonOlder "3.5";
 +
-+
-+  src = fetchFromGitHub {
-+    owner  = "ManimCommunity";
-+    repo = "manim-voiceover";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-ugR435frhpleyzHG6cbKnTTyqRVpRKPBLkaZQ+E8Cwo=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-t30IJ0Y549NBRd+mxwCOZt8PBLe+enX9DVKSwZHXkEU=";
 +  };
 +
-+  nativeBuildInputs = [
-+    poetry-core
-+    wrapGAppsHook
-+    ffmpeg
-+    pkgs.sox
++  propagatedBuildInputs = [ click ];
++
++  checkInputs = [
++    ipython
++    mock
++    pytestCheckHook
++    sh
 +  ];
 +
-+  passthru.optional-dependencies = {
-+    gtts = [ gtts ];
-+    recorder = [ pyaudio pynput playsound ];
-+    transcribe = [ stable-ts ];
-+  };
-+
-+  propagatedBuildInputs = [
-+    manim
-+    mutagen
-+    pydub
-+    humanhash3
-+    python-dotenv
-+    sox
-+    pygobject3
-+    intltool
-+    pip
++  disabledTests = [
++    "cli"
 +  ];
 +
-+  # no real test
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "manim_voiceover" ];
++  pythonImportsCheck = [ "dotenv" ];
 +
 +  meta = with lib; {
-+    description = "Manim plugin for all things voiceover";
-+    homepage = "https://voiceover.manim.community";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ FaustXVI ];
++    description = "Add .env support to your django/flask apps in development and deployments";
++    homepage = "https://github.com/theskumar/python-dotenv";
++    license = licenses.bsdOriginal;
++    maintainers = with maintainers; [ erikarvstedt ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index aa4f1ce1cc8f..6d07307e221d 100644
+index 6d07307e221d..056696b6bad9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6769,6 +6769,8 @@ self: super: with self; {
+@@ -11730,6 +11730,8 @@ self: super: with self; {
  
-   manhole = callPackage ../development/python-modules/manhole { };
+   python-dotenv = callPackage ../development/python-modules/python-dotenv { };
  
-+  manim-voiceover = callPackage ../development/python-modules/manim-voiceover { };
++  python-dotenv-0_21 = callPackage ../development/python-modules/python-dotenv-0_21 { };
 +
-   manimpango = callPackage ../development/python-modules/manimpango {
-     inherit (pkgs.darwin.apple_sdk.frameworks) AppKit;
-   };
+   python-editor = callPackage ../development/python-modules/python-editor { };
+ 
+   python-family-hub-local = callPackage ../development/python-modules/python-family-hub-local { };
