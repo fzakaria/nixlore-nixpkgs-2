@@ -1,31 +1,70 @@
-From: "RatCornu" <balthazar.patiachvili@crans.org>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/26] nixos/suwayomi-server: add release note
-Date: Tue, 21 Feb 2023 17:54:50 +0000
-Message-ID: <217532.patch.2a43b3f91d70@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/26] python311Packages.asyncclick: 8.1.3.2 -> 8.1.7.1
+Date: Tue, 21 Feb 2023 17:54:51 +0000
+Message-ID: <217532.patch.148bddbdda87@nixpkgs.nixlore.dev>
 In-Reply-To: <217532@nixpkgs.nixlore.dev>
 References: <217532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217532/commits/2a43b3f91d707dc85bc1bc4141156beafaaba896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217532/commits/148bddbdda87dc46b5a290575d46a4f94e9ec2c1
 X-GitHub-Login: FaustXVI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+Diff: https://github.com/python-trio/asyncclick/compare/refs/tags/8.1.3.2...8.1.7.1
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index c53a1dcce320..bae98714077b 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -37,6 +37,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- - [Anki Sync Server](https://docs.ankiweb.net/sync-server.html), the official sync server built into recent versions of Anki. Available as [services.anki-sync-server](#opt-services.anki-sync-server.enable).
- The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been marked deprecated and will be dropped after 24.05 due to lack of maintenance of the anki-sync-server softwares.
+Changelog: https://github.com/python-trio/asyncclick/blob/8.1.7.1/CHANGES.rst
+---
+ .../python-modules/asyncclick/default.nix     | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/asyncclick/default.nix b/pkgs/development/python-modules/asyncclick/default.nix
+index 2d0066a86e13..5847a55f8375 100644
+--- a/pkgs/development/python-modules/asyncclick/default.nix
++++ b/pkgs/development/python-modules/asyncclick/default.nix
+@@ -10,16 +10,16 @@
  
-+- [Suwayomi Server](https://github.com/Suwayomi/Suwayomi-Server), a free and open source manga reader server that runs extensions built for [Tachiyomi](https://tachiyomi.org). Available as [services.suwayomi-server](#opt-services.suwayomi-server.enable).
-+
- - [ping_exporter](https://github.com/czerwonk/ping_exporter), a Prometheus exporter for ICMP echo requests. Available as [services.prometheus.exporters.ping](#opt-services.prometheus.exporters.ping.enable).
+ buildPythonPackage rec {
+   pname = "asyncclick";
+-  version = "8.1.3.2";
+-  format = "setuptools";
++  version = "8.1.7.1";
++  pyproject = true;
  
- - [Clevis](https://github.com/latchset/clevis), a pluggable framework for automated decryption, used to unlock encrypted devices in initrd. Available as [boot.initrd.clevis.enable](#opt-boot.initrd.clevis.enable).
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "python-trio";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-by1clF+WAfN/gjOg/F60O1tCZ3qAhWqiiJJY04iMzQ8=";
++    repo = "asyncclick";
++    rev = "refs/tags/${version}";
++    hash = "sha256-gx7s/HikvjsXalc0Z73JWMKc1SlhR+kohwk2sW4o19I=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -40,15 +40,18 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [
+-    # RuntimeWarning: coroutine 'Context.invoke' was never awaited
+-    "test_context_invoke_type"
++    # AttributeError: 'Context' object has no attribute '_ctx_mgr'
++    "test_context_pushing"
+   ];
+ 
+-  pythonImportsCheck = [ "asyncclick" ];
++  pythonImportsCheck = [
++    "asyncclick"
++  ];
+ 
+   meta = with lib; {
+     description = "Python composable command line utility";
+     homepage = "https://github.com/python-trio/asyncclick";
++    changelog = "https://github.com/python-trio/asyncclick/blob/${version}/CHANGES.rst";
+     license = with licenses; [ bsd3 ];
+     maintainers = with maintainers; [ fab ];
+   };
