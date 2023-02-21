@@ -1,27 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hardening flags: add `FORTIFY_SOURCE=3` support
-Date: Tue, 21 Feb 2023 00:31:36 +0000
-Message-ID: <212498.rc1112408980@nixpkgs.nixlore.dev>
-In-Reply-To: <212498.rc1112406071@nixpkgs.nixlore.dev>
-References: <212498@nixpkgs.nixlore.dev> <212498.rc1112406071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] laspy: init at 2.3.0
+Date: Tue, 21 Feb 2023 01:13:07 +0000
+Message-ID: <212331.c1437726297@nixpkgs.nixlore.dev>
+In-Reply-To: <212331@nixpkgs.nixlore.dev>
+References: <212331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212498#discussion_r1112408980
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212331#issuecomment-1437726297
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
-> @@ -12,8 +12,17 @@ done
-> [...]
-> +    unset -v "hardeningEnableMap['fortify3']"
-> +  fi
->  done
->  
-> +# make fortify and fortify3 mutually exclusive
-> +if [[ -z "${hardeningEnableMap[fortify3]-}" ]]; then
-> +  unset -v "hardeningEnableMap['fortify']"
-> +fi
-
-Snap. See #217394
+The upstream added an MIT license which has been reflected in my PR.
