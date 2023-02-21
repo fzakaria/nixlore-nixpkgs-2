@@ -1,34 +1,35 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] nodejs-14_x: 14.21.2 -> 14.21.3
-Date: Tue, 21 Feb 2023 05:21:13 +0000
-Message-ID: <217434.patch.1a0c2259e694@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] nodejs-16_x: 16.19.0 -> 16.19.1
+Date: Tue, 21 Feb 2023 05:21:14 +0000
+Message-ID: <217434.patch.b1c6d274ba56@nixpkgs.nixlore.dev>
 In-Reply-To: <217434@nixpkgs.nixlore.dev>
 References: <217434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217434/commits/1a0c2259e6940eb552a8c2708569a70655b2e50b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217434/commits/b1c6d274ba562dfb439daf4f89ca546a88abc728
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v14.21.3
-(cherry picked from commit 00371102782b231060044411be21d23da116f381)
+https://github.com/nodejs/node/releases/tag/v16.19.1
+(cherry picked from commit 4313c6360fba1111d5f25994d4c90a7aa68253a3)
 ---
- pkgs/development/web/nodejs/v14.nix | 4 ++--
+ pkgs/development/web/nodejs/v16.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v14.nix b/pkgs/development/web/nodejs/v14.nix
-index 4563dd7a045a..e7dec1c12f66 100644
---- a/pkgs/development/web/nodejs/v14.nix
-+++ b/pkgs/development/web/nodejs/v14.nix
-@@ -8,7 +8,7 @@ let
+diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
+index c8241ababc0d..725bbc690df1 100644
+--- a/pkgs/development/web/nodejs/v16.nix
++++ b/pkgs/development/web/nodejs/v16.nix
+@@ -10,8 +10,8 @@ let
  in
    buildNodejs {
      inherit enableNpm;
--    version = "14.21.2";
--    sha256 = "00zzl43iis8mr8x48hww5ncj8mj5dmpn05rq7ihpffkp2q7rmw6q";
-+    version = "14.21.3";
-+    sha256 = "sha256-RY7AkuYK1wDdzwectj1DXBXaTHuz0/mbmo5YqZ5UB14=";
-     patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
-   }
+-    version = "16.19.0";
+-    sha256 = "01k72p0hp4lhlpz1syd9cbkm2gpfww0hn10xdpmzd4i3x8dfq7sg";
++    version = "16.19.1";
++    sha256 = "sha256-F/txZAYZgSWzDJTdPRdWIHspdwViav4W2NxHmmWh2LU=";
+     patches = [
+       ./disable-darwin-v8-system-instrumentation.patch
+       ./bypass-darwin-xcrun-node16.patch
