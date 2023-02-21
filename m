@@ -1,30 +1,15 @@
-From: "i10416" <i10416@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: session manager plugin for awscli2
-Date: Tue, 21 Feb 2023 06:29:29 +0000
-Message-ID: <217443@nixpkgs.nixlore.dev>
+Subject: Re: libX11 1.8.3 breaks video rendering in some games, please patch/upgrade
+Date: Tue, 21 Feb 2023 06:31:08 +0000
+Message-ID: <217237.c1437925283@nixpkgs.nixlore.dev>
+In-Reply-To: <217237@nixpkgs.nixlore.dev>
+References: <217237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217443
-X-GitHub-Login: i10416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217237#issuecomment-1437925283
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-It requires session manager plugin to port-forward requests to AWS private instances.
-With aws-cli and session manager plugin, you can connect to instances in private subnet in secure way.
-
-Is it possible to add option to awscli2 like `pkgs.awscli2.override { enableSSM = true; }` so that we can optionally install session manager plugin?
-
-**Metadata**
-
-* homepage URL: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html
-* source URL: https://github.com/aws/session-manager-plugin
-* license: Apache License 2.0
-* platforms: unix, linux, darwin
-
-**Related package**: https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/admin/awscli2/default.nix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/217443
+No, it would be very expensive to build everything on every commit.  That's the reason why big rebuilds get merged to `staging` branch.
