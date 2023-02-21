@@ -1,42 +1,55 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] turbo: 1.7.0 -> 1.8.1
-Date: Tue, 21 Feb 2023 09:23:56 +0000
-Message-ID: <217476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] turbo: 1.7.0 -> 1.8.1
+Date: Tue, 21 Feb 2023 09:23:57 +0000
+Message-ID: <217476.patch.e1cce615a65c@nixpkgs.nixlore.dev>
+In-Reply-To: <217476@nixpkgs.nixlore.dev>
+References: <217476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217476/commits/e1cce615a65c21adbc2bac3c4be79d2ae7b057b5
 X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updates to latest release.
-Also fixes https://github.com/NixOS/nixpkgs/pull/200788#issuecomment-1438069262
-Thanks for the package @dlip and reviewers !
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217476
-base-commit: 23b0152ffb23ff5254b432d034742a9526b23fb1
+ pkgs/tools/misc/turbo/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/turbo/default.nix b/pkgs/tools/misc/turbo/default.nix
+index 5aca983252df..bba0c40bbf20 100644
+--- a/pkgs/tools/misc/turbo/default.nix
++++ b/pkgs/tools/misc/turbo/default.nix
+@@ -14,12 +14,12 @@
+ , go
+ }:
+ let
+-  version = "1.7.0";
++  version = "1.8.1";
+   src = fetchFromGitHub {
+     owner = "vercel";
+     repo = "turbo";
+     rev = "v${version}";
+-    sha256 = "YTuEv2S3jNV2o7HJML+P6OMazgwgRhUPnd/zaTWfDWs=";
++    hash = "sha256-CkGi7qtFcioQAHeqKkHGrI/iMu8MnlK7IVmCB4AqIfo=";
+   };
+ 
+   go-turbo = buildGoModule rec {
+@@ -27,7 +27,7 @@ let
+     pname = "go-turbo";
+     modRoot = "cli";
+ 
+-    vendorSha256 = "Kx/CLFv23h2TmGe8Jwu+S3QcONfqeHk2fCW1na75c0s=";
++    vendorSha256 = "sha256-lqumN+xqJXEPI+nVnWSNfAyvQQ6fS9ao8uhwA1EbWWM=";
+ 
+     nativeBuildInputs = [
+       git
+@@ -64,7 +64,7 @@ rustPlatform.buildRustPackage rec {
+   ];
+   RELEASE_TURBO_CLI = "true";
+ 
+-  cargoSha256 = "ENw6NU3Fedd+OJEEWgL8A54aowNqjn3iv7rxlr+/4ZE=";
++  cargoSha256 = "sha256-swq8cOAM0AOvFtyHLyJgi/ngZ8vxGxylINMFzJH/Pd8=";
+   RUSTC_BOOTSTRAP = 1;
+   nativeBuildInputs = [
+     pkg-config
