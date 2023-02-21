@@ -1,25 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python310Packages.paste: disable failing test on Python 3.11
-Date: Tue, 21 Feb 2023 14:41:08 +0000
-Message-ID: <217499.c1438604385@nixpkgs.nixlore.dev>
-In-Reply-To: <217499@nixpkgs.nixlore.dev>
-References: <217499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vsh: 0.12.1 -> 0.12.2
+Date: Tue, 21 Feb 2023 14:41:53 +0000
+Message-ID: <217475.c1438605371@nixpkgs.nixlore.dev>
+In-Reply-To: <217475@nixpkgs.nixlore.dev>
+References: <217475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217499#issuecomment-1438604385
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217475#issuecomment-1438605371
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217499` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 217475` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  7 packages built:
+  1 package built:
 
-- gnomecast
-- python310Packages.paste
-- python310Packages.pastescript
-- python310Packages.sqlobject
-- python311Packages.paste
-- python311Packages.pastescript
-- python311Packages.sqlobject
+- vsh
