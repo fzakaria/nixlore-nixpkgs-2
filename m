@@ -1,35 +1,42 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] nodejs-19_x: 19.4.0 -> 19.5.0
-Date: Tue, 21 Feb 2023 05:21:10 +0000
-Message-ID: <217434.patch.50ec70fd95e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] nodejs-18_x: 18.13.0 -> 18.14.0
+Date: Tue, 21 Feb 2023 05:21:11 +0000
+Message-ID: <217434.patch.b22fb3694660@nixpkgs.nixlore.dev>
 In-Reply-To: <217434@nixpkgs.nixlore.dev>
 References: <217434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217434/commits/50ec70fd95e052d65a8b97982a8673b5f48e7d1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217434/commits/b22fb369466046e54b041cbe17c5d95910696130
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v19.5.0
-(cherry picked from commit 6e0448abf785860f8d8701bd07e6bfc65500b953)
+https://github.com/nodejs/node/releases/tag/v18.14.0
+(cherry picked from commit 4a53b3bede7a6e2245bf917eec33c052a429604e)
 ---
- pkgs/development/web/nodejs/v19.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/web/nodejs/v18.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v19.nix b/pkgs/development/web/nodejs/v19.nix
-index 454d647dad2c..b9cd476a1941 100644
---- a/pkgs/development/web/nodejs/v19.nix
-+++ b/pkgs/development/web/nodejs/v19.nix
-@@ -9,8 +9,8 @@ let
+diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
+index 5d1dfa555431..fa6dcbf28a77 100644
+--- a/pkgs/development/web/nodejs/v18.nix
++++ b/pkgs/development/web/nodejs/v18.nix
+@@ -6,14 +6,13 @@ let
+     python = python3;
+   };
+ 
+-  npmPatches = callPackage ./npm-patches.nix { };
  in
  buildNodejs {
    inherit enableNpm;
--  version = "19.4.0";
--  sha256 = "0qdj67dgxbjpllm2z9vm46c50s3dqk8a34hbp81vsa7mf3b42182";
-+  version = "19.5.0";
-+  sha256 = "sha256-KBMXvce6iVITi/jw9fB2SV95+G6FGmWb4fmD3sM8pXc=";
+-  version = "18.13.0";
+-  sha256 = "0s6sscynhw9limpp43f965rn9grdamcvsnd9wfb2h5qxw1icajpx";
++  version = "18.14.0";
++  sha256 = "sha256-Qu+d0xmT1cjoKwqwlpE1CT5qKW76J7G+mvwErADwJno=";
    patches = [
-     ./revert-arm64-pointer-auth.patch
-     ./disable-darwin-v8-system-instrumentation-node19.patch
+     ./disable-darwin-v8-system-instrumentation.patch
+     ./bypass-darwin-xcrun-node16.patch
+-  ] ++ npmPatches;
++  ];
+ }
