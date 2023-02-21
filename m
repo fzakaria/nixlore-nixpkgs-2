@@ -1,39 +1,96 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.flask-restplus: remove
-Date: Tue, 21 Feb 2023 10:40:59 +0000
-Message-ID: <217488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.flask-restplus: remove
+Date: Tue, 21 Feb 2023 10:41:00 +0000
+Message-ID: <217488.patch.add0f7fc1b7a@nixpkgs.nixlore.dev>
+In-Reply-To: <217488@nixpkgs.nixlore.dev>
+References: <217488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217488/commits/add0f7fc1b7a541c176a030a9fa478fd9418e9e7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-[`flask-restplus`](https://github.com/noirbizarre/flask-restplus) is unmaintained for quite some time and [flask-restx](https://github.com/python-restx/flask-restx) became the active developed and maintained replacement.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217488
-base-commit: 55aa14c6eb6d7151d77154f2e40b83ff2e07000a
+ .../python-modules/flask-restplus/default.nix | 44 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 46 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/flask-restplus/default.nix
+
+diff --git a/pkgs/development/python-modules/flask-restplus/default.nix b/pkgs/development/python-modules/flask-restplus/default.nix
+deleted file mode 100644
+index 4673daa74644..000000000000
+--- a/pkgs/development/python-modules/flask-restplus/default.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, nose
+-, blinker
+-, tzlocal
+-, mock
+-, rednose
+-, flask
+-, six
+-, jsonschema
+-, pytz
+-, aniso8601
+-, flask-restful
+-, isPy27
+-, enum34
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "flask-restplus";
+-  version = "0.13.0";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0p4zz8b5bwbw7w0vhbyihl99d2gw13cb81rxzj4z626a1cnl8vm6";
+-  };
+-
+-  nativeCheckInputs = [ nose blinker tzlocal mock rednose ];
+-  propagatedBuildInputs = [ flask six jsonschema pytz aniso8601 flask-restful ]
+-   ++ lib.optional isPy27 enum34;
+-
+-  # RuntimeError: Working outside of application context.
+-  doCheck = false;
+-
+-  checkPhase = ''
+-    nosetests
+-  '';
+-
+-  meta = {
+-    homepage = "https://github.com/noirbizarre/flask-restplus";
+-    description = "Fast, easy and documented API development with Flask";
+-    license = lib.licenses.mit;
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 04da6d141ee9..9b9660ec86e5 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -85,6 +85,7 @@ mapAliases ({
+   filemagic = throw "inactive since 2014, so use python-magic instead"; # added 2022-11-19
+   flaskbabel = flask-babel; # added 2023-01-19
+   flask_login = flask-login; # added 2022-10-17
++  flask-restplus = throw "flask-restplus is no longer maintained, use flask-restx instead"; # added 2023-02-21
+   flask_sqlalchemy = flask-sqlalchemy; # added 2022-07-20
+   flask_testing = flask-testing; # added 2022-04-25
+   flask_wtf = flask-wtf; # added 2022-05-24
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 988f7e71981c..80524ff15689 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3456,8 +3456,6 @@ self: super: with self; {
+ 
+   flask-restful = callPackage ../development/python-modules/flask-restful { };
+ 
+-  flask-restplus = callPackage ../development/python-modules/flask-restplus { };
+-
+   flask-restx = callPackage ../development/python-modules/flask-restx { };
+ 
+   flask-reverse-proxy-fix = callPackage ../development/python-modules/flask-reverse-proxy-fix { };
