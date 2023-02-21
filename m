@@ -1,32 +1,17 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] python310Packages.owslib: update meta
-Date: Tue, 21 Feb 2023 12:41:53 +0000
-Message-ID: <217498.patch.f4f3680df62a@nixpkgs.nixlore.dev>
-In-Reply-To: <217498@nixpkgs.nixlore.dev>
-References: <217498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 7zz: cross-compile for mingw
+Date: Tue, 21 Feb 2023 12:43:22 +0000
+Message-ID: <217472.c1438417918@nixpkgs.nixlore.dev>
+In-Reply-To: <217472@nixpkgs.nixlore.dev>
+References: <217472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217498/commits/f4f3680df62a3c0842dcd07ea3d93706658aecbc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217472#issuecomment-1438417918
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Robert Schütz <github@dotlambda.de>
----
- pkgs/development/python-modules/owslib/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Successfully compiled `nix-build -A pkgsCross.mingwW64._7zz` and `pkgsCross.mingw32._7zz`.
 
-diff --git a/pkgs/development/python-modules/owslib/default.nix b/pkgs/development/python-modules/owslib/default.nix
-index 7b18cc7cf0d8..5369d7b08b8d 100644
---- a/pkgs/development/python-modules/owslib/default.nix
-+++ b/pkgs/development/python-modules/owslib/default.nix
-@@ -61,7 +61,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    description = "client for Open Geospatial Consortium web service interface standards";
-+    description = "Client for Open Geospatial Consortium web service interface standards";
-     homepage = "https://www.osgeo.org/projects/owslib/";
-     changelog = "https://github.com/geopython/OWSLib/blob/${version}/CHANGES.rst";
-     license = licenses.bsd3;
+I tried running the resulting `result/bin/7zz.exe`, with wine/wine64, but they complained about `mcfgthread-12.dll`. I'd assume that library is available on a real windows, so I didn't test any further :-D
