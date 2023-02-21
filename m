@@ -1,24 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: fix cross compilation
-Date: Tue, 21 Feb 2023 18:52:33 +0000
-Message-ID: <216613.rc1113454192@nixpkgs.nixlore.dev>
-In-Reply-To: <216613.rc1110675261@nixpkgs.nixlore.dev>
-References: <216613@nixpkgs.nixlore.dev> <216613.rc1110675261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] publicsuffix-list: unstable-2021-09-03 -> unstable-2023-02-16
+Date: Tue, 21 Feb 2023 19:14:24 +0000
+Message-ID: <216743.c1438972231@nixpkgs.nixlore.dev>
+In-Reply-To: <216743@nixpkgs.nixlore.dev>
+References: <216743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216613#discussion_r1113454192
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216743#issuecomment-1438972231
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-> @@ -53,6 +53,7 @@ rustPlatform.buildRustPackage rec {
->      wrapProgram $out/bin/broot \
->        --set BR_INSTALL no
->  
-> +  '' + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
->      # Install shell function for bash.
->      $out/bin/broot --print-shell-function bash > br.bash
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-doesn't work with `makeBinaryWrapper` either so i moved the wrapProgram to after these
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1859
