@@ -1,40 +1,46 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] linuxKernel: fix eval
-Date: Tue, 21 Feb 2023 23:51:40 +0000
-Message-ID: <217591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] linux_5_4_hardened: use meta.broken, not assert
+Date: Tue, 21 Feb 2023 23:51:41 +0000
+Message-ID: <217591.patch.01ac0ff7b048@nixpkgs.nixlore.dev>
+In-Reply-To: <217591@nixpkgs.nixlore.dev>
+References: <217591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217591/commits/01ac0ff7b048cfe6b60f99870ae74e73675e42f1
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-When doing refactoring and suff, it's useful to be able to test evaluation of every package in the attribute set, as a smoke test.  Various things in linuxKernel didn't evaluate, but in each case it just required some small cleanup.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Respects NIXPKGS_ALLOW_BROKEN and allows attributes to be accessed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217591
-base-commit: 8260d35eb9212c4803a3c612a9f7e29c3434fde2
+ pkgs/os-specific/linux/kernel/hardened/config.nix | 1 -
+ pkgs/top-level/linux-kernels.nix                  | 3 +++
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/hardened/config.nix b/pkgs/os-specific/linux/kernel/hardened/config.nix
+index efc64e81af55..5a1a710ba3b7 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/config.nix
++++ b/pkgs/os-specific/linux/kernel/hardened/config.nix
+@@ -15,7 +15,6 @@ with lib.kernel;
+ with (lib.kernel.whenHelpers version);
+ 
+ assert (versionAtLeast version "4.9");
+-assert (stdenv.hostPlatform.isx86_64 -> versions.majorMinor version != "5.4");
+ 
+ {
+   # Report BUG() conditions and kill the offending process.
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 013a252a2073..8feb3c41c2e1 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -45,6 +45,9 @@ let
+           url = "mirror://kernel/linux/kernel/v${major}.x/linux-${version}.tar.xz";
+           inherit sha256;
+         };
++        extraMeta = {
++          broken = kernel.meta.broken || (stdenv.isx86_64 && lib.versions.majorMinor version == "5.4");
++        };
+       };
+       kernelPatches = kernel.kernelPatches ++ [
+         kernelPatches.hardened.${kernel.meta.branch}
