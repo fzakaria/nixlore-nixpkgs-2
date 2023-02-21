@@ -1,81 +1,39 @@
-From: "Yuu Yin" <yuu@anche.no>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] carla: 2.5.1 -> 2.5.3
-Date: Tue, 21 Feb 2023 04:14:56 +0000
-Message-ID: <217424.patch.d19490339b90@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] carla: remove python3Packages and gtk2, gk3 assertions
+Date: Tue, 21 Feb 2023 04:14:57 +0000
+Message-ID: <217424.patch.c068047330d4@nixpkgs.nixlore.dev>
 In-Reply-To: <217424@nixpkgs.nixlore.dev>
 References: <217424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217424/commits/d19490339b900fff1de43876702964f3d41557ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217424/commits/c068047330d4c72cca53bf3a3d383bf8896bbcd0
 X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Alexandros Theodotou <alex@zrythm.org>
-Co-authored-by: Bart Brouns <bart@magnetophon.nl>
-Co-authored-by: Sandro Jäckel <sandro.jaeckel@gmail.com>
+According to Nixpkgs maintainer Sandro Jäckel,
+
+> that will never be the case in nixpkgs
+> ---Sandro Jäckel, https://github.com/NixOS/nixpkgs/pull/217424#discussion_r1117657269
+> ---Sandro Jäckel, https://github.com/NixOS/nixpkgs/pull/217424#discussion_r1117657635
 ---
- pkgs/applications/audio/carla/default.nix | 33 ++++++++++++++++-------
- 1 file changed, 24 insertions(+), 9 deletions(-)
+ pkgs/applications/audio/carla/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
-index 70ef1ebdf644..26a5eab3b2e7 100644
+index 26a5eab3b2e7..74a84e2a8dc6 100644
 --- a/pkgs/applications/audio/carla/default.nix
 +++ b/pkgs/applications/audio/carla/default.nix
-@@ -1,9 +1,25 @@
--{ lib, stdenv, fetchFromGitHub, alsa-lib, file, fluidsynth, jack2,
--  liblo, libpulseaudio, libsndfile, pkg-config, python3Packages,
--  which, withFrontend ? true,
--  withQt ? true, qtbase ? null, wrapQtAppsHook ? null,
--  withGtk2 ? true, gtk2 ? null,
--  withGtk3 ? true, gtk3 ? null }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, alsa-lib
-+, file
-+, fluidsynth
-+, jack2
-+, liblo
-+, libpulseaudio
-+, libsndfile
-+, pkg-config
-+, python3Packages
-+, which
-+, gtk2 ? null
-+, gtk3 ? null
-+, qtbase ? null
-+, withFrontend ? true
-+, withGtk2 ? true
-+, withGtk3 ? true
-+, withQt ? true
-+, wrapQtAppsHook ? null
-+}:
+@@ -21,11 +21,8 @@
+ , wrapQtAppsHook ? null
+ }:
  
- assert withFrontend -> python3Packages ? pyqt5;
+-assert withFrontend -> python3Packages ? pyqt5;
  assert withQt -> qtbase != null;
-@@ -13,13 +29,13 @@ assert withGtk3 -> gtk3 != null;
+ assert withQt -> wrapQtAppsHook != null;
+-assert withGtk2 -> gtk2 != null;
+-assert withGtk3 -> gtk3 != null;
  
  stdenv.mkDerivation rec {
    pname = "carla";
--  version = "2.5.1";
-+  version = "2.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "falkTX";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-SN+9Q5v0bv+kQcYLBJmSCd9WIGSeQuOZze8LVwF20EA=";
-+    hash = "sha256-J0C3GLdlLMkm3LHl6l3OI2rA73A6z5MMcNJ1I1T0pbI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -60,7 +76,6 @@ stdenv.mkDerivation rec {
-       patchPythonScript "$f"
-     done
-     patchPythonScript "$out/share/carla/carla_settings.py"
--    patchPythonScript "$out/share/carla/carla_database.py"
- 
-     for program in $out/bin/*; do
-       wrapQtApp "$program" \
