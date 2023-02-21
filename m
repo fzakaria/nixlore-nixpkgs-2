@@ -1,19 +1,19 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] engage: init at 0.1.2
-Date: Tue, 21 Feb 2023 08:29:28 +0000
-Message-ID: <217439.c1438039327@nixpkgs.nixlore.dev>
-In-Reply-To: <217439@nixpkgs.nixlore.dev>
-References: <217439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: fix inverted logic around `fortify` & `fortify3` mutual exclusion
+Date: Tue, 21 Feb 2023 08:30:49 +0000
+Message-ID: <217394.r1306921505@nixpkgs.nixlore.dev>
+In-Reply-To: <217394@nixpkgs.nixlore.dev>
+References: <217394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217439#issuecomment-1438039327
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217394#pullrequestreview-1306921505
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217439` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Confirmed `libomxil-bellagio` now builds unmodified in `staging`.
 
-- engage
+Reviewed-by: trofi <trofi@users.noreply.github.com>
