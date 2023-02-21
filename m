@@ -1,12 +1,12 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] vpnc: disable install parallelism
-Date: Tue, 21 Feb 2023 21:54:15 +0000
-Message-ID: <217568.patch.49000d52e01f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] asymptote: disable install parallelism
+Date: Tue, 21 Feb 2023 21:54:16 +0000
+Message-ID: <217568.patch.04cc3ff7d334@nixpkgs.nixlore.dev>
 In-Reply-To: <217568@nixpkgs.nixlore.dev>
 References: <217568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217568/commits/49000d52e01fd1caf6490f8148bd270c3563a4f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217568/commits/04cc3ff7d334fe5f064071e05990949e11f8aa88
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Without the change parallel installs fail as:
 
-    install flags: -j1
-    ...
-    install -m644 src/doc/*.md ...-vpnc-unstable-2021-11-04/share/doc/vpnc
-    install: target '...-vpnc-unstable-2021-11-04/share/doc/vpnc': No such file or directory
+    ...-coreutils-9.1/bin/install: cannot stat 'asy-keywords.el': No such file or directory
+    make: *** [Makefile:272: install-asy] Error 1
 ---
- pkgs/tools/networking/vpnc/default.nix | 4 ++++
+ pkgs/tools/graphics/asymptote/default.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/tools/networking/vpnc/default.nix b/pkgs/tools/networking/vpnc/default.nix
-index 4fbb26eba21d..f9507cf459c7 100644
---- a/pkgs/tools/networking/vpnc/default.nix
-+++ b/pkgs/tools/networking/vpnc/default.nix
-@@ -32,6 +32,10 @@ stdenv.mkDerivation {
+diff --git a/pkgs/tools/graphics/asymptote/default.nix b/pkgs/tools/graphics/asymptote/default.nix
+index ec2e5ce64c93..9950d3c56f99 100644
+--- a/pkgs/tools/graphics/asymptote/default.nix
++++ b/pkgs/tools/graphics/asymptote/default.nix
+@@ -67,6 +67,10 @@ stdenv.mkDerivation rec {
    '';
  
    enableParallelBuilding = true;
 +  # Missing install depends:
-+  #   install: target '...-vpnc-unstable-2021-11-04/share/doc/vpnc': No such file or directory
-+  #   make: *** [Makefile:149: install-doc] Error 1
++  #   ...-coreutils-9.1/bin/install: cannot stat 'asy-keywords.el': No such file or directory
++  #   make: *** [Makefile:272: install-asy] Error 1
 +  enableParallelInstalling = false;
  
    meta = with lib; {
-     homepage = "https://davidepucci.it/doc/vpnc/";
+     description =  "A tool for programming graphics intended to replace Metapost";
