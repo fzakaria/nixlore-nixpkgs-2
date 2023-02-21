@@ -1,15 +1,15 @@
-From: "QingyaoLin" <QingyaoLin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Udev keyboard remapping: ExtraHwdb does not work anymore?
-Date: Mon, 13 Feb 2023 01:23:10 +0000
-Message-ID: <182966.c1427199659@nixpkgs.nixlore.dev>
-In-Reply-To: <182966@nixpkgs.nixlore.dev>
-References: <182966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add ELFvx ABIs for PowerPC64
+Date: Tue, 21 Feb 2023 09:17:59 +0000
+Message-ID: <182807.c1438126609@nixpkgs.nixlore.dev>
+In-Reply-To: <182807@nixpkgs.nixlore.dev>
+References: <182807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182966#issuecomment-1427199659
-X-GitHub-Login: QingyaoLin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182807#issuecomment-1438126609
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I have the same question. Here is a link to my [question](https://discourse.nixos.org/t/customize-udev-hwdb-rules-not-working/25391/2?u=linqingyao) from the nixos discussion.
+Possibly of interest, Linux 6.2 supposedly lets you build big endian *kernels* (not just userspace) with `-mabi=elfv2`: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=5017b45946722bdd20ac255c9ae7273b78d1f12e
