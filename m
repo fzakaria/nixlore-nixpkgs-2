@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin-ffmpeg: 5.1.2-7 -> 5.1.2-8
-Date: Tue, 21 Feb 2023 00:52:25 +0000
-Message-ID: <217397.patch.4b4604a07eea@nixpkgs.nixlore.dev>
-In-Reply-To: <217397@nixpkgs.nixlore.dev>
-References: <217397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] python310Packages.django_4: 4.1.6 -> 4.1.7
+Date: Tue, 21 Feb 2023 00:54:32 +0000
+Message-ID: <217398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217397/commits/4b4604a07eeab8e5eccf97539b899f3849a7a4e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217398
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/jellyfin-ffmpeg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #216336.
 
-diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-index 537ab60fda1c..2637ababbdd7 100644
---- a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-+++ b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-@@ -9,13 +9,13 @@
-   nv-codec-headers = nv-codec-headers-11;
- }).overrideAttrs (old: rec {
-   pname = "jellyfin-ffmpeg";
--  version = "5.1.2-7";
-+  version = "5.1.2-8";
- 
-   src = fetchFromGitHub {
-     owner = "jellyfin";
-     repo = "jellyfin-ffmpeg";
-     rev = "v${version}";
--    sha256 = "sha256-OWSixz1QjWthykO55wMAlywe2ihFLugzLH1qg4Qbe3I=";
-+    sha256 = "sha256-0ne9Xj9MnB5WOkPRtPX7W30qG1osHd0tyua+5RMrnQc=";
-   };
- 
-   buildInputs = old.buildInputs ++ [ chromaprint ];
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217398
+base-commit: cdd5636ad8ce5a51bd087ee1f4c1174597c0bbd0
