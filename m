@@ -1,25 +1,30 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RicArch97" <RicArch97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pipdeptree: 2.4.0 -> 2.5.0
-Date: Tue, 21 Feb 2023 14:46:02 +0000
-Message-ID: <217444.c1438611169@nixpkgs.nixlore.dev>
-In-Reply-To: <217444@nixpkgs.nixlore.dev>
-References: <217444@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_NetworkManager_1.40.6_=E2=86=92_1.42.0?=
+Date: Tue, 21 Feb 2023 14:51:04 +0000
+Message-ID: <217510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217444#issuecomment-1438611169
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217510
+X-GitHub-Login: RicArch97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217444` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+See https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/blob/1.42.0/NEWS
 
-  2 packages marked as broken and skipped:
+- Package name: NetworkManager
+- Latest released version: 1.42.0
 
-- python310Packages.cairo-lang
-- python311Packages.cairo-lang
+- Current version on the unstable channel: 1.40.6
+- Current version on the stable/release channel: 1.40.6
 
-  2 packages built:
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-- python310Packages.pipdeptree
-- python311Packages.pipdeptree
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/217510
