@@ -1,62 +1,62 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.pydata-sphinx-theme: 0.12.0 -> 0.13.0rc4
-Date: Tue, 21 Feb 2023 05:27:11 +0000
-Message-ID: <217435.patch.23f105f5a2c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.sphinx-book-theme: 0.4.0rc1 -> 1.0.0rc2
+Date: Tue, 21 Feb 2023 05:27:12 +0000
+Message-ID: <217435.patch.23ed00b4bf73@nixpkgs.nixlore.dev>
 In-Reply-To: <217435@nixpkgs.nixlore.dev>
 References: <217435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217435/commits/23f105f5a2c14d42420c10f69baf1fd648edb4eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217435/commits/23ed00b4bf739a9d87a91d0bd58376164c758874
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/executablebooks/sphinx-book-theme/releases/tag/v1.0.0rc1
+https://github.com/executablebooks/sphinx-book-theme/releases/tag/v1.0.0rc2
 ---
- .../python-modules/pydata-sphinx-theme/default.nix     | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../python-modules/sphinx-book-theme/default.nix    | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydata-sphinx-theme/default.nix b/pkgs/development/python-modules/pydata-sphinx-theme/default.nix
-index b828120a309c..a2a2a348a73d 100644
---- a/pkgs/development/python-modules/pydata-sphinx-theme/default.nix
-+++ b/pkgs/development/python-modules/pydata-sphinx-theme/default.nix
-@@ -3,6 +3,7 @@
- , pythonOlder
- , fetchPypi
+diff --git a/pkgs/development/python-modules/sphinx-book-theme/default.nix b/pkgs/development/python-modules/sphinx-book-theme/default.nix
+index 6c5597755a36..12a5878024b8 100644
+--- a/pkgs/development/python-modules/sphinx-book-theme/default.nix
++++ b/pkgs/development/python-modules/sphinx-book-theme/default.nix
+@@ -5,11 +5,12 @@
  , sphinx
-+, accessible-pygments
- , beautifulsoup4
- , docutils
- , packaging
-@@ -10,7 +11,7 @@
+ , pydata-sphinx-theme
+ , pyyaml
++, jupyter-book
+ }:
  
  buildPythonPackage rec {
-   pname = "pydata-sphinx-theme";
--  version = "0.12.0";
-+  version = "0.13.0rc4";
+   pname = "sphinx-book-theme";
+-  version = "0.4.0rc1";
++  version = "1.0.0rc2";
  
    format = "wheel";
  
-@@ -21,17 +22,20 @@ buildPythonPackage rec {
+@@ -20,7 +21,7 @@ buildPythonPackage rec {
      dist = "py3";
      python = "py3";
-     pname = "pydata_sphinx_theme";
--    sha256 = "sha256-wX26tno3dPBvNPY3jolvzQZozItdocG6AX5lzx3wr1g=";
-+    sha256 = "sha256-tLkCMX/LvFxYPOskW2LXHkfHggsG/CIo41W3BF1Zvpc=";
+     pname = "sphinx_book_theme";
+-    sha256 = "bfad8ef469885da5633f7cf7f8cd9a0ae11ea2351a91e507b44cf15973934512";
++    sha256 = "43977402f55b79706e117c6de6f50e67dac6dad698eb9b75be07dc2e6a689bde";
    };
  
    propagatedBuildInputs = [
-     sphinx
-+    accessible-pygments
-     beautifulsoup4
-     docutils
-     packaging
+@@ -29,7 +30,13 @@ buildPythonPackage rec {
+     pyyaml
    ];
  
--  pythonImportsCheck = [ "pydata_sphinx_theme" ];
+-  pythonImportsCheck = [ "sphinx_book_theme" ];
 +  pythonImportsCheck = [
-+    "pydata_sphinx_theme"
++    "sphinx_book_theme"
 +  ];
++
++  passthru.tests = {
++    inherit jupyter-book;
++  };
  
    meta = with lib; {
-     description = "Bootstrap-based Sphinx theme from the PyData community";
+     description = "A clean book theme for scientific explanations and documentation with Sphinx";
