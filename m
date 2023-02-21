@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "harvidsen" <harvidsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmocka: 1.1.5 -> 1.1.6
-Date: Tue, 21 Feb 2023 11:37:32 +0000
-Message-ID: <217469.c1438329545@nixpkgs.nixlore.dev>
-In-Reply-To: <217469@nixpkgs.nixlore.dev>
-References: <217469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oracledb: init at 1.2.2
+Date: Tue, 21 Feb 2023 11:46:51 +0000
+Message-ID: <217491.c1438340688@nixpkgs.nixlore.dev>
+In-Reply-To: <217491@nixpkgs.nixlore.dev>
+References: <217491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217469#issuecomment-1438329545
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217491#issuecomment-1438340688
+X-GitHub-Login: harvidsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sadly, it's a big rebuild on linux (around 16k for x86_64).  Maybe we'd better upgrade just on darwin for now?  In that case the patching wouldn't be needed either.  And then later rebuild to this PR's state for `staging` branch.
+Result of `nixpkgs-review pr 217491` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.oracledb
+- python311Packages.oracledb
