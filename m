@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] [22.11] rustc: 1.64.0 -> 1.66.1
-Date: Tue, 21 Feb 2023 07:59:38 +0000
-Message-ID: <213287.c1438003256@nixpkgs.nixlore.dev>
-In-Reply-To: <213287@nixpkgs.nixlore.dev>
-References: <213287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tts: init
+Date: Tue, 21 Feb 2023 11:33:20 +0000
+Message-ID: <213232.merged.1676979200@nixpkgs.nixlore.dev>
+In-Reply-To: <213232@nixpkgs.nixlore.dev>
+References: <213232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213287#issuecomment-1438003256
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213232
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, no conclusion for now?  I'm just asking because 22.11 rebuilds are likely to start soon.
+Merged into master as 0663b90f545ac4117489977fbc3a58b199e5d087.
