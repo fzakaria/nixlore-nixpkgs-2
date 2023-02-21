@@ -1,12 +1,12 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] sssd: disable parallel installs
-Date: Tue, 21 Feb 2023 21:54:10 +0000
-Message-ID: <217568.patch.82c5a2b62eed@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] subversion: disable parallel installs
+Date: Tue, 21 Feb 2023 21:54:11 +0000
+Message-ID: <217568.patch.ea80b3925f20@nixpkgs.nixlore.dev>
 In-Reply-To: <217568@nixpkgs.nixlore.dev>
 References: <217568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217568/commits/82c5a2b62eed1ab585eeb2694b6327ccf09c423b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217568/commits/ea80b3925f202dc49d258d07838ff813779824d9
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Without the change parallel install fails as:
 
-    install flags: -j16
+    $ install flags: -j16 ...
     ...
-    libbtool:   error: error: relink '_py3sss.la' with the above command before installing it
-    libtool: warning: '/build/source/libsss_cert.la' has not been installed in '/nix/store/apyk9a6q7bc7d1fnn81vqrwil4waw9cd-sssd-2.8.2/lib/sssd'
-    make[3]: *** [Makefile:13362: install-py3execLTLIBRARIES] Error 1
+    collect2: error: ld returned 1 exit status
+    libtool:   error: error: relink 'libsvn_ra_serf-1.la' with the above command before installing it
+    make: *** [build-outputs.mk:1316: install-serf-lib] Error 1
+    make: *** Waiting for unfinished jobs....
+    /nix/store/1qasgqvab0xh2jcy00x9b1zh39dw7m8f-bin
 ---
- pkgs/os-specific/linux/sssd/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/version-management/subversion/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
-index 328098dbea33..b56748a94697 100644
---- a/pkgs/os-specific/linux/sssd/default.nix
-+++ b/pkgs/os-specific/linux/sssd/default.nix
-@@ -54,6 +54,9 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
+index 613872721d20..25e3983c2b0a 100644
+--- a/pkgs/applications/version-management/subversion/default.nix
++++ b/pkgs/applications/version-management/subversion/default.nix
+@@ -100,6 +100,10 @@ let
+     inherit perlBindings pythonBindings;
  
-   enableParallelBuilding = true;
-+  # Disable parallel install due to missing depends:
-+  #   libtool:   error: error: relink '_py3sss.la' with the above command before installing i
-+  enableParallelInstalling = false;
-   nativeBuildInputs = [ autoreconfHook makeWrapper pkg-config doxygen ];
-   buildInputs = [ augeas dnsutils c-ares curl cyrus_sasl ding-libs libnl libunistring nss
-                   samba nfs-utils p11-kit python3 popt
+     enableParallelBuilding = true;
++    # Missing install dependencies:
++    # libtool:   error: error: relink 'libsvn_ra_serf-1.la' with the above command before installing it
++    # make: *** [build-outputs.mk:1316: install-serf-lib] Error 1
++    enableParallelInstalling = false;
+ 
+     nativeCheckInputs = [ python3 ];
+     doCheck = false; # fails 10 out of ~2300 tests
