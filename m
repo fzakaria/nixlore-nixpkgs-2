@@ -1,35 +1,34 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] nodejs-19_x: 19.5.0 -> 19.6.0
-Date: Tue, 21 Feb 2023 05:21:12 +0000
-Message-ID: <217434.patch.479bee2a3657@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] nodejs-14_x: 14.21.2 -> 14.21.3
+Date: Tue, 21 Feb 2023 05:21:13 +0000
+Message-ID: <217434.patch.1a0c2259e694@nixpkgs.nixlore.dev>
 In-Reply-To: <217434@nixpkgs.nixlore.dev>
 References: <217434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217434/commits/479bee2a3657e44974d91c44ae740c2d63beb4f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217434/commits/1a0c2259e6940eb552a8c2708569a70655b2e50b
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v19.6.0
-(cherry picked from commit bb6c33b6bd7bdfaa6d02705e8b74bdd91cb1b4ea)
+https://github.com/nodejs/node/releases/tag/v14.21.3
+(cherry picked from commit 00371102782b231060044411be21d23da116f381)
 ---
- pkgs/development/web/nodejs/v19.nix | 4 ++--
+ pkgs/development/web/nodejs/v14.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v19.nix b/pkgs/development/web/nodejs/v19.nix
-index b9cd476a1941..85739c36c132 100644
---- a/pkgs/development/web/nodejs/v19.nix
-+++ b/pkgs/development/web/nodejs/v19.nix
-@@ -9,8 +9,8 @@ let
+diff --git a/pkgs/development/web/nodejs/v14.nix b/pkgs/development/web/nodejs/v14.nix
+index 4563dd7a045a..e7dec1c12f66 100644
+--- a/pkgs/development/web/nodejs/v14.nix
++++ b/pkgs/development/web/nodejs/v14.nix
+@@ -8,7 +8,7 @@ let
  in
- buildNodejs {
-   inherit enableNpm;
--  version = "19.5.0";
--  sha256 = "sha256-KBMXvce6iVITi/jw9fB2SV95+G6FGmWb4fmD3sM8pXc=";
-+  version = "19.6.0";
-+  sha256 = "sha256-UZxtVCqfmW8AwaPTsuXPUrfbmY2V9s7VqJPRagPeM+o=";
-   patches = [
-     ./revert-arm64-pointer-auth.patch
-     ./disable-darwin-v8-system-instrumentation-node19.patch
+   buildNodejs {
+     inherit enableNpm;
+-    version = "14.21.2";
+-    sha256 = "00zzl43iis8mr8x48hww5ncj8mj5dmpn05rq7ihpffkp2q7rmw6q";
++    version = "14.21.3";
++    sha256 = "sha256-RY7AkuYK1wDdzwectj1DXBXaTHuz0/mbmo5YqZ5UB14=";
+     patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
+   }
