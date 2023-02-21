@@ -1,15 +1,17 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: add 8
-Date: Tue, 21 Feb 2023 10:20:09 +0000
-Message-ID: <216307.c1438219704@nixpkgs.nixlore.dev>
-In-Reply-To: <216307@nixpkgs.nixlore.dev>
-References: <216307@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_amdvlk:_2022.Q4.4_=E2=86=92_2023.Q1.2?=
+Date: Tue, 21 Feb 2023 11:00:46 +0000
+Message-ID: <216465.r1307187452@nixpkgs.nixlore.dev>
+In-Reply-To: <216465@nixpkgs.nixlore.dev>
+References: <216465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216307#issuecomment-1438219704
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216465#pullrequestreview-1307187452
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failed packages should now build. I pinned them to Gradle 7.
+Approved.
+
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>
