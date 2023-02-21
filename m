@@ -1,39 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/26] yutto: 2.0.0b32 -> 2.0.0b33
-Date: Tue, 21 Feb 2023 17:54:57 +0000
-Message-ID: <217532.patch.8500fcdfded0@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/26] sentry-cli: 2.23.2 -> 2.25.2
+Date: Tue, 21 Feb 2023 17:54:58 +0000
+Message-ID: <217532.patch.8ff172fee35e@nixpkgs.nixlore.dev>
 In-Reply-To: <217532@nixpkgs.nixlore.dev>
 References: <217532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217532/commits/8500fcdfded0c870439fc644ebb6e0de683d707a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217532/commits/8ff172fee35e4a0f384077f8b06b0ba4d11f3031
 X-GitHub-Login: FaustXVI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/yutto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/sentry-cli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/yutto/default.nix b/pkgs/tools/misc/yutto/default.nix
-index 7aae06e25485..5af50d54ad6f 100644
---- a/pkgs/tools/misc/yutto/default.nix
-+++ b/pkgs/tools/misc/yutto/default.nix
-@@ -9,14 +9,14 @@ with python3.pkgs;
+diff --git a/pkgs/development/tools/sentry-cli/default.nix b/pkgs/development/tools/sentry-cli/default.nix
+index 242fc6b7329c..fddf3b1d6881 100644
+--- a/pkgs/development/tools/sentry-cli/default.nix
++++ b/pkgs/development/tools/sentry-cli/default.nix
+@@ -10,13 +10,13 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "sentry-cli";
+-  version = "2.23.2";
++  version = "2.25.2";
  
- buildPythonApplication rec {
-   pname = "yutto";
--  version = "2.0.0b32";
-+  version = "2.0.0b33";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-tncuRrEq59OPO2ZuWUowDHLsqJ1Dof9vroVOxQQ9hpE=";
-+    hash = "sha256-TUyjppAHmWCZxifeQeOpFMPBksqLRSYdqgG7NEMVILY=";
+   src = fetchFromGitHub {
+     owner = "getsentry";
+     repo = "sentry-cli";
+     rev = version;
+-    sha256 = "sha256-txxDA/8pQDiZsoxrdWz6JZmjpyeILWHl1rUHzPacJN8=";
++    sha256 = "sha256-IAtOlWIs1BScr569s8Y8A+m1CzzGrSXX/CaqkXubZfA=";
    };
+   doCheck = false;
  
-   nativeBuildInputs = [
+@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ CoreServices Security SystemConfiguration ];
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  cargoHash = "sha256-KytXqILji1pbiMz7OX+O5B2bw5MMlKf/MYh13+nd+bg=";
++  cargoHash = "sha256-oydBeEOFTmDibUZZSwe7WMcU5eDshsDogPRlxrrx1i8=";
+ 
+   meta = with lib; {
+     homepage = "https://docs.sentry.io/cli/";
