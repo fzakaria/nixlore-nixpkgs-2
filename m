@@ -1,85 +1,46 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/26] lomiri.lomiri-sounds: init at 22.02
-Date: Tue, 21 Feb 2023 17:54:39 +0000
-Message-ID: <217532.patch.0c34d0ce60d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/26] vimPlugins.cmp-tabby: init at 2023-11-21
+Date: Tue, 21 Feb 2023 17:54:40 +0000
+Message-ID: <217532.patch.89729eb211b1@nixpkgs.nixlore.dev>
 In-Reply-To: <217532@nixpkgs.nixlore.dev>
 References: <217532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217532/commits/0c34d0ce60d7a641249ce66c2a25544928be47bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217532/commits/89729eb211b18acb7f6f4ed93520ffada76ade94
 X-GitHub-Login: FaustXVI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lomiri/data/lomiri-sounds/default.nix     | 47 +++++++++++++++++++
- pkgs/desktops/lomiri/default.nix              |  1 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/desktops/lomiri/data/lomiri-sounds/default.nix
+ pkgs/applications/editors/vim/plugins/overrides.nix    | 4 ++++
+ pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 +
+ 2 files changed, 5 insertions(+)
 
-diff --git a/pkgs/desktops/lomiri/data/lomiri-sounds/default.nix b/pkgs/desktops/lomiri/data/lomiri-sounds/default.nix
-new file mode 100644
-index 000000000000..1b54723b2925
---- /dev/null
-+++ b/pkgs/desktops/lomiri/data/lomiri-sounds/default.nix
-@@ -0,0 +1,47 @@
-+{ stdenvNoCC
-+, lib
-+, fetchFromGitLab
-+, gitUpdater
-+, testers
-+, cmake
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "lomiri-sounds";
-+  version = "22.02";
-+
-+  src = fetchFromGitLab {
-+    owner = "ubports";
-+    repo = "development/core/lomiri-sounds";
-+    rev = finalAttrs.version;
-+    hash = "sha256-t9JYxrJ5ICslxidHmbD1wa6n7XZMf2a+PgMLcwgsDvU=";
-+  };
-+
-+  postPatch = ''
-+    # Doesn't need a compiler, only installs data
-+    substituteInPlace CMakeLists.txt \
-+      --replace 'project (lomiri-sounds)' 'project (lomiri-sounds LANGUAGES NONE)'
-+  '';
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  passthru = {
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+    updateScript = gitUpdater { };
-+  };
-+
-+  meta = with lib; {
-+    description = "Notification and ringtone sound effects for Lomiri";
-+    homepage = "https://gitlab.com/ubports/development/core/lomiri-sounds";
-+    license = with licenses; [ cc-by-30 cc0 cc-by-sa-30 cc-by-40 ];
-+    maintainers = teams.lomiri.members;
-+    platforms = platforms.all;
-+    pkgConfigModules = [
-+      "lomiri-sounds"
-+    ];
-+  };
-+})
-diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
-index f1161155ae37..ffd3864ec9a2 100644
---- a/pkgs/desktops/lomiri/default.nix
-+++ b/pkgs/desktops/lomiri/default.nix
-@@ -12,6 +12,7 @@ let
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 6a98dae86bc0..5588498736ea 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -284,6 +284,10 @@
+     dependencies = with self; [ nvim-cmp nvim-snippy ];
+   };
  
-     #### Data
-     lomiri-schemas = callPackage ./data/lomiri-schemas { };
-+    lomiri-sounds = callPackage ./data/lomiri-sounds { };
-     suru-icon-theme = callPackage ./data/suru-icon-theme { };
++  cmp-tabby = super.cmp-tabby.overrideAttrs {
++    dependencies = with self; [ nvim-cmp ];
++  };
++
+   cmp-tabnine = super.cmp-tabnine.overrideAttrs {
+     buildInputs = [ tabnine ];
  
-     #### Development tools / libraries
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index d3786120bc88..878f0521ef62 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -152,6 +152,7 @@ https://github.com/hrsh7th/cmp-path/,,
+ https://github.com/lukas-reineke/cmp-rg/,HEAD,
+ https://github.com/dcampos/cmp-snippy/,HEAD,
+ https://github.com/f3fora/cmp-spell/,,
++https://github.com/nzlov/cmp-tabby/,HEAD,
+ https://github.com/tzachar/cmp-tabnine/,,
+ https://github.com/andersevenrud/cmp-tmux/,,
+ https://github.com/ray-x/cmp-treesitter/,,
