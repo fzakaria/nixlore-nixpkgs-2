@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outline: fix broken links to public assets
-Date: Tue, 21 Feb 2023 07:40:39 +0000
-Message-ID: <217025.c1437985082@nixpkgs.nixlore.dev>
-In-Reply-To: <217025@nixpkgs.nixlore.dev>
-References: <217025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-ptb: 0.0.38 -> 0.0.39
+Date: Tue, 21 Feb 2023 08:27:08 +0000
+Message-ID: <216928.r1306915805@nixpkgs.nixlore.dev>
+In-Reply-To: <216928@nixpkgs.nixlore.dev>
+References: <216928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217025#issuecomment-1437985082
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216928#pullrequestreview-1306915805
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff LGTM, did't test though, and please squash the commits.
+Approved.
+
+Reviewed-by: shyim <shyim@users.noreply.github.com>
