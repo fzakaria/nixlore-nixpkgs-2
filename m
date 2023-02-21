@@ -1,15 +1,26 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.sha:_1.15.2_=E2=86=92_1.15.4?=
-Date: Tue, 21 Feb 2023 07:06:16 +0000
-Message-ID: <216314.merged.1676963176@nixpkgs.nixlore.dev>
-In-Reply-To: <216314@nixpkgs.nixlore.dev>
-References: <216314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc/common: add disableGdbPlugin option
+Date: Tue, 21 Feb 2023 07:07:46 +0000
+Message-ID: <216237.rc1112633084@nixpkgs.nixlore.dev>
+In-Reply-To: <216237.rc1110914375@nixpkgs.nixlore.dev>
+References: <216237@nixpkgs.nixlore.dev> <216237.rc1110914375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216314
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216237#discussion_r1112633084
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad9c008fd0d32d68b9fb7be05d2e566ccdf27b22.
+> diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+> @@ -171,9 +173,8 @@ let
+>        then ["--enable-multilib" "--disable-libquadmath"]
+>        else ["--disable-multilib"])
+>      ++ lib.optional (!enableShared) "--disable-shared"
+> -    ++ [
+> -      (lib.enableFeature enablePlugin "plugin")
+> -    ]
+> +    ++ [ (lib.enableFeature enablePlugin "plugin") ]
+> +    ++ [ (lib.enableFeature enableGdbPlugin "libcc1") ]
+
+Ok I switched to `disableGdbPlugin`.
