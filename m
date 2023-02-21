@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bhankas" <bhankas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-language: 2.8.1 -> 2.9.0
-Date: Tue, 21 Feb 2023 01:38:41 +0000
-Message-ID: <217404.patch.88edc0c8601a@nixpkgs.nixlore.dev>
-In-Reply-To: <217404@nixpkgs.nixlore.dev>
-References: <217404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xh: 0.17.0 -> 0.18.0, add figsoda as a maintainer
+Date: Tue, 21 Feb 2023 01:50:12 +0000
+Message-ID: <217375.r1306508904@nixpkgs.nixlore.dev>
+In-Reply-To: <217375@nixpkgs.nixlore.dev>
+References: <217375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217404/commits/88edc0c8601a132941e059af62d09dfc20b6fc10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217375#pullrequestreview-1306508904
+X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-language/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/google-cloud-language/default.nix b/pkgs/development/python-modules/google-cloud-language/default.nix
-index 5430c4f7abe4..668556d4fc81 100644
---- a/pkgs/development/python-modules/google-cloud-language/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-language/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-language";
--  version = "2.8.1";
-+  version = "2.9.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-o4o9x7r7HpwzByUijDegzos35FILro0Esr2ugN2nyws=";
-+    hash = "sha256-7rKNcG11cgvvwNEYiN9l8h8UR8u6DFfcI+S1QDi+t/c=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: bhankas <bhankas@users.noreply.github.com>
