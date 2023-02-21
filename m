@@ -1,15 +1,37 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.18.4 -> 1.18.5
+Subject: [PATCH 12/13] qsynth: disable install parallelism
 Date: Tue, 21 Feb 2023 21:54:18 +0000
-Message-ID: <217567.closed.1677016458@nixpkgs.nixlore.dev>
-In-Reply-To: <217567@nixpkgs.nixlore.dev>
-References: <217567@nixpkgs.nixlore.dev>
+Message-ID: <217568.patch.41ddcc389896@nixpkgs.nixlore.dev>
+In-Reply-To: <217568@nixpkgs.nixlore.dev>
+References: <217568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217567
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217568/commits/41ddcc3898962edda8e49032d235d7edc47e31ee
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Without the change parallel installs fail as:
+
+    lrelease error: Parse error at src/translations/qsynth_ru.ts:1503:33: Premature end of document.
+    make: *** [Makefile:107: src/translations/qsynth_ru.qm] Error 1
+---
+ pkgs/applications/audio/qsynth/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/audio/qsynth/default.nix b/pkgs/applications/audio/qsynth/default.nix
+index f9eaa890c57f..a24625ca7de8 100644
+--- a/pkgs/applications/audio/qsynth/default.nix
++++ b/pkgs/applications/audio/qsynth/default.nix
+@@ -16,6 +16,10 @@ mkDerivation  rec {
+   buildInputs = [ alsa-lib fluidsynth libjack2 qtbase qttools qtx11extras ];
+ 
+   enableParallelBuilding = true;
++  # Missing install depends:
++  #   lrelease error: Parse error at src/translations/qsynth_ru.ts:1503:33: Premature end of document.
++  #   make: *** [Makefile:107: src/translations/qsynth_ru.qm] Error 1
++  enableParallelInstalling = false;
+ 
+   meta = with lib; {
+     description = "Fluidsynth GUI";
