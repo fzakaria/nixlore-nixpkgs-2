@@ -1,40 +1,102 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python310Packages.radian: init at 0.6.4 and provide radianWrapper
-Date: Tue, 21 Feb 2023 16:11:46 +0000
-Message-ID: <217517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.lineedit: init at 0.1.6
+Date: Tue, 21 Feb 2023 16:11:47 +0000
+Message-ID: <217517.patch.0f1483d1a261@nixpkgs.nixlore.dev>
+In-Reply-To: <217517@nixpkgs.nixlore.dev>
+References: <217517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217517/commits/0f1483d1a261a1f7f9a3ac109a16cdff68312db4
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added `radian`, `rchitect` and `lineedit` based on local packages and an older pull request. This new pull request does not have tests disabled.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217517
-base-commit: aff38799b1d407bfb346f329b44541a4b2f5b16e
+ maintainers/maintainer-list.nix               |  6 +++
+ .../python-modules/lineedit/default.nix       | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lineedit/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 161a6065df87..158bd00285e7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13103,6 +13103,12 @@
+     githubId = 8534888;
+     name = "Savanni D'Gerinel";
+   };
++  savyajha = {
++    email = "savya.jha@hawkradius.com";
++    github = "savyajha";
++    githubId = 3996019;
++    name = "Savyasachee Jha";
++  };
+   sayanarijit = {
+     email = "sayanarijit@gmail.com";
+     github = "sayanarijit";
+diff --git a/pkgs/development/python-modules/lineedit/default.nix b/pkgs/development/python-modules/lineedit/default.nix
+new file mode 100644
+index 000000000000..563105462764
+--- /dev/null
++++ b/pkgs/development/python-modules/lineedit/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pygments
++, six
++, wcwidth
++, pytestCheckHook
++, pyte
++, ptyprocess
++, pexpect
++}:
++
++buildPythonPackage rec {
++  pname = "lineedit";
++  version = "0.1.6";
++
++  src = fetchFromGitHub {
++    owner = "randy3k";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "fq2NpjIQkIq1yzXEUxi6cz80kutVqcH6MqJXHtpTFsk=";
++  };
++
++  propagatedBuildInputs = [
++    pygments
++    six
++    wcwidth
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pyte
++    pexpect
++    ptyprocess
++  ];
++
++  pythonImportsCheck = [ "lineedit" ];
++
++  meta = with lib; {
++    description = "A readline library based on prompt_toolkit which supports multiple modes";
++    homepage = "https://github.com/randy3k/lineedit";
++    license = licenses.mit;
++    maintainers = with maintainers; [ savyajha ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f09a8eb1a188..59947512aeb4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5492,6 +5492,8 @@ self: super: with self; {
+ 
+   linecache2 = callPackage ../development/python-modules/linecache2 { };
+ 
++  lineedit = callPackage ../development/python-modules/lineedit { };
++
+   line_profiler = callPackage ../development/python-modules/line_profiler { };
+ 
+   lingua = callPackage ../development/python-modules/lingua { };
