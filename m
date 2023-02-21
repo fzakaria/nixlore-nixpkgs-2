@@ -1,19 +1,27 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] systemd: 252.5 -> 253
-Date: Tue, 21 Feb 2023 12:37:12 +0000
-Message-ID: <216826.c1438409899@nixpkgs.nixlore.dev>
-In-Reply-To: <216826@nixpkgs.nixlore.dev>
-References: <216826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edencommon: 2023.01.30.00 -> 2023.02.13.00
+Date: Tue, 21 Feb 2023 13:52:19 +0000
+Message-ID: <216892.c1438532078@nixpkgs.nixlore.dev>
+In-Reply-To: <216892@nixpkgs.nixlore.dev>
+References: <216892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216826#issuecomment-1438409899
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216892#issuecomment-1438532078
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd personally go with an activation script snippet rather than touching https://switch-to-configuration.pl
-The main upshot is that a lot more people actually understand the shell language (compared to Perl) and it doesn't introduce yet another oddity into a script that handles tons of edge cases.
-We already have a `systemd-timesyncd-migration` snippet there so adding another one should be no issue. I checked and the snippets get executed **before** systemd is restarted. This is probably wrong. So you can just write a unit name to `/run/nixos/restart-list` and https://switch-to-configuration.pl will restart the unit along the other ones.
+Result of `nixpkgs-review pr 216892` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-You can get the old systemd version from `/run/current-system` (if it exists) and the new one from `$systemConfig`.
+  1 package marked as broken and skipped:
+
+- buck
+
+  5 packages built:
+
+- edencommon
+- python310Packages.pywatchman
+- python311Packages.pywatchman
+- rs-git-fsmonitor
+- watchman
