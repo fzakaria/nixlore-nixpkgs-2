@@ -1,35 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python310Packages.flask-mongoengine: update description
-Date: Tue, 21 Feb 2023 10:20:50 +0000
-Message-ID: <217484.patch.17436a24612c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python310Packages.flask-mongoengine: remove buildInputs
+Date: Tue, 21 Feb 2023 10:20:51 +0000
+Message-ID: <217484.patch.cbe4ff80030e@nixpkgs.nixlore.dev>
 In-Reply-To: <217484@nixpkgs.nixlore.dev>
 References: <217484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217484/commits/17436a24612c38572449680c844c2e5a0cfe7a93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217484/commits/cbe4ff80030e6ebd96f2e3aaff15006c20f346b5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+buildInputs covered the inputs which should have been part of
+checkInputs. Tests are not executed, thus removed.
 ---
- pkgs/development/python-modules/flask-mongoengine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/flask-mongoengine/default.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/python-modules/flask-mongoengine/default.nix b/pkgs/development/python-modules/flask-mongoengine/default.nix
-index b5ecde37d013..dd9705c666cd 100644
+index dd9705c666cd..6a9598166c1c 100644
 --- a/pkgs/development/python-modules/flask-mongoengine/default.nix
 +++ b/pkgs/development/python-modules/flask-mongoengine/default.nix
-@@ -41,10 +41,10 @@ buildPythonPackage rec {
+@@ -5,9 +5,6 @@
+ , flask-wtf
+ , mongoengine
+ , six
+-, nose
+-, rednose
+-, coverage
+ , email-validator
+ }:
+ 
+@@ -30,16 +27,13 @@ buildPythonPackage rec {
+     six
+   ];
+ 
+-  # they set test requirements to setup_requirements...
+-  buildInputs = [
+-    nose
+-    rednose
+-    coverage
+-  ];
+-
+-  # tests require working mongodb connection
++  # Tests require working mongodb connection
    doCheck = false;
  
++  pythonImportsCheck = [
++    "flask_mongoengine"
++  ];
++
    meta = with lib; {
--    description = "Flask-MongoEngine is a Flask extension that provides integration with MongoEngine and WTF model forms";
-+    description = "Flask extension that provides integration with MongoEngine and WTF model forms";
+     description = "Flask extension that provides integration with MongoEngine and WTF model forms";
      homepage = "https://github.com/mongoengine/flask-mongoengine";
-     changelog = "https://github.com/MongoEngine/flask-mongoengine/releases/tag/v${version}";
-     license = licenses.bsd3;
--    maintainers = [ maintainers.costrouc ];
-+    maintainers = with maintainers; [ costrouc ];
-   };
- }
