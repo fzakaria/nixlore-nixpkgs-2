@@ -1,26 +1,22 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] stdenv/generic/setup.sh: enable parallel installs for parallel builds
-Date: Tue, 21 Feb 2023 21:54:55 +0000
-Message-ID: <217568.c1439140114@nixpkgs.nixlore.dev>
-In-Reply-To: <217568@nixpkgs.nixlore.dev>
-References: <217568@nixpkgs.nixlore.dev>
+Date: Tue, 21 Feb 2023 21:59:07 +0000
+Message-ID: <217568.rc1113611374@nixpkgs.nixlore.dev>
+In-Reply-To: <217568.patch.69cf5181c31c@nixpkgs.nixlore.dev>
+References: <217568@nixpkgs.nixlore.dev> <217568.patch.69cf5181c31c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217568#issuecomment-1439140114
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217568#discussion_r1113611374
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If there is a consensus it's a useful change I think it would be worthwile to have a hydra run before merge to `staging`.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1337,6 +1337,7 @@ installPhase() {
+>  
+>      # shellcheck disable=SC2086
+>      local flagsArray=(
+> +        ${enableParallelInstalling:+-j${NIX_BUILD_CORES}}
 
-While building `system` I encountered at least the following failures:
-- [x] `net-snmp`: relinking fails
-- [x] `xfsprogs`: missing dependencies in install rules
-- [x] `ocaml`: missing dependencies in install rules
-
-More failures from hydra run:
-- [x] subversion: relinking fails
-- [x] `eresi`: missing dependencies
- - [x] `s9fes`: missing dependencies
- - [x] `vpnc`: missing depends
+Are there other build systems we should be supporting this in?  Ninja, for example?
