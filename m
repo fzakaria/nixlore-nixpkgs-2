@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grafana-dash-n-grab: init at 0.3.1
-Date: Tue, 21 Feb 2023 23:15:40 +0000
-Message-ID: <216905.c1439216180@nixpkgs.nixlore.dev>
-In-Reply-To: <216905@nixpkgs.nixlore.dev>
-References: <216905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.voluptuous-serialize: 2.5.0 -> 2.6.0
+Date: Tue, 21 Feb 2023 23:36:32 +0000
+Message-ID: <216861.c1439229687@nixpkgs.nixlore.dev>
+In-Reply-To: <216861@nixpkgs.nixlore.dev>
+References: <216861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216905#issuecomment-1439216180
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216861#issuecomment-1439229687
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Ma27 and @Frostman for a potential review on this.  (I think you guys have reviewed grafana-related PRs in the past.)
+Home Assistant says `voluptuous-serialize==2.5.0` at the moment.
