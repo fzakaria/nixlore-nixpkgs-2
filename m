@@ -1,15 +1,15 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "weiren2" <weiren2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lightgbm: init at 2023-02-18
-Date: Mon, 20 Feb 2023 21:03:19 +0000
-Message-ID: <216971.c1437540416@nixpkgs.nixlore.dev>
-In-Reply-To: <216971@nixpkgs.nixlore.dev>
-References: <216971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: fix broken links to public assets
+Date: Tue, 21 Feb 2023 06:12:21 +0000
+Message-ID: <217025.c1437912565@nixpkgs.nixlore.dev>
+In-Reply-To: <217025@nixpkgs.nixlore.dev>
+References: <217025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216971#issuecomment-1437540416
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217025#issuecomment-1437912565
+X-GitHub-Login: weiren2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding lightgbm package with most major features enabled, including the R package and GPU support. To do list above is complete.
+Great! Hopefully this PR can be merged soon or get incorporated into the next version bump.
