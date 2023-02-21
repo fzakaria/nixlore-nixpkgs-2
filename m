@@ -1,21 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.hatasmota: 0.6.3 -> 0.6.4
-Date: Tue, 21 Feb 2023 22:14:55 +0000
-Message-ID: <217572.c1439159851@nixpkgs.nixlore.dev>
-In-Reply-To: <217572@nixpkgs.nixlore.dev>
-References: <217572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.18.4 -> 1.18.5
+Date: Tue, 21 Feb 2023 22:16:35 +0000
+Message-ID: <217566.r1308243563@nixpkgs.nixlore.dev>
+In-Reply-To: <217566@nixpkgs.nixlore.dev>
+References: <217566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217572#issuecomment-1439159851
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217566#pullrequestreview-1308243563
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217572` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+deployed on two systems and working
 
-- home-assistant-component-tests.tasmota
-- python310Packages.hatasmota
-- python311Packages.hatasmota
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
