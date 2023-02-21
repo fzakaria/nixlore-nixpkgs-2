@@ -1,46 +1,43 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xdg-utils: patch xdg-open to correctly open files when using portal
-Date: Tue, 21 Feb 2023 23:48:12 +0000
-Message-ID: <217590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xdg-utils: patch xdg-open to correctly open files when using portal
+Date: Tue, 21 Feb 2023 23:48:13 +0000
+Message-ID: <217590.patch.b1849a18cf6d@nixpkgs.nixlore.dev>
+In-Reply-To: <217590@nixpkgs.nixlore.dev>
+References: <217590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217590/commits/b1849a18cf6daa98f0f10860dfd66da2a2f591fb
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Right now when `xdgOpenUsePortal = true`, using `xdg-open` for filenames stops working because `xdg-open` only uses the URI method for the portal. This fixes that problem by pulling in an upstream MR with the needed functionality
-
-See upstream MR at https://gitlab.freedesktop.org/xdg/xdg-utils/-/merge_requests/65 which specifically adds support for the `org.freedesktop.portal.OpenURI.OpenFile` D-Bus method
-
-Additional context in #160923
-
-cc: @LunNova
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See upstream MR at https://gitlab.freedesktop.org/xdg/xdg-utils/-/merge_requests/65 which adds support for the org.freedesktop.portal.OpenURI.OpenFile method.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217590
-base-commit: a13cd94b7be5d1aefc8e8dbf40e81497a58e521e
+ pkgs/tools/X11/xdg-utils/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
+index 53a43dde3030..c3b1dd546fb7 100644
+--- a/pkgs/tools/X11/xdg-utils/default.nix
++++ b/pkgs/tools/X11/xdg-utils/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitLab, fetchFromGitHub
++{ lib, stdenv, fetchFromGitLab, fetchFromGitHub, fetchpatch
+ , file, libxslt, docbook_xml_dtd_412, docbook_xsl, xmlto
+ , w3m, gnugrep, gnused, coreutils, xset, perlPackages
+ , mimiSupport ? false, gawk
+@@ -36,6 +36,13 @@ stdenv.mkDerivation rec {
+     # Allow forcing the use of XDG portals using NIXOS_XDG_OPEN_USE_PORTAL environment variable.
+     # Upstream PR: https://github.com/freedesktop/xdg-utils/pull/12
+     ./allow-forcing-portal-use.patch
++    # Allow opening files when using portal with xdg-open.
++    # Upstream PR: https://gitlab.freedesktop.org/xdg/xdg-utils/-/merge_requests/65
++    (fetchpatch {
++      name = "support-openfile-with-portal.patch";
++      url = "https://gitlab.freedesktop.org/xdg/xdg-utils/-/commit/5cd8c38f58d9db03240f4bc67267fe3853b66ec7.diff";
++      hash = "sha256-snkhxwGF9hpqEh5NGG8xixTi/ydAk5apXRtgYrVgNY8=";
++    })
+   ];
+ 
+   # just needed when built from git
