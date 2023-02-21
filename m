@@ -1,40 +1,92 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cargo-semver-checks: 0.18.1 -> 0.18.3, reenable query tests
-Date: Tue, 21 Feb 2023 22:10:17 +0000
-Message-ID: <217571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cargo-semver-checks: 0.18.1 -> 0.18.2, reenable query tests
+Date: Tue, 21 Feb 2023 22:10:18 +0000
+Message-ID: <217571.patch.2c83836078e4@nixpkgs.nixlore.dev>
+In-Reply-To: <217571@nixpkgs.nixlore.dev>
+References: <217571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217571/commits/2c83836078e4f8a0a7317cb833036805f056db61
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/obi1kenobi/cargo-semver-checks/compare/v0.18.1...v0.18.3
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/obi1kenobi/cargo-semver-checks/compare/v0.18.1...v0.18.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217571
-base-commit: 9f58b8fe3ab939a4ca2b40a2e692d7b9772b8f98
+ .../rust/cargo-semver-checks/default.nix      | 32 +++++++++++++++----
+ 1 file changed, 26 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-semver-checks/default.nix b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
+index 1d59373f30a6..b5f6b4d58801 100644
+--- a/pkgs/development/tools/rust/cargo-semver-checks/default.nix
++++ b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
+@@ -4,42 +4,62 @@
+ , pkg-config
+ , libgit2
+ , openssl
++, zlib
+ , stdenv
+ , darwin
++, git
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-semver-checks";
+-  version = "0.18.1";
++  version = "0.18.2";
+ 
+   src = fetchFromGitHub {
+     owner = "obi1kenobi";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-nxQ060M5TEUMKtJZ1j3A3v3s1cW1mnHy0/2ZXbxoaMc=";
++    sha256 = "sha256-ThBpVBt+B6Ltmpw1vWkihFM5JHlEawfu30a1LuOMpPE=";
+   };
+ 
+-  cargoSha256 = "sha256-D/rY9d50uKkheEeHe6S04TSdmTyUVgrABIYrFOuZudY=";
++  cargoSha256 = "sha256-IuY1GWOygSMTcwWTwb/lvhdGGD+E1NfTtQ86PgTCUAI=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ libgit2 openssl ] ++ lib.optionals stdenv.isDarwin [
++  buildInputs = [
++    libgit2
++    openssl
++    zlib
++  ] ++ lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.Security
+   ];
+ 
++  nativeCheckInputs = [
++    git
++  ];
++
+   checkFlags = [
+     # requires nightly version of cargo-rustdoc
+-    "--skip=query::tests"
+-    "--skip=verify_binary_contains_lints"
++    "--skip=both_passing_manifest_path_and_directory_works"
+     "--skip=rustdoc_cmd::tests"
++    "--skip=verify_binary_contains_lints"
++
++    # requires internet access
++    "--skip=detects_target_dependencies"
+   ];
+ 
++  preCheck = ''
++    patchShebangs scripts/regenerate_test_rustdocs.sh
++    git init
++    scripts/regenerate_test_rustdocs.sh
++  '';
++
+   # use system openssl
+   OPENSSL_NO_VENDOR = true;
+ 
+   meta = with lib; {
+     description = "A tool to scan your Rust crate for semver violations";
+     homepage = "https://github.com/obi1kenobi/cargo-semver-checks";
++    changelog = "https://github.com/obi1kenobi/cargo-semver-checks/releases/tag/v${version}";
+     license = with licenses; [ mit /* or */ asl20 ];
+     maintainers = with maintainers; [ figsoda matthiasbeyer ];
+   };
