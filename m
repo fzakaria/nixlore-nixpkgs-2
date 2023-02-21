@@ -1,39 +1,120 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deepin.dde-calendar: init at 5.8.30
-Date: Tue, 21 Feb 2023 07:03:29 +0000
-Message-ID: <217446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dde-calendar: init at 5.8.30
+Date: Tue, 21 Feb 2023 07:03:30 +0000
+Message-ID: <217446.patch.e5d7a2eada0f@nixpkgs.nixlore.dev>
+In-Reply-To: <217446@nixpkgs.nixlore.dev>
+References: <217446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217446/commits/e5d7a2eada0f1d0fe1ff4b172fb5dbe781caf0ba
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/linuxdeepin/dde-nixos/issues/9
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217446
-base-commit: c0bb8d41bbc8a6e74d33fd93e114a8c8af84cb86
+ .../deepin/core/dde-calendar/default.nix      | 82 +++++++++++++++++++
+ pkgs/desktops/deepin/default.nix              |  1 +
+ 2 files changed, 83 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/core/dde-calendar/default.nix
+
+diff --git a/pkgs/desktops/deepin/core/dde-calendar/default.nix b/pkgs/desktops/deepin/core/dde-calendar/default.nix
+new file mode 100644
+index 000000000000..eeed587c3747
+--- /dev/null
++++ b/pkgs/desktops/deepin/core/dde-calendar/default.nix
+@@ -0,0 +1,82 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, fetchpatch
++, dtkwidget
++, qt5integration
++, qt5platform-plugins
++, dde-qt-dbus-factory
++, cmake
++, qttools
++, pkg-config
++, wrapQtAppsHook
++, runtimeShell
++, qtbase
++, gtest
++}:
++
++stdenv.mkDerivation rec {
++  pname = "dde-calendar";
++  version = "5.8.30";
++
++  src = fetchFromGitHub {
++    owner = "linuxdeepin";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-8/UXq9W3Gb1Lg/nOji6zcHJts6lgY2uDxvrBxQs3Zio=";
++  };
++
++  patches = [
++    (fetchpatch {
++      name = "chore: use GNUInstallDirs in CmakeLists";
++      url = "https://github.com/linuxdeepin/dde-calendar/commit/b9d9555d90a36318eeee62ece49250b4bf8acd10.patch";
++      sha256 = "sha256-pvgxZPczs/lkwNjysNuVu+1AY69VZlxOn7hR9A02/3M=";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace calendar-service/src/dbmanager/huanglidatabase.cpp \
++      --replace "/usr/share/dde-calendar/data/huangli.db" "$out/share/dde-calendar/data/huangli.db"
++    substituteInPlace calendar-service/src/main.cpp \
++      --replace "/usr/share/dde-calendar/translations" "$out/share/dde-calendar/translations"
++    substituteInPlace calendar-service/assets/data/com.deepin.dataserver.Calendar.service \
++      --replace "/usr/lib/deepin-daemon/dde-calendar-service" "$out/lib/deepin-daemon/dde-calendar-service"
++    substituteInPlace calendar-client/assets/dbus/com.deepin.Calendar.service \
++      --replace "/usr/bin/dde-calendar" "$out/bin/dde-calendar"
++    substituteInPlace calendar-service/{src/{csystemdtimercontrol.cpp,jobremindmanager.cpp},assets/{data/com.dde.calendarserver.calendar.service,dde-calendar-service.desktop}} \
++      --replace "/bin/bash" "${runtimeShell}"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    qttools
++    pkg-config
++    wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    dtkwidget
++    qt5platform-plugins
++    dde-qt-dbus-factory
++    gtest
++  ];
++
++  cmakeFlags = [ "-DVERSION=${version}" ];
++
++  # qt5integration must be placed before qtsvg in QT_PLUGIN_PATH
++  qtWrapperArgs = [
++    "--prefix QT_PLUGIN_PATH : ${qt5integration}/${qtbase.qtPluginPrefix}"
++  ];
++
++  postFixup = ''
++    wrapQtApp $out/lib/deepin-daemon/dde-calendar-service
++  '';
++
++  meta = with lib; {
++    description = "Calendar for Deepin Desktop Environment";
++    homepage = "https://github.com/linuxdeepin/dde-calendar";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = teams.deepin.members;
++  };
++}
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+index 653372d47ffa..f8fb4f56ed1d 100644
+--- a/pkgs/desktops/deepin/default.nix
++++ b/pkgs/desktops/deepin/default.nix
+@@ -30,6 +30,7 @@ let
+     udisks2-qt5 = callPackage ./library/udisks2-qt5 { };
+ 
+     #### CORE
++    dde-calendar = callPackage ./core/dde-calendar { };
+     dde-polkit-agent = callPackage ./core/dde-polkit-agent { };
+     dpa-ext-gnomekeyring = callPackage ./core/dpa-ext-gnomekeyring { };
+ 
