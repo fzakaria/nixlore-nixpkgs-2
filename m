@@ -1,17 +1,17 @@
-From: "stepech" <stepech@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.24 -> 0.0.25
-Date: Tue, 21 Feb 2023 15:45:15 +0000
-Message-ID: <217066.r1307694781@nixpkgs.nixlore.dev>
-In-Reply-To: <217066@nixpkgs.nixlore.dev>
-References: <217066@nixpkgs.nixlore.dev>
+Subject: Re: NixOS channels very slow on IPv6 network
+Date: Tue, 21 Feb 2023 16:08:56 +0000
+Message-ID: <217137.c1438740054@nixpkgs.nixlore.dev>
+In-Reply-To: <217137@nixpkgs.nixlore.dev>
+References: <217137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217066#pullrequestreview-1307694781
-X-GitHub-Login: stepech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217137#issuecomment-1438740054
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Interesting is also that http responds faster than https.
 
-Reviewed-by: stepech <stepech@users.noreply.github.com>
+because it just responds with a Location header aka redirect instead of content. Add -L to curl to follow redirects.
