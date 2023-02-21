@@ -1,116 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/26] python311Packages.lmcloud: init at 0.4.35
-Date: Tue, 21 Feb 2023 17:54:53 +0000
-Message-ID: <217532.patch.7461cf913064@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/26] distgen: 1.5 -> 1.17
+Date: Tue, 21 Feb 2023 17:54:54 +0000
+Message-ID: <217532.patch.6f43fc318f88@nixpkgs.nixlore.dev>
 In-Reply-To: <217532@nixpkgs.nixlore.dev>
 References: <217532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217532/commits/7461cf913064f9231761fb24273c619b6b42ce3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217532/commits/6f43fc318f885d2e029cfbf9f437b288c8c79edb
 X-GitHub-Login: FaustXVI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Library to interface with La Marzocco's cloud
-
-https://github.com/zweckj/lmcloud
 ---
- .../python-modules/lmcloud/default.nix        | 51 +++++++++++++++++++
- .../home-assistant/component-packages.nix     |  4 +-
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 56 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/lmcloud/default.nix
+ pkgs/development/tools/distgen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lmcloud/default.nix b/pkgs/development/python-modules/lmcloud/default.nix
-new file mode 100644
-index 000000000000..5b048bf3e346
---- /dev/null
-+++ b/pkgs/development/python-modules/lmcloud/default.nix
-@@ -0,0 +1,51 @@
-+{ lib
-+, authlib
-+, bleak
-+, buildPythonPackage
-+, fetchFromGitHub
-+, httpx
-+, pythonOlder
-+, setuptools
-+, websockets
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "lmcloud";
-+  version = "0.4.35";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.11";
-+
-+  src = fetchFromGitHub {
-+    owner = "zweckj";
-+    repo = "lmcloud";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-TUve21yamtEmEceK/V1w7IZjnMgKConMfSY/GlqFpp8=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    authlib
-+    bleak
-+    httpx
-+    websockets
-+  ];
-+
-+  # Module has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "lmcloud"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Library to interface with La Marzocco's cloud";
-+    homepage = "https://github.com/zweckj/lmcloud";
-+    changelog = "https://github.com/zweckj/lmcloud/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index dd1a4c03e49f..795192ec7d81 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -4507,7 +4507,8 @@
-       paho-mqtt
-     ];
-     "snmp" = ps: with ps; [
--    ]; # missing inputs: pysnmp-lextudio
-+      pysnmp-lextudio
-+    ];
-     "snooz" = ps: with ps; [
-       aioesphomeapi
-       aiohttp-cors
-@@ -6317,6 +6318,7 @@
-     "smtp"
-     "snapcast"
-     "snips"
-+    "snmp"
-     "snooz"
-     "solaredge"
-     "solarlog"
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a72b049e1140..9caa0220e7a5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6587,6 +6587,8 @@ self: super: with self; {
-     llvm = pkgs.llvm_14;
+diff --git a/pkgs/development/tools/distgen/default.nix b/pkgs/development/tools/distgen/default.nix
+index 0a52eecc2579..083bc3ed854c 100644
+--- a/pkgs/development/tools/distgen/default.nix
++++ b/pkgs/development/tools/distgen/default.nix
+@@ -2,11 +2,11 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "distgen";
+-  version = "1.5";
++  version = "1.17";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "08f9rw5irgv0gw7jizk5f9csn0yhrdnb84k40px1zbypsylvr5c5";
++    sha256 = "sha256-Md6R1thUtPQ7BFZsWmTDuNdD7UHMMFlEVksIJZAyjk4=";
    };
  
-+  lmcloud = callPackage ../development/python-modules/lmcloud { };
-+
-   lmdb = callPackage ../development/python-modules/lmdb {
-     inherit (pkgs) lmdb;
-   };
+   nativeCheckInputs = with python3.pkgs; [
