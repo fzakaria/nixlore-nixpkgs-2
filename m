@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesa: failed to load iris driver due to glibc
-Date: Tue, 21 Feb 2023 01:23:45 +0000
-Message-ID: <216361.c1437735493@nixpkgs.nixlore.dev>
-In-Reply-To: <216361@nixpkgs.nixlore.dev>
-References: <216361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytest-forked: 1.4.0 -> 1.6.0
+Date: Tue, 21 Feb 2023 01:29:35 +0000
+Message-ID: <216104.r1306497209@nixpkgs.nixlore.dev>
+In-Reply-To: <216104@nixpkgs.nixlore.dev>
+References: <216104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216361#issuecomment-1437735493
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216104#pullrequestreview-1306497209
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i reinstalled nixos (still using stable) and proton works now.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
