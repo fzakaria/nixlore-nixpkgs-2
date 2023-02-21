@@ -1,61 +1,40 @@
-From: "daef" <daef@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: teams package is broken
-Date: Tue, 21 Feb 2023 09:04:23 +0000
-Message-ID: <217473@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_epiphany:_43.0_=E2=86=92_43.1?=
+Date: Tue, 21 Feb 2023 09:05:56 +0000
+Message-ID: <217474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217473
-X-GitHub-Login: daef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217474
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I tried to install teams, but the download of the referenced .deb package fails
-( https://packages.microsoft.com/repos/ms-teams/pool/main/t/teams/teams_1.5.00.23861_amd64.deb via https://github.com/NixOS/nixpkgs/blob/nixos-22.11/pkgs/applications/networking/instant-messengers/teams/default.nix )
+###### Description of changes
 
-```console
-$ sudo nixos-rebuild switch --flake ~d/nixig#doti
-[sudo] password for d:
-building the system configuration...
-error: builder for '/nix/store/q52fa2j5bn9cyqvajqk4y350n34sgq1q-teams_1.5.00.23861_amd64.deb.drv' failed with exit code 1;
-       last 7 log lines:
-       >
-       > trying https://packages.microsoft.com/repos/ms-teams/pool/main/t/teams/teams_1.5.00.23861_amd64.deb
-       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-       >                                  Dload  Upload   Total   Spent    Left  Speed
-       >   0   162    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-       > curl: (22) The requested URL returned error: 404
-       > error: cannot download teams_1.5.00.23861_amd64.deb from any mirror
-       For full logs, run 'nix log /nix/store/q52fa2j5bn9cyqvajqk4y350n34sgq1q-teams_1.5.00.23861_amd64.deb.drv'.
-error: 1 dependencies of derivation '/nix/store/4znrzrax77dn8ryyrmzfz6s37jxa0sbf-teams-1.5.00.23861.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/sgx3mwjcjidhmnqp92iv411k7nnxvanw-man-paths.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/95n288gfbmnjc8xvmv3hqb27irilhjj3-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/lhwzhm32cy5zw8z06kwfxa35ynjq6wm9-nixos-system-doti-23.05.20230207.fab0908.drv' failed to build
+https://gitlab.gnome.org/GNOME/epiphany/-/compare/43.0...43.1
 
-$
-```
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Try to install teams
-
-### Expected behavior
-Teams gets installed
-
-### Notify maintainers
-@liff @tricktron 
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.10, NixOS, 23.05 (Stoat), 23.05.20230207.fab0908`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.2`
- - channels(root): `"nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/217473
+GitHub: https://github.com/NixOS/nixpkgs/pull/217474
+base-commit: 1ad58fd33b129f13fe0e1af44ff0a8ff27210a76
