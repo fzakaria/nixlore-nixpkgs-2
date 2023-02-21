@@ -1,37 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.types-colorama: 0.4.15.7 -> 0.4.15.8
-Date: Tue, 21 Feb 2023 07:24:42 +0000
-Message-ID: <217456.patch.eb2c7357bc4d@nixpkgs.nixlore.dev>
-In-Reply-To: <217456@nixpkgs.nixlore.dev>
-References: <217456@nixpkgs.nixlore.dev>
+Subject: Re: Package request: photoview
+Date: Tue, 21 Feb 2023 07:25:59 +0000
+Message-ID: <217236.c1437972978@nixpkgs.nixlore.dev>
+In-Reply-To: <217236@nixpkgs.nixlore.dev>
+References: <217236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217456/commits/eb2c7357bc4d11c44ff02bf164471b4a4a93ac0a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217236#issuecomment-1437972978
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-colorama/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Skallwar The current `buildNpmPackage` implementation has a bug - that's the reason for the `ENOTCACHED` error. 
 
-diff --git a/pkgs/development/python-modules/types-colorama/default.nix b/pkgs/development/python-modules/types-colorama/default.nix
-index 0a059b252b52..19190404a6b6 100644
---- a/pkgs/development/python-modules/types-colorama/default.nix
-+++ b/pkgs/development/python-modules/types-colorama/default.nix
-@@ -5,12 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-colorama";
--  version = "0.4.15.7";
-+  version = "0.4.15.8";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-2oToq+lcLhGtKyi6VXq45dyAhjvW+HOefBkWyVB1WvQ=";
-+    hash = "sha256-xrskWqhox914w7Fr1ISEzTZhJ9YeTvoVZ26sI6zYK3Y=";
-   };
- 
-   # Module has no tests
+@winterqt has a WIP fix for that.
