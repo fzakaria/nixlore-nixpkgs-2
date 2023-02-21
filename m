@@ -1,49 +1,42 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] nodejs-18_x: 18.12.1 -> 18.13.0
-Date: Tue, 21 Feb 2023 05:21:08 +0000
-Message-ID: <217434.patch.30b4a44c02cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] nodejs-19_x: 19.2.0 -> 19.4.0
+Date: Tue, 21 Feb 2023 05:21:09 +0000
+Message-ID: <217434.patch.befabcd31599@nixpkgs.nixlore.dev>
 In-Reply-To: <217434@nixpkgs.nixlore.dev>
 References: <217434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217434/commits/30b4a44c02cd393c0668c32d68fac6428e57cd59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217434/commits/befabcd315991a13cc0e0bc80e0e21e58510d079
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7146e2a152c78854bd05793c76e7da8eb0002048)
+(cherry picked from commit ba5367b708fad8a910f1a99b7afa87d506df9f9a)
 ---
- pkgs/development/web/nodejs/v18.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ pkgs/development/web/nodejs/v19.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index b91f2c9f2c2b..5d1dfa555431 100644
---- a/pkgs/development/web/nodejs/v18.nix
-+++ b/pkgs/development/web/nodejs/v18.nix
-@@ -1,4 +1,4 @@
--{ callPackage, openssl, fetchpatch, python3, enableNpm ? true }:
-+{ callPackage, openssl, python3, enableNpm ? true }:
+diff --git a/pkgs/development/web/nodejs/v19.nix b/pkgs/development/web/nodejs/v19.nix
+index 335477aa7ddc..454d647dad2c 100644
+--- a/pkgs/development/web/nodejs/v19.nix
++++ b/pkgs/development/web/nodejs/v19.nix
+@@ -6,15 +6,14 @@ let
+     python = python3;
+   };
  
- let
-   buildNodejs = callPackage ./nodejs.nix {
-@@ -10,17 +10,9 @@ let
+-  npmPatches = callPackage ./npm-patches.nix { };
  in
  buildNodejs {
    inherit enableNpm;
--  version = "18.12.1";
--  sha256 = "sha256-T6QGRRvFJlmikOUs/bIWKnYL1UnaS4u+vmop8pbZON8=";
-+  version = "18.13.0";
-+  sha256 = "0s6sscynhw9limpp43f965rn9grdamcvsnd9wfb2h5qxw1icajpx";
+-  version = "19.2.0";
+-  sha256 = "sha256-CVaw/wHy9jg4J+kWpgSBWc4r2wUhf2VKj/9U6BFtwX4=";
++  version = "19.4.0";
++  sha256 = "0qdj67dgxbjpllm2z9vm46c50s3dqk8a34hbp81vsa7mf3b42182";
    patches = [
--    (fetchpatch {
--      # Fixes cross compilation to aarch64-linux by reverting https://github.com/nodejs/node/pull/43200
--      name = "revert-arm64-pointer-auth.patch";
--      url = "https://github.com/nodejs/node/pull/43200/commits/d42c42cc8ac652ab387aa93205aed6ece8a5040a.patch";
--      sha256 = "sha256-ipGzg4lEoftTJbt6sW+0QJO/AZqHvUkFKe0qlum+iLY=";
--      revert = true;
--    })
--
-     ./disable-darwin-v8-system-instrumentation.patch
+     ./revert-arm64-pointer-auth.patch
+     ./disable-darwin-v8-system-instrumentation-node19.patch
      ./bypass-darwin-xcrun-node16.patch
-   ] ++ npmPatches;
+-  ] ++ npmPatches;
++  ];
+ }
