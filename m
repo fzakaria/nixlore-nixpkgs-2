@@ -1,86 +1,87 @@
 From: "Xavier Detant" <1016863+FaustXVI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/26] pythonPackages.sox : init at version 1.4.1
-Date: Tue, 21 Feb 2023 17:55:01 +0000
-Message-ID: <217532.patch.9a7b652b8600@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/26] pythonPackages.stable-ts: init at version 1.1.1b0
+Date: Tue, 21 Feb 2023 17:55:02 +0000
+Message-ID: <217532.patch.1b6a8754f1ef@nixpkgs.nixlore.dev>
 In-Reply-To: <217532@nixpkgs.nixlore.dev>
 References: <217532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217532/commits/9a7b652b8600e67e34017838ca840fb72be18f8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217532/commits/1b6a8754f1efb9a5168d45e2ccd2f36757b27892
 X-GitHub-Login: FaustXVI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sox/default.nix            | 47 +++++++++++++++++++
+ .../python-modules/stable-ts/default.nix      | 48 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/sox/default.nix
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/stable-ts/default.nix
 
-diff --git a/pkgs/development/python-modules/sox/default.nix b/pkgs/development/python-modules/sox/default.nix
+diff --git a/pkgs/development/python-modules/stable-ts/default.nix b/pkgs/development/python-modules/stable-ts/default.nix
 new file mode 100644
-index 000000000000..57e33067577a
+index 000000000000..15c46acda54c
 --- /dev/null
-+++ b/pkgs/development/python-modules/sox/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/stable-ts/default.nix
+@@ -0,0 +1,48 @@
 +{ lib
-+, pkgs
 +, fetchPypi
 +, python
 +, buildPythonPackage
 +, pythonOlder
++, tqdm
++, transformers
++, torchaudio
++, more-itertools
++, ffmpeg-python
++, openai-whisper
 +, numpy
-+, typing-extensions
-+, pytest-xdist
-+, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sox";
-+  version = "1.4.1";
++  pname = "stable-ts";
++  version = "1.1.1b0";
 +  format = "setuptools";
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchPypi {
 +    inherit pname version;
 +    extension = "tar.gz";
-+    hash = "sha256-sPLRNpJFC4ic0/ZhJ+lvgBlC7CqsW7IWU9/RUODXEFU=";
++    hash = "sha256-0smPDsZROn+L4LaxfcwO9Mx3L5Kddp6+oJDNUv+E0Gw=";
 +  };
 +
-+  nativeCheckInputs = [
-+    pytest-xdist
-+    pytestCheckHook
-+    pkgs.sox
-+  ];
-+
 +  propagatedBuildInputs = [
++    tqdm
++    transformers
++    torchaudio
++    more-itertools
++    ffmpeg-python
++    openai-whisper
 +    numpy
-+    typing-extensions
 +  ];
 +
-+  # test failing
++  # has no tests
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "sox" ];
++  pythonImportsCheck = [ "stable_whisper" ];
 +
 +  meta = with lib; {
-+    description = "Python wrapper around sox";
-+    homepage = "https://github.com/rabitt/pysox";
-+    license = licenses.bsd3;
++    description = "Modifies and adds more robust decoding logic on top of OpenAI's Whisper to produce more accurate segment-level timestamps and obtain to word-level timestamps with extra inference";
++    homepage = "https://github.com/jianfch/stable-ts";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ FaustXVI ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index aecf5901f07f..bf6b29ebed66 100644
+index bf6b29ebed66..aa4f1ce1cc8f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13490,6 +13490,8 @@ self: super: with self; {
-     libsoxr = pkgs.soxr;
-   };
+@@ -13786,6 +13786,8 @@ self: super: with self; {
  
-+  sox = callPackage ../development/python-modules/sox { };
+   sslib = callPackage ../development/python-modules/sslib { };
+ 
++  stable-ts = callPackage ../development/python-modules/stable-ts { };
 +
-   spacy = callPackage ../development/python-modules/spacy { };
+   stack-data = callPackage ../development/python-modules/stack-data { };
  
-   spacy-alignments = callPackage ../development/python-modules/spacy-alignments { };
+   stanio = callPackage ../development/python-modules/stanio { };
