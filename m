@@ -1,68 +1,137 @@
-From: =?utf-8?q?Motiejus_Jak=C5=A1tys?= <motiejus@jakstys.lt>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] headscale: rename oidc.client_secret_file to oidc.client_secret_path
-Date: Tue, 21 Feb 2023 10:02:38 +0000
-Message-ID: <217482.patch.2b168ba3f064@nixpkgs.nixlore.dev>
-In-Reply-To: <217482@nixpkgs.nixlore.dev>
-References: <217482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.4.5.62; carla: 2.5.1 -> 2.5.3
+Date: Tue, 21 Feb 2023 10:07:37 +0000
+Message-ID: <217424.c1438200629@nixpkgs.nixlore.dev>
+In-Reply-To: <217424@nixpkgs.nixlore.dev>
+References: <217424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217482/commits/2b168ba3f064beeb908031bb765a33b806d6c77f
-X-GitHub-Login: motiejus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217424#issuecomment-1438200629
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Headscale now supports passing the OIDC client secret via a file, as
-added in [juanfont/headscale#1127][1127]. Lets use that.
+these seem like some pkgs/development/haskell-modules
 
-The headscale option is `client_secret_path`; let's make it consistent
-and rename the Nix option to this. Note that I wasn't able to do this:
+ofborg-eval-darwin 
+```
+error: reading from file: Connection reset by peer
 
-    mkRenamedOptionModule [ ... "client_secret_file" ] [ ... "client_secret_path" ]
+       … while evaluating the attribute 'src' of the derivation 'memory-0.17.0'
 
-I get such error:
+       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-6/pkgs/stdenv/generic/make-derivation.nix:293:7:
 
-    error: evaluation aborted with the following error message: 'cannot find attribute `services.headscale.settings.oidc.client_secret_file''
+          292|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          293|       name =
+             |       ^
+          294|         let
 
-[1127]: https://github.com/juanfont/headscale/pull/1127
----
- nixos/modules/services/networking/headscale.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+       … while evaluating the attribute 'buildInputs' of the derivation 'cryptonite-0.30'
 
-diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
-index 390a448ab584..d2851e72a0dd 100644
---- a/nixos/modules/services/networking/headscale.nix
-+++ b/nixos/modules/services/networking/headscale.nix
-@@ -291,11 +291,11 @@ in {
-                 '';
-               };
- 
--              client_secret_file = mkOption {
-+              client_secret_path = mkOption {
-                 type = types.nullOr types.path;
-                 default = null;
-                 description = lib.mdDoc ''
--                  Path to OpenID Connect client secret file.
-+                  Path to OpenID Connect client secret file. Expands environment variables in format ''${VAR}.
-                 '';
-               };
- 
-@@ -425,7 +425,7 @@ in {
-     (mkRenamedOptionModule ["services" "headscale" "dns" "baseDomain"] ["services" "headscale" "settings" "dns_config" "base_domain"])
-     (mkRenamedOptionModule ["services" "headscale" "openIdConnect" "issuer"] ["services" "headscale" "settings" "oidc" "issuer"])
-     (mkRenamedOptionModule ["services" "headscale" "openIdConnect" "clientId"] ["services" "headscale" "settings" "oidc" "client_id"])
--    (mkRenamedOptionModule ["services" "headscale" "openIdConnect" "clientSecretFile"] ["services" "headscale" "settings" "oidc" "client_secret_file"])
-+    (mkRenamedOptionModule ["services" "headscale" "openIdConnect" "clientSecretFile"] ["services" "headscale" "settings" "oidc" "client_secret_path"])
-     (mkRenamedOptionModule ["services" "headscale" "tls" "letsencrypt" "hostname"] ["services" "headscale" "settings" "tls_letsencrypt_hostname"])
-     (mkRenamedOptionModule ["services" "headscale" "tls" "letsencrypt" "challengeType"] ["services" "headscale" "settings" "tls_letsencrypt_challenge_type"])
-     (mkRenamedOptionModule ["services" "headscale" "tls" "letsencrypt" "httpListen"] ["services" "headscale" "settings" "tls_letsencrypt_listen"])
-@@ -478,9 +478,6 @@ in {
-           export HEADSCALE_DB_PASS="$(head -n1 ${escapeShellArg cfg.settings.db_password_file})"
-         ''}
- 
--        ${optionalString (cfg.settings.oidc.client_secret_file != null) ''
--          export HEADSCALE_OIDC_CLIENT_SECRET="$(head -n1 ${escapeShellArg cfg.settings.oidc.client_secret_file})"
--        ''}
-         exec ${cfg.package}/bin/headscale serve
-       '';
- 
+       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-6/pkgs/stdenv/generic/make-derivation.nix:293:7:
+
+          292|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          293|       name =
+             |       ^
+          294|         let
+
+       … while evaluating the attribute 'buildInputs' of the derivation 'hpack-0.35.2'
+
+       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-6/pkgs/stdenv/generic/make-derivation.nix:293:7:
+
+          292|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          293|       name =
+             |       ^
+          294|         let
+
+       … while evaluating the attribute 'buildInputs' of the derivation 'cabal2nix-2.19.1'
+
+       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-6/pkgs/stdenv/generic/make-derivation.nix:293:7:
+
+          292|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          293|       name =
+             |       ^
+          294|         let
+
+       … while evaluating the attribute 'paths' of the derivation 'cabal2nix-2.19.1'
+
+       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-6/pkgs/stdenv/generic/make-derivation.nix:293:7:
+
+          292|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          293|       name =
+             |       ^
+          294|         let
+
+       … while evaluating the attribute 'outPath'
+
+       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-6/lib/customisation.nix:215:13:
+
+          214|             drvPath = assert condition; drv.${outputName}.drvPath;
+          215|             outPath = assert condition; drv.${outputName}.outPath;
+             |             ^
+          216|           };
+
+       … while evaluating the attribute 'outPath'
+
+       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-6/lib/customisation.nix:245:13:
+
+          244|           value = commonAttrs // {
+          245|             outPath = output.outPath;
+             |             ^
+          246|             drvPath = output.drvPath;
+
+       … while calling 'hydraJob'
+
+       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-6/lib/customisation.nix:229:14:
+
+          228|      garbage collection. */
+          229|   hydraJob = drv:
+             |              ^
+          230|     let
+
+       … from call site
+
+       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-6/pkgs/top-level/release-lib.nix:125:14:
+
+          124|   testOnCross = crossSystem: metaPatterns: f: forMatchingSystems metaPatterns
+          125|     (system: hydraJob' (f (pkgsForCross crossSystem system)));
+             |              ^
+          126|
+
+       … while calling anonymous lambda
+
+       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-6/pkgs/top-level/release-lib.nix:125:6:
+
+          124|   testOnCross = crossSystem: metaPatterns: f: forMatchingSystems metaPatterns
+          125|     (system: hydraJob' (f (pkgsForCross crossSystem system)));
+             |      ^
+          126|
+
+       … from call site
+
+       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-6/lib/attrsets.nix:558:43:
+
+          557|     f:
+          558|     listToAttrs (map (n: nameValuePair n (f n)) names);
+             |                                           ^
+          559|
+
+       … while evaluating the attribute 'cabal2nix.x86_64-darwin'
+
+       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-6/lib/attrsets.nix:424:14:
+
+          423|     value:
+          424|     { inherit name value; };
+             |              ^
+          425|
+
+       … while evaluating the attribute 'constituents' of the derivation 'nixpkgs-darwin-23.05pre999999.796f857'
+
+       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-6/pkgs/stdenv/generic/make-derivation.nix:293:7:
+
+          292|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          293|       name =
+             |       ^
+          294|         let
+```
