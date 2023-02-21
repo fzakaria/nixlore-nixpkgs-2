@@ -1,27 +1,15 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/caddy: add support for reload
-Date: Tue, 21 Feb 2023 21:01:07 +0000
-Message-ID: <217536.rc1113564251@nixpkgs.nixlore.dev>
-In-Reply-To: <217536.rc1113489420@nixpkgs.nixlore.dev>
-References: <217536@nixpkgs.nixlore.dev> <217536.rc1113489420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] python310Packages.manim-voiceover 0.3.0
+Date: Tue, 21 Feb 2023 21:05:13 +0000
+Message-ID: <217532.c1439092288@nixpkgs.nixlore.dev>
+In-Reply-To: <217532@nixpkgs.nixlore.dev>
+References: <217532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217536#discussion_r1113564251
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217532#issuecomment-1439092288
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
-> @@ -267,6 +271,15 @@ in
-> [...]
->  
-> +    enableReload = mkOption {
-> +      default = false;
-> +      type = types.bool;
-> +      description = lib.mdDoc ''
-> +        Reload Caddy when configuration file changes (instead of restart).
-> +        The configuration file is exposed at {file}`/etc/caddy/Caddyfile`.
-> +        See also `systemd.services.*.restartIfChanged`.
-
-I removed it and replaced it with a note about the grace_period setting.
+Please read CONTRIBUTING.md on how the commit messages should be written. Also, please add an explanation why we move from torch to torch-bin.
