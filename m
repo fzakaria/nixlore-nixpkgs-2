@@ -1,27 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qtile-extras: init at 0.22.1
-Date: Tue, 21 Feb 2023 20:49:05 +0000
-Message-ID: <215333.rc1113551355@nixpkgs.nixlore.dev>
-In-Reply-To: <215333.rc1112789718@nixpkgs.nixlore.dev>
-References: <215333@nixpkgs.nixlore.dev> <215333.rc1112789718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pre-commit: 2.20.0 -> 3.1.0
+Date: Tue, 21 Feb 2023 22:08:05 +0000
+Message-ID: <215429.rc1113618170@nixpkgs.nixlore.dev>
+In-Reply-To: <215429.patch.2c7af9556717@nixpkgs.nixlore.dev>
+References: <215429@nixpkgs.nixlore.dev> <215429.patch.2c7af9556717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215333#discussion_r1113551355
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215429#discussion_r1113618170
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qtile-extras/default.nix b/pkgs/development/python-modules/qtile-extras/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    hash = "sha256-2dMpGLtwIp7+aoOgYav2SAjaKMiXHmmvsWTBEIMKEW4=";
-> +  };
-> +
-> +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-> +
-> +  nativeBuildInputs = [ setuptools-scm ];
-> +
-> +  doCheck = false; # do not run tests because it can't find libqtile anyway
+> diff --git a/pkgs/tools/misc/pre-commit/default.nix b/pkgs/tools/misc/pre-commit/default.nix
+> @@ -82,7 +78,8 @@ buildPythonPackage rec {
+>    preCheck = ''
+>      export GIT_AUTHOR_NAME=test GIT_COMMITTER_NAME=test \
+>             GIT_AUTHOR_EMAIL=test@example.com GIT_COMMITTER_EMAIL=test@example.com \
+> -           VIRTUALENV_NO_DOWNLOAD=1 PRE_COMMIT_NO_CONCURRENCY=1 LANG=en_US.UTF-8
+> +           VIRTUALENV_NO_DOWNLOAD=1 PRE_COMMIT_NO_CONCURRENCY=1 LANG=en_US.UTF-8 \
+> +           RUSTFLAGS="-Ctarget-feature=-outline-atomics"
 
-You are getting the errors most likely because you added another python interpreter to inputs. Try adding the packages directly into the input attr.
+It’s not clear to me why the `RUSTFLAGS` part was added. I would either add a comment or add an explanation to the body of the commit message.
