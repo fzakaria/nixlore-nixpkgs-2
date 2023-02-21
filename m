@@ -1,55 +1,25 @@
-From: "Sam Willcocks" <sam@wlcx.cc>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.vim-vue-plugin: init at 2023-02-02
-Date: Tue, 21 Feb 2023 11:48:08 +0000
-Message-ID: <217494.patch.405b09cc5bc4@nixpkgs.nixlore.dev>
-In-Reply-To: <217494@nixpkgs.nixlore.dev>
-References: <217494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.go-nvim: init at 2023-02-19
+Date: Tue, 21 Feb 2023 11:48:19 +0000
+Message-ID: <217372.c1438342448@nixpkgs.nixlore.dev>
+In-Reply-To: <217372@nixpkgs.nixlore.dev>
+References: <217372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217494/commits/405b09cc5bc4043da180a649a02d9dce4cd5b78c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217372#issuecomment-1438342448
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5e0986701815779b1f81fdbdb12ebecd4ef6f017)
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
+Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 1ced518e2975..2adc576aa951 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -12801,6 +12801,18 @@ final: prev:
-     meta.homepage = "https://github.com/posva/vim-vue/";
-   };
- 
-+  vim-vue-plugin = buildVimPluginFrom2Nix {
-+    pname = "vim-vue-plugin";
-+    version = "2023-02-02";
-+    src = fetchFromGitHub {
-+      owner = "leafOfTree";
-+      repo = "vim-vue-plugin";
-+      rev = "58ac69b2c8a98a9bd2a95fbaa7b5f0fe806bad0f";
-+      sha256 = "0x8a66r1wlyashyqxmdpz3wnqhgfmscs42m2r82g5ic6a7n6f36l";
-+    };
-+    meta.homepage = "https://github.com/leafOfTree/vim-vue-plugin/";
-+  };
-+
-   vim-wakatime = buildVimPluginFrom2Nix {
-     pname = "vim-wakatime";
-     version = "2022-06-27";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index e6d012536c03..33a236c6b90a 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -1074,6 +1074,7 @@ https://github.com/ngemily/vim-vp4/,HEAD,
- https://github.com/hrsh7th/vim-vsnip/,,
- https://github.com/hrsh7th/vim-vsnip-integ/,,
- https://github.com/posva/vim-vue/,,
-+https://github.com/leafOfTree/vim-vue-plugin/,HEAD,
- https://github.com/wakatime/vim-wakatime/,,
- https://github.com/osyo-manga/vim-watchdogs/,,
- https://github.com/jasonccox/vim-wayland-clipboard/,,
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.11
+git worktree add -d .worktree/backport-217372-to-release-22.11 origin/release-22.11
+cd .worktree/backport-217372-to-release-22.11
+git checkout -b backport-217372-to-release-22.11
+ancref=$(git merge-base 5ab8b5ae26e6a4b781bdebdfd131c054f0b96e70 bfb63ef47f5a55939cf42d4e34e857f42ee9451a)
+git cherry-pick -x $ancref..bfb63ef47f5a55939cf42d4e34e857f42ee9451a
+```
