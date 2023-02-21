@@ -1,19 +1,17 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] WIP: GCC with separated runtime libraries
-Date: Tue, 21 Feb 2023 10:04:00 +0000
-Message-ID: <132343.c1438194839@nixpkgs.nixlore.dev>
-In-Reply-To: <132343@nixpkgs.nixlore.dev>
-References: <132343@nixpkgs.nixlore.dev>
+Subject: Re: New GCC packaging -- separating compilers from runtime libraries
+Date: Tue, 21 Feb 2023 18:18:21 +0000
+Message-ID: <132340.c1438912008@nixpkgs.nixlore.dev>
+In-Reply-To: <132340@nixpkgs.nixlore.dev>
+References: <132340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132343#issuecomment-1438194839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132340#issuecomment-1438912008
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+@Ericson2314 the exherbo links are broken, would you mind reposting them?
 
-It is a bummer that this sort of fell by the wayside.  I just wanted to mention that enabling the goals of this PR is one of the major benefits sought by #209870.
-
-Specifically, if that PR merges, my next project will be to start moving the libraries that are bundled with gcc into separate packages -- like this PR, but one at a time, and incrementally rather than in a big rewrite.  I would like to reuse as much of the work here as possible.
+I know you sent them to me already; I opened them in the browser on my workstation and then left town and I won't be back for a few days.  I need to stop using browser tabs as my to-do list.
