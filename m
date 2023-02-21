@@ -1,43 +1,40 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-utils: patch xdg-open to correctly open files when using portal
-Date: Tue, 21 Feb 2023 23:48:13 +0000
-Message-ID: <217590.patch.b1849a18cf6d@nixpkgs.nixlore.dev>
-In-Reply-To: <217590@nixpkgs.nixlore.dev>
-References: <217590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] linuxKernel: fix eval
+Date: Tue, 21 Feb 2023 23:51:40 +0000
+Message-ID: <217591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217590/commits/b1849a18cf6daa98f0f10860dfd66da2a2f591fb
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217591
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See upstream MR at https://gitlab.freedesktop.org/xdg/xdg-utils/-/merge_requests/65 which adds support for the org.freedesktop.portal.OpenURI.OpenFile method.
----
- pkgs/tools/X11/xdg-utils/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
-index 53a43dde3030..c3b1dd546fb7 100644
---- a/pkgs/tools/X11/xdg-utils/default.nix
-+++ b/pkgs/tools/X11/xdg-utils/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitLab, fetchFromGitHub
-+{ lib, stdenv, fetchFromGitLab, fetchFromGitHub, fetchpatch
- , file, libxslt, docbook_xml_dtd_412, docbook_xsl, xmlto
- , w3m, gnugrep, gnused, coreutils, xset, perlPackages
- , mimiSupport ? false, gawk
-@@ -36,6 +36,13 @@ stdenv.mkDerivation rec {
-     # Allow forcing the use of XDG portals using NIXOS_XDG_OPEN_USE_PORTAL environment variable.
-     # Upstream PR: https://github.com/freedesktop/xdg-utils/pull/12
-     ./allow-forcing-portal-use.patch
-+    # Allow opening files when using portal with xdg-open.
-+    # Upstream PR: https://gitlab.freedesktop.org/xdg/xdg-utils/-/merge_requests/65
-+    (fetchpatch {
-+      name = "support-openfile-with-portal.patch";
-+      url = "https://gitlab.freedesktop.org/xdg/xdg-utils/-/commit/5cd8c38f58d9db03240f4bc67267fe3853b66ec7.diff";
-+      hash = "sha256-snkhxwGF9hpqEh5NGG8xixTi/ydAk5apXRtgYrVgNY8=";
-+    })
-   ];
- 
-   # just needed when built from git
+When doing refactoring and suff, it's useful to be able to test evaluation of every package in the attribute set, as a smoke test.  Various things in linuxKernel didn't evaluate, but in each case it just required some small cleanup.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217591
+base-commit: 8260d35eb9212c4803a3c612a9f7e29c3434fde2
