@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Tue, 21 Feb 2023 18:27:35 +0000
-Message-ID: <209870.c1438922074@nixpkgs.nixlore.dev>
-In-Reply-To: <209870@nixpkgs.nixlore.dev>
-References: <209870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] express #208478 as assertions
+Date: Tue, 21 Feb 2023 19:35:11 +0000
+Message-ID: <210019.rc1113491129@nixpkgs.nixlore.dev>
+In-Reply-To: <210019.rc1110927773@nixpkgs.nixlore.dev>
+References: <210019@nixpkgs.nixlore.dev> <210019.rc1110927773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1438922074
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210019#discussion_r1113491129
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not cancelled but timed out.  There's a bug... restarting would probably time out again.  I suggest that for now you apply revert of 254426ec4bce7d289c80d7e84feb616d756efdd7 to your branch to avoid this timeout.
+> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+> @@ -258,10 +262,14 @@ in
+> [...]
+> -  (prevStage: stageFun prevStage {
+> +  (prevStage:
+> +    # previous stage0 stdenv:
+> +    assert isFromBootstrapFiles prevStage.binutils.bintools;
+> +    assert isFromBootstrapFiles prevStage."${localSystem.libc}";
+> +    assert isFromBootstrapFiles prevStage.gcc-unwrapped;
+> +    assert isFromBootstrapFiles prevStage.coreutils;
+> +    assert isFromBootstrapFiles prevStage.gnugrep;
+
+Ah, yeah. Negative assertions would not fit nicely either. Never mind me then.
