@@ -1,27 +1,15 @@
-From: "matthew-levan" <matthew-levan@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urbit: remove old urbit; init at 1.20
-Date: Tue, 21 Feb 2023 13:09:55 +0000
-Message-ID: <216731.rc1113033131@nixpkgs.nixlore.dev>
-In-Reply-To: <216731.rc1112445930@nixpkgs.nixlore.dev>
-References: <216731@nixpkgs.nixlore.dev> <216731.rc1112445930@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openmm
+Date: Tue, 21 Feb 2023 13:20:54 +0000
+Message-ID: <216577.c1438481770@nixpkgs.nixlore.dev>
+In-Reply-To: <216577@nixpkgs.nixlore.dev>
+References: <216577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216731#discussion_r1113033131
-X-GitHub-Login: matthew-levan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216577#issuecomment-1438481770
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vere/update-bin.sh b/pkgs/misc/vere/update-bin.sh
-> @@ -0,0 +1,41 @@
-> [...]
-> +}
-> +
-> +replace_sha() {
-> +  sed -i "s#$1 = \"sha256-.\{44\}\"#$1 = \"$2\"#" "$NIX_DRV"
-> +}
-> +
-> +# VERE_VER=$(curl https://bootstrap.urbit.org/vere/live/last)
-> +VERE_VER="1.20"
-
-Done, sorry... too much late night, day-off coding...
+This even happens on Debian Sid with the GCC12 and OpenCL from the Debian repos. Thus, I would agree, this is probably an upstream bug. I am not sure whether this is a GCC bug or a OpenMM bug ... At least it also still happens on OpenMM's master branch.
