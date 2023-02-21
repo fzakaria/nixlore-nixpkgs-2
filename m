@@ -1,25 +1,28 @@
-From: "nirs" <nirs@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blkhash: init at 0.7.1
-Date: Tue, 21 Feb 2023 01:00:13 +0000
-Message-ID: <215551.c1437718063@nixpkgs.nixlore.dev>
-In-Reply-To: <215551@nixpkgs.nixlore.dev>
-References: <215551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nccl: 2.12.10-1 -> 2.16.5-1
+Date: Tue, 21 Feb 2023 02:15:48 +0000
+Message-ID: <215549.c1437767784@nixpkgs.nixlore.dev>
+In-Reply-To: <215549@nixpkgs.nixlore.dev>
+References: <215549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215551#issuecomment-1437718063
-X-GitHub-Login: nirs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215549#issuecomment-1437767784
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@noisersup I found why unity is installed:
-https://github.com/ThrowTheSwitch/Unity/issues/661
+Result of `nixpkgs-review pr 215549` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I posted a fix to unity:
-https://github.com/ThrowTheSwitch/Unity/pull/662
+  1 package failed to build:
 
-Once this is fixed in unity, there will be no need to add --skip-subprojects.
+- python310Packages.tensorflowWithCuda
 
-Or, you can add this tiny patch to build with unity v2.5.2, which does not have
-this issue:
-https://gitlab.com/nirs/blkhash/-/merge_requests/89/diffs?commit_id=7687bbe227ea9dccd8d1fbd47d4f4477bd160c06
+  6 packages built:
+
+- cudaPackages.nccl
+- python310Packages.cupy
+- python310Packages.jaxlibWithCuda
+- python310Packages.torchWithCuda
+- python311Packages.cupy
+- python311Packages.jaxlibWithCuda
