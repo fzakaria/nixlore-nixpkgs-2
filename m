@@ -1,17 +1,19 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openmm
-Date: Tue, 21 Feb 2023 13:29:58 +0000
-Message-ID: <216577.c1438495181@nixpkgs.nixlore.dev>
-In-Reply-To: <216577@nixpkgs.nixlore.dev>
-References: <216577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-kvantum: init at unstable-2022-07-04
+Date: Tue, 21 Feb 2023 13:43:17 +0000
+Message-ID: <216661.r1307453924@nixpkgs.nixlore.dev>
+In-Reply-To: <216661@nixpkgs.nixlore.dev>
+References: <216661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216577#issuecomment-1438495181
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216661#pullrequestreview-1307453924
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The build failure with GCC 12 is certainly an `openmm` upstream bug which
+Approved.
 
-I am not sure about this one. clang and g++ < 12 works flawless and a vectorisation pass of g++ calls this an compiler bug itself.
+LGTM
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
