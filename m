@@ -1,35 +1,35 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] nodejs-18_x: 18.14.0 -> 18.14.1
-Date: Tue, 21 Feb 2023 05:21:15 +0000
-Message-ID: <217434.patch.c841618e4d5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] nodejs-19_x: 19.6.0 -> 19.6.1
+Date: Tue, 21 Feb 2023 05:21:16 +0000
+Message-ID: <217434.patch.4c52bc162af2@nixpkgs.nixlore.dev>
 In-Reply-To: <217434@nixpkgs.nixlore.dev>
 References: <217434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217434/commits/c841618e4d5d540e3882798d01a8c1b4f7abe381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217434/commits/4c52bc162af2ddac5a32d02a6841f6209f863ace
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v18.14.1
-(cherry picked from commit cfdcb8d7fa7ae40616ec304eac07048d5a9e28ea)
+https://github.com/nodejs/node/releases/tag/v19.6.1
+(cherry picked from commit d42631d6c59fabbb3b4a6109cce8f22e75761b2f)
 ---
- pkgs/development/web/nodejs/v18.nix | 4 ++--
+ pkgs/development/web/nodejs/v19.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index fa6dcbf28a77..57fdf6fa1dba 100644
---- a/pkgs/development/web/nodejs/v18.nix
-+++ b/pkgs/development/web/nodejs/v18.nix
+diff --git a/pkgs/development/web/nodejs/v19.nix b/pkgs/development/web/nodejs/v19.nix
+index 85739c36c132..f344324291c3 100644
+--- a/pkgs/development/web/nodejs/v19.nix
++++ b/pkgs/development/web/nodejs/v19.nix
 @@ -9,8 +9,8 @@ let
  in
  buildNodejs {
    inherit enableNpm;
--  version = "18.14.0";
--  sha256 = "sha256-Qu+d0xmT1cjoKwqwlpE1CT5qKW76J7G+mvwErADwJno=";
-+  version = "18.14.1";
-+  sha256 = "sha256-7sNTQ4Jm/QrvU6lEa+ELMu5udNCOMt1UVLOC/2eT2gQ=";
+-  version = "19.6.0";
+-  sha256 = "sha256-UZxtVCqfmW8AwaPTsuXPUrfbmY2V9s7VqJPRagPeM+o=";
++  version = "19.6.1";
++  sha256 = "sha256-dxDmwoUclWvkkm/CVAZ48/3fjm04Juo6qbjCjW6omps=";
    patches = [
-     ./disable-darwin-v8-system-instrumentation.patch
-     ./bypass-darwin-xcrun-node16.patch
+     ./revert-arm64-pointer-auth.patch
+     ./disable-darwin-v8-system-instrumentation-node19.patch
