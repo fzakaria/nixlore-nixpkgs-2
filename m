@@ -1,30 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.async-lru: 2.0.0 -> 2.0.2
-Date: Wed, 22 Feb 2023 07:17:54 +0000
-Message-ID: <217616.c1439539780@nixpkgs.nixlore.dev>
-In-Reply-To: <217616@nixpkgs.nixlore.dev>
-References: <217616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hub: unstable-2022-04-04 -> unstable-2022-12-01
+Date: Wed, 22 Feb 2023 07:19:39 +0000
+Message-ID: <217636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217616#issuecomment-1439539780
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217636
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217616` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The upstream is unmaintained. Update to the latest `master` commit (it's just a dependency version bump, but might as well while I'm here). Also apply a few patches to fix shell completions.
 
-  1 package failed to build:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
 
-- python311Packages.pyalgotrade
-
-  8 packages built:
-
-- ioccheck
-- python310Packages.async-lru
-- python310Packages.pyalgotrade
-- python310Packages.tweepy
-- python311Packages.async-lru
-- python311Packages.tweepy
-- semiphemeral
-- turses
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217636
+base-commit: ed0a9877559a5ff1949067b0ae5f9a7a70d80f9e
