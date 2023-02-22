@@ -1,64 +1,42 @@
-From: "Rebecca Turner" <rbt@sent.as>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hub: unstable-2022-04-04 -> unstable-2022-12-01
-Date: Wed, 22 Feb 2023 07:19:40 +0000
-Message-ID: <217636.patch.36fbc69d4143@nixpkgs.nixlore.dev>
-In-Reply-To: <217636@nixpkgs.nixlore.dev>
-References: <217636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mkdocs-material: 8.5.11 -> 9.0.1
+Date: Wed, 22 Feb 2023 07:20:12 +0000
+Message-ID: <217637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217636/commits/36fbc69d4143c31cde686ed15c5002a8e2353dc0
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217637
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream is unmaintained. Update to the latest `master` commit (it's
-just a dependency version bump, but might as well while I'm here).
-Also apply a few patches to fix shell completions.
----
- .../version-management/hub/default.nix        | 22 +++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/version-management/hub/default.nix b/pkgs/applications/version-management/hub/default.nix
-index 307bf0e6f408..0ed9d70c4623 100644
---- a/pkgs/applications/version-management/hub/default.nix
-+++ b/pkgs/applications/version-management/hub/default.nix
-@@ -12,20 +12,34 @@
- 
- buildGoModule rec {
-   pname = "hub";
--  version = "unstable-2022-04-04";
-+  version = "unstable-2022-12-01";
- 
-   src = fetchFromGitHub {
-     owner = "github";
-     repo = pname;
--    rev = "363513a0f822a8bde5b620e5de183702280d4ace";
--    sha256 = "sha256-jipZHmGtPTsztTeVZofaMReU4AEU9k6mdw9YC4KKB1Q=";
-+    rev = "38bcd4ae469e5f53f01901340b715c7658ab417a";
-+    hash = "sha256-V2GvwKj0m2UXxE42G23OHXyAsTrVRNw1p5CAaJxGYog=";
-   };
- 
-+  patches = [
-+    # Fix `fish` completions
-+    (fetchpatch {
-+      url = "https://github.com/github/hub/pull/3036.patch";
-+      hash = "sha256-pR/OkGa2ICR4n1pLNx8E2UTtLeDwFtXxeeTB94KFjC4=";
-+    })
-+    # Fix `bash` completions
-+    (fetchpatch {
-+      url = "https://github.com/github/hub/pull/2948.patch";
-+      hash = "sha256-jGFFIvSKEIpTQY0Wz63cqciUk25MzPHv5Z1ox8l7wmo=";
-+    })
-+  ];
-+
-   postPatch = ''
-     patchShebangs script/
-+    sed -i 's/^var Version = "[^"]\+"$/var Version = "${version}"/' version/version.go
-   '';
- 
--  vendorSha256 = "sha256-wQH8V9jRgh45JGs4IfYS1GtmCIYdo93JG1UjJ0BGxXk=";
-+  vendorHash = "sha256-wQH8V9jRgh45JGs4IfYS1GtmCIYdo93JG1UjJ0BGxXk=";
- 
-   # Only needed to build the man-pages
-   excludedPackages = [ "github.com/github/hub/md2roff-bin" ];
+- mkdocs-material: 8.5.11 -> 9.0.1
+- pygments: 2.13.0 -> 2.14.0
+- pymdown-extensions: 9.9 -> 9.9.2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217637
+base-commit: 9e0eed654c705c7cafe192a8eba1610217f70544
