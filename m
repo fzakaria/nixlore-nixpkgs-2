@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpunit: init at 10.0.11
-Date: Wed, 22 Feb 2023 08:30:27 +0000
-Message-ID: <217207.c1439617224@nixpkgs.nixlore.dev>
-In-Reply-To: <217207@nixpkgs.nixlore.dev>
-References: <217207@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_goffice:_0.10.54_=E2=86=92_0.10.55,_gnumeric:_1?= =?utf-8?q?.12.54_=E2=86=92_1.12.55?=
+Date: Wed, 22 Feb 2023 08:52:16 +0000
+Message-ID: <217114.merged.1677055936@nixpkgs.nixlore.dev>
+In-Reply-To: <217114@nixpkgs.nixlore.dev>
+References: <217114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217207#issuecomment-1439617224
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217114
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@onny Can you please update the PR so we can move on?
+Merged into master as bfc4fea84862f93b22146947d8b1294d5bc8472a.
