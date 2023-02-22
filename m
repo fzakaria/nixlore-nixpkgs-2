@@ -1,26 +1,17 @@
-From: "girlmaya" <girlmaya@users.noreply.github.com>
+From: "mahmoudk1000" <mahmoudk1000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: maloja / malojaserver
-Date: Wed, 22 Feb 2023 16:10:22 +0000
-Message-ID: <217711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anki-bin: 2.1.58 -> 2.1.60
+Date: Wed, 22 Feb 2023 16:11:24 +0000
+Message-ID: <217643.c1440327832@nixpkgs.nixlore.dev>
+In-Reply-To: <217643@nixpkgs.nixlore.dev>
+References: <217643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217711
-X-GitHub-Login: girlmaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217643#issuecomment-1440327832
+X-GitHub-Login: mahmoudk1000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> Nit: Commit titles are lower case, even after a column.
 
-Per project page: "Simple self-hosted music scrobble database to create personal listening statistics."
-On pypi as [malojaserver](https://pypi.org/project/malojaserver/)
-
-**Metadata**
-
-* homepage URL: https://github.com/krateng/maloja
-* source URL: https://github.com/krateng/maloja
-* license: gplv3
-* platforms: all platforms (python)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/217711
+Corrected.
