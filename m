@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "firefly-cpp" <firefly-cpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python310Packages.nianet: init at 1.1.4
-Date: Wed, 22 Feb 2023 10:34:16 +0000
-Message-ID: <206400.rc1114139637@nixpkgs.nixlore.dev>
-In-Reply-To: <206400.patch.149cbebf93cb@nixpkgs.nixlore.dev>
-References: <206400@nixpkgs.nixlore.dev> <206400.patch.149cbebf93cb@nixpkgs.nixlore.dev>
+Date: Wed, 22 Feb 2023 11:34:43 +0000
+Message-ID: <206400.rc1114203595@nixpkgs.nixlore.dev>
+In-Reply-To: <206400.rc1114139637@nixpkgs.nixlore.dev>
+References: <206400@nixpkgs.nixlore.dev> <206400.rc1114139637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206400#discussion_r1114139637
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206400#discussion_r1114203595
+X-GitHub-Login: firefly-cpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # reported to the upstream
 > +  #checkInputs = [
 
-Those seem to be fine but small https://github.com/SasoPavlic/NiaNet/blob/main/tests/test_nianet.py
+Nianet upgraded to the latest release. Tests are now enabled.
