@@ -1,37 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.httpx-ntlm: remove cryptography
-Date: Wed, 22 Feb 2023 07:29:50 +0000
-Message-ID: <217639.patch.8c1af064fb5e@nixpkgs.nixlore.dev>
-In-Reply-To: <217639@nixpkgs.nixlore.dev>
-References: <217639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb: Split into tbb_2020_3 and tbb_2021_8
+Date: Wed, 22 Feb 2023 07:30:36 +0000
+Message-ID: <217585.rc1113929744@nixpkgs.nixlore.dev>
+In-Reply-To: <217585.patch.cc541cb750a3@nixpkgs.nixlore.dev>
+References: <217585@nixpkgs.nixlore.dev> <217585.patch.cc541cb750a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217639/commits/8c1af064fb5e44fbf580c9efa140b9aad2c4c85a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217585#discussion_r1113929744
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/httpx-ntlm/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16101,7 +16101,8 @@ with pkgs;
+>    };
+>    swiPrologWithGui = swiProlog.override { withGui = true; };
+>  
+> -  tbb = callPackage ../development/libraries/tbb { };
+> +  inherit (callPackages ../development/libraries/tbb { })
+> +    tbb tbb_2020_3 tbb_2021_8;
 
-diff --git a/pkgs/development/python-modules/httpx-ntlm/default.nix b/pkgs/development/python-modules/httpx-ntlm/default.nix
-index 95f0d4323b56..c23f928d20d7 100644
---- a/pkgs/development/python-modules/httpx-ntlm/default.nix
-+++ b/pkgs/development/python-modules/httpx-ntlm/default.nix
-@@ -1,6 +1,5 @@
- { lib
- , buildPythonPackage
--, cryptography
- , fetchPypi
- , httpx
- , pyspnego
-@@ -21,7 +20,6 @@ buildPythonPackage rec {
-   };
- 
-   propagatedBuildInputs = [
--    cryptography
-     httpx
-     pyspnego
-   ];
+One usually keeps the default version in `default.nix` and puts a held back version in versioned file, like:
+
+```nix
+tbb = callPackage ../development/libraries/tbb { };
+tbb_2020_03 = callPackage ../development/libraries/tbb/2020.03.nix { };
+```
+
+Having a `default.nix` not to return a package is a bit unusual.
