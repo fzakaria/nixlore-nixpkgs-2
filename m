@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailman: 3.3.5 -> 3.3.8
-Date: Mon, 20 Feb 2023 21:10:14 +0000
-Message-ID: <212926.merged.1676927414@nixpkgs.nixlore.dev>
-In-Reply-To: <212926@nixpkgs.nixlore.dev>
-References: <212926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: run `make install` with -j$NIX_BUILD_CORES
+Date: Wed, 22 Feb 2023 03:00:10 +0000
+Message-ID: <212918.c1439371256@nixpkgs.nixlore.dev>
+In-Reply-To: <212918@nixpkgs.nixlore.dev>
+References: <212918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212926
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212918#issuecomment-1439371256
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ed9778a85f9220ffd343df13dea0dd987dbc93f.
+Superseded by https://github.com/NixOS/nixpkgs/pull/217568
