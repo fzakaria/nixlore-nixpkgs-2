@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clj-kondo: 2023.01.20 -> 2023.02.17
-Date: Wed, 22 Feb 2023 15:39:30 +0000
-Message-ID: <217682.merged.1677080370@nixpkgs.nixlore.dev>
-In-Reply-To: <217682@nixpkgs.nixlore.dev>
-References: <217682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mandoc: change OSNAME to Nixpkgs to match groff
+Date: Wed, 22 Feb 2023 15:40:33 +0000
+Message-ID: <217705.r1309535619@nixpkgs.nixlore.dev>
+In-Reply-To: <217705@nixpkgs.nixlore.dev>
+References: <217705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217682
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217705#pullrequestreview-1309535619
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c8887b3f6ac63921e928979e1ae359dd1d8f6c2.
+Approved.
+
+looks good. we'd prefer to keep the nixos-specific manpages at saying they're for nixos, but we're fine having it either way as long as it's consistent.
+
+Reviewed-by: pennae <pennae@users.noreply.github.com>
