@@ -1,19 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gcc/common: add disableGdbPlugin option
-Date: Wed, 22 Feb 2023 06:47:53 +0000
-Message-ID: <216237.c1439517069@nixpkgs.nixlore.dev>
+Date: Wed, 22 Feb 2023 08:17:42 +0000
+Message-ID: <216237.r1308722342@nixpkgs.nixlore.dev>
 In-Reply-To: <216237@nixpkgs.nixlore.dev>
 References: <216237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216237#issuecomment-1439517069
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216237#pullrequestreview-1308722342
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed, with a more detailed commmit message explaining the motivation.
+Approved.
 
-This raises the question of whether or not the behavior which causes us to need `--disable-libcc1` is a bug that should be fixed upstream.  I'm leaning pretty strongly towards "no".  The "bootstrap-files reference leak phenomenon" is something that is pretty nixpkgs-specific; it's likely that upstream's reaction would be "NOTABUG" since this kind of thing doesn't matter to FHS distributions (or almost anything besides nixpkgs and guix).
+Ah, early linking of `libstdc++` makes sense. Yeah, disabling it early if needed is the simplest.
 
-Also, since libcc1 is considered unmaintained there would have to be a decision about whether the benefit of a fix upstream is worth the risk of breaking things that nobody is particularly motivated to fix.
+Generally, I saw the `--with-stage1-libs=` flag that might allow a similar kind of tweaking. But it's probably more fragile as it needs an exhaustive (AFAIU) list of libraries upfront.
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
