@@ -1,27 +1,37 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/imaginary: init
-Date: Wed, 22 Feb 2023 10:15:22 +0000
-Message-ID: <215222.rc1114114707@nixpkgs.nixlore.dev>
-In-Reply-To: <215222.rc1103909178@nixpkgs.nixlore.dev>
-References: <215222@nixpkgs.nixlore.dev> <215222.rc1103909178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.formulaic: init at 0.5.2
+Date: Wed, 22 Feb 2023 10:52:09 +0000
+Message-ID: <215155.rc1114160116@nixpkgs.nixlore.dev>
+In-Reply-To: <215155.patch.f1c10cbffbd2@nixpkgs.nixlore.dev>
+References: <215155@nixpkgs.nixlore.dev> <215155.patch.f1c10cbffbd2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215222#discussion_r1114114707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215155#discussion_r1114160116
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/imaginary.nix b/nixos/modules/services/networking/imaginary.nix
-> @@ -0,0 +1,110 @@
+> diff --git a/pkgs/development/python-modules/interface-meta/default.nix b/pkgs/development/python-modules/interface-meta/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +  cfg = config.services.imaginary;
-> +in {
-> +  options.services.imaginary = {
-> +    enable = mkEnableOption (mdDoc "imaginary image processing microservice");
+> +  version = "1.3.0";
+> +  format = "pyproject";
 > +
-> +    address = mkOption {
-> +      type = types.str;
-> +      default = "";
+> +  disabled = pythonOlder "3.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "matthewwardrop";
+> +    repo = pname;
 
-For the nextcloud use case it is only accessed through localhost.
+```suggestion
+  pname = "interface-meta";
+  version = "1.3.0";
+  format = "pyproject";
+
+  disabled = pythonOlder "3.7";
+
+  src = fetchFromGitHub {
+    owner = "matthewwardrop";
+    repo = "interface_meta";
+```
