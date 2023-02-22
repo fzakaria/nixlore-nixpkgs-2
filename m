@@ -1,28 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: playwright test
-Date: Wed, 22 Feb 2023 14:05:16 +0000
-Message-ID: <217693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] kalendar: add missing dependency kirigami-addons
+Date: Wed, 22 Feb 2023 14:07:42 +0000
+Message-ID: <217694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217693
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217694
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Bot-based backport to `release-22.11`, triggered by a label in #214746.
 
-The request is not necessarily to package this for nixpkgs but if anyone has already done it so that I can steal the derivation. I think the probability is high considering the recent hype around playwright (there was also a post on this yesterday  https://discourse.nixos.org/t/running-playwright-tests/25655/2).
-
-I am trying to help a coworker run "playwright test" but I dont know much about playwright or node. The executable brought by `nix shell nixpkgs#playwright` doesn't provide it and it's a python one. 
-Seems like the "true" playwright is in typescript https://github.com/microsoft/playwright and the test command is provided by a submodule @playwright/test . At some point I managed to make it work with node2nix on that last repo but it might have been a fluke since once I started calling the derivation from a flake, it tried to reach out to the network.
-
-**Metadata**
-
-* homepage URL:  https://github.com/microsoft/playwright
-* source URL:  https://github.com/microsoft/playwright
-* license: apache 2
-* platforms: unix, linux, darwin
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/217693
+GitHub: https://github.com/NixOS/nixpkgs/pull/217694
+base-commit: 2dc8a48c5b96871e64ede71e387d60204cde16ae
