@@ -1,36 +1,15 @@
-From: "ajs124" <git@ajs124.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/78] postgresql_15: 15.1 -> 15.2
-Date: Wed, 22 Feb 2023 21:37:54 +0000
-Message-ID: <217748.patch.b1d4ec284125@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/78] Merge pull request #215643 from NixOS/backport-215557-to-staging-22.11
+Date: Wed, 22 Feb 2023 21:37:55 +0000
+Message-ID: <217748.patch.d2497e6dee28@nixpkgs.nixlore.dev>
 In-Reply-To: <217748@nixpkgs.nixlore.dev>
 References: <217748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217748/commits/b1d4ec284125c8395832775c5e1b97b3c6a1061b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217748/commits/d2497e6dee28139e6ccd36601fcf9693d765b10b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.postgresql.org/docs/release/15.2/
-(cherry picked from commit 940b7d4ee1a1008881f044cdf2986b817c753c42)
----
- pkgs/servers/sql/postgresql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 7ec52f78f340..817e2e90e2cf 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -243,9 +243,9 @@ in self: {
-   };
- 
-   postgresql_15 = self.callPackage generic {
--    version = "15.1";
-+    version = "15.2";
-     psqlSchema = "15";
--    hash = "sha256-ZP3yPXNK+tDf5Ad9rKlqxR3NaX5ori09TKbEXLFOIa4=";
-+    hash = "sha256-maIXH8PWtbX1a3V6ejy4XVCaOOQnOAXe8jlB7SuEaMc=";
-     this = self.postgresql_15;
-     thisAttr = "postgresql_15";
-     inherit self;
+[nixlore: commit d2497e6dee28139e6ccd36601fcf9693d765b10b is a merge and has no patch of its own.]
