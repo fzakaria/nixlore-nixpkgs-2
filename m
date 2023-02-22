@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Connor Brewster" <cbrewster@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-22.11] nsc: init at 2.7.6
-Date: Wed, 22 Feb 2023 05:21:52 +0000
-Message-ID: <217625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add cbrewster
+Date: Wed, 22 Feb 2023 05:21:53 +0000
+Message-ID: <217625.patch.d2ae4065e505@nixpkgs.nixlore.dev>
+In-Reply-To: <217625@nixpkgs.nixlore.dev>
+References: <217625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217625/commits/d2ae4065e505a3f386902e8c14f5b74a683eeb5c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #217235.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 4624ec9f3e4280d2e052cfbbe2e18fb681424414)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217625
-base-commit: d3a15cd8dc917f4364ba0b332a1c389dc3177603
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 36e7a6bf9148..b8cb96f06cb4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2315,6 +2315,12 @@
+     githubId = 3471749;
+     name = "Claudio Bley";
+   };
++  cbrewster = {
++    email = "cbrewster@hey.com";
++    github = "cbrewster";
++    githubId = 9086315;
++    name = "Connor Brewster";
++  };
+   cburstedde = {
+     email = "burstedde@ins.uni-bonn.de";
+     github = "cburstedde";
