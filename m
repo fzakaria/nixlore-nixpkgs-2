@@ -1,17 +1,20 @@
 From: "harvidsen" <harvidsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.oracledb: init at 1.2.2
-Date: Wed, 22 Feb 2023 10:05:23 +0000
-Message-ID: <217491.c1439741955@nixpkgs.nixlore.dev>
+Date: Wed, 22 Feb 2023 10:10:01 +0000
+Message-ID: <217491.c1439748168@nixpkgs.nixlore.dev>
 In-Reply-To: <217491@nixpkgs.nixlore.dev>
 References: <217491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217491#issuecomment-1439741955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217491#issuecomment-1439748168
 X-GitHub-Login: harvidsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please specify `format` and squash your commits.
+Result of `nixpkgs-review pr 217491` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done. New `nixpkgs-review` is on the way.
+  2 packages built:
+
+- python310Packages.oracledb
+- python311Packages.oracledb
