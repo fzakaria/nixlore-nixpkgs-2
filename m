@@ -1,19 +1,26 @@
-From: "hxr404" <hxr404@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser-bundle-bin segmentation fault
-Date: Sat, 18 Feb 2023 19:30:52 +0000
-Message-ID: <146401.c1435752242@nixpkgs.nixlore.dev>
-In-Reply-To: <146401@nixpkgs.nixlore.dev>
-References: <146401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] separateDebugInfo: allow any reasonable length of build ID
+Date: Wed, 22 Feb 2023 22:23:34 +0000
+Message-ID: <146275.rc1115032469@nixpkgs.nixlore.dev>
+In-Reply-To: <146275.patch.dc5e9b2930e2@nixpkgs.nixlore.dev>
+References: <146275@nixpkgs.nixlore.dev> <146275.patch.dc5e9b2930e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146401#issuecomment-1435752242
-X-GitHub-Login: hxr404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146275#discussion_r1115032469
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can reproduce this on latest NixOS 22.11 using KDE Plasma (Xorg).
-The workaround by @dmadisetti (launching firefox before tb) works for me, but I think this issue should be re-opened nonetheless as the bug isn't really fixed.
+> diff --git a/pkgs/build-support/setup-hooks/separate-debug-info.sh b/pkgs/build-support/setup-hooks/separate-debug-info.sh
+> @@ -20,7 +20,7 @@ _separateDebugInfo() {
+> 
+>          # Extract the Build ID. FIXME: there's probably a cleaner way.
+>          local id="$($READELF -n "$i" | sed 's/.*Build ID: \([0-9a-f]*\).*/\1/; t; d')"
+> -        if [ "${#id}" != 40 ]; then
+> +        if [ "${#id}" < 3 ]; then
 
-<del>At least the latest stable release (22.11) doesn't work so even if this was fixed in unstable (like @helma commented), the fix should be backported, thus another reason to re-open.</del>
-**Edit:** Nope definitely wasn't fixed in unstable.
+```suggestion
+        if [ "${#id}" -lt 16 ]; then
+```
+if llvm produces 16 bytes then we should use that as a lower limit. Otherwise collisions will happen all the time.
