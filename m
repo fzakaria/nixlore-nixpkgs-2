@@ -1,42 +1,24 @@
-From: "Arash Partow" <partow@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exprtk: unstable-2021-12-31 -> 0.0.2
-Date: Wed, 22 Feb 2023 03:20:26 +0000
-Message-ID: <217617.patch.a3b986124252@nixpkgs.nixlore.dev>
-In-Reply-To: <217617@nixpkgs.nixlore.dev>
-References: <217617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] terraform-providers: update 2023-02-22
+Date: Wed, 22 Feb 2023 03:23:17 +0000
+Message-ID: <217618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217617/commits/a3b98612425206a5313b1fa70adecd8e289a59c2
-X-GitHub-Login: ArashPartow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217618
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/exprtk/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/development/libraries/exprtk/default.nix b/pkgs/development/libraries/exprtk/default.nix
-index 3e109956c674..8dc4f7598abd 100644
---- a/pkgs/development/libraries/exprtk/default.nix
-+++ b/pkgs/development/libraries/exprtk/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "exprtk";
--  version = "unstable-2021-12-31";
-+  version = "0.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "ArashPartow";
--    repo = "exprtk";
--    rev = "806c519c91fd08ba4fa19380dbf3f6e42de9e2d1";
--    hash = "sha256-5/k+y3gNJeggfwXmtAVqmaiV+BXX+WKtWwZWcQSrQDM=";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-ZV5nS6wEbKfzXhfXEtVlkwaEtxpTOYQaGlaxKx3FIvE=";
-   };
- 
-   dontBuild = true;
+https://github.com/NixOS/nixpkgs/actions/runs/4238999228
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217618
+base-commit: 348e6da1fb8e95c5978de849106c187aa5e8b5ae
