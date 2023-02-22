@@ -1,40 +1,15 @@
-From: "Alok Parlikar" <alok@cobaltspeech.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/78] pkg-config: prepend added flags
-Date: Wed, 22 Feb 2023 21:37:40 +0000
-Message-ID: <217748.patch.6a621a21272a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/78] Merge staging-next-22.11 into staging-22.11
+Date: Wed, 22 Feb 2023 21:37:41 +0000
+Message-ID: <217748.patch.37836e616a46@nixpkgs.nixlore.dev>
 In-Reply-To: <217748@nixpkgs.nixlore.dev>
 References: <217748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217748/commits/6a621a21272a4c266e10a685179f0e6de45dd085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217748/commits/37836e616a46e1f2e8458184d6f6969a6c0d7f60
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The go toolchain calls pkg-config using "--" to separate flags and
-packages. For example:
-
-pkg-config --cflags -- zlib
-
-This breaks if addFlags are appended. This commit therefore prepends the
-addFlags to the command.
-
-(cherry picked from commit 272bb3dfa6bfdc07d0e2ca813bc6963a65206044)
----
- pkgs/build-support/pkg-config-wrapper/pkg-config-wrapper.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/pkg-config-wrapper/pkg-config-wrapper.sh b/pkgs/build-support/pkg-config-wrapper/pkg-config-wrapper.sh
-index 1aa14cfeb7cc..1d43c8e162ab 100644
---- a/pkgs/build-support/pkg-config-wrapper/pkg-config-wrapper.sh
-+++ b/pkgs/build-support/pkg-config-wrapper/pkg-config-wrapper.sh
-@@ -12,7 +12,7 @@ if [ -z "${NIX_PKG_CONFIG_WRAPPER_FLAGS_SET_@suffixSalt@:-}" ]; then
-     source @out@/nix-support/add-flags.sh
- fi
- 
--set -- "$@" @addFlags@
-+set -- @addFlags@ "$@"
- 
- if (( ${#role_suffixes[@]} > 0 )); then
-     # replace env var with nix-modified one
+[nixlore: commit 37836e616a46e1f2e8458184d6f6969a6c0d7f60 is a merge and has no patch of its own.]
