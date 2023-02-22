@@ -1,19 +1,42 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "mrityunjaygr8" <mrityunjaygr8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mkdocs-material: 8.5.11 -> 9.0.1
-Date: Wed, 22 Feb 2023 09:59:11 +0000
-Message-ID: <217637.c1439733324@nixpkgs.nixlore.dev>
-In-Reply-To: <217637@nixpkgs.nixlore.dev>
-References: <217637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teller: init at 1.5.6
+Date: Wed, 22 Feb 2023 10:00:05 +0000
+Message-ID: <217653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217637#issuecomment-1439733324
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217653
+X-GitHub-Login: mrityunjaygr8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> pygments update is tracked in #208594 and currently blocked.
-> 
-> Can we remove that update from this PR or is it the requirement for the other updates?
+[teller](https://tlr.dev/): Cloud native secrets management for developers - never leave your command line for secrets.
 
-`mkdocs-material` needs the other updates, unfortunately..
+###### Description of changes
+
+Teller package added
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217653
+base-commit: 2ee4b38b75b3e74f2944aa9674a79348d1231a9c
