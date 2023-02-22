@@ -1,40 +1,68 @@
-From: "tehmatt" <tehmatt@users.noreply.github.com>
+From: "Matt Bryant" <github@programsareproofs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdbgui: 0.15.0.1 -> 0.15.1.0
-Date: Wed, 22 Feb 2023 06:48:55 +0000
-Message-ID: <217634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdbgui: 0.15.0.1 -> 0.15.1.0
+Date: Wed, 22 Feb 2023 06:48:56 +0000
+Message-ID: <217634.patch.09fc9be172fc@nixpkgs.nixlore.dev>
+In-Reply-To: <217634@nixpkgs.nixlore.dev>
+References: <217634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217634/commits/09fc9be172fc1fee14f8a6c319b67fef7bdc3e5b
 X-GitHub-Login: tehmatt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #214614 by switching from the Sept 2021 release to the Jun 2022 release (https://github.com/cs01/gdbgui/releases)
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes #214614 by switching from the Sept 2021 release to the Jun 2022
+release (https://github.com/cs01/gdbgui/releases)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217634
-base-commit: 9cc993fad9ed41a8d412d7190c701c9c9f7dcd8b
+ pkgs/development/tools/misc/gdbgui/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/gdbgui/default.nix b/pkgs/development/tools/misc/gdbgui/default.nix
+index e953fa0ba40d..523cd85efb6a 100644
+--- a/pkgs/development/tools/misc/gdbgui/default.nix
++++ b/pkgs/development/tools/misc/gdbgui/default.nix
+@@ -2,8 +2,9 @@
+ , buildPythonApplication
+ , fetchPypi
+ , gdb
+-, flask-socketio
++, eventlet
+ , flask-compress
++, flask-socketio
+ , pygdbmi
+ , pygments
+ , }:
+@@ -11,26 +12,26 @@
+ buildPythonApplication rec {
+   pname = "gdbgui";
+ 
+-  version = "0.15.0.1";
+-
++  version = "0.15.1.0";
+ 
+   buildInputs = [ gdb ];
+   propagatedBuildInputs = [
+-    flask-socketio
++    eventlet
+     flask-compress
++    flask-socketio
+     pygdbmi
+     pygments
+   ];
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-bwrleLn3GBx4Mie2kujtaUo+XCALM+hRLySIZERlBg0=";
++    sha256 = "sha256-YcD3om7N6yddm02It6/fjXDsVHG0Cs46fdGof0PMJXM=";
+   };
+ 
+   postPatch = ''
+     echo ${version} > gdbgui/VERSION.txt
+-    # remove upper version bound
+-    sed -ie 's!,.*<.*!!' requirements.in
++    # relax version requirements
++    sed -i 's/==.*$//' requirements.txt
+   '';
+ 
+   postInstall = ''
