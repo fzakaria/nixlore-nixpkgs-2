@@ -1,23 +1,22 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] citrix_workspace: 22.12.0 -> 23.02.0
-Date: Wed, 22 Feb 2023 13:41:09 +0000
-Message-ID: <217686.rc1114341804@nixpkgs.nixlore.dev>
-In-Reply-To: <217686.rc1114310240@nixpkgs.nixlore.dev>
-References: <217686@nixpkgs.nixlore.dev> <217686.rc1114310240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lvm2: 2.03.18 -> 2.03.19
+Date: Wed, 22 Feb 2023 13:43:32 +0000
+Message-ID: <217602.rc1114344528@nixpkgs.nixlore.dev>
+In-Reply-To: <217602.rc1114037582@nixpkgs.nixlore.dev>
+References: <217602@nixpkgs.nixlore.dev> <217602.rc1114037582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217686#discussion_r1114341804
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217602#discussion_r1114344528
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/citrix-workspace/generic.nix b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
-> @@ -209,6 +209,9 @@ stdenv.mkDerivation rec {
->      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
->      platforms = platforms.linux;
->      maintainers = with maintainers; [ pmenke michaeladler ];
-> +    knownVulnerabilities = lib.optionals (lib.versionOlder version "23.02") [
-> +      "CVE-2023-24486"
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -934,6 +934,7 @@ mapAliases ({
+>    lua5_sec = throw "'lua5_sec' has been renamed to/replaced by 'luaPackages.luasec'"; # Converted to throw 2022-02-22
+>    lumo = throw "lumo has been removed: abandoned by upstream"; # Added 2022-04-25
+>    lumpy = throw "lumpy has been removed from nixpkgs, as it is stuck on python2"; # Added 2022-01-12
+> +  lvm2-2_02 = lvm2;
 
-Sure, I've added it
+👍
