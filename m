@@ -1,131 +1,84 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.inkex: build independently
-Date: Wed, 22 Feb 2023 02:37:48 +0000
-Message-ID: <217615.patch.d3dc95ac462c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.svg2tikz: unstable-2021-01-12 -> 1.2.0
+Date: Wed, 22 Feb 2023 02:37:49 +0000
+Message-ID: <217615.patch.fddc786413c4@nixpkgs.nixlore.dev>
 In-Reply-To: <217615@nixpkgs.nixlore.dev>
 References: <217615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217615/commits/d3dc95ac462c08e6b79022de75557baa76f3d85e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217615/commits/fddc786413c47997b455a423269b6d004c932f42
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously it was missing the .dist-info directory.
----
- .../python-modules/inkex/default.nix          | 84 +++++++++++++------
- 1 file changed, 60 insertions(+), 24 deletions(-)
+Diff: https://github.com/xyz2tex/svg2tikz/compare/refs/tags/vunstable-2021-01-12...v1.2.0
 
-diff --git a/pkgs/development/python-modules/inkex/default.nix b/pkgs/development/python-modules/inkex/default.nix
-index 3f8bc99eeb6b..4cc96646bc0b 100644
---- a/pkgs/development/python-modules/inkex/default.nix
-+++ b/pkgs/development/python-modules/inkex/default.nix
-@@ -1,47 +1,83 @@
--{ buildPythonPackage
--, inkscape
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitLab
+Changelog: https://github.com/xyz2tex/svg2tikz/blob/refs/tags/v1.2.0/README.md#changes-bug-fixes-and-known-problems-from-the-original
+---
+ .../python-modules/svg2tikz/default.nix       | 29 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/svg2tikz/default.nix b/pkgs/development/python-modules/svg2tikz/default.nix
+index 686c4298e0ba..18ca0bd263e3 100644
+--- a/pkgs/development/python-modules/svg2tikz/default.nix
++++ b/pkgs/development/python-modules/svg2tikz/default.nix
+@@ -1,24 +1,39 @@
+ { lib
+ , buildPythonPackage
++, pythonOlder
+ , fetchFromGitHub
 +, poetry-core
- , cssselect
++, inkex
  , lxml
- , numpy
-+, packaging
-+, pillow
- , pygobject3
--, python
-+, pyserial
-+, scour
-+, gobject-introspection
-+, pytestCheckHook
-+, gtk3
+ , pytestCheckHook
  }:
  
 -buildPythonPackage {
 +buildPythonPackage rec {
-   pname = "inkex";
--  inherit (inkscape) version;
-+  version = "1.2.2";
+   pname = "svg2tikz";
+-  version = "unstable-2021-01-12";
++  version = "1.2.0";
  
--  format = "other";
+-  format = "setuptools";
++  disabled = pythonOlder "3.10";
++
 +  format = "pyproject";
-+
-+  src = fetchFromGitLab {
-+    owner = "inkscape";
-+    repo = "extensions";
-+    rev = "EXTENSIONS_AT_INKSCAPE_${version}";
-+    hash = "sha256-jw7daZQTBxLHWOpjZkMYtP1vIQvd/eLgiktWqVSjEgU=";
-+  };
-+
+ 
+   src = fetchFromGitHub {
+     owner = "xyz2tex";
+     repo = "svg2tikz";
+-    rev = "7a9959c295e1ed73e543474c6f3679d04cebc9e9";
+-    hash = "sha256-OLMFtEEdcY8ARI+hUSOhMwwcrtOAsbKRJRdDJcuaIBg=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-oFcKRcXef1Uz0qFi6Gga/D4u8zW0RjXAnHDlhRr33Ts=";
+   };
+ 
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
-+      --replace '"1.2.0"' '"${version}"' \
-+      --replace 'scour = "^0.37"' 'scour = ">=0.37"'
++      --replace "+dairiki.1" ""
 +  '';
 +
 +  nativeBuildInputs = [
 +    poetry-core
 +  ];
- 
++
    propagatedBuildInputs = [
-     cssselect
++    inkex
      lxml
-     numpy
-+    packaging
-+    pillow
-     pygobject3
-+    pyserial
-+    scour
    ];
  
--  # We just copy the files.
--  dontUnpack = true;
--  dontBuild = true;
-+  pythonImportsCheck = [ "inkex" ];
+@@ -26,12 +41,10 @@ buildPythonPackage {
+     pytestCheckHook
+   ];
  
--  # No tests installed.
+-  # upstream hasn't updated the tests in a while
 -  doCheck = false;
 -
--  installPhase = ''
--    runHook preInstall
-+  nativeCheckInputs = [
-+    gobject-introspection
-+    pytestCheckHook
-+  ];
+   pythonImportsCheck = [ "svg2tikz" ];
  
--    mkdir -p "$out/${python.sitePackages}"
--    cp -r "${inkscape}/share/inkscape/extensions/inkex" "$out/${python.sitePackages}"
-+  checkInputs = [
-+    gtk3
-+  ];
- 
--    runHook postInstall
--  '';
-+  disabledTests = [
-+    "test_extract_multiple"
-+    "test_lookup_and"
-+  ];
- 
--  meta = inkscape.meta // {
--    description = "Inkscape Extensions Library";
--    longDescription = ''
--      This module provides support for inkscape extensions, it includes support for opening svg files and processing them.
-+  disabledTestPaths = [
-+    # Fatal Python error: Segmentation fault
-+    "tests/test_inkex_gui.py"
-+    "tests/test_inkex_gui_listview.py"
-+    "tests/test_inkex_gui_window.py"
-+    # Failed to find pixmap 'image-missing' in /build/source/tests/data/
-+    "tests/test_inkex_gui_pixmaps.py"
-+  ];
- 
--      Standalone, it is especially useful for running tests for Inkscape extensions.
--    '';
-+  meta = {
-+    description = "Library for manipulating SVG documents which is the basis for Inkscape extensions";
-+    homepage = "https://gitlab.com/inkscape/extensions";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-   };
- }
+   meta = with lib; {
++    changelog = "https://github.com/xyz2tex/svg2tikz/blob/${src.rev}/README.md#changes-bug-fixes-and-known-problems-from-the-original";
+     homepage = "https://github.com/xyz2tex/svg2tikz";
+     description = "Set of tools for converting SVG graphics to TikZ/PGF code";
+     license = licenses.gpl2Plus;
