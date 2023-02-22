@@ -1,57 +1,32 @@
 From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] citrix_workspace: 22.12.0 -> 23.02.0
-Date: Wed, 22 Feb 2023 13:04:49 +0000
-Message-ID: <217686.patch.a92c24aab734@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] citrix-workspace: add knownVulnerabilities
+Date: Wed, 22 Feb 2023 13:04:50 +0000
+Message-ID: <217686.patch.52ed3e021d55@nixpkgs.nixlore.dev>
 In-Reply-To: <217686@nixpkgs.nixlore.dev>
 References: <217686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217686/commits/a92c24aab734cc03fdeadb61df7fc1d935437049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217686/commits/52ed3e021d55dfc706c1243fdf3fc332ebab03ce
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 68f80b556e2c05dc8fe44bb59a8fae2c627c74f1)
 ---
- .../networking/remote/citrix-workspace/sources.nix    | 11 +++++++++++
- pkgs/top-level/all-packages.nix                       |  3 ++-
- 2 files changed, 13 insertions(+), 1 deletion(-)
+ .../networking/remote/citrix-workspace/generic.nix             | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/networking/remote/citrix-workspace/sources.nix b/pkgs/applications/networking/remote/citrix-workspace/sources.nix
-index c84f157ba5e8..d0392a201239 100644
---- a/pkgs/applications/networking/remote/citrix-workspace/sources.nix
-+++ b/pkgs/applications/networking/remote/citrix-workspace/sources.nix
-@@ -109,6 +109,17 @@ let
-       x86hash   = "b73f90fe51bbb7391c188a394ea614b67f128ed0d9481bd7824cbcadc0338dae";
-       x64suffix = "12";
-       x86suffix = "12";
-+      homepage  = "https://www.citrix.com/downloads/workspace-app/legacy-workspace-app-for-linux/workspace-app-for-linux-latest5.html";
-+    };
-+
-+    "23.02.0" = {
-+      major     = "23";
-+      minor     = "2";
-+      patch     = "0";
-+      x64hash   = "d0030a4782ba4b2628139635a12a7de044a4eb36906ef1eadb05b6ea77c1a7bc";
-+      x86hash   = "39228fc8dd69adca4e56991c1ebc0832fec183c3ab5abd2d65c66b39b634391b";
-+      x64suffix = "10";
-+      x86suffix = "10";
-       homepage  = "https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html";
-     };
+diff --git a/pkgs/applications/networking/remote/citrix-workspace/generic.nix b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+index 5051d2308f02..18efe394b06a 100644
+--- a/pkgs/applications/networking/remote/citrix-workspace/generic.nix
++++ b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+@@ -209,6 +209,9 @@ stdenv.mkDerivation rec {
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ pmenke michaeladler ];
++    knownVulnerabilities = lib.optionals (lib.versionOlder version "23.02") [
++      "CVE-2023-24486: https://support.citrix.com/article/CTX477618/citrix-workspace-app-for-linux-security-bulletin-for-cve202324486"
++    ];
+     inherit homepage;
    };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0a789c4f8540..7615310274f3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5368,8 +5368,9 @@ with pkgs;
-     citrix_workspace_22_05_0
-     citrix_workspace_22_07_0
-     citrix_workspace_22_12_0
-+    citrix_workspace_23_02_0
-   ;
--  citrix_workspace = citrix_workspace_22_12_0;
-+  citrix_workspace = citrix_workspace_23_02_0;
- 
-   cmigemo = callPackage ../tools/text/cmigemo { };
- 
+ }
