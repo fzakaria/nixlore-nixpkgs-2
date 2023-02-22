@@ -1,27 +1,23 @@
-From: "ElnuDev" <ElnuDev@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xborders: init at 3.4
-Date: Wed, 22 Feb 2023 04:16:29 +0000
-Message-ID: <217402.rc1113808988@nixpkgs.nixlore.dev>
-In-Reply-To: <217402.rc1113734448@nixpkgs.nixlore.dev>
-References: <217402@nixpkgs.nixlore.dev> <217402.rc1113734448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magma: init 2.7.1; migrate to cudaPackages
+Date: Wed, 22 Feb 2023 04:25:26 +0000
+Message-ID: <217410.c1439420880@nixpkgs.nixlore.dev>
+In-Reply-To: <217410@nixpkgs.nixlore.dev>
+References: <217410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217402#discussion_r1113808988
-X-GitHub-Login: ElnuDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217410#issuecomment-1439420880
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/xborders/default.nix b/pkgs/applications/window-managers/xborders/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  '';
-> +  meta = with lib; {
-> +    description = "Active window border replacement for window managers.";
-> +    homepage = "https://github.com/deter0/xborder";
-> +    license = licenses.unlicense;
-> +    maintainers = with maintainers; [ elnudev ];
-> +    platforms = platforms.linux;
-> +  };
+Result of `nixpkgs-review pr 217410` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I understand the issue with having a `with` at the beginning of the derivation, but I'm still a bit confused what the problem is with using `with lib;` in `meta`. It's only a small set and almost all of the properties' values are inside `lib`, so it doesn't seem to me like there would be any downsides of using it there. What's the advantage of omitting it?
+  5 packages built:
+
+- magma (magma-cuda ,magma_2_7_0)
+- magma-hip
+- magma_2_6_2
+- python310Packages.torchWithCuda
+- python310Packages.torchWithRocm
