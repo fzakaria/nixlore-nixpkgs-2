@@ -1,38 +1,40 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "tehmatt" <tehmatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fizz: 2023.02.13.00 -> 2023.02.20.00
-Date: Wed, 22 Feb 2023 06:41:19 +0000
-Message-ID: <217633.patch.bee6421d79b1@nixpkgs.nixlore.dev>
-In-Reply-To: <217633@nixpkgs.nixlore.dev>
-References: <217633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdbgui: 0.15.0.1 -> 0.15.1.0
+Date: Wed, 22 Feb 2023 06:48:55 +0000
+Message-ID: <217634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217633/commits/bee6421d79b12e3e423fb2a89ba44e8d13d45a40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217634
+X-GitHub-Login: tehmatt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/fizz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes #214614 by switching from the Sept 2021 release to the Jun 2022 release (https://github.com/cs01/gdbgui/releases)
 
-diff --git a/pkgs/development/libraries/fizz/default.nix b/pkgs/development/libraries/fizz/default.nix
-index 5733fd2b275d..182f4fba56e3 100644
---- a/pkgs/development/libraries/fizz/default.nix
-+++ b/pkgs/development/libraries/fizz/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fizz";
--  version = "2023.02.13.00";
-+  version = "2023.02.20.00";
- 
-   src = fetchFromGitHub {
-     owner = "facebookincubator";
-     repo = "fizz";
-     rev = "v${version}";
--    sha256 = "sha256-E7gyj+Yt4NINDJ3sYZ78Rq5PJVf/NiAmo+NpuFc3kH8=";
-+    hash = "sha256-qgp0E/xCbvMIndwUkqsvZuFY7333NviOkljqiMOhKtw=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217634
+base-commit: 9cc993fad9ed41a8d412d7190c701c9c9f7dcd8b
