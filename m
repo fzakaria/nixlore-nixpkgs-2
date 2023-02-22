@@ -1,12 +1,12 @@
 From: "AtnNn" <AtnNn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] 7zz: cross-compile for mingw
-Date: Wed, 22 Feb 2023 19:28:05 +0000
-Message-ID: <217472.rc1114858939@nixpkgs.nixlore.dev>
+Date: Wed, 22 Feb 2023 19:30:01 +0000
+Message-ID: <217472.rc1114860811@nixpkgs.nixlore.dev>
 In-Reply-To: <217472.rc1113237608@nixpkgs.nixlore.dev>
 References: <217472@nixpkgs.nixlore.dev> <217472.rc1113237608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217472#discussion_r1114858939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217472#discussion_r1114860811
 X-GitHub-Login: AtnNn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    platforms = platforms.unix;
 > +    platforms = platforms.unix ++ platforms.windows;
 
-The two mingw doubles were needed, which `platforms.windows` provides.
+Your question makes sense. Perhaps there should be a `platforms.mingw`, using that would have made the intention of the change clearer.
