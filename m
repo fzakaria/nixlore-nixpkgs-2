@@ -1,65 +1,38 @@
-From: "aldafu" <aldafu@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: gotop
-Date: Wed, 22 Feb 2023 15:35:05 +0000
-Message-ID: <217704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mandoc: change OSNAME to Nixpkgs to match groff
+Date: Wed, 22 Feb 2023 15:37:01 +0000
+Message-ID: <217705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217704
-X-GitHub-Login: aldafu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217705
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+###### Description of changes
 
-Steps to reproduce the behavior:
-1. nix-env -i gotop
+###### Things done
 
-### Build log
-```
-o: downloading gopkg.in/yaml.v2 v2.4.0
-go: downloading github.com/mitchellh/go-homedir v1.1.0
-# github.com/shirou/gopsutil/cpu
-../go/pkg/mod/github.com/shirou/gopsutil@v3.20.12+incompatible/cpu/cpu_darwin_cgo.go:13:5: error: 'TARGET_OS_MAC' is not defined, evaluates to 0 [-Werror,-Wundef-prefix=TARGET_OS_]
-#if TARGET_OS_MAC
-    ^
-1 error generated.
-error: builder for '/nix/store/8iqqlbzyk6mflmmzh8cc89h4aynb7r6g-gotop-4.2.0.drv' failed with exit code 1;
-       last 10 log lines:
-       > go: downloading github.com/pkg/errors v0.9.1
-       > go: downloading github.com/ghodss/yaml v1.0.0
-       > go: downloading github.com/jaypipes/pcidb v1.0.0
-       > go: downloading gopkg.in/yaml.v2 v2.4.0
-       > go: downloading github.com/mitchellh/go-homedir v1.1.0
-       > # github.com/shirou/gopsutil/cpu
-       > ../go/pkg/mod/github.com/shirou/gopsutil@v3.20.12+incompatible/cpu/cpu_darwin_cgo.go:13:5: error: 'TARGET_OS_MAC' is not defined, evaluates to 0 [-Werror,-Wundef-prefix=TARGET_OS_]
-       > #if TARGET_OS_MAC
-       >     ^
-       > 1 error generated.
-       For full logs, run 'nix log /nix/store/8iqqlbzyk6mflmmzh8cc89h4aynb7r6g-gotop-4.2.0.drv'.
-```
-### Additional context
-
-Happy to provide more info if needed.
-
-### Notify maintainers
-
-@zowoq
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-darwin"`
- - host os: `Darwin 22.3.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.13.2`
- - channels(<user_redacted>): `"nixpkgs, nixpkgs-22.11-darwin-22.11-darwin"`
- - channels(root): `""`
- - nixpkgs: `/Users/<user_redacted>/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/217704
+GitHub: https://github.com/NixOS/nixpkgs/pull/217705
+base-commit: f14b06706e72fc9b2a46ba7f6000671c476f30b1
