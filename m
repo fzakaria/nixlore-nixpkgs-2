@@ -1,16 +1,24 @@
-From: "DMaxter" <DMaxter@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-runner 404
-Date: Wed, 22 Feb 2023 20:41:44 +0000
-Message-ID: <217721.c1440769626@nixpkgs.nixlore.dev>
-In-Reply-To: <217721@nixpkgs.nixlore.dev>
-References: <217721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.notifications-android-tv: init at 1.0.0
+Date: Wed, 22 Feb 2023 20:44:03 +0000
+Message-ID: <217684.rc1114935956@nixpkgs.nixlore.dev>
+In-Reply-To: <217684.rc1114417765@nixpkgs.nixlore.dev>
+References: <217684@nixpkgs.nixlore.dev> <217684.rc1114417765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217721#issuecomment-1440769626
-X-GitHub-Login: DMaxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217684#discussion_r1114935956
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- I am on the unstable [`5a5adc2`](https://github.com/NixOS/nixpkgs/commit/5a5adc2ad7009851d7d0fc26311e42a93b171d2e)
-- This is not for an enterprise setup behind a proxy, it is for a VM I have
+> diff --git a/pkgs/development/python-modules/notifications-android-tv/default.nix b/pkgs/development/python-modules/notifications-android-tv/default.nix
+> @@ -0,0 +1,32 @@
+> +{ lib
+> +, python3
+> +, fetchPypi
+> +}:
+> +
+> +python3.pkgs.buildPythonPackage rec {
+
+fixed in https://github.com/nix-community/nix-init/commit/f9aebb3ad301d2d3d25b98648f4737d9ebb5e063, `buildPythonPackage` now declares all the inputs and only works with the python's `callPackage`, `buildPythonApplication` still uses `with python3.pkgs` like it used to
