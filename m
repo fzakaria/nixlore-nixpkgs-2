@@ -1,33 +1,39 @@
-From: "linsui" <linsui555@gmail.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 74/78] helvum: fix build
-Date: Wed, 22 Feb 2023 21:38:53 +0000
-Message-ID: <217748.patch.35d3ac5c9f9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 75/78] fractal-next: fix build
+Date: Wed, 22 Feb 2023 21:38:54 +0000
+Message-ID: <217748.patch.fded305cd462@nixpkgs.nixlore.dev>
 In-Reply-To: <217748@nixpkgs.nixlore.dev>
 References: <217748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217748/commits/35d3ac5c9f9b60e1e43d1fd4e3a68c34ee4a6d50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217748/commits/fded305cd4622d578d1e30dace6bc6193fe08978
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c58270a3c9fb46060ac9b1497993ecabc9f590fa)
+(cherry picked from commit 7f477f6fc7f387e8ed9773ac734f2bccf9e68f72)
 ---
- pkgs/applications/audio/helvum/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../networking/instant-messengers/fractal-next/default.nix   | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/applications/audio/helvum/default.nix b/pkgs/applications/audio/helvum/default.nix
-index 798af97ab32f..684f074b4e61 100644
---- a/pkgs/applications/audio/helvum/default.nix
-+++ b/pkgs/applications/audio/helvum/default.nix
-@@ -50,6 +50,9 @@ stdenv.mkDerivation rec {
-     pipewire
+diff --git a/pkgs/applications/networking/instant-messengers/fractal-next/default.nix b/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
+index 5613fbc899b4..9203850b6388 100644
+--- a/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
++++ b/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
+@@ -67,10 +67,15 @@ stdenv.mkDerivation rec {
+     libshumate
    ];
  
-+  # FIXME: workaround for Pipewire 0.3.64 deprecated API change, remove when fixed upstream
++  # enables pipewire API deprecated in 0.3.64
++  # fixes error caused by https://gitlab.freedesktop.org/pipewire/pipewire-rs/-/issues/55
 +  NIX_CFLAGS_COMPILE = [ "-DPW_ENABLE_DEPRECATED" ];
 +
    meta = with lib; {
-     description = "A GTK patchbay for pipewire";
-     homepage = "https://gitlab.freedesktop.org/pipewire/helvum";
+     description = "Matrix group messaging app (development version)";
+     homepage = "https://gitlab.gnome.org/GNOME/fractal";
+     license = licenses.gpl3Plus;
+     maintainers = teams.gnome.members ++ (with maintainers; [ anselmschueler ]);
++    mainProgram = "fractal";
+   };
+ }
