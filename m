@@ -1,27 +1,22 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xborders: init at 3.4
-Date: Wed, 22 Feb 2023 01:29:25 +0000
-Message-ID: <217402.rc1113733620@nixpkgs.nixlore.dev>
-In-Reply-To: <217402.r1308388499@nixpkgs.nixlore.dev>
-References: <217402@nixpkgs.nixlore.dev> <217402.r1308388499@nixpkgs.nixlore.dev>
+Date: Wed, 22 Feb 2023 01:30:02 +0000
+Message-ID: <217402.rc1113733957@nixpkgs.nixlore.dev>
+In-Reply-To: <217402.patch.3d173e9635eb@nixpkgs.nixlore.dev>
+References: <217402@nixpkgs.nixlore.dev> <217402.patch.3d173e9635eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217402#discussion_r1113733620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217402#discussion_r1113733957
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/xborders/default.nix b/pkgs/applications/window-managers/xborders/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  };
-> +  buildInputs = [ libwnck gtk3 libnotify ];
-> +  nativeBuildInputs = [ wrapGAppsHook gobject-introspection ];
-> +  propagatedBuildInputs = [ pycairo requests pygobject3 ];
-> +  preBuild = ''
-> +    sed '52,58!d' ${pname}
-> +    sed -i '51 a\    return ${version}' ${pname}
-> +    cat >setup.py <<'EOF'
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -33956,6 +33956,8 @@ with pkgs;
+>      gtk = gtk2;
+>    };
+>  
+> +  xborders = callPackage ../applications/window-managers/xborders { };
 
-Shouldn't it be upstreamed?
+This is not a window manager. Throw it under `tools/X11`.
