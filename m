@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyct: 0.4.8 -> 0.5.0
-Date: Wed, 22 Feb 2023 23:34:24 +0000
-Message-ID: <213857.merged.1677108864@nixpkgs.nixlore.dev>
-In-Reply-To: <213857@nixpkgs.nixlore.dev>
-References: <213857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxigraph: init at 0.3.11
+Date: Wed, 22 Feb 2023 23:41:38 +0000
+Message-ID: <214014.rc1115103539@nixpkgs.nixlore.dev>
+In-Reply-To: <214014.rc1102164463@nixpkgs.nixlore.dev>
+References: <214014@nixpkgs.nixlore.dev> <214014.rc1102164463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213857
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214014#discussion_r1115103539
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3eb6081abe0f666455cbee1c0af832b5f89c7eb2.
+> diff --git a/pkgs/servers/oxigraph/default.nix b/pkgs/servers/oxigraph/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  buildInputs = lib.optionals stdenv.isDarwin [ IOKit Security ];
+> +
+> +  preConfigure = ''
+> +    cd server
+> +  '';
+> +  postBuild = ''
+> +    cd ..
+> +  '';
+
+That did the trick!
