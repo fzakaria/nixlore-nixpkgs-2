@@ -1,64 +1,39 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "dsymbol" <dsymbol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mixins: init at 0.1.4
-Date: Wed, 22 Feb 2023 14:30:53 +0000
-Message-ID: <217697.patch.f83f0f8dfaf0@nixpkgs.nixlore.dev>
-In-Reply-To: <217697@nixpkgs.nixlore.dev>
-References: <217697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gossa: init at 0.2.2
+Date: Wed, 22 Feb 2023 14:32:23 +0000
+Message-ID: <217698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217697/commits/f83f0f8dfaf0f7ec853597fa236340bc1873d315
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217698
+X-GitHub-Login: dsymbol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mixins/default.nix         | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/mixins/default.nix
+###### Description of changes
+Added the [gossa](https://github.com/pldubouilh/gossa) fast and simple multimedia fileserver.
 
-diff --git a/pkgs/development/python-modules/mixins/default.nix b/pkgs/development/python-modules/mixins/default.nix
-new file mode 100644
-index 000000000000..9c9bfbc3a407
---- /dev/null
-+++ b/pkgs/development/python-modules/mixins/default.nix
-@@ -0,0 +1,25 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "mixins";
-+  version = "0.1.4";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-SmYYRzo6wClQBMc2oRgO0CQEHOxWe8GFL24TPa6A4NQ=";
-+  };
-+
-+  pythonImportsCheck = [
-+    "mixins"
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/nickderobertis/py-mixins";
-+    description = "Mixin classes which may be added to your own classes to add certain functionality to them";
-+    maintainers = with maintainers; [ aanderse ];
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 63deb5a1a184..cbded19a9daf 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5951,6 +5951,8 @@ self: super: with self; {
- 
-   mitogen = callPackage ../development/python-modules/mitogen { };
- 
-+  mixins = callPackage ../development/python-modules/mixins { };
-+
-   mixpanel = callPackage ../development/python-modules/mixpanel { };
- 
-   mizani = callPackage ../development/python-modules/mizani { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217698
+base-commit: c56e5ef8016ff6683c822117ecc8a285c7add5fb
