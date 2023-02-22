@@ -1,39 +1,36 @@
-From: "figsoda" <figsoda@pm.me>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 75/78] fractal-next: fix build
-Date: Wed, 22 Feb 2023 21:38:54 +0000
-Message-ID: <217748.patch.fded305cd462@nixpkgs.nixlore.dev>
+Subject: [PATCH 76/78] gnome-decoder: fixup build after pipewire updates
+Date: Wed, 22 Feb 2023 21:38:55 +0000
+Message-ID: <217748.patch.890ef760439c@nixpkgs.nixlore.dev>
 In-Reply-To: <217748@nixpkgs.nixlore.dev>
 References: <217748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217748/commits/fded305cd4622d578d1e30dace6bc6193fe08978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217748/commits/890ef760439c6b8da31b83bdc98fa76f9a250270
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7f477f6fc7f387e8ed9773ac734f2bccf9e68f72)
+(cherry picked from commit bcf8849a8144cd2dde13784e3de04d9b1e27cfb6)
 ---
- .../networking/instant-messengers/fractal-next/default.nix   | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/graphics/gnome-decoder/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/applications/networking/instant-messengers/fractal-next/default.nix b/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
-index 5613fbc899b4..9203850b6388 100644
---- a/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
-@@ -67,10 +67,15 @@ stdenv.mkDerivation rec {
-     libshumate
-   ];
+diff --git a/pkgs/applications/graphics/gnome-decoder/default.nix b/pkgs/applications/graphics/gnome-decoder/default.nix
+index 7ae618736ca1..3e365d299f9a 100644
+--- a/pkgs/applications/graphics/gnome-decoder/default.nix
++++ b/pkgs/applications/graphics/gnome-decoder/default.nix
+@@ -65,6 +65,12 @@ clangStdenv.mkDerivation rec {
  
-+  # enables pipewire API deprecated in 0.3.64
-+  # fixes error caused by https://gitlab.freedesktop.org/pipewire/pipewire-rs/-/issues/55
-+  NIX_CFLAGS_COMPILE = [ "-DPW_ENABLE_DEPRECATED" ];
+   LIBCLANG_PATH = "${libclang.lib}/lib";
+ 
++  # FIXME: workaround for Pipewire 0.3.64 deprecated API change, remove when fixed upstream
++  # https://gitlab.freedesktop.org/pipewire/pipewire-rs/-/issues/55
++  preBuild = ''
++    export BINDGEN_EXTRA_CLANG_ARGS="$BINDGEN_EXTRA_CLANG_ARGS -DPW_ENABLE_DEPRECATED"
++  '';
 +
    meta = with lib; {
-     description = "Matrix group messaging app (development version)";
-     homepage = "https://gitlab.gnome.org/GNOME/fractal";
-     license = licenses.gpl3Plus;
-     maintainers = teams.gnome.members ++ (with maintainers; [ anselmschueler ]);
-+    mainProgram = "fractal";
-   };
- }
+     description = "Scan and Generate QR Codes";
+     homepage = "https://gitlab.gnome.org/World/decoder";
