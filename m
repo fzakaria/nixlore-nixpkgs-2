@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manual: fix typos in install instructions
-Date: Wed, 22 Feb 2023 14:40:34 +0000
-Message-ID: <216703.merged.1677076834@nixpkgs.nixlore.dev>
-In-Reply-To: <216703@nixpkgs.nixlore.dev>
-References: <216703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xc: init at 0.0.154
+Date: Wed, 22 Feb 2023 15:22:36 +0000
+Message-ID: <216638.merged.1677079356@nixpkgs.nixlore.dev>
+In-Reply-To: <216638@nixpkgs.nixlore.dev>
+References: <216638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216703
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216638
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf02778b762af6b890f563d02e00b2e274d8f4c9.
+Merged into master as 37d6221c0fe17376f364d6ba0ba803844375de15.
