@@ -1,126 +1,40 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxManualConfig: drop gen-kheaders-metadata.patch
-Date: Wed, 22 Feb 2023 00:03:27 +0000
-Message-ID: <217597.patch.d1773f8f5d01@nixpkgs.nixlore.dev>
-In-Reply-To: <217597@nixpkgs.nixlore.dev>
-References: <217597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlite: 3.40.1 -> 3.41.0
+Date: Wed, 22 Feb 2023 00:04:56 +0000
+Message-ID: <217598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217597/commits/d1773f8f5d01011796e7cae8972c7699594c0954
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217598
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All affected kernels are now EOL and no longer in Nixpkgs.
----
- .../linux/kernel/gen-kheaders-metadata.patch  | 86 -------------------
- .../linux/kernel/manual-config.nix            |  2 -
- 2 files changed, 88 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/kernel/gen-kheaders-metadata.patch
+Changelog: https://www.sqlite.org/releaselog/3_41_0.html
 
-diff --git a/pkgs/os-specific/linux/kernel/gen-kheaders-metadata.patch b/pkgs/os-specific/linux/kernel/gen-kheaders-metadata.patch
-deleted file mode 100644
-index 0639f8b4e8fb..000000000000
---- a/pkgs/os-specific/linux/kernel/gen-kheaders-metadata.patch
-+++ /dev/null
-@@ -1,86 +0,0 @@
--From 2cc99c9cdc8fde5e92e34f9655829449cebd3e00 Mon Sep 17 00:00:00 2001
--From: Dmitry Goldin <dgoldin+lkml@protonmail.ch>
--Date: Fri, 4 Oct 2019 10:40:07 +0000
--Subject: kheaders: make headers archive reproducible
--
--In commit 43d8ce9d65a5 ("Provide in-kernel headers to make
--extending kernel easier") a new mechanism was introduced, for kernels
-->=5.2, which embeds the kernel headers in the kernel image or a module
--and exposes them in procfs for use by userland tools.
--
--The archive containing the header files has nondeterminism caused by
--header files metadata. This patch normalizes the metadata and utilizes
--KBUILD_BUILD_TIMESTAMP if provided and otherwise falls back to the
--default behaviour.
--
--In commit f7b101d33046 ("kheaders: Move from proc to sysfs") it was
--modified to use sysfs and the script for generation of the archive was
--renamed to what is being patched.
--
--Signed-off-by: Dmitry Goldin <dgoldin+lkml@protonmail.ch>
--Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
--Reviewed-by: Joel Fernandes (Google) <joel@joelfernandes.org>
--Signed-off-by: Masahiro Yamada <yamada.masahiro@socionext.com>
--
-----
--
--nixos note: This patch is from
--https://git.kernel.org/pub/scm/linux/kernel/git/masahiroy/linux-kbuild.git/commit/?h=fixes&id=2cc99c9cdc8fde5e92e34f9655829449cebd3e00
--I commented out the documentation part here, so that it easily applies
--to linux 5.2 and 5.3, which does not ship with the reproducible build
--documentation yet, which only was introduced recently.
--
-----
-- Documentation/kbuild/reproducible-builds.rst | 13 +++++++++----
-- kernel/gen_kheaders.sh                       |  5 ++++-
-- 2 files changed, 13 insertions(+), 5 deletions(-)
--
--#diff --git a/Documentation/kbuild/reproducible-builds.rst b/Documentation/kbuild/reproducible-builds.rst
--#index ab92e98c89c8..503393854e2e 100644
--# --- a/Documentation/kbuild/reproducible-builds.rst
--#+++ b/Documentation/kbuild/reproducible-builds.rst
--#@@ -16,16 +16,21 @@ the kernel may be unreproducible, and how to avoid them.
--# Timestamps
--# ----------
--#
--#-The kernel embeds a timestamp in two places:
--#+The kernel embeds timestamps in three places:
--#
--# * The version string exposed by ``uname()`` and included in
--#   ``/proc/version``
--#
--# * File timestamps in the embedded initramfs
--#
--#-By default the timestamp is the current time.  This must be overridden
--#-using the `KBUILD_BUILD_TIMESTAMP`_ variable.  If you are building
--#-from a git commit, you could use its commit date.
--#+* If enabled via ``CONFIG_IKHEADERS``, file timestamps of kernel
--#+  headers embedded in the kernel or respective module,
--#+  exposed via ``/sys/kernel/kheaders.tar.xz``
--#+
--#+By default the timestamp is the current time and in the case of
--#+``kheaders`` the various files' modification times. This must
--#+be overridden using the `KBUILD_BUILD_TIMESTAMP`_ variable.
--#+If you are building from a git commit, you could use its commit date.
--#
--# The kernel does *not* use the ``__DATE__`` and ``__TIME__`` macros,
--# and enables warnings if they are used.  If you incorporate external
--diff --git a/kernel/gen_kheaders.sh b/kernel/gen_kheaders.sh
--index 9ff449888d9c..aff79e461fc9 100755
----- a/kernel/gen_kheaders.sh
--+++ b/kernel/gen_kheaders.sh
--@@ -71,7 +71,10 @@ done | cpio --quiet -pd $cpio_dir >/dev/null 2>&1
-- find $cpio_dir -type f -print0 |
-- 	xargs -0 -P8 -n1 perl -pi -e 'BEGIN {undef $/;}; s/\/\*((?!SPDX).)*?\*\///smg;'
--
---tar -Jcf $tarfile -C $cpio_dir/ . > /dev/null
--+# Create archive and try to normalize metadata for reproducibility
--+tar "${KBUILD_BUILD_TIMESTAMP:+--mtime=$KBUILD_BUILD_TIMESTAMP}" \
--+    --owner=0 --group=0 --sort=name --numeric-owner \
--+    -Jcf $tarfile -C $cpio_dir/ . > /dev/null
--
-- echo "$src_files_md5" >  kernel/kheaders.md5
-- echo "$obj_files_md5" >> kernel/kheaders.md5
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
--cgit 1.2-0.3.lf.el7
--
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 9b3e8b717520..21e6790eb0b6 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -104,8 +104,6 @@ let
-         # Required for deterministic builds along with some postPatch magic.
-         ++ optional (lib.versionOlder version "5.19") ./randstruct-provide-seed.patch
-         ++ optional (lib.versionAtLeast version "5.19") ./randstruct-provide-seed-5.19.patch
--        # Fixes determinism by normalizing metadata for the archive of kheaders
--        ++ optional (lib.versionAtLeast version "5.2" && lib.versionOlder version "5.4") ./gen-kheaders-metadata.patch
-         # Linux 5.12 marked certain PowerPC-only symbols as GPL, which breaks
-         # OpenZFS; this was fixed in Linux 5.19 so we backport the fix
-         # https://github.com/openzfs/zfs/pull/13367
+GitHub: https://github.com/NixOS/nixpkgs/pull/217598
+base-commit: a13cd94b7be5d1aefc8e8dbf40e81497a58e521e
