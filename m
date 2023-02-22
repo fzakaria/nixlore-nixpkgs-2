@@ -1,27 +1,33 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] WIP: Add starting bits for OpenBSD cross compile
-Date: Wed, 22 Feb 2023 17:38:58 +0000
-Message-ID: <217707.rc1114706272@nixpkgs.nixlore.dev>
-In-Reply-To: <217707.patch.023212ced577@nixpkgs.nixlore.dev>
-References: <217707@nixpkgs.nixlore.dev> <217707.patch.023212ced577@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_netcoredbg_2.0.0-895_=E2=86=92_2.2.0-961?=
+Date: Wed, 22 Feb 2023 17:39:01 +0000
+Message-ID: <217720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217707#discussion_r1114706272
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217720
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/openbsd/default.nix b/pkgs/os-specific/bsd/openbsd/default.nix
-> @@ -0,0 +1,992 @@
-> [...]
-> +    # The makefiles define INCSDIR per subdirectory, so we have to set
-> +    # something else on the command line so those definitions aren't
-> +    # overridden.
-> +    postPatch = ''
-> +      find "$BSDSRCDIR" -name Makefile -exec \
-> +        sed -i -E \
-> +          -e 's_/usr/include_''${INCSDIR0}_' \
-> +          {} \;
+- Package name: netcoredbg
+- Latest released version: 2.2.0-961
 
-You can pass multiple files to sed at once just fine, i.e. `\;` -> `+`.
+- Current version on the unstable channel: 2.0.0-895
+- Current version on the stable/release channel: 2.0.0-895
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@leo60228
+
+For me this update is particularly important as I think the current version that is available in the nixpkgs does not work correctly with dotnet 7. I downloaded netcoredbg manually from their github repo and can run it with no problems on a dotnet 7 project.
+
+Usually I'd just create a PR but this is beyond me currently as I have little idea what happens with the current patches, managed vs unmanaged, and passthrough dependencies :(
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/217720
