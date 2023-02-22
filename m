@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbls: 1.62.0 -> 1.62.1
-Date: Wed, 22 Feb 2023 13:25:38 +0000
-Message-ID: <217675.merged.1677072338@nixpkgs.nixlore.dev>
-In-Reply-To: <217675@nixpkgs.nixlore.dev>
-References: <217675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxManualConfig: drop obsolete version checks
+Date: Wed, 22 Feb 2023 13:29:42 +0000
+Message-ID: <217597.merged.1677072582@nixpkgs.nixlore.dev>
+In-Reply-To: <217597@nixpkgs.nixlore.dev>
+References: <217597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217675
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217597
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26b912c363fb23ca83a56876415ebb6530e00fa7.
+Merged into master as 6bc54154cdbf38a484dd631ff738c3e28af40817.
