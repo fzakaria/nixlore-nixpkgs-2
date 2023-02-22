@@ -1,23 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magma: init 2.7.1; migrate to cudaPackages
-Date: Wed, 22 Feb 2023 04:25:26 +0000
-Message-ID: <217410.c1439420880@nixpkgs.nixlore.dev>
-In-Reply-To: <217410@nixpkgs.nixlore.dev>
-References: <217410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nsc: init at 2.7.6
+Date: Wed, 22 Feb 2023 04:26:17 +0000
+Message-ID: <217235.merged.1677039977@nixpkgs.nixlore.dev>
+In-Reply-To: <217235@nixpkgs.nixlore.dev>
+References: <217235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217410#issuecomment-1439420880
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217235
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217410` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- magma (magma-cuda ,magma_2_7_0)
-- magma-hip
-- magma_2_6_2
-- python310Packages.torchWithCuda
-- python310Packages.torchWithRocm
+Merged into master as 1016916d98164ea5ed5a070ef0269cf5c1bfe8ed.
