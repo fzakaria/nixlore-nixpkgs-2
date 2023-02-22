@@ -1,40 +1,66 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lvm2: 2.03.18 -> 2.03.19
-Date: Wed, 22 Feb 2023 00:36:16 +0000
-Message-ID: <217602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lvm2: 2.03.18 -> 2.03.19
+Date: Wed, 22 Feb 2023 00:36:17 +0000
+Message-ID: <217602.patch.e7eb16af3ebd@nixpkgs.nixlore.dev>
+In-Reply-To: <217602@nixpkgs.nixlore.dev>
+References: <217602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217602/commits/e7eb16af3ebd2ab5557e894f840c61ee49da3448
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-See commit messages.
-
-`pkgsMusl.lvm2` and `pkgsStatic.lvm2` still build on `x86_64-linux`, but I haven't run any extensive tests yet (not even all nixos tests).
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/lvmteam/lvm2/blob/v2_03_19/WHATS_NEW
+https://github.com/lvmteam/lvm2/blob/v2_03_19/WHATS_NEW_DM
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217602
-base-commit: 67e4f6dde0fef5f4396394ae8724a585f2ee446c
+ pkgs/os-specific/linux/lvm2/2_03.nix   |  4 ++--
+ pkgs/os-specific/linux/lvm2/common.nix | 12 ++++--------
+ 2 files changed, 6 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/lvm2/2_03.nix b/pkgs/os-specific/linux/lvm2/2_03.nix
+index 5a5193997be0..0237a0555abb 100644
+--- a/pkgs/os-specific/linux/lvm2/2_03.nix
++++ b/pkgs/os-specific/linux/lvm2/2_03.nix
+@@ -1,4 +1,4 @@
+ import ./common.nix {
+-  version = "2.03.18";
+-  hash = "sha256-n2g+KYDZXA3Ou9JcfBdwMsVhXXJnv8iF6r/OWSgPR2k=";
++  version = "2.03.19";
++  hash = "sha256-7J/58dmYzisF8a0i3c+UAdIC0CFYEdxGjXjLprCyaHk=";
+ }
+diff --git a/pkgs/os-specific/linux/lvm2/common.nix b/pkgs/os-specific/linux/lvm2/common.nix
+index 0ea8a97bdb2e..48b12fc7a5d0 100644
+--- a/pkgs/os-specific/linux/lvm2/common.nix
++++ b/pkgs/os-specific/linux/lvm2/common.nix
+@@ -52,6 +52,7 @@ stdenv.mkDerivation rec {
+     "--with-default-locking-dir=/run/lock/lvm"
+     "--with-default-run-dir=/run/lvm"
+     "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
++    "--with-systemd-run=/run/current-system/systemd/bin/systemd-run"
+   ] ++ lib.optionals (!enableCmdlib) [
+     "--bindir=${placeholder "bin"}/bin"
+     "--sbindir=${placeholder "bin"}/bin"
+@@ -77,18 +78,13 @@ stdenv.mkDerivation rec {
+   preConfigure = ''
+     sed -i /DEFAULT_SYS_DIR/d Makefile.in
+     sed -i /DEFAULT_PROFILE_DIR/d conf/Makefile.in
+-  '' + lib.optionalString (lib.versionOlder version "2.03.15") ''
++
++    substituteInPlace make.tmpl.in --replace "@systemdsystemunitdir@" "$out/lib/systemd/system"
++  '' + lib.optionalString (lib.versionOlder version "2.03") ''
+     substituteInPlace scripts/lvm2_activation_generator_systemd_red_hat.c \
+       --replace /usr/bin/udevadm /run/current-system/systemd/bin/udevadm
+-    # https://github.com/lvmteam/lvm2/issues/36
+-  '' + lib.optionalString (lib.versionOlder version "2.03.14") ''
+     substituteInPlace udev/69-dm-lvm-metad.rules.in \
+       --replace "(BINDIR)/systemd-run" /run/current-system/systemd/bin/systemd-run
+-  '' + lib.optionalString (lib.versionAtLeast version "2.03.14") ''
+-    substituteInPlace udev/69-dm-lvm.rules.in \
+-      --replace "/usr/bin/systemd-run" /run/current-system/systemd/bin/systemd-run
+-  '' + ''
+-    substituteInPlace make.tmpl.in --replace "@systemdsystemunitdir@" "$out/lib/systemd/system"
+   '' + lib.optionalString (lib.versionAtLeast version "2.03") ''
+     substituteInPlace libdm/make.tmpl.in --replace "@systemdsystemunitdir@" "$out/lib/systemd/system"
+ 
