@@ -1,17 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] staging-next 2023-02-15
-Date: Wed, 22 Feb 2023 20:57:48 +0000
-Message-ID: <216499.c1440787186@nixpkgs.nixlore.dev>
+Date: Wed, 22 Feb 2023 21:13:27 +0000
+Message-ID: <216499.c1440804083@nixpkgs.nixlore.dev>
 In-Reply-To: <216499@nixpkgs.nixlore.dev>
 References: <216499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216499#issuecomment-1440787186
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216499#issuecomment-1440804083
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I decided to move the checklist with biggest regressions to the first post and edit in-place, because of practical issues with the UI (like visibility).
+> * `python3Packages.uvloop` on x86_64-darwin (some test failure)
+>       [hydra.nixos.org/build/209939576](https://hydra.nixos.org/build/209939576)
 
-We still have at least a few hundred regressed builds.  Apart from the checklist, much of them are various individual python failures, presumably due to pythonPackages updates.
+Retried once more on hydra and it built just fine. :disappointed:
