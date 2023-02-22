@@ -1,20 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Philipp Bartsch" <phil@grmr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] binwalk: 2.3.3 -> 2.3.4
-Date: Wed, 22 Feb 2023 00:51:15 +0000
-Message-ID: <217603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binwalk: 2.3.3 -> 2.3.4
+Date: Wed, 22 Feb 2023 00:51:16 +0000
+Message-ID: <217603.patch.ac368952ba53@nixpkgs.nixlore.dev>
+In-Reply-To: <217603@nixpkgs.nixlore.dev>
+References: <217603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217603/commits/ac368952ba53d7d6464801221a00555b801ba423
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #217570.
+Fixes CVE-2022-4510
 
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+The release fixes a PFS directory traversal / code execution bug. Credit: Quentin Kaiser.
 
+(cherry picked from commit 89d7cda873b6399c15a0cea3028abd02e5ef387c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217603
-base-commit: 6aaa831fa1e0e1ae883be4104d74270b2e3b18e8
+ pkgs/development/python-modules/binwalk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/binwalk/default.nix b/pkgs/development/python-modules/binwalk/default.nix
+index a63df0d7d399..dc3da259a271 100644
+--- a/pkgs/development/python-modules/binwalk/default.nix
++++ b/pkgs/development/python-modules/binwalk/default.nix
+@@ -22,13 +22,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "binwalk${lib.optionalString visualizationSupport "-full"}";
+-  version = "2.3.3";
++  version = "2.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "ReFirmLabs";
+     repo = "binwalk";
+     rev = "v${version}";
+-    sha256 = "0phqyqv34vhh80dgipiggs4n3iq2vfjk9ywx2c5d8g61vzgbd2g8";
++    sha256 = "sha256-hlPbzqGRSXcIqlI+SNKq37CnnHd1IoMBNSjhyeAM1TE=";
+   };
+ 
+   patches = [
