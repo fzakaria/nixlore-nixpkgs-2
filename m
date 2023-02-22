@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tabula-py: 2.6.0 -> 2.7.0
-Date: Wed, 22 Feb 2023 09:13:42 +0000
-Message-ID: <217471.merged.1677057222@nixpkgs.nixlore.dev>
-In-Reply-To: <217471@nixpkgs.nixlore.dev>
-References: <217471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 7zz: cross-compile for mingw
+Date: Wed, 22 Feb 2023 09:22:12 +0000
+Message-ID: <217472.rc1114049006@nixpkgs.nixlore.dev>
+In-Reply-To: <217472.rc1113237608@nixpkgs.nixlore.dev>
+References: <217472@nixpkgs.nixlore.dev> <217472.rc1113237608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217471
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217472#discussion_r1114049006
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d20e08cfcbb9c608f558a5c5dfa32941f34298a8.
+> diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
+> @@ -109,7 +121,7 @@ stdenv.mkDerivation rec {
+>        # the unRAR compression code is disabled by default
+>        lib.optionals enableUnfree [ unfree ];
+>      maintainers = with maintainers; [ anna328p peterhoeg jk ];
+> -    platforms = platforms.unix;
+> +    platforms = platforms.unix ++ platforms.windows;
+
+so it should have stayed `platforms.unix` and not added `platforms.windows`?
