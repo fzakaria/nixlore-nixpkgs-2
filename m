@@ -1,29 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turbo: 1.7.0 -> 1.8.1
-Date: Wed, 22 Feb 2023 09:56:35 +0000
-Message-ID: <217476.rc1114091188@nixpkgs.nixlore.dev>
-In-Reply-To: <217476.patch.02d3d66754a2@nixpkgs.nixlore.dev>
-References: <217476@nixpkgs.nixlore.dev> <217476.patch.02d3d66754a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/caddy: add support for reload
+Date: Wed, 22 Feb 2023 09:58:01 +0000
+Message-ID: <217536.rc1114092999@nixpkgs.nixlore.dev>
+In-Reply-To: <217536.rc1113498080@nixpkgs.nixlore.dev>
+References: <217536@nixpkgs.nixlore.dev> <217536.rc1113498080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217476#discussion_r1114091188
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217536#discussion_r1114092999
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/turbo/default.nix b/pkgs/tools/misc/turbo/default.nix
-> @@ -12,22 +12,23 @@
->  , extra-cmake-modules
+> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+> @@ -267,6 +271,15 @@ in
+>        '';
+>      };
+>  
+> +    enableReload = mkOption {
+> +      default = false;
 
-```
-nix-env failed:
-error: undefined variable 'stdenv'
-
-       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-0/pkgs/tools/misc/turbo/default.nix:41:33:
-
-           40|
-           41|     buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
-             |                                 ^
-           42|
-```
+Will there be an error reported by `nixos-rebuild` if this option is set and the admin API is disabled?  If so, I recommend enabling it by default.
