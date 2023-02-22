@@ -1,15 +1,19 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "FaustXVI" <FaustXVI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 1.1.9 -> 1.1.15
-Date: Wed, 22 Feb 2023 21:44:03 +0000
-Message-ID: <217719.c1440843906@nixpkgs.nixlore.dev>
-In-Reply-To: <217719@nixpkgs.nixlore.dev>
-References: <217719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add FaustXVI
+Date: Wed, 22 Feb 2023 21:47:23 +0000
+Message-ID: <217750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217719#issuecomment-1440843906
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217750
+X-GitHub-Login: FaustXVI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My vault opened as expected!
+###### Description of changes
+
+I am submitting some new packages in #217532
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217750
+base-commit: aff767f7eafd128672c2cfe5d33bec6d8d98e594
