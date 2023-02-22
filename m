@@ -1,15 +1,15 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Signal desktop 6.5.0 and signal desktop beta 6.6.0 beta.1
-Date: Wed, 22 Feb 2023 19:49:28 +0000
-Message-ID: <215638.c1440705327@nixpkgs.nixlore.dev>
-In-Reply-To: <215638@nixpkgs.nixlore.dev>
-References: <215638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slstatus: update to unstable-2022-12-19
+Date: Wed, 22 Feb 2023 20:33:42 +0000
+Message-ID: <216032.c1440760782@nixpkgs.nixlore.dev>
+In-Reply-To: <216032@nixpkgs.nixlore.dev>
+References: <216032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215638#issuecomment-1440705327
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216032#issuecomment-1440760782
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is someone able to fix the backport?
+Can you merge?
