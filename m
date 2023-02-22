@@ -1,44 +1,50 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxManualConfig: remove obsolete comments
-Date: Wed, 22 Feb 2023 00:09:45 +0000
-Message-ID: <217600.patch.450fe824d1e7@nixpkgs.nixlore.dev>
-In-Reply-To: <217600@nixpkgs.nixlore.dev>
-References: <217600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb: Split into tbb_2020_3 and tbb_2021_8
+Date: Wed, 22 Feb 2023 00:10:58 +0000
+Message-ID: <217585.c1439254029@nixpkgs.nixlore.dev>
+In-Reply-To: <217585@nixpkgs.nixlore.dev>
+References: <217585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217600/commits/450fe824d1e74d6d79b716aebc16658045c4de28
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217585#issuecomment-1439254029
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assuming the dead link refers to
-https://lore.kernel.org/linux-kbuild/1443741332.2730.75.camel@decadent.org.uk/
-at this point it's fairly safe to say it's not getting in, as it
-hasn't been resubmitted since 2015, and nowadays the kernel
-documentation just suggests setting KBUILD_BUILD_TIMESTAMP like we do
-here.
----
- pkgs/os-specific/linux/kernel/manual-config.nix | 2 --
- 1 file changed, 2 deletions(-)
+Result of `nixpkgs-review pr 217585` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 18c32930f368..4f79851ebd75 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -184,7 +184,6 @@ let
-           exit 1
-         fi
- 
--        # Note: we can get rid of this once http://permalink.gmane.org/gmane.linux.kbuild.devel/13800 is merged.
-         buildFlagsArray+=("KBUILD_BUILD_TIMESTAMP=$(date -u -d @$SOURCE_DATE_EPOCH)")
- 
-         cd $buildRoot
-@@ -381,7 +380,6 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.linux-kernel kernelPat
-   nativeBuildInputs = [ perl bc nettools openssl rsync gmp libmpc mpfr zstd python3Minimal ]
-       ++ optional  (stdenv.hostPlatform.linux-kernel.target == "uImage") buildPackages.ubootTools
-       ++ optional  (lib.versionOlder version "5.8") libelf
--      # Removed util-linuxMinimal since it should not be a dependency.
-       ++ optionals (lib.versionAtLeast version "4.16") [ bison flex ]
-       ++ optionals (lib.versionAtLeast version "5.2")  [ cpio pahole zlib ]
-       ++ optional  (lib.versionAtLeast version "5.8")  elfutils
+  2 packages built:
+
+- tbb_2020_3
+- tbb_2021_8
+
+Content looks good:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-217585-2]$ tree results/*
+results/tbb_2020_3
+└── lib
+    ├── libtbbmalloc_proxy.so
+    ├── libtbbmalloc_proxy.so.2
+    ├── libtbbmalloc.so
+    ├── libtbbmalloc.so.2
+    ├── libtbb.so
+    └── libtbb.so.2
+results/tbb_2021_8
+├── lib
+│   ├── libtbbmalloc_proxy.so -> libtbbmalloc_proxy.so.2
+│   ├── libtbbmalloc_proxy.so.2 -> libtbbmalloc_proxy.so.2.8
+│   ├── libtbbmalloc_proxy.so.2.8
+│   ├── libtbbmalloc.so -> libtbbmalloc.so.2
+│   ├── libtbbmalloc.so.2 -> libtbbmalloc.so.2.8
+│   ├── libtbbmalloc.so.2.8
+│   ├── libtbb.so -> libtbb.so.12
+│   ├── libtbb.so.12 -> libtbb.so.12.8
+│   └── libtbb.so.12.8
+└── share
+    └── doc
+        └── TBB
+            └── README.md
+
+4 directories, 10 files
+```
