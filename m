@@ -1,40 +1,57 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-22.11] citrix_workspace: 22.12.0 -> 23.02.0
-Date: Wed, 22 Feb 2023 13:04:48 +0000
-Message-ID: <217686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] citrix_workspace: 22.12.0 -> 23.02.0
+Date: Wed, 22 Feb 2023 13:04:49 +0000
+Message-ID: <217686.patch.a92c24aab734@nixpkgs.nixlore.dev>
+In-Reply-To: <217686@nixpkgs.nixlore.dev>
+References: <217686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217686/commits/a92c24aab734cc03fdeadb61df7fc1d935437049
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Backport of https://github.com/NixOS/nixpkgs/pull/217281
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 68f80b556e2c05dc8fe44bb59a8fae2c627c74f1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217686
-base-commit: 2dc8a48c5b96871e64ede71e387d60204cde16ae
+ .../networking/remote/citrix-workspace/sources.nix    | 11 +++++++++++
+ pkgs/top-level/all-packages.nix                       |  3 ++-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/remote/citrix-workspace/sources.nix b/pkgs/applications/networking/remote/citrix-workspace/sources.nix
+index c84f157ba5e8..d0392a201239 100644
+--- a/pkgs/applications/networking/remote/citrix-workspace/sources.nix
++++ b/pkgs/applications/networking/remote/citrix-workspace/sources.nix
+@@ -109,6 +109,17 @@ let
+       x86hash   = "b73f90fe51bbb7391c188a394ea614b67f128ed0d9481bd7824cbcadc0338dae";
+       x64suffix = "12";
+       x86suffix = "12";
++      homepage  = "https://www.citrix.com/downloads/workspace-app/legacy-workspace-app-for-linux/workspace-app-for-linux-latest5.html";
++    };
++
++    "23.02.0" = {
++      major     = "23";
++      minor     = "2";
++      patch     = "0";
++      x64hash   = "d0030a4782ba4b2628139635a12a7de044a4eb36906ef1eadb05b6ea77c1a7bc";
++      x86hash   = "39228fc8dd69adca4e56991c1ebc0832fec183c3ab5abd2d65c66b39b634391b";
++      x64suffix = "10";
++      x86suffix = "10";
+       homepage  = "https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html";
+     };
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0a789c4f8540..7615310274f3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5368,8 +5368,9 @@ with pkgs;
+     citrix_workspace_22_05_0
+     citrix_workspace_22_07_0
+     citrix_workspace_22_12_0
++    citrix_workspace_23_02_0
+   ;
+-  citrix_workspace = citrix_workspace_22_12_0;
++  citrix_workspace = citrix_workspace_23_02_0;
+ 
+   cmigemo = callPackage ../tools/text/cmigemo { };
+ 
