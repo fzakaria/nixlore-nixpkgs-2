@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.beautifulsoup4: 4.11.1 -> 4.11.2
-Date: Wed, 22 Feb 2023 16:01:50 +0000
-Message-ID: <217708.c1440311199@nixpkgs.nixlore.dev>
-In-Reply-To: <217708@nixpkgs.nixlore.dev>
-References: <217708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unifi7: 7.3.76 -> 7.3.83
+Date: Wed, 22 Feb 2023 16:04:18 +0000
+Message-ID: <217576.c1440315327@nixpkgs.nixlore.dev>
+In-Reply-To: <217576@nixpkgs.nixlore.dev>
+References: <217576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217708#issuecomment-1440311199
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217576#issuecomment-1440315327
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.beautifulsoup4 python311Packages.beautifulsoup4 archivy flexget python311Packages.sanic
+ah, well. we've been assuming you'd have tested these in your own setups ... :sweat_smile: though tbh we're currently rather inclined towards also ditching unifi and flashing our UAPs with openwrt instead.
+
+going to leave open some longer then until we have some more reports about problems (or lack thereof)
