@@ -1,45 +1,50 @@
 From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vim-utils: remove vim-addon-manager support
-Date: Tue, 21 Feb 2023 23:43:12 +0000
-Message-ID: <179039.c1439233839@nixpkgs.nixlore.dev>
+Date: Wed, 22 Feb 2023 08:37:16 +0000
+Message-ID: <179039.c1439624769@nixpkgs.nixlore.dev>
 In-Reply-To: <179039@nixpkgs.nixlore.dev>
 References: <179039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179039#issuecomment-1439233839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179039#issuecomment-1439624769
 X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW: I recently updated vim-addon-manager to allow loading plugin/*.lua code at runtime after startup. Works great :) VAM is simple. It allows defining a function where plugins are found. And it allows giving plugins a name. So you can install by name or by github:name/foo  and you can use VAMActivate at any time startup or lazily after having started up. The only problem is that it doesn't install in parallel.
-I can keep private matches.
-VAM despite having been influenced by nix it never took off.
+The minmial plugin support for to support loading plugins is 1) set runtime path (For startup activation) 2) glob -> source for activation after startup. The glob lines in vim-addon-manager can be found easily. And :helptags is important for documentation (must be run at installation ?). That's all I know which is needed basically.
 
-But the questions are somewhat different I have. What's the best way to manage Vim on windows without Nix :-)
+There is another case for lazy activating plugins: Its snippets. Sometimes depending on template engine you use you might want to use and activate different snippet files. That's something which can be done by rtp or by the addon manager cause many engines just look at &rtp and add /snippets.
 
-The reason why VAM was cool in the past was allowing to activate stuff as needed at runtime.
-So if you had bad written time consuming plugins they only slowed startup down when you needed them.
+And the question would be how shoud a user be able to activate a referenced plugins installed to store without having to type /nix/store/... ? use github:foo/bar like syntax or even what VAM provides -> name rewriting :)
 
-And that feature still works and also works with neovim and lua files now.
+But is it a use case worth taking care of ?
 
-But what plugins are that slow today and still in use ?
+So the minimal VIML or lua code to make this all work can be looked up at VAM handling RTP.
+Its also about adding the after/* directories lateer. So its like 20 lines which can be implemented in both viml and lua to have a 'nix' version of a manager to be good enough.
 
-So what's the minimal plugin manager ? Why use one at all ? Why not just set runtimepath and be done then?
+The big question is: Is it worth having aliases for cases like snippets. Are there cases you activate code at runtime and how do you as user want to call it.
 
-What I enjoyed was being able to install by name without having to lookup url cause VAM gets vim-pi which translates names to known github urls (which is biased maybe hard to maintain)
+And I totally kinda agree that how managers handle post installation hooks (each in his own way) is kinda complicated. And that YCM on Windows eventually requires to be recompiled for each virtual env (?) is yet another story. Does it apply to Linux as well ? .. and ...
 
-Whats left eventually is mappings. Activate plugins and mappings only when you need.
+I feel its not about VAM. Its more about discussing what features are worth preserving / keeping rather than dropping/adding one addon manager.
 
-So the only main use case which is left is like activating vim-addon-sql to run sql queries but had autoload UI
-so it was more about the completion overwrite. 
+https://github.com/MarcWeber/vim-addon-manager/blob/master/autoload/vam.vim#L315
+https://github.com/MarcWeber/vim-addon-manager/blob/master/autoload/vam.vim#L422
+https://github.com/MarcWeber/vim-addon-manager/blob/master/autoload/vam.vim#L435
 
-Back to you: Do you have use cases for loading plugins at runtime ?
+Are the most relevant lines to reimplement a nix-vim-plugin manager stripped down to the bare minimum. So its less than 25 lines probably.
 
-I will / can keep vam as private patch. Don't worry about me.
+Additionally to that VAM maps a plugin name to a file location to find out whether it exists.
+So it calls a function which can look up multiple destitanions like ~/vim then dictionary telling about /nix/* locations if all files (ask to) install.
 
-Now I have tons of small plugins where I use VAM to activate the others.
-because there is lack of alterantives. like cmp-tsserver activates my-cmp-mappings.
+So what's important to me is
+1) be able to give VIM a name because my settings are not what others are used to
+2) eventually being able to allow additional  stuff in ~/.vimrc or ~/.vimrc-name
+3) eventually being able to load lazily (how to name plugins)
+4) Sometimes being able to overwrite (cause nixos-rebuild could take more time or be not possible)
 
-So I use it as modular sharable vimrc snippets today I can activate by name at runtime.
-But its me only and somewhat personal.
+And VIM kinda allows all. But  I agree that the minimal features and the extended features
+eventually could be split into 2 pieces. Currently its close by having separate files to be autoloaded as needed.
+
+There could be some more cases. Like opening .nim files with Vim says its filetype is .conf. Even for .ts I didn't get typescript. So if you want to change Vim's behavior for filetypes cause the extension is used by multiple languages doing so in a local vimrc (eg vim-addon-local-vimrc) or at runtime eg using VAMActivate might be helpful to some.
