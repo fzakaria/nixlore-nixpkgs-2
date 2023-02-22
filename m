@@ -1,41 +1,44 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxManualConfig: remove obsolete comments
-Date: Wed, 22 Feb 2023 00:09:44 +0000
-Message-ID: <217600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxManualConfig: remove obsolete comments
+Date: Wed, 22 Feb 2023 00:09:45 +0000
+Message-ID: <217600.patch.450fe824d1e7@nixpkgs.nixlore.dev>
+In-Reply-To: <217600@nixpkgs.nixlore.dev>
+References: <217600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217600/commits/450fe824d1e74d6d79b716aebc16658045c4de28
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Assuming the dead link refers to
-https://lore.kernel.org/linux-kbuild/1443741332.2730.75.camel@decadent.org.uk/ at this point it's fairly safe to say it's not getting in, as it hasn't been resubmitted since 2015, and nowadays the kernel documentation just suggests setting KBUILD_BUILD_TIMESTAMP like we do here.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://lore.kernel.org/linux-kbuild/1443741332.2730.75.camel@decadent.org.uk/
+at this point it's fairly safe to say it's not getting in, as it
+hasn't been resubmitted since 2015, and nowadays the kernel
+documentation just suggests setting KBUILD_BUILD_TIMESTAMP like we do
+here.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217600
-base-commit: a13cd94b7be5d1aefc8e8dbf40e81497a58e521e
+ pkgs/os-specific/linux/kernel/manual-config.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 18c32930f368..4f79851ebd75 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -184,7 +184,6 @@ let
+           exit 1
+         fi
+ 
+-        # Note: we can get rid of this once http://permalink.gmane.org/gmane.linux.kbuild.devel/13800 is merged.
+         buildFlagsArray+=("KBUILD_BUILD_TIMESTAMP=$(date -u -d @$SOURCE_DATE_EPOCH)")
+ 
+         cd $buildRoot
+@@ -381,7 +380,6 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.linux-kernel kernelPat
+   nativeBuildInputs = [ perl bc nettools openssl rsync gmp libmpc mpfr zstd python3Minimal ]
+       ++ optional  (stdenv.hostPlatform.linux-kernel.target == "uImage") buildPackages.ubootTools
+       ++ optional  (lib.versionOlder version "5.8") libelf
+-      # Removed util-linuxMinimal since it should not be a dependency.
+       ++ optionals (lib.versionAtLeast version "4.16") [ bison flex ]
+       ++ optionals (lib.versionAtLeast version "5.2")  [ cpio pahole zlib ]
+       ++ optional  (lib.versionAtLeast version "5.8")  elfutils
