@@ -1,19 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mandoc: change OSNAME to Nixpkgs to match groff
-Date: Wed, 22 Feb 2023 15:40:33 +0000
-Message-ID: <217705.r1309535619@nixpkgs.nixlore.dev>
-In-Reply-To: <217705@nixpkgs.nixlore.dev>
-References: <217705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.1.5 -> 1.1.6
+Date: Wed, 22 Feb 2023 15:45:29 +0000
+Message-ID: <217627.r1309549117@nixpkgs.nixlore.dev>
+In-Reply-To: <217627@nixpkgs.nixlore.dev>
+References: <217627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217705#pullrequestreview-1309535619
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217627#pullrequestreview-1309549117
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-looks good. we'd prefer to keep the nixos-specific manpages at saying they're for nixos, but we're fine having it either way as long as it's consistent.
-
-Reviewed-by: pennae <pennae@users.noreply.github.com>
+Reviewed-by: ocfox <ocfox@users.noreply.github.com>
