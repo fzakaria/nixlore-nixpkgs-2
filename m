@@ -1,43 +1,41 @@
-From: "Philipp Bartsch" <phil@grmr.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] binwalk: 2.3.3 -> 2.3.4
-Date: Wed, 22 Feb 2023 00:51:16 +0000
-Message-ID: <217603.patch.ac368952ba53@nixpkgs.nixlore.dev>
-In-Reply-To: <217603@nixpkgs.nixlore.dev>
-References: <217603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.nextcord: 2.3.3 -> 2.4.0
+Date: Wed, 22 Feb 2023 00:56:09 +0000
+Message-ID: <217604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217603/commits/ac368952ba53d7d6464801221a00555b801ba423
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217604
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-4510
+###### Description of changes
+Diff: https://github.com/nextcord/nextcord/compare/refs/tags/v2.3.3...v2.4.0
 
-The release fixes a PFS directory traversal / code execution bug. Credit: Quentin Kaiser.
+Changelog: https://github.com/nextcord/nextcord/blob/refs/tags/v2.4.0/docs/whats_new.rst
 
-(cherry picked from commit 89d7cda873b6399c15a0cea3028abd02e5ef387c)
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/binwalk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/binwalk/default.nix b/pkgs/development/python-modules/binwalk/default.nix
-index a63df0d7d399..dc3da259a271 100644
---- a/pkgs/development/python-modules/binwalk/default.nix
-+++ b/pkgs/development/python-modules/binwalk/default.nix
-@@ -22,13 +22,13 @@
- 
- buildPythonPackage rec {
-   pname = "binwalk${lib.optionalString visualizationSupport "-full"}";
--  version = "2.3.3";
-+  version = "2.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "ReFirmLabs";
-     repo = "binwalk";
-     rev = "v${version}";
--    sha256 = "0phqyqv34vhh80dgipiggs4n3iq2vfjk9ywx2c5d8g61vzgbd2g8";
-+    sha256 = "sha256-hlPbzqGRSXcIqlI+SNKq37CnnHd1IoMBNSjhyeAM1TE=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/217604
+base-commit: 40dbea7885f2aa3c996fa5681df00bd24ea67097
