@@ -1,13 +1,13 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] radare2.plugins.r2ghidra: init at 5.8.2
-Date: Wed, 22 Feb 2023 06:19:56 +0000
-Message-ID: <213388.closed.1677046796@nixpkgs.nixlore.dev>
-In-Reply-To: <213388@nixpkgs.nixlore.dev>
-References: <213388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] please ignore: sanity check for #213096
+Date: Wed, 22 Feb 2023 06:23:44 +0000
+Message-ID: <213146.closed.1677047024@nixpkgs.nixlore.dev>
+In-Reply-To: <213146@nixpkgs.nixlore.dev>
+References: <213146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213388
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213146
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
