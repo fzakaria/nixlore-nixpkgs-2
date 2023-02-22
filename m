@@ -1,56 +1,19 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaFlags: rewrite to capture all architectures and fix NixOS#215436
-Date: Wed, 22 Feb 2023 21:05:16 +0000
-Message-ID: <217367.c1440795366@nixpkgs.nixlore.dev>
-In-Reply-To: <217367@nixpkgs.nixlore.dev>
-References: <217367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblc3: 1.0.1 -> 1.0.2
+Date: Wed, 22 Feb 2023 22:16:13 +0000
+Message-ID: <217485.r1310357225@nixpkgs.nixlore.dev>
+In-Reply-To: <217485@nixpkgs.nixlore.dev>
+References: <217485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217367#issuecomment-1440795366
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217485#pullrequestreview-1310357225
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217367` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages marked as broken and skipped:
+Builds & pipewire picks it up fine
 
-- python310Packages.distrax
-- python310Packages.mask-rcnn
-- python310Packages.optuna
-- python310Packages.rl-coach
-- python310Packages.rlax
-
-  7 packages failed to build:
-
-- python310Packages.dalle-mini
-- python310Packages.dm-sonnet
-- python310Packages.elegy
-- python310Packages.scikit-tda
-- python310Packages.tensorflow-datasets
-- python310Packages.tensorflowWithCuda
-- python310Packages.treex
-
-  20 packages built:
-
-- gpt2tc
-- libtensorflow
-- magma (magma-cuda)
-- python310Packages.baselines
-- python310Packages.edward
-- python310Packages.flax
-- python310Packages.gpt-2-simple
-- python310Packages.jaxlibWithCuda
-- python310Packages.n3fit
-- python310Packages.pot
-- python310Packages.pymanopt
-- python310Packages.tensorflow (python310Packages.tensorflow-build ,python310Packages.tensorflowWithoutCuda)
-- python310Packages.tensorflow-probability
-- python310Packages.tflearn
-- python310Packages.torchWithCuda
-- python310Packages.trfl
-- python310Packages.umap-learn
-- python310Packages.vqgan-jax
-- python311Packages.jaxlibWithCuda
-- tts
+Reviewed-by: jansol <jansol@users.noreply.github.com>
