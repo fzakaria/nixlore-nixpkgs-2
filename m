@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkShell: set preferLocalBuild by default
-Date: Wed, 22 Feb 2023 13:23:31 +0000
-Message-ID: <217663.r1309235820@nixpkgs.nixlore.dev>
-In-Reply-To: <217663@nixpkgs.nixlore.dev>
-References: <217663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbls: 1.62.0 -> 1.62.1
+Date: Wed, 22 Feb 2023 13:25:38 +0000
+Message-ID: <217675.merged.1677072338@nixpkgs.nixlore.dev>
+In-Reply-To: <217675@nixpkgs.nixlore.dev>
+References: <217675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217663#pullrequestreview-1309235820
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217675
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Merged into master as 26b912c363fb23ca83a56876415ebb6530e00fa7.
