@@ -1,19 +1,24 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] aishell: add new package
-Date: Wed, 22 Feb 2023 03:07:32 +0000
-Message-ID: <217609.r1308452781@nixpkgs.nixlore.dev>
-In-Reply-To: <217609@nixpkgs.nixlore.dev>
-References: <217609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pysnmp-pyasn1: 1.1.2 -> 1.1.3
+Date: Wed, 22 Feb 2023 03:10:04 +0000
+Message-ID: <217595.rc1113781261@nixpkgs.nixlore.dev>
+In-Reply-To: <217595.patch.6581ed578a89@nixpkgs.nixlore.dev>
+References: <217595@nixpkgs.nixlore.dev> <217595.patch.6581ed578a89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217609#pullrequestreview-1308452781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217595#discussion_r1113781261
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/pysnmp-pyasn1/default.nix b/pkgs/development/python-modules/pysnmp-pyasn1/default.nix
+> @@ -35,6 +35,7 @@ buildPythonPackage rec {
+>    meta = with lib; {
+>      description = "Python ASN.1 encoder and decoder";
+>      homepage = "https://github.com/pysnmp/pyasn1";
+> +    changelog = "https://github.com/pysnmp/pyasn1/releases/tag/v${version}";
 
-This is not a Python module and should thus be moved to somewhere under `pkgs/tools` and called from `pkgs/top-level/all-packages.nix`.
-
-Please specify `format`, use `fetchFromGitHub`, and don't forget to add `propagatedBuildInputs`.
+```suggestion
+```
+It's useless cause it isn't kept up to date.
