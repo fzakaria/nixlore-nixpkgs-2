@@ -1,36 +1,80 @@
 From: "Connor Brewster" <cbrewster@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add cbrewster
-Date: Wed, 22 Feb 2023 05:21:53 +0000
-Message-ID: <217625.patch.d2ae4065e505@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nsc: init at 2.7.6
+Date: Wed, 22 Feb 2023 05:21:54 +0000
+Message-ID: <217625.patch.4724b4d3e34c@nixpkgs.nixlore.dev>
 In-Reply-To: <217625@nixpkgs.nixlore.dev>
 References: <217625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217625/commits/d2ae4065e505a3f386902e8c14f5b74a683eeb5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217625/commits/4724b4d3e34c83e6d445be0311e2f4a605df12bb
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4624ec9f3e4280d2e052cfbbe2e18fb681424414)
+(cherry picked from commit d897ab40f2280be2f625780909110f6ec8b238c1)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/system/nsc/default.nix | 40 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/tools/system/nsc/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 36e7a6bf9148..b8cb96f06cb4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2315,6 +2315,12 @@
-     githubId = 3471749;
-     name = "Claudio Bley";
-   };
-+  cbrewster = {
-+    email = "cbrewster@hey.com";
-+    github = "cbrewster";
-+    githubId = 9086315;
-+    name = "Connor Brewster";
+diff --git a/pkgs/tools/system/nsc/default.nix b/pkgs/tools/system/nsc/default.nix
+new file mode 100644
+index 000000000000..69f16d65c576
+--- /dev/null
++++ b/pkgs/tools/system/nsc/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, stdenv
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "nsc";
++  version = "2.7.6";
++
++  src = fetchFromGitHub {
++    owner = "nats-io";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-aieUCQ5JVJQs4RoTGaXwfTv3xC1ozSsQyfCLsD245go=";
 +  };
-   cburstedde = {
-     email = "burstedde@ins.uni-bonn.de";
-     github = "cburstedde";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=v${version}"
++    "-X main.builtBy=nixpkgs"
++  ];
++
++  vendorHash = "sha256-gDwppx0ORG+pXzTdGtUVbiFyTD/P7avt+/V89Gl0QYY=";
++
++  preCheck = ''
++    # Tests attempt to write to the home directory.
++    export HOME=$(mktemp -d)
++  '';
++
++  meta = {
++    description = "A tool for creating NATS account and user access configurations";
++    homepage = "https://github.com/nats-io/nsc";
++    license = with lib.licenses; [ asl20 ];
++    maintainers = with lib.maintainers; [ cbrewster ];
++    mainProgram = "nsc";
++    broken = stdenv.isDarwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 43c8d4c3c6cd..0a789c4f8540 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8754,6 +8754,8 @@ with pkgs;
+ 
+   natscli = callPackage ../tools/system/natscli { };
+ 
++  nsc = callPackage ../tools/system/nsc { };
++
+   nbench = callPackage ../tools/misc/nbench { };
+ 
+   nbtscanner = callPackage ../tools/security/nbtscanner {
