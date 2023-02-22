@@ -1,41 +1,51 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/4]_gimp:_2.10.32_=E2=86=92_2.10.34?=
-Date: Wed, 22 Feb 2023 21:10:41 +0000
-Message-ID: <217742@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/4]_gegl:_0.4.40_=E2=86=92_0.4.42?=
+Date: Wed, 22 Feb 2023 21:10:42 +0000
+Message-ID: <217742.patch.42b493832136@nixpkgs.nixlore.dev>
+In-Reply-To: <217742@nixpkgs.nixlore.dev>
+References: <217742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217742/commits/42b493832136bbbd3d826475759a7fedb9f496ea
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://www.gimp.org/news/2023/02/27/gimp-2-10-34-released/
-https://gitlab.gnome.org/GNOME/gimp/-/compare/GIMP_2_10_32...GIMP_2_10_34
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.gnome.org/GNOME/gegl/-/compare/GEGL_0_4_40...GEGL_0_4_42
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217742
-base-commit: f82bdfb050401cf850805eb3f630115f217cdcce
+ pkgs/development/libraries/gegl/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/gegl/default.nix b/pkgs/development/libraries/gegl/default.nix
+index 5400c1de5927..9fadfe0eb991 100644
+--- a/pkgs/development/libraries/gegl/default.nix
++++ b/pkgs/development/libraries/gegl/default.nix
+@@ -37,25 +37,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gegl";
+-  version = "0.4.40";
++  version = "0.4.42";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+   outputBin = "dev";
+ 
+   src = fetchurl {
+     url = "https://download.gimp.org/pub/gegl/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "zd6A0VpJ2rmmFO+Y+ATIzm5M/hM5o8JAw08/tFQ2uF0=";
++    sha256 = "q6g6DLqmxW7cKeoi8ugXKVClO5bapRWSCD1ZIivd4C0=";
+   };
+ 
+-  patches = [
+-    (fetchurl {
+-      name = "libraw.patch";
+-      url = "https://src.fedoraproject.org/cgit/rpms/gegl04.git/plain/"
+-          + "libraw.patch?id=5efd0c16a7b0e73abcaecc48af544ef027f4531b";
+-      hash = "sha256-ZgVigN1T7JmeBMwSdBsMsmXx0h7UW4Ft9HlSqeB0se8=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     pkg-config
+     gettext
