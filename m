@@ -1,27 +1,19 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.radian: init at 0.6.4 and provide radianWrapper
-Date: Wed, 22 Feb 2023 06:05:55 +0000
-Message-ID: <217517.rc1113873514@nixpkgs.nixlore.dev>
-In-Reply-To: <217517.rc1113798595@nixpkgs.nixlore.dev>
-References: <217517@nixpkgs.nixlore.dev> <217517.rc1113798595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeflate: 1.8 -> 1.17; use cmake, add pkg-config
+Date: Wed, 22 Feb 2023 06:08:04 +0000
+Message-ID: <217524.c1439487428@nixpkgs.nixlore.dev>
+In-Reply-To: <217524@nixpkgs.nixlore.dev>
+References: <217524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217517#discussion_r1113873514
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217524#issuecomment-1439487428
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rchitect/default.nix b/pkgs/development/python-modules/rchitect/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    pytest
-> +    pytest-mock
-> +    R
-> +  ];
-> +
-> +  checkPhase = ''
-> +    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:${pkgs.R}/lib/R/lib
-> +    pytest
+Also please add `outputs = [ "out" "dev" "lib" ];`
 
-This won't work. `pytestCheckHook` does not pass `LD_LIBRARY_PATH` to `pytest`. `pytest` has to be called directly through `checkPhase` for this to work.
+For some reason, `nixpkgs-review pr 217524` failed for me with error on some unrelated package, but I checked out your commit and it builds fine for me, both static and dynamtic version. I don't think I have proper approve button, but clicked on emoji, fwiw.
+
+Don't have merge rights myself.
