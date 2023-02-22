@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yadm: 3.2.1 -> 3.2.2
-Date: Wed, 22 Feb 2023 14:01:24 +0000
-Message-ID: <217692.patch.ec438cd68769@nixpkgs.nixlore.dev>
-In-Reply-To: <217692@nixpkgs.nixlore.dev>
-References: <217692@nixpkgs.nixlore.dev>
+Subject: Package request: playwright test
+Date: Wed, 22 Feb 2023 14:05:16 +0000
+Message-ID: <217693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217692/commits/ec438cd68769862021dd13bb64ec38b7094b1009
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217693
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/yadm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/version-management/yadm/default.nix b/pkgs/applications/version-management/yadm/default.nix
-index 32c2e14da1cf..73a2035c31fb 100644
---- a/pkgs/applications/version-management/yadm/default.nix
-+++ b/pkgs/applications/version-management/yadm/default.nix
-@@ -29,7 +29,7 @@ to support their use in yadm.
- 
- resholve.mkDerivation rec {
-   pname = "yadm";
--  version = "3.2.1";
-+  version = "3.2.2";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -37,7 +37,7 @@ resholve.mkDerivation rec {
-     owner  = "TheLocehiliosan";
-     repo   = "yadm";
-     rev    = version;
--    hash   = "sha256:0h3gxhdf32g21xx9si0lv0sa4ipb1k0n5qpln0w2vipvfgakn5mn";
-+    hash   = "sha256-GcuqMlE8oef9+LIqKoCotktU7GcgPBE9CTVrZ8bKhv4=";
-   };
- 
-   dontConfigure = true;
+The request is not necessarily to package this for nixpkgs but if anyone has already done it so that I can steal the derivation. I think the probability is high considering the recent hype around playwright (there was also a post on this yesterday  https://discourse.nixos.org/t/running-playwright-tests/25655/2).
+
+I am trying to help a coworker run "playwright test" but I dont know much about playwright or node. The executable brought by `nix shell nixpkgs#playwright` doesn't provide it and it's a python one. 
+Seems like the "true" playwright is in typescript https://github.com/microsoft/playwright and the test command is provided by a submodule @playwright/test . At some point I managed to make it work with node2nix on that last repo but it might have been a fluke since once I started calling the derivation from a flake, it tried to reach out to the network.
+
+**Metadata**
+
+* homepage URL:  https://github.com/microsoft/playwright
+* source URL:  https://github.com/microsoft/playwright
+* license: apache 2
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/217693
