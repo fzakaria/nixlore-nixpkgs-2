@@ -1,31 +1,18 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/alps: fix embarrasing typo
-Date: Wed, 22 Feb 2023 19:42:04 +0000
-Message-ID: <217730.patch.64be5cc145d5@nixpkgs.nixlore.dev>
-In-Reply-To: <217730@nixpkgs.nixlore.dev>
-References: <217730@nixpkgs.nixlore.dev>
+Subject: Re: github-runner 404
+Date: Wed, 22 Feb 2023 19:44:30 +0000
+Message-ID: <217721.c1440699646@nixpkgs.nixlore.dev>
+In-Reply-To: <217721@nixpkgs.nixlore.dev>
+References: <217721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217730/commits/64be5cc145d54b9d50cd61623daa9ec7a3d4e4b5
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217721#issuecomment-1440699646
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/alps.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Works for me on the latest unstable, d0d55259081f0b97c828f38559cad899d351cad1
 
-diff --git a/nixos/modules/services/web-apps/alps.nix b/nixos/modules/services/web-apps/alps.nix
-index 1a58df2da1d2..05fb676102df 100644
---- a/nixos/modules/services/web-apps/alps.nix
-+++ b/nixos/modules/services/web-apps/alps.nix
-@@ -84,7 +84,7 @@ in {
-         "-addr" "${cfg.bindIP}:${toString cfg.port}"
-         "-theme" "${cfg.theme}"
-         "imaps://${cfg.imaps.host}:${toString cfg.imaps.port}"
--        "smpts://${cfg.smtps.host}:${toString cfg.smtps.port}"
-+        "smtps://${cfg.smtps.host}:${toString cfg.smtps.port}"
-       ];
-     };
-   };
+* What is the commit hash of your unstable channel?
+* Is this an enterprise setup behind a proxy?
