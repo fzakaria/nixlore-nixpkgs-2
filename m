@@ -1,55 +1,41 @@
-From: "NelsonJeppesen" <NelsonJeppesen@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: helmfile version set to 0.0.0-dev
-Date: Tue, 21 Feb 2023 23:54:47 +0000
-Message-ID: <217592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metadata-cleaner: 2.4.0 -> 2.5.0
+Date: Wed, 22 Feb 2023 00:00:35 +0000
+Message-ID: <217593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217592
-X-GitHub-Login: NelsonJeppesen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217593
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`helmfile` reports the wrong version
+###### Description of changes
+Diff: https://gitlab.com/rmnvgr/metadata-cleaner/-/compare/v2.4.0...v2.5.0
 
-```
-❯ nix-shell -p helmfile -I nixpkgs=/nix/var/nix/profiles/per-user/nelson/channels/nixos-unstable --run 'helmfile --version'
-helmfile version 0.0.0-dev
-```
+Changelog: https://gitlab.com/rmnvgr/metadata-cleaner/-/blob/v2.5.0/CHANGELOG.md
 
-This is a problem because it causes issues with `helmfile.lock` file
+###### Things done
 
-e.g. 
-```
-helmfile deps
-```
-```
-$ git diff
-+++ b/namespaces/kube-system/helmfile.lock
-@@ -1,10 +1,10 @@
--version: 0.145.2
-+version: 0.0.0-dev
-...
-```
-
-### Steps To Reproduce
-1. install `helmfile` from `unstable`
-2. observe the version number is wrong 
-
-### Expected behavior
-1. the version should be set using the git version tag
-
-### Additional context
-The version path changed from
-```github.com/helmfile/helmfile/pkg/app/version.Version```
-to
-```go.szostok.io/version.version```
-in commit
-https://github.com/helmfile/helmfile/pull/412/commits/8e45843aa651bcad833221d3984bb598e9fd0f34
-
-### Notify maintainers
-@yurrriq
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/217592
+GitHub: https://github.com/NixOS/nixpkgs/pull/217593
+base-commit: 8260d35eb9212c4803a3c612a9f7e29c3434fde2
