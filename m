@@ -1,39 +1,108 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yosys: 0.25 -> 0.26
-Date: Wed, 22 Feb 2023 15:07:07 +0000
-Message-ID: <217702.patch.ee1ea62bd33c@nixpkgs.nixlore.dev>
-In-Reply-To: <217702@nixpkgs.nixlore.dev>
-References: <217702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma: 5.27.0 -> 5.27.1
+Date: Wed, 22 Feb 2023 15:11:02 +0000
+Message-ID: <217700.c1440227460@nixpkgs.nixlore.dev>
+In-Reply-To: <217700@nixpkgs.nixlore.dev>
+References: <217700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217702/commits/ee1ea62bd33c83b274b021d66d0402599d72c7e4
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217700#issuecomment-1440227460
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/YosysHQ/yosys/releases/tag/yosys-0.26
----
- pkgs/development/compilers/yosys/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 217700` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
-index e1c035745f70..dfe5152993f3 100644
---- a/pkgs/development/compilers/yosys/default.nix
-+++ b/pkgs/development/compilers/yosys/default.nix
-@@ -71,13 +71,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname   = "yosys";
--  version = "0.25";
-+  version = "0.26";
- 
-   src = fetchFromGitHub {
-     owner = "YosysHQ";
-     repo  = "yosys";
-     rev   = "${pname}-${version}";
--    hash  = "sha256-hOuuKvT6ZM7G0HTGtVeEHHfJWqwUinD+DxT3r0CQZH0=";
-+    hash  = "sha256-0xV+323YTK+VhnD05SmvGv8uT4TzqA9IZ/iKl1as1Kc=";
-   };
- 
-   enableParallelBuilding = true;
+  90 packages built:
+
+- breath-theme
+- digikam
+- goverlay
+- haruna
+- kde-rounded-corners
+- libsForQt5.applet-window-buttons
+- libsForQt5.aura-browser
+- libsForQt5.bismuth
+- libsForQt5.bluedevil
+- libsForQt5.breeze-grub
+- libsForQt5.breeze-gtk
+- libsForQt5.breeze-plymouth
+- libsForQt5.breeze-qt5
+- libsForQt5.buho
+- libsForQt5.clip
+- libsForQt5.communicator
+- libsForQt5.discover
+- libsForQt5.flatpak-kcm
+- libsForQt5.kactivitymanagerd
+- libsForQt5.kde-cli-tools
+- libsForQt5.kde-gtk-config
+- libsForQt5.kde2-decoration
+- libsForQt5.kdecoration
+- libsForQt5.kdenlive
+- libsForQt5.kdeplasma-addons
+- libsForQt5.kdev-php
+- libsForQt5.kdev-python
+- libsForQt5.kdevelop
+- libsForQt5.kdevelop-unwrapped
+- libsForQt5.kgamma5
+- libsForQt5.khotkeys
+- libsForQt5.kinfocenter
+- libsForQt5.kmenuedit
+- libsForQt5.kpipewire
+- libsForQt5.krohnkite
+- libsForQt5.kscreen
+- libsForQt5.kscreenlocker
+- libsForQt5.ksshaskpass
+- libsForQt5.ksystemstats
+- libsForQt5.kwallet-pam
+- libsForQt5.kwayland-integration
+- libsForQt5.kwin
+- libsForQt5.kwin-dynamic-workspaces
+- libsForQt5.kwin-tiling
+- libsForQt5.kwrited
+- libsForQt5.kzones
+- libsForQt5.layer-shell-qt
+- libsForQt5.libkscreen
+- libsForQt5.libksysguard
+- libsForQt5.lightly
+- libsForQt5.milou
+- libsForQt5.nota
+- libsForQt5.oxygen
+- libsForQt5.oxygen-sounds
+- libsForQt5.parachute
+- libsForQt5.pix
+- libsForQt5.plank-player
+- libsForQt5.plasma-bigscreen
+- libsForQt5.plasma-browser-integration
+- libsForQt5.plasma-desktop
+- libsForQt5.plasma-disks
+- libsForQt5.plasma-integration
+- libsForQt5.plasma-mobile
+- libsForQt5.plasma-nano
+- libsForQt5.plasma-nm
+- libsForQt5.plasma-pa
+- libsForQt5.plasma-remotecontrollers
+- libsForQt5.plasma-sdk
+- libsForQt5.plasma-systemmonitor
+- libsForQt5.plasma-thunderbolt
+- libsForQt5.plasma-vault
+- libsForQt5.plasma-welcome
+- libsForQt5.plasma-workspace
+- libsForQt5.plasma-workspace-wallpapers
+- libsForQt5.polkit-kde-agent
+- libsForQt5.powerdevil
+- libsForQt5.qqc2-breeze-style
+- libsForQt5.sddm-kcm
+- libsForQt5.shelf
+- libsForQt5.spectacle
+- libsForQt5.systemsettings
+- libsForQt5.vvave
+- libsForQt5.xdg-desktop-portal-kde
+- lightly-qt
+- lxqt.lxqt-config
+- material-kwin-decoration
+- maui-shell
+- plasma-applet-volumewin7mixer
+- sierra-breeze-enhanced
+- wacomtablet
