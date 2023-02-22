@@ -1,15 +1,17 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "cbrewster" <cbrewster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update ExprTk to tag 0.0.2
-Date: Wed, 22 Feb 2023 05:39:03 +0000
-Message-ID: <217617.c1439468288@nixpkgs.nixlore.dev>
-In-Reply-To: <217617@nixpkgs.nixlore.dev>
-References: <217617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] nsc: init at 2.7.6
+Date: Wed, 22 Feb 2023 05:41:14 +0000
+Message-ID: <217625.r1308558404@nixpkgs.nixlore.dev>
+In-Reply-To: <217625@nixpkgs.nixlore.dev>
+References: <217625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217617#issuecomment-1439468288
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217625#pullrequestreview-1308558404
+X-GitHub-Login: cbrewster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently not at my PC so I can't build it, I will review soon!
+Approved.
+
+Reviewed-by: cbrewster <cbrewster@users.noreply.github.com>
