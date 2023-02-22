@@ -1,23 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "harvidsen" <harvidsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] 7zz: cross-compile for mingw
-Date: Wed, 22 Feb 2023 09:22:12 +0000
-Message-ID: <217472.rc1114049006@nixpkgs.nixlore.dev>
-In-Reply-To: <217472.rc1113237608@nixpkgs.nixlore.dev>
-References: <217472@nixpkgs.nixlore.dev> <217472.rc1113237608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oracledb: init at 1.2.2
+Date: Wed, 22 Feb 2023 09:39:29 +0000
+Message-ID: <217491.rc1114069936@nixpkgs.nixlore.dev>
+In-Reply-To: <217491.rc1113794450@nixpkgs.nixlore.dev>
+References: <217491@nixpkgs.nixlore.dev> <217491.rc1113794450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217472#discussion_r1114049006
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217491#discussion_r1114069936
+X-GitHub-Login: harvidsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
-> @@ -109,7 +121,7 @@ stdenv.mkDerivation rec {
->        # the unRAR compression code is disabled by default
->        lib.optionals enableUnfree [ unfree ];
->      maintainers = with maintainers; [ anna328p peterhoeg jk ];
-> -    platforms = platforms.unix;
-> +    platforms = platforms.unix ++ platforms.windows;
+> diff --git a/pkgs/development/python-modules/oracledb/default.nix b/pkgs/development/python-modules/oracledb/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    "oracledb"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Python driver for Oracle Database";
+> +    homepage = "https://oracle.github.io/python-oracledb";
+> +    changelog = "https://github.com/oracle/python-oracledb/blob/v${version}/doc/src/release_notes.rst";
+> +    license = with licenses; [ asl20 /* and or */ upl ];
 
-so it should have stayed `platforms.unix` and not added `platforms.windows`?
+Yes, the package uses a [dual-licensing](https://github.com/oracle/python-oracledb/blob/main/setup.cfg#L18) model. As mentioned https://github.com/NixOS/nixpkgs/pull/217491#discussion_r1112994033.
