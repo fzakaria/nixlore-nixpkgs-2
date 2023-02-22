@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binwalk: 2.3.3 -> 2.3.4
-Date: Wed, 22 Feb 2023 00:51:18 +0000
-Message-ID: <217570.c1439284047@nixpkgs.nixlore.dev>
-In-Reply-To: <217570@nixpkgs.nixlore.dev>
-References: <217570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.adafruit-platformdetect: 3.40.2 -> 3.40.3
+Date: Wed, 22 Feb 2023 00:51:35 +0000
+Message-ID: <217561.r1308366833@nixpkgs.nixlore.dev>
+In-Reply-To: <217561@nixpkgs.nixlore.dev>
+References: <217561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217570#issuecomment-1439284047
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217561#pullrequestreview-1308366833
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.11 with exitcode 1
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
