@@ -1,42 +1,40 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "Eric Wolf" <ericwolf42@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] timescaledb: 2.9.3 -> 2.10.0
-Date: Wed, 22 Feb 2023 11:20:09 +0000
-Message-ID: <217669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] timescaledb: 2.9.3 -> 2.10.0
+Date: Wed, 22 Feb 2023 11:20:10 +0000
+Message-ID: <217669.patch.a5c121026f18@nixpkgs.nixlore.dev>
+In-Reply-To: <217669@nixpkgs.nixlore.dev>
+References: <217669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217669/commits/a5c121026f1879c1455c00b623ee35ddcad978d5
 X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update timescaledb from 2.9.3 to 2.10.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Rebased https://github.com/NixOS/nixpkgs/pull/186276 on this and run the nixos test there for postgresql 15.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217669
-base-commit: e32259e470e282224ea80605153eafe16848bafb
+ pkgs/servers/sql/postgresql/ext/timescaledb.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+index 8015b3a2c3cb..045e381edd73 100644
+--- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
++++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+@@ -13,7 +13,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "timescaledb";
+-  version = "2.9.3";
++  version = "2.10.0";
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ postgresql openssl libkrb5 ];
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     owner = "timescale";
+     repo = "timescaledb";
+     rev = version;
+-    sha256 = "sha256-eUn/sk2l/2aEGXupRPNDrbrIpUA3aNPo3tBJhmBoeXk=";
++    sha256 = "sha256-3Pne4L9P8mJv2ja6EpxtpCBCYvlCP6D5CzDtkkvE23c=";
+   };
+ 
+   cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" "-DREGRESS_CHECKS=OFF" "-DTAP_CHECKS=OFF" ]
