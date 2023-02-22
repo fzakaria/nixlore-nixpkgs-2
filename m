@@ -1,38 +1,183 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ida-free: init at 8.2.230124
-Date: Wed, 22 Feb 2023 22:10:29 +0000
-Message-ID: <217753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ida-free: init at 8.2.230124
+Date: Wed, 22 Feb 2023 22:10:30 +0000
+Message-ID: <217753.patch.7dcca128f13f@nixpkgs.nixlore.dev>
+In-Reply-To: <217753@nixpkgs.nixlore.dev>
+References: <217753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217753/commits/7dcca128f13f04bd79bac85716b5ddb5f5e1435a
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217753
-base-commit: aff767f7eafd128672c2cfe5d33bec6d8d98e594
+ .../tools/analysis/ida-free/default.nix       | 122 ++++++++++++++++++
+ .../tools/analysis/ida-free/srcs.json         |  14 ++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 3 files changed, 138 insertions(+)
+ create mode 100644 pkgs/development/tools/analysis/ida-free/default.nix
+ create mode 100644 pkgs/development/tools/analysis/ida-free/srcs.json
+
+diff --git a/pkgs/development/tools/analysis/ida-free/default.nix b/pkgs/development/tools/analysis/ida-free/default.nix
+new file mode 100644
+index 000000000000..a7d73974af1a
+--- /dev/null
++++ b/pkgs/development/tools/analysis/ida-free/default.nix
+@@ -0,0 +1,122 @@
++{ lib
++, stdenv
++, fetchurl
++, libGL
++, zlib
++, libkrb5
++, libsecret
++, libunwind
++, libxkbcommon
++, glib
++, makeWrapper
++, openssl
++, xorg
++, dbus
++, fontconfig
++, freetype
++, makeDesktopItem
++}:
++
++
++let
++  srcs = builtins.fromJSON (builtins.readFile ./srcs.json);
++in
++
++stdenv.mkDerivation rec {
++  pname = "ida-free";
++  version = "8.2.230124";
++
++  src = fetchurl {
++    inherit (srcs.${stdenv.system}) url sha256;
++  };
++
++  icon = fetchurl {
++    urls = [
++      "https://www.hex-rays.com/products/ida/news/8_1/images/icon_free.png"
++      "https://web.archive.org/web/20221105181231if_/https://hex-rays.com/products/ida/news/8_1/images/icon_free.png"
++    ];
++    sha256 = "sha256-widkv2VGh+eOauUK/6Sz/e2auCNFAsc8n9z0fdrSnW0=";
++  };
++
++  desktopItem = makeDesktopItem {
++    name = pname;
++    exec = "ida64";
++    icon = icon;
++    comment = "Freeware version of the world's smartest and most feature-full disassembler";
++    desktopName = "IDA Free";
++    genericName = "Interactive Disassembler";
++    categories = [ "Development" ];
++  };
++
++  ldLibraryPath = lib.makeLibraryPath [
++    stdenv.cc.cc
++    zlib
++    glib
++    xorg.libXi
++    xorg.libxcb
++    xorg.libXrender
++    xorg.libXau
++    xorg.libX11
++    xorg.libSM
++    xorg.libICE
++    xorg.libXext
++    xorg.xcbutilwm
++    xorg.xcbutilimage
++    xorg.xcbutilkeysyms
++    xorg.xcbutilrenderutil
++    libkrb5
++    libsecret
++    libunwind
++    libxkbcommon
++    openssl
++    dbus
++    fontconfig
++    freetype
++    libGL
++  ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  dontUnpack = true;
++  dontStrip = true;
++  dontPatchELF = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    IDADIR=$out/opt/${pname}
++
++    install -d $IDADIR $out/bin $out/share/applications
++
++    # Invoke the installer with the dynamic loader directly, avoiding the need
++    # to copy it to fix permissions and patch the executable.
++    $(cat $NIX_CC/nix-support/dynamic-linker) ${src} \
++      --mode unattended --prefix $IDADIR --installpassword ""
++
++    rm $IDADIR/[Uu]ninstall*
++
++    for bb in ida64 assistant; do
++      patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) $IDADIR/$bb
++      wrapProgram \
++        $IDADIR/$bb \
++        --set LD_LIBRARY_PATH "$IDADIR:${ldLibraryPath}" \
++        --set QT_PLUGIN_PATH "$IDADIR/plugins/platforms"
++    done
++
++    ln -s $IDADIR/ida64 $out/bin/ida64
++
++    cp $desktopItem/share/applications/* $out/share/applications
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Freeware version of the world's smartest and most feature-full disassembler";
++    homepage = "https://hex-rays.com/ida-free/";
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    license = licenses.unfree;
++    maintainers = with maintainers; [ lourkeur ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
++    mainProgram = "ida64";
++  };
++}
+diff --git a/pkgs/development/tools/analysis/ida-free/srcs.json b/pkgs/development/tools/analysis/ida-free/srcs.json
+new file mode 100644
+index 000000000000..3c5c81bcc558
+--- /dev/null
++++ b/pkgs/development/tools/analysis/ida-free/srcs.json
+@@ -0,0 +1,14 @@
++{
++  "x86_64-linux": {
++    "url": "https://out7.hex-rays.com/files/idafree82_linux.run",
++    "sha256": "17rbdfpq8al6vc2gp42g91asswzfnmy8j420b5n9a57xrpq9pk55"
++  },
++  "x86_64-darwin": {
++    "url": "https://out7.hex-rays.com/files/idafree82_mac.app.zip",
++    "sha256": "0apij27bp0m9l5v03x09fm2bya6agq0wca7gi3s187m0d869gkb0"
++  },
++  "aarch64-darwin": {
++    "url": "https://out7.hex-rays.com/files/arm_idafree82_mac.app.zip",
++    "sha256": "06j30qgy2wk1wkdbx1pjrc04ngqcqbp2vz8w7ysl14k67n8mcymp"
++  }
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 91450b149754..c9981b76ed7e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17940,6 +17940,8 @@ with pkgs;
+ 
+   iconnamingutils = callPackage ../development/tools/misc/icon-naming-utils { };
+ 
++  ida-free = callPackage ../development/tools/analysis/ida-free { };
++
+   ikos = callPackage ../development/tools/analysis/ikos {
+     inherit (llvmPackages_9) stdenv clang llvm;
+   };
