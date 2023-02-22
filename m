@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos test for luksroot and initrd keymaps
-Date: Mon, 20 Feb 2023 07:19:02 +0000
-Message-ID: <189725.merged.1676877542@nixpkgs.nixlore.dev>
-In-Reply-To: <189725@nixpkgs.nixlore.dev>
-References: <189725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stdenv: encode whitespace in file paths in NIX_LDFLAGS
+Date: Wed, 22 Feb 2023 06:20:13 +0000
+Message-ID: <190044.c1439496610@nixpkgs.nixlore.dev>
+In-Reply-To: <190044@nixpkgs.nixlore.dev>
+References: <190044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189725
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190044#issuecomment-1439496610
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ced929a2d02672e23f5c528829b9b99988476c16.
+user was banned https://github.com/NixOS/moderation/blob/main/moderation-log.md
