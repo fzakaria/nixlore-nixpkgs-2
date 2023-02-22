@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "centromere" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-02-15
-Date: Wed, 22 Feb 2023 21:33:38 +0000
-Message-ID: <216499.c1440831075@nixpkgs.nixlore.dev>
-In-Reply-To: <216499@nixpkgs.nixlore.dev>
-References: <216499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zcash: 5.3.0 -> 5.4.2
+Date: Wed, 22 Feb 2023 21:38:11 +0000
+Message-ID: <216422.r1310291912@nixpkgs.nixlore.dev>
+In-Reply-To: <216422@nixpkgs.nixlore.dev>
+References: <216422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216499#issuecomment-1440831075
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216422#pullrequestreview-1310291912
+X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even worse, the tests segfaulted for me via rosetta on the darwin community builder. I have no energy to dig into this right now.
+Approved.
+
+Reviewed-by: centromere <centromere@users.noreply.github.com>
