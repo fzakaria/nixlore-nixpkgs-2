@@ -1,37 +1,40 @@
 From: "Ruud van Asseldonk" <dev@veniogames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libressl_3_5: 3.5.3 -> 3.5.4
-Date: Wed, 22 Feb 2023 21:41:42 +0000
-Message-ID: <217749.patch.555b4c93fd86@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libressl_3_4: backport security fix
+Date: Wed, 22 Feb 2023 21:41:43 +0000
+Message-ID: <217749.patch.53abbbbd5ad1@nixpkgs.nixlore.dev>
 In-Reply-To: <217749@nixpkgs.nixlore.dev>
 References: <217749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217749/commits/555b4c93fd866b7bce58f70bec317cc76f44aa0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217749/commits/53abbbbd5ad16f8641bdc91cbee9b196f1e005b5
 X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release includes a security fix. Release notes:
-https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-3.5.4-relnotes.txt
-
-(cherry picked from commit cae86017b1e51d60c828b0cbcae9b52104dddde1)
+(cherry picked from commit b958f017b7f27de0064cbc3e1a16e2020f2acce3)
 ---
- pkgs/development/libraries/libressl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libressl/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
-index ce5b2be990b2..2ee9601fcbb7 100644
+index 2ee9601fcbb7..447a5363ae1f 100644
 --- a/pkgs/development/libraries/libressl/default.nix
 +++ b/pkgs/development/libraries/libressl/default.nix
-@@ -90,8 +90,8 @@ in {
+@@ -87,6 +87,16 @@ in {
+   libressl_3_4 = generic {
+     version = "3.4.3";
+     hash = "sha256-/4i//jVIGLPM9UXjyv5FTFAxx6dyFwdPUzJx1jw38I0=";
++    patches = [
++      (fetchpatch {
++        # https://marc.info/?l=libressl&m=167582148932407&w=2
++        name = "backport-type-confusion-fix.patch";
++        url = "https://raw.githubusercontent.com/libressl/portable/30dc760ed1d7c70766b135500950d8ca9d17b13a/patches/x509_genn.c.diff";
++        sha256 = "sha256-N9jsOueqposDWZwaR+n/v/cHgNiZbZ644d8/wKjN2/M=";
++        stripLen = 2;
++        extraPrefix = "crypto/";
++      })
++    ];
    };
  
    libressl_3_5 = generic {
--    version = "3.5.3";
--    hash = "sha256-OrXl6u9pziDGsXDuZNeFtCI19I8uYrCV/KXXtmcriyg=";
-+    version = "3.5.4";
-+    hash = "sha256-A3naE0Si9xrUpOO+MO+dgu7N3Of43CrmZjGh3+FDQ6w=";
- 
-     patches = [
-       # Fix endianness detection on aarch64-darwin, issue #181187
