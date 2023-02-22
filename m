@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.python-jwt: init at 1.3.1
-Date: Wed, 22 Feb 2023 00:36:38 +0000
-Message-ID: <216873.c1439273643@nixpkgs.nixlore.dev>
-In-Reply-To: <216873@nixpkgs.nixlore.dev>
-References: <216873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] root: separateDebugInfo = true
+Date: Wed, 22 Feb 2023 04:13:45 +0000
+Message-ID: <216864.c1439413316@nixpkgs.nixlore.dev>
+In-Reply-To: <216864@nixpkgs.nixlore.dev>
+References: <216864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216873#issuecomment-1439273643
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216864#issuecomment-1439413316
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And you should keep the changes in two commits:
-1. `maintainers: add thornycrakers`
-2. `pythonPackages.python-jwt: init at 1.3.1`
+If you provide path to separated debug info to the ROOT, that would be a reference, so the closure size won't improve.
