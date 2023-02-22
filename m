@@ -1,77 +1,38 @@
-From: "figsoda" <figsoda@pm.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-generate: 0.17.6 -> 0.18.0
-Date: Wed, 22 Feb 2023 01:07:05 +0000
-Message-ID: <217605.patch.650580885a9f@nixpkgs.nixlore.dev>
-In-Reply-To: <217605@nixpkgs.nixlore.dev>
-References: <217605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libwacom: run tests
+Date: Wed, 22 Feb 2023 01:15:58 +0000
+Message-ID: <217606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217605/commits/650580885a9f6adbd4986735380e06b14de8ea8c
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217606
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cargo-generate/cargo-generate/compare/v0.17.6...v0.18.0
+###### Description of changes
 
-Changelog: https://github.com/cargo-generate/cargo-generate/blob/v0.18.0/CHANGELOG.md
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../tools/rust/cargo-generate/default.nix            | 12 ++++++------
- .../tools/rust/cargo-generate/no-vendor.patch        | 11 -----------
- 2 files changed, 6 insertions(+), 17 deletions(-)
- delete mode 100644 pkgs/development/tools/rust/cargo-generate/no-vendor.patch
-
-diff --git a/pkgs/development/tools/rust/cargo-generate/default.nix b/pkgs/development/tools/rust/cargo-generate/default.nix
-index da90015752a0..84d768e5f720 100644
---- a/pkgs/development/tools/rust/cargo-generate/default.nix
-+++ b/pkgs/development/tools/rust/cargo-generate/default.nix
-@@ -11,19 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-generate";
--  version = "0.17.6";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-generate";
-     repo = "cargo-generate";
-     rev = "v${version}";
--    sha256 = "sha256-SDcJmEh4DBxe6icKom559B8tkvl0dbXUeACwH69PZRM=";
-+    sha256 = "sha256-OPbDxUNqHGyTMokDayyJjS1GAekGP7LLJDUwQFjyVUM=";
-   };
- 
--  # patch Cargo.toml to not vendor libgit2 and openssl
--  cargoPatches = [ ./no-vendor.patch ];
--
--  cargoSha256 = "sha256-wbovccAWeAPa8xbVhM2TGiLcqQYGBvGnS5/05672QKU=";
-+  cargoSha256 = "sha256-skgSFVxHa6DBm6qLbk6MUK4jaVdC8GQBGl1HgHRnxX0=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-@@ -33,6 +30,9 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeCheckInputs = [ git ];
- 
-+  # disable vendored libgit2 and openssl
-+  buildNoDefaultFeatures = true;
-+
-   preCheck = ''
-     export HOME=$(mktemp -d) USER=nixbld
-     git config --global user.name Nixbld
-diff --git a/pkgs/development/tools/rust/cargo-generate/no-vendor.patch b/pkgs/development/tools/rust/cargo-generate/no-vendor.patch
-deleted file mode 100644
-index c8233cd5dd3d..000000000000
---- a/pkgs/development/tools/rust/cargo-generate/no-vendor.patch
-+++ /dev/null
-@@ -1,11 +0,0 @@
----- a/Cargo.toml
--+++ b/Cargo.toml
--@@ -10,7 +10,7 @@ include = ["src/**/*", "LICENSE-*", "*.md"]
-- 
-- [dependencies]
-- clap = { version = "4.0", features = ["derive", "std", "help"], default-features = false }
---git2 = { version = "0.16", features = ["ssh", "https", "vendored-libgit2", "vendored-openssl"], default-features = false }
--+git2 = { version = "0.16", features = ["ssh", "https"], default-features = false }
-- console = "0.15"
-- dialoguer = "0.10"
-- dirs = "4.0"
+GitHub: https://github.com/NixOS/nixpkgs/pull/217606
+base-commit: a13cd94b7be5d1aefc8e8dbf40e81497a58e521e
