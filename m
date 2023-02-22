@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/8]_gmic,gmic-qt:_3.2.0_=E2=86=92_3.2.1,_mark_the_l?= =?utf-8?q?atter_as_broken?=
-Date: Wed, 22 Feb 2023 00:34:20 +0000
-Message-ID: <217187.c1439272017@nixpkgs.nixlore.dev>
+Date: Wed, 22 Feb 2023 01:04:08 +0000
+Message-ID: <217187.c1439292722@nixpkgs.nixlore.dev>
 In-Reply-To: <217187@nixpkgs.nixlore.dev>
 References: <217187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217187#issuecomment-1439272017
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217187#issuecomment-1439292722
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I vote for pushing this and leaving the `fetchpatch` to the future.
+> I vote for pushing this and leaving the `fetchpatch` to the future.
+
+Same. It shouldn't block this PR
