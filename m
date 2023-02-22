@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.radian: init at 0.6.4 and provide radianWrapper
-Date: Wed, 22 Feb 2023 16:16:01 +0000
-Message-ID: <217517.rc1114577545@nixpkgs.nixlore.dev>
-In-Reply-To: <217517.rc1113798641@nixpkgs.nixlore.dev>
-References: <217517@nixpkgs.nixlore.dev> <217517.rc1113798641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] engage: init at 0.1.2
+Date: Wed, 22 Feb 2023 17:29:46 +0000
+Message-ID: <217439.merged.1677086986@nixpkgs.nixlore.dev>
+In-Reply-To: <217439@nixpkgs.nixlore.dev>
+References: <217439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217517#discussion_r1114577545
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217439
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rchitect/default.nix b/pkgs/development/python-modules/rchitect/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    cffi
-> +    six
-> +  ] ++ (with rPackages; [
-> +    reticulate
-> +  ]);
-> +
-> +  nativeCheckInputs = [
-> +    pytest
-
-I'll look into whether there are other options in a few days.
+Merged into master as 6da99a7cf6f2377897dc97fd6280166d55ef1eb4.
