@@ -1,53 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] netease-music-tui: fix Cargo.lock update script
-Date: Wed, 22 Feb 2023 02:02:32 +0000
-Message-ID: <217611.patch.73b03b8c0ea0@nixpkgs.nixlore.dev>
-In-Reply-To: <217611@nixpkgs.nixlore.dev>
-References: <217611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] itm-tools: replace patch with Cargo.lock
+Date: Wed, 22 Feb 2023 02:19:11 +0000
+Message-ID: <217612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217611/commits/73b03b8c0ea0c9580c20c6be08729181abb9e410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217612
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../netease-music-tui/update-cargo-lock.sh      | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
- mode change 100644 => 100755 pkgs/applications/audio/netease-music-tui/update-cargo-lock.sh
+https://github.com/NixOS/nixpkgs/pull/217084 plans to migrate Rust packages to use `importCargoLock`, but the migration script cannot handle `cargoPatches`: https://github.com/NixOS/nixpkgs/pull/217084#discussion_r1111253151
 
-diff --git a/pkgs/applications/audio/netease-music-tui/update-cargo-lock.sh b/pkgs/applications/audio/netease-music-tui/update-cargo-lock.sh
-old mode 100644
-new mode 100755
-index b7ca4216ace5..dc8a1bf3e468
---- a/pkgs/applications/audio/netease-music-tui/update-cargo-lock.sh
-+++ b/pkgs/applications/audio/netease-music-tui/update-cargo-lock.sh
-@@ -1,20 +1,17 @@
--#!nix-shell
-+#!/usr/bin/env nix-shell
- #!nix-shell -i bash -p coreutils gnugrep git cargo
- 
- # This updates cargo-lock.patch for the netease-music-tui version listed in
- # default.nix.
- 
--set -eu -o verbose
-+set -euo pipefail
- 
--here=$PWD
--version=$(cat default.nix | grep '^  version = "' | cut -d '"' -f 2)
-+here=$(dirname "$0")
-+version=$(grep '^  version = "' "$here/default.nix" | cut -d '"' -f 2)
- checkout=$(mktemp -d)
--git clone -b "$version" --depth=1 https://github.com/betta-cyber/netease-music-tui "$checkout"
--cd "$checkout"
-+git clone -b "v$version" --depth=1 https://github.com/betta-cyber/netease-music-tui "$checkout"
- 
--cargo generate-lockfile
--git add -f Cargo.lock
--git diff HEAD -- Cargo.lock > "$here"/cargo-lock.patch
-+cargo generate-lockfile --manifest-path "$checkout/Cargo.toml"
-+cp "$checkout/Cargo.lock" "$here"
- 
--cd "$here"
- rm -rf "$checkout"
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217612
+base-commit: e475831fcba46f170e7a2a5d2b1278198ec262f3
