@@ -1,47 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] gnome-photos: support babel 0.1.100
-Date: Wed, 22 Feb 2023 21:10:44 +0000
-Message-ID: <217742.patch.6a5b0cc3351e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/4]_babl:_0.1.98_=E2=86=92_0.1.100?=
+Date: Wed, 22 Feb 2023 21:10:45 +0000
+Message-ID: <217742.patch.74773667b972@nixpkgs.nixlore.dev>
 In-Reply-To: <217742@nixpkgs.nixlore.dev>
 References: <217742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217742/commits/6a5b0cc3351e23d3ff08cc46e5058ee84e04c98f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217742/commits/74773667b972ace19781a707fd0f4cf8b1d5f011
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.gnome.org/GNOME/babl/-/compare/BABL_0_1_98...BABL_0_1_100
 ---
- pkgs/applications/graphics/gnome-photos/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/development/libraries/babl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/gnome-photos/default.nix b/pkgs/applications/graphics/gnome-photos/default.nix
-index ef731caf1a20..d3d3d66feb97 100644
---- a/pkgs/applications/graphics/gnome-photos/default.nix
-+++ b/pkgs/applications/graphics/gnome-photos/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , lib
- , fetchurl
-+, fetchpatch2
- , at-spi2-core
- , babl
- , dbus
-@@ -45,6 +46,16 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/babl/default.nix b/pkgs/development/libraries/babl/default.nix
+index 010f4c57aede..61bba841ead9 100644
+--- a/pkgs/development/libraries/babl/default.nix
++++ b/pkgs/development/libraries/babl/default.nix
+@@ -12,13 +12,13 @@
  
-   patches = [
-     ./installed-tests-path.patch
-+
-+    # Support babel 0.1.100
-+    (fetchpatch2 {
-+      url = "https://gitlab.gnome.org/GNOME/gnome-photos/-/commit/64c6f733a44bac5b7f08445a686c000681f93f5f.patch";
-+      hash = "sha256-iB5qCcDEH8pEX42ypEGJ9QMJWE8VXirv5JfdC1jP218=";
-+    })
-+    (fetchpatch2 {
-+      url = "https://gitlab.gnome.org/GNOME/gnome-photos/-/commit/9db32c3508a8c5d357a053d5f8278c34b4df18f3.patch";
-+      hash = "sha256-iz6gSu5rUBZ3Ki5GSRVuLcwX0LRQvJT17XmXQ7WJSmI=";
-+    })
-   ];
+ stdenv.mkDerivation rec {
+   pname = "babl";
+-  version = "0.1.98";
++  version = "0.1.100";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "https://download.gimp.org/pub/babl/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "87Ii+E5GJzXeY/qcNlGULyt4/TFMc6IuBf98c6/SOvE=";
++    sha256 = "pebhk2diFdZdfN/q8RWKBgtCoUKjbxqwdtGDMhL50tQ=";
+   };
  
    nativeBuildInputs = [
