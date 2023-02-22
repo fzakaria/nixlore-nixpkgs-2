@@ -1,19 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtsp-simple-server: 0.21.2 -> 0.21.4
-Date: Wed, 22 Feb 2023 07:59:33 +0000
-Message-ID: <217522.c1439577931@nixpkgs.nixlore.dev>
-In-Reply-To: <217522@nixpkgs.nixlore.dev>
-References: <217522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3status-rust: 0.22.0 -> 0.30.4
+Date: Wed, 22 Feb 2023 08:06:29 +0000
+Message-ID: <217546.r1308705139@nixpkgs.nixlore.dev>
+In-Reply-To: <217546@nixpkgs.nixlore.dev>
+References: <217546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217522#issuecomment-1439577931
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217546#pullrequestreview-1308705139
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217522` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM
 
-- rtsp-simple-server
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
