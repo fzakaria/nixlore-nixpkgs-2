@@ -1,24 +1,30 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pysnmp-pyasn1: 1.1.2 -> 1.1.3
-Date: Wed, 22 Feb 2023 07:17:28 +0000
-Message-ID: <217595.rc1113919983@nixpkgs.nixlore.dev>
-In-Reply-To: <217595.rc1113781261@nixpkgs.nixlore.dev>
-References: <217595@nixpkgs.nixlore.dev> <217595.rc1113781261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.async-lru: 2.0.0 -> 2.0.2
+Date: Wed, 22 Feb 2023 07:17:54 +0000
+Message-ID: <217616.c1439539780@nixpkgs.nixlore.dev>
+In-Reply-To: <217616@nixpkgs.nixlore.dev>
+References: <217616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217595#discussion_r1113919983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217616#issuecomment-1439539780
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysnmp-pyasn1/default.nix b/pkgs/development/python-modules/pysnmp-pyasn1/default.nix
-> @@ -35,6 +35,7 @@ buildPythonPackage rec {
->    meta = with lib; {
->      description = "Python ASN.1 encoder and decoder";
->      homepage = "https://github.com/pysnmp/pyasn1";
-> +    changelog = "https://github.com/pysnmp/pyasn1/releases/tag/v${version}";
+Result of `nixpkgs-review pr 217616` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Look up-to-date for me: https://github.com/pysnmp/pyasn1/releases/tag/v1.1.3
+  1 package failed to build:
 
-[CHANGES.rst](https://github.com/pysnmp/pyasn1/blob/main/CHANGES.rst) is no longer maintained.
+- python311Packages.pyalgotrade
+
+  8 packages built:
+
+- ioccheck
+- python310Packages.async-lru
+- python310Packages.pyalgotrade
+- python310Packages.tweepy
+- python311Packages.async-lru
+- python311Packages.tweepy
+- semiphemeral
+- turses
