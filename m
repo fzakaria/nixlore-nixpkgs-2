@@ -1,17 +1,22 @@
-From: "cbrewster" <cbrewster@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] nsc: init at 2.7.6
-Date: Wed, 22 Feb 2023 05:41:14 +0000
-Message-ID: <217625.r1308558404@nixpkgs.nixlore.dev>
-In-Reply-To: <217625@nixpkgs.nixlore.dev>
-References: <217625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.bqplot: init at 0.12.36
+Date: Wed, 22 Feb 2023 05:42:59 +0000
+Message-ID: <217583.c1439470681@nixpkgs.nixlore.dev>
+In-Reply-To: <217583@nixpkgs.nixlore.dev>
+References: <217583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217625#pullrequestreview-1308558404
-X-GitHub-Login: cbrewster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217583#issuecomment-1439470681
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 217583` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: cbrewster <cbrewster@users.noreply.github.com>
+  4 packages failed to build:
+
+- python310Packages.bqplot
+- python310Packages.bqscales
+- python311Packages.bqplot
+- python311Packages.bqscales
