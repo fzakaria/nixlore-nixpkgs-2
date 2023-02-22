@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] llvmPackages_latest: 14 -> 15
-Date: Wed, 22 Feb 2023 08:36:07 +0000
-Message-ID: <213202.c1439623491@nixpkgs.nixlore.dev>
-In-Reply-To: <213202@nixpkgs.nixlore.dev>
-References: <213202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages_8_16.coq-lsp: init at 0.1.6+8.16
+Date: Wed, 22 Feb 2023 08:50:15 +0000
+Message-ID: <213397.r1308772133@nixpkgs.nixlore.dev>
+In-Reply-To: <213397@nixpkgs.nixlore.dev>
+References: <213397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213202#issuecomment-1439623491
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213397#pullrequestreview-1308772133
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, jobset reevaluated with full platform list.
+Approved.
+
+I did not test, but it looks good.
+
+Reviewed-by: vbgl <vbgl@users.noreply.github.com>
