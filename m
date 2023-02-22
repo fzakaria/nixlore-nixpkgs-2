@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.38 -> 9.2.39
-Date: Wed, 22 Feb 2023 00:43:06 +0000
-Message-ID: <217581.r1308361501@nixpkgs.nixlore.dev>
-In-Reply-To: <217581@nixpkgs.nixlore.dev>
-References: <217581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-utils: patch xdg-open to correctly open files when using portal
+Date: Wed, 22 Feb 2023 00:43:13 +0000
+Message-ID: <217590.c1439278410@nixpkgs.nixlore.dev>
+In-Reply-To: <217590@nixpkgs.nixlore.dev>
+References: <217590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217581#pullrequestreview-1308361501
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217590#issuecomment-1439278410
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Thanks for fixing this! Reviewed upstream PR, it has a bug.
