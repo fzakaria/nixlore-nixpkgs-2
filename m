@@ -1,42 +1,34 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.smtcoq.cvc4: fix build with bash 5.2
-Date: Wed, 22 Feb 2023 11:03:48 +0000
-Message-ID: <217665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.smtcoq.cvc4: fix build with bash 5.2
+Date: Wed, 22 Feb 2023 11:03:49 +0000
+Message-ID: <217665.patch.863310084aee@nixpkgs.nixlore.dev>
+In-Reply-To: <217665@nixpkgs.nixlore.dev>
+References: <217665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217665/commits/863310084aeef5251c21ee180fb3f8f495140241
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See: 4d85cedf5a312a7750aeb4fb1ce186067887edc1
-
-###### Description of changes
-
-Fix build.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217665
-base-commit: 988cc958c57ce4350ec248d2d53087777f9e1949
+ pkgs/development/coq-modules/smtcoq/cvc4.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/coq-modules/smtcoq/cvc4.nix b/pkgs/development/coq-modules/smtcoq/cvc4.nix
+index 036feae5865c..5b555cc8fc08 100644
+--- a/pkgs/development/coq-modules/smtcoq/cvc4.nix
++++ b/pkgs/development/coq-modules/smtcoq/cvc4.nix
+@@ -28,6 +28,10 @@ stdenv.mkDerivation rec {
+     patch -p1 -i ${./minisat-fenv.patch} -d src/prop/bvminisat
+   '';
+ 
++  patches = [
++    ../../../applications/science/logic/cvc4/cvc4-bash-patsub-replacement.patch
++  ];
++
+   preConfigure = ''
+     patchShebangs ./src/
+   '';
