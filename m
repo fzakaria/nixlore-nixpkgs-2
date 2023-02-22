@@ -1,42 +1,73 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Typing stubs for home-assistant type checks
-Date: Wed, 22 Feb 2023 22:56:07 +0000
-Message-ID: <217763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.voluptuous-stubs: init at 0.1.1
+Date: Wed, 22 Feb 2023 22:56:08 +0000
+Message-ID: <217763.patch.d4a845298520@nixpkgs.nixlore.dev>
+In-Reply-To: <217763@nixpkgs.nixlore.dev>
+References: <217763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217763/commits/d4a845298520ed330c41a1671962d7e86afd646f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Typing hints for the voluptuous package.
-- Typing hints for Home Assistant core. Freshly generated out of
-our home-assistant package.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Typing hints for the voluptuous package.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217763
-base-commit: 3d14f3fb41748d873a297cabbf8e597d535deb4e
+ .../voluptuous-stubs/default.nix              | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/voluptuous-stubs/default.nix
+
+diff --git a/pkgs/development/python-modules/voluptuous-stubs/default.nix b/pkgs/development/python-modules/voluptuous-stubs/default.nix
+new file mode 100644
+index 000000000000..840a7cc51004
+--- /dev/null
++++ b/pkgs/development/python-modules/voluptuous-stubs/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, mypy
++}:
++
++buildPythonPackage rec {
++  pname = "voluptuous-stubs";
++  version = "0.1.1";
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-cPscCIJC8g4RAjJStWSM13+DH2ks2RDI+XE8wTXPjMg=";
++  };
++
++  nativeBuildInputs = [
++    mypy
++  ];
++
++  pythonImportsCheck = [
++    "voluptuous-stubs"
++  ];
++
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Typing stubs for voluptuous";
++    homepage = "https://github.com/ryanwang520/voluptuous-stubs";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c41bf30acb8c..a063580f6141 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12179,6 +12179,8 @@ self: super: with self; {
+ 
+   voluptuous-serialize = callPackage ../development/python-modules/voluptuous-serialize { };
+ 
++  voluptuous-stubs = callPackage ../development/python-modules/voluptuous-stubs { };
++
+   volvooncall = callPackage ../development/python-modules/volvooncall { };
+ 
+   vowpalwabbit = callPackage ../development/python-modules/vowpalwabbit { };
