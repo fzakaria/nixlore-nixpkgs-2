@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.nextdns: 1.2.2 -> 1.3.0
-Date: Wed, 22 Feb 2023 03:17:23 +0000
-Message-ID: <217574.merged.1677035843@nixpkgs.nixlore.dev>
-In-Reply-To: <217574@nixpkgs.nixlore.dev>
-References: <217574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appgate-sdp: 6.0.3 -> 6.1.2
+Date: Wed, 22 Feb 2023 06:44:30 +0000
+Message-ID: <217556.r1308613655@nixpkgs.nixlore.dev>
+In-Reply-To: <217556@nixpkgs.nixlore.dev>
+References: <217556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217574
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217556#pullrequestreview-1308613655
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a097058b13dc15dd0239bdfc7b4e2835c99bffab.
+Approved.
+
+Reviewed-by: ymatsiuk <ymatsiuk@users.noreply.github.com>
