@@ -1,20 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "szaffarano" <szaffarano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.losant-rest: 1.17.1 -> 1.17.2
-Date: Wed, 22 Feb 2023 11:12:46 +0000
-Message-ID: <217660.c1439838637@nixpkgs.nixlore.dev>
-In-Reply-To: <217660@nixpkgs.nixlore.dev>
-References: <217660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow overriding features
+Date: Wed, 22 Feb 2023 11:15:07 +0000
+Message-ID: <217667.c1439841482@nixpkgs.nixlore.dev>
+In-Reply-To: <217667@nixpkgs.nixlore.dev>
+References: <217667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217660#issuecomment-1439838637
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217667#issuecomment-1439841482
+X-GitHub-Login: szaffarano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217660` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.losant-rest
-- python311Packages.losant-rest
+@fgaz Since you are this package maintainer, I'd appreciate if you take a look :)
+Thanks!
