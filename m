@@ -1,40 +1,47 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/4]_gimp:_2.10.32_=E2=86=92_2.10.34?=
-Date: Wed, 22 Feb 2023 21:10:43 +0000
-Message-ID: <217742.patch.47c05763ccb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] gnome-photos: support babel 0.1.100
+Date: Wed, 22 Feb 2023 21:10:44 +0000
+Message-ID: <217742.patch.6a5b0cc3351e@nixpkgs.nixlore.dev>
 In-Reply-To: <217742@nixpkgs.nixlore.dev>
 References: <217742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217742/commits/47c05763ccb0ecb7cd5c0438aa4d6b140b66f652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217742/commits/6a5b0cc3351e23d3ff08cc46e5058ee84e04c98f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.gimp.org/news/2023/02/27/gimp-2-10-34-released/
-https://gitlab.gnome.org/GNOME/gimp/-/compare/GIMP_2_10_32...GIMP_2_10_34
 ---
- pkgs/applications/graphics/gimp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/gnome-photos/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
-index 3ce6c56d94bb..b2c3064a54b4 100644
---- a/pkgs/applications/graphics/gimp/default.nix
-+++ b/pkgs/applications/graphics/gimp/default.nix
-@@ -55,13 +55,13 @@ let
-   python = python2.withPackages (pp: [ pp.pygtk ]);
- in stdenv.mkDerivation rec {
-   pname = "gimp";
--  version = "2.10.32";
-+  version = "2.10.34";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "http://download.gimp.org/pub/gimp/v${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
--    sha256 = "PxXHBVSvXcwbRubcaPPY8KbMn+VrbXisCMD9hZq4miU=";
-+    sha256 = "hABGQtNRs5ikKTzX/TWSBEqUTwW7UoUO5gaPJHxleqM=";
-   };
+diff --git a/pkgs/applications/graphics/gnome-photos/default.nix b/pkgs/applications/graphics/gnome-photos/default.nix
+index ef731caf1a20..d3d3d66feb97 100644
+--- a/pkgs/applications/graphics/gnome-photos/default.nix
++++ b/pkgs/applications/graphics/gnome-photos/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchurl
++, fetchpatch2
+ , at-spi2-core
+ , babl
+ , dbus
+@@ -45,6 +46,16 @@ stdenv.mkDerivation rec {
  
    patches = [
+     ./installed-tests-path.patch
++
++    # Support babel 0.1.100
++    (fetchpatch2 {
++      url = "https://gitlab.gnome.org/GNOME/gnome-photos/-/commit/64c6f733a44bac5b7f08445a686c000681f93f5f.patch";
++      hash = "sha256-iB5qCcDEH8pEX42ypEGJ9QMJWE8VXirv5JfdC1jP218=";
++    })
++    (fetchpatch2 {
++      url = "https://gitlab.gnome.org/GNOME/gnome-photos/-/commit/9db32c3508a8c5d357a053d5f8278c34b4df18f3.patch";
++      hash = "sha256-iz6gSu5rUBZ3Ki5GSRVuLcwX0LRQvJT17XmXQ7WJSmI=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
