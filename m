@@ -1,18 +1,29 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python310Packages.paste: disable failing test on Python 3.11
-Date: Wed, 22 Feb 2023 15:14:09 +0000
-Message-ID: <217499.c1440233585@nixpkgs.nixlore.dev>
-In-Reply-To: <217499@nixpkgs.nixlore.dev>
-References: <217499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python310Packages.owslib: 0.27.2 -> 0.28.0
+Date: Wed, 22 Feb 2023 15:36:44 +0000
+Message-ID: <217498.rc1114520282@nixpkgs.nixlore.dev>
+In-Reply-To: <217498.patch.f4f3680df62a@nixpkgs.nixlore.dev>
+References: <217498@nixpkgs.nixlore.dev> <217498.patch.f4f3680df62a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217499#issuecomment-1440233585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217498#discussion_r1114520282
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If it is unused sure but if gnomecast is requiring it we can't really.
+> diff --git a/pkgs/development/python-modules/owslib/default.nix b/pkgs/development/python-modules/owslib/default.nix
+> @@ -1,28 +1,70 @@
+> [...]
+> +    "test_wfs_110_remotemd"
+> +    "test_wfs_200_remotemd"
+> +    "test_wms_130_remotemd"
+> +    "test_wmts_example_informatievlaanderen"
+> +  ];
+>  
+>    meta = with lib; {
+>      description = "client for Open Geospatial Consortium web service interface standards";
 
-It doesn't look like gnomecast has a maintainer these days, so maybe it could also be removed.
-But I was more interested in your opinion on pastedeploy.
+```suggestion
+    description = "Client for Open Geospatial Consortium web service interface standards";
+```
