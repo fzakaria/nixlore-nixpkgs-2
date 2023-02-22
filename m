@@ -1,42 +1,72 @@
-From: "mrityunjaygr8" <mrityunjaygr8@users.noreply.github.com>
+From: "Mrityunjay Saxena" <mrityunjaysaxena1996@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teller: init at 1.5.6
-Date: Wed, 22 Feb 2023 10:00:05 +0000
-Message-ID: <217653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teller: init at 1.5.6
+Date: Wed, 22 Feb 2023 10:00:06 +0000
+Message-ID: <217653.patch.3174a3f7160d@nixpkgs.nixlore.dev>
+In-Reply-To: <217653@nixpkgs.nixlore.dev>
+References: <217653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217653/commits/3174a3f7160d55584ab72bd8fcfe1247f29f046e
 X-GitHub-Login: mrityunjaygr8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[teller](https://tlr.dev/): Cloud native secrets management for developers - never leave your command line for secrets.
-
-###### Description of changes
-
-Teller package added
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+teller added to all-packages
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217653
-base-commit: 2ee4b38b75b3e74f2944aa9674a79348d1231a9c
+ pkgs/development/tools/teller/default.nix | 32 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/tools/teller/default.nix
+
+diff --git a/pkgs/development/tools/teller/default.nix b/pkgs/development/tools/teller/default.nix
+new file mode 100644
+index 000000000000..2601ba4cfac2
+--- /dev/null
++++ b/pkgs/development/tools/teller/default.nix
+@@ -0,0 +1,32 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "teller";
++  version = "1.5.6";
++
++  src = fetchFromGitHub {
++    owner = "tellerops";
++    repo = "teller";
++    rev = "v${version}";
++    sha256 = "sha256-vgrfWKKXf4C4qkbGiB3ndtJy1VyTx2NJs2QiOSFFZkE=";
++  };
++
++  # The package includes vendor folder
++  vendorSha256 = null;
++
++  tags = ["heroku" "go" "golang" "aws" "vault" "secret-management" "secrets" "hashicorp" "gce" "cyberark" "conjur"];
++
++  buildPhase = ''
++    mkdir -p $out/bin
++    go build -ldflags "-s -w -X main.version=${version} -X main.commit=0000000000000000000000000000000000000000 -X main.date=1970-01-01" -o $out/bin
++  '';
++  doCheck = false;
++
++  meta = with lib; {
++    homepage = "https://github.com/tellerops/teller";
++    description = "Cloud native secrets management for developers - never leave your command line for secrets. ";
++    maintainers = with maintainers; [ mrityunjaygr8 ];
++    license = licenses.asl20;
++    mainProgram = "teller";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c4aad7709039..a856db168c26 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26768,6 +26768,8 @@ with pkgs;
+ 
+   teck-udev-rules = callPackage ../os-specific/linux/teck-udev-rules { };
+ 
++  teller = callPackage ../development/tools/teller { };
++
+   tiptop = callPackage ../os-specific/linux/tiptop { };
+ 
+   tpacpi-bat = callPackage ../os-specific/linux/tpacpi-bat { };
