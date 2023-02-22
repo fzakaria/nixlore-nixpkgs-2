@@ -1,27 +1,27 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qtile-extras: init at 0.22.1
-Date: Wed, 22 Feb 2023 21:53:25 +0000
-Message-ID: <215333.rc1115004155@nixpkgs.nixlore.dev>
-In-Reply-To: <215333.rc1112789718@nixpkgs.nixlore.dev>
-References: <215333@nixpkgs.nixlore.dev> <215333.rc1112789718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pre-commit: 2.20.0 -> 3.1.0
+Date: Wed, 22 Feb 2023 22:04:10 +0000
+Message-ID: <215429.rc1115013496@nixpkgs.nixlore.dev>
+In-Reply-To: <215429.patch.2c7af9556717@nixpkgs.nixlore.dev>
+References: <215429@nixpkgs.nixlore.dev> <215429.patch.2c7af9556717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215333#discussion_r1115004155
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215429#discussion_r1115013496
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qtile-extras/default.nix b/pkgs/development/python-modules/qtile-extras/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/tools/misc/pre-commit/default.nix b/pkgs/tools/misc/pre-commit/default.nix
+> @@ -11,18 +11,18 @@
 > [...]
-> +    hash = "sha256-2dMpGLtwIp7+aoOgYav2SAjaKMiXHmmvsWTBEIMKEW4=";
-> +  };
-> +
-> +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-> +
-> +  nativeBuildInputs = [ setuptools-scm ];
-> +
-> +  doCheck = false; # do not run tests because it can't find libqtile anyway
+>  
+>    src = fetchFromGitHub {
+>      owner = "pre-commit";
+>      repo = "pre-commit";
+> -    rev = "refs/tags/v${version}";
+> -    sha256 = "sha256-+JrnJz+wFbzVw9ysPX85DDE6suF3VU7gQZdp66x5TKY=";
+> +    rev = "v${version}";
+> +    hash = "sha256-+JrnJz+wFbzVw9ysPX85DDE6suF3VU7gQZdp66x5TKY=";
 
-A bit more clarity: the error only happens when I add both `qtile` and a Python package like `requests` to `checkInputs`. So apparently `qtile` is what adds the additional Python environment.
+I just ran `pre-commit --version` and it still said “2.20.0”. I think that this hash needs to be changed in order for a new source tarball to be used.
