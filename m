@@ -1,31 +1,40 @@
-From: "Mahmoud Ayman" <mahmoudk1000@gmail.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] anki-bin: add mahmoudk1000 to the maintainers
-Date: Wed, 22 Feb 2023 08:37:29 +0000
-Message-ID: <217643.patch.ad6c8e2a18a6@nixpkgs.nixlore.dev>
-In-Reply-To: <217643@nixpkgs.nixlore.dev>
-References: <217643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] helmfile: Fix version string
+Date: Wed, 22 Feb 2023 08:39:34 +0000
+Message-ID: <217644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217643/commits/ad6c8e2a18a6477c44b591a23233585172f0dba0
-X-GitHub-Login: mahmoudk1000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217644
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/anki/bin.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
-index 15a5b83ccd0e..38d67cb62177 100644
---- a/pkgs/games/anki/bin.nix
-+++ b/pkgs/games/anki/bin.nix
-@@ -45,7 +45,7 @@ let
-   meta = with lib; {
-     inherit (anki.meta) license homepage description longDescription;
-     platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
--    maintainers = with maintainers; [ atemu ];
-+    maintainers = with maintainers; [ mahmoudk1000 atemu ];
-   };
- 
-   passthru = { inherit sources; };
+Fix https://github.com/NixOS/nixpkgs/issues/217592
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217644
+base-commit: be1950af0b7732ea7ef53634ef94a64956424ed3
