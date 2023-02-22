@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-facebook: fix copy&paste error
-Date: Wed, 22 Feb 2023 00:41:57 +0000
-Message-ID: <217584.merged.1677026517@nixpkgs.nixlore.dev>
-In-Reply-To: <217584@nixpkgs.nixlore.dev>
-References: <217584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.38 -> 9.2.39
+Date: Wed, 22 Feb 2023 00:43:06 +0000
+Message-ID: <217581.r1308361501@nixpkgs.nixlore.dev>
+In-Reply-To: <217581@nixpkgs.nixlore.dev>
+References: <217581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217581#pullrequestreview-1308361501
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 203302b8a60e45980513c792b65679edebe571a5.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
