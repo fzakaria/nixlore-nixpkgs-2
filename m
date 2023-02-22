@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] podman: add test for rootless port forwarding
-Date: Wed, 22 Feb 2023 00:16:58 +0000
-Message-ID: <216945.merged.1677025018@nixpkgs.nixlore.dev>
-In-Reply-To: <216945@nixpkgs.nixlore.dev>
-References: <216945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: fix broken links to public assets
+Date: Wed, 22 Feb 2023 00:31:35 +0000
+Message-ID: <217025.r1308354444@nixpkgs.nixlore.dev>
+In-Reply-To: <217025@nixpkgs.nixlore.dev>
+References: <217025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216945
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217025#pullrequestreview-1308354444
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07b8c65c77c7fbafc28dcefb4041bc7ff9e5bdc6.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
