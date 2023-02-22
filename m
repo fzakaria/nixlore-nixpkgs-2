@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "joerdav" <joerdav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.compcert:_3.11_=E2=86=92_3.12?=
-Date: Wed, 22 Feb 2023 13:50:32 +0000
-Message-ID: <216633.c1440049602@nixpkgs.nixlore.dev>
-In-Reply-To: <216633@nixpkgs.nixlore.dev>
-References: <216633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xc: init at 0.0.154
+Date: Wed, 22 Feb 2023 14:11:42 +0000
+Message-ID: <216638.c1440080225@nixpkgs.nixlore.dev>
+In-Reply-To: <216638@nixpkgs.nixlore.dev>
+References: <216638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216633#issuecomment-1440049602
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216638#issuecomment-1440080225
+X-GitHub-Login: joerdav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this is merged after #214143, then the first commit must be dropped.
+Thanks @K900 I've addressed those changes.
