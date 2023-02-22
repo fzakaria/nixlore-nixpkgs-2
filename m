@@ -1,49 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.h5py: 3.7.0 -> 3.8.0
-Date: Wed, 22 Feb 2023 00:18:06 +0000
-Message-ID: <217601.patch.19f87bba7e0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hdf5: add h5py to passthru.tests
+Date: Wed, 22 Feb 2023 00:18:07 +0000
+Message-ID: <217601.patch.4bd8b542eb3d@nixpkgs.nixlore.dev>
 In-Reply-To: <217601@nixpkgs.nixlore.dev>
 References: <217601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217601/commits/19f87bba7e0b48fe3fa5110a34486d7cbb7a4888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217601/commits/4bd8b542eb3d2631a62ba55c3892bc6287c6fe94
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/h5py/h5py/blob/3.8.0/docs/whatsnew/3.8.rst
 ---
- pkgs/development/python-modules/h5py/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/hdf5/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/h5py/default.nix b/pkgs/development/python-modules/h5py/default.nix
-index 9e38225571d9..4d611cbaf2ab 100644
---- a/pkgs/development/python-modules/h5py/default.nix
-+++ b/pkgs/development/python-modules/h5py/default.nix
-@@ -19,7 +19,7 @@ let
-   mpi = hdf5.mpi;
-   mpiSupport = hdf5.mpiSupport;
- in buildPythonPackage rec {
--  version = "3.7.0";
-+  version = "3.8.0";
-   pname = "h5py";
-   format = "pyproject";
+diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
+index 76efc7667811..e266977da088 100644
+--- a/pkgs/tools/misc/hdf5/default.nix
++++ b/pkgs/tools/misc/hdf5/default.nix
+@@ -16,6 +16,7 @@
+ , jdk
+ , usev110Api ? false
+ , threadsafe ? false
++, python3
+ }:
  
-@@ -27,7 +27,7 @@ in buildPythonPackage rec {
+ # cpp and mpi options are mutually exclusive
+@@ -90,6 +91,10 @@ stdenv.mkDerivation rec {
+     moveToOutput 'bin/h5pcc' "''${!outputDev}"
+   '';
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-P883iEODxdpkhGq1EBkHIAJ9ygdo3vNN2Ny2Wdvly/M=";
-+    hash = "sha256-b+rYLwxAAM841T+cAweA2Bv6AiAhiu4TuQt3Ack32V8=";
-   };
- 
-   # avoid strict pinning of numpy
-@@ -68,6 +68,7 @@ in buildPythonPackage rec {
-   pythonImportsCheck = [ "h5py" ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/h5py/h5py/blob/${version}/docs/whatsnew/${lib.versions.majorMinor version}.rst";
-     description = "Pythonic interface to the HDF5 binary data format";
-     homepage = "http://www.h5py.org/";
-     license = licenses.bsd3;
++  passthru.tests = {
++    inherit (python3.pkgs) h5py;
++  };
++
+   meta = {
+     description = "Data model, library, and file format for storing and managing data";
+     longDescription = ''
