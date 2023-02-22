@@ -1,65 +1,126 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linuxManualConfig: remove obsolete firmware code
-Date: Wed, 22 Feb 2023 00:03:26 +0000
-Message-ID: <217597.patch.916bb1088e04@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxManualConfig: drop gen-kheaders-metadata.patch
+Date: Wed, 22 Feb 2023 00:03:27 +0000
+Message-ID: <217597.patch.d1773f8f5d01@nixpkgs.nixlore.dev>
 In-Reply-To: <217597@nixpkgs.nixlore.dev>
 References: <217597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217597/commits/916bb1088e04e150afa6aefeec3f20f4913794b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217597/commits/d1773f8f5d01011796e7cae8972c7699594c0954
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The versionOlder check will not evaluate to true for any kernel in
-Nixpkgs.
+All affected kernels are now EOL and no longer in Nixpkgs.
 ---
- pkgs/os-specific/linux/kernel/manual-config.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ .../linux/kernel/gen-kheaders-metadata.patch  | 86 -------------------
+ .../linux/kernel/manual-config.nix            |  2 -
+ 2 files changed, 88 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/kernel/gen-kheaders-metadata.patch
 
+diff --git a/pkgs/os-specific/linux/kernel/gen-kheaders-metadata.patch b/pkgs/os-specific/linux/kernel/gen-kheaders-metadata.patch
+deleted file mode 100644
+index 0639f8b4e8fb..000000000000
+--- a/pkgs/os-specific/linux/kernel/gen-kheaders-metadata.patch
++++ /dev/null
+@@ -1,86 +0,0 @@
+-From 2cc99c9cdc8fde5e92e34f9655829449cebd3e00 Mon Sep 17 00:00:00 2001
+-From: Dmitry Goldin <dgoldin+lkml@protonmail.ch>
+-Date: Fri, 4 Oct 2019 10:40:07 +0000
+-Subject: kheaders: make headers archive reproducible
+-
+-In commit 43d8ce9d65a5 ("Provide in-kernel headers to make
+-extending kernel easier") a new mechanism was introduced, for kernels
+->=5.2, which embeds the kernel headers in the kernel image or a module
+-and exposes them in procfs for use by userland tools.
+-
+-The archive containing the header files has nondeterminism caused by
+-header files metadata. This patch normalizes the metadata and utilizes
+-KBUILD_BUILD_TIMESTAMP if provided and otherwise falls back to the
+-default behaviour.
+-
+-In commit f7b101d33046 ("kheaders: Move from proc to sysfs") it was
+-modified to use sysfs and the script for generation of the archive was
+-renamed to what is being patched.
+-
+-Signed-off-by: Dmitry Goldin <dgoldin+lkml@protonmail.ch>
+-Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+-Reviewed-by: Joel Fernandes (Google) <joel@joelfernandes.org>
+-Signed-off-by: Masahiro Yamada <yamada.masahiro@socionext.com>
+-
+----
+-
+-nixos note: This patch is from
+-https://git.kernel.org/pub/scm/linux/kernel/git/masahiroy/linux-kbuild.git/commit/?h=fixes&id=2cc99c9cdc8fde5e92e34f9655829449cebd3e00
+-I commented out the documentation part here, so that it easily applies
+-to linux 5.2 and 5.3, which does not ship with the reproducible build
+-documentation yet, which only was introduced recently.
+-
+----
+- Documentation/kbuild/reproducible-builds.rst | 13 +++++++++----
+- kernel/gen_kheaders.sh                       |  5 ++++-
+- 2 files changed, 13 insertions(+), 5 deletions(-)
+-
+-#diff --git a/Documentation/kbuild/reproducible-builds.rst b/Documentation/kbuild/reproducible-builds.rst
+-#index ab92e98c89c8..503393854e2e 100644
+-# --- a/Documentation/kbuild/reproducible-builds.rst
+-#+++ b/Documentation/kbuild/reproducible-builds.rst
+-#@@ -16,16 +16,21 @@ the kernel may be unreproducible, and how to avoid them.
+-# Timestamps
+-# ----------
+-#
+-#-The kernel embeds a timestamp in two places:
+-#+The kernel embeds timestamps in three places:
+-#
+-# * The version string exposed by ``uname()`` and included in
+-#   ``/proc/version``
+-#
+-# * File timestamps in the embedded initramfs
+-#
+-#-By default the timestamp is the current time.  This must be overridden
+-#-using the `KBUILD_BUILD_TIMESTAMP`_ variable.  If you are building
+-#-from a git commit, you could use its commit date.
+-#+* If enabled via ``CONFIG_IKHEADERS``, file timestamps of kernel
+-#+  headers embedded in the kernel or respective module,
+-#+  exposed via ``/sys/kernel/kheaders.tar.xz``
+-#+
+-#+By default the timestamp is the current time and in the case of
+-#+``kheaders`` the various files' modification times. This must
+-#+be overridden using the `KBUILD_BUILD_TIMESTAMP`_ variable.
+-#+If you are building from a git commit, you could use its commit date.
+-#
+-# The kernel does *not* use the ``__DATE__`` and ``__TIME__`` macros,
+-# and enables warnings if they are used.  If you incorporate external
+-diff --git a/kernel/gen_kheaders.sh b/kernel/gen_kheaders.sh
+-index 9ff449888d9c..aff79e461fc9 100755
+---- a/kernel/gen_kheaders.sh
+-+++ b/kernel/gen_kheaders.sh
+-@@ -71,7 +71,10 @@ done | cpio --quiet -pd $cpio_dir >/dev/null 2>&1
+- find $cpio_dir -type f -print0 |
+- 	xargs -0 -P8 -n1 perl -pi -e 'BEGIN {undef $/;}; s/\/\*((?!SPDX).)*?\*\///smg;'
+-
+--tar -Jcf $tarfile -C $cpio_dir/ . > /dev/null
+-+# Create archive and try to normalize metadata for reproducibility
+-+tar "${KBUILD_BUILD_TIMESTAMP:+--mtime=$KBUILD_BUILD_TIMESTAMP}" \
+-+    --owner=0 --group=0 --sort=name --numeric-owner \
+-+    -Jcf $tarfile -C $cpio_dir/ . > /dev/null
+-
+- echo "$src_files_md5" >  kernel/kheaders.md5
+- echo "$obj_files_md5" >> kernel/kheaders.md5
+---
+-cgit 1.2-0.3.lf.el7
+-
 diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 18c32930f368..9b3e8b717520 100644
+index 9b3e8b717520..21e6790eb0b6 100644
 --- a/pkgs/os-specific/linux/kernel/manual-config.nix
 +++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -86,9 +86,6 @@ let
- 
-       buildDTBs = kernelConf.DTB or false;
- 
--      installsFirmware = (config.isEnabled "FW_LOADER") &&
--        (isModular || (config.isDisabled "FIRMWARE_IN_KERNEL")) &&
--        (lib.versionOlder version "4.14");
-     in (optionalAttrs isModular { outputs = [ "out" "dev" ]; }) // {
-       passthru = rec {
-         inherit version modDirVersion config kernelPatches configfile
-@@ -201,7 +198,6 @@ let
-       installFlags = [
-         "INSTALL_PATH=$(out)"
-       ] ++ (optional isModular "INSTALL_MOD_PATH=$(out)")
--      ++ optional installsFirmware "INSTALL_FW_PATH=$(out)/lib/firmware"
-       ++ optionals buildDTBs ["dtbs_install" "INSTALL_DTBS_PATH=$(out)/dtbs"];
- 
-       preInstall = let
-@@ -268,9 +264,7 @@ let
-           else "install"))
-       ];
- 
--      postInstall = (optionalString installsFirmware ''
--        mkdir -p $out/lib/firmware
--      '') + (if isModular then ''
-+      postInstall = optionalString isModular ''
-         mkdir -p $dev
-         cp vmlinux $dev/
-         if [ -z "''${dontStrip-}" ]; then
-@@ -343,10 +337,7 @@ let
- 
-         # Remove reference to kmod
-         sed -i Makefile -e 's|= ${buildPackages.kmod}/bin/depmod|= depmod|'
--      '' else optionalString installsFirmware ''
--        make firmware_install $makeFlags "''${makeFlagsArray[@]}" \
--          $installFlags "''${installFlagsArray[@]}"
--      '');
-+      '';
- 
-       requiredSystemFeatures = [ "big-parallel" ];
- 
+@@ -104,8 +104,6 @@ let
+         # Required for deterministic builds along with some postPatch magic.
+         ++ optional (lib.versionOlder version "5.19") ./randstruct-provide-seed.patch
+         ++ optional (lib.versionAtLeast version "5.19") ./randstruct-provide-seed-5.19.patch
+-        # Fixes determinism by normalizing metadata for the archive of kheaders
+-        ++ optional (lib.versionAtLeast version "5.2" && lib.versionOlder version "5.4") ./gen-kheaders-metadata.patch
+         # Linux 5.12 marked certain PowerPC-only symbols as GPL, which breaks
+         # OpenZFS; this was fixed in Linux 5.19 so we backport the fix
+         # https://github.com/openzfs/zfs/pull/13367
