@@ -1,17 +1,15 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doh-proxy-rust: 0.9.7 -> 0.9.8
-Date: Wed, 22 Feb 2023 13:07:32 +0000
-Message-ID: <217649.r1309197706@nixpkgs.nixlore.dev>
-In-Reply-To: <217649@nixpkgs.nixlore.dev>
-References: <217649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unifi7: 7.3.76 -> 7.3.83
+Date: Wed, 22 Feb 2023 13:12:58 +0000
+Message-ID: <217576.c1439995349@nixpkgs.nixlore.dev>
+In-Reply-To: <217576@nixpkgs.nixlore.dev>
+References: <217576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217649#pullrequestreview-1309197706
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217576#issuecomment-1439995349
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: stephank <stephank@users.noreply.github.com>
+going to leave this open another little bit for the others to see due to the upgrade troubles we've had. @Patryk27 have you had any problems on any of the recent updates (not necessarily this one)?
