@@ -1,29 +1,27 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caffe: use pre-CUDNN 8.x
-Date: Wed, 22 Feb 2023 01:27:05 +0000
-Message-ID: <217330.rc1113732510@nixpkgs.nixlore.dev>
-In-Reply-To: <217330.rc1113676344@nixpkgs.nixlore.dev>
-References: <217330@nixpkgs.nixlore.dev> <217330.rc1113676344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xborders: init at 3.4
+Date: Wed, 22 Feb 2023 01:28:40 +0000
+Message-ID: <217402.rc1113733242@nixpkgs.nixlore.dev>
+In-Reply-To: <217402.r1308388499@nixpkgs.nixlore.dev>
+References: <217402@nixpkgs.nixlore.dev> <217402.r1308388499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217330#discussion_r1113732510
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217402#discussion_r1113733242
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/caffe/default.nix b/pkgs/applications/science/math/caffe/default.nix
-> @@ -21,11 +21,17 @@
+> diff --git a/pkgs/applications/window-managers/xborders/default.nix b/pkgs/applications/window-managers/xborders/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +  cudnn = if lib.versionOlder cudatoolkit.version "10.1"
-> +    then cudaPackages.cudnn
-> +    else cudaPackages.cudnn_7_6_5;
->  in
->  
->  assert leveldbSupport -> (leveldb != null && snappy != null);
-> -assert cudnnSupport -> cudaSupport;
-> +assert cudnnSupport -> cudaSupport && lib.versionOlder cudnn.version "8.0";
+> +    sha256 = "sha256-Q2WWXekUL/OOr/OBqJOZbAHaWURbP+coBVp206uPSNY=";
+> +  };
+> +  buildInputs = [ libwnck gtk3 libnotify ];
+> +  nativeBuildInputs = [ wrapGAppsHook gobject-introspection ];
+> +  propagatedBuildInputs = [ pycairo requests pygobject3 ];
+> +  preBuild = ''
+> +    sed '52,58!d' ${pname}
+> +    sed -i '51 a\    return ${version}' ${pname}
 
-You're right, the assert there is redundant, I'll remove it.
-
-Per your second question, this package *only* works with older versions of CUDA/CUDNN. Since it won't work with CUDNN 8.x+, it can't run on Ampere or newer.
+Do not abuse `${pname}`. Indeed, what these lines do?
