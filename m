@@ -1,44 +1,48 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages_6_2.nvidia_x11: disable ibt
-Date: Wed, 22 Feb 2023 17:16:21 +0000
-Message-ID: <217718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages_6_2.nvidia_x11: disable ibt
+Date: Wed, 22 Feb 2023 17:16:22 +0000
+Message-ID: <217718.patch.d120c5307788@nixpkgs.nixlore.dev>
+In-Reply-To: <217718@nixpkgs.nixlore.dev>
+References: <217718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217718/commits/d120c5307788c4d984ef6705bde80daa5015a084
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Unbreak the nvidia driver for linux 6.2, adds the `ibt=off` kernel parameter to deal with the lack of `X86_KERNEL_IBT` support.
-
-Since the open driver relies on the userspace components of the proprietary driver this will also fix those builds.
-
-Fixes #217674
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217718
-base-commit: f5dad40450d272a1ea2413f4a67ac08760649e89
+ nixos/modules/hardware/video/nvidia.nix       | 4 +++-
+ pkgs/os-specific/linux/nvidia-x11/generic.nix | 3 +--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index 2eff322d9601..434931ccae5a 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -461,7 +461,9 @@ in
+     # If requested enable modesetting via kernel parameter.
+     boot.kernelParams = optional (offloadCfg.enable || cfg.modesetting.enable) "nvidia-drm.modeset=1"
+       ++ optional cfg.powerManagement.enable "nvidia.NVreg_PreserveVideoMemoryAllocations=1"
+-      ++ optional cfg.open "nvidia.NVreg_OpenRmEnableUnsupportedGpus=1";
++      ++ optional cfg.open "nvidia.NVreg_OpenRmEnableUnsupportedGpus=1"
++      # proprietary driver is not compiled with support for X86_KERNEL_IBT
++      ++ optional (!cfg.open && config.boot.kernelPackages.kernel.kernelAtLeast "6.2") "ibt=off";
+ 
+     services.udev.extraRules =
+       ''
+diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+index 74addc6c5010..ea9dbcabd0e9 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+@@ -127,8 +127,7 @@ let
+       platforms = [ "x86_64-linux" ] ++ optionals (!i686bundled) [ "i686-linux" ];
+       maintainers = with maintainers; [ jonringer ];
+       priority = 4; # resolves collision with xorg-server's "lib/xorg/modules/extensions/libglx.so"
+-      # proprietary driver currently does not support X86_KERNEL_IBT, which is scheduled to be added in linux 6.2
+-      broken = broken || (kernel != null && kernel.kernelAtLeast "6.2");
++      inherit broken;
+     };
+   };
+ 
