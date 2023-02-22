@@ -1,17 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/imaginary: bind to localhost by default
-Date: Wed, 22 Feb 2023 10:15:49 +0000
-Message-ID: <217339.r1308931097@nixpkgs.nixlore.dev>
-In-Reply-To: <217339@nixpkgs.nixlore.dev>
-References: <217339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/caddy: add support for reload
+Date: Wed, 22 Feb 2023 10:28:52 +0000
+Message-ID: <217536.rc1114133287@nixpkgs.nixlore.dev>
+In-Reply-To: <217536.patch.27b7132e811a@nixpkgs.nixlore.dev>
+References: <217536@nixpkgs.nixlore.dev> <217536.patch.27b7132e811a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217339#pullrequestreview-1308931097
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217536#discussion_r1114133287
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+> @@ -41,6 +41,12 @@ let
+>      in
+>        "${if pkgs.stdenv.buildPlatform == pkgs.stdenv.hostPlatform then Caddyfile-formatted else Caddyfile}/Caddyfile";
+>  
+> +  etcConfigFile = "caddy/Caddyfile";
+> +
+> +  configPath = if cfg.enableReload
+> +    then "/etc/${etcConfigFile}"
+> +    else configFile;
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+    else cfg.configFile;
+```
