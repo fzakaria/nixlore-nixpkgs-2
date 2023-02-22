@@ -1,25 +1,17 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] WIP: Add starting bits for OpenBSD cross compile
-Date: Wed, 22 Feb 2023 17:27:51 +0000
-Message-ID: <217707.rc1114693935@nixpkgs.nixlore.dev>
-In-Reply-To: <217707.patch.918fb8197fe7@nixpkgs.nixlore.dev>
-References: <217707@nixpkgs.nixlore.dev> <217707.patch.918fb8197fe7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_6_2.nvidia_x11: disable ibt
+Date: Wed, 22 Feb 2023 17:29:18 +0000
+Message-ID: <217718.c1440472206@nixpkgs.nixlore.dev>
+In-Reply-To: <217718@nixpkgs.nixlore.dev>
+References: <217718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217707#discussion_r1114693935
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217718#issuecomment-1440472206
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-> @@ -318,6 +318,12 @@ rec {
->      useLLVM = true;
->    };
->  
-> +  x86_64-openbsd = {
-> +    config = "x86_64-unknown-openbsd";
-> +    libc = "oblibc";
-> +    useLLVM = true; # OpenBSD amd64 is build with llvm by default
+`objtool` is very unhappy and has added a lot of warnings to the build, but I don't believe it is possible to suppress them. So we will need to live with them until nvidia fixes their compiler.
 
-build -> built
+At least it will be easy to see when nvidia adds IBT support, since it will remove all those warnings.
