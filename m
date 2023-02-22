@@ -1,15 +1,23 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anki-bin: 2.1.58 -> 2.1.60
-Date: Wed, 22 Feb 2023 09:47:27 +0000
-Message-ID: <217643.c1439717873@nixpkgs.nixlore.dev>
-In-Reply-To: <217643@nixpkgs.nixlore.dev>
-References: <217643@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sphinx-5.3.0 on master
+Date: Wed, 22 Feb 2023 09:48:49 +0000
+Message-ID: <217647.c1439719710@nixpkgs.nixlore.dev>
+In-Reply-To: <217647@nixpkgs.nixlore.dev>
+References: <217647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217643#issuecomment-1439717873
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217647#issuecomment-1439719710
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mahmoudk1000 could you add yourself as a maintainer? I don't actively use Anki currently and you've done like the past 5 bumps or so I feel; you're already maintaining this more than I am ;)
+Can't reproduce neither does hydra fail.
+
+```
+ ▶ nix build github:nixos/nixpkgs/master#python3Packages.sphinx
+┏━ Build Planning:
+┃ Evaluated 287 files, last one was '/nix/store/a512n7095n7q4dddyl6225wbb67fyvly-source/pkgs/development/python-modules/pbr/default.nix'
+┣━━━
+┗━ ∑︎ Finished at 10:50:06 after 14s
+```
