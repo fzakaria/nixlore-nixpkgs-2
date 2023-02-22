@@ -1,15 +1,17 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh_gssapi: 8.4p1 -> 9.0p1
-Date: Tue, 14 Feb 2023 13:21:24 +0000
-Message-ID: <180330.c1429740928@nixpkgs.nixlore.dev>
-In-Reply-To: <180330@nixpkgs.nixlore.dev>
-References: <180330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomecast: 1.9.11 -> unstable-2022-04-23
+Date: Wed, 22 Feb 2023 02:29:22 +0000
+Message-ID: <180342.c1439350154@nixpkgs.nixlore.dev>
+In-Reply-To: <180342@nixpkgs.nixlore.dev>
+References: <180342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180330#issuecomment-1429740928
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180342#issuecomment-1439350154
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, sorry
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/843
