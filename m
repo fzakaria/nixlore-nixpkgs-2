@@ -1,17 +1,30 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.1.489 -> 1.1.643
-Date: Wed, 22 Feb 2023 16:51:29 +0000
-Message-ID: <216988.c1440413232@nixpkgs.nixlore.dev>
-In-Reply-To: <216988@nixpkgs.nixlore.dev>
-References: <216988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.adjusttext: 0.7.3.1 -> 0.8.0
+Date: Wed, 22 Feb 2023 17:45:33 +0000
+Message-ID: <216960.c1440496977@nixpkgs.nixlore.dev>
+In-Reply-To: <216960@nixpkgs.nixlore.dev>
+References: <216960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216988#issuecomment-1440413232
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216960#issuecomment-1440496977
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+Result of `nixpkgs-review pr 216960` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think the patch should stay though. If it fails to apply I'd like to know why. With a substitute in place it could just automatically work when there's changes but I think it's best to confirm that. This file hasn't changed very often for the updates I've kept track of so I don't think it requires much manual effort
+  1 package marked as broken and skipped:
+
+- python310Packages.rlax
+
+  1 package failed to build:
+
+- python311Packages.plotnine
+
+  4 packages built:
+
+- python310Packages.adjusttext
+- python310Packages.bsuite
+- python310Packages.plotnine
+- python311Packages.adjusttext
