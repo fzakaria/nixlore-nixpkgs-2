@@ -1,24 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python310Packages.owslib: 0.27.2 -> 0.28.0
-Date: Wed, 22 Feb 2023 10:49:25 +0000
-Message-ID: <217498.c1439807460@nixpkgs.nixlore.dev>
-In-Reply-To: <217498@nixpkgs.nixlore.dev>
-References: <217498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.4.5.62; carla: 2.5.1 -> 2.5.3
+Date: Wed, 22 Feb 2023 11:16:21 +0000
+Message-ID: <217424.r1309032653@nixpkgs.nixlore.dev>
+In-Reply-To: <217424@nixpkgs.nixlore.dev>
+References: <217424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217498#issuecomment-1439807460
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217424#pullrequestreview-1309032653
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217498` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
-
-- python310Packages.cartopy
-- python310Packages.owslib
-- python311Packages.cartopy
-- python311Packages.owslib
-- qgis
-- qgis-ltr
+Reviewed-by: fogti <fogti@users.noreply.github.com>
