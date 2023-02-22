@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] Support external bootloader backends (RFC-0125)
-Date: Tue, 21 Feb 2023 11:47:58 +0000
-Message-ID: <172237.rc1112947086@nixpkgs.nixlore.dev>
-In-Reply-To: <172237.patch.5af481f67f29@nixpkgs.nixlore.dev>
-References: <172237@nixpkgs.nixlore.dev> <172237.patch.5af481f67f29@nixpkgs.nixlore.dev>
+Date: Wed, 22 Feb 2023 22:41:09 +0000
+Message-ID: <172237.rc1115052961@nixpkgs.nixlore.dev>
+In-Reply-To: <172237.rc1112947086@nixpkgs.nixlore.dev>
+References: <172237@nixpkgs.nixlore.dev> <172237.rc1112947086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237#discussion_r1112947086
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237#discussion_r1115052961
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ''
 > +    ];
 
-There is no native way to turn this rather annoying warning off other than introducing another option?
+An other way to turn it off is to merge RFC-0125 :)
