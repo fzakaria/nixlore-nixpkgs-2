@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `cargo metadata` complains about that `GLIBCXX_3.4.30` was not found
-Date: Thu, 23 Feb 2023 18:06:28 +0000
-Message-ID: <217880.c1442213151@nixpkgs.nixlore.dev>
-In-Reply-To: <217880@nixpkgs.nixlore.dev>
-References: <217880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timescaledb: 2.9.3 -> 2.10.0
+Date: Thu, 23 Feb 2023 18:07:11 +0000
+Message-ID: <217669.c1442213993@nixpkgs.nixlore.dev>
+In-Reply-To: <217669@nixpkgs.nixlore.dev>
+References: <217669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217880#issuecomment-1442213151
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217669#issuecomment-1442213993
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you by chance mixing different glibc versions? If so you should check how. Maybe LD_LIBRARY_PATH is impurely drawing in an old version?
+> Sorry, didn't searched for existing PRs first.
+
+np, just wanted to concentrate the focus on a single PR - btw there's going to be a breaking change with the caggs (only the new format >=2.7.0 will be allowed) in an upcoming release, as you surely know, so we should not forget (I will most certainly forget) to mention that somewhere in the docs
