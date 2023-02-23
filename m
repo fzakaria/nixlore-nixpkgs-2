@@ -1,45 +1,20 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: torchvision: Does not use the same compiler as torch when building with CUDA
-Date: Thu, 23 Feb 2023 21:46:54 +0000
-Message-ID: <217913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] ungoogled-chromium: 110.0.5481.100-1 -> 110.0.5481.177-1
+Date: Thu, 23 Feb 2023 21:46:59 +0000
+Message-ID: <217914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217913
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217914
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Bot-based backport to `release-22.11`, triggered by a label in #217859.
 
-Unlike `torch`, `torchvision` does not explicitly set the C/C++ compiler when building with CUDA. This is problematic because we can end up linking libraries built by different versions of the compiler built with different language standards. Additionally, we can potentially end up using a compiler which isn't supported by the version of NVCC being used.
-
-`torch` does this in the `preConfigure` phase:
-
-https://github.com/NixOS/nixpkgs/blob/e5bde651a57cb4e136797d794acf33fce4110eea/pkgs/development/python-modules/torch/default.nix#L148-L151
-
-`torchvision` can do it in the same place or in `preBuild`:
-
-https://github.com/NixOS/nixpkgs/blob/e5bde651a57cb4e136797d794acf33fce4110eea/pkgs/development/python-modules/torchvision/default.nix#L47-L50
-
-### Notify maintainers
-
-@ericsagnes
-
-cc @NixOS/cuda-maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.12-200.fc37.x86_64, Fedora Linux, 37 (Workstation Edition), nobuild`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.14.0pre20230208_ec78896`
- - channels(connorbaker): `"nixpkgs"`
- - nixpkgs: `/home/connorbaker/.nix-defexpr/channels/nixpkgs`
-```
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/217913
+GitHub: https://github.com/NixOS/nixpkgs/pull/217914
+base-commit: c67238f8cefb426bf55339a32b6964f8ab7bc2e8
