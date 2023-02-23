@@ -1,32 +1,15 @@
-From: "Slime90" <Slime90@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_nyxt_2.2.4_=E2=86=92_3-pre-release-3?=
-Date: Thu, 23 Feb 2023 18:32:39 +0000
-Message-ID: <217888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glm: fix eval
+Date: Thu, 23 Feb 2023 18:37:46 +0000
+Message-ID: <217879.merged.1677177466@nixpkgs.nixlore.dev>
+In-Reply-To: <217879@nixpkgs.nixlore.dev>
+References: <217879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217888
-X-GitHub-Login: Slime90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217879
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently 3 releases (and over a year) behind.
-
-- Package name: nyxt
-- Latest released version: 3-pre-release-3
-
-- Current version on the unstable channel: 2.2.4
-- Current version on the stable/release channel: 2.2.4
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@nlewo @bhankas
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/217888
+Merged into master as 2d8c0c9656c17783261b957221886ffc522e9ea0.
