@@ -1,38 +1,169 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llvmPackages_git.compiler-rt: fix build
-Date: Thu, 23 Feb 2023 13:48:17 +0000
-Message-ID: <217844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages_git.compiler-rt: fix armv7l patch
+Date: Thu, 23 Feb 2023 13:48:18 +0000
+Message-ID: <217844.patch.32bffc5d024f@nixpkgs.nixlore.dev>
+In-Reply-To: <217844@nixpkgs.nixlore.dev>
+References: <217844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217844/commits/32bffc5d024f73926b3f46874974cadd2693b05c
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Use the same patch as compiler-rt 15.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217844
-base-commit: 506cd2be5366a81f750955a8d7845f7688c30135
+ .../llvm/15/compiler-rt/armv7l.patch          | 32 -------------------
+ .../compilers/llvm/15/compiler-rt/default.nix |  2 +-
+ .../llvm/common/compiler-rt/armv7l-15.patch   | 32 +++++++++++++++++++
+ .../llvm/git/compiler-rt/armv7l.patch         | 32 -------------------
+ .../llvm/git/compiler-rt/default.nix          |  4 ++-
+ 5 files changed, 36 insertions(+), 66 deletions(-)
+ delete mode 100644 pkgs/development/compilers/llvm/15/compiler-rt/armv7l.patch
+ create mode 100644 pkgs/development/compilers/llvm/common/compiler-rt/armv7l-15.patch
+ delete mode 100644 pkgs/development/compilers/llvm/git/compiler-rt/armv7l.patch
+
+diff --git a/pkgs/development/compilers/llvm/15/compiler-rt/armv7l.patch b/pkgs/development/compilers/llvm/15/compiler-rt/armv7l.patch
+deleted file mode 100644
+index ca1c2332abd9..000000000000
+--- a/pkgs/development/compilers/llvm/15/compiler-rt/armv7l.patch
++++ /dev/null
+@@ -1,32 +0,0 @@
+-diff -ur a/cmake/builtin-config-ix.cmake b/cmake/builtin-config-ix.cmake
+---- a/cmake/builtin-config-ix.cmake @llvm 15.0.6
+-+++ b/cmake/builtin-config-ix.cmake
+-@@ -46,7 +46,7 @@
+- 
+- set(ARM64 aarch64)
+--set(ARM32 arm armhf armv6m armv7m armv7em armv7 armv7s armv7k armv8m.main armv8.1m.main)
+-+set(ARM32 arm armhf armv6m armv7m armv7em armv7 armv7s armv7k armv7l armv8m.main armv8.1m.main)
+- set(AVR avr)
+- set(HEXAGON hexagon)
+- set(X86 i386)
+- set(X86_64 x86_64)
+-diff -ur a/lib/builtins/CMakeLists.txt b/lib/builtins/CMakeLists.txt
+---- a/lib/builtins/CMakeLists.txt @llvm 15.0.6
+-+++ b/lib/builtins/CMakeLists.txt
+-@@ -565,6 +565,7 @@
+- set(armv7_SOURCES ${arm_SOURCES})
+- set(armv7s_SOURCES ${arm_SOURCES})
+- set(armv7k_SOURCES ${arm_SOURCES})
+-+set(armv7l_SOURCES ${arm_SOURCES})
+- set(arm64_SOURCES ${aarch64_SOURCES})
+- 
+- # macho_embedded archs
+-@@ -734,7 +735,7 @@
+-   foreach (arch ${BUILTIN_SUPPORTED_ARCH})
+-     if (CAN_TARGET_${arch})
+-       # For ARM archs, exclude any VFP builtins if VFP is not supported
+--      if (${arch} MATCHES "^(arm|armhf|armv7|armv7s|armv7k|armv7m|armv7em|armv8m.main|armv8.1m.main)$")
+-+      if (${arch} MATCHES "^(arm|armhf|armv7|armv7s|armv7k|armv7l|armv7m|armv7em|armv8m.main|armv8.1m.main)$")
+-         string(REPLACE ";" " " _TARGET_${arch}_CFLAGS "${TARGET_${arch}_CFLAGS}")
+-         check_compile_definition(__VFP_FP__ "${CMAKE_C_FLAGS} ${_TARGET_${arch}_CFLAGS}" COMPILER_RT_HAS_${arch}_VFP)
+-         if(NOT COMPILER_RT_HAS_${arch}_VFP)
+diff --git a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
+index 3eb3903f1670..737533520ba6 100644
+--- a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
+@@ -85,7 +85,7 @@ stdenv.mkDerivation {
+     # See: https://github.com/NixOS/nixpkgs/pull/186575
+     ../../common/compiler-rt/darwin-plistbuddy-workaround.patch
+     # See: https://github.com/NixOS/nixpkgs/pull/194634#discussion_r999829893
+-    ./armv7l.patch
++    ../../common/compiler-rt/armv7l-15.patch
+   ]
+     # The `compiler-rt` build inspects `ld` to figure out whether it needs to
+     # explicitly call `codesign`:
+diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/armv7l-15.patch b/pkgs/development/compilers/llvm/common/compiler-rt/armv7l-15.patch
+new file mode 100644
+index 000000000000..ca1c2332abd9
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/common/compiler-rt/armv7l-15.patch
+@@ -0,0 +1,32 @@
++diff -ur a/cmake/builtin-config-ix.cmake b/cmake/builtin-config-ix.cmake
++--- a/cmake/builtin-config-ix.cmake @llvm 15.0.6
+++++ b/cmake/builtin-config-ix.cmake
++@@ -46,7 +46,7 @@
++ 
++ set(ARM64 aarch64)
++-set(ARM32 arm armhf armv6m armv7m armv7em armv7 armv7s armv7k armv8m.main armv8.1m.main)
+++set(ARM32 arm armhf armv6m armv7m armv7em armv7 armv7s armv7k armv7l armv8m.main armv8.1m.main)
++ set(AVR avr)
++ set(HEXAGON hexagon)
++ set(X86 i386)
++ set(X86_64 x86_64)
++diff -ur a/lib/builtins/CMakeLists.txt b/lib/builtins/CMakeLists.txt
++--- a/lib/builtins/CMakeLists.txt @llvm 15.0.6
+++++ b/lib/builtins/CMakeLists.txt
++@@ -565,6 +565,7 @@
++ set(armv7_SOURCES ${arm_SOURCES})
++ set(armv7s_SOURCES ${arm_SOURCES})
++ set(armv7k_SOURCES ${arm_SOURCES})
+++set(armv7l_SOURCES ${arm_SOURCES})
++ set(arm64_SOURCES ${aarch64_SOURCES})
++ 
++ # macho_embedded archs
++@@ -734,7 +735,7 @@
++   foreach (arch ${BUILTIN_SUPPORTED_ARCH})
++     if (CAN_TARGET_${arch})
++       # For ARM archs, exclude any VFP builtins if VFP is not supported
++-      if (${arch} MATCHES "^(arm|armhf|armv7|armv7s|armv7k|armv7m|armv7em|armv8m.main|armv8.1m.main)$")
+++      if (${arch} MATCHES "^(arm|armhf|armv7|armv7s|armv7k|armv7l|armv7m|armv7em|armv8m.main|armv8.1m.main)$")
++         string(REPLACE ";" " " _TARGET_${arch}_CFLAGS "${TARGET_${arch}_CFLAGS}")
++         check_compile_definition(__VFP_FP__ "${CMAKE_C_FLAGS} ${_TARGET_${arch}_CFLAGS}" COMPILER_RT_HAS_${arch}_VFP)
++         if(NOT COMPILER_RT_HAS_${arch}_VFP)
+diff --git a/pkgs/development/compilers/llvm/git/compiler-rt/armv7l.patch b/pkgs/development/compilers/llvm/git/compiler-rt/armv7l.patch
+deleted file mode 100644
+index 120cfe6feb2a..000000000000
+--- a/pkgs/development/compilers/llvm/git/compiler-rt/armv7l.patch
++++ /dev/null
+@@ -1,32 +0,0 @@
+-diff -ur compiler-rt-10.0.0.src/cmake/builtin-config-ix.cmake compiler-rt-10.0.0.src-patched/cmake/builtin-config-ix.cmake
+---- compiler-rt-10.0.0.src/cmake/builtin-config-ix.cmake	2020-03-24 00:01:02.000000000 +0900
+-+++ compiler-rt-10.0.0.src-patched/cmake/builtin-config-ix.cmake	2020-05-10 03:42:00.883450706 +0900
+-@@ -24,7 +24,7 @@
+- 
+- 
+- set(ARM64 aarch64)
+--set(ARM32 arm armhf armv6m armv7m armv7em armv7 armv7s armv7k)
+-+set(ARM32 arm armhf armv6m armv7m armv7em armv7 armv7s armv7k armv7l)
+- set(HEXAGON hexagon)
+- set(X86 i386)
+- set(X86_64 x86_64)
+-diff -ur compiler-rt-10.0.0.src/lib/builtins/CMakeLists.txt compiler-rt-10.0.0.src-patched/lib/builtins/CMakeLists.txt
+---- compiler-rt-10.0.0.src/lib/builtins/CMakeLists.txt	2020-03-24 00:01:02.000000000 +0900
+-+++ compiler-rt-10.0.0.src-patched/lib/builtins/CMakeLists.txt	2020-05-10 03:44:49.468579650 +0900
+-@@ -474,6 +474,7 @@
+- set(armv7_SOURCES ${arm_SOURCES})
+- set(armv7s_SOURCES ${arm_SOURCES})
+- set(armv7k_SOURCES ${arm_SOURCES})
+-+set(armv7l_SOURCES ${arm_SOURCES})
+- set(arm64_SOURCES ${aarch64_SOURCES})
+- 
+- # macho_embedded archs
+-@@ -595,7 +596,7 @@
+-   foreach (arch ${BUILTIN_SUPPORTED_ARCH})
+-     if (CAN_TARGET_${arch})
+-       # For ARM archs, exclude any VFP builtins if VFP is not supported
+--      if (${arch} MATCHES "^(arm|armhf|armv7|armv7s|armv7k|armv7m|armv7em)$")
+-+      if (${arch} MATCHES "^(arm|armhf|armv7|armv7s|armv7k|armv7l|armv7m|armv7em)$")
+-         string(REPLACE ";" " " _TARGET_${arch}_CFLAGS "${TARGET_${arch}_CFLAGS}")
+-         check_compile_definition(__VFP_FP__ "${CMAKE_C_FLAGS} ${_TARGET_${arch}_CFLAGS}" COMPILER_RT_HAS_${arch}_VFP)
+-         if(NOT COMPILER_RT_HAS_${arch}_VFP)
+diff --git a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
+index ae4a7f1244ef..15658a9eaa2a 100644
+--- a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
+@@ -75,8 +75,10 @@ stdenv.mkDerivation {
+     ./normalize-var.patch
+     # Prevent a compilation error on darwin
+     ./darwin-targetconditionals.patch
++    # See: https://github.com/NixOS/nixpkgs/pull/186575
+     ../../common/compiler-rt/darwin-plistbuddy-workaround.patch
+-    ./armv7l.patch
++    # See: https://github.com/NixOS/nixpkgs/pull/194634#discussion_r999829893
++    ../../common/compiler-rt/armv7l-15.patch
+   ];
+ 
+   # TSAN requires XPC on Darwin, which we have no public/free source files for. We can depend on the Apple frameworks
