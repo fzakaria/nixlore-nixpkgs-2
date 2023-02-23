@@ -1,45 +1,93 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] mesa_23: init at 23.0.1
-Date: Thu, 23 Feb 2023 17:59:07 +0000
-Message-ID: <217883.patch.c4752a1631e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/opengl: add mesaPackage option
+Date: Thu, 23 Feb 2023 17:59:08 +0000
+Message-ID: <217883.patch.bf1785d0a91d@nixpkgs.nixlore.dev>
 In-Reply-To: <217883@nixpkgs.nixlore.dev>
 References: <217883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217883/commits/c4752a1631e46bde11bf8038f30e067c39b97cd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217883/commits/bf1785d0a91d5d3bb0ef3c2afe031554f17a87e4
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mesa/23.nix | 4 ++++
- pkgs/top-level/all-packages.nix        | 4 ++++
- 2 files changed, 8 insertions(+)
- create mode 100644 pkgs/development/libraries/mesa/23.nix
+ nixos/modules/hardware/opengl.nix | 41 +++++++++++++++++++++++++------
+ 1 file changed, 33 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/mesa/23.nix b/pkgs/development/libraries/mesa/23.nix
-new file mode 100644
-index 000000000000..0c44d72da7dc
---- /dev/null
-+++ b/pkgs/development/libraries/mesa/23.nix
-@@ -0,0 +1,4 @@
-+import ./generic.nix {
-+  version = "23.0.1";
-+  hash = "sha256-6OWGhWtViTq66b3NuYtBwIHZCbsfrzcubnJiMHvzSt8=";
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c497dd755caf..c383f5f8a0db 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22509,6 +22509,10 @@ with pkgs;
-     inherit (darwin.apple_sdk_11_0.frameworks) OpenGL;
-     inherit (darwin.apple_sdk_11_0.libs) Xplugin;
-   };
-+  mesa_23 = darwin.apple_sdk_11_0.callPackage ../development/libraries/mesa/23.nix {
-+    inherit (darwin.apple_sdk_11_0.frameworks) OpenGL;
-+    inherit (darwin.apple_sdk_11_0.libs) Xplugin;
-+  };
-   mesa = mesa_22;
+diff --git a/nixos/modules/hardware/opengl.nix b/nixos/modules/hardware/opengl.nix
+index 9108bcbd1652..2193f01613df 100644
+--- a/nixos/modules/hardware/opengl.nix
++++ b/nixos/modules/hardware/opengl.nix
+@@ -69,19 +69,48 @@ in
+       package = mkOption {
+         type = types.package;
+         internal = true;
++        default = cfg.mesaPackage;
+         description = lib.mdDoc ''
+           The package that provides the OpenGL implementation.
++
++          The default is Mesa's drivers which should cover all OpenGL-capable
++          hardware. If you want to use another Mesa version, adjust
++          {option}`mesaPackage`.
+         '';
+       };
+-
+       package32 = mkOption {
+         type = types.package;
+         internal = true;
++        default = cfg.mesaPackage32;
++        description = lib.mdDoc ''
++          Same as {option}`package` but for the 32-bit OpenGL implementation on
++          64-bit systems. Used when {option}`driSupport32Bit` is set.
++        '';
++      };
++
++      mesaPackage = mkOption {
++        type = types.package;
++        default = pkgs.mesa;
++        defaultText = literalExpression "pkgs.mesa";
++        example = literalExpression "pkgs.mesa_23";
+         description = lib.mdDoc ''
+-          The package that provides the 32-bit OpenGL implementation on
+-          64-bit systems. Used when {option}`driSupport32Bit` is
+-          set.
++          The Mesa driver package used for rendering support on the system.
++
++          You should only need to adjust this if you require a newer Mesa
++          version for your hardware or because you need to patch a bug.
+         '';
++        apply = mesa: mesa.drivers or throw "`mesa` package must have a `drivers` output.";
++      };
++      mesaPackage32 = mkOption {
++        type = types.package;
++        default = pkgs.pkgsi686Linux.mesa;
++        defaultText = literalExpression "pkgs.pkgsi686Linux.mesa";
++        example = literalExpression "pkgs.pkgsi686Linux.mesa_23";
++        description = lib.mdDoc ''
++          Same as {option}`mesaPackage` but for the 32-bit Mesa on 64-bit
++          systems. Used when {option}`driSupport32Bit` is set.
++        '';
++        apply = mesa: mesa.drivers or throw "`mesa` package must have a `drivers` output.";
+       };
  
-   mesa_glu =  callPackage ../development/libraries/mesa-glu {
+       extraPackages = mkOption {
+@@ -97,7 +126,6 @@ in
+           :::
+         '';
+       };
+-
+       extraPackages32 = mkOption {
+         type = types.listOf types.package;
+         default = [];
+@@ -153,9 +181,6 @@ in
+     environment.sessionVariables.LD_LIBRARY_PATH = mkIf cfg.setLdLibraryPath
+       ([ "/run/opengl-driver/lib" ] ++ optional cfg.driSupport32Bit "/run/opengl-driver-32/lib");
+ 
+-    hardware.opengl.package = mkDefault pkgs.mesa.drivers;
+-    hardware.opengl.package32 = mkDefault pkgs.pkgsi686Linux.mesa.drivers;
+-
+     boot.extraModulePackages = optional (elem "virtualbox" videoDrivers) kernelPackages.virtualboxGuestAdditions;
+   };
+ }
