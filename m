@@ -1,51 +1,124 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vboot_reference: 20180311 -> 111.15329
-Date: Thu, 23 Feb 2023 22:59:04 +0000
-Message-ID: <217929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vboot_reference: 20180311 -> 111.15329
+Date: Thu, 23 Feb 2023 22:59:05 +0000
+Message-ID: <217929.patch.55cb7d75434b@nixpkgs.nixlore.dev>
+In-Reply-To: <217929@nixpkgs.nixlore.dev>
+References: <217929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217929/commits/55cb7d75434b9b5f26c62f16050cb54b142761e1
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This unbreaks the package.
-
-A lot of updates, no changelog AFAIK.
-
-There are no outright stable releases, but I'm making the decision that we can and should follow the monorepo release tag versions. These tags represent a unified "working as released" view of ChromeOS, including its tooling.
-
-I have not enabled usage of flashrom, I'm not 100% sure what it does, but it didn't *just* work once adding flashrom. That's a new feature, no functionality lost.
-
-Adding myself to this tool's maintainers as it ends-up being an important part of many Mobile NixOS builds.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-      - [x] cross targeting aarch64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Note that I also verified with Mobile NixOS that the `cgpt` tooling works as expected.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217929
-base-commit: bfff7eab5c983a3827e9b0944a00cb394fcfe844
+ pkgs/tools/system/vboot_reference/default.nix | 33 ++++++++++---------
+ .../vboot_reference/dont_static_link.patch    | 30 -----------------
+ 2 files changed, 18 insertions(+), 45 deletions(-)
+ delete mode 100644 pkgs/tools/system/vboot_reference/dont_static_link.patch
+
+diff --git a/pkgs/tools/system/vboot_reference/default.nix b/pkgs/tools/system/vboot_reference/default.nix
+index 96ce3fcd412e..b5cd5cd19320 100644
+--- a/pkgs/tools/system/vboot_reference/default.nix
++++ b/pkgs/tools/system/vboot_reference/default.nix
+@@ -1,38 +1,34 @@
+ { lib, stdenv, fetchFromGitiles, pkg-config, libuuid, openssl, libyaml, xz }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "20180311";
+-  checkout = "4c84e077858c809ee80a9a6f9b38185cf7dcded7";
++  version = "111.15329";
+ 
+   pname = "vboot_reference";
+ 
+   src = fetchFromGitiles {
+     url = "https://chromium.googlesource.com/chromiumos/platform/vboot_reference";
+-    rev = checkout;
+-    sha256 = "1zja4ma6flch08h5j2l1hqnxmw2xwylidnddxxd5y2x05dai9ddj";
++    rev = "1a1cb5c9a38030a5868e2aaad295c68432c680fd"; # refs/heads/release-R111-15329.B
++    sha256 = "sha256-56/hqqFiKHw0/ah0D20U1ueIU2iq8I4Wn5DiEWxB9qA=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ openssl libuuid libyaml xz ];
++  buildInputs = [ libuuid libyaml openssl xz ];
+ 
+   enableParallelBuilding = true;
+ 
+-  patches = [ ./dont_static_link.patch ];
+-
+   env.NIX_CFLAGS_COMPILE = toString [
+-    # fix build with gcc9
+-    "-Wno-error"
+-    # workaround build failure on -fno-common toolchains:
+-    #   ld: /build/source/build/futility/vb2_helper.o:(.bss+0x0): multiple definition of
+-    #     `vboot_version'; /build/source/build/futility/futility.o:(.bss+0x0): first defined here
+-    # TODO: remove it when next release contains:
+-    #   https://chromium.googlesource.com/chromiumos/platform/vboot_reference/+/df4d2000a22db673a788b8e57e8e7c0cc3cee777
+-    "-fcommon"
++    # This apparently doesn't work as expected:
++    #  - https://chromium.googlesource.com/chromiumos/platform/vboot_reference/+/refs/heads/release-R111-15329.B/Makefile#439
++    # Let's apply the same flag manually.
++    "-Wno-error=deprecated-declarations"
+   ];
+ 
+   postPatch = ''
+     substituteInPlace Makefile \
+       --replace "ar qc" '${stdenv.cc.bintools.targetPrefix}ar qc'
++    # Drop flag unrecognized by GCC 9 (for e.g. aarch64-linux)
++    substituteInPlace Makefile \
++      --replace "-Wno-unknown-warning" ""
+   '';
+ 
+   preBuild = ''
+@@ -42,6 +38,13 @@ stdenv.mkDerivation rec {
+   makeFlags = [
+     "DESTDIR=$(out)"
+     "HOST_ARCH=${stdenv.hostPlatform.parsed.cpu.name}"
++    "USE_FLASHROM=0"
++    # Upstream has weird opinions about DESTDIR
++    # https://chromium.googlesource.com/chromiumos/platform/vboot_reference/+/refs/heads/release-R111-15329.B/Makefile#51
++    "UB_DIR=${placeholder "out"}/bin"
++    "UL_DIR=${placeholder "out"}/lib"
++    "UI_DIR=${placeholder "out"}/include/vboot"
++    "US_DIR=${placeholder "out"}/share/vboot"
+   ];
+ 
+   postInstall = ''
+diff --git a/pkgs/tools/system/vboot_reference/dont_static_link.patch b/pkgs/tools/system/vboot_reference/dont_static_link.patch
+deleted file mode 100644
+index 506b942e246e..000000000000
+--- a/pkgs/tools/system/vboot_reference/dont_static_link.patch
++++ /dev/null
+@@ -1,30 +0,0 @@
+----
+---- a/Makefile
+-+++ b/Makefile
+-@@ -964,7 +964,7 @@ ${UTILLIB21}: ${UTILLIB21_OBJS} ${FWLIB2
+- # Link tests for external repos
+- ${BUILD}/host/linktest/extern: ${HOSTLIB}
+- ${BUILD}/host/linktest/extern: LIBS = ${HOSTLIB}
+--${BUILD}/host/linktest/extern: LDLIBS += -static
+-+#${BUILD}/host/linktest/extern: LDLIBS += -static
+- TEST_OBJS += ${BUILD}/host/linktest/extern.o
+- 
+- .PHONY: hostlib
+-@@ -1056,7 +1056,7 @@ ${UTIL_BINS} ${UTIL_BINS_STATIC}: ${UTIL
+- ${UTIL_BINS} ${UTIL_BINS_STATIC}: LIBS = ${UTILLIB}
+- 
+- # Utilities for auto-update toolkits must be statically linked.
+--${UTIL_BINS_STATIC}: LDFLAGS += -static
+-+${UTIL_BINS_STATIC}:
+- 
+- 
+- .PHONY: utils
+-@@ -1089,7 +1089,7 @@ futil: ${FUTIL_STATIC_BIN} ${FUTIL_BIN}
+- 
+- ${FUTIL_STATIC_BIN}: ${FUTIL_STATIC_OBJS} ${UTILLIB}
+- 	@${PRINTF} "    LD            $(subst ${BUILD}/,,$@)\n"
+--	${Q}${LD} -o $@ ${CFLAGS} ${LDFLAGS} -static $^ ${LDLIBS}
+-+	${Q}${LD} -o $@ ${CFLAGS} ${LDFLAGS} $^ ${LDLIBS}
+- 
+- ${FUTIL_BIN}: LDLIBS += ${CRYPTO_LIBS}
+- ${FUTIL_BIN}: ${FUTIL_OBJS} ${UTILLIB}
