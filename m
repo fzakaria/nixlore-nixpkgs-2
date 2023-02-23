@@ -1,15 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qemacs: fix cross-compilation
-Date: Wed, 22 Feb 2023 13:22:22 +0000
-Message-ID: <209417.closed.1677072142@nixpkgs.nixlore.dev>
-In-Reply-To: <209417@nixpkgs.nixlore.dev>
-References: <209417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Package python3Packages.pre-commit-hook-ensure-sops
+Date: Thu, 23 Feb 2023 01:28:03 +0000
+Message-ID: <209451.rc1115163133@nixpkgs.nixlore.dev>
+In-Reply-To: <209451@nixpkgs.nixlore.dev>
+References: <209451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209417
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209451#discussion_r1115163133
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/pre-commit-hook-ensure-sops/default.nix b/pkgs/development/python-modules/pre-commit-hook-ensure-sops/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    owner = "yuvipanda";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-8sMmHNzmYwOmHYSWoZ4rKb/2lKziFmT6ux+s+chd/Do=";
+> +  };
+> +
+> +  # Add the command-line entrypoint to pyproject.toml
+> +  patches = [ ././entrypoint.patch ];
+
+Please submit that patch upstream. It looks generally useful.
