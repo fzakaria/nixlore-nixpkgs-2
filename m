@@ -1,70 +1,47 @@
-From: "Cody Hiar" <cody@hiar.ca>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.arpy: init at 2.3.0
-Date: Thu, 23 Feb 2023 21:09:54 +0000
-Message-ID: <217903.patch.5af6ce7c76ee@nixpkgs.nixlore.dev>
-In-Reply-To: <217903@nixpkgs.nixlore.dev>
-References: <217903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [22.11] haproxy: 2.6.6 -> 2.6.9
+Date: Thu, 23 Feb 2023 21:10:30 +0000
+Message-ID: <217904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217903/commits/5af6ce7c76ee724634eaa15f0299e5f510366c1f
-X-GitHub-Login: thornycrackers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217904
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/arpy/default.nix           | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/arpy/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/arpy/default.nix b/pkgs/development/python-modules/arpy/default.nix
-new file mode 100644
-index 000000000000..229e15d24ff3
---- /dev/null
-+++ b/pkgs/development/python-modules/arpy/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, unittestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "arpy";
-+  version = "2.3.0";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "viraptor";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-jD1XJJhcpJymn0CwZ65U06xLKm1JjHffmx/umEO7a5s=";
-+  };
-+
-+  checkInputs = [
-+    unittestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "arpy" ];
-+
-+  meta = with lib; {
-+    description = "A library for accessing the archive files and reading the contents";
-+    homepage = "https://github.com/viraptor/arpy";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ thornycrackers ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2726985ad89c..d717abccfe5c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -600,6 +600,8 @@ self: super: with self; {
- 
-   ariadne = callPackage ../development/python-modules/ariadne { };
- 
-+  arpy = callPackage ../development/python-modules/arpy { };
-+
-   arnparse = callPackage ../development/python-modules/arnparse { };
- 
-   arrayqueues = callPackage ../development/python-modules/arrayqueues { };
+Fixes CVE-2023-25725.
+
+https://www.mail-archive.com/haproxy@formilux.org/msg43229.html
+https://www.mail-archive.com/haproxy@formilux.org/msg43224.html
+https://www.mail-archive.com/haproxy@formilux.org/msg43166.html
+https://www.mail-archive.com/haproxy@formilux.org/msg42924.html
+
+`master` PR: #217902
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217904
+base-commit: 50c23cd4ff6c8344e0b4d438b027b3afabfe58dd
