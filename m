@@ -1,32 +1,43 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kaniko: restrict platform to linux
-Date: Thu, 23 Feb 2023 14:16:07 +0000
-Message-ID: <217850.patch.e0b052779455@nixpkgs.nixlore.dev>
-In-Reply-To: <217850@nixpkgs.nixlore.dev>
-References: <217850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.kiwisolver: fix NIX_CFLAGS_COMPILE definition
+Date: Thu, 23 Feb 2023 14:16:11 +0000
+Message-ID: <217851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217850/commits/e0b052779455733fb5d2c795d2441820794fa6e6
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217851
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: @bryanasdev000
----
- pkgs/applications/networking/cluster/kaniko/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/cluster/kaniko/default.nix b/pkgs/applications/networking/cluster/kaniko/default.nix
-index 019d7999c417..ace2d3dee355 100644
---- a/pkgs/applications/networking/cluster/kaniko/default.nix
-+++ b/pkgs/applications/networking/cluster/kaniko/default.nix
-@@ -46,7 +46,7 @@ buildGoModule rec {
-     description = "A tool to build container images from a Dockerfile, inside a container or Kubernetes cluster";
-     homepage = "https://github.com/GoogleContainerTools/kaniko";
-     license = lib.licenses.asl20;
--    platforms = lib.platforms.unix;
-+    platforms = lib.platforms.linux;
-     maintainers = [ lib.maintainers.superherointj ];
-     mainProgram = "executor";
-   };
+###### Description of changes
+
+`env` does not allow lists. cc: @Artturin related to https://github.com/NixOS/nixpkgs/pull/217206
+```
+error: The ‘env’ attribute set can only contain derivation, string, boolean or integer attributes. The ‘NIX_CFLAGS_COMPILE’ attribute is of type list.
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217851
+base-commit: e3040b367c667525b614204d510ae0d09c59c8e0
