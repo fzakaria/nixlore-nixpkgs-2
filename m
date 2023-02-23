@@ -1,26 +1,25 @@
-From: "deftdawg" <deftdawg@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freecad: crashes on startup
-Date: Thu, 23 Feb 2023 17:55:11 +0000
-Message-ID: <215082.c1442197390@nixpkgs.nixlore.dev>
-In-Reply-To: <215082@nixpkgs.nixlore.dev>
-References: <215082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `inputDerivation`: support `structuredAttrs`
+Date: Thu, 23 Feb 2023 19:44:40 +0000
+Message-ID: <215173.c1442332999@nixpkgs.nixlore.dev>
+In-Reply-To: <215173@nixpkgs.nixlore.dev>
+References: <215173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215082#issuecomment-1442197390
-X-GitHub-Login: deftdawg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215173#issuecomment-1442332999
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If I run it like this, it works:
-> 
-> ```
-> QT_PLUGIN_PATH= ./result/bin/freecad
-> ```
+[re](https://github.com/NixOS/nixpkgs/pull/215168#issuecomment-1424717081) @infinisil
 
-This problem exists when one installs FreeCAD 20.2 from nixOS/unstable on a nixOS/22.11 system, your workaround worked for me:
-```sh
-nix-env -f channel:nixpkgs-unstable -iA freecad # Install Unstable in user space
-which freecad # Confirm source /home/deftdawg/.nix-profile/bin/freecad
-QT_PLUGIN_PATH="" freecad # Unset Qt Plugin Path workaround
-```
+> I'm actually not sure what use cases `inputDerivation` has now that [`mkShell` is buildable](https://github.com/NixOS/nixpkgs/pull/153194). They are using essentially the same approach though, it would be good to keep them in sync somehow
+
+There's a performance cost associated with largely unused attributes like this one, so without a reason for this to be an attribute, I think it's better to remove it.
+
+Alternatively, we could replace it by a `devShell` attribute, which unlike this one has a reason to be a derivation attribute, which is to allow customization of `nix` behavior via `passthru`. See
+
+ - https://github.com/NixOS/nixpkgs/pull/206728
+
+The difference is that the customization of `devShell` can only be achieved by tying it to the derivation, but the user experience is otherwise quite similar.
