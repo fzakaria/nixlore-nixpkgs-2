@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] steam: add extraEnv argument
-Date: Thu, 23 Feb 2023 12:27:07 +0000
-Message-ID: <213378.rc1115611298@nixpkgs.nixlore.dev>
-In-Reply-To: <213378.rc1115594437@nixpkgs.nixlore.dev>
-References: <213378@nixpkgs.nixlore.dev> <213378.rc1115594437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffutils: 3.8 -> 3.9
+Date: Thu, 23 Feb 2023 18:01:35 +0000
+Message-ID: <213421.merged.1677175295@nixpkgs.nixlore.dev>
+In-Reply-To: <213421@nixpkgs.nixlore.dev>
+References: <213421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213378#discussion_r1115611298
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213421
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-> @@ -29,6 +30,23 @@ in {
-> [...]
->      };
->  
-> +    env = mkOption {
-> +      type = types.attrs;
-> +      description = mdDoc ''
-> +        Environment variables to run Steam with.
-> +
-> +        Uses `lib.strings.toShellVars` internally; see the documentation for more info.
-
-I'm not sure what you mean by that.
+Merged into staging as 1dd9fc27f56c8cdc6315f701148ca40b6bff8087.
