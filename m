@@ -1,18 +1,15 @@
-From: "seam345" <seam345@users.noreply.github.com>
+From: "sengaya" <sengaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: All labels should have descriptions
-Date: Thu, 23 Feb 2023 11:51:12 +0000
-Message-ID: <197227.c1441628050@nixpkgs.nixlore.dev>
-In-Reply-To: <197227@nixpkgs.nixlore.dev>
-References: <197227@nixpkgs.nixlore.dev>
+Subject: Re: ansible-lint fails to invoke ansible-config dump
+Date: Thu, 23 Feb 2023 16:40:49 +0000
+Message-ID: <197213.c1442090945@nixpkgs.nixlore.dev>
+In-Reply-To: <197213@nixpkgs.nixlore.dev>
+References: <197213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197227#issuecomment-1441628050
-X-GitHub-Login: seam345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197213#issuecomment-1442090945
+X-GitHub-Login: sengaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would be great to see and helpful for new maintainers.
-
-For example:
-At the moment struggling to workout if `12.approvals: 1` is anyone has commented saying the approve/tested the PR or if it's a maintainer that approves. A description to the label would help clarify.
+@lstrojny could you test this one again with latest nixos?
