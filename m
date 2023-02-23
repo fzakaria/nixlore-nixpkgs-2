@@ -1,38 +1,77 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_martin:_0.7.0_=E2=86=92_0.7.2?=
-Date: Thu, 23 Feb 2023 16:03:49 +0000
-Message-ID: <217864@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_martin:_0.7.0_=E2=86=92_0.7.2?=
+Date: Thu, 23 Feb 2023 16:03:50 +0000
+Message-ID: <217864.patch.b6ac0f0b4511@nixpkgs.nixlore.dev>
+In-Reply-To: <217864@nixpkgs.nixlore.dev>
+References: <217864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217864/commits/b6ac0f0b4511213c9a04dfd1708f1d69ac6e1da4
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-[Changelog](https://github.com/maplibre/martin/releases)
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217864
-base-commit: 54140dd47f1b9f61c9335a1fcc60fe7961c0e64a
+ pkgs/servers/geospatial/martin/default.nix | 36 +++++++++++++++++++---
+ 1 file changed, 32 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/geospatial/martin/default.nix b/pkgs/servers/geospatial/martin/default.nix
+index 21247ce2affc..6276ad90189d 100644
+--- a/pkgs/servers/geospatial/martin/default.nix
++++ b/pkgs/servers/geospatial/martin/default.nix
+@@ -2,22 +2,50 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "martin";
+-  version = "0.7.0";
++  version = "0.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "maplibre";
+     repo = "martin";
+     rev = "v${version}";
+-    hash = "sha256-UIAsij4fFxGAoKluQFAtrfgKIteM+LQtAKRDvRaNLSg=";
++    hash = "sha256-F7CAP7PrG71EdAe2hb13L/fKSiFyNHYHHweqg2GiJeU=";
+   };
+ 
+-  cargoHash = "sha256-NtPI8MZNUn+QYPuG9WNMVZJW6jmyi5gEfNw8MrkiwUQ=";
++  cargoHash = "sha256-/bIMQJ2+39PShVx/W/tOeD+EjPNLw4NianwJl9wkwmk=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin Security;
+ 
+-  doCheck = false;
++  checkFlags = [
++    "--skip function_source_schemas"
++    "--skip function_source_tile"
++    "--skip function_source_tilejson"
++    "--skip pg_get_function_tiles"
++    "--skip pg_get_function_source_ok_rewrite"
++    "--skip pg_get_function_source_ok"
++    "--skip pg_get_composite_source_tile_minmax_zoom_ok"
++    "--skip pg_get_function_source_query_params_ok"
++    "--skip pg_get_composite_source_tile_ok"
++    "--skip pg_get_catalog"
++    "--skip pg_get_composite_source_ok"
++    "--skip pg_get_health_returns_ok"
++    "--skip pg_get_table_source_ok"
++    "--skip pg_get_table_source_rewrite"
++    "--skip pg_null_functions"
++    "--skip utils::test_utils::tests::test_bad_os_str"
++    "--skip utils::test_utils::tests::test_get_env_str"
++    "--skip pg_get_table_source_multiple_geom_tile_ok"
++    "--skip pg_get_table_source_tile_minmax_zoom_ok"
++    "--skip pg_tables_feature_id"
++    "--skip pg_get_table_source_tile_ok"
++    "--skip table_source_schemas"
++    "--skip tables_srid_ok"
++    "--skip tables_tile_ok"
++    "--skip table_source"
++    "--skip tables_tilejson"
++    "--skip tables_multiple_geom_ok"
++  ];
+ 
+   meta = with lib; {
+     description = "Blazing fast and lightweight PostGIS vector tiles server";
