@@ -1,27 +1,27 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Thu, 23 Feb 2023 19:11:29 +0000
-Message-ID: <216245.rc1116137531@nixpkgs.nixlore.dev>
-In-Reply-To: <216245.rc1116118196@nixpkgs.nixlore.dev>
-References: <216245@nixpkgs.nixlore.dev> <216245.rc1116118196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libredirect: skip system() test when not in a sandbox
+Date: Thu, 23 Feb 2023 19:54:49 +0000
+Message-ID: <216342.rc1116182742@nixpkgs.nixlore.dev>
+In-Reply-To: <216342.rc1115231542@nixpkgs.nixlore.dev>
+References: <216342@nixpkgs.nixlore.dev> <216342.rc1115231542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#discussion_r1116137531
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216342#discussion_r1116182742
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/linux-enable-ir-emitter.nix b/nixos/modules/services/misc/linux-enable-ir-emitter.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/build-support/libredirect/default.nix b/pkgs/build-support/libredirect/default.nix
+> @@ -32,6 +32,14 @@ else stdenv.mkDerivation rec {
 > [...]
-> +        description = mdDoc ''
-> +          Package to use for the Linux Enable IR Emitter service.
-> +        '';
-> +      };
-> +
-> +      device = mkOption {
-> +        type = types.lines;
-> +        default = "video2";
+>  
+> +    ENABLE_TEST_SYSTEM=1
+> +    if [ "$(cat /proc/self/uid_map)" = "         0          0 4294967295" ]; then
+> +      echo "Boot namespace detected! Disabling tests that use system()."
+> +      echo "The system() relies on /bin/sh which may not be compatible with nixpkgs's"
+> +      echo "glibc, so we can't test this without the sandboxing isolation."
+> +      ENABLE_TEST_SYSTEM=0
+> +    fi
 
-Yes, I should make the option more explicit. I'll make it take `types.str` and have a default value of `/dev/video2`. It's supposed to be the IR camera that will be used for driver configuring the blinking mode.
+The checkPhase isn't run for cross builds. Moving this check to the `checkPhase` is not a bad idea.
