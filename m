@@ -1,27 +1,23 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] `rover` 0.5.1 -> 0.11.0, with darwin support
-Date: Thu, 23 Feb 2023 01:38:28 +0000
-Message-ID: <215180.r1310512024@nixpkgs.nixlore.dev>
-In-Reply-To: <215180@nixpkgs.nixlore.dev>
-References: <215180@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Celeste
+Date: Thu, 23 Feb 2023 01:48:45 +0000
+Message-ID: <215322.c1441121271@nixpkgs.nixlore.dev>
+In-Reply-To: <215322@nixpkgs.nixlore.dev>
+References: <215322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215180#pullrequestreview-1310512024
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215322#issuecomment-1441121271
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Tracking down the line mentioned, it looks like it's failing to find `rclone` https://github.com/hwittenborn/celeste/blob/main/celeste/src/login/gdrive.rs#L41-L46
 
-Hi, and welcome!
+I added rclone to the executable's `$PATH`.
 
-I have a few things I'd like to note. Overall, these changes look good -- thank you!
 
-1. Please rebase your commits, instead of creating merge commits. It helps us keep a clean history.
-2. Can you squash the removal of the OpenSSL dependency so that it's never added in the first place?
-3. What happened to 8f0384bb80a4cccdc0c0f32753a96ea408a839b1? Looks like it's gone, but I can't find where it was removed.
 
-There's one or two other things I'd like to touch on, but I'd rather wait until after the commit history is cleaned up.
+> When I attempted to syncronize my Dropbox, I went to select a local folder to sync and it crashed with
 
-Thanks again!
+No idea how to fix this. What desktop environment are you running? I hope it just works in GNOME and KDE.
