@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tomcat updates
-Date: Mon, 13 Feb 2023 12:18:22 +0000
-Message-ID: <127167.c1427846980@nixpkgs.nixlore.dev>
-In-Reply-To: <127167@nixpkgs.nixlore.dev>
-References: <127167@nixpkgs.nixlore.dev>
+Subject: Re: boost: cross compile from x86_64-darwin to aarch64-darwin is broken
+Date: Thu, 23 Feb 2023 09:23:49 +0000
+Message-ID: <127345.c1441431732@nixpkgs.nixlore.dev>
+In-Reply-To: <127345@nixpkgs.nixlore.dev>
+References: <127345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127167#issuecomment-1427846980
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127345#issuecomment-1441431732
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or packages which have dedicated maintainers that regularly maintain their packages. There are people who do this well.
+looks like upstream is fixed, also the `macho` vs `mach-o` would be nice for #214611
