@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sirkonst" <sirkonst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.omnikinverter: 0.8.1 -> 0.9.0
-Date: Thu, 23 Feb 2023 08:04:47 +0000
-Message-ID: <217787.c1441343234@nixpkgs.nixlore.dev>
-In-Reply-To: <217787@nixpkgs.nixlore.dev>
-References: <217787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edgedb: 2.0.1 -> 2.3.1
+Date: Thu, 23 Feb 2023 08:07:33 +0000
+Message-ID: <217715.c1441347556@nixpkgs.nixlore.dev>
+In-Reply-To: <217715@nixpkgs.nixlore.dev>
+References: <217715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217787#issuecomment-1441343234
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217715#issuecomment-1441347556
+X-GitHub-Login: sirkonst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python 3.11 support: https://github.com/klaasnicolaas/python-omnikinverter/pull/305
+I've changed `makeWrapper` to `makeBinaryWrapper` because on nixos-unstable edgedb crashes to segfault for some operations (incl. `edgedb project init`).  Also `makeBinaryWrapper` works as well for 22.11 release too (checked manually).
