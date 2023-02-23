@@ -1,18 +1,17 @@
-From: "ralismark" <ralismark@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ipyvuetify: 1.8.2 -> 1.8.4
-Date: Thu, 23 Feb 2023 12:10:43 +0000
-Message-ID: <189490.c1441654596@nixpkgs.nixlore.dev>
-In-Reply-To: <189490@nixpkgs.nixlore.dev>
-References: <189490@nixpkgs.nixlore.dev>
+Subject: Re: Easyeffects crashes when Echo Canceller is used
+Date: Thu, 23 Feb 2023 20:03:47 +0000
+Message-ID: <189481.c1442362312@nixpkgs.nixlore.dev>
+In-Reply-To: <189481@nixpkgs.nixlore.dev>
+References: <189481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189490#issuecomment-1441654596
-X-GitHub-Login: ralismark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189481#issuecomment-1442362312
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-here's what i've checked
-- Changes ([diff](https://github.com/widgetti/ipyvuetify/compare/v1.8.2...master)) seem pretty trivial
-- [example notebook from repo](https://github.com/widgetti/ipyvuetify/blob/master/examples/Examples.ipynb) works
-- `import ipyvuetify as v; v.FileInput()` works from both python3 and ipython
+> hmm, it seems to be something wrong with speex when configured to use the fftw library... not sure what, but this doesn't crash: `easyeffects.override { speexdsp = speexdsp.overrideAttrs (old: { configureFlags = []; }); }`
+
+Unfortunately this didn't seem to do the trick for me, it still crashes with the Echo Canceller.
