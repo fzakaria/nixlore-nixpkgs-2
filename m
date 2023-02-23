@@ -1,15 +1,17 @@
-From: "xx5-sudo" <xx5-sudo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.38.4_=E2=86=92_2.38.5?=
-Date: Wed, 22 Feb 2023 21:51:10 +0000
-Message-ID: <216808.c1440851526@nixpkgs.nixlore.dev>
-In-Reply-To: <216808@nixpkgs.nixlore.dev>
-References: <216808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.python-jwt: init at 1.3.1
+Date: Thu, 23 Feb 2023 00:52:39 +0000
+Message-ID: <216873.r1310486099@nixpkgs.nixlore.dev>
+In-Reply-To: <216873@nixpkgs.nixlore.dev>
+References: <216873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216808#issuecomment-1440851526
-X-GitHub-Login: xx5-sudo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216873#pullrequestreview-1310486099
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-U 🫠
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
