@@ -1,44 +1,81 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] modules/github-runner: Improve `tokenFile` docs
-Date: Thu, 23 Feb 2023 11:04:26 +0000
-Message-ID: <217827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modules/github-runner: Improve `tokenFile` docs
+Date: Thu, 23 Feb 2023 11:04:27 +0000
+Message-ID: <217827.patch.759566664eef@nixpkgs.nixlore.dev>
+In-Reply-To: <217827@nixpkgs.nixlore.dev>
+References: <217827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217827/commits/759566664eeffe49c917d1cdd9b1b3b12a4cff8a
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We’ve been having trouble figuring out which kind of token to use and why our setup would break every few system updates.
+We’ve been having trouble figuring out which kind of token to use and
+why our setup would break every few system updates.
 
-This should clarify which options there are, and which ones lead to better results.
+This should clarify which options there are, and which ones lead to
+better results.
 
-Ideally there would be a manual section that has a step-by-step guide on how to set up the github runner, with screenshots and everything.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Ideally there would be a manual section that has a step-by-step guide
+on how to set up the github runner, with screenshots and everything.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217827
-base-commit: 443707aac61b424b8fb8c533ccd37b3688e5889c
+ .../github-runner/options.nix                 | 41 +++++++++++++++----
+ 1 file changed, 33 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/services/continuous-integration/github-runner/options.nix b/nixos/modules/services/continuous-integration/github-runner/options.nix
+index 6ce08aaaece8..ce8809213724 100644
+--- a/nixos/modules/services/continuous-integration/github-runner/options.nix
++++ b/nixos/modules/services/continuous-integration/github-runner/options.nix
+@@ -41,17 +41,42 @@ with lib;
+   tokenFile = mkOption {
+     type = types.path;
+     description = lib.mdDoc ''
+-      The full path to a file which contains either a runner registration token or a
+-      (fine-grained) personal access token (PAT).
++      The full path to a file which contains either
++
++      * a fine-grained personal access token (PAT),
++      * a classic PAT
++      * or a runner registration token
++
++      Changing this option or the `tokenFile`’s content triggers a new runner registration.
++
++      We suggest using the fine-grained PATs. A runner registration token is valid
++      only for 1 hour after creation, so the next time the runner configuration changes
++      this will give you hard-to-debug HTTP 404 errors in the configure step.
++
+       The file should contain exactly one line with the token without any newline.
++      (Use `echo -n '…token…' > …token file…` to make sure no newlines sneak in.)
++
++      If the file contains a PAT, the service creates a new registration token
++      on startup as needed.
+       If a registration token is given, it can be used to re-register a runner of the same
+-      name but is time-limited. If the file contains a PAT, the service creates a new
+-      registration token on startup as needed. Make sure the PAT has a scope of
+-      `admin:org` for organization-wide registrations or a scope of
+-      `repo` for a single repository. Fine-grained PATs need read and write permission
+-      to the "Administration" resources.
++      name but is time-limited as noted above.
++
++      For fine-grained PATs:
++
++      Give it "Read and Write access to organization/repository self hosted runners",
++      depending on whether it is organization wide or per-repository. You might have to
++      experiment a little, fine-grained PATs are a `beta` Github feature and still subject
++      to change; nonetheless they are the best option at the moment.
++
++      For classic PATs:
++
++      Make sure the PAT has a scope of `admin:org` for organization-wide registrations
++      or a scope of `repo` for a single repository.
++
++      For runner registration tokens:
+ 
+-      Changing this option or the file's content triggers a new runner registration.
++      Nothing special needs to be done, but updating will break after one hour,
++      so these are not recommended.
+     '';
+     example = "/run/secrets/github-runner/nixos.token";
+   };
