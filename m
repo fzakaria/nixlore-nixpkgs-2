@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wireshark: Cannot compile plugins due to incorrect PACKAGE_PREFIX_DIR in WiresharkConfig.cmake
-Date: Thu, 23 Feb 2023 07:17:18 +0000
-Message-ID: <216698.c1441299636@nixpkgs.nixlore.dev>
-In-Reply-To: <216698@nixpkgs.nixlore.dev>
-References: <216698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] node2nix: pull in patch to fix bin scripts with crlf line-endings
+Date: Thu, 23 Feb 2023 08:50:07 +0000
+Message-ID: <216728.c1441390786@nixpkgs.nixlore.dev>
+In-Reply-To: <216728@nixpkgs.nixlore.dev>
+References: <216728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216698#issuecomment-1441299636
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216728#issuecomment-1441390786
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should the cmake fixup pass take care of this?
-
-IDK. (Sorry to not be of more help.)
+@tfc @RaitoBezarius  Can you take a look here or do know the right person to push this over the finishing line? :)
