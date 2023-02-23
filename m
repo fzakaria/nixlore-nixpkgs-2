@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ElnuDev" <ElnuDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.robotframework-pythonlibcore: 4.1.0 -> 4.1.2
-Date: Thu, 23 Feb 2023 20:10:39 +0000
-Message-ID: <217437.merged.1677183039@nixpkgs.nixlore.dev>
-In-Reply-To: <217437@nixpkgs.nixlore.dev>
-References: <217437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xborders: init at 3.4
+Date: Thu, 23 Feb 2023 20:16:39 +0000
+Message-ID: <217402.c1442375595@nixpkgs.nixlore.dev>
+In-Reply-To: <217402@nixpkgs.nixlore.dev>
+References: <217402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217437
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217402#issuecomment-1442375595
+X-GitHub-Login: ElnuDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8003a9266f9f3dfd09130f0f4c9bc9186e9d57a4.
+I'm not really sure how to go about having setup.py as a patch. The other patch code has been removed since the version.txt issue has been fixed upstream.
