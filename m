@@ -1,28 +1,19 @@
-From: "beaucoder" <beaucoder@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Please add WeekToDo organizer. It is a jewel.
-Date: Thu, 23 Feb 2023 20:41:30 +0000
-Message-ID: <217901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-edit: 0.11.8 -> 0.11.9
+Date: Thu, 23 Feb 2023 20:44:32 +0000
+Message-ID: <217893.c1442406703@nixpkgs.nixlore.dev>
+In-Reply-To: <217893@nixpkgs.nixlore.dev>
+References: <217893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217901
-X-GitHub-Login: beaucoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217893#issuecomment-1442406703
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minimalist Weekly Planner
+Result of `nixpkgs-review pr 217893` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Quick, simple and very, very useful appt & planner.
+  1 package built:
 
-**Metadata**
-
-[* homepage URL:](https://weektodo.me/)
-* source URL:
-Open Source
-MacOS, Windoze, Linux
-
-Please let me know your plans. Thanks.
-Ken Wagner  beaucoder@gmail.com.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/217901
+- cargo-edit
