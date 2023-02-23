@@ -1,31 +1,36 @@
 From: "Maxim Ianoglo" <ianoglo.maxim@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mysql-workbench: Syntax error in GCC flag
-Date: Thu, 23 Feb 2023 20:05:35 +0000
-Message-ID: <217896.patch.7b35b6a996e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mysql-workbench: 8.0.30 -> 8.0.32
+Date: Thu, 23 Feb 2023 20:05:36 +0000
+Message-ID: <217896.patch.b57c3b765ed4@nixpkgs.nixlore.dev>
 In-Reply-To: <217896@nixpkgs.nixlore.dev>
 References: <217896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217896/commits/7b35b6a996e40749edfd6f7053125fb08375e570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217896/commits/b57c3b765ed461f3849004ca451ef094a029d6f0
 X-GitHub-Login: dotNox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/mysql-workbench/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/misc/mysql-workbench/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/mysql-workbench/default.nix b/pkgs/applications/misc/mysql-workbench/default.nix
-index 4ba4d992835c..37171d1214e4 100644
+index 37171d1214e4..b4c169b36d8b 100644
 --- a/pkgs/applications/misc/mysql-workbench/default.nix
 +++ b/pkgs/applications/misc/mysql-workbench/default.nix
-@@ -148,7 +148,7 @@ in stdenv.mkDerivation rec {
-     "-Wno-error=narrowing"
-   ] ++ lib.optionals (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12") [
-     # Needed with GCC 12 but problematic with some old GCCs
--    "-Wno-error=maybe-uninitalized"
-+    "-Wno-error=maybe-uninitialized"
-   ]);
+@@ -46,11 +46,11 @@ let
+   inherit (python3.pkgs) paramiko pycairo pyodbc;
+ in stdenv.mkDerivation rec {
+   pname = "mysql-workbench";
+-  version = "8.0.30";
++  version = "8.0.32";
  
-   cmakeFlags = [
+   src = fetchurl {
+     url = "http://dev.mysql.com/get/Downloads/MySQLGUITools/mysql-workbench-community-${version}-src.tar.gz";
+-    sha256 = "d094b391760948f42a3b879e8473040ae9bb26991eced482eb982a52c8ff8185";
++    sha256 = "sha256-ruGdYTG0KPhRnUdlfaZjt1r/tAhA1XeAtjDgu/K9okI=";
+   };
+ 
+   patches = [
