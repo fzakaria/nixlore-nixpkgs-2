@@ -1,17 +1,17 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wireshark: Cannot compile plugins due to incorrect PACKAGE_PREFIX_DIR in WiresharkConfig.cmake
-Date: Wed, 22 Feb 2023 23:49:39 +0000
-Message-ID: <216698.c1441014343@nixpkgs.nixlore.dev>
-In-Reply-To: <216698@nixpkgs.nixlore.dev>
-References: <216698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-camera: init at 1.4.8
+Date: Thu, 23 Feb 2023 00:55:59 +0000
+Message-ID: <216738.r1310488864@nixpkgs.nixlore.dev>
+In-Reply-To: <216738@nixpkgs.nixlore.dev>
+References: <216738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216698#issuecomment-1441014343
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216738#pullrequestreview-1310488864
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpelz @bjornfor 
+Approved.
 
-Should the cmake fixup pass take care of this? I notice that it's disabled for the package. My PR gets me around one error but I have a different one with epan.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
