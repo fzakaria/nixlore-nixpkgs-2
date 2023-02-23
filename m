@@ -1,16 +1,24 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ida-free: init at 8.2.230124
-Date: Thu, 23 Feb 2023 17:02:12 +0000
-Message-ID: <217753.c1442123921@nixpkgs.nixlore.dev>
-In-Reply-To: <217753@nixpkgs.nixlore.dev>
-References: <217753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vieb: 9.5.1 -> 9.6.0
+Date: Thu, 23 Feb 2023 17:02:22 +0000
+Message-ID: <217873.rc1115994076@nixpkgs.nixlore.dev>
+In-Reply-To: <217873.rc1115991088@nixpkgs.nixlore.dev>
+References: <217873@nixpkgs.nixlore.dev> <217873.rc1115991088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217753#issuecomment-1442123921
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217873#discussion_r1115994076
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When F1 is pressed to open help:
-![image](https://user-images.githubusercontent.com/24614168/220977251-2f6774e5-5d78-4cce-a295-d43dca1f751a.png)
+> diff --git a/pkgs/applications/networking/browsers/vieb/default.nix b/pkgs/applications/networking/browsers/vieb/default.nix
+> @@ -1,23 +1,26 @@
+> -{ mkYarnPackage, fetchFromGitHub, electron, makeWrapper, makeDesktopItem, lib }:
+> +{ buildNpmPackage, fetchFromGitHub, electron, makeWrapper, makeDesktopItem, nix-update-script, lib }:
+>  
+>  let
+>    srcInfo = builtins.fromJSON (builtins.readFile ./pin.json);
+>  in
+
+Oops. Will do.
