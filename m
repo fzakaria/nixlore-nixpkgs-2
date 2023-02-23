@@ -1,43 +1,15 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "mikesperber" <mikesperber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/21] haskellPackages.swisstable: "reflect" AVX2 requirement in platforms
-Date: Thu, 23 Feb 2023 07:59:26 +0000
-Message-ID: <217811.patch.9b540a871dc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/21] Merge master into haskell-updates
+Date: Thu, 23 Feb 2023 07:59:27 +0000
+Message-ID: <217811.patch.c784c1a7e85e@nixpkgs.nixlore.dev>
 In-Reply-To: <217811@nixpkgs.nixlore.dev>
 References: <217811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217811/commits/9b540a871dc3491f3d68af98f88c14266d8a5a98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217811/commits/c784c1a7e85eafc33e8c6a8852492a0a12dfc9f0
 X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
- pkgs/development/haskell-modules/hackage-packages.nix            | 1 +
- 2 files changed, 2 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 621ac110ad41..315a33baa034 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -577,6 +577,7 @@ supported-platforms:
-   scat:                                         [ platforms.x86 ] # uses scrypt, which requries x86
-   scrypt:                                       [ platforms.x86 ] # https://github.com/informatikr/scrypt/issues/8
-   seqalign:                                     [ platforms.x86 ] # x86 intrinsics
-+  swisstable:                                   [ platforms.x86_64 ] # Needs AVX2
-   tasty-papi:                                   [ platforms.linux ] # limited by pkgs.papi
-   udev:                                         [ platforms.linux ]
-   Win32-console:                                [ platforms.windows ]
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 63f1c1519f3b..cbcc94c5b918 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -278262,6 +278262,7 @@ self: {
-        ];
-        description = "SwissTable hash map";
-        license = lib.licenses.bsd3;
-+       platforms = lib.platforms.x86_64;
-      }) {};
- 
-   "switch" = callPackage
+[nixlore: commit c784c1a7e85eafc33e8c6a8852492a0a12dfc9f0 is a merge and has no patch of its own.]
