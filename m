@@ -1,45 +1,131 @@
-From: "ralismark" <ralismark@users.noreply.github.com>
+From: "ralismark" <13449732+ralismark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] naev: 0.5.0 -> 0.10.4
-Date: Thu, 23 Feb 2023 15:58:59 +0000
-Message-ID: <217863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] naev: 0.5.0 -> 0.10.4
+Date: Thu, 23 Feb 2023 15:59:00 +0000
+Message-ID: <217863.patch.d9a2374c9925@nixpkgs.nixlore.dev>
+In-Reply-To: <217863@nixpkgs.nixlore.dev>
+References: <217863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217863/commits/d9a2374c992504bd43d070809e5b1569c4f04290
 X-GitHub-Login: ralismark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Changelog](https://github.com/naev/naev/blob/v0.10.4/CHANGELOG). Pretty big change since previous version was from around 6 years ago.
-
-Testing:
-- i can run the `naev` binary and it starts up fine and I can create a new game
-
-Resolves #205419.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217863
-base-commit: 6360be075539647669cf0a09fbda9f8fdae627d8
+ pkgs/games/naev/default.nix | 91 +++++++++++++++++++++++++++----------
+ 1 file changed, 66 insertions(+), 25 deletions(-)
+
+diff --git a/pkgs/games/naev/default.nix b/pkgs/games/naev/default.nix
+index d23517cfad3c..b212dd63a566 100644
+--- a/pkgs/games/naev/default.nix
++++ b/pkgs/games/naev/default.nix
+@@ -1,42 +1,83 @@
+-{ lib, fetchurl, stdenv, SDL, openal, SDL_mixer, libxml2, pkg-config, libvorbis
+-, libpng, libGLU, libGL, makeWrapper, zlib, freetype }:
++{ lib
++, SDL2
++, SDL2_image
++, enet
++, fetchFromGitHub
++, freetype
++, glpk
++, intltool
++, libpng
++, libunibreak
++, libvorbis
++, libwebp
++, libxml2
++, luajit
++, meson
++, ninja
++, openal
++, openblas
++, pcre2
++, physfs
++, pkg-config
++, python3
++, stdenv
++, suitesparse
++}:
+ 
+-let
++stdenv.mkDerivation rec {
+   pname = "naev";
+-  version = "0.5.0";
+-  name = "${pname}-${version}";
+-in
+-stdenv.mkDerivation {
+-  inherit name;
++  version = "0.10.4";
+ 
+-  srcData = fetchurl {
+-    url = "mirror://sourceforge/naev/ndata-${version}";
+-    sha256 = "0l05xxbbys3j5h6anvann2vylhp6hnxnzwpcaydaff8fpbbyi6r6";
++  src = fetchFromGitHub {
++    owner = "naev";
++    repo = "naev";
++    rev = "v${version}";
++    sha256 = "sha256-2cMRmKeoF6x5+95GoDgsoZG9QQo7qATrw/X+335l6FE=";
++    fetchSubmodules = true;
+   };
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/naev/${name}.tar.bz2";
+-    sha256 = "0gahi91lmpra0wvxsz49zwwb28q9w2v1s3y7r70252hq6v80kanb";
+-  };
+-
+-  buildInputs = [ SDL SDL_mixer openal libxml2 libvorbis libpng libGLU libGL zlib freetype ];
++  buildInputs = [
++    SDL2
++    SDL2_image
++    enet
++    freetype
++    glpk
++    intltool
++    libpng
++    libunibreak
++    libvorbis
++    libwebp
++    libxml2
++    luajit
++    openal
++    openblas
++    pcre2
++    physfs
++    suitesparse
++  ];
+ 
+-  nativeBuildInputs = [ pkg-config makeWrapper ];
++  nativeBuildInputs = [
++    (python3.withPackages (ps: with ps; [ pyyaml mutagen ]))
++    meson
++    ninja
++    pkg-config
++  ];
+ 
+-  env.NIX_CFLAGS_COMPILE = "-include ${zlib.dev}/include/zlib.h";
++  mesonFlags = [
++    "-Ddocs_c=disabled"
++    "-Ddocs_lua=disabled"
++    "-Dluajit=enabled"
++  ];
+ 
+-  postInstall = ''
+-    mkdir -p $out/share/naev
+-    cp -v $srcData $out/share/naev/ndata
+-    wrapProgram $out/bin/naev --add-flags $out/share/naev/ndata
++  postPatch = ''
++    patchShebangs --build dat/outfits/bioship/generate.py utils/build/*.py utils/*.py
+   '';
+ 
+   meta = {
+     description = "2D action/rpg space game";
+     homepage = "http://www.naev.org";
+     license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [viric];
++    maintainers = with lib.maintainers; [ viric ];
+     platforms = lib.platforms.linux;
+-    hydraPlatforms = [];
+   };
+ }
