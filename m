@@ -1,18 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python310Packages.brother: 2.1.1 -> 2.2.0
-Date: Thu, 23 Feb 2023 22:49:58 +0000
-Message-ID: <217925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.reolink-aio: 0.5.0 -> 0.5.1
+Date: Thu, 23 Feb 2023 22:53:00 +0000
+Message-ID: <217926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217926
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bieniu/brother/compare/refs/tags/2.1.1...2.2.0
+Diff: https://github.com/starkillerOG/reolink_aio/compare/refs/tags/0.5.0...0.5.1
 
-Changelog: https://github.com/bieniu/brother/releases/tag/2.2.0
+Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.5.1
+
 ###### Description of changes
 
 ###### Things done
@@ -37,5 +38,5 @@ Changelog: https://github.com/bieniu/brother/releases/tag/2.2.0
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217925
-base-commit: bdebdb2a574d6bed002dfcbb197878587a5469fe
+GitHub: https://github.com/NixOS/nixpkgs/pull/217926
+base-commit: 4f0b839834b1745e5ad482f8286421004e02ed89
