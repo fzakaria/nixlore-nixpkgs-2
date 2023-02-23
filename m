@@ -1,12 +1,12 @@
 From: "dalpd" <denizalpd@ogr.iu.edu.tr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/21] haskellPackages.espial: Add dalpd as the maintainer
-Date: Thu, 23 Feb 2023 07:59:18 +0000
-Message-ID: <217811.patch.51cde6c87d06@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/21] haskellPackages.patat: Add dalpd as the maintainer
+Date: Thu, 23 Feb 2023 07:59:19 +0000
+Message-ID: <217811.patch.dbe678126b82@nixpkgs.nixlore.dev>
 In-Reply-To: <217811@nixpkgs.nixlore.dev>
 References: <217811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217811/commits/51cde6c87d0672c03a69460bd5800406c2a6455f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217811/commits/dbe678126b8296ce444087f0ea0efa66d109b003
 X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,26 +18,26 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 2 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 03db8df060df..4aa4048eea07 100644
+index 4aa4048eea07..1e331e6d1708 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -191,6 +191,7 @@ package-maintainers:
-   centromere:
-     - nfc
+@@ -193,6 +193,7 @@ package-maintainers:
    dalpd:
-+    - espial
+     - espial
      - ghc-vis
++    - patat
      - svgcairo
    domenkozar:
+     - cachix
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 2dd6babe4277..1db8fc8be911 100644
+index 1db8fc8be911..fb63f87c6be1 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -92837,6 +92837,7 @@ self: {
-        ];
-        description = "Espial is an open-source, web-based bookmarking server";
-        license = lib.licenses.agpl3Only;
+@@ -216596,6 +216596,7 @@ self: {
+        description = "Terminal-based presentations using Pandoc";
+        license = lib.licenses.gpl2Only;
+        mainProgram = "patat";
 +       maintainers = [ lib.maintainers.dalpd ];
       }) {};
  
-   "esqueleto" = callPackage
+   "patch" = callPackage
