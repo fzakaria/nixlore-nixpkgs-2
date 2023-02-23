@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ElnuDev" <ElnuDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc_cli: 1.46.6 -> 1.52.1
-Date: Thu, 23 Feb 2023 19:20:31 +0000
-Message-ID: <217551.c1442307628@nixpkgs.nixlore.dev>
-In-Reply-To: <217551@nixpkgs.nixlore.dev>
-References: <217551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xborders: init at 3.4
+Date: Thu, 23 Feb 2023 19:24:05 +0000
+Message-ID: <217402.rc1116150354@nixpkgs.nixlore.dev>
+In-Reply-To: <217402.rc1113733620@nixpkgs.nixlore.dev>
+References: <217402@nixpkgs.nixlore.dev> <217402.rc1113733620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217551#issuecomment-1442307628
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217402#discussion_r1116150354
+X-GitHub-Login: ElnuDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build grpc_cli grpc_cli.passthru.tests
+> diff --git a/pkgs/applications/window-managers/xborders/default.nix b/pkgs/applications/window-managers/xborders/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  };
+> +  buildInputs = [ libwnck gtk3 libnotify ];
+> +  nativeBuildInputs = [ wrapGAppsHook gobject-introspection ];
+> +  propagatedBuildInputs = [ pycairo requests pygobject3 ];
+> +  preBuild = ''
+> +    sed '52,58!d' ${pname}
+> +    sed -i '51 a\    return ${version}' ${pname}
+> +    cat >setup.py <<'EOF'
+
+Merged.
