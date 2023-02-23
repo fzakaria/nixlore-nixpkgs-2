@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bctoolbox: 5.2.16 -> 5.2.23
-Date: Thu, 23 Feb 2023 10:42:25 +0000
-Message-ID: <217823.patch.84e8fb92843f@nixpkgs.nixlore.dev>
-In-Reply-To: <217823@nixpkgs.nixlore.dev>
-References: <217823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_git.bintools: fix eval
+Date: Thu, 23 Feb 2023 10:45:47 +0000
+Message-ID: <217824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217823/commits/84e8fb92843ff66a4c5f7ea1d39f17ee6a604345
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217824
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/bctoolbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/bctoolbox/default.nix b/pkgs/development/libraries/bctoolbox/default.nix
-index 97072fc4ad33..b90e705cc97c 100644
---- a/pkgs/development/libraries/bctoolbox/default.nix
-+++ b/pkgs/development/libraries/bctoolbox/default.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bctoolbox";
--  version = "5.2.16";
-+  version = "5.2.23";
- 
-   nativeBuildInputs = [
-     cmake
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     group = "BC";
-     repo = pname;
-     rev = version;
--    hash = "sha256-M2apFibqSKp8ojXl82W+vQb7CUxdbWsmw8PLL/ByYuM=";
-+    hash = "sha256-Qiix68NAKBOXIkS+74+QtLv95UftuH8xOmrjLn6W+qc=";
-   };
- 
-   # Do not build static libraries
+Was probably missed because llvmPackages_git is only evaluated as an alias.
+
+Fixes: cdb39a86e0d ("treewide: use optionalString")
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217824
+base-commit: 30343bab5430fc98d0a096146e8b077a2b55124b
