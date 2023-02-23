@@ -1,43 +1,73 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "Philipp Bartsch" <phil@grmr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jefferson: init at 0.4.2
-Date: Thu, 23 Feb 2023 13:45:24 +0000
-Message-ID: <217843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.cstruct: init at 5.2
+Date: Thu, 23 Feb 2023 13:45:25 +0000
+Message-ID: <217843.patch.0edd6eb328a8@nixpkgs.nixlore.dev>
+In-Reply-To: <217843@nixpkgs.nixlore.dev>
+References: <217843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217843/commits/0edd6eb328a837c325fc48a7c8052fc68a47b4ce
 X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add jefferson (and cstruct). A JFFS2 filesystem extraction tool.
-
-It can be used with binwalk or unblob.
-For the latter there is an open package request https://github.com/NixOS/nixpkgs/issues/217836
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217843
-base-commit: d80c84eaf2bd1b12bbdd796181e7526e1c9a4dc7
+ .../python-modules/cstruct/default.nix        | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cstruct/default.nix
+
+diff --git a/pkgs/development/python-modules/cstruct/default.nix b/pkgs/development/python-modules/cstruct/default.nix
+new file mode 100644
+index 000000000000..688fe787af2b
+--- /dev/null
++++ b/pkgs/development/python-modules/cstruct/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "cstruct";
++  version = "5.2";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "andreax79";
++    repo = "python-cstruct";
++    rev = "v${version}";
++    hash = "sha256-Dwogf0mmxFyBV7tPsuKV6gMZLPSCm7YhzqgJNHpaPFA=";
++  };
++
++  pythonImportsCheck = [
++    "cstruct"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "C-style structs for Python";
++    homepage = "https://github.com/andreax79/python-cstruct";
++    changelog = "https://github.com/andreax79/python-cstruct/blob/v${version}/changelog.txt";
++    license = licenses.mit;
++    maintainers = with maintainers; [ tnias ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2726985ad89c..652a9956577b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2122,6 +2122,8 @@ self: super: with self; {
+ 
+   cssutils = callPackage ../development/python-modules/cssutils { };
+ 
++  cstruct = callPackage ../development/python-modules/cstruct { };
++
+   csvw = callPackage ../development/python-modules/csvw { };
+ 
+   cu2qu = callPackage ../development/python-modules/cu2qu { };
