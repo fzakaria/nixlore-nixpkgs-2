@@ -1,15 +1,15 @@
-From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beebeep: init at 5.8.4
-Date: Thu, 23 Feb 2023 05:14:04 +0000
-Message-ID: <214118.c1441227336@nixpkgs.nixlore.dev>
-In-Reply-To: <214118@nixpkgs.nixlore.dev>
-References: <214118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mkCoqDerivation: findlib is an optional input
+Date: Thu, 23 Feb 2023 09:26:06 +0000
+Message-ID: <214143.c1441434798@nixpkgs.nixlore.dev>
+In-Reply-To: <214143@nixpkgs.nixlore.dev>
+References: <214143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214118#issuecomment-1441227336
-X-GitHub-Login: MGlolenstine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214143#issuecomment-1441434798
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been testing it for 3 weeks daily at work and it seems to work well.
+https://github.com/coq-community/coq-nix-toolbox/pull/134
