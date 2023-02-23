@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.oslo-serialization: 5.1.0 -> 5.1.1
-Date: Thu, 23 Feb 2023 20:18:19 +0000
-Message-ID: <217899.patch.1fd48dffcf6d@nixpkgs.nixlore.dev>
-In-Reply-To: <217899@nixpkgs.nixlore.dev>
-References: <217899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeradius: 3.2.1 -> 3.2.2
+Date: Thu, 23 Feb 2023 20:21:28 +0000
+Message-ID: <217767.c1442380701@nixpkgs.nixlore.dev>
+In-Reply-To: <217767@nixpkgs.nixlore.dev>
+References: <217767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217899/commits/1fd48dffcf6d37bcca0e523e68fa6d64fd4392a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217767#issuecomment-1442380701
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/oslo-serialization/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 217767` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/oslo-serialization/default.nix b/pkgs/development/python-modules/oslo-serialization/default.nix
-index bb2cfbea90ad..3cede81560b6 100644
---- a/pkgs/development/python-modules/oslo-serialization/default.nix
-+++ b/pkgs/development/python-modules/oslo-serialization/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "oslo-serialization";
--  version = "5.1.0";
-+  version = "5.1.1";
- 
-   src = fetchPypi {
-     pname = "oslo.serialization";
-     inherit version;
--    sha256 = "sha256-pIR98yaBwahL0TotunpuydW0SITeYyUhGS9tx1DOCYQ=";
-+    sha256 = "sha256-irvaixdjoGBx/CjF2Km+VHuihfSDDminD/iP4R8Wv0M=";
-   };
- 
-   postPatch = ''
+  2 packages built:
+
+- freeradius
+- gvm-libs
