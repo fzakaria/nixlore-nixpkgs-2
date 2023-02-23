@@ -1,15 +1,23 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "vagabondsajib" <vagabondsajib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudfoundry-cli: 8.5.0 -> 8.6.0
-Date: Thu, 23 Feb 2023 22:24:29 +0000
-Message-ID: <217678.merged.1677191069@nixpkgs.nixlore.dev>
-In-Reply-To: <217678@nixpkgs.nixlore.dev>
-References: <217678@nixpkgs.nixlore.dev>
+Subject: Carbonyl
+Date: Thu, 23 Feb 2023 22:25:04 +0000
+Message-ID: <217918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217678
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217918
+X-GitHub-Login: vagabondsajib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ea1296a6ea9998c2dbc7fb062edd75ec3c3b26b.
+**Carbonyl is a Chromium based browser built to run in a terminal.**
+
+**Metadata**
+
+* homepage URL: https://github.com/fathyb/carbonyl
+* source URL: https://github.com/fathyb/carbonyl
+* license:  BSD
+* platforms: linux, macos
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/217918
