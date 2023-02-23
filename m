@@ -1,41 +1,41 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman: 4.4.1 -> 4.4.2
-Date: Thu, 23 Feb 2023 22:29:29 +0000
-Message-ID: <217920.patch.43a62749ea37@nixpkgs.nixlore.dev>
-In-Reply-To: <217920@nixpkgs.nixlore.dev>
-References: <217920@nixpkgs.nixlore.dev>
+Subject: Blender is built without draco support
+Date: Thu, 23 Feb 2023 22:34:48 +0000
+Message-ID: <217921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217920/commits/43a62749ea372bc430878cba686049c936a9942c
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217921
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/containers/podman/compare/v4.4.1...v4.4.2
+### Describe the bug
 
-Changelog: https://github.com/containers/podman/blob/v4.4.2/RELEASE_NOTES.md
+Blender's glTF exporter supports compressing meshes with draco, but this is disabled at compile time due to `WITH_PYTHON_INSTALL=OFF`. With `WITH_PYTHON_INSTALL=ON`, the (vendored) draco library gets built and placed in `$out/share/blender/3.3/python/lib/python3.10/site-packages/libextern_draco.so`. Opening the glTF export dialog at run time however prints the following message to the console:
+
+`ERROR: Draco mesh compression is not available because library could not be found at /nix/store/rimv365v1hlzb5lsjsbkgfh346w7l6na-blender-3.3.1/bin/3.3/python/lib/python3.10/site-packages/libextern_draco.so`
+
+### Expected behavior
+Compression options are available in the glTF exporter like on other platforms.
+
+### Notify maintainers
+
+@cillianderoiste @veprbl 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.0, NixOS, 23.05 (Stoat), 23.05.git.d0d55259081M`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.2`
+ - channels(root): `"nixos"`
+ - channels(user): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
+```
+
 ---
- pkgs/applications/virtualization/podman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index d8bfa140fa87..8f206666e408 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -20,13 +20,13 @@
- 
- buildGoModule rec {
-   pname = "podman";
--  version = "4.4.1";
-+  version = "4.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman";
-     rev = "v${version}";
--    hash = "sha256-Uha5ueOGNmG2f+1I89uFQKA3pSSp1d02FGy86Fc2eWE=";
-+    hash = "sha256-337PFsPGm7pUgnFeNJKwT+/7AdbWSfCx4kXyAvHyWJQ=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/217921
