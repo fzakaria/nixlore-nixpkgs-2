@@ -1,27 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ida-free: init at 8.2.230124
-Date: Thu, 23 Feb 2023 16:03:52 +0000
-Message-ID: <217753.rc1115913965@nixpkgs.nixlore.dev>
-In-Reply-To: <217753.patch.dc39c67665c0@nixpkgs.nixlore.dev>
-References: <217753@nixpkgs.nixlore.dev> <217753.patch.dc39c67665c0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_24: 1.24.4+k3s1 -> 1.24.10+k3s1
+Date: Thu, 23 Feb 2023 16:07:25 +0000
+Message-ID: <217680.merged.1677168445@nixpkgs.nixlore.dev>
+In-Reply-To: <217680@nixpkgs.nixlore.dev>
+References: <217680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217753#discussion_r1115913965
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217680
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/ida-free/default.nix b/pkgs/development/tools/analysis/ida-free/default.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +    comment = "Freeware version of the world's smartest and most feature-full disassembler";
-> +    desktopName = "IDA Free";
-> +    genericName = "Interactive Disassembler";
-> +    categories = [ "Development" ];
-> +  };
-> +
-> +  ldLibraryPath = lib.makeLibraryPath [
-> +    stdenv.cc.cc
-
-Why is this required?
+Merged into master as aff767f7eafd128672c2cfe5d33bec6d8d98e594.
