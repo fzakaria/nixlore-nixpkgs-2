@@ -1,39 +1,60 @@
-From: "karliatto" <karliatto@users.noreply.github.com>
+From: "Carlos Garcia Ortiz karliatto" <yo@carlosgo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electron_23: init at 23.1.1
-Date: Thu, 23 Feb 2023 16:32:34 +0000
-Message-ID: <217868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electron_23: init at 23.1.1
+Date: Thu, 23 Feb 2023 16:32:35 +0000
+Message-ID: <217868.patch.830bc9eb2aed@nixpkgs.nixlore.dev>
+In-Reply-To: <217868@nixpkgs.nixlore.dev>
+References: <217868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217868/commits/830bc9eb2aed5949160e181fdcdd12f6c71cf8f7
 X-GitHub-Login: karliatto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add Electron 23 and make it the default electron package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217868
-base-commit: aff767f7eafd128672c2cfe5d33bec6d8d98e594
+ pkgs/development/tools/electron/default.nix | 11 ++++++++++-
+ pkgs/top-level/all-packages.nix             |  3 ++-
+ 2 files changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
+index 717f66b4ccf6..ae1a158ec11a 100644
+--- a/pkgs/development/tools/electron/default.nix
++++ b/pkgs/development/tools/electron/default.nix
+@@ -24,7 +24,7 @@ let
+ in
+ rec {
+ 
+-  electron = electron_22;
++  electron = electron_23;
+ 
+   electron_9 = mkElectron "9.4.4" {
+     x86_64-linux = "781d6ca834d415c71078e1c2c198faba926d6fce19e31448bbf4450869135450";
+@@ -159,4 +159,13 @@ rec {
+     aarch64-darwin = "4ebf838308e93ad9956f3ce3a14b8d41607ffec5cd2054818d0c91b79df101a2";
+     headers = "1vydsk4fxk5hlpcs0r1s21gdr1kvxip8qc88ncs5w7ybqg31hzsh";
+   };
++
++  electron_23 = mkElectron "23.1.1" {
++    armv7l-linux = "0f2db28e672021b3c03309155e36d94ec59c7541497847140d500fdec45baf09";
++    aarch64-linux = "5b5b6bf0a40d063e2a21e2868f3f97ce08a400690389355f2b68d606d4ae614f";
++    x86_64-linux = "4e820dc1ca957fbe9dbd168925ddf496b9b14c2001bbe5362159411a6bed0cea";
++    x86_64-darwin = "fb93e045e57410ecf046aee46a0baf413c55256ab7cf170f648a53b5d2e2a055";
++    aarch64-darwin = "49b0357aa21f317832dd8f620ff18cbf6bcd9aef264113ac67b9d306186c8eef";
++    headers = "1jq77kqkcy234nsqlizkcmzqs3wsy53438r4cnhhyfr6zx50f5sb";
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e10d2ee250f5..90c78c1b8af3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17181,7 +17181,8 @@ with pkgs;
+     electron_19
+     electron_20
+     electron_21
+-    electron_22;
++    electron_22
++    electron_23;
+ 
+   autobuild = callPackage ../development/tools/misc/autobuild { };
+ 
