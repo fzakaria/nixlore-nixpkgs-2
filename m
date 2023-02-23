@@ -1,40 +1,38 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.chat-downloader: 0.2.3 -> 0.2.4
-Date: Thu, 23 Feb 2023 01:30:07 +0000
-Message-ID: <217784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.chat-downloader: 0.2.3 -> 0.2.4
+Date: Thu, 23 Feb 2023 01:30:08 +0000
+Message-ID: <217784.patch.f9113b540669@nixpkgs.nixlore.dev>
+In-Reply-To: <217784@nixpkgs.nixlore.dev>
+References: <217784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217784/commits/f9113b5406697b9287016c4f5cafbf7225c19457
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 https://github.com/xenova/chat-downloader/releases/tag/v0.2.4
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217784
-base-commit: 3d14f3fb41748d873a297cabbf8e597d535deb4e
+ pkgs/development/python-modules/chat-downloader/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/chat-downloader/default.nix b/pkgs/development/python-modules/chat-downloader/default.nix
+index 930303005780..550da20b626f 100644
+--- a/pkgs/development/python-modules/chat-downloader/default.nix
++++ b/pkgs/development/python-modules/chat-downloader/default.nix
+@@ -11,12 +11,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "chat-downloader";
+-  version = "0.2.3";
++  version = "0.2.4";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit version pname;
+-    sha256 = "e19f961480b14b55d03d4d4aaa766d46131bdf2ea8a79b47d20037dfd980201a";
++    sha256 = "beeaedbe7d28e22f8a2c635fc6432f9e9af84e3c2a6ecff101f4453de1abb385";
+   };
+ 
+   propagatedBuildInputs = [
