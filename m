@@ -1,42 +1,74 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdb: 12.1 -> 13.1
-Date: Thu, 23 Feb 2023 18:00:48 +0000
-Message-ID: <217884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdb: 12.1 -> 13.1
+Date: Thu, 23 Feb 2023 18:00:49 +0000
+Message-ID: <217884.patch.ab3ec09c6655@nixpkgs.nixlore.dev>
+In-Reply-To: <217884@nixpkgs.nixlore.dev>
+References: <217884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217884/commits/ab3ec09c66554291363972aa8243ae910b84a17f
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notable change: new `zstd` dependency to support zstd-compressed sections.
+Notable change: new `zstd` dependency to support zstd-compressed
+sections.
 
 Changes: https://sourceware.org/pipermail/gdb/2023-February/050607.html
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217884
-base-commit: 506cd2be5366a81f750955a8d7845f7688c30135
+ pkgs/development/tools/misc/gdb/default.nix | 18 ++++--------------
+ 1 file changed, 4 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+index 463383edc8ca..59d11c837502 100644
+--- a/pkgs/development/tools/misc/gdb/default.nix
++++ b/pkgs/development/tools/misc/gdb/default.nix
+@@ -4,7 +4,7 @@
+ , fetchurl, fetchpatch, pkg-config, perl, texinfo, setupDebugInfoDirs, buildPackages
+ 
+ # Run time
+-, ncurses, readline, gmp, mpfr, expat, libipt, zlib, dejagnu, sourceHighlight
++, ncurses, readline, gmp, mpfr, expat, libipt, zlib, zstd, dejagnu, sourceHighlight
+ 
+ , pythonSupport ? stdenv.hostPlatform == stdenv.buildPlatform && !stdenv.hostPlatform.isCygwin, python3 ? null
+ , enableDebuginfod ? false, elfutils
+@@ -28,11 +28,11 @@ assert pythonSupport -> python3 != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = targetPrefix + basename;
+-  version = "12.1";
++  version = "13.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gdb/${basename}-${version}.tar.xz";
+-    hash = "sha256-DheTv48rVNU/Rt6oTM/URvSPgbKXsoxPf8AXuBjWn+0=";
++    hash = "sha256-EVrVwY1ppr4qsViC02XdoqIhHBT0gLNQLG66V24ulaA=";
+   };
+ 
+   postPatch = lib.optionalString stdenv.isDarwin ''
+@@ -47,23 +47,13 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./debug-info-from-env.patch
+-    # backport readline=8.2 support
+-    (fetchpatch {
+-      name = "readline-8.2.patch";
+-      url = "https://sourceware.org/git/?p=binutils-gdb.git;a=commitdiff_plain;h=1add37b567a7dee39d99f37b37802034c3fce9c4";
+-      hash = "sha256-KmQXylPAWNGXF8wtXCCArhUzHi+GUY8ii2Xpx8R08jE=";
+-    })
+   ] ++ lib.optionals stdenv.isDarwin [
+     ./darwin-target-match.patch
+-  # Does not nave to be conditional. We apply it conditionally
+-  # to speed up inclusion to nearby nixos release.
+-  ] ++ lib.optionals stdenv.is32bit [
+-    ./32-bit-BFD_VMA-format.patch
+   ];
+ 
+   nativeBuildInputs = [ pkg-config texinfo perl setupDebugInfoDirs ];
+ 
+-  buildInputs = [ ncurses readline gmp mpfr expat libipt zlib guile sourceHighlight ]
++  buildInputs = [ ncurses readline gmp mpfr expat libipt zlib zstd guile sourceHighlight ]
+     ++ lib.optional pythonSupport python3
+     ++ lib.optional doCheck dejagnu
+     ++ lib.optional enableDebuginfod (elfutils.override { enableDebuginfod = true; });
