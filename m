@@ -1,40 +1,68 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <1771332+vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ubi_reader: init at 0.8.5
-Date: Thu, 23 Feb 2023 22:19:32 +0000
-Message-ID: <217917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ubi_reader: init at 0.8.5
+Date: Thu, 23 Feb 2023 22:19:33 +0000
+Message-ID: <217917.patch.847cae697f4c@nixpkgs.nixlore.dev>
+In-Reply-To: <217917@nixpkgs.nixlore.dev>
+References: <217917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217917/commits/847cae697f4c1773724c2b3e9aa6f4f2422e1d88
 X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Dependency for https://github.com/NixOS/nixpkgs/issues/217836
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217917
-base-commit: 7d09debf6f724ddd5c83d5f025dde07713e78465
+ pkgs/tools/filesystems/ubi_reader/default.nix | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/filesystems/ubi_reader/default.nix
+
+diff --git a/pkgs/tools/filesystems/ubi_reader/default.nix b/pkgs/tools/filesystems/ubi_reader/default.nix
+new file mode 100644
+index 000000000000..0d2e059b78f0
+--- /dev/null
++++ b/pkgs/tools/filesystems/ubi_reader/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, python3
++, fetchFromGitHub
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "ubi_reader";
++  version = "0.8.5";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "jrspruitt";
++    repo = pname;
++    rev = "v${version}-master";
++    hash = "sha256-tjQs1F9kcFrC9FDkfdnax0C8O8Bg7blkpL7GU56eeWU=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [ python-lzo ];
++
++  # There are no tests in the source
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Collection of Python scripts for reading information about and extracting data from UBI and UBIFS images";
++    homepage = "https://github.com/jrspruitt/ubi_reader";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ vlaci ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 98fe56bb166e..682026eef3f8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12911,6 +12911,8 @@ with pkgs;
+ 
+   ubidump = python3Packages.callPackage ../tools/filesystems/ubidump { };
+ 
++  ubi_reader = callPackage ../tools/filesystems/ubi_reader { };
++
+   ubridge = callPackage ../tools/networking/ubridge { };
+ 
+   ubertooth = callPackage ../applications/radio/ubertooth { };
