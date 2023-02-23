@@ -1,52 +1,33 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vimPlugins.vim-trailing-whitespace:_fix_add_dyn?= =?utf-8?q?amic_TerminalOpen_for_=E2=80=A6?=
-Date: Thu, 23 Feb 2023 15:21:09 +0000
-Message-ID: <217838.c1441968892@nixpkgs.nixlore.dev>
-In-Reply-To: <217838@nixpkgs.nixlore.dev>
-References: <217838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cherrypy: disable failing tests on Python 3.11
+Date: Thu, 23 Feb 2023 15:24:08 +0000
+Message-ID: <217849.c1441973498@nixpkgs.nixlore.dev>
+In-Reply-To: <217849@nixpkgs.nixlore.dev>
+References: <217849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217838#issuecomment-1441968892
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217849#issuecomment-1441973498
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> doesn't matter that much for a vim plugin
+Result of `nixpkgs-review pr 217849` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Agreed. Just noise.
+  1 package marked as broken and skipped:
 
-> but I see you've been doing that for other packages as well.
+- python311Packages.mapbox
 
-Yes, I don't like/agree with the boilerplate.
+  11 packages built:
 
-As a reviewer, I don't miss this information. I build/check things on my own.
-
-> * [ ]  Tested basic functionality of all binary files (usually in `./result/bin/`)
-
-I don't think a boolean properly reflect this. Let's say I have marked yes/no, what changes? I'd say, nothing.
-
-Actual issue is really **time is limited** and **prioritization will happen anyway**. Ideally to what is really important.
-
-Rant, lots of it, everywhere
----
-I barely can get things up to date and handle inflow of requests (be it reviews, issues, fixes, etc). People are always complaining about everything. It's tricky to say the least. I wake up everyday to a broken system somewhere (which was the case with vim here) and then try to patch it as necessary. And try to get on. nixpkgs is not even my main thing in life and it already consumes a lot of my time.
-
-Anyway, filling up boilerplate doesn't improve on anything and just adds up to the burden. Honestly, I'd rather do less of that.
-
-Just the thought of you strong arming me into complying with this makes me sad. (Boilerplate => More pain)
-
-Nixpkgs is painful. Seriously.
----
-
-Proposed solution
-I think, we should strive to do less:
-
-Less boilerplate, less noise, less code, less packages, less words, less answers, less everything, less documentation, less issues, less PRs, less reviews, less friction, less waste, ....
-If we are doing too much, it is wrong. I should talk less, answer less. Seriously. Odds of replies going awry is real. (Happened before.)
-
-Time = Life > boilerplate
-
-Btw, thanks for the review/merge.
-
-And sorry for the annoyance.
+- python311Packages.cachecontrol
+- python311Packages.cherrypy
+- python311Packages.cwl-upgrader
+- python311Packages.cwl-utils
+- python311Packages.jaraco-abode
+- python311Packages.jaraco-net
+- python311Packages.pyalgotrade
+- python311Packages.pylxd
+- python311Packages.schema-salad
+- python311Packages.scikit-bio
+- python311Packages.ws4py
