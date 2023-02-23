@@ -1,23 +1,24 @@
-From: "vagabondsajib" <vagabondsajib@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Webapp Manager
-Date: Thu, 23 Feb 2023 22:54:51 +0000
-Message-ID: <217927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python310Packages.brother: 2.1.1 -> 2.2.0
+Date: Thu, 23 Feb 2023 22:57:31 +0000
+Message-ID: <217925.c1442539383@nixpkgs.nixlore.dev>
+In-Reply-To: <217925@nixpkgs.nixlore.dev>
+References: <217925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217927
-X-GitHub-Login: vagabondsajib
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217925#issuecomment-1442539383
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Run websites as if they were apps.**
+Result of `nixpkgs-review pr 217925` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  1 package failed to build:
 
-* homepage URL: https://github.com/linuxmint/webapp-manager
-* source URL: https://github.com/linuxmint/webapp-manager
-* license: gpl3
-* platforms: linux
+- home-assistant-component-tests.brother
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/217927
+  2 packages built:
+
+- python310Packages.brother
+- python311Packages.brother
