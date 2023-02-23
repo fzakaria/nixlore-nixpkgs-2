@@ -1,72 +1,42 @@
-From: "MathiasSven" <MathiasSven@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unable to run `julia` from within `vscode-fhs`
-Date: Thu, 23 Feb 2023 22:27:33 +0000
-Message-ID: <217919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] podman: 4.4.1 -> 4.4.2
+Date: Thu, 23 Feb 2023 22:29:28 +0000
+Message-ID: <217920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217919
-X-GitHub-Login: MathiasSven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217920
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After making a shell with `julia-bin` in it, upon trying to run `julia` on the vscode terminal this error is generated:
-```
-fatal: error thrown and no exception handler available.
-InitError(mod=:LibCURL_jll, error=ErrorException("could not load library "libcurl.so"
-/usr/lib/libcurl.so: undefined symbol: nghttp2_option_set_no_rfc9113_leading_and_trailing_ws_validation"))
-ijl_errorf at /cache/build/default-amdci4-2/julialang/julia-release-1-dot-8/src/rtutils.c:77
-ijl_load_dynamic_library at /cache/build/default-amdci4-2/julialang/julia-release-1-dot-8/src/dlload.c:277
-#dlopen#3 at ./libdl.jl:117
-dlopen at ./libdl.jl:116 [inlined]
-dlopen at ./libdl.jl:116 [inlined]
-__init__ at /cache/build/default-amdci4-2/julialang/julia-release-1-dot-8/usr/share/julia/stdlib/v1.8/LibCURL_jll/src/LibCURL_jll.jl:30
-jfptr___init___66839.clone_1 at /nix/store/iajz3b58x6g0xjyv0barghic52mp1p5g-julia-bin-1.8.5/lib/julia/sys.so (unknown line)
-_jl_invoke at /cache/build/default-amdci4-2/julialang/julia-release-1-dot-8/src/gf.c:2377 [inlined]
-ijl_apply_generic at /cache/build/default-amdci4-2/julialang/julia-release-1-dot-8/src/gf.c:2559
-jl_apply at /cache/build/default-amdci4-2/julialang/julia-release-1-dot-8/src/julia.h:1843 [inlined]
-jl_module_run_initializer at /cache/build/default-amdci4-2/julialang/julia-release-1-dot-8/src/toplevel.c:75
-_finish_julia_init at /cache/build/default-amdci4-2/julialang/julia-release-1-dot-8/src/init.c:765
-julia_init at /cache/build/default-amdci4-2/julialang/julia-release-1-dot-8/src/init.c:698
-jl_repl_entrypoint at /cache/build/default-amdci4-2/julialang/julia-release-1-dot-8/src/jlapi.c:713
-main at julia (unknown line)
-__libc_start_call_main at /usr/lib/libc.so.6 (unknown line)
-__libc_start_main at /usr/lib/libc.so.6 (unknown line)
-unknown function (ip: 0x401098)
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install `vscode-fhs`
-2. open `vscode` and in the terminal create a `shell.nix` with
-```nix
-{ pkgs ? import <nixpkgs> {} }:
-with pkgs;
+Diff: https://github.com/containers/podman/compare/v4.4.1...v4.4.2
 
-mkShell {
-  buildInputs = [ julia-bin ];
-}
-```
-3. `nix-shell` and attempt to run `julia`
+Changelog: https://github.com/containers/podman/blob/v4.4.2/RELEASE_NOTES.md
 
-### Additional context
-Possibly related to #181950, but this seems to be a different issue as I am not even able to enter the `repl`
+###### Description of changes
 
-### Notify maintainers
-@ninjin @raskin @NickCao
+###### Things done
 
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.12-zen1, NixOS, 23.05 (Stoat), 23.05pre456838.f5dad40450d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.2`
- - channels(root): `"nixos"`
- - channels(mathiassven): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/217919
+GitHub: https://github.com/NixOS/nixpkgs/pull/217920
+base-commit: 4f0b839834b1745e5ad482f8286421004e02ed89
