@@ -1,19 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_martin:_0.7.0_=E2=86=92_0.7.2?=
-Date: Thu, 23 Feb 2023 20:23:34 +0000
-Message-ID: <217864.c1442382728@nixpkgs.nixlore.dev>
-In-Reply-To: <217864@nixpkgs.nixlore.dev>
-References: <217864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeradius: 3.2.1 -> 3.2.2
+Date: Thu, 23 Feb 2023 20:24:53 +0000
+Message-ID: <217767.merged.1677183893@nixpkgs.nixlore.dev>
+In-Reply-To: <217767@nixpkgs.nixlore.dev>
+References: <217767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217864#issuecomment-1442382728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217767
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217864` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- martin
+Merged into master as 900c53ada0d9298c12e50a097bbf5711bf686adc.
