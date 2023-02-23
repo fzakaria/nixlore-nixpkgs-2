@@ -1,19 +1,31 @@
-From: "qkaiser" <qkaiser@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jefferson: init at 0.4.2
-Date: Thu, 23 Feb 2023 14:08:55 +0000
-Message-ID: <217843.c1441864245@nixpkgs.nixlore.dev>
-In-Reply-To: <217843@nixpkgs.nixlore.dev>
-References: <217843@nixpkgs.nixlore.dev>
+Date: Thu, 23 Feb 2023 14:11:26 +0000
+Message-ID: <217843.rc1115752172@nixpkgs.nixlore.dev>
+In-Reply-To: <217843.patch.0edd6eb328a8@nixpkgs.nixlore.dev>
+References: <217843@nixpkgs.nixlore.dev> <217843.patch.0edd6eb328a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217843#issuecomment-1441864245
-X-GitHub-Login: qkaiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217843#discussion_r1115752172
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> v0.4.2 is available on [PyPi](https://pypi.org/project/jefferson) and the source is maintained in another [repository](https://github.com/onekey-sec/jefferson).
-> 
-> @QKaiser can we make this less confusing? I guess a README update in jefferson would help.
+> diff --git a/pkgs/development/python-modules/cstruct/default.nix b/pkgs/development/python-modules/cstruct/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "andreax79";
+> +    repo = "python-cstruct";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-Dwogf0mmxFyBV7tPsuKV6gMZLPSCm7YhzqgJNHpaPFA=";
+> +  };
+> +
+> +  nativeBuildInputs = [
 
-Done. Everything's explained in the README now.
+I guess this should be:
+
+```suggestion
+  nativeCheckInputs = [
+```
