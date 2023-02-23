@@ -1,15 +1,33 @@
-From: "kwbauson" <kwbauson@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/github-runner: allow adding custom runner name suffix
-Date: Tue, 21 Feb 2023 14:35:30 +0000
-Message-ID: <210576.c1438596262@nixpkgs.nixlore.dev>
-In-Reply-To: <210576@nixpkgs.nixlore.dev>
-References: <210576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discordo: init at unstable-2023-04-07
+Date: Thu, 23 Feb 2023 15:16:22 +0000
+Message-ID: <210667.c1441961477@nixpkgs.nixlore.dev>
+In-Reply-To: <210667@nixpkgs.nixlore.dev>
+References: <210667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210576#issuecomment-1438596262
-X-GitHub-Login: kwbauson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210667#issuecomment-1441961477
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahhhh yeah sorry, I wasn't understanding you were suggesting moving away from setting the name in nix. I'll try to make an update to use `overrideStrategy` in the next couple of days.
+> What about [clipboard support](https://github.com/ayn2op/discordo#linux-clipboard-support)?
+> 
+> Should add them to `buildInputs`.
+
+Adding them to `buildInputs` won't do anything because they are needed at runtime. We could `wrapProgram` the main binary in the derivation to always have those in `PATH`, though
+
+Something like:
+
+```nix
+buildGoModue rec {
+  #stuff...
+  nativeBuildInputs = [ makeWrapper ];
+  #stuff...
+  postInstall = ''
+    wrapProgram $out/bin/discordo \
+      --prefix PATH : ${lib.makeBinPath [ xsel wl-clipboard ]}
+  '';
+}
+```
