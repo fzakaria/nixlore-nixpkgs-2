@@ -1,23 +1,58 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "fee1-dead" <fee1-dead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_git.compiler-rt: fix build
-Date: Thu, 23 Feb 2023 14:58:53 +0000
-Message-ID: <217844.r1311492916@nixpkgs.nixlore.dev>
-In-Reply-To: <217844@nixpkgs.nixlore.dev>
-References: <217844@nixpkgs.nixlore.dev>
+Subject: `geogebra`: 3D view does not work
+Date: Thu, 23 Feb 2023 14:59:13 +0000
+Message-ID: <217855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217844#pullrequestreview-1311492916
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217855
+X-GitHub-Login: fee1-dead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
+3D view in the GeoGebra (5, not 6) package does not work. I am using Wayland on KDE.
 
-I've been meaning to redo `llvmPackages_git` starting from `llvmPackages_15` once some of the remaining `llvmPackages_15` PRs go through (`llvmPackages_git` is missing a fair number of patches at this point I think) but merging this fix in the interim certainly doesn't hurt!
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. start Geogebra
+2. go to "View > 3D view"
 
-----
+### Expected behavior
 
-I'm a little unsure whether it makes sense to share the armv7l `compiler-rt` patch between `llvmPackages_15` and `_git` (it _seems_ like the two files it touches see a fair bit of churn and I imagine `_git` will end up needing it's own version of the patch again once we update it) but this doesn't hurt either; at worst 15's version of the patch just ends up living in `common`.
+3D view works
 
-Reviewed-by: rrbutani <rrbutani@users.noreply.github.com>
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+
+Looks like jogl fails at 
+
+```
+javax.media.opengl.GLException: No default device available
+```
+
+
+### Notify maintainers
+
+@sikmir @imsofi 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.0, NixOS, 23.05 (Stoat), 23.05.20230222.9e0eed6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.2`
+ - channels(root): `"nixos"`
+ - channels(beef): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/217855
