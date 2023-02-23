@@ -1,23 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Celeste
-Date: Thu, 23 Feb 2023 01:48:45 +0000
-Message-ID: <215322.c1441121271@nixpkgs.nixlore.dev>
-In-Reply-To: <215322@nixpkgs.nixlore.dev>
-References: <215322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _5etools: init at 1.175.2
+Date: Thu, 23 Feb 2023 10:16:02 +0000
+Message-ID: <215304.c1441503476@nixpkgs.nixlore.dev>
+In-Reply-To: <215304@nixpkgs.nixlore.dev>
+References: <215304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215322#issuecomment-1441121271
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215304#issuecomment-1441503476
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tracking down the line mentioned, it looks like it's failing to find `rclone` https://github.com/hwittenborn/celeste/blob/main/celeste/src/login/gdrive.rs#L41-L46
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I added rclone to the executable's `$PATH`.
-
-
-
-> When I attempted to syncronize my Dropbox, I went to select a local folder to sync and it crashed with
-
-No idea how to fix this. What desktop environment are you running? I hope it just works in GNOME and KDE.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1865
