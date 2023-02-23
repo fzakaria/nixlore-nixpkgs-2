@@ -1,40 +1,90 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.licenses.asl20-llvm: replace llvm-exception
-Date: Thu, 23 Feb 2023 16:24:04 +0000
-Message-ID: <217867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.licenses.asl20-llvm: replace llvm-exception
+Date: Thu, 23 Feb 2023 16:24:05 +0000
+Message-ID: <217867.patch.56329e400481@nixpkgs.nixlore.dev>
+In-Reply-To: <217867@nixpkgs.nixlore.dev>
+References: <217867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217867/commits/56329e4004814ee6ddc13d2de1d594b377921686
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-LLVM-exception only makes sense when used with the Apache 2.0 license, so let's combine them, so it's not possible to forget one of them like happened with llvm_15.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+LLVM-exception only makes sense when used with the Apache 2.0 license,
+so let's combine them, so it's not possible to forget one of them like
+happened with llvm_15.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217867
-base-commit: aff767f7eafd128672c2cfe5d33bec6d8d98e594
+ lib/licenses.nix                                  | 10 +++++-----
+ pkgs/development/compilers/llvm/15/default.nix    |  2 +-
+ pkgs/development/libraries/libabigail/default.nix |  2 +-
+ pkgs/development/libraries/wasilibc/default.nix   |  2 +-
+ 4 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 0c4d9d8bc9e1..cf8caff2a780 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -109,6 +109,11 @@ in mkLicense lset) ({
+     fullName = "Apache License 2.0";
+   };
+ 
++  asl20-llvm = {
++    spdxId = "Apache-2.0 WITH LLVM-exception";
++    fullName = "Apache License 2.0 with LLVM Exceptions";
++  };
++
+   bitstreamVera = {
+     spdxId = "Bitstream-Vera";
+     fullName = "Bitstream Vera Font License";
+@@ -657,11 +662,6 @@ in mkLicense lset) ({
+     url = "https://opensource.franz.com/preamble.html";
+   };
+ 
+-  llvm-exception = {
+-    spdxId = "LLVM-exception";
+-    fullName = "LLVM Exception"; # LLVM exceptions to the Apache 2.0 License
+-  };
+-
+   lppl12 = {
+     spdxId = "LPPL-1.2";
+     fullName = "LaTeX Project Public License v1.2";
+diff --git a/pkgs/development/compilers/llvm/15/default.nix b/pkgs/development/compilers/llvm/15/default.nix
+index db98f2854a09..526e79992b88 100644
+--- a/pkgs/development/compilers/llvm/15/default.nix
++++ b/pkgs/development/compilers/llvm/15/default.nix
+@@ -84,7 +84,7 @@ in let
+   inherit (releaseInfo) release_version version;
+ 
+   llvm_meta = {
+-    license     = with lib.licenses; [ ncsa llvm-exception ];
++    license     = with lib.licenses; [ ncsa asl20-llvm ];
+     maintainers = lib.teams.llvm.members;
+     platforms   = lib.platforms.all;
+   };
+diff --git a/pkgs/development/libraries/libabigail/default.nix b/pkgs/development/libraries/libabigail/default.nix
+index 46929cee9a46..0e8c44a9d0d4 100644
+--- a/pkgs/development/libraries/libabigail/default.nix
++++ b/pkgs/development/libraries/libabigail/default.nix
+@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "ABI Generic Analysis and Instrumentation Library";
+     homepage = "https://sourceware.org/libabigail/";
+-    license = with licenses; [ asl20 llvm-exception ];
++    license = licenses.asl20-llvm;
+     maintainers = with maintainers; [ jtojnar ];
+     platforms = platforms.linux;
+   };
+diff --git a/pkgs/development/libraries/wasilibc/default.nix b/pkgs/development/libraries/wasilibc/default.nix
+index 8a8c4ec059ef..0dce309ef5c7 100644
+--- a/pkgs/development/libraries/wasilibc/default.nix
++++ b/pkgs/development/libraries/wasilibc/default.nix
+@@ -63,6 +63,6 @@ stdenv.mkDerivation {
+     homepage = "https://wasi.dev";
+     platforms = platforms.wasi;
+     maintainers = with maintainers; [ matthewbauer rvolosatovs ];
+-    license = with licenses; [ asl20 mit llvm-exception ];
++    license = with licenses; [ asl20-llvm mit ];
+   };
+ }
