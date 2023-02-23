@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud25: 25.0.3 -> 25.0.4, nextcloud24: 24.0.9 -> 24.0.10
-Date: Thu, 23 Feb 2023 23:26:49 +0000
-Message-ID: <217882.c1442566595@nixpkgs.nixlore.dev>
-In-Reply-To: <217882@nixpkgs.nixlore.dev>
-References: <217882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] betterbird: init at 102.8.0-bb30
+Date: Thu, 23 Feb 2023 23:27:00 +0000
+Message-ID: <217930.c1442566717@nixpkgs.nixlore.dev>
+In-Reply-To: <217930@nixpkgs.nixlore.dev>
+References: <217930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217882#issuecomment-1442566595
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217930#issuecomment-1442566717
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nextcloud.com/blog/updates-25-0-4-and-24-0-10-are-out-get-it/
+973dc5b5c9221672ce83e3edbc614944ebd37af9 is mixing functional changes and reformatting. It is also missing a rationale for the functional change.
+
+The attribute for changes to `firefox/common.nix` should be `buildMozillaMach`.
