@@ -1,19 +1,15 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timescaledb: 2.9.3 -> 2.10.0
-Date: Thu, 23 Feb 2023 15:37:07 +0000
-Message-ID: <217529.r1311573600@nixpkgs.nixlore.dev>
-In-Reply-To: <217529@nixpkgs.nixlore.dev>
-References: <217529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.streetsidesoftware.code-spell-checker: 2.16.0 -> 2.17.1
+Date: Thu, 23 Feb 2023 15:47:32 +0000
+Message-ID: <217447.merged.1677167252@nixpkgs.nixlore.dev>
+In-Reply-To: <217447@nixpkgs.nixlore.dev>
+References: <217447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217529#pullrequestreview-1311573600
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217447
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: typetetris <typetetris@users.noreply.github.com>
+Merged into master as 54140dd47f1b9f61c9335a1fcc60fe7961c0e64a.
