@@ -1,15 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] systemd: 252.5 -> 253
-Date: Thu, 23 Feb 2023 09:40:49 +0000
-Message-ID: <216826.c1441455113@nixpkgs.nixlore.dev>
-In-Reply-To: <216826@nixpkgs.nixlore.dev>
-References: <216826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: 0.0.9 -> 0.1.0
+Date: Thu, 23 Feb 2023 12:31:03 +0000
+Message-ID: <216869.c1441690279@nixpkgs.nixlore.dev>
+In-Reply-To: <216869@nixpkgs.nixlore.dev>
+References: <216869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216826#issuecomment-1441455113
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216869#issuecomment-1441690279
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1866
