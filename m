@@ -1,39 +1,26 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] stdenv/generic/setup.sh: enable parallel installs for parallel builds
-Date: Wed, 22 Feb 2023 20:02:15 +0000
-Message-ID: <217568.c1440722081@nixpkgs.nixlore.dev>
+Date: Thu, 23 Feb 2023 04:05:41 +0000
+Message-ID: <217568.c1441192059@nixpkgs.nixlore.dev>
 In-Reply-To: <217568@nixpkgs.nixlore.dev>
 References: <217568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217568#issuecomment-1440722081
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217568#issuecomment-1441192059
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I will not stop you from fixing it. But I do not think such fixes belong to `nixpkgs` and should be done upstream.
-> 
-> It really wouldn't be much of a fix; you'd merely declare the default + additional targets in `buildFlags`. Yes that is absolutely an upstream bug and they should fix it internally but that applies to many things we currently patch ourselves.
+> I generally agree but I fear doing so would mask the actual issue
 
-If we enable parallel installs by default you would not need to do even that. Which sounds like a nice decrease in maintenance burden.
+The actual issue is already masked.
 
-> > I would say it's a good enough workaround to just make these cases faster. No need to penalize `nixpkgs` users for upstream faults. Calling `make` with and without `-j` is inconsistent. I would say `openssl` is a perfect example where it helps.
-> 
-> I generally agree but I fear doing so would mask the actual issue that should be worked around or at least reported.
+There is no `assert` or build failure if you are compiling things during the `installPhase`.  Serializing the `installPhase` isn't an assertion or a check -- it's an annoyance, which we only notice in the really ridiculous cases like openssl.
 
-I don't think we have any signal today that we will lose by enabling install parallelism.
+To unmask the issue would require a PR that causes `cc-wrapper` (and compilers for other languages) to fail during the `installPhase`, and add a `allowCompilationDuringInstallPhase` flag for the cases where upstream deliberately does things like running perl scripts during `make install`.  Then we would have a *real* check for the issue.
 
-> Therefore, I'd advocate for this feature being handled the same as `enableParallelBuilding`; disabled by default unless `config.enableParallelInstallingByDefault` but enabled by default for select build systems that are known to handle it well and/or benefit from it.
-
-Why is already used  `config.enableParallelInstallingByDefault` not enough? If the package can handle build parallelism there should be a high chance of handling install parallelism at least in most cases.
 
 > Another unknown is whether this affects r13y (certain parallel builds have done so in the past) which is also why I'd prefer this being off by default.
 
-Why is it relevant here? If parallel builds break reproducibility then we fix the reproducibility issue one way or another. Why mask it? Note that it is not as drastic as as breaking package build. I would expect packages to fail the build be a more common issue that introduce output non-determinism.
-
-> > `ghc` is another example of heavyweight `make install`. `gcc` is yet another one. Both install many files and relink executables against target install directory.
-> 
-> That's great. My point is that this PR's merit should be measured by cases like that rather than (potentially, I haven't checked) broken build scripts.
-
-I don't see a big difference in those. Both can do more or do less in `make install` as long as it produces needed outcome.
+This is a totally valid concern.  I think the proposal to do a few Hydra runs with this PR before merging it is a very good idea.
