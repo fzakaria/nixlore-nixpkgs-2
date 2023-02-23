@@ -1,16 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nodejs: 14.21.1 -> 14.21.2, 16.18.1 -> 16.19.0, 18.12.1 -> 18.13.0, 19.2.0 -> 19.4.0
-Date: Wed, 22 Feb 2023 10:07:16 +0000
-Message-ID: <209766.c1439744354@nixpkgs.nixlore.dev>
-In-Reply-To: <209766@nixpkgs.nixlore.dev>
-References: <209766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
+Date: Thu, 23 Feb 2023 05:28:08 +0000
+Message-ID: <209870.c1441235699@nixpkgs.nixlore.dev>
+In-Reply-To: <209870@nixpkgs.nixlore.dev>
+References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209766#issuecomment-1439744354
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1441235699
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I suggested to send it to `staging-next` because Node v19.3.0 updated npm to 9.2.0, and `staging-next` had `npmPatches` which were backports of npm 9. 
-If this PR landed to master first, it would break `nodejs-19_x` when `staging-next` is merged since it merges cleanly, even though `npmPatches` were conflicting.
+On the latest Hydra build everything passed except one of the tests for `orc` on `aarch64-linux`:
+
+```
+10/13 orc_test         FAIL            0.06s   exit status 1
+```
+
+https://hydra.nixos.org/build/210123941/nixlog/1
+
+I will investigate.
