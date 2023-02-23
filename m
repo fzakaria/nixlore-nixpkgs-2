@@ -1,47 +1,55 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] haskell.packages.*.[cC]abal*: use process 1.6.17.0 for GHC < 9.2.5
-Date: Thu, 23 Feb 2023 07:59:14 +0000
-Message-ID: <217811.patch.a5821740f82f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] release-haskell.nix: don't try building known to fail js backends
+Date: Thu, 23 Feb 2023 07:59:15 +0000
+Message-ID: <217811.patch.16078721aae7@nixpkgs.nixlore.dev>
 In-Reply-To: <217811@nixpkgs.nixlore.dev>
 References: <217811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217811/commits/a5821740f82f136fa3f7e9bf88bcfe6ac8e1a62a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217811/commits/16078721aae76dee5b82f643eb211fa7b9aa0796
 X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cabal 3.8 and friends support process 1.6.17.0 which has recently been
-released on Hackage, so we can fix the evaluation errors this way.
+aarch64-linux will continue failing unless we find another solution.
+For x86_64-darwin we won't learn anything by it being a constaint star
+in our build failure reports.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- pkgs/development/haskell-modules/configuration-nix.nix    | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/release-haskell.nix | 23 +++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index dd05f979ef03..aed5bc3ac249 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -31,7 +31,7 @@ self: super: {
-           Cabal-syntax = cself.Cabal-syntax_3_8_1_0;
-         } // lib.optionalAttrs (lib.versionOlder self.ghc.version "9.2.5") {
-           # GHC 9.2.5 starts shipping 1.6.16.0
--          process = cself.process_1_6_16_0;
-+          process = cself.process_1_6_17_0;
-         } // lib.optionalAttrs (lib.versions.majorMinor self.ghc.version == "8.10") {
-           # Prevent dependency on doctest which causes an inconsistent dependency
-           # due to depending on ghc-8.10.7 (with bundled process) vs. process 1.6.16.0
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 50210cdccb3d..9d633d7a5297 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1057,7 +1057,7 @@ self: super: builtins.intersectAttrs super {
-     Cabal-syntax = self.Cabal-syntax_3_8_1_0;
-   } // lib.optionalAttrs (lib.versionOlder self.ghc.version "9.2.5") {
-     # Use process core package when possible
--    process = self.process_1_6_16_0;
-+    process = self.process_1_6_17_0;
-   }));
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 9597320813c6..2248efd65832 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -345,12 +345,23 @@ let
+             };
+           };
  
-   # cabal-install switched to build type simple in 3.2.0.0
+-      pkgsCross.ghcjs.haskellPackages = {
+-        inherit (packagePlatforms pkgs.pkgsCross.ghcjs.haskellPackages)
+-          ghc
+-          hello
+-        ;
+-      };
++      # TODO(@sternenseemann): when GHC 9.6 comes out we need separate jobs for
++      # default GHC and ghcHEAD.
++      pkgsCross.ghcjs.haskellPackages =
++        removePlatforms
++          [
++            # Still unexplained build failure: https://github.com/NixOS/nixpkgs/issues/217127
++            "x86_64-darwin"
++
++            # Hydra output size of 3GB is exceeded
++            "aarch64-linux"
++          ]
++          {
++            inherit (packagePlatforms pkgs.pkgsCross.ghcjs.haskellPackages)
++              ghc
++              hello
++            ;
++          };
+     })
+     (versionedCompilerJobs {
+       # Packages which should be checked on more than the
