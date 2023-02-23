@@ -1,41 +1,66 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "IndeedNotJames" <git@indeednotjames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/tests/gitea: open up test for forgejo
-Date: Thu, 23 Feb 2023 18:53:53 +0000
-Message-ID: <217890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/tests/gitea: make gitea package configurable
+Date: Thu, 23 Feb 2023 18:53:54 +0000
+Message-ID: <217890.patch.7d05a6a910b3@nixpkgs.nixlore.dev>
+In-Reply-To: <217890@nixpkgs.nixlore.dev>
+References: <217890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217890/commits/7d05a6a910b34c77d549889732840499d987d5f9
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Forgejo is a soft-fork of Gitea.
-This PR opens up Gitea's tests to be used by Forgejo, similarly how Librewolf, a community fork of Firefox, uses Firefox's tests.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This allows the same tests to be used for forgejo, a soft-fork of
+gitea, which currently does not have any tests.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217890
-base-commit: c029b91d68e08d42d5397fc8d481cf4236688522
+ nixos/tests/all-tests.nix | 2 +-
+ nixos/tests/gitea.nix     | 6 ++++--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index ecf95c2cba0a..ea773a2db227 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -241,7 +241,7 @@ in {
+   geth = handleTest ./geth.nix {};
+   ghostunnel = handleTest ./ghostunnel.nix {};
+   gitdaemon = handleTest ./gitdaemon.nix {};
+-  gitea = handleTest ./gitea.nix {};
++  gitea = handleTest ./gitea.nix { giteaPackage = pkgs.gitea; };
+   gitlab = handleTest ./gitlab.nix {};
+   gitolite = handleTest ./gitolite.nix {};
+   gitolite-fcgiwrap = handleTest ./gitolite-fcgiwrap.nix {};
+diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
+index 68a2566c1191..24c84e54fc1d 100644
+--- a/nixos/tests/gitea.nix
++++ b/nixos/tests/gitea.nix
+@@ -1,5 +1,6 @@
+ { system ? builtins.currentSystem,
+   config ? {},
++  giteaPackage,
+   pkgs ? import ../.. { inherit system config; }
+ }:
+ 
+@@ -9,7 +10,7 @@ with pkgs.lib;
+ let
+   supportedDbTypes = [ "mysql" "postgres" "sqlite3" ];
+   makeGiteaTest = type: nameValuePair type (makeTest {
+-    name = "gitea-${type}";
++    name = "${giteaPackage.pname}-${type}";
+     meta.maintainers = with maintainers; [ aanderse kolaente ma27 ];
+ 
+     nodes = {
+@@ -18,9 +19,10 @@ let
+         services.gitea = {
+           enable = true;
+           database = { inherit type; };
++          package = giteaPackage;
+           settings.service.DISABLE_REGISTRATION = true;
+         };
+-        environment.systemPackages = [ pkgs.gitea pkgs.jq ];
++        environment.systemPackages = [ giteaPackage pkgs.jq ];
+         services.openssh.enable = true;
+       };
+       client1 = { config, pkgs, ... }: {
