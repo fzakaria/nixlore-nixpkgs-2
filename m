@@ -1,19 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ginkgo: 2.8.0 -> 2.8.3
-Date: Thu, 23 Feb 2023 19:31:21 +0000
-Message-ID: <217758.c1442318341@nixpkgs.nixlore.dev>
-In-Reply-To: <217758@nixpkgs.nixlore.dev>
-References: <217758@nixpkgs.nixlore.dev>
+Subject: Re: helmfile does not recognize helm plugins
+Date: Thu, 23 Feb 2023 19:31:24 +0000
+Message-ID: <217768.c1442318394@nixpkgs.nixlore.dev>
+In-Reply-To: <217768@nixpkgs.nixlore.dev>
+References: <217768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217758#issuecomment-1442318341
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217768#issuecomment-1442318394
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217758` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+If wrap helm could also take a list of things to wrap that might be good enough.
 
-  1 package built:
-
-- ginkgo
+I worry that forcing helmfile to run helm env every time might be a bit too much
