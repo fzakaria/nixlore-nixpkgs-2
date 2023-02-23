@@ -1,41 +1,39 @@
-From: "ToyVo" <ToyVo@users.noreply.github.com>
+From: "Collin Diekvoss" <Collin@Diekvoss.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nvim-treesitter: tree-sitter-smali: init at v0.0.2
-Date: Thu, 23 Feb 2023 01:55:32 +0000
-Message-ID: <217788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nvim-treesitter: tree-sitter-smali: init at v0.0.2
+Date: Thu, 23 Feb 2023 01:55:33 +0000
+Message-ID: <217788.patch.4cb363146cc5@nixpkgs.nixlore.dev>
+In-Reply-To: <217788@nixpkgs.nixlore.dev>
+References: <217788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217788/commits/4cb363146cc5d004ab5c7bb6c3235ec19aa4ac55
 X-GitHub-Login: ToyVo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-update the vim plugin tree-sitter-smali, the existing tarball referenced is no longer available https://github.com/amaanq/tree-sitter-smali/issues/1
-
-###### Things done
-ran a darwin rebuild on my dotfiles flake pointed to my branch for nixpkgs
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Repository got messed up, old hash unavailable, unknown previous version
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217788
-base-commit: af735e7623db2c72d5aa506bcef19fbb946f2b5e
+ .../editors/vim/plugins/nvim-treesitter/generated.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
+index 7c9630754e60..88bd49bf9775 100644
+--- a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
+@@ -1401,12 +1401,12 @@
+   };
+   smali = buildGrammar {
+     language = "smali";
+-    version = "d7f535e";
++    version = "e7da914";
+     src = fetchFromGitHub {
+       owner = "amaanq";
+       repo = "tree-sitter-smali";
+-      rev = "d7f535e176c928d33b0e202dd808ac247cacf2ff";
+-      hash = "sha256-wSUHzQdpWtIXuqfFvqMNJPQjvdRZ29PBcwtMnyKwRR4=";
++      rev = "e7da91418fb1d88270688c7cbe72a25be4d66039";
++      hash = "sha256-EzoLWaxgWqHyVeuFVnIUau3XLkYhz4h8H8SVBLzYiUg=";
+     };
+     meta.homepage = "https://github.com/amaanq/tree-sitter-smali";
+   };
