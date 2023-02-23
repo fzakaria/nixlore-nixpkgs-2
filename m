@@ -1,15 +1,15 @@
-From: "DMaxter" <DMaxter@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-runner 404
-Date: Thu, 23 Feb 2023 17:04:19 +0000
-Message-ID: <217721.closed.1677171859@nixpkgs.nixlore.dev>
-In-Reply-To: <217721@nixpkgs.nixlore.dev>
-References: <217721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zimfw: fix generated init.zsh to use $out
+Date: Thu, 23 Feb 2023 17:07:20 +0000
+Message-ID: <217876.c1442131577@nixpkgs.nixlore.dev>
+In-Reply-To: <217876@nixpkgs.nixlore.dev>
+References: <217876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217721
-X-GitHub-Login: DMaxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217876#issuecomment-1442131577
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+It would be more robust to set `ZIM_HOME` to `$out` at the top of the file.
