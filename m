@@ -1,22 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update ExprTk to tag 0.0.2
-Date: Thu, 23 Feb 2023 21:44:25 +0000
-Message-ID: <217617.rc1116277298@nixpkgs.nixlore.dev>
-In-Reply-To: <217617.patch.a3b986124252@nixpkgs.nixlore.dev>
-References: <217617@nixpkgs.nixlore.dev> <217617.patch.a3b986124252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nextcloud25: 25.0.3 -> 25.0.4, nextcloud24: 24.0.9 -> 24.0.10
+Date: Thu, 23 Feb 2023 21:44:48 +0000
+Message-ID: <217882.r1312187553@nixpkgs.nixlore.dev>
+In-Reply-To: <217882@nixpkgs.nixlore.dev>
+References: <217882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217617#discussion_r1116277298
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217882#pullrequestreview-1312187553
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/exprtk/default.nix b/pkgs/development/libraries/exprtk/default.nix
-> @@ -2,13 +2,13 @@
->  
->  stdenv.mkDerivation {
+Approved.
 
-```suggestion
-stdenv.mkDerivation rec {
-```
+Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
