@@ -1,21 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.azure-mgmt-search: 8.0.0 -> 9.0.0
-Date: Thu, 23 Feb 2023 09:16:23 +0000
-Message-ID: <217710.c1441422235@nixpkgs.nixlore.dev>
-In-Reply-To: <217710@nixpkgs.nixlore.dev>
-References: <217710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3packages.mixins: init at 0.1.4
+Date: Thu, 23 Feb 2023 09:16:30 +0000
+Message-ID: <217697.c1441422359@nixpkgs.nixlore.dev>
+In-Reply-To: <217697@nixpkgs.nixlore.dev>
+References: <217697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217710#issuecomment-1441422235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217697#issuecomment-1441422359
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217710` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 217697` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built:
+  2 packages built:
 
-- azure-cli
-- python310Packages.azure-mgmt-search
-- python311Packages.azure-mgmt-search
+- python310Packages.mixins
+- python311Packages.mixins
