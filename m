@@ -1,63 +1,41 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudatoolkit: prune broken symlinks in `postFixup`
-Date: Thu, 23 Feb 2023 00:37:35 +0000
-Message-ID: <217322.c1441069261@nixpkgs.nixlore.dev>
-In-Reply-To: <217322@nixpkgs.nixlore.dev>
-References: <217322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xborders: init at 3.4
+Date: Thu, 23 Feb 2023 00:55:12 +0000
+Message-ID: <217402.rc1115147644@nixpkgs.nixlore.dev>
+In-Reply-To: <217402.patch.3d173e9635eb@nixpkgs.nixlore.dev>
+References: <217402@nixpkgs.nixlore.dev> <217402.patch.3d173e9635eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217322#issuecomment-1441069261
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217402#discussion_r1115147644
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/X11/xborders/default.nix b/pkgs/tools/X11/xborders/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +  python3Packages,
+> +  fetchFromGitHub,
+> +  libwnck,
+> +  gtk3,
+> +  libnotify,
+> +  wrapGAppsHook,
+> +  gobject-introspection
+> +}:
 
-  2 packages marked as broken and skipped:
+Are you using [Alejandra](https://github.com/kamadorueda/alejandra)? 
+According to https://github.com/NixOS/rfcs/pull/101, the blessed code formatter will be [nixpkgs-fmt](https://github.com/nix-community/nixpkgs-fmt). 
 
-- python310Packages.caffeWithCuda
-- truecrack-cuda
-
-  4 packages failed to build:
-
-- cudaPackages.tensorrt (cudaPackages.tensorrt_8_4_0)
-- python310Packages.tensorflowWithCuda
-- python310Packages.tensorrt
-- python311Packages.tensorrt
-
-  33 packages built:
-
-- caffeWithCuda
-- colmapWithCuda
-- cudatoolkit (cudaPackages.cudatoolkit ,cudatoolkit_11)
-- cudaPackages.cutensor
-- cudaPackages.nccl
-- forge
-- gpu-burn
-- gpu-screen-recorder
-- gpu-screen-recorder-gtk
-- gromacsCudaMpi
-- gwe
-- hip-nvidia
-- katagoWithCuda
-- librealsenseWithCuda
-- magma (magma-cuda)
-- nvtop
-- nvtop-nvidia
-- python310Packages.TheanoWithCuda
-- python310Packages.cupy
-- python310Packages.jaxlibWithCuda
-- python310Packages.numbaWithCuda
-- python310Packages.pycuda
-- python310Packages.pynvml
-- python310Packages.pyrealsense2WithCuda
-- python310Packages.torchWithCuda
-- python311Packages.TheanoWithCuda
-- python311Packages.cupy
-- python311Packages.jaxlibWithCuda
-- python311Packages.pycuda
-- python311Packages.pynvml
-- python311Packages.pyrealsense2WithCuda
-- xgboostWithCuda
-- xpraWithNvenc
+```suggestion
+{ lib
+  , buildPythonPackage
+  , python3Packages
+  , fetchFromGitHub
+  , libwnck
+  , gtk3
+  , libnotify
+  , wrapGappsHook
+  , gobject-introspection
+}:
+```
