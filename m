@@ -1,32 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python310Packages.MDP: update homepage and add changelog
-Date: Thu, 23 Feb 2023 22:41:24 +0000
-Message-ID: <217923.patch.ea6818a62c47@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python310Packages.MDP: disable on unsupported Python releases
+Date: Thu, 23 Feb 2023 22:41:25 +0000
+Message-ID: <217923.patch.ea3a84b34d9c@nixpkgs.nixlore.dev>
 In-Reply-To: <217923@nixpkgs.nixlore.dev>
 References: <217923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217923/commits/ea6818a62c4788bc38bad9def9adb3dbf60d6a43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217923/commits/ea3a84b34d9c0c2e702de51dcca3a05886a312ce
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mdp/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/mdp/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/mdp/default.nix b/pkgs/development/python-modules/mdp/default.nix
-index 211054573ae1..b80795463bdf 100644
+index b80795463bdf..91907825ceb3 100644
 --- a/pkgs/development/python-modules/mdp/default.nix
 +++ b/pkgs/development/python-modules/mdp/default.nix
-@@ -40,7 +40,8 @@ buildPythonPackage rec {
+@@ -4,11 +4,15 @@
+ , future
+ , numpy
+ , pytest
++, pythonOlder
+ }:
  
-   meta = with lib; {
-     description = "Library for building complex data processing software by combining widely used machine learning algorithms";
--    homepage = "https://mdp-toolkit.sourceforge.net";
-+    homepage = "https://mdp-toolkit.github.io/";
-+    changelog = "https://github.com/mdp-toolkit/mdp-toolkit/blob/MDP-${version}/CHANGES";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ nico202 ];
-   };
+ buildPythonPackage rec {
+   pname = "mdp";
+   version = "3.6";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     pname = "MDP";
