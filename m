@@ -1,17 +1,36 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_git.compiler-rt: fix build
-Date: Thu, 23 Feb 2023 15:07:22 +0000
-Message-ID: <217844.c1441947975@nixpkgs.nixlore.dev>
-In-Reply-To: <217844@nixpkgs.nixlore.dev>
-References: <217844@nixpkgs.nixlore.dev>
+Subject: Find maintainer for NixOS manual
+Date: Thu, 23 Feb 2023 15:09:41 +0000
+Message-ID: <217858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217844#issuecomment-1441947975
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217858
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've been meaning to redo `llvmPackages_git` starting from `llvmPackages_15` once some of the remaining `llvmPackages_15` PRs go through (`llvmPackages_git` is missing a fair number of patches at this point I think) but merging this fix in the interim certainly doesn't hurt!
+## Problem
 
-I might beat you to it. :) I'm trying to copy all the changes that were made to llvmPackages_15 over to _git — I didn't want to end up with a single blob of changes that were difficult to understand.  In future, it would probably make things easier to always make sure changes are added to _git at the same time as the latest LLVM.  (And in the further future, to have a common builder function…)
+There is currently no one responsible for editorial direction of the NixOS manual.
+
+## Proposal
+
+Find a maintainer, ideally with funding for around for ~1 year, to continuously work on major issues.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+- [x] checked commit log and asked major contributors
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/217858
