@@ -1,15 +1,21 @@
-From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] python310Packages.manim-voiceover 0.3.0
-Date: Thu, 23 Feb 2023 19:38:47 +0000
-Message-ID: <217532.c1442326002@nixpkgs.nixlore.dev>
-In-Reply-To: <217532@nixpkgs.nixlore.dev>
-References: <217532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-flirt: 0.7.0 -> 0.8.6
+Date: Thu, 23 Feb 2023 19:52:48 +0000
+Message-ID: <217412.c1442348263@nixpkgs.nixlore.dev>
+In-Reply-To: <217412@nixpkgs.nixlore.dev>
+References: <217412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217532#issuecomment-1442326002
-X-GitHub-Login: junjihashimoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217412#issuecomment-1442348263
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that torch-bin is used to use torchaudio-bin. No torchaudio yet.
+Result of `nixpkgs-review pr 217412` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- flare-floss
+- python310Packages.python-flirt
+- python311Packages.python-flirt
