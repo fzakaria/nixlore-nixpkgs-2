@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.deepin-camera: init at 1.4.8
-Date: Thu, 23 Feb 2023 00:56:04 +0000
-Message-ID: <216738.merged.1677113764@nixpkgs.nixlore.dev>
-In-Reply-To: <216738@nixpkgs.nixlore.dev>
-References: <216738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xgboost: 1.7.3 -> 1.7.4
+Date: Thu, 23 Feb 2023 04:10:42 +0000
+Message-ID: <216795.c1441194092@nixpkgs.nixlore.dev>
+In-Reply-To: <216795@nixpkgs.nixlore.dev>
+References: <216795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216738
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216795#issuecomment-1441194092
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94dc2f4beb2457df52ba9f5ba4c4c82167d7d1b7.
+@ofborg build xgboost
