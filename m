@@ -1,38 +1,83 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shell-genie: init at unstable-2023-01-27
-Date: Thu, 23 Feb 2023 13:39:47 +0000
-Message-ID: <217841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shell-genie: init at unstable-2023-01-27
+Date: Thu, 23 Feb 2023 13:39:48 +0000
+Message-ID: <217841.patch.7c504647b462@nixpkgs.nixlore.dev>
+In-Reply-To: <217841@nixpkgs.nixlore.dev>
+References: <217841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217841/commits/7c504647b462c3a1a2c1f2b9d3a044cd90b81ab2
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217841
-base-commit: 129b6f78121802d18d215c9f9e04d7971c58ea0c
+ .../applications/misc/shell-genie/default.nix | 44 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/applications/misc/shell-genie/default.nix
+
+diff --git a/pkgs/applications/misc/shell-genie/default.nix b/pkgs/applications/misc/shell-genie/default.nix
+new file mode 100644
+index 000000000000..1429aabcd806
+--- /dev/null
++++ b/pkgs/applications/misc/shell-genie/default.nix
+@@ -0,0 +1,44 @@
++{ lib
++, python3
++, fetchFromGitHub
++, poetry
++}:
++
++with python3.pkgs;
++
++buildPythonPackage rec {
++  pname = "shell-genie";
++  version = "unstable-2023-01-27";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "dylanjcastillo";
++    repo = pname;
++    rev = "d6da42a4426e6058a0b5ae07837d8c003cd1239e";
++    hash = "sha256-MGhQaTcl3KjAJXorOmMRec07LxH02T81rNbV2mYEpRA=";
++  };
++
++  nativeBuildInputs = [
++    poetry
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    colorama
++    openai
++    pyperclip
++    rich
++    shellingham
++    typer
++  ];
++
++  # No tests available
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Describe your shell commands in natural language";
++    homepage = "https://github.com/dylanjcastillo/shell-genie";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ onny ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e93b06df2183..bc970b7e5a50 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1566,6 +1566,8 @@ with pkgs;
+ 
+   sgrep = callPackage ../tools/text/sgrep { };
+ 
++  shell-genie = callPackage  ../applications/misc/shell-genie { };
++
+   simple-dlna-browser = callPackage ../tools/networking/simple-dlna-browser { };
+ 
+   sorted-grep = callPackage ../tools/text/sorted-grep { };
