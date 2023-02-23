@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qogir-icon-theme: 2022-11-05 -> 2023-02-23
-Date: Thu, 23 Feb 2023 14:54:38 +0000
-Message-ID: <217833.merged.1677164078@nixpkgs.nixlore.dev>
-In-Reply-To: <217833@nixpkgs.nixlore.dev>
-References: <217833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jefferson: init at 0.4.2
+Date: Thu, 23 Feb 2023 14:55:33 +0000
+Message-ID: <217843.rc1115810911@nixpkgs.nixlore.dev>
+In-Reply-To: <217843.rc1115757766@nixpkgs.nixlore.dev>
+References: <217843@nixpkgs.nixlore.dev> <217843.rc1115757766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217833
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217843#discussion_r1115810911
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f64522e25943c1aed57487f086b83c065830695.
+> diff --git a/pkgs/development/python-modules/jefferson/default.nix b/pkgs/development/python-modules/jefferson/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "sha256-AUFOA3RuDQ57kt8WPQ4BQ/332n1dBvCvyD08PeX8+KI=";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    python-lzo
+> +    cstruct
+> +  ];
+
+Did that and mark it as pyproject.
