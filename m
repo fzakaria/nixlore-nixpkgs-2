@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-manilaclient: 4.2.0 -> 4.3.0
-Date: Thu, 23 Feb 2023 14:14:09 +0000
-Message-ID: <216925.merged.1677161649@nixpkgs.nixlore.dev>
-In-Reply-To: <216925@nixpkgs.nixlore.dev>
-References: <216925@nixpkgs.nixlore.dev>
+Subject: Re: Godot 4 RC 1 Isn't Openning At All
+Date: Thu, 23 Feb 2023 14:51:44 +0000
+Message-ID: <216940.c1441923917@nixpkgs.nixlore.dev>
+In-Reply-To: <216940@nixpkgs.nixlore.dev>
+References: <216940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216925
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216940#issuecomment-1441923917
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3040b367c667525b614204d510ae0d09c59c8e0.
+Not in master yet, only in staging(-next) since a ton of packages depend on that one and have to be rebuilt. Staging-next gets merged into master once it passes enough tests, see #216499 . From master things then get merged into the release channels after passing the release channgels' respective tests.
+
+22.11 seems to have an older libX11 so it should not be affected by this issue. No idea if it will get bumped.
