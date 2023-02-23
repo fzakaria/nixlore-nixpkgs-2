@@ -1,42 +1,42 @@
-From: "Nicolas Martin" <penguwin@penguwin.eu>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] charm: 0.12.4 -> 0.12.5
-Date: Thu, 23 Feb 2023 19:11:53 +0000
-Message-ID: <217892.patch.69142595c971@nixpkgs.nixlore.dev>
-In-Reply-To: <217892@nixpkgs.nixlore.dev>
-References: <217892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-edit: 0.11.8 -> 0.11.9
+Date: Thu, 23 Feb 2023 19:13:59 +0000
+Message-ID: <217893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217892/commits/69142595c97165432794ad4bcbf82762441e9a41
-X-GitHub-Login: penguwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217893
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/charm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/killercup/cargo-edit/compare/v0.11.8...v0.11.9
 
-diff --git a/pkgs/applications/misc/charm/default.nix b/pkgs/applications/misc/charm/default.nix
-index 598138ee3de4..77e42cda4d23 100644
---- a/pkgs/applications/misc/charm/default.nix
-+++ b/pkgs/applications/misc/charm/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "charm";
--  version = "0.12.4";
-+  version = "0.12.5";
- 
-   src = fetchFromGitHub {
-     owner = "charmbracelet";
-     repo = "charm";
-     rev = "v${version}";
--    sha256 = "sha256-1uxgiVJGdTE8R0gEQ515zxoKXSs5lTGAURNlgJYMuMI=";
-+    sha256 = "sha256-lTjpvh0bl4Fk+d3mcDvVQY3Ef6UYE23qoS60nltVcsU=";
-   };
- 
--  vendorSha256 = "sha256-ouqA4Rg03M9dAUu2Uxmvez7LJTcrqYvqPNVQQmqwoFQ=";
-+  vendorSha256 = "sha256-TNxAtx+fT6CEpa2g/tNl9sCwt3kAmNq7G870TPt2MQ4=";
- 
-   ldflags = [ "-s" "-w" "-X=main.Version=${version}" ];
- 
+Changelog: https://github.com/killercup/cargo-edit/blob/v0.11.9/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217893
+base-commit: a395950650818e22403fafaadccb42cb40cb5852
