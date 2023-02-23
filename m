@@ -1,40 +1,25 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.pyqt6: 6.4.0 -> 6.4.2
-Date: Thu, 23 Feb 2023 03:11:11 +0000
-Message-ID: <217792.patch.48d58ef728bb@nixpkgs.nixlore.dev>
-In-Reply-To: <217792@nixpkgs.nixlore.dev>
-References: <217792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.sip: 6.7.5 -> 6.7.7
+Date: Thu, 23 Feb 2023 03:11:17 +0000
+Message-ID: <217764.c1441162297@nixpkgs.nixlore.dev>
+In-Reply-To: <217764@nixpkgs.nixlore.dev>
+References: <217764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217792/commits/48d58ef728bb7bcdf38076a48be192090f76ae2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217764#issuecomment-1441162297
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 953c6fed96699dbb28de8a8a1ff5d3825af36c4e)
----
- pkgs/development/python-modules/pyqt/6.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
-index c2ef82a158c6..27a2ac736457 100644
---- a/pkgs/development/python-modules/pyqt/6.x.nix
-+++ b/pkgs/development/python-modules/pyqt/6.x.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "PyQt6";
--  version = "6.4.0";
-+  version = "6.4.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-kTkkab4fSRkF+p54+k5AWaiathbd8uz9UlvB1lwmu5M=";
-+    hash = "sha256-dAJE9gj+Fe4diWlcQ/MaFMrspBxPAqw2yG37pKXVgT0=";
-   };
- 
-   patches = [
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.11
+git worktree add -d .worktree/backport-217764-to-release-22.11 origin/release-22.11
+cd .worktree/backport-217764-to-release-22.11
+git checkout -b backport-217764-to-release-22.11
+ancref=$(git merge-base 7cec24480ea3f10690f752775fa52d693eb5ad6f 3d142abd143906342899a02b3d4ab66a61afb0f8)
+git cherry-pick -x $ancref..3d142abd143906342899a02b3d4ab66a61afb0f8
+```
