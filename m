@@ -1,40 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pyqt5: 5.15.7 -> 5.15.9
-Date: Thu, 23 Feb 2023 03:11:10 +0000
-Message-ID: <217792.patch.adb478f3ccff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.pyqt6: 6.4.0 -> 6.4.2
+Date: Thu, 23 Feb 2023 03:11:11 +0000
+Message-ID: <217792.patch.48d58ef728bb@nixpkgs.nixlore.dev>
 In-Reply-To: <217792@nixpkgs.nixlore.dev>
 References: <217792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217792/commits/adb478f3ccff0dc291c9ff6cb32a63aae00d9e79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217792/commits/48d58ef728bb7bcdf38076a48be192090f76ae2a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 496dd49d1c702df310aec532241bee80f9c42bdc)
+(cherry picked from commit 953c6fed96699dbb28de8a8a1ff5d3825af36c4e)
 ---
- pkgs/development/python-modules/pyqt/5.x.nix | 4 ++--
+ pkgs/development/python-modules/pyqt/6.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
-index b78f16233ea5..70fb1ef8a85d 100644
---- a/pkgs/development/python-modules/pyqt/5.x.nix
-+++ b/pkgs/development/python-modules/pyqt/5.x.nix
-@@ -21,14 +21,14 @@
+diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
+index c2ef82a158c6..27a2ac736457 100644
+--- a/pkgs/development/python-modules/pyqt/6.x.nix
++++ b/pkgs/development/python-modules/pyqt/6.x.nix
+@@ -23,14 +23,14 @@
  
  buildPythonPackage rec {
-   pname = "PyQt5";
--  version = "5.15.7";
-+  version = "5.15.9";
+   pname = "PyQt6";
+-  version = "6.4.0";
++  version = "6.4.2";
    format = "pyproject";
  
-   disabled = isPy27;
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-dVEhpSs6CMsHJ1wQ67lldtNuMg5XJZHbFs/bxVgQFZQ=";
-+    hash = "sha256-3EHoQBqQ3D4raStBG9VJKrVZrieidCTu1L05FVZOxMA=";
+-    sha256 = "sha256-kTkkab4fSRkF+p54+k5AWaiathbd8uz9UlvB1lwmu5M=";
++    hash = "sha256-dAJE9gj+Fe4diWlcQ/MaFMrspBxPAqw2yG37pKXVgT0=";
    };
  
    patches = [
