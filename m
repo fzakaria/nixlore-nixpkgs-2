@@ -1,17 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "sephii" <sephii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] pithos: add gdk-pixbuf2.0 dependency, update maintainers
-Date: Thu, 23 Feb 2023 07:52:25 +0000
-Message-ID: <217273.c1441326313@nixpkgs.nixlore.dev>
-In-Reply-To: <217273@nixpkgs.nixlore.dev>
-References: <217273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/caddy: add support for reload
+Date: Thu, 23 Feb 2023 07:54:05 +0000
+Message-ID: <217536.rc1115331957@nixpkgs.nixlore.dev>
+In-Reply-To: <217536.rc1113498080@nixpkgs.nixlore.dev>
+References: <217536@nixpkgs.nixlore.dev> <217536.rc1113498080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217273#issuecomment-1441326313
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217536#discussion_r1115331957
+X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmm, probably you also need to add yourself to `maintainers/maintainer-list.nix` file ([as a separate commit](https://nixos.org/manual/nixpkgs/stable/#var-meta-maintainers) `maintainers: add zaporter`, just push the commit in this PR) .
+> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+> @@ -267,6 +271,15 @@ in
+>        '';
+>      };
+>  
+> +    enableReload = mkOption {
+> +      default = false;
 
-Why adding `rubyPackages.gdk_pixbuf2` to a python application? Did you try just adding `gdk-pixbuf`?
+I’ve enabled it by default and added a note to the backwards incompatibilities section of the release notes.
