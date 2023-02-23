@@ -1,48 +1,57 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nifi: 1.16.3 -> 1.20.0
-Date: Thu, 23 Feb 2023 21:35:07 +0000
-Message-ID: <217909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nifi: 1.16.3 -> 1.20.0
+Date: Thu, 23 Feb 2023 21:35:08 +0000
+Message-ID: <217909.patch.9f57a615e4f9@nixpkgs.nixlore.dev>
+In-Reply-To: <217909@nixpkgs.nixlore.dev>
+References: <217909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217909/commits/9f57a615e4f912c83d3f66d8e051c1b18b6ba2d3
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Fixes CVE-2023-22832.
 
 https://cwiki.apache.org/confluence/display/NIFI/Release+Notes#ReleaseNotes-Version1.20.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- nifi
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217909
-base-commit: ebf07690d78f8b19a70d283cd5e5eb57f48dfe99
+ pkgs/servers/web-apps/nifi/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/nifi/default.nix b/pkgs/servers/web-apps/nifi/default.nix
+index fafff0201060..a3f6ce5fe0d0 100644
+--- a/pkgs/servers/web-apps/nifi/default.nix
++++ b/pkgs/servers/web-apps/nifi/default.nix
+@@ -1,16 +1,16 @@
+-{ lib, stdenv, fetchurl, makeWrapper, jre8, nixosTests }:
++{ lib, stdenv, fetchzip, makeWrapper, jdk11, nixosTests }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "nifi";
+-  version = "1.16.3";
++  version = "1.20.0";
+ 
+-  src = fetchurl {
+-    url = "https://archive.apache.org/dist/nifi/${version}/nifi-${version}-bin.tar.gz";
+-    sha256 = "sha256-57ZtgK1Z8G/nX2rtf7osmymvE4RukGi7CIvCvRQNKuE=";
++  src = fetchzip {
++    url = "mirror://apache/nifi/${version}/nifi-${version}-bin.zip";
++    sha256 = "sha256-xeBu20AeG035nB/jUsOsAvqDtwklM+9ZsZlJoAZ4iu4=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ jre8 ];
++  buildInputs = [ jdk11 ];
+ 
+   installPhase = ''
+     mv ../$sourceRoot $out
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     substituteInPlace $out/bin/nifi.sh \
+       --replace "/bin/sh" "${stdenv.shell}"
+     substituteInPlace $out/bin/nifi-env.sh \
+-      --replace "#export JAVA_HOME=/usr/java/jdk1.8.0/" "export JAVA_HOME=${jre8}"
++      --replace "#export JAVA_HOME=/usr/java/jdk1.8.0/" "export JAVA_HOME=${jdk11}"
+   '';
+ 
+   passthru = {
