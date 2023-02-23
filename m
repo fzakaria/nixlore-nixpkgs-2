@@ -1,163 +1,76 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "dalpd" <denizalpd@ogr.iu.edu.tr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/21] maintainers/haskell: generate core-pkgs hackage2nix configuration
-Date: Thu, 23 Feb 2023 07:59:16 +0000
-Message-ID: <217811.patch.b7e41b825ea3@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/21] haskellPackages.espial: Jailbreak to avoid upper bound on bytestring
+Date: Thu, 23 Feb 2023 07:59:17 +0000
+Message-ID: <217811.patch.b5b5a192108e@nixpkgs.nixlore.dev>
 In-Reply-To: <217811@nixpkgs.nixlore.dev>
 References: <217811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217811/commits/b7e41b825ea3b2f897112c7f0810508b0e8b9d5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217811/commits/b5b5a192108e201f19a3923564a86f93bf15035e
 X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ghc-pkg list` tells us everything hackage2nix needs to know. In the
-past the core-packages list and compiler setting in hackage2nix was
-maintained manually which inevitably leads to it being forgot once in a
-while – this will then mess with flag resolution when generating the
-package set in some cases. Luckily, we can just let a simple derivation
-do this for us.
-
-Resolves #202621.
+Espial was broken because the version being tracked had a restrictive upper
+bound on bytestring that isn't neccessary. Here we jailbreak after asserting
+the version is 0.0.11 so that it fails once we there's a new release.
 ---
- .../haskell/regenerate-hackage-packages.sh    | 11 ++++-
- .../haskell-modules/configuration-common.nix  | 33 ++++++++++++-
- .../configuration-hackage2nix/main.yaml       | 46 +------------------
- 3 files changed, 43 insertions(+), 47 deletions(-)
+ .../haskell-modules/configuration-common.nix    | 17 ++++++++++++-----
+ .../configuration-hackage2nix/broken.yaml       |  1 -
+ .../haskell-modules/hackage-packages.nix        |  2 --
+ 3 files changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
-index 9d51eb4ca4af..5e6b5a888ad8 100755
---- a/maintainers/scripts/haskell/regenerate-hackage-packages.sh
-+++ b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
-@@ -11,6 +11,9 @@
- # Related scripts are update-hackage.sh, for updating the snapshot of the
- # Hackage database used by hackage2nix, and update-cabal2nix-unstable.sh,
- # for updating the version of hackage2nix used to perform this task.
-+#
-+# Note that this script doesn't gcroot anything, so it may be broken by an
-+# unfortunately timed nix-store --gc.
- 
- set -euo pipefail
- 
-@@ -20,15 +23,21 @@ HACKAGE2NIX="${HACKAGE2NIX:-hackage2nix}"
- # See: https://github.com/NixOS/nixpkgs/pull/122023
- export LC_ALL=C.UTF-8
- 
-+config_dir=pkgs/development/haskell-modules/configuration-hackage2nix
-+
-+echo "Obtaining Hackage data"
- extraction_derivation='with import ./. {}; runCommandLocal "unpacked-cabal-hashes" { } "tar xf ${all-cabal-hashes} --strip-components=1 --one-top-level=$out"'
- unpacked_hackage="$(nix-build -E "$extraction_derivation" --no-out-link)"
--config_dir=pkgs/development/haskell-modules/configuration-hackage2nix
-+
-+echo "Generating compiler configuration"
-+compiler_config="$(nix-build -A haskellPackages.cabal2nix-unstable.compilerConfig --no-out-link)"
- 
- echo "Starting hackage2nix to regenerate pkgs/development/haskell-modules/hackage-packages.nix ..."
- "$HACKAGE2NIX" \
-    --hackage "$unpacked_hackage" \
-    --preferred-versions <(for n in "$unpacked_hackage"/*/preferred-versions; do cat "$n"; echo; done) \
-    --nixpkgs "$PWD" \
-+   --config "$compiler_config" \
-    --config "$config_dir/main.yaml" \
-    --config "$config_dir/stackage.yaml" \
-    --config "$config_dir/broken.yaml" \
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index aed5bc3ac249..8a73d0efa643 100644
+index 012c992d80e3..5f513654a00f 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1815,7 +1815,38 @@ self: super: {
-   database-id-class = doJailbreak super.database-id-class;
+@@ -1260,11 +1260,18 @@ self: super: {
+   ] super.svgcairo;
  
-   cabal2nix-unstable = overrideCabal {
--    passthru.updateScript = ../../../maintainers/scripts/haskell/update-cabal2nix-unstable.sh;
-+    passthru = {
-+      updateScript = ../../../maintainers/scripts/haskell/update-cabal2nix-unstable.sh;
-+
-+      # This is used by regenerate-hackage-packages.nix to supply the configuration
-+      # values we can easily generate automatically without checking them in.
-+      compilerConfig =
-+        pkgs.runCommand
-+          "hackage2nix-${self.ghc.haskellCompilerName}-config.yaml"
-+          {
-+            nativeBuildInputs = [
-+              self.ghc
-+            ];
-+          }
-+          ''
-+            cat > "$out" << EOF
-+            # generated by haskellPackages.cabal2nix-unstable.compilerConfig
-+            compiler: ${self.ghc.haskellCompilerName}
-+
-+            core-packages:
-+              # Hack: The following package is a core package of GHCJS. If we don't declare
-+              # it, then hackage2nix will generate a Hackage database where all dependants
-+              # of this library are marked as "broken".
-+              - ghcjs-base-0
-+
-+            EOF
-+
-+            ghc-pkg list \
-+              | tail -n '+2' \
-+              | sed -e 's/[()]//g' -e 's/\s\+/  - /' \
-+              >> "$out"
-+          '';
-+    };
-   } super.cabal2nix-unstable;
+   # Espial is waiting for a hackage release to be compatible with GHC 9.X.
+-  espial = appendPatch (fetchpatch {
+-    url = "https://github.com/jonschoning/espial/commit/70177f9efb9666c3616e8a474681d3eb763d0e84.patch";
+-    sha256 = "sha256-aJtwZGp9DUpACBV0WYRL7k32m6qWf5vq6eKBFq/G23s=";
+-    excludes = ["package.yaml" "stack.yaml" "stack.yaml.lock"];
+-  }) super.espial;
++  # [This issue](https://github.com/jonschoning/espial/issues/49) can be followed
++  # to track the status of the new release.
++  espial =
++    let ghc9-compat = fetchpatch {
++          url = "https://github.com/jonschoning/espial/commit/70177f9efb9666c3616e8a474681d3eb763d0e84.patch";
++          sha256 = "sha256-aJtwZGp9DUpACBV0WYRL7k32m6qWf5vq6eKBFq/G23s=";
++          excludes = ["package.yaml" "stack.yaml" "stack.yaml.lock"];
++        };
++    in overrideCabal (drv: {
++      jailbreak = assert super.espial.version == "0.0.11"; true;
++      patches = [ ghc9-compat ];
++    }) super.espial;
  
-   # Too strict version bounds on base
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index f6795d8fa612..ecd8e4dae16f 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -1,48 +1,4 @@
--# pkgs/development/haskell-modules/configuration-hackage2nix.yaml
--
--compiler: ghc-9.2.4
--
--core-packages:
--  - Cabal-3.6.3.0
--  - array-0.5.4.0
--  - base-4.16.3.0
--  - binary-0.8.9.0
--  - bytestring-0.11.3.1
--  - containers-0.6.5.1
--  - deepseq-1.4.6.1
--  - directory-1.3.6.2
--  - exceptions-0.10.4
--  - filepath-1.4.2.2
--  - ghc-9.2.4
--  - ghc-bignum-1.2
--  - ghc-boot-9.2.4
--  - ghc-boot-th-9.2.4
--  - ghc-compact-0.1.0.0
--  - ghc-heap-9.2.4
--  - ghc-prim-0.8.0
--  - ghci-9.2.4
--  - haskeline-0.8.2
--  - hpc-0.6.1.0
--  - integer-gmp-1.1
--  - libiserv-9.2.4
--  - mtl-2.2.2
--  - parsec-3.1.15.0
--  - pretty-1.1.3.6
--  - process-1.6.13.2
--  - rts-1.0.2
--  - stm-2.5.0.2
--  - template-haskell-2.18.0.0
--  - terminfo-0.4.1.5
--  - text-1.2.5.0
--  - time-1.11.1.1
--  - transformers-0.5.6.2
--  - unix-2.7.2.2
--  - xhtml-3000.2.2.1
--
--  # Hack: The following package is a core package of GHCJS. If we don't declare
--  # it, then hackage2nix will generate a Hackage database where all dependants
--  # of this library are marked as "broken".
--  - ghcjs-base-0
-+# pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+   # Upstream PR: https://github.com/jkff/splot/pull/9
+   splot = appendPatch (fetchpatch {
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 3cb0b0a9a3e3..ff087e4e5ece 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1383,7 +1383,6 @@ broken-packages:
+   - ert
+   - escape-artist
+   - escoger
+-  - espial
+   - esqueleto-pgcrypto
+   - ess
+   - essence-of-live-coding
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index f5ec9671f412..2dd6babe4277 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -92837,8 +92837,6 @@ self: {
+        ];
+        description = "Espial is an open-source, web-based bookmarking server";
+        license = lib.licenses.agpl3Only;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
  
- # This is a list of packages with versions from the latest Stackage LTS release.
- #
+   "esqueleto" = callPackage
