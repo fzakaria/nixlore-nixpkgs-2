@@ -1,27 +1,89 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] teleport: 11.3.4 -> 12.0.2, reintroduce teleport_11
-Date: Thu, 23 Feb 2023 14:44:12 +0000
-Message-ID: <217852.rc1115795497@nixpkgs.nixlore.dev>
-In-Reply-To: <217852.patch.31b5597cbdf3@nixpkgs.nixlore.dev>
-References: <217852@nixpkgs.nixlore.dev> <217852.patch.31b5597cbdf3@nixpkgs.nixlore.dev>
+Subject: Issues mounting `fuse.vmhgfs-fuse` fileSystem
+Date: Thu, 23 Feb 2023 14:44:49 +0000
+Message-ID: <217853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217852#discussion_r1115795497
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217853
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -105,7 +105,7 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - The EC2 image module previously detected and automatically mounted ext3-formatted instance store devices and partitions in stage-1 (initramfs), storing `/tmp` on the first discovered device. This behaviour, which only catered to very specific use cases and could not be disabled, has been removed. Users relying on this should provide their own implementation, and probably use ext4 and perform the mount in stage-2.
->  
-> -- `teleport` has been upgraded to major version 11. Please see upstream [upgrade instructions](https://goteleport.com/docs/setup/operations/upgrading/) and [release notes](https://goteleport.com/docs/changelog/#1100).
-> +- `teleport` has been upgraded from major version 10 to major version 12. Please see upstream [upgrade instructions](https://goteleport.com/docs/setup/operations/upgrading/) and release notes for versions [11](https://goteleport.com/docs/changelog/#1100) and [12](https://goteleport.com/docs/changelog/#1201). Note that Teleport does not officially support upgrades across more than one major version. It is recommended to first upgrade to an intermediate 11.x version using an overlay before upgrading to version 12.
+### Describe the bug
 
-This was going to catch up with us eventually: Teleport has a more frequent release schedule (major version every ~3 months versus NixOS' 6 months). 
+Can't mount `fuse.vmhgfs-fuse` filesystem.
 
-I am not sure whether this warrants `stateVersion` and carrying several package versions (`teleport_10`, `teleport_11`, `teleport_12`). Teleport does not require manual steps to upgrade as e.g. Postgres does, but *in theory* something could break when upgrading 10 -> 12 (hence the recommendation to use 11 before upgrading to 12).
+What's also problematic is that you need to set `virtualisation.vmware.guest.enable = true` or add `open-vm-tools-headless` to the system packages to have `vmhgfs-fuse`.
 
-One more question: is it customary to link to a PR/commit in the release notes? It would be nice to link directly to https://github.com/NixOS/nixpkgs/pull/214425 here.
+### Steps To Reproduce
+
+This only works in a VMware vm.
+
+1. Add config:
+
+```nix
+virtualisation.vmware.guest.enable = true;
+
+fileSystems."/mnt/host" = {
+  fsType = "fuse.vmhgfs-fuse";
+  device = ".host:/";
+  options = [
+    "allow_other"
+    "auto_unmount"
+    "uid=1000"
+    "gid=100"
+    "defaults"
+  ];
+};
+```
+2. Rebuild system
+
+### Expected behavior
+
+It should mount with no issues and `open-vm-tools-headless` should be added to path if `open-vm-tools` is not available.
+
+### Additional context
+
+Error:
+```console
+Feb 23 15:05:43 nixos systemd[1]: Mounting /mnt/host...
+Feb 23 15:05:43 nixos mount[9556]: /bin/sh: line 1: vmhgfs-fuse: command not found
+Feb 23 15:05:43 nixos systemd[1]: mnt-host.mount: Mount process exited, code=exited, status=127/n/a
+Feb 23 15:05:43 nixos systemd[1]: mnt-host.mount: Failed with result 'exit-code'.
+Feb 23 15:05:43 nixos systemd[1]: Failed to mount /mnt/host.
+```
+
+As seen here, `open-vm-tools` is on the path.
+```
+> which vmhgfs-fuse | xargs realpath 
+/nix/store/5i0vkz00q47wdf5hr360d9pbmwj3wy19-open-vm-tools-12.1.5/bin/vmhgfs-fuse
+
+> vmhgfs-fuse --version
+vmhgfs-fuse: version 1.6.12.0
+
+FUSE library version 3.11.0
+using FUSE kernel interface version 7.31
+fusermount3 version: 3.11.0
+```
+
+### Notify maintainers
+
+If someone knows who to add, feel free to add them.
+
+@pennae @figsoda @deinferno 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.94, NixOS, 23.05 (Stoat), 23.05.20230220.b69883f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.2`
+ - nixpkgs: `/nix/store/4bdz2j6lry2vl44bcdaaarcap1p7qfpb-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/217853
