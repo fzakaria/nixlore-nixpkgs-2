@@ -1,35 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mako: add jq and systemd to PATH of makoctl
-Date: Thu, 23 Feb 2023 15:11:22 +0000
-Message-ID: <217830.rc1115833648@nixpkgs.nixlore.dev>
-In-Reply-To: <217830.patch.ffd0990ad12e@nixpkgs.nixlore.dev>
-References: <217830@nixpkgs.nixlore.dev> <217830.patch.ffd0990ad12e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clang_15: add nostdlibinc flag
+Date: Thu, 23 Feb 2023 15:15:28 +0000
+Message-ID: <217825.rc1115839051@nixpkgs.nixlore.dev>
+In-Reply-To: <217825.rc1115800932@nixpkgs.nixlore.dev>
+References: <217825@nixpkgs.nixlore.dev> <217825.rc1115800932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217830#discussion_r1115833648
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217825#discussion_r1115839051
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/mako/default.nix b/pkgs/applications/misc/mako/default.nix
-> @@ -22,6 +22,15 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> +  preFixup =
-> +    let
-> +      # make sure busctl and jq are available
-> +      runtimePath = lib.makeBinPath [ systemd jq ];
-> +    in
-> +    ''
-> +      sed -i "2 i export PATH=${runtimePath}:\$PATH" $out/bin/makoctl
+> diff --git a/pkgs/development/compilers/llvm/13/clang/add-nostdlibinc-flag.patch b/pkgs/development/compilers/llvm/13/clang/add-nostdlibinc-flag.patch
+> @@ -1,18 +0,0 @@
+> -diff --git a/lib/Driver/Driver.cpp b/lib/Driver/Driver.cpp
 
-Any reason not to use a wrapper?
-
-I guess this isn't that brittle since we're just adding a line at the top
-
-Maybe also add `\n` at least to the end?
-
-> When we use sed‘s “a” or “i” commands, it’s a good practice to precede the new content with a backslash.
-
-https://www.baeldung.com/linux/insert-line-with-spaces-sed
+👍 That's fair; it took me a little while to realize why the flag was actually needed but agreed that the test case is more valuable; once you've got it, it's pretty straightforward to figure the rest out.
