@@ -1,23 +1,15 @@
-From: "vagabondsajib" <vagabondsajib@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Carbonyl
-Date: Thu, 23 Feb 2023 22:25:04 +0000
-Message-ID: <217918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron_23: init at 23.1.1
+Date: Thu, 23 Feb 2023 22:25:59 +0000
+Message-ID: <217868.merged.1677191159@nixpkgs.nixlore.dev>
+In-Reply-To: <217868@nixpkgs.nixlore.dev>
+References: <217868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217918
-X-GitHub-Login: vagabondsajib
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217868
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Carbonyl is a Chromium based browser built to run in a terminal.**
-
-**Metadata**
-
-* homepage URL: https://github.com/fathyb/carbonyl
-* source URL: https://github.com/fathyb/carbonyl
-* license:  BSD
-* platforms: linux, macos
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/217918
+Merged into master as 4f0b839834b1745e5ad482f8286421004e02ed89.
