@@ -1,22 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] stdenv/generic/setup.sh: enable parallel installs for parallel builds
-Date: Thu, 23 Feb 2023 15:16:21 +0000
-Message-ID: <217568.rc1115840238@nixpkgs.nixlore.dev>
-In-Reply-To: <217568.rc1113611374@nixpkgs.nixlore.dev>
-References: <217568@nixpkgs.nixlore.dev> <217568.rc1113611374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-semver-checks: 0.18.1 -> 0.18.3, reenable query tests
+Date: Thu, 23 Feb 2023 15:17:59 +0000
+Message-ID: <217571.merged.1677165479@nixpkgs.nixlore.dev>
+In-Reply-To: <217571@nixpkgs.nixlore.dev>
+References: <217571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217568#discussion_r1115840238
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217571
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -1337,6 +1337,7 @@ installPhase() {
->  
->      # shellcheck disable=SC2086
->      local flagsArray=(
-> +        ${enableParallelInstalling:+-j${NIX_BUILD_CORES}}
-
-Thanks!
+Merged into master as 21d1c5425c1c0f4b4ae6203086951164920d9fab.
