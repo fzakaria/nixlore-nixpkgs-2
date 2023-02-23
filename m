@@ -1,38 +1,38 @@
 From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mtxclient: 0.9.1 -> 0.9.2
-Date: Thu, 23 Feb 2023 16:53:21 +0000
-Message-ID: <217871.patch.e916554b0803@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nheko: 0.11.1 -> 0.11.3
+Date: Thu, 23 Feb 2023 16:53:22 +0000
+Message-ID: <217871.patch.4d230ab3c0b9@nixpkgs.nixlore.dev>
 In-Reply-To: <217871@nixpkgs.nixlore.dev>
 References: <217871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217871/commits/e916554b08030b18af80a537ac6157f808310db0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217871/commits/4d230ab3c0b9d64c036ea9eae0e969208c45d5f5
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mtxclient/default.nix | 4 ++--
+ .../networking/instant-messengers/nheko/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/mtxclient/default.nix b/pkgs/development/libraries/mtxclient/default.nix
-index a3b829a754a8..ba31225c816a 100644
---- a/pkgs/development/libraries/mtxclient/default.nix
-+++ b/pkgs/development/libraries/mtxclient/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+index e6b3d84c7b79..bbabfedc690a 100644
+--- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
++++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+@@ -33,13 +33,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "mtxclient";
--  version = "0.9.1";
-+  version = "0.9.2";
+   pname = "nheko";
+-  version = "0.11.1";
++  version = "0.11.3";
  
    src = fetchFromGitHub {
      owner = "Nheko-Reborn";
-     repo = "mtxclient";
+     repo = "nheko";
      rev = "v${version}";
--    hash = "sha256-34iwYn9EOAl2c9UWERyzgwlZ+539jW9FygNYwgZ7ClU=";
-+    hash = "sha256-r+bD2L5+3AwkdYa3FwsM+yf7V5w+6ZJC92CMdVeYLJQ=";
+-    hash = "sha256-2sN5lVjJ/CPH9U6NfZkAYZUTT+YDgPOy9dTVGp0svkg=";
++    hash = "sha256-2daXxTbpSUlig47y901JOkWRxbZGH4qrvNMepJbvS3o=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
