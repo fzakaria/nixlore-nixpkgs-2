@@ -1,29 +1,15 @@
-From: "yihuang" <yihuang@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocksdb: fix cross-compiling on darwin
-Date: Wed, 22 Feb 2023 23:05:34 +0000
-Message-ID: <216450.c1440975908@nixpkgs.nixlore.dev>
-In-Reply-To: <216450@nixpkgs.nixlore.dev>
-References: <216450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.hass-nabucasa: don't depend on asynctest
+Date: Thu, 23 Feb 2023 01:38:47 +0000
+Message-ID: <216203.merged.1677116327@nixpkgs.nixlore.dev>
+In-Reply-To: <216203@nixpkgs.nixlore.dev>
+References: <216203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216450#issuecomment-1440975908
-X-GitHub-Login: yihuang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216203
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Do you have an example in mind? I assume you mean when cross-compiling -- that does sound weird.
-> 
-> > 
-> 
-> > [zstd](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/compression/zstd/default.nix#L93) cross-build fine without this prefix.
-> 
-> 
-> 
-> Are you referring to this `install_name_tool` invocation? https://github.com/NixOS/nixpkgs/blob/1ad0905d045c26fcd4a603ede2174af40cf98ecc/pkgs/tools/compression/zstd/default.nix#L93
-> 
-> 
-> 
-> That is dependant on the `buildContrib` flag, which is disabled when cross-compiling: https://github.com/NixOS/nixpkgs/blob/1ad0905d045c26fcd4a603ede2174af40cf98ecc/pkgs/tools/compression/zstd/default.nix#L8
-
-I see, that makes sense, thanks
+Merged into master as 6f2e446ea7f0492e56337fa3044107e0d8866497.
