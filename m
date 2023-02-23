@@ -1,13 +1,13 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] k3s_1_24: 1.24.4+k3s1 -> 1.24.10+k3s1
-Date: Thu, 23 Feb 2023 13:33:09 +0000
-Message-ID: <217680.rc1115701926@nixpkgs.nixlore.dev>
+Date: Thu, 23 Feb 2023 13:37:04 +0000
+Message-ID: <217680.rc1115706472@nixpkgs.nixlore.dev>
 In-Reply-To: <217680.rc1114832463@nixpkgs.nixlore.dev>
 References: <217680@nixpkgs.nixlore.dev> <217680.rc1114832463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217680#discussion_r1115701926
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217680#discussion_r1115706472
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  criCtlVersion = "1.24.0-k3s1";
 > +  # https://github.com/k3s-io/k3s/blob/v1.24.10%2Bk3s1/go.mod#L19
 
-Oooops mistake of course. Let me undo it.
+Also notice on comment, line was L18 instead of L19. (Please correct that too.)
