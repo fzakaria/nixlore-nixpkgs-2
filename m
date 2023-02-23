@@ -1,15 +1,21 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgproxy: 3.13.1 -> 3.13.2
-Date: Thu, 23 Feb 2023 12:42:28 +0000
-Message-ID: <217664.merged.1677156148@nixpkgs.nixlore.dev>
-In-Reply-To: <217664@nixpkgs.nixlore.dev>
-References: <217664@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_vimPlugins.vim-trailing-whitespace:_fix_add_dynamic?= =?utf-8?q?_TerminalOpen_for_=E2=80=A6?=
+Date: Thu, 23 Feb 2023 12:44:58 +0000
+Message-ID: <217838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217664
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217838
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0186a7beff982c74451b617ebeb99b893c547b9e.
+vimPlugins.vim-trailing-whitespace: fix add dynamic TerminalOpen for both vim and nvim
+
+Patch: https://github.com/bronson/vim-trailing-whitespace/pull/30
+
+(or else this plugin errors every time a file is opened at neovim)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217838
+base-commit: 0186a7beff982c74451b617ebeb99b893c547b9e
