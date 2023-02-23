@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mkCoqDerivation: findlib is an optional input
-Date: Thu, 23 Feb 2023 09:26:06 +0000
-Message-ID: <214143.c1441434798@nixpkgs.nixlore.dev>
-In-Reply-To: <214143@nixpkgs.nixlore.dev>
-References: <214143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catppuccin-papirus-folders: init at unstable-2023-02-03
+Date: Thu, 23 Feb 2023 12:11:12 +0000
+Message-ID: <214372.c1441655209@nixpkgs.nixlore.dev>
+In-Reply-To: <214372@nixpkgs.nixlore.dev>
+References: <214372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214143#issuecomment-1441434798
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214372#issuecomment-1441655209
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/coq-community/coq-nix-toolbox/pull/134
+The rebuild counts for this PR are 0. Can you add it back to `pkgs/top-level/all-packages.nix` like before?
