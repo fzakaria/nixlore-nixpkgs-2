@@ -1,86 +1,58 @@
 From: "fleaz" <mail@felixbreidenstein.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.rtp: init at 0.0.2
-Date: Thu, 23 Feb 2023 14:01:31 +0000
-Message-ID: <217847.patch.c5d30c172291@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.pytapo: 2.9.2 -> 3.1.6
+Date: Thu, 23 Feb 2023 14:01:32 +0000
+Message-ID: <217847.patch.3f4b2c4334ef@nixpkgs.nixlore.dev>
 In-Reply-To: <217847@nixpkgs.nixlore.dev>
 References: <217847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217847/commits/c5d30c172291fe28bf43e581318f5ef2287f573a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217847/commits/3f4b2c4334ef19bc1c39aac3e7e31538b0eadbfc
 X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rtp/default.nix            | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/rtp/default.nix
+ pkgs/development/python-modules/pytapo/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rtp/default.nix b/pkgs/development/python-modules/rtp/default.nix
-new file mode 100644
-index 000000000000..73f1db3c6ef6
---- /dev/null
-+++ b/pkgs/development/python-modules/rtp/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, python3
-+
-+  # nativeCheckInputs
-+, hypothesis
-+, unittestCheckHook
-+
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "rtp";
-+  version = "0.0.2";
-+  format = "setuptools";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-xUfI8lQD/EhA4NrE4y+KHlie+wwBWkYkDqFLVWKwOzA=";
-+  };
-+
-+  # Remove unused dependencies until upstream fixed their setup.py
-+  postPatch = ''
-+    sed -i '/"mypy"/d' setup.py
-+    sed -i '/"flask"/d' setup.py
-+    sed -i '/"six"/d' setup.py
-+  '';
-+
-+  nativeCheckInputs = [
-+    hypothesis
-+    unittestCheckHook
-+  ];
-+
-+  unittestFlagsArray = [ "-s" "tests" "-v" ];
-+
-+  pythonImportsCheck = [
-+    "rtp"
-+  ];
-+
-+
-+  meta = with lib; {
-+    description = "A library for decoding/encoding rtp packets";
-+    homepage = "https://github.com/bbc/rd-apmm-python-lib-rtp";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fleaz ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b0482f822498..badd71eac3cd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10237,6 +10237,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/pytapo/default.nix b/pkgs/development/python-modules/pytapo/default.nix
+index 1a8ee768fb65..7396f7d95a57 100644
+--- a/pkgs/development/python-modules/pytapo/default.nix
++++ b/pkgs/development/python-modules/pytapo/default.nix
+@@ -5,22 +5,24 @@
+ # propagates
+ , pycryptodome
+ , requests
++, rtp
+ , urllib3
+ }:
  
-   rtoml = callPackage ../development/python-modules/rtoml { };
+ buildPythonPackage rec {
+   pname = "pytapo";
+-  version = "2.9.2";
++  version = "3.1.6";
+   format = "setuptools";
  
-+  rtp = callPackage ../development/python-modules/rtp { };
-+
-   Rtree = callPackage ../development/python-modules/Rtree {
-     inherit (pkgs) libspatialindex;
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-LW14uDQBqIVsigOzO0bNTpjY7Fk0IWAeDMPEuWM/nOo=";
++    hash = "sha256-SV9jj4N+6ggvYTz96iAiI4T7GikgGpDzFo4gIOYETU0=";
    };
+ 
+   propagatedBuildInputs = [
+     pycryptodome
+     requests
++    rtp
+     urllib3
+   ];
+ 
+@@ -34,7 +36,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python library for communication with Tapo Cameras ";
+     homepage = "https://github.com/JurajNyiri/pytapo";
+-    license = with licenses; [ mit ];
++    license = licenses.mit;
+     maintainers = with maintainers; [ fleaz ];
+   };
+ }
