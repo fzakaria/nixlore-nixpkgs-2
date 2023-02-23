@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eid-mw: 5.1.9 -> 5.1.10
-Date: Thu, 23 Feb 2023 01:08:04 +0000
-Message-ID: <217731.merged.1677114484@nixpkgs.nixlore.dev>
-In-Reply-To: <217731@nixpkgs.nixlore.dev>
-References: <217731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/alps: fix embarrasing typo
+Date: Thu, 23 Feb 2023 01:08:17 +0000
+Message-ID: <217730.r1310498433@nixpkgs.nixlore.dev>
+In-Reply-To: <217730@nixpkgs.nixlore.dev>
+References: <217730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217730#pullrequestreview-1310498433
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 530146f0fee9e6abeae355fa9aa11397874c5dd8.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
