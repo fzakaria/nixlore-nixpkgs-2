@@ -1,42 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "thornycrackers" <thornycrackers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haproxy: 2.6.6 -> 2.6.9
-Date: Thu, 23 Feb 2023 21:10:31 +0000
-Message-ID: <217904.patch.b09b8f8d9ebf@nixpkgs.nixlore.dev>
-In-Reply-To: <217904@nixpkgs.nixlore.dev>
-References: <217904@nixpkgs.nixlore.dev>
+Subject: Re: Package request: unblob
+Date: Thu, 23 Feb 2023 21:11:44 +0000
+Message-ID: <217836.c1442438350@nixpkgs.nixlore.dev>
+In-Reply-To: <217836@nixpkgs.nixlore.dev>
+References: <217836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217904/commits/b09b8f8d9ebf5fa4ac0301bb148121ee6c6871ef
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217836#issuecomment-1442438350
+X-GitHub-Login: thornycrackers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-25725.
-
-https://www.mail-archive.com/haproxy@formilux.org/msg43229.html
-https://www.mail-archive.com/haproxy@formilux.org/msg43224.html
-https://www.mail-archive.com/haproxy@formilux.org/msg43166.html
-https://www.mail-archive.com/haproxy@formilux.org/msg42924.html
----
- pkgs/tools/networking/haproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
-index 7928905762e5..52cc72da6eb6 100644
---- a/pkgs/tools/networking/haproxy/default.nix
-+++ b/pkgs/tools/networking/haproxy/default.nix
-@@ -11,11 +11,11 @@ assert usePcre -> pcre != null;
- 
- stdenv.mkDerivation rec {
-   pname = "haproxy";
--  version = "2.6.6";
-+  version = "2.6.9";
- 
-   src = fetchurl {
-     url = "https://www.haproxy.org/download/${lib.versions.majorMinor version}/src/${pname}-${version}.tar.gz";
--    sha256 = "sha256-0MgMkMBK55WYtYuXSdU3h/APe1FRdefYID8nluamWU0=";
-+    sha256 = "sha256-8BocX0ZdwbXNF10LKLmL603+grW1tj3cxo0d9DNkFwE=";
-   };
- 
-   buildInputs = [ openssl zlib libxcrypt ]
+arpy looked simple so I took a stab at it
