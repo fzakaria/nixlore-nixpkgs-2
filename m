@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/9]_terraform-providers.google:_4.53.1_=E2=86=92_4.54.0?=
-Date: Thu, 23 Feb 2023 03:20:05 +0000
-Message-ID: <217793.patch.44fd823a1536@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_5/9]_terraform-providers.ovh:_0.27.0_=E2=86=92_0.28.1?=
+Date: Thu, 23 Feb 2023 03:20:06 +0000
+Message-ID: <217793.patch.431fa2037fae@nixpkgs.nixlore.dev>
 In-Reply-To: <217793@nixpkgs.nixlore.dev>
 References: <217793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217793/commits/44fd823a1536dbd34aacc4daea4cc19dedd8b745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217793/commits/431fa2037fae5817b0f77fcc0f95b85738d7ffae
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 9d850e7d16a9..0309c6a997df 100644
+index 0309c6a997df..b302a8b3e27b 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -438,12 +438,12 @@
-     "vendorHash": "sha256-yK2M07+FmMEE9YuCJk86qLncHr2ToeZQAzWRQz1lLNM="
+@@ -874,11 +874,11 @@
+     "vendorHash": null
    },
-   "google": {
--    "hash": "sha256-WE1UjyqsrhlGWJHZ6VlNCBtdSsXM6ewK4WJrmqFN6NU=",
-+    "hash": "sha256-sFfL/PcX5a2tWKo3VxGCM8pJUH18Up70Y/1NXgvNgRw=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/google",
-     "owner": "hashicorp",
-     "proxyVendor": true,
-     "repo": "terraform-provider-google",
--    "rev": "v4.53.1",
-+    "rev": "v4.54.0",
+   "ovh": {
+-    "hash": "sha256-xims3nYFVSS38FIMJhUhtK7lKpnRzzlojYZY6t57owA=",
++    "hash": "sha256-d/G2o1G0cdb5shSv1WG7YBbhNift2sKjUd/Cz9XgvJ8=",
+     "homepage": "https://registry.terraform.io/providers/ovh/ovh",
+     "owner": "ovh",
+     "repo": "terraform-provider-ovh",
+-    "rev": "v0.27.0",
++    "rev": "v0.28.1",
      "spdx": "MPL-2.0",
-     "vendorHash": "sha256-oModEw/gaQCDHLf+2EKf1O1HQSGWnqEReXowE6F7W0o="
+     "vendorHash": null
    },
