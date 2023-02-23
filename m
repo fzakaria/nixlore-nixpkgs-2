@@ -1,25 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Thu, 23 Feb 2023 05:42:36 +0000
-Message-ID: <209870.c1441243180@nixpkgs.nixlore.dev>
-In-Reply-To: <209870@nixpkgs.nixlore.dev>
-References: <209870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/update-users-groups: let hashedPassword take precedence over initialHashedPassword
+Date: Thu, 23 Feb 2023 09:08:29 +0000
+Message-ID: <209606.r1310857517@nixpkgs.nixlore.dev>
+In-Reply-To: <209606@nixpkgs.nixlore.dev>
+References: <209606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1441243180
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209606#pullrequestreview-1310857517
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On the latest Hydra build everything passed except one of the tests for `orc` on `aarch64-linux`:
-> 
-> ```
-> 10/13 orc_test         FAIL            0.06s   exit status 1
-> ```
-> 
-> https://hydra.nixos.org/build/210123941/nixlog/1
-> 
-> I will investigate.
+Approved.
 
-https://gitlab.freedesktop.org/gstreamer/orc/-/issues/41
+The change seems reasonable from a UX standpoint and the code looks good as well.
+
+The only nit I have (but I am aware how annoying these kinds of requests are) is that it would be nice if the NixOS options would somehow document this. Something like `Takes precedence over X` and/or `Overridden by X` would make it intuitive **and** documented in case people wonder ;)
+
+Reviewed-by: dasJ <dasJ@users.noreply.github.com>
