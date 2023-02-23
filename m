@@ -1,38 +1,36 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keepassxc: fix NIX_CFLAGS_COMPILE
-Date: Thu, 23 Feb 2023 21:12:13 +0000
-Message-ID: <217905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keepassxc: fix NIX_CFLAGS_COMPILE
+Date: Thu, 23 Feb 2023 21:12:14 +0000
+Message-ID: <217905.patch.e529006a8384@nixpkgs.nixlore.dev>
+In-Reply-To: <217905@nixpkgs.nixlore.dev>
+References: <217905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217905/commits/e529006a8384940c7676d0d794c9824281c18c74
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217905
-base-commit: f03c72db1fa0d8757d46db285130793c8b2b6325
+ pkgs/applications/misc/keepassxc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/keepassxc/default.nix b/pkgs/applications/misc/keepassxc/default.nix
+index 1870c21bed13..3c74b6e91751 100644
+--- a/pkgs/applications/misc/keepassxc/default.nix
++++ b/pkgs/applications/misc/keepassxc/default.nix
+@@ -49,11 +49,11 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-amedKK9nplLVJTldeabN3/c+g/QesrdH+qx+rba2/4s=";
+   };
+ 
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang [
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang (toString [
+     "-Wno-old-style-cast"
+     "-Wno-error"
+     "-D__BIG_ENDIAN__=${if stdenv.isBigEndian then "1" else "0"}"
+-  ];
++  ]);
+ 
+   NIX_LDFLAGS = lib.optionalString stdenv.isDarwin "-rpath ${libargon2}/lib";
+ 
