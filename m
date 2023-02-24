@@ -1,15 +1,49 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termusic: 0.7.8 -> 0.7.9
-Date: Fri, 24 Feb 2023 17:23:06 +0000
-Message-ID: <218033.merged.1677259386@nixpkgs.nixlore.dev>
-In-Reply-To: <218033@nixpkgs.nixlore.dev>
-References: <218033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aioesphomeapi: 13.4.0 -> 13.4.1
+Date: Fri, 24 Feb 2023 17:23:21 +0000
+Message-ID: <218049.c1444077666@nixpkgs.nixlore.dev>
+In-Reply-To: <218049@nixpkgs.nixlore.dev>
+References: <218049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218033
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218049#issuecomment-1444077666
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8d97da2540b9de5962849c75c425cc2469d77ad.
+Result of `nixpkgs-review pr 218049` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  31 packages built:
+
+- esphome
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.esphome
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- python310Packages.aioesphomeapi
+- python311Packages.aioesphomeapi
