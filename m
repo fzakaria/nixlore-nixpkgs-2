@@ -1,27 +1,42 @@
-From: "tensor5" <tensor5@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: support SSE-C for S3 primary storage
-Date: Fri, 24 Feb 2023 11:27:59 +0000
-Message-ID: <217515.rc1116859639@nixpkgs.nixlore.dev>
-In-Reply-To: <217515.rc1116834260@nixpkgs.nixlore.dev>
-References: <217515@nixpkgs.nixlore.dev> <217515.rc1116834260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xborders: init at 3.4
+Date: Fri, 24 Feb 2023 11:31:21 +0000
+Message-ID: <217402.rc1116862948@nixpkgs.nixlore.dev>
+In-Reply-To: <217402.patch.3d173e9635eb@nixpkgs.nixlore.dev>
+References: <217402@nixpkgs.nixlore.dev> <217402.patch.3d173e9635eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217515#discussion_r1116859639
-X-GitHub-Login: tensor5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217402#discussion_r1116862948
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -514,6 +514,30 @@ in {
+> diff --git a/pkgs/tools/X11/xborders/default.nix b/pkgs/tools/X11/xborders/default.nix
+> @@ -0,0 +1,63 @@
 > [...]
-> +              A random 32-byte key must be provided as a base64 string, e.g.
-> +              with the command
+> +  propagatedBuildInputs = with python3Packages; [
+> +    pycairo
+> +    requests
+> +    pygobject3
+> +  ];
 > +
-> +              ```
-> +              openssl rand 32 | base64
-> +              ```
-> +
-> +              [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html
+> +  postPatch = ''
+> +    cat >setup.py <<'EOF'
 
-Thank you. Please check the new description after the removal of `useSseC` [here](https://github.com/NixOS/nixpkgs/blob/8008e73c3878ec4b4e9633c89c5113c1cfc6abbe/nixos/modules/services/web-apps/nextcloud.nix#L521).
+Why is this file needed to begin with?
+
+I would ask if how the other distros are packaging this, but I have found none.
+
+Supposing the file is needed:
+
+1. Open a shell;
+2. `cd local-nixpkgs-directory/pkgs/tools/X11/xborders`;
+3. `nano config.py` -- insert contents to it as needed
+4. `nano default.nix` -- insert something like
+
+```nix
+postPatch = ''
+  ln -s ${./setup.py} setup.py
+'';
+```
