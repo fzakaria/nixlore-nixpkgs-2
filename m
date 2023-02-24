@@ -1,51 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "patwid" <patwid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] python310Packages.flask-caching: add pythonImportsCheck
-Date: Fri, 24 Feb 2023 13:08:23 +0000
-Message-ID: <218018.patch.55278c18ac83@nixpkgs.nixlore.dev>
-In-Reply-To: <218018@nixpkgs.nixlore.dev>
-References: <218018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nfs: declare request-key.conf as text
+Date: Fri, 24 Feb 2023 13:08:36 +0000
+Message-ID: <218019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218018/commits/55278c18ac83916a1b54dae2ac0b4e570ca45e1d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218019
+X-GitHub-Login: patwid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/flask-caching/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+this allows to properly merge the request-key.conf with other modules declaring their own
 
-diff --git a/pkgs/development/python-modules/flask-caching/default.nix b/pkgs/development/python-modules/flask-caching/default.nix
-index e64460096778..1da657ea4f55 100644
---- a/pkgs/development/python-modules/flask-caching/default.nix
-+++ b/pkgs/development/python-modules/flask-caching/default.nix
-@@ -11,14 +11,15 @@
- }:
- 
- buildPythonPackage rec {
--  pname = "Flask-Caching";
-+  pname = "flask-caching";
-   version = "2.0.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "Flask-Caching";
-+    inherit version;
-     hash = "sha256-JLYMVS1ZqWBcwbakLFbNs5qCoo2rRTK77bkiKuVOy04=";
-   };
- 
-@@ -44,6 +45,10 @@ buildPythonPackage rec {
-     "test_cached_view_class"
-   ];
- 
-+  pythonImportsCheck = [
-+    "flask_caching"
-+  ];
-+
-   meta = with lib; {
-     description = "A caching extension for Flask";
-     homepage = "https://github.com/pallets-eco/flask-caching";
+e.g. this allows the usage of both nfs and cifs with the workaround documented here:
+https://github.com/NixOS/nixpkgs/issues/34638#issuecomment-524688091
+
+without this change, using both nfs and cifs shares with the above workaroung, we end up with the following error:
+```
+error: The option `environment.etc."request-key.conf".source' has conflicting definition values:
+       - In `/nix/store/3sjyxv7vn9qh90ab4pz79w8cd0bgks6s-source/nixos/modules/system/etc/etc.nix': <derivation etc-request-key.conf>
+       - In `/nix/store/3sjyxv7vn9qh90ab4pz79w8cd0bgks6s-source/nixos/modules/tasks/filesystems/nfs.nix': <derivation request-key.conf>
+       Use `lib.mkForce value` or `lib.mkDefault value` to change the priority on any of these definitions.
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218019
+base-commit: 5f0293c27e45168b58a2bf5b7f254a3a494f72fc
