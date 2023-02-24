@@ -1,28 +1,29 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/update-users-groups: let hashedPassword take precedence over initialHashedPassword
-Date: Fri, 24 Feb 2023 01:50:40 +0000
-Message-ID: <209606.rc1116421598@nixpkgs.nixlore.dev>
+Date: Fri, 24 Feb 2023 01:50:55 +0000
+Message-ID: <209606.rc1116421683@nixpkgs.nixlore.dev>
 In-Reply-To: <209606.patch.a23ef8fb795c@nixpkgs.nixlore.dev>
 References: <209606@nixpkgs.nixlore.dev> <209606.patch.a23ef8fb795c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209606#discussion_r1116421598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209606#discussion_r1116421683
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-> @@ -273,6 +273,9 @@ let
->            {command}`passwd` command. Otherwise, it's
->            equivalent to setting the {option}`hashedPassword` option.
->  
-> +          Note that the {option}`hashedPassword` option will still
-> +          override this option if both are set.
+> @@ -291,6 +294,9 @@ let
+>            is world-readable in the Nix store, so it should only be
+>            used for guest accounts or passwords that will be changed
+>            promptly.
+> +
+> +          Note that the {option}`password` option will still override
+> +          this option if both are set.
 
-I'm unsure where the "still" comes into play here, which reads as if it's mentioned before this line.
+Ditto.
 
 ```suggestion
-          Note that the {option}`hashedPassword` option will
-          override this option if both are set.
+          Note that the {option}`password` option will override
+          this option if both are set.
 ```
