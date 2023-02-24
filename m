@@ -1,27 +1,27 @@
-From: "MrFreezeex" <MrFreezeex@users.noreply.github.com>
+From: "fleaz" <fleaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonmail-bridge: 2.3.0 -> 3.0.18
-Date: Fri, 24 Feb 2023 15:52:37 +0000
-Message-ID: <218025.rc1117223565@nixpkgs.nixlore.dev>
-In-Reply-To: <218025.rc1117216156@nixpkgs.nixlore.dev>
-References: <218025@nixpkgs.nixlore.dev> <218025.rc1117216156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pytapo: 2.9.2 -> 3.1.6
+Date: Fri, 24 Feb 2023 15:54:03 +0000
+Message-ID: <217847.rc1117225510@nixpkgs.nixlore.dev>
+In-Reply-To: <217847.rc1117198857@nixpkgs.nixlore.dev>
+References: <217847@nixpkgs.nixlore.dev> <217847.rc1117198857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218025#discussion_r1117223565
-X-GitHub-Login: MrFreezeex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217847#discussion_r1117225510
+X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
-> @@ -2,44 +2,50 @@
+> diff --git a/pkgs/development/python-modules/rtp/default.nix b/pkgs/development/python-modules/rtp/default.nix
+> @@ -0,0 +1,53 @@
 > [...]
-> +    sha256 = "sha256-0gQnMhjwW2NEJwafqndStQ33dIu82lW6ntXFRCpbmm4=";
->    };
->  
-> -  vendorSha256 = "sha256-dhrn6xQ0IJzBYeO6ko2PUCO+idopC2An0ylqCnx5jKg=";
-> +  vendorSha256 = "sha256-lHMcVcaoBwjE2ikEZPeZexC5XvhkAtvHnDci7UAa4vg=";
->  
->    nativeBuildInputs = [ pkg-config ];
-> -
+> +    unittestCheckHook
+> +  ];
+> +
+> +  unittestFlagsArray = [ "-s" "tests" "-v" ];
+> +
+> +  propagatedBuildInputs = [
+> +    six
+> +    flask
 
-Don't know, it looked nicer to me this way, but I reverted back to the way it was before :man_shrugging:.
+Fair point. Didn't thought of that... But yes, they are indeed since 4y in the setup.py but are not used. I will take care of this
