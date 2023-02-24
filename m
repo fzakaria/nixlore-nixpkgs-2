@@ -1,20 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bitwarden: build from source
-Date: Fri, 24 Feb 2023 04:33:14 +0000
-Message-ID: <212712.c1442796869@nixpkgs.nixlore.dev>
-In-Reply-To: <212712@nixpkgs.nixlore.dev>
-References: <212712@nixpkgs.nixlore.dev>
+Subject: Re: Fix gmic-qt 3.2.0 build
+Date: Fri, 24 Feb 2023 20:15:00 +0000
+Message-ID: <212563.c1444400851@nixpkgs.nixlore.dev>
+In-Reply-To: <212563@nixpkgs.nixlore.dev>
+References: <212563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212712#issuecomment-1442796869
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212563#issuecomment-1444400851
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I’ve:
-
-- Split out the gnome-keyring change to a separate commit
-- Dropped the -bin drv (and thusly inlined things that were split out for sharing)
-- Rebased off latest master
-- Rebuilt and done quick testing of functionality
+I've opened #218074 with a proper fix if anyone here would like to do some testing (it works for me now)
