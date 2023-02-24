@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.4.5.62; carla: 2.5.1 -> 2.5.3
-Date: Fri, 24 Feb 2023 14:35:34 +0000
-Message-ID: <217424.c1443765895@nixpkgs.nixlore.dev>
-In-Reply-To: <217424@nixpkgs.nixlore.dev>
-References: <217424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcstatus: 10.0.1 -> 10.0.2
+Date: Fri, 24 Feb 2023 14:45:00 +0000
+Message-ID: <217426.c1443784477@nixpkgs.nixlore.dev>
+In-Reply-To: <217426@nixpkgs.nixlore.dev>
+References: <217426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217424#issuecomment-1443765895
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217426#issuecomment-1443784477
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 217426` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/847
+  2 packages built:
+
+- mcstatus (python310Packages.mcstatus)
+- python311Packages.mcstatus
