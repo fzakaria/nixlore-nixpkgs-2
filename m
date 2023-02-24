@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "MrFreezeex" <MrFreezeex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] protonmail-bridge: 2.3.0 -> 3.0.18
-Date: Fri, 24 Feb 2023 15:47:38 +0000
-Message-ID: <218025.rc1117216156@nixpkgs.nixlore.dev>
-In-Reply-To: <218025.patch.47782b16c502@nixpkgs.nixlore.dev>
-References: <218025@nixpkgs.nixlore.dev> <218025.patch.47782b16c502@nixpkgs.nixlore.dev>
+Date: Fri, 24 Feb 2023 15:52:37 +0000
+Message-ID: <218025.rc1117223565@nixpkgs.nixlore.dev>
+In-Reply-To: <218025.rc1117216156@nixpkgs.nixlore.dev>
+References: <218025@nixpkgs.nixlore.dev> <218025.rc1117216156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218025#discussion_r1117216156
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218025#discussion_r1117223565
+X-GitHub-Login: MrFreezeex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    nativeBuildInputs = [ pkg-config ];
 > -
 
-Why remove the blank line?
+Don't know, it looked nicer to me this way, but I reverted back to the way it was before :man_shrugging:.
