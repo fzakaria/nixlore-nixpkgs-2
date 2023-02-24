@@ -1,23 +1,40 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "JonaEnz" <JonaEnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.functoria:_4.2.0_=E2=86=92_4.3.4?=
-Date: Fri, 24 Feb 2023 15:08:56 +0000
-Message-ID: <217988.rc1117151443@nixpkgs.nixlore.dev>
-In-Reply-To: <217988.rc1117117487@nixpkgs.nixlore.dev>
-References: <217988@nixpkgs.nixlore.dev> <217988.rc1117117487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] microsoft-edge: 107.0.1418.52 -> 111.0.1661.44
+Date: Fri, 24 Feb 2023 15:09:43 +0000
+Message-ID: <218037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217988#discussion_r1117151443
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218037
+X-GitHub-Login: JonaEnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/functoria/default.nix b/pkgs/development/ocaml-modules/functoria/default.nix
-> @@ -4,13 +4,14 @@
->  
->  buildDunePackage rec {
->    pname   = "functoria";
-> -  version = "4.2.0";
-> +  version = "4.3.3";
+###### Description of changes
 
-PR updated.
+Update Microsoft Edge as microsoft-edge-dev is currently broken.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218037
+base-commit: ceaa8f1eda7056611f6254f0c00b131d11a86dd4
