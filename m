@@ -1,23 +1,26 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] separateDebugInfo: allow any reasonable length of build ID
-Date: Thu, 23 Feb 2023 17:17:26 +0000
-Message-ID: <146275.rc1116010876@nixpkgs.nixlore.dev>
-In-Reply-To: <146275.rc1115032469@nixpkgs.nixlore.dev>
-References: <146275@nixpkgs.nixlore.dev> <146275.rc1115032469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Support XDG-conformant paths for internal Nix files
+Date: Fri, 24 Feb 2023 09:32:27 +0000
+Message-ID: <146515.rc1116723393@nixpkgs.nixlore.dev>
+In-Reply-To: <146515.rc754671995@nixpkgs.nixlore.dev>
+References: <146515@nixpkgs.nixlore.dev> <146515.rc754671995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146275#discussion_r1116010876
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146515#discussion_r1116723393
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/separate-debug-info.sh b/pkgs/build-support/setup-hooks/separate-debug-info.sh
-> @@ -20,7 +20,7 @@ _separateDebugInfo() {
-> 
->          # Extract the Build ID. FIXME: there's probably a cleaner way.
->          local id="$($READELF -n "$i" | sed 's/.*Build ID: \([0-9a-f]*\).*/\1/; t; d')"
-> -        if [ "${#id}" != 40 ]; then
-> +        if [ "${#id}" < 3 ]; then
+> diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
+> @@ -264,8 +264,9 @@ This provides us with some useful documentation for using our packages.  However
+>  {
+>    packageOverrides = pkgs: with pkgs; rec {
+>      myProfile = writeText "my-profile" ''
+> -      export PATH=$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/sbin:/bin:/usr/sbin:/usr/bin
+> -      export MANPATH=$HOME/.nix-profile/share/man:/nix/var/nix/profiles/default/share/man:/usr/share/man
+> +      XDG_DATA_HOME=${XDG_DATA_HOME:-$HOME/.local/share}
+> +      export PATH=$XDG_DATA_HOME/nix/profile/bin:/nix/var/nix/profiles/default/bin:/sbin:/bin:/usr/sbin:/usr/bin
+> +      export MANPATH=$XDG_DATA_HOME/nix/profile/share/man:/nix/var/nix/profiles/default/share/man:/usr/share/man
 
-`<` is a lexicographical compare. You probably want `-lt` for numeric comparison: `if [ "${#id}" -lt 3 ]; then`
+Shouldn't it be `XDG_STATE_HOME=${XDG_STATE_HOME:-$HOME/.local/state}`?
