@@ -1,292 +1,203 @@
-From: "Yurii Izorkin" <26877687+Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] nixos/gitea: add nginx configuration
-Date: Fri, 24 Feb 2023 13:09:52 +0000
-Message-ID: <218020.patch.9c53257217cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nixos/tests/gitea: check gitea with use nginx web-server
+Date: Fri, 24 Feb 2023 13:09:53 +0000
+Message-ID: <218020.patch.7ba68dcf91fc@nixpkgs.nixlore.dev>
 In-Reply-To: <218020@nixpkgs.nixlore.dev>
 References: <218020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020/commits/9c53257217cd52db71d0cca8cd779f40c1f725e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020/commits/7ba68dcf91fc3e7361ff19e89b7629c8ba825725
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <7258858+SuperSandro2000@users.noreply.github.com>
 ---
- nixos/modules/services/misc/gitea.nix | 181 ++++++++++++++++++++++++--
- 1 file changed, 172 insertions(+), 9 deletions(-)
+ nixos/tests/gitea.nix | 81 ++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 60 insertions(+), 21 deletions(-)
 
-diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index bc1462adfcdb..2733fa7c057a 100644
---- a/nixos/modules/services/misc/gitea.nix
-+++ b/nixos/modules/services/misc/gitea.nix
-@@ -12,6 +12,7 @@ let
-   cfg = config.services.gitea;
-   opt = options.services.gitea;
-   exe = lib.getExe cfg.package;
-+  nginx = config.services.nginx;
-   pg = config.services.postgresql;
-   useMysql = cfg.database.type == "mysql";
-   usePostgresql = cfg.database.type == "postgres";
-@@ -476,6 +477,34 @@ in
-                 };
-               };
+diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
+index f7fc40f08cc7..a2b37166b63c 100644
+--- a/nixos/tests/gitea.nix
++++ b/nixos/tests/gitea.nix
+@@ -23,6 +23,9 @@ let
+     -----END PGP PRIVATE KEY BLOCK-----
+   '';
+   signingPrivateKeyId = "4D642DE8B678C79D";
++  hosts = nodes: ''
++    ${nodes.server.networking.primaryIPAddress} gitea.test
++  '';
  
-+              # These are the upstream Gitea defaults which we we copied to be able to access them via the module system.
-+              # https://docs.gitea.com/administration/config-cheat-sheet#picture-picture
-+              picture = {
-+                AVATAR_STORAGE_TYPE = lib.mkOption {
-+                  type = lib.types.str;
-+                  default = config.storage.STORAGE_TYPE;
-+                  description = "Type of storage to use for user avatars.";
-+                };
-+
-+                AVATAR_UPLOAD_PATH = lib.mkOption {
-+                  type = lib.types.str;
-+                  default = "avatars";
-+                  description = "Path under which user avatars will be uploaded.";
-+                };
-+
-+                REPOSITORY_AVATAR_STORAGE_TYPE = lib.mkOption {
-+                  type = lib.types.str;
-+                  default = config.storage.STORAGE_TYPE;
-+                  description = "Type of storage to use for repository avatars.";
-+                };
-+
-+                REPOSITORY_AVATAR_UPLOAD_PATH = lib.mkOption {
-+                  type = lib.types.str;
-+                  default = "repo-avatars";
-+                  description = "Path under which repository avatars will be uploaded.";
-+                };
-+              };
-+
-               server = {
-                 PROTOCOL = mkOption {
-                   type = types.enum [
-@@ -485,7 +514,8 @@ in
-                     "http+unix"
-                     "fcgi+unix"
-                   ];
--                  default = "http";
-+                  default = if cfg.configureNginx then "http+unix" else "http";
-+                  defaultText = literalExpression ''if config.services.gitea.configureNginx then "http+unix" else "http"'';
-                   description = ''Listen protocol. `+unix` means "over unix", not "in addition to."'';
-                 };
+   supportedDbTypes = [
+     "mysql"
+@@ -40,18 +43,32 @@ let
  
-@@ -518,8 +548,9 @@ in
- 
-                 STATIC_ROOT_PATH = mkOption {
-                   type = types.either types.str types.path;
--                  default = cfg.package.data;
--                  defaultText = literalExpression "config.${opt.package}.data";
-+                  default =
-+                    if cfg.configureNginx then "${pkgs.compressDrvWeb cfg.package.data { }}" else "${cfg.package.data}";
-+                  defaultText = literalExpression ''if config.services.gitea.configureNginx then ''${pkgs.compressDrvWeb config.services.gitea.package.data {}} else config.services.gitea.package.data'';
-                   example = "/var/lib/gitea/data";
-                   description = "Upper level of template and static files path.";
-                 };
-@@ -557,18 +588,49 @@ in
-               session = {
-                 COOKIE_SECURE = mkOption {
-                   type = types.bool;
--                  default = false;
-+                  default =
-+                    if cfg.configureNginx then nginx.virtualHosts.${cfg.settings.server.DOMAIN}.forceSSL else false;
-+                  defaultText = lib.literalExpression ''if config.services.gitea.configureNginx then config.services.nginx.virtualHosts.''${cfg.settings.server.DOMAIN}.forceSSL else false'';
-                   description = ''
-                     Marks session cookies as "secure" as a hint for browsers to only send
-                     them via HTTPS. This option is recommend, if gitea is being served over HTTPS.
-                   '';
-                 };
-               };
-+
-+              storage = {
-+                STORAGE_TYPE = lib.mkOption {
-+                  type = lib.types.enum [
-+                    "local"
-+                    "minio"
-+                    "azureblob"
-+                  ];
-+                  default = "local";
-+                  description = "Type of storage to use for uploaded blobs like attachments, avatars, archives or packages.";
+       nodes = {
+         server =
+-          { config, pkgs, ... }:
++          {
++            nodes,
++            pkgs,
++            ...
++          }:
+           {
+             virtualisation.memorySize = 2047;
++            networking.extraHosts = hosts nodes;
++            networking.firewall.allowedTCPPorts = [ 80 ];
+             services.gitea = {
+               enable = true;
+               database = { inherit type; };
+               package = giteaPackage;
++              configureNginx = true;
+               metricsTokenFile = (pkgs.writeText "metrics_secret" "fakesecret").outPath;
+-              settings.service.DISABLE_REGISTRATION = true;
+-              settings."repository.signing".SIGNING_KEY = signingPrivateKeyId;
+-              settings.actions.ENABLED = true;
+-              settings.metrics.ENABLED = true;
++              settings = {
++                "repository.signing".SIGNING_KEY = signingPrivateKeyId;
++                actions.ENABLED = true;
++                metrics.ENABLED = true;
++                picture.DISABLE_GRAVATAR = true;
++                server = {
++                  DOMAIN = "gitea.test";
++                  ROOT_URL = "http://gitea.test";
 +                };
++                service.DISABLE_REGISTRATION = true;
 +              };
              };
-           }
-         );
+             environment.systemPackages = [
+               giteaPackage
+@@ -66,7 +83,7 @@ let
+               configuration.services.gitea-actions-runner.instances."test" = {
+                 enable = true;
+                 name = "ci";
+-                url = "http://localhost:3000";
++                url = "http://gitea.test";
+                 labels = [
+                   # don't require docker/podman
+                   "native:host"
+@@ -76,14 +93,27 @@ let
+             };
+           };
+         client1 =
+-          { config, pkgs, ... }:
++          {
++            nodes,
++            pkgs,
++            ...
++          }:
+           {
+             environment.systemPackages = [ pkgs.git ];
++            networking.extraHosts = hosts nodes;
+           };
+         client2 =
+-          { config, pkgs, ... }:
+           {
+-            environment.systemPackages = [ pkgs.git ];
++            nodes,
++            pkgs,
++            ...
++          }:
++          {
++            environment.systemPackages = with pkgs; [
++              git
++              jq
++            ];
++            networking.extraHosts = hosts nodes;
+           };
        };
  
-+      configureNginx = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = "Whether to configure Nginx as a reverse proxy.";
-+      };
-+
-+      maxUploadSize = lib.mkOption {
-+        type = lib.types.int;
-+        # default taken from https://docs.gitea.com/administration/reverse-proxies?_highlight=nginx#nginx
-+        default = 512;
-+        description = ''
-+          Maximum supported size for a file upload in MiB. Maximum HTTP body
-+          size is set to this value for nginx. It affects attachment uploading,
-+          form posting, package uploading and LFS pushing, etc.
-+        '';
-+      };
-+
-       extraConfig = mkOption {
-         type = with types; nullOr str;
-         default = null;
-@@ -679,10 +741,15 @@ in
-           ROOT = cfg.repositoryRoot;
-         };
+@@ -95,7 +125,7 @@ let
+         in
+         ''
+           GIT_SSH_COMMAND = "ssh -i $HOME/.ssh/privk -o StrictHostKeyChecking=no"
+-          REPO = "gitea@server:test/repo"
++          REPO = "gitea@gitea.test:test/repo"
+           PRIVK = "${snakeOilPrivateKey}"
  
--        server = mkIf cfg.lfs.enable {
--          LFS_START_SERVER = true;
--          LFS_JWT_SECRET = "#lfsjwtsecret#";
--        };
-+        server = mkMerge [
-+          (mkIf cfg.configureNginx {
-+            STATIC_URL_PREFIX = lib.mkDefault "/static";
-+          })
-+          (mkIf cfg.lfs.enable {
-+            LFS_START_SERVER = true;
-+            LFS_JWT_SECRET = "#lfsjwtsecret#";
-+          })
-+        ];
+           start_all()
+@@ -107,47 +137,48 @@ let
+           client1.succeed("git -C /tmp/repo init")
+           client1.succeed("echo hello world > /tmp/repo/testfile")
+           client1.succeed("git -C /tmp/repo add .")
+-          client1.succeed("git config --global user.email test@localhost")
++          client1.succeed("git config --global user.email test@gitea.test")
+           client1.succeed("git config --global user.name test")
+           client1.succeed("git -C /tmp/repo commit -m 'Initial import'")
+           client1.succeed(f"git -C /tmp/repo remote add origin {REPO}")
  
-         session = {
-           COOKIE_NAME = lib.mkDefault "session";
-@@ -749,6 +816,97 @@ in
-       ];
-     };
+           server.wait_for_unit("gitea.service")
+-          server.wait_for_open_port(3000)
+           server.wait_for_open_port(22)
+-          server.succeed("curl --fail http://localhost:3000/")
++          server.wait_for_open_port(80)
++          server.wait_for_file("/run/gitea/gitea.sock")
++          server.succeed("curl --fail http://gitea.test/")
  
-+    services.nginx = lib.mkIf cfg.configureNginx {
-+      enable = true;
-+      upstreams = {
-+        "gitea" = {
-+          servers = {
-+            ${
-+              if (cfg.settings.server.PROTOCOL == "http+unix") then
-+                "unix:${cfg.settings.server.HTTP_ADDR}"
-+              else
-+                "127.0.0.1:${toString cfg.httpPort}"
-+            } =
-+              {
-+                fail_timeout = "0";
-+              };
-+          };
-+        };
-+      };
-+      virtualHosts."${cfg.settings.server.DOMAIN}" = {
-+        root = "${cfg.customDir}/public";
-+        locations =
-+          let
-+            nginxCommonHeaders =
-+              lib.optionalString nginx.virtualHosts.${cfg.settings.server.DOMAIN}.forceSSL ''
-+                more_set_headers "Strict-Transport-Security: max-age=31536000";
-+              ''
-+              +
-+                lib.optionalString
-+                  (
-+                    nginx.virtualHosts.${cfg.settings.server.DOMAIN}.quic
-+                    && nginx.virtualHosts.${cfg.settings.server.DOMAIN}.http3
-+                  )
-+                  ''
-+                    more_set_headers 'Alt-Svc: h3=":$server_port"; ma=604800';
-+                  '';
-+          in
-+          {
-+            "/" = {
-+              priority = 100;
-+              tryFiles = "$uri @gitea";
-+              extraConfig = nginxCommonHeaders;
-+            };
-+
-+            "^~ /avatars/" = lib.mkIf (cfg.settings.picture.AVATAR_STORAGE_TYPE == "local") {
-+              alias = "${cfg.stateDir}/data/${cfg.settings.picture.AVATAR_UPLOAD_PATH}/";
-+              priority = 200;
-+              tryFiles = "$uri =404";
-+              extraConfig =
-+                ''
-+                  default_type "image";
-+                  more_set_headers "Cache-Control: public, max-age=604800, must-revalidate";
-+                ''
-+                + nginxCommonHeaders;
-+            };
-+
-+            "^~ /repo-avatars/" = lib.mkIf (cfg.settings.picture.REPOSITORY_AVATAR_STORAGE_TYPE == "local") {
-+              alias = "${cfg.stateDir}/data/${cfg.settings.picture.REPOSITORY_AVATAR_UPLOAD_PATH}/";
-+              priority = 210;
-+              tryFiles = "$uri =404";
-+              extraConfig =
-+                ''
-+                  default_type "image";
-+                  more_set_headers "Cache-Control: public, max-age=604800, must-revalidate";
-+                ''
-+                + nginxCommonHeaders;
-+            };
-+
-+            "^~ ${cfg.settings.server.STATIC_URL_PREFIX}/assets/" = {
-+              alias = "${cfg.settings.server.STATIC_ROOT_PATH}/public/assets/";
-+              priority = 220;
-+              tryFiles = "$uri =404";
-+              extraConfig =
-+                ''
-+                  more_set_headers "Cache-Control: public, max-age=604800, must-revalidate";
-+                ''
-+                + nginxCommonHeaders;
-+            };
-+
-+            "@gitea" = {
-+              priority = 300;
-+              proxyPass = "http://gitea";
-+              recommendedProxySettings = true;
-+              extraConfig =
-+                ''
-+                  client_max_body_size ${toString cfg.maxUploadSize}M;
-+                ''
-+                + nginxCommonHeaders;
-+            };
-+          };
-+      };
-+    };
-+
-     systemd.tmpfiles.rules =
-       [
-         "d '${cfg.dump.backupDir}' 0750 ${cfg.user} ${cfg.group} - -"
-@@ -757,6 +915,7 @@ in
-         "z '${cfg.repositoryRoot}' 0750 ${cfg.user} ${cfg.group} - -"
-         "d '${cfg.stateDir}' 0750 ${cfg.user} ${cfg.group} - -"
-         "d '${cfg.stateDir}/conf' 0750 ${cfg.user} ${cfg.group} - -"
-+        "d '${cfg.customDir}/public' 0750 ${cfg.user} ${cfg.group} - -"
-         "d '${cfg.customDir}' 0750 ${cfg.user} ${cfg.group} - -"
-         "d '${cfg.customDir}/conf' 0750 ${cfg.user} ${cfg.group} - -"
-         "d '${cfg.stateDir}/data' 0750 ${cfg.user} ${cfg.group} - -"
-@@ -766,6 +925,7 @@ in
-         "z '${cfg.stateDir}/conf' 0750 ${cfg.user} ${cfg.group} - -"
-         "z '${cfg.customDir}' 0750 ${cfg.user} ${cfg.group} - -"
-         "z '${cfg.customDir}/conf' 0750 ${cfg.user} ${cfg.group} - -"
-+        "z '${cfg.customDir}/public' 0750 ${cfg.user} ${cfg.group} - -"
-         "z '${cfg.stateDir}/data' 0750 ${cfg.user} ${cfg.group} - -"
-         "z '${cfg.stateDir}/log' 0750 ${cfg.user} ${cfg.group} - -"
+           server.succeed(
+               "su -l gitea -c 'gpg --homedir /var/lib/gitea/data/home/.gnupg "
+               + "--import ${toString (pkgs.writeText "gitea.key" signingPrivateKey)}'"
+           )
  
-@@ -902,6 +1062,7 @@ in
-         # Proc filesystem
-         ProcSubset = "pid";
-         ProtectProc = "invisible";
-+        ReadOnlyPaths = [ "${cfg.customDir}/public" ];
-         # Access write directories
-         ReadWritePaths = [
-           cfg.customDir
-@@ -970,7 +1131,9 @@ in
-     };
+-          assert "BEGIN PGP PUBLIC KEY BLOCK" in server.succeed("curl http://localhost:3000/api/v1/signing-key.gpg")
++          assert "BEGIN PGP PUBLIC KEY BLOCK" in server.succeed("curl http://gitea.test/api/v1/signing-key.gpg")
  
-     users.groups = mkIf (cfg.group == "gitea") {
--      gitea = { };
-+      gitea = {
-+        members = lib.optional cfg.configureNginx nginx.user;
-+      };
-     };
+           server.succeed(
+-              "curl --fail http://localhost:3000/user/sign_up | grep 'Registration is disabled. "
++              "curl --fail http://gitea.test/user/sign_up | grep 'Registration is disabled. "
+               + "Please contact your site administrator.'"
+           )
+           server.succeed(
+               "su -l gitea -c 'GITEA_WORK_DIR=/var/lib/gitea gitea admin user create "
+-              + "--username test --password totallysafe --email test@localhost'"
++              + "--username test --password totallysafe --email test@gitea.test'"
+           )
  
-     warnings =
+           api_token = server.succeed(
+-              "curl --fail -X POST http://test:totallysafe@localhost:3000/api/v1/users/test/tokens "
++              "curl --fail -X POST http://test:totallysafe@gitea.test/api/v1/users/test/tokens "
+               + "-H 'Accept: application/json' -H 'Content-Type: application/json' -d "
+               + "'{\"name\":\"token\",\"scopes\":[\"all\"]}' | jq '.sha1' | xargs echo -n"
+           )
+ 
+           server.succeed(
+-              "curl --fail -X POST http://localhost:3000/api/v1/user/repos "
++              "curl --fail -X POST http://gitea.test/api/v1/user/repos "
+               + "-H 'Accept: application/json' -H 'Content-Type: application/json' "
+               + f"-H 'Authorization: token {api_token}'"
+               + ' -d \'{"auto_init":false, "description":"string", "license":"mit", "name":"repo", "private":false}\'''
+           )
+ 
+           server.succeed(
+-              "curl --fail -X POST http://localhost:3000/api/v1/user/keys "
++              "curl --fail -X POST http://gitea.test/api/v1/user/keys "
+               + "-H 'Accept: application/json' -H 'Content-Type: application/json' "
+               + f"-H 'Authorization: token {api_token}'"
+               + ' -d \'{"key":"${snakeOilPublicKey}","read_only":true,"title":"SSH"}\'''
+@@ -163,15 +194,23 @@ let
+           client2.succeed(f"GIT_SSH_COMMAND='{GIT_SSH_COMMAND}' git clone {REPO}")
+           client2.succeed('test "$(cat repo/testfile | xargs echo -n)" = "hello world"')
+ 
++          client1.succeed(
++              "curl --fail http://gitea.test/static/assets/img/favicon.png --output /dev/null"
++          )
++
++          client2.succeed(
++              "curl --fail $(curl http://gitea.test/api/v1/users/test 2> /dev/null | jq -r .avatar_url) --output /dev/null"
++          )
++
+           server.wait_until_succeeds(
+-              'test "$(curl http://localhost:3000/api/v1/repos/test/repo/commits '
++              'test "$(curl http://gitea.test/api/v1/repos/test/repo/commits '
+               + '-H "Accept: application/json" | jq length)" = "1"'
+           )
+ 
+           with subtest("Testing metrics endpoint"):
+               server.succeed('curl '
+                              + '-H "Authorization: Bearer fakesecret" '
+-                             + 'http://localhost:3000/metrics '
++                             + 'http://gitea.test/metrics '
+                              + '| grep gitea_accesses')
+ 
+           with subtest("Testing runner registration"):
