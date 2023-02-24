@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Wooting-udev-rules: add rules for all keyboards
-Date: Fri, 24 Feb 2023 07:35:04 +0000
-Message-ID: <217586.c1442952163@nixpkgs.nixlore.dev>
-In-Reply-To: <217586@nixpkgs.nixlore.dev>
-References: <217586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: fix NIX_CFLAGS_COMPILE
+Date: Fri, 24 Feb 2023 07:39:07 +0000
+Message-ID: <217905.c1442965350@nixpkgs.nixlore.dev>
+In-Reply-To: <217905@nixpkgs.nixlore.dev>
+References: <217905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217586#issuecomment-1442952163
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217905#issuecomment-1442965350
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Check the contributing guidelines for the commit message format
+fixed in https://github.com/NixOS/nixpkgs/pull/217961
