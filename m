@@ -1,44 +1,41 @@
-From: "dominikh" <dominikh@users.noreply.github.com>
+From: "Dominik Honnef" <dominik@honnef.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rr: don't overwrite all of its C and CXX flags
-Date: Fri, 24 Feb 2023 03:16:31 +0000
-Message-ID: <217956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rr: don't overwrite all of its C and CXX flags
+Date: Fri, 24 Feb 2023 03:16:32 +0000
+Message-ID: <217956.patch.a4fc60cdef18@nixpkgs.nixlore.dev>
+In-Reply-To: <217956@nixpkgs.nixlore.dev>
+References: <217956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217956/commits/a4fc60cdef18839688a7c1910ae5364d6a621cd8
 X-GitHub-Login: dominikh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+These CMake flags have been present ever since the package was added in
+2014. There is no documentation on why these flags should be necessary.
+During local testing, rr built just fine without them.
 
-These CMake flags have been present ever since the package was added in 2014. There is no documentation on why these flags should be necessary. During local testing, rr built just fine without them.
+In fact, I stumbled upon this when rr from nixpkgs failed to record
+applications that use OpenGL, such as glxinfo or glxgears, whereas a
+manually built rr worked just fine. I tracked it down to these flags.
 
-In fact, I stumbled upon this when rr from nixpkgs failed to record applications that use OpenGL, such as glxinfo or glxgears, whereas a manually built rr worked just fine. I tracked it down to these flags.
-
-I wasn't able to determine the relevant differences between the two builds of rr.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I wasn't able to determine the relevant differences between the two
+builds of rr.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217956
-base-commit: 26483df579e2470d32a6b0ebc2111aee3f648fe7
+ pkgs/development/tools/analysis/rr/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
+index bc0fc26fc749..da180f0d4b7a 100644
+--- a/pkgs/development/tools/analysis/rr/default.nix
++++ b/pkgs/development/tools/analysis/rr/default.nix
+@@ -44,8 +44,6 @@ stdenv.mkDerivation rec {
+   ];
+   propagatedBuildInputs = [ gdb ]; # needs GDB to replay programs at runtime
+   cmakeFlags = [
+-    "-DCMAKE_C_FLAGS_RELEASE:STRING="
+-    "-DCMAKE_CXX_FLAGS_RELEASE:STRING="
+     "-Ddisable32bit=ON"
+   ];
+ 
