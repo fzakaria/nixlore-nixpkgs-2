@@ -1,36 +1,38 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rizin: 0.4.1 -> 0.5.1
-Date: Fri, 24 Feb 2023 13:41:11 +0000
-Message-ID: <218026.patch.e23bd444d91b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cutter: 2.1.2 -> 2.2.0
+Date: Fri, 24 Feb 2023 13:41:12 +0000
+Message-ID: <218026.patch.e6db6faabc13@nixpkgs.nixlore.dev>
 In-Reply-To: <218026@nixpkgs.nixlore.dev>
 References: <218026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218026/commits/e23bd444d91b081a29940f6845efd20dac542aa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218026/commits/e6db6faabc132d47a5039554a0ec149f67ed5aa6
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/rizin/default.nix | 4 ++--
+ pkgs/development/tools/analysis/rizin/cutter.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/rizin/default.nix b/pkgs/development/tools/analysis/rizin/default.nix
-index dad7193dd25d..2e1a77eda918 100644
---- a/pkgs/development/tools/analysis/rizin/default.nix
-+++ b/pkgs/development/tools/analysis/rizin/default.nix
-@@ -23,11 +23,11 @@
+diff --git a/pkgs/development/tools/analysis/rizin/cutter.nix b/pkgs/development/tools/analysis/rizin/cutter.nix
+index 3eb953bd4803..5fcfb20147b0 100644
+--- a/pkgs/development/tools/analysis/rizin/cutter.nix
++++ b/pkgs/development/tools/analysis/rizin/cutter.nix
+@@ -11,13 +11,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "rizin";
--  version = "0.4.1";
-+  version = "0.5.1";
+ mkDerivation rec {
+   pname = "cutter";
+-  version = "2.1.2";
++  version = "2.2.0";
  
-   src = fetchurl {
-     url = "https://github.com/rizinorg/rizin/releases/download/v${version}/rizin-src-v${version}.tar.xz";
--    sha256 = "sha256-Zp2Va5l4IKNuQjzzXUgqqZhJJUuWWM72hERZkS39v7g=";
-+    hash = "sha256-96EzipCd5GX1bkpZIXZp1ZUVO+Oe4t5bhthGZHUVmFk=";
+   src = fetchFromGitHub {
+     owner = "rizinorg";
+     repo = "cutter";
+     rev = "v${version}";
+-    sha256 = "sha256-rJYnKQYrwj2zSg3dBHOI7zxwXTAO7ImAj0dkbVmUvHU=";
++    hash = "sha256-TgYX7FKTi5FBlCRDskGC/OUyh5yvS0nsLUtfCCC4S1w=";
+     fetchSubmodules = true;
    };
  
-   mesonFlags = [
