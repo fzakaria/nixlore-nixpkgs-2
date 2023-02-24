@@ -1,43 +1,46 @@
-From: "wildsebastian" <wildsebastian@users.noreply.github.com>
+From: "Sebastian Wild" <sebastian@wild-siena.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs.pkgs.melpaStablepackages.emacsql: Add sqlite as dependency
-Date: Fri, 24 Feb 2023 10:58:23 +0000
-Message-ID: <218002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs.pkgs.melpaStablepackages.emacsql: Add sqlite as dependency
+Date: Fri, 24 Feb 2023 10:58:24 +0000
+Message-ID: <218002.patch.fba2ff4c5a7a@nixpkgs.nixlore.dev>
+In-Reply-To: <218002@nixpkgs.nixlore.dev>
+References: <218002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218002/commits/fba2ff4c5a7af318360184bfd888e6f86f6870cc
 X-GitHub-Login: wildsebastian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-After [this change](https://github.com/melpa/melpa/commit/4872ef038dbbf67008bfa7951574ee372d6ff68d) on melpa, packages that require sqlite stopped working with the error message:
-`(error "No EmacSQL SQLite binary available, aborting")`
-
-To include the build of sqlite into the nix build, we need to add the same procedure that we have for emacsql-sqlite.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218002
-base-commit: 0519a3553210fee94c3c2f5cf0a0ce4194516c86
+ .../emacs/elisp-packages/melpa-packages.nix     | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+index 172f54bcd2a0..7fbf06b9d114 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+@@ -177,6 +177,23 @@ let
+ 
+         dune = dontConfigure super.dune;
+ 
++        emacsql = super.emacsql.overrideAttrs (old: {
++          buildInputs = old.buildInputs ++ [ pkgs.sqlite ];
++
++          postBuild = ''
++            cd source/sqlite
++            make
++            cd -
++          '';
++
++          postInstall = (old.postInstall or "") + "\n" + ''
++            install -m=755 -D source/sqlite/emacsql-sqlite \
++              $out/share/emacs/site-lisp/elpa/emacsql-${old.version}/sqlite/emacsql-sqlite
++          '';
++
++          stripDebugList = [ "share" ];
++        });
++
+         emacsql-sqlite = super.emacsql-sqlite.overrideAttrs (old: {
+           buildInputs = old.buildInputs ++ [ pkgs.sqlite ];
+ 
