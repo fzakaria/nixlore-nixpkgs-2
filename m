@@ -2,14 +2,14 @@ From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mcstatus: 10.0.1 -> 10.0.2
 Date: Fri, 24 Feb 2023 14:45:52 +0000
-Message-ID: <217426.c1443785761@nixpkgs.nixlore.dev>
+Message-ID: <217426.closed.1677249952@nixpkgs.nixlore.dev>
 In-Reply-To: <217426@nixpkgs.nixlore.dev>
 References: <217426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217426#issuecomment-1443785761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217426
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #217081.
+Closed without merging.
