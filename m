@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] handle whitespace in arrays
-Date: Wed, 22 Feb 2023 06:20:09 +0000
-Message-ID: <190126.closed.1677046809@nixpkgs.nixlore.dev>
-In-Reply-To: <190126@nixpkgs.nixlore.dev>
-References: <190126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadowsocks-v2ray-plugin: 1.3.1 -> 1.3.2
+Date: Fri, 24 Feb 2023 23:39:12 +0000
+Message-ID: <190399.merged.1677281952@nixpkgs.nixlore.dev>
+In-Reply-To: <190399@nixpkgs.nixlore.dev>
+References: <190399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190126
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190399
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 3719473626af87f242357fa8a63961a6db8276c3.
