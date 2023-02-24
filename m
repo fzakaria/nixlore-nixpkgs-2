@@ -1,15 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] Merge pull request #216763 from K900/pipewire-0.3.66
-Date: Fri, 24 Feb 2023 07:30:44 +0000
-Message-ID: <217980.patch.bb935706a8ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] xterm: 378 -> 379
+Date: Fri, 24 Feb 2023 07:30:45 +0000
+Message-ID: <217980.patch.8c1ab28a62bd@nixpkgs.nixlore.dev>
 In-Reply-To: <217980@nixpkgs.nixlore.dev>
 References: <217980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217980/commits/bb935706a8ce9385207bf122c9f96c76fed36c62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217980/commits/8c1ab28a62bd18660da2c1650779e315b7858242
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bb935706a8ce9385207bf122c9f96c76fed36c62 is a merge and has no patch of its own.]
+---
+ pkgs/applications/terminal-emulators/xterm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/xterm/default.nix b/pkgs/applications/terminal-emulators/xterm/default.nix
+index a5c98cb7df81..5eb565227a94 100644
+--- a/pkgs/applications/terminal-emulators/xterm/default.nix
++++ b/pkgs/applications/terminal-emulators/xterm/default.nix
+@@ -4,14 +4,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xterm";
+-  version = "378";
++  version = "379";
+ 
+   src = fetchurl {
+     urls = [
+       "ftp://ftp.invisible-island.net/xterm/${pname}-${version}.tgz"
+       "https://invisible-mirror.net/archives/xterm/${pname}-${version}.tgz"
+     ];
+-    hash = "sha256-ZJ37/V7dDtnkfPjk2VO0sNPDC8KAFm38T/0Ulz/sPpI=";
++    hash = "sha256-p93ydO6EuX+xKDZ1AJ1Tyi0CoP/VzlpRGNr8NiPrsxA=";
+   };
+ 
+   strictDeps = true;
