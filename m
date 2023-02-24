@@ -1,19 +1,18 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] stdenv/generic/setup.sh: enable parallel installs for parallel builds
-Date: Fri, 24 Feb 2023 07:44:14 +0000
-Message-ID: <217568.r1312678545@nixpkgs.nixlore.dev>
-In-Reply-To: <217568@nixpkgs.nixlore.dev>
-References: <217568@nixpkgs.nixlore.dev>
+Date: Fri, 24 Feb 2023 14:37:28 +0000
+Message-ID: <217568.rc1117098992@nixpkgs.nixlore.dev>
+In-Reply-To: <217568.patch.69cf5181c31c@nixpkgs.nixlore.dev>
+References: <217568@nixpkgs.nixlore.dev> <217568.patch.69cf5181c31c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217568#pullrequestreview-1312678545
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217568#discussion_r1117098992
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/x11/xorg/builder.sh b/pkgs/servers/x11/xorg/builder.sh
+> @@ -37,5 +37,6 @@ fi
 
-I think this is a good idea and making builds faster helps everyone. A jobset would be a good idea to hash out other big offenders, as mentioned earlier.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+totally unrelated to this PR but I wouldn't mind if someone could remove this legacy builder script and put the content into mkDerivation like normally.
