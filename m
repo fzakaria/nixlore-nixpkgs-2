@@ -1,63 +1,53 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gcc/{11,12}: update buildFlags for `--disable-bootstrap` case
-Date: Fri, 24 Feb 2023 09:27:02 +0000
-Message-ID: <217995.patch.c3547bc6ebce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] https://github.com/NixOS/nixpkgs/pull/217995#pullrequestreview-1318620540
+Date: Fri, 24 Feb 2023 09:27:03 +0000
+Message-ID: <217995.patch.8a05f77b5d4d@nixpkgs.nixlore.dev>
 In-Reply-To: <217995@nixpkgs.nixlore.dev>
 References: <217995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217995/commits/c3547bc6ebce55124a5c9a53c81686efbdd7a957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217995/commits/8a05f77b5d4d8422624828f9744daee1b9b213d4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit updates the `buildFlags`, which is a single string with
-one of four possibilities:
-
-  - ""
-  - "profiled"
-  - "bootstrap"
-  - "profiledbootstrap"
-
-Previously only the last two were possible.  Since
-2ea34825020a74e5d62fb1a2fe819b165803ffd1 all four are possible.
 ---
- pkgs/development/compilers/gcc/11/default.nix | 6 +++---
- pkgs/development/compilers/gcc/12/default.nix | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/compilers/gcc/11/default.nix | 6 ++++--
+ pkgs/development/compilers/gcc/12/default.nix | 6 ++++--
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
-index 3919fbe89f38..2f6e986f3eb8 100644
+index 2f6e986f3eb8..b2330abd4b75 100644
 --- a/pkgs/development/compilers/gcc/11/default.nix
 +++ b/pkgs/development/compilers/gcc/11/default.nix
-@@ -249,9 +249,9 @@ stdenv.mkDerivation ({
- 
+@@ -250,8 +250,10 @@ stdenv.mkDerivation ({
    targetConfig = if targetPlatform != hostPlatform then targetPlatform.config else null;
  
--  buildFlags = optional
--    (targetPlatform == hostPlatform && hostPlatform == buildPlatform)
--    (if profiledCompiler then "profiledbootstrap" else "bootstrap");
-+  buildFlags =
-+    lib.optionalString (profiledCompiler) "profiled" +
-+    lib.optionalString (targetPlatform == hostPlatform && hostPlatform == buildPlatform && !disableBootstrap) "bootstrap";
+   buildFlags =
+-    lib.optionalString (profiledCompiler) "profiled" +
+-    lib.optionalString (targetPlatform == hostPlatform && hostPlatform == buildPlatform && !disableBootstrap) "bootstrap";
++    let target =
++          lib.optionalString (profiledCompiler) "profiled" +
++          lib.optionalString (targetPlatform == hostPlatform && hostPlatform == buildPlatform && !disableBootstrap) "bootstrap";
++    in lib.optional (target != "") target;
  
    inherit (callFile ../common/strip-attributes.nix { })
      stripDebugList
 diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
-index 562d7113b6a2..ea3c6b2b16b5 100644
+index ea3c6b2b16b5..f83c8398cd0f 100644
 --- a/pkgs/development/compilers/gcc/12/default.nix
 +++ b/pkgs/development/compilers/gcc/12/default.nix
-@@ -281,9 +281,9 @@ stdenv.mkDerivation ({
- 
+@@ -282,8 +282,10 @@ stdenv.mkDerivation ({
    targetConfig = if targetPlatform != hostPlatform then targetPlatform.config else null;
  
--  buildFlags = optional
--    (targetPlatform == hostPlatform && hostPlatform == buildPlatform)
--    (if profiledCompiler then "profiledbootstrap" else "bootstrap");
-+  buildFlags =
-+    lib.optionalString (profiledCompiler) "profiled" +
-+    lib.optionalString (targetPlatform == hostPlatform && hostPlatform == buildPlatform && !disableBootstrap) "bootstrap";
+   buildFlags =
+-    lib.optionalString (profiledCompiler) "profiled" +
+-    lib.optionalString (targetPlatform == hostPlatform && hostPlatform == buildPlatform && !disableBootstrap) "bootstrap";
++    let target =
++          lib.optionalString (profiledCompiler) "profiled" +
++          lib.optionalString (targetPlatform == hostPlatform && hostPlatform == buildPlatform && !disableBootstrap) "bootstrap";
++    in lib.optional (target != "") target;
  
    inherit (callFile ../common/strip-attributes.nix { })
      stripDebugList
