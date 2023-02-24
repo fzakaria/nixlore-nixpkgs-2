@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh: set environment variables in zshenv instead of zprofile
-Date: Fri, 24 Feb 2023 12:02:27 +0000
-Message-ID: <217205.c1443589128@nixpkgs.nixlore.dev>
-In-Reply-To: <217205@nixpkgs.nixlore.dev>
-References: <217205@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.paf:_0.3.0_=E2=86=92_0.4.0?=
+Date: Fri, 24 Feb 2023 14:29:46 +0000
+Message-ID: <217115.c1443758964@nixpkgs.nixlore.dev>
+In-Reply-To: <217115@nixpkgs.nixlore.dev>
+References: <217115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217205#issuecomment-1443589128
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217115#issuecomment-1443758964
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 217115` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1868
+  12 packages built:
+
+- ocamlPackages.git-mirage
+- ocamlPackages.git-paf
+- ocamlPackages.git-unix
+- ocamlPackages.irmin-git
+- ocamlPackages.irmin-graphql
+- ocamlPackages.irmin-http
+- ocamlPackages.irmin-mirage-git
+- ocamlPackages.irmin-mirage-graphql
+- ocamlPackages.paf
+- ocamlPackages.paf-cohttp
+- ocamlPackages.paf-le
+- ocamlPackages.plotkicadsch
