@@ -1,33 +1,42 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/systemd-shutdown: ensure systemd-initrd variant actually enables it
-Date: Fri, 24 Feb 2023 00:47:45 +0000
-Message-ID: <217942.patch.308657daec2c@nixpkgs.nixlore.dev>
-In-Reply-To: <217942@nixpkgs.nixlore.dev>
-References: <217942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python310Packages.ascii-magic: 2.1.1 -> 2.3.0
+Date: Fri, 24 Feb 2023 00:47:46 +0000
+Message-ID: <217943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217942/commits/308657daec2c8d3508b34f171305e9b10d297267
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217943
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like the systemd-initrd variant of the systemd-shutdown test
-(systemd-initrd-shutdown) did not actually enable the systemd-initrd and
-so was just evaluating to the same store path before this change.
----
- nixos/tests/systemd-shutdown.nix | 1 +
- 1 file changed, 1 insertion(+)
+Changelog: https://github.com/LeandroBarone/python-ascii_magic#changelog
 
-diff --git a/nixos/tests/systemd-shutdown.nix b/nixos/tests/systemd-shutdown.nix
-index 688cd6dd2c17..dad8167f198f 100644
---- a/nixos/tests/systemd-shutdown.nix
-+++ b/nixos/tests/systemd-shutdown.nix
-@@ -11,6 +11,7 @@ in {
-     systemd.shutdownRamfs.contents."/etc/systemd/system-shutdown/shutdown-message".source = pkgs.writeShellScript "shutdown-message" ''
-       echo "${msg}"
-     '';
-+    boot.initrd.systemd.enable = systemdStage1;
-   };
- 
-   testScript = ''
+- enable tests
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217943
+base-commit: 995edc972ad3a1e291ac22d74b9610821357175f
