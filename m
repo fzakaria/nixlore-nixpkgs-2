@@ -1,62 +1,15 @@
-From: "Alexandre Iooss" <erdnaxe@crans.org>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] readline: enable strictDeps
-Date: Fri, 24 Feb 2023 16:20:06 +0000
-Message-ID: <218044.patch.2c8cfc60c63b@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] Merge staging-next into staging
+Date: Fri, 24 Feb 2023 16:20:07 +0000
+Message-ID: <218044.patch.e70131ba2465@nixpkgs.nixlore.dev>
 In-Reply-To: <218044@nixpkgs.nixlore.dev>
 References: <218044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218044/commits/2c8cfc60c63b5f3a27d8f141020fa36f46e83d56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218044/commits/e70131ba2465f6fea9a62abac637c3881e48a5a3
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/readline/6.3.nix | 3 ++-
- pkgs/development/libraries/readline/7.0.nix | 3 ++-
- pkgs/development/libraries/readline/8.2.nix | 3 ++-
- 3 files changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/readline/6.3.nix b/pkgs/development/libraries/readline/6.3.nix
-index 88ad884bd489..853078b5561c 100644
---- a/pkgs/development/libraries/readline/6.3.nix
-+++ b/pkgs/development/libraries/readline/6.3.nix
-@@ -11,7 +11,8 @@ stdenv.mkDerivation {
- 
-   outputs = [ "out" "dev" "man" "doc" "info" ];
- 
--  propagatedBuildInputs = [ncurses];
-+  strictDeps = true;
-+  propagatedBuildInputs = [ ncurses ];
- 
-   patchFlags = [ "-p0" ];
- 
-diff --git a/pkgs/development/libraries/readline/7.0.nix b/pkgs/development/libraries/readline/7.0.nix
-index 25ef4b97a863..3b643a9e15fe 100644
---- a/pkgs/development/libraries/readline/7.0.nix
-+++ b/pkgs/development/libraries/readline/7.0.nix
-@@ -12,7 +12,8 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "dev" "man" "doc" "info" ];
- 
--  propagatedBuildInputs = [ncurses];
-+  strictDeps = true;
-+  propagatedBuildInputs = [ ncurses ];
- 
-   patchFlags = [ "-p0" ];
- 
-diff --git a/pkgs/development/libraries/readline/8.2.nix b/pkgs/development/libraries/readline/8.2.nix
-index 0fedcdc9397f..1c53da3cdfa4 100644
---- a/pkgs/development/libraries/readline/8.2.nix
-+++ b/pkgs/development/libraries/readline/8.2.nix
-@@ -12,7 +12,8 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "dev" "man" "doc" "info" ];
- 
--  propagatedBuildInputs = [ncurses];
-+  strictDeps = true;
-+  propagatedBuildInputs = [ ncurses ];
- 
-   patchFlags = [ "-p0" ];
- 
+[nixlore: commit e70131ba2465f6fea9a62abac637c3881e48a5a3 is a merge and has no patch of its own.]
