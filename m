@@ -1,158 +1,36 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Guillaume Racicot" <grc@pixmob.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] tests.stdenv: add hooks.patch-shebangs.split-string & tweak tests
-Date: Fri, 24 Feb 2023 07:30:57 +0000
-Message-ID: <217980.patch.883daacbaaab@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] cmake: 3.25.1 -> 3.25.2
+Date: Fri, 24 Feb 2023 07:30:58 +0000
+Message-ID: <217980.patch.fa65b293a903@nixpkgs.nixlore.dev>
 In-Reply-To: <217980@nixpkgs.nixlore.dev>
 References: <217980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217980/commits/883daacbaaabbf826bffe9a414b06e1d935e3133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217980/commits/fa65b293a90390e25b7f4d94bbaf9d410140c9ee
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/test/stdenv/patch-shebangs.nix | 102 ++++++++++++++++++----------
- 1 file changed, 65 insertions(+), 37 deletions(-)
+ pkgs/development/tools/build-managers/cmake/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/test/stdenv/patch-shebangs.nix b/pkgs/test/stdenv/patch-shebangs.nix
-index 5c49787eee3b..fb52f38ecc91 100644
---- a/pkgs/test/stdenv/patch-shebangs.nix
-+++ b/pkgs/test/stdenv/patch-shebangs.nix
-@@ -1,70 +1,98 @@
--{ lib, stdenv, runCommand }:
-+{ lib, stdenv, pkgs }:
-+
-+# since the tests are using a early stdenv, the stdenv will have dontPatchShebangs=1, so it has to be unset
-+# https://github.com/NixOS/nixpkgs/blob/768a982bfc9d29a6bd3beb963ed4b054451ce3d0/pkgs/stdenv/linux/default.nix#L148-L153
-+
-+# strictDeps has to be disabled because the shell isn't in buildInputs
+diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+index 2aff749ebcb0..a8d47b1a11dc 100644
+--- a/pkgs/development/tools/build-managers/cmake/default.nix
++++ b/pkgs/development/tools/build-managers/cmake/default.nix
+@@ -40,11 +40,11 @@ stdenv.mkDerivation rec {
+     + lib.optionalString isBootstrap "-boot"
+     + lib.optionalString cursesUI "-cursesUI"
+     + lib.optionalString qt5UI "-qt5UI";
+-  version = "3.25.1";
++  version = "3.25.2";
  
- let
-   tests = {
-     bad-shebang = stdenv.mkDerivation {
--      name         = "bad-shebang";
-+      name = "bad-shebang";
-+      strictDeps = false;
-       dontUnpack = true;
-       installPhase = ''
-         mkdir -p $out/bin
--        echo "#!/bin/sh" > $out/bin/test
-+        echo "#!/bin/bash" > $out/bin/test
-         echo "echo -n hello" >> $out/bin/test
-         chmod +x $out/bin/test
-+        dontPatchShebangs=
-       '';
-       passthru = {
--        assertion = "grep -v '^#!/bin/sh' $out/bin/test > /dev/null";
-+        assertion = "grep '^#!${stdenv.shell}' $out/bin/test > /dev/null";
-       };
-     };
- 
-     ignores-nix-store = stdenv.mkDerivation {
-       name = "ignores-nix-store";
-+      strictDeps = false;
-       dontUnpack = true;
-       installPhase = ''
-         mkdir -p $out/bin
--        echo "#!$NIX_STORE/path/to/sh" > $out/bin/test
-+        echo "#!$NIX_STORE/path/to/bash" > $out/bin/test
-         echo "echo -n hello" >> $out/bin/test
-         chmod +x $out/bin/test
-+        dontPatchShebangs=
-       '';
-       passthru = {
--        assertion = "grep \"^#!$NIX_STORE/path/to/sh\" $out/bin/test > /dev/null";
-+        assertion = "grep \"^#!$NIX_STORE/path/to/bash\" $out/bin/test > /dev/null";
-       };
-     };
-+
-+    split-string = stdenv.mkDerivation {
-+      name = "split-string";
-+      strictDeps = false;
-+      dontUnpack = true;
-+      installPhase = ''
-+        mkdir -p $out/bin
-+        echo "#!/usr/bin/env -S bash --posix" > $out/bin/test
-+        echo "echo -n hello" >> $out/bin/test
-+        chmod +x $out/bin/test
-+        dontPatchShebangs=
-+      '';
-+      passthru = {
-+        assertion = "grep -v '^#!${pkgs.coreutils}/bin/env -S ${stdenv.shell} --posix' $out/bin/test > /dev/null";
-+      };
-+    };
-+
+   src = fetchurl {
+     url = "https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
+-    sha256 = "sha256-HFEdCVFq9JNpTtm68TxVlHo2OJZ01lei1eDM7caykdg=";
++    sha256 = "0g6k9sa23smh9z5dz8v6dqy89887gxc7s24gchpm7p9ip4ng49n0";
    };
--in runCommand "patch-shebangs-test" {
--  passthru = { inherit (tests) bad-shebang ignores-nix-store; };
--  meta.platforms = lib.platforms.all;
--} ''
--  validate() {
--    local name=$1
--    local testout=$2
--    local assertion=$3
-+in
-+stdenv.mkDerivation {
-+  name = "test-patch-shebangs";
-+  passthru = { inherit (tests) bad-shebang ignores-nix-store split-string; };
-+  buildCommand = ''
-+    validate() {
-+      local name=$1
-+      local testout=$2
-+      local assertion=$3
  
--    echo -n "... $name: " >&2
-+      echo -n "... $name: " >&2
- 
--    local rc=0
--    (out=$testout eval "$assertion") || rc=1
-+      local rc=0
-+      (out=$testout eval "$assertion") || rc=1
- 
--    if [ "$rc" -eq 0 ]; then
--      echo "yes" >&2
--    else
--      echo "no" >&2
--    fi
-+      if [ "$rc" -eq 0 ]; then
-+        echo "yes" >&2
-+      else
-+        echo "no" >&2
-+      fi
- 
--    return "$rc"
--  }
-+      return "$rc"
-+    }
- 
--  echo "checking whether patchShebangs works properly... ">&2
-+    echo "checking whether patchShebangs works properly... ">&2
- 
--  fail=
--  ${lib.concatStringsSep "\n" (lib.mapAttrsToList (_: test: ''
--    validate "${test.name}" "${test}" ${lib.escapeShellArg test.assertion} || fail=1
--  '') tests)}
-+    fail=
-+    ${lib.concatStringsSep "\n" (lib.mapAttrsToList (_: test: ''
-+      validate "${test.name}" "${test}" ${lib.escapeShellArg test.assertion} || fail=1
-+    '') tests)}
- 
--  if [ "$fail" ]; then
--    echo "failed"
--    exit 1
--  else
--    echo "succeeded"
--    touch $out
--  fi
--''
-+    if [ "$fail" ]; then
-+      echo "failed"
-+      exit 1
-+    else
-+      echo "succeeded"
-+      touch $out
-+    fi
-+  '';
-+}
+   patches = [
