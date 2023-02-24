@@ -1,30 +1,44 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] ruby: add rubygems to expression passthru
-Date: Fri, 24 Feb 2023 23:34:17 +0000
-Message-ID: <218114.patch.aaa11f72106e@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] ruby.rubygems: 3.4.7 -> 3.4.8
+Date: Fri, 24 Feb 2023 23:34:18 +0000
+Message-ID: <218114.patch.35d43b45f741@nixpkgs.nixlore.dev>
 In-Reply-To: <218114@nixpkgs.nixlore.dev>
 References: <218114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218114/commits/aaa11f72106e7c8bc5716f813bf5f96a8421a9ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218114/commits/35d43b45f7419c6db6f6aa49e9da376befd31606
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/ruby/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/interpreters/ruby/rubygems/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 0297839e7da4..3b051eac87b0 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -281,6 +281,7 @@ let
-             ruby = self;
-           };
+diff --git a/pkgs/development/interpreters/ruby/rubygems/default.nix b/pkgs/development/interpreters/ruby/rubygems/default.nix
+index 18850b45b32d..2ff5b6985747 100644
+--- a/pkgs/development/interpreters/ruby/rubygems/default.nix
++++ b/pkgs/development/interpreters/ruby/rubygems/default.nix
+@@ -2,11 +2,11 @@
  
-+          inherit rubygems;
-           inherit (import ../../ruby-modules/with-packages {
-             inherit lib stdenv makeBinaryWrapper buildRubyGem buildEnv;
-             gemConfig = defaultGemConfig;
+ stdenv.mkDerivation rec {
+   pname = "rubygems";
+-  version = "3.4.7";
++  version = "3.4.8";
+ 
+   src = fetchurl {
+     url = "https://rubygems.org/rubygems/rubygems-${version}.tgz";
+-    sha256 = "sha256-h2nEu+e6uEcYu6gSFzzCIvSuCE5Vm5sZEzuT7BiMCyM=";
++    sha256 = "sha256-0FlDZJNJJGVkvBmKWNBqNRaTto6ciCOuQEK6uq6dotQ=";
+   };
+ 
+   patches = [
+@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Package management framework for Ruby";
++    changelog = "https://github.com/rubygems/rubygems/blob/v${version}/CHANGELOG.md";
+     homepage = "https://rubygems.org/";
+     license = with licenses; [ mit /* or */ ruby ];
+     maintainers = with maintainers; [ zimbatm ];
