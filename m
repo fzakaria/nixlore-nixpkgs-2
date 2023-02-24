@@ -1,70 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.flake8-length: adjust build system
-Date: Fri, 24 Feb 2023 09:55:03 +0000
-Message-ID: <217997.patch.4e87222e18d1@nixpkgs.nixlore.dev>
-In-Reply-To: <217997@nixpkgs.nixlore.dev>
-References: <217997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gossa: init at 0.2.2
+Date: Fri, 24 Feb 2023 09:57:57 +0000
+Message-ID: <217698.rc1116751339@nixpkgs.nixlore.dev>
+In-Reply-To: <217698.patch.1746d534ee56@nixpkgs.nixlore.dev>
+References: <217698@nixpkgs.nixlore.dev> <217698.patch.1746d534ee56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217997/commits/4e87222e18d11cfdbc142cc5c82620916dd1e8c1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217698#discussion_r1116751339
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flake8-length/default.nix  | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/networking/gossa/default.nix b/pkgs/applications/networking/gossa/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    owner = "pldubouilh";
+> +    repo = "gossa";
+> +    sha256 = "sha256-eMO9aoI+otGQcvBUJtxciQ7yhUidYizLrDjMVchH3qA=";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  vendorHash = null;
+> +  doCheck = false;
 
-diff --git a/pkgs/development/python-modules/flake8-length/default.nix b/pkgs/development/python-modules/flake8-length/default.nix
-index 1c227041f1f7..348246a939ce 100644
---- a/pkgs/development/python-modules/flake8-length/default.nix
-+++ b/pkgs/development/python-modules/flake8-length/default.nix
-@@ -1,14 +1,17 @@
- { lib
- , buildPythonPackage
--, pythonOlder
-+, fetchPypi
- , flake8
-+, flit-core
- , pytestCheckHook
--, fetchPypi
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "flake8-length";
-   version = "0.3.1";
-+  format = "pyproject";
-+
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-@@ -16,17 +19,25 @@ buildPythonPackage rec {
-     sha256 = "sha256-Dr1hTCU2G1STczXJsUPMGFYs1NpIAk1I95vxXsRTtRA=";
-   };
- 
-+  nativeBuildInputs = [
-+    flit-core
-+  ];
-+
-   propagatedBuildInputs = [
-     flake8
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [
-     "flake8_length"
-   ];
- 
--  pytestFlagsArray = [ "tests/" ];
-+  pytestFlagsArray = [
-+    "tests/"
-+  ];
- 
-   meta = with lib; {
-     description = "Flake8 plugin for a smart line length validation";
+Why is this disabled? If there's a reason, you should include it in the comment.
