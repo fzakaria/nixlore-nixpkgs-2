@@ -1,40 +1,36 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unciv: 4.4.13-gp -> 4.4.19
-Date: Fri, 24 Feb 2023 19:02:08 +0000
-Message-ID: <218062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unciv: 4.4.13-gp -> 4.4.19
+Date: Fri, 24 Feb 2023 19:02:09 +0000
+Message-ID: <218062.patch.2b8c56c12e62@nixpkgs.nixlore.dev>
+In-Reply-To: <218062@nixpkgs.nixlore.dev>
+References: <218062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218062/commits/2b8c56c12e6254d21ecfee2559fde828e4f58806
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Supersedes #216755.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218062
-base-commit: 73e5948d58c364493abc75d6db05ed3d2b8725c7
+ pkgs/games/unciv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/unciv/default.nix b/pkgs/games/unciv/default.nix
+index 7849de17cf6d..244f317065cd 100644
+--- a/pkgs/games/unciv/default.nix
++++ b/pkgs/games/unciv/default.nix
+@@ -25,11 +25,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "unciv";
+-  version = "4.4.13-gp";
++  version = "4.4.19";
+ 
+   src = fetchurl {
+     url = "https://github.com/yairm210/Unciv/releases/download/${version}/Unciv.jar";
+-    hash = "sha256-HVjBuqzi+LpqkxureKSi7zXzmTALtErW6rPJyzQBgXk=";
++    hash = "sha256-+f/cl+a8AQ4VUui8ds8PhY9G9Xkag+qv7FuansXRd34=";
+   };
+ 
+   dontUnpack = true;
