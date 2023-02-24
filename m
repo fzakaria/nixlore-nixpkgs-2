@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixops_unstable: bump dependencies
-Date: Thu, 23 Feb 2023 21:06:09 +0000
-Message-ID: <217200.c1442431655@nixpkgs.nixlore.dev>
-In-Reply-To: <217200@nixpkgs.nixlore.dev>
-References: <217200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: move NIX_CFLAGS_COMPILE to the env attrset
+Date: Fri, 24 Feb 2023 04:56:47 +0000
+Message-ID: <217206.c1442810862@nixpkgs.nixlore.dev>
+In-Reply-To: <217206@nixpkgs.nixlore.dev>
+References: <217206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217200#issuecomment-1442431655
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217206#issuecomment-1442810862
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217200` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- nixops_unstable
+with https://github.com/NixOS/nixpkgs/pull/217962 commits other than ` treewide: move NIX_CFLAGS_COMPILE to the env attrset` could be reverted (other than some manual fixups
