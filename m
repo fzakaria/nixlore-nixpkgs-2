@@ -1,49 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "phiadaarr" <phiadaarr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aioesphomeapi: 13.4.0 -> 13.4.1
-Date: Fri, 24 Feb 2023 17:23:21 +0000
-Message-ID: <218049.c1444077666@nixpkgs.nixlore.dev>
-In-Reply-To: <218049@nixpkgs.nixlore.dev>
-References: <218049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ducc0: 0.28.0 -> 0.29.0
+Date: Fri, 24 Feb 2023 17:26:48 +0000
+Message-ID: <218052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218049#issuecomment-1444077666
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218052
+X-GitHub-Login: phiadaarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218049` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  31 packages built:
+Upgrade ducc0
 
-- esphome
-- home-assistant-component-tests.airthings_ble
-- home-assistant-component-tests.aranet
-- home-assistant-component-tests.bluemaestro
-- home-assistant-component-tests.bluetooth_adapters
-- home-assistant-component-tests.bluetooth_le_tracker
-- home-assistant-component-tests.bthome
-- home-assistant-component-tests.esphome
-- home-assistant-component-tests.fjaraskupan
-- home-assistant-component-tests.govee_ble
-- home-assistant-component-tests.homekit_controller
-- home-assistant-component-tests.ibeacon
-- home-assistant-component-tests.inkbird
-- home-assistant-component-tests.kegtron
-- home-assistant-component-tests.keymitt_ble
-- home-assistant-component-tests.led_ble
-- home-assistant-component-tests.moat
-- home-assistant-component-tests.oralb
-- home-assistant-component-tests.qingping
-- home-assistant-component-tests.ruuvitag_ble
-- home-assistant-component-tests.sensorpro
-- home-assistant-component-tests.sensorpush
-- home-assistant-component-tests.snooz
-- home-assistant-component-tests.switchbot
-- home-assistant-component-tests.thermobeacon
-- home-assistant-component-tests.thermopro
-- home-assistant-component-tests.tilt_ble
-- home-assistant-component-tests.xiaomi_ble
-- home-assistant-component-tests.yalexs_ble
-- python310Packages.aioesphomeapi
-- python311Packages.aioesphomeapi
+###### Things done
+
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218052
+base-commit: 8ca3f7a459ad479dd65bc43a43d3822d58f699b0
