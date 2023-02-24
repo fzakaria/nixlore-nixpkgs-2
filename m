@@ -1,56 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] python311Packages.in-n-out: disable failing tests on Python 3.11
-Date: Fri, 24 Feb 2023 20:33:37 +0000
-Message-ID: <218077.patch.92863b70b9cb@nixpkgs.nixlore.dev>
-In-Reply-To: <218077@nixpkgs.nixlore.dev>
-References: <218077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] conan: 1.53.0 -> 2.0.0
+Date: Fri, 24 Feb 2023 20:38:34 +0000
+Message-ID: <218078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218077/commits/92863b70b9cbf2ba2a48ac3180f403c1b51c66b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218078
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/in-n-out/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Diff: https://github.com/conan-io/conan/compare/refs/tags/1.53.0...2.0.0
 
-diff --git a/pkgs/development/python-modules/in-n-out/default.nix b/pkgs/development/python-modules/in-n-out/default.nix
-index 2d0cc4be92cd..d345869bed52 100644
---- a/pkgs/development/python-modules/in-n-out/default.nix
-+++ b/pkgs/development/python-modules/in-n-out/default.nix
-@@ -4,9 +4,11 @@
- , fetchPypi
- , future
- , pytestCheckHook
-+, pythonAtLeast
- , pythonOlder
- , setuptools
- , setuptools-scm
-+, toolz
- }:
- 
- buildPythonPackage rec {
-@@ -33,12 +35,21 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-+    toolz
-   ];
- 
-   pythonImportsCheck = [
-     "in_n_out"
-   ];
- 
-+  disabledTestPaths = lib.optionals (pythonAtLeast "3.11") [
-+    # Fatal Python error
-+    "tests/test_injection.py"
-+    "tests/test_processors.py"
-+    "tests/test_providers.py"
-+    "tests/test_store.py"
-+  ];
-+
-   meta = with lib; {
-     description = "Module for dependency injection and result processing";
-     homepage = "https://app-model.readthedocs.io/";
+Changelog: https://github.com/conan-io/conan/releases/tag/2.0.0
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218078
+base-commit: de8676bd53acd7299e9086ff6b9f698f3484d89d
