@@ -1,41 +1,49 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] nixos/gitea: don't use optionalAttrs
-Date: Fri, 24 Feb 2023 13:09:56 +0000
-Message-ID: <218020.patch.42bf25738077@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] nixos/gitea: simplify code
+Date: Fri, 24 Feb 2023 13:09:57 +0000
+Message-ID: <218020.patch.f39ed76034fc@nixpkgs.nixlore.dev>
 In-Reply-To: <218020@nixpkgs.nixlore.dev>
 References: <218020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020/commits/42bf25738077a0a98278db753ce57ec534f8f22e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020/commits/f39ed76034fc13972bc2ce253791c1db4c8e82dd
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't want to do things around the module system here
 ---
- nixos/modules/services/misc/gitea.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/misc/gitea.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
 diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index 753c6bc969fd..e1493eb5bc26 100644
+index e1493eb5bc26..a2a8dacafad3 100644
 --- a/nixos/modules/services/misc/gitea.nix
 +++ b/nixos/modules/services/misc/gitea.nix
-@@ -786,7 +786,7 @@ in
-         ];
-       };
+@@ -674,16 +674,16 @@ in
  
--    services.postgresql = lib.optionalAttrs (usePostgresql && cfg.database.createDatabase) {
-+    services.postgresql = lib.mkIf (usePostgresql && cfg.database.createDatabase) {
-       enable = lib.mkDefault true;
- 
-       ensureDatabases = [ cfg.database.name ];
-@@ -798,7 +798,7 @@ in
-       ];
-     };
- 
--    services.mysql = lib.optionalAttrs (useMysql && cfg.database.createDatabase) {
-+    services.mysql = lib.mkIf (useMysql && cfg.database.createDatabase) {
-       enable = lib.mkDefault true;
-       package = lib.mkDefault pkgs.mariadb;
- 
+     services.gitea.settings =
+       let
+-        captchaPrefix = lib.optionalString cfg.captcha.enable (
+-          {
+-            image = "IMAGE";
+-            recaptcha = "RECAPTCHA";
+-            hcaptcha = "HCAPTCHA";
+-            mcaptcha = "MCAPTCHA";
+-            cfturnstile = "CF_TURNSTILE";
+-          }
+-          ."${cfg.captcha.type}"
+-        );
++        captchaPrefix =
++          lib.optionalString cfg.captcha.enable
++            {
++              image = "IMAGE";
++              recaptcha = "RECAPTCHA";
++              hcaptcha = "HCAPTCHA";
++              mcaptcha = "MCAPTCHA";
++              cfturnstile = "CF_TURNSTILE";
++            }
++            ."${cfg.captcha.type}";
+       in
+       {
+         camo = lib.mkIf (cfg.camoHmacKeyFile != null) {
