@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amaanq" <amaanq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.asyncssh: 2.13.0 -> 2.13.1
-Date: Fri, 24 Feb 2023 03:24:49 +0000
-Message-ID: <217960.patch.7878746aebf3@nixpkgs.nixlore.dev>
-In-Reply-To: <217960@nixpkgs.nixlore.dev>
-References: <217960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: 2023-02-19 -> 2023-02-22
+Date: Fri, 24 Feb 2023 04:01:43 +0000
+Message-ID: <217799.c1442777611@nixpkgs.nixlore.dev>
+In-Reply-To: <217799@nixpkgs.nixlore.dev>
+References: <217799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217960/commits/7878746aebf361cdbaa07eb02ba1c6d29209ed57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217799#issuecomment-1442777611
+X-GitHub-Login: amaanq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asyncssh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/asyncssh/default.nix b/pkgs/development/python-modules/asyncssh/default.nix
-index a597c1bdf2c7..c5666af7c187 100644
---- a/pkgs/development/python-modules/asyncssh/default.nix
-+++ b/pkgs/development/python-modules/asyncssh/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "asyncssh";
--  version = "2.13.0";
-+  version = "2.13.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-vn4ctHIl3JiZ5WRy/cTarANYSmhDZ1MpwM5nF5yyDik=";
-+    hash = "sha256-67uDwFwLRc8jDeHvLwYFnjYPmvpcPd9g/JL697lP+Ic=";
-   };
- 
-   propagatedBuildInputs = [
+ty!
