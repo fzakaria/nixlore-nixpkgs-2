@@ -1,51 +1,42 @@
-From: "lasers" <lasers@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KDE Plasma's Create a New Activity displays a black screen
-Date: Fri, 24 Feb 2023 13:13:16 +0000
-Message-ID: <218021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nextcloud-notify_push: 0.5.0 -> 0.6.0
+Date: Fri, 24 Feb 2023 13:14:03 +0000
+Message-ID: <218022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218021
-X-GitHub-Login: lasers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218022
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Diff: https://github.com/nextcloud/notify_push/compare/v0.5.0...v0.6.0
 
-In Plasma5, when you open activity settings dialog, you get a black screen.
+- [ ] deploy on nextcloud server
 
-If I hover around, I'm able to see mouse pointer changing to text cursor somewhere in there. From there, I was able to figure out the first setting -- Give it a name. No idea about the rest. This is a bug and shouldn't be happening.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `Meta + Q` to bring up activities.
-2. Click `Create activity...`
-3. See your activity settings dialog.
+###### Things done
 
-### Expected behavior
-This activity settings dialog should not be a black screen.
-
-### Screenshots
-![image](https://user-images.githubusercontent.com/852504/221184841-aa2cd151-1257-4c3f-9f75-e47d885e94dd.png)
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.94, NixOS, 23.05 (Stoat), 23.05pre456790.988cc958c57`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.2`
- - channels(root): `"nixos"`
- - channels(chris): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/218021
+GitHub: https://github.com/NixOS/nixpkgs/pull/218022
+base-commit: c56e5ef8016ff6683c822117ecc8a285c7add5fb
