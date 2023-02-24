@@ -1,15 +1,19 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: photoprism: thinks assests location is read-only filesystem
-Date: Fri, 24 Feb 2023 22:46:45 +0000
-Message-ID: <218061.c1444611442@nixpkgs.nixlore.dev>
-In-Reply-To: <218061@nixpkgs.nixlore.dev>
-References: <218061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-os-config: 1.14.1 -> 1.15.0
+Date: Fri, 24 Feb 2023 22:49:09 +0000
+Message-ID: <218080.r1314349556@nixpkgs.nixlore.dev>
+In-Reply-To: <218080@nixpkgs.nixlore.dev>
+References: <218080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218061#issuecomment-1444611442
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218080#pullrequestreview-1314349556
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not the maintainer of photoprism - you probably meant to ping @BeneSim
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
