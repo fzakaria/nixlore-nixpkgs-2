@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] powershell: 7.3.2 -> 7.3.4
-Date: Fri, 24 Feb 2023 22:53:23 +0000
-Message-ID: <218104.patch.124ffe643e76@nixpkgs.nixlore.dev>
-In-Reply-To: <218104@nixpkgs.nixlore.dev>
-References: <218104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kbs2: 0.6.0 -> 0.7.1
+Date: Fri, 24 Feb 2023 22:53:36 +0000
+Message-ID: <218105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218104/commits/124ffe643e764e92ce9ad4ae0b1fbc53e84c49cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218105
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/powershell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
-index 5dbd8eb4f22e..e511efb2a3f5 100644
---- a/pkgs/shells/powershell/default.nix
-+++ b/pkgs/shells/powershell/default.nix
-@@ -9,7 +9,7 @@ let archString = if stdenv.isAarch64 then "arm64"
-                      else throw "unsupported platform";
-     platformSha = if (stdenv.isDarwin && stdenv.isx86_64) then "sha256-JKB7Oy+3KWtVo1Aqmc7vZiO88FrF9+8N/tdGlvIQolM="
-                      else if (stdenv.isDarwin && stdenv.isAarch64) then "sha256-9UwB1tT2VaW+favw/KWPziFMSRWcw7AqeeZvbaGOBqc="
--                     else if (stdenv.isLinux && stdenv.isx86_64) then "sha256-kAcT9av4PFZfYqpS0XwKC0IiquUcVtN30Mq649PUnSM="
-+                     else if (stdenv.isLinux && stdenv.isx86_64) then "sha256-MohiC9mN74F2HZOsQI0ANO/R6hfIXH2MOMW2/Rce9io="
-                      else if (stdenv.isLinux && stdenv.isAarch64) then "sha256-3Lm9WYVcfkEVfji/h52VqFy1Jo1AiSQ22JhEGiCPzzM="
-                      else throw "unsupported platform";
-     platformLdLibraryPath = if stdenv.isDarwin then "DYLD_FALLBACK_LIBRARY_PATH"
-@@ -20,7 +20,7 @@ let archString = if stdenv.isAarch64 then "arm64"
- in
- stdenv.mkDerivation rec {
-   pname = "powershell";
--  version = "7.3.2";
-+  version = "7.3.4";
- 
-   src = fetchzip {
-     url = "https://github.com/PowerShell/PowerShell/releases/download/v${version}/powershell-${version}-${platformString}-${archString}.tar.gz";
+###### Description of changes
+
+https://github.com/woodruffw/kbs2/releases/tag/v0.7.0
+https://github.com/woodruffw/kbs2/releases/tag/v0.7.1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218105
+base-commit: 98214d511092c0dd8936109f253f062d0accfa69
