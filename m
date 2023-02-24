@@ -1,47 +1,36 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] bintools-wrapper: wrap all 'ld.*'
-Date: Fri, 24 Feb 2023 07:30:11 +0000
-Message-ID: <217980.patch.3697ddeabe2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] go_1_19: 1.19.5 -> 1.19.6
+Date: Fri, 24 Feb 2023 07:30:12 +0000
+Message-ID: <217980.patch.2a603a41a5cc@nixpkgs.nixlore.dev>
 In-Reply-To: <217980@nixpkgs.nixlore.dev>
 References: <217980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217980/commits/3697ddeabe2c51a868a2b1d1f2626f7778d673b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217980/commits/2a603a41a5cc32207e5983c4a28b7bf8c43b2daf
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-allows using wrapBintoolsWith with all linkers
-
-```
-$ nix build ".#binutils"
-$ ls ./result/bin/ld*
-./result/bin/ld*  ./result/bin/ld.bfd*  ./result/bin/ld.gold*
-
-$ nix build "nixpkgs#binutils"
-$ ls ./result/bin/ld*
-./result/bin/ld*  ./result/bin/ld.bfd* ./result/bin/ld.gold*
-```
 ---
- pkgs/build-support/bintools-wrapper/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/go/1.19.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 45ae3eba9b44..05b5a3732580 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -192,10 +192,9 @@ stdenv.mkDerivation {
-       unset ldInner
-     '') + ''
+diff --git a/pkgs/development/compilers/go/1.19.nix b/pkgs/development/compilers/go/1.19.nix
+index c8c2e09d3350..e4ef734da4dd 100644
+--- a/pkgs/development/compilers/go/1.19.nix
++++ b/pkgs/development/compilers/go/1.19.nix
+@@ -47,11 +47,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "go";
+-  version = "1.19.5";
++  version = "1.19.6";
  
--      for variant in ld.gold ld.bfd ld.lld; do
--        local underlying=$ldPath/${targetPrefix}$variant
--        [[ -e "$underlying" ]] || continue
--        wrap ${targetPrefix}$variant ${./ld-wrapper.sh} $underlying
-+      for variant in $ldPath/${targetPrefix}ld.*; do
-+        basename=$(basename "$variant")
-+        wrap $basename ${./ld-wrapper.sh} $variant
-       done
-     '';
+   src = fetchurl {
+     url = "https://go.dev/dl/go${version}.src.tar.gz";
+-    sha256 = "sha256-jkhujoWigfxc4/C+3FudLb9idtfbCyXT7ANPMT2gN18=";
++    hash = "sha256-1/ABP4Lm1/hizGy1yM20ju9fLiObNbqpfi8adGYEN2c=";
+   };
  
+   strictDeps = true;
