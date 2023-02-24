@@ -1,15 +1,15 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Setting CAP_SYS_NICE=eip on vrcompositor-launcher crashes SteamVR
-Date: Fri, 13 Jan 2023 14:06:35 +0000
-Message-ID: <92798.c1381909154@nixpkgs.nixlore.dev>
-In-Reply-To: <92798@nixpkgs.nixlore.dev>
-References: <92798@nixpkgs.nixlore.dev>
+Subject: Re: Tribler needs update from 7.4.4 to 7.5.1
+Date: Fri, 24 Feb 2023 23:42:11 +0000
+Message-ID: <93053.c1444724249@nixpkgs.nixlore.dev>
+In-Reply-To: <93053@nixpkgs.nixlore.dev>
+References: <93053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92798#issuecomment-1381909154
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93053#issuecomment-1444724249
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, there was a hidden background dialog with 'OK, proceed anyway' which did work, so maybe the error can be ignored.
+update to 7.10 (and 7.11 since then) has been merged long ago.
