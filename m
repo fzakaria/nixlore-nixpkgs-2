@@ -1,19 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winetricks: 20220411 -> 20230212
-Date: Fri, 24 Feb 2023 14:32:52 +0000
-Message-ID: <217480.c1443762670@nixpkgs.nixlore.dev>
-In-Reply-To: <217480@nixpkgs.nixlore.dev>
-References: <217480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.4.5.62; carla: 2.5.1 -> 2.5.3
+Date: Fri, 24 Feb 2023 14:35:34 +0000
+Message-ID: <217424.c1443765895@nixpkgs.nixlore.dev>
+In-Reply-To: <217424@nixpkgs.nixlore.dev>
+References: <217424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217480#issuecomment-1443762670
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217424#issuecomment-1443765895
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217480` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- winetricks
+https://discourse.nixos.org/t/prs-already-reviewed/2617/847
