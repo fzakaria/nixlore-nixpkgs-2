@@ -1,15 +1,15 @@
-From: "leifhelm" <leifhelm@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: option `qt5.platformTheme = "kde"` breaks several packages
-Date: Thu, 23 Feb 2023 11:08:24 +0000
-Message-ID: <206444.c1441570780@nixpkgs.nixlore.dev>
-In-Reply-To: <206444@nixpkgs.nixlore.dev>
-References: <206444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytest-check: 1.3.0 -> 2.1.4
+Date: Fri, 24 Feb 2023 22:21:52 +0000
+Message-ID: <206183.merged.1677277312@nixpkgs.nixlore.dev>
+In-Reply-To: <206183@nixpkgs.nixlore.dev>
+References: <206183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206444#issuecomment-1441570780
-X-GitHub-Login: leifhelm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206183
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me setting `qt.platformTheme = "gnome"` does break things as well (`libreoffice-qt`, `VirtualBox`).
+Merged into master as 2a5c35ec611e168aa35ba5489cc3f0b30f2a9d7d.
