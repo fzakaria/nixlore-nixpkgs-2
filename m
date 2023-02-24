@@ -1,39 +1,23 @@
-From: "kelszo" <kelszo@users.noreply.github.com>
+From: "cx405" <cx405@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: Vuescan
-Date: Fri, 24 Feb 2023 10:31:47 +0000
-Message-ID: <217996.c1443442620@nixpkgs.nixlore.dev>
-In-Reply-To: <217996@nixpkgs.nixlore.dev>
-References: <217996@nixpkgs.nixlore.dev>
+Subject: SMhasher - non-cryptographic hash functions test suite
+Date: Fri, 24 Feb 2023 10:31:51 +0000
+Message-ID: <218000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217996#issuecomment-1443442620
-X-GitHub-Login: kelszo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218000
+X-GitHub-Login: cx405
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cannot be packaged due to Hamrick forbidding it. See https://github.com/NixOS/nixpkgs/pull/104035 
+[SMHasher](https://github.com/rurban/smhasher) is a test suite designed to test the distribution, collision, and performance properties of non-cryptographic hash functions. Useful for determining optimal hashing settings for example for btrfs filesystem.
 
-Though, you should be able to use [vuescan.nix](https://github.com/evax/nixpkgs/blob/a3dca373557f838d7a017e276ec57ec466029270/pkgs/applications/graphics/vuescan/default.nix) and update some URLs/hashes.
+**Metadata**
 
-Update the installPhase to include:
-```nixos
-installPhase = ''
-    install -m755 -D VueScan/vuescan $out/bin/vuescan
+* homepage URL: https://github.com/rurban/smhasher
+* source URL: https://github.com/rurban/smhasher/tree/master
+* license: smhasher - mit, individual plugins - various
+* platforms: linux
 
-    mkdir -p $out/share/icons/hicolor/scalable/apps/
-    cp VueScan/vuescan.svg $out/share/icons/hicolor/scalable/apps/vuescan.svg 
-
-    mkdir -p $out/lib/udev/rules.d/
-    cp VueScan/vuescan.rul $out/lib/udev/rules.d/60-vuescan.rules
-
-    mkdir -p $out/share/applications/
-    ln -s ${desktopItem}/share/applications/* $out/share/applications
-'';
-```
-
-And then install it by:
-```nixos
-    services.udev.packages = [ vuescan ];
-    environment.systemPackages = [ vuescan ];
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/218000
