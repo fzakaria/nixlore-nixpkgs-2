@@ -1,17 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "jboynyc" <jboynyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add LTS version of GnuPG and update libgcrypt to latest LTS version
-Date: Fri, 24 Feb 2023 08:17:08 +0000
-Message-ID: <215109.c1443086104@nixpkgs.nixlore.dev>
-In-Reply-To: <215109@nixpkgs.nixlore.dev>
-References: <215109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.spacy_models.*: add Croatian, Korean, Finnish and Ukrainian language models
+Date: Fri, 24 Feb 2023 08:37:02 +0000
+Message-ID: <215176.c1443143433@nixpkgs.nixlore.dev>
+In-Reply-To: <215176@nixpkgs.nixlore.dev>
+References: <215176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215109#issuecomment-1443086104
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215176#issuecomment-1443143433
+X-GitHub-Login: jboynyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@trofi and @winterqt you've been so very helpful in moving forward with other PRs (#194099, #215699), mind lending a hand here to get the right people involved to get :eyes: on this PR?
-
-The main question to resolve is what should happen with the [patches](https://github.com/NixOS/nixpkgs/pull/215109/files#diff-c0bb3e8e8b06eb65026e7344e056ac3509ce758d8f9f61fa451d04287668700eR15-R27) that do not apply (cleanly)? Once that is resolved I feel the PR is ready for review.
+My bad, I did a merge instead of a rebase. I'll try again.
