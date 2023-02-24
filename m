@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-asset: 3.17.1 -> 3.18.0
-Date: Fri, 24 Feb 2023 19:33:47 +0000
-Message-ID: <218067.patch.b1551ebad1c9@nixpkgs.nixlore.dev>
-In-Reply-To: <218067@nixpkgs.nixlore.dev>
-References: <218067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htop-vim: unstable-2022-05-24 -> unstable-2023-02-16
+Date: Fri, 24 Feb 2023 19:34:47 +0000
+Message-ID: <218066.c1444329521@nixpkgs.nixlore.dev>
+In-Reply-To: <218066@nixpkgs.nixlore.dev>
+References: <218066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218067/commits/b1551ebad1c9a73c741155b6a070c81973b488e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218066#issuecomment-1444329521
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/google-cloud-asset/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 218066` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-asset/default.nix b/pkgs/development/python-modules/google-cloud-asset/default.nix
-index e32bcf970264..4e6c6aaae870 100644
---- a/pkgs/development/python-modules/google-cloud-asset/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-asset/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-asset";
--  version = "3.17.1";
-+  version = "3.18.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-EFMiiPlHwKkc7tjOcbqiAlnb+3oBsTBlg6Ey0vvs+Mc=";
-+    hash = "sha256-BW+zYDmK9CPmzePAgQWXRQ8JrQNgEulPGtQgUdnrY4I=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package built:
+
+- htop-vim
