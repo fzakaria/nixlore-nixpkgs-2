@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghq: 1.3.0 -> 1.4.1
-Date: Fri, 24 Feb 2023 12:52:09 +0000
-Message-ID: <217971.merged.1677243129@nixpkgs.nixlore.dev>
-In-Reply-To: <217971@nixpkgs.nixlore.dev>
-References: <217971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jefferson: init at 0.4.2
+Date: Fri, 24 Feb 2023 13:02:53 +0000
+Message-ID: <217843.c1443654998@nixpkgs.nixlore.dev>
+In-Reply-To: <217843@nixpkgs.nixlore.dev>
+References: <217843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217971
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217843#issuecomment-1443654998
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d80c84eaf2bd1b12bbdd796181e7526e1c9a4dc7.
+I think I have incooperated all feedback. Let me know, if I missed something or if there are any other wishes. :smile:
