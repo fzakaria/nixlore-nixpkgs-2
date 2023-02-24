@@ -1,15 +1,28 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] python310Packages.pyqt6: 6.4.0 -> 6.4.2
-Date: Fri, 24 Feb 2023 14:42:20 +0000
-Message-ID: <217792.merged.1677249740@nixpkgs.nixlore.dev>
-In-Reply-To: <217792@nixpkgs.nixlore.dev>
-References: <217792@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.functoria:_4.2.0_=E2=86=92_4.3.4?=
+Date: Fri, 24 Feb 2023 14:47:21 +0000
+Message-ID: <217988.rc1117117487@nixpkgs.nixlore.dev>
+In-Reply-To: <217988.patch.f7fe795ca0ec@nixpkgs.nixlore.dev>
+References: <217988@nixpkgs.nixlore.dev> <217988.patch.f7fe795ca0ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217792
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217988#discussion_r1117117487
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 38f87b67bc320feeedeeb4e6912a3905f176b9ab.
+> diff --git a/pkgs/development/ocaml-modules/functoria/default.nix b/pkgs/development/ocaml-modules/functoria/default.nix
+> @@ -4,13 +4,14 @@
+>  
+>  buildDunePackage rec {
+>    pname   = "functoria";
+> -  version = "4.2.0";
+> +  version = "4.3.3";
+
+```suggestion
+  version = "4.3.4";
+```
+Just had a new release:
+
+https://github.com/mirage/mirage/releases/tag/v4.3.4
