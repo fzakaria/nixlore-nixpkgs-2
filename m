@@ -1,42 +1,39 @@
-From: "Alper-Celik" <Alper-Celik@users.noreply.github.com>
+From: =?utf-8?q?Alper_=C3=87elik?= <dev.alpercelik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] magic-enum: fix build issues on gcc 12
-Date: Fri, 24 Feb 2023 20:18:18 +0000
-Message-ID: <218075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] magic-enum: fix build issues on gcc 12
+Date: Fri, 24 Feb 2023 20:18:19 +0000
+Message-ID: <218075.patch.f55af2ad596b@nixpkgs.nixlore.dev>
+In-Reply-To: <218075@nixpkgs.nixlore.dev>
+References: <218075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218075/commits/f55af2ad596b019807f7669239e4444084c268c0
 X-GitHub-Login: Alper-Celik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Update pkgs/development/libraries/magic-enum/default.nix
 
-disable tests to fix build on gcc 12 by disabling tests
-
-can be enabled after issiu fixed
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218075
-base-commit: 38b7104fd1db0046ceed579f5dab4e62f136589c
+ pkgs/development/libraries/magic-enum/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/magic-enum/default.nix b/pkgs/development/libraries/magic-enum/default.nix
+index c98143dcc4d6..ccf439ca9190 100644
+--- a/pkgs/development/libraries/magic-enum/default.nix
++++ b/pkgs/development/libraries/magic-enum/default.nix
+@@ -15,7 +15,12 @@ stdenv.mkDerivation rec{
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  doCheck = true;
++  # disable tests until upstream fixes build issues with gcc 12
++  # see https://github.com/Neargye/magic_enum/issues/235
++  doCheck = false;
++  cmakeFlags = [
++    "-DMAGIC_ENUM_OPT_BUILD_TESTS=OFF"
++  ];
+ 
+   meta = with lib;{
+     description = "Static reflection for enums (to string, from string, iteration) for modern C++";
