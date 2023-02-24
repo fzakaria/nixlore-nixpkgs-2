@@ -1,37 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sounddevice: 0.4.5 -> 0.4.6
-Date: Fri, 24 Feb 2023 15:34:04 +0000
-Message-ID: <218041.patch.7a504fd97467@nixpkgs.nixlore.dev>
-In-Reply-To: <218041@nixpkgs.nixlore.dev>
-References: <218041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pytapo: 2.9.2 -> 3.1.6
+Date: Fri, 24 Feb 2023 15:36:40 +0000
+Message-ID: <217847.rc1117198857@nixpkgs.nixlore.dev>
+In-Reply-To: <217847.patch.c5d30c172291@nixpkgs.nixlore.dev>
+References: <217847@nixpkgs.nixlore.dev> <217847.patch.c5d30c172291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218041/commits/7a504fd9746775e2497663c8a223cf4e2589d569
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217847#discussion_r1117198857
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sounddevice/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/rtp/default.nix b/pkgs/development/python-modules/rtp/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    unittestCheckHook
+> +  ];
+> +
+> +  unittestFlagsArray = [ "-s" "tests" "-v" ];
+> +
+> +  propagatedBuildInputs = [
+> +    six
+> +    flask
 
-diff --git a/pkgs/development/python-modules/sounddevice/default.nix b/pkgs/development/python-modules/sounddevice/default.nix
-index c77287ec412a..cfeb015a222a 100644
---- a/pkgs/development/python-modules/sounddevice/default.nix
-+++ b/pkgs/development/python-modules/sounddevice/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "sounddevice";
--  version = "0.4.5";
-+  version = "0.4.6";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-L+DUEpnk8wN9rSrO3k7/BmazSh+j2lM15HEgNzlkvvU=";
-+    sha256 = "sha256-Mja3jxXwQVvfAGpiDO8HPQwFIoUdZvSpYe1tjrFIL+k=";
-   };
- 
-   propagatedBuildInputs = [ cffi numpy portaudio ];
+Are these two used at all?
+Maybe we should file an upstream PR removing all three from `install_requires `.
