@@ -1,30 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: support SSE-C for S3 primary storage
-Date: Fri, 24 Feb 2023 11:05:36 +0000
-Message-ID: <217515.rc1116834781@nixpkgs.nixlore.dev>
-In-Reply-To: <217515.rc1116412729@nixpkgs.nixlore.dev>
-References: <217515@nixpkgs.nixlore.dev> <217515.rc1116412729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] `__cleanAttrs`: Clean packages that don't expose all internals
+Date: Fri, 24 Feb 2023 11:20:44 +0000
+Message-ID: <217243.rc1116851803@nixpkgs.nixlore.dev>
+In-Reply-To: <217243.rc1116826040@nixpkgs.nixlore.dev>
+References: <217243@nixpkgs.nixlore.dev> <217243.rc1116826040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217515#discussion_r1116834781
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243#discussion_r1116851803
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -514,6 +514,30 @@ in {
-> [...]
-> +              openssl rand 32 | base64
-> +              ```
-> +
-> +              [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html
-> +            '';
-> +          };
-> +          sseCKeyFile = mkOption {
-> +            type = types.str;
+> diff --git a/pkgs/applications/misc/hello/default.nix b/pkgs/applications/misc/hello/default.nix
+> @@ -30,6 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    passthru.tests.run = callPackage ./test.nix { hello = finalAttrs.finalPackage; };
+>  
+> +  # We allow `hello.src` to be used in tests and examples.
+> +  passthru.src = finalAttrs.src;
 
-```suggestion
-            type = types.nullOr types.path;
-```
-or where secret files just types.str?
+I think it's a good usage for hello
