@@ -1,161 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] conan: 1.53.0 -> 2.0.0
-Date: Fri, 24 Feb 2023 20:38:37 +0000
-Message-ID: <218078.patch.7ce7852e0f53@nixpkgs.nixlore.dev>
-In-Reply-To: <218078@nixpkgs.nixlore.dev>
-References: <218078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.dvc-render: fix build on darwin
+Date: Fri, 24 Feb 2023 20:38:48 +0000
+Message-ID: <218079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218078/commits/7ce7852e0f53e5882e52722be8b2b9b4409b5711
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218079
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: conan-io/conan@refs/tags/1.53.0...2.0.0
+###### Description of changes
+```
+tests/test_vega.py .............../nix/store/ch58ml9xwfxdckkjflnnb46cwzvygkxl-pytest-check-hook/nix-support/setup-hook: line 53: 72131 Trace/BPT trap: 5       /nix/store/n3qask6wrby75704dz3vcwnd3f9vkab8-python3-3.10.9/bin/python3.10 -m pytest
+/nix/store/rwq18lggifjff65sk8jymhsnc11jsqrd-stdenv-darwin/setup: line 1590: pop_var_context: head of shell_variables not a function context
+```
+Meanwhile, it [doesn't happen on ofborg](https://github.com/NixOS/nixpkgs/runs/11455775669).
 
-Changelog: https://github.com/conan-io/conan/releases/tag/2.0.0
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../tools/build-managers/conan/default.nix    | 91 ++++++++-----------
- 1 file changed, 39 insertions(+), 52 deletions(-)
-
-diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
-index 471d27e50424..cb66df77e316 100644
---- a/pkgs/development/tools/build-managers/conan/default.nix
-+++ b/pkgs/development/tools/build-managers/conan/default.nix
-@@ -1,68 +1,31 @@
- { lib
- , stdenv
--, python3
- , fetchFromGitHub
- , git
- , pkg-config
-+, python3
-+, zlib
- }:
- 
--# Note:
--# Conan has specific dependency demands; check
--#     https://github.com/conan-io/conan/blob/master/conans/requirements.txt
--#     https://github.com/conan-io/conan/blob/master/conans/requirements_server.txt
--# on the release branch/commit we're packaging.
--#
--# Two approaches are used here to deal with that:
--# Pinning the specific versions it wants in `newPython`,
--# and using `substituteInPlace conans/requirements.txt ...`
--# in `postPatch` to allow newer versions when we know
--# (e.g. from changelogs) that they are compatible.
--
--let newPython = python3.override {
--  packageOverrides = self: super: {
--    node-semver = super.node-semver.overridePythonAttrs (oldAttrs: rec {
--      version = "0.6.1";
--      src = oldAttrs.src.override {
--        inherit version;
--        sha256 = "1dv6mjsm67l1razcgmq66riqmsb36wns17mnipqr610v0z0zf5j0";
--      };
--    });
--    distro = super.distro.overridePythonAttrs (oldAttrs: rec {
--      version = "1.5.0";
--      src = oldAttrs.src.override {
--        inherit version;
--        hash = "sha256-Dlh1auOPvY/DAg1UutuOrhfFudy+04ixe7Vbilko35I=";
--      };
--    });
--  };
--};
--
--in newPython.pkgs.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "conan";
--  version = "1.53.0";
-+  version = "2.0.0";
-+  format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "conan-io";
-     repo = "conan";
-     rev = "refs/tags/${version}";
--    hash = "sha256-2DNDNdZO1D30egOiYa3qw8F2xsUTBOm/CHv07v5OrC8=";
-+    hash = "sha256-yx/MO5QAVKnGraQXJitXxaZooLtBqa+L04s73DwiE14=";
-   };
- 
--  postPatch = ''
--    substituteInPlace conans/requirements.txt \
--      --replace 'PyYAML>=3.11, <6.0' 'PyYAML>=3.11'
--  '';
--
--  propagatedBuildInputs = with newPython.pkgs; [
-+  propagatedBuildInputs = with python3.pkgs; [
-     bottle
-     colorama
-     python-dateutil
--    deprecation
-     distro
-     fasteners
--    future
-     jinja2
--    node-semver
-     patch-ng
-     pluginbase
-     pygments
-@@ -70,7 +33,6 @@ in newPython.pkgs.buildPythonApplication rec {
-     pylint # Not in `requirements.txt` but used in hooks, see https://github.com/conan-io/conan/pull/6152
-     pyyaml
-     requests
--    six
-     tqdm
-     urllib3
-   ] ++ lib.optionals stdenv.isDarwin [
-@@ -80,19 +42,44 @@ in newPython.pkgs.buildPythonApplication rec {
-   ];
- 
-   nativeCheckInputs = [
--    pkg-config
-     git
--  ] ++ (with newPython.pkgs; [
--    codecov
-+    pkg-config
-+    zlib
-+  ] ++ (with python3.pkgs; [
-     mock
--    nose
-     parameterized
-+    pytest-xdist
-+    pytestCheckHook
-     webtest
-   ]);
- 
--  # TODO: reenable tests now that we fetch tests w/ the source from GitHub.
--  # Not enabled right now due to time constraints/failing tests that I didn't have time to track down
--  doCheck = false;
-+  pythonImportsCheck = [
-+    "conan"
-+  ];
-+
-+  pytestFlagsArray = [
-+    "-n"
-+    "$NIX_BUILD_CORES"
-+  ];
-+
-+  disabledTests = [
-+    # Tests require network access
-+    "TestFTP"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Requires cmake, meson, autotools, apt-get, etc.
-+    "conans/test/functional/command/new_test.py"
-+    "conans/test/functional/command/test_install_deploy.py"
-+    "conans/test/functional/layout/test_editable_cmake.py"
-+    "conans/test/functional/layout/test_in_subfolder.py"
-+    "conans/test/functional/layout/test_source_folder.py"
-+    "conans/test/functional/toolchains/"
-+    "conans/test/functional/tools_versions_test.py"
-+    "conans/test/functional/tools/system/package_manager_test.py"
-+    "conans/test/functional/util/test_cmd_args_to_string.py"
-+    "conans/test/unittests/tools/env/test_env_files.py"
-+  ];
- 
-   meta = with lib; {
-     description = "Decentralized and portable C/C++ package manager";
+GitHub: https://github.com/NixOS/nixpkgs/pull/218079
+base-commit: de8676bd53acd7299e9086ff6b9f698f3484d89d
