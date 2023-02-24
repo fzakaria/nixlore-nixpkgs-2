@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix Rust sysroot
-Date: Fri, 24 Feb 2023 21:01:06 +0000
-Message-ID: <215408.c1444480623@nixpkgs.nixlore.dev>
-In-Reply-To: <215408@nixpkgs.nixlore.dev>
-References: <215408@nixpkgs.nixlore.dev>
+Subject: Re: cudaFlags: Incorrect cudaGencode when cudaForwardCompat is true
+Date: Fri, 24 Feb 2023 22:31:13 +0000
+Message-ID: <215436.closed.1677277873@nixpkgs.nixlore.dev>
+In-Reply-To: <215436@nixpkgs.nixlore.dev>
+References: <215436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215408#issuecomment-1444480623
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215436
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks good to me!
+Closed.
