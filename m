@@ -1,38 +1,38 @@
-From: "buffet" <buffet@users.noreply.github.com>
+From: "buffet" <niclas@countingsort.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lispModules_new.sdl2-{image,mixer,ttf}: add native libs
-Date: Fri, 24 Feb 2023 10:29:46 +0000
-Message-ID: <217999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lispModules_new.sdl2-{image,mixer,ttf}: add native libs
+Date: Fri, 24 Feb 2023 10:29:47 +0000
+Message-ID: <217999.patch.91c7524fd295@nixpkgs.nixlore.dev>
+In-Reply-To: <217999@nixpkgs.nixlore.dev>
+References: <217999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217999/commits/91c7524fd295c4ce24d0d4cbd2ca0b88865fd2a9
 X-GitHub-Login: buffet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217999
-base-commit: c336c019348d64ba5c3f8d689040aa3ccd71522d
+ pkgs/development/lisp-modules/ql.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/lisp-modules/ql.nix b/pkgs/development/lisp-modules/ql.nix
+index 17e92b75ae57..93476d78e3a2 100644
+--- a/pkgs/development/lisp-modules/ql.nix
++++ b/pkgs/development/lisp-modules/ql.nix
+@@ -110,6 +110,15 @@ let
+     sdl2 = super.sdl2.overrideLispAttrs (o: {
+       nativeLibs = [ pkgs.SDL2 ];
+     });
++    sdl2-image = super.sdl2-image.overrideLispAttrs (o: {
++      nativeLibs = [ pkgs.SDL2_image ];
++    });
++    sdl2-mixer = super.sdl2-mixer.overrideLispAttrs (o: {
++      nativeLibs = [ pkgs.SDL2_mixer ];
++    });
++    sdl2-ttf = super.sdl2-ttf.overrideLispAttrs (o: {
++      nativeLibs = [ pkgs.SDL2_ttf ];
++    });
+     lispbuilder-sdl-cffi = super.lispbuilder-sdl-cffi.overrideLispAttrs (o: {
+       nativeLibs = [ pkgs.SDL ];
+     });
