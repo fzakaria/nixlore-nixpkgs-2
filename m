@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins: Enable build on hydra
-Date: Thu, 23 Feb 2023 23:23:20 +0000
-Message-ID: <217449.merged.1677194600@nixpkgs.nixlore.dev>
-In-Reply-To: <217449@nixpkgs.nixlore.dev>
-References: <217449@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_signal-desktop:_6.5.1_->_6.6.0,_signal-desktop-?= =?utf-8?q?beta:_6.6.0-beta.1_->_=E2=80=A6?=
+Date: Fri, 24 Feb 2023 00:46:05 +0000
+Message-ID: <217292.c1442631803@nixpkgs.nixlore.dev>
+In-Reply-To: <217292@nixpkgs.nixlore.dev>
+References: <217292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217449
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217292#issuecomment-1442631803
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6114f0e6872c4fc7eda343a41f647ee779f2f261.
+Didn't realize this hadn't been merged in yet :sweat_smile: I'll go ahead and update this PR to the newest versions :grin:
