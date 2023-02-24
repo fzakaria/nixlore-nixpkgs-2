@@ -1,40 +1,48 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Revert "nixos/release: disable nfs3.simple"
-Date: Fri, 24 Feb 2023 09:17:39 +0000
-Message-ID: <217994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "nixos/release: disable nfs3.simple"
+Date: Fri, 24 Feb 2023 09:17:40 +0000
+Message-ID: <217994.patch.e2b0a61bb4ff@nixpkgs.nixlore.dev>
+In-Reply-To: <217994@nixpkgs.nixlore.dev>
+References: <217994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217994/commits/e2b0a61bb4ffcc2e30d211daf4699b635bebbc71
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-test passes on hydra https://hydra.nixos.org/jobset/nixos/trunk-combined/jobs-tab?filter=nfs3
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 56828530275888e4d79ee64f8ff772bdbfe34637.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/217994
-base-commit: 7d0ed7f2e5aea07ab22ccb338d27fbe347ed2f11
+ nixos/release-combined.nix | 3 +--
+ nixos/release-small.nix    | 3 +--
+ 2 files changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index ed698b63ee63..9652be5d85b4 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -131,8 +131,7 @@ in rec {
+         (onFullSupported "nixos.tests.networking.networkd.virtual")
+         (onFullSupported "nixos.tests.networking.networkd.vlan")
+         (onFullSupported "nixos.tests.systemd-networkd-ipv6-prefix-delegation")
+-        # fails with kernel >= 5.15 https://github.com/NixOS/nixpkgs/pull/152505#issuecomment-1005049314
+-        #(onFullSupported "nixos.tests.nfs3.simple")
++        (onFullSupported "nixos.tests.nfs3.simple")
+         (onFullSupported "nixos.tests.nfs4.simple")
+         (onSystems ["x86_64-linux"] "nixos.tests.oci-containers.podman")
+         (onFullSupported "nixos.tests.openssh")
+diff --git a/nixos/release-small.nix b/nixos/release-small.nix
+index deb428d1bec0..ae9182dc2b90 100644
+--- a/nixos/release-small.nix
++++ b/nixos/release-small.nix
+@@ -122,8 +122,7 @@ in rec {
+         "nixos.tests.nat.firewall-conntrack"
+         "nixos.tests.nat.firewall"
+         "nixos.tests.nat.standalone"
+-        # fails with kernel >= 5.15 https://github.com/NixOS/nixpkgs/pull/152505#issuecomment-1005049314
+-        #"nixos.tests.nfs3.simple"
++        "nixos.tests.nfs3.simple"
+         "nixos.tests.openssh"
+         "nixos.tests.php.fpm"
+         "nixos.tests.php.pcre"
