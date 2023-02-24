@@ -1,19 +1,24 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "haoxiangliew" <haoxiangliew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cryptonite: fix compilation with avx
-Date: Tue, 21 Feb 2023 20:14:00 +0000
-Message-ID: <204239.c1439037568@nixpkgs.nixlore.dev>
-In-Reply-To: <204239@nixpkgs.nixlore.dev>
-References: <204239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quartus-prime-lite : 20.1.1.720 -> 22.1std.0.915
+Date: Fri, 24 Feb 2023 21:52:01 +0000
+Message-ID: <204401.c1444569696@nixpkgs.nixlore.dev>
+In-Reply-To: <204401@nixpkgs.nixlore.dev>
+References: <204401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204239#issuecomment-1439037568
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204401#issuecomment-1444569696
+X-GitHub-Login: haoxiangliew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @cdepillabout so nothing really happened in two months and there are more and more people that need this patch. What do we do?
+This update results in a core dump for quartus.
+vsim (aka: QuestaSim) still works fine.
 
-A lot of upstream projects don't include a patch for something downstream users “need” – our patching should be within reason.
+Using the following derivation, same as this PR's upstream
+https://github.com/haoxiangliew/nixos/tree/master/packages/quartus-prime
 
-Edit: To clarify, I still don't think it is reasonable for us to merge this revert of an upstream change without comment from upstream. Additionally, it is fair to say that the “need” for this change is exclusive to a handful of people that recompile the entirety of nixpkgs with added compiler flags. Having an overlay for that purpose is probably tolerable.
+![dump](https://user-images.githubusercontent.com/62730710/221300017-c152ff91-2cdd-4c25-b7e1-1da4a52af541.png)
+
+systemd-coredump output:
+[dump.txt](https://github.com/NixOS/nixpkgs/files/10829061/dump.txt)
