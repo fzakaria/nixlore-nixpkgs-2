@@ -1,39 +1,41 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "henrirosten" <henrirosten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc: rename enablePlugin to enablePlugins
-Date: Fri, 24 Feb 2023 08:14:35 +0000
-Message-ID: <217978.rc1116640752@nixpkgs.nixlore.dev>
-In-Reply-To: <217978.patch.983b88d0ace3@nixpkgs.nixlore.dev>
-References: <217978@nixpkgs.nixlore.dev> <217978.patch.983b88d0ace3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libjxl: 0.7.0 -> 0.8.1
+Date: Fri, 24 Feb 2023 08:14:43 +0000
+Message-ID: <217986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217978#discussion_r1116640752
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217986
+X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
-> @@ -174,7 +174,7 @@ let
->        then ["--enable-multilib" "--disable-libquadmath"]
->        else ["--disable-multilib"])
->      ++ lib.optional (!enableShared) "--disable-shared"
-> -    ++ lib.singleton (lib.enableFeature enablePlugin "plugin")
-> +    ++ lib.singleton (lib.enableFeature enablePlugins "plugin")
+###### Description of changes
 
-While `gcc/gcc` has only `--enable-plugin` `m4` code contains both flags:
+Update libjxl to current latest version: https://github.com/libjxl/libjxl/releases/tag/v0.8.1.
+This change was motivated by OSV item https://osv.dev/vulnerability/OSV-2022-836 identified by manual test run with [vulnxscan](https://github.com/tiiuae/sbomnix/blob/main/scripts/vulnxscan/README.md).
 
-```
-$ git grep plugin |& fgrep AC_ARG
-config/gcc-plugin.m4:   AC_ARG_ENABLE(plugin,
-config/plugins.m4:  AC_ARG_ENABLE([plugins],
-```
+###### Things done
 
-It is really scary that `enablePlugins` enable not the one you expect from the name.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I find `enablePlugin` and `enablePlugins` equally non-descriptive for what it does. But at least `enablePlugin` matches the configure option. There are at least 3 things I know of that `gcc` has to do with plugins:
-
-- `liblto_plugin.so`: `binutils` linker plugin
-- plugin API
-- `libcc1plugin.so`
-
-I suggest picking something more distinctive across the 3. Maybe `enablePluginApi`? Or not do the rename at all.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217986
+base-commit: e3dc1573ff69f034be3c1faca07b632fe3a0334d
