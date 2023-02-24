@@ -1,15 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] breath-theme: init at unstable-2022-12-22
-Date: Mon, 06 Feb 2023 21:35:02 +0000
-Message-ID: <183129.c1419790503@nixpkgs.nixlore.dev>
-In-Reply-To: <183129@nixpkgs.nixlore.dev>
-References: <183129@nixpkgs.nixlore.dev>
+Subject: Re: guake 3.9.0
+Date: Fri, 24 Feb 2023 23:32:32 +0000
+Message-ID: <183160.c1444704518@nixpkgs.nixlore.dev>
+In-Reply-To: <183160@nixpkgs.nixlore.dev>
+References: <183160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183129#issuecomment-1419790503
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183160#issuecomment-1444704518
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, thanks!
+done in https://github.com/NixOS/nixpkgs/pull/195210
