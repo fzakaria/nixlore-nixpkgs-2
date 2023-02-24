@@ -1,21 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "chreekat" <chreekat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] less: improve default settings
-Date: Fri, 24 Feb 2023 10:05:16 +0000
-Message-ID: <139988.c1443394549@nixpkgs.nixlore.dev>
+Date: Fri, 24 Feb 2023 11:52:23 +0000
+Message-ID: <139988.c1443577802@nixpkgs.nixlore.dev>
 In-Reply-To: <139988@nixpkgs.nixlore.dev>
 References: <139988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139988#issuecomment-1443394549
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139988#issuecomment-1443577802
+X-GitHub-Login: chreekat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can also set ``programs.less.enable = lib.mkForce false``.
+> Also it seems like you are one of the first persons that stumbles upon this so generally this seems to be a good default that works for the wast majority of people.
 
-Also it seems like you are one of the first persons that stumbles upon this so generally this seems to be a good default that works for the wast majority of people.
+Yeah, I was thinking the same thing. It's a fair point. :see_no_evil: 
 
-> Is it common to modify programs in this way? Or is it just less?
+I'm happy to agree to disagree on the wisdom of changing programs' default behavior in such situations.
 
-NixOS has generally reasonable defaults especially around web services where insecure and dangerous default settings are just changed. I can't comment in the case of less if would make more sense to change something here because I have all the less bels and whistles on.
+> NixOS has generally reasonable defaults especially around web services where insecure and dangerous default settings are just changed.
+
+This one I agree with completely.
