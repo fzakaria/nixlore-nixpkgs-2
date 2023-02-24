@@ -1,30 +1,31 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudnn: init 8.8.0; rewrite to assist maintainability
-Date: Fri, 24 Feb 2023 22:38:26 +0000
-Message-ID: <217363.c1444606355@nixpkgs.nixlore.dev>
-In-Reply-To: <217363@nixpkgs.nixlore.dev>
-References: <217363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.4.5.62; carla: 2.5.1 -> 2.5.3
+Date: Fri, 24 Feb 2023 23:35:45 +0000
+Message-ID: <217424.rc1117806480@nixpkgs.nixlore.dev>
+In-Reply-To: <217424.rc1117649661@nixpkgs.nixlore.dev>
+References: <217424@nixpkgs.nixlore.dev> <217424.rc1117649661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217363#issuecomment-1444606355
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217424#discussion_r1117806480
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm seeing the following error:
-```
-error: builder for '/nix/store/0sczii183mc2wkx9xlx5a7839cdymapj-cudnn-linux-x86_64-8.8.0.121_cuda11-archive.tar.xz.drv' failed with exit code 1;
-       last 10 log lines:
-       > Warning: Problem : timeout. Will retry in 1 seconds. 3 retries left.
-       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: https
-       > Warning: Problem : timeout. Will retry in 2 seconds. 2 retries left.
-       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: https
-       > Warning: Problem : timeout. Will retry in 4 seconds. 1 retries left.
-       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: https
-       >
-       > trying =//developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-8.8.0.121_cuda11-archive.tar.xz
-       > curl: (3) URL using bad/illegal format or missing URL
-       > error: cannot download cudnn-linux-x86_64-8.8.0.121_cuda11-archive.tar.xz from any mirror
-       For full logs, run 'nix log /nix/store/0sczii183mc2wkx9xlx5a7839cdymapj-cudnn-linux-x86_64-8.8.0.121_cuda11-archive.tar.xz.drv'.
-```
+> diff --git a/pkgs/development/libraries/audio/zix/default.nix b/pkgs/development/libraries/audio/zix/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  src = fetchFromGitLab {
+> +    owner = "drobilla";
+> +    repo = pname;
+> +    rev = "262d4a1522c38be0588746e874159da5c7bb457d";
+> +    hash = "sha256-3vuefgnirM4ksK3j9sjBHgOmx0JpL+6tCPb69/7jI00=";
+> +  };
+> +in stdenv.mkDerivation {
+> +  inherit pname version src;
+
+thanks for the suggestion! i learned that is an anti-pattern https://nix.dev/anti-patterns/language#rec-expression 
+
+i am traumatized by infinite recursion and nix issues with backtracing indirection
+
+so i do not use rec in nix stuff i maintain anymore
