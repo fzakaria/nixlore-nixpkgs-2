@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray: 5.3.0 -> 5.4.0
-Date: Fri, 24 Feb 2023 23:40:13 +0000
-Message-ID: <218013.merged.1677282013@nixpkgs.nixlore.dev>
-In-Reply-To: <218013@nixpkgs.nixlore.dev>
-References: <218013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: 4.4.1 -> 4.4.2
+Date: Fri, 24 Feb 2023 23:49:42 +0000
+Message-ID: <217920.merged.1677282582@nixpkgs.nixlore.dev>
+In-Reply-To: <217920@nixpkgs.nixlore.dev>
+References: <217920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218013
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217920
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 651b6dc7ef2431be9497df23dd0a4304c43947fa.
+Merged into master as bf816a54cf7dc356c1b611b91bc0e5de051eb707.
