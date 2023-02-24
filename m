@@ -1,53 +1,23 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] https://github.com/NixOS/nixpkgs/pull/217995#pullrequestreview-1318620540
-Date: Fri, 24 Feb 2023 09:27:03 +0000
-Message-ID: <217995.patch.8a05f77b5d4d@nixpkgs.nixlore.dev>
-In-Reply-To: <217995@nixpkgs.nixlore.dev>
-References: <217995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc: rename enablePlugin to enablePlugins
+Date: Fri, 24 Feb 2023 09:28:45 +0000
+Message-ID: <217978.rc1116719553@nixpkgs.nixlore.dev>
+In-Reply-To: <217978.rc1116640752@nixpkgs.nixlore.dev>
+References: <217978@nixpkgs.nixlore.dev> <217978.rc1116640752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217995/commits/8a05f77b5d4d8422624828f9744daee1b9b213d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217978#discussion_r1116719553
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gcc/11/default.nix | 6 ++++--
- pkgs/development/compilers/gcc/12/default.nix | 6 ++++--
- 2 files changed, 8 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+> @@ -174,7 +174,7 @@ let
+>        then ["--enable-multilib" "--disable-libquadmath"]
+>        else ["--disable-multilib"])
+>      ++ lib.optional (!enableShared) "--disable-shared"
+> -    ++ lib.singleton (lib.enableFeature enablePlugin "plugin")
+> +    ++ lib.singleton (lib.enableFeature enablePlugins "plugin")
 
-diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
-index 2f6e986f3eb8..b2330abd4b75 100644
---- a/pkgs/development/compilers/gcc/11/default.nix
-+++ b/pkgs/development/compilers/gcc/11/default.nix
-@@ -250,8 +250,10 @@ stdenv.mkDerivation ({
-   targetConfig = if targetPlatform != hostPlatform then targetPlatform.config else null;
- 
-   buildFlags =
--    lib.optionalString (profiledCompiler) "profiled" +
--    lib.optionalString (targetPlatform == hostPlatform && hostPlatform == buildPlatform && !disableBootstrap) "bootstrap";
-+    let target =
-+          lib.optionalString (profiledCompiler) "profiled" +
-+          lib.optionalString (targetPlatform == hostPlatform && hostPlatform == buildPlatform && !disableBootstrap) "bootstrap";
-+    in lib.optional (target != "") target;
- 
-   inherit (callFile ../common/strip-attributes.nix { })
-     stripDebugList
-diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
-index ea3c6b2b16b5..f83c8398cd0f 100644
---- a/pkgs/development/compilers/gcc/12/default.nix
-+++ b/pkgs/development/compilers/gcc/12/default.nix
-@@ -282,8 +282,10 @@ stdenv.mkDerivation ({
-   targetConfig = if targetPlatform != hostPlatform then targetPlatform.config else null;
- 
-   buildFlags =
--    lib.optionalString (profiledCompiler) "profiled" +
--    lib.optionalString (targetPlatform == hostPlatform && hostPlatform == buildPlatform && !disableBootstrap) "bootstrap";
-+    let target =
-+          lib.optionalString (profiledCompiler) "profiled" +
-+          lib.optionalString (targetPlatform == hostPlatform && hostPlatform == buildPlatform && !disableBootstrap) "bootstrap";
-+    in lib.optional (target != "") target;
- 
-   inherit (callFile ../common/strip-attributes.nix { })
-     stripDebugList
+Yikes, I didn't know that there was an `--enable-plugin` in there.
