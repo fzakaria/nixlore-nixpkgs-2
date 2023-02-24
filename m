@@ -1,29 +1,17 @@
-From: "lfrancke" <lfrancke@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging Request: Vuescan
-Date: Fri, 24 Feb 2023 09:32:05 +0000
-Message-ID: <217996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fd: 8.6.0 -> 8.7.0
+Date: Fri, 24 Feb 2023 09:53:16 +0000
+Message-ID: <217991.r1312968397@nixpkgs.nixlore.dev>
+In-Reply-To: <217991@nixpkgs.nixlore.dev>
+References: <217991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217996
-X-GitHub-Login: lfrancke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217991#pullrequestreview-1312968397
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Vuescan is a proprietary (unfree) scanning software which includes drivers for thousands of scanners.
-This is subjective but it is one of the best scanning tools on Linux and also works with exotic scanners
-
-**Metadata**
-
-* homepage URL: https://www.hamrick.com/
-* source URL: not available
-* license: unfree
-* platforms: linux, darwin (https://www.hamrick.com/alternate-versions.html)
-
-
-I am setting up my first NixOS installation and this is missing for me. I am not comfortable enough with Nix/NixOS to even attempt packaging this myself right now but maybe it's useful for someone else as well.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/217996
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
