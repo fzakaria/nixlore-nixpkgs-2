@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mat2: 0.13.2 -> 0.13.3
-Date: Fri, 24 Feb 2023 22:00:50 +0000
-Message-ID: <217924.merged.1677276050@nixpkgs.nixlore.dev>
-In-Reply-To: <217924@nixpkgs.nixlore.dev>
-References: <217924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams: add an alternative download URL
+Date: Fri, 24 Feb 2023 22:34:56 +0000
+Message-ID: <218003.merged.1677278096@nixpkgs.nixlore.dev>
+In-Reply-To: <218003@nixpkgs.nixlore.dev>
+References: <218003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217924
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218003
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1715ced3444aa50f5a36b6e32dba75bc0f939669.
+Merged into master as ee18200c318e7d62f7bdad3a9593b129d251e0db.
