@@ -1,15 +1,15 @@
-From: "Arcanum417" <Arcanum417@users.noreply.github.com>
+From: "delneg" <delneg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update mt-st to verision 1.4
-Date: Fri, 10 Feb 2023 15:21:11 +0000
-Message-ID: <162253.c1425959775@nixpkgs.nixlore.dev>
-In-Reply-To: <162253@nixpkgs.nixlore.dev>
-References: <162253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDotnetModule: allow fetching dependencies at compile time
+Date: Fri, 24 Feb 2023 10:12:32 +0000
+Message-ID: <162548.c1443404485@nixpkgs.nixlore.dev>
+In-Reply-To: <162548@nixpkgs.nixlore.dev>
+References: <162548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162253#issuecomment-1425959775
-X-GitHub-Login: Arcanum417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162548#issuecomment-1443404485
+X-GitHub-Login: delneg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, not yet actually. I will probably have to at some point, I was pretty sad trying to figure out tape drives on NixOS. Gave up at the time.
+Kind reminder :)
