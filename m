@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.types-protobuf: 4.21.0.5 -> 4.21.0.7
-Date: Fri, 24 Feb 2023 17:10:15 +0000
-Message-ID: <216976.merged.1677258615@nixpkgs.nixlore.dev>
-In-Reply-To: <216976@nixpkgs.nixlore.dev>
-References: <216976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.azure-mgmt-cognitiveservices: 13.3.0 -> 13.4.0
+Date: Fri, 24 Feb 2023 17:14:44 +0000
+Message-ID: <216901.c1444061289@nixpkgs.nixlore.dev>
+In-Reply-To: <216901@nixpkgs.nixlore.dev>
+References: <216901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216901#issuecomment-1444061289
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47fb27aced02b74b25284fb4c763332b12ec0378.
+@ofborg build azure-cli
