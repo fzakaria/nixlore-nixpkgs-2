@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] element-{web,desktop}: 1.11.22 -> 1.11.23
-Date: Fri, 24 Feb 2023 06:57:55 +0000
-Message-ID: <217307.merged.1677221875@nixpkgs.nixlore.dev>
-In-Reply-To: <217307@nixpkgs.nixlore.dev>
-References: <217307@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_signal-desktop:_6.5.1_->_6.6.0,_signal-desktop-?= =?utf-8?q?beta:_6.6.0-beta.1_->_=E2=80=A6?=
+Date: Fri, 24 Feb 2023 07:56:30 +0000
+Message-ID: <217292.c1443020028@nixpkgs.nixlore.dev>
+In-Reply-To: <217292@nixpkgs.nixlore.dev>
+References: <217292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217307
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217292#issuecomment-1443020028
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as df9ac5738b7748258fe31fefa30c3426e24026ed.
+Thank you for updating! It still builds and runs perfectly.
