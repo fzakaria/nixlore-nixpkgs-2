@@ -1,15 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aioesphomeapi: 13.4.0 -> 13.4.1
-Date: Fri, 24 Feb 2023 20:32:27 +0000
-Message-ID: <218049.merged.1677270747@nixpkgs.nixlore.dev>
-In-Reply-To: <218049@nixpkgs.nixlore.dev>
-References: <218049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gossa: init at 0.2.2
+Date: Fri, 24 Feb 2023 20:36:37 +0000
+Message-ID: <217698.rc1117614175@nixpkgs.nixlore.dev>
+In-Reply-To: <217698.patch.1746d534ee56@nixpkgs.nixlore.dev>
+References: <217698@nixpkgs.nixlore.dev> <217698.patch.1746d534ee56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218049
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217698#discussion_r1117614175
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de8676bd53acd7299e9086ff6b9f698f3484d89d.
+> diff --git a/pkgs/applications/networking/gossa/default.nix b/pkgs/applications/networking/gossa/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    rev = "v${version}";
+> +    owner = "pldubouilh";
+> +    repo = "gossa";
+> +    sha256 = "sha256-eMO9aoI+otGQcvBUJtxciQ7yhUidYizLrDjMVchH3qA=";
+> +    fetchSubmodules = true;
+> +  };
+> +
+
+#177698
+```suggestion
+
+  ldflags = [ "-s" "-w" ];
+
+```
