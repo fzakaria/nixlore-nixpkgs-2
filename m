@@ -1,41 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python2: fix eval
-Date: Fri, 24 Feb 2023 07:29:23 +0000
-Message-ID: <217980.patch.b4f74e334eb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] Merge pull request #216189 from alyssais/python2-eval
+Date: Fri, 24 Feb 2023 07:29:24 +0000
+Message-ID: <217980.patch.d56a97cc043b@nixpkgs.nixlore.dev>
 In-Reply-To: <217980@nixpkgs.nixlore.dev>
 References: <217980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217980/commits/b4f74e334eb4b675af6ebc6b3ae26c96e945da40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217980/commits/d56a97cc043bd9fef36a1ab4172127a4414bb664
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: ee90eca180f ("cpython: Migrate sha256 occurences to hash")
----
- pkgs/development/interpreters/python/cpython/2.7/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-index 2971981eba1f..706dd931c785 100644
---- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-@@ -24,7 +24,7 @@
- , pkgsHostHost
- , pkgsTargetTarget
- , sourceVersion
--, sha256
-+, hash
- , passthruFun
- , static ? stdenv.hostPlatform.isStatic
- , stripBytecode ? reproducibleBuild
-@@ -87,7 +87,7 @@ let
-     owner = "ActiveState";
-     repo = "cpython";
-     rev = "v${version}";
--    inherit sha256;
-+    inherit hash;
-   };
- 
-   hasDistutilsCxxPatch = !(stdenv.cc.isGNU or false);
+[nixlore: commit d56a97cc043bd9fef36a1ab4172127a4414bb664 is a merge and has no patch of its own.]
