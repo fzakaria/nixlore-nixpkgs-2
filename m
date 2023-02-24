@@ -1,40 +1,210 @@
-From: "szaffarano" <szaffarano@users.noreply.github.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Zaffarano?= <sebastian.zaffarano@wolt.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] insomnia: add support for aarch64-darwin
-Date: Fri, 24 Feb 2023 11:48:24 +0000
-Message-ID: <218007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] insomnia: add support for aarch64-darwin
+Date: Fri, 24 Feb 2023 11:48:25 +0000
+Message-ID: <218007.patch.2a1ba2ee71f4@nixpkgs.nixlore.dev>
+In-Reply-To: <218007@nixpkgs.nixlore.dev>
+References: <218007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218007/commits/2a1ba2ee71f428132be85bf11c3078a3a582f397
 X-GitHub-Login: szaffarano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds support for aarch64-darwin platforms
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218007
-base-commit: ad539c9f3cc118d50673b34f78fb72c57330cc97
+ pkgs/development/web/insomnia/default.nix | 160 +++++++++++++---------
+ 1 file changed, 95 insertions(+), 65 deletions(-)
+
+diff --git a/pkgs/development/web/insomnia/default.nix b/pkgs/development/web/insomnia/default.nix
+index 8c6c2c73c2ca..1ba9c04a81af 100644
+--- a/pkgs/development/web/insomnia/default.nix
++++ b/pkgs/development/web/insomnia/default.nix
+@@ -3,7 +3,8 @@
+ , at-spi2-atk, gsettings-desktop-schemas, gobject-introspection, wrapGAppsHook
+ , libX11, libXScrnSaver, libXcomposite, libXcursor, libXdamage, libXext
+ , libXfixes, libXi, libXrandr, libXrender, libXtst, libxcb, libxshmfence, nghttp2
+-, libudev0-shim, glibc, curl, openssl, autoPatchelfHook }:
++, libudev0-shim, glibc, curl, openssl, autoPatchelfHook ,undmg ,xar ,cpio
++}:
+ 
+ let
+   runtimeLibs = lib.makeLibraryPath [
+@@ -13,84 +14,113 @@ let
+     nghttp2
+     openssl
+   ];
+-in stdenv.mkDerivation rec {
++
+   pname = "insomnia";
+   version = "2022.7.5";
++  nameApp = "Insomnia";
++
++  meta = with lib; {
++    homepage = "https://insomnia.rest/";
++    description = "The most intuitive cross-platform REST API Client";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = licenses.mit;
++    maintainers = with maintainers; [ markus1189 babariviere ];
++  };
+ 
+-  src = fetchurl {
++  src = if stdenv.hostPlatform.system == "x86_64-linux" then fetchurl {
+     url =
+       "https://github.com/Kong/insomnia/releases/download/core%40${version}/Insomnia.Core-${version}.deb";
+     sha256 = "sha256-BJAiDv+Zg+wU6ovAkuMVTGN9WElOlC96m/GEYrg6exE=";
+-  };
++  } else if stdenv.isDarwin then fetchurl {
++    url = 
++      "https://github.com/Kong/insomnia/releases/download/core%40${version}/Insomnia.Core-${version}.dmg";
++    sha256 = "sha256-sAsSuCMFJL41GRGdXJgECPVKcCHkDM3lVHYiSqkM/K8=";
++  } else throw "Not supported on ${stdenv.hostPlatform.system}.";
+ 
+-  nativeBuildInputs = [
+-    autoPatchelfHook
+-    dpkg
+-    makeWrapper
+-    gobject-introspection
+-    wrapGAppsHook
+-  ];
++  linux = stdenv.mkDerivation rec {
++    inherit pname version src;
+ 
+-  buildInputs = [
+-    alsa-lib
+-    at-spi2-atk
+-    atk
+-    cairo
+-    cups
+-    dbus
+-    expat
+-    fontconfig
+-    freetype
+-    gdk-pixbuf
+-    glib
+-    pango
+-    gtk3
+-    gsettings-desktop-schemas
+-    libX11
+-    libXScrnSaver
+-    libXcomposite
+-    libXcursor
+-    libXdamage
+-    libXext
+-    libXfixes
+-    libXi
+-    libXrandr
+-    libXrender
+-    libXtst
+-    libxcb
+-    libxshmfence
+-    mesa # for libgbm
+-    nspr
+-    nss
+-  ];
++    nativeBuildInputs = [
++      autoPatchelfHook
++      dpkg
++      makeWrapper
++      gobject-introspection
++      wrapGAppsHook
++    ];
+ 
+-  dontBuild = true;
+-  dontConfigure = true;
+-  dontWrapGApps = true;
++    buildInputs = [
++      alsa-lib
++      at-spi2-atk
++      atk
++      cairo
++      cups
++      dbus
++      expat
++      fontconfig
++      freetype
++      gdk-pixbuf
++      glib
++      pango
++      gtk3
++      gsettings-desktop-schemas
++      libX11
++      libXScrnSaver
++      libXcomposite
++      libXcursor
++      libXdamage
++      libXext
++      libXfixes
++      libXi
++      libXrandr
++      libXrender
++      libXtst
++      libxcb
++      libxshmfence
++      mesa # for libgbm
++      nspr
++      nss
++    ];
+ 
+-  unpackPhase = "dpkg-deb -x $src .";
++    dontBuild = true;
++    dontConfigure = true;
++    dontWrapGApps = true;
+ 
+-  installPhase = ''
+-    mkdir -p $out/share/insomnia $out/lib $out/bin
++    unpackPhase = "dpkg-deb -x $src .";
+ 
+-    mv usr/share/* $out/share/
+-    mv opt/Insomnia/* $out/share/insomnia
++    installPhase = ''
++      mkdir -p $out/share/insomnia $out/lib $out/bin
+ 
+-    ln -s $out/share/insomnia/insomnia $out/bin/insomnia
+-    sed -i 's|\/opt\/Insomnia|'$out'/bin|g' $out/share/applications/insomnia.desktop
+-  '';
++      mv usr/share/* $out/share/
++      mv opt/Insomnia/* $out/share/insomnia
+ 
+-  preFixup = ''
+-    wrapProgram "$out/bin/insomnia" --prefix LD_LIBRARY_PATH : ${runtimeLibs}
+-  '';
++      ln -s $out/share/insomnia/insomnia $out/bin/insomnia
++      sed -i 's|\/opt\/Insomnia|'$out'/bin|g' $out/share/applications/insomnia.desktop
++    '';
+ 
+-  meta = with lib; {
+-    homepage = "https://insomnia.rest/";
+-    description = "The most intuitive cross-platform REST API Client";
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = licenses.mit;
+-    platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ markus1189 babariviere ];
++    preFixup = ''
++      wrapProgram "$out/bin/insomnia" --prefix LD_LIBRARY_PATH : ${runtimeLibs}
++    '';
++
++    meta = meta // { platforms = lib.platforms.darwin; };
+   };
+ 
+-}
++  darwin = stdenv.mkDerivation {
++    inherit pname version src;
++
++    # Archive extraction via undmg fails for this particular version.
++    nativeBuildInputs = [ makeWrapper undmg ];
++
++    sourceRoot = "${nameApp}.app";
++
++    installPhase = ''
++      runHook preInstall
++      mkdir -p $out/{Applications/${nameApp}.app,bin}
++      cp -R . $out/Applications/${nameApp}.app
++      makeWrapper $out/Applications/${nameApp}.app/Contents/MacOS/Insomnia $out/bin/${pname}
++      runHook postInstall
++    '';
++
++    meta = meta // { platforms = lib.platforms.darwin; };
++  };
++in
++if stdenv.isDarwin then darwin else linux
