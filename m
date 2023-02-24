@@ -1,15 +1,21 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.marshmallow-sqlalchemy: 0.28.1 -> 0.28.2
-Date: Fri, 24 Feb 2023 23:10:06 +0000
-Message-ID: <218083.merged.1677280206@nixpkgs.nixlore.dev>
-In-Reply-To: <218083@nixpkgs.nixlore.dev>
-References: <218083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.zamg: 0.2.2 -> 0.2.3
+Date: Fri, 24 Feb 2023 23:10:38 +0000
+Message-ID: <218099.c1444646056@nixpkgs.nixlore.dev>
+In-Reply-To: <218099@nixpkgs.nixlore.dev>
+References: <218099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218099#issuecomment-1444646056
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 953b9a3de5b4626714af629eeac1114efb9fac40.
+Result of `nixpkgs-review pr 218099` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant-component-tests.zamg
+- python310Packages.zamg
+- python311Packages.zamg
