@@ -1,33 +1,35 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python310Packages.rebulk: add pythonImportsCheck
-Date: Fri, 24 Feb 2023 03:05:01 +0000
-Message-ID: <217955.patch.499672e5979a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python310Packages.rebulk: disable on unsupported Python releases
+Date: Fri, 24 Feb 2023 03:05:02 +0000
+Message-ID: <217955.patch.18964e09c99f@nixpkgs.nixlore.dev>
 In-Reply-To: <217955@nixpkgs.nixlore.dev>
 References: <217955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217955/commits/499672e5979ad6376b6131a7d80e0922f0370e62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217955/commits/18964e09c99fdd9adb50766f9f8a1d4d1a9b8ade
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rebulk/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/rebulk/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/rebulk/default.nix b/pkgs/development/python-modules/rebulk/default.nix
-index 49f12b9753c5..f0162657f7b8 100644
+index f0162657f7b8..4d2023ce2b44 100644
 --- a/pkgs/development/python-modules/rebulk/default.nix
 +++ b/pkgs/development/python-modules/rebulk/default.nix
-@@ -14,6 +14,10 @@ buildPythonPackage rec {
-   buildInputs = [ pytest pytest-runner ];
-   propagatedBuildInputs = [ six regex ];
+@@ -1,8 +1,11 @@
+-{ lib, buildPythonPackage, fetchPypi, pytest, pytest-runner, six, regex}:
++{ lib, buildPythonPackage, fetchPypi, pytest, pytest-runner, six, regex, pythonOlder }:
  
-+  pythonImportsCheck = [
-+    "rebulk"
-+  ];
+ buildPythonPackage rec {
+   pname = "rebulk";
+   version = "3.2.0";
++  format = "setuptools";
 +
-   meta = with lib; {
-     description = "Advanced string matching from simple patterns";
-     homepage = "https://github.com/Toilal/rebulk/";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
