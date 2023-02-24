@@ -1,18 +1,29 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build cycle detected when using niv on darwin-aarch64(M1) with unstable
-Date: Fri, 24 Feb 2023 19:49:50 +0000
-Message-ID: <217549.c1444355416@nixpkgs.nixlore.dev>
-In-Reply-To: <217549@nixpkgs.nixlore.dev>
-References: <217549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magma: init 2.7.1; migrate to cudaPackages
+Date: Fri, 24 Feb 2023 20:54:23 +0000
+Message-ID: <217410.rc1117634469@nixpkgs.nixlore.dev>
+In-Reply-To: <217410.rc1117501477@nixpkgs.nixlore.dev>
+References: <217410@nixpkgs.nixlore.dev> <217410.rc1117501477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217549#issuecomment-1444355416
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217410#discussion_r1117634469
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can also confirm the issue; for a workaround, the x86_64-darwin package seems to work (assuming one has Rosetta active):
-```shell
-$ nix shell nixpkgs#legacyPackages.x86_64-darwin.niv
-```
+> diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
+> @@ -0,0 +1,160 @@
+> [...]
+> +, hipblas
+> +, hipsparse
+> +, openmp
+> +, cudaSupport ? true
+> +, rocmSupport ? false
+> +, gpuTargets ? [ ]
+> +  # magmaRelease :: Release
+> +, magmaRelease
+
+@samuela is it okay to alphabetize all of them, or should there be some order within them?
+
+Like, do arguments with defaults go last?
