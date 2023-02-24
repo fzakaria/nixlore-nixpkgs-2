@@ -1,20 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.flake8-length: adjust build system
-Date: Fri, 24 Feb 2023 10:06:15 +0000
-Message-ID: <217997.c1443395893@nixpkgs.nixlore.dev>
-In-Reply-To: <217997@nixpkgs.nixlore.dev>
-References: <217997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiohomekit: 2.6.1 -> 2.6.2
+Date: Fri, 24 Feb 2023 10:07:31 +0000
+Message-ID: <217984.r1313003174@nixpkgs.nixlore.dev>
+In-Reply-To: <217984@nixpkgs.nixlore.dev>
+References: <217984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217997#issuecomment-1443395893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217984#pullrequestreview-1313003174
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217997` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Change looks good to me.
 
-- python310Packages.flake8-length
-- python311Packages.flake8-length
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
