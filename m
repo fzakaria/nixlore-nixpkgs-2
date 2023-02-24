@@ -1,15 +1,21 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.azure-mgmt-cognitiveservices: 13.3.0 -> 13.4.0
-Date: Fri, 24 Feb 2023 17:23:51 +0000
-Message-ID: <216901.merged.1677259431@nixpkgs.nixlore.dev>
-In-Reply-To: <216901@nixpkgs.nixlore.dev>
-References: <216901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.iminuit: 2.19.0 -> 2.20.0
+Date: Fri, 24 Feb 2023 17:26:37 +0000
+Message-ID: <216912.c1444084164@nixpkgs.nixlore.dev>
+In-Reply-To: <216912@nixpkgs.nixlore.dev>
+References: <216912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216912#issuecomment-1444084164
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48b381678ef14daa19dd90fc000ea30ed267c390.
+Result of `nixpkgs-review pr 216912` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- professor
+- python310Packages.iminuit
+- python311Packages.iminuit
