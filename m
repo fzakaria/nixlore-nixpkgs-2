@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termusic: 0.7.8 -> 0.7.9
-Date: Fri, 24 Feb 2023 17:23:22 +0000
-Message-ID: <217429.closed.1677259402@nixpkgs.nixlore.dev>
-In-Reply-To: <217429@nixpkgs.nixlore.dev>
-References: <217429@nixpkgs.nixlore.dev>
+Subject: Re: `python39Packages.apache-beam` build failure on x86_64-linux as of `a9a9fdfc`
+Date: Fri, 24 Feb 2023 18:42:45 +0000
+Message-ID: <217266.closed.1677264165@nixpkgs.nixlore.dev>
+In-Reply-To: <217266@nixpkgs.nixlore.dev>
+References: <217266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217429
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217266
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
