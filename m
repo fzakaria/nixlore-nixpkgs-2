@@ -1,23 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] `__cleanAttrs`: Clean packages that don't expose all internals
-Date: Fri, 24 Feb 2023 10:58:10 +0000
-Message-ID: <217243.rc1116826040@nixpkgs.nixlore.dev>
-In-Reply-To: <217243.patch.b2c0a997ebe2@nixpkgs.nixlore.dev>
-References: <217243@nixpkgs.nixlore.dev> <217243.patch.b2c0a997ebe2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: support SSE-C for S3 primary storage
+Date: Fri, 24 Feb 2023 11:04:22 +0000
+Message-ID: <217515.rc1116833292@nixpkgs.nixlore.dev>
+In-Reply-To: <217515.patch.a2eeaddea212@nixpkgs.nixlore.dev>
+References: <217515@nixpkgs.nixlore.dev> <217515.patch.a2eeaddea212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243#discussion_r1116826040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217515#discussion_r1116833292
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/hello/default.nix b/pkgs/applications/misc/hello/default.nix
-> @@ -30,6 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -266,3 +266,5 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  - The option `services.nomad.extraSettingsPlugins` has been fixed to allow more than one plugin in the path.
 >  
->    passthru.tests.run = callPackage ./test.nix { hello = finalAttrs.finalPackage; };
->  
-> +  # We allow `hello.src` to be used in tests and examples.
-> +  passthru.src = finalAttrs.src;
+>  - The option `services.prometheus.exporters.pihole.interval` does not exist anymore and has been removed.
+> +
+> +- `nextcloud` has an option to enable SSE-C in S3.
 
-and I think we should move all those tests out of hello and not abuse it as a testing package.
+Please see the comment right under the section heading
