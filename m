@@ -1,17 +1,17 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nheko 0.11.1 -> 0.11.3
-Date: Fri, 24 Feb 2023 15:28:46 +0000
-Message-ID: <217871.c1443852320@nixpkgs.nixlore.dev>
-In-Reply-To: <217871@nixpkgs.nixlore.dev>
-References: <217871@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.functoria:_4.2.0_=E2=86=92_4.3.4?=
+Date: Fri, 24 Feb 2023 15:28:49 +0000
+Message-ID: <217988.r1313734832@nixpkgs.nixlore.dev>
+In-Reply-To: <217988@nixpkgs.nixlore.dev>
+References: <217988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217871#issuecomment-1443852320
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217988#pullrequestreview-1313734832
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh, did you mean to include the mtxclient update?
+Approved.
 
-Oh right, nm, it's a dep :P
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
