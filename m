@@ -1,45 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rymdport: 3.3.1 -> 3.3.2
-Date: Fri, 24 Feb 2023 19:37:36 +0000
-Message-ID: <218068.patch.bbd4c89959de@nixpkgs.nixlore.dev>
-In-Reply-To: <218068@nixpkgs.nixlore.dev>
-References: <218068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rar: 6.12 -> 6.21
+Date: Fri, 24 Feb 2023 19:39:40 +0000
+Message-ID: <218069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218068/commits/bbd4c89959de1aa046cb49e618437ae54198b223
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218069
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Jacalz/rymdport/compare/v3.3.1...v3.3.2
+###### Description of changes
 
-Changelog: https://github.com/Jacalz/rymdport/blob/v3.3.2/CHANGELOG.md
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/rymdport/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/rymdport/default.nix b/pkgs/applications/networking/rymdport/default.nix
-index e2b6e86c6cbd..0203128e6bad 100644
---- a/pkgs/applications/networking/rymdport/default.nix
-+++ b/pkgs/applications/networking/rymdport/default.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule rec {
-   pname = "rymdport";
--  version = "3.3.1";
-+  version = "3.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "Jacalz";
-     repo = "rymdport";
-     rev = "v${version}";
--    hash = "sha256-8Iul8YSxrfP7uG/uSmV+Qro+B1r+mhkOxCICHf204Lg=";
-+    hash = "sha256-UATtfJPpB0twIh6vsgfMSbu9S0F36l+PQgpWYDBmy4M=";
-   };
- 
--  vendorHash = "sha256-9Z++E4Lb1+VBvOx5GJ4yQuj7fpwUhlsMhavTifKxVw4=";
-+  vendorHash = "sha256-XJracr2oblyVid6QKri0EUr5LrEgA3w27PPqbqWcNh8=";
- 
-   nativeBuildInputs = [
-     pkg-config
+GitHub: https://github.com/NixOS/nixpkgs/pull/218069
+base-commit: fb31cca5eea06f5cace4a5d15ae35d03a8633f47
