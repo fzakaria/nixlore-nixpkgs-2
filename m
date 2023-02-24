@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lfrancke" <lfrancke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [22.11] Linux kernel updates 2023-02-23
-Date: Fri, 24 Feb 2023 10:55:47 +0000
-Message-ID: <217985.merged.1677236147@nixpkgs.nixlore.dev>
-In-Reply-To: <217985@nixpkgs.nixlore.dev>
-References: <217985@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Vuescan
+Date: Fri, 24 Feb 2023 10:57:01 +0000
+Message-ID: <217996.c1443501678@nixpkgs.nixlore.dev>
+In-Reply-To: <217996@nixpkgs.nixlore.dev>
+References: <217996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217985
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217996#issuecomment-1443501678
+X-GitHub-Login: lfrancke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 0670333a4d6c11f0140f6cf45b0ad1818c6ca402.
+Thank you!
+Ah! I did search closed issues but not closed PRs :(
+Yes, the author is special....
