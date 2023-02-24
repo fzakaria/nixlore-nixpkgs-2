@@ -1,15 +1,30 @@
-From: "Slackadays" <Slackadays@users.noreply.github.com>
+From: "GrabbenD" <GrabbenD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipboard-jh: init at 0.3.2
-Date: Wed, 22 Feb 2023 22:07:02 +0000
-Message-ID: <207928.c1440872241@nixpkgs.nixlore.dev>
-In-Reply-To: <207928@nixpkgs.nixlore.dev>
-References: <207928@nixpkgs.nixlore.dev>
+Subject: Re: Font rendering issue on Brave/Chromium on nixos unstable
+Date: Fri, 24 Feb 2023 09:42:57 +0000
+Message-ID: <207984.c1443363716@nixpkgs.nixlore.dev>
+In-Reply-To: <207984@nixpkgs.nixlore.dev>
+References: <207984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207928#issuecomment-1440872241
-X-GitHub-Login: Slackadays
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207984#issuecomment-1443363716
+X-GitHub-Login: GrabbenD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Any progress regarding this? It looks like the renaming and other issues have been fixed.
+I'm not seeing this issue if I compare Firefox and Brave on my 4K HIDPI display with NixOS 22.11. Here's my config (with Hyprland Wayland WM):
+```
+# .nix
+nixpkgs.config.allowUnfree = true;
+services.xserver.videoDrivers = [ "nvidia" ]; # Wayland
+hardware.opengl.enable = true;
+
+hardware.video.hidpi.enable = true;
+fonts.fonts = with pkgs; [
+  noto-fonts
+  noto-fonts-emoji
+];
+```
+(I'm not using XWayland)
+
+**Edit: check below for NixOS 23.xx**
