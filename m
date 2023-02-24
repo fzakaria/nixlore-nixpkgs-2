@@ -1,32 +1,32 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] linux: 5.10.167 -> 5.10.169
-Date: Fri, 24 Feb 2023 08:08:44 +0000
-Message-ID: <217985.patch.f986aae5da69@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] linux: 5.15.94 -> 5.15.95
+Date: Fri, 24 Feb 2023 08:08:45 +0000
+Message-ID: <217985.patch.9b3568ffda09@nixpkgs.nixlore.dev>
 In-Reply-To: <217985@nixpkgs.nixlore.dev>
 References: <217985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217985/commits/f986aae5da6963356039afcbe94e0cf6fa955b4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217985/commits/9b3568ffda09f07caab18c7917cb6331a425d473
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4aae32315726ef37902c46346ff4a95f46bef885)
+(cherry picked from commit 16551466c9653be546ff8ad18221ff798dd3effc)
 ---
- pkgs/os-specific/linux/kernel/linux-5.10.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-5.15.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.10.nix b/pkgs/os-specific/linux/kernel/linux-5.10.nix
-index 3e7d0f7bddb0..6d47c140e66a 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.10.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.15.nix b/pkgs/os-specific/linux/kernel/linux-5.15.nix
+index 41d298a5c346..11c1f22d656d 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.15.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.15.nix
 @@ -3,7 +3,7 @@
  with lib;
  
  buildLinux (args // rec {
--  version = "5.10.167";
-+  version = "5.10.169";
+-  version = "5.15.94";
++  version = "5.15.95";
  
    # modDirVersion needs to be x.y.z, will automatically add .0 if needed
    modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
@@ -34,7 +34,7 @@ index 3e7d0f7bddb0..6d47c140e66a 100644
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "1iprbgwdgnylzw4dc8jgims54x8dkq070c9vs4642rp529wgj1yq";
-+    sha256 = "1kxgxdbgymdhf7w416qxv948py0mq8qlhz5ag962322ynmp4yxfr";
+-    sha256 = "0wjsqvhp0jnisypb8yw6dncyp5k7zxbhjivh7jqivpsdwvdp14ns";
++    sha256 = "06s4aqkk26fph8hm15m7cssjrwa5y7cqy9y2znfnf0w8sbqd2wga";
    };
- } // (args.argsOverride or {}))
+ } // (args.argsOverride or { }))
