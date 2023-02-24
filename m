@@ -1,40 +1,48 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Matt Melling" <mattmelling@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] curl: 7.87.0 -> 7.88.0
-Date: Fri, 24 Feb 2023 07:29:57 +0000
-Message-ID: <217980.patch.8ea81a949a8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] cryptsetup: 2.5.0 -> 2.6.1
+Date: Fri, 24 Feb 2023 07:29:58 +0000
+Message-ID: <217980.patch.2c102088fad9@nixpkgs.nixlore.dev>
 In-Reply-To: <217980@nixpkgs.nixlore.dev>
 References: <217980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217980/commits/8ea81a949a8a408cc901ccef5af06d4cf4109e24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217980/commits/2c102088fad9ff37acde22db4807240b93a05689
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://curl.se/changes.html#7_88_0
 ---
- pkgs/tools/networking/curl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/cryptsetup/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index 311e9e1b8c76..45697db56c8b 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -47,14 +47,14 @@ assert !(opensslSupport && wolfsslSupport);
+diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
+index 1ac2ccf842a2..0e7988f4d99a 100644
+--- a/pkgs/os-specific/linux/cryptsetup/default.nix
++++ b/pkgs/os-specific/linux/cryptsetup/default.nix
+@@ -10,14 +10,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "curl";
--  version = "7.87.0";
-+  version = "7.88.0";
+ stdenv.mkDerivation rec {
+   pname = "cryptsetup";
+-  version = "2.5.0";
++  version = "2.6.1";
+ 
+   outputs = [ "bin" "out" "dev" "man" ];
+   separateDebugInfo = true;
  
    src = fetchurl {
-     urls = [
-       "https://curl.haxx.se/download/curl-${finalAttrs.version}.tar.bz2"
-       "https://github.com/curl/curl/releases/download/curl-${finalAttrs.version}/curl-${finalAttrs.version}.tar.bz2"
-     ];
--    hash = "sha256-XW4Sh2G3EQlG0Sdq/28PJm8rcm9eYZ9+CgV6R0FV8wc=";
-+    hash = "sha256-yB9DntAkQvapuVg237OpjgxHdhDKey9NWqH8MpVD0z8=";
+-    url = "mirror://kernel/linux/utils/cryptsetup/v2.5/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-kYSm672c5+shEVLn90GmyC8tHMDiSoTsnFKTnu4PBUI=";
++    url = "mirror://kernel/linux/utils/cryptsetup/v${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    hash = "sha256-QQ3tZaEHKrnI5Brd7Te5cpwIf+9NLbArtO9SmtbaRpM=";
    };
  
    patches = [
+@@ -74,6 +74,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     homepage = "https://gitlab.com/cryptsetup/cryptsetup/";
+     description = "LUKS for dm-crypt";
++    changelog = "https://gitlab.com/cryptsetup/cryptsetup/-/raw/v${version}/docs/v${version}-ReleaseNotes";
+     license = lib.licenses.gpl2;
+     maintainers = with lib.maintainers; [ ];
+     platforms = with lib.platforms; linux;
