@@ -1,40 +1,79 @@
-From: "JonaEnz" <JonaEnz@users.noreply.github.com>
+From: "Jona Enzinger" <jona_enzinger@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] microsoft-edge: 107.0.1418.52 -> 111.0.1661.44
-Date: Fri, 24 Feb 2023 15:09:43 +0000
-Message-ID: <218037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microsoft-edge: 107.0.1418.52 -> 111.0.1661.44
+Date: Fri, 24 Feb 2023 15:09:44 +0000
+Message-ID: <218037.patch.c4b7a1439f90@nixpkgs.nixlore.dev>
+In-Reply-To: <218037@nixpkgs.nixlore.dev>
+References: <218037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218037/commits/c4b7a1439f905090faf0173d7288925e076bbc11
 X-GitHub-Login: JonaEnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update Microsoft Edge as microsoft-edge-dev is currently broken.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218037
-base-commit: ceaa8f1eda7056611f6254f0c00b131d11a86dd4
+ .../browsers/microsoft-edge/browser.nix       |  7 -------
+ .../browsers/microsoft-edge/default.nix       | 20 +++++++++----------
+ 2 files changed, 10 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/microsoft-edge/browser.nix b/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
+index 685bd7e42ac8..a2eda0dc3c17 100644
+--- a/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
++++ b/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
+@@ -94,9 +94,6 @@ stdenv.mkDerivation rec {
+       libGLESv2 = lib.makeLibraryPath [
+         xorg.libX11 xorg.libXext xorg.libxcb wayland
+       ];
+-      libsmartscreen = lib.makeLibraryPath [
+-        libuuid stdenv.cc.cc.lib
+-      ];
+       libsmartscreenn = lib.makeLibraryPath [
+         libuuid
+       ];
+@@ -131,10 +128,6 @@ stdenv.mkDerivation rec {
+       --set-rpath "${libPath.libGLESv2}" \
+       opt/microsoft/${shortName}/libGLESv2.so
+ 
+-    patchelf \
+-      --set-rpath "${libPath.libsmartscreen}" \
+-      opt/microsoft/${shortName}/libsmartscreen.so
+-
+     patchelf \
+       --set-rpath "${libPath.libsmartscreenn}" \
+       opt/microsoft/${shortName}/libsmartscreenn.so
+diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+index 7a9e69421495..c60a867055ca 100644
+--- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
++++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+@@ -1,20 +1,20 @@
+ {
++  stable = import ./browser.nix {
++    channel = "stable";
++    version = "111.0.1661.44";
++    revision = "1";
++    sha256 = "sha256-ePViYQZUteMBkV7AkvsoQwPVxibMB68LDWgg7d82iIE=";
++  };
+   beta = import ./browser.nix {
+     channel = "beta";
+-    version = "108.0.1462.20";
++    version = "112.0.1722.15";
+     revision = "1";
+-    sha256 = "sha256:0dfmzjfy4y07pqifyzv3rc8dbmxz8rr3v2idanla7jrks0pghcxm";
++    sha256 = "sha256-Ba6f5MOBTtY8bUxCcMySQCWqDvOiI1hLnuwcIspReq8=";
+   };
+   dev = import ./browser.nix {
+     channel = "dev";
+-    version = "109.0.1495.2";
+-    revision = "1";
+-    sha256 = "sha256:1bk7dx3mf020ahzmvr9cdgcn72rjrn2420j9g362vwcl1khyxciw";
+-  };
+-  stable = import ./browser.nix {
+-    channel = "stable";
+-    version = "107.0.1418.52";
++    version = "113.0.1741.1";
+     revision = "1";
+-    sha256 = "sha256:1k3c5r9lq3vpc190bzs5fn944bi3af6wjxzwcliy4wzzrb5g0day";
++    sha256 = "sha256-1d92bQAoiTkqWgiWdUBn3VKBYCRP1KCvPiu7cQTFVio=";
+   };
+ }
