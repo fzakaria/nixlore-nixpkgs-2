@@ -1,15 +1,18 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_iosevka:_17.1.0_=E2=86=92_19.0.0?=
-Date: Fri, 24 Feb 2023 12:28:09 +0000
-Message-ID: <216565.c1443618111@nixpkgs.nixlore.dev>
-In-Reply-To: <216565@nixpkgs.nixlore.dev>
-References: <216565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oguri: reduce supported platforms
+Date: Fri, 24 Feb 2023 14:37:08 +0000
+Message-ID: <216800.c1443767821@nixpkgs.nixlore.dev>
+In-Reply-To: <216800@nixpkgs.nixlore.dev>
+References: <216800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216565#issuecomment-1443618111
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216800#issuecomment-1443767821
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do not merge. 19.0.1 is out. Assuming there are no issues with building it, I'll make a PR for it soon to supercede this one.
+The latest news I found from NetBSD was [this blog post](https://blog.netbsd.org/tnf/entry/wayland_on_netbsd_trials_and).
+The comment section has a funny note: _wscons is old and clunky, come to the evdev side of force_.
+
+It is fun and depressing to look at people telling people what to do instead of doing themselves.
