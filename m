@@ -1,54 +1,27 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "fleaz" <fleaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscode: eamodio.gitlens can't load icons
-Date: Fri, 24 Feb 2023 14:08:04 +0000
-Message-ID: <218031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pytapo: 2.9.2 -> 3.1.6
+Date: Fri, 24 Feb 2023 14:09:46 +0000
+Message-ID: <217847.rc1117057216@nixpkgs.nixlore.dev>
+In-Reply-To: <217847.rc1116336824@nixpkgs.nixlore.dev>
+References: <217847@nixpkgs.nixlore.dev> <217847.rc1116336824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218031
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217847#discussion_r1117057216
+X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-In VSCode (and Codium), the extension `eamodio.gitlens` is unable to load icons, and uses generic rectangles instead.
-Opening VSCode/Codium with `--verbose` shows:
-```
-vscode-file: Refused to load resource /nix/store/wls3y80nfld9hln166zw0b1rhssj5wyk-vscode-extension-eamodio-gitlens-2022.12.604/share/vscode/extensions/eamodio.gitlens/dist/glicons.woff2 from vscode-file: protocol (original URL: vscode-file://vscode-app/nix/store/wls3y80nfld9hln166zw0b1rhssj5wyk-vscode-extension-eamodio-gitlens-2022.12.604/share/vscode/extensions/eamodio.gitlens/dist/glicons.woff2)
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-shell -p "vscode-with-extensions.override {vscodeExtensions = [vscode-extensions.eamodio.gitlens];}"`
-2. Open `code`.
-3. You can see that what are supposed to be GitLens icons are rectangles instead.
+> diff --git a/pkgs/development/python-modules/rtp/default.nix b/pkgs/development/python-modules/rtp/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    "rtp"
+> +  ];
+> +
+> +  checkPhase = ''
+> +    runHook preCheck
+> +    ${python3.interpreter} -m unittest discover -s tests
+> +    runHook postCheck
+> +  '';
 
-### Expected behavior
-GitLens should load the icons correctly.
-
-### Screenshots
-EDIT: Instead of rectangles, the icons are invisible now.
-
-![image](https://user-images.githubusercontent.com/40663462/221197829-4b01fbdb-a208-49f1-b9ca-2908f32ea2c3.png)
-![image](https://user-images.githubusercontent.com/40663462/221198068-8e847aef-c77f-4918-8544-056fe9d5c504.png)
-
-### Additional context
-Bug also happens with the extension fetched from https://github.com/nix-community/nix-vscode-extensions (both from vscode-marketplace and open-vsx).
-
-The bug doesn't reproduce with `vscode-fhs`.
-
-### Notify maintainers
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.12-zen1, NixOS, 23.05 (Stoat), 23.05.20230223.03fb722`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.2`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/218031
+Just adding `unittestCheckHook` didn't worked therefore I went this way, but just learned about `unittestFlagsArray` and this works now without changing the checkPhase manually :)
