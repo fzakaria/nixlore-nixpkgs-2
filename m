@@ -1,43 +1,57 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python310Packages.django_3: 3.2.17 -> 3.2.18
-Date: Fri, 24 Feb 2023 07:29:46 +0000
-Message-ID: <217980.patch.4a816703fd5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] rustPlatform.cargoSetupHook: improve cargoHash instructions
+Date: Fri, 24 Feb 2023 07:29:47 +0000
+Message-ID: <217980.patch.e3a10a12c773@nixpkgs.nixlore.dev>
 In-Reply-To: <217980@nixpkgs.nixlore.dev>
 References: <217980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217980/commits/4a816703fd5de49b05c5fc9faa71818eb8fe9711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217980/commits/e3a10a12c7731479b3539fc8a81d9d61f547a4fa
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/dev/releases/3.2.18/
-https://www.djangoproject.com/weblog/2023/feb/14/security-releases/
+Currently cargo-setup-hook instructs the builder upon cargoSha256 or
+cargoHash being out-of-date compared to the Cargo.lock file.
 
-Fixes: CVE-2023-24580
+The instructions can be simplified a bit, because nowadays it is fine to
+keep a hash empty, instead of filling it with
+`0000000000000000000000000000000000000000000000000000`.
+
+Nix nowadays outputs SRI hashes, which should usually be placed in
+`cargoHash` instead of `cargoSha256`, but the instructions are still
+only referring to `cargoSha256`.
+
+Lastly, the output of Nix doesn't include `got: sha256: ` anymore, as it
+now outputs `got: sha256-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX=`.
+It would be nice to make it clear that the trailing `=` is important as
+well, so the full example SRI hash is mentioned.
 ---
- pkgs/development/python-modules/django/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/rust/hooks/cargo-setup-hook.sh | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
-index f54562742b15..de1424bb0ec4 100644
---- a/pkgs/development/python-modules/django/3.nix
-+++ b/pkgs/development/python-modules/django/3.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
+index 8146573e79db..90a81d68b520 100644
+--- a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
+@@ -61,14 +61,15 @@ cargoSetupPostPatchHook() {
+       fi
  
- buildPythonPackage rec {
-   pname = "django";
--  version = "3.2.17";
-+  version = "3.2.18";
+       echo
+-      echo "ERROR: cargoSha256 is out of date"
++      echo "ERROR: cargoHash or cargoSha256 is out of date"
+       echo
+       echo "Cargo.lock is not the same in $cargoDepsCopy"
+       echo
+       echo "To fix the issue:"
+-      echo '1. Use "0000000000000000000000000000000000000000000000000000" as the cargoSha256 value'
+-      echo "2. Build the derivation and wait for it to fail with a hash mismatch"
+-      echo "3. Copy the 'got: sha256:' value back into the cargoSha256 field"
++      echo '1. Set cargoHash/cargoSha256 to an empty string: `cargoHash = "";`'
++      echo '2. Build the derivation and wait for it to fail with a hash mismatch'
++      echo '3. Copy the "got: sha256-..." value back into the cargoHash field'
++      echo '   You should have: cargoHash = "sha256-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX=";'
+       echo
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     pname = "Django";
-     inherit version;
--    hash = "sha256-ZEKINB8G6+STjuxoAba9WaZTSnjkrt3ioVMHXREUOJQ=";
-+    hash = "sha256-CCCN/okutk//BzynQ7O5UjERBPk55/ba6VT+ctzFM7o=";
-   };
- 
-   patches = [
+       exit 1
