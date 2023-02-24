@@ -1,63 +1,53 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nextcloud-notify_push: 0.5.0 -> 0.6.0
-Date: Fri, 24 Feb 2023 13:14:04 +0000
-Message-ID: <218022.patch.7d530fdb9957@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nextcloud{24,25}Packages: update
+Date: Fri, 24 Feb 2023 13:14:05 +0000
+Message-ID: <218022.patch.017522f61ade@nixpkgs.nixlore.dev>
 In-Reply-To: <218022@nixpkgs.nixlore.dev>
 References: <218022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218022/commits/7d530fdb9957f83882a0d1a78b76fd5be70199df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218022/commits/017522f61adeea787e5f5d93c85b6d09eb639946
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nextcloud/notify_push/compare/v0.5.0...v0.6.0
 ---
- pkgs/servers/nextcloud/notify_push.nix | 18 +++++-------------
- 1 file changed, 5 insertions(+), 13 deletions(-)
+ pkgs/servers/nextcloud/packages/24.json | 6 +++---
+ pkgs/servers/nextcloud/packages/25.json | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/notify_push.nix b/pkgs/servers/nextcloud/notify_push.nix
-index 737e5d7debaa..b6f916f18271 100644
---- a/pkgs/servers/nextcloud/notify_push.nix
-+++ b/pkgs/servers/nextcloud/notify_push.nix
-@@ -1,34 +1,26 @@
--{ lib, fetchFromGitHub, fetchpatch, rustPlatform }:
-+{ lib, fetchFromGitHub, rustPlatform }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "notify_push";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "nextcloud";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-LkC2mD3klMQRF3z5QuVPcRHzz33VJP+UcN6LxsQXq7Q=";
-+    hash = "sha256-DGWdVsKA8Y1r+/n+vPkRmFt1EAwPYDmFiUcyWZrXeRM=";
-   };
- 
--  cargoHash = "sha256-GZikXM3AvhC2gtwE2wYbGV+aRV+QKothWQG17Vzi2Lc=";
-+  cargoHash = "sha256-H0rkY3hQaOBP8Cai22ppQpZJS1vyFx5uo4k9Paa2yS0=";
- 
-   passthru = {
-     test_client = rustPlatform.buildRustPackage {
-       pname = "${pname}-test_client";
-       inherit src version;
- 
--      cargoPatches = [
--        # fix test client not being able to connect
--        (fetchpatch {
--          url = "https://github.com/nextcloud/notify_push/commit/03aa38d917bfcba4d07f72b6aedac6a5057cad81.patch";
--          hash = "sha256-dcN62tA05HH1RTvG0puonJjKMQn1EouA8iuz82vh2aU=";
--        })
--      ];
--
-       buildAndTestSubdir = "test_client";
- 
--      cargoHash = "sha256-RALqjI6DlWmfgKvyaH4RiSyqWsIqUyY9f709hOi2ldc=";
-+      cargoHash = "sha256-a8KcWnHr1bCS255ChOC6piXfVo/nJy/yVHNLCuHXoq4=";
-     };
-   };
- 
+diff --git a/pkgs/servers/nextcloud/packages/24.json b/pkgs/servers/nextcloud/packages/24.json
+index 8dc5d7cbf99c..ebafd2b4df8a 100644
+--- a/pkgs/servers/nextcloud/packages/24.json
++++ b/pkgs/servers/nextcloud/packages/24.json
+@@ -130,9 +130,9 @@
+     ]
+   },
+   "notify_push": {
+-    "sha256": "1raxkzdcd9mixg30ifv22lzf10j47n79n05yqbf6mjagrgj0rr7f",
+-    "url": "https://github.com/nextcloud/notify_push/releases/download/v0.5.0/notify_push.tar.gz",
+-    "version": "0.5.0",
++    "sha256": "1vfa68spnyfivcx0vp49mimf5xg7hsxnifd06imd1c0mw3nlfm4p",
++    "url": "https://github.com/nextcloud-releases/notify_push/releases/download/v0.6.0/notify_push-v0.6.0.tar.gz",
++    "version": "0.6.0",
+     "description": "Push update support for desktop app.\n\nOnce the app is installed, the push binary needs to be setup. You can either use the setup wizard with `occ notify_push:setup` or see the [README](http://github.com/nextcloud/notify_push) for detailed setup instructions",
+     "homepage": "",
+     "licenses": [
+diff --git a/pkgs/servers/nextcloud/packages/25.json b/pkgs/servers/nextcloud/packages/25.json
+index 60282475f0fd..b0c271b54f19 100644
+--- a/pkgs/servers/nextcloud/packages/25.json
++++ b/pkgs/servers/nextcloud/packages/25.json
+@@ -110,9 +110,9 @@
+     ]
+   },
+   "notify_push": {
+-    "sha256": "1raxkzdcd9mixg30ifv22lzf10j47n79n05yqbf6mjagrgj0rr7f",
+-    "url": "https://github.com/nextcloud/notify_push/releases/download/v0.5.0/notify_push.tar.gz",
+-    "version": "0.5.0",
++    "sha256": "1vfa68spnyfivcx0vp49mimf5xg7hsxnifd06imd1c0mw3nlfm4p",
++    "url": "https://github.com/nextcloud-releases/notify_push/releases/download/v0.6.0/notify_push-v0.6.0.tar.gz",
++    "version": "0.6.0",
+     "description": "Push update support for desktop app.\n\nOnce the app is installed, the push binary needs to be setup. You can either use the setup wizard with `occ notify_push:setup` or see the [README](http://github.com/nextcloud/notify_push) for detailed setup instructions",
+     "homepage": "",
+     "licenses": [
