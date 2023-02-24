@@ -1,17 +1,51 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: fix NIX_CFLAGS_COMPILE
+Subject: [PATCH 026/100] libX11: 1.8.3 -> 1.8.4
 Date: Fri, 24 Feb 2023 07:29:48 +0000
-Message-ID: <217905.c1442936919@nixpkgs.nixlore.dev>
-In-Reply-To: <217905@nixpkgs.nixlore.dev>
-References: <217905@nixpkgs.nixlore.dev>
+Message-ID: <217980.patch.a57fd65b7bd0@nixpkgs.nixlore.dev>
+In-Reply-To: <217980@nixpkgs.nixlore.dev>
+References: <217980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217905#issuecomment-1442936919
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217980/commits/a57fd65b7bd074e5fe19f95e8d58a0ed6ea1867d
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to me like a bug in how env is parsed. @Artturin do you have an idea? Or am I missing something here?
+---
+ pkgs/servers/x11/xorg/default.nix   | 6 +++---
+ pkgs/servers/x11/xorg/tarballs.list | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Also, should go to staging
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index c7aa09f7033f..41bc0609c91a 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -892,11 +892,11 @@ self: with self; {
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   libX11 = callPackage ({ stdenv, pkg-config, fetchurl, xorgproto, libpthreadstubs, libxcb, xtrans }: stdenv.mkDerivation {
+     pname = "libX11";
+-    version = "1.8.3";
++    version = "1.8.4";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = "mirror://xorg/individual/lib/libX11-1.8.3.tar.xz";
+-      sha256 = "1gc5cnfys48m1y9y1cidph89fww5c209qff93phbidh68346a5g3";
++      url = "mirror://xorg/individual/lib/libX11-1.8.4.tar.xz";
++      sha256 = "sha256-yaKHpa76mATOPPr89Rb+lu0/fo5FwOLuWehMhnV99Rg=";
+     };
+     hardeningDisable = [ "bindnow" "relro" ];
+     strictDeps = true;
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index fbf70b14ac40..f5d004fd0f65 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -174,7 +174,7 @@ mirror://xorg/individual/lib/libICE-1.0.10.tar.bz2
+ mirror://xorg/individual/lib/libpciaccess-0.16.tar.bz2
+ mirror://xorg/individual/lib/libSM-1.2.3.tar.bz2
+ mirror://xorg/individual/lib/libWindowsWM-1.0.1.tar.bz2
+-mirror://xorg/individual/lib/libX11-1.8.3.tar.xz
++mirror://xorg/individual/lib/libX11-1.8.4.tar.xz
+ mirror://xorg/individual/lib/libXau-1.0.9.tar.bz2
+ mirror://xorg/individual/lib/libXaw-1.0.14.tar.bz2
+ mirror://xorg/individual/lib/libxcb-1.14.tar.xz
