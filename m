@@ -1,47 +1,27 @@
-From: "Henri Rosten" <henri.rosten@unikie.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dav1d: 1.0.0 -> 1.1.0
-Date: Fri, 24 Feb 2023 11:16:09 +0000
-Message-ID: <218004.patch.4040da1900d3@nixpkgs.nixlore.dev>
-In-Reply-To: <218004@nixpkgs.nixlore.dev>
-References: <218004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] betterbird: init at 102.8.0-bb30
+Date: Fri, 24 Feb 2023 11:18:51 +0000
+Message-ID: <217930.rc1116849905@nixpkgs.nixlore.dev>
+In-Reply-To: <217930.rc1116845059@nixpkgs.nixlore.dev>
+References: <217930@nixpkgs.nixlore.dev> <217930.rc1116845059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218004/commits/4040da1900d3c7c6e3a273a2b6fa94fdeb2dfe55
-X-GitHub-Login: henrirosten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217930#discussion_r1116849905
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Henri Rosten <henri.rosten@unikie.com>
----
- pkgs/development/libraries/dav1d/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -546,19 +546,9 @@ buildStdenv.mkDerivation ({
+> [...]
+> -    inherit ffmpegSupport;
+> -    inherit gssSupport;
+> -    inherit tests;
+> -    inherit gtk3;
+> -    inherit wasiSysRoot;
+> +    inherit version application binaryName extraPatches tests updateScript;
+> +    inherit alsaSupport ffmpegSupport gssSupport jackSupport pipewireSupport sndioSupport;
+> +    inherit gtk3 nspr wasiSysRoot;
 
-diff --git a/pkgs/development/libraries/dav1d/default.nix b/pkgs/development/libraries/dav1d/default.nix
-index 180480985ac7..54bd9a1095be 100644
---- a/pkgs/development/libraries/dav1d/default.nix
-+++ b/pkgs/development/libraries/dav1d/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitLab
-+{ lib, stdenv, fetchFromGitHub
- , meson, ninja, nasm, pkg-config
- , xxHash
- , withTools ? false # "dav1d" binary
-@@ -10,14 +10,13 @@ assert useVulkan -> withExamples;
- 
- stdenv.mkDerivation rec {
-   pname = "dav1d";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
--  src = fetchFromGitLab {
--    domain = "code.videolan.org";
-+  src = fetchFromGitHub {
-     owner = "videolan";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-RVr7NFVxY+6MBD8NV7eMW8TEWuCgcfqpula1o1VZe0o=";
-+    hash = "sha256-1k6TsaXI9nwrBXTj3hncblkQuN/bvDudWDCsx4E4iwY=";
-   };
- 
-   nativeBuildInputs = [ meson ninja nasm pkg-config ];
+In which case I would like to postpone the reformatting altogether.
