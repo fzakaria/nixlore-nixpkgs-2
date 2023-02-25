@@ -1,41 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_008/100]_pango:_1.50.12_=E2=86=92_1.50.13?=
-Date: Sat, 25 Feb 2023 02:57:28 +0000
-Message-ID: <218143.patch.58e81cd39cc8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_009/100]_python3.pkgs.pygobject3:_3.42.2_=E2=86=92_3.43.?= =?utf-8?q?1?=
+Date: Sat, 25 Feb 2023 02:57:29 +0000
+Message-ID: <218143.patch.297dedf24964@nixpkgs.nixlore.dev>
 In-Reply-To: <218143@nixpkgs.nixlore.dev>
 References: <218143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218143/commits/58e81cd39cc8763b0fae9decb9aa5e47822ab5fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218143/commits/297dedf249649cdce5ca57cfa63c8e5f019a0976
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/pango/-/compare/1.50.12...1.50.13
+https://gitlab.gnome.org/GNOME/pygobject/-/compare/3.42.2...3.43.1
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/pango/default.nix | 4 ++--
+ pkgs/development/python-modules/pygobject/3.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
-index 50e2d5736ff0..bedc4f5c747f 100644
---- a/pkgs/development/libraries/pango/default.nix
-+++ b/pkgs/development/libraries/pango/default.nix
-@@ -23,13 +23,13 @@
+diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
+index 893fd1e64564..2d74b75dd183 100644
+--- a/pkgs/development/python-modules/pygobject/3.nix
++++ b/pkgs/development/python-modules/pygobject/3.nix
+@@ -17,7 +17,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "pango";
--  version = "1.50.12";
-+  version = "1.50.13";
+ buildPythonPackage rec {
+   pname = "pygobject";
+-  version = "3.42.2";
++  version = "3.43.1";
  
-   outputs = [ "bin" "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
+   outputs = [ "out" "dev" ];
+ 
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "yu+W0nu+eSpr6ScnxzRo2DKxPaV8gHHvebnfae4Fj+M=";
-+    sha256 = "XNz212HSaj65QStssGmzK9HZsHq/EWMhFn2UwhiSmf0=";
+-    sha256 = "rehpXipwc4Sd0DFtMdhyjhXh4Lxx2f9tHAnoa+UryVc=";
++    sha256 = "55ImenkMC5kJkru8QUmIy5apXAotSBQ2Xn9WzfqN9hM=";
    };
  
    depsBuildBuild = [
