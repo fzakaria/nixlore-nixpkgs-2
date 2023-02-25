@@ -1,21 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] python310Packages.napari: add missing inputs
-Date: Sat, 25 Feb 2023 11:27:00 +0000
-Message-ID: <218077.r1314488106@nixpkgs.nixlore.dev>
-In-Reply-To: <218077@nixpkgs.nixlore.dev>
-References: <218077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] depend on mesa less
+Date: Sat, 25 Feb 2023 11:27:07 +0000
+Message-ID: <218058.c1445060209@nixpkgs.nixlore.dev>
+In-Reply-To: <218058@nixpkgs.nixlore.dev>
+References: <218058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218077#pullrequestreview-1314488106
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218058#issuecomment-1445060209
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`❯ nix run github:fabaff/nixpkgs/napari-fix#napari` works ✅ 
-
-@fabaff thank you for doing this, the package is kind of heavy on the dependencies...
-
-Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
+I'm thinking it might show some code not being compiled.
