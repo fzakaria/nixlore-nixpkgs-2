@@ -1,53 +1,35 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [22.11] nomad_1_2: 1.2.14 -> 1.2.16, nomad_1_3: 1.3.7 -> 1.3.9, nomad_1_4: 1.4.2 -> 1.4.4
-Date: Sat, 25 Feb 2023 09:43:31 +0000
-Message-ID: <218199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nomad_1_2: 1.2.14 -> 1.2.15
+Date: Sat, 25 Feb 2023 09:43:32 +0000
+Message-ID: <218199.patch.9d2cd0b740eb@nixpkgs.nixlore.dev>
+In-Reply-To: <218199@nixpkgs.nixlore.dev>
+References: <218199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218199/commits/9d2cd0b740eb4411d4069a85311c4f7cd4fa1ba3
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes https://github.com/advisories/GHSA-w479-w22g-cffh.
-https://discuss.hashicorp.com/t/hcsec-2023-05-nomad-client-vulnerable-to-decompression-bombs-in-artifact-block/50292
-
-Cherry-picked #202427 (without the change of the default `nomad`), #202650 and #216537.
-
-#216537 could not be cherry-picked due to structural changes in the package organization and the absence of `buildGo120Module` in 22.11. The packages still build fine with Go 1.19 and test succeeds.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review pr 218199` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- nomad
-- nomad_1_2
-- nomad_1_4
-
+https://github.com/hashicorp/nomad/releases/tag/v1.2.15
+(cherry picked from commit 3c95f2c96802eca4f32c685ac06d1e2c7a771a32)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218199
-base-commit: 51992e323a0e46a38ee36c3de7ff6d5755f0786c
+ pkgs/applications/networking/cluster/nomad/1.2.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/nomad/1.2.nix b/pkgs/applications/networking/cluster/nomad/1.2.nix
+index c0d0855bc17f..e53854e95d23 100644
+--- a/pkgs/applications/networking/cluster/nomad/1.2.nix
++++ b/pkgs/applications/networking/cluster/nomad/1.2.nix
+@@ -4,7 +4,7 @@
+ 
+ callPackage ./generic.nix {
+   inherit buildGoModule;
+-  version = "1.2.14";
+-  sha256 = "sha256-BEbRXakMbgE44z1NOGThUuT1FukFUc1cnPkV5PXAY+4=";
+-  vendorSha256 = "sha256-bOJ/qlvY3NHlR9C08vwfVn4Z/bSH15EPs3vvq78JoKs=";
++  version = "1.2.15";
++  sha256 = "sha256-p9yRjSapQAhuHv+slUmYI25bUb1N1A7LBiJOdk1++iI=";
++  vendorSha256 = "sha256-6d3tE337zVAIkzQzAnV2Ya5xwwhuzmKgtPUJcJ9HRto=";
+ }
