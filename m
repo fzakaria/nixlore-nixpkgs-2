@@ -1,23 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Build Electron from source
-Date: Sat, 25 Feb 2023 18:45:14 +0000
-Message-ID: <207766.c1445179700@nixpkgs.nixlore.dev>
+Date: Sat, 25 Feb 2023 18:46:21 +0000
+Message-ID: <207766.rc1117962049@nixpkgs.nixlore.dev>
 In-Reply-To: <207766@nixpkgs.nixlore.dev>
 References: <207766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207766#issuecomment-1445179700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207766#discussion_r1117962049
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't thing we should be messing with `electron` packages at this stage.
+> diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
+> @@ -1,171 +1,96 @@
+> [...]
+> -  mkElectron = import ./generic.nix args;
+> +  info = lib.importJSON ./info.json;
+>  in
+> -rec {
+>  
+> -  electron = electron_23;
+> +(chromium.override { channel = "electron_23"; }).mkDerivation (base: rec {
+> +  name = "electron";
 
-What makes you think that? Shouldn't the output be the same? Why shouldn't it be?
-
-
-
-> And only after testing we can rename `electron` to `electron-bin` and alias `electron-oss` to `electron` in another PR.
-
-If the from source build works as expected we can just delete the bin variant. Or for which usecase do we need both?
+```suggestion
+  pname = "electron";
+```
