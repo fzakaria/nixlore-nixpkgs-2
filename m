@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systeroid: init at 0.1.1
-Date: Sat, 25 Feb 2023 13:36:37 +0000
-Message-ID: <173806.c1445122030@nixpkgs.nixlore.dev>
-In-Reply-To: <173806@nixpkgs.nixlore.dev>
-References: <173806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/avahi: add denyInterfaces option
+Date: Sat, 25 Feb 2023 18:01:55 +0000
+Message-ID: <173697.c1445170938@nixpkgs.nixlore.dev>
+In-Reply-To: <173697@nixpkgs.nixlore.dev>
+References: <173697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173806#issuecomment-1445122030
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173697#issuecomment-1445170938
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why these version overrides inside `linux-doc`?  Removing them would fix the builds of these two packages in current `staging-next` (PR #216499)  Failure on Hydra: https://hydra.nixos.org/build/210096444
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1871
