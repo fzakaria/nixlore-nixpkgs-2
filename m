@@ -1,41 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_021/100]_gnome-desktop:_43.2_=E2=86=92_44.beta?=
-Date: Sat, 25 Feb 2023 02:57:41 +0000
-Message-ID: <218143.patch.970970308a6d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_022/100]_gnome.adwaita-icon-theme:_43_=E2=86=92_44.beta?=
+Date: Sat, 25 Feb 2023 02:57:42 +0000
+Message-ID: <218143.patch.5d67de42cfd2@nixpkgs.nixlore.dev>
 In-Reply-To: <218143@nixpkgs.nixlore.dev>
 References: <218143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218143/commits/970970308a6d1cc6d7041e88a885cd565b381e80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218143/commits/5d67de42cfd2ba35bc7dc3004b2c25df37062637
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-desktop/-/compare/43.2...44.beta
+https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/compare/43...44.beta
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/gnome-desktop/default.nix | 4 ++--
+ pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gnome-desktop/default.nix b/pkgs/development/libraries/gnome-desktop/default.nix
-index 0cf7afd41e87..f5b5cf195485 100644
---- a/pkgs/development/libraries/gnome-desktop/default.nix
-+++ b/pkgs/development/libraries/gnome-desktop/default.nix
-@@ -27,13 +27,13 @@
+diff --git a/pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix b/pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix
+index 069d1d6040c4..ca1a08b7d74c 100644
+--- a/pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix
++++ b/pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix
+@@ -12,11 +12,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-desktop";
--  version = "43.2";
+   pname = "adwaita-icon-theme";
+-  version = "43";
 +  version = "44.beta";
  
-   outputs = [ "out" "dev" "devdoc" ];
- 
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-desktop/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-oLmrINKKY99s5+keq7Xjr4ZjC/UitaiZfASXG9VR1zA=";
-+    sha256 = "sha256-Km93B82bnMdzW7ryxbTFz4BZbvn0WxS7Nddt5H0a3kU=";
+     url = "mirror://gnome/sources/adwaita-icon-theme/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "LjrHfTKmqlVUFV3zfo8KDdVPxaZf1yHojVBflw2jLsY=";
++    sha256 = "dyoVbuViRNbVa3b3DPxubkpGZqtIwjS3w+laYmo5qNY=";
    };
  
-   patches = lib.optionals stdenv.isLinux [
+   nativeBuildInputs = [
