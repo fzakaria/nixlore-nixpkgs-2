@@ -1,68 +1,66 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_097/100]_folks:_0.15.5_=E2=86=92_0.15.6?=
-Date: Sat, 25 Feb 2023 02:58:57 +0000
-Message-ID: <218143.patch.c8dbf99619c4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_098/100]_gnome.gdm:_43.0_=E2=86=92_44.rc?=
+Date: Sat, 25 Feb 2023 02:58:58 +0000
+Message-ID: <218143.patch.cc6084e9e33a@nixpkgs.nixlore.dev>
 In-Reply-To: <218143@nixpkgs.nixlore.dev>
 References: <218143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218143/commits/c8dbf99619c4b80b72ff9c85d047f2b21a6f22aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218143/commits/cc6084e9e33ad7c1457249dd31cea5a63f1a1497
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/folks/-/compare/0.15.5...0.15.6
+https://gitlab.gnome.org/GNOME/gdm/-/compare/43.0...44.rc
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/folks/default.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+ pkgs/desktops/gnome/core/gdm/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/folks/default.nix b/pkgs/development/libraries/folks/default.nix
-index 57e90cd87f07..b3c6f0a59156 100644
---- a/pkgs/development/libraries/folks/default.nix
-+++ b/pkgs/development/libraries/folks/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , lib
- , fetchurl
--, fetchpatch
- , pkg-config
+diff --git a/pkgs/desktops/gnome/core/gdm/default.nix b/pkgs/desktops/gnome/core/gdm/default.nix
+index a2265387e1ef..21827476bfa9 100644
+--- a/pkgs/desktops/gnome/core/gdm/default.nix
++++ b/pkgs/desktops/gnome/core/gdm/default.nix
+@@ -4,7 +4,6 @@
+ , substituteAll
  , meson
  , ninja
-@@ -28,23 +27,15 @@
+-, python3
+ , rsync
+ , pkg-config
+ , glib
+@@ -44,13 +43,13 @@ in
  
  stdenv.mkDerivation rec {
-   pname = "folks";
--  version = "0.15.5";
-+  version = "0.15.6";
+   pname = "gdm";
+-  version = "43.0";
++  version = "44.rc";
  
-   outputs = [ "out" "dev" "devdoc" ];
+   outputs = [ "out" "dev" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "D/+KiWMwzYKu5FmDJPflQciE0DN1NiEnI7S+s4x1kIY=";
-+    sha256 = "yGZjDFU/Kc6b4cemAmfLQICmvM9LjVUdxMfmI02EAkg=";
+     url = "mirror://gnome/sources/gdm/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "lNcNbtffWfp/3k/QL+0RaFk6itzhD87hE8FI1Ss5IpQ=";
++    sha256 = "dxa9nkOVb4EpmZvdaLNs5ucCS8RHlFpYN2A4LTtSdok=";
    };
  
--  patches = [
--    # Do not check for unneeded GTK dependency.
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/folks/-/commit/686d58fb2454e5038bb951423245ed8c2d4b5cf6.patch";
--      sha256 = "0ydafVKhSrkHZK8bitPF5mNDTG5GrixGzBgBLNzLuXQ=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     gettext
+   mesonFlags = [
+@@ -71,7 +70,6 @@ stdenv.mkDerivation rec {
+     meson
+     ninja
+     pkg-config
+-    python3
+     rsync
      gobject-introspection
-@@ -117,7 +108,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "A library that aggregates people from multiple sources to create metacontacts";
-     homepage = "https://wiki.gnome.org/Projects/Folks";
--    license = licenses.lgpl2Plus;
-+    license = licenses.lgpl21Plus;
-     maintainers = teams.gnome.members;
-     platforms = platforms.unix;
-   };
+   ];
+@@ -126,8 +124,6 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postPatch = ''
+-    patchShebangs build-aux/meson_post_install.py
+-
+     # Upstream checks some common paths to find an `X` binary. We already know it.
+     echo #!/bin/sh > build-aux/find-x-server.sh
+     echo "echo ${lib.getBin xorg.xorgserver}/bin/X" >> build-aux/find-x-server.sh
