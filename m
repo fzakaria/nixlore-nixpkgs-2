@@ -1,98 +1,37 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] antlr2: remove
-Date: Sat, 25 Feb 2023 13:50:39 +0000
-Message-ID: <218250.patch.bd9cfc9f6c5b@nixpkgs.nixlore.dev>
-In-Reply-To: <218250@nixpkgs.nixlore.dev>
-References: <218250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sslsplit: fix build with openssl_3
+Date: Sat, 25 Feb 2023 13:54:19 +0000
+Message-ID: <218251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218250/commits/bd9cfc9f6c5bb1e4bd02c52a4b610b1fb5c34bfb
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218251
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/antlr/2.7.7-fixes.patch     | 26 -------------------
- .../development/tools/parsing/antlr/2.7.7.nix | 26 -------------------
- pkgs/top-level/all-packages.nix               |  1 -
- 3 files changed, 53 deletions(-)
- delete mode 100644 pkgs/development/tools/parsing/antlr/2.7.7-fixes.patch
- delete mode 100644 pkgs/development/tools/parsing/antlr/2.7.7.nix
+###### Description of changes
 
-diff --git a/pkgs/development/tools/parsing/antlr/2.7.7-fixes.patch b/pkgs/development/tools/parsing/antlr/2.7.7-fixes.patch
-deleted file mode 100644
-index a71b7718e3bf..000000000000
---- a/pkgs/development/tools/parsing/antlr/2.7.7-fixes.patch
-+++ /dev/null
-@@ -1,26 +0,0 @@
--diff --git a/lib/cpp/antlr/CharScanner.hpp b/lib/cpp/antlr/CharScanner.hpp
--index 8a97e97..1835a3e 100644
----- a/lib/cpp/antlr/CharScanner.hpp
--+++ b/lib/cpp/antlr/CharScanner.hpp
--@@ -11,6 +11,8 @@
-- #include <antlr/config.hpp>
-- 
-- #include <map>
--+#include <cstdio>
--+#include <cstring>
-- 
-- #ifdef HAS_NOT_CCTYPE_H
-- #include <ctype.h>
--diff --git a/scripts/config.make.in b/scripts/config.make.in
--index c23dd5c..6057309 100644
----- a/scripts/config.make.in
--+++ b/scripts/config.make.in
--@@ -38,7 +38,7 @@ MAKEOVERRIDES := $(patsubst SUBDIRS=%,,$(MAKEOVERRIDES))
-- all clean distclean test install force-target clean-target :: 
-- 	@dirs="$(SUBDIRS)" ; \
-- 	test -z "$${dirs}" && { \
---		dirs=`/bin/ls` ; \
--+		dirs=`ls` ; \
--   } ; \
-- 	for d in . $${dirs} ; do \
-- 		case $${d} in \
-diff --git a/pkgs/development/tools/parsing/antlr/2.7.7.nix b/pkgs/development/tools/parsing/antlr/2.7.7.nix
-deleted file mode 100644
-index b7437d70bf80..000000000000
---- a/pkgs/development/tools/parsing/antlr/2.7.7.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{ lib, stdenv, fetchurl, jdk }:
--
--stdenv.mkDerivation rec {
--  pname = "antlr";
--  version = "2.7.7";
--  src = fetchurl {
--    url = "https://www.antlr2.org/download/antlr-${version}.tar.gz";
--    sha256 = "1ffvcwdw73id0dk6pj2mlxjvbg0662qacx4ylayqcxgg381fnfl5";
--  };
--  patches = [ ./2.7.7-fixes.patch ];
--  buildInputs = [ jdk ];
--
--  meta = with lib; {
--    description = "Powerful parser generator";
--    longDescription = ''
--      ANTLR (ANother Tool for Language Recognition) is a powerful parser
--      generator for reading, processing, executing, or translating structured
--      text or binary files. It's widely used to build languages, tools, and
--      frameworks. From a grammar, ANTLR generates a parser that can build and
--      walk parse trees.
--    '';
--    homepage = "https://www.antlr.org/";
--    license = licenses.bsd3;
--    platforms = platforms.unix;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 38a80f7eff43..53de1472eec7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17120,7 +17120,6 @@ with pkgs;
- 
-   ansible-lint = with python3.pkgs; toPythonApplication ansible-lint;
- 
--  antlr2 = callPackage ../development/tools/parsing/antlr/2.7.7.nix { };
-   antlr3_4 = callPackage ../development/tools/parsing/antlr/3.4.nix { };
-   antlr3_5 = callPackage ../development/tools/parsing/antlr/3.5.nix { };
-   antlr3 = antlr3_5;
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218251
+base-commit: e897e754a0184f12110561247a4650d1778396ce
