@@ -1,45 +1,66 @@
 From: "Rahul Butani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mkDerivation: do not disable `separateDebugInfo` on LLVM stdenvs
-Date: Sat, 25 Feb 2023 18:47:18 +0000
-Message-ID: <218301.patch.d364ee8d13c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] firefox: remove the `separate-debug-info` workaround
+Date: Sat, 25 Feb 2023 18:47:19 +0000
+Message-ID: <218301.patch.45e58731b8ad@nixpkgs.nixlore.dev>
 In-Reply-To: <218301@nixpkgs.nixlore.dev>
 References: <218301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218301/commits/d364ee8d13c8889aa7a88c5ed87255915af8e45e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218301/commits/45e58731b8ad48d4ffc5c0086e98f4ab942efce1
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was disabled here: https://github.com/NixOS/nixpkgs/commit/b86e62d30d4635ef3294d9c1c308f9c8b0061045#diff-282a02cc3871874f16401347d8fadc90d59d7ab11f6a99eaa5173c3867e1a160
-
-h/t to @teh: https://github.com/NixOS/nixpkgs/commit/b86e62d30d4635ef3294d9c1c308f9c8b0061045#commitcomment-77916294
-for pointing out that the failure that @matthewbauer was
-seeing was caused by the `separate-debug-info.sh` `build-id` length
-requirement that #146275 will relax
-
-`lld` has had `--build-id` support dating back to LLVM4: https://reviews.llvm.org/D18091
-
-This predates every `llvmPackages_` version currently in nixpkgs (and
-certainly every version actually still used in `useLLVM` stdenvs) so
-with the previous commit (asking `ld` for sufficiently long SHA1 hashes)
-I think we can safely enable `separateDebugInfo` when using LLVM
-bintools.
+With the previous two commits, lld/LLVM stdenvs should now produce
+`build-id`s that satisify `separate-debug-info.sh`
 ---
- pkgs/stdenv/generic/make-derivation.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/browsers/firefox/common.nix    | 35 -------------------
+ 1 file changed, 35 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index d9672f62e3d3..46b22f337303 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -171,7 +171,7 @@ let
-   doCheck' = doCheck && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-   doInstallCheck' = doInstallCheck && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 948b32172489..b1f79cd4627e 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -500,41 +500,6 @@ buildStdenv.mkDerivation ({
+     gappsWrapperArgs+=(--argv0 "$out/bin/.${binaryName}-wrapped")
+   '';
  
--  separateDebugInfo' = separateDebugInfo && stdenv.hostPlatform.isLinux && !(stdenv.hostPlatform.useLLVM or false);
-+  separateDebugInfo' = separateDebugInfo && stdenv.hostPlatform.isLinux;
-   outputs' = outputs ++ lib.optional separateDebugInfo' "debug";
- 
-   # Turn a derivation into its outPath without a string context attached.
+-  # Workaround: The separateDebugInfo hook skips artifacts whose build ID's length is not 40.
+-  # But we got 16-length build ID here. The function body is mainly copied from pkgs/build-support/setup-hooks/separate-debug-info.sh
+-  # Remove it when https://github.com/NixOS/nixpkgs/pull/146275 is merged.
+-  preFixup = lib.optionalString enableDebugSymbols ''
+-    _separateDebugInfo() {
+-        [ -e "$prefix" ] || return 0
+-
+-        local dst="''${debug:-$out}"
+-        if [ "$prefix" = "$dst" ]; then return 0; fi
+-
+-        dst="$dst/lib/debug/.build-id"
+-
+-        # Find executables and dynamic libraries.
+-        local i
+-        while IFS= read -r -d $'\0' i; do
+-            if ! isELF "$i"; then continue; fi
+-
+-            # Extract the Build ID. FIXME: there's probably a cleaner way.
+-            local id="$($READELF -n "$i" | sed 's/.*Build ID: \([0-9a-f]*\).*/\1/; t; d')"
+-            if [[ -z "$id" ]]; then
+-                echo "could not find build ID of $i, skipping" >&2
+-                continue
+-            fi
+-
+-            # Extract the debug info.
+-            echo "separating debug info from $i (build ID $id)"
+-            mkdir -p "$dst/''${id:0:2}"
+-            $OBJCOPY --only-keep-debug "$i" "$dst/''${id:0:2}/''${id:2}.debug"
+-
+-            # Also a create a symlink <original-name>.debug.
+-            ln -sfn ".build-id/''${id:0:2}/''${id:2}.debug" "$dst/../$(basename "$i")"
+-        done < <(find "$prefix" -type f -print0)
+-    }
+-  '';
+-
+   postFixup = lib.optionalString crashreporterSupport ''
+     patchelf --add-rpath "${lib.makeLibraryPath [ curl ]}" $out/lib/${binaryName}/crashreporter
+   '';
