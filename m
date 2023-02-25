@@ -1,42 +1,139 @@
-From: "kayhide" <kayhide@users.noreply.github.com>
+From: "Hideaki Kawai" <kayhide@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] xcrysden: 1.6.2
-Date: Sat, 25 Feb 2023 12:36:51 +0000
-Message-ID: <218239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] xcrysden: init at 1.6.2
+Date: Sat, 25 Feb 2023 12:36:52 +0000
+Message-ID: <218239.patch.153e5f04decb@nixpkgs.nixlore.dev>
+In-Reply-To: <218239@nixpkgs.nixlore.dev>
+References: <218239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218239/commits/153e5f04decbbc9f6012caac5786de71c67c6ad0
 X-GitHub-Login: kayhide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add a package of XCrySDen
-
-http://www.xcrysden.org/XCrySDen.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218239
-base-commit: 59ec9033cbf7b4fb1500adf1c31175382b2f2938
+ .../science/chemistry/xcrysden/default.nix    | 100 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 102 insertions(+)
+ create mode 100644 pkgs/applications/science/chemistry/xcrysden/default.nix
+
+diff --git a/pkgs/applications/science/chemistry/xcrysden/default.nix b/pkgs/applications/science/chemistry/xcrysden/default.nix
+new file mode 100644
+index 000000000000..9457a9b1b1f1
+--- /dev/null
++++ b/pkgs/applications/science/chemistry/xcrysden/default.nix
+@@ -0,0 +1,100 @@
++{ lib
++, fetchurl
++, fftw
++, gcc8Stdenv
++, gfortran
++, libGL
++, libGLU
++, tcl
++, tk
++, util-linux
++, libXmu
++}:
++
++let
++  bwidget = rec {
++    ver = "1.9.13";
++    tgz = "bwidget-${ver}.tar.gz";
++    src = fetchurl {
++      url = "mirror://sourceforge.net/projects/tcllib/files/BWidget/${ver}/${tgz}";
++      sha256 = "sha256-dtj0IoDnFgJCGG0SQ3lJgw6r1QCabBT059ug9mFAOoE=";
++    };
++  };
++
++  togl = tcl.mkTclDerivation rec {
++    pname = "togl";
++    version = "2.0";
++
++    src = fetchurl {
++      url = "https://sourceforge.net/projects/togl/files/Togl/${version}/Togl${version}-src.tar.gz";
++      sha256 = "sha256-t9SpC7rTrKYY1QXumef9j7BMgp9jIx3aI2D1V7o/dhA=";
++    };
++
++    postPatch = ''
++      sed -i "s|\".*/generic/tclInt.h\"|\"${tcl}/include/tclInt.h\"|" configure
++      sed -i "s|\".*/generic/tkInt.h\"|\"${tk.dev}/include/tkInt.h\"|" configure
++    '';
++
++    configureFlags = [
++      "--with-tcl=${tcl}/lib"
++      "--with-tk=${tk}/lib"
++    ];
++
++    buildInputs = [
++      tcl
++      tk.dev
++      libGL
++      xorg.libX11
++      xorg.libXmu
++    ];
++
++    postInstall = ''
++      ln -s $out/lib/Togl2.0/libTogl2.0.so $out/lib/libTogl.so
++    '';
++  };
++
++in
++
++
++gcc8Stdenv.mkDerivation rec {
++  pname = "xcrysden";
++  version = "1.6.2";
++
++  src = fetchurl {
++    url = "http://www.xcrysden.org/download/xcrysden-${version}.tar.gz";
++    sha256 = "sha256-gRc27lmL7BpbQn/RDk4GOjDdfK2ulqQ6ULNs6QpPUD8=";
++  };
++
++  buildInputs = [
++    fftw
++    gfortran
++    libGL
++    libGLU
++    tcl
++    tk.dev
++    togl
++    libXmu
++  ];
++
++  configurePhase = ''
++    # `bwidget` source code is required to build xcrysden.
++    # If it is not existing, the build script tries to download it and fails.
++    cp ${bwidget.src} external/src/${bwidget.tgz}
++
++    cp system/Make.sys-shared Make.sys
++  '';
++
++  buildPhase = ''
++    make all
++  '';
++
++  makeFlags = [ "prefix=$(out)" ];
++
++  meta = with lib; {
++    description = "Crystalline and molecular structure visualisation program";
++    homepage = "http://www.xcrysden.org/";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ kayhide ];
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 25c408635a47..74e7dbe421f9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37723,6 +37723,8 @@ with pkgs;
+ 
+   wxmacmolplt = callPackage ../applications/science/chemistry/wxmacmolplt { };
+ 
++  xcrysden = callPackage ../applications/science/chemistry/xcrysden { };
++
+   ### SCIENCE/GEOMETRY
+ 
+   antiprism = callPackage ../applications/science/geometry/antiprism { };
