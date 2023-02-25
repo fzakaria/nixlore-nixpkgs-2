@@ -1,67 +1,52 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_018/100]_tracker:_3.4.2_=E2=86=92_3.5.0.beta?=
-Date: Sat, 25 Feb 2023 02:57:38 +0000
-Message-ID: <218143.patch.a71df7fa5c53@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_019/100]_tracker-miners:_3.4.3_=E2=86=92_3.5.0.beta?=
+Date: Sat, 25 Feb 2023 02:57:39 +0000
+Message-ID: <218143.patch.362115f14968@nixpkgs.nixlore.dev>
 In-Reply-To: <218143@nixpkgs.nixlore.dev>
 References: <218143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218143/commits/a71df7fa5c537889699ae8cfca86aa8a8666ba68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218143/commits/362115f1496866d5cc69af5ab82e5017176e5030
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/tracker/-/compare/3.4.2...3.5.0.beta
+https://gitlab.gnome.org/GNOME/tracker-miners/-/compare/3.4.3...3.5.0.beta
 
-Vala API break!
+- Battery detector defaults to UPower.
+- Media extractor defaults to GStreamer.
+- Charset detection defaults to ICU.
+- libtracker-miner no longer a public library.
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/tracker/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/tracker-miners/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
-index 2cf6cdf7ddbd..b0d5022d5e11 100644
---- a/pkgs/development/libraries/tracker/default.nix
-+++ b/pkgs/development/libraries/tracker/default.nix
-@@ -9,6 +9,7 @@
- , gobject-introspection
- , buildPackages
- , withIntrospection ? stdenv.hostPlatform.emulatorAvailable buildPackages
-+, vala
- , python3
- , docbook-xsl-nons
- , docbook_xml_dtd_45
-@@ -31,13 +32,13 @@
+diff --git a/pkgs/development/libraries/tracker-miners/default.nix b/pkgs/development/libraries/tracker-miners/default.nix
+index 59aa84b9518a..3df13b3c3322 100644
+--- a/pkgs/development/libraries/tracker-miners/default.nix
++++ b/pkgs/development/libraries/tracker-miners/default.nix
+@@ -46,11 +46,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "tracker";
--  version = "3.4.2";
+   pname = "tracker-miners";
+-  version = "3.4.3";
 +  version = "3.5.0.beta";
- 
-   outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "Tm3xQqT3BIePypjrtaIkdQ5epUaqKqq6pyanNUC9FzE=";
-+    sha256 = "gMNtrSS6a0ATwKNy/mz7GrzprzLM5Xs1yV+lPq2LbY8=";
+-    sha256 = "jk85dkcmQbZI0PjyDeuuGxYpyltWC4YW4RfSnXVvvus=";
++    sha256 = "R4gpdKN9C1w+gl/rMftv6ifOLsIik9SpEfc3IC60aSY=";
    };
  
-   postPatch = ''
-@@ -64,6 +65,7 @@ stdenv.mkDerivation rec {
-     (python3.pythonForBuild.withPackages (p: [ p.pygobject3 ]))
-   ] ++ lib.optionals withIntrospection [
-     gobject-introspection
-+    vala
+   nativeBuildInputs = [
+@@ -116,6 +116,7 @@ stdenv.mkDerivation rec {
+     # to be safe due to the general state of the project
+     "-Dminer_rss=false"
+   ] ++ lib.optionals (!stdenv.isLinux) [
++    "-Dbattery_detection=none"
+     "-Dnetwork_manager=disabled"
+     "-Dsystemd_user_services=false"
    ];
- 
-   buildInputs = [
-@@ -88,6 +90,7 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     "-Ddocs=true"
-     (lib.mesonEnable "introspection" withIntrospection)
-+    (lib.mesonEnable "vapi" withIntrospection)
-     (lib.mesonBool "test_utils" withIntrospection)
-   ] ++ (
-     let
