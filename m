@@ -1,15 +1,23 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudnn: init 8.8.0; rewrite to assist maintainability
-Date: Sat, 25 Feb 2023 03:09:41 +0000
-Message-ID: <217363.c1444970649@nixpkgs.nixlore.dev>
-In-Reply-To: <217363@nixpkgs.nixlore.dev>
-References: <217363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magma: init 2.7.1; migrate to cudaPackages
+Date: Sat, 25 Feb 2023 03:56:32 +0000
+Message-ID: <217410.c1444980342@nixpkgs.nixlore.dev>
+In-Reply-To: <217410@nixpkgs.nixlore.dev>
+References: <217410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217363#issuecomment-1444970649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217410#issuecomment-1444980342
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, that was the result of a regex gone awry! Should be fixed now
+Result of `nixpkgs-review pr 217410` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- magma (magma-cuda ,magma_2_7_1)
+- magma-hip
+- magma_2_6_2
+- python310Packages.torchWithCuda
+- python310Packages.torchWithRocm
