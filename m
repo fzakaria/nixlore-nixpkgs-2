@@ -1,27 +1,31 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/options: Add more options to mkPackageOption
-Date: Sat, 25 Feb 2023 21:54:33 +0000
-Message-ID: <161084.rc1117984422@nixpkgs.nixlore.dev>
-In-Reply-To: <161084.rc1117968364@nixpkgs.nixlore.dev>
-References: <161084@nixpkgs.nixlore.dev> <161084.rc1117968364@nixpkgs.nixlore.dev>
+Date: Sat, 25 Feb 2023 22:01:29 +0000
+Message-ID: <161084.rc1117985084@nixpkgs.nixlore.dev>
+In-Reply-To: <161084.patch.6c13fc3a8fce@nixpkgs.nixlore.dev>
+References: <161084@nixpkgs.nixlore.dev> <161084.patch.6c13fc3a8fce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161084#discussion_r1117984422
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161084#discussion_r1117985084
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/lib/options.nix b/lib/options.nix
-> @@ -107,17 +110,20 @@ rec {
+> @@ -129,27 +141,51 @@ rec {
 > [...]
-> +     To include extra information in the description, pass `extraDescription`.
-> +     You can also pass an `example` value, either a literal string or an attribute path.
-> 
->       You can omit the default path if the name of the option is also attribute path in nixpkgs.
-> -
-> -     Type: mkPackageOption :: pkgs -> string -> { default :: [string]; example :: null | string | [string]; } -> option
-> +     If the package's name is the end of its attribute path, you can pass an attribute path as the name to use it as the default path.
-> +     Otherwise, a list passed as the name is the same as the last string in it.
+>      pkgs:
+>        # Name for the package, shown in option description
+>        name:
+> -      { default ? [ name ], example ? null }:
+> -      let default' = if !isList default then [ default ] else default;
+> +      {
+> +        # The attribute path where the default package is located
+> +        default ? if isList name then name else [ name ],
 
-Done
+this could be simpler with how `default'` is built, right?
+```suggestion
+        default ? name,
+```
+otherwise looks good.
