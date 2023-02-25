@@ -1,23 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python310Packages.slackclient: 3.19.5 -> 3.20.0
-Date: Sat, 25 Feb 2023 08:22:38 +0000
-Message-ID: <218056.c1445028782@nixpkgs.nixlore.dev>
+Date: Sat, 25 Feb 2023 08:23:04 +0000
+Message-ID: <218056.r1314470012@nixpkgs.nixlore.dev>
 In-Reply-To: <218056@nixpkgs.nixlore.dev>
 References: <218056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218056#issuecomment-1445028782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218056#pullrequestreview-1314470012
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218056` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
+Change looks good to me.
 
-- errbot
-- home-assistant-component-tests.slack
-- opsdroid
-- python310Packages.slackclient
-- python311Packages.slackclient
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
