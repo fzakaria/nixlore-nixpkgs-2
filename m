@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mredaelli" <mredaelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-apitools: remove
-Date: Sat, 25 Feb 2023 14:21:03 +0000
-Message-ID: <218215.c1445129985@nixpkgs.nixlore.dev>
-In-Reply-To: <218215@nixpkgs.nixlore.dev>
-References: <218215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tickrs: 0.14.6 -> 0.14.8
+Date: Sat, 25 Feb 2023 14:21:58 +0000
+Message-ID: <218245.r1314527452@nixpkgs.nixlore.dev>
+In-Reply-To: <218245@nixpkgs.nixlore.dev>
+References: <218245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218215#issuecomment-1445129985
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218245#pullrequestreview-1314527452
+X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218215` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+seems to work
+
+Reviewed-by: mredaelli <mredaelli@users.noreply.github.com>
