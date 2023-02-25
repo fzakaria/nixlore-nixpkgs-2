@@ -1,19 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "diktomat" <diktomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_[staging]_ffmpeg:_ffmpeg=5F4_=E2=86=92_ffmpeg?= =?utf-8?q?=5F5?=
-Date: Sat, 25 Feb 2023 19:24:11 +0000
-Message-ID: <218309.c1445187102@nixpkgs.nixlore.dev>
-In-Reply-To: <218309@nixpkgs.nixlore.dev>
-References: <218309@nixpkgs.nixlore.dev>
+Subject: Re: `/etc/fish/nixos-env-preinit.fish` is run after fish-internal `config.fish`, destroying `$fish_function_path`
+Date: Sat, 25 Feb 2023 19:24:21 +0000
+Message-ID: <218306.c1445187124@nixpkgs.nixlore.dev>
+In-Reply-To: <218306@nixpkgs.nixlore.dev>
+References: <218306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218309#issuecomment-1445187102
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218306#issuecomment-1445187124
+X-GitHub-Login: diktomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Estimating rebuild amount by counting changed Hydra jobs (parallel=unset).
-    161 x86_64-darwin
-   2910 x86_64-linux
-```
+I'll do, thank you very much! (If you'd like to elaborate, why is this better? I never had the need for using posix scripts from inside fish before, so never researched foreign-env and babelfish..)
