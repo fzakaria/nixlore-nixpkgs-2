@@ -1,23 +1,19 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 1.12.0 -> 1.13.0
-Date: Sat, 25 Feb 2023 18:41:58 +0000
-Message-ID: <218289.r1314553269@nixpkgs.nixlore.dev>
-In-Reply-To: <218289@nixpkgs.nixlore.dev>
-References: <218289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-minimock: 3.0.10 -> 3.1.1
+Date: Sat, 25 Feb 2023 18:42:00 +0000
+Message-ID: <218110.c1445178987@nixpkgs.nixlore.dev>
+In-Reply-To: <218110@nixpkgs.nixlore.dev>
+References: <218110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218289#pullrequestreview-1314553269
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218110#issuecomment-1445178987
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 218289` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 218110` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- starship
-
-Reviewed-by: kilianar <kilianar@users.noreply.github.com>
+- go-minimock
