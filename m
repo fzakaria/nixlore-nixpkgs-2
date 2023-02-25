@@ -1,19 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Build Electron from source
-Date: Sat, 25 Feb 2023 19:14:07 +0000
-Message-ID: <207766.c1445185399@nixpkgs.nixlore.dev>
-In-Reply-To: <207766@nixpkgs.nixlore.dev>
-References: <207766@nixpkgs.nixlore.dev>
+Date: Sat, 25 Feb 2023 19:15:15 +0000
+Message-ID: <207766.rc1117964956@nixpkgs.nixlore.dev>
+In-Reply-To: <207766.rc1117962049@nixpkgs.nixlore.dev>
+References: <207766@nixpkgs.nixlore.dev> <207766.rc1117962049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207766#issuecomment-1445185399
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207766#discussion_r1117964956
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What makes you think that? Shouldn't the output be the same? Why shouldn't it be?
+> diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
+> @@ -1,171 +1,96 @@
+> [...]
+> -  mkElectron = import ./generic.nix args;
+> +  info = lib.importJSON ./info.json;
+>  in
+> -rec {
+>  
+> -  electron = electron_23;
+> +(chromium.override { channel = "electron_23"; }).mkDerivation (base: rec {
+> +  name = "electron";
 
-It's easier to review smaller non-intrusive changes first. Then doing the rest later.
-
-Most of the stuff in this PR is refactoring the existing electron packages which makes the whole review harder and takes away the focus from reviewing the important stuff.
+this is specific to chromium.mkDerivation
