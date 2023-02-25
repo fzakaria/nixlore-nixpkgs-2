@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.schema-salad: 8.4.20230127112827 -> 8.4.20230128170514
-Date: Sat, 25 Feb 2023 21:13:24 +0000
-Message-ID: <213849.c1445207643@nixpkgs.nixlore.dev>
+Date: Sat, 25 Feb 2023 21:14:20 +0000
+Message-ID: <213849.c1445207773@nixpkgs.nixlore.dev>
 In-Reply-To: <213849@nixpkgs.nixlore.dev>
 References: <213849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213849#issuecomment-1445207643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213849#issuecomment-1445207773
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.cwl-utils
+@ofborg build python310Packages.schema-salad python310Packages.schema-salad.passthru.tests
