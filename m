@@ -1,17 +1,15 @@
-From: "icewind1991" <icewind1991@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud fails code integrity check
-Date: Tue, 21 Feb 2023 16:17:05 +0000
-Message-ID: <192400.c1438752210@nixpkgs.nixlore.dev>
-In-Reply-To: <192400@nixpkgs.nixlore.dev>
-References: <192400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/documentation -> Fix issue #192479
+Date: Sat, 25 Feb 2023 17:47:32 +0000
+Message-ID: <192491.c1445168098@nixpkgs.nixlore.dev>
+In-Reply-To: <192491@nixpkgs.nixlore.dev>
+References: <192491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192400#issuecomment-1438752210
-X-GitHub-Login: icewind1991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192491#issuecomment-1445168098
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Starting with nc26 you can disable the behavior that is currently patched out by setting `NC_setup_create_db_user=false` during the setup. So we should be able to have the check pass with nc26.
-
-See https://github.com/nextcloud/server/pull/36428
+fixing a rendering error in third-party renderers by patching it here doesn't seem like a good idea to be honest. removing the `$` may also mess with rendering these blocks *properly* (including making the `$` unselectable) once that gets hooked up.
