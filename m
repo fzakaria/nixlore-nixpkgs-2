@@ -1,19 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint: 0.34.4 -> 0.34.5
-Date: Sat, 25 Feb 2023 12:35:12 +0000
-Message-ID: <217937.c1445106407@nixpkgs.nixlore.dev>
-In-Reply-To: <217937@nixpkgs.nixlore.dev>
-References: <217937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eget: 1.3.2 -> 1.3.3
+Date: Sat, 25 Feb 2023 13:12:21 +0000
+Message-ID: <218053.merged.1677330741@nixpkgs.nixlore.dev>
+In-Reply-To: <218053@nixpkgs.nixlore.dev>
+References: <218053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217937#issuecomment-1445106407
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218053
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217937` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- dprint
+Merged into master as 021e6215e18168e4b135a0cb51111e07058c7dd7.
