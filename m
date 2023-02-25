@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Build Electron from source
-Date: Sat, 25 Feb 2023 18:47:13 +0000
-Message-ID: <207766.rc1117962138@nixpkgs.nixlore.dev>
+Date: Sat, 25 Feb 2023 18:49:16 +0000
+Message-ID: <207766.rc1117962400@nixpkgs.nixlore.dev>
 In-Reply-To: <207766@nixpkgs.nixlore.dev>
 References: <207766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207766#discussion_r1117962138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207766#discussion_r1117962400
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
 > @@ -1,171 +1,96 @@
 > [...]
-> +    mv chromium-* src
-> +    sourceRoot=src
-> +  '' + (lib.concatStrings (lib.mapAttrsToList (path: dep: ''
-> +    mkdir -p ${builtins.dirOf path}; cp -r ${fetchFromGitHub dep} ${path}; chmod u+w -R ${path}
-> +  '') info.deps)) + ''
-> +    (
-> +      cd src/electron
-> +      export HOME=$NIX_BUILD_TOP/fake_home
+> -    armv7l-linux = "709b9eb958e9488f6375811041179556b9cd0b8fc1eab6b899ef4a89423f98b2";
+> -    aarch64-linux = "0f488ac9eeda2baa4c4e571fd75ac8e055dac9dcdf83051164232b1005a29224";
+> -    x86_64-linux = "7899bf391ae35e10d78a5da622e506dd4ae859cd8c18953cd2dc54f1a5e5225e";
+> -    x86_64-darwin = "751204887aa553c2a7811d3cb04d71e85359ccce2cf21d38e43eda24575ef4db";
+> -    aarch64-darwin = "8ea1a446b41413b97d83d2955a4800c5f7c9061662f78c3e8d96827741f8e211";
+> -    headers = "06s4z2hs9sbri4jsjrgybq0sn7rrx7zf3iwfg8da1wb6ahwqcd7w";
+> -  };
+> +  postFixup = " ";
 
-```suggestion
-      export HOME=$TMPDIR/fake_home
-```
-NIX_BUILD_TOP should be avoided
+Not sure what the proper way to clear this is. Maybe set to null?
