@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.spacy_models.*: add Croatian, Korean, Finnish and Ukrainian language models
-Date: Sat, 25 Feb 2023 13:52:52 +0000
-Message-ID: <215176.c1445124878@nixpkgs.nixlore.dev>
-In-Reply-To: <215176@nixpkgs.nixlore.dev>
-References: <215176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysstat: 12.6.1 -> 12.6.2
+Date: Sat, 25 Feb 2023 17:16:39 +0000
+Message-ID: <215258.c1445162285@nixpkgs.nixlore.dev>
+In-Reply-To: <215258@nixpkgs.nixlore.dev>
+References: <215258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215176#issuecomment-1445124878
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215258#issuecomment-1445162285
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1869
+@ofborg build i3blocks-gaps linuxPackages.zfs hw-probe
