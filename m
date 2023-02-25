@@ -1,28 +1,18 @@
-From: "ryota-ka" <ryota-ka@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yarn-berry: init at 3.4.1
-Date: Sat, 25 Feb 2023 04:22:50 +0000
-Message-ID: <214699.rc1117863444@nixpkgs.nixlore.dev>
-In-Reply-To: <214699.rc1096639913@nixpkgs.nixlore.dev>
-References: <214699@nixpkgs.nixlore.dev> <214699.rc1096639913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] playwright: 1.27.1 -> 1.31.1
+Date: Sat, 25 Feb 2023 14:00:09 +0000
+Message-ID: <214939.c1445126211@nixpkgs.nixlore.dev>
+In-Reply-To: <214939@nixpkgs.nixlore.dev>
+References: <214939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214699#discussion_r1117863444
-X-GitHub-Login: ryota-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214939#issuecomment-1445126211
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/yarn-berry/default.nix b/pkgs/development/tools/yarn-berry/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  dontConfigure = true;
-> +
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm 755 "$src/packages/yarnpkg-cli/bin/yarn.js" "$out/bin/yarn"
+I have removed `firefox` support (on Linux, see discussion above) and support for `darwin` altogether in two commits.
+If it turns out that playwright actually works on darwin with the upstream binaries, then I can easily delete the most recent commit [7c78304](https://github.com/NixOS/nixpkgs/pull/214939/commits/7c78304fc7b2864b5c85d88e7404ae72647f993b).
 
-@dotlambda I've pushed a commit so that we build it manually.
-Could you please take another look?
+@SuperSandro2000 :point_up:
