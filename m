@@ -1,25 +1,27 @@
-From: "evanrelf" <evanrelf@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: a4
-Date: Sat, 25 Feb 2023 21:31:56 +0000
-Message-ID: <218328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.praw: 7.6.1 -> 7.7.0
+Date: Sat, 25 Feb 2023 21:39:56 +0000
+Message-ID: <218327.c1445211857@nixpkgs.nixlore.dev>
+In-Reply-To: <218327@nixpkgs.nixlore.dev>
+References: <218327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218328
-X-GitHub-Login: evanrelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218327#issuecomment-1445211857
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 218327` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> A4 is a dynamic terminal window manager ... It is a partial rewrite of [dvtm](https://www.brain-dump.org/projects/dvtm/)
+  1 package failed to build:
 
-**Metadata**
+- python311Packages.sopel
 
-* homepage URL: https://a4term.com/
-* source URL: https://github.com/rpmohn/a4
-* license: mit
-* platforms: unix
+  5 packages built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/218328
+- giara
+- home-assistant-component-tests.reddit
+- python310Packages.praw
+- python310Packages.sopel
+- python311Packages.praw
