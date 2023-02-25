@@ -1,15 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add FaustXVI
-Date: Sat, 25 Feb 2023 18:35:40 +0000
-Message-ID: <217750.c1445177656@nixpkgs.nixlore.dev>
-In-Reply-To: <217750@nixpkgs.nixlore.dev>
-References: <217750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gossa: init at 0.2.2
+Date: Sat, 25 Feb 2023 18:50:12 +0000
+Message-ID: <217698.r1314554100@nixpkgs.nixlore.dev>
+In-Reply-To: <217698@nixpkgs.nixlore.dev>
+References: <217698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217750#issuecomment-1445177656
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217698#pullrequestreview-1314554100
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please add this commit in the PR you've mentioned, that way everything stays together nicely.
+Changes requested.
+
+Apparently the tests were failing because we can't run them in a sandboxed environment. Can you please replace your derivation with this [file](https://gist.github.com/azahi/72a4fe518a92cf7b718e6338c24e453c). I think I handled all issues in there.
