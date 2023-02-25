@@ -1,39 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.psygnal: 0.6.0 -> 0.8.1
-Date: Sat, 25 Feb 2023 16:21:55 +0000
-Message-ID: <218279.patch.9a4ce5b84022@nixpkgs.nixlore.dev>
-In-Reply-To: <218279@nixpkgs.nixlore.dev>
-References: <218279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] python310Packages.napari: add missing inputs
+Date: Sat, 25 Feb 2023 16:26:58 +0000
+Message-ID: <218077.merged.1677342418@nixpkgs.nixlore.dev>
+In-Reply-To: <218077@nixpkgs.nixlore.dev>
+References: <218077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218279/commits/9a4ce5b840228d4af99452b58d6f928b94dca87b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218077
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pyapp-kit/psygnal/blob/v0.8.1/CHANGELOG.md
----
- pkgs/development/python-modules/psygnal/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/psygnal/default.nix b/pkgs/development/python-modules/psygnal/default.nix
-index 7893ceade285..83e08324a737 100644
---- a/pkgs/development/python-modules/psygnal/default.nix
-+++ b/pkgs/development/python-modules/psygnal/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , hatch-vcs
- , hatchling
-+, mypy-extensions
- , numpy
- , pydantic
- , pytest-mypy-plugins
-@@ -34,6 +35,7 @@ buildPythonPackage rec {
-   ];
- 
-   propagatedBuildInputs = [
-+    mypy-extensions
-     typing-extensions
-   ];
- 
+Merged into master as 05a94d7d3860db84fad1d4219ebcb0c917a8368d.
