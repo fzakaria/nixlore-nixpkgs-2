@@ -1,12 +1,12 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell.packages.ghc94.gi-gtk: unbreak dependencies and package
-Date: Sat, 25 Feb 2023 18:13:36 +0000
-Message-ID: <205814.rc1117958028@nixpkgs.nixlore.dev>
+Date: Sat, 25 Feb 2023 18:33:54 +0000
+Message-ID: <205814.rc1117960626@nixpkgs.nixlore.dev>
 In-Reply-To: <205814.rc1111228657@nixpkgs.nixlore.dev>
 References: <205814@nixpkgs.nixlore.dev> <205814.rc1111228657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205814#discussion_r1117958028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205814#discussion_r1117960626
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  gi-glib = __CabalEagerPkgConfigWorkaround super.gi-glib;
 > +  gi-gmodule = __CabalEagerPkgConfigWorkaround (overrideCabal (drv: {libraryPkgconfigDepends = [pkgs.glib];}) super.gi-gmodule);
 
-That is easily fixed properly in cabal2nix.
+Done in bb62d57a851, you should be able to rebase and simplify this rebase.
