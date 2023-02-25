@@ -1,39 +1,44 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quickmu: fix for spice-client-glib-usb-acl-helper
-Date: Sat, 25 Feb 2023 08:13:09 +0000
-Message-ID: <218179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quickmu: fix for spice-client-glib-usb-acl-helper
+Date: Sat, 25 Feb 2023 08:13:10 +0000
+Message-ID: <218179.patch.355861a44799@nixpkgs.nixlore.dev>
+In-Reply-To: <218179@nixpkgs.nixlore.dev>
+References: <218179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218179/commits/355861a4479962ad6b23e8fe3cd5006b204deb90
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-spice-client-glib-usb-acl-helper in spice-gtk needs to be wrapped. When it's added to prefix the wrapper is not used. So put it in suffix instead.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218179
-base-commit: 672fa020dfce7725ff3595e6a29f1fe6c89ebc4f
+ pkgs/development/quickemu/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/quickemu/default.nix b/pkgs/development/quickemu/default.nix
+index 25cb3b4d7eb8..ccfc23913fe7 100644
+--- a/pkgs/development/quickemu/default.nix
++++ b/pkgs/development/quickemu/default.nix
+@@ -39,7 +39,6 @@ let
+     util-linux
+     unzip
+     socat
+-    spice-gtk
+     swtpm
+     wget
+     xdg-user-dirs
+@@ -75,8 +74,12 @@ stdenv.mkDerivation rec {
+ 
+     install -Dm755 -t "$out/bin" macrecovery quickemu quickget windowskey
+ 
++    # spice-gtk needs to be put in suffix so that when virtualisation.spiceUSBRedirection
++    # is enabled, the wrapped spice-client-glib-usb-acl-helper is used
+     for f in macrecovery quickget quickemu windowskey; do
+-      wrapProgram $out/bin/$f --prefix PATH : "${lib.makeBinPath runtimePaths}"
++      wrapProgram $out/bin/$f \
++        --prefix PATH : "${lib.makeBinPath runtimePaths}" \
++        --suffix PATH : "${lib.makeBinPath [ spice-gtk ]}"
+     done
+ 
+     runHook postInstall
