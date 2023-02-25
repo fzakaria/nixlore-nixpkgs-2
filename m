@@ -1,74 +1,64 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] python3Packages.tensorflow: add cudaCapabilities argument
-Date: Sat, 25 Feb 2023 14:54:07 +0000
-Message-ID: <218265.patch.cf7fb1d08f92@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] cudaPackages.nccl: respect cudaCapabilities
+Date: Sat, 25 Feb 2023 14:54:08 +0000
+Message-ID: <218265.patch.79397957e876@nixpkgs.nixlore.dev>
 In-Reply-To: <218265@nixpkgs.nixlore.dev>
 References: <218265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265/commits/cf7fb1d08f928f48725f15e595cbb84793278379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265/commits/79397957e876ef7fe6eccbcb58d23fb5c58f121c
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rearrange tensorflow to allow overriding cudaCapabilities.
-This is needed when debugging the tensorflow derivation
 ---
- pkgs/development/compilers/cudatoolkit/flags.nix       | 3 +--
- pkgs/development/python-modules/tensorflow/default.nix | 8 +++++---
- 2 files changed, 6 insertions(+), 5 deletions(-)
+ .../libraries/science/math/nccl/default.nix   | 28 ++++++++++---------
+ 1 file changed, 15 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/compilers/cudatoolkit/flags.nix b/pkgs/development/compilers/cudatoolkit/flags.nix
-index 8e1e54723b2e..9d7b7f884ad2 100644
---- a/pkgs/development/compilers/cudatoolkit/flags.nix
-+++ b/pkgs/development/compilers/cudatoolkit/flags.nix
-@@ -1,6 +1,6 @@
- { config
- , lib
--, cudatoolkit
-+, cudaVersion
- }:
- 
- # Type aliases
-@@ -13,7 +13,6 @@
- 
- let
-   inherit (lib) attrsets lists strings trivial versions;
--  cudaVersion = cudatoolkit.version;
- 
-   # Flags are determined based on your CUDA toolkit by default.  You may benefit
-   # from improved performance, reduced file size, or greater hardware suppport by
-diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-index f7d920c37221..f18a924c31fa 100644
---- a/pkgs/development/python-modules/tensorflow/default.nix
-+++ b/pkgs/development/python-modules/tensorflow/default.nix
-@@ -17,7 +17,9 @@
- # that in nix as well. It would make some things easier and less confusing, but
- # it would also make the default tensorflow package unfree. See
- # https://groups.google.com/a/tensorflow.org/forum/#!topic/developers/iRCt5m4qUz0
--, cudaSupport ? false, cudaPackages ? {}
-+, cudaSupport ? false
+diff --git a/pkgs/development/libraries/science/math/nccl/default.nix b/pkgs/development/libraries/science/math/nccl/default.nix
+index df76cda96b1d..c047961c6c00 100644
+--- a/pkgs/development/libraries/science/math/nccl/default.nix
++++ b/pkgs/development/libraries/science/math/nccl/default.nix
+@@ -1,8 +1,18 @@
+-{ lib, stdenv, fetchFromGitHub, which, cudaPackages, addOpenGLRunpath }:
++{ lib
++, backendStdenv
++, fetchFromGitHub
++, which
 +, cudaPackages ? { }
-+, cudaCapabilities ? cudaPackages.cudaFlags.cudaCapabilities
- , mklSupport ? false, mkl
- , tensorboardSupport ? true
- # XLA without CUDA is broken
-@@ -30,7 +32,7 @@
- }:
++, addOpenGLRunpath
++}:
  
- let
--  inherit (cudaPackages) cudatoolkit cudaFlags cudnn nccl;
-+  inherit (cudaPackages) cudatoolkit cudnn nccl;
- in
+ with cudaPackages;
  
- assert cudaSupport -> cudatoolkit != null
-@@ -301,7 +303,7 @@ let
-     TF_CUDA_PATHS = lib.optionalString cudaSupport "${cudatoolkit_joined},${cudnn},${nccl}";
-     GCC_HOST_COMPILER_PREFIX = lib.optionalString cudaSupport "${cudatoolkit_cc_joined}/bin";
-     GCC_HOST_COMPILER_PATH = lib.optionalString cudaSupport "${cudatoolkit_cc_joined}/bin/gcc";
--    TF_CUDA_COMPUTE_CAPABILITIES = builtins.concatStringsSep "," cudaFlags.cudaRealArches;
-+    TF_CUDA_COMPUTE_CAPABILITIES = lib.concatStringsSep "," cudaCapabilities;
+-stdenv.mkDerivation rec {
++let
++  # Output looks like "-gencode=arch=compute_86,code=sm_86 -gencode=arch=compute_86,code=compute_86"
++  gencode = lib.concatStringsSep " " cudaFlags.cudaGencode;
++in
++backendStdenv.mkDerivation rec {
+   name = "nccl-${version}-cuda-${cudaPackages.cudaMajorVersion}";
+   version = "2.16.5-1";
  
-     postPatch = ''
-       # bazel 3.3 should work just as well as bazel 3.1
+@@ -27,17 +37,9 @@ stdenv.mkDerivation rec {
+ 
+   preConfigure = ''
+     patchShebangs src/collectives/device/gen_rules.sh
+-  ''
+-  # We need NVCC to use a compatible backend compiler (we maintain a link to
+-  # that in `cudatoolkit.cc`). We ship NVCC with a setup-hook that *prepends*
+-  # the correct -ccbin to nvcc flags. NCCL's Makefile, however, appends another
+-  # -ccbin, which points at the host platform's compiler, coming from the
+-  # `stdenv`. Confer
+-  # https://github.com/NVIDIA/nccl/blob/f3d51667838f7542df8ea32ea4e144d812b3ed7c/makefiles/common.mk#L65
+-  # Since NVCC will use the last -ccbin on the command-line, we append the correct path again.
+-  # We hope it's a temporary solution
+-  + ''
+-    export NVCC_APPEND_FLAGS+=' --compiler-bindir=${cudatoolkit.cc}/bin'
++    makeFlagsArray+=(
++      "NVCC_GENCODE=${gencode}"
++    )
+   '';
+ 
+   makeFlags = [
