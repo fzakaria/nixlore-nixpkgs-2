@@ -1,19 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "catap" <catap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubports-click: init at 22-02-2023
-Date: Sat, 25 Feb 2023 13:28:24 +0000
-Message-ID: <218182.r1314521524@nixpkgs.nixlore.dev>
-In-Reply-To: <218182@nixpkgs.nixlore.dev>
-References: <218182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prl-tools: 18.1.1-53328 -> 18.2.0-53488
+Date: Sat, 25 Feb 2023 13:30:17 +0000
+Message-ID: <218206.r1314522457@nixpkgs.nixlore.dev>
+In-Reply-To: <218206@nixpkgs.nixlore.dev>
+References: <218206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218182#pullrequestreview-1314521524
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218206#pullrequestreview-1314522457
+X-GitHub-Login: catap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-For reference, I'll attach the `default.nix` that I based the earlier suggestions on, which seems to work just fine on my end.
-
-[default.nix.txt](https://github.com/NixOS/nixpkgs/files/10831252/default.nix.txt)
+Reviewed-by: catap <catap@users.noreply.github.com>
