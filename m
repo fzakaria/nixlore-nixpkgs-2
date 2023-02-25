@@ -1,39 +1,25 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] linux/hardened/patches/6.1: 6.1.12-hardened1 -> 6.1.14-hardened1
-Date: Sat, 25 Feb 2023 16:46:12 +0000
-Message-ID: <218282.patch.47ae09178b5d@nixpkgs.nixlore.dev>
-In-Reply-To: <218282@nixpkgs.nixlore.dev>
-References: <218282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.psygnal: 0.6.0 -> 0.8.1
+Date: Sat, 25 Feb 2023 16:46:48 +0000
+Message-ID: <218279.c1445156570@nixpkgs.nixlore.dev>
+In-Reply-To: <218279@nixpkgs.nixlore.dev>
+References: <218279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218282/commits/47ae09178b5d5369ac42b40d3f43cdf605075ac2
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218279#issuecomment-1445156570
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 218279` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 56b96a65f669..9cfcfdfe661f 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -52,11 +52,11 @@
-     "6.1": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-6.1.12-hardened1.patch",
--            "sha256": "0nz2gz7nx0z9am8fldza28vj0fgp7hdx3skpm1xvdhgy8d35p33l",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.1.12-hardened1/linux-hardened-6.1.12-hardened1.patch"
-+            "name": "linux-hardened-6.1.14-hardened1.patch",
-+            "sha256": "1r76nhg11sv654hg90gf6s9bmwdbmc88jh7wbpb9cyj63dw8dliv",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.1.14-hardened1/linux-hardened-6.1.14-hardened1.patch"
-         },
--        "sha256": "1spdl3i69qwn7cywzs6kql8nlisdnmnwk9za7v4xq1092xsscynl",
--        "version": "6.1.12"
-+        "sha256": "03c1pszgm0qwwz7l5fnmbr6ank632bsl81pdx48svizy3q0pcw52",
-+        "version": "6.1.14"
-     }
- }
+  7 packages built:
+
+- napari (python310Packages.napari)
+- python310Packages.app-model
+- python310Packages.magicgui
+- python310Packages.napari-npe2
+- python310Packages.psygnal
+- python311Packages.app-model
+- python311Packages.psygnal
