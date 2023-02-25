@@ -1,25 +1,41 @@
-From: "BeneSim" <BeneSim@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: photoprism: thinks assests location is read-only filesystem
-Date: Sat, 25 Feb 2023 09:29:47 +0000
-Message-ID: <218061.c1445040213@nixpkgs.nixlore.dev>
-In-Reply-To: <218061@nixpkgs.nixlore.dev>
-References: <218061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] devpi-client: 5.2.3 -> 6.0.3
+Date: Sat, 25 Feb 2023 09:29:56 +0000
+Message-ID: <218194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218061#issuecomment-1445040213
-X-GitHub-Login: BeneSim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218194
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, while its true that I'm the maintainer of photoprism I wasn't actually involved in the creation or review of the nixos module nor did I ever use it since. The nixos module has been thankfully contributed by @Stunkymonkey who is also the maintainer for the module. 
+Changelog: https://github.com/devpi/devpi/blob/client-6.0.3/client/CHANGELOG
 
-That being said, giving the config a quick glance I'd imagine that it has something to do with the `DynamicUser` Option https://github.com/NixOS/nixpkgs/blob/b3e65bf87264517e573eb3cd9c4bdb7b7ed7dd22/nixos/modules/services/web-apps/photoprism.nix#L103 which [is very restrictive](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#DynamicUser=). Particular when it comes to writing to the filesystem.
+###### Description of changes
+Fix build (https://hydra.nixos.org/build/210105038)
 
-From my perspective the only way to write the state is using the `StateDirectory` directive which must be relative (to `/var/lib`) and is currently hardcoded to `photoprism` https://github.com/NixOS/nixpkgs/blob/b3e65bf87264517e573eb3cd9c4bdb7b7ed7dd22/nixos/modules/services/web-apps/photoprism.nix#L104 .
+###### Things done
 
-So if I'm not mistaken settings of `storagePath` other than `/var/lib/photoprism` or maybe something below that root shouldn't work at the moment. 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I guess this could be fixed by adding `cfg.storagePath` to `ReadWritePaths`, however then we would need to deal with the UID/GID recycling of `DynamicUser`. We could remove the `cfg.storagePath`, I suppose you're always free to mount whatever you want to `/var/lib/photoprism` be it a btrfs subvolume or a bind mount or something similar. 
-
-Maybe @Stunkymonkey has some more insights what the issue might be or how to properly fix it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218194
+base-commit: d76865b2cd0cc3e02ec493ed626912828edcf621
