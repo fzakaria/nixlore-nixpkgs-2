@@ -1,82 +1,108 @@
-From: =?utf-8?q?Stephan_He=C3=9Felmann?= <shesselm@redhat.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosign: allow darwin networking for tests
-Date: Sat, 25 Feb 2023 15:10:25 +0000
-Message-ID: <218268.patch.79396a2aa89c@nixpkgs.nixlore.dev>
-In-Reply-To: <218268@nixpkgs.nixlore.dev>
-References: <218268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dulwich: 0.21.2 -> 0.21.3
+Date: Sat, 25 Feb 2023 15:11:08 +0000
+Message-ID: <218254.c1445139317@nixpkgs.nixlore.dev>
+In-Reply-To: <218254@nixpkgs.nixlore.dev>
+References: <218254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218268/commits/79396a2aa89ccc5ef5b655de807f79df84875dbd
-X-GitHub-Login: stehessel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218254#issuecomment-1445139317
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cosign/default.nix | 28 ++++++++++++++++++++++----
- 1 file changed, 24 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 218254` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/cosign/default.nix b/pkgs/tools/security/cosign/default.nix
-index 96dc1fe30cbf..8b326d5163ce 100644
---- a/pkgs/tools/security/cosign/default.nix
-+++ b/pkgs/tools/security/cosign/default.nix
-@@ -1,5 +1,16 @@
--{ stdenv, lib, buildGoModule, fetchFromGitHub, pcsclite, pkg-config, installShellFiles, PCSC, pivKeySupport ? true, pkcs11Support ? true }:
--
-+{ stdenv
-+, lib
-+, buildGoModule
-+, fetchFromGitHub
-+, pcsclite
-+, pkg-config
-+, installShellFiles
-+, PCSC
-+, pivKeySupport ? true
-+, pkcs11Support ? true
-+, testers
-+, cosign
-+}:
- buildGoModule rec {
-   pname = "cosign";
-   version = "2.0.0";
-@@ -11,7 +22,8 @@ buildGoModule rec {
-     sha256 = "sha256-919oxYi4e56EhSBN0FdcEZBA430owaDnKHkgTneScXw=";
-   };
- 
--  buildInputs = lib.optional (stdenv.isLinux && pivKeySupport) (lib.getDev pcsclite)
-+  buildInputs =
-+    lib.optional (stdenv.isLinux && pivKeySupport) (lib.getDev pcsclite)
-     ++ lib.optionals (stdenv.isDarwin && pivKeySupport) [ PCSC ];
- 
-   nativeBuildInputs = [ pkg-config installShellFiles ];
-@@ -22,7 +34,7 @@ buildGoModule rec {
-     "cmd/cosign"
-   ];
- 
--  tags = [] ++ lib.optionals pivKeySupport [ "pivkey" ] ++ lib.optionals pkcs11Support [ "pkcs11key" ];
-+  tags = [ ] ++ lib.optionals pivKeySupport [ "pivkey" ] ++ lib.optionals pkcs11Support [ "pkcs11key" ];
- 
-   ldflags = [
-     "-s"
-@@ -31,6 +43,8 @@ buildGoModule rec {
-     "-X sigs.k8s.io/release-utils/version.gitTreeState=clean"
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   preCheck = ''
-     # test all paths
-     unset subPackages
-@@ -47,6 +61,12 @@ buildGoModule rec {
-       --zsh <($out/bin/cosign completion zsh)
-   '';
- 
-+  passthru.tests.version = testers.testVersion {
-+    package = cosign;
-+    command = "cosign version";
-+    version = "v${version}";
-+  };
-+
-   meta = with lib; {
-     homepage = "https://github.com/sigstore/cosign";
-     changelog = "https://github.com/sigstore/cosign/releases/tag/v${version}";
+  3 packages marked as broken and skipped:
+
+- python310Packages.optuna
+- python311Packages.oslo-db
+- python311Packages.subunit2sql
+
+  36 packages failed to build:
+
+- devpi-client
+- dvc
+- dvc-with-remotes
+- hydra_unstable
+- python311Packages.breezy
+- python311Packages.check-manifest
+- python311Packages.cliff
+- python311Packages.dulwich
+- python311Packages.hacking
+- python311Packages.hg-git
+- python311Packages.jenkins-job-builder
+- python311Packages.keystoneauth1
+- python311Packages.klaus
+- python311Packages.openstackdocstheme
+- python311Packages.openstacksdk
+- python311Packages.osc-lib
+- python311Packages.oslo-concurrency
+- python311Packages.oslo-config
+- python311Packages.oslo-context
+- python311Packages.oslo-i18n
+- python311Packages.oslo-log
+- python311Packages.oslo-serialization
+- python311Packages.oslo-utils
+- python311Packages.python-cinderclient
+- python311Packages.python-glanceclient
+- python311Packages.python-heatclient
+- python311Packages.python-ironicclient
+- python311Packages.python-jenkins
+- python311Packages.python-keystoneclient
+- python311Packages.python-manilaclient
+- python311Packages.python-novaclient
+- python311Packages.python-openstackclient
+- python311Packages.python-swiftclient
+- python311Packages.scmrepo
+- python311Packages.stestr
+- python311Packages.tempest
+
+  45 packages built:
+
+- breezy (python310Packages.breezy)
+- cabal2nix
+- dep2nix
+- errbot
+- flatpak-builder
+- glanceclient (python310Packages.python-glanceclient)
+- heatclient (python310Packages.python-heatclient)
+- ironicclient (python310Packages.python-ironicclient)
+- jenkins-job-builder (python310Packages.jenkins-job-builder)
+- klaus (python310Packages.klaus)
+- manilaclient (python310Packages.python-manilaclient)
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- openstackclient (python310Packages.python-openstackclient)
+- python310Packages.check-manifest
+- python310Packages.cliff
+- python310Packages.dulwich
+- python310Packages.hacking
+- python310Packages.hg-git
+- python310Packages.keystoneauth1
+- python310Packages.openstackdocstheme
+- python310Packages.openstacksdk
+- python310Packages.osc-lib
+- python310Packages.oslo-concurrency
+- python310Packages.oslo-config
+- python310Packages.oslo-context
+- python310Packages.oslo-db
+- python310Packages.oslo-i18n
+- python310Packages.oslo-log
+- python310Packages.oslo-serialization
+- python310Packages.oslo-utils
+- python310Packages.python-cinderclient
+- python310Packages.python-jenkins
+- python310Packages.python-keystoneclient
+- python310Packages.python-novaclient
+- swiftclient (python310Packages.python-swiftclient)
+- python310Packages.scmrepo
+- python310Packages.stestr
+- python310Packages.subunit2sql
+- python310Packages.tempest
+- rabbitvcs
+- reno
+- vcstool
+- xandikos
