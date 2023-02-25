@@ -1,38 +1,85 @@
-From: "TheKostins" <TheKostins@users.noreply.github.com>
+From: "Konstantin" <anisimovkosta19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mindustry: 141.2 -> 142
-Date: Sat, 25 Feb 2023 06:52:54 +0000
-Message-ID: <218173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mindustry: 141.2 -> 142
+Date: Sat, 25 Feb 2023 06:52:55 +0000
+Message-ID: <218173.patch.27684f883204@nixpkgs.nixlore.dev>
+In-Reply-To: <218173@nixpkgs.nixlore.dev>
+References: <218173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218173/commits/27684f8832048988eecdced28f3879db396a9b7e
 X-GitHub-Login: TheKostins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218173
-base-commit: 02cd0a5dfcb99b162791bade2d2888c8187a6a92
+ maintainers/maintainer-list.nix  |  9 +++++++++
+ pkgs/games/mindustry/default.nix | 10 +++++-----
+ 2 files changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b0dcafe12276..a10d01bcb7cf 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14732,6 +14732,15 @@
+       fingerprint = "38A0 29B0 4A7E 4C13 A4BB  86C8 7D51 0786 6B1C 6752";
+     }];
+   };
++  thekostins = {
++    name = "Konstantin";
++    email = "anisimovkosta19@gmail.com";
++    github = "TheKostins";
++    githubId = 39405421;
++    keys = [{
++      fingerprint = "B216 7B33 E248 097F D82A  991D C94D 589A 4D0D CDD2";
++    }];
++  };
+   thelegy = {
+     email = "mail+nixos@0jb.de";
+     github = "thelegy";
+diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
+index 520b90f5185d..45991d7c5518 100644
+--- a/pkgs/games/mindustry/default.nix
++++ b/pkgs/games/mindustry/default.nix
+@@ -34,20 +34,20 @@
+ 
+ let
+   pname = "mindustry";
+-  version = "141.2";
++  version = "142";
+   buildVersion = makeBuildVersion version;
+ 
+   Mindustry = fetchFromGitHub {
+     owner = "Anuken";
+     repo = "Mindustry";
+     rev = "v${version}";
+-    hash = "sha256-7olnyjkcT8OwokipDnLFW3rMOPljF6HvsU249SDvA3U=";
++    hash = "sha256-xL1oy93ljAl1hdzsdEF9NHZL/yb11markUg271C++R4=";
+   };
+   Arc = fetchFromGitHub {
+     owner = "Anuken";
+     repo = "Arc";
+     rev = "v${version}";
+-    hash = "sha256-JYM2/dkrLFZz+oqOs8e+iTRG5Vv4oUcmpAavRQ7NMMM=";
++    hash = "sha256-CKcAnYAuHQb6wPkDUpinU83MVxhdvhYpjjuS3sEb6cg=";
+   };
+   soloud = fetchFromGitHub {
+     owner = "Anuken";
+@@ -126,7 +126,7 @@ let
+         | sh
+     '';
+     outputHashMode = "recursive";
+-    outputHash = "sha256-Eb+LyO1d2XwhAp9awgMlxs7dfZav0ja9kH7PaUJQOCo=";
++    outputHash = "sha256-Fy2GXdB+cmRfiQFKnnz+UTUxT+LBTZa69BNwC23XD84=";
+   };
+ 
+ in
+@@ -229,7 +229,7 @@ stdenv.mkDerivation rec {
+       binaryBytecode  # deps
+     ];
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ chkno fgaz ];
++    maintainers = with maintainers; [ chkno fgaz thekostins ];
+     platforms = platforms.x86_64;
+     # Hash mismatch on darwin:
+     # https://github.com/NixOS/nixpkgs/pull/105590#issuecomment-737120293
