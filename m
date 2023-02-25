@@ -1,15 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_cmake_3.24.3_=E2=86=92_3.25.2?=
-Date: Fri, 24 Feb 2023 23:23:45 +0000
-Message-ID: <215365.closed.1677281025@nixpkgs.nixlore.dev>
-In-Reply-To: <215365@nixpkgs.nixlore.dev>
-References: <215365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.spacy_models.*: add Croatian, Korean, Finnish and Ukrainian language models
+Date: Sat, 25 Feb 2023 13:52:52 +0000
+Message-ID: <215176.c1445124878@nixpkgs.nixlore.dev>
+In-Reply-To: <215176@nixpkgs.nixlore.dev>
+References: <215176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215365
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215176#issuecomment-1445124878
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1869
