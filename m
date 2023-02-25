@@ -1,64 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_043/100]_gnome.gnome-panel:_3.46.0_=E2=86=92_3.47.1?=
-Date: Sat, 25 Feb 2023 02:58:03 +0000
-Message-ID: <218143.patch.e6c58074b313@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_044/100]_gnome.gnome-remote-desktop:_43.3_=E2=86=92_44.a?= =?utf-8?q?lpha?=
+Date: Sat, 25 Feb 2023 02:58:04 +0000
+Message-ID: <218143.patch.c13589761e74@nixpkgs.nixlore.dev>
 In-Reply-To: <218143@nixpkgs.nixlore.dev>
 References: <218143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218143/commits/e6c58074b3131d2c1da7ddc240c3669117524a92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218143/commits/c13589761e740f84143b8a03342c2682a9e57ade
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-panel/-/compare/3.46.0...3.47.1
-
-grep -inr 'soup' returns nothing. Having both e-d-s and libsoup2 will be weird otherwise.
-
-Previously we have this because we init this package 5+ years ago
-but we only started propagating libsoup in e-d-s 4 years ago.
-
-Co-authored-by: Bobby Rong <rjl931189261@126.com>
+https://gitlab.gnome.org/GNOME/gnome-remote-desktop/-/compare/43.3...44.alpha
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/misc/gnome-panel/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/misc/gnome-panel/default.nix b/pkgs/desktops/gnome/misc/gnome-panel/default.nix
-index 503fc34bae87..aedcfec4337e 100644
---- a/pkgs/desktops/gnome/misc/gnome-panel/default.nix
-+++ b/pkgs/desktops/gnome/misc/gnome-panel/default.nix
-@@ -14,7 +14,6 @@
- , gtk3
- , itstool
- , libgweather
--, libsoup
- , libwnck
- , libxml2
- , pkg-config
-@@ -25,13 +24,13 @@
+diff --git a/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix b/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
+index a853a2457d15..608108fc3ec9 100644
+--- a/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
+@@ -30,11 +30,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-panel";
--  version = "3.46.0";
-+  version = "3.47.1";
- 
-   outputs = [ "out" "dev" "man" ];
+   pname = "gnome-remote-desktop";
+-  version = "43.3";
++  version = "44.alpha";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-zsehG3DFJLXo121Nfk2DXuYHq9outC9N92GeYusGrrE=";
-+    hash = "sha256-2PbixllmjHffgsPdlboE/O+MQMIo4sImBfmhepFh7IM=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-EdRR0f3kTxgJ6/Ya/0vqX570/cAjWaiWR/bp59RUKaw=";
++    hash = "sha256-lbpYHPMRnDPhj323Vi8Yr8KxPdAQ+DG/rtHOHm6XdWo=";
    };
  
-   patches = [
-@@ -77,7 +76,6 @@ stdenv.mkDerivation rec {
-     gnome-menus
-     gtk3
-     libgweather
--    libsoup
-     libwnck
-     polkit
-     systemd
+   nativeBuildInputs = [
