@@ -1,40 +1,35 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_[staging]_ffmpeg:_ffmpeg=5F4_=E2=86=92_ffmpeg=5F5?=
-Date: Sat, 25 Feb 2023 19:16:32 +0000
-Message-ID: <218309@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_ffmpeg:_ffmpeg=5F4_=E2=86=92_ffmpeg=5F5?=
+Date: Sat, 25 Feb 2023 19:16:33 +0000
+Message-ID: <218309.patch.711e9cfd4932@nixpkgs.nixlore.dev>
+In-Reply-To: <218309@nixpkgs.nixlore.dev>
+References: <218309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218309/commits/711e9cfd493296681b84147a650972ea78e948c4
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-Currently building and testing
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218309
-base-commit: 8de41b370fc8fe12a8ac0f605ea460254a217bb7
+ pkgs/top-level/all-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9496e82a6d86..bbcc8261f6aa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19856,9 +19856,9 @@ with pkgs;
+   # update to ffmpeg
+   # Packages which use ffmpeg as a library, should pin to the relevant major
+   # version number which the upstream support.
+-  ffmpeg = ffmpeg_4;
+-  ffmpeg-headless = ffmpeg_4-headless;
+-  ffmpeg-full = ffmpeg_4-full;
++  ffmpeg = ffmpeg_5;
++  ffmpeg-headless = ffmpeg_5-headless;
++  ffmpeg-full = ffmpeg_5-full;
+ 
+   ffmpegthumbnailer = callPackage ../development/libraries/ffmpegthumbnailer { };
+ 
