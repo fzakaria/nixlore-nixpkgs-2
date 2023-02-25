@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.arteplussept: 1.1.1 -> 1.1.8
-Date: Fri, 24 Feb 2023 18:55:18 +0000
-Message-ID: <216936.merged.1677264918@nixpkgs.nixlore.dev>
-In-Reply-To: <216936@nixpkgs.nixlore.dev>
-References: <216936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-cve-search: 0.1.3 -> 0.1.4
+Date: Sat, 25 Feb 2023 01:43:57 +0000
+Message-ID: <217046.merged.1677289437@nixpkgs.nixlore.dev>
+In-Reply-To: <217046@nixpkgs.nixlore.dev>
+References: <217046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216936
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217046
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3d4546227ec4812a48ea7fc091c4eadb9c0dc5b.
+Merged into master as ff6b1a03e2460ecd5faa65bb51e05502a228bd80.
