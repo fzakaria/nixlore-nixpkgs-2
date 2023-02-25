@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wtf: 0.42.0 -> 0.43.0
-Date: Sat, 25 Feb 2023 21:15:55 +0000
-Message-ID: <218325.patch.3f83ce37d808@nixpkgs.nixlore.dev>
-In-Reply-To: <218325@nixpkgs.nixlore.dev>
-References: <218325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aliyun-python-sdk-cdn: 3.8.2 -> 3.8.3
+Date: Sat, 25 Feb 2023 21:16:36 +0000
+Message-ID: <218320.c1445208116@nixpkgs.nixlore.dev>
+In-Reply-To: <218320@nixpkgs.nixlore.dev>
+References: <218320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218325/commits/3f83ce37d80852b9476a976e9345f4064482cafc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218320#issuecomment-1445208116
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/wtf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 218320` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/wtf/default.nix b/pkgs/applications/misc/wtf/default.nix
-index e7a871a171df..f743fefc0410 100644
---- a/pkgs/applications/misc/wtf/default.nix
-+++ b/pkgs/applications/misc/wtf/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "wtf";
--  version = "0.42.0";
-+  version = "0.43.0";
- 
-   src = fetchFromGitHub {
-     owner = "wtfutil";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-6dSKambBAi1JHVyhq9xBUx5X6QmjsZCV8lENB55Wzto=";
-+    sha256 = "sha256-DFrA4bx+wSOxmt1CVA1oNiYVmcWeW6wpfR5F1tnhyDY=";
-   };
- 
--  vendorSha256 = "sha256-Qe+u0u/NBXpEDvfKAF50Uxu5rh8BLa7N0wJ4bEuKOps=";
-+  vendorHash = "sha256-f82ibPnauUOuZ5D6Rz3Yyt0jiAXvjN8Or3gud+ri6FA=";
- 
-   doCheck = false;
- 
+  2 packages built:
+
+- python310Packages.aliyun-python-sdk-cdn
+- python311Packages.aliyun-python-sdk-cdn
