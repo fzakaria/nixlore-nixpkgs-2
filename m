@@ -1,56 +1,43 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "davidak" <git@davidak.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsMusl: disable for i686-linux
-Date: Sat, 25 Feb 2023 11:15:35 +0000
-Message-ID: <218219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsMusl: disable for i686-linux
+Date: Sat, 25 Feb 2023 11:15:36 +0000
+Message-ID: <218219.patch.89bf849a2791@nixpkgs.nixlore.dev>
+In-Reply-To: <218219@nixpkgs.nixlore.dev>
+References: <218219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218219/commits/89bf849a27917ec745af3a79a3b58b835fddaad5
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 there are no bootstrap binaries for 32-bit musl libc
-
-Fixes https://github.com/NixOS/nixpkgs/issues/218201
-
-`nix eval -f . pkgsMusl.hello --argstr system i686-linux`
-
-before:
-
->error: evaluation aborted with the following error message: 'unsupported platform for the pure Linux stdenv'
-
-after:
-
->error: Musl libc only supports 64-bit Linux systems.
-
-i think this is better and hope it will fix my issue in https://gist.github.com/davidak/e91d0eb63c002ca0afcc5d2d75fa8432
-
-please review carefully as i don't really know what i'm doing and haven't touched anything musl related
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218219
-base-commit: ba2ea52ff594dc52685f930df8bdd9da8d45b377
+ pkgs/top-level/stage.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index e5412c409ed5..2b503bce7c04 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -199,8 +199,8 @@ let
+ 
+     # All packages built with the Musl libc. This will override the
+     # default GNU libc on Linux systems. Non-Linux systems are not
+-    # supported.
+-    pkgsMusl = if stdenv.hostPlatform.isLinux then nixpkgsFun {
++    # supported. 32-bit is also not supported.
++    pkgsMusl = if stdenv.hostPlatform.isLinux && stdenv.buildPlatform.is64bit then nixpkgsFun {
+       overlays = [ (self': super': {
+         pkgsMusl = super';
+       })] ++ overlays;
+@@ -208,7 +208,7 @@ let
+         then "localSystem" else "crossSystem"} = {
+         parsed = makeMuslParsedPlatform stdenv.hostPlatform.parsed;
+       };
+-    } else throw "Musl libc only supports Linux systems.";
++    } else throw "Musl libc only supports 64-bit Linux systems.";
+ 
+     # All packages built for i686 Linux.
+     # Used by wine, firefox with debugging version of Flash, ...
