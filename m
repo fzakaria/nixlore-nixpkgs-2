@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argocd-autopilot: 0.4.11 -> 0.4.12
-Date: Sat, 25 Feb 2023 02:57:27 +0000
-Message-ID: <218144.patch.426b2be487f4@nixpkgs.nixlore.dev>
-In-Reply-To: <218144@nixpkgs.nixlore.dev>
-References: <218144@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_008/100]_pango:_1.50.12_=E2=86=92_1.50.13?=
+Date: Sat, 25 Feb 2023 02:57:28 +0000
+Message-ID: <218143.patch.58e81cd39cc8@nixpkgs.nixlore.dev>
+In-Reply-To: <218143@nixpkgs.nixlore.dev>
+References: <218143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218144/commits/426b2be487f4a35790669c07806fa1af0b3c0450
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218143/commits/58e81cd39cc8763b0fae9decb9aa5e47822ab5fe
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/argocd-autopilot/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://gitlab.gnome.org/GNOME/pango/-/compare/1.50.12...1.50.13
 
-diff --git a/pkgs/applications/networking/cluster/argocd-autopilot/default.nix b/pkgs/applications/networking/cluster/argocd-autopilot/default.nix
-index 41fe5cb96094..3ee68ba8283f 100644
---- a/pkgs/applications/networking/cluster/argocd-autopilot/default.nix
-+++ b/pkgs/applications/networking/cluster/argocd-autopilot/default.nix
-@@ -2,16 +2,16 @@
+Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+---
+ pkgs/development/libraries/pango/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
+index 50e2d5736ff0..bedc4f5c747f 100644
+--- a/pkgs/development/libraries/pango/default.nix
++++ b/pkgs/development/libraries/pango/default.nix
+@@ -23,13 +23,13 @@
  
- buildGoModule rec {
-   pname = "argocd-autopilot";
--  version = "0.4.11";
-+  version = "0.4.12";
+ stdenv.mkDerivation rec {
+   pname = "pango";
+-  version = "1.50.12";
++  version = "1.50.13";
  
-   src = fetchFromGitHub {
-     owner = "argoproj-labs";
-     repo = "argocd-autopilot";
-     rev = "v${version}";
--    sha256 = "sha256-0y7WP6v1DrAyK9p9cVME9RpNH1ZY0NNMtjHhmPT68kQ=";
-+    sha256 = "sha256-YYUOW3QWJx+XdrZTaPEGs5TJH2lVUJGPcPYYehR3V0M=";
+   outputs = [ "bin" "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "yu+W0nu+eSpr6ScnxzRo2DKxPaV8gHHvebnfae4Fj+M=";
++    sha256 = "XNz212HSaj65QStssGmzK9HZsHq/EWMhFn2UwhiSmf0=";
    };
  
--  vendorHash = "sha256-KkklEcxk6pNbxSkomh3LqlK8jgpGC/pZMBkJgXMUi8E=";
-+  vendorHash = "sha256-p8Q+oQFbkulcDFdHUoQ1qdO1zsi7XmU/IjnScZogz2g=";
- 
-   proxyVendor = true;
- 
+   depsBuildBuild = [
