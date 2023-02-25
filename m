@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] update-python-libraries: Add support for fetchgit, package can deny bulk updates, and more robust hash matching
-Date: Sat, 25 Feb 2023 18:46:17 +0000
-Message-ID: <216135.rc1117962042@nixpkgs.nixlore.dev>
+Date: Sat, 25 Feb 2023 22:18:29 +0000
+Message-ID: <216135.rc1117986859@nixpkgs.nixlore.dev>
 In-Reply-To: <216135.rc1116597443@nixpkgs.nixlore.dev>
 References: <216135@nixpkgs.nixlore.dev> <216135.rc1116597443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216135#discussion_r1117962042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216135#discussion_r1117986859
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +BLOCKLIST = {
 
-Not sure how to distinguish between the two.
+If more than one package is affected, I now toggle a global knob. Not pretty, but it does the trick.
