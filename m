@@ -1,256 +1,31 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "iko-soy" <iko-soy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua5_3_compat, lua5_4_compat: set LUA_COMPAT_5_x as LUA_COMPAT_ALL was removed
-Date: Sat, 25 Feb 2023 13:09:08 +0000
-Message-ID: <218229.c1445117516@nixpkgs.nixlore.dev>
-In-Reply-To: <218229@nixpkgs.nixlore.dev>
-References: <218229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubports-click: init at 22-02-2023
+Date: Sat, 25 Feb 2023 13:10:46 +0000
+Message-ID: <218182.c1445117766@nixpkgs.nixlore.dev>
+In-Reply-To: <218182@nixpkgs.nixlore.dev>
+References: <218182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218229#issuecomment-1445117516
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218182#issuecomment-1445117766
+X-GitHub-Login: iko-soy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218229` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@OPNA2608 I think I applied all of the changes you suggested, but I still get
+```
+/home/iko/Developer/nixpkgs〉./result/bin/click framework list                                                                                      02/25/2023 04:09:30 PM
 
-  5 packages marked as broken and skipped:
-
-- libquvi
-- obs-studio-plugins.obs-hyperion
-- python310Packages.pyres
-- python311Packages.pyres
-- quvi
-
-  9 packages failed to build:
-
-- cie-middleware-linux
-- icesl
-- obs-studio-plugins.obs-ndi
-- python310Packages.ray
-- python311Packages.django-q
-- python311Packages.django-redis
-- python311Packages.python-redis-lock
-- spring
-- springLobby
-
-  218 packages built:
-
-- _90secondportraits
-- adl
-- alephone
-- alephone-durandal
-- alephone-eternal
-- alephone-evil
-- alephone-infinity
-- alephone-marathon
-- alephone-pathways-into-darkness
-- alephone-pheonix
-- alephone-red
-- alephone-rubicon-x
-- almanah
-- ani-cli
-- anime-downloader
-- anki
-- ankisyncd
-- ansifilter
-- arcanPackages.all-wrapped
-- arcanPackages.arcan
-- arcanPackages.arcan-wrapped
-- arcanPackages.cat9-wrapped
-- arcanPackages.durden-wrapped
-- arcanPackages.pipeworld-wrapped
-- arcanPackages.prio-wrapped
-- arcanPackages.xarcan
-- asciidoc-full
-- asciidoc-full-with-plugins
-- asterisk (asterisk-stable ,asterisk_19)
-- asterisk_18 (asterisk-lts)
-- asterisk-module-sccp
-- asterisk_16
-- asterisk_20
-- astroid
-- awesome
-- baserow
-- bozohttpd
-- btanks
-- calibre
-- celestia
-- celluloid
-- clevis
-- collectd
-- compactor
-- conky
-- cplay-ng
-- credslayer
-- crystfel
-- crystfel-headless
-- curseradio
-- d-seams
-- dbmonster
-- deepin.deepin-voice-note
-- desmume
-- devilspie2
-- discourse
-- discourseAllPlugins
-- disorderfs
-- dit
-- dmlive
-- dnsdist
-- duckmarines
-- eaglemode
-- eiskaltdcpp
-- evolution
-- evolution-ews
-- evolutionWithPlugins
-- ff2mpv
-- fityk
-- fnlfmt
-- freeswitch
-- fsuae
-- fsuae-launcher
-- gImageReader
-- gonic
-- gpick
-- grafx2
-- gravit
-- haka
-- haruna
-- hexchat
-- hfinger
-- highlight
-- horizon-eda
-- hydrus
-- hypnotix
-- ibus-engines.libpinyin
-- ikiwiki
-- ikiwiki-full
-- imapfilter
-- instead
-- instead-launcher
-- jellyfin-media-player
-- jellyfin-mpv-shim
-- jftui
-- kaffeine
-- kakounePlugins.rep
-- kphotoalbum
-- krename
-- libmodsecurity
-- libresprite
-- libsForQt5.elisa
-- libsForQt5.phonon-backend-vlc
-- libsForQt5.plasmatube
-- libvlc
-- lsyncd
-- lua
-- lua5_3_compat
-- lua5_4_compat
-- luksmeta
-- lutris
-- lutris-free
-- lxi-tools
-- lxi-tools-gui
-- mailman-web
-- megaglest
-- minitube
-- mnemosyne
-- monotone
-- mpc-qt
-- mpv
-- mpv-unwrapped
-- mpvScripts.inhibit-gnome
-- mpvScripts.mpris
-- mpvpaper
-- mrrescue
-- netbox
-- notion
-- obs-studio
-- obs-studio-plugins.droidcam-obs
-- obs-studio-plugins.input-overlay
-- obs-studio-plugins.looking-glass-obs
-- obs-studio-plugins.obs-gstreamer
-- obs-studio-plugins.obs-livesplit-one
-- obs-studio-plugins.obs-move-transition
-- obs-studio-plugins.obs-multi-rtmp
-- obs-studio-plugins.obs-nvfbc
-- obs-studio-plugins.obs-pipewire-audio-capture
-- obs-studio-plugins.obs-source-record
-- obs-studio-plugins.obs-vaapi
-- obs-studio-plugins.obs-vkcapture
-- obs-studio-plugins.wlrobs
-- offrss
-- opensmtpd-extras
-- orthorobot
-- osm2pgsql
-- osmscout-server
-- osrm-backend
-- ostinato
-- pdfmixtool
-- pdns
-- pdns-recursor
-- pinsel
-- plex-media-player
-- plex-mpv-shim
-- podofo
-- prosody
-- public-inbox
-- pympress
-- python310Packages.django-q
-- python310Packages.django-redis
-- python310Packages.logutils
-- python310Packages.mpv
-- python310Packages.pecan
-- python310Packages.pyshark
-- python310Packages.pyslurm
-- python310Packages.python-redis-lock
-- python310Packages.python-vlc
-- python311Packages.logutils
-- python311Packages.mpv
-- python311Packages.pecan
-- python311Packages.pyshark
-- python311Packages.pyslurm
-- python311Packages.python-vlc
-- qimgv
-- qosmic
-- radioboat
-- ranger
-- reaper
-- redis
-- roccat-tools
-- samba4Full
-- scribus
-- slade
-- sladeUnstable
-- slurm
-- slurm-spank-stunnel
-- slurm-spank-x11
-- somafm-cli
-- spacevim
-- strawberry
-- stremio
-- sublime-music
-- subtitleedit
-- suricata
-- swiften
-- tang
-- telegram-cli
-- tengine
-- termshark
-- texworks
-- tilemaker
-- tshark
-- ultrastardx
-- unvanquished
-- urn
-- vim-full
-- vimacs
-- vis
-- vlc
-- weechat
-- weechat-unwrapped
-- widelands
-- wifite2
-- wireshark
-- wtwitch
-- xmoto
-- ytfzf
+** (process:551735): WARNING **: 16:10:02.140: Failed to load shared library 'libclick-0.4.so.0' referenced by the typelib: libclick-0.4.so.0: cannot open shared object file: No such file or directory
+Traceback (most recent call last):
+  File "/nix/store/jizdxszfxjxk5zyir27xn2nxl93xlzvn-click-22-02-2023/bin/..click-wrapped-wrapped", line 111, in <module>
+    sys.exit(main())
+  File "/nix/store/jizdxszfxjxk5zyir27xn2nxl93xlzvn-click-22-02-2023/bin/..click-wrapped-wrapped", line 107, in main
+    return mod.run(args)
+  File "/nix/store/jizdxszfxjxk5zyir27xn2nxl93xlzvn-click-22-02-2023/bin/../click_package/commands/framework.py", line 71, in run
+    return args.func(parser, args)
+  File "/nix/store/jizdxszfxjxk5zyir27xn2nxl93xlzvn-click-22-02-2023/bin/../click_package/commands/framework.py", line 26, in list
+    for framework in Click.Framework.get_frameworks():
+gi.repository.GLib.GError: g-invoke-error-quark: Could not locate click_framework_get_frameworks: libclick-0.4.so.0: cannot open shared object file: No such file or directory (1)
+```
+The problem is, the result of the build seems to not contain `libclick*.so` at all.
