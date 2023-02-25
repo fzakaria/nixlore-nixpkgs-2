@@ -1,70 +1,41 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mullvad: 2022.5 -> 2023.1
-Date: Sat, 25 Feb 2023 22:30:12 +0000
-Message-ID: <218337.patch.ff41584965b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mullvad: make openvpn support optional
+Date: Sat, 25 Feb 2023 22:30:13 +0000
+Message-ID: <218337.patch.a1588e6ee18c@nixpkgs.nixlore.dev>
 In-Reply-To: <218337@nixpkgs.nixlore.dev>
 References: <218337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218337/commits/ff41584965b8fb1bc9a66b4531b8775a3fae0a31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218337/commits/a1588e6ee18c2a2f43827238001400e99309be2e
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mullvad/mullvadvpn-app/releases/tag/2023.1
+Enabled by default to not break anybody who depends on it, but I don't
+and I would like to disable it.
 ---
- .../networking/mullvad/mullvad.nix            | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ pkgs/applications/networking/mullvad/mullvad.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/mullvad/mullvad.nix b/pkgs/applications/networking/mullvad/mullvad.nix
-index a9289e0a8a55..e65de1334df2 100644
+index e65de1334df2..0d62c3c7ce96 100644
 --- a/pkgs/applications/networking/mullvad/mullvad.nix
 +++ b/pkgs/applications/networking/mullvad/mullvad.nix
-@@ -3,6 +3,7 @@
- , writeText
- , rustPlatform
- , fetchFromGitHub
-+, fetchpatch
- , pkg-config
- , protobuf
- , makeWrapper
-@@ -16,16 +17,26 @@
+@@ -12,6 +12,7 @@
+ , libnftnl
+ , libmnl
+ , libwg
++, enableOpenvpn ? true
+ , openvpn-mullvad
+ , shadowsocks-rust
  }:
- rustPlatform.buildRustPackage rec {
-   pname = "mullvad";
--  version = "2022.5";
-+  version = "2023.1";
- 
-   src = fetchFromGitHub {
-     owner = "mullvad";
-     repo = "mullvadvpn-app";
-     rev = version;
--    hash = "sha256-LiaELeEBIn/GZibKf25W3DHe+IkpaTY8UC7ca/7lp8k=";
-+    hash = "sha256-BoduliiDOpzEPYHAjr636e7DbrhFnC/v9au6Mp9T/Qs=";
-   };
- 
--  cargoHash = "sha256-KpBhdZce8Ug3ws7f1qg+5LtOMQw2Mf/uJsBg/TZSYyk=";
-+  cargoHash = "sha256-5kK2IA0Z1dQbHlnGXNZHD+BycurshfpqrwcIEveWKT0=";
-+
-+  patches = [
-+    # https://github.com/mullvad/mullvadvpn-app/pull/4389
-+    # can be removed after next release
-+    (fetchpatch {
-+      name = "mullvad-version-dont-check-git.patch";
-+      url = "https://github.com/mullvad/mullvadvpn-app/commit/8062cc74fc94bbe073189e78328901606c859d41.patch";
-+      hash = "sha256-1BhCId0J1dxhPM3oOmhZB+07N+k1GlvAT1h6ayfx174=";
-+    })
-+  ];
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -51,7 +62,7 @@ rustPlatform.buildRustPackage rec {
-     # Place all binaries in the 'mullvad-' namespace, even though these
-     # specific binaries aren't used in the lifetime of the program.
-     ''
--      for bin in relay_list translations-converter; do
-+      for bin in relay_list translations-converter tunnel-obfuscation; do
-         mv "$out/bin/$bin" "$out/bin/mullvad-$bin"
+@@ -67,7 +68,7 @@ rustPlatform.buildRustPackage rec {
        done
      '' +
+     # Files necessary for OpenVPN tunnels to work.
+-    ''
++    lib.optionalString enableOpenvpn ''
+       mkdir -p $out/share/mullvad
+       cp dist-assets/ca.crt $out/share/mullvad
+       ln -s ${openvpn-mullvad}/bin/openvpn $out/share/mullvad
