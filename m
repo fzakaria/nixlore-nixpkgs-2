@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imapfilter: 2.7.6 -> 2.8.1
-Date: Sat, 25 Feb 2023 10:54:35 +0000
-Message-ID: <218210.patch.55d8a78f7395@nixpkgs.nixlore.dev>
-In-Reply-To: <218210@nixpkgs.nixlore.dev>
-References: <218210@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs does not have i686-linux bootstrap binaries for musl libc
+Date: Sat, 25 Feb 2023 10:56:48 +0000
+Message-ID: <218201.c1445054517@nixpkgs.nixlore.dev>
+In-Reply-To: <218201@nixpkgs.nixlore.dev>
+References: <218201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218210/commits/55d8a78f7395cacae99d62606e3cbca4707af0e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218201#issuecomment-1445054517
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mailreaders/imapfilter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Collecting information:
 
-diff --git a/pkgs/applications/networking/mailreaders/imapfilter.nix b/pkgs/applications/networking/mailreaders/imapfilter.nix
-index 870477545b53..d0072a00c5a6 100644
---- a/pkgs/applications/networking/mailreaders/imapfilter.nix
-+++ b/pkgs/applications/networking/mailreaders/imapfilter.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "imapfilter";
--  version = "2.7.6";
-+  version = "2.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "lefcha";
-     repo = "imapfilter";
-     rev = "v${version}";
--    sha256 = "sha256-7B3ebY2QAk+64NycptoMmAo7GxUFOo3a7CH7txV/KTY=";
-+    sha256 = "sha256-nHKZ3skRbDhKWocaw5mbaRnZC37FxFIVd08iFgrEA0s=";
-   };
-   makeFlags = [
-     "SSLCAFILE=/etc/ssl/certs/ca-bundle.crt"
+`./pkgs/top-level/release.nix`
+
+`pkgsMusl.stdenv = [ "x86_64-linux" "aarch64-linux" ];`
+
+this looks fine
+
+`./pkgs/top-level/stage.nix`
+
+```
+    # All packages built with the Musl libc. This will override the
+    # default GNU libc on Linux systems. Non-Linux systems are not
+    # supported.
+    pkgsMusl = if stdenv.hostPlatform.isLinux then nixpkgsFun {
+      overlays = [ (self': super': {
+        pkgsMusl = super';
+      })] ++ overlays;
+      ${if stdenv.hostPlatform == stdenv.buildPlatform
+        then "localSystem" else "crossSystem"} = {
+        parsed = makeMuslParsedPlatform stdenv.hostPlatform.parsed;
+      };
+    } else throw "Musl libc only supports Linux systems.";
+```
+
+maybe here needs to be a check for 64-bit
