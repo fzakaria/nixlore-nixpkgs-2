@@ -1,27 +1,17 @@
-From: "danth" <danth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coreboot-configurator: 2022-08-22 -> 2023-01-17, use pkexec instead of sudo.
-Date: Sat, 25 Feb 2023 15:41:42 +0000
-Message-ID: <217842.rc1117940549@nixpkgs.nixlore.dev>
-In-Reply-To: <217842.patch.4a622549c7f8@nixpkgs.nixlore.dev>
-References: <217842@nixpkgs.nixlore.dev> <217842.patch.4a622549c7f8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-music: init at 6.2.21
+Date: Sat, 25 Feb 2023 16:16:21 +0000
+Message-ID: <217789.c1445151211@nixpkgs.nixlore.dev>
+In-Reply-To: <217789@nixpkgs.nixlore.dev>
+References: <217789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217842#discussion_r1117940549
-X-GitHub-Login: danth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217789#issuecomment-1445151211
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreboot-configurator/default.nix b/pkgs/tools/misc/coreboot-configurator/default.nix
-> @@ -3,34 +3,43 @@
-> [...]
->    nativeBuildInputs = [ inkscape meson ninja pkg-config wrapQtAppsHook ];
->    buildInputs = [ yaml-cpp qtbase qtsvg ];
->  
->    postPatch = ''
->      substituteInPlace src/application/*.cpp \
-> -      --replace '/usr/bin/pkexec' 'sudo' \
-> -      --replace '/usr/bin/systemctl' 'systemctl' \
-> +      --replace '/usr/bin/pkexec' '${pkexecPath}' \
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Would it be possible to load this from `$PATH`? That would avoid needing to pass in the absolute path as an argument.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1870
