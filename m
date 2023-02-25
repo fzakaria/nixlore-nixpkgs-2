@@ -1,38 +1,73 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: move more NIX_CFLAGS_COMPILE to env
-Date: Sat, 25 Feb 2023 11:01:25 +0000
-Message-ID: <218213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: move more NIX_CFLAGS_COMPILE to env
+Date: Sat, 25 Feb 2023 11:01:26 +0000
+Message-ID: <218213.patch.1dfe93fe8585@nixpkgs.nixlore.dev>
+In-Reply-To: <218213@nixpkgs.nixlore.dev>
+References: <218213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218213/commits/1dfe93fe8585a336672b6a7a3541adf58001261f
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218213
-base-commit: 38b7104fd1db0046ceed579f5dab4e62f136589c
+ pkgs/games/2048-cli/default.nix              | 2 +-
+ pkgs/os-specific/linux/rtl8814au/default.nix | 2 +-
+ pkgs/servers/mqtt/nanomq/default.nix         | 2 +-
+ pkgs/servers/shishi/default.nix              | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/2048-cli/default.nix b/pkgs/games/2048-cli/default.nix
+index 947973c0fb31..bc93d51b10fd 100644
+--- a/pkgs/games/2048-cli/default.nix
++++ b/pkgs/games/2048-cli/default.nix
+@@ -35,7 +35,7 @@ stdenv.mkDerivation (self: {
+ 
+   dontConfigure = true;
+ 
+-  NIX_CFLAGS_COMPILE="-I${lib.getDev gettext}/share/gettext/";
++  env.NIX_CFLAGS_COMPILE = "-I${lib.getDev gettext}/share/gettext/";
+ 
+   makeFlags = [
+     "CC=${stdenv.cc.targetPrefix}cc"
+diff --git a/pkgs/os-specific/linux/rtl8814au/default.nix b/pkgs/os-specific/linux/rtl8814au/default.nix
+index d8825f018979..c11493237cdc 100644
+--- a/pkgs/os-specific/linux/rtl8814au/default.nix
++++ b/pkgs/os-specific/linux/rtl8814au/default.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation {
+ 
+   hardeningDisable = [ "pic" ];
+ 
+-  NIX_CFLAGS_COMPILE="-Wno-error=incompatible-pointer-types";
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+ 
+   prePatch = ''
+     substituteInPlace ./Makefile \
+diff --git a/pkgs/servers/mqtt/nanomq/default.nix b/pkgs/servers/mqtt/nanomq/default.nix
+index 482c274f2112..ee56a44c11ca 100644
+--- a/pkgs/servers/mqtt/nanomq/default.nix
++++ b/pkgs/servers/mqtt/nanomq/default.nix
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DNNG_ENABLE_TLS=ON"
+   ];
+ 
+-  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-return-type";
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-return-type";
+ 
+   meta = with lib; {
+     description = "An ultra-lightweight and blazing-fast MQTT broker for IoT edge";
+diff --git a/pkgs/servers/shishi/default.nix b/pkgs/servers/shishi/default.nix
+index d752c1bb8aee..1e93613808d5 100644
+--- a/pkgs/servers/shishi/default.nix
++++ b/pkgs/servers/shishi/default.nix
+@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
+     (enableFeature true                "arcfour")
+   ];
+ 
+-  NIX_CFLAGS_COMPILE
++  env.NIX_CFLAGS_COMPILE
+     = optionalString stdenv.isDarwin "-DBIND_8_COMPAT";
+ 
+   doCheck = true;
