@@ -1,19 +1,27 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "INIGZ" <INIGZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.61.0 -> 0.61.3
-Date: Sat, 25 Feb 2023 17:16:30 +0000
-Message-ID: <218094.r1314544261@nixpkgs.nixlore.dev>
-In-Reply-To: <218094@nixpkgs.nixlore.dev>
-References: <218094@nixpkgs.nixlore.dev>
+Subject: Quicktile
+Date: Sat, 25 Feb 2023 17:18:21 +0000
+Message-ID: <218288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218094#pullrequestreview-1314544261
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218288
+X-GitHub-Login: INIGZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-did my basic workflows with new version, looked good for me so far.
+Keyboard-driven Window Tiling for your existing X11 window manager
 
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: 
+[quicktile-master.zip](https://github.com/NixOS/nixpkgs/files/10831846/quicktile-master.zip)
+https://github.com/ssokolow/quicktile
+* source URL: https://github.com/ssokolow/quicktile
+* license: gpl2+ 
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/218288
