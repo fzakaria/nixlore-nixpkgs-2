@@ -1,44 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meilisearch: 1.0.1 -> 1.0.2
-Date: Sat, 25 Feb 2023 09:14:43 +0000
-Message-ID: <218191.patch.484a7fa3a15d@nixpkgs.nixlore.dev>
-In-Reply-To: <218191@nixpkgs.nixlore.dev>
-References: <218191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki-bin: set correct name and version for derivation
+Date: Sat, 25 Feb 2023 09:19:51 +0000
+Message-ID: <218162.c1445038571@nixpkgs.nixlore.dev>
+In-Reply-To: <218162@nixpkgs.nixlore.dev>
+References: <218162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218191/commits/484a7fa3a15db69a44ef11ff1ca7577f70d62d19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218162#issuecomment-1445038571
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/search/meilisearch/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> This should be fixed in buildFHSUserEnv, don't you think?
 
-diff --git a/pkgs/servers/search/meilisearch/default.nix b/pkgs/servers/search/meilisearch/default.nix
-index b60dded03273..eb88b7345d9d 100644
---- a/pkgs/servers/search/meilisearch/default.nix
-+++ b/pkgs/servers/search/meilisearch/default.nix
-@@ -8,7 +8,7 @@
- , nixosTests
- }:
- 
--let version = "1.0.1";
-+let version = "1.0.2";
- in
- rustPlatform.buildRustPackage {
-   pname = "meilisearch";
-@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage {
-     owner = "meilisearch";
-     repo = "MeiliSearch";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-PARvz1LEEgmelku69ywKditAx0G4xJnEL6dYIh1IYTM=";
-+    hash = "sha256-2HfwNoluPPOOAdCaqUVaZcAd8M2naPYAsphZO1Inefg=";
-   };
- 
--  cargoHash = "sha256-p9X2l5nUR02Emo6dt6LsrO2Vef4dbCvCljaXL9imnFs=";
-+  cargoHash = "sha256-HuVNI1Y+rhuAzAkDUuJJCZ500WuGPgABFfEbJNXaVpA=";
- 
-   # Default features include mini dashboard which downloads something from the internet.
-   buildNoDefaultFeatures = true;
+@Atemu That makes sense.  I didn't do that for two reasons:
+
+1. I want to backport this to 22.11, but I don't particularly want to deal with backporting a change to `buildFHSUserEnv`.
+2. I thought there was a possibility that adding a version to `buildFHSUserEnv` could lead to some annoying bike-shedding back and forth.
+
+How about this: 
+
+1. We merge this PR in (as-is?).
+2. I'll backport this PR to 22.11.
+3. I'll open a follow-up PR to `buildFHSUserEnv` adding a `version` argument.
+4. When (if?) that PR gets merged in, I'll send a follow-up PR to `anki-bin` switching it over to using the new `version` on `buildFHSUserEnv`.
+
+How does that sound?
