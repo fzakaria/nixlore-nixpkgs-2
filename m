@@ -1,43 +1,52 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] noweb: create pkgs fixpoint for texlive using mkDerivation
-Date: Sat, 25 Feb 2023 21:52:06 +0000
-Message-ID: <218331.patch.4319e1ceb24d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] sagetex: create pkgs fixpoint for texlive using mkDerivation
+Date: Sat, 25 Feb 2023 21:52:07 +0000
+Message-ID: <218331.patch.2020863f242e@nixpkgs.nixlore.dev>
 In-Reply-To: <218331@nixpkgs.nixlore.dev>
 References: <218331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218331/commits/4319e1ceb24d014b125f05e18f6a4bccec792e87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218331/commits/2020863f242ecdd0c6bf271da24a07f73fe18492
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/literate-programming/noweb/default.nix          | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/misc/sagetex/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/literate-programming/noweb/default.nix b/pkgs/development/tools/literate-programming/noweb/default.nix
-index 6847aff097c8..4add6e5bae3a 100644
---- a/pkgs/development/tools/literate-programming/noweb/default.nix
-+++ b/pkgs/development/tools/literate-programming/noweb/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchFromGitHub, nawk, groff, icon-lang, useIcon ? true }:
+diff --git a/pkgs/misc/sagetex/default.nix b/pkgs/misc/sagetex/default.nix
+index 510219e51b9c..0f22158e3eb5 100644
+--- a/pkgs/misc/sagetex/default.nix
++++ b/pkgs/misc/sagetex/default.nix
+@@ -4,10 +4,9 @@
+ , texlive
+ }:
  
--lib.fix (noweb: stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: rec {
-   pname = "noweb";
-   version = "2.12";
+   pname = "sagetex";
+   version = "3.6.1";
+-  passthru.tlType = "run";
  
-@@ -70,8 +70,10 @@ lib.fix (noweb: stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "sagemath";
+@@ -30,6 +29,11 @@ stdenv.mkDerivation rec {
+     cp -va *.sty *.cfg *.def "$path/"
+   '';
  
-   outputs = [ "out" "tex" ];
- 
--  tlType = "run";
--  passthru.pkgs = [ noweb.tex ];
 +  passthru = {
 +    tlType = "run";
-+    pkgs = [ finalAttrs.finalPackage.tex ];
++    pkgs = [ finalAttrs.finalPackage ];
 +  };
- 
++
    meta = with lib; {
-     description = "A simple, extensible literate-programming tool";
+     description = "Embed code, results of computations, and plots from Sage into LaTeX documents";
+     homepage = "https://github.com/sagemath/sagetex";
+@@ -37,4 +41,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ alexnortung ];
+     platforms = platforms.all;
+   };
+-}
++})
