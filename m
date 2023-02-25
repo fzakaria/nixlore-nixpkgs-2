@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ceph-csi: 3.7.2 -> 3.8.0
-Date: Sat, 25 Feb 2023 04:10:21 +0000
-Message-ID: <218158.patch.bd9089f42832@nixpkgs.nixlore.dev>
-In-Reply-To: <218158@nixpkgs.nixlore.dev>
-References: <218158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r-modules: fix eval
+Date: Sat, 25 Feb 2023 04:29:20 +0000
+Message-ID: <218070.c1444987834@nixpkgs.nixlore.dev>
+In-Reply-To: <218070@nixpkgs.nixlore.dev>
+References: <218070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218158/commits/bd9089f428327e1fc917a5be9a7d4d69be277cd7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218070#issuecomment-1444987834
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/ceph-csi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Broken in https://github.com/NixOS/nixpkgs/pull/217870 (specifically, https://github.com/NixOS/nixpkgs/commit/5110d8b6fbc59aecb01dbe4252f8330559a3f9a4 most likely).
 
-diff --git a/pkgs/tools/filesystems/ceph-csi/default.nix b/pkgs/tools/filesystems/ceph-csi/default.nix
-index 05a2ac8d306f..300cfa88181d 100644
---- a/pkgs/tools/filesystems/ceph-csi/default.nix
-+++ b/pkgs/tools/filesystems/ceph-csi/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ceph-csi";
--  version = "3.7.2";
-+  version = "3.8.0";
- 
-   nativeBuildInputs = [ go ];
-   buildInputs = [ ceph ];
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     owner = "ceph";
-     repo = "ceph-csi";
-     rev = "v${version}";
--    sha256 = "sha256-8RbuM+lXkwO5Z1H+SKDGHyNNYYC8VVG9feX46SHC/Q0=";
-+    sha256 = "sha256-WN0oASficXdy0Q1BLm37ndGhjcIk1lm38owdk1K/ryY=";
-   };
- 
-   preConfigure = ''
+I wonder how OfBorg's eval checks even passed for this -- unless this set isn't included for whatever reason?
