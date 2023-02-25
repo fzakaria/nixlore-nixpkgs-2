@@ -1,45 +1,74 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-doc: remove Python overrides
-Date: Sat, 25 Feb 2023 20:17:55 +0000
-Message-ID: <218315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-doc: remove Python overrides
+Date: Sat, 25 Feb 2023 20:17:56 +0000
+Message-ID: <218315.patch.83123c1d04ea@nixpkgs.nixlore.dev>
+In-Reply-To: <218315@nixpkgs.nixlore.dev>
+References: <218315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218315/commits/83123c1d04ea578c98ad61dd629be0c0700ece54
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 The build used to fail with
 
     Found duplicated packages in closure for dependency 'docutils':
       docutils 0.19 (/nix/store/y1ifaaf1pfh8pz4qfqvc5gdk3a7s1563-python3.10-docutils-0.19/lib/python3.10/site-packages)
       docutils 0.16 (/nix/store/f2rd8fjdjzy0kpqd2x0gw5lwbxwmzzm6-python3.10-docutils-0.16/lib/python3.10/site-packages)
-
-See https://github.com/NixOS/nixpkgs/pull/173806#issuecomment-1445122030
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218315
-base-commit: 7f8086c7a145a52a54feecb7f154c7580d0e2d54
+ pkgs/os-specific/linux/kernel/htmldocs.nix | 33 ++--------------------
+ 1 file changed, 2 insertions(+), 31 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/htmldocs.nix b/pkgs/os-specific/linux/kernel/htmldocs.nix
+index 4e42288aff8d..ef2abefb377b 100644
+--- a/pkgs/os-specific/linux/kernel/htmldocs.nix
++++ b/pkgs/os-specific/linux/kernel/htmldocs.nix
+@@ -10,35 +10,6 @@
+ , which
+ }:
+ 
+-let
+-  py = python3.override {
+-    packageOverrides = final: prev: rec {
+-      docutils_old = prev.docutils.overridePythonAttrs (oldAttrs: rec {
+-        version = "0.16";
+-        src = final.fetchPypi {
+-          pname = "docutils";
+-          inherit version;
+-          sha256 = "sha256-wt46YOnn0Hvia38rAMoDCcIH4GwQD5zCqUkx/HWkePw=";
+-        };
+-      });
+-
+-      sphinx = (prev.sphinx.override rec {
+-        alabaster = prev.alabaster.override { inherit pygments; };
+-        docutils = docutils_old;
+-        pygments = prev.pygments.override { docutils = docutils_old; };
+-      }).overridePythonAttrs {
+-        # fails due to duplicated packages
+-        doCheck = false;
+-      };
+-
+-      sphinx-rtd-theme = prev.sphinx-rtd-theme.override {
+-        inherit sphinx;
+-        docutils = docutils_old;
+-      };
+-    };
+-  };
+-in
+-
+ stdenv.mkDerivation {
+   pname = "linux-kernel-latest-htmldocs";
+ 
+@@ -58,8 +29,8 @@ stdenv.mkDerivation {
+     graphviz
+     imagemagick
+     perl
+-    py.pkgs.sphinx
+-    py.pkgs.sphinx-rtd-theme
++    python3.pkgs.sphinx
++    python3.pkgs.sphinx-rtd-theme
+     which
+   ];
+ 
