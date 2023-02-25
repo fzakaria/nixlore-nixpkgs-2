@@ -1,41 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conftest: 0.39.0 -> 0.39.1
-Date: Sat, 25 Feb 2023 18:09:17 +0000
-Message-ID: <218296.patch.f92db6b0e406@nixpkgs.nixlore.dev>
-In-Reply-To: <218296@nixpkgs.nixlore.dev>
-References: <218296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiny-cuda-nn,python3Packages.tiny-cuda-nn: init 1.6
+Date: Sat, 25 Feb 2023 18:09:32 +0000
+Message-ID: <218166.rc1117957525@nixpkgs.nixlore.dev>
+In-Reply-To: <218166.rc1117957009@nixpkgs.nixlore.dev>
+References: <218166@nixpkgs.nixlore.dev> <218166.rc1117957009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218296/commits/f92db6b0e406cd38c6de232ea4a1e6d50a98d70e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218166#discussion_r1117957525
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/conftest/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/tiny-cuda-nn/default.nix b/pkgs/development/python-modules/tiny-cuda-nn/default.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +      owner = "NVlabs";
+> +      repo = name;
+> +      rev = "v${version}";
+> +      fetchSubmodules = true;
+> +      hash = "sha256-qW6Fk2GB71fvZSsfu+mykabSxEKvaikZ/pQQZUycOy0=";
+> +    };
+> +
+> +    sourceRoot = "source/bindings/torch";
 
-diff --git a/pkgs/development/tools/conftest/default.nix b/pkgs/development/tools/conftest/default.nix
-index 13d99813c767..d122d5ea88e6 100644
---- a/pkgs/development/tools/conftest/default.nix
-+++ b/pkgs/development/tools/conftest/default.nix
-@@ -6,15 +6,15 @@
- 
- buildGoModule rec {
-   pname = "conftest";
--  version = "0.39.0";
-+  version = "0.39.1";
- 
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "conftest";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-FVY4mcf08az3poA2AabqnMnQsJ1Jbqqo5oKUNft+XRk=";
-+    hash = "sha256-CSvsHp89FugOQ0PLb26PH1nnw5bOVk7bU5q3lJh0HiU=";
-   };
--  vendorHash = "sha256-IzWb5TvZp9wfzjtk3wYWsJepwJU7qeOAoLFt91rqMRQ=";
-+  vendorHash = "sha256-HMHG7vGfic9ZseTyM9Fs2fFsJzMTKjHpz67I+WkMJXk=";
- 
-   ldflags = [
-     "-s"
+Originally I had done something like that and intended to use the toPythonModule command but when I saw there were no install targets I gave up.
+
+In that case, should I make a custom install phase? Or is it enough to set `dontInstall = true;` and the derivation will have just the built libraries?
