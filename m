@@ -1,27 +1,34 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongosh 1.6.2 -> 1.8.0
-Date: Sat, 25 Feb 2023 04:42:29 +0000
-Message-ID: <217459.rc1117865277@nixpkgs.nixlore.dev>
-In-Reply-To: <217459.patch.2c02d0ba1168@nixpkgs.nixlore.dev>
-References: <217459@nixpkgs.nixlore.dev> <217459.patch.2c02d0ba1168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudnn: init 8.8.0; rewrite to assist maintainability
+Date: Sat, 25 Feb 2023 05:27:45 +0000
+Message-ID: <217363.c1444999496@nixpkgs.nixlore.dev>
+In-Reply-To: <217363@nixpkgs.nixlore.dev>
+References: <217363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217459#discussion_r1117865277
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217363#issuecomment-1444999496
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/mongosh/default.nix b/pkgs/development/tools/mongosh/default.nix
-> @@ -1,15 +1,18 @@
-> [...]
-> +    hash = "sha256-LEV1nKuUP0TwB0eFm04VPZyEJOzvlNElzSg0QlkYGPI=";
->    };
-> +  postPatch = "cp ${./package-lock.json} package-lock.json";
-> +  npmDepsHash = "sha256-Ho2lpA8dHkiDF8G4GkiEWFYCFnqOuqYx+ZMxxG8D8BU=";
-> +  dontNpmBuild = true;
-> +  npmFlags = ["--legacy-peer-deps" "--omit=optional"];
-> +  makeCacheWritable = true;
-> +  # NODE_OPTIONS = "--openssl-legacy-provider";
+Result of `nixpkgs-review pr 217363` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Remove unused options, not commenting them out.
+  4 packages failed to build:
+
+- cudaPackages.tensorrt (cudaPackages.tensorrt_8_4_0)
+- python310Packages.tensorflowWithCuda
+- python310Packages.tensorrt
+- python311Packages.tensorrt
+
+  9 packages built:
+
+- cudaPackages.cudnn (cudaPackages.cudnn_8_8_0)
+- katagoWithCuda
+- python310Packages.TheanoWithCuda
+- python310Packages.cupy
+- python310Packages.jaxlibWithCuda
+- python310Packages.torchWithCuda
+- python311Packages.TheanoWithCuda
+- python311Packages.cupy
+- python311Packages.jaxlibWithCuda
