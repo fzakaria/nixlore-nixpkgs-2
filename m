@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i2pd: 2.46.0 -> 2.46.1
-Date: Sat, 25 Feb 2023 17:52:13 +0000
-Message-ID: <218292.patch.c27db2a9d6ed@nixpkgs.nixlore.dev>
-In-Reply-To: <218292@nixpkgs.nixlore.dev>
-References: <218292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] powerdns, pdns-recursor: find config in /etc by default
+Date: Sat, 25 Feb 2023 17:53:14 +0000
+Message-ID: <218280.c1445169111@nixpkgs.nixlore.dev>
+In-Reply-To: <218280@nixpkgs.nixlore.dev>
+References: <218280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218292/commits/c27db2a9d6ed1bb77addd3e2ff40d7510db48a2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218280#issuecomment-1445169111
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/i2pd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The prior configuration would look in the nix store for the config; this was never useful
 
-diff --git a/pkgs/tools/networking/i2pd/default.nix b/pkgs/tools/networking/i2pd/default.nix
-index e734027b2208..e26900159047 100644
---- a/pkgs/tools/networking/i2pd/default.nix
-+++ b/pkgs/tools/networking/i2pd/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "i2pd";
--  version = "2.46.0";
-+  version = "2.46.1";
- 
-   src = fetchFromGitHub {
-     owner = "PurpleI2P";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-KK4fYMcLkmdZxLkNloVvkYoFrWDi8N5rRmsSGxUxwC4=";
-+    sha256 = "sha256-9qk3oRNM/xmKQQGIx44R79JYUK/J7rOrR+la+lnu74s=";
-   };
- 
-   buildInputs = [ boost zlib openssl ]
+Agreed, It could make sense if that would contain some sort of default/fall back values, but in this case it's justa bunch of example configurations.
+
+> this resulted in admins of systems running either service needing to run the administration tools (pdns_control or rec_control) with an explicit config path, which was itself in the nix store, under an unpredictable (from the admin's perspective) path.
+
+Yeah, this is very annoying.
+
+> No release note was created, as I'm not sure whether this is considered a "significant" change
+
+It's ok if it's backward compatible. At most I would mention that you don't need to specify the config anymore, which is an nice little improvement.
