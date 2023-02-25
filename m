@@ -1,15 +1,31 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meilisearch: 1.0.1 -> 1.0.2
-Date: Sat, 25 Feb 2023 10:09:39 +0000
-Message-ID: <218191.merged.1677319779@nixpkgs.nixlore.dev>
-In-Reply-To: <218191@nixpkgs.nixlore.dev>
-References: <218191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubports-click: init at 22-02-2023
+Date: Sat, 25 Feb 2023 10:11:55 +0000
+Message-ID: <218182.rc1117898659@nixpkgs.nixlore.dev>
+In-Reply-To: <218182.patch.e9c3f417dd0f@nixpkgs.nixlore.dev>
+References: <218182@nixpkgs.nixlore.dev> <218182.patch.e9c3f417dd0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218191
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218182#discussion_r1117898659
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b707eb4409fa6499546b7899fe8cc891e72c9e8e.
+> diff --git a/pkgs/development/tools/click/default.nix b/pkgs/development/tools/click/default.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +, setuptools
+> +, pygobject3
+> +, wrapGAppsHook
+> +}:
+> +
+> +buildPythonPackage {
+> +  pname = "click";
+> +  version = "22-02-2023";
+
+https://nixos.org/manual/nixpkgs/stable/#sec-package-naming
+
+```suggestion
+  version = "unstable-2023-02-22";
+```
