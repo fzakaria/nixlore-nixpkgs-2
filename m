@@ -1,17 +1,17 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.75.0 -> 0.76.0
-Date: Sat, 25 Feb 2023 19:41:35 +0000
-Message-ID: <218030.r1314558666@nixpkgs.nixlore.dev>
-In-Reply-To: <218030@nixpkgs.nixlore.dev>
-References: <218030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openafs: Patch for Linux kernel 6.2
+Date: Sat, 25 Feb 2023 20:09:16 +0000
+Message-ID: <217738.c1445194333@nixpkgs.nixlore.dev>
+In-Reply-To: <217738@nixpkgs.nixlore.dev>
+References: <217738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218030#pullrequestreview-1314558666
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217738#issuecomment-1445194333
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Lord-Valen <Lord-Valen@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1872
