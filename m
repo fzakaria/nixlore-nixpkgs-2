@@ -1,42 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python310Packages.psygnal: 0.6.0 -> 0.8.1
-Date: Sat, 25 Feb 2023 16:21:52 +0000
-Message-ID: <218279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.psygnal: add changelog to meta
+Date: Sat, 25 Feb 2023 16:21:53 +0000
+Message-ID: <218279.patch.486321615b44@nixpkgs.nixlore.dev>
+In-Reply-To: <218279@nixpkgs.nixlore.dev>
+References: <218279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218279/commits/486321615b448c59d200f46fac8c1e4225b034c9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pyapp-kit/psygnal/blob/v0.8.1/CHANGELOG.md
-
-Kind of a test for #218077...
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218279
-base-commit: b1f87ca164a9684404c8829b851c3586c4d9f089
+ pkgs/development/python-modules/psygnal/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/psygnal/default.nix b/pkgs/development/python-modules/psygnal/default.nix
+index 586e5d8dfb28..8d0f75e0518b 100644
+--- a/pkgs/development/python-modules/psygnal/default.nix
++++ b/pkgs/development/python-modules/psygnal/default.nix
+@@ -60,6 +60,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Implementation of Qt Signals";
+     homepage = "https://github.com/tlambert03/psygnal";
++    changelog = "https://github.com/pyapp-kit/psygnal/blob/v${version}/CHANGELOG.md";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ SomeoneSerge ];
+   };
