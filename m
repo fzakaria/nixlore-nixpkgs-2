@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: easyeffects: context connection failed
-Date: Sat, 25 Feb 2023 08:27:19 +0000
-Message-ID: <217972.closed.1677313639@nixpkgs.nixlore.dev>
-In-Reply-To: <217972@nixpkgs.nixlore.dev>
-References: <217972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.pytest-flask: switch to pytestCheckHook
+Date: Sat, 25 Feb 2023 08:29:33 +0000
+Message-ID: <218009.merged.1677313773@nixpkgs.nixlore.dev>
+In-Reply-To: <218009@nixpkgs.nixlore.dev>
+References: <218009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217972
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218009
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 03c8fda0602a977e86b3331688ca14e55c0b8c88.
