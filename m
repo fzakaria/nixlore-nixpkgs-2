@@ -1,40 +1,90 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mmex: 1.6.1 -> 1.6.3
-Date: Sat, 25 Feb 2023 23:57:42 +0000
-Message-ID: <218350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mmex: 1.6.1 -> 1.6.3
+Date: Sat, 25 Feb 2023 23:57:43 +0000
+Message-ID: <218350.patch.74422033aa26@nixpkgs.nixlore.dev>
+In-Reply-To: <218350@nixpkgs.nixlore.dev>
+References: <218350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218350/commits/74422033aa269c101b3c4d2f27acd335ffe97c32
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Supersedes #207559.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218350
-base-commit: 590e56a73ff8f5ac694c6b357d5eb4f4e3e24758
+ pkgs/applications/office/mmex/default.nix | 17 +++++++++++------
+ pkgs/top-level/all-packages.nix           |  3 +--
+ 2 files changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/office/mmex/default.nix b/pkgs/applications/office/mmex/default.nix
+index 4846279569f4..e1f39e8964c5 100644
+--- a/pkgs/applications/office/mmex/default.nix
++++ b/pkgs/applications/office/mmex/default.nix
+@@ -10,26 +10,29 @@
+ , wrapGAppsHook
+ , curl
+ , sqlite
+-, wxGTK
++, wxGTK32
+ , gtk3
+-, libobjc
++, darwin
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "money-manager-ex";
+-  version = "1.6.1";
++  version = "1.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "moneymanagerex";
+     repo = "moneymanagerex";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    sha256 = "sha256-0zUZBkdFLvc32gkGqu0pYlVsHuwjhaVZzu9acSmNfu8=";
++    hash = "sha256-TQgJ2Q4Z7+OtwuwkfPBgm2BmMKML9nmyFLSkmKJ1RE4=";
+   };
+ 
+   postPatch = lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''
+     substituteInPlace src/platfdep_mac.mm \
+       --replace "appearance.name == NSAppearanceNameDarkAqua" "NO"
++  '' + lib.optionalString (stdenv.isLinux && !stdenv.isx86_64) ''
++    substituteInPlace 3rd/CMakeLists.txt \
++      --replace "-msse4.2 -maes" ""
+   '';
+ 
+   nativeBuildInputs = [
+@@ -46,14 +49,16 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     curl
+     sqlite
+-    wxGTK
++    wxGTK32
+     gtk3
+   ] ++ lib.optionals stdenv.isDarwin [
+-    libobjc
++    darwin.libobjc
+   ];
+ 
+   env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.cc.isClang [
++    "-Wno-deprecated-copy"
+     "-Wno-old-style-cast"
++    "-Wno-unused-parameter"
+   ]);
+ 
+   postInstall = lib.optionalString stdenv.isDarwin ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3cf138d13488..6c5548efeff5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31450,8 +31450,7 @@ with pkgs;
+   MMA = callPackage ../applications/audio/MMA { };
+ 
+   mmex = callPackage ../applications/office/mmex {
+-    inherit (darwin) libobjc;
+-    wxGTK = wxGTK32.override {
++    wxGTK32 = wxGTK32.override {
+       withWebKit = true;
+     };
+   };
