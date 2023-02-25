@@ -1,15 +1,17 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
-Date: Sat, 25 Feb 2023 12:29:49 +0000
-Message-ID: <218076.merged.1677328189@nixpkgs.nixlore.dev>
-In-Reply-To: <218076@nixpkgs.nixlore.dev>
-References: <218076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phlare: 0.3.0 -> 0.5.1
+Date: Sat, 25 Feb 2023 12:31:58 +0000
+Message-ID: <218128.r1314516659@nixpkgs.nixlore.dev>
+In-Reply-To: <218128@nixpkgs.nixlore.dev>
+References: <218128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218076
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218128#pullrequestreview-1314516659
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bc7cc43f27a009aa335502a18d3640626a01c2f.
+Approved.
+
+Reviewed-by: CathalMullan <CathalMullan@users.noreply.github.com>
