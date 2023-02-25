@@ -1,15 +1,15 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_iosevka:_17.1.0_=E2=86=92_19.0.0?=
-Date: Fri, 24 Feb 2023 23:41:25 +0000
-Message-ID: <216565.closed.1677282085@nixpkgs.nixlore.dev>
-In-Reply-To: <216565@nixpkgs.nixlore.dev>
-References: <216565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xgboost: 1.7.3 -> 1.7.4
+Date: Sat, 25 Feb 2023 00:12:14 +0000
+Message-ID: <216795.c1444776223@nixpkgs.nixlore.dev>
+In-Reply-To: <216795@nixpkgs.nixlore.dev>
+References: <216795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216565
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216795#issuecomment-1444776223
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Mindavi - good to merge finally, I think. Thanks for the tips.
