@@ -1,50 +1,41 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] CuboCore.corekeyboard: fix build
-Date: Sat, 25 Feb 2023 22:23:24 +0000
-Message-ID: <218336.patch.fabe0f0bece4@nixpkgs.nixlore.dev>
-In-Reply-To: <218336@nixpkgs.nixlore.dev>
-References: <218336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mullvad: 2022.5 -> 2023.1
+Date: Sat, 25 Feb 2023 22:30:11 +0000
+Message-ID: <218337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218336/commits/fabe0f0bece463427c41edcb1d2bfd9ed720764d
-X-GitHub-Login: dyrnade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218337
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../corekeyboard/0001-fix-installPhase.patch              | 8 --------
- .../misc/cubocore-packages/corekeyboard/default.nix       | 5 -----
- 2 files changed, 13 deletions(-)
- delete mode 100644 pkgs/applications/misc/cubocore-packages/corekeyboard/0001-fix-installPhase.patch
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/cubocore-packages/corekeyboard/0001-fix-installPhase.patch b/pkgs/applications/misc/cubocore-packages/corekeyboard/0001-fix-installPhase.patch
-deleted file mode 100644
-index 084a650c610e..000000000000
---- a/pkgs/applications/misc/cubocore-packages/corekeyboard/0001-fix-installPhase.patch
-+++ /dev/null
-@@ -1,8 +0,0 @@
----- a/corekeyboard/CMakeLists.txt	2022-01-29 14:03:28.149607341 +0700
--+++ b/CMakeLists.txt	2022-01-29 14:04:00.178733700 +0700
--@@ -55,5 +55,4 @@
-- 
-- install( TARGETS corekeyboard DESTINATION bin )
-- install( FILES org.cubocore.CoreKeyboard.desktop DESTINATION share/applications )
---install( FILES org.cubocore.CoreKeyboard-Tray.desktop DESTINATION /etc/xdg/autostart )
-- install( FILES org.cubocore.CoreKeyboard.svg DESTINATION share/icons/hicolor/scalable/apps/ )
-diff --git a/pkgs/applications/misc/cubocore-packages/corekeyboard/default.nix b/pkgs/applications/misc/cubocore-packages/corekeyboard/default.nix
-index cbe7ffc541b4..bf065bc2a5c7 100644
---- a/pkgs/applications/misc/cubocore-packages/corekeyboard/default.nix
-+++ b/pkgs/applications/misc/cubocore-packages/corekeyboard/default.nix
-@@ -11,11 +11,6 @@ mkDerivation rec {
-     sha256 = "sha256-zOH/w4QroMaVjWnFuWAJQ11RYlpXwIXRG9QYGDkfLVY=";
-   };
- 
--  patches = [
--    # Remove autostart
--    ./0001-fix-installPhase.patch
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     ninja
+https://github.com/mullvad/mullvadvpn-app/releases/tag/2023.1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - Ran it on my system
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218337
+base-commit: 8f5274fb6c10cd5fc7a22aa8aab20f930dc14cb0
