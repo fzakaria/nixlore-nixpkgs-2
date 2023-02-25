@@ -1,17 +1,22 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nest: fix Python & Darwin
-Date: Sat, 25 Feb 2023 17:20:31 +0000
-Message-ID: <217897.r1314544662@nixpkgs.nixlore.dev>
+Date: Sat, 25 Feb 2023 17:45:04 +0000
+Message-ID: <217897.c1445167581@nixpkgs.nixlore.dev>
 In-Reply-To: <217897@nixpkgs.nixlore.dev>
 References: <217897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217897#pullrequestreview-1314544662
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217897#issuecomment-1445167581
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 217897` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: jiegec <jiegec@users.noreply.github.com>
+  4 packages built:
+
+- nest
+- nest-mpi
+- python310Packages.nest
+- python311Packages.nest
