@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/options: Add more options to mkPackageOption
-Date: Sat, 25 Feb 2023 23:00:05 +0000
-Message-ID: <161084.rc1117990919@nixpkgs.nixlore.dev>
-In-Reply-To: <161084.patch.6c13fc3a8fce@nixpkgs.nixlore.dev>
-References: <161084@nixpkgs.nixlore.dev> <161084.patch.6c13fc3a8fce@nixpkgs.nixlore.dev>
+Date: Sat, 25 Feb 2023 23:02:25 +0000
+Message-ID: <161084.rc1117991160@nixpkgs.nixlore.dev>
+In-Reply-To: <161084.rc1117990919@nixpkgs.nixlore.dev>
+References: <161084@nixpkgs.nixlore.dev> <161084.rc1117990919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161084#discussion_r1117990919
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161084#discussion_r1117991160
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -     Type: mkPackageOption :: pkgs -> string -> { default :: [string]; example :: null | string | [string]; } -> option
 > +     If you wish to explicitly provide no default, pass `null` as `default`.
 
-but you are passing a default: `null`. it's even typed as optional.
-
-is this common enough to have generic handling? maybe it's overall more useful to *actually* not set a default if `null`, and always type as `package`?
+If it's omitted, it's filled using name. If it's null, the default is null and the type is nullOr package. I don't understand what the problem is.
