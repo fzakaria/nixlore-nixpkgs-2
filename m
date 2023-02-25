@@ -1,26 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] update-python-libraries: Add support for fetchgit, package can deny bulk updates, and more robust hash matching
-Date: Sat, 25 Feb 2023 22:18:29 +0000
-Message-ID: <216135.rc1117986859@nixpkgs.nixlore.dev>
-In-Reply-To: <216135.rc1116597443@nixpkgs.nixlore.dev>
-References: <216135@nixpkgs.nixlore.dev> <216135.rc1116597443@nixpkgs.nixlore.dev>
+Subject: Re: Blockers for dropping the unsupported LibreSSL 3.4
+Date: Sat, 25 Feb 2023 22:45:33 +0000
+Message-ID: <216207.c1445220922@nixpkgs.nixlore.dev>
+In-Reply-To: <216207@nixpkgs.nixlore.dev>
+References: <216207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216135#discussion_r1117986859
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216207#issuecomment-1445220922
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
-> @@ -20,9 +21,26 @@
->  from packaging.version import Version as _Version
->  from packaging.version import InvalidVersion
->  from packaging.specifiers import SpecifierSet
-> +from typing import Optional, Any
->  import collections
->  import subprocess
->  
-> +BLOCKLIST = {
+all of darwin depends on 3_4 at the moment.
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
 
-If more than one package is affected, I now toggle a global knob. Not pretty, but it does the trick.
+@ajs124 You've pinned to 3.4, do you know if by any chance we can upgrade to 3.5 ?
+maybe @matthewbauer ?
