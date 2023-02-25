@@ -1,43 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.nibe: 1.6.0 -> 2.0.0
-Date: Sat, 25 Feb 2023 23:33:24 +0000
-Message-ID: <218345.patch.0b7f517595b1@nixpkgs.nixlore.dev>
-In-Reply-To: <218345@nixpkgs.nixlore.dev>
-References: <218345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iptsd: 1.1.0 -> 1.1.1
+Date: Sat, 25 Feb 2023 23:37:41 +0000
+Message-ID: <218242.r1314591383@nixpkgs.nixlore.dev>
+In-Reply-To: <218242@nixpkgs.nixlore.dev>
+References: <218242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218345/commits/0b7f517595b15096b67f93a39385cb649ac06a12
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218242#pullrequestreview-1314591383
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/yozik04/nibe/compare/refs/tags/1.6.0...2.0.0
+Approved.
 
-Changelog: https://github.com/yozik04/nibe/releases/tag/2.0.0
----
- pkgs/development/python-modules/nibe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/nibe/default.nix b/pkgs/development/python-modules/nibe/default.nix
-index 825f89354e56..ee51cdd7cd50 100644
---- a/pkgs/development/python-modules/nibe/default.nix
-+++ b/pkgs/development/python-modules/nibe/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "nibe";
--  version = "1.6.0";
-+  version = "2.0.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "yozik04";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-6pQsVGb26FpoV2LgOrs+Cfq2rATRqbljrVJ+NsZUSuc=";
-+    hash = "sha256-e5rKtVFSlB4sFBrBHKrZmHq/sJEL9VZejSpUgeCwCzw=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
