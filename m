@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.phonenumbers: 8.13.3 -> 8.13.6
-Date: Sat, 25 Feb 2023 12:37:40 +0000
-Message-ID: <217209.merged.1677328660@nixpkgs.nixlore.dev>
-In-Reply-To: <217209@nixpkgs.nixlore.dev>
-References: <217209@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.ghcjs.haskell.packages.ghcHEAD.ghc on x86_64-darwin
+Date: Sat, 25 Feb 2023 18:38:07 +0000
+Message-ID: <217127.c1445178150@nixpkgs.nixlore.dev>
+In-Reply-To: <217127@nixpkgs.nixlore.dev>
+References: <217127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217209
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217127#issuecomment-1445178150
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bf6a3659d696f24628fd12c1729c3380dd06268.
+Likely fixed by #217168.
