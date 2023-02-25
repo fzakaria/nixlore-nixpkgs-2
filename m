@@ -1,43 +1,15 @@
-From: "davidak" <git@davidak.de>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsMusl: disable for i686-linux
-Date: Sat, 25 Feb 2023 11:15:36 +0000
-Message-ID: <218219.patch.89bf849a2791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl: disable for i686-linux
+Date: Sat, 25 Feb 2023 11:19:07 +0000
+Message-ID: <218219.c1445058815@nixpkgs.nixlore.dev>
 In-Reply-To: <218219@nixpkgs.nixlore.dev>
 References: <218219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218219/commits/89bf849a27917ec745af3a79a3b58b835fddaad5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218219#issuecomment-1445058815
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there are no bootstrap binaries for 32-bit musl libc
----
- pkgs/top-level/stage.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index e5412c409ed5..2b503bce7c04 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -199,8 +199,8 @@ let
- 
-     # All packages built with the Musl libc. This will override the
-     # default GNU libc on Linux systems. Non-Linux systems are not
--    # supported.
--    pkgsMusl = if stdenv.hostPlatform.isLinux then nixpkgsFun {
-+    # supported. 32-bit is also not supported.
-+    pkgsMusl = if stdenv.hostPlatform.isLinux && stdenv.buildPlatform.is64bit then nixpkgsFun {
-       overlays = [ (self': super': {
-         pkgsMusl = super';
-       })] ++ overlays;
-@@ -208,7 +208,7 @@ let
-         then "localSystem" else "crossSystem"} = {
-         parsed = makeMuslParsedPlatform stdenv.hostPlatform.parsed;
-       };
--    } else throw "Musl libc only supports Linux systems.";
-+    } else throw "Musl libc only supports 64-bit Linux systems.";
- 
-     # All packages built for i686 Linux.
-     # Used by wine, firefox with debugging version of Flash, ...
+Result of `nixpkgs-review pr 218219` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
