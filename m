@@ -1,40 +1,45 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.johnnycanencrypt: 0.12.0 -> 0.13.0
-Date: Sat, 25 Feb 2023 12:35:36 +0000
-Message-ID: <218236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.johnnycanencrypt: 0.12.0 -> 0.13.0
+Date: Sat, 25 Feb 2023 12:35:37 +0000
+Message-ID: <218236.patch.167aaacbe7cc@nixpkgs.nixlore.dev>
+In-Reply-To: <218236@nixpkgs.nixlore.dev>
+References: <218236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218236/commits/167aaacbe7cc691e5b0ec42928afa2b1ccf4a8c7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/kushaldas/johnnycanencrypt/blob/v0.13.0/changelog.md
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218236
-base-commit: 5bc7cc43f27a009aa335502a18d3640626a01c2f
+ .../development/python-modules/johnnycanencrypt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/johnnycanencrypt/default.nix b/pkgs/development/python-modules/johnnycanencrypt/default.nix
+index d7c179c8041d..4e41ddeaf22c 100644
+--- a/pkgs/development/python-modules/johnnycanencrypt/default.nix
++++ b/pkgs/development/python-modules/johnnycanencrypt/default.nix
+@@ -17,18 +17,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "johnnycanencrypt";
+-  version = "0.12.0";
++  version = "0.13.0";
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-aGhM/uyYE7l0h6L00qp+HRUVaj7s/tnHWIHJpLAkmR4=";
++    hash = "sha256-ckdM0LicUMZFt3bIsCCsWQeiinNSB5ZJ9Lv1PsHNRDY=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-fcwDxkUFtA6LS77xdLktNnZJXmyl/ZzArvIW69SPpmI=";
++    hash = "sha256-ngrobmIgGLyJVw0hq1cDRa3uzxyFML2VGTJvnIQhliA=";
+   };
+ 
+   format = "pyproject";
