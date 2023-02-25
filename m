@@ -1,23 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: keep sorted
-Date: Sat, 25 Feb 2023 23:49:55 +0000
-Message-ID: <218308.rc1117995457@nixpkgs.nixlore.dev>
-In-Reply-To: <218308.patch.4a694fc50007@nixpkgs.nixlore.dev>
-References: <218308@nixpkgs.nixlore.dev> <218308.patch.4a694fc50007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitleaks: 8.15.3 -> 8.15.4
+Date: Sat, 25 Feb 2023 23:53:38 +0000
+Message-ID: <218348.c1445229413@nixpkgs.nixlore.dev>
+In-Reply-To: <218348@nixpkgs.nixlore.dev>
+References: <218348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218308#discussion_r1117995457
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218348#issuecomment-1445229413
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/check-maintainers-sorted.nix b/maintainers/scripts/check-maintainers-sorted.nix
-> @@ -0,0 +1,57 @@
-> +with builtins;
-> +
-> +let
-> +  maintainers = import ../maintainer-list.nix;
-> +  toLower = replaceStrings
+Result of `nixpkgs-review pr 218348` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-pretty sure we already have `lib.toLower`
+  1 package built:
+
+- gitleaks
