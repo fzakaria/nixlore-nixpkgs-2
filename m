@@ -1,24 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.dvc-task: 0.1.9 -> 0.1.11
-Date: Sat, 25 Feb 2023 08:58:38 +0000
-Message-ID: <218085.c1445034765@nixpkgs.nixlore.dev>
-In-Reply-To: <218085@nixpkgs.nixlore.dev>
-References: <218085@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_iosevka:_17.1.0_=E2=86=92_19.0.1?=
+Date: Sat, 25 Feb 2023 08:59:23 +0000
+Message-ID: <218115.r1314473155@nixpkgs.nixlore.dev>
+In-Reply-To: <218115@nixpkgs.nixlore.dev>
+References: <218115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218085#issuecomment-1445034765
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218115#pullrequestreview-1314473155
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218085` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages failed to build:
+LGTM
 
-- dvc
-- dvc-with-remotes
-
-  1 package built:
-
-- python310Packages.dvc-task
+Reviewed-by: DamienCassou <DamienCassou@users.noreply.github.com>
