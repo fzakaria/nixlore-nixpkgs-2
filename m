@@ -1,17 +1,29 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phlare: 0.3.0 -> 0.5.1
-Date: Sat, 25 Feb 2023 12:31:58 +0000
-Message-ID: <218128.r1314516659@nixpkgs.nixlore.dev>
-In-Reply-To: <218128@nixpkgs.nixlore.dev>
-References: <218128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubports-click: init at 22-02-2023
+Date: Sat, 25 Feb 2023 12:33:52 +0000
+Message-ID: <218182.rc1117919495@nixpkgs.nixlore.dev>
+In-Reply-To: <218182.patch.e9c3f417dd0f@nixpkgs.nixlore.dev>
+References: <218182@nixpkgs.nixlore.dev> <218182.patch.e9c3f417dd0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218128#pullrequestreview-1314516659
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218182#discussion_r1117919495
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/click/default.nix b/pkgs/development/tools/click/default.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +    "--prefix=$out"
+> +    "--with-systemdsystemunitdir=$out/lib/systemd/system"
+> +    "--with-systemduserunitdir=$out/usr/lib/systemd/user"
+> +  ];
+> +
+> +  top_builddir = "$(pwd)";
+> +
+> +  click_cv_perl_vendorlib = "$out/lib";
 
-Reviewed-by: CathalMullan <CathalMullan@users.noreply.github.com>
+Remove all of these, they don't work here / work correctly.
+```suggestion
+```
