@@ -1,27 +1,15 @@
-From: "MrFreezeex" <MrFreezeex@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonmail-bridge: 2.3.0 -> 3.0.18
-Date: Sat, 25 Feb 2023 00:42:21 +0000
-Message-ID: <218025.rc1117830515@nixpkgs.nixlore.dev>
-In-Reply-To: <218025.rc1117686904@nixpkgs.nixlore.dev>
-References: <218025@nixpkgs.nixlore.dev> <218025.rc1117686904@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vala:_0.56.3_=E2=86=92_0.56.4?=
+Date: Sat, 25 Feb 2023 00:56:07 +0000
+Message-ID: <217733.merged.1677286567@nixpkgs.nixlore.dev>
+In-Reply-To: <217733@nixpkgs.nixlore.dev>
+References: <217733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218025#discussion_r1117830515
-X-GitHub-Login: MrFreezeex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217733
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
-> @@ -2,44 +2,51 @@
-> [...]
->    meta = with lib; {
->      homepage = "https://github.com/ProtonMail/proton-bridge";
-> -    changelog = "https://github.com/ProtonMail/proton-bridge/blob/master/Changelog.md";
-> +    changelog = "https://github.com/ProtonMail/proton-bridge/blob/${src.rev}/Changelog.md";
->      downloadPage = "https://github.com/ProtonMail/proton-bridge/releases";
->      license = licenses.gpl3Plus;
-> -    maintainers = with maintainers; [ lightdiscord ];
-> +    maintainers = with maintainers; [ lightdiscord mrfreezeex ];
-
-sure
+Merged into staging as a8122ef792082e2bd3bc8cc0c5f23a50b537f9e0.
