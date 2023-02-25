@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] python310Packages.napari: add missing inputs
-Date: Sat, 25 Feb 2023 16:26:58 +0000
-Message-ID: <218077.merged.1677342418@nixpkgs.nixlore.dev>
-In-Reply-To: <218077@nixpkgs.nixlore.dev>
-References: <218077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: fix missed hash change for darwin
+Date: Sat, 25 Feb 2023 16:28:21 +0000
+Message-ID: <218237.merged.1677342501@nixpkgs.nixlore.dev>
+In-Reply-To: <218237@nixpkgs.nixlore.dev>
+References: <218237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218077
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218237
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05a94d7d3860db84fad1d4219ebcb0c917a8368d.
+Merged into master as 956f0390343b98739d6a9576badfd9ba201bb4e7.
