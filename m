@@ -1,17 +1,15 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slstatus: update to unstable-2022-12-19
-Date: Sat, 25 Feb 2023 10:40:27 +0000
-Message-ID: <216032.c1445051863@nixpkgs.nixlore.dev>
-In-Reply-To: <216032@nixpkgs.nixlore.dev>
-References: <216032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: 10.2.2 -> 10.2.3
+Date: Sat, 25 Feb 2023 11:30:56 +0000
+Message-ID: <215597.c1445060742@nixpkgs.nixlore.dev>
+In-Reply-To: <215597@nixpkgs.nixlore.dev>
+References: <215597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216032#issuecomment-1445051863
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215597#issuecomment-1445060742
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you merge?
-
-Unfortunately not. We have to wait for someone with merge rights.
+This upgrade contains the fix for CVE-2023-22671
