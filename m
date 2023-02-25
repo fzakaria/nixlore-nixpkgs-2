@@ -1,67 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python310Packages.nestedtext: equalize
-Date: Sat, 25 Feb 2023 18:16:38 +0000
-Message-ID: <218297.patch.49a676052101@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python310Packages.nestedtext: disable on unsupported Python releases
+Date: Sat, 25 Feb 2023 18:16:39 +0000
+Message-ID: <218297.patch.dba4f3816648@nixpkgs.nixlore.dev>
 In-Reply-To: <218297@nixpkgs.nixlore.dev>
 References: <218297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218297/commits/49a676052101f4b2206a2b559181ab6050c0eac4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218297/commits/dba4f3816648b2a1a53df0b7b4ad23619d97e7f7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nestedtext/default.nix     | 27 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/nestedtext/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/nestedtext/default.nix b/pkgs/development/python-modules/nestedtext/default.nix
-index 4751e17e0b6c..572091daa874 100644
+index 572091daa874..4f1705343b24 100644
 --- a/pkgs/development/python-modules/nestedtext/default.nix
 +++ b/pkgs/development/python-modules/nestedtext/default.nix
-@@ -1,8 +1,10 @@
--{ lib, buildPythonPackage, fetchFromGitHub
--, inform
--, pytestCheckHook
-+{ lib
-+, buildPythonPackage
- , docopt
-+, fetchFromGitHub
-+, inform
+@@ -5,12 +5,16 @@
+ , inform
  , natsort
-+, pytestCheckHook
+ , pytestCheckHook
++, pythonOlder
  , voluptuous
  }:
  
-@@ -13,15 +15,26 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "nestedtext";
+   version = "1.2";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
    src = fetchFromGitHub {
      owner = "KenKundert";
-     repo = "nestedtext";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     fetchSubmodules = true;
-     sha256 = "1dwks5apghg29aj90nc4qm0chk195jh881297zr1wk7mqd2n159y";
-   };
- 
--  propagatedBuildInputs = [ inform ];
-+  propagatedBuildInputs = [ 
-+    inform
-+  ];
-+
-+  nativeCheckInputs = [
-+    docopt
-+    natsort
-+    pytestCheckHook
-+    voluptuous
-+  ];
- 
--  nativeCheckInputs = [ pytestCheckHook docopt natsort voluptuous ];
--  pytestFlagsArray = [ "--ignore=build" ]; # Avoids an ImportMismatchError.
-+  pytestFlagsArray = [
-+    # Avoids an ImportMismatchError.
-+    "--ignore=build"
-+  ];
- 
-   meta = with lib; {
-     description = "A human friendly data format";
