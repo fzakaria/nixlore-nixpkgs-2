@@ -1,37 +1,59 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sslsplit: fix build with openssl_3
-Date: Sat, 25 Feb 2023 13:54:19 +0000
-Message-ID: <218251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sslsplit: fix build with openssl_3
+Date: Sat, 25 Feb 2023 13:54:20 +0000
+Message-ID: <218251.patch.239fd0fbf52f@nixpkgs.nixlore.dev>
+In-Reply-To: <218251@nixpkgs.nixlore.dev>
+References: <218251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218251/commits/239fd0fbf52fcd4e61cfe03a79c61a8e77fa2048
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218251
-base-commit: e897e754a0184f12110561247a4650d1778396ce
+ pkgs/tools/networking/sslsplit/default.nix | 10 +++++++++-
+ pkgs/top-level/all-packages.nix            |  4 +---
+ 2 files changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/sslsplit/default.nix b/pkgs/tools/networking/sslsplit/default.nix
+index c3a343d7fa1e..6712d44569c4 100644
+--- a/pkgs/tools/networking/sslsplit/default.nix
++++ b/pkgs/tools/networking/sslsplit/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, openssl, libevent, libpcap, libnet, zlib }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, openssl, libevent, libpcap, libnet, zlib }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "sslsplit";
+@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1p43z9ln5rbc76v0j1k3r4nhvfw71hq8jzsallb54z9hvwfvqp3l";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "fix-openssl-3-build.patch";
++      url = "https://github.com/droe/sslsplit/commit/e17de8454a65d2b9ba432856971405dfcf1e7522.patch";
++      hash = "sha256-sEwP7f2PSqXdMqLub9zrfQgH8I4oe9klVPzNpJjrPJ8=";
++    })
++  ];
++
+   buildInputs = [ openssl libevent libpcap libnet zlib ];
+ 
+   makeFlags = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 27359d4df425..3f685ba58dd0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12258,9 +12258,7 @@ with pkgs;
+ 
+   ssldump = callPackage ../tools/networking/ssldump { };
+ 
+-  sslsplit = callPackage ../tools/networking/sslsplit {
+-    openssl = openssl_1_1;
+-  };
++  sslsplit = callPackage ../tools/networking/sslsplit { };
+ 
+   sstp = callPackage ../tools/networking/sstp {};
+ 
