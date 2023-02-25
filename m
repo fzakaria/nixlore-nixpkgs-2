@@ -1,23 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "evanrelf" <evanrelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pytest-aio: 1.4.1 -> 1.5.0
-Date: Sat, 25 Feb 2023 21:29:48 +0000
-Message-ID: <218326.c1445210237@nixpkgs.nixlore.dev>
-In-Reply-To: <218326@nixpkgs.nixlore.dev>
-References: <218326@nixpkgs.nixlore.dev>
+Subject: Package request: a4
+Date: Sat, 25 Feb 2023 21:31:56 +0000
+Message-ID: <218328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218326#issuecomment-1445210237
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218328
+X-GitHub-Login: evanrelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218326` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  1 package failed to build:
+> A4 is a dynamic terminal window manager ... It is a partial rewrite of [dvtm](https://www.brain-dump.org/projects/dvtm/)
 
-- python311Packages.pytest-aio
+**Metadata**
 
-  1 package built:
+* homepage URL: https://a4term.com/
+* source URL: https://github.com/rpmohn/a4
+* license: mit
+* platforms: unix
 
-- python310Packages.pytest-aio
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/218328
