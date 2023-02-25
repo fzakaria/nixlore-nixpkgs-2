@@ -1,15 +1,27 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.4.5.62; carla: 2.5.1 -> 2.5.3
-Date: Sat, 25 Feb 2023 14:06:12 +0000
-Message-ID: <217424.c1445127387@nixpkgs.nixlore.dev>
-In-Reply-To: <217424@nixpkgs.nixlore.dev>
-References: <217424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magma: init 2.7.1; migrate to cudaPackages
+Date: Sat, 25 Feb 2023 15:35:31 +0000
+Message-ID: <217410.rc1117939694@nixpkgs.nixlore.dev>
+In-Reply-To: <217410.patch.434c3ea46cf5@nixpkgs.nixlore.dev>
+References: <217410@nixpkgs.nixlore.dev> <217410.patch.434c3ea46cf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217424#issuecomment-1445127387
-X-GitHub-Login: yuuyins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217410#discussion_r1117939694
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 i also restructured .gitignore. what do you think?
+> diff --git a/pkgs/development/libraries/science/math/magma/default.nix b/pkgs/development/libraries/science/math/magma/default.nix
+> @@ -1,83 +1,53 @@
+> [...]
+>  }:
+>  
+> -let
+> -  inherit (cudaPackages) cudatoolkit cudaFlags;
+> -in stdenv.mkDerivation (finalAttrs: {
+> -  pname = "magma";
+> -  version = "2.6.2";
+> +# Type aliases
+
+Wow! Is there a language server that can read this?
