@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.flake8-docstrings: 1.6.0 -> 1.7.0
-Date: Sat, 25 Feb 2023 13:08:33 +0000
-Message-ID: <218241.c1445117431@nixpkgs.nixlore.dev>
-In-Reply-To: <218241@nixpkgs.nixlore.dev>
-References: <218241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] depend on mesa less
+Date: Sat, 25 Feb 2023 13:08:56 +0000
+Message-ID: <218058.c1445117486@nixpkgs.nixlore.dev>
+In-Reply-To: <218058@nixpkgs.nixlore.dev>
+References: <218058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218241#issuecomment-1445117431
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218058#issuecomment-1445117486
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218241` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Indeed SDL2 and qemu do have a dependency on libgbm it seems.
 
-  2 packages built:
+egl-wayland does not depend on libgbm though, so that can at least be fixed but this PR has lost its purpose.
 
-- python310Packages.flake8-docstrings
-- python311Packages.flake8-docstrings
+I've opened https://github.com/NixOS/nixpkgs/issues/218232
