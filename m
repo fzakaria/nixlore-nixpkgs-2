@@ -1,27 +1,21 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] python310Packages.napari: add missing inputs
-Date: Sat, 25 Feb 2023 11:21:12 +0000
-Message-ID: <218077.rc1117906091@nixpkgs.nixlore.dev>
-In-Reply-To: <218077.patch.5181d1693d48@nixpkgs.nixlore.dev>
-References: <218077@nixpkgs.nixlore.dev> <218077.patch.5181d1693d48@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubports-click: init at 22-02-2023
+Date: Sat, 25 Feb 2023 11:22:25 +0000
+Message-ID: <218182.c1445059508@nixpkgs.nixlore.dev>
+In-Reply-To: <218182@nixpkgs.nixlore.dev>
+References: <218182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218077#discussion_r1117906091
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218182#issuecomment-1445059508
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/napari-console/default.nix b/pkgs/development/python-modules/napari-console/default.nix
-> @@ -1,29 +1,50 @@
-> [...]
-> +  disabled = pythonOlder "3.8";
-> +
->    src = fetchFromGitHub {
->      owner = "napari";
->      repo = pname;
-> -    rev = "v${version}";
-> -    sha256 = "sha256-aVdYOzkZ+dqB680oDjNCg6quXU+QgUZI09E/MSTagyA=";
-> +    rev = "refs/tags/v${version}";
+I think if you roll this back what you had before the draftification and add
+```
+--prefix LD_LIBRARY_PATH : "$out/lib"
+```
+to the wrapper for the click binary, this might work. A real binary compiled via `gcc` would find its own `/lib` directory via the `rpath`s the cc wrapper inserts, but `click` is a Python script with no direct link to the solib.
 
-What's wrong with just `v${version}`?
+Edit: Like so: https://github.com/OPNA2608/nixpkgs/commit/651f7f265a7ee64a7454b97a4c240aa3002198cd
