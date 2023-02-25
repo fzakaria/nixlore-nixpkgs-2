@@ -1,29 +1,20 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiny-cuda-nn,python3Packages.tiny-cuda-nn: init 1.6
-Date: Sat, 25 Feb 2023 18:04:45 +0000
-Message-ID: <218166.rc1117957009@nixpkgs.nixlore.dev>
-In-Reply-To: <218166@nixpkgs.nixlore.dev>
-References: <218166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.notifications-python-client: 6.4.1 -> 7.0.0
+Date: Sat, 25 Feb 2023 18:07:14 +0000
+Message-ID: <218284.c1445172012@nixpkgs.nixlore.dev>
+In-Reply-To: <218284@nixpkgs.nixlore.dev>
+References: <218284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218166#discussion_r1117957009
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218284#issuecomment-1445172012
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tiny-cuda-nn/default.nix b/pkgs/development/python-modules/tiny-cuda-nn/default.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +      owner = "NVlabs";
-> +      repo = name;
-> +      rev = "v${version}";
-> +      fetchSubmodules = true;
-> +      hash = "sha256-qW6Fk2GB71fvZSsfu+mykabSxEKvaikZ/pQQZUycOy0=";
-> +    };
-> +
-> +    sourceRoot = "source/bindings/torch";
+Result of `nixpkgs-review pr 218284` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Would be nice to build the python-free library as well, we could re-use that e.g. for https://github.com/NVlabs/instant-ngp/blob/master/CMakeLists.txt
+  2 packages built:
 
-...but it seems `tiny-cuda-nn` doesn't have any `install()` targets yet anyway
+- python310Packages.notifications-python-client
+- python311Packages.notifications-python-client
