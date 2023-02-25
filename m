@@ -1,25 +1,15 @@
-From: "xyven1" <xyven1@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: spotify-player
-Date: Sat, 25 Feb 2023 09:30:10 +0000
-Message-ID: <218195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] popeye: 0.10.1 -> 0.11.1
+Date: Sat, 25 Feb 2023 09:33:01 +0000
+Message-ID: <218165.merged.1677317581@nixpkgs.nixlore.dev>
+In-Reply-To: <218165@nixpkgs.nixlore.dev>
+References: <218165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218195
-X-GitHub-Login: xyven1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218165
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-A Spotify TUI with support for streaming direct from the terminal, or using Spotify Connect to control other players. Implements vim like bindings with for navigation, with helpful navigation hints when applicable, as well as some other quality of life features.
-
-**Metadata**
-
-* homepage URL: [https://github.com/aome510/spotify-player/](https://github.com/aome510/spotify-player/)
-* source URL: [https://github.com/aome510/spotify-player/](https://github.com/aome510/spotify-player/)
-* license: mit
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/218195
+Merged into master as 9a974f95d2d24e0538e518c47688bfe65ecee86e.
