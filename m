@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] discord-ptb: 0.0.38 -> 0.0.39
-Date: Sat, 25 Feb 2023 02:01:42 +0000
-Message-ID: <218065.merged.1677290502@nixpkgs.nixlore.dev>
-In-Reply-To: <218065@nixpkgs.nixlore.dev>
-References: <218065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onefetch: 2.15.1 -> 2.16.0
+Date: Sat, 25 Feb 2023 02:01:58 +0000
+Message-ID: <218063.r1314431935@nixpkgs.nixlore.dev>
+In-Reply-To: <218063@nixpkgs.nixlore.dev>
+References: <218063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218063#pullrequestreview-1314431935
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 361c5c47d8845f96d18e77bcc9a421c80a89922d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
