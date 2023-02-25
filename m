@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libamqpcpp: 4.3.19 -> 4.3.20
-Date: Sat, 25 Feb 2023 00:02:22 +0000
-Message-ID: <218119.patch.28bbc44d807d@nixpkgs.nixlore.dev>
-In-Reply-To: <218119@nixpkgs.nixlore.dev>
-References: <218119@nixpkgs.nixlore.dev>
+Subject: Re: gnome.devhelp is empty
+Date: Sat, 25 Feb 2023 00:08:00 +0000
+Message-ID: <218091.c1444769398@nixpkgs.nixlore.dev>
+In-Reply-To: <218091@nixpkgs.nixlore.dev>
+References: <218091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218119/commits/28bbc44d807d7266b3e287e4eec893d95a356a5d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218091#issuecomment-1444769398
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libamqpcpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Development documentation needs to be explicitly installed. One would either install it globally with a NixOS config:
 
-diff --git a/pkgs/development/libraries/libamqpcpp/default.nix b/pkgs/development/libraries/libamqpcpp/default.nix
-index c9d396bf2e37..ab7454403e79 100644
---- a/pkgs/development/libraries/libamqpcpp/default.nix
-+++ b/pkgs/development/libraries/libamqpcpp/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libamqpcpp";
--  version = "4.3.19";
-+  version = "4.3.20";
- 
-   src = fetchFromGitHub {
-     owner = "CopernicaMarketingSoftware";
-     repo = "AMQP-CPP";
-     rev = "v${version}";
--    sha256 = "sha256-YyWpXh/8gNYTiGAJWr8lRPhstBD0eEVRBg8IlYk8o3w=";
-+    sha256 = "sha256-Eby+gwcvsN5lcB+oxiqqcJiJAgTf2SQud4i1VTCXXKE=";
-   };
- 
-   buildInputs = [ openssl ];
+```nix
+{ pkgs }:
+{
+  {
+    # Make sure devdoc outputs are installed.
+  documentation = {
+    dev.enable = true;
+  };
+  # Make sure legacy path is installed as well.
+  environment.pathsToLink = [ "/share/gtk-doc" ];
+  # Choose packages that you want to have development documentation available for.
+  environment.systemPackages = [
+    pkgs.glib
+  ];
+}
+```
+
+or run `devhelp` in `nix-shell` to get documentation for libraries your project uses.
