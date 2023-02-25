@@ -1,66 +1,42 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_007/100]_gsettings-desktop-schemas:_43.0_=E2=86=92_44.be?= =?utf-8?q?ta?=
+Subject: [PATCH 1/1] argocd-autopilot: 0.4.11 -> 0.4.12
 Date: Sat, 25 Feb 2023 02:57:27 +0000
-Message-ID: <218143.patch.00bb94119d42@nixpkgs.nixlore.dev>
-In-Reply-To: <218143@nixpkgs.nixlore.dev>
-References: <218143@nixpkgs.nixlore.dev>
+Message-ID: <218144.patch.426b2be487f4@nixpkgs.nixlore.dev>
+In-Reply-To: <218144@nixpkgs.nixlore.dev>
+References: <218144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218143/commits/00bb94119d421dfc088df131f6e1657d5e2503fb
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218144/commits/426b2be487f4a35790669c07806fa1af0b3c0450
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas/-/compare/43.0...44.beta
-
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- .../libraries/gsettings-desktop-schemas/default.nix   | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ .../networking/cluster/argocd-autopilot/default.nix         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-index df677194dad7..56d4c95d2250 100644
---- a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-+++ b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-@@ -7,18 +7,17 @@
- , withIntrospection ? stdenv.hostPlatform.emulatorAvailable buildPackages
- , meson
- , ninja
--, python3
-   # just for passthru
- , gnome
- }:
+diff --git a/pkgs/applications/networking/cluster/argocd-autopilot/default.nix b/pkgs/applications/networking/cluster/argocd-autopilot/default.nix
+index 41fe5cb96094..3ee68ba8283f 100644
+--- a/pkgs/applications/networking/cluster/argocd-autopilot/default.nix
++++ b/pkgs/applications/networking/cluster/argocd-autopilot/default.nix
+@@ -2,16 +2,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "gsettings-desktop-schemas";
--  version = "43.0";
-+  version = "44.beta";
+ buildGoModule rec {
+   pname = "argocd-autopilot";
+-  version = "0.4.11";
++  version = "0.4.12";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "XVVoKCqzi5V1nUJUAfdHblb4y/JimIVYdDn0O9C4S74=";
-+    sha256 = "Fk7gdvQpMIM3CGeOsxgdBv4u/Mv5RNqRHMgIgcPxKtQ=";
+   src = fetchFromGitHub {
+     owner = "argoproj-labs";
+     repo = "argocd-autopilot";
+     rev = "v${version}";
+-    sha256 = "sha256-0y7WP6v1DrAyK9p9cVME9RpNH1ZY0NNMtjHhmPT68kQ=";
++    sha256 = "sha256-YYUOW3QWJx+XdrZTaPEGs5TJH2lVUJGPcPYYehR3V0M=";
    };
  
-   strictDeps = true;
-@@ -28,7 +27,6 @@ stdenv.mkDerivation rec {
-     meson
-     ninja
-     pkg-config
--    python3
-   ] ++ lib.optionals withIntrospection [
-     gobject-introspection
-   ];
-@@ -37,11 +35,6 @@ stdenv.mkDerivation rec {
-     (lib.mesonBool "introspection" withIntrospection)
-   ];
+-  vendorHash = "sha256-KkklEcxk6pNbxSkomh3LqlK8jgpGC/pZMBkJgXMUi8E=";
++  vendorHash = "sha256-p8Q+oQFbkulcDFdHUoQ1qdO1zsi7XmU/IjnScZogz2g=";
  
--  postPatch = ''
--    chmod +x build-aux/meson/post-install.py
--    patchShebangs build-aux/meson/post-install.py
--  '';
--
-   preInstall = ''
-     # Meson installs the schemas to share/glib-2.0/schemas
-     # We add the override file there too so it will be compiled and later moved by
+   proxyVendor = true;
+ 
