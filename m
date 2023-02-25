@@ -1,46 +1,26 @@
-From: "Hideaki Kawai" <kayhide@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Call hooks
-Date: Sat, 25 Feb 2023 12:36:55 +0000
-Message-ID: <218239.patch.8bed881cb17e@nixpkgs.nixlore.dev>
-In-Reply-To: <218239@nixpkgs.nixlore.dev>
-References: <218239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubports-click: init at 22-02-2023
+Date: Sat, 25 Feb 2023 12:37:12 +0000
+Message-ID: <218182.rc1117919805@nixpkgs.nixlore.dev>
+In-Reply-To: <218182.patch.e9c3f417dd0f@nixpkgs.nixlore.dev>
+References: <218182@nixpkgs.nixlore.dev> <218182.patch.e9c3f417dd0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218239/commits/8bed881cb17e1d4e8dec357c58be371e6fbb4ac0
-X-GitHub-Login: kayhide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218182#discussion_r1117919805
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/xcrysden/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/development/tools/click/default.nix b/pkgs/development/tools/click/default.nix
+> @@ -0,0 +1,92 @@
+> +{ lib
+> +, fetchFromGitLab
+> +, buildPythonPackage
+> +, autoconf
 
-diff --git a/pkgs/applications/science/chemistry/xcrysden/default.nix b/pkgs/applications/science/chemistry/xcrysden/default.nix
-index fec9720b425d..529a6057f27c 100644
---- a/pkgs/applications/science/chemistry/xcrysden/default.nix
-+++ b/pkgs/applications/science/chemistry/xcrysden/default.nix
-@@ -44,15 +44,23 @@ gcc8Stdenv.mkDerivation rec {
-   ];
- 
-   configurePhase = ''
-+    runHook preConfigure
-+
-     # `bwidget` source code is required to build xcrysden.
-     # If it is not existing, the build script tries to download it and fails.
-     cp ${bwidget.src} external/src/${bwidget.tgz}
- 
-     cp system/Make.sys-shared Make.sys
-+
-+    runHook postConfigure
-   '';
- 
-   buildPhase = ''
-+    runHook preBuild
-+
-     make all
-+
-+    runHook postBuild
-   '';
- 
-   makeFlags = [ "prefix=$(out)" ];
+Can be called automatically.
+
+```suggestion
+, autoreconfHook
+```
