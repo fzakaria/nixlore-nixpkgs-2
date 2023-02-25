@@ -1,15 +1,21 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] ffmpeg-5: fix Vulkan builds
-Date: Sat, 25 Feb 2023 18:51:51 +0000
-Message-ID: <218281.merged.1677351111@nixpkgs.nixlore.dev>
-In-Reply-To: <218281@nixpkgs.nixlore.dev>
-References: <218281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdogs-sdl: 1.4.0 -> 1.4.1
+Date: Sat, 25 Feb 2023 18:52:29 +0000
+Message-ID: <218141.r1314554304@nixpkgs.nixlore.dev>
+In-Reply-To: <218141@nixpkgs.nixlore.dev>
+References: <218141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218281
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218141#pullrequestreview-1314554304
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 7f8086c7a145a52a54feecb7f154c7580d0e2d54.
+Approved.
+
+Works on Sway 1.8.1 on my Intel GPU, although the meta.mainProgram is not correct, I'll correct that in a PR so that people can just `nix run` it
+
+![image](https://user-images.githubusercontent.com/26458780/221374579-34185cde-9235-4d1d-a0e2-9b78b61abec2.png)
+
+Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>
