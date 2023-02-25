@@ -1,18 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lua5_3_compat: lua is not built with LUA_COMPAT_MATHLIB
-Date: Sat, 25 Feb 2023 11:54:38 +0000
-Message-ID: <218227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p3x-onenote: set supported platforms
+Date: Sat, 25 Feb 2023 11:55:07 +0000
+Message-ID: <218203.merged.1677326107@nixpkgs.nixlore.dev>
+In-Reply-To: <218203@nixpkgs.nixlore.dev>
+References: <218203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218227
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218203
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/4047ca8c651e2747cedf31997c1f046373ece103/pkgs/development/interpreters/lua-5/interpreter.nix#L92
-
-The LUA_COMPAT_ALL option was removed, so we need to set `LUA_COMPAT_5_2` when building 5.3 to enable compat.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/218227
+Merged into master as 0c9de7958f296c4ed7a902c41dfe4af0c0c3e360.
