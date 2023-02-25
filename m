@@ -1,44 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] benthos: equalize
-Date: Sat, 25 Feb 2023 14:43:19 +0000
-Message-ID: <218259.patch.3436e4b1eeab@nixpkgs.nixlore.dev>
-In-Reply-To: <218259@nixpkgs.nixlore.dev>
-References: <218259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: update lunik1's gpg key
+Date: Sat, 25 Feb 2023 14:44:47 +0000
+Message-ID: <218260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218259/commits/3436e4b1eeab4a7d90b5b83198bca19a1fd9b1f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218260
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/benthos/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/benthos/default.nix b/pkgs/development/tools/benthos/default.nix
-index 366630d473f3..57235c3085ae 100644
---- a/pkgs/development/tools/benthos/default.nix
-+++ b/pkgs/development/tools/benthos/default.nix
-@@ -1,4 +1,7 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
- 
- buildGoModule rec {
-   pname = "benthos";
-@@ -19,7 +22,11 @@ buildGoModule rec {
-     "cmd/benthos"
-   ];
- 
--  ldflags = [ "-s" "-w" "-X github.com/benthosdev/benthos/v4/internal/cli.Version=${version}" ];
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/benthosdev/benthos/v4/internal/cli.Version=${version}"
-+  ];
- 
-   meta = with lib; {
-     description = "Fancy stream processing made operationally mundane";
+I am switching to a new GPG key. There are no security concerns relating to my old key, but it will be revoked in the near future.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218260
+base-commit: 58f7e4af09ea9d86745fd834e207a82ee2bc2877
