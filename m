@@ -1,43 +1,21 @@
-From: "Luna Nova" <git@lunnova.dev>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lua_5_3_compat, lua_5_4_compat: set LUA_COMPAT_5_x as LUA_COMPAT_ALL was removed
-Date: Sat, 25 Feb 2023 11:56:56 +0000
-Message-ID: <218229.patch.0f7886405d11@nixpkgs.nixlore.dev>
-In-Reply-To: <218229@nixpkgs.nixlore.dev>
-References: <218229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki-bin: set correct name and version for derivation
+Date: Sat, 25 Feb 2023 12:04:00 +0000
+Message-ID: <218162.c1445066724@nixpkgs.nixlore.dev>
+In-Reply-To: <218162@nixpkgs.nixlore.dev>
+References: <218162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218229/commits/0f7886405d11f6f051bbdbc2180c95c80edd4e2a
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218162#issuecomment-1445066724
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes NixOS#218227
----
- pkgs/development/interpreters/lua-5/interpreter.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> An alternative would be to bring this PR only to 22.11 and have the proper fix in master.
 
-diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
-index 59afff379449..4d05a2490e9e 100644
---- a/pkgs/development/interpreters/lua-5/interpreter.nix
-+++ b/pkgs/development/interpreters/lua-5/interpreter.nix
-@@ -32,6 +32,10 @@ plat = if (stdenv.isLinux && lib.versionOlder self.luaversion "5.4") then "linux
-        else if stdenv.hostPlatform.isBSD then "bsd"
-        else if stdenv.hostPlatform.isUnix then "posix"
-        else "generic";
-+
-+compatFlags = if (lib.versionOlder self.luaversion "5.3") then " -DLUA_COMPAT_ALL"
-+              else if (lib.versionOlder self.luaversion "5.4") then " -DLUA_COMPAT_5_1 -DLUA_COMPAT_5_2"
-+              else " -DLUA_COMPAT_5_3";
- in
- 
- stdenv.mkDerivation rec {
-@@ -89,7 +93,7 @@ stdenv.mkDerivation rec {
-   configurePhase = ''
-     runHook preConfigure
- 
--    makeFlagsArray+=(CFLAGS='-O2 -fPIC${lib.optionalString compat " -DLUA_COMPAT_ALL"} $(${
-+    makeFlagsArray+=(CFLAGS='-O2 -fPIC${lib.optionalString compat compatFlags} $(${
-       if lib.versionAtLeast luaversion "5.2" then "SYSCFLAGS" else "MYCFLAGS"})' )
-     makeFlagsArray+=(${lib.optionalString stdenv.isDarwin "CC=\"$CC\""}${lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) " 'AR=${stdenv.cc.targetPrefix}ar rcu'"})
- 
+I'd prefer to get this PR into `master`, even if it is arguably not the best fix, and then improve it in a follow-up PR.
+
+But if you absolutely want to avoid merging this PR, then I can understand.
+
+_edit_: Oh, sorry, I don't think I quite understood your response.  I thought by not merging this in you were trying to hint at me that you'd prefer not to have this merged in.  But it looks like you just don't have merge rights.
