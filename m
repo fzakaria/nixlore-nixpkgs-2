@@ -1,38 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fegies" <fegies@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yapesdl: 0.70.2 -> 0.71.2
-Date: Sat, 25 Feb 2023 14:40:06 +0000
-Message-ID: <218257.patch.cdaa2118058e@nixpkgs.nixlore.dev>
-In-Reply-To: <218257@nixpkgs.nixlore.dev>
-References: <218257@nixpkgs.nixlore.dev>
+Subject: samba-tool broken?
+Date: Sat, 25 Feb 2023 14:42:58 +0000
+Message-ID: <218258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218257/commits/cdaa2118058ec3efd1505fb27339a931464b34e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218258
+X-GitHub-Login: fegies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/yapesdl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/emulators/yapesdl/default.nix b/pkgs/applications/emulators/yapesdl/default.nix
-index 5f4b7771fb5f..28f888d120f9 100644
---- a/pkgs/applications/emulators/yapesdl/default.nix
-+++ b/pkgs/applications/emulators/yapesdl/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yapesdl";
--  version = "0.70.2";
-+  version = "0.71.2";
- 
-   src = fetchFromGitHub {
-     owner = "calmopyrin";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-51P6wNaSfVA3twu+yRUKXguEmVBvuuEnHxH1Zl1vsCc=";
-+    hash = "sha256-QGF3aS/YSzdGxHONKyA/iTewEVYsjBAsKARVMXkFV2k=";
-   };
- 
-   nativeBuildInputs = [
+samba-tool broken on nixos 22.11
+```
+$ nix-shell -p samba4Full
+
+[nix-shell:~]$ samba-tool
+Traceback (most recent call last):
+  File "/nix/store/msy7pjb95vr745wiy6n0lckin0qhsaap-samba-4.17.5/bin/.samba-tool-wrapped", line 34, in <module>
+    from samba.netcmd.main import cmd_sambatool
+  File "/nix/store/msy7pjb95vr745wiy6n0lckin0qhsaap-samba-4.17.5/lib/python3.10/site-packages/samba/__init__.py", line 28, in <module>
+    import ldb
+ModuleNotFoundError: No module named 'ldb'
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. nix-shell -p samba4full
+2. execute samba-tool
+3. observe the tool crashing
+
+### Expected behavior
+The tool starts correctly
+
+### Additional context
+
+This occurs on NixOS 22.11.
+
+### Notify maintainers
+
+@aneeshusa
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.12, NixOS, 22.11 (Raccoon), 22.11.2720.50c23cd4ff6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(felix): `"home-manager-22.05.tar.gz, nixos-unstable, nixos-old-22.05"`
+ - channels(root): `"nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/218258
