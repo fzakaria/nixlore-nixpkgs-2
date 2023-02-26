@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sir4ur0n" <sir4ur0n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shipments: init at 0.3.0
-Date: Sun, 26 Feb 2023 12:05:35 +0000
-Message-ID: <215347.c1445344354@nixpkgs.nixlore.dev>
-In-Reply-To: <215347@nixpkgs.nixlore.dev>
-References: <215347@nixpkgs.nixlore.dev>
+Subject: Re: `graph-cli` crashes at runtime
+Date: Sun, 26 Feb 2023 17:34:30 +0000
+Message-ID: <215079.c1445416129@nixpkgs.nixlore.dev>
+In-Reply-To: <215079@nixpkgs.nixlore.dev>
+References: <215079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215347#issuecomment-1445344354
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215079#issuecomment-1445416129
+X-GitHub-Login: sir4ur0n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> try adding qt5.wrapQtAppsHook to nativeBuildInputs
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1875
+@milahu I just tried and I still get the exact output as @kilianar (except I don't have the Wayland error):
+
+> qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+> This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
