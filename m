@@ -1,26 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libre: use cmake for configurePhase
-Date: Sun, 26 Feb 2023 23:03:58 +0000
-Message-ID: <218518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libre: use cmake for configurePhase
+Date: Sun, 26 Feb 2023 23:03:59 +0000
+Message-ID: <218518.patch.5a65a419627f@nixpkgs.nixlore.dev>
+In-Reply-To: <218518@nixpkgs.nixlore.dev>
+References: <218518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218518/commits/5a65a419627fa1746fac2d8b1a7219a47908e781
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Although libre is a cmake-based project, our expression for this library does not currently use cmake for the configurePhase.  This commit causes it to do so.
+Although libre is a cmake-based project, our expression for this
+library does not currently use cmake for the configurePhase.  This
+commit causes it to do so.
 
 This is necessary to get downstream libre and baresip to cross-compile.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] aarch64-linux (cross from `x86_64-linux`)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218518
-base-commit: a4c8109f60bf61a7f77f0bb580c6411cf794f0bb
+ pkgs/development/libraries/libre/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libre/default.nix b/pkgs/development/libraries/libre/default.nix
+index 7ed03f0af117..bc33f5d2e045 100644
+--- a/pkgs/development/libraries/libre/default.nix
++++ b/pkgs/development/libraries/libre/default.nix
+@@ -1,4 +1,6 @@
+-{ lib, stdenv, fetchFromGitHub, zlib, openssl }:
++{ lib, stdenv, fetchFromGitHub, zlib, openssl
++, cmake }:
++
+ stdenv.mkDerivation rec {
+   version = "2.9.0";
+   pname = "libre";
+@@ -9,6 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-YNAfHmohMqGGF8N/VdndJJ32PF/GMBoNtjo/t2lt6HA=";
+   };
+   buildInputs = [ zlib openssl ];
++  nativeBuildInputs = [ cmake ];
+   makeFlags = [ "USE_ZLIB=1" "USE_OPENSSL=1" "PREFIX=$(out)" ]
+     ++ lib.optional (stdenv.cc.cc != null) "SYSROOT_ALT=${stdenv.cc.cc}"
+     ++ lib.optional (stdenv.cc.libc != null) "SYSROOT=${lib.getDev stdenv.cc.libc}"
