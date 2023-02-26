@@ -1,83 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trashy: remove patch, clean up
-Date: Sun, 26 Feb 2023 05:15:08 +0000
-Message-ID: <218382.patch.3a0b1aff7a8e@nixpkgs.nixlore.dev>
-In-Reply-To: <218382@nixpkgs.nixlore.dev>
-References: <218382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] book-summary: switch to fetchCrate to remove patch
+Date: Sun, 26 Feb 2023 05:21:47 +0000
+Message-ID: <218383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218382/commits/3a0b1aff7a8e98c7e8fccd99f0bd431c39dff300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218383
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/trashy/default.nix        | 20 ++++++++------------
- pkgs/tools/misc/trashy/lock-version.patch | 13 -------------
- 2 files changed, 8 insertions(+), 25 deletions(-)
- delete mode 100644 pkgs/tools/misc/trashy/lock-version.patch
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/trashy/default.nix b/pkgs/tools/misc/trashy/default.nix
-index fb42a886fee5..edaf1893f326 100644
---- a/pkgs/tools/misc/trashy/default.nix
-+++ b/pkgs/tools/misc/trashy/default.nix
-@@ -1,21 +1,15 @@
--{ lib, fetchFromGitHub, rustPlatform, installShellFiles }:
-+{ lib, rustPlatform, fetchCrate, installShellFiles }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "trashy";
-   version = "2.0.0";
- 
--  src = fetchFromGitHub {
--    owner = "oberblastmeister";
--    repo = "trashy";
--    rev = "v${version}";
--    sha256 = "sha256-xYSk0M8oNwbwZbKWDXMQlnt7vKi0p3+2Tr4eXCvtHEM=";
-+  src = fetchCrate {
-+    inherit pname version;
-+    hash = "sha256-1xHyhAV8hpgMngQdamRzEliyG60t+I3KfsDJi0+180o=";
-   };
- 
--  cargoSha256 = "sha256-ZWqWtWzb+CLH1ravBb/oV+aPxplEyiC1wEFhvchcLqg=";
--
--  # this patch must be removed after oberblastmeister/trashy#70 is solved or new
--  # version is released.
--  cargoPatches = [ ./lock-version.patch ];
-+  cargoHash = "sha256-ZWqWtWzb+CLH1ravBb/oV+aPxplEyiC1wEFhvchcLqg=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -27,9 +21,11 @@ rustPlatform.buildRustPackage rec {
-   '';
- 
-   meta = with lib; {
--    description = "A simple, fast, and featureful alternative to rm and trash-cli.";
-+    description = "A simple, fast, and featureful alternative to rm and trash-cli";
-     homepage = "https://github.com/oberblastmeister/trashy";
-+    changelog = "https://github.com/oberblastmeister/trashy/blob/v${version}/CHANGELOG.md";
-     license = with licenses; [ asl20 /* or */ mit ];
-     maintainers = with maintainers; [ oberblastmeister ];
-+    mainProgram = "trash";
-   };
- }
-diff --git a/pkgs/tools/misc/trashy/lock-version.patch b/pkgs/tools/misc/trashy/lock-version.patch
-deleted file mode 100644
-index 3e95a3fbfdda..000000000000
---- a/pkgs/tools/misc/trashy/lock-version.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/Cargo.lock b/Cargo.lock
--index 7af0268..dc197a0 100644
----- a/Cargo.lock
--+++ b/Cargo.lock
--@@ -889,7 +889,7 @@ dependencies = [
-- 
-- [[package]]
-- name = "trashy"
---version = "1.0.3"
--+version = "2.0.0"
-- dependencies = [
--  "aho-corasick",
--  "ansi_term",
+https://github.com/NixOS/nixpkgs/pull/217084 plans to migrate Rust packages to use `importCargoLock`, but the migration script cannot handle `cargoPatches`: https://github.com/NixOS/nixpkgs/pull/217084#discussion_r1111253151
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218383
+base-commit: 9952d6bc395f5841262b006fbace8dd7e143b634
