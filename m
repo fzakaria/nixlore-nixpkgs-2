@@ -1,15 +1,15 @@
-From: "njaremko" <njaremko@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Default to not including the rails express patches in ruby derivations
-Date: Sat, 25 Feb 2023 15:42:40 +0000
-Message-ID: <209353.c1445145084@nixpkgs.nixlore.dev>
-In-Reply-To: <209353@nixpkgs.nixlore.dev>
-References: <209353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meshtastic: fix version and add to all-packages
+Date: Sun, 26 Feb 2023 12:44:15 +0000
+Message-ID: <209394.c1445352389@nixpkgs.nixlore.dev>
+In-Reply-To: <209394@nixpkgs.nixlore.dev>
+References: <209394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209353#issuecomment-1445145084
-X-GitHub-Login: njaremko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209394#issuecomment-1445352389
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is @marsam the only person that can approve this?
+Please change the commit messages to `python310Packages.meshtastic: ...`. It's a Python module.
