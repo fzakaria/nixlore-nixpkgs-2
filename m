@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nextcloud-notify-push: init at 0.5.0
-Date: Fri, 24 Feb 2023 11:10:03 +0000
-Message-ID: <201780.merged.1677237003@nixpkgs.nixlore.dev>
-In-Reply-To: <201780@nixpkgs.nixlore.dev>
-References: <201780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] kodi: 19.4 -> 20.0
+Date: Sun, 26 Feb 2023 18:39:12 +0000
+Message-ID: <201835.c1445431531@nixpkgs.nixlore.dev>
+In-Reply-To: <201835@nixpkgs.nixlore.dev>
+References: <201835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201780
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201835#issuecomment-1445431531
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83b8193be91629174662bc38ba8de176d17255a7.
+Hello, sorry for the long delay, I have used the new kodi for a couple of hours total time... I did not encounter any packaging issue. One of my friends detected some issues with the subtitle rendering of fonts but that is because the upstream changed the subtitle rendering engine. So I guess we are good to go.
