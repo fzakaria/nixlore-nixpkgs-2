@@ -1,40 +1,70 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] testkube: init at 1.10.40
-Date: Sun, 26 Feb 2023 16:01:13 +0000
-Message-ID: <218462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] testkube: init at 1.10.40
+Date: Sun, 26 Feb 2023 16:01:14 +0000
+Message-ID: <218462.patch.d6deaa9202b4@nixpkgs.nixlore.dev>
+In-Reply-To: <218462@nixpkgs.nixlore.dev>
+References: <218462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218462/commits/d6deaa9202b4e489317dd6665f4654c34ee63987
 X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://testkube.io/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218462
-base-commit: 3bf7fcf117e8e3d9106fa425157773134a67545a
+ pkgs/development/tools/testkube/default.nix | 31 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/tools/testkube/default.nix
+
+diff --git a/pkgs/development/tools/testkube/default.nix b/pkgs/development/tools/testkube/default.nix
+new file mode 100644
+index 000000000000..d6fa4bd0962e
+--- /dev/null
++++ b/pkgs/development/tools/testkube/default.nix
+@@ -0,0 +1,31 @@
++{ buildGoModule, fetchFromGitHub, lib, stdenv }:
++
++buildGoModule rec {
++  pname = "testkube";
++  version = "1.10.40";
++
++  src = fetchFromGitHub {
++    owner = "kubeshop";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-6U9tbn1hp4OEI5ZNcknXBm64nJtZtC9nuIpsHSl1rQw=";
++  };
++
++  subPackages = [ "cmd/kubectl-testkube/main.go" ];
++
++  vendorSha256 = "sha256-DLh4uKT4/YbA0ZjEZXmryyB5BnlL2XD+8JvHy+Su6pM=";
++
++  ldflags = [ "-s" "-w" ];
++
++  postInstall = ''
++    mv $out/bin/main $out/bin/kubectl-testkube
++  '';
++
++  meta = with lib; {
++    description = "Kubernetes-native testing framework for test execution and orchestration";
++    homepage = "https://testkube.io/";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ mausch ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1f0487330181..06a5e6866c1f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1639,6 +1639,8 @@ with pkgs;
+ 
+   termusic = callPackage ../applications/audio/termusic { };
+ 
++  testkube = callPackage ../development/tools/testkube { };
++
+   tfk8s = callPackage ../tools/misc/tfk8s { };
+ 
+   tfplugindocs = callPackage ../development/tools/tfplugindocs { };
