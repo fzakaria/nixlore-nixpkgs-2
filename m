@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa has a huge amount of dependants
-Date: Sun, 26 Feb 2023 11:06:49 +0000
-Message-ID: <218232.c1445331327@nixpkgs.nixlore.dev>
-In-Reply-To: <218232@nixpkgs.nixlore.dev>
-References: <218232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-firestore: 2.9.1 -> 2.10.0
+Date: Sun, 26 Feb 2023 11:07:54 +0000
+Message-ID: <218414.r1314649364@nixpkgs.nixlore.dev>
+In-Reply-To: <218414@nixpkgs.nixlore.dev>
+References: <218414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218232#issuecomment-1445331327
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218414#pullrequestreview-1314649364
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can just move libgbm to its own output.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
