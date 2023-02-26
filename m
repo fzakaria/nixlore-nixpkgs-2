@@ -1,19 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert systemd-coredump and polkit static GIDs
-Date: Sun, 26 Feb 2023 03:35:27 +0000
-Message-ID: <218365.r1314605390@nixpkgs.nixlore.dev>
-In-Reply-To: <218365@nixpkgs.nixlore.dev>
-References: <218365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: 4.6.3 -> 4.6.5
+Date: Sun, 26 Feb 2023 03:45:22 +0000
+Message-ID: <218360.r1314605942@nixpkgs.nixlore.dev>
+In-Reply-To: <218360@nixpkgs.nixlore.dev>
+References: <218360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218365#pullrequestreview-1314605390
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218360#pullrequestreview-1314605942
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I'm fine with whatever way. Just we need a way out of this.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
