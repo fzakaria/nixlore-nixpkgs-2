@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-media-sdk: 23.1.0 -> 23.1.1
-Date: Sun, 26 Feb 2023 17:18:35 +0000
-Message-ID: <218438.merged.1677431915@nixpkgs.nixlore.dev>
-In-Reply-To: <218438@nixpkgs.nixlore.dev>
-References: <218438@nixpkgs.nixlore.dev>
+Subject: Re: tdesktop?: .telegram-desktop-wrapped crashes because of QT_QPA_PLATFORM=wayland, but normal telegram-desktop starts up fine
+Date: Sun, 26 Feb 2023 17:19:50 +0000
+Message-ID: <218370.c1445413523@nixpkgs.nixlore.dev>
+In-Reply-To: <218370@nixpkgs.nixlore.dev>
+References: <218370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218438
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218370#issuecomment-1445413523
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2be6da9a6a9660b2a2befa49ef8c2cfe4105ac3b.
+indeed, you were right. Removing those things fixed the issue. How can this be prevented in the first place though?
