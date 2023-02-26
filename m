@@ -1,38 +1,55 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "Julien Malka" <julien@malka.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uptime-kuma: 1.20.0 -> 1.21.2
-Date: Sun, 26 Feb 2023 18:05:03 +0000
-Message-ID: <218483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uptime-kuma: 1.20.0 -> 1.21.2
+Date: Sun, 26 Feb 2023 18:05:04 +0000
+Message-ID: <218483.patch.2b8d42a720c0@nixpkgs.nixlore.dev>
+In-Reply-To: <218483@nixpkgs.nixlore.dev>
+References: <218483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218483/commits/2b8d42a720c016426c52500701d10b0930d215c7
 X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-Tested in production.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218483
-base-commit: 477665842da00c58654a54b1bfbb4a90044356bd
+ pkgs/servers/monitoring/uptime-kuma/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/uptime-kuma/default.nix b/pkgs/servers/monitoring/uptime-kuma/default.nix
+index a5e11ac8a10b..18121f5ef616 100644
+--- a/pkgs/servers/monitoring/uptime-kuma/default.nix
++++ b/pkgs/servers/monitoring/uptime-kuma/default.nix
+@@ -1,17 +1,17 @@
+-{ pkgs, lib, fetchFromGitHub, buildNpmPackage, python3, nodejs, nixosTests }:
++{ lib, stdenv, fetchFromGitHub, buildNpmPackage, python3, nodejs, nixosTests }:
+ 
+ buildNpmPackage rec {
+   pname = "uptime-kuma";
+-  version = "1.20.0";
++  version = "1.21.2";
+ 
+   src = fetchFromGitHub {
+     owner = "louislam";
+     repo = "uptime-kuma";
+     rev = version;
+-    sha256 = "sha256-dMjhCsTjXOwxhvJeL25KNkFhRCbCuxG7Ccz8mP7P38A=";
++    sha256 = "sha256-Xu5mTerhLjOMnLXhjCdnw4yaznfta3h3D9VGk12JziE=";
+   };
+ 
+-  npmDepsHash = "sha256-Ks6KYHP6+ym9PGJ1a5nMxT7JXZyknHeaCmAkjJuCTXU=";
++  npmDepsHash = "sha256-J00sLDfUOIy/ZJTqKrMY1dAyE3HY9Cqm9vTEm2lmLoY=";
+ 
+   patches = [
+     # Fixes the permissions of the database being not set correctly
+@@ -38,7 +38,10 @@ buildNpmPackage rec {
+   meta = with lib; {
+     description = "A fancy self-hosted monitoring tool";
+     homepage = "https://github.com/louislam/uptime-kuma";
++    changelog = "https://github.com/louislam/uptime-kuma/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ julienmalka ];
++    # FileNotFoundError: [Errno 2] No such file or directory: 'xcrun'
++    broken = stdenv.isDarwin;
+   };
+ }
