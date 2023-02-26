@@ -1,24 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.readchar: run tests on Darwin
-Date: Sun, 26 Feb 2023 01:48:26 +0000
-Message-ID: <217970.rc1118004966@nixpkgs.nixlore.dev>
-In-Reply-To: <217970.patch.e11c967d8fce@nixpkgs.nixlore.dev>
-References: <217970@nixpkgs.nixlore.dev> <217970.patch.e11c967d8fce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-daemon: init at 5.14.122
+Date: Sun, 26 Feb 2023 02:05:03 +0000
+Message-ID: <217806.rc1118006273@nixpkgs.nixlore.dev>
+In-Reply-To: <217806.patch.9ee68d484a44@nixpkgs.nixlore.dev>
+References: <217806@nixpkgs.nixlore.dev> <217806.patch.9ee68d484a44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217970#discussion_r1118004966
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217806#discussion_r1118006273
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/readchar/default.nix b/pkgs/development/python-modules/readchar/default.nix
-> @@ -26,11 +23,12 @@ buildPythonPackage rec {
->    postPatch = ''
->      substituteInPlace setup.cfg \
->        --replace "--cov=readchar" ""
-> +    # run Linux tests on Darwin as well
-> +    substituteInPlace tests/linux/conftest.py \
-> +      --replace 'sys.platform.startswith("linux")' 'sys.platform.startswith(("darwin", "linux"))'
+> diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+> @@ -12,6 +12,47 @@ let
+>            --replace "${x}" "${y}"
+>        done
+>      '';
+> +
+> +    getPatchFrom = commonRp:
+> +      let
+> +        rpstr = s1: s2: " --replace \"${s1}\" \"${s2}\"";
 
-Upstream doesn't accept this change as a PR: https://github.com/magmax/python-readchar/pull/99
+`lib.strings.escapeShellArgs [ "--replace" s1 s2 ]`
