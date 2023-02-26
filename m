@@ -1,107 +1,59 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.aioxmpp: init at 0.13.3
-Date: Sun, 26 Feb 2023 05:01:21 +0000
-Message-ID: <218375.patch.c87fb919b2b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] moodle-dl: 2.1.2.5 -> 2.2.2.4
+Date: Sun, 26 Feb 2023 05:01:22 +0000
+Message-ID: <218375.patch.5c3161d664ea@nixpkgs.nixlore.dev>
 In-Reply-To: <218375@nixpkgs.nixlore.dev>
 References: <218375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218375/commits/c87fb919b2b00b364b31d3c3ddb1a1c819fbad5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218375/commits/5c3161d664ea5213ea2d0e92b9df88230fa3f9b2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aioxmpp/default.nix        | 68 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/development/python-modules/aioxmpp/default.nix
+ pkgs/tools/networking/moodle-dl/default.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioxmpp/default.nix b/pkgs/development/python-modules/aioxmpp/default.nix
-new file mode 100644
-index 000000000000..133d9ffc7268
---- /dev/null
-+++ b/pkgs/development/python-modules/aioxmpp/default.nix
-@@ -0,0 +1,68 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, aiosasl
-+, aioopenssl
-+, babel
-+, dnspython
-+, lxml
-+, multidict
-+, pyasn1
-+, pyasn1-modules
-+, pyopenssl
-+, sortedcollections
-+, tzlocal
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "aioxmpp";
-+  version = "0.13.3";
-+
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "horazont";
-+    repo = "aioxmpp";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-bQPKEM5eKhFI3Kx3U1espdxqjnG4yUgOXmYCrd98PDo=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aiosasl
-+    aioopenssl
-+    babel
-+    dnspython
-+    lxml
-+    multidict
-+    pyasn1
-+    pyasn1-modules
-+    pyopenssl
-+    sortedcollections
-+    tzlocal
-+  ];
-+
-+  pythonImportsCheck = [
-+    "aioxmpp"
-+    "aioxmpp.node"
-+    "aioxmpp.security_layer"
-+    "aioxmpp.stanza"
-+    "aioxmpp.stream"
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    "benchmarks"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/horazont/aioxmpp/blob/${src.rev}/docs/api/changelog.rst";
-+    description = "Pure-python XMPP library for asyncio";
-+    homepage = "https://github.com/horazont/aioxmpp";
-+    license = lib.licenses.lgpl3Plus;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5e9dfd0166dc..659da2ca9bf3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -372,6 +372,8 @@ self: super: with self; {
+diff --git a/pkgs/tools/networking/moodle-dl/default.nix b/pkgs/tools/networking/moodle-dl/default.nix
+index 95140467f7a2..b4f3dfa0aaa6 100644
+--- a/pkgs/tools/networking/moodle-dl/default.nix
++++ b/pkgs/tools/networking/moodle-dl/default.nix
+@@ -2,29 +2,26 @@
  
-   aiowinreg = callPackage ../development/python-modules/aiowinreg { };
+ python3Packages.buildPythonApplication rec {
+   pname = "moodle-dl";
+-  version = "2.1.2.5";
++  version = "2.2.2.4";
  
-+  aioxmpp = callPackage ../development/python-modules/aioxmpp { };
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "1gc4037dwyi48h4vi0bam23rr7pfyn6jrz334radz0r6rk94y8lz";
++    hash = "sha256-76JU/uYJH7nVWCR+d8vvjYCCSMfe/8R9l756AmzZPHU=";
+   };
+ 
+-  # nixpkgs (and the GitHub upstream for readchar) are missing 2.0.1
+-  postPatch = ''
+-    substituteInPlace setup.py --replace 'readchar>=2.0.1' 'readchar>=2.0.0'
+-  '';
+-
+   propagatedBuildInputs = with python3Packages; [
+     sentry-sdk
+     colorama
+-    readchar
+-    youtube-dl
++    yt-dlp
+     certifi
+     html2text
+     requests
+-    slixmpp
++    aioxmpp
+   ];
+ 
++  # upstream has no tests
++  doCheck = false;
 +
-   aioymaps = callPackage ../development/python-modules/aioymaps { };
- 
-   aiozeroconf = callPackage ../development/python-modules/aiozeroconf { };
+   meta = with lib; {
+     homepage = "https://github.com/C0D3D3V/Moodle-Downloader-2";
+     maintainers = [ maintainers.kmein ];
