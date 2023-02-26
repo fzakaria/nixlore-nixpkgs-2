@@ -1,27 +1,23 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coreboot-configurator: 2022-08-22 -> 2023-01-17, use pkexec instead of sudo.
-Date: Sun, 26 Feb 2023 15:12:43 +0000
-Message-ID: <217842.rc1118102917@nixpkgs.nixlore.dev>
-In-Reply-To: <217842.rc1117940549@nixpkgs.nixlore.dev>
-References: <217842@nixpkgs.nixlore.dev> <217842.rc1117940549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] teleport: 11.3.4 -> 12.0.2, reintroduce teleport_11
+Date: Sun, 26 Feb 2023 15:15:03 +0000
+Message-ID: <217852.rc1118103305@nixpkgs.nixlore.dev>
+In-Reply-To: <217852.patch.31b5597cbdf3@nixpkgs.nixlore.dev>
+References: <217852@nixpkgs.nixlore.dev> <217852.patch.31b5597cbdf3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217842#discussion_r1118102917
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217852#discussion_r1118103305
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreboot-configurator/default.nix b/pkgs/tools/misc/coreboot-configurator/default.nix
-> @@ -3,34 +3,43 @@
-> [...]
->    nativeBuildInputs = [ inkscape meson ninja pkg-config wrapQtAppsHook ];
->    buildInputs = [ yaml-cpp qtbase qtsvg ];
+> diff --git a/nixos/modules/services/networking/teleport.nix b/nixos/modules/services/networking/teleport.nix
+> @@ -74,14 +82,14 @@ in
+>    };
 >  
->    postPatch = ''
->      substituteInPlace src/application/*.cpp \
-> -      --replace '/usr/bin/pkexec' 'sudo' \
-> -      --replace '/usr/bin/systemctl' 'systemctl' \
-> +      --replace '/usr/bin/pkexec' '${pkexecPath}' \
+>    config = mkIf config.services.teleport.enable {
+> -    environment.systemPackages = [ pkgs.teleport ];
+> +    environment.systemPackages = [ cfg.package ];
 
-@danth good point. I tested this and it seems to work indeed, so I put the path by default now but I left the possibility to override it if needed.
+@ymatsiuk, you originally introduced the module: is this line required at all? If the service needs `teleport` in PATH (e.g. to re-exec itself), we could add it to the systemd unit path. Otherwise, I think it is conventional to not implicitly mess with `environment.systemPackages` if not necessary.
