@@ -1,19 +1,17 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openafs: Patch for Linux kernel 6.2
-Date: Sun, 26 Feb 2023 13:05:47 +0000
-Message-ID: <217738.r1314666670@nixpkgs.nixlore.dev>
-In-Reply-To: <217738@nixpkgs.nixlore.dev>
-References: <217738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] boofuzz: disable failing test
+Date: Sun, 26 Feb 2023 13:07:20 +0000
+Message-ID: <218027.c1445357661@nixpkgs.nixlore.dev>
+In-Reply-To: <218027@nixpkgs.nixlore.dev>
+References: <218027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217738#pullrequestreview-1314666670
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218027#issuecomment-1445357661
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Also, test_time_repeater on darwin.
 
-LGTM. Thanks!
-
-Reviewed-by: spacefrogg <spacefrogg@users.noreply.github.com>
+Thanks
