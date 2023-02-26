@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] furnace: 0.6pre3 -> 0.6pre4-hotfix
-Date: Sun, 26 Feb 2023 23:06:22 +0000
-Message-ID: <218519.patch.b4efe4c1d6fe@nixpkgs.nixlore.dev>
-In-Reply-To: <218519@nixpkgs.nixlore.dev>
-References: <218519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] librem: use cmake for configurePhase
+Date: Sun, 26 Feb 2023 23:06:32 +0000
+Message-ID: <218520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218519/commits/b4efe4c1d6fe96ec0e3cd8ee6bc0a688c3f786aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218520
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/furnace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/furnace/default.nix b/pkgs/applications/audio/furnace/default.nix
-index e0298d8f9365..372a873ca580 100644
---- a/pkgs/applications/audio/furnace/default.nix
-+++ b/pkgs/applications/audio/furnace/default.nix
-@@ -21,14 +21,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "furnace";
--  version = "0.6pre3";
-+  version = "0.6pre4-hotfix";
- 
-   src = fetchFromGitHub {
-     owner = "tildearrow";
-     repo = "furnace";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "sha256-bHVeTw69k6LLcrfkmGxvjlFfR/hWiCfm/P3utknid1o=";
-+    sha256 = "sha256-lJtV/0GnWN5mSjv2LaPEMnkuThaNeijBMjLGFPOJX4k=";
-   };
- 
-   nativeBuildInputs = [
+Although librem is a cmake-based project, our expression for this library does not currently use cmake for the configurePhase.  This commit causes it to do so.
+
+This is necessary to get downstream libre and baresip to cross-compile.
+
+Incorporates:
+
+- https://github.com/NixOS/nixpkgs/pull/218518
+
+###### Things done
+
+- Built on platform(s)
+  - [x] aarch64-linux (cross from x86_64-linux)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218520
+base-commit: a4c8109f60bf61a7f77f0bb580c6411cf794f0bb
