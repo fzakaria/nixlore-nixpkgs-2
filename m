@@ -1,33 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.spacy_models.*: add Croatian, Korean, Finnish and Ukrainian language models
-Date: Sat, 25 Feb 2023 23:49:38 +0000
-Message-ID: <215176.c1445228976@nixpkgs.nixlore.dev>
-In-Reply-To: <215176@nixpkgs.nixlore.dev>
-References: <215176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shipments: init at 0.3.0
+Date: Sun, 26 Feb 2023 12:05:35 +0000
+Message-ID: <215347.c1445344354@nixpkgs.nixlore.dev>
+In-Reply-To: <215347@nixpkgs.nixlore.dev>
+References: <215347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215176#issuecomment-1445228976
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215347#issuecomment-1445344354
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`test_verbs` needs to be updated:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-
-```python
-def test_verbs(doc_en_core_web_trf):
-    assert [
-        token.lemma_ for token in doc_en_core_web_trf if token.pos_ == "VERB"] == [
-        'start',
-        'work',
-        'drive',
-        'take',
-        'tell',
-        'shake',
-        'turn',
-        'talk',
-        'say']
-```
-
-Also, consider updating `python310Packages.spacy-transformers` to 1.2.2.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1875
