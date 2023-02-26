@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openafs: Patch for Linux kernel 6.2
-Date: Sun, 26 Feb 2023 23:25:56 +0000
-Message-ID: <217738.merged.1677453956@nixpkgs.nixlore.dev>
-In-Reply-To: <217738@nixpkgs.nixlore.dev>
-References: <217738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.readchar: run tests on Darwin
+Date: Sun, 26 Feb 2023 23:29:02 +0000
+Message-ID: <217970.merged.1677454142@nixpkgs.nixlore.dev>
+In-Reply-To: <217970@nixpkgs.nixlore.dev>
+References: <217970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217738
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217970
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fddbfb11c72c3b80e93d7b5cf34d66fa247d597.
+Merged into master as 2a1538d398b2f06006edd795fc1e2fb8045cd293.
