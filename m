@@ -1,27 +1,23 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add boot.initrd.unl0kr
-Date: Sun, 26 Feb 2023 13:48:26 +0000
-Message-ID: <218441.rc1118089311@nixpkgs.nixlore.dev>
-In-Reply-To: <218441.patch.69e24a579c9a@nixpkgs.nixlore.dev>
-References: <218441@nixpkgs.nixlore.dev> <218441.patch.69e24a579c9a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xf86videoamdgpu: 21.0.0 -> 23.0.0
+Date: Sun, 26 Feb 2023 13:49:33 +0000
+Message-ID: <218433.c1445366712@nixpkgs.nixlore.dev>
+In-Reply-To: <218433@nixpkgs.nixlore.dev>
+References: <218433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218441#discussion_r1118089311
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218433#issuecomment-1445366712
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/unl0kr.nix b/nixos/modules/system/boot/unl0kr.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +            "shutdown.target"
-> +          ];
-> +          script = ''
-> +            ${pkgs.systemd}/bin/udevadm trigger
-> +            ${pkgs.systemd}/bin/udevadm settle
-> +            echo gogogo unl0kr > /dev/kmsg
-> +            ${pkgs.tree}/bin/tree /dev/input/ > /dev/kmsg
-> +            ${pkgs.libinput}/bin/libinput list-devices > /dev/kmsg
+Well, e.g. switch to this commit?
 
-TODO: Remove. These have been left in for debugging during this PR.
+Usable git reference is e.g. `git fetch origin refs/pull/218433/head`
+If you're using non-flake: `nixos-rebuild -I nixpkgs=path/to/nixpkgs/repo switch`
+
+EDIT: actually it should even work with stuff like
+```
+nixos-rebuild -I nixpkgs=https://github.com/nixos/nixpkgs/archive/2faf6b3.tar.gz switch
+```
