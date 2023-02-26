@@ -1,37 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.types-requests: 2.28.11.14 -> 2.28.11.15
-Date: Sun, 26 Feb 2023 13:46:28 +0000
-Message-ID: <218448.patch.3f2f01f17f86@nixpkgs.nixlore.dev>
-In-Reply-To: <218448@nixpkgs.nixlore.dev>
-References: <218448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add boot.initrd.unl0kr
+Date: Sun, 26 Feb 2023 13:48:26 +0000
+Message-ID: <218441.rc1118089311@nixpkgs.nixlore.dev>
+In-Reply-To: <218441.patch.69e24a579c9a@nixpkgs.nixlore.dev>
+References: <218441@nixpkgs.nixlore.dev> <218441.patch.69e24a579c9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218448/commits/3f2f01f17f8627480da8588923d9aae258e7cd2b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218441#discussion_r1118089311
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-requests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/unl0kr.nix b/nixos/modules/system/boot/unl0kr.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +            "shutdown.target"
+> +          ];
+> +          script = ''
+> +            ${pkgs.systemd}/bin/udevadm trigger
+> +            ${pkgs.systemd}/bin/udevadm settle
+> +            echo gogogo unl0kr > /dev/kmsg
+> +            ${pkgs.tree}/bin/tree /dev/input/ > /dev/kmsg
+> +            ${pkgs.libinput}/bin/libinput list-devices > /dev/kmsg
 
-diff --git a/pkgs/development/python-modules/types-requests/default.nix b/pkgs/development/python-modules/types-requests/default.nix
-index 4268affa9ebe..e341ea2fd4c9 100644
---- a/pkgs/development/python-modules/types-requests/default.nix
-+++ b/pkgs/development/python-modules/types-requests/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-requests";
--  version = "2.28.11.14";
-+  version = "2.28.11.15";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-IyeShwtgrbB9IxdUUatOYZACGwxYTt8FLZLZuZMRjwY=";
-+    sha256 = "sha256-/I6qCcwBRpnGtjxgwuOt0MiwmkEMgYtaxuZfkqJt3gk=";
-   };
- 
-   propagatedBuildInputs = [
+TODO: Remove. These have been left in for debugging during this PR.
