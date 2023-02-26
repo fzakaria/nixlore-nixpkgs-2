@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert systemd-coredump and polkit static GIDs
-Date: Sun, 26 Feb 2023 17:02:57 +0000
-Message-ID: <218365.c1445409813@nixpkgs.nixlore.dev>
-In-Reply-To: <218365@nixpkgs.nixlore.dev>
-References: <218365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiny-cuda-nn,python3Packages.tiny-cuda-nn: init 1.6
+Date: Sun, 26 Feb 2023 17:03:16 +0000
+Message-ID: <218166.c1445409902@nixpkgs.nixlore.dev>
+In-Reply-To: <218166@nixpkgs.nixlore.dev>
+References: <218166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218365#issuecomment-1445409813
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218166#issuecomment-1445409902
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A small advantage of static identifiers is that when you transfer files to another system, do not need to change their permissions.
+cc @NixOS/cuda-maintainers
