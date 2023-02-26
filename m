@@ -1,48 +1,220 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler: fix GHCs' user guide build with sphinx >= 6.0
-Date: Sun, 26 Feb 2023 19:40:45 +0000
-Message-ID: <218496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler: fix GHCs' user guide build with sphinx >= 6.0
+Date: Sun, 26 Feb 2023 19:40:46 +0000
+Message-ID: <218496.patch.e2ad9522506b@nixpkgs.nixlore.dev>
+In-Reply-To: <218496@nixpkgs.nixlore.dev>
+References: <218496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218496/commits/e2ad9522506bac024628bec939422a50e1081cdf
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This requires backporting upstream's fix to all GHCs we are currently shipping, since only GHC 9.4.5 and 9.6.1 will receive a backport.
+This requires backporting upstream's fix to all GHCs we are currently
+shipping, since only GHC 9.4.5 and 9.6.1 will receive a backport.
 
 GHC HEAD will be taken care of in #217168.
 
-https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9625 https://gitlab.haskell.org/ghc/ghc/-/issues/22690
-
-This PR will go to `python-updates` since the sphinx update will happen there, causing a rebuild of all GHC versions. We can combine these rebuilds with the rebuilds the patches fixing the incompatibility will cause without inflicting an extra burden on `haskell-updates`.
-
-We will, however, introduce an (easy) to solve merge conflict this way: We have also added a patch to GHC 9.4.4 in `haskell-updates`. The conflict should be easy to solve on staging, I'll keep an eye out.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9625
+https://gitlab.haskell.org/ghc/ghc/-/issues/22690
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218496
-base-commit: be9d8589bd5fbd46718252a1983ac896b4f6ca9c
+ pkgs/development/compilers/ghc/8.10.7.nix           |  8 ++++++++
+ pkgs/development/compilers/ghc/8.8.4.nix            |  4 ++++
+ pkgs/development/compilers/ghc/9.0.2.nix            |  7 +++++++
+ pkgs/development/compilers/ghc/9.2.4.nix            |  7 +++++++
+ pkgs/development/compilers/ghc/9.2.5.nix            |  7 +++++++
+ pkgs/development/compilers/ghc/9.2.6.nix            |  7 +++++++
+ pkgs/development/compilers/ghc/9.4.2.nix            |  9 +++++++++
+ pkgs/development/compilers/ghc/9.4.3.nix            |  9 +++++++++
+ pkgs/development/compilers/ghc/9.4.4.nix            |  9 +++++++++
+ .../compilers/ghc/ghc-8.8.4-sphinx-6.0.patch        | 13 +++++++++++++
+ 10 files changed, 80 insertions(+)
+ create mode 100644 pkgs/development/compilers/ghc/ghc-8.8.4-sphinx-6.0.patch
+
+diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+index afc06e09edb0..a582da032437 100644
+--- a/pkgs/development/compilers/ghc/8.10.7.nix
++++ b/pkgs/development/compilers/ghc/8.10.7.nix
+@@ -188,6 +188,14 @@ stdenv.mkDerivation (rec {
+   outputs = [ "out" "doc" ];
+ 
+   patches = [
++    # Fix docs build with sphinx >= 6.0
++    # https://gitlab.haskell.org/ghc/ghc/-/issues/22766
++    (fetchpatch {
++      name = "ghc-docs-sphinx-6.0.patch";
++      url = "https://gitlab.haskell.org/ghc/ghc/-/commit/10e94a556b4f90769b7fd718b9790d58ae566600.patch";
++      sha256 = "0kmhfamr16w8gch0lgln2912r8aryjky1hfcda3jkcwa5cdzgjdv";
++    })
++
+     # See upstream patch at
+     # https://gitlab.haskell.org/ghc/ghc/-/merge_requests/4885. Since we build
+     # from source distributions, the auto-generated configure script needs to be
+diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
+index be4ca5edb823..21e8c5b13aa0 100644
+--- a/pkgs/development/compilers/ghc/8.8.4.nix
++++ b/pkgs/development/compilers/ghc/8.8.4.nix
+@@ -175,6 +175,10 @@ stdenv.mkDerivation (rec {
+   outputs = [ "out" "doc" ];
+ 
+   patches = [
++    # Fix docs build with sphinx >= 6.0
++    # https://gitlab.haskell.org/ghc/ghc/-/issues/22766
++    ./ghc-8.8.4-sphinx-6.0.patch
++
+     # See upstream patch at
+     # https://gitlab.haskell.org/ghc/ghc/-/merge_requests/4885. Since we build
+     # from source distributions, the auto-generated configure script needs to be
+diff --git a/pkgs/development/compilers/ghc/9.0.2.nix b/pkgs/development/compilers/ghc/9.0.2.nix
+index f69e52701a93..7cd6171bb34e 100644
+--- a/pkgs/development/compilers/ghc/9.0.2.nix
++++ b/pkgs/development/compilers/ghc/9.0.2.nix
+@@ -188,6 +188,13 @@ stdenv.mkDerivation (rec {
+   outputs = [ "out" "doc" ];
+ 
+   patches = [
++    # Fix docs build with sphinx >= 6.0
++    # https://gitlab.haskell.org/ghc/ghc/-/issues/22766
++    (fetchpatch {
++      name = "ghc-docs-sphinx-6.0.patch";
++      url = "https://gitlab.haskell.org/ghc/ghc/-/commit/10e94a556b4f90769b7fd718b9790d58ae566600.patch";
++      sha256 = "0kmhfamr16w8gch0lgln2912r8aryjky1hfcda3jkcwa5cdzgjdv";
++    })
+     # fix hyperlinked haddock sources: https://github.com/haskell/haddock/pull/1482
+     (fetchpatch {
+       url = "https://patch-diff.githubusercontent.com/raw/haskell/haddock/pull/1482.patch";
+diff --git a/pkgs/development/compilers/ghc/9.2.4.nix b/pkgs/development/compilers/ghc/9.2.4.nix
+index 6b8efae06e5b..78227eb5c9f9 100644
+--- a/pkgs/development/compilers/ghc/9.2.4.nix
++++ b/pkgs/development/compilers/ghc/9.2.4.nix
+@@ -188,6 +188,13 @@ stdenv.mkDerivation (rec {
+   outputs = [ "out" "doc" ];
+ 
+   patches = [
++    # Fix docs build with sphinx >= 6.0
++    # https://gitlab.haskell.org/ghc/ghc/-/issues/22766
++    (fetchpatch {
++      name = "ghc-docs-sphinx-6.0.patch";
++      url = "https://gitlab.haskell.org/ghc/ghc/-/commit/10e94a556b4f90769b7fd718b9790d58ae566600.patch";
++      sha256 = "0kmhfamr16w8gch0lgln2912r8aryjky1hfcda3jkcwa5cdzgjdv";
++    })
+     # fix hyperlinked haddock sources: https://github.com/haskell/haddock/pull/1482
+     (fetchpatch {
+       url = "https://patch-diff.githubusercontent.com/raw/haskell/haddock/pull/1482.patch";
+diff --git a/pkgs/development/compilers/ghc/9.2.5.nix b/pkgs/development/compilers/ghc/9.2.5.nix
+index e7c75fcaccf9..80b2e099e3ae 100644
+--- a/pkgs/development/compilers/ghc/9.2.5.nix
++++ b/pkgs/development/compilers/ghc/9.2.5.nix
+@@ -188,6 +188,13 @@ stdenv.mkDerivation (rec {
+   outputs = [ "out" "doc" ];
+ 
+   patches = [
++    # Fix docs build with sphinx >= 6.0
++    # https://gitlab.haskell.org/ghc/ghc/-/issues/22766
++    (fetchpatch {
++      name = "ghc-docs-sphinx-6.0.patch";
++      url = "https://gitlab.haskell.org/ghc/ghc/-/commit/10e94a556b4f90769b7fd718b9790d58ae566600.patch";
++      sha256 = "0kmhfamr16w8gch0lgln2912r8aryjky1hfcda3jkcwa5cdzgjdv";
++    })
+     # fix hyperlinked haddock sources: https://github.com/haskell/haddock/pull/1482
+     (fetchpatch {
+       url = "https://patch-diff.githubusercontent.com/raw/haskell/haddock/pull/1482.patch";
+diff --git a/pkgs/development/compilers/ghc/9.2.6.nix b/pkgs/development/compilers/ghc/9.2.6.nix
+index a573e8855f5d..4bcef66af45b 100644
+--- a/pkgs/development/compilers/ghc/9.2.6.nix
++++ b/pkgs/development/compilers/ghc/9.2.6.nix
+@@ -188,6 +188,13 @@ stdenv.mkDerivation (rec {
+   outputs = [ "out" "doc" ];
+ 
+   patches = [
++    # Fix docs build with sphinx >= 6.0
++    # https://gitlab.haskell.org/ghc/ghc/-/issues/22766
++    (fetchpatch {
++      name = "ghc-docs-sphinx-6.0.patch";
++      url = "https://gitlab.haskell.org/ghc/ghc/-/commit/10e94a556b4f90769b7fd718b9790d58ae566600.patch";
++      sha256 = "0kmhfamr16w8gch0lgln2912r8aryjky1hfcda3jkcwa5cdzgjdv";
++    })
+     # fix hyperlinked haddock sources: https://github.com/haskell/haddock/pull/1482
+     (fetchpatch {
+       url = "https://patch-diff.githubusercontent.com/raw/haskell/haddock/pull/1482.patch";
+diff --git a/pkgs/development/compilers/ghc/9.4.2.nix b/pkgs/development/compilers/ghc/9.4.2.nix
+index d3702f4e849d..702128406d8b 100644
+--- a/pkgs/development/compilers/ghc/9.4.2.nix
++++ b/pkgs/development/compilers/ghc/9.4.2.nix
+@@ -189,6 +189,15 @@ stdenv.mkDerivation (rec {
+ 
+   outputs = [ "out" "doc" ];
+ 
++  patches = [
++    # Fix docs build with sphinx >= 6.0
++    # https://gitlab.haskell.org/ghc/ghc/-/issues/22766
++    (fetchpatch {
++      name = "ghc-docs-sphinx-6.0.patch";
++      url = "https://gitlab.haskell.org/ghc/ghc/-/commit/10e94a556b4f90769b7fd718b9790d58ae566600.patch";
++      sha256 = "0kmhfamr16w8gch0lgln2912r8aryjky1hfcda3jkcwa5cdzgjdv";
++    })
++  ];
+ 
+   postPatch = "patchShebangs .";
+ 
+diff --git a/pkgs/development/compilers/ghc/9.4.3.nix b/pkgs/development/compilers/ghc/9.4.3.nix
+index fea2d4c4c8c9..bb747ea910a7 100644
+--- a/pkgs/development/compilers/ghc/9.4.3.nix
++++ b/pkgs/development/compilers/ghc/9.4.3.nix
+@@ -189,6 +189,15 @@ stdenv.mkDerivation (rec {
+ 
+   outputs = [ "out" "doc" ];
+ 
++  patches = [
++    # Fix docs build with sphinx >= 6.0
++    # https://gitlab.haskell.org/ghc/ghc/-/issues/22766
++    (fetchpatch {
++      name = "ghc-docs-sphinx-6.0.patch";
++      url = "https://gitlab.haskell.org/ghc/ghc/-/commit/10e94a556b4f90769b7fd718b9790d58ae566600.patch";
++      sha256 = "0kmhfamr16w8gch0lgln2912r8aryjky1hfcda3jkcwa5cdzgjdv";
++    })
++  ];
+ 
+   postPatch = "patchShebangs .";
+ 
+diff --git a/pkgs/development/compilers/ghc/9.4.4.nix b/pkgs/development/compilers/ghc/9.4.4.nix
+index b9897b0f4d82..c2647b829ddb 100644
+--- a/pkgs/development/compilers/ghc/9.4.4.nix
++++ b/pkgs/development/compilers/ghc/9.4.4.nix
+@@ -189,6 +189,15 @@ stdenv.mkDerivation (rec {
+ 
+   outputs = [ "out" "doc" ];
+ 
++  patches = [
++    # Fix docs build with sphinx >= 6.0
++    # https://gitlab.haskell.org/ghc/ghc/-/issues/22766
++    (fetchpatch {
++      name = "ghc-docs-sphinx-6.0.patch";
++      url = "https://gitlab.haskell.org/ghc/ghc/-/commit/10e94a556b4f90769b7fd718b9790d58ae566600.patch";
++      sha256 = "0kmhfamr16w8gch0lgln2912r8aryjky1hfcda3jkcwa5cdzgjdv";
++    })
++  ];
+ 
+   postPatch = "patchShebangs .";
+ 
+diff --git a/pkgs/development/compilers/ghc/ghc-8.8.4-sphinx-6.0.patch b/pkgs/development/compilers/ghc/ghc-8.8.4-sphinx-6.0.patch
+new file mode 100644
+index 000000000000..c20c62f9cf6f
+--- /dev/null
++++ b/pkgs/development/compilers/ghc/ghc-8.8.4-sphinx-6.0.patch
+@@ -0,0 +1,13 @@
++diff --git a/docs/users_guide/ghc_config.py.in b/docs/users_guide/ghc_config.py.in
++index 2670ad3cf1..d2f9d85c31 100644
++--- a/docs/users_guide/ghc_config.py.in
+++++ b/docs/users_guide/ghc_config.py.in
++@@ -1,6 +1,6 @@
++ extlinks = {
++-    'ghc-ticket': ('https://gitlab.haskell.org/ghc/ghc/issues/%s', 'Issue #'),
++-    'ghc-wiki': ('https://gitlab.haskell.org/ghc/ghc/wikis/%s', 'GHC Wiki'),
+++    'ghc-ticket': ('https://gitlab.haskell.org/ghc/ghc/issues/%s', 'Issue %s'),
+++    'ghc-wiki': ('https://gitlab.haskell.org/ghc/ghc/wikis/%s', 'GHC Wiki %s'),
++ }
++ 
++ libs_base_uri = '../libraries'
