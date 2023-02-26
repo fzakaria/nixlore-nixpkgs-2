@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-daemon: remove `CURL_CA_BUNDLE` from sevice
-Date: Mon, 13 Feb 2023 21:21:18 +0000
-Message-ID: <178350.c1428703008@nixpkgs.nixlore.dev>
-In-Reply-To: <178350@nixpkgs.nixlore.dev>
-References: <178350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] image_optim: add oxipng, fix optional workers
+Date: Sun, 26 Feb 2023 18:32:34 +0000
+Message-ID: <178368.c1445429727@nixpkgs.nixlore.dev>
+In-Reply-To: <178368@nixpkgs.nixlore.dev>
+References: <178368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178350#issuecomment-1428703008
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178368#issuecomment-1445429727
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/custom-binary-cache-behind-https-fails-with-unable-to-download-ssl-peer-certificate-or-ssh-remote-key-was-not-ok/25448/1
+Bumped to version [0.31.3](https://github.com/toy/image_optim/releases/tag/v0.31.3)
