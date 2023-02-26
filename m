@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "matthew-salerno" <matthew-salerno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-meta: init at 1.14.2
-Date: Mon, 20 Feb 2023 15:46:44 +0000
-Message-ID: <191365.merged.1676908004@nixpkgs.nixlore.dev>
-In-Reply-To: <191365@nixpkgs.nixlore.dev>
-References: <191365@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4 build of NixOS appears to be broken (boots to console and then black screen; green LED flashes twice intermittently)
+Date: Sun, 26 Feb 2023 18:36:51 +0000
+Message-ID: <191095.c1445430925@nixpkgs.nixlore.dev>
+In-Reply-To: <191095@nixpkgs.nixlore.dev>
+References: <191095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191365
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191095#issuecomment-1445430925
+X-GitHub-Login: matthew-salerno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4843afb254d63074e8d8d2f558d5f02677f91fd4.
+It seems UART isn't enabled in the kernel either, I thought I was being clever. I get no output after uboot hands control over to the kernel. This might be a separate issue.
+Building the iso doesn't appear to render a pi compatible image with a FIRMWARE partition. I'm not very familiar with nixos at this level so maybe I'm doing something wrong. I take it the best way forward for new installs is to use the older working image, add `boot.kernelPackages = pkgs.linuxKernel.packages.linux_rpi4;`, and update from there?
