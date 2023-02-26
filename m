@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vals: 0.21.0 -> 0.22.0
-Date: Sun, 26 Feb 2023 17:37:33 +0000
-Message-ID: <218479.patch.1db54d6b368f@nixpkgs.nixlore.dev>
-In-Reply-To: <218479@nixpkgs.nixlore.dev>
-References: <218479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spandsp: refactor
+Date: Sun, 26 Feb 2023 17:37:39 +0000
+Message-ID: <218480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218479/commits/1db54d6b368f2c343ba60bae9f35f7639daf961b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218480
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/vals/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Includes (to avoid merge conflict):
 
-diff --git a/pkgs/tools/security/vals/default.nix b/pkgs/tools/security/vals/default.nix
-index cce4aefdfc19..b029b710fc18 100644
---- a/pkgs/tools/security/vals/default.nix
-+++ b/pkgs/tools/security/vals/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "vals";
--  version = "0.21.0";
-+  version = "0.22.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "variantdev";
-     repo = pname;
--    sha256 = "sha256-yRHWhvbXpKrjJJ/Xwm3IVVOMyilFUvmsjPcDcciFc9U=";
-+    sha256 = "sha256-/XBjGbpQIeO7UehcZv2kN4k2ZOsfhduUteURAqaUpwQ=";
-   };
- 
--  vendorSha256 = "sha256-l837w2K3GsDTb9EEeYPfyrnkRSkv0FyoPr29Ud+iiJ8=";
-+  vendorHash = "sha256-l837w2K3GsDTb9EEeYPfyrnkRSkv0FyoPr29Ud+iiJ8=";
- 
-   ldflags = [
-     "-s"
+- https://github.com/NixOS/nixpkgs/pull/218477
+- https://github.com/NixOS/nixpkgs/pull/218478
+
+###### Description of changes
+
+The `spandsp` derivation has the clauses in the wrong order     (e.g. `makeFlags` before `configureFlags`) which makes it hard to    understand.
+
+This commit fixes the clause order, factors out `common.nix` from    the two versions of spandsp, and also tries to normalize the coding    style.
+
+CC: @SuperSandro2000 for review
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218480
+base-commit: 6b5a531bc46c24a714535684ba856e2e5394bb69
