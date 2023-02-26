@@ -1,35 +1,27 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ec2: don't populate nonexistent metadata files
-Date: Sun, 26 Feb 2023 17:57:13 +0000
-Message-ID: <218482.c1445420434@nixpkgs.nixlore.dev>
-In-Reply-To: <218482@nixpkgs.nixlore.dev>
-References: <218482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fwupd: 1.8.10 -> 1.8.12
+Date: Sun, 26 Feb 2023 17:57:15 +0000
+Message-ID: <218459.rc1118126874@nixpkgs.nixlore.dev>
+In-Reply-To: <218459.patch.74be655fa96a@nixpkgs.nixlore.dev>
+References: <218459@nixpkgs.nixlore.dev> <218459.patch.74be655fa96a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218482#issuecomment-1445420434
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218459#discussion_r1118126874
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested on an EC2 instance:
-```
-Feb 26 17:53:41 systemd[1]: Starting fetch-ec2-metadata.service...
-Feb 26 17:53:41 fetch-ec2-metadata-start[17721]: (attempt 1/3) getting an EC2 instance metadata service v2 token...
-Feb 26 17:53:41 fetch-ec2-metadata-start[17721]: (attempt 1/10) validating the EC2 instance metadata service v2 token...
-Feb 26 17:53:41 fetch-ec2-metadata-start[17721]: getting EC2 instance metadata...
-Feb 26 17:53:41 fetch-ec2-metadata-start[17734]: curl: (22) The requested URL returned error: 404
-Feb 26 17:53:41 systemd[1]: fetch-ec2-metadata.service: Deactivated successfully.
-Feb 26 17:53:41 systemd[1]: Finished fetch-ec2-metadata.service.
-Feb 26 17:53:41 systemd[1]: fetch-ec2-metadata.service: Consumed 60ms CPU time, received 3.7K IP traffic, sent 2.6K IP traffic.
-```
+> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+> @@ -265,6 +271,14 @@ let
+> [...]
+> +
+> +      # Device tests use device emulation and need to download emulation data from
+> +      # the internet, which does not work on our test VMs.
+> +      # It's probably better to disable these tests for NixOS by setting
+> +      # the device-tests directory to /dev/null.
+> +      # For more info on device emulation, see:
+> +      #   https://github.com/fwupd/fwupd/blob/eeeac4e9ba8a6513428b456a551bffd95d533e50/docs/device-emulation.md
+> +      sed -i "s:join_paths(datadir, 'fwupd', 'device-tests'):'/dev/null':" data/installed-tests/meson.build
 
-```
-$ ls -lah /etc/ec2-metadata/
-total 20K
-drwxr-xr-x  2 root root 4.0K Feb 26 17:53 .
-drwxr-xr-x 31 root root 4.0K Feb 26 17:53 ..
--rw-r--r--  1 root root    9 Feb 26 17:53 ami-manifest-path
--rw-r--r--  1 root root   44 Feb 26 17:53 hostname
--rw-r--r--  1 root root  388 Feb 26 17:53 public-keys-0-openssh-key
-```
+@jtojnar device tests are disabled here, by replacing the directory containing the test specs by `/dev/null`.
