@@ -1,39 +1,54 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.django-cacheops: add changelog to meta
-Date: Sun, 26 Feb 2023 16:41:02 +0000
-Message-ID: <218470.patch.8af02a19970a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.django-cacheops: disabled on unsupported Python releases
+Date: Sun, 26 Feb 2023 16:41:03 +0000
+Message-ID: <218470.patch.cbe45180d161@nixpkgs.nixlore.dev>
 In-Reply-To: <218470@nixpkgs.nixlore.dev>
 References: <218470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218470/commits/8af02a19970a0e25c73e275c9574662f63a18f89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218470/commits/cbe45180d16129b1a591d204d0b6f01246c009bc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django-cacheops/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../python-modules/django-cacheops/default.nix         | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/django-cacheops/default.nix b/pkgs/development/python-modules/django-cacheops/default.nix
-index 18e7ceb16f83..9edd81b553fc 100644
+index 9edd81b553fc..2e1a791ac4da 100644
 --- a/pkgs/development/python-modules/django-cacheops/default.nix
 +++ b/pkgs/development/python-modules/django-cacheops/default.nix
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
+@@ -1,17 +1,20 @@
+-{ buildPythonPackage
++{ lib
++, buildPythonPackage
+ , fetchPypi
+-, lib
+ , django
+ , funcy
+ , redis
+-, six
+ , pytest-django
+ , pytestCheckHook
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "django-cacheops";
+   version = "6.2";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-zHP9ChwUeZJT/yCopFeRo8jSgCIXswHnDPoIroGeQ48=";
-+    hash = "sha256-zHP9ChwUeZJT/yCopFeRo8jSgCIXswHnDPoIroGeQ48=";
-   };
+@@ -22,7 +25,6 @@ buildPythonPackage rec {
+     django
+     funcy
+     redis
+-    six
+   ];
  
-   propagatedBuildInputs = [
-@@ -51,6 +51,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "A slick ORM cache with automatic granular event-driven invalidation for Django";
-     homepage = "https://github.com/Suor/django-cacheops";
-+    changelog = "https://github.com/Suor/django-cacheops/blob/${version}/CHANGELOG";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ onny ];
-   };
+   nativeCheckInputs = [
