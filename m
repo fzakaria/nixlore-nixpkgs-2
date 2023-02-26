@@ -1,25 +1,21 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
-Date: Sun, 26 Feb 2023 10:34:27 +0000
-Message-ID: <218265.rc1118059839@nixpkgs.nixlore.dev>
-In-Reply-To: <218265.rc1117935558@nixpkgs.nixlore.dev>
-References: <218265@nixpkgs.nixlore.dev> <218265.rc1117935558@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.prettym:_0.0.2_=E2=86=92_0.0.3?=
+Date: Sun, 26 Feb 2023 10:38:46 +0000
+Message-ID: <218175.c1445323983@nixpkgs.nixlore.dev>
+In-Reply-To: <218175@nixpkgs.nixlore.dev>
+References: <218175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1118059839
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218175#issuecomment-1445323983
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix b/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
-> @@ -29,7 +31,7 @@ in stdenv.mkDerivation {
->    ];
->  
->    buildInputs = [
-> -    stdenv.cc.cc.lib
-> +    cudatoolkit.cc.cc.lib
+Result of `nixpkgs-review pr 218175` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I was wrong, the error is still there: https://gist.github.com/SomeoneSerge/02419e1534499948d74f4d68db5d7bea
+  3 packages built:
 
-In fact, it has always been `libstdc++` from `gcc11.cc.lib`
+- ocamlPackages.mrmime
+- ocamlPackages.piaf
+- ocamlPackages.prettym
