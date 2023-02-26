@@ -1,31 +1,54 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] multiple-outputs.sh: Make _assignFirst message more accurate
-Date: Sun, 26 Feb 2023 09:18:03 +0000
-Message-ID: <218407.patch.c8b7048233f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] tests.stdenv.outputs-no-out: cause less rebuilds
+Date: Sun, 26 Feb 2023 09:18:04 +0000
+Message-ID: <218407.patch.6e422a0fbaca@nixpkgs.nixlore.dev>
 In-Reply-To: <218407@nixpkgs.nixlore.dev>
 References: <218407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218407/commits/c8b7048233f84c62ece9212888578f16a93ad1b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218407/commits/6e422a0fbaca1d8be112f606edcf8a48fbe0eb2f
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+now gcc isn't built
 ---
- pkgs/build-support/setup-hooks/multiple-outputs.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/test/stdenv/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/multiple-outputs.sh b/pkgs/build-support/setup-hooks/multiple-outputs.sh
-index 61e2ee7643f7..118fd21efd0c 100644
---- a/pkgs/build-support/setup-hooks/multiple-outputs.sh
-+++ b/pkgs/build-support/setup-hooks/multiple-outputs.sh
-@@ -20,7 +20,7 @@ _assignFirst() {
-         if [ -n "${!_var-}" ]; then eval "${varName}"="${_var}"; return; fi
-     done
-     echo
--    echo "error: _assignFirst: could not find a non-empty variable to assign to ${varName}."
-+    echo "error: _assignFirst: could not find a non-empty variable whose name to assign to ${varName}."
-     echo "       The following variables were all unset or empty:"
-     echo "           $*"
-     if [ -z "${out:-}" ]; then
+diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
+index ba9ea8cb75b2..3e8e1423532d 100644
+--- a/pkgs/test/stdenv/default.nix
++++ b/pkgs/test/stdenv/default.nix
+@@ -4,18 +4,20 @@
+ { stdenv
+ , pkgs
+ , lib
+-, runCommand
+ , testers
+ }:
+ 
+ let
+   # early enough not to rebuild gcc but late enough to have patchelf
+   earlyPkgs = stdenv.__bootPackages.stdenv.__bootPackages;
++  earlierPkgs = stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages;
+   # use a early stdenv so when hacking on stdenv this test can be run quickly
+   bootStdenv = stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv;
+   pkgsStructured = import pkgs.path { config = { structuredAttrsByDefault = true; }; inherit (stdenv.hostPlatform) system; };
+   bootStdenvStructuredAttrsByDefault = pkgsStructured.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv;
+ 
++  runCommand = earlierPkgs.runCommand;
++
+ 
+   ccWrapperSubstitutionsTest = { name, stdenv', extraAttrs ? { } }:
+ 
+@@ -101,7 +103,7 @@ in
+   hooks = lib.recurseIntoAttrs (import ./hooks.nix { stdenv = bootStdenv; pkgs = earlyPkgs; inherit lib; });
+ 
+   outputs-no-out = runCommand "outputs-no-out-assert" {
+-    result = testers.testBuildFailure (stdenv.mkDerivation {
++    result = earlierPkgs.testers.testBuildFailure (bootStdenv.mkDerivation {
+       NIX_DEBUG = 1;
+       name = "outputs-no-out";
+       outputs = ["foo"];
