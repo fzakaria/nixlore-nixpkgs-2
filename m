@@ -1,17 +1,22 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncoid: unable to destroy snapshots
-Date: Sat, 25 Feb 2023 17:56:47 +0000
-Message-ID: <216614.c1445169874@nixpkgs.nixlore.dev>
-In-Reply-To: <216614@nixpkgs.nixlore.dev>
-References: <216614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "podman: remove wrapper"
+Date: Sun, 26 Feb 2023 01:26:22 +0000
+Message-ID: <216769.rc1118003113@nixpkgs.nixlore.dev>
+In-Reply-To: <216769.rc1111310280@nixpkgs.nixlore.dev>
+References: <216769@nixpkgs.nixlore.dev> <216769.rc1111310280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216614#issuecomment-1445169874
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216769#discussion_r1118003113
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use ZFS encryption, so I can't really comment on what permissions are needed. You might want to ask @misuzu, who implemented `localSourceAllow` and `localTargetAllow`.
+> diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
+> @@ -9,8 +9,7 @@ let
+>      extraPackages = cfg.extraPackages
+>        # setuid shadow
+>        ++ [ "/run/wrappers" ]
+> -      # include pkgs.zfs by default in the wrapped podman used by the module so it is cached
 
-My recommendation is that you extend the [sanoid NixOS test](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/sanoid.nix) to reproduce the issue, because right now I don't understand what specific configuration triggers it.
+As the tests are cached we can have a tests with and without zfs so both are cached. https://github.com/NixOS/nixpkgs/pull/218355
