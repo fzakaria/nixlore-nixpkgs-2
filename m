@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] boofuzz: disable failing test
-Date: Sun, 26 Feb 2023 13:07:25 +0000
-Message-ID: <218027.merged.1677416845@nixpkgs.nixlore.dev>
-In-Reply-To: <218027@nixpkgs.nixlore.dev>
-References: <218027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cairo: 1.16.0 -> 1.17.8
+Date: Sun, 26 Feb 2023 13:24:27 +0000
+Message-ID: <218039.c1445361476@nixpkgs.nixlore.dev>
+In-Reply-To: <218039@nixpkgs.nixlore.dev>
+References: <218039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218027
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218039#issuecomment-1445361476
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94d78e46ede53556fe359a0a9731990b985fbe7a.
+I believe that cairo uses the scheme that odd minor numbers are not meant for general use.  You can confirm it by looking at formulations in your link or green color in https://repology.org/project/cairo/versions
