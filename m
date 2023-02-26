@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MasterMind2k" <MasterMind2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speedtest-rs: init at 0.1.4
-Date: Sun, 26 Feb 2023 13:07:30 +0000
-Message-ID: <218429.c1445357694@nixpkgs.nixlore.dev>
-In-Reply-To: <218429@nixpkgs.nixlore.dev>
-References: <218429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xf86videoamdgpu: 21.0.0 -> 23.0.0
+Date: Sun, 26 Feb 2023 13:08:49 +0000
+Message-ID: <218433.c1445358063@nixpkgs.nixlore.dev>
+In-Reply-To: <218433@nixpkgs.nixlore.dev>
+References: <218433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218429#issuecomment-1445357694
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218433#issuecomment-1445358063
+X-GitHub-Login: MasterMind2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218429` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Perhaps we should wait for at least one person running their desktop on this? It's quite inconvenient for me to try currently.
 
-  1 package built:
-
-- speedtest-rs
+Is there a quick guide how to do this? I am willing to test it out.
