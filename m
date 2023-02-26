@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osm2pgsql: 1.8.0 -> 1.8.1
-Date: Sun, 26 Feb 2023 11:17:49 +0000
-Message-ID: <218416.merged.1677410269@nixpkgs.nixlore.dev>
-In-Reply-To: <218416@nixpkgs.nixlore.dev>
-References: <218416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dulwich: 0.21.2 -> 0.21.3
+Date: Sun, 26 Feb 2023 11:19:24 +0000
+Message-ID: <218254.merged.1677410364@nixpkgs.nixlore.dev>
+In-Reply-To: <218254@nixpkgs.nixlore.dev>
+References: <218254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218416
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218254
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eadcc024074a96a3a33ef8737a2d4a089742a1b1.
+Merged into master as 359a1880e4d985507e3c688e2c70366c6a4d71b3.
