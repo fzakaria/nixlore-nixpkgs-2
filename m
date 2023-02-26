@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers: update 2023-02-26
-Date: Sun, 26 Feb 2023 03:47:33 +0000
-Message-ID: <218364.merged.1677383253@nixpkgs.nixlore.dev>
-In-Reply-To: <218364@nixpkgs.nixlore.dev>
-References: <218364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert systemd-coredump and polkit static GIDs
+Date: Sun, 26 Feb 2023 03:55:19 +0000
+Message-ID: <218365.c1445262037@nixpkgs.nixlore.dev>
+In-Reply-To: <218365@nixpkgs.nixlore.dev>
+References: <218365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218364
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218365#issuecomment-1445262037
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9952d6bc395f5841262b006fbace8dd7e143b634.
+Just for clarity: a way out of what, @NickCao?
