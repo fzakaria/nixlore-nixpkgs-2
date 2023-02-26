@@ -1,46 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "oyren" <oyren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.meshtastic: add setuptools
-Date: Sun, 26 Feb 2023 12:50:51 +0000
-Message-ID: <218432.patch.79cd76390cba@nixpkgs.nixlore.dev>
-In-Reply-To: <218432@nixpkgs.nixlore.dev>
-References: <218432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.61.0 -> 0.61.3
+Date: Sun, 26 Feb 2023 12:51:31 +0000
+Message-ID: <218094.r1314664314@nixpkgs.nixlore.dev>
+In-Reply-To: <218094@nixpkgs.nixlore.dev>
+References: <218094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218432/commits/79cd76390cbaafbcbebf1e55b30d6a064e950908
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218094#pullrequestreview-1314664314
+X-GitHub-Login: oyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CLI tools fail otherwise with
-ModuleNotFoundError: No module named 'pkg_resources'
----
- pkgs/development/python-modules/meshtastic/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/meshtastic/default.nix b/pkgs/development/python-modules/meshtastic/default.nix
-index 66bcc5f3dfa2..ec1f34fcf3d2 100644
---- a/pkgs/development/python-modules/meshtastic/default.nix
-+++ b/pkgs/development/python-modules/meshtastic/default.nix
-@@ -8,11 +8,12 @@
- , pypubsub
- , pyqrcode
- , pyserial
-+, pytap2
- , pytestCheckHook
- , pythonOlder
- , pyyaml
-+, setuptools
- , tabulate
--, pytap2
- , timeago
- }:
- 
-@@ -39,6 +40,7 @@ buildPythonPackage rec {
-     pyqrcode
-     pyserial
-     pyyaml
-+    setuptools
-     tabulate
-     timeago
-   ];
+Reviewed-by: oyren <oyren@users.noreply.github.com>
