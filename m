@@ -1,15 +1,17 @@
-From: "JonaEnz" <JonaEnz@users.noreply.github.com>
+From: "aaronmondal" <aaronmondal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 107.0.1418.52 -> 111.0.1661.44
-Date: Sun, 26 Feb 2023 15:40:33 +0000
-Message-ID: <218037.c1445391828@nixpkgs.nixlore.dev>
-In-Reply-To: <218037@nixpkgs.nixlore.dev>
-References: <218037@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: how to setup a LLVM development environment
+Date: Sun, 26 Feb 2023 15:41:49 +0000
+Message-ID: <217724.c1445392158@nixpkgs.nixlore.dev>
+In-Reply-To: <217724@nixpkgs.nixlore.dev>
+References: <217724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218037#issuecomment-1445391828
-X-GitHub-Login: JonaEnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217724#issuecomment-1445392158
+X-GitHub-Login: aaronmondal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Solves issue #212274
+I think we have something that comes close to what you want in our [rules_ll flake](https://github.com/eomii/rules_ll/blob/main/flake.nix).
+
+See https://github.com/NixOS/nixpkgs/issues/213144 and https://github.com/NixOS/nixpkgs/issues/214524.
