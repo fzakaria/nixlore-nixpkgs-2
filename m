@@ -1,35 +1,25 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glew: fix cmake's FindGLEW.cmake by adding more cmake target properties
-Date: Sun, 26 Feb 2023 00:20:57 +0000
-Message-ID: <218352.patch.c4744988ff31@nixpkgs.nixlore.dev>
-In-Reply-To: <218352@nixpkgs.nixlore.dev>
-References: <218352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjcat: 0.1.12 -> 0.1.13
+Date: Sun, 26 Feb 2023 00:29:33 +0000
+Message-ID: <218329.c1445235071@nixpkgs.nixlore.dev>
+In-Reply-To: <218329@nixpkgs.nixlore.dev>
+References: <218329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218352/commits/c4744988ff31f378881b0d3859db3d5cabc6ca4a
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218329#issuecomment-1445235071
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is particular needed to build flightgear.
----
- pkgs/development/libraries/glew/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Installed test failure [not a regression](https://github.com/NixOS/nixpkgs/pull/190895) ([build log](https://github.com/hughsie/libjcat/pull/67#issuecomment-1113485850)):
 
-diff --git a/pkgs/development/libraries/glew/default.nix b/pkgs/development/libraries/glew/default.nix
-index 4cbd85e7a04c..5e1c986be28f 100644
---- a/pkgs/development/libraries/glew/default.nix
-+++ b/pkgs/development/libraries/glew/default.nix
-@@ -42,6 +42,11 @@ stdenv.mkDerivation (finalAttrs: {
-     set(GLEW_VERSION "$version")
-     set(GLEW_LIBRARIES GLEW::glew\''${_glew_target_postfix})
-     get_target_property(GLEW_INCLUDE_DIRS GLEW::glew\''${_glew_target_postfix} INTERFACE_INCLUDE_DIRECTORIES)
-+    set_target_properties(GLEW::GLEW\''${_glew_target_postfix} PROPERTIES
-+        IMPORTED_LINK_INTERFACE_LIBRARIES_RELEASE ""
-+        IMPORTED_IMPLIB_RELEASE "GLEW"
-+        IMPORTED_IMPLIB_DEBUG "GLEW"
-+    )
-     EOF
-   '';
- 
+```
+ok 9 /jcat/engine{pkcs7-self-signed}
+# Jcat-DEBUG: reading /nix/store/4l2kr0ykny1vbw25q0nd58s658i4m8r9-libjcat-0.1.13-installedTests/libexec/installed-tests/libjcat/colorhug/firmware.bin with 8000 bytes
+(/nix/store/4l2kr0ykny1vbw25q0nd58s658i4m8r9-libjcat-0.1.13-installedTests/libexec/installed-tests/libjcat/jcat-self-test:751): Jcat-DEBUG: 22:12:26.489: reading /nix/store/4l2kr0ykny1vbw25q0nd58s658i4m8r9-libjcat-0.1.13-installedTests/libexec/installed-tests/libjcat/colorhug/firmware.bin with 8000 bytes
+# Jcat-DEBUG: reading /nix/store/4l2kr0ykny1vbw25q0nd58s658i4m8r9-libjcat-0.1.13-installedTests/libexec/installed-tests/libjcat/colorhug/firmware.bin.ed25519 with 64 bytes
+(/nix/store/4l2kr0ykny1vbw25q0nd58s658i4m8r9-libjcat-0.1.13-installedTests/libexec/installed-tests/libjcat/jcat-self-test:751): Jcat-DEBUG: 22:12:26.490: reading /nix/store/4l2kr0ykny1vbw25q0nd58s658i4m8r9-libjcat-0.1.13-installedTests/libexec/installed-tests/libjcat/colorhug/firmware.bin.ed25519 with 64 bytes
+Bail out! Jcat:ERROR:../libjcat/jcat-self-test.c:620:jcat_ed25519_engine_func: assertion failed (error == NULL): no keys in keyring (g-io-error-quark, 13)
+FAIL: libjcat/libjcat.test (Child process killed by signal 6)
+```
