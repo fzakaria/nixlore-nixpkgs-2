@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libuninameslist: 20211114 -> 20220701
-Date: Fri, 17 Feb 2023 13:28:10 +0000
-Message-ID: <184944.closed.1676640490@nixpkgs.nixlore.dev>
-In-Reply-To: <184944@nixpkgs.nixlore.dev>
-References: <184944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/osk-sdl: init
+Date: Sun, 26 Feb 2023 13:39:24 +0000
+Message-ID: <184833.c1445364567@nixpkgs.nixlore.dev>
+In-Reply-To: <184833@nixpkgs.nixlore.dev>
+References: <184833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184944
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184833#issuecomment-1445364567
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> I'll take a look at unl0kr. Maybe it works well enough.
+
+WIP is in https://github.com/NixOS/nixpkgs/pull/218441
