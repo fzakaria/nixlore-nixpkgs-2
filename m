@@ -1,30 +1,15 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] https://github.com/NixOS/nixpkgs/pull/218477#discussion_r1118125573
-Date: Sun, 26 Feb 2023 17:30:03 +0000
-Message-ID: <218477.patch.6b0e09670d4b@nixpkgs.nixlore.dev>
-In-Reply-To: <218477@nixpkgs.nixlore.dev>
-References: <218477@nixpkgs.nixlore.dev>
+Subject: Re: Logseq fails to open external links
+Date: Sun, 26 Feb 2023 17:32:28 +0000
+Message-ID: <218471.c1445415764@nixpkgs.nixlore.dev>
+In-Reply-To: <218471@nixpkgs.nixlore.dev>
+References: <218471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218477/commits/6b0e09670d4b0edb7ac3d24503a2a9a5a081dc5a
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218471#issuecomment-1445415764
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/spandsp/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/libraries/spandsp/default.nix b/pkgs/development/libraries/spandsp/default.nix
-index c4ba98275aaa..b7fa9388e75c 100644
---- a/pkgs/development/libraries/spandsp/default.nix
-+++ b/pkgs/development/libraries/spandsp/default.nix
-@@ -1,6 +1,7 @@
- { lib, stdenv, fetchurl, audiofile, libtiff, buildPackages
- , fetchpatch
- , autoreconfHook }:
-+
- stdenv.mkDerivation rec {
-   version = "0.0.6";
-   pname = "spandsp";
+This could be due to the switch to `run-appimage` in #205057. cc @LoveIsGrief
