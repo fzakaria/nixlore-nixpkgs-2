@@ -1,19 +1,15 @@
-From: "CyborgPotato" <CyborgPotato@users.noreply.github.com>
+From: "Eken-beep" <Eken-beep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neuron-full: 8.2.1 -> 8.2.2
-Date: Sun, 26 Feb 2023 16:08:00 +0000
-Message-ID: <218384.r1314693946@nixpkgs.nixlore.dev>
-In-Reply-To: <218384@nixpkgs.nixlore.dev>
-References: <218384@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fish.nix
+Date: Sun, 26 Feb 2023 16:09:48 +0000
+Message-ID: <218451.c1445398743@nixpkgs.nixlore.dev>
+In-Reply-To: <218451@nixpkgs.nixlore.dev>
+References: <218451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218384#pullrequestreview-1314693946
-X-GitHub-Login: CyborgPotato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218451#issuecomment-1445398743
+X-GitHub-Login: Eken-beep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Update works :+1:
-
-Reviewed-by: CyborgPotato <CyborgPotato@users.noreply.github.com>
+Yes that works, thank you but the error message was very unhelpful..
