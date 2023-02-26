@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-bigquery: 3.5.0 -> 3.6.0
-Date: Sun, 26 Feb 2023 12:27:07 +0000
-Message-ID: <218431.patch.0e89ec6c0afb@nixpkgs.nixlore.dev>
-In-Reply-To: <218431@nixpkgs.nixlore.dev>
-References: <218431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valent: init at unstable-2023-03-02
+Date: Sun, 26 Feb 2023 12:29:00 +0000
+Message-ID: <218401.c1445349150@nixpkgs.nixlore.dev>
+In-Reply-To: <218401@nixpkgs.nixlore.dev>
+References: <218401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218431/commits/0e89ec6c0afb371208c3bad612696deb52ec3a01
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218401#issuecomment-1445349150
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-bigquery/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 218401` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigquery/default.nix b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-index be7f59341834..cd574b5323fa 100644
---- a/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-bigquery";
--  version = "3.5.0";
-+  version = "3.6.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-3TyoTlvm+p4FcPshZlqQLMVlHL0EWEL7cUFkyZomOcQ=";
-+    hash = "sha256-WIbBTykJcVjVmvp0pnMtvdWD5u8w3Jk0pWrVMpBt41Y=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package built:
+
+- valent
