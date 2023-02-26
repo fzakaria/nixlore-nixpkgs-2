@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.python-heatclient: 3.1.0 -> 3.2.0
-Date: Sun, 26 Feb 2023 13:41:28 +0000
-Message-ID: <218443.patch.ac0c7428e530@nixpkgs.nixlore.dev>
-In-Reply-To: <218443@nixpkgs.nixlore.dev>
-References: <218443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add boot.initrd.unl0kr
+Date: Sun, 26 Feb 2023 13:42:15 +0000
+Message-ID: <218441.rc1118088387@nixpkgs.nixlore.dev>
+In-Reply-To: <218441@nixpkgs.nixlore.dev>
+References: <218441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218443/commits/ac0c7428e53054a60167c6ac2a51c690a1369de3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218441#discussion_r1118088387
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-heatclient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+> @@ -10,7 +10,7 @@ let
+>  
+>    initrdUdevRules = pkgs.runCommand "initrd-udev-rules" {} ''
+>      mkdir -p $out/etc/udev/rules.d
+> -    for f in 60-cdrom_id 60-persistent-storage 75-net-description 80-drivers 80-net-setup-link; do
+> +    for f in 60-cdrom_id 60-input-id 60-persistent-storage 70-touchpad 75-net-description 80-drivers 80-net-setup-link; do
 
-diff --git a/pkgs/development/python-modules/python-heatclient/default.nix b/pkgs/development/python-modules/python-heatclient/default.nix
-index 9756572223e6..82967242fdd5 100644
---- a/pkgs/development/python-modules/python-heatclient/default.nix
-+++ b/pkgs/development/python-modules/python-heatclient/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-heatclient";
--  version = "3.1.0";
-+  version = "3.2.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-/SW8hRj588N++4Cuz7elbU0qO++4Jhm1va069JnNmZo=";
-+    hash = "sha256-LYjRjDeZp7LQeQFXLogyGy4LEgawTQED+5qRu799tWM=";
-   };
- 
-   propagatedBuildInputs = [
+I'm not yet sure whether this is needed. When the test is consistently passing, I'll remove this.
