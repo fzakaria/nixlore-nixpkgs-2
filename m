@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_crystfel:_0.10.1_=E2=86=92_0.10.2?=
-Date: Sun, 26 Feb 2023 07:46:45 +0000
-Message-ID: <217982.c1445289726@nixpkgs.nixlore.dev>
-In-Reply-To: <217982@nixpkgs.nixlore.dev>
-References: <217982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.moku: remove
+Date: Sun, 26 Feb 2023 09:16:39 +0000
+Message-ID: <217907.merged.1677402999@nixpkgs.nixlore.dev>
+In-Reply-To: <217907@nixpkgs.nixlore.dev>
+References: <217907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217982#issuecomment-1445289726
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217907
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1874
+Merged into master as 7917934531a40d977f3bc2e25f71d2ffd68cd6ef.
