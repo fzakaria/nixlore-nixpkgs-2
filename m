@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refurb: 1.12.0 -> 1.13.0
-Date: Sun, 26 Feb 2023 17:24:24 +0000
-Message-ID: <218151.merged.1677432264@nixpkgs.nixlore.dev>
-In-Reply-To: <218151@nixpkgs.nixlore.dev>
-References: <218151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-cross: 0.2.4 -> 0.2.5
+Date: Sun, 26 Feb 2023 17:25:13 +0000
+Message-ID: <218374.r1314703722@nixpkgs.nixlore.dev>
+In-Reply-To: <218374@nixpkgs.nixlore.dev>
+References: <218374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218151
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218374#pullrequestreview-1314703722
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c466e7c1deda9593232900e5073f5ddaa61f087.
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>
