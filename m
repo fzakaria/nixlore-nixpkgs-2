@@ -1,15 +1,28 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.moku: remove
-Date: Sun, 26 Feb 2023 09:16:39 +0000
-Message-ID: <217907.merged.1677402999@nixpkgs.nixlore.dev>
-In-Reply-To: <217907@nixpkgs.nixlore.dev>
-References: <217907@nixpkgs.nixlore.dev>
+Subject: Re: Unable to create an output "var"
+Date: Sun, 26 Feb 2023 09:22:54 +0000
+Message-ID: <218011.c1445307143@nixpkgs.nixlore.dev>
+In-Reply-To: <218011@nixpkgs.nixlore.dev>
+References: <218011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217907
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218011#issuecomment-1445307143
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7917934531a40d977f3bc2e25f71d2ffd68cd6ef.
+Fix in #218407. Might take a while to land, so you might want to fake it in the meanwhile. You could try this workaround:
+
+```nix
+mkDerivation (finalAttrs: {
+  # ...
+
+  outputs = [ "out" "store" "varcontent" ];
+
+  # workaround for https://github.com/NixOS/nixpkgs/issues/218011
+  passthru.var = finalAttrs.finalPackage.varcontent;
+})
+```
+
+I'm surprised that an immutable `var` directory would be useful. Is it really useful or could it be thrown away instead? Just wondering.
