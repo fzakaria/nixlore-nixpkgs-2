@@ -1,29 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.lists: add `takeWhile` and `dropWhile`
-Date: Sun, 26 Feb 2023 12:08:58 +0000
-Message-ID: <218106.rc1118073352@nixpkgs.nixlore.dev>
-In-Reply-To: <218106.rc1117829592@nixpkgs.nixlore.dev>
-References: <218106@nixpkgs.nixlore.dev> <218106.rc1117829592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubports-click: init at 22-02-2023
+Date: Sun, 26 Feb 2023 12:14:58 +0000
+Message-ID: <218182.rc1118074261@nixpkgs.nixlore.dev>
+In-Reply-To: <218182.patch.e9c3f417dd0f@nixpkgs.nixlore.dev>
+References: <218182@nixpkgs.nixlore.dev> <218182.patch.e9c3f417dd0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218106#discussion_r1118073352
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218182#discussion_r1118074261
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/lists.nix b/lib/lists.nix
-> @@ -582,6 +582,38 @@ rec {
+> diff --git a/pkgs/development/tools/click/default.nix b/pkgs/development/tools/click/default.nix
+> @@ -0,0 +1,83 @@
 > [...]
-> +       => [ 1 2 ]
-> +       takeWhile (x: elem x ["a" "b"]) [ "a" "a" "b" "c" "a" ]
-> +       => [ "a" "a" "b" ]
-> +  */
-> +  takeWhile = pred: list:
-> +    if list == [] || !(pred (head list))
-> +      then []
-> +      else [ (head list) ] ++ (takeWhile pred (tail list));
+> +, pygobject3
+> +, wrapGAppsHook
+> +}:
+> +
+> +buildPythonApplication {
+> +  pname = "click";
+> +  version = "unstable-2023-02-22";
+> +
 
-> nix lists are sized eagerly
+Nit: It's convention to set this up here, that way it's easier to tell why this isn't using regular Python build stuff.
+```suggestion
+  format = "other";
 
-They're implemented as arrays, so tail is O(n).
+```
