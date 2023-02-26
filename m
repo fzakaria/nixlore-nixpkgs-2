@@ -1,15 +1,28 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lvitaly" <lvitaly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix `nixops_unstable` build, #214229
-Date: Sun, 26 Feb 2023 19:16:58 +0000
-Message-ID: <218474.merged.1677439018@nixpkgs.nixlore.dev>
-In-Reply-To: <218474@nixpkgs.nixlore.dev>
-References: <218474@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_Coursier_2.1.0-M7_=E2=86=92_2.1.0-RC6?=
+Date: Sun, 26 Feb 2023 19:18:04 +0000
+Message-ID: <218492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218474
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218492
+X-GitHub-Login: lvitaly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acb76e827a8fa7a62cea4043987fb3837724ab07.
+- Package name: Coursier
+- Latest released version: 2.1.0-RC6
+
+- Current version on the unstable channel: 2.1.0-M7
+- Current version on the stable/release channel: 2.1.0-M7
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/218492
