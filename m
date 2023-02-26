@@ -1,15 +1,15 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fstar: use proper z3 version and build .checked files
-Date: Sat, 25 Feb 2023 21:03:46 +0000
-Message-ID: <210627.merged.1677359026@nixpkgs.nixlore.dev>
-In-Reply-To: <210627@nixpkgs.nixlore.dev>
-References: <210627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchis-theme: 2022-10-19 -> 2023-02-26
+Date: Sun, 26 Feb 2023 09:05:53 +0000
+Message-ID: <210734.c1445303934@nixpkgs.nixlore.dev>
+In-Reply-To: <210734@nixpkgs.nixlore.dev>
+References: <210734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210627
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210734#issuecomment-1445303934
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6f93d07b4987a920e3391830f5d768d05ea49bd.
+Just wanted to give you a heads up that the version [2023-02-26](https://github.com/vinceliuice/Orchis-theme/releases/tag/2023-02-26) has just been released.
