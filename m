@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.west: 0.14.0 -> 1.0.0
-Date: Sun, 26 Feb 2023 10:13:15 +0000
-Message-ID: <218412.patch.6552016f5ac4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.west: add changelog to meta
+Date: Sun, 26 Feb 2023 10:13:16 +0000
+Message-ID: <218412.patch.7711d8f9458e@nixpkgs.nixlore.dev>
 In-Reply-To: <218412@nixpkgs.nixlore.dev>
 References: <218412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218412/commits/6552016f5ac4b91cbd724190a477f8d2e14c6ad6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218412/commits/7711d8f9458ef0960f94c4b37ce87af36c2f932b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/west/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/west/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/west/default.nix b/pkgs/development/python-modules/west/default.nix
-index 508426ea1a3d..6b6fdce31b9a 100644
+index 6b6fdce31b9a..52af62ea24de 100644
 --- a/pkgs/development/python-modules/west/default.nix
 +++ b/pkgs/development/python-modules/west/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "west";
--  version = "0.14.0";
-+  version = "1.0.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-mlKnhWX9TWnGS3XFSfYbExiSsbbSbBzBYs3q0aPPS48=";
-+    hash = "sha256-ZvhwIhkoES71jyv8Xv0dd44Z7tFAZzmE2XsiH7wFJfQ=";
+@@ -56,6 +56,7 @@ buildPythonPackage rec {
+       (https://docs.zephyrproject.org/latest/guides/west/repo-tool.html).
+     '';
+     homepage = "https://github.com/zephyrproject-rtos/west";
++    changelog = "https://github.com/zephyrproject-rtos/west/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ siriobalmelli ];
    };
- 
-   propagatedBuildInputs = [
