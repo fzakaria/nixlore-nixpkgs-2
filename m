@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler: fix GHCs' user guide build with sphinx >= 6.0
-Date: Sun, 26 Feb 2023 19:47:20 +0000
-Message-ID: <218496.c1445449724@nixpkgs.nixlore.dev>
-In-Reply-To: <218496@nixpkgs.nixlore.dev>
-References: <218496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bdf2psf: 1.215 -> 1.217
+Date: Sun, 26 Feb 2023 19:55:11 +0000
+Message-ID: <218493.merged.1677441311@nixpkgs.nixlore.dev>
+In-Reply-To: <218493@nixpkgs.nixlore.dev>
+References: <218493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218496#issuecomment-1445449724
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218493
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't matter, it builds before and after the sphinx update.
+Merged into master as 5acf6808ca61c1136e69c3c12beacfba1cc937e2.
