@@ -1,33 +1,27 @@
-From: "figsoda" <figsoda@pm.me>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thumbs: move cargoPatches to patches
-Date: Sun, 26 Feb 2023 05:07:38 +0000
-Message-ID: <218378.patch.0d9631a765b1@nixpkgs.nixlore.dev>
-In-Reply-To: <218378@nixpkgs.nixlore.dev>
-References: <218378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xcrysden: 1.6.2
+Date: Sun, 26 Feb 2023 05:07:54 +0000
+Message-ID: <218239.rc1118020462@nixpkgs.nixlore.dev>
+In-Reply-To: <218239.patch.4cc722ec6e74@nixpkgs.nixlore.dev>
+References: <218239@nixpkgs.nixlore.dev> <218239.patch.4cc722ec6e74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218378/commits/0d9631a765b1dd9f7bd2e98055031ae75366e6e5
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218239#discussion_r1118020462
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/217084 plans to migrate Rust packages to use `importCargoLock`, but the migration script cannot handle `cargoPatches`: https://github.com/NixOS/nixpkgs/pull/217084#discussion_r1111253151
----
- pkgs/tools/misc/thumbs/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/togl/default.nix b/pkgs/development/libraries/togl/default.nix
+> @@ -0,0 +1,47 @@
+> +{ lib
+> +, fetchurl
+> +, libGL
+> +, tcl
+> +, tk
+> +, xorg
 
-diff --git a/pkgs/tools/misc/thumbs/default.nix b/pkgs/tools/misc/thumbs/default.nix
-index 60a1dce08c08..26b6c7d5f946 100644
---- a/pkgs/tools/misc/thumbs/default.nix
-+++ b/pkgs/tools/misc/thumbs/default.nix
-@@ -13,7 +13,8 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "sha256-6htKiXMMyYRFefJzvDnmdx3CJ3XL8zONhGlV2wcbr9g=";
- 
--  cargoPatches = [ ./fix.patch ];
-+  patches = [ ./fix.patch ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/fcsonline/tmux-thumbs";
-     description = "A lightning fast version copy/pasting like vimium/vimperator";
+```suggestion
+, libX11
+, libXmu
+```
