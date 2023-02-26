@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osm2pgsql: 1.8.0 -> 1.8.1
-Date: Sun, 26 Feb 2023 10:42:38 +0000
-Message-ID: <218416.patch.1190bd352498@nixpkgs.nixlore.dev>
-In-Reply-To: <218416@nixpkgs.nixlore.dev>
-References: <218416@nixpkgs.nixlore.dev>
+Subject: Linux: Enable Multi-Gen LRU (MGLRU)
+Date: Sun, 26 Feb 2023 10:47:00 +0000
+Message-ID: <218417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218416/commits/1190bd352498cdeff0696aa277ae169d54e7d085
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218417
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/osm2pgsql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/misc/osm2pgsql/default.nix b/pkgs/tools/misc/osm2pgsql/default.nix
-index 1e310fb4c1e0..013c5d72f8c8 100644
---- a/pkgs/tools/misc/osm2pgsql/default.nix
-+++ b/pkgs/tools/misc/osm2pgsql/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "osm2pgsql";
--  version = "1.8.0";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "openstreetmap";
-     repo = "osm2pgsql";
-     rev = finalAttrs.version;
--    hash = "sha256-v+/pT8HnLoeeYe33v4xUoR5YWD/jHgEG/Q11Trw9X2s=";
-+    hash = "sha256-8Jefd8dfoh/an7wd+8iTM0uOKA4UiUo8t2WzZs4r/Ck=";
-   };
- 
-   postPatch = ''
+MGLRU was added in Linux 6.1. Should we enable it or at least build the kernel module and optionally enable it?
+
+https://docs.kernel.org/admin-guide/mm/multigen_lru.html
+https://www.phoronix.com/news/MGLRU-In-Linux-6.1
+https://www.phoronix.com/news/MGLRU-LPC-2022
+https://github.com/hakavlad/mg-lru-helper/blob/main/README.md
+
+### Steps to reproduce
+
+We don't have it available in linux kernel (only XanMod).
+
+```
+[root@gaming:~]# cat /sys/kernel/mm/lru_gen/enabled
+cat: /sys/kernel/mm/lru_gen/enabled: No such file or directory
+```
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.12, NixOS, 22.11 (Raccoon), 22.11.2630.e6d5772f351`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"home-manager-22.11.tar.gz, nixos-22.11, nixos-hardware, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/218417
