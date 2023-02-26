@@ -1,74 +1,72 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "Tyler Slabinski" <tslabinski@slabity.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lib/versions: add `pad`
-Date: Sun, 26 Feb 2023 10:52:34 +0000
-Message-ID: <218418.patch.fe9d78d9751f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] linuxPackages_testing: remove unused options for 6.2
+Date: Sun, 26 Feb 2023 10:52:35 +0000
+Message-ID: <218418.patch.31437fa40a52@nixpkgs.nixlore.dev>
 In-Reply-To: <218418@nixpkgs.nixlore.dev>
 References: <218418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218418/commits/fe9d78d9751f720a0d85b1d82b4380228005208d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218418/commits/31437fa40a52eaaf7a34654ff60f8ed10e4394e7
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pad a version string with zeros to match a given number of components.
-
-(cherry picked from commit 03554797153aa90263161784c296ef6518af3358)
+(cherry picked from commit f8f7820433f1abc7a0da38a49ab57448baca1ff2)
 
 Reason: Necessary to backport kernel 6.2.
 ---
- lib/tests/misc.nix | 15 +++++++++++++++
- lib/versions.nix   | 15 +++++++++++++++
- 2 files changed, 30 insertions(+)
+ pkgs/os-specific/linux/kernel/common-config.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 9bdc30d85d44..68ae7b70d15f 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -212,6 +212,21 @@ runTests {
-     expected = [ "1" "2" "3" ];
-   };
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 22b71ad7af6f..b3cd95e04ded 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -286,7 +286,7 @@ let
+       DRM_GMA500             = whenAtLeast "5.12" module;
+       DRM_GMA600             = whenOlder "5.13" yes;
+       DRM_GMA3600            = whenOlder "5.12" yes;
+-      DRM_VMWGFX_FBCON       = yes;
++      DRM_VMWGFX_FBCON       = whenOlder "6.2" yes;
+       # (experimental) amdgpu support for verde and newer chipsets
+       DRM_AMDGPU_SI = yes;
+       # (stable) amdgpu support for bonaire and newer chipsets
+@@ -434,7 +434,7 @@ let
+       F2FS_FS_COMPRESSION = whenAtLeast "5.6" yes;
+       UDF_FS              = module;
  
-+  testPadVersionLess = {
-+    expr = versions.pad 3 "1.2";
-+    expected = "1.2.0";
-+  };
-+
-+  testPadVersionLessExtra = {
-+    expr = versions.pad 3 "1.3-rc1";
-+    expected = "1.3.0-rc1";
-+  };
-+
-+  testPadVersionMore = {
-+    expr = versions.pad 3 "1.2.3.4";
-+    expected = "1.2.3";
-+  };
-+
-   testIsStorePath =  {
-     expr =
-       let goodPath =
-diff --git a/lib/versions.nix b/lib/versions.nix
-index 0e9d81ac78b1..986e7e5f9b37 100644
---- a/lib/versions.nix
-+++ b/lib/versions.nix
-@@ -46,4 +46,19 @@ rec {
-     builtins.concatStringsSep "."
-     (lib.take 2 (splitVersion v));
+-      NFSD_V2_ACL            = yes;
++      NFSD_V2_ACL            = whenOlder "6.2" yes;
+       NFSD_V3                = whenOlder "5.18" yes;
+       NFSD_V3_ACL            = yes;
+       NFSD_V4                = yes;
+@@ -461,7 +461,7 @@ let
+       CEPH_FS_POSIX_ACL = yes;
  
-+  /* Pad a version string with zeros to match the given number of components.
-+
-+     Example:
-+       pad 3 "1.2"
-+       => "1.2.0"
-+       pad 3 "1.3-rc1"
-+       => "1.3.0-rc1"
-+       pad 3 "1.2.3.4"
-+       => "1.2.3"
-+  */
-+  pad = n: version: let
-+    numericVersion = lib.head (lib.splitString "-" version);
-+    versionSuffix = lib.removePrefix numericVersion version;
-+  in lib.concatStringsSep "." (lib.take n (lib.splitVersion numericVersion ++ lib.genList (_: "0") n)) + versionSuffix;
-+
- }
+       SQUASHFS_FILE_DIRECT         = yes;
+-      SQUASHFS_DECOMP_MULTI_PERCPU = yes;
++      SQUASHFS_DECOMP_MULTI_PERCPU = whenOlder "6.2" yes;
+       SQUASHFS_XATTR               = yes;
+       SQUASHFS_ZLIB                = yes;
+       SQUASHFS_LZO                 = yes;
+@@ -508,8 +508,8 @@ let
+       SECURITY_APPARMOR                = yes;
+       DEFAULT_SECURITY_APPARMOR        = yes;
+ 
+-      RANDOM_TRUST_CPU                 = whenAtLeast "4.19" yes; # allow RDRAND to seed the RNG
+-      RANDOM_TRUST_BOOTLOADER          = whenAtLeast "5.4" yes; # allow the bootloader to seed the RNG
++      RANDOM_TRUST_CPU                 = whenOlder "6.2" (whenAtLeast "4.19" yes); # allow RDRAND to seed the RNG
++      RANDOM_TRUST_BOOTLOADER          = whenOlder "6.2" (whenAtLeast "5.4" yes); # allow the bootloader to seed the RNG
+ 
+       MODULE_SIG            = no; # r13y, generates a random key during build and bakes it in
+       # Depends on MODULE_SIG and only really helps when you sign your modules
+@@ -834,7 +834,7 @@ let
+ 
+       EFI_STUB            = yes; # EFI bootloader in the bzImage itself
+       EFI_GENERIC_STUB_INITRD_CMDLINE_LOADER =
+-          whenAtLeast "5.8" yes; # initrd kernel parameter for EFI
++          whenOlder "6.2" (whenAtLeast "5.8" yes); # initrd kernel parameter for EFI
+       CGROUPS             = yes; # used by systemd
+       FHANDLE             = yes; # used by systemd
+       SECCOMP             = yes; # used by systemd >= 231
