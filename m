@@ -1,17 +1,25 @@
-From: "MasterMind2k" <MasterMind2k@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xf86videoamdgpu: 21.0.0 -> 23.0.0
-Date: Sun, 26 Feb 2023 13:08:49 +0000
-Message-ID: <218433.c1445358063@nixpkgs.nixlore.dev>
-In-Reply-To: <218433@nixpkgs.nixlore.dev>
-References: <218433@nixpkgs.nixlore.dev>
+Subject: Package request: gimpPlugins.gimp-ml
+Date: Sun, 26 Feb 2023 13:11:50 +0000
+Message-ID: <218435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218433#issuecomment-1445358063
-X-GitHub-Login: MasterMind2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218435
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps we should wait for at least one person running their desktop on this? It's quite inconvenient for me to try currently.
+**Project description**
 
-Is there a quick guide how to do this? I am willing to test it out.
+AI for GNU Image Manipulation Program 
+
+**Metadata**
+
+* homepage URL: https://kritiksoman.github.io/GIMP-ML-Docs/index.html
+* source URL: https://github.com/kritiksoman/GIMP-ML
+* license: mit
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/218435
