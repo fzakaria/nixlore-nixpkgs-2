@@ -1,17 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: 6.0.6 -> 7.0.0
-Date: Sun, 26 Feb 2023 09:56:09 +0000
-Message-ID: <218397.r1314638932@nixpkgs.nixlore.dev>
-In-Reply-To: <218397@nixpkgs.nixlore.dev>
-References: <218397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.makefun: 1.15.0 -> 1.15.1
+Date: Sun, 26 Feb 2023 09:56:55 +0000
+Message-ID: <218059.c1445313273@nixpkgs.nixlore.dev>
+In-Reply-To: <218059@nixpkgs.nixlore.dev>
+References: <218059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218397#pullrequestreview-1314638932
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218059#issuecomment-1445313273
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+@ofborg build home-assistant-component-tests.sia
