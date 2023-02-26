@@ -1,15 +1,19 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Radeon RX 7900 XTX not supported
-Date: Sun, 26 Feb 2023 14:46:08 +0000
-Message-ID: <207552.c1445379417@nixpkgs.nixlore.dev>
-In-Reply-To: <207552@nixpkgs.nixlore.dev>
-References: <207552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: aarch64-linux: gcc9 -> gcc12
+Date: Sun, 26 Feb 2023 17:46:55 +0000
+Message-ID: <207135.c1445418513@nixpkgs.nixlore.dev>
+In-Reply-To: <207135@nixpkgs.nixlore.dev>
+References: <207135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207552#issuecomment-1445379417
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207135#issuecomment-1445418513
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As seen in the [release announcement](https://lists.x.org/archives/dri-devel/2023-February/392659.html) and specifically pointed out in [the related Phoronix article](https://www.phoronix.com/news/xf86-video-amdgpu-23.0), the new release only has a couple of actually meaningful changes. Certainly looks a lot like a minimal life support release given the long time since the previous one.
+This upcoming week would be nice, given the other (non-)responses I've got so far.
+
+Perhaps you missed some description in the commit which I had linked and proposed to merge later (https://github.com/vcunat/nixpkgs/commit/7c026bae62d29600b42359b370b620602e8c498e).  I prefer to have these important bits directly in there, signed and not (just) in some discussion thread which might be harder to find or even disappear.
+
+You don't need so complicated downloads from Hydra and adding.   I think it's much better to directly get `/nix/store` paths from cache by `nix-store --realize $path` or `nix-build $path`.  (I had thought that obvious and didn't add it into the commit message.)  Anyway, ask for whatever you're missing.
