@@ -1,36 +1,51 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xorg.xf86videoamdgpu: 21.0.0 -> 23.0.0
-Date: Sun, 26 Feb 2023 13:02:19 +0000
-Message-ID: <218433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xorg.xf86videoamdgpu: 21.0.0 -> 23.0.0
+Date: Sun, 26 Feb 2023 13:02:20 +0000
+Message-ID: <218433.patch.2faf6b3aa7d8@nixpkgs.nixlore.dev>
+In-Reply-To: <218433@nixpkgs.nixlore.dev>
+References: <218433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218433/commits/2faf6b3aa7d85706772a9560056d41cc7f0d7985
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218433
-base-commit: a5fa602ea8e8c567a456e15fb04313bcdcec6b9f
+ pkgs/servers/x11/xorg/default.nix   | 6 +++---
+ pkgs/servers/x11/xorg/tarballs.list | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 41bc0609c91a..63690b674bdb 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -2220,11 +2220,11 @@ self: with self; {
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   xf86videoamdgpu = callPackage ({ stdenv, pkg-config, fetchurl, xorgproto, mesa, libGL, libdrm, udev, xorgserver }: stdenv.mkDerivation {
+     pname = "xf86-video-amdgpu";
+-    version = "21.0.0";
++    version = "23.0.0";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = "mirror://xorg/individual/driver/xf86-video-amdgpu-21.0.0.tar.bz2";
+-      sha256 = "125dq85n46yqmnmr2hknxwcqicwlvz2b2phf0m963fpg9l1j6y30";
++      url = "mirror://xorg/individual/driver/xf86-video-amdgpu-23.0.0.tar.xz";
++      sha256 = "0qf0kjh6pww5abxmqa4c9sfa2qq1hq4p8qcgqpfd1kpkcvmg012g";
+     };
+     hardeningDisable = [ "bindnow" "relro" ];
+     strictDeps = true;
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index f5d004fd0f65..3b097ac6503d 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -86,7 +86,7 @@ mirror://xorg/individual/driver/xf86-input-mouse-1.9.3.tar.bz2
+ mirror://xorg/individual/driver/xf86-input-synaptics-1.9.1.tar.bz2
+ mirror://xorg/individual/driver/xf86-input-vmmouse-13.1.0.tar.bz2
+ mirror://xorg/individual/driver/xf86-input-void-1.4.1.tar.bz2
+-mirror://xorg/individual/driver/xf86-video-amdgpu-21.0.0.tar.bz2
++mirror://xorg/individual/driver/xf86-video-amdgpu-23.0.0.tar.xz
+ mirror://xorg/individual/driver/xf86-video-apm-1.3.0.tar.bz2
+ mirror://xorg/individual/driver/xf86-video-ark-0.7.5.tar.bz2
+ mirror://xorg/individual/driver/xf86-video-ast-1.1.5.tar.bz2
