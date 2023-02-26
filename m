@@ -1,113 +1,66 @@
-From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests: init systemd-initrd-luks-unl0kr
-Date: Sun, 26 Feb 2023 13:38:43 +0000
-Message-ID: <218441.patch.c5512988b125@nixpkgs.nixlore.dev>
-In-Reply-To: <218441@nixpkgs.nixlore.dev>
-References: <218441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swaynotificationcenter: 0.7.3 -> 0.8.0
+Date: Sun, 26 Feb 2023 13:39:59 +0000
+Message-ID: <218442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218441/commits/c5512988b125e38fdf1edbd82302335ded797924
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218442
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                  |  1 +
- nixos/tests/systemd-initrd-luks-unl0kr.nix | 75 ++++++++++++++++++++++
- 2 files changed, 76 insertions(+)
- create mode 100644 nixos/tests/systemd-initrd-luks-unl0kr.nix
+###### Description of changes
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 9fae33a9b347..8119608b2f0b 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -773,6 +773,7 @@ in {
-   systemd-initrd-luks-empty-passphrase = handleTest ./initrd-luks-empty-passphrase.nix { systemdStage1 = true; };
-   systemd-initrd-luks-password = handleTest ./systemd-initrd-luks-password.nix {};
-   systemd-initrd-luks-tpm2 = handleTest ./systemd-initrd-luks-tpm2.nix {};
-+  systemd-initrd-luks-unl0kr = handleTest ./systemd-initrd-luks-unl0kr.nix {};
-   systemd-initrd-modprobe = handleTest ./systemd-initrd-modprobe.nix {};
-   systemd-initrd-shutdown = handleTest ./systemd-shutdown.nix { systemdStage1 = true; };
-   systemd-initrd-simple = handleTest ./systemd-initrd-simple.nix {};
-diff --git a/nixos/tests/systemd-initrd-luks-unl0kr.nix b/nixos/tests/systemd-initrd-luks-unl0kr.nix
-new file mode 100644
-index 000000000000..0658a098cfa2
---- /dev/null
-+++ b/nixos/tests/systemd-initrd-luks-unl0kr.nix
-@@ -0,0 +1,75 @@
-+import ./make-test-python.nix ({ lib, pkgs, ... }: let
-+  passphrase = "secret";
-+in {
-+  name = "systemd-initrd-luks-unl0kr";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ tomfitzhenry ];
-+  };
-+
-+  enableOCR = true;
-+
-+  nodes.machine = { pkgs, ... }: {
-+    virtualisation = {
-+      emptyDiskImages = [ 512 512 ];
-+      useBootLoader = true;
-+      mountHostNixStore = true;
-+      useEFIBoot = true;
-+      qemu.options = [
-+        "-vga virtio"
-+      ];
-+    };
-+    boot.loader.systemd-boot.enable = true;
-+
-+    boot.initrd.availableKernelModules = [
-+      "evdev" # for entering pw
-+      "bochs"
-+    ];
-+
-+    environment.systemPackages = with pkgs; [ cryptsetup ];
-+    boot.initrd = {
-+      systemd = {
-+        enable = true;
-+        emergencyAccess = true;
-+      };
-+      unl0kr.enable = true;
-+    };
-+
-+    specialisation.boot-luks.configuration = {
-+      boot.initrd.luks.devices = lib.mkVMOverride {
-+        # We have two disks and only type one password - key reuse is in place
-+        cryptroot.device = "/dev/vdb";
-+        cryptroot2.device = "/dev/vdc";
-+      };
-+      virtualisation.rootDevice = "/dev/mapper/cryptroot";
-+      virtualisation.fileSystems."/".autoFormat = true;
-+      # test mounting device unlocked in initrd after switching root
-+      virtualisation.fileSystems."/cryptroot2".device = "/dev/mapper/cryptroot2";
-+    };
-+  };
-+
-+  testScript = ''
-+    # Create encrypted volume
-+    machine.wait_for_unit("multi-user.target")
-+    machine.succeed("echo -n ${passphrase} | cryptsetup luksFormat -q --iter-time=1 /dev/vdb -")
-+    machine.succeed("echo -n ${passphrase} | cryptsetup luksFormat -q --iter-time=1 /dev/vdc -")
-+    machine.succeed("echo -n ${passphrase} | cryptsetup luksOpen   -q               /dev/vdc cryptroot2")
-+    machine.succeed("mkfs.ext4 /dev/mapper/cryptroot2")
-+
-+    # Boot from the encrypted disk
-+    machine.succeed("bootctl set-default nixos-generation-1-specialisation-boot-luks.conf")
-+    machine.succeed("sync")
-+    machine.crash()
-+
-+    # Boot and decrypt the disk
-+    machine.start()
-+    machine.wait_for_text("Password required for booting")
-+    machine.screenshot("prompt")
-+    machine.send_chars("${passphrase}")
-+    machine.screenshot("pw")
-+    machine.send_chars("\n")
-+    machine.wait_for_unit("multi-user.target")
-+
-+    assert "/dev/mapper/cryptroot on / type ext4" in machine.succeed("mount"), "/dev/mapper/cryptroot do not appear in mountpoints list"
-+    assert "/dev/mapper/cryptroot2 on /cryptroot2 type ext4" in machine.succeed("mount")
-+  '';
-+})
+Bumps to new version, including thsese changes:
+- Includes new deps: libgee and libpulseaudio;
+- Adds meta.changelog;
+- Release changelog: https://github.com/ErikReider/SwayNotificationCenter/releases/tag/v0.8.0
+- Full changelog: https://github.com/ErikReider/SwayNotificationCenter/compare/v0.7.3...v0.8.0
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+```console
+╭─pedrohlc at desktop in /home/pedrohlc/Projects/com.pedrohlc/nixpkgs (swaync-0.8.0 ✚1)
+╰─λ ./result/bin/swaync &
+
+** (swaync:1109033): CRITICAL **: 10:36:29.531: baseWidget.vala:36: title: Config not found! Using default config...
+
+** Message: 10:36:29.531: factory.vala:42: Loading widget: title
+
+** (swaync:1109033): CRITICAL **: 10:36:29.531: baseWidget.vala:36: dnd: Config not found! Using default config...
+
+** Message: 10:36:29.531: factory.vala:42: Loading widget: dnd
+╭─pedrohlc at desktop in ~/nixpkgs (swaync-0.8.0 ✚1)
+╰─λ disown
+╭─pedrohlc at desktop in ~/nixpkgs (swaync-0.8.0 ✚1)
+╰─λ ./result/bin/swaync-client -c
+0⏎                                                                                                                                                                                                                   ╭─pedrohlc at desktop in ~/nixpkgs (swaync-0.8.0 ✚1)
+╰─λ notify-send 'test'
+╭─pedrohlc at desktop in ~/nixpkgs (swaync-0.8.0 ✚1)
+╰─λ ./result/bin/swaync-client -c
+1⏎
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218442
+base-commit: 94d78e46ede53556fe359a0a9731990b985fbe7a
