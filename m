@@ -1,42 +1,47 @@
-From: "Woze Parrot" <wozeparrot@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seaweedfs: 3.42 -> 3.43
-Date: Sun, 26 Feb 2023 04:32:38 +0000
-Message-ID: <218369.patch.763d09674be2@nixpkgs.nixlore.dev>
-In-Reply-To: <218369@nixpkgs.nixlore.dev>
-References: <218369@nixpkgs.nixlore.dev>
+Subject: tdesktop?: .telegram-desktop-wrapped crashes because of QT_QPA_PLATFORM=wayland, but normal telegram-desktop starts up fine
+Date: Sun, 26 Feb 2023 04:32:41 +0000
+Message-ID: <218370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218369/commits/763d09674be24e3794769e7ad19daa6426f168e4
-X-GitHub-Login: wozeparrot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218370
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/seaweedfs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+So, aside from what title says, I tried to join a Telegram chat or channel using the web interface (shows you a page for the user, chat or channel and shows a button to join it, which opens/triggers Telegram), but nothing happens. Checking logs, I get an error message that's essentially what the title says.
 
-diff --git a/pkgs/applications/networking/seaweedfs/default.nix b/pkgs/applications/networking/seaweedfs/default.nix
-index 74b68bfdcc27..ee75ee6df648 100644
---- a/pkgs/applications/networking/seaweedfs/default.nix
-+++ b/pkgs/applications/networking/seaweedfs/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "seaweedfs";
--  version = "3.42";
-+  version = "3.43";
- 
-   src = fetchFromGitHub {
-     owner = "seaweedfs";
-     repo = "seaweedfs";
-     rev = version;
--    hash = "sha256-MolxbV+B/u2v+9dcdia1QzvElxX5arZMpu1DnRvUam4=";
-+    hash = "sha256-u2HGawshd2OdkchgpZUN6P2fTBSwJk+RjHAYYEpPgCg=";
-   };
- 
--  vendorHash = "sha256-79nX7l++brumkuFjKuDKxw6EhH0U+aYpia8fdSyY208=";
-+  vendorHash = "sha256-Q6B+iqUb97ZayjYDe4OOhkWj1Cxy+ILQxxEU2Jw/Als=";
- 
-   subPackages = [ "weed" ];
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. try to joining something with Telegram's web interface
+2. press the button to open or trigger Telegram
+3. Nothing happens
+
+### Expected behavior
+Telegram either opens or receives the data and shows the user, group chat or channel so they can join
+
+### Additional context 
+I use Firefox currently as browser. Also tried it with Chrome and Gnome Web, same thing.
+
+### Notify maintainers
+
+@NickCao 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.10-zen2, NixOS, 22.11 (Raccoon), 22.11.2720.50c23cd4ff6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"nixos-22.11"`
+ - channels(m911t): `"home-manager-22.11.tar.gz"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/218370
