@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-zigbuild: 0.16.0 -> 0.16.1
-Date: Sun, 26 Feb 2023 01:54:58 +0000
-Message-ID: <218160.merged.1677376498@nixpkgs.nixlore.dev>
-In-Reply-To: <218160@nixpkgs.nixlore.dev>
-References: <218160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua5_3_compat, lua5_4_compat: set LUA_COMPAT_5_x as LUA_COMPAT_ALL was removed
+Date: Sun, 26 Feb 2023 01:55:30 +0000
+Message-ID: <218229.c1445245899@nixpkgs.nixlore.dev>
+In-Reply-To: <218229@nixpkgs.nixlore.dev>
+References: <218229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218160
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218229#issuecomment-1445245899
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3df6a1efecafca9c5f38f6bc8ffb9f786d860226.
+Reduced rebuilds by changing compat flags based on version instead of always setting them all.
