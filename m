@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffcast: Fix ffmpeg dependency for screenshot
-Date: Sun, 26 Feb 2023 07:50:14 +0000
-Message-ID: <217203.merged.1677397814@nixpkgs.nixlore.dev>
-In-Reply-To: <217203@nixpkgs.nixlore.dev>
-References: <217203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] haskellPackages: update stackage and hackage
+Date: Sun, 26 Feb 2023 09:16:04 +0000
+Message-ID: <217111.c1445305991@nixpkgs.nixlore.dev>
+In-Reply-To: <217111@nixpkgs.nixlore.dev>
+References: <217111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217203
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217111#issuecomment-1445305991
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e019182e2e381cf8f6e9c43b8cef858c5f72eb5.
+So, now that diff is in nixpkgs master as 1af0d67ebe1 &ndash; I thought that unbreaking until the next regeneration is an improvement.
+
+_As `staging-next` merged, you'll see rebuild of everything, BTW._
