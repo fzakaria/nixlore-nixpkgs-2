@@ -1,15 +1,36 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fbthrift: 2023.01.30.00 -> 2023.02.20.00
+Subject: [PATCH 1/3] python310Packages.django-cacheops: 6.1 -> 6.2
 Date: Sun, 26 Feb 2023 16:41:01 +0000
-Message-ID: <218164.merged.1677429661@nixpkgs.nixlore.dev>
-In-Reply-To: <218164@nixpkgs.nixlore.dev>
-References: <218164@nixpkgs.nixlore.dev>
+Message-ID: <218470.patch.da3ecb18d8f7@nixpkgs.nixlore.dev>
+In-Reply-To: <218470@nixpkgs.nixlore.dev>
+References: <218470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218164
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218470/commits/da3ecb18d8f7f977e5352e1987dcf6840c7ae77c
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c15519d5cf549be6be9a50fa11e90334af544110.
+---
+ pkgs/development/python-modules/django-cacheops/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-cacheops/default.nix b/pkgs/development/python-modules/django-cacheops/default.nix
+index 0280f693e76f..18e7ceb16f83 100644
+--- a/pkgs/development/python-modules/django-cacheops/default.nix
++++ b/pkgs/development/python-modules/django-cacheops/default.nix
+@@ -11,11 +11,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "django-cacheops";
+-  version = "6.1";
++  version = "6.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-toTvOf1DQYnTy7fYVBfNlyr2NSiaAyRHmCRztKifcn0=";
++    sha256 = "sha256-zHP9ChwUeZJT/yCopFeRo8jSgCIXswHnDPoIroGeQ48=";
+   };
+ 
+   propagatedBuildInputs = [
