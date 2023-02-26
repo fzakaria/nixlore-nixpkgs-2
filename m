@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helmsman: 3.16.1 -> 3.16.4
-Date: Sun, 26 Feb 2023 10:27:44 +0000
-Message-ID: <218415.patch.eaa2576cf7dc@nixpkgs.nixlore.dev>
-In-Reply-To: <218415@nixpkgs.nixlore.dev>
-References: <218415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
+Date: Sun, 26 Feb 2023 10:33:35 +0000
+Message-ID: <218265.c1445322563@nixpkgs.nixlore.dev>
+In-Reply-To: <218265@nixpkgs.nixlore.dev>
+References: <218265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218415/commits/eaa2576cf7dcefd1328194cc8d75c28fedcd4398
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#issuecomment-1445322563
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/helmsman/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/helmsman/default.nix b/pkgs/applications/networking/cluster/helmsman/default.nix
-index fb268db1810a..b09d167c24af 100644
---- a/pkgs/applications/networking/cluster/helmsman/default.nix
-+++ b/pkgs/applications/networking/cluster/helmsman/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "helmsman";
--  version = "3.16.1";
-+  version = "3.16.4";
- 
-   src = fetchFromGitHub {
-     owner = "Praqma";
-     repo = "helmsman";
-     rev = "v${version}";
--    sha256 = "sha256-QhAmedSDBi1aRNmp4LR5Xv4HMzcextzT67g9nxN4eko=";
-+    sha256 = "sha256-8hv68O4U9bPjqqtVOpmY3DwfeTGEZJGVkzIyYhS14aM=";
-   };
- 
--  vendorHash = "sha256-bVgYj0e/z57sIvVZXAzLkKqKLa0Pe0CT57Vc7Df1oWE=";
-+  vendorHash = "sha256-aSpv4TGp0YLdk/RYEvfYswlEWnv8sy9iflXGGCcKPHs=";
- 
-   doCheck = false;
- 
+###### Failed derivations
+
+- [ ] Mathematica_13.2.0_BNDL_LINUX.sh.drv (derivation hash: aqghfka6isdpinz89rysidz2wavfarps)
+  - https://gist.github.com/18589d227e5f0d584276364467155bcc
+- [ ] TensorRT-8.4.0.6.Linux.x86_64-gnu.cuda-11.6.cudnn8.3.tar.gz.drv (derivation hash: 7hdh3vdgbrwxv8619k80zhn4vb5bbbj0)
+  - https://gist.github.com/6d86d6895fb7b91ac391a8a1d4b2cb02
+- [ ] tensorflow-gpu-2.11.0.drv (derivation hash: bi2cd86mhm6xfz9y4jxqphnnnlj1apvw)
+  - https://gist.github.com/02419e1534499948d74f4d68db5d7bea
