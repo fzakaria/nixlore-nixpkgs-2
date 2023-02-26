@@ -1,20 +1,17 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud-notify_push: 0.5.0 -> 0.6.0
-Date: Sun, 26 Feb 2023 12:22:42 +0000
-Message-ID: <218022.r1314659924@nixpkgs.nixlore.dev>
-In-Reply-To: <218022@nixpkgs.nixlore.dev>
-References: <218022@nixpkgs.nixlore.dev>
+Subject: Re: Cannot use `runTest` if a different `specialArgs` is required per node
+Date: Sun, 26 Feb 2023 12:30:45 +0000
+Message-ID: <218006.c1445349520@nixpkgs.nixlore.dev>
+In-Reply-To: <218006@nixpkgs.nixlore.dev>
+References: <218006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218022#pullrequestreview-1314659924
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218006#issuecomment-1445349520
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The companion plugin also should be updated (the companion is in the nextclouds plugins thing see here as example for 24.X https://github.com/NixOS/nixpkgs/blob/7d530fdb9957f83882a0d1a78b76fd5be70199df/pkgs/servers/nextcloud/packages/24.json#L132)  
-If someone would use the declarative way to install the plugin (like the test is doing, if active), it will fail to activate with the following error:
+@infinisil What do you think of `dependentAttrsOf` above? I think it solves the problem quite nicely while keeping the syntax for the general case simple; I don't think `nodes.<name>.{settings,specialArgs}` would be an improvement, or a viable migration, or a `nodes` syntax that we should encourage in other tools.
 
-`nextcloud-notify_push-post-start[1533457]: 🗴 push server (version 0.6.0) is not the same version as the app (version 0.5.2).`
-
-As my system is still on an older channel, i am testing that with manual patches and have the plugin installed via the nextcloud way, after patching the said plugin to 0.6.0, it works fine.
+I think it might also solve the problem with `name` in nested `attrsOf`, although that's a bit of an antipattern (dicts in dicts should be dicts in records in dicts for extensibility / attrsOf in attrsOf should be attrsOf in submodule in attrsOf for extensibility)
