@@ -1,19 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtf: 0.42.0 -> 0.43.0
-Date: Sun, 26 Feb 2023 20:33:12 +0000
-Message-ID: <218325.c1445460236@nixpkgs.nixlore.dev>
-In-Reply-To: <218325@nixpkgs.nixlore.dev>
-References: <218325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinta: 2.1 -> 2.1.1
+Date: Sun, 26 Feb 2023 20:33:54 +0000
+Message-ID: <218495.r1314725482@nixpkgs.nixlore.dev>
+In-Reply-To: <218495@nixpkgs.nixlore.dev>
+References: <218495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218325#issuecomment-1445460236
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218495#pullrequestreview-1314725482
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218325` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- wtf
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
