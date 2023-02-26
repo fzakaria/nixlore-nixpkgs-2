@@ -1,31 +1,16 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Eken-beep" <Eken-beep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] tests.stdenv.outputs-no-out: update expectedMsg
-Date: Sun, 26 Feb 2023 09:18:05 +0000
-Message-ID: <218407.patch.a4e1cf6d1300@nixpkgs.nixlore.dev>
-In-Reply-To: <218407@nixpkgs.nixlore.dev>
-References: <218407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wmenu: init at 0.1.2
+Date: Sun, 26 Feb 2023 09:25:01 +0000
+Message-ID: <218300.c1445307516@nixpkgs.nixlore.dev>
+In-Reply-To: <218300@nixpkgs.nixlore.dev>
+References: <218300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218407/commits/a4e1cf6d13004d19957bbecdf0d3940d4708460d
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218300#issuecomment-1445307516
+X-GitHub-Login: Eken-beep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/test/stdenv/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
-index 3e8e1423532d..7648b430c5f8 100644
---- a/pkgs/test/stdenv/default.nix
-+++ b/pkgs/test/stdenv/default.nix
-@@ -115,7 +115,7 @@ in
- 
-     # Assumption: the first output* variable to be configured is
-     #   _overrideFirst outputDev "dev" "out"
--    expectedMsg = "error: _assignFirst: could not find a non-empty variable to assign to outputDev.\n       The following variables were all unset or empty:\n           dev out";
-+    expectedMsg = "error: _assignFirst: could not find a non-empty variable whose name to assign to outputDev.\n       The following variables were all unset or empty:\n           dev out";
-   } ''
-     grep -F "$expectedMsg" $result/testBuildFailure.log >/dev/null
-     touch $out
+@kirillrdy 
+Because the Nvidia driver is currently broken i can't test it but I'll try in a VM later today.
