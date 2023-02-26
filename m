@@ -1,42 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Linux: Enable Multi-Gen LRU (MGLRU)
-Date: Sun, 26 Feb 2023 10:47:00 +0000
-Message-ID: <218417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.praw: 7.6.1 -> 7.7.0
+Date: Sun, 26 Feb 2023 10:49:18 +0000
+Message-ID: <218327.c1445326647@nixpkgs.nixlore.dev>
+In-Reply-To: <218327@nixpkgs.nixlore.dev>
+References: <218327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218417
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218327#issuecomment-1445326647
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-MGLRU was added in Linux 6.1. Should we enable it or at least build the kernel module and optionally enable it?
-
-https://docs.kernel.org/admin-guide/mm/multigen_lru.html
-https://www.phoronix.com/news/MGLRU-In-Linux-6.1
-https://www.phoronix.com/news/MGLRU-LPC-2022
-https://github.com/hakavlad/mg-lru-helper/blob/main/README.md
-
-### Steps to reproduce
-
-We don't have it available in linux kernel (only XanMod).
-
-```
-[root@gaming:~]# cat /sys/kernel/mm/lru_gen/enabled
-cat: /sys/kernel/mm/lru_gen/enabled: No such file or directory
-```
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.12, NixOS, 22.11 (Raccoon), 22.11.2630.e6d5772f351`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `"home-manager-22.11.tar.gz, nixos-22.11, nixos-hardware, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/218417
+`sopel` is already broken.
