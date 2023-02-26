@@ -1,17 +1,48 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Eken-beep" <Eken-beep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xf86videoamdgpu: 21.0.0 -> 23.0.0
-Date: Sun, 26 Feb 2023 14:43:57 +0000
-Message-ID: <218433.c1445378953@nixpkgs.nixlore.dev>
-In-Reply-To: <218433@nixpkgs.nixlore.dev>
-References: <218433@nixpkgs.nixlore.dev>
+Subject: Build failure: fish.nix
+Date: Sun, 26 Feb 2023 14:44:10 +0000
+Message-ID: <218451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218433#issuecomment-1445378953
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218451
+X-GitHub-Login: Eken-beep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release announcement is here: https://lists.x.org/archives/dri-devel/2023-February/392659.html
+### Steps To Reproduce
 
-Indeed only a couple of meaningful patches, the rest is just CI/docs fixes
+Steps to reproduce the behavior:
+1. build fish.nix
+
+### Build log
+
+```
+error: attribute 'name' missing
+
+       at /nix/store/c98l2kchjhranrv7l767j85zkzg2ng80-source/nixos/modules/programs/fish.nix:262:16:
+
+          261|           generateCompletions = package: pkgs.runCommand
+          262|             "${package.name}_fish-completions"
+             |                ^
+          263|             (
+```
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/12ggzdhpfrgjgxr31dnyh101a6zzbsxk-nix-info
+copying path '/nix/store/12ggzdhpfrgjgxr31dnyh101a6zzbsxk-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.0, NixOS, 23.05 (Stoat), 23.05.20230222.988cc95`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.2`
+ - channels(edvin): `"nixpkgs"`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/home/edvin/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/218451
