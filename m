@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sunweg: 0.0.8 -> 0.0.11
-Date: Sun, 26 Feb 2023 13:44:12 +0000
-Message-ID: <218446.patch.e7f312679bcb@nixpkgs.nixlore.dev>
-In-Reply-To: <218446@nixpkgs.nixlore.dev>
-References: <218446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add boot.initrd.unl0kr
+Date: Sun, 26 Feb 2023 13:45:05 +0000
+Message-ID: <218441.rc1118088796@nixpkgs.nixlore.dev>
+In-Reply-To: <218441.patch.69e24a579c9a@nixpkgs.nixlore.dev>
+References: <218441@nixpkgs.nixlore.dev> <218441.patch.69e24a579c9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218446/commits/e7f312679bcbacf8025673c3d52e464f6e8d1346
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218441#discussion_r1118088796
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rokam/sunweg/compare/refs/tags/0.0.8...0.0.11
+> diff --git a/nixos/modules/system/boot/unl0kr.nix b/nixos/modules/system/boot/unl0kr.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +            ${pkgs.systemd}/bin/udevadm trigger
+> +            ${pkgs.systemd}/bin/udevadm settle
+> +            echo gogogo unl0kr > /dev/kmsg
+> +            ${pkgs.tree}/bin/tree /dev/input/ > /dev/kmsg
+> +            ${pkgs.libinput}/bin/libinput list-devices > /dev/kmsg
+> +            for file in `ls /run/systemd/ask-password/*`; do
+> +              socket="$(cat "$file" | ${pkgs.gnugrep}/bin/grep "Socket=" | cut -d= -f2)"
+> +              ${pkgs.unl0kr}/bin/unl0kr | ${pkgs.systemd}/lib/systemd/systemd-reply-password 1 "$socket"
 
-Changelog: https://github.com/rokam/sunweg/releases/tag/0.0.11
----
- pkgs/development/python-modules/sunweg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sunweg/default.nix b/pkgs/development/python-modules/sunweg/default.nix
-index 18f386577a76..9dd2338e10ca 100644
---- a/pkgs/development/python-modules/sunweg/default.nix
-+++ b/pkgs/development/python-modules/sunweg/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "sunweg";
--  version = "0.0.8";
-+  version = "0.0.11";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "rokam";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-IIVVLBoyMwp5BsdIf4Q6e5ObXONm1odpgxOE6tkFH5s=";
-+    hash = "sha256-by75V1DXQBPCc/viMcbMqF99kNXDjY2Cx0W3Mh2CfI8=";
-   };
- 
-   propagatedBuildInputs = [
+This PR needs a more robust implementation of https://www.freedesktop.org/wiki/Software/systemd/PasswordAgents/ than this...
