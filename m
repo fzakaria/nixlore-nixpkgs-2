@@ -1,50 +1,24 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] librem: use cmake for configurePhase
-Date: Sun, 26 Feb 2023 23:06:34 +0000
-Message-ID: <218520.patch.67f93ae29973@nixpkgs.nixlore.dev>
-In-Reply-To: <218520@nixpkgs.nixlore.dev>
-References: <218520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librem: enableParallelBuilding=true
+Date: Sun, 26 Feb 2023 23:10:32 +0000
+Message-ID: <218521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218520/commits/67f93ae299730480bd4a7bfd77a1b10322b682c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218521
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Although librem is a cmake-based project, our expression for this
-library does not currently use cmake for the configurePhase.  This
-commit causes it to do so.
+###### Description of changes
 
-This is necessary to get downstream libre and baresip to cross-compile.
+This sets `enableParallelBuilding=true` for librem.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] aarch64-linux (cross from x86_64-linux)
+
 ---
- pkgs/development/libraries/librem/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/librem/default.nix b/pkgs/development/libraries/librem/default.nix
-index f343c4383c4a..3d393997a32e 100644
---- a/pkgs/development/libraries/librem/default.nix
-+++ b/pkgs/development/libraries/librem/default.nix
-@@ -1,4 +1,6 @@
--{ lib, stdenv, fetchFromGitHub, zlib, openssl, libre }:
-+{ lib, stdenv, fetchFromGitHub, zlib, openssl, libre
-+, cmake }:
-+
- stdenv.mkDerivation rec {
-   version = "2.10.0";
-   pname = "librem";
-@@ -8,10 +10,13 @@ stdenv.mkDerivation rec {
-     rev = "v${version}";
-     sha256 = "sha256-wyzpx0WjQLA8UKx4S6QOETMehf51Af5napZsxMXttmM=";
-   };
-+  nativeBuildInputs = [ cmake ];
-   buildInputs = [ zlib openssl libre ];
-+  cmakeFlags = [
-+    "-DRE_INCLUDE_DIR=${libre}/include/re"
-+  ];
-   makeFlags = [
-     "LIBRE_MK=${libre}/share/re/re.mk"
--    "LIBRE_INC=${libre}/include/re"
-     "PREFIX=$(out)"
-   ]
-   ++ lib.optional (stdenv.cc.cc != null) "SYSROOT_ALT=${lib.getDev stdenv.cc.cc}"
+GitHub: https://github.com/NixOS/nixpkgs/pull/218521
+base-commit: a4c8109f60bf61a7f77f0bb580c6411cf794f0bb
