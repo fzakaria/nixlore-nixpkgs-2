@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.oslo-context: 5.1.0 -> 5.1.1
-Date: Sun, 26 Feb 2023 10:22:13 +0000
-Message-ID: <218087.merged.1677406933@nixpkgs.nixlore.dev>
-In-Reply-To: <218087@nixpkgs.nixlore.dev>
-References: <218087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eidolon: replace patch with Cargo.lock
+Date: Sun, 26 Feb 2023 10:23:36 +0000
+Message-ID: <218356.c1445319994@nixpkgs.nixlore.dev>
+In-Reply-To: <218356@nixpkgs.nixlore.dev>
+References: <218356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218087
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218356#issuecomment-1445319994
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9dd96aaea88daccfb18b5efe6b6f8c29ce852ec1.
+Result of `nixpkgs-review pr 218356` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- eidolon
