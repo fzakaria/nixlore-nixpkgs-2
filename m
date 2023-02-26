@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-geoip: init at 20230112
-Date: Sun, 26 Feb 2023 01:29:56 +0000
-Message-ID: <217181.merged.1677374996@nixpkgs.nixlore.dev>
-In-Reply-To: <217181@nixpkgs.nixlore.dev>
-References: <217181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc12: fix building foreign toolchain on aarch64-darwin
+Date: Sun, 26 Feb 2023 05:48:03 +0000
+Message-ID: <217058.merged.1677390483@nixpkgs.nixlore.dev>
+In-Reply-To: <217058@nixpkgs.nixlore.dev>
+References: <217058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217181
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217058
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c36d213bbb626ebb0ba2c4bd6a0389e8a6638b0.
+Merged into master as 3d0de0e8c81d097c7bed0e482f47e24089df8ff9.
