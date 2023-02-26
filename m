@@ -1,42 +1,83 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] add boot.initrd.unl0kr
-Date: Sun, 26 Feb 2023 13:38:40 +0000
-Message-ID: <218441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] unl0kr: init
+Date: Sun, 26 Feb 2023 13:38:41 +0000
+Message-ID: <218441.patch.46b1742febfe@nixpkgs.nixlore.dev>
+In-Reply-To: <218441@nixpkgs.nixlore.dev>
+References: <218441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218441/commits/46b1742febfea021b949d3dc02567dd7a5896abe
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[unl0kr](https://gitlab.com/cherrypicker/unl0kr) is a "Framebuffer-based disk unlocker for the initramfs based on LVGL".
-
-Test via `nix-build -A nixosTests.systemd-initrd-luks-unl0kr`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218441
-base-commit: ed99fa27ac5cb0413ee73fe6cc04a8dc016b90cd
+ pkgs/by-name/un/unl0kr/package.nix | 57 ++++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/un/unl0kr/package.nix
+
+diff --git a/pkgs/by-name/un/unl0kr/package.nix b/pkgs/by-name/un/unl0kr/package.nix
+new file mode 100644
+index 000000000000..fa72e2af5c18
+--- /dev/null
++++ b/pkgs/by-name/un/unl0kr/package.nix
+@@ -0,0 +1,57 @@
++{ lib
++, nixosTests
++, stdenv
++, fetchFromGitLab
++, inih
++, libdrm
++, libinput
++, libxkbcommon
++, meson
++, ninja
++, pkg-config
++, scdoc
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "unl0kr";
++  version = "2.0.0";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.com";
++    owner = "cherrypicker";
++    repo = "unl0kr";
++    rev = finalAttrs.version;
++    fetchSubmodules = true;
++    hash = "sha256-KPP4Ol1GCAWqdQYlNtKQD/jx8A/xuHdvKjcocPMqWa0=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    scdoc
++  ];
++
++  buildInputs = [
++    inih
++    libdrm
++    libinput
++    libxkbcommon
++  ];
++
++  propagatedBuildInputs = [
++    libxkbcommon
++  ];
++
++  passthru = {
++    tests.unl0kr = nixosTests.systemd-initrd-luks-unl0kr;
++  };
++
++  meta = with lib; {
++    description = "Framebuffer-based disk unlocker for the initramfs based on LVGL";
++    homepage = "https://gitlab.com/cherrypicker/unl0kr";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ tomfitzhenry ];
++    platforms = platforms.linux;
++  };
++})
