@@ -1,23 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haproxy: 2.7.2 -> 2.7.3
-Date: Sun, 26 Feb 2023 19:38:16 +0000
-Message-ID: <217902.rc1118140468@nixpkgs.nixlore.dev>
-In-Reply-To: <217902.patch.43e79015bf52@nixpkgs.nixlore.dev>
-References: <217902@nixpkgs.nixlore.dev> <217902.patch.43e79015bf52@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cairo: 1.16.0 -> 1.17.8
+Date: Sun, 26 Feb 2023 20:32:45 +0000
+Message-ID: <218039.c1445460129@nixpkgs.nixlore.dev>
+In-Reply-To: <218039@nixpkgs.nixlore.dev>
+References: <218039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217902#discussion_r1118140468
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218039#issuecomment-1445460129
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/haproxy.nix b/nixos/tests/haproxy.nix
-> @@ -31,6 +31,8 @@ import ./make-test-python.nix ({ pkgs, ...}: {
->            }];
->          };
->        };
-> +      # Enabled by default by `services.httpd`, conflict with the minimal profile
-> +      services.logrotate.enable = false;
-
-How did that leak into the commit? Also no mention in the commit message.
+I think we've looked at these CVEs in the past and concluded that they're only "exploitable" by making an application call cairo in a weird way. And if an attacker already has the ability to do that, there are far more malicious things they could do. Debatably a security issue at all..
