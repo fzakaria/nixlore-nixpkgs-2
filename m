@@ -1,44 +1,28 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "kayhide" <kayhide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Hugin crashes
-Date: Sun, 26 Feb 2023 14:52:58 +0000
-Message-ID: <218452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xcrysden: 1.6.2
+Date: Sun, 26 Feb 2023 14:56:52 +0000
+Message-ID: <218239.rc1118100337@nixpkgs.nixlore.dev>
+In-Reply-To: <218239.rc1118020818@nixpkgs.nixlore.dev>
+References: <218239@nixpkgs.nixlore.dev> <218239.rc1118020818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218452
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218239#discussion_r1118100337
+X-GitHub-Login: kayhide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-At first, it was crashing because addr2line was not found, which I fixed by installing binutils. Should it be a dependency?
-Now it is crashing giving `IOT instruction (core dumped)  hugin` when running from zsh and `line 3: 566139 Aborted                 (core dumped) hugin` when running in nix-shell.
+> diff --git a/pkgs/applications/science/chemistry/xcrysden/default.nix b/pkgs/applications/science/chemistry/xcrysden/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +}:
+> +
+> +let
+> +  bwidget = rec {
+> +    ver = "1.9.13";
+> +    tgz = "bwidget-${ver}.tar.gz";
+> +    src = fetchurl {
+> +      url = "http://sourceforge.net/projects/tcllib/files/BWidget/${ver}/${tgz}";
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-shell -p hugin --run hugin`
-
-### Expected behavior
-Hugin works
-
-### Notify maintainers
-
-@hrdinka
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.94, NixOS, 22.11 (Raccoon), 22.11.2720.50c23cd4ff6`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(aroun): `""`
- - channels(root): `"nixos-22.11, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/218452
+Done at https://github.com/NixOS/nixpkgs/pull/218239/commits/66a91f278a97e4fb991d1411a6066fca40a5d354#diff-f59da3f9121929af98b7e2d8fd1b933b7e2a8fdbd2c6f2b5bcb338685f4d292eR15
+(rebased).
