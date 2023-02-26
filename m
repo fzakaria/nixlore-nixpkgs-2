@@ -1,26 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "tehmatt" <tehmatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wmenu: init at 0.1.2
-Date: Sun, 26 Feb 2023 08:57:34 +0000
-Message-ID: <218300.c1445302197@nixpkgs.nixlore.dev>
-In-Reply-To: <218300@nixpkgs.nixlore.dev>
-References: <218300@nixpkgs.nixlore.dev>
+Subject: Package request: bytehound
+Date: Sun, 26 Feb 2023 09:06:24 +0000
+Message-ID: <218403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218300#issuecomment-1445302197
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218403
+X-GitHub-Login: tehmatt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Eken-beep 
+**Project description**
 
-```
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    "-Wno-error=stringop-truncation"
-+  ];
-+
+A memory profiler for Linux
 
-```
-you can disable that warning to get the build working, although it almost looks like a bug that should be reported upstream.
+- Can be used to analyze memory leaks, see where exactly the memory is being consumed, identify temporary allocations and investigate excessive memory fragmentation
+- Gathers every allocation and deallocation, along with full stack traces
+- Has its own Web-based GUI which can be used for analysis
 
-once it builds are you able to test it ? eg run it
+**Metadata**
+
+* homepage URL: https://github.com/koute/bytehound
+* source URL: https://github.com/koute/bytehound
+* license: mit
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/218403
