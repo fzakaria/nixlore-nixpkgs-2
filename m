@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.total-connect-client: 2023.1 -> 2023.2
-Date: Sun, 26 Feb 2023 01:35:29 +0000
-Message-ID: <218340.merged.1677375329@nixpkgs.nixlore.dev>
-In-Reply-To: <218340@nixpkgs.nixlore.dev>
-References: <218340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgpiod: 1.6.3 -> 1.6.4
+Date: Sun, 26 Feb 2023 01:36:19 +0000
+Message-ID: <218354.r1314598551@nixpkgs.nixlore.dev>
+In-Reply-To: <218354@nixpkgs.nixlore.dev>
+References: <218354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218340
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218354#pullrequestreview-1314598551
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42d4a4a2d27dc92d354c8de9f2b6becf31f3cbe9.
+Approved.
+
+Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>
