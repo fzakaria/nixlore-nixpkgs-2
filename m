@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numix-icon-theme-circle: 23.02.16 -> 23.02.25
-Date: Sun, 26 Feb 2023 01:34:28 +0000
-Message-ID: <218343.merged.1677375268@nixpkgs.nixlore.dev>
-In-Reply-To: <218343@nixpkgs.nixlore.dev>
-References: <218343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiosomecomfort: 0.0.8 -> 0.0.10
+Date: Sun, 26 Feb 2023 01:34:59 +0000
+Message-ID: <218341.r1314598484@nixpkgs.nixlore.dev>
+In-Reply-To: <218341@nixpkgs.nixlore.dev>
+References: <218341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218341#pullrequestreview-1314598484
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f354e2f01757c49d9e4d377c2817a761a4ed427.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
