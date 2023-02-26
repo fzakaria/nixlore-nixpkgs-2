@@ -1,38 +1,20 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nghttp3: 0.8.0 -> 0.9.0
-Date: Sun, 26 Feb 2023 16:23:57 +0000
-Message-ID: <218467.patch.7b2d32770ba8@nixpkgs.nixlore.dev>
-In-Reply-To: <218467@nixpkgs.nixlore.dev>
-References: <218467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-22.11] gcc/11: apply upstream fix 103910 so openjdk builds
+Date: Sun, 26 Feb 2023 16:25:42 +0000
+Message-ID: <218468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218467/commits/7b2d32770ba8eede033ba00c0a492ba318ed28a6
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218468
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nghttp3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-22.11`, triggered by a label in #212363.
 
-diff --git a/pkgs/development/libraries/nghttp3/default.nix b/pkgs/development/libraries/nghttp3/default.nix
-index 2810114cb6ba..8a396e40725e 100644
---- a/pkgs/development/libraries/nghttp3/default.nix
-+++ b/pkgs/development/libraries/nghttp3/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nghttp3";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "ngtcp2";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Zexcfkf8Br3wduUpM3tcS68fEVO6reNxYSB3X3qUWKg=";
-+    sha256 = "sha256-N4wgk21D1I0tNrKoTGWBtq3neeamCI8axQnFxdT1Txg=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ];
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218468
+base-commit: cf4932ccd31100c3ad83f91a15e679ec157dc1ab
