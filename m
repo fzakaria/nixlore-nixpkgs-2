@@ -1,27 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fwupd: 1.8.10 -> 1.8.12
-Date: Sun, 26 Feb 2023 17:57:15 +0000
-Message-ID: <218459.rc1118126874@nixpkgs.nixlore.dev>
-In-Reply-To: <218459.patch.74be655fa96a@nixpkgs.nixlore.dev>
-References: <218459@nixpkgs.nixlore.dev> <218459.patch.74be655fa96a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert systemd-coredump and polkit static GIDs
+Date: Sun, 26 Feb 2023 17:58:15 +0000
+Message-ID: <218365.c1445420652@nixpkgs.nixlore.dev>
+In-Reply-To: <218365@nixpkgs.nixlore.dev>
+References: <218365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218459#discussion_r1118126874
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218365#issuecomment-1445420652
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-> @@ -265,6 +271,14 @@ let
-> [...]
-> +
-> +      # Device tests use device emulation and need to download emulation data from
-> +      # the internet, which does not work on our test VMs.
-> +      # It's probably better to disable these tests for NixOS by setting
-> +      # the device-tests directory to /dev/null.
-> +      # For more info on device emulation, see:
-> +      #   https://github.com/fwupd/fwupd/blob/eeeac4e9ba8a6513428b456a551bffd95d533e50/docs/device-emulation.md
-> +      sed -i "s:join_paths(datadir, 'fwupd', 'device-tests'):'/dev/null':" data/installed-tests/meson.build
+even if we discount bumping stateVersion as something anyone would ever do (which at this point is a reasonable assumption, but from personal experience: we did bump a stateVersion *once* to make a module not break. can no longer find why though ...) there is still the point that we probably should not assign *new* static [ug]ids if it can be avoided. rather than adding new static gids to match the uids we'd argue that all static systemd ids that aren't absolutely necessary should be removed, but that's up to the systemd team.
 
-@jtojnar device tests are disabled here, by replacing the directory containing the test specs by `/dev/null`.
+we are running out of static ids and reusing any that have previously been assigned is rather fraught.
