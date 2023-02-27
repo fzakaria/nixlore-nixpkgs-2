@@ -1,40 +1,37 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnumake: 4.4 -> 4.4.1
-Date: Mon, 27 Feb 2023 09:47:14 +0000
-Message-ID: <218582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnumake: 4.4 -> 4.4.1
+Date: Mon, 27 Feb 2023 09:47:15 +0000
+Message-ID: <218582.patch.945ff62ef890@nixpkgs.nixlore.dev>
+In-Reply-To: <218582@nixpkgs.nixlore.dev>
+References: <218582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218582/commits/945ff62ef890ae475c4c77e1ef7d55a5c89a74c0
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://lists.gnu.org/archive/html/info-gnu/2023-02/msg00011.html
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218582
-base-commit: 95806059e1087dbbaa09e3001301f923d1393e9c
+ pkgs/development/tools/build-managers/gnumake/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/gnumake/default.nix b/pkgs/development/tools/build-managers/gnumake/default.nix
+index add4fd0d3573..774ea50f8623 100644
+--- a/pkgs/development/tools/build-managers/gnumake/default.nix
++++ b/pkgs/development/tools/build-managers/gnumake/default.nix
+@@ -14,11 +14,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnumake";
+-  version = "4.4";
++  version = "4.4.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/make/make-${version}.tar.gz";
+-    sha256 = "sha256-WB9NToctp0s5Qch0IViYp9NYAvA3Mr3M7h1KeXkQXRg=";
++    sha256 = "sha256-3Rb7HWe/q3mnL16DkHNcSePo5wtJRaFasfgd23hlj7M=";
+   };
+ 
+   # to update apply these patches with `git am *.patch` to https://git.savannah.gnu.org/git/make.git
