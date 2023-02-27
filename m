@@ -1,36 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python3Packages.yq: 3.1.0 -> 3.1.1
-Date: Mon, 27 Feb 2023 13:38:07 +0000
-Message-ID: <218614.patch.c6503655a058@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python3Packages.zarr: 2.13.3 -> 2.14.2
+Date: Mon, 27 Feb 2023 13:38:08 +0000
+Message-ID: <218614.patch.4877cb9d1087@nixpkgs.nixlore.dev>
 In-Reply-To: <218614@nixpkgs.nixlore.dev>
 References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/c6503655a058cd88cae2e3373ca4f2323997fe45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/4877cb9d10876d3b3adea3198423d32e5975c8fc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/yq/default.nix | 4 ++--
+ pkgs/development/python-modules/zarr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yq/default.nix b/pkgs/development/python-modules/yq/default.nix
-index 599cb56c4dc9..a8d44a3fe472 100644
---- a/pkgs/development/python-modules/yq/default.nix
-+++ b/pkgs/development/python-modules/yq/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
+index 53609f6b3456..b5893ce3ffe6 100644
+--- a/pkgs/development/python-modules/zarr/default.nix
++++ b/pkgs/development/python-modules/zarr/default.nix
+@@ -12,12 +12,12 @@
  
  buildPythonPackage rec {
-   pname = "yq";
--  version = "3.1.0";
-+  version = "3.1.1";
+   pname = "zarr";
+-  version = "2.13.3";
++  version = "2.14.2";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-MKhKoiSGx0m6JpJWvVhsC803C34qcedsOSTq1IZ+dPI=";
-+    sha256 = "sha256-hT80KxVi3e6XkDjsjs7lQFzdm2p8uB7WzbgBjJ6AJjM=";
+-    sha256 = "sha256-2ySwkGFsY49l4zprxdlW1kIiEYKWFRXMvCixf7DQtIw=";
++    sha256 = "sha256-aOxZuOvfxP7l4yvWwM4nP3L31O0BdFS0UyfGc8YJB7w=";
    };
  
-   patches = [
+   nativeBuildInputs = [
