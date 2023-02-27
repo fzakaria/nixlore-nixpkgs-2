@@ -1,40 +1,38 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/peertube: update nginx configuration
-Date: Mon, 27 Feb 2023 11:16:59 +0000
-Message-ID: <218599.patch.1afcb4c6ef45@nixpkgs.nixlore.dev>
-In-Reply-To: <218599@nixpkgs.nixlore.dev>
-References: <218599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] copyq: set meta.mainProgram
+Date: Mon, 27 Feb 2023 11:20:18 +0000
+Message-ID: <218600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218599/commits/1afcb4c6ef456e33279a16c3a21be1e85ad6ef01
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218600
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/peertube.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
-index 3d99b535b76a..4ef2d7dce532 100644
---- a/nixos/modules/services/web-apps/peertube.nix
-+++ b/nixos/modules/services/web-apps/peertube.nix
-@@ -490,7 +490,7 @@ in {
-     services.nginx = lib.mkIf cfg.configureNginx {
-       enable = true;
-       virtualHosts."${cfg.localDomain}" = {
--        root = "/var/lib/peertube";
-+        root = "/var/lib/peertube/www";
- 
-         # Application
-         locations."/" = {
-@@ -593,7 +593,7 @@ in {
- 
-         # Bypass PeerTube for performance reasons.
-         locations."~ ^/client/(assets/images/(icons/icon-36x36\.png|icons/icon-48x48\.png|icons/icon-72x72\.png|icons/icon-96x96\.png|icons/icon-144x144\.png|icons/icon-192x192\.png|icons/icon-512x512\.png|logo\.svg|favicon\.png|default-playlist\.jpg|default-avatar-account\.png|default-avatar-account-48x48\.png|default-avatar-video-channel\.png|default-avatar-video-channel-48x48\.png))$" = {
--          tryFiles = "/www/client-overrides/$1 /www/client/$1 $1";
-+          tryFiles = "/client-overrides/$1 /client/$1 $1";
-           priority = 1310;
-         };
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218600
+base-commit: c7132173806cfc92fa0f2bcbf965a1af3a259dea
