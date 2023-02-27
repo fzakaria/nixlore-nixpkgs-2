@@ -1,37 +1,55 @@
-From: "Julien Debon" <julien.debon@tweag.io>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] graph-cli: 0.1.18 -> 0.1.19
-Date: Sun, 26 Feb 2023 23:59:06 +0000
-Message-ID: <218533.patch.e5f20af132e2@nixpkgs.nixlore.dev>
-In-Reply-To: <218533@nixpkgs.nixlore.dev>
-References: <218533@nixpkgs.nixlore.dev>
+Subject: ncurses is unusable in ld.so.cache (buildFHSUserEnv)
+Date: Mon, 27 Feb 2023 00:01:47 +0000
+Message-ID: <218534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218533/commits/e5f20af132e27f28fadff93d5535034d5e5348ed
-X-GitHub-Login: sir4ur0n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218534
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/graph-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/graphics/graph-cli/default.nix b/pkgs/tools/graphics/graph-cli/default.nix
-index 96ed8e260da5..dc4093904104 100644
---- a/pkgs/tools/graphics/graph-cli/default.nix
-+++ b/pkgs/tools/graphics/graph-cli/default.nix
-@@ -6,12 +6,12 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "graph-cli";
--  version = "0.1.18";
-+  version = "0.1.19";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "graph_cli";
--    sha256 = "sha256-0mxOc8RJ3GNgSbppLylIViqfYf6zwJ49pltnsyQUpSA=";
-+    hash = "sha256-AOfUgeVgcTtuf5IuLYy1zFTBCjWZxu0OiZzUVXDIaSc=";
-   };
- 
-   nativeBuildInputs = [ qt5.wrapQtAppsHook ];
+When we want a FHS User Env we often want to be able to run commands without LD_LIBRARY_PATH. That requires ldconfig, like buildFHSUserEnvBubblewrap.
+But ldconfig builds ld.so.cache only by looking at the declared soname in so objects.
+
+Therefore, the tricks in the ncurses expression to save space (symlinks of postFixup) break this; therefore those ncurses libraries only work through LD_LIBRARY_PATH.
+
+Also, the --with-termlib is required if we want libtinfo.so.5 without the symlink tricks.
+
+### Steps To Reproduce
+
+Try to use ncurses in a buildFHSUserEnvBubblewrap without using LD_LIBRARY_PATH.
+
+### Expected behavior
+
+The ncurses libs are found. That includes libtinfo.so.5 (requires the not provided --with-termlib in expression).
+
+
+
+### Additional context
+I'm using a FHSUserEnv to build lineageos.
+
+### Notify maintainers
+
+@edolstra @vcunat ?
+
+### Metadata
+
+
+
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.91, NixOS, 22.11 (Raccoon), 22.11beta-297654.gfedcba`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/218534
