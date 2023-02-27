@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaniko: add jk as maintainer
-Date: Mon, 27 Feb 2023 13:03:21 +0000
-Message-ID: <218596.merged.1677503001@nixpkgs.nixlore.dev>
-In-Reply-To: <218596@nixpkgs.nixlore.dev>
-References: <218596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.django-cacheops: re-add six
+Date: Mon, 27 Feb 2023 13:09:09 +0000
+Message-ID: <218607.merged.1677503349@nixpkgs.nixlore.dev>
+In-Reply-To: <218607@nixpkgs.nixlore.dev>
+References: <218607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218596
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218607
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 640eaa8c3d99e0a1313e9035a331e80b3490a7ca.
+Merged into master as 94de0a3a2490b047c9c42e8ae0795684919bf032.
