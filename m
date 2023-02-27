@@ -1,22 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/x11: default to the modesetting driver
-Date: Mon, 27 Feb 2023 20:37:19 +0000
-Message-ID: <218437.rc1119283720@nixpkgs.nixlore.dev>
-In-Reply-To: <218437.rc1119269630@nixpkgs.nixlore.dev>
-References: <218437@nixpkgs.nixlore.dev> <218437.rc1119269630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrangel: 7.9.0 -> 7.10.0
+Date: Mon, 27 Feb 2023 20:38:55 +0000
+Message-ID: <218103.c1447052573@nixpkgs.nixlore.dev>
+In-Reply-To: <218103@nixpkgs.nixlore.dev>
+References: <218103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218437#discussion_r1119283720
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218103#issuecomment-1447052573
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -134,6 +134,8 @@ In addition to numerous new and upgraded packages, this release has the followin
->    [upstream's release notes](https://github.com/iputils/iputils/releases/tag/20221126)
->    for more details and available replacements.
->  
-> +- [services.xserver.videoDrivers](options.html#opt-services.xserver.videoDrivers) now defaults to the `modesetting` driver over device-specific ones. The `radeon`, `amdgpu` and `nouveau` drivers are still available, but effectively unmaintained and not recommended for use.
+Result of `nixpkgs-review pr 218103` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I can't find direct statements from upstreams saying "don't use this", but upstreams have also all but disappeared.
+  1 package built:
+
+- sdrangel
