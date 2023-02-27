@@ -1,27 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.lists: add `takeWhile` and `dropWhile`
-Date: Mon, 27 Feb 2023 21:34:55 +0000
-Message-ID: <218106.rc1119336244@nixpkgs.nixlore.dev>
-In-Reply-To: <218106.rc1117829592@nixpkgs.nixlore.dev>
-References: <218106@nixpkgs.nixlore.dev> <218106.rc1117829592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katago: 1.11.0 -> 1.12.4
+Date: Mon, 27 Feb 2023 21:43:21 +0000
+Message-ID: <218157.r1316479540@nixpkgs.nixlore.dev>
+In-Reply-To: <218157@nixpkgs.nixlore.dev>
+References: <218157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218106#discussion_r1119336244
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218157#pullrequestreview-1316479540
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/lists.nix b/lib/lists.nix
-> @@ -582,6 +582,38 @@ rec {
-> [...]
-> +       => [ 1 2 ]
-> +       takeWhile (x: elem x ["a" "b"]) [ "a" "a" "b" "c" "a" ]
-> +       => [ "a" "a" "b" ]
-> +  */
-> +  takeWhile = pred: list:
-> +    if list == [] || !(pred (head list))
-> +      then []
-> +      else [ (head list) ] ++ (takeWhile pred (tail list));
+Approved.
 
-My intent was only to clarify the quoted phrase, not to disagree.
+I can't comment on the Katago derivation, but I like the refactoring you've done in the TensorRT Nix code.
+
+Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>
