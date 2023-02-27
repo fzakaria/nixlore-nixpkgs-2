@@ -1,15 +1,15 @@
-From: "htngr" <htngr@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freefem: init at unstable-2023-02-27
-Date: Mon, 27 Feb 2023 12:19:10 +0000
-Message-ID: <214155.c1446231336@nixpkgs.nixlore.dev>
-In-Reply-To: <214155@nixpkgs.nixlore.dev>
-References: <214155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postfix: restrict inet_protocols to ipv4 when ipv6 is disabled
+Date: Mon, 27 Feb 2023 18:24:54 +0000
+Message-ID: <214346.merged.1677522294@nixpkgs.nixlore.dev>
+In-Reply-To: <214346@nixpkgs.nixlore.dev>
+References: <214346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214155#issuecomment-1446231336
-X-GitHub-Login: htngr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214346
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now FreeFem with all plugins enabled compiles and tests run successfully
+Merged into master as f43347d8a364c930d831cd7cddda303862c2c2cd.
