@@ -1,27 +1,19 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "kradalby" <kradalby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qtile-extras: init at 0.22.1
-Date: Mon, 27 Feb 2023 09:22:40 +0000
-Message-ID: <215333.rc1118474198@nixpkgs.nixlore.dev>
-In-Reply-To: <215333.rc1112789718@nixpkgs.nixlore.dev>
-References: <215333@nixpkgs.nixlore.dev> <215333.rc1112789718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.11] nixos/headscale: Update openidconnect options to be in sync with package
+Date: Mon, 27 Feb 2023 09:35:29 +0000
+Message-ID: <215438.c1446001804@nixpkgs.nixlore.dev>
+In-Reply-To: <215438@nixpkgs.nixlore.dev>
+References: <215438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215333#discussion_r1118474198
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215438#issuecomment-1446001804
+X-GitHub-Login: kradalby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qtile-extras/default.nix b/pkgs/development/python-modules/qtile-extras/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    hash = "sha256-2dMpGLtwIp7+aoOgYav2SAjaKMiXHmmvsWTBEIMKEW4=";
-> +  };
-> +
-> +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-> +
-> +  nativeBuildInputs = [ setuptools-scm ];
-> +
-> +  doCheck = false; # do not run tests because it can't find libqtile anyway
+Hi, great to add the ones I've missed earlier.
 
-Thanks again for your feedback. I have investigated further (and called in help from the `qtile-extras` developer), but I can't find a way to make those tests pass. I've grouped the failing tests now with a comment that describes the reason or error that makes them fail. What do you think about it now?
+The module went through a large rewrite in https://github.com/NixOS/nixpkgs/commit/571780384a4327b5af15c411b23e318be5cfc9f0 which makes the config format conform with RFC0042, These options are still missing on master, so would be great to get them in there: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/headscale.nix#L276-L313.
+
+As for 22.11, I am not actually sure what the process is to get it backported, maybe we should start with getting these into master, then look at the backporting?
