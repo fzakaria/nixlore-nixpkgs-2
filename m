@@ -1,17 +1,27 @@
-From: "aitet" <aitet@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leftwm: fix to also patchelf lefthk-worker
-Date: Wed, 22 Feb 2023 15:35:56 +0000
-Message-ID: <197018.r1309523592@nixpkgs.nixlore.dev>
-In-Reply-To: <197018@nixpkgs.nixlore.dev>
-References: <197018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/attrsets: Add more ways to map over/to attrsets
+Date: Mon, 27 Feb 2023 13:44:21 +0000
+Message-ID: <197004.rc1118752622@nixpkgs.nixlore.dev>
+In-Reply-To: <197004.rc1031452807@nixpkgs.nixlore.dev>
+References: <197004@nixpkgs.nixlore.dev> <197004.rc1031452807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197018#pullrequestreview-1309523592
-X-GitHub-Login: aitet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197004#discussion_r1118752622
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -339,6 +339,47 @@ rec {
+> [...]
+> +
+> +     Example:
+> +       imap0Attrs (i: name: value: value + i)
+> +          { a = 1; b = 1; c = 1; }
+> +       => { a = 2; b = 3; c = 4; }
+> +  */
+> +  imap1Attrs = f: set:
+> +    listToAttrs (imap1 (i: attr: nameValuePair attr (f i attr set.${attr})) (attrNames set));
 
-Reviewed-by: aitet <aitet@users.noreply.github.com>
+Ah, yeah, there's quite a bit of history there. Thanks, I've condensed it into just mapAttrs that start on 0
