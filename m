@@ -1,37 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.zarr: 2.13.3 -> 2.14.2
-Date: Mon, 27 Feb 2023 13:38:08 +0000
-Message-ID: <218614.patch.4877cb9d1087@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.zc.lockfile: 2.0 -> 3.0
+Date: Mon, 27 Feb 2023 13:38:09 +0000
+Message-ID: <218614.patch.23679c147dfd@nixpkgs.nixlore.dev>
 In-Reply-To: <218614@nixpkgs.nixlore.dev>
 References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/4877cb9d10876d3b3adea3198423d32e5975c8fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/23679c147dfd21737d8c747970fb945bd0c02716
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zarr/default.nix | 4 ++--
+ pkgs/development/python-modules/zc_lockfile/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
-index 53609f6b3456..b5893ce3ffe6 100644
---- a/pkgs/development/python-modules/zarr/default.nix
-+++ b/pkgs/development/python-modules/zarr/default.nix
-@@ -12,12 +12,12 @@
+diff --git a/pkgs/development/python-modules/zc_lockfile/default.nix b/pkgs/development/python-modules/zc_lockfile/default.nix
+index 97289ec36300..93d2e938e1f5 100644
+--- a/pkgs/development/python-modules/zc_lockfile/default.nix
++++ b/pkgs/development/python-modules/zc_lockfile/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "zarr";
--  version = "2.13.3";
-+  version = "2.14.2";
-   disabled = isPy27;
+   pname = "zc.lockfile";
+-  version = "2.0";
++  version = "3.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-2ySwkGFsY49l4zprxdlW1kIiEYKWFRXMvCixf7DQtIw=";
-+    sha256 = "sha256-aOxZuOvfxP7l4yvWwM4nP3L31O0BdFS0UyfGc8YJB7w=";
+-    sha256 = "307ad78227e48be260e64896ec8886edc7eae22d8ec53e4d528ab5537a83203b";
++    sha256 = "sha256-5Y/9ndYsbUMuhoK/oZbJDKw+XB4/JNrjuJ1ggihV14g=";
    };
  
-   nativeBuildInputs = [
+   buildInputs = [ mock ];
