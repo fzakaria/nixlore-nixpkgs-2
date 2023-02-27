@@ -1,40 +1,61 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.reqif: 0.0.8 -> 0.0.27
-Date: Mon, 27 Feb 2023 13:36:35 +0000
-Message-ID: <218614.patch.094013d9b30c@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.requests_ntlm: 1.1.0 -> 1.2.0
+Date: Mon, 27 Feb 2023 13:36:36 +0000
+Message-ID: <218614.patch.a73c2ac9dc17@nixpkgs.nixlore.dev>
 In-Reply-To: <218614@nixpkgs.nixlore.dev>
 References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/094013d9b30c3acf6ea34043fff81aafe757a29e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/a73c2ac9dc17d2fd2ca02201b4d27e7769e7c0aa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/reqif/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/requests_ntlm/default.nix  | 22 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reqif/default.nix b/pkgs/development/python-modules/reqif/default.nix
-index a419e70cf1a9..8cbd4c77e1bf 100644
---- a/pkgs/development/python-modules/reqif/default.nix
-+++ b/pkgs/development/python-modules/reqif/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/requests_ntlm/default.nix b/pkgs/development/python-modules/requests_ntlm/default.nix
+index 2a34f73c0a7d..be615ccc63cc 100644
+--- a/pkgs/development/python-modules/requests_ntlm/default.nix
++++ b/pkgs/development/python-modules/requests_ntlm/default.nix
+@@ -1,20 +1,34 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, ntlm-auth
++, setuptools
++, cryptography
++, pyspnego
+ , requests
+ }:
  
  buildPythonPackage rec {
-   pname = "reqif";
--  version = "0.0.8";
-+  version = "0.0.27";
-   format = "pyproject";
+   pname = "requests_ntlm";
+-  version = "1.1.0";
++  version = "1.2.0";
++
++  format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "strictdoc-project";
-     repo = pname;
--    rev = version;
--    sha256 = "sha256-PtzRJUvv+Oee08+sdakFviKIhwfLngyal1WSWDtMELg=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-K+su1fhXf/fzL+AI/me2imCNI9aWMcv9Qo1dDRNypso=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "9189c92e8c61ae91402a64b972c4802b2457ce6a799d658256ebf084d5c7eb71";
++    hash = "sha256-M8KF9QdOMXy90zjRma+kanwBEy5cER02vUFVNOm5Fqg=";
    };
  
-   postPatch = ''
+-  propagatedBuildInputs = [ ntlm-auth requests ];
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    cryptography
++    pyspnego
++    requests
++  ];
++
++  pythonImportsCheck = [ "requests_ntlm" ];
+ 
+   # Tests require networking
+   doCheck = false;
