@@ -1,27 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jq: 1.6 -> 2022-05-26
-Date: Mon, 27 Feb 2023 19:19:02 +0000
-Message-ID: <217345.rc1119200984@nixpkgs.nixlore.dev>
-In-Reply-To: <217345.rc1113260538@nixpkgs.nixlore.dev>
-References: <217345@nixpkgs.nixlore.dev> <217345.rc1113260538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.4.5.62; carla: 2.5.1 -> 2.5.3
+Date: Mon, 27 Feb 2023 19:34:28 +0000
+Message-ID: <217424.r1316304382@nixpkgs.nixlore.dev>
+In-Reply-To: <217424@nixpkgs.nixlore.dev>
+References: <217424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217345#discussion_r1119200984
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217424#pullrequestreview-1316304382
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
-> @@ -8,12 +8,12 @@
-> [...]
-> -  version = "1.6";
-> +  version = "2022-05-26";
->  
->    # Note: do not use fetchpatch or fetchFromGitHub to keep this package available in __bootPackages
-> -  src = fetchurl {
-> -    url = "https://github.com/stedolan/jq/releases/download/jq-${version}/jq-${version}.tar.gz";
-> -    sha256 = "sha256-XejI4pqqP7nMa0e7JymfJxNU67clFOOsytx9OLW7qnI=";
-> +  src = builtins.fetchTarball {
+Approved.
 
-Ah, so jq is used during bootstrapping? That's the piece of information I was missing.
+Reviewed-by: fogti <fogti@users.noreply.github.com>
