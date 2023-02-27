@@ -1,15 +1,27 @@
-From: "joelkoen" <joelkoen@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rich-cli: fix dependency versions
-Date: Mon, 27 Feb 2023 07:35:07 +0000
-Message-ID: <217762.c1445841273@nixpkgs.nixlore.dev>
-In-Reply-To: <217762@nixpkgs.nixlore.dev>
-References: <217762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-daemon: init at 5.14.122
+Date: Mon, 27 Feb 2023 07:55:02 +0000
+Message-ID: <217806.rc1118387567@nixpkgs.nixlore.dev>
+In-Reply-To: <217806.rc1118006293@nixpkgs.nixlore.dev>
+References: <217806@nixpkgs.nixlore.dev> <217806.rc1118006293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217762#issuecomment-1445841273
-X-GitHub-Login: joelkoen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217806#discussion_r1118387567
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, that's a much better solution. I couldn't find `src.override` in your example and have used `fetchFromGitHub` instead.
+> diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+> @@ -12,6 +12,47 @@ let
+> [...]
+> +
+> +    getPatchFrom = commonRp:
+> +      let
+> +        rpstr = s1: s2: " --replace \"${s1}\" \"${s2}\"";
+> +        # rpstr "t1" "t2" => " --replace \"t1\" \"t2\""
+> +        rpstrL = l: if lib.length l == 2 then rpstr (lib.head l) (lib.last l) else (throw "input must be a list of 2 string: [ s1 s2 ]");
+> +        # rpstrL [ "t1" "t2" ] => rpstr "t1" "t2"
+> +        rpfile = filePath: replaceLists:
+
+attrset should be more readable.
