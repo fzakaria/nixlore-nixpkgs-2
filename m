@@ -1,97 +1,44 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/headscale: update oidc options
-Date: Mon, 27 Feb 2023 14:14:17 +0000
-Message-ID: <218618.patch.ea31ef91afc7@nixpkgs.nixlore.dev>
-In-Reply-To: <218618@nixpkgs.nixlore.dev>
-References: <218618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lexicon: 3.9.4 -> 3.11.7
+Date: Mon, 27 Feb 2023 14:25:00 +0000
+Message-ID: <218619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218618/commits/ea31ef91afc7997264ceeb8736fea6e5429d677a
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218619
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/networking/headscale.nix | 49 ++++++++++++++++---
- 1 file changed, 43 insertions(+), 6 deletions(-)
+Diff: https://github.com/AnalogJ/lexicon/compare/refs/tags/v3.9.4...v3.11.7
 
-diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
-index cc46819eed5a..390a448ab584 100644
---- a/nixos/modules/services/networking/headscale.nix
-+++ b/nixos/modules/services/networking/headscale.nix
-@@ -299,17 +299,51 @@ in {
-                 '';
-               };
- 
--              domain_map = mkOption {
-+              scope = mkOption {
-+                type = types.listOf types.str;
-+                default = ["openid" "profile" "email"];
-+                description = lib.mdDoc ''
-+                  Scopes used in the OIDC flow.
-+                '';
-+              };
-+
-+              extra_params = mkOption {
-                 type = types.attrsOf types.str;
--                default = {};
-+                default = { };
-                 description = lib.mdDoc ''
--                  Domain map is used to map incomming users (by their email) to
--                  a namespace. The key can be a string, or regex.
-+                  Custom query parameters to send with the Authorize Endpoint request.
-                 '';
-                 example = {
--                  ".*" = "default-namespace";
-+                  domain_hint = "example.com";
-                 };
-               };
-+
-+              allowed_domains = mkOption {
-+                type = types.listOf types.str;
-+                default = [ ];
-+                description = lib.mdDoc ''
-+                  Allowed principal domains. if an authenticated user's domain
-+                  is not in this list authentication request will be rejected.
-+                '';
-+                example = [ "example.com" ];
-+              };
-+
-+              allowed_users = mkOption {
-+                type = types.listOf types.str;
-+                default = [ ];
-+                description = lib.mdDoc ''
-+                  Users allowed to authenticate even if not in allowedDomains.
-+                '';
-+                example = [ "alice@example.com" ];
-+              };
-+
-+              strip_email_domain = mkOption {
-+                type = types.bool;
-+                default = true;
-+                description = lib.mdDoc ''
-+                  Whether the domain part of the email address should be removed when generating namespaces.
-+                '';
-+              };
-             };
- 
-             tls_letsencrypt_hostname = mkOption {
-@@ -392,13 +426,16 @@ in {
-     (mkRenamedOptionModule ["services" "headscale" "openIdConnect" "issuer"] ["services" "headscale" "settings" "oidc" "issuer"])
-     (mkRenamedOptionModule ["services" "headscale" "openIdConnect" "clientId"] ["services" "headscale" "settings" "oidc" "client_id"])
-     (mkRenamedOptionModule ["services" "headscale" "openIdConnect" "clientSecretFile"] ["services" "headscale" "settings" "oidc" "client_secret_file"])
--    (mkRenamedOptionModule ["services" "headscale" "openIdConnect" "domainMap"] ["services" "headscale" "settings" "oidc" "domain_map"])
-     (mkRenamedOptionModule ["services" "headscale" "tls" "letsencrypt" "hostname"] ["services" "headscale" "settings" "tls_letsencrypt_hostname"])
-     (mkRenamedOptionModule ["services" "headscale" "tls" "letsencrypt" "challengeType"] ["services" "headscale" "settings" "tls_letsencrypt_challenge_type"])
-     (mkRenamedOptionModule ["services" "headscale" "tls" "letsencrypt" "httpListen"] ["services" "headscale" "settings" "tls_letsencrypt_listen"])
-     (mkRenamedOptionModule ["services" "headscale" "tls" "certFile"] ["services" "headscale" "settings" "tls_cert_path"])
-     (mkRenamedOptionModule ["services" "headscale" "tls" "keyFile"] ["services" "headscale" "settings" "tls_key_path"])
-     (mkRenamedOptionModule ["services" "headscale" "aclPolicyFile"] ["services" "headscale" "settings" "acl_policy_path"])
-+
-+    (mkRemovedOptionModule ["services" "headscale" "openIdConnect" "domainMap"] ''
-+      Headscale no longer uses domain_map. If you're using an old version of headscale you can still set this option via services.headscale.settings.oidc.domain_map.
-+    '')
-   ];
- 
-   config = mkIf cfg.enable {
+Changelog: https://github.com/AnalogJ/lexicon/blob/v3.11.7/CHANGELOG.md
+
+###### Description of changes
+
+No longer depend on `transip` (#218615).
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218619
+base-commit: 14b23e091d34b387da22e21269fe0eca6696d48d
