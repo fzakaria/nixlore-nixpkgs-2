@@ -1,10 +1,12 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "Aaron Bieber" <aaron@bolddaemon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rex: 1.13.4 -> 1.14.0
-Date: Mon, 27 Feb 2023 21:51:50 +0000
-Message-ID: <218686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rex: 1.13.4 -> 1.14.0
+Date: Mon, 27 Feb 2023 21:51:51 +0000
+Message-ID: <218686.patch.cf4dfd7d3a81@nixpkgs.nixlore.dev>
+In-Reply-To: <218686@nixpkgs.nixlore.dev>
+References: <218686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218686/commits/cf4dfd7d3a814287c578608571d02b8c01afb248
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,30 +14,75 @@ Content-Transfer-Encoding: 8bit
 
 - Add new testing dependencies needed for 1.14.0.
 - Enable tests with some patches from upstream.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218686
-base-commit: 33b748f6f2ac1169bec9756cb66e221789228d8d
+ pkgs/tools/system/rex/default.nix | 39 ++++++++++++++++++++++++++-----
+ 1 file changed, 33 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/system/rex/default.nix b/pkgs/tools/system/rex/default.nix
+index cf59a22cecee..f27c2d1fd2af 100644
+--- a/pkgs/tools/system/rex/default.nix
++++ b/pkgs/tools/system/rex/default.nix
+@@ -1,21 +1,50 @@
+-{ pkgs, lib, fetchurl, perlPackages, rsync, installShellFiles, ... }:
+-
++{ pkgs, lib, fetchurl, fetchpatch, perl, perlPackages, rsync, which, installShellFiles, ... }:
+ perlPackages.buildPerlPackage rec {
+   pname = "Rex";
+-  version = "1.13.4";
++  version = "1.14.0";
+   src = fetchurl {
+     url = "mirror://cpan/authors/id/F/FE/FERKI/Rex-${version}.tar.gz";
+-    sha256 = "a86e9270159b41c9a8fce96f9ddc97c5caa68167ca4ed33e97908bfce17098cf";
++    hash = "sha256-RHxJbkaEjKF9lkl6JYFp2pvcKQurRGUU7FfM/m5lSz8=";
+   };
++
+   buildInputs = with perlPackages; [
+     FileShareDirInstall
+     ParallelForkManager
+     StringEscape
+     TestDeep
+     TestOutput
++    TestWarnings
+     TestUseAllModules
++    TestException
++    SubOverride
+ 
+     rsync
++    which
++  ];
++
++  # These are part of a greater effort to add better support upstream:
++  # https://github.com/RexOps/Rex/compare/master...nixos
++  patches = [
++    # Fix rex's ability to execute things on NixOS managed hosts
++    (fetchpatch {
++      url = "https://github.com/RexOps/Rex/commit/c71f3b255dac8f929abea46913798f132566af55.patch";
++      hash = "sha256-S2tF3IZ96QrxDN3HfBk7RWDZcEwukQYAkSId51dATiU=";
++    })
++    # Fix explicit calls to /bin/mv and /bin/rm
++    (fetchpatch {
++      url = "https://github.com/RexOps/Rex/commit/2782e80bb9789d3afb42e08904c28a4366a58334.patch";
++      hash = "sha256-htm39fF2tumG5b5E1ZBRX5n3vRaZZZzn2lfSN1omP8s=";
++    })
++    # Fix for PATH assumptions
++    (fetchpatch {
++      url = "https://github.com/RexOps/Rex/commit/ec72c8d1fdddf9116afdb21091100fe7cc20f41a.patch";
++      hash = "sha256-a/Sns2f596dbAWbuIveNldc/V3MwR08/ocXVgx0Tbcw=";
++    })
++    # Fix explicit path in Sudo.pm
++    (fetchpatch {
++      url = "https://github.com/RexOps/Rex/commit/f0b312f42178e7e4271b5b010c00efb5cdba2970.patch";
++      hash = "sha256-n/+huVCM8zpgx2LZgMB41PPIYgNhF6AK8+4FGPQH+FU=";
++    })
+   ];
+ 
+   nativeBuildInputs = with perlPackages; [ installShellFiles ParallelForkManager ];
+@@ -42,8 +71,6 @@ perlPackages.buildPerlPackage rec {
+     YAML
+   ];
+ 
+-  doCheck = false;
+-
+   outputs = [ "out" ];
+ 
+   fixupPhase = ''
