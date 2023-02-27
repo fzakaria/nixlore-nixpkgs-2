@@ -1,38 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python3Packages.types-pillow: 9.4.0.13 -> 9.4.0.17
-Date: Mon, 27 Feb 2023 13:37:40 +0000
-Message-ID: <218614.patch.041672f95e15@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python3Packages.types-psutil: 5.9.5.7 -> 5.9.5.9
+Date: Mon, 27 Feb 2023 13:37:41 +0000
+Message-ID: <218614.patch.f6233be1f7c2@nixpkgs.nixlore.dev>
 In-Reply-To: <218614@nixpkgs.nixlore.dev>
 References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/041672f95e15207c565f99a0bc29080addb5e6aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/f6233be1f7c2a98607a26fb05f825c6d90ea78a9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/types-pillow/default.nix | 4 ++--
+ pkgs/development/python-modules/types-psutil/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-pillow/default.nix b/pkgs/development/python-modules/types-pillow/default.nix
-index 6418c370d6fc..1605a77959f2 100644
---- a/pkgs/development/python-modules/types-pillow/default.nix
-+++ b/pkgs/development/python-modules/types-pillow/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/python-modules/types-psutil/default.nix b/pkgs/development/python-modules/types-psutil/default.nix
+index a988099f6800..d70cc21701e9 100644
+--- a/pkgs/development/python-modules/types-psutil/default.nix
++++ b/pkgs/development/python-modules/types-psutil/default.nix
+@@ -5,12 +5,12 @@
  
  buildPythonPackage rec {
-   pname = "types-pillow";
--  version = "9.4.0.13";
-+  version = "9.4.0.17";
+   pname = "types-psutil";
+-  version = "5.9.5.7";
++  version = "5.9.5.9";
    format = "setuptools";
  
    src = fetchPypi {
-     inherit version;
-     pname = "types-Pillow";
--    sha256 = "sha256-RRCqmKKJR79j8rKe3rvRG3z/hkfZC4Z87Js2dMCowyE=";
-+    sha256 = "sha256-fw6HHS1G+7a8feyj4C3FUs+cHotJ3rlZVQlVG+OVTkk=";
+     inherit pname version;
+-    sha256 = "sha256-s443a6DVO5oI0Ot3w8z2Ifng4PkPm9+y7MRz1ixoKKM=";
++    sha256 = "sha256-xsfmtBtvfruHr9VlDfNgdR0Ois8NJ2t6xk0A9Bm+uSI=";
    };
  
-   # Modules doesn't have tests
+   # Module doesn't have tests
