@@ -1,39 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python3Packages.tabledata: 1.3.0 -> 1.3.1
-Date: Mon, 27 Feb 2023 13:37:20 +0000
-Message-ID: <218614.patch.ec31399b3d33@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python3Packages.tables: 3.7.0 -> 3.8.0
+Date: Mon, 27 Feb 2023 13:37:21 +0000
+Message-ID: <218614.patch.5a8fb1b5d0ae@nixpkgs.nixlore.dev>
 In-Reply-To: <218614@nixpkgs.nixlore.dev>
 References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/ec31399b3d3338945521cd8c79e1df455a541ddd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/5a8fb1b5d0aea0b21c0bceafe46ea4f846e8813c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tabledata/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/tables/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tabledata/default.nix b/pkgs/development/python-modules/tabledata/default.nix
-index 7b9a8977a928..032f403a0ae5 100644
---- a/pkgs/development/python-modules/tabledata/default.nix
-+++ b/pkgs/development/python-modules/tabledata/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/tables/default.nix b/pkgs/development/python-modules/tables/default.nix
+index 2a50024dc6e0..57f16d5df672 100644
+--- a/pkgs/development/python-modules/tables/default.nix
++++ b/pkgs/development/python-modules/tables/default.nix
+@@ -17,12 +17,12 @@
  
  buildPythonPackage rec {
-   pname = "tabledata";
--  version = "1.3.0";
-+  version = "1.3.1";
+   pname = "tables";
+-  version = "3.7.0";
++  version = "3.8.0";
+   disabled = pythonOlder "3.5";
  
-   src = fetchFromGitHub {
-     owner = "thombashi";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-6Nkdc32cp9wbmw7cnBn5VAJKfqxNunyxExuZ9b+qWNY=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-oDo+wj5MO5Zopya2lp+sU/LAnFGZy6OIdW4YgcAmw1Q=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-6SqIetbyqYPlZKaZAt5KdkXDAGn8AavTU+xdolXF4f4=";
++    sha256 = "sha256-NPP6I2bOILGPHfVzp3wdJzBs4fKkHZ+e/2IbUZLqh4g=";
    };
  
-   propagatedBuildInputs = [ dataproperty typepy ];
+   nativeBuildInputs = [ cython ];
