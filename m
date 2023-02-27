@@ -1,36 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python3Packages.sexpdata: 0.0.3 -> 0.0.4
-Date: Mon, 27 Feb 2023 13:36:53 +0000
-Message-ID: <218614.patch.897c7aa35557@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python3Packages.shapely: 2.0.0 -> 2.0.1
+Date: Mon, 27 Feb 2023 13:36:54 +0000
+Message-ID: <218614.patch.c5aec6c7bf20@nixpkgs.nixlore.dev>
 In-Reply-To: <218614@nixpkgs.nixlore.dev>
 References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/897c7aa355572dd0e73918dc20c8be4a555a646d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/c5aec6c7bf205fb33151cc1244f056ac8afc2d49
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sexpdata/default.nix | 4 ++--
+ pkgs/development/python-modules/shapely/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sexpdata/default.nix b/pkgs/development/python-modules/sexpdata/default.nix
-index fd7d99fbb3fc..b434e768010b 100644
---- a/pkgs/development/python-modules/sexpdata/default.nix
-+++ b/pkgs/development/python-modules/sexpdata/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/shapely/default.nix b/pkgs/development/python-modules/shapely/default.nix
+index 8225751f9024..ec4f6bd6b377 100644
+--- a/pkgs/development/python-modules/shapely/default.nix
++++ b/pkgs/development/python-modules/shapely/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "sexpdata";
--  version = "0.0.3";
-+  version = "0.0.4";
+   pname = "shapely";
+-  version = "2.0.0";
++  version = "2.0.1";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1ac827a616c5e87ebb60fd6686fb86f8a166938c645f4089d92de3ffbdd494e0";
-+    sha256 = "sha256-5Xb2Lq0y1QQeYw+UV9LBp1RNf+XdlqSbVRWSORFcN3M=";
+-    hash = "sha256-EfGxIxpsBCE/sSJsaWjRsbOzaexC0ellUGavh2MYYOo=";
++    hash = "sha256-Zqaxo+cuzpf8hVNqKBR2+bd5TeLmRsqKRRfi48FEaJM=";
    };
  
-   doCheck = false;
+   nativeBuildInputs = [
