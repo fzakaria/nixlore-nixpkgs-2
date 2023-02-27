@@ -1,19 +1,25 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typos: 1.13.10 -> 1.13.12
-Date: Mon, 27 Feb 2023 06:50:54 +0000
-Message-ID: <218398.r1314985576@nixpkgs.nixlore.dev>
-In-Reply-To: <218398@nixpkgs.nixlore.dev>
-References: <218398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry2nix: fix override bootstrapped-pip
+Date: Mon, 27 Feb 2023 07:14:41 +0000
+Message-ID: <218399.rc1118357699@nixpkgs.nixlore.dev>
+In-Reply-To: <218399.rc1118303335@nixpkgs.nixlore.dev>
+References: <218399@nixpkgs.nixlore.dev> <218399.rc1118303335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218398#pullrequestreview-1314985576
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218399#discussion_r1118357699
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
+> @@ -2410,7 +2410,7 @@ lib.composeManyExtensions [
+>  
+>        # Stop infinite recursion by using bootstrapped pkg from nixpkgs
+>        bootstrapped-pip = super.bootstrapped-pip.override {
+> -        wheel = (pkgs.python3.pkgs.override {
+> +        wheel = (pkgs.python.pkgs.override {
+>            python = self.python;
+>          }).wheel;
 
-Changes look good to me and the executable seems to work. Thanks for the update.
-
-Reviewed-by: mgttlinger <mgttlinger@users.noreply.github.com>
+Fixed.
