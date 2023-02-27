@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python3Packages.unearth: 0.7.0 -> 0.7.2
-Date: Mon, 27 Feb 2023 13:37:48 +0000
-Message-ID: <218614.patch.d00f15804a01@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python3Packages.uproot: 5.0.2 -> 5.0.3
+Date: Mon, 27 Feb 2023 13:37:49 +0000
+Message-ID: <218614.patch.6144a39da69e@nixpkgs.nixlore.dev>
 In-Reply-To: <218614@nixpkgs.nixlore.dev>
 References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/d00f15804a016370b34e0795c3aad3567c413892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/6144a39da69e550d8cfa36b98808e82a18b5214c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/unearth/default.nix | 4 ++--
+ pkgs/development/python-modules/uproot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unearth/default.nix b/pkgs/development/python-modules/unearth/default.nix
-index 0501a1695cbd..79b205c4b92c 100644
---- a/pkgs/development/python-modules/unearth/default.nix
-+++ b/pkgs/development/python-modules/unearth/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
+index b4d0f71a5af8..42934f41749e 100644
+--- a/pkgs/development/python-modules/uproot/default.nix
++++ b/pkgs/development/python-modules/uproot/default.nix
+@@ -17,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "unearth";
--  version = "0.7.0";
-+  version = "0.7.2";
+   pname = "uproot";
+-  version = "5.0.2";
++  version = "5.0.3";
    format = "pyproject";
  
    disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-z1RBGze3qUHzzf3ymu7ivxgWSor8o1xGe5f+q2JuZx4=";
-+    hash = "sha256-4jQbp7meQxlVoQzT2gwVqw1CpfnLPx4/Rg30K8M5bc8=";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "scikit-hep";
+     repo = "uproot5";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-cklLbTO/EooQpq8vavKgloncSlyIX7DW+T9Cauyn6ng=";
++    hash = "sha256-5XR92e3rQJbKojfQX+MjaF4SCKvV1xBu7hezaFrtJwc=";
    };
  
    nativeBuildInputs = [
