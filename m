@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-pubsub: 2.14.1 -> 2.15.0
-Date: Mon, 27 Feb 2023 04:41:00 +0000
-Message-ID: <218556.patch.616b8466344e@nixpkgs.nixlore.dev>
-In-Reply-To: <218556@nixpkgs.nixlore.dev>
-References: <218556@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_gargoyle_2019.1.1_=E2=86=92_2023.1?=
+Date: Mon, 27 Feb 2023 04:52:59 +0000
+Message-ID: <218557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218556/commits/616b8466344ef48e3377aa0a3100127ce496c324
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218557
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-pubsub/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Latest released version: 2023.1
+- Current version on the unstable channel: 2019.1.1
 
-diff --git a/pkgs/development/python-modules/google-cloud-pubsub/default.nix b/pkgs/development/python-modules/google-cloud-pubsub/default.nix
-index cefa183916a6..ac0c0bf039fa 100644
---- a/pkgs/development/python-modules/google-cloud-pubsub/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-pubsub/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-pubsub";
--  version = "2.14.1";
-+  version = "2.15.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-KLPGICGwT3j5FYwVfb/K6+n/tQTt0pda0PIo6/AgTG8=";
-+    hash = "sha256-PKVX/A1AT3EqHahBLnGlXNY7aiZZdbCmvsQ/+KNV7UA=";
-   };
- 
-   propagatedBuildInputs = [
+I started to update it myself, but the delta is big so not sure when I'll get around to it.
+
+- jam -> cmake
+- gtk2 -> qt
+
+
+cc @orivej
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/218557
