@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytest-subtests: 0.9.0 -> 0.10.0
-Date: Mon, 27 Feb 2023 09:49:24 +0000
-Message-ID: <218324.merged.1677491364@nixpkgs.nixlore.dev>
-In-Reply-To: <218324@nixpkgs.nixlore.dev>
-References: <218324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmic-qt: fix build with 3.2.1
+Date: Mon, 27 Feb 2023 10:01:25 +0000
+Message-ID: <218074.c1446036431@nixpkgs.nixlore.dev>
+In-Reply-To: <218074@nixpkgs.nixlore.dev>
+References: <218074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218324
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218074#issuecomment-1446036431
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6b1f1c1b8c603dce85a203e7b33d2ce09ed82c53.
+@lilyinstarlight, thank you for this PR. I am facing a crash with this version as explained in https://github.com/GreycLab/gmic/issues/437
+It might be a fftw issue or gmic issue. The recommendation from gmic dev is to build gmic with `-fsanitize=address` and using `make debug`. Could you help with this? Can I  modify the gmic default.nix to get it to do `make build`? Is that an option of mkDerivation?
