@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 12.2.0 -> 12.2.1
-Date: Mon, 27 Feb 2023 14:46:27 +0000
-Message-ID: <218625.merged.1677509187@nixpkgs.nixlore.dev>
-In-Reply-To: <218625@nixpkgs.nixlore.dev>
-References: <218625@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cosign
+Date: Mon, 27 Feb 2023 14:47:45 +0000
+Message-ID: <218621.c1446464682@nixpkgs.nixlore.dev>
+In-Reply-To: <218621@nixpkgs.nixlore.dev>
+References: <218621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218625
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218621#issuecomment-1446464682
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0c4b7f933783a9af1664c834b4c732688111b73.
+Hum weird, in #218190 the build was fine on Darwin x86_64 and aarch64.
+
+> Another question is how to get involved in the cosign package's maintainers' list because I'm willing to become one, thx.
+
+Add yourself to the maintainers of the package.
+https://github.com/NixOS/nixpkgs/blob/14b23e091d34b387da22e21269fe0eca6696d48d/pkgs/tools/security/cosign/default.nix#L75 and https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix
+
+This would be a welcome addition especially since I think neither of us is running Darwin.
