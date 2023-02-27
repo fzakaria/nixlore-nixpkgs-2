@@ -1,33 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.flask-sqlalchemy: 3.0.2 -> 3.0.3, python310Packages.flask-appbuilder: mark as broken
-Date: Mon, 27 Feb 2023 12:55:58 +0000
-Message-ID: <217294.c1446277225@nixpkgs.nixlore.dev>
-In-Reply-To: <217294@nixpkgs.nixlore.dev>
-References: <217294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jq: 1.6 -> 2022-05-26
+Date: Mon, 27 Feb 2023 13:00:16 +0000
+Message-ID: <217345.rc1118704972@nixpkgs.nixlore.dev>
+In-Reply-To: <217345.rc1113260538@nixpkgs.nixlore.dev>
+References: <217345@nixpkgs.nixlore.dev> <217345.rc1113260538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217294#issuecomment-1446277225
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217345#discussion_r1118704972
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217294` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
+> @@ -8,12 +8,12 @@
+> [...]
+> -  version = "1.6";
+> +  version = "2022-05-26";
+>  
+>    # Note: do not use fetchpatch or fetchFromGitHub to keep this package available in __bootPackages
+> -  src = fetchurl {
+> -    url = "https://github.com/stedolan/jq/releases/download/jq-${version}/jq-${version}.tar.gz";
+> -    sha256 = "sha256-XejI4pqqP7nMa0e7JymfJxNU67clFOOsytx9OLW7qnI=";
+> +  src = builtins.fetchTarball {
 
-  5 packages marked as broken and skipped:
-
-- apache-airflow
-- python310Packages.apache-airflow
-- python310Packages.flask-appbuilder
-- python311Packages.apache-airflow
-- python311Packages.flask-appbuilder
-
-  7 packages built:
-
-- localstack (python310Packages.localstack)
-- python310Packages.aiohttp-apispec
-- python310Packages.apispec
-- python311Packages.aiohttp-apispec
-- python311Packages.apispec
-- python311Packages.localstack
-- tribler
+I'm not quite following, what's the issue with just using `fetchFromGitHub`?
