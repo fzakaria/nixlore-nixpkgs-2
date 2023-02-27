@@ -1,15 +1,15 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: onlyoffice-bin - not launching due to missing GLIBCXX_3.4.30 dependency
-Date: Mon, 27 Feb 2023 14:01:19 +0000
-Message-ID: <218601.c1446373069@nixpkgs.nixlore.dev>
-In-Reply-To: <218601@nixpkgs.nixlore.dev>
-References: <218601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docopts: support darwin
+Date: Mon, 27 Feb 2023 14:06:21 +0000
+Message-ID: <218611.merged.1677506781@nixpkgs.nixlore.dev>
+In-Reply-To: <218611@nixpkgs.nixlore.dev>
+References: <218611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218601#issuecomment-1446373069
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218611
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/issues/218238 ?
+Merged into master as 15b7d8ee89c1d8ed4c7f5ad7b2ccaf863b94c672.
