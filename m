@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] opentracker: add overridable build flags
-Date: Mon, 27 Feb 2023 23:22:22 +0000
-Message-ID: <156795.rc1119416475@nixpkgs.nixlore.dev>
-In-Reply-To: <156795.patch.78de9cd7c39a@nixpkgs.nixlore.dev>
-References: <156795@nixpkgs.nixlore.dev> <156795.patch.78de9cd7c39a@nixpkgs.nixlore.dev>
+Date: Mon, 27 Feb 2023 23:23:58 +0000
+Message-ID: <156795.rc1119417373@nixpkgs.nixlore.dev>
+In-Reply-To: <156795.patch.6012c686544d@nixpkgs.nixlore.dev>
+References: <156795@nixpkgs.nixlore.dev> <156795.patch.6012c686544d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156795#discussion_r1119416475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156795#discussion_r1119417373
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/opentracker/update.sh b/pkgs/applications/networking/p2p/opentracker/update.sh
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/applications/networking/p2p/opentracker/default.nix b/pkgs/applications/networking/p2p/opentracker/default.nix
+> @@ -1,20 +1,75 @@
 > [...]
-> +
-> +new_sha256=$(nix-prefetch-git --rev "$new_rev" "$git_dir" | jq -r .sha256)
-> +update-source-version "$pkg" \
-> +    "$new_version" \
-> +    "$new_sha256" \
-> +    --rev="$new_rev"
-> +git add "$nix_file"
-> +git commit --verbose --message "$pkg: $old_version -> $new_version"
+> +    FULLLOG_NETWORKS = fullLogNetwork;
+> +    LOG_NUMWANT = logNumWant;
+> +    MODEST_FULLSCRAPES = modestFullScrape;
+> +    SPOT_WOODPECKER = spotWoodpecker;
+> +    SYSLOGS = false;
+> +    DEV_RANDOM = false;
+> +    FULLSCRAPE = fullscrape;
+> +  };
 
-Most other updaters do not automatically commit and I would assume that this is a bit unexpected for most toolings.
+How about we allow just passing in a features attr instead of doing mapping for all the options?
