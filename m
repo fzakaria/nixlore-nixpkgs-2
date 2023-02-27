@@ -1,24 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl88x2bu: 2022-12-17 -> 2023-02-24
-Date: Mon, 27 Feb 2023 06:20:07 +0000
-Message-ID: <218536.rc1118325043@nixpkgs.nixlore.dev>
-In-Reply-To: <218536.patch.2ce6d7392a8b@nixpkgs.nixlore.dev>
-References: <218536@nixpkgs.nixlore.dev> <218536.patch.2ce6d7392a8b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datree: 1.8.24 -> 1.8.27
+Date: Mon, 27 Feb 2023 06:20:59 +0000
+Message-ID: <218550.r1314959914@nixpkgs.nixlore.dev>
+In-Reply-To: <218550@nixpkgs.nixlore.dev>
+References: <218550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218536#discussion_r1118325043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218550#pullrequestreview-1314959914
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/rtl88x2bu/default.nix b/pkgs/os-specific/linux/rtl88x2bu/default.nix
-> @@ -25,6 +25,9 @@ stdenv.mkDerivation rec {
->  
->    preInstall = ''
->      mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-> +
-> +    # Install 88x2bu.conf so it works in Linux 6.2 or newer.
-> +    install -D -m 64 $src/88x2bu.conf $out/etc/modprobe.d/88x2bu.conf
+Approved.
 
-Does this actually work?
+Changes: https://github.com/datreeio/datree/compare/v1.8.24...1.8.27
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
