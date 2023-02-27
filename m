@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vaultwarden: 1.26.0 -> 1.27.0
-Date: Mon, 27 Feb 2023 15:44:45 +0000
-Message-ID: <207595.c1446566821@nixpkgs.nixlore.dev>
-In-Reply-To: <207595@nixpkgs.nixlore.dev>
-References: <207595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Build Electron from source
+Date: Mon, 27 Feb 2023 17:02:19 +0000
+Message-ID: <207766.c1446699963@nixpkgs.nixlore.dev>
+In-Reply-To: <207766@nixpkgs.nixlore.dev>
+References: <207766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207595#issuecomment-1446566821
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207766#issuecomment-1446699963
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #218631
+Since https://github.com/NixOS/nixpkgs/pull/218608 has been merged, can you please rebase this PR on top of master?
