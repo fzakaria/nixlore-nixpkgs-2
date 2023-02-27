@@ -1,40 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.scikit-hep-testdata: 0.4.25 -> 0.4.28
-Date: Mon, 27 Feb 2023 13:36:50 +0000
-Message-ID: <218614.patch.b5fcedd4b2d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.scp: 0.14.4 -> 0.14.5
+Date: Mon, 27 Feb 2023 13:36:51 +0000
+Message-ID: <218614.patch.15f5a4cc714e@nixpkgs.nixlore.dev>
 In-Reply-To: <218614@nixpkgs.nixlore.dev>
 References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/b5fcedd4b2d80b1713dfafaf4b0c00144f715060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/15f5a4cc714e8e74bcaa462e4e94f92a67fe751d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/scikit-hep-testdata/default.nix            | 4 ++--
+ pkgs/development/python-modules/scp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-hep-testdata/default.nix b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-index 1e8b6263b8a0..a07eab22f689 100644
---- a/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-+++ b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/scp/default.nix b/pkgs/development/python-modules/scp/default.nix
+index a8a152b0a34c..25d57cbe2f2d 100644
+--- a/pkgs/development/python-modules/scp/default.nix
++++ b/pkgs/development/python-modules/scp/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "scikit-hep-testdata";
--  version = "0.4.25";
-+  version = "0.4.28";
-   format = "pyproject";
+   pname = "scp";
+-  version = "0.14.4";
++  version = "0.14.5";
  
-   disabled = pythonOlder "3.6";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "scikit-hep";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-JiQaGyvoECylcJHWR2xm8ob5fA+0FmIEQpTuxxysvlw=";
-+    hash = "sha256-RpjjN26zxX1VSm3G/4GMOSUbnDk3mhOSIcpzexGPuUs=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-VGmbkstorjS1koxIqIjquXIqISUCy6iap5W9Vll1Bb0=";
++    sha256 = "sha256-ZPABWJmz0hLLgIjn1A668Ghoif8OJD1cEkLv6LUPBT4=";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+   propagatedBuildInputs = [
