@@ -1,12 +1,12 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.11] argocd: 2.5.8 -> 2.5.12
-Date: Mon, 27 Feb 2023 22:54:44 +0000
-Message-ID: <218689.r1316557777@nixpkgs.nixlore.dev>
-In-Reply-To: <218689@nixpkgs.nixlore.dev>
-References: <218689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.11] gogs: 0.12.10 -> 0.12.11
+Date: Mon, 27 Feb 2023 22:56:51 +0000
+Message-ID: <218655.r1316559717@nixpkgs.nixlore.dev>
+In-Reply-To: <218655@nixpkgs.nixlore.dev>
+References: <218655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218689#pullrequestreview-1316557777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218655#pullrequestreview-1316559717
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
