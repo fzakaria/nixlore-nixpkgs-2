@@ -1,37 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.ffmpeg-progress-yield: 0.7.0 -> 0.7.1
-Date: Mon, 27 Feb 2023 06:10:54 +0000
-Message-ID: <218564.patch.b958bc9bdb6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.ffmpeg-progress-yield: add changelog to meta
+Date: Mon, 27 Feb 2023 06:10:55 +0000
+Message-ID: <218564.patch.89990aeae85a@nixpkgs.nixlore.dev>
 In-Reply-To: <218564@nixpkgs.nixlore.dev>
 References: <218564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218564/commits/b958bc9bdb6d0a00222848d7b87f1dd7f17152bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218564/commits/89990aeae85ac18c5b6ae416e4b111a56bb5747b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ffmpeg-progress-yield/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/ffmpeg-progress-yield/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/ffmpeg-progress-yield/default.nix b/pkgs/development/python-modules/ffmpeg-progress-yield/default.nix
-index ec2e0ee13b71..b982aea0e3a4 100644
+index b982aea0e3a4..9f80f691f83f 100644
 --- a/pkgs/development/python-modules/ffmpeg-progress-yield/default.nix
 +++ b/pkgs/development/python-modules/ffmpeg-progress-yield/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "ffmpeg-progress-yield";
--  version = "0.7.0";
-+  version = "0.7.1";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-rt+Qg1H9t5PC4cyis9xuyf8myfxWLkTq3aD83+O4qmA=";
-+    hash = "sha256-wK33h+Qg737hSv+2HF4hvfBDDsJpI+7mGbRgUQvrZb0=";
+@@ -34,6 +34,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Run an ffmpeg command with progress";
+     homepage = "https://github.com/slhck/ffmpeg-progress-yield";
++    changelog = "https://github.com/slhck/ffmpeg-progress-yield/blob/v${version}/CHANGELOG.md";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ prusnak ];
    };
- 
-   propagatedBuildInputs = [ colorama tqdm ];
