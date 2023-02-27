@@ -1,44 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] python-updates - major updates - 2023-02-27
-Date: Mon, 27 Feb 2023 13:36:33 +0000
-Message-ID: <218614@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.reolink: 0.63 -> 0.64
+Date: Mon, 27 Feb 2023 13:36:34 +0000
+Message-ID: <218614.patch.57366d61b20d@nixpkgs.nixlore.dev>
+In-Reply-To: <218614@nixpkgs.nixlore.dev>
+References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/57366d61b20dba707f287eb9f39992f9d8c977d2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another round of major updates, since it has been two months since the last one.
-
-Jobset:
-- https://hydra.nixos.org/jobset/nixpkgs/python-updates#tabs-evaluations
-
-Reports:
-- https://malob.github.io/nix-review-tools-reports/nixpkgs:python-updates/nixpkgs_python-updates_1791426.html
-
-Dropped updates:
-- elasticsearch 8.x, breaks elasticsearch-dsl, which seems abandoned, but is still widely used
-- sphinx >6 fails to import extensions, needs investigation
-- bokeh, panel still isn't ready, also https://github.com/NixOS/nixpkgs/pull/215406
-- catalogue, 2.1.0 was yanked
-- tensorboard 2.12, went out of sync with tensorflow
-
-Needs help:
-- aws-sam-translator fails its tests with NoRegionError in botocore
-  - disabled all tests for now.
-
-TODO:
-- [x] Collect open PRs
-- [x] Bulk updates
-- [x] Early fixes
-- [x] Start Evaluation https://hydra.nixos.org/jobset/nixpkgs/python-updates
-
 ---
+ pkgs/development/python-modules/reolink/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Closes #218443
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/218614
-base-commit: d6d83488a774a789a902c3b4f462faa922acf106
+diff --git a/pkgs/development/python-modules/reolink/default.nix b/pkgs/development/python-modules/reolink/default.nix
+index 4ae14db36e2f..45105965cb6c 100644
+--- a/pkgs/development/python-modules/reolink/default.nix
++++ b/pkgs/development/python-modules/reolink/default.nix
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "reolink";
+-  version = "0.63";
++  version = "0.64";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "fwestenberg";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-qwS7frXRk4gCBoAyBFLlbpYsyQZYqMLGB/pdznwyCoA=";
++    hash = "sha256-3r5BwVlNolji2HIGjqv8gkizx4wWxrKYkiNmSJedKmI=";
+   };
+ 
+   propagatedBuildInputs = [
