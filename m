@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python3Packages.snitun: 0.31.0 -> 0.33.0
-Date: Mon, 27 Feb 2023 13:37:00 +0000
-Message-ID: <218614.patch.0a441d2708ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python3Packages.softlayer: 6.1.3 -> 6.1.4
+Date: Mon, 27 Feb 2023 13:37:01 +0000
+Message-ID: <218614.patch.6d82462a6823@nixpkgs.nixlore.dev>
 In-Reply-To: <218614@nixpkgs.nixlore.dev>
 References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/0a441d2708ed850e890de5ef39fdf2dfc2417a1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/6d82462a6823049f8c7d3ae5701659a30cf6388a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/snitun/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/softlayer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/snitun/default.nix b/pkgs/development/python-modules/snitun/default.nix
-index 40dbad84a416..5907260c53c0 100644
---- a/pkgs/development/python-modules/snitun/default.nix
-+++ b/pkgs/development/python-modules/snitun/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/python-modules/softlayer/default.nix b/pkgs/development/python-modules/softlayer/default.nix
+index 25bc231b814e..032b5827d258 100644
+--- a/pkgs/development/python-modules/softlayer/default.nix
++++ b/pkgs/development/python-modules/softlayer/default.nix
+@@ -21,7 +21,7 @@
  
  buildPythonPackage rec {
-   pname = "snitun";
--  version = "0.31.0";
-+  version = "0.33.0";
+   pname = "softlayer";
+-  version = "6.1.3";
++  version = "6.1.4";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "NabuCasa";
-     repo = pname;
--    rev = version;
--    hash = "sha256-Ehafb35H462Ffn6omGh/MDJKQX5qJJZeiIBO3n0IGlA=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-6aLvNw5/I5UvTRFzUK93YruKarM8S+gHIYd4hyTp/Qs=";
+   disabled = pythonOlder "3.7";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = pname;
+     repo = "softlayer-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-msNW0PeDbs5iq77FBPKKWH0js/PAQz6xfbM0ycMVg5U=";
++    hash = "sha256-Ofl8MmGn70CJPuPZi0W0GJiMiceMNMACSNVKaOPdQN8=";
    };
  
-   propagatedBuildInputs = [
+   postPatch = ''
