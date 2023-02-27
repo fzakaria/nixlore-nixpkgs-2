@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python3Packages.spsdk: 1.8.0 -> 1.9.0
-Date: Mon, 27 Feb 2023 13:37:08 +0000
-Message-ID: <218614.patch.8a5e95370c63@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python3Packages.spyder: 5.4.1 -> 5.4.2
+Date: Mon, 27 Feb 2023 13:37:09 +0000
+Message-ID: <218614.patch.0747389651e9@nixpkgs.nixlore.dev>
 In-Reply-To: <218614@nixpkgs.nixlore.dev>
 References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/8a5e95370c63c43fdb52eba88f83e3f107f4d899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/0747389651e9ae3ab208e7c214794f4546decb5e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/spsdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/spyder/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spsdk/default.nix b/pkgs/development/python-modules/spsdk/default.nix
-index db23fee15cea..944987f2cd36 100644
---- a/pkgs/development/python-modules/spsdk/default.nix
-+++ b/pkgs/development/python-modules/spsdk/default.nix
-@@ -33,13 +33,13 @@
+diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
+index a209a488355e..c1de80fc5161 100644
+--- a/pkgs/development/python-modules/spyder/default.nix
++++ b/pkgs/development/python-modules/spyder/default.nix
+@@ -45,14 +45,14 @@
  
  buildPythonPackage rec {
-   pname = "spsdk";
--  version = "1.8.0";
-+  version = "1.9.0";
+   pname = "spyder";
+-  version = "5.4.1";
++  version = "5.4.2";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "NXPmicro";
-     repo = pname;
--    rev = version;
--    hash = "sha256-yCmkOrUe5XqbuHeo7F84j1gmdzpdpCRWdD9V74U64c4=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-UBiylZB6/0n1FQMMg0coXkYh9S6gLz2LaoKk2HoWu7c=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-kQBOYRXhjz+OQk7Vlxb/UKiDi92mA8ialsFQ+QzqhlE=";
++    hash = "sha256-L8zgT7M7N+P5/9FQgf6ab7afUQXC1afzwUjAp6yKxC8=";
    };
  
-   nativeBuildInputs = [
+   patches = [
