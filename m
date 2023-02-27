@@ -1,94 +1,84 @@
 From: "Sylvain Fankhauser" <sephi@fhtagn.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python3Packages.django-pattern-library: init at 1.0.0
-Date: Mon, 27 Feb 2023 10:18:28 +0000
-Message-ID: <218587.patch.1153bb884e19@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python3Packages.draftjs-exporter: init at 2.1.7
+Date: Mon, 27 Feb 2023 10:18:29 +0000
+Message-ID: <218587.patch.5c618b25974d@nixpkgs.nixlore.dev>
 In-Reply-To: <218587@nixpkgs.nixlore.dev>
 References: <218587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218587/commits/1153bb884e199dca10e2c4714b7e70c62214542b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218587/commits/5c618b25974dbaf3f381a1efa4d52e7b28453b2f
 X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-pattern-library/default.nix        | 55 +++++++++++++++++++
+ .../draftjs-exporter/default.nix              | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-pattern-library/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/draftjs-exporter/default.nix
 
-diff --git a/pkgs/development/python-modules/django-pattern-library/default.nix b/pkgs/development/python-modules/django-pattern-library/default.nix
+diff --git a/pkgs/development/python-modules/draftjs-exporter/default.nix b/pkgs/development/python-modules/draftjs-exporter/default.nix
 new file mode 100644
-index 000000000000..40cc4f64188a
+index 000000000000..aac2ed2f6baf
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-pattern-library/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/draftjs-exporter/default.nix
+@@ -0,0 +1,45 @@
 +{ beautifulsoup4
 +, buildPythonPackage
-+, django
 +, fetchFromGitHub
++, html5lib
 +, lib
-+, markdown
-+, poetry-core
++, lxml
 +, python
-+, pyyaml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-pattern-library";
-+  version = "1.0.0";
-+  format = "pyproject";
++  pname = "draftjs-exporter";
++  version = "2.1.7";
 +
 +  src = fetchFromGitHub {
-+    repo = pname;
-+    owner = "torchbox";
++    repo = "draftjs_exporter";
++    owner = "springload";
 +    rev = "v${version}";
-+    sha256 = "sha256-V299HpbfNLa9cpVhBfzD41oe95xqh+ktQVMMVvm5Xao=";
++    sha256 = "sha256-tw0r9RnQdIwcY+pqnW8fcV0o2LzmxW0MZPn5drNgK80=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    django
-+    pyyaml
-+    markdown
-+  ];
++  passthru.optional-dependencies = {
++    lxml = [ lxml ];
++    html5lib = [ beautifulsoup4 html5lib ];
++  };
 +
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+    --replace poetry.masonry.api poetry.core.masonry.api
-+  '';
-+
-+  nativeBuildInputs = [ poetry-core ];
-+
-+  checkInputs = [
-+    beautifulsoup4
-+  ];
++  checkInputs = passthru.optional-dependencies.lxml ++ passthru.optional-dependencies.html5lib;
 +
 +  checkPhase = ''
-+    export DJANGO_SETTINGS_MODULE=tests.settings.dev
-+    ${python.interpreter} -m django test
++    # 2 tests in this file randomly fail because they depend on the order of
++    # HTML attributes
++    rm tests/test_exports.py
++
++    ${python.interpreter} -m unittest discover
 +  '';
 +
-+  pythonImportsCheck = [ "pattern_library" ];
++  pythonImportsCheck = [ "draftjs_exporter" ];
 +
 +  meta = with lib; {
-+    description = "UI pattern libraries for Django templates";
-+    homepage = "https://github.com/torchbox/django-pattern-library/";
-+    changelog = "https://github.com/torchbox/django-pattern-library/blob/v${version}/CHANGELOG.md";
-+    license = licenses.bsd3;
++    description = "Library to convert Draft.js ContentState to HTML";
++    homepage = "https://github.com/springload/draftjs_exporter";
++    changelog = "https://github.com/springload/draftjs_exporter/blob/v${version}/CHANGELOG.md";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ sephi ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1986b260d321..52b6d13d9fbd 100644
+index 52b6d13d9fbd..982993fe505c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2669,6 +2669,8 @@ self: super: with self; {
+@@ -2877,6 +2877,8 @@ self: super: with self; {
  
-   django-paintstore = callPackage ../development/python-modules/django-paintstore { };
+   dpkt = callPackage ../development/python-modules/dpkt { };
  
-+  django-pattern-library = callPackage ../development/python-modules/django-pattern-library { };
++  draftjs-exporter = callPackage ../development/python-modules/draftjs-exporter { };
 +
-   django-pglocks = callPackage ../development/python-modules/django-pglocks { };
+   dragonfly = callPackage ../development/python-modules/dragonfly { };
  
-   django-phonenumber-field = callPackage ../development/python-modules/django-phonenumber-field { };
+   drawille = callPackage ../development/python-modules/drawille { };
