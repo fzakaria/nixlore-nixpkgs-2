@@ -1,37 +1,41 @@
-From: "rkunschke" <rkunschke@users.noreply.github.com>
+From: "kouyk" <kouyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: joplin-desktop - global appmenu is not working
-Date: Mon, 27 Feb 2023 10:43:37 +0000
-Message-ID: <218592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zotero: 6.0.20 -> 6.0.22
+Date: Mon, 27 Feb 2023 10:46:42 +0000
+Message-ID: <218593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218592
-X-GitHub-Login: rkunschke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218593
+X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The global appmenu in joplin-desktop does not appear on my kde setup. It works with chromium and lots of other applications. Maybe a dependency is missing? (gtk-appmenu or something similar)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install joplin on kde with global menu enabled
-2. start joplin
-3. only the search button appears in the global menu. The rest of the appmenu is only inside the window
+###### Description of changes
 
-### Notify maintainers
+https://www.zotero.org/support/changelog#changes_in_6022_february_22_2023
 
-@HugoReeves seems to be the official maintainer. Have a look at this issue please :)
+###### Things done
 
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.13-xanmod1, NixOS, 23.05 (Stoat), 23.05pre457956.9952d6bc395`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.2`
- - channels(root): `"nixos"`
- - channels(reini): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/218592
+GitHub: https://github.com/NixOS/nixpkgs/pull/218593
+base-commit: 1c8f39713dc52724dd340ade7b7288b82e702137
