@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cypress: 12.9.0 -> 12.16.0
-Date: Mon, 20 Feb 2023 12:12:56 +0000
-Message-ID: <197848.c1436895938@nixpkgs.nixlore.dev>
+Date: Mon, 27 Feb 2023 11:39:07 +0000
+Message-ID: <197848.c1446178291@nixpkgs.nixlore.dev>
 In-Reply-To: <197848@nixpkgs.nixlore.dev>
 References: <197848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197848#issuecomment-1436895938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197848#issuecomment-1446178291
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,8 +30,8 @@ meta.homepage for cypress is: https://www.cypress.io
 
 - built on NixOS
 - Warning: a test defined in `passthru.tests` did not pass
-- found 12.6.0 with grep in /nix/store/h0msrm76wz5gf00hgprmrd3f7lwn8jbd-cypress-12.6.0
-- found 12.6.0 in filename of file in /nix/store/h0msrm76wz5gf00hgprmrd3f7lwn8jbd-cypress-12.6.0
+- found 12.7.0 with grep in /nix/store/nawjrl0k4r9sg3ycg4iyq5a8psmxwy7s-cypress-12.7.0
+- found 12.7.0 in filename of file in /nix/store/nawjrl0k4r9sg3ycg4iyq5a8psmxwy7s-cypress-12.7.0
 
 ---
 
@@ -51,7 +51,7 @@ polaris-web
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/h0msrm76wz5gf00hgprmrd3f7lwn8jbd-cypress-12.6.0 \
+nix-store -r /nix/store/nawjrl0k4r9sg3ycg4iyq5a8psmxwy7s-cypress-12.7.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -63,12 +63,12 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A cypress https://github.com/r-ryantm/nixpkgs/archive/99e9dd4ec39e5e15f16f48396aa59fc04e2f1f2b.tar.gz
+nix-build -A cypress https://github.com/r-ryantm/nixpkgs/archive/283b835180626f33e6d6d6540dca7962ed5b4aee.tar.gz
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/h0msrm76wz5gf00hgprmrd3f7lwn8jbd-cypress-12.6.0
-ls -la /nix/store/h0msrm76wz5gf00hgprmrd3f7lwn8jbd-cypress-12.6.0/bin
+ls -la /nix/store/nawjrl0k4r9sg3ycg4iyq5a8psmxwy7s-cypress-12.7.0
+ls -la /nix/store/nawjrl0k4r9sg3ycg4iyq5a8psmxwy7s-cypress-12.7.0/bin
 ```
 ---
 
