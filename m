@@ -1,19 +1,17 @@
-From: "farcaller" <farcaller@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ali: init at 0.7.5
-Date: Mon, 27 Feb 2023 18:09:38 +0000
-Message-ID: <218652.c1446811119@nixpkgs.nixlore.dev>
-In-Reply-To: <218652@nixpkgs.nixlore.dev>
-References: <218652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.nix_2_13: 2.13.2 -> 2.13.3, nixVersions.nix_2_12: 2.12.0 -> 2.12.1
+Date: Mon, 27 Feb 2023 18:18:10 +0000
+Message-ID: <218649.r1316188000@nixpkgs.nixlore.dev>
+In-Reply-To: <218649@nixpkgs.nixlore.dev>
+References: <218649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218652#issuecomment-1446811119
-X-GitHub-Login: farcaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218649#pullrequestreview-1316188000
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218652` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- ali
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
