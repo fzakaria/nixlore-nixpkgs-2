@@ -1,15 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add cabal-paths patch for ghc 9.2.x
-Date: Mon, 27 Feb 2023 17:18:56 +0000
-Message-ID: <216857.c1446729940@nixpkgs.nixlore.dev>
-In-Reply-To: <216857@nixpkgs.nixlore.dev>
-References: <216857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] root: separateDebugInfo = true
+Date: Mon, 27 Feb 2023 19:40:34 +0000
+Message-ID: <216864.rc1119226786@nixpkgs.nixlore.dev>
+In-Reply-To: <216864.patch.b96226578e84@nixpkgs.nixlore.dev>
+References: <216864@nixpkgs.nixlore.dev> <216864.patch.b96226578e84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216857#issuecomment-1446729940
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216864#discussion_r1119226786
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can actually make it even simple, I'll try to come up with an alternative patch and a way to test this that doesn't require rebuilding GHC everytime which will probably come in handy.
+> diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+> @@ -53,6 +53,13 @@
+> [...]
+>  , noSplash ? false
+> +  # To use the debug information on the fly (without installation)
+> +  # add the outPath of root.debug into NIX_DEBUG_INFO_DIRS (in PATH-like format)
+> +  # and make sure that gdb from Nixpkgs can be found in PATH.
+> +  #
+> +  # Building with debug info and separating them is not supported on all systems
+> +  # e.g. Darwin fails to support it (#203380)
+> +, withDebugInfo ? stdenv.hostPlatform.isLinux
+
+you don't need to make it optional because of darwin, setting separatedebuginfo to true is ignored on darwin
