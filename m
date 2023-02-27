@@ -1,25 +1,30 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haproxy: 2.7.2 -> 2.7.3
-Date: Mon, 27 Feb 2023 16:49:29 +0000
-Message-ID: <217902.rc1119015955@nixpkgs.nixlore.dev>
-In-Reply-To: <217902.rc1118140468@nixpkgs.nixlore.dev>
-References: <217902@nixpkgs.nixlore.dev> <217902.rc1118140468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hub: unstable-2022-04-04 -> unstable-2022-12-01
+Date: Mon, 27 Feb 2023 16:54:43 +0000
+Message-ID: <217636.rc1119022337@nixpkgs.nixlore.dev>
+In-Reply-To: <217636.patch.36fbc69d4143@nixpkgs.nixlore.dev>
+References: <217636@nixpkgs.nixlore.dev> <217636.patch.36fbc69d4143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217902#discussion_r1119015955
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217636#discussion_r1119022337
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/haproxy.nix b/nixos/tests/haproxy.nix
-> @@ -31,6 +31,8 @@ import ./make-test-python.nix ({ pkgs, ...}: {
->            }];
->          };
->        };
-> +      # Enabled by default by `services.httpd`, conflict with the minimal profile
-> +      services.logrotate.enable = false;
+> diff --git a/pkgs/applications/version-management/hub/default.nix b/pkgs/applications/version-management/hub/default.nix
+> @@ -12,20 +12,33 @@
+> [...]
+> -    rev = "363513a0f822a8bde5b620e5de183702280d4ace";
+> -    sha256 = "sha256-jipZHmGtPTsztTeVZofaMReU4AEU9k6mdw9YC4KKB1Q=";
+> +    rev = "38bcd4ae469e5f53f01901340b715c7658ab417a";
+> +    hash = "sha256-V2GvwKj0m2UXxE42G23OHXyAsTrVRNw1p5CAaJxGYog=";
+>    };
+>  
+> +  patches = [
+> +    # Fix `fish` completions
 
-It's not a leak, the test is currently failing because it imports `nixos/profiles/minimal` which set `services.logrotate.enable` to false while `services.httpd.enable = true` while set it to true.
-
-That being said, it should have been split in a dedicated commit with an explanation. I will do that and instead of trying to explicitly set  `services.logrotate.enable` I will remove the usage of `nixos/profiles/minimal` to be consistent with the majority of NixOS tests.
+```suggestion
+    # Fix `fish` completions
+    # https://github.com/github/hub/pull/3036
+```
