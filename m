@@ -1,48 +1,49 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] ocamlPackages.repr: use Dune 3
-Date: Mon, 27 Feb 2023 09:41:57 +0000
-Message-ID: <218580.patch.400aa03addfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] ocamlPackages.emile: use Dune 3
+Date: Mon, 27 Feb 2023 09:41:58 +0000
+Message-ID: <218580.patch.b131d653c687@nixpkgs.nixlore.dev>
 In-Reply-To: <218580@nixpkgs.nixlore.dev>
 References: <218580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218580/commits/400aa03addfc9043f1937f039d669c3e1d388ba3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218580/commits/b131d653c687d534b9326a1a3116066c61e383f5
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/repr/default.nix | 3 ++-
- pkgs/development/ocaml-modules/repr/ppx.nix     | 1 +
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/ocaml-modules/emile/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/repr/default.nix b/pkgs/development/ocaml-modules/repr/default.nix
-index f5a11919c5db..47c19154689e 100644
---- a/pkgs/development/ocaml-modules/repr/default.nix
-+++ b/pkgs/development/ocaml-modules/repr/default.nix
-@@ -8,10 +8,11 @@ buildDunePackage rec {
-     owner = "mirage";
-     repo = "repr";
-     rev = version;
--    sha256 = "sha256-jF8KmaG07CT26O/1ANc6s1yHFJqhXDtd0jgTA04tIgw=";
-+    hash = "sha256-jF8KmaG07CT26O/1ANc6s1yHFJqhXDtd0jgTA04tIgw=";
+diff --git a/pkgs/development/ocaml-modules/emile/default.nix b/pkgs/development/ocaml-modules/emile/default.nix
+index f1c61ce27e8d..44764033d6a2 100644
+--- a/pkgs/development/ocaml-modules/emile/default.nix
++++ b/pkgs/development/ocaml-modules/emile/default.nix
+@@ -15,11 +15,12 @@ buildDunePackage rec {
+   pname = "emile";
+   version = "1.1";
+ 
+-  useDune2 = true;
++  minimalOCamlVersion = "4.08";
++  duneVersion = "3";
+ 
+   src = fetchurl {
+     url = "https://github.com/dinosaure/emile/releases/download/v${version}/emile-v${version}.tbz";
+-    sha256 = "0r1141makr0b900aby1gn0fccjv1qcqgyxib3bzq8fxmjqwjan8p";
++    hash = "sha256:0r1141makr0b900aby1gn0fccjv1qcqgyxib3bzq8fxmjqwjan8p";
    };
  
-   minimalOCamlVersion = "4.08";
-+  duneVersion = "3";
-   strictDeps = true;
+   buildInputs = [ cmdliner ];
+@@ -32,10 +33,7 @@ buildDunePackage rec {
+     uutf
+   ];
  
-   propagatedBuildInputs = [
-diff --git a/pkgs/development/ocaml-modules/repr/ppx.nix b/pkgs/development/ocaml-modules/repr/ppx.nix
-index 1eb762563621..b1091114ce27 100644
---- a/pkgs/development/ocaml-modules/repr/ppx.nix
-+++ b/pkgs/development/ocaml-modules/repr/ppx.nix
-@@ -4,6 +4,7 @@ buildDunePackage {
-   pname = "ppx_repr";
+-  # technically emile is available for ocaml >= 4.03, but alcotest
+-  # and angstrom (fmt) are only available for >= 4.08. Disabling
+-  # tests for < 4.08 at least improves the error message
+-  doCheck = lib.versionAtLeast ocaml.version "4.08";
++  doCheck = true;
+   checkInputs = [ alcotest ];
  
-   inherit (repr) src version strictDeps;
-+  duneVersion = "3";
- 
-   propagatedBuildInputs = [
-     ppx_deriving
+   meta = with lib; {
