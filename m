@@ -1,19 +1,15 @@
-From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xjadeo: 0.8.11 -> 0.8.12
-Date: Mon, 27 Feb 2023 04:45:52 +0000
-Message-ID: <218283.r1314892969@nixpkgs.nixlore.dev>
-In-Reply-To: <218283@nixpkgs.nixlore.dev>
-References: <218283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.cnvkit: 0.9.9 -> 0.9.10
+Date: Mon, 27 Feb 2023 05:18:40 +0000
+Message-ID: <218458.merged.1677475120@nixpkgs.nixlore.dev>
+In-Reply-To: <218458@nixpkgs.nixlore.dev>
+References: <218458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218283#pullrequestreview-1314892969
-X-GitHub-Login: mitchmindtree
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218458
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-utACK
-
-Reviewed-by: mitchmindtree <mitchmindtree@users.noreply.github.com>
+Merged into master as 6d7093e9eb29d6b524cb67ee2692a653084a94a1.
