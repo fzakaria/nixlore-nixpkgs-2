@@ -1,15 +1,15 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.3.10.1
-Date: Fri, 24 Feb 2023 20:38:59 +0000
-Message-ID: <190730.closed.1677271139@nixpkgs.nixlore.dev>
-In-Reply-To: <190730@nixpkgs.nixlore.dev>
-References: <190730@nixpkgs.nixlore.dev>
+Subject: Re: libuv test fail on `aarch64-linux` and `riscv64-linux`
+Date: Mon, 27 Feb 2023 19:35:49 +0000
+Message-ID: <190807.c1446946276@nixpkgs.nixlore.dev>
+In-Reply-To: <190807@nixpkgs.nixlore.dev>
+References: <190807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190730
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190807#issuecomment-1446946276
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://nixpk.gs/pr-tracker.html?pr=211896 its in nixos-unstable now
