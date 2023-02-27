@@ -1,83 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octosuite: init at 3.1.0
-Date: Mon, 27 Feb 2023 21:47:02 +0000
-Message-ID: <218683.patch.8e149942c774@nixpkgs.nixlore.dev>
-In-Reply-To: <218683@nixpkgs.nixlore.dev>
-References: <218683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] orc: fix build with gcc12 on aarch64-linux
+Date: Mon, 27 Feb 2023 21:47:39 +0000
+Message-ID: <218684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218683/commits/8e149942c7740a146e0fb4e361f245f574b01d36
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218684
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/octosuite/default.nix | 44 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/tools/security/octosuite/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/security/octosuite/default.nix b/pkgs/tools/security/octosuite/default.nix
-new file mode 100644
-index 000000000000..88b29dce721c
---- /dev/null
-+++ b/pkgs/tools/security/octosuite/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "octosuite";
-+  version = "3.1.0";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "bellingcat";
-+    repo = "octosuite";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-C73txVtyWTcIrJSApBy4uIKDcuUq0HZrGM6dqDVLkKY=";
-+  };
-+
-+  postPatch = ''
-+    # pyreadline3 is Windows-only
-+    substituteInPlace setup.py \
-+      --replace ', "pyreadline3"' ""
-+  '';
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    psutil
-+    requests
-+    rich
-+  ];
-+
-+  pythonImportsCheck = [
-+    "octosuite"
-+  ];
-+
-+  # Project has no tests
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Advanced Github OSINT framework";
-+    homepage = "https://github.com/bellingcat/octosuite";
-+    changelog = "https://github.com/bellingcat/octosuite/releases/tag/${version}";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2a59307ce294..d40cc94ae66a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -622,6 +622,8 @@ with pkgs;
- 
-   erosmb = callPackage ../tools/security/erosmb { };
- 
-+  octosuite = callPackage ../tools/security/octosuite { };
-+
-   octosql = callPackage ../tools/misc/octosql { };
- 
-   onesixtyone = callPackage ../tools/security/onesixtyone {};
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218684
+base-commit: 3a3d4c8bd2e5bb952f4abc556f9c4d366575c9f8
