@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "evenbrenden" <evenbrenden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.django-cacheops: 6.1 -> 6.2
-Date: Mon, 27 Feb 2023 07:20:47 +0000
-Message-ID: <218470.merged.1677482447@nixpkgs.nixlore.dev>
-In-Reply-To: <218470@nixpkgs.nixlore.dev>
-References: <218470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jotta-cli: 0.14.60923 -> 0.15.75988
+Date: Mon, 27 Feb 2023 07:24:27 +0000
+Message-ID: <218278.r1315019609@nixpkgs.nixlore.dev>
+In-Reply-To: <218278@nixpkgs.nixlore.dev>
+References: <218278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218470
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218278#pullrequestreview-1315019609
+X-GitHub-Login: evenbrenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 308b07dd1044c3e19fc5510d86f31f706b9f2b5b.
+Approved.
+
+Reviewed-by: evenbrenden <evenbrenden@users.noreply.github.com>
