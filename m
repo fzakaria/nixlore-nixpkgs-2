@@ -1,17 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "wozeparrot" <wozeparrot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dnspython: fix tests (again)
-Date: Mon, 27 Feb 2023 20:27:14 +0000
-Message-ID: <218662.r1316379412@nixpkgs.nixlore.dev>
-In-Reply-To: <218662@nixpkgs.nixlore.dev>
-References: <218662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] game-rs: init at 0.1.3
+Date: Mon, 27 Feb 2023 20:28:45 +0000
+Message-ID: <218590.rc1119275813@nixpkgs.nixlore.dev>
+In-Reply-To: <218590.rc1119255879@nixpkgs.nixlore.dev>
+References: <218590@nixpkgs.nixlore.dev> <218590.rc1119255879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218662#pullrequestreview-1316379412
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590#discussion_r1119275813
+X-GitHub-Login: wozeparrot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -762,6 +762,12 @@
+> [...]
+>      name = "Andrew Marshall";
+>    };
+> +  amanse = {
+> +    email = "amansetiarjp@gmail.com";
+> +    github = "amanse";
+> +    githubId = 13214574;
+> +    name = "Aman Setia";
+> +  };
 
-Reviewed-by: gador <gador@users.noreply.github.com>
+same pr is fine.
