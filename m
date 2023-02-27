@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Soliprem" <Soliprem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-verge: init at 1.2.3
-Date: Mon, 27 Feb 2023 07:34:06 +0000
-Message-ID: <216311.c1445840356@nixpkgs.nixlore.dev>
-In-Reply-To: <216311@nixpkgs.nixlore.dev>
-References: <216311@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Muse Sounds Manager
+Date: Mon, 27 Feb 2023 09:24:20 +0000
+Message-ID: <216432.c1445979930@nixpkgs.nixlore.dev>
+In-Reply-To: <216432@nixpkgs.nixlore.dev>
+References: <216432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216311#issuecomment-1445840356
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216432#issuecomment-1445979930
+X-GitHub-Login: Soliprem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/849
+I second this, but I don't know how to write a nixos package at all. I'll add, though, that if installing in /srv is a problem, that directory can be  changed (potentially by default, but not having it installed I can't check which file would have to be edited
