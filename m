@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonmail-bridge: 2.3.0 -> 3.0.18
-Date: Mon, 27 Feb 2023 22:57:12 +0000
-Message-ID: <218025.merged.1677538632@nixpkgs.nixlore.dev>
-In-Reply-To: <218025@nixpkgs.nixlore.dev>
-References: <218025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sketchybar: 2.13.2 -> 2.14.1
+Date: Mon, 27 Feb 2023 23:20:14 +0000
+Message-ID: <217854.merged.1677540014@nixpkgs.nixlore.dev>
+In-Reply-To: <217854@nixpkgs.nixlore.dev>
+References: <217854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218025
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217854
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be55739ebb4f08f486639d74ab540a194a1e8469.
+Merged into master as b83895e608e519947c4ceea771de09c0a5ebea9a.
