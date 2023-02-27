@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.yalexs-ble: 2.0.3 -> 2.0.4
-Date: Mon, 27 Feb 2023 06:27:35 +0000
-Message-ID: <218527.merged.1677479255@nixpkgs.nixlore.dev>
-In-Reply-To: <218527@nixpkgs.nixlore.dev>
-References: <218527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update/1password 8100 8101 19
+Date: Mon, 27 Feb 2023 06:28:04 +0000
+Message-ID: <218526.r1314965784@nixpkgs.nixlore.dev>
+In-Reply-To: <218526@nixpkgs.nixlore.dev>
+References: <218526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218526#pullrequestreview-1314965784
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d9cf6099295540069260084c56ea8587ae4be38.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
