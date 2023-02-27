@@ -1,52 +1,48 @@
-From: "ezdac" <ezdac@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: darwin.builder: polkit now accesses guarded `system.stateVersion` attribute
-Date: Mon, 27 Feb 2023 17:41:21 +0000
-Message-ID: <218654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [22.11] gogs: 0.12.10 -> 0.12.11
+Date: Mon, 27 Feb 2023 17:45:41 +0000
+Message-ID: <218655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218654
-X-GitHub-Login: ezdac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218655
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-The PR #207958 introduced access-guard of the `stateVersion` attribute for the `darwin.builder`.
-Since 2265160fc0b4cc9a38b392ec3b3a3fe18c2e5413 polkit now accesses this attribute, while the darwin.builder actively enables and relies on polkit.
-Throwing the error on `stateVersion` access renders the darwin.builder unusable.
+Fixes CVE-2022-32174 and CVE-2022-2024
 
-The options to fix this:
-  - roll back the the `stateVersion` access guard and hardcode the stateVersion to `"23.05"`
-  - evaluate whether the polkit changes are really necessary
-  - not use polkit (sounds unreasonable)
-  
+https://github.com/gogs/gogs/releases/tag/v0.12.11
 
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix run nixpkgs#darwin.builder`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- x ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Expected behavior
-The darwin.builder should run without throwing the error.
+Result of `nixpkgs-review pr 218655` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
+  1 package built:
 
-### Notify maintainers
-@roberth 
-
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 21.6.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.12.0`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- gogs
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/218654
+GitHub: https://github.com/NixOS/nixpkgs/pull/218655
+base-commit: 02aa9854e20363b33932b5a9d4e87bc3c37ce820
