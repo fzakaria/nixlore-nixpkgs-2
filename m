@@ -1,49 +1,41 @@
-From: "Gabriella Gonzalez" <gabriella@mercury.com>
+From: "Hofer-Julian" <Hofer-Julian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dnspython: fix tests (again)
-Date: Mon, 27 Feb 2023 18:36:27 +0000
-Message-ID: <218662.patch.27e1ebd3888b@nixpkgs.nixlore.dev>
-In-Reply-To: <218662@nixpkgs.nixlore.dev>
-References: <218662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nushell: use `--features=dataframe` by default
+Date: Mon, 27 Feb 2023 18:37:51 +0000
+Message-ID: <218663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218662/commits/27e1ebd3888b9fb2a81082d1011807be2c0b8d9b
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218663
+X-GitHub-Login: Hofer-Julian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is essentially the same fix as #161740, except not just for macOS.
+###### Description of changes
 
-The `dnspython` build was failing on Linux with a certificate
-verification failure just like in #161740:
+The feature "extra" doesn't do anything anymore:
+https://github.com/nushell/nushell/blob/ba5258d7165423b360edf1747d0ffec00052db13/Cargo.toml#L111
 
-```ShellSession
-$ nix build nixpkgs#python3Packages.dnspython --rebuild
-error: builder for '/nix/store/c1v553fzq3yybsd0lm398qf87jmy47qd-python3.10-dnspython-2.3.0.drv' failed with exit code 1;
-       last 10 log lines:
-       >
-       > /nix/store/iw1vmh509hcbby8dbpsaanbri4zsq7dj-python3-3.10.10/lib/python3.10/ssl.py:1342: SSLCertVerificationError
-…
-```
+###### Things done
 
-… and this change fixes that build failure.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/dnspython/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dnspython/default.nix b/pkgs/development/python-modules/dnspython/default.nix
-index 30a220fd6da8..01e3dd2cb55e 100644
---- a/pkgs/development/python-modules/dnspython/default.nix
-+++ b/pkgs/development/python-modules/dnspython/default.nix
-@@ -64,10 +64,8 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
--  ] ++ passthru.optional-dependencies.DNSSEC
--  ++ lib.optionals stdenv.isDarwin [
-     cacert
--  ];
-+  ] ++ passthru.optional-dependencies.DNSSEC;
- 
-   disabledTests = [
-     # dns.exception.SyntaxError: protocol not found
+GitHub: https://github.com/NixOS/nixpkgs/pull/218663
+base-commit: f43347d8a364c930d831cd7cddda303862c2c2cd
