@@ -1,31 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kb: init at 0.1.7
-Date: Mon, 27 Feb 2023 01:15:04 +0000
-Message-ID: <218509.rc1118193752@nixpkgs.nixlore.dev>
-In-Reply-To: <218509.patch.d2b3adf3bc07@nixpkgs.nixlore.dev>
-References: <218509@nixpkgs.nixlore.dev> <218509.patch.d2b3adf3bc07@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mne-python: 1.3.0 -> 1.3.1
+Date: Mon, 27 Feb 2023 01:18:28 +0000
+Message-ID: <218510.r1314778639@nixpkgs.nixlore.dev>
+In-Reply-To: <218510@nixpkgs.nixlore.dev>
+References: <218510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218509#discussion_r1118193752
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218510#pullrequestreview-1314778639
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/kb/default.nix b/pkgs/tools/misc/kb/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  propagatedBuildInputs = with python3Packages; [
-> +    colored
-> +    toml
-> +    attrs
-> +    gitpython
-> +  ];
-> +
-> +  nativeCheckInputs = [ python3Packages.pytest ];
+Approved.
 
-```suggestion
-  nativeCheckInputs = with python3.pkgs; [
-    pytestCheckHook
-  ];
-```
+LGTM; nixpkgs-review happy on x86_64 NixOS.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
