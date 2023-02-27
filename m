@@ -1,30 +1,54 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cloudflared: add changelog to meta
-Date: Mon, 27 Feb 2023 19:50:02 +0000
-Message-ID: <218668.patch.a5e6496517ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cloudflared: equalize
+Date: Mon, 27 Feb 2023 19:50:03 +0000
+Message-ID: <218668.patch.f0a620bd289b@nixpkgs.nixlore.dev>
 In-Reply-To: <218668@nixpkgs.nixlore.dev>
 References: <218668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218668/commits/a5e6496517ba0b13f57493aa118b8ae7ce96336e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218668/commits/f0a620bd289bfb6c848835f11a8f0a1353873909
 X-GitHub-Login: piperswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cloudflared/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../networking/cloudflared/default.nix           | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cloudflared/default.nix b/pkgs/applications/networking/cloudflared/default.nix
-index d17acc7fdb46..684451664ac9 100644
+index 684451664ac9..88876e9f98ff 100644
 --- a/pkgs/applications/networking/cloudflared/default.nix
 +++ b/pkgs/applications/networking/cloudflared/default.nix
-@@ -65,6 +65,7 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "Cloudflare Tunnel daemon, Cloudflare Access toolkit, and DNS-over-HTTPS client";
-     homepage = "https://www.cloudflare.com/products/tunnel";
-+    changelog = "https://github.com/cloudflare/cloudflared/releases/tag/${version}";
-     license = licenses.asl20;
-     platforms = platforms.unix ++ platforms.windows;
-     maintainers = with maintainers; [ bbigras enorris thoughtpolice piperswe ];
+@@ -1,4 +1,9 @@
+-{ lib, buildGoModule, fetchFromGitHub, stdenv, callPackage }:
++{ lib
++, stdenv
++, buildGoModule
++, fetchFromGitHub
++, callPackage
++}:
+ 
+ buildGoModule rec {
+   pname = "cloudflared";
+@@ -7,13 +12,18 @@ buildGoModule rec {
+   src = fetchFromGitHub {
+     owner = "cloudflare";
+     repo = "cloudflared";
+-    rev = version;
++    rev = "refs/tags/${version}";
+     hash = "sha256-qZ3h8KZLGSH+sqUs0wof5arKvcps1DdqBnT+coWEiys=";
+   };
+ 
+   vendorSha256 = null;
+ 
+-  ldflags = [ "-s" "-w" "-X main.Version=${version}" "-X github.com/cloudflare/cloudflared/cmd/cloudflared/updater.BuiltForPackageManager=nixpkgs" ];
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.Version=${version}"
++    "-X github.com/cloudflare/cloudflared/cmd/cloudflared/updater.BuiltForPackageManager=nixpkgs"
++  ];
+ 
+   preCheck = ''
+     # Workaround for: sshgen_test.go:74: mkdir /homeless-shelter/.cloudflared: no such file or directory
