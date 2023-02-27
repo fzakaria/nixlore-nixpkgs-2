@@ -1,43 +1,47 @@
-From: "cpu" <cpu@users.noreply.github.com>
+From: "Daniel McCarney" <daniel@binaryparadox.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blightmud: 5.0.0 -> 5.1.0
-Date: Mon, 27 Feb 2023 16:58:40 +0000
-Message-ID: <218645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blightmud: 5.0.0 -> 5.1.0
+Date: Mon, 27 Feb 2023 16:58:41 +0000
+Message-ID: <218645.patch.50800cbe94a0@nixpkgs.nixlore.dev>
+In-Reply-To: <218645@nixpkgs.nixlore.dev>
+References: <218645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218645/commits/50800cbe94a065e3f152e7901d294d66f64985ff
 X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Updates Blightmud from v5.0.0 to v5.1.0.
 
-###### Description of changes
+See the upstream release notes[0] for more information.
 
-Updates [Blightmud](https://github.com/Blightmud/Blightmud/) from v5.0.0 to v5.1.0.
-
-See the upstream [release notes](https://github.com/Blightmud/Blightmud/releases/tag/v5.1.0) for more information.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[0]: https://github.com/Blightmud/Blightmud/releases/tag/v5.1.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218645
-base-commit: 67d85447ebebfee27d3ac24ec4336a94462b6fd4
+ pkgs/games/blightmud/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/blightmud/default.nix b/pkgs/games/blightmud/default.nix
+index cd37385585da..87eac661c890 100644
+--- a/pkgs/games/blightmud/default.nix
++++ b/pkgs/games/blightmud/default.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "blightmud";
+-  version = "5.0.0";
++  version = "5.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-AGKlkNpNdyD2cJGs350/076Qd/8M/nmRAaHJyefFRgw=";
++    sha256 = "sha256-0cvMROnblt9c4d6Kbr5iY/Qobf3hOKIhWHvOVQONhO4=";
+   };
+ 
+-  cargoSha256 = "sha256-RI0J60DCspJ501VR3TpqD6pjzO6//Qq1NgQb45d32ks=";
++  cargoSha256 = "sha256-7jSuadpAZXtlYVw4/NBATTIAFO8M6I11FuxfGFQx51Y=";
+ 
+   buildFeatures = lib.optional withTTS "tts";
+ 
