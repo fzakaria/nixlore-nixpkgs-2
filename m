@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell.compiler.ghcHEAD: 9.7.20221224 -> 9.7.20230217
-Date: Mon, 27 Feb 2023 17:45:44 +0000
-Message-ID: <217168.c1446769134@nixpkgs.nixlore.dev>
-In-Reply-To: <217168@nixpkgs.nixlore.dev>
-References: <217168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab-runner: do not pull in Docker if gitlab-runner-clear-docker-cache is disabled
+Date: Mon, 27 Feb 2023 21:24:14 +0000
+Message-ID: <217190.merged.1677533054@nixpkgs.nixlore.dev>
+In-Reply-To: <217190@nixpkgs.nixlore.dev>
+References: <217190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217168#issuecomment-1446769134
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217190
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the lib tests!
+Merged into master as 2af041ab44ce4b8c10b015ff3674c0852d193a75.
