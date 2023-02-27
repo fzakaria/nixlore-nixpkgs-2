@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert systemd-coredump and polkit static GIDs
-Date: Mon, 27 Feb 2023 18:10:25 +0000
-Message-ID: <218365.c1446812563@nixpkgs.nixlore.dev>
-In-Reply-To: <218365@nixpkgs.nixlore.dev>
-References: <218365@nixpkgs.nixlore.dev>
+Subject: Re: OnlyOffice do not launch due to GLIBCXX not found.
+Date: Mon, 27 Feb 2023 18:23:13 +0000
+Message-ID: <218238.c1446837472@nixpkgs.nixlore.dev>
+In-Reply-To: <218238@nixpkgs.nixlore.dev>
+References: <218238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218365#issuecomment-1446812563
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218238#issuecomment-1446837472
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cf #218654, the stateVersion checks breaks darwin things
+The first bad commit is cb5727323607dd9cc1fa12a8147ce21389df6599
