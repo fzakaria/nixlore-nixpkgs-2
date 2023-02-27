@@ -1,26 +1,25 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mpv: enable swift support
-Date: Mon, 27 Feb 2023 18:35:03 +0000
-Message-ID: <214944.rc1119142414@nixpkgs.nixlore.dev>
-In-Reply-To: <214944.patch.8a28ae851dee@nixpkgs.nixlore.dev>
-References: <214944@nixpkgs.nixlore.dev> <214944.patch.8a28ae851dee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sunshine: 0.16.0 -> 0.18.4
+Date: Mon, 27 Feb 2023 23:29:27 +0000
+Message-ID: <214799.rc1119420502@nixpkgs.nixlore.dev>
+In-Reply-To: <214799.patch.34b27d45c174@nixpkgs.nixlore.dev>
+References: <214799@nixpkgs.nixlore.dev> <214799.patch.34b27d45c174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214944#discussion_r1119142414
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214799#discussion_r1119420502
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-> @@ -99,6 +99,11 @@ in stdenv.mkDerivation (self: {
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -39142,7 +39144,10 @@ with pkgs;
 >  
->    NIX_LDFLAGS = lib.optionalString x11Support "-lX11 -lXext ";
+>    stayrtr = callPackage ../servers/stayrtr {};
 >  
-> +  preConfigure = lib.optionalString swiftSupport ''
-> +    # Ensure we reference 'lib' (not 'out') of Swift.
-> +    export SWIFT_LIB_DYNAMIC=${swift.swift.lib}/lib/swift/macosx
+> -  sunshine = callPackage ../servers/sunshine {};
+> +  sunshine = callPackage ../servers/sunshine {
+> +    ffmpeg_5-full = ffmpeg_5-full.override { nv-codec-headers = nv-codec-headers-11; };
+> +    libcbs = callPackage ../servers/sunshine/libcbs.nix { };
 
-```suggestion
-    export SWIFT_LIB_DYNAMIC=${lib.getLib swift.swift}/lib/swift/macosx
-```
+We should make this accessible to all packages or move it into the sunshine file.
