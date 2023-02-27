@@ -1,30 +1,17 @@
-From: "Zaechus" <Zaechus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meek: init at 0.37.0
-Date: Thu, 16 Feb 2023 19:45:49 +0000
-Message-ID: <156576.r1302168410@nixpkgs.nixlore.dev>
-In-Reply-To: <156576@nixpkgs.nixlore.dev>
-References: <156576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] opentracker: add overridable build flags
+Date: Mon, 27 Feb 2023 10:32:08 +0000
+Message-ID: <156795.c1446080142@nixpkgs.nixlore.dev>
+In-Reply-To: <156795@nixpkgs.nixlore.dev>
+References: <156795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156576#pullrequestreview-1302168410
-X-GitHub-Login: Zaechus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156795#issuecomment-1446080142
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails to build with:
-```
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking sources
-unpacking source archive /nix/store/szbhrs0lhi5anylymyphqmcvgg9dazsb-meek
-source root is meek
-@nix { "action": "setPhase", "phase": "patchPhase" }
-patching sources
-@nix { "action": "setPhase", "phase": "configurePhase" }
-configuring
-@nix { "action": "setPhase", "phase": "buildPhase" }
-building
-Building subPackage ./appengine
-appengine/reflect.go:12:2: cannot find package
-appengine/reflect.go:13:2: cannot find package
-```
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1879
