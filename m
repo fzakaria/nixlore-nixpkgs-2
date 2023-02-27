@@ -1,42 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python3Packages.ripe-atlas-cousteau: 1.5.1 -> 2.0.0
-Date: Mon, 27 Feb 2023 13:36:39 +0000
-Message-ID: <218614.patch.2ec790b50328@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python3Packages.riscof: 1.25.2 -> 1.25.3
+Date: Mon, 27 Feb 2023 13:36:40 +0000
+Message-ID: <218614.patch.8a3f759579da@nixpkgs.nixlore.dev>
 In-Reply-To: <218614@nixpkgs.nixlore.dev>
 References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/2ec790b503280ee55e4f1bd6e6c3e5c661b986cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/8a3f759579da2d4cc6f4522bd04e526157cf254b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ripe-atlas-cousteau/default.nix          | 6 +++---
+ pkgs/development/python-modules/riscof/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ripe-atlas-cousteau/default.nix b/pkgs/development/python-modules/ripe-atlas-cousteau/default.nix
-index 639d2637f80a..73ee2abda8d1 100644
---- a/pkgs/development/python-modules/ripe-atlas-cousteau/default.nix
-+++ b/pkgs/development/python-modules/ripe-atlas-cousteau/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/riscof/default.nix b/pkgs/development/python-modules/riscof/default.nix
+index 52dce6a15090..d774e0ed3e8a 100644
+--- a/pkgs/development/python-modules/riscof/default.nix
++++ b/pkgs/development/python-modules/riscof/default.nix
+@@ -9,13 +9,13 @@
  
  buildPythonPackage rec {
-   pname = "ripe-atlas-cousteau";
--  version = "1.5.1";
-+  version = "2.0.0";
-   format = "setuptools";
+   pname = "riscof";
+-  version = "1.25.2";
++  version = "1.25.3";
  
- 
-@@ -20,8 +20,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "RIPE-NCC";
+     owner = "riscv-software-src";
      repo = pname;
--    rev = "v${version}";
--    hash = "sha256-EHZt9Po/1wDwDacXUCVGcuVSOwcIkPCT2JCKGchu8G4=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-z8ZXOiCVYughrbmXfnwtks7NPmYpII2BA0+8mr1cdSQ=";
+-    rev = "1.25.2";
+-    hash = "sha256-6jiKBGj4NN038/qq3ze+L0MYpQEEaN5xt4CTWu0i4qs=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-ToI2xI0fvnDR+hJ++T4ss5X3gc4G6Cj1uJHx0m2X7GY=";
    };
  
-   postPatch = ''
+   postPatch = "substituteInPlace riscof/requirements.txt --replace 'GitPython==3.1.17' GitPython";
