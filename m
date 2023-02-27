@@ -1,41 +1,125 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.transip: remove
-Date: Mon, 27 Feb 2023 13:37:10 +0000
-Message-ID: <218615@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python3Packages.SQLAlchemy: 1.4.46 -> 2.0.4
+Date: Mon, 27 Feb 2023 13:37:11 +0000
+Message-ID: <218614.patch.de884ab68f1d@nixpkgs.nixlore.dev>
+In-Reply-To: <218614@nixpkgs.nixlore.dev>
+References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218615
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/de884ab68f1ddaa81e4788ac6285ff09b1f27fab
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- TransIP SOAP V5 API was marked as deprecated
-- no longer maintained https://github.com/benkonrath/transip-api/issues/65#issuecomment-1158884743
+https://www.sqlalchemy.org/blog/2023/01/26/sqlalchemy-2.0.0-released/
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Migrate to pyproject format with setuptools.
+- Prune support for python older than 3.8.
+- Run tests in parallel
+- Don't run mypy or profiling tests, reducing build time significantly
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218615
-base-commit: 4fa6026eaab69736d7bbcabc78ef41dbaed17e25
+ .../python-modules/sqlalchemy/default.nix     | 31 +++++++++++--------
+ 1 file changed, 18 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
+index f378437b4723..47ce2d42d94f 100644
+--- a/pkgs/development/python-modules/sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy/default.nix
+@@ -7,10 +7,10 @@
+ 
+ # build
+ , cython
++, setuptools
+ 
+ # propagates
+ , greenlet
+-, importlib-metadata
+ , typing-extensions
+ 
+ # optionals
+@@ -22,7 +22,7 @@
+ , mypy
+ , mysql-connector
+ , mysqlclient
+-# TODO: oracledb
++, oracledb
+ , pg8000
+ , psycopg
+ , psycopg2
+@@ -34,28 +34,31 @@
+ 
+ # tests
+ , mock
++, pytest-xdist
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "SQLAlchemy";
+-  version = "1.4.46";
++  version = "2.0.4";
++  format = "pyproject";
++
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-aRO4JH2KKS74MVFipRkx4rQM6RaB8bbxj2lwRSAMSjA=";
++    hash = "sha256-laGOGmryEU29nuTxaK0zBw1jF+Ebr6KNmDzHtYX+kAs=";
+   };
+ 
+-  nativeBuildInputs = lib.optionals (!isPyPy) [
++  nativeBuildInputs =[
++    setuptools
++  ] ++ lib.optionals (!isPyPy) [
+     cython
+   ];
+ 
+   propagatedBuildInputs = [
+     greenlet
+     typing-extensions
+-  ] ++ lib.optionals (pythonOlder "3.8") [
+-    importlib-metadata
+   ];
+ 
+   passthru.optional-dependencies = rec {
+@@ -63,7 +66,7 @@ buildPythonPackage rec {
+       greenlet
+     ];
+     mypy = [
+-      #mypy
++      mypy
+     ];
+     mssql = [
+       pyodbc
+@@ -87,7 +90,7 @@ buildPythonPackage rec {
+       cx_oracle
+     ];
+     oracle_oracledb = [
+-      # TODO: oracledb
++      oracledb
+     ];
+     postgresql = [
+       psycopg2
+@@ -126,14 +129,16 @@ buildPythonPackage rec {
+   };
+ 
+   nativeCheckInputs = [
++    pytest-xdist
+     pytestCheckHook
+     mock
+   ];
+ 
+-  # disable mem-usage tests on mac, has trouble serializing pickle files
+-  disabledTests = lib.optionals stdenv.isDarwin [
+-    "MemUsageWBackendTest"
+-    "MemUsageTest"
++  disabledTestPaths = [
++    # typing correctness, not interesting
++    "test/ext/mypy"
++    # slow and high memory usage, not interesting
++    "test/aaa_profiling"
+   ];
+ 
+   meta = with lib; {
