@@ -1,50 +1,30 @@
-From: "Piper McCorkle" <contact@piperswe.me>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cloudflared: 2023.2.1 -> 2023.2.2
-Date: Mon, 27 Feb 2023 19:50:01 +0000
-Message-ID: <218668.patch.8435101b6402@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cloudflared: add changelog to meta
+Date: Mon, 27 Feb 2023 19:50:02 +0000
+Message-ID: <218668.patch.a5e6496517ba@nixpkgs.nixlore.dev>
 In-Reply-To: <218668@nixpkgs.nixlore.dev>
 References: <218668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218668/commits/8435101b6402b57bd29695d9fffa6afef3734fc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218668/commits/a5e6496517ba0b13f57493aa118b8ae7ce96336e
 X-GitHub-Login: piperswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cloudflared/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/applications/networking/cloudflared/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/networking/cloudflared/default.nix b/pkgs/applications/networking/cloudflared/default.nix
-index 518a44232960..d17acc7fdb46 100644
+index d17acc7fdb46..684451664ac9 100644
 --- a/pkgs/applications/networking/cloudflared/default.nix
 +++ b/pkgs/applications/networking/cloudflared/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "cloudflared";
--  version = "2023.2.1";
-+  version = "2023.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = "cloudflared";
-     rev = version;
--    hash = "sha256-vhcz/uk1sBt7XytXQYcPreoPfNz7fdPVE+j+FTH7tPc=";
-+    hash = "sha256-qZ3h8KZLGSH+sqUs0wof5arKvcps1DdqBnT+coWEiys=";
-   };
- 
-   vendorSha256 = null;
-@@ -52,11 +52,6 @@ buildGoModule rec {
-     substituteInPlace "ingress/icmp_posix_test.go" \
-       --replace "TestReuseFunnel" "SkipReuseFunnel"
- 
--    # Workaround for: supervisor_test.go:49:
--    #   Expected nil, but got: Could not lookup srv records on _us-v2-origintunneld._tcp.argotunnel.com: lookup _us-v2-origintunneld._tcp.argotunnel.com on [::1]:53: read udp [::1]:49342->[::1]:53: read: connection refused
--    substituteInPlace "supervisor/supervisor_test.go" \
--      --replace "Test_Initialize_Same_Protocol" "Skip_Initialize_Same_Protocol"
--
-     # Workaround for: manager_test.go:197:
-     #   Should be false
-     substituteInPlace "datagramsession/manager_test.go" \
+@@ -65,6 +65,7 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "Cloudflare Tunnel daemon, Cloudflare Access toolkit, and DNS-over-HTTPS client";
+     homepage = "https://www.cloudflare.com/products/tunnel";
++    changelog = "https://github.com/cloudflare/cloudflared/releases/tag/${version}";
+     license = licenses.asl20;
+     platforms = platforms.unix ++ platforms.windows;
+     maintainers = with maintainers; [ bbigras enorris thoughtpolice piperswe ];
