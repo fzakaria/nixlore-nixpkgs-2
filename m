@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.11] harfbuzz: add patch for CVE-2023-25193
-Date: Sun, 26 Feb 2023 14:57:32 +0000
-Message-ID: <216513.c1445382142@nixpkgs.nixlore.dev>
-In-Reply-To: <216513@nixpkgs.nixlore.dev>
-References: <216513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiohttp: 3.8.3 -> 3.8.4
+Date: Mon, 27 Feb 2023 00:59:32 +0000
+Message-ID: <216113.c1445527886@nixpkgs.nixlore.dev>
+In-Reply-To: <216113@nixpkgs.nixlore.dev>
+References: <216113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216513#issuecomment-1445382142
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216113#issuecomment-1445527886
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![noto-sans-duployan-lookback-limit-256](https://user-images.githubusercontent.com/807447/221418192-4ec539b6-213a-4a0c-8af5-69d9e51c0abc.png)
-
-Seems to work for me with this patch's limit of 256.
+I'm taking this anyway, the DeprecationWarning is likely a result of the latest python update. I'll disable the tests, I don't expect regressions.
