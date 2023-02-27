@@ -1,21 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ofek-ts" <ofek-ts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.holidays: 0.18 -> 0.20
-Date: Mon, 27 Feb 2023 10:19:57 +0000
-Message-ID: <218586.c1446063642@nixpkgs.nixlore.dev>
-In-Reply-To: <218586@nixpkgs.nixlore.dev>
-References: <218586@nixpkgs.nixlore.dev>
+Subject: Akeyless CLI package
+Date: Mon, 27 Feb 2023 10:20:36 +0000
+Message-ID: <218588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218586#issuecomment-1446063642
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218588
+X-GitHub-Login: ofek-ts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218586` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  3 packages built:
+Akeyless is a SaaS-based secret management platform, and to interact with it, there is a CLI called Akeyless CLI.
 
-- home-assistant-component-tests.workday
-- python310Packages.holidays
-- python311Packages.holidays
+**Metadata**
+
+* homepage URL: https://www.akeyless.io
+* source URL: https://docs.akeyless.io/docs/cli
+* license: not sure, I think unfree
+* platforms: linux, drawin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/218588
