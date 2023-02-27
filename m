@@ -1,36 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python3Packages.saneyaml: 0.5.2 -> 0.6.0
-Date: Mon, 27 Feb 2023 13:36:45 +0000
-Message-ID: <218614.patch.5c88b821e829@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.scancode-toolkit: 31.2.3 -> 31.2.4
+Date: Mon, 27 Feb 2023 13:36:46 +0000
+Message-ID: <218614.patch.2b37b92a0668@nixpkgs.nixlore.dev>
 In-Reply-To: <218614@nixpkgs.nixlore.dev>
 References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/5c88b821e829abd1cb176e6c81e409e7c32acc21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/2b37b92a066832abe2aa1c68ff650cf204864f65
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/saneyaml/default.nix | 4 ++--
+ pkgs/development/python-modules/scancode-toolkit/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/saneyaml/default.nix b/pkgs/development/python-modules/saneyaml/default.nix
-index 2290f40a6434..6b77d44c6773 100644
---- a/pkgs/development/python-modules/saneyaml/default.nix
-+++ b/pkgs/development/python-modules/saneyaml/default.nix
-@@ -7,11 +7,11 @@
- }:
+diff --git a/pkgs/development/python-modules/scancode-toolkit/default.nix b/pkgs/development/python-modules/scancode-toolkit/default.nix
+index 773d945f3a8c..fb2194e963c1 100644
+--- a/pkgs/development/python-modules/scancode-toolkit/default.nix
++++ b/pkgs/development/python-modules/scancode-toolkit/default.nix
+@@ -60,13 +60,13 @@
+ 
  buildPythonPackage rec {
-   pname = "saneyaml";
--  version = "0.5.2";
-+  version = "0.6.0";
+   pname = "scancode-toolkit";
+-  version = "31.2.3";
++  version = "31.2.4";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d6074f1959041342ab41d74a6f904720ffbcf63c94467858e0e22e17e3c43d41";
-+    sha256 = "sha256-sjCfeDZiPNbbkyV067xD4/ZcdD52NReeZL7ssNFibkQ=";
+-    hash = "sha256-+5zYYpH8EyHPruX9LDWzeVPny7VoFiARb4+32FXMxUc=";
++    hash = "sha256-08C3T4CoQm/6s8ERbq/m1t513zYuzVJoexlRkCvv3UY=";
    };
  
    dontConfigure = true;
