@@ -1,25 +1,24 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mesa_23: init at 23.0.1
-Date: Mon, 27 Feb 2023 11:47:47 +0000
-Message-ID: <217883.rc1118633825@nixpkgs.nixlore.dev>
-In-Reply-To: <217883.rc1118616639@nixpkgs.nixlore.dev>
-References: <217883@nixpkgs.nixlore.dev> <217883.rc1118616639@nixpkgs.nixlore.dev>
+Subject: Re: docs: Questions about maintaining CUDA-related packaging
+Date: Mon, 27 Feb 2023 12:17:53 +0000
+Message-ID: <217780.c1446229402@nixpkgs.nixlore.dev>
+In-Reply-To: <217780@nixpkgs.nixlore.dev>
+References: <217780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217883#discussion_r1118633825
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217780#issuecomment-1446229402
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -22225,12 +22225,15 @@ with pkgs;
->    # Default libGLU
->    libGLU = mesa_glu;
->  
-> -  mesa = callPackage ../development/libraries/mesa {
-> -    llvmPackages = llvmPackages_15;
-> -    stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
-> +  mesa_22 = darwin.apple_sdk_11_0.callPackage ../development/libraries/mesa/22.nix {
+> On multi-output derivations
+>
+>    Where do static libraries go? 
 
-It's a no-op on non-Darwin platforms.
+Ideally, we would like static libraries to go into separate outputs.
+Use-case: a downstream package links against a shared library, its output is part of the runtime closure, but we don't need any static `.a` libraries at runtime. In case of `cudaPackages` this means gigabytes of useless extra weight, particularly bad for docker and singularity images built with Nix.
+
+An annoying detail: when we splitting static libraries out in `cudaPackages`, we might find we need `symlinkJoin` more often because of build-scripts that expect "everything to be in one directory"
+
+EDIT: Tracking in https://github.com/NixOS/nixpkgs/issues/224533
