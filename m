@@ -1,23 +1,15 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] magma: init 2.7.1; migrate to cudaPackages
-Date: Mon, 27 Feb 2023 21:32:18 +0000
-Message-ID: <217410.c1447124738@nixpkgs.nixlore.dev>
+Date: Mon, 27 Feb 2023 22:06:19 +0000
+Message-ID: <217410.merged.1677535579@nixpkgs.nixlore.dev>
 In-Reply-To: <217410@nixpkgs.nixlore.dev>
 References: <217410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217410#issuecomment-1447124738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217410
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217410` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- magma (magma-cuda ,magma_2_7_1)
-- magma-hip
-- magma_2_6_2
-- python310Packages.torchWithCuda
-- python310Packages.torchWithRocm
+Merged into master as 831d312916dec79f648f773dbd68a43bc8e105e8.
