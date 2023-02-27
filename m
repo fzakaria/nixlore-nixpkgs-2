@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "alan-strohm" <alan-strohm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages: update the default 11.7 -> 11.8
-Date: Sat, 25 Feb 2023 17:19:04 +0000
-Message-ID: <200435.closed.1677345544@nixpkgs.nixlore.dev>
-In-Reply-To: <200435@nixpkgs.nixlore.dev>
-References: <200435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/proxmox-lxc: add an option to set the fileName for the tarball
+Date: Mon, 27 Feb 2023 00:30:43 +0000
+Message-ID: <200325.closed.1677457843@nixpkgs.nixlore.dev>
+In-Reply-To: <200325@nixpkgs.nixlore.dev>
+References: <200325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200435
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200325
+X-GitHub-Login: alan-strohm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
