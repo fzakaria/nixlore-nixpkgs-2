@@ -1,61 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python3Packages.requests_ntlm: 1.1.0 -> 1.2.0
-Date: Mon, 27 Feb 2023 13:36:36 +0000
-Message-ID: <218614.patch.a73c2ac9dc17@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.restview: 3.0.0 -> 3.0.1
+Date: Mon, 27 Feb 2023 13:36:37 +0000
+Message-ID: <218614.patch.420c70c38b86@nixpkgs.nixlore.dev>
 In-Reply-To: <218614@nixpkgs.nixlore.dev>
 References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/a73c2ac9dc17d2fd2ca02201b4d27e7769e7c0aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/420c70c38b86802a3c4d8f1c826698f500b21a8d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/requests_ntlm/default.nix  | 22 +++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/restview/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/requests_ntlm/default.nix b/pkgs/development/python-modules/requests_ntlm/default.nix
-index 2a34f73c0a7d..be615ccc63cc 100644
---- a/pkgs/development/python-modules/requests_ntlm/default.nix
-+++ b/pkgs/development/python-modules/requests_ntlm/default.nix
-@@ -1,20 +1,34 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, ntlm-auth
-+, setuptools
-+, cryptography
-+, pyspnego
- , requests
- }:
+diff --git a/pkgs/development/python-modules/restview/default.nix b/pkgs/development/python-modules/restview/default.nix
+index c5f8f5b02852..43e877686beb 100644
+--- a/pkgs/development/python-modules/restview/default.nix
++++ b/pkgs/development/python-modules/restview/default.nix
+@@ -11,14 +11,14 @@
  
  buildPythonPackage rec {
-   pname = "requests_ntlm";
--  version = "1.1.0";
-+  version = "1.2.0";
-+
-+  format = "pyproject";
+   pname = "restview";
+-  version = "3.0.0";
++  version = "3.0.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9189c92e8c61ae91402a64b972c4802b2457ce6a799d658256ebf084d5c7eb71";
-+    hash = "sha256-M8KF9QdOMXy90zjRma+kanwBEy5cER02vUFVNOm5Fqg=";
+-    hash = "sha256-K5iWEKrtL9Qtpk9s3FOc8+5wzjcLy6hy23JCGtUV3R4=";
++    hash = "sha256-jBoXHBWdRtFdVWn3cCGCiIOhIdb5uvdY1kH8HlSwWuU=";
    };
  
--  propagatedBuildInputs = [ ntlm-auth requests ];
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    cryptography
-+    pyspnego
-+    requests
-+  ];
-+
-+  pythonImportsCheck = [ "requests_ntlm" ];
- 
-   # Tests require networking
-   doCheck = false;
+   propagatedBuildInputs = [
