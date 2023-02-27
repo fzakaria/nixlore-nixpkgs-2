@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocclr: 5.4.2 -> 5.4.3
-Date: Mon, 27 Feb 2023 21:17:01 +0000
-Message-ID: <218677.patch.28f162579b0a@nixpkgs.nixlore.dev>
-In-Reply-To: <218677@nixpkgs.nixlore.dev>
-References: <218677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frogatto: mark broken
+Date: Mon, 27 Feb 2023 21:18:00 +0000
+Message-ID: <218678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218677/commits/28f162579b0a002ed9faa9329e9b68853424b7da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218678
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/rocclr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+frogatto: mark broken
 
-diff --git a/pkgs/development/libraries/rocclr/default.nix b/pkgs/development/libraries/rocclr/default.nix
-index b6a7b113d0a8..4137050f5d26 100644
---- a/pkgs/development/libraries/rocclr/default.nix
-+++ b/pkgs/development/libraries/rocclr/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rocclr";
--  version = "5.4.2";
-+  version = "5.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "ROCm-Developer-Tools";
-     repo = "ROCclr";
-     rev = "rocm-${finalAttrs.version}";
--    hash = "sha256-tYFoGafOsJYnRQaOLAaFix6tPD0QPTidOtOicPxP2Vk=";
-+    hash = "sha256-DbN7kL8oyaPeYQB19Q96L3wX66v62TMSWl0Yor7Q4kE=";
-   };
- 
-   patches = [
+> error: 'std::binder2nd<_Operation> std::bind2nd(const _Operation&, const _Tp&) [with _Operation = equal_to<char>; _Tp = char]' is deprecated: use 'std::bind' instead []8;;
+
+logs: https://termbin.com/01oc
+
+It is broken at master. I'm only reporting package is broken for lowering noise in downstream builds.
+I have no interest in this package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218678
+base-commit: 84e04bd391dc4f47cdc600fbe850ed26a27cc286
