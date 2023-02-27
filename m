@@ -1,40 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.holidays: 0.18 -> 0.20
-Date: Mon, 27 Feb 2023 10:08:19 +0000
-Message-ID: <218586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.holidays: 0.18 -> 0.20
+Date: Mon, 27 Feb 2023 10:08:20 +0000
+Message-ID: <218586.patch.7af9e1fe8a18@nixpkgs.nixlore.dev>
+In-Reply-To: <218586@nixpkgs.nixlore.dev>
+References: <218586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218586/commits/7af9e1fe8a186145fe53dc7a87cdc51ad80aa300
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/dr-prodigy/python-holidays/releases/tag/v.0.20
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218586
-base-commit: addae2044494e1fd3acf5c1684f4fc967406961d
+ .../python-modules/holidays/default.nix        | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
+index 6d98f876bc70..bab50ea617b3 100644
+--- a/pkgs/development/python-modules/holidays/default.nix
++++ b/pkgs/development/python-modules/holidays/default.nix
+@@ -1,24 +1,26 @@
+ { lib
+ , buildPythonPackage
+ , convertdate
+-, python-dateutil
+-, fetchPypi
++, fetchFromGitHub
+ , hijri-converter
+ , korean-lunar-calendar
+ , pytestCheckHook
++, python-dateutil
+ , pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "holidays";
+-  version = "0.18";
++  version = "0.20";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-6U2dNTb/Gipw1tL1bLBV65qV0LmjpfuBuej5024zN4k=";
++  src = fetchFromGitHub {
++    owner = "dr-prodigy";
++    repo = "python-holidays";
++    rev = "refs/tags/v.${version}";
++    hash = "sha256-hz0v4g94RMA1dKOLu4BSYnK5EPNl1hIWEShFJWO0F3A=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -36,10 +38,6 @@ buildPythonPackage rec {
+     "holidays"
+   ];
+ 
+-  disabledTestPaths = [
+-    "test/test_imports.py"
+-  ];
+-
+   meta = with lib; {
+     description = "Generate and work with holidays in Python";
+     homepage = "https://github.com/dr-prodigy/python-holidays";
