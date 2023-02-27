@@ -1,37 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python3Packages.scikit-build: 0.16.4 -> 0.16.7
-Date: Mon, 27 Feb 2023 13:36:49 +0000
-Message-ID: <218614.patch.60ec85bacd45@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python3Packages.scikit-hep-testdata: 0.4.25 -> 0.4.28
+Date: Mon, 27 Feb 2023 13:36:50 +0000
+Message-ID: <218614.patch.b5fcedd4b2d8@nixpkgs.nixlore.dev>
 In-Reply-To: <218614@nixpkgs.nixlore.dev>
 References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/60ec85bacd45d4f3f14f7d20b1f7ae8bbb6ae51d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/b5fcedd4b2d80b1713dfafaf4b0c00144f715060
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/scikit-build/default.nix | 4 ++--
+ .../python-modules/scikit-hep-testdata/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-build/default.nix b/pkgs/development/python-modules/scikit-build/default.nix
-index dc286741004e..f7a2c7e1b547 100644
---- a/pkgs/development/python-modules/scikit-build/default.nix
-+++ b/pkgs/development/python-modules/scikit-build/default.nix
-@@ -23,12 +23,12 @@
+diff --git a/pkgs/development/python-modules/scikit-hep-testdata/default.nix b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
+index 1e8b6263b8a0..a07eab22f689 100644
+--- a/pkgs/development/python-modules/scikit-hep-testdata/default.nix
++++ b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "scikit-build";
--  version = "0.16.4";
-+  version = "0.16.7";
+   pname = "scikit-hep-testdata";
+-  version = "0.4.25";
++  version = "0.4.28";
    format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-KiDEreqzwq7BHXC86WkJlc/w5Tvq/jIae1MACayo5zE=";
-+    hash = "sha256-qbnMdHm3HmyNQ0WW363gJSU6riOtsiqaLYWFD9Uc7P0=";
+   disabled = pythonOlder "3.6";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "scikit-hep";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-JiQaGyvoECylcJHWR2xm8ob5fA+0FmIEQpTuxxysvlw=";
++    hash = "sha256-RpjjN26zxX1VSm3G/4GMOSUbnDk3mhOSIcpzexGPuUs=";
    };
  
-   # This line in the filterwarnings section of the pytest configuration leads to this error:
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
