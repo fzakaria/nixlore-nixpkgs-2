@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.flask: Move optional deps to passthru
-Date: Sun, 26 Feb 2023 23:35:50 +0000
-Message-ID: <211205.merged.1677454550@nixpkgs.nixlore.dev>
-In-Reply-To: <211205@nixpkgs.nixlore.dev>
-References: <211205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonobus: init at 1.6.2
+Date: Mon, 27 Feb 2023 10:48:04 +0000
+Message-ID: <211341.c1446100916@nixpkgs.nixlore.dev>
+In-Reply-To: <211341@nixpkgs.nixlore.dev>
+References: <211341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211205
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211341#issuecomment-1446100916
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as .
+Since I wrote this, sonobus has made a new release, v1.6.2. @lilyinstarlight would it be okay for me to update the PR to 1.6.2?
+(not sure if I'm allowed to do that)
