@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python3Packages.whatthepatch: 1.0.3 -> 1.0.4
-Date: Mon, 27 Feb 2023 13:37:58 +0000
-Message-ID: <218614.patch.0fc5734eee2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python3Packages.xarray: 2022.12.0 -> 2023.2.0
+Date: Mon, 27 Feb 2023 13:37:59 +0000
+Message-ID: <218614.patch.6915f023cc61@nixpkgs.nixlore.dev>
 In-Reply-To: <218614@nixpkgs.nixlore.dev>
 References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/0fc5734eee2b5ebead501d25c99b0bb9e530b0e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/6915f023cc6142ec1133bb3f620d942c4ce16ca6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/whatthepatch/default.nix | 4 ++--
+ pkgs/development/python-modules/xarray/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/whatthepatch/default.nix b/pkgs/development/python-modules/whatthepatch/default.nix
-index 0d7aa812300d..64c53ea8e9d0 100644
---- a/pkgs/development/python-modules/whatthepatch/default.nix
-+++ b/pkgs/development/python-modules/whatthepatch/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/xarray/default.nix b/pkgs/development/python-modules/xarray/default.nix
+index 3448ad879b3b..56984a7ddc9a 100644
+--- a/pkgs/development/python-modules/xarray/default.nix
++++ b/pkgs/development/python-modules/xarray/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "whatthepatch";
--  version = "1.0.3";
-+  version = "1.0.4";
+   pname = "xarray";
+-  version = "2022.12.0";
++  version = "2023.2.0";
    format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "cscorley";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-P4SYSMdDjwXOmre3hXKS4gQ0OS9pz0SWqBeD/WQMQFw=";
-+    hash = "sha256-pejph0WyhryS2injlFElFozIDl6zJeiENh6fqh6982s=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-CD0I5VKnZHx+zhNt+jpLahN5JWvrVbvti43fBfHhTsc=";
++    sha256 = "sha256-qnYFAKLY+L6O/Y87J6lLKvOwqMLANzR9WV6vb/Cdinc=";
    };
  
-   nativeBuildInputs = [
+   SETUPTOOLS_SCM_PRETEND_VERSION="${version}";
