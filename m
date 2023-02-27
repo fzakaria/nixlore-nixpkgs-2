@@ -1,19 +1,15 @@
-From: "k3a" <k3a@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openboardview: 9.0.3 -> 9.95.0
-Date: Mon, 27 Feb 2023 18:18:05 +0000
-Message-ID: <217922.r1316187751@nixpkgs.nixlore.dev>
-In-Reply-To: <217922@nixpkgs.nixlore.dev>
-References: <217922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slint-lsp: 0.3.4 -> 0.3.5
+Date: Mon, 27 Feb 2023 19:51:52 +0000
+Message-ID: <217969.merged.1677527512@nixpkgs.nixlore.dev>
+In-Reply-To: <217969@nixpkgs.nixlore.dev>
+References: <217969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217922#pullrequestreview-1316187751
-X-GitHub-Login: k3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217969
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-It is a beta but [cosidered usable](https://github.com/OpenBoardView/OpenBoardView/issues/273). I have tested the built binary and it works normally (opens a .brd, allows a part search, pin connections can be visualized, etc)
-
-Reviewed-by: k3a <k3a@users.noreply.github.com>
+Merged into master as 6e7cfee29787dc7c1cca10b2f15deb61756939c7.
