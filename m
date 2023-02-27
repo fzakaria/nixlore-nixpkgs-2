@@ -1,59 +1,38 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awscli2: 2.10.1 -> 2.10.3
-Date: Mon, 27 Feb 2023 12:07:53 +0000
-Message-ID: <218602.patch.869e91ec782d@nixpkgs.nixlore.dev>
-In-Reply-To: <218602@nixpkgs.nixlore.dev>
-References: <218602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP: pyoxidizer: init at 0.24.0
+Date: Mon, 27 Feb 2023 12:10:40 +0000
+Message-ID: <218603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218602/commits/869e91ec782d5192b1d472981a0c19a305af43a1
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218603
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/aws/aws-cli/releases/tag/2.10.3
----
- pkgs/tools/admin/awscli2/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-index f42f0fe7a252..420149b51f96 100644
---- a/pkgs/tools/admin/awscli2/default.nix
-+++ b/pkgs/tools/admin/awscli2/default.nix
-@@ -25,16 +25,22 @@ let
- in
- with py.pkgs; buildPythonApplication rec {
-   pname = "awscli2";
--  version = "2.10.1"; # N.B: if you change this, check if overrides are still up-to-date
-+  version = "2.10.3"; # N.B: if you change this, check if overrides are still up-to-date
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-cli";
-     rev = version;
--    hash = "sha256-omg4WNX/DegN6xjHBBGwEijqtvd/b9VfcCC71KfXq98=";
-+    hash = "sha256-ogwJTsd2xrWp54utcyG1QO7hGxBC6S4hVlmmGESyPBQ=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "distro>=1.5.0,<1.6.0" "distro>=1.5.0" \
-+      --replace "cryptography>=3.3.2,<38.0.5" "cryptography>=3.3.2"
-+  '';
-+
-   nativeBuildInputs = [
-     flit-core
-   ];
-@@ -63,10 +69,6 @@ with py.pkgs; buildPythonApplication rec {
-     pytestCheckHook
-   ];
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml --replace "distro>=1.5.0,<1.6.0" "distro>=1.5.0"
--  '';
--
-   postInstall = ''
-     mkdir -p $out/${python3.sitePackages}/awscli/data
-     ${python3.interpreter} scripts/gen-ac-index --index-location $out/${python3.sitePackages}/awscli/data/ac.index
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218603
+base-commit: c7132173806cfc92fa0f2bcbf965a1af3a259dea
