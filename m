@@ -1,31 +1,37 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "rkunschke" <rkunschke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] glmark2: enable more flavors
-Date: Mon, 27 Feb 2023 10:40:20 +0000
-Message-ID: <218591.patch.073c3cc0fadc@nixpkgs.nixlore.dev>
-In-Reply-To: <218591@nixpkgs.nixlore.dev>
-References: <218591@nixpkgs.nixlore.dev>
+Subject: joplin-desktop - global appmenu is not working
+Date: Mon, 27 Feb 2023 10:43:37 +0000
+Message-ID: <218592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218591/commits/073c3cc0fadc2072e931bd64d3484d8553f75bba
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218592
+X-GitHub-Login: rkunschke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/glmark2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+The global appmenu in joplin-desktop does not appear on my kde setup. It works with chromium and lots of other applications. Maybe a dependency is missing? (gtk-appmenu or something similar)
 
-diff --git a/pkgs/tools/graphics/glmark2/default.nix b/pkgs/tools/graphics/glmark2/default.nix
-index 636b91bf9076..bfcaa7154c0b 100644
---- a/pkgs/tools/graphics/glmark2/default.nix
-+++ b/pkgs/tools/graphics/glmark2/default.nix
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
-     mesa
-   ];
- 
--  mesonFlags = [ "-Dflavors=x11-gl,x11-glesv2,drm-gl,drm-glesv2,wayland-gl,wayland-glesv2" ];
-+  mesonFlags = [ "-Dflavors=drm-gl,drm-glesv2,gbm-gl,gbm-glesv2,wayland-gl,wayland-glesv2,x11-gl,x11-gl-egl,x11-glesv2" ];
- 
-   postInstall = ''
-     for binary in $out/bin/glmark2*; do
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install joplin on kde with global menu enabled
+2. start joplin
+3. only the search button appears in the global menu. The rest of the appmenu is only inside the window
+
+### Notify maintainers
+
+@HugoReeves seems to be the official maintainer. Have a look at this issue please :)
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.13-xanmod1, NixOS, 23.05 (Stoat), 23.05pre457956.9952d6bc395`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.2`
+ - channels(root): `"nixos"`
+ - channels(reini): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/218592
