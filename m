@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.wordcloud: 1.8.1 -> unstable-2023-01-04
-Date: Mon, 27 Feb 2023 10:52:42 +0000
-Message-ID: <216076.c1446106601@nixpkgs.nixlore.dev>
-In-Reply-To: <216076@nixpkgs.nixlore.dev>
-References: <216076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiohttp: 3.8.3 -> 3.8.4
+Date: Mon, 27 Feb 2023 13:28:44 +0000
+Message-ID: <216113.c1446327063@nixpkgs.nixlore.dev>
+In-Reply-To: <216113@nixpkgs.nixlore.dev>
+References: <216113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216076#issuecomment-1446106601
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216113#issuecomment-1446327063
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg build python3.pkgs.wordcloud
+Tests work fine on python-updates.
