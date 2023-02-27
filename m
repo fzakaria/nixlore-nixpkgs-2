@@ -1,108 +1,97 @@
 From: "Sylvain Fankhauser" <sephi@fhtagn.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] python3Packages.wagtail-factories: init at 4.0.0
-Date: Mon, 27 Feb 2023 10:18:33 +0000
-Message-ID: <218587.patch.61ddac6d5eb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] python3Packages.wagtail-localize: init at 1.5
+Date: Mon, 27 Feb 2023 10:18:34 +0000
+Message-ID: <218587.patch.5f25c053fabe@nixpkgs.nixlore.dev>
 In-Reply-To: <218587@nixpkgs.nixlore.dev>
 References: <218587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218587/commits/61ddac6d5eb80bac668744c5547b717a2d4e9ad7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218587/commits/5f25c053fabe0d60aba59f34984f97a8e21a3eae
 X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../wagtail-factories/default.nix             | 38 +++++++++++++++++++
- .../wagtail-factories/tests.nix               | 24 ++++++++++++
+ .../wagtail-localize/default.nix              | 59 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/wagtail-factories/default.nix
- create mode 100644 pkgs/development/python-modules/wagtail-factories/tests.nix
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/wagtail-localize/default.nix
 
-diff --git a/pkgs/development/python-modules/wagtail-factories/default.nix b/pkgs/development/python-modules/wagtail-factories/default.nix
+diff --git a/pkgs/development/python-modules/wagtail-localize/default.nix b/pkgs/development/python-modules/wagtail-localize/default.nix
 new file mode 100644
-index 000000000000..990fd0d8416a
+index 000000000000..bff5431e1832
 --- /dev/null
-+++ b/pkgs/development/python-modules/wagtail-factories/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/wagtail-localize/default.nix
+@@ -0,0 +1,59 @@
 +{ buildPythonPackage
-+, callPackage
-+, factory_boy
++, dj-database-url
++, django
++, django-rq
 +, fetchFromGitHub
++, flit-core
++, freezegun
++, google-cloud-translate
 +, lib
++, polib
++, python
++, typing-extensions
 +, wagtail
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "wagtail-factories";
-+  version = "4.0.0";
++  pname = "wagtail-localize";
++  version = "1.5";
++  format = "pyproject";
 +
 +  src = fetchFromGitHub {
 +    repo = pname;
 +    owner = "wagtail";
-+    rev = version;
-+    sha256 = "sha256-JmFWf+TODQNsSSxYD/JYVhWc82o6rJL13j5J23r8J9A=";
++    rev = "v${version}";
++    sha256 = "sha256-aNz4OoUUXWMCahMxuYBxvNWnw7Inxd5svBgwLgoirW8=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    factory_boy
++    django
 +    wagtail
++    polib
++    typing-extensions
 +  ];
 +
-+  # Tests require wagtail which in turn requires wagtail-factories
-+  # Note that pythonImportsCheck is not used because it requires a Django app
-+  doCheck = false;
++  checkInputs = [
++    dj-database-url
++    django-rq
++    freezegun
++    google-cloud-translate
++  ];
 +
-+  passthru.tests.wagtail-factories = callPackage ./tests.nix { };
++  nativeBuildInputs = [ flit-core ];
++
++  passthru.optional-dependencies = {
++    google = [ google-cloud-translate ];
++  };
++
++  checkPhase = ''
++    ${python.interpreter} testmanage.py test
++  '';
 +
 +  meta = with lib; {
-+    description = "Factory boy classes for wagtail";
-+    homepage = "https://github.com/wagtail/wagtail-factories";
-+    changelog = "https://github.com/wagtail/wagtail-factories/blob/${version}/CHANGES";
-+    license = licenses.mit;
++    description = "Translation plugin for Wagtail CMS";
++    homepage = "https://github.com/wagtail/wagtail-localize";
++    changelog = "https://github.com/wagtail/wagtail-localize/blob/v${version}/CHANGELOG.md";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ sephi ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/wagtail-factories/tests.nix b/pkgs/development/python-modules/wagtail-factories/tests.nix
-new file mode 100644
-index 000000000000..b340705f2e88
---- /dev/null
-+++ b/pkgs/development/python-modules/wagtail-factories/tests.nix
-@@ -0,0 +1,24 @@
-+{ buildPythonPackage
-+, django-pattern-library
-+, pytest-django
-+, pytestCheckHook
-+, wagtail
-+, wagtail-factories
-+}:
-+
-+buildPythonPackage {
-+  pname = "wagtail-factories-tests";
-+  format = "other";
-+  inherit (wagtail-factories) src version;
-+
-+  dontBuild = true;
-+  dontInstall = true;
-+
-+  checkInputs = [
-+    django-pattern-library
-+    pytestCheckHook
-+    pytest-django
-+    wagtail
-+    wagtail-factories
-+  ];
-+}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1a5ef33e7abb..35e98e6a906d 100644
+index 35e98e6a906d..4e490d38c2a7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12397,6 +12397,8 @@ self: super: with self; {
+@@ -12399,6 +12399,8 @@ self: super: with self; {
  
-   wadllib = callPackage ../development/python-modules/wadllib { };
+   wagtail-factories = callPackage ../development/python-modules/wagtail-factories { };
  
-+  wagtail-factories = callPackage ../development/python-modules/wagtail-factories { };
++  wagtail-localize = callPackage ../development/python-modules/wagtail-localize { };
 +
    waitress = callPackage ../development/python-modules/waitress { };
  
