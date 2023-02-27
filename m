@@ -1,15 +1,17 @@
-From: "njaremko" <njaremko@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Default to not including the rails express patches in ruby derivations
-Date: Mon, 27 Feb 2023 15:28:15 +0000
-Message-ID: <209353.closed.1677511695@nixpkgs.nixlore.dev>
-In-Reply-To: <209353@nixpkgs.nixlore.dev>
-References: <209353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubo-migrator: add migration from 12 to 13
+Date: Mon, 27 Feb 2023 15:57:48 +0000
+Message-ID: <209304.c1446587540@nixpkgs.nixlore.dev>
+In-Reply-To: <209304@nixpkgs.nixlore.dev>
+References: <209304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209353
-X-GitHub-Login: njaremko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209304#issuecomment-1446587540
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/850
