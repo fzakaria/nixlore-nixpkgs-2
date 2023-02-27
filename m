@@ -1,38 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python3Packages.tensorflow-datasets: 4.8.0 -> 4.8.2
-Date: Mon, 27 Feb 2023 13:37:24 +0000
-Message-ID: <218614.patch.201136cb8b0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python3Packages.termcolor: 2.1.1 -> 2.2.0
+Date: Mon, 27 Feb 2023 13:37:25 +0000
+Message-ID: <218614.patch.313c20277772@nixpkgs.nixlore.dev>
 In-Reply-To: <218614@nixpkgs.nixlore.dev>
 References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/201136cb8b0a793f1a32a19f4a3fb7726d452f61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/313c20277772278b0a405c85ebffc9e52e365571
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tensorflow-datasets/default.nix            | 4 ++--
+ pkgs/development/python-modules/termcolor/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorflow-datasets/default.nix b/pkgs/development/python-modules/tensorflow-datasets/default.nix
-index 20837e9efd2f..b76bb057ad41 100644
---- a/pkgs/development/python-modules/tensorflow-datasets/default.nix
-+++ b/pkgs/development/python-modules/tensorflow-datasets/default.nix
-@@ -42,13 +42,13 @@
+diff --git a/pkgs/development/python-modules/termcolor/default.nix b/pkgs/development/python-modules/termcolor/default.nix
+index 19a7525d6bad..c6959e2422f7 100644
+--- a/pkgs/development/python-modules/termcolor/default.nix
++++ b/pkgs/development/python-modules/termcolor/default.nix
+@@ -8,12 +8,12 @@
  
  buildPythonPackage rec {
-   pname = "tensorflow-datasets";
--  version = "4.8.0";
-+  version = "4.8.2";
+   pname = "termcolor";
+-  version = "2.1.1";
++  version = "2.2.0";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "tensorflow";
-     repo = "datasets";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-YG0Abb5xdTaq+/0I45KU02wuZHyLKD5oMSINJOy7Nrk=";
-+    sha256 = "sha256-FYFk53WKNQTSrnGGiA6cn9LffbMJkZtjlGuOF52Og7c=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-Z87iAJrcZEnGUPa8873u0AyLpTqM2lNiczxT4KOftws=";
++    sha256 = "sha256-38isPzUHiPI7KUez5s+lpTtjC2EubNiWWgFad2AguZo=";
    };
  
-   patches = [
+   nativeBuildInputs = [
