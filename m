@@ -1,15 +1,17 @@
-From: "michaelglass" <michaelglass@users.noreply.github.com>
+From: "nonetrix" <nonetrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Default to not including the rails express patches in ruby derivations
-Date: Mon, 27 Feb 2023 09:09:34 +0000
-Message-ID: <209353.c1445957574@nixpkgs.nixlore.dev>
-In-Reply-To: <209353@nixpkgs.nixlore.dev>
-References: <209353@nixpkgs.nixlore.dev>
+Subject: Re: Chromium - NVIDIA - unable to use hardware acceleration on X11.
+Date: Mon, 27 Feb 2023 10:53:39 +0000
+Message-ID: <209101.c1446107760@nixpkgs.nixlore.dev>
+In-Reply-To: <209101@nixpkgs.nixlore.dev>
+References: <209101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209353#issuecomment-1445957574
-X-GitHub-Login: michaelglass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209101#issuecomment-1446107760
+X-GitHub-Login: nonetrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@njaremko looks like these changes are integrated into https://github.com/NixOS/nixpkgs/pull/218114
+I don't think it's much of a surprise, but also Electron apps are effected with my issue. I also forgot to share my configurations, so I will do that but no idea if it's user error
+
+https://github/nonetrix/nixdots
