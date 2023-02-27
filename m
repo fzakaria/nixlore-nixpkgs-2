@@ -1,17 +1,22 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 0.9.37 -> 0.9.38
-Date: Mon, 27 Feb 2023 11:59:04 +0000
-Message-ID: <218460.r1315439813@nixpkgs.nixlore.dev>
-In-Reply-To: <218460@nixpkgs.nixlore.dev>
-References: <218460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graph-cli: fix runtime crash, 0.1.18 -> 0.1.19
+Date: Mon, 27 Feb 2023 12:03:12 +0000
+Message-ID: <218533.c1446207447@nixpkgs.nixlore.dev>
+In-Reply-To: <218533@nixpkgs.nixlore.dev>
+References: <218533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218460#pullrequestreview-1315439813
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218533#issuecomment-1446207447
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This method also works and avoids double wrapping:
+```nix
+dontWrapQtApps = true;
 
-Reviewed-by: andresilva <andresilva@users.noreply.github.com>
+preFixup = ''
+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+'';
+```
