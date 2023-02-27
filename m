@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv-migrate: 1.0.1 -> 1.1.0
-Date: Mon, 27 Feb 2023 20:07:31 +0000
-Message-ID: <218540.merged.1677528451@nixpkgs.nixlore.dev>
-In-Reply-To: <218540@nixpkgs.nixlore.dev>
-References: <218540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/x11: default to the modesetting driver
+Date: Mon, 27 Feb 2023 20:21:19 +0000
+Message-ID: <218437.c1447028202@nixpkgs.nixlore.dev>
+In-Reply-To: <218437@nixpkgs.nixlore.dev>
+References: <218437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218540
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218437#issuecomment-1447028202
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e07339c4e1f6778a2dac0105239f84c427890db.
+I had similar experience with tearing on intel. My only option was using a compositor which I don't want so I switches back to `intel` and used `TearFree`.
