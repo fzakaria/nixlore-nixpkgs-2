@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron_bin: rename from electron
-Date: Mon, 27 Feb 2023 11:16:13 +0000
-Message-ID: <218406.c1446148584@nixpkgs.nixlore.dev>
-In-Reply-To: <218406@nixpkgs.nixlore.dev>
-References: <218406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: fix pythonImportsCheck usage
+Date: Mon, 27 Feb 2023 11:17:21 +0000
+Message-ID: <218388.c1446150453@nixpkgs.nixlore.dev>
+In-Reply-To: <218388@nixpkgs.nixlore.dev>
+References: <218388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218406#issuecomment-1446148584
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218388#issuecomment-1446150453
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't particularly care about this detail so from my side go for it
+> @ofborg build python310Packages.gpaw
+
+Good catch. :grimacing: This requires `openssh` in `checkInputs` so that MPI works in the tests.
