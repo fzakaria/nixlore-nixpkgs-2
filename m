@@ -1,36 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.uamqp: 1.6.3 -> 1.6.4
-Date: Mon, 27 Feb 2023 13:37:47 +0000
-Message-ID: <218614.patch.bf44035a5321@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python3Packages.unearth: 0.7.0 -> 0.7.2
+Date: Mon, 27 Feb 2023 13:37:48 +0000
+Message-ID: <218614.patch.d00f15804a01@nixpkgs.nixlore.dev>
 In-Reply-To: <218614@nixpkgs.nixlore.dev>
 References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/bf44035a53214196d5a0807df6b321dac6adcde9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/d00f15804a016370b34e0795c3aad3567c413892
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uamqp/default.nix | 4 ++--
+ pkgs/development/python-modules/unearth/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uamqp/default.nix b/pkgs/development/python-modules/uamqp/default.nix
-index 985a0af28f83..f9e9aa9a1311 100644
---- a/pkgs/development/python-modules/uamqp/default.nix
-+++ b/pkgs/development/python-modules/uamqp/default.nix
-@@ -17,11 +17,11 @@
+diff --git a/pkgs/development/python-modules/unearth/default.nix b/pkgs/development/python-modules/unearth/default.nix
+index 0501a1695cbd..79b205c4b92c 100644
+--- a/pkgs/development/python-modules/unearth/default.nix
++++ b/pkgs/development/python-modules/unearth/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "uamqp";
--  version = "1.6.3";
-+  version = "1.6.4";
+   pname = "unearth";
+-  version = "0.7.0";
++  version = "0.7.2";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-fOA+tGANKKHeq0uGbzd9Tq5/yc3Gfj6I94jV8daD3IY=";
-+    sha256 = "sha256-IYMzJDXveIL60ick4/L2PT/VpRx/DGNdY0h5SLAuN0k=";
+-    hash = "sha256-z1RBGze3qUHzzf3ymu7ivxgWSor8o1xGe5f+q2JuZx4=";
++    hash = "sha256-4jQbp7meQxlVoQzT2gwVqw1CpfnLPx4/Rg30K8M5bc8=";
    };
  
-   patches = lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
+   nativeBuildInputs = [
