@@ -1,27 +1,22 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add boot.initrd.unl0kr
-Date: Mon, 27 Feb 2023 20:35:47 +0000
-Message-ID: <218441.rc1119282063@nixpkgs.nixlore.dev>
-In-Reply-To: <218441.rc1118088387@nixpkgs.nixlore.dev>
-References: <218441@nixpkgs.nixlore.dev> <218441.rc1118088387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/x11: default to the modesetting driver
+Date: Mon, 27 Feb 2023 20:37:19 +0000
+Message-ID: <218437.rc1119283720@nixpkgs.nixlore.dev>
+In-Reply-To: <218437.rc1119269630@nixpkgs.nixlore.dev>
+References: <218437@nixpkgs.nixlore.dev> <218437.rc1119269630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218441#discussion_r1119282063
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218437#discussion_r1119283720
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-> @@ -10,7 +10,7 @@ let
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -134,6 +134,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+>    [upstream's release notes](https://github.com/iputils/iputils/releases/tag/20221126)
+>    for more details and available replacements.
 >  
->    initrdUdevRules = pkgs.runCommand "initrd-udev-rules" {} ''
->      mkdir -p $out/etc/udev/rules.d
-> -    for f in 60-cdrom_id 60-persistent-storage 75-net-description 80-drivers 80-net-setup-link; do
-> +    for f in 60-cdrom_id 60-input-id 60-persistent-storage 70-touchpad 75-net-description 80-drivers 80-net-setup-link; do
+> +- [services.xserver.videoDrivers](options.html#opt-services.xserver.videoDrivers) now defaults to the `modesetting` driver over device-specific ones. The `radeon`, `amdgpu` and `nouveau` drivers are still available, but effectively unmaintained and not recommended for use.
 
-Needed by libinput [assuming libinput here too] to distinguish between device types
-
-Ref: https://github.com/NixOS/mobile-nixos/commit/9ab16a6c6669eaa3652831ac9000495156b6a49a
-
-`60-persistent-input.rules` may not be needed, but the others [delegate to hwdb knowledge](https://github.com/systemd/systemd/blob/41aca66ba4f3a72ad709ef27e334392ef177450c/rules.d/60-input-id.rules) AFAIUI to add misc. props to devices that libinput will use.
+I can't find direct statements from upstreams saying "don't use this", but upstreams have also all but disappeared.
