@@ -1,15 +1,24 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psst: add wmclass to desktop file
-Date: Mon, 27 Feb 2023 03:09:22 +0000
-Message-ID: <218524.merged.1677467362@nixpkgs.nixlore.dev>
-In-Reply-To: <218524@nixpkgs.nixlore.dev>
-References: <218524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers: update 2023-02-27
+Date: Mon, 27 Feb 2023 03:13:20 +0000
+Message-ID: <218553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218524
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218553
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17c86704733b93dd1251e77d53f4d0569550a8ff.
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
+
+https://github.com/NixOS/nixpkgs/actions/runs/4278482247
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218553
+base-commit: 17c86704733b93dd1251e77d53f4d0569550a8ff
