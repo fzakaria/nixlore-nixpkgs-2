@@ -1,43 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.notifications-android-tv: init at 1.0.0
-Date: Mon, 27 Feb 2023 09:03:31 +0000
-Message-ID: <217684.r1315152853@nixpkgs.nixlore.dev>
-In-Reply-To: <217684@nixpkgs.nixlore.dev>
-References: <217684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-daemon: init at 5.14.122
+Date: Mon, 27 Feb 2023 09:43:00 +0000
+Message-ID: <217806.c1446012227@nixpkgs.nixlore.dev>
+In-Reply-To: <217806@nixpkgs.nixlore.dev>
+References: <217806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217684#pullrequestreview-1315152853
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217806#issuecomment-1446012227
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.maintainers` is set
+> This package just requires really heavy patching, hopefully we can improve the situation upstream. Even in case they don't want to conform to standards like XDG, at least they can factor out the hardcoded paths into a common package, to ease patching.
 
-- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/217684#issuecomment-1445909788)
-- [ ] all depending packages build
-- [x] tested on x86_64
+dde-deamon will be deprecated in the future, (DDE plans to no longer use `go`),  it's not worth spending too much time improving this project
 
-```bash
-...ew/pr-217684/results/python311Packages.notifications-android-tv/lib/python3.11/site-packages]$ python
-Python 3.10.10 (main, Feb  7 2023, 12:19:31) [GCC 12.2.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import asyncio
->>> import notifications_android_tv 
->>> async def main():                                                                                                                                                                                                                        
-...     notifier = notifications_android_tv.Notifications("192.168.1.205")                                                                                                                                                                   
-...     await notifier.async_connect()                                                                                                                                                                                                      
-...     await notifier.async_send("Test message")
-... 
->>> if __name__ == "__main__":
-...     asyncio.run(main()) 
-```
-
-Looks good to me.
-
-Home Assistant is pinning [notifications-android-tv==0.1.5](https://github.com/home-assistant/core/blob/dev/requirements_all.txt#L1215-L1216). This means that the dependency needs an override.
+DDE should conform to XDG standards,  I add a patch to aviod `/run/current-system/sw/share`
