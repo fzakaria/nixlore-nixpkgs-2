@@ -1,17 +1,23 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.4.5.62; carla: 2.5.1 -> 2.5.3
-Date: Mon, 27 Feb 2023 19:34:28 +0000
-Message-ID: <217424.r1316304382@nixpkgs.nixlore.dev>
-In-Reply-To: <217424@nixpkgs.nixlore.dev>
-References: <217424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magma: init 2.7.1; migrate to cudaPackages
+Date: Mon, 27 Feb 2023 21:32:18 +0000
+Message-ID: <217410.c1447124738@nixpkgs.nixlore.dev>
+In-Reply-To: <217410@nixpkgs.nixlore.dev>
+References: <217410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217424#pullrequestreview-1316304382
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217410#issuecomment-1447124738
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 217410` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: fogti <fogti@users.noreply.github.com>
+  5 packages built:
+
+- magma (magma-cuda ,magma_2_7_1)
+- magma-hip
+- magma_2_6_2
+- python310Packages.torchWithCuda
+- python310Packages.torchWithRocm
