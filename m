@@ -1,30 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.10.1 -> 2.10.3
-Date: Mon, 27 Feb 2023 15:24:18 +0000
-Message-ID: <218602.rc1118899934@nixpkgs.nixlore.dev>
-In-Reply-To: <218602.patch.869e91ec782d@nixpkgs.nixlore.dev>
-References: <218602@nixpkgs.nixlore.dev> <218602.patch.869e91ec782d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-bin: rename from electron
+Date: Mon, 27 Feb 2023 15:27:10 +0000
+Message-ID: <218608.r1315828272@nixpkgs.nixlore.dev>
+In-Reply-To: <218608@nixpkgs.nixlore.dev>
+References: <218608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218602#discussion_r1118899934
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218608#pullrequestreview-1315828272
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-> @@ -25,16 +25,22 @@ let
-> [...]
-> -    hash = "sha256-omg4WNX/DegN6xjHBBGwEijqtvd/b9VfcCC71KfXq98=";
-> +    hash = "sha256-ogwJTsd2xrWp54utcyG1QO7hGxBC6S4hVlmmGESyPBQ=";
->    };
-> 
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace "distro>=1.5.0,<1.6.0" "distro>=1.5.0" \
-> +      --replace "cryptography>=3.3.2,<38.0.5" "cryptography>=39.0.1"
+Approved.
 
-Just being pedantic...
-```suggestion
-      --replace "cryptography>=3.3.2,<38.0.5" "cryptography>=3.3.2"
-```
+Looks good. Thanks!
+
+Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
