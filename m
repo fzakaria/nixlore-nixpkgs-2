@@ -1,25 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersions.nix_2_13: 2.13.2 -> 2.13.3, nixVersions.nix_2_12: 2.12.0 -> 2.12.1
-Date: Mon, 27 Feb 2023 18:41:12 +0000
-Message-ID: <218649.c1446862155@nixpkgs.nixlore.dev>
-In-Reply-To: <218649@nixpkgs.nixlore.dev>
-References: <218649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lld: build with 2M stack size on musl
+Date: Mon, 27 Feb 2023 18:43:54 +0000
+Message-ID: <218657.r1316234184@nixpkgs.nixlore.dev>
+In-Reply-To: <218657@nixpkgs.nixlore.dev>
+References: <218657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218649#issuecomment-1446862155
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218657#pullrequestreview-1316234184
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-218649-to-release-22.11 origin/release-22.11
-cd .worktree/backport-218649-to-release-22.11
-git checkout -b backport-218649-to-release-22.11
-ancref=$(git merge-base f8b026c478c5c2fdd558fc04ea307082ddc30e94 b6290ed97015d2c35060a4369f316c1f0b66654d)
-git cherry-pick -x $ancref..b6290ed97015d2c35060a4369f316c1f0b66654d
-```
+Subjective (and something I should have raised on the original PR or in the LLVM 15 PR) so feel free to ignore:
+
+I'd really appreciate a comment here explaining why this is necessary (perhaps with a link to [this](https://wiki.musl-libc.org/functional-differences-from-glibc.html#Thread-stack-size) (and maybe [this](https://bugs.webkit.org/show_bug.cgi?id=225099)/[this](https://gitlab.alpinelinux.org/alpine/aports/-/issues/11086)) and a short snippet saying that the `pkgsMusl.firefox` needs this -- or even just a link to #191372).
+
+IMO it's a little hard to infer why this is needed from the surrounding context and while all the details _are_ definitely still available in PR comments/commit messages, with our "copy the previous `llvmPackages`'s files" flow it takes a bit of effort to map back to the original commit (though I guess having `llvmPackages_git` and keeping it up to date remedies this, somewhat).
+
+Reviewed-by: rrbutani <rrbutani@users.noreply.github.com>
