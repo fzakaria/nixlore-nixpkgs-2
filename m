@@ -1,17 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "deemp" <deemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.deal: 4.23.7 -> 4.24.0
-Date: Mon, 27 Feb 2023 08:28:10 +0000
-Message-ID: <218513.r1315098776@nixpkgs.nixlore.dev>
-In-Reply-To: <218513@nixpkgs.nixlore.dev>
-References: <218513@nixpkgs.nixlore.dev>
+Subject: Re: `nix shell` doesn't provide completions
+Date: Mon, 27 Feb 2023 08:50:52 +0000
+Message-ID: <218489.c1445929476@nixpkgs.nixlore.dev>
+In-Reply-To: <218489@nixpkgs.nixlore.dev>
+References: <218489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218513#pullrequestreview-1315098776
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218489#issuecomment-1445929476
+X-GitHub-Login: deemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gador <gador@users.noreply.github.com>
+@cdepillabout. You're right, it's not a `cabal`-specific issue. I edited the issue accordingly. Please, consider removing the `6.topic-haskell` label.
