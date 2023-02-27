@@ -1,30 +1,19 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frogatto: mark broken
-Date: Mon, 27 Feb 2023 21:18:01 +0000
-Message-ID: <218678.patch.0118035db62b@nixpkgs.nixlore.dev>
-In-Reply-To: <218678@nixpkgs.nixlore.dev>
-References: <218678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-dist: 0.0.2 -> 0.0.3
+Date: Mon, 27 Feb 2023 21:18:31 +0000
+Message-ID: <218666.c1447104709@nixpkgs.nixlore.dev>
+In-Reply-To: <218666@nixpkgs.nixlore.dev>
+References: <218666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218678/commits/0118035db62b366b33b0f4d796145ef75a71ce9d
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218666#issuecomment-1447104709
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/frogatto/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 218666` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/frogatto/default.nix b/pkgs/games/frogatto/default.nix
-index e141b68e88d3..7a75149b0e61 100644
---- a/pkgs/games/frogatto/default.nix
-+++ b/pkgs/games/frogatto/default.nix
-@@ -39,5 +39,7 @@ in buildEnv {
-     license = with licenses; [ cc-by-30 unfree ];
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ astro ];
-+    # error: std::bind2nd is deprecated: use std::bind instead
-+    broken = true; # At 2023-02-27
-   };
- }
+  1 package built:
+
+- cargo-dist
