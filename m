@@ -1,36 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python3Packages.wcwidth: 0.2.5 -> 0.2.6
-Date: Mon, 27 Feb 2023 13:37:55 +0000
-Message-ID: <218614.patch.0e5a986fd3d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3Packages.websocket-client: 1.4.2 -> 1.5.1
+Date: Mon, 27 Feb 2023 13:37:56 +0000
+Message-ID: <218614.patch.acfe5278f542@nixpkgs.nixlore.dev>
 In-Reply-To: <218614@nixpkgs.nixlore.dev>
 References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/0e5a986fd3d858316b08f12337a799079fcbd3ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/acfe5278f542d5b350146e184ae4ac809de3bafb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wcwidth/default.nix | 4 ++--
+ pkgs/development/python-modules/websocket-client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wcwidth/default.nix b/pkgs/development/python-modules/wcwidth/default.nix
-index 7b58fb111fb4..0cfac0812793 100644
---- a/pkgs/development/python-modules/wcwidth/default.nix
-+++ b/pkgs/development/python-modules/wcwidth/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/websocket-client/default.nix b/pkgs/development/python-modules/websocket-client/default.nix
+index 8b0287c9aa61..a2873a26f07d 100644
+--- a/pkgs/development/python-modules/websocket-client/default.nix
++++ b/pkgs/development/python-modules/websocket-client/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "wcwidth";
--  version = "0.2.5";
-+  version = "0.2.6";
+   pname = "websocket-client";
+-  version = "1.4.2";
++  version = "1.5.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "c4d647b99872929fdb7bdcaa4fbe7f01413ed3d98077df798530e5b04f116c83";
-+    sha256 = "sha256-pSIHgKQE2+M1N4mHCXjkcs/kd3YfBu5VB3JW5QmxVtA=";
+-    hash = "sha256-1uj5DKji3U6AJ8RWGt65RWtUBEMS26ZV58rmUs65rlk=";
++    hash = "sha256-Pwnm2CMIklRxMhd/V1pOPnPP3wZSbiDMAqocO0cYTUA=";
    };
  
-   nativeCheckInputs = [ pytestCheckHook ];
+   propagatedBuildInputs = [
