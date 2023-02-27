@@ -1,71 +1,40 @@
-From: "dinkopehar" <dinkopehar@users.noreply.github.com>
+From: "piperswe" <piperswe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: AWSCLI2
-Date: Mon, 27 Feb 2023 19:48:26 +0000
-Message-ID: <218667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cloudflared: 2023.2.1 -> 2023.2.2
+Date: Mon, 27 Feb 2023 19:50:00 +0000
+Message-ID: <218668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218667
-X-GitHub-Login: dinkopehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218668
+X-GitHub-Login: piperswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+###### Description of changes
 
-Steps to reproduce the behavior:
-1. build *awscli2*
-2. Build fails due to package `cryptography` version is incorrect
+https://github.com/cloudflare/cloudflared/releases/tag/2023.2.2
 
-### Build log
-```
-Traceback (most recent call last):
-  File "/nix/store/7rjqb838snvvxcmpvck1smfxhkwzqal5-python3-3.10.10/lib/python3.10/runpy.py", line 196, in _run_module_as_main
-    return _run_code(code, main_globals, None,
-  File "/nix/store/7rjqb838snvvxcmpvck1smfxhkwzqal5-python3-3.10.10/lib/python3.10/runpy.py", line 86, in _run_code
-    exec(code, run_globals)
-  File "/private/tmp/nix-build-awscli2-2.10.1.drv-0/source/./backends/build_system/__main__.py", line 125, in <module>
-    main()
-  File "/private/tmp/nix-build-awscli2-2.10.1.drv-0/source/./backends/build_system/__main__.py", line 121, in main
-    parsed_args.func(parsed_args)
-  File "/private/tmp/nix-build-awscli2-2.10.1.drv-0/source/./backends/build_system/__main__.py", line 49, in validate
-    validate_env(parsed_args.artifact)
-  File "/private/tmp/nix-build-awscli2-2.10.1.drv-0/source/./backends/build_system/validate_env.py", line 39, in validate_env
-    raise UnmetDependenciesException(unmet_deps, in_venv)
-utils.UnmetDependenciesException: Environment requires following Python dependencies:
+###### Things done
 
-cryptography (required: ('>=3.3.2', '<38.0.5')) (version installed: 39.0.1)
-
-We recommend using --with-download-deps flag to automatically create a virtualenv and download the dependencies.
-
-If you want to manage the dependencies yourself instead, run the following pip command:
-/nix/store/7rjqb838snvvxcmpvck1smfxhkwzqal5-python3-3.10.10/bin/python -m pip install --prefer-binary 'cryptography>=3.3.2,<38.0.5'
-
-We noticed you are not in a virtualenv.
-If not using --with-download-deps we highly recommend using a virtualenv to prevent dependencies from being installed into your global Python environment.
-
-```
-### Additional context
-
-`pyproject.toml` specifies `cryptography` from specific version up to specific version, but cryptography package installed is not in that range
-
-### Notify maintainers
-
-@bhipple @davegallant @bryanasdev000
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.3.0, macOS 13.2.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.12.0`
- - channels(raziel): `"darwin, home-manager, unstable"`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/218667
+GitHub: https://github.com/NixOS/nixpkgs/pull/218668
+base-commit: 664e2591b3185cf67bafabe35a639f614ad1ec46
