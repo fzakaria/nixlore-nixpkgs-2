@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable VIRTIO_MMIO_CMDLINE_DEVICES
-Date: Mon, 27 Feb 2023 22:47:51 +0000
-Message-ID: <218694.r1316550788@nixpkgs.nixlore.dev>
-In-Reply-To: <218694@nixpkgs.nixlore.dev>
-References: <218694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: Support GTK 4
+Date: Mon, 27 Feb 2023 22:50:51 +0000
+Message-ID: <218572.merged.1677538251@nixpkgs.nixlore.dev>
+In-Reply-To: <218572@nixpkgs.nixlore.dev>
+References: <218572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218694#pullrequestreview-1316550788
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218572
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Merged into master as 2c106c1e7c0794927c3b889de51e3c2cdd9130ba.
