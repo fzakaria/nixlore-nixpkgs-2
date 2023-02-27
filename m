@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autocorrect: init at 2.6.2
-Date: Sun, 26 Feb 2023 23:49:46 +0000
-Message-ID: <215682.merged.1677455386@nixpkgs.nixlore.dev>
-In-Reply-To: <215682@nixpkgs.nixlore.dev>
-References: <215682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.ipython: 8.4.0 -> 8.10.0
+Date: Mon, 27 Feb 2023 00:53:10 +0000
+Message-ID: <215904.merged.1677459190@nixpkgs.nixlore.dev>
+In-Reply-To: <215904@nixpkgs.nixlore.dev>
+References: <215904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215682
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215904
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee90de554381bff14263a31c57b195f9c21ebe9b.
+Merged into python-updates as .
