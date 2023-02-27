@@ -1,29 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kb: init at 0.1.7
-Date: Mon, 27 Feb 2023 00:36:32 +0000
-Message-ID: <218509.rc1118184928@nixpkgs.nixlore.dev>
-In-Reply-To: <218509.patch.d2b3adf3bc07@nixpkgs.nixlore.dev>
-References: <218509@nixpkgs.nixlore.dev> <218509.patch.d2b3adf3bc07@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rbspy: 0.15.0 -> 0.16.0
+Date: Mon, 27 Feb 2023 00:36:53 +0000
+Message-ID: <218150.rc1118184985@nixpkgs.nixlore.dev>
+In-Reply-To: <218150.patch.4c6a35989ac7@nixpkgs.nixlore.dev>
+References: <218150@nixpkgs.nixlore.dev> <218150.patch.4c6a35989ac7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218509#discussion_r1118184928
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218150#discussion_r1118184985
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/kb/default.nix b/pkgs/tools/misc/kb/default.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/development/tools/rbspy/default.nix b/pkgs/development/tools/rbspy/default.nix
+> @@ -25,17 +28,28 @@ rustPlatform.buildRustPackage rec {
 > [...]
-> +      can be considered a quick note collection and access tool oriented toward
-> +      software developers, penetration testers, hackers, students or whoever has
-> +      to collect and organize notes in a clean way. Although kb is mainly
-> +      targeted on text-based note collection, it supports non-text files as well
-> +      (e.g., images, pdf, videos and others).
-> +    '';
-> +    homepage = "https://github.com/gnebbia/kb";
-> +    license = licenses.gpl3;
+> -      --replace 'fn test_sample_subprocesses(' '#[ignore] fn test_sample_subprocesses('
+> -    substituteInPlace src/core/ruby_spy.rs \
+> -      --replace 'fn test_get_trace(' '#[ignore] fn test_get_trace(' \
+> -      --replace 'fn test_get_trace_when_process_has_exited(' '#[ignore] fn test_get_trace_when_process_has_exited('
+> +      --replace /usr/bin/which '${which}/bin/which'
+>    '';
+>  
+> +  checkFlags = [
 
-```suggestion
-    license = licenses.gpl3Plus;
-```
+TIL
