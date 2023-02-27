@@ -1,40 +1,31 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drawio-headless: add --auto-display to prevent races
-Date: Mon, 27 Feb 2023 23:59:54 +0000
-Message-ID: <218714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drawio-headless: add --auto-display to prevent races
+Date: Mon, 27 Feb 2023 23:59:55 +0000
+Message-ID: <218714.patch.d654c44d2f96@nixpkgs.nixlore.dev>
+In-Reply-To: <218714@nixpkgs.nixlore.dev>
+References: <218714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218714/commits/d654c44d2f967247c219950158e7fc3cc36658e0
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`xvfb-run` defaults to a server number of 99.  On a shared system with multiple users this can lead to race conditions with both users using the same server number.  `--auto-display` works around this issue.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218714
-base-commit: eef1defad8aa9a7089d9b5f5314c0fdb159b5802
+ pkgs/applications/graphics/drawio/headless.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/drawio/headless.nix b/pkgs/applications/graphics/drawio/headless.nix
+index c70511fa6528..34959da67b46 100644
+--- a/pkgs/applications/graphics/drawio/headless.nix
++++ b/pkgs/applications/graphics/drawio/headless.nix
+@@ -21,7 +21,7 @@ writeTextFile {
+     # Drawio needs to run in a virtual X session, because Electron
+     # refuses to work and dies with an unhelpful error message otherwise:
+     # "The futex facility returned an unexpected error code."
+-    XDG_CONFIG_HOME="$tmpdir" ${xvfb-run}/bin/xvfb-run ${drawio}/bin/drawio $@
++    XDG_CONFIG_HOME="$tmpdir" ${xvfb-run}/bin/xvfb-run --auto-display ${drawio}/bin/drawio $@
+   '';
+ 
+   meta = with lib; {
