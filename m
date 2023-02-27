@@ -1,41 +1,66 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deltachat-desktop: 1.34.4 -> 1.34.5
-Date: Mon, 27 Feb 2023 21:53:10 +0000
-Message-ID: <218687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deltachat-desktop: 1.34.4 -> 1.34.5
+Date: Mon, 27 Feb 2023 21:53:11 +0000
+Message-ID: <218687.patch.413172627041@nixpkgs.nixlore.dev>
+In-Reply-To: <218687@nixpkgs.nixlore.dev>
+References: <218687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218687/commits/4131726270412e87ea7666c5a6a175d7fa0bbd62
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 Diff: https://github.com/deltachat/deltachat-desktop/compare/v1.34.4...v1.34.5
 
 Changelog: https://github.com/deltachat/deltachat-desktop/blob/v1.34.5/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218687
-base-commit: 3ad64d9e2d5bf80c877286102355b1625891ae9a
+ .../instant-messengers/deltachat-desktop/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+index f4eb47428b5b..b7280468b754 100644
+--- a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+@@ -21,17 +21,17 @@
+ 
+ let
+   libdeltachat' = libdeltachat.overrideAttrs (old: rec {
+-    version = "1.107.1";
++    version = "1.110.0";
+     src = fetchFromGitHub {
+       owner = "deltachat";
+       repo = "deltachat-core-rust";
+       rev = version;
+-      hash = "sha256-ISAUZyFrp86ILtRrlowceBQNJ7+tbJReIAe6+u4wwQI=";
++      hash = "sha256-SPBuStrBp9fnrLfFT2ec9yYItZsvQF9BHdJxi+plbgw=";
+     };
+     cargoDeps = rustPlatform.fetchCargoTarball {
+       inherit src;
+       name = "${old.pname}-${version}";
+-      hash = "sha256-B4BMxiI3GhsjeD3gYrq5ZpbZ7l77ycrIMWu2sUzZiz4=";
++      hash = "sha256-Y4+CkaV9njHqmmiZnDtfZ5OwMVk583FtncxOgAqACkA=";
+     };
+   });
+   esbuild' = esbuild.override {
+@@ -48,16 +48,16 @@ let
+   };
+ in buildNpmPackage rec {
+   pname = "deltachat-desktop";
+-  version = "1.34.4";
++  version = "1.34.5";
+ 
+   src = fetchFromGitHub {
+     owner = "deltachat";
+     repo = "deltachat-desktop";
+     rev = "v${version}";
+-    hash = "sha256-LV8/r6psUZuCEGbaH1nWlrkeNbEYG8R5O1aCxECPH1E=";
++    hash = "sha256-gNcYcxyztUrcxbOO7kaTSCyxqdykjp7Esm3jPJ/d4gc=";
+   };
+ 
+-  npmDepsHash = "sha256-rdZVvsyCo/6C4+gjytCCn9Qcl+chc6U+6orkcM59I8U=";
++  npmDepsHash = "sha256-I0PhE+GXFgOdvH5aLZRyn3lVmXgATX2kmltXYC9chog=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
