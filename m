@@ -1,27 +1,15 @@
-From: "Amanse" <Amanse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] game-rs: init at 0.1.3
-Date: Mon, 27 Feb 2023 20:10:43 +0000
-Message-ID: <218590.rc1119259824@nixpkgs.nixlore.dev>
-In-Reply-To: <218590.rc1119255879@nixpkgs.nixlore.dev>
-References: <218590@nixpkgs.nixlore.dev> <218590.rc1119255879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apfs-fuse: 2020-09-28 -> 2023-01-04
+Date: Mon, 27 Feb 2023 20:11:58 +0000
+Message-ID: <218647.merged.1677528718@nixpkgs.nixlore.dev>
+In-Reply-To: <218647@nixpkgs.nixlore.dev>
+References: <218647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590#discussion_r1119259824
-X-GitHub-Login: Amanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218647
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -762,6 +762,12 @@
-> [...]
->      name = "Andrew Marshall";
->    };
-> +  amanse = {
-> +    email = "amansetiarjp@gmail.com";
-> +    github = "amanse";
-> +    githubId = 13214574;
-> +    name = "Aman Setia";
-> +  };
-
-sorry about that, does it need to be a seperate PR too or in this is fine?
+Merged into master as 96a4c16d94627f5991f94b2c1344b293b6cdf30f.
