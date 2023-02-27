@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libX11 1.8.3 breaks video rendering in some games, please patch/upgrade
-Date: Mon, 27 Feb 2023 18:28:12 +0000
-Message-ID: <217237.closed.1677522492@nixpkgs.nixlore.dev>
-In-Reply-To: <217237@nixpkgs.nixlore.dev>
-References: <217237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jq: 1.6 -> 2022-05-26
+Date: Mon, 27 Feb 2023 19:19:02 +0000
+Message-ID: <217345.rc1119200984@nixpkgs.nixlore.dev>
+In-Reply-To: <217345.rc1113260538@nixpkgs.nixlore.dev>
+References: <217345@nixpkgs.nixlore.dev> <217345.rc1113260538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217237
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217345#discussion_r1119200984
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
+> @@ -8,12 +8,12 @@
+> [...]
+> -  version = "1.6";
+> +  version = "2022-05-26";
+>  
+>    # Note: do not use fetchpatch or fetchFromGitHub to keep this package available in __bootPackages
+> -  src = fetchurl {
+> -    url = "https://github.com/stedolan/jq/releases/download/jq-${version}/jq-${version}.tar.gz";
+> -    sha256 = "sha256-XejI4pqqP7nMa0e7JymfJxNU67clFOOsytx9OLW7qnI=";
+> +  src = builtins.fetchTarball {
+
+Ah, so jq is used during bootstrapping? That's the piece of information I was missing.
