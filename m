@@ -1,42 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python3Packages.yaspin: 2.2.0 -> 2.3.0
-Date: Mon, 27 Feb 2023 13:38:06 +0000
-Message-ID: <218614.patch.f0b5d973c208@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python3Packages.yq: 3.1.0 -> 3.1.1
+Date: Mon, 27 Feb 2023 13:38:07 +0000
+Message-ID: <218614.patch.c6503655a058@nixpkgs.nixlore.dev>
 In-Reply-To: <218614@nixpkgs.nixlore.dev>
 References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/f0b5d973c208ab79542d783ef5ccf29a0fb15ec8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614/commits/c6503655a058cd88cae2e3373ca4f2323997fe45
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/yaspin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/yq/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yaspin/default.nix b/pkgs/development/python-modules/yaspin/default.nix
-index bf68acafba72..afb475e018e0 100644
---- a/pkgs/development/python-modules/yaspin/default.nix
-+++ b/pkgs/development/python-modules/yaspin/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/yq/default.nix b/pkgs/development/python-modules/yq/default.nix
+index 599cb56c4dc9..a8d44a3fe472 100644
+--- a/pkgs/development/python-modules/yq/default.nix
++++ b/pkgs/development/python-modules/yq/default.nix
+@@ -13,11 +13,11 @@
  
  buildPythonPackage rec {
-   pname = "yaspin";
--  version = "2.2.0";
-+  version = "2.3.0";
-   format = "pyproject";
+   pname = "yq";
+-  version = "3.1.0";
++  version = "3.1.1";
  
-   disabled = pythonOlder "3.7";
-@@ -17,8 +17,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "pavdmyt";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-Z+L0SaRe/uN20KS25Di40AjHww9QUjkFaw0Jgbe9yPg=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-TURfjhEqkg8TT7dsoIOn2iAeD7+lX8+s9hItritf1GU=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-MKhKoiSGx0m6JpJWvVhsC803C34qcedsOSTq1IZ+dPI=";
++    sha256 = "sha256-hT80KxVi3e6XkDjsjs7lQFzdm2p8uB7WzbgBjJ6AJjM=";
    };
  
-   nativeBuildInputs = [
+   patches = [
