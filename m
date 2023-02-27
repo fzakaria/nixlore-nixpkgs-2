@@ -1,39 +1,90 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] peertube: 5.0.0 -> 5.1.0
-Date: Mon, 27 Feb 2023 11:16:57 +0000
-Message-ID: <218599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] peertube: 5.0.0 -> 5.1.0
+Date: Mon, 27 Feb 2023 11:16:58 +0000
+Message-ID: <218599.patch.8d76c0b6fb55@nixpkgs.nixlore.dev>
+In-Reply-To: <218599@nixpkgs.nixlore.dev>
+References: <218599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218599/commits/8d76c0b6fb552bc61d9e7708c182dd41b4349e44
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update PeerTuve to version 5.0.1.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218599
-base-commit: 14f0233db845be1eb3047e0de8c4a8fa1d02f64c
+ nixos/modules/services/web-apps/peertube.nix | 4 ++--
+ pkgs/servers/peertube/default.nix            | 8 ++++----
+ pkgs/top-level/all-packages.nix              | 2 +-
+ 3 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
+index 65b3b70c48ad..3d99b535b76a 100644
+--- a/nixos/modules/services/web-apps/peertube.nix
++++ b/nixos/modules/services/web-apps/peertube.nix
+@@ -429,7 +429,7 @@ in {
+ 
+       environment = env;
+ 
+-      path = with pkgs; [ bashInteractive ffmpeg nodejs_16 openssl yarn python3 ];
++      path = with pkgs; [ bashInteractive ffmpeg nodejs_18 openssl yarn python3 ];
+ 
+       script = ''
+         #!/bin/sh
+@@ -859,7 +859,7 @@ in {
+           home = cfg.package;
+         };
+       })
+-      (lib.attrsets.setAttrByPath [ cfg.user "packages" ] [ cfg.package peertubeEnv peertubeCli pkgs.ffmpeg pkgs.nodejs_16 pkgs.yarn ])
++      (lib.attrsets.setAttrByPath [ cfg.user "packages" ] [ cfg.package peertubeEnv peertubeCli pkgs.ffmpeg pkgs.nodejs_18 pkgs.yarn ])
+       (lib.mkIf cfg.redis.enableUnixSocket {${config.services.peertube.user}.extraGroups = [ "redis-peertube" ];})
+     ];
+ 
+diff --git a/pkgs/servers/peertube/default.nix b/pkgs/servers/peertube/default.nix
+index 2f2766945f9e..e963f52a7874 100644
+--- a/pkgs/servers/peertube/default.nix
++++ b/pkgs/servers/peertube/default.nix
+@@ -14,18 +14,18 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "peertube";
+-  version = "5.0.0";
++  version = "5.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Chocobozzz";
+     repo = "PeerTube";
+     rev = "v${version}";
+-    hash = "sha256-Z2l0I/vVEx4ivC87N26QaUnQjySU/XRFW3biEwl7Od0=";
++    hash = "sha256-C9mBF+QymGXyBB3IFX6MNgsZpHk739qv1/DLuvzrTaU=";
+   };
+ 
+   yarnOfflineCacheServer = fetchYarnDeps {
+     yarnLock = "${src}/yarn.lock";
+-    hash = "sha256-EVviTrgSZYsi68hJIlSC9ArQS3aVp6EQNKbkVx12WJk=";
++    hash = "sha256-W+pX2XO27j6qAVxvo+Xf1h7g3V0LUMtwNf+meZmkgwE=";
+   };
+ 
+   yarnOfflineCacheTools = fetchYarnDeps {
+@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
+ 
+   yarnOfflineCacheClient = fetchYarnDeps {
+     yarnLock = "${src}/client/yarn.lock";
+-    hash = "sha256-ehA1W1bDXzApTpkWH7MEAQ9Ek73q3En76/LdvJhxh2Q=";
++    hash = "sha256-TAv8QAAfT3q28jUo26h0uCGsoqBzAn8lybIaqNAApU8=";
+   };
+ 
+   nativeBuildInputs = [ brotli fixup_yarn_lock jq nodejs which yarn ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 264c955401e7..4662e4afd32d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33111,7 +33111,7 @@ with pkgs;
+   peek = callPackage ../applications/video/peek { };
+ 
+   peertube = callPackage ../servers/peertube {
+-    nodejs = nodejs_16;
++    nodejs = nodejs_18;
+   };
+ 
+   peroxide = callPackage ../applications/networking/peroxide { };
