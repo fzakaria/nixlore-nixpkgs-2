@@ -1,17 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-dist: 0.0.2 -> 0.0.3
-Date: Mon, 27 Feb 2023 21:19:02 +0000
-Message-ID: <218666.r1316449347@nixpkgs.nixlore.dev>
-In-Reply-To: <218666@nixpkgs.nixlore.dev>
-References: <218666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] manaplus: fix build
+Date: Mon, 27 Feb 2023 21:27:30 +0000
+Message-ID: <218679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218666#pullrequestreview-1316449347
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218679
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+manaplus: fix build
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+It is broken in master. Fixing only to lower downstream false positives. I have no interest in package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218679
+base-commit: 9156be778e6eda8b215a7d82fa575a10598e5a27
