@@ -1,15 +1,17 @@
-From: "LuisChDev" <LuisChDev@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] automathemely: init at 2022-02-24
-Date: Sun, 26 Feb 2023 22:35:12 +0000
-Message-ID: <161779.closed.1677450912@nixpkgs.nixlore.dev>
-In-Reply-To: <161779@nixpkgs.nixlore.dev>
-References: <161779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/opentracker: add declarative configuration
+Date: Mon, 27 Feb 2023 10:32:09 +0000
+Message-ID: <162013.c1446080162@nixpkgs.nixlore.dev>
+In-Reply-To: <162013@nixpkgs.nixlore.dev>
+References: <162013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161779
-X-GitHub-Login: LuisChDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162013#issuecomment-1446080162
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1879
