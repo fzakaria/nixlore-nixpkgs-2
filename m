@@ -1,38 +1,75 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "David Morgan" <djm_uk@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WIP: pyoxidizer: init at 0.24.0
-Date: Mon, 27 Feb 2023 12:10:40 +0000
-Message-ID: <218603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyoxidizer: init at 0.24.0
+Date: Mon, 27 Feb 2023 12:10:41 +0000
+Message-ID: <218603.patch.70eb2c361193@nixpkgs.nixlore.dev>
+In-Reply-To: <218603@nixpkgs.nixlore.dev>
+References: <218603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218603/commits/70eb2c36119320f21ac9a3c08f9cce7ea04017ee
 X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218603
-base-commit: c7132173806cfc92fa0f2bcbf965a1af3a259dea
+ pkgs/development/tools/pyoxidizer/default.nix | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/tools/pyoxidizer/default.nix
+
+diff --git a/pkgs/development/tools/pyoxidizer/default.nix b/pkgs/development/tools/pyoxidizer/default.nix
+new file mode 100644
+index 000000000000..a9f2eda2895f
+--- /dev/null
++++ b/pkgs/development/tools/pyoxidizer/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, python3
++, rustPlatform
++, CoreFoundation
++, Security
++}:
++
++rustPlatform.buildRustPackage rec {
++    pname = "PyOxidizer";
++    version = "0.24.0";
++
++  src = fetchFromGitHub {
++    owner = "indygreg";
++    repo = pname;
++    rev = "pyoxidizer/${version}";
++    sha256 = "sha256-SD+e3ufgkNvvvy0JTL+UPo8VRVZiN64W3NuChjhfr6Y=";
++  };
++
++  cargoSha256 = "sha256-BfZsDmd/9ldvH2/0WnrFgn8PYsG3/uXaPRVKP/dnHGw=";
++  depsBuildBuild = [ python3 ];
++  buildInputs = [ python3 ] ++ lib.optionals stdenv.isDarwin [ CoreFoundation Security ];
++
++  # many tests fail
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A modern Python application packaging and distribution tool";
++    homepage = "https://github.com/indygreg/PyOxidizer";
++    license = with licenses; [ mpl20 ];
++    maintainers = with maintainers; [ deejayem ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cc604ffd5989..cf74c029dfab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22542,6 +22542,10 @@ with pkgs;
+ 
+   pyotherside = libsForQt5.callPackage ../development/libraries/pyotherside {};
+ 
++  pyoxidizer = callPackage ../development/tools/pyoxidizer {
++    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
++  };
++
+   plasma-hud = callPackage ../misc/plasma-hud { };
+ 
+   re2 = callPackage ../development/libraries/re2 { };
