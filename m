@@ -1,15 +1,15 @@
-From: "joedevivo" <joedevivo@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.10.1 -> 2.10.3
-Date: Mon, 27 Feb 2023 14:01:16 +0000
-Message-ID: <218602.c1446373012@nixpkgs.nixlore.dev>
-In-Reply-To: <218602@nixpkgs.nixlore.dev>
-References: <218602@nixpkgs.nixlore.dev>
+Subject: Re: onlyoffice-bin - not launching due to missing GLIBCXX_3.4.30 dependency
+Date: Mon, 27 Feb 2023 14:01:19 +0000
+Message-ID: <218601.c1446373069@nixpkgs.nixlore.dev>
+In-Reply-To: <218601@nixpkgs.nixlore.dev>
+References: <218601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218602#issuecomment-1446373012
-X-GitHub-Login: joedevivo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218601#issuecomment-1446373069
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This worked for me. Thanks.
+Duplicate of https://github.com/NixOS/nixpkgs/issues/218238 ?
