@@ -1,45 +1,29 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gogs: 0.12.10 -> 0.12.11
-Date: Mon, 27 Feb 2023 17:45:42 +0000
-Message-ID: <218655.patch.71154150095b@nixpkgs.nixlore.dev>
-In-Reply-To: <218655@nixpkgs.nixlore.dev>
-References: <218655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add developer-guy to cosign maintainers list
+Date: Mon, 27 Feb 2023 17:47:35 +0000
+Message-ID: <218651.rc1119083621@nixpkgs.nixlore.dev>
+In-Reply-To: <218651.patch.f2a1f0cf82b5@nixpkgs.nixlore.dev>
+References: <218651@nixpkgs.nixlore.dev> <218651.patch.f2a1f0cf82b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218655/commits/71154150095b84f4df43d37443efdea3b2c8199f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218651#discussion_r1119083621
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-32174 and CVE-2022-2024
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3663,6 +3663,12 @@
+> [...]
+>      githubId = 2761682;
+>    };
+> +  developer-guy = {
+> +    name = "Batuhan Apaydın";
+> +    email = "developerguyn@gmail.com";
+> +    github = "developer-guy";
+> +    githubId = 16693043;
+> +  }
 
-https://github.com/gogs/gogs/releases/tag/v0.12.11
----
- pkgs/applications/version-management/gogs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/version-management/gogs/default.nix b/pkgs/applications/version-management/gogs/default.nix
-index 0549169ed1b6..8c3008f43a62 100644
---- a/pkgs/applications/version-management/gogs/default.nix
-+++ b/pkgs/applications/version-management/gogs/default.nix
-@@ -8,16 +8,16 @@ with lib;
- 
- buildGoModule rec {
-   pname = "gogs";
--  version = "0.12.10";
-+  version = "0.12.11";
- 
-   src = fetchFromGitHub {
-     owner = "gogs";
-     repo = "gogs";
-     rev = "v${version}";
--    sha256 = "sha256-EFGC94aIMW7AYJpgaHBT4W7BjXd+oijMqQPH40rIvlg=";
-+    sha256 = "sha256-r3XOrAH2hmxsEcORdRwyZRZp3ShVk6DmBm1C+jG4tyU=";
-   };
- 
--  vendorSha256 = "sha256-5AnQ7zF2UK1HNoyr6gwFdVv+KMJEGkjKPpDEpUXckUg=";
-+  vendorSha256 = "sha256-xJf9BvFeSlc97RclckxCwhziyeg/vtD/Na5X50Cw2Zo=";
- 
-   subPackages = [ "." ];
- 
+```suggestion
+  };
+```
