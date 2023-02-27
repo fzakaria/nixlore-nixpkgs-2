@@ -1,15 +1,19 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gmic errors
-Date: Mon, 27 Feb 2023 07:34:44 +0000
-Message-ID: <218568.c1445840917@nixpkgs.nixlore.dev>
-In-Reply-To: <218568@nixpkgs.nixlore.dev>
-References: <218568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.ffmpeg-progress-yield: 0.7.0 -> 0.7.1
+Date: Mon, 27 Feb 2023 08:13:06 +0000
+Message-ID: <218564.r1315077437@nixpkgs.nixlore.dev>
+In-Reply-To: <218564@nixpkgs.nixlore.dev>
+References: <218564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218568#issuecomment-1445840917
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218564#pullrequestreview-1315077437
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be fixed by https://github.com/NixOS/nixpkgs/pull/218074
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
