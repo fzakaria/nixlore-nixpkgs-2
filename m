@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] update-python-libraries: Add support for fetchgit, package can deny bulk updates, and more robust hash matching
-Date: Mon, 27 Feb 2023 02:21:08 +0000
-Message-ID: <216135.merged.1677464468@nixpkgs.nixlore.dev>
-In-Reply-To: <216135@nixpkgs.nixlore.dev>
-References: <216135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge: init at 1.2.3
+Date: Mon, 27 Feb 2023 07:34:06 +0000
+Message-ID: <216311.c1445840356@nixpkgs.nixlore.dev>
+In-Reply-To: <216311@nixpkgs.nixlore.dev>
+References: <216311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216135
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216311#issuecomment-1445840356
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4323150c5ca643fa117d7bf25b3a5330c770086b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/849
