@@ -1,27 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kb: init at 0.1.7
-Date: Mon, 27 Feb 2023 00:49:13 +0000
-Message-ID: <218509.rc1118187667@nixpkgs.nixlore.dev>
-In-Reply-To: <218509.rc1118187361@nixpkgs.nixlore.dev>
-References: <218509@nixpkgs.nixlore.dev> <218509.rc1118187361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mruby: 3.1.0 -> 3.2.0
+Date: Mon, 27 Feb 2023 00:52:20 +0000
+Message-ID: <218207.r1314769894@nixpkgs.nixlore.dev>
+In-Reply-To: <218207@nixpkgs.nixlore.dev>
+References: <218207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218509#discussion_r1118187667
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218207#pullrequestreview-1314769894
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/kb/default.nix b/pkgs/tools/misc/kb/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  propagatedBuildInputs = with python3Packages; [
-> +    colored
-> +    toml
-> +    attrs
-> +    gitpython
-> +  ];
-> +
-> +  nativeCheckInputs = [ python3Packages.pytest ];
+Approved.
 
-We might need to patch out the `--cov` flags for this to work
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64. `pkgsStatic`, `pkgsMusl` & `pkgsCross.aarch64-multiplatform` variants build. aarch64-linux emulated build succeeds.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
