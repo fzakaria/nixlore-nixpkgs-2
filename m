@@ -1,39 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.ffmpeg-progress-yield: disable on unsupported Python releases
-Date: Mon, 27 Feb 2023 06:10:56 +0000
-Message-ID: <218564.patch.35260272d4f4@nixpkgs.nixlore.dev>
-In-Reply-To: <218564@nixpkgs.nixlore.dev>
-References: <218564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP gargoyle: 2019.1.1 -> 2023.1
+Date: Mon, 27 Feb 2023 06:11:49 +0000
+Message-ID: <218565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218564/commits/35260272d4f4b023754b12ca6335899ce4586e7d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218565
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ffmpeg-progress-yield/default.nix           | 3 +++
- 1 file changed, 3 insertions(+)
+Fixes #218557
 
-diff --git a/pkgs/development/python-modules/ffmpeg-progress-yield/default.nix b/pkgs/development/python-modules/ffmpeg-progress-yield/default.nix
-index 9f80f691f83f..6e1cab529fbc 100644
---- a/pkgs/development/python-modules/ffmpeg-progress-yield/default.nix
-+++ b/pkgs/development/python-modules/ffmpeg-progress-yield/default.nix
-@@ -4,6 +4,7 @@
- , colorama
- , tqdm
- , pytestCheckHook
-+, pythonOlder
- , ffmpeg
- , procps
- }:
-@@ -13,6 +14,8 @@ buildPythonPackage rec {
-   version = "0.7.1";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.8";
-+
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-wK33h+Qg737hSv+2HF4hvfBDDsJpI+7mGbRgUQvrZb0=";
+## Todo
+
+- [ ] clean up expression. I just got it to build/run and stopped.
+- [ ] Make it build on darwin. I don't currently have a darwin dev env so maybe someone else wants to have a go?
+
+## Changes
+
+Changelog: https://github.com/garglk/garglk/releases
+
+- jam -> cmake
+- SDL1 -> SDL2
+- gtk2 -> QT6
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested basic functionality under linux/wayland
+
+
+CC @orivej
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218565
+base-commit: 542eb0d8d01189dbfeadba89c9224076bcb6b38b
