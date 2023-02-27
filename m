@@ -1,38 +1,35 @@
-From: "Amanse" <Amanse@users.noreply.github.com>
+From: "Aman Setia" <amansetiarjp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] game-rs: init at 0.1.3
-Date: Mon, 27 Feb 2023 10:30:26 +0000
-Message-ID: <218590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add amanse
+Date: Mon, 27 Feb 2023 10:30:27 +0000
+Message-ID: <218590.patch.e42b5b74e2e0@nixpkgs.nixlore.dev>
+In-Reply-To: <218590@nixpkgs.nixlore.dev>
+References: <218590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590/commits/e42b5b74e2e09746d05062718c10601cffb5114e
 X-GitHub-Login: Amanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218590
-base-commit: b909309b4f4f627f1dd53e21db3c1d4f54445bbb
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cc0856f73c23..9c348f44835c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -895,6 +895,12 @@
+     githubId = 160476;
+     name = "Amanjeev Sethi";
+   };
++  amanse = {
++    email = "amansetiarjp@gmail.com";
++    github = "amanse";
++    githubId = 13214574;
++    name = "Aman Setia";
++  };
+   amar1729 = {
+     email = "amar.paul16@gmail.com";
+     github = "Amar1729";
