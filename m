@@ -1,61 +1,142 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/networkd-dispatcher: add rules option
-Date: Mon, 27 Feb 2023 15:53:44 +0000
-Message-ID: <218633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/networkd-dispatcher: add rules option
+Date: Mon, 27 Feb 2023 15:53:45 +0000
+Message-ID: <218633.patch.26e14e57af34@nixpkgs.nixlore.dev>
+In-Reply-To: <218633@nixpkgs.nixlore.dev>
+References: <218633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218633/commits/26e14e57af344f61d8adc37ce4f6f1fe554861bc
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The following PR adds a rule option to the [networkd-dispatcher](https://gitlab.com/craftyguy/networkd-dispatcher) module. Using this, it is possible to configure scripts which are triggered on specific systemd-networkd operational changes.
-
-Currently the implementation design looks like this
-```
-networkd-dispatcher = {
-  enable = true;
-  rules = {
-    "restart-tor" = {
-      onState = ["routable" "off"];
-      script = ''
-        #!${pkgs.runtimeShell}
-        if [[ $IFACE == "wlan0" && $AdministrativeState == "configured" ]]; then
-          echo "Restarting Tor ..."
-          systemctl restart tor
-        fi
-        exit 0
-      '';
-    };
-  };
-};
-```
-Fixes https://github.com/NixOS/nixpkgs/issues/218930
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218633
-base-commit: 16c5fd766d22a2689e2fb97e471902904407a2f4
+ .../networking/networkd-dispatcher.nix        | 87 +++++++++++++------
+ 1 file changed, 61 insertions(+), 26 deletions(-)
+
+diff --git a/nixos/modules/services/networking/networkd-dispatcher.nix b/nixos/modules/services/networking/networkd-dispatcher.nix
+index d13ca23368c5..c5319ca7b88a 100644
+--- a/nixos/modules/services/networking/networkd-dispatcher.nix
++++ b/nixos/modules/services/networking/networkd-dispatcher.nix
+@@ -3,8 +3,11 @@
+ with lib;
+ 
+ let
++
+   cfg = config.services.networkd-dispatcher;
++
+ in {
++
+   options = {
+     services.networkd-dispatcher = {
+ 
+@@ -14,14 +17,49 @@ in {
+         for usage.
+       '');
+ 
+-      scriptDir = mkOption {
+-        type = types.path;
+-        default = "/var/lib/networkd-dispatcher";
+-        description = mdDoc ''
+-          This directory is used for keeping various scripts read and run by
+-          networkd-dispatcher. See [https://gitlab.com/craftyguy/networkd-dispatcher](upstream instructions)
+-          for directory structure and script usage.
++      rules = mkOption {
++        default = {};
++        example = lib.literalExpression ''
++          { "restart-tor" = {
++              onState = ["routable" "off"];
++              script = '''
++                #!''${pkgs.runtimeShell}
++                if [[ $IFACE == "wlan0" && $AdministrativeState == "configured" ]]; then
++                  echo "Restarting Tor ..."
++                  systemctl restart tor
++                fi
++                exit 0
++              ''';
++            };
++          };
++        '';
++        description = lib.mdDoc ''
++          Declarative configuration of networkd-dispatcher rules. See
++          [https://gitlab.com/craftyguy/networkd-dispatcher](upstream instructions)
++          for an introduction and example scripts.
+         '';
++        type = types.attrsOf (types.submodule {
++          options = {
++            onState = mkOption {
++              type = types.listOf (types.enum [
++                "routable" "dormant" "no-carrier" "off" "carrier" "degraded"
++                "configuring" "configured"
++              ]);
++              default = null;
++              description = lib.mdDoc ''
++                List of names of the systemd-networkd operational states which
++                should trigger the script. See <https://www.freedesktop.org/software/systemd/man/networkctl.html>
++                for a description of the specific state type.
++              '';
++            };
++            script = mkOption {
++              type = types.lines;
++              description = lib.mdDoc ''
++                Shell commands executed on specified operational states.
++              '';
++            };
++          };
++        });
+       };
+ 
+     };
+@@ -30,34 +68,31 @@ in {
+   config = mkIf cfg.enable {
+ 
+     systemd = {
+-
+       packages = [ pkgs.networkd-dispatcher ];
+       services.networkd-dispatcher = {
+         wantedBy = [ "multi-user.target" ];
+         # Override existing ExecStart definition
+-        serviceConfig.ExecStart = [
++        serviceConfig.ExecStart = let
++          scriptDir = pkgs.symlinkJoin {
++            name = "networkd-dispatcher-script-dir";
++            paths = lib.mapAttrsToList (name: cfg:
++              (map(state:
++                pkgs.writeTextFile {
++                  inherit name;
++                  text = cfg.script;
++                  destination = "/${state}.d/${name}";
++                  executable = true;
++                }
++              ) cfg.onState)
++            ) cfg.rules;
++          };
++        in [
+           ""
+-          "${pkgs.networkd-dispatcher}/bin/networkd-dispatcher -v --script-dir ${cfg.scriptDir} $networkd_dispatcher_args"
++          "${pkgs.networkd-dispatcher}/bin/networkd-dispatcher -v --script-dir ${scriptDir} $networkd_dispatcher_args"
+         ];
+       };
+-
+-      # Directory structure required according to upstream instructions
+-      # https://gitlab.com/craftyguy/networkd-dispatcher
+-      tmpfiles.rules = [
+-        "d '${cfg.scriptDir}'               0750 root root - -"
+-        "d '${cfg.scriptDir}/routable.d'    0750 root root - -"
+-        "d '${cfg.scriptDir}/dormant.d'     0750 root root - -"
+-        "d '${cfg.scriptDir}/no-carrier.d'  0750 root root - -"
+-        "d '${cfg.scriptDir}/off.d'         0750 root root - -"
+-        "d '${cfg.scriptDir}/carrier.d'     0750 root root - -"
+-        "d '${cfg.scriptDir}/degraded.d'    0750 root root - -"
+-        "d '${cfg.scriptDir}/configuring.d' 0750 root root - -"
+-        "d '${cfg.scriptDir}/configured.d'  0750 root root - -"
+-      ];
+-
+     };
+ 
+-
+   };
+ }
+ 
