@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kb: init at 0.1.7
-Date: Mon, 27 Feb 2023 16:41:21 +0000
-Message-ID: <218509.rc1119005995@nixpkgs.nixlore.dev>
-In-Reply-To: <218509.patch.d2b3adf3bc07@nixpkgs.nixlore.dev>
-References: <218509@nixpkgs.nixlore.dev> <218509.patch.d2b3adf3bc07@nixpkgs.nixlore.dev>
+Date: Mon, 27 Feb 2023 16:41:45 +0000
+Message-ID: <218509.rc1119006549@nixpkgs.nixlore.dev>
+In-Reply-To: <218509.rc1118187361@nixpkgs.nixlore.dev>
+References: <218509@nixpkgs.nixlore.dev> <218509.rc1118187361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218509#discussion_r1119005995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218509#discussion_r1119006549
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/misc/kb/default.nix b/pkgs/tools/misc/kb/default.nix
 > @@ -0,0 +1,51 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "gnebbia";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "0hjvf1ycwf4f8rnrshj30ij56mkji2ic3ibpschyvng5jslh1h9b";
-> +  };
+> +  propagatedBuildInputs = with python3Packages; [
+> +    colored
+> +    toml
+> +    attrs
+> +    gitpython
+> +  ];
 > +
-> +  preBuild = ''
+> +  nativeCheckInputs = [ python3Packages.pytest ];
 
-If we are patching source files contained in the tarball that are not generated in configurePhase, than this should be done in postPatch
+We usually patch out the cov flags because they are not useful for us.
