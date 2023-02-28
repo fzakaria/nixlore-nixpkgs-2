@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lalrpop: init at 0.20.0
-Date: Tue, 28 Feb 2023 20:08:18 +0000
-Message-ID: <218844.rc1120711555@nixpkgs.nixlore.dev>
-In-Reply-To: <218844.patch.631b86bfd0f9@nixpkgs.nixlore.dev>
-References: <218844@nixpkgs.nixlore.dev> <218844.patch.631b86bfd0f9@nixpkgs.nixlore.dev>
+Date: Tue, 28 Feb 2023 20:09:13 +0000
+Message-ID: <218844.rc1120712355@nixpkgs.nixlore.dev>
+In-Reply-To: <218844.rc1120711555@nixpkgs.nixlore.dev>
+References: <218844@nixpkgs.nixlore.dev> <218844.rc1120711555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218844#discussion_r1120711555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218844#discussion_r1120712355
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    changelog = "https://github.com/lalrpop/lalrpop/blob/${src.rev}/RELEASES.md";
 > +    license = with licenses; [ asl20 mit ];
 
-```suggestion
-    license = with licenses; [ asl20 /* or */ mit ];
-```
+> Should both licenses be listed in case of dual licensed packages, or is there some special "OR" syntax?
+
+All licenses should listed if possible
