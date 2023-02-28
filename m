@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] linuxKernel.kernels: update
-Date: Tue, 28 Feb 2023 10:01:40 +0000
-Message-ID: <218660.c1447893894@nixpkgs.nixlore.dev>
-In-Reply-To: <218660@nixpkgs.nixlore.dev>
-References: <218660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] gnome-decoder: fixup build after pipewire updates
+Date: Tue, 28 Feb 2023 10:02:03 +0000
+Message-ID: <218775.c1447894471@nixpkgs.nixlore.dev>
+In-Reply-To: <218775@nixpkgs.nixlore.dev>
+References: <218775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218660#issuecomment-1447893894
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218775#issuecomment-1447894471
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried searching for an existing PR but couldn't find it, sorry for the noise. 😓
+Oh, I didn't notice that it was broken on `release-22.11` already.
