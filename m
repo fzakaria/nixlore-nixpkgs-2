@@ -1,31 +1,15 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/multipass: typo s/SyslogIdentifer/SyslogIdentifier/
-Date: Tue, 28 Feb 2023 10:46:30 +0000
-Message-ID: <218785.patch.cad648850915@nixpkgs.nixlore.dev>
-In-Reply-To: <218785@nixpkgs.nixlore.dev>
-References: <218785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang_15: mark hardeningUnsupportedFlags fortify3
+Date: Tue, 28 Feb 2023 10:53:33 +0000
+Message-ID: <218676.merged.1677581613@nixpkgs.nixlore.dev>
+In-Reply-To: <218676@nixpkgs.nixlore.dev>
+References: <218676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218785/commits/cad648850915c9a5f8219e5635766c69d858c146
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218676
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/multipass.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/virtualisation/multipass.nix b/nixos/modules/virtualisation/multipass.nix
-index d066932b6120..6ef7de4b2bf5 100644
---- a/nixos/modules/virtualisation/multipass.nix
-+++ b/nixos/modules/virtualisation/multipass.nix
-@@ -44,7 +44,7 @@ in
- 
-       serviceConfig = {
-         ExecStart = "${cfg.package}/bin/multipassd --logger platform --verbosity ${cfg.logLevel}";
--        SyslogIdentifer = "multipassd";
-+        SyslogIdentifier = "multipassd";
-         Restart = "on-failure";
-         TimeoutStopSec = 300;
-         Type = "simple";
+Merged into staging as ed209e627909e1034e6d2315497420ad648a32c9.
