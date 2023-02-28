@@ -1,19 +1,22 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDotnetModule: point fetch-deps at module's deps file by default
-Date: Tue, 28 Feb 2023 18:56:29 +0000
-Message-ID: <218849.c1448698243@nixpkgs.nixlore.dev>
-In-Reply-To: <218849@nixpkgs.nixlore.dev>
-References: <218849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutagen-compose: 0.16.5 -> 0.17.1
+Date: Tue, 28 Feb 2023 19:00:55 +0000
+Message-ID: <218822.c1448703914@nixpkgs.nixlore.dev>
+In-Reply-To: <218822@nixpkgs.nixlore.dev>
+References: <218822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218849#issuecomment-1448698243
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218822#issuecomment-1448703914
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was working on something similar here: https://github.com/corngood/nixpkgs/commit/0a1b9030a1c6acd3d3e970bde173820080e9c145
+```
+$ mutagen-compose --help
+panic: executable built with without correct tag
 
-Some of it may be useful, as it has doc updates, deals with github-runner, removes the args from the various update scripts and adds a script for updating all packages.
-
-The only TODO I had was that there's at least one package that doesn't directly reference a file in `nugetDeps`.  I think you covered that in your implementation.
+goroutine 1 [running]:
+main.init.2()
+	github.com/mutagen-io/mutagen-compose/cmd/mutagen-compose/tagcheck.go:6 +0x2c
+```
