@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubo-migrator: add migration from 12 to 13
-Date: Mon, 27 Feb 2023 21:34:20 +0000
-Message-ID: <209304.merged.1677533660@nixpkgs.nixlore.dev>
-In-Reply-To: <209304@nixpkgs.nixlore.dev>
-References: <209304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.yolink-api: 0.1.5 -> 0.2.4
+Date: Tue, 28 Feb 2023 07:25:35 +0000
+Message-ID: <209222.c1447702370@nixpkgs.nixlore.dev>
+In-Reply-To: <209222@nixpkgs.nixlore.dev>
+References: <209222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209304
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209222#issuecomment-1447702370
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7dce27fe8d041f91b6574bb36ce4ecd79cd63b6f.
+Part of #218614
