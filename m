@@ -1,41 +1,89 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] poetry: update dependencies
-Date: Tue, 28 Feb 2023 19:59:59 +0000
-Message-ID: <218868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poetry: update dependencies
+Date: Tue, 28 Feb 2023 20:00:00 +0000
+Message-ID: <218868.patch.29646474f420@nixpkgs.nixlore.dev>
+In-Reply-To: <218868@nixpkgs.nixlore.dev>
+References: <218868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218868/commits/29646474f420350a6e93f7433bb7dd3642696229
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Diff: https://github.com/python-poetry/poetry/compare/refs/tags/1.3.2...1.4.0
-
-Changelog: https://github.com/python-poetry/poetry/blob/refs/tags/1.4.0/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218868
-base-commit: d64bcfd19b17338d28aabcf01f68502528710278
+ pkgs/tools/package-management/poetry/default.nix   | 9 ---------
+ pkgs/tools/package-management/poetry/unwrapped.nix | 7 ++++---
+ 2 files changed, 4 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/package-management/poetry/default.nix b/pkgs/tools/package-management/poetry/default.nix
+index f2d07bbb2581..590639db3669 100644
+--- a/pkgs/tools/package-management/poetry/default.nix
++++ b/pkgs/tools/package-management/poetry/default.nix
+@@ -9,15 +9,6 @@ let
+       poetry = self.callPackage ./unwrapped.nix { };
+ 
+       # version overrides required by poetry and its plugins
+-      dulwich = super.dulwich.overridePythonAttrs (old: rec {
+-        version = "0.21.3";
+-        src = self.fetchPypi {
+-          inherit (old) pname;
+-          inherit version;
+-          hash = "sha256-fKO0U9dn64Oz7Fjwz83JNIdaNBzf2w3FXBQxyWYIz4M=";
+-        };
+-      });
+-
+       platformdirs = super.platformdirs.overridePythonAttrs (old: rec {
+         version = "2.6.2";
+         src = fetchFromGitHub {
+diff --git a/pkgs/tools/package-management/poetry/unwrapped.nix b/pkgs/tools/package-management/poetry/unwrapped.nix
+index 371bd63d48b4..56958df7e82f 100644
+--- a/pkgs/tools/package-management/poetry/unwrapped.nix
++++ b/pkgs/tools/package-management/poetry/unwrapped.nix
+@@ -14,6 +14,7 @@
+ , installer
+ , jsonschema
+ , keyring
++, lockfile
+ , packaging
+ , pexpect
+ , pkginfo
+@@ -26,11 +27,11 @@
+ , shellingham
+ , tomlkit
+ , trove-classifiers
++, urllib3
+ , virtualenv
+ , xattr
+ , tomli
+ , importlib-metadata
+-, backports-cached-property
+ , cachy
+ , deepdiff
+ , flatdict
+@@ -70,6 +71,7 @@ buildPythonPackage rec {
+     installer
+     jsonschema
+     keyring
++    lockfile
+     packaging
+     pexpect
+     pkginfo
+@@ -82,6 +84,7 @@ buildPythonPackage rec {
+     shellingham
+     tomlkit
+     trove-classifiers
++    urllib3
+     virtualenv
+   ] ++ lib.optionals (stdenv.isDarwin) [
+     xattr
+@@ -89,8 +92,6 @@ buildPythonPackage rec {
+     tomli
+   ] ++ lib.optionals (pythonOlder "3.10") [
+     importlib-metadata
+-  ] ++ lib.optionals (pythonOlder "3.8") [
+-    backports-cached-property
+   ] ++ cachecontrol.optional-dependencies.filecache;
+ 
+   postInstall = ''
