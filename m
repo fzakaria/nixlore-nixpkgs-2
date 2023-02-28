@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.39 -> 9.2.40
-Date: Tue, 28 Feb 2023 23:37:01 +0000
-Message-ID: <218895.merged.1677627421@nixpkgs.nixlore.dev>
-In-Reply-To: <218895@nixpkgs.nixlore.dev>
-References: <218895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreddit: 0.29.3 -> 0.29.4
+Date: Tue, 28 Feb 2023 23:37:20 +0000
+Message-ID: <218886.merged.1677627440@nixpkgs.nixlore.dev>
+In-Reply-To: <218886@nixpkgs.nixlore.dev>
+References: <218886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218886
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86277f1a253f2c695ff16a4c623aadd4c8cc1a42.
+Merged into master as 8efb8bed6f1caba3a0dbc57091d14b1eecf0c5b7.
