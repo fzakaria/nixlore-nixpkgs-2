@@ -1,77 +1,74 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "ptman" <ptman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_15.compiler-rt: drop codesign patch
-Date: Tue, 28 Feb 2023 12:42:59 +0000
-Message-ID: <218800.patch.89be2b264fad@nixpkgs.nixlore.dev>
-In-Reply-To: <218800@nixpkgs.nixlore.dev>
-References: <218800@nixpkgs.nixlore.dev>
+Subject: hugo fails to open /etc/mime.types
+Date: Tue, 28 Feb 2023 12:45:52 +0000
+Message-ID: <218801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218800/commits/89be2b264fade2f34684fb9ebe264e4d11310ed5
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218801
+X-GitHub-Login: ptman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was added in 00839fea22b ("llvmPackages_15.compiler-rt: fixes for Darwin"),
-which says:
+### Describe the bug
+```
+hugo
+Total in 15 ms
+panic: read /etc/mime.types: is a directory
 
-> this introduces a codesigning related patch that we can drop once
-> #195107 goes through
+goroutine 1 [running]:
+mime.loadMimeFile({0x21eebb9?, 0x8020104?})
+	mime/type_unix.go:102 +0x1b2
+mime.initMimeUnix()
+	mime/type_unix.go:115 +0x85
+mime.initMime()
+	mime/type.go:88 +0x47
+sync.(*Once).doSlow(0xc00083f910?, 0x2?)
+	sync/once.go:74 +0xc2
+sync.(*Once).Do(...)
+	sync/once.go:65
+mime.AddExtensionType({0xc0006c3c70?, 0x5?}, {0xc0007af520?, 0x1f?})
+	mime/type.go:171 +0x6b
+github.com/gohugoio/hugo/hugolib.(*Site).RegisterMediaTypes(0xc000473ad0?)
+	github.com/gohugoio/hugo/hugolib/site.go:935 +0x2ca
+github.com/gohugoio/hugo/commands.initializeConfig(0x0?, 0x0?, 0x0?, 0x0?, {0x2860ca0?, 0xc000622610?}, 0x0?)
+	github.com/gohugoio/hugo/commands/hugo.go:132 +0x9f
+github.com/gohugoio/hugo/commands.(*commandsBuilder).newHugoCmd.func1(0xc00079c900, {0x21b67ef?, 0x0?, 0x0?})
+	github.com/gohugoio/hugo/commands/commands.go:165 +0x135
+github.com/spf13/cobra.(*Command).execute(0xc00079c900, {0xc000040220, 0x0, 0x0})
+	github.com/spf13/cobra@v1.6.1/command.go:916 +0x862
+github.com/spf13/cobra.(*Command).ExecuteC(0xc00079c900)
+	github.com/spf13/cobra@v1.6.1/command.go:1044 +0x3bd
+github.com/gohugoio/hugo/commands.Execute({0xc000040220, 0x0, 0x0})
+	github.com/gohugoio/hugo/commands/hugo.go:92 +0xbd
+main.main()
+	github.com/gohugoio/hugo/main.go:23 +0x56
+make: *** [Makefile:5: build] Error 2
+```
 
-The referenced PR ("sigtool: 0.1.2 → 0.1.3") has now been merged, so
-I'm dropping the patch as instructed.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Run `hugo`
+
+### Expected behavior
+I would expect this to be handled since we have https://github.com/rnhmjoj/nixpkgs/blob/master/pkgs/development/compilers/go/mailcap-1.17.patch
+
+### Notify maintainers
+
+@schneefux @Frostman @Br1ght0ne 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.81, NixOS, 22.11 (Raccoon), 22.11.2555.a45a8916243`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"nixos-22.11-small, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- .../compilers/llvm/15/compiler-rt/default.nix | 20 +------------------
- .../compiler-rt/skip-explicit-codesign.patch  | 12 -----------
- 2 files changed, 1 insertion(+), 31 deletions(-)
- delete mode 100644 pkgs/development/compilers/llvm/15/compiler-rt/skip-explicit-codesign.patch
-
-diff --git a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
-index 6f20d23b32bc..b1a3b09cb72c 100644
---- a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
-@@ -86,25 +86,7 @@ stdenv.mkDerivation {
-     ../../common/compiler-rt/darwin-plistbuddy-workaround.patch
-     # See: https://github.com/NixOS/nixpkgs/pull/194634#discussion_r999829893
-     ./armv7l.patch
--  ]
--    # The `compiler-rt` build inspects `ld` to figure out whether it needs to
--    # explicitly call `codesign`:
--    # https://github.com/llvm/llvm-project/blob/27ef42bec80b6c010b7b3729ed0528619521a690/compiler-rt/cmake/Modules/AddCompilerRT.cmake#L409-L422
--    #
--    # In our case, despite (currently) having an `ld` version than 609, we don't
--    # need an explicit codesigning step because `postLinkSignHook` handles this
--    # for us.
--    #
--    # Unfortunately there isn't an easy way to override
--    # `NEED_EXPLICIT_ADHOC_CODESIGN`.
--    #
--    # Adding `codesign` as a build input also doesn't currently work because, as
--    # of this writing, `codesign` in nixpkgs doesn't support the `--sign` alias
--    # which the `compiler-rt` build uses. See here for context:
--    # https://github.com/NixOS/nixpkgs/pull/194634#issuecomment-1272116014
--    #
--    # So, for now, we patch `compiler-rt` to skip the explicit codesigning step.
--    ++ lib.optional stdenv.hostPlatform.isDarwin ./skip-explicit-codesign.patch;
-+  ];
- 
-   # TSAN requires XPC on Darwin, which we have no public/free source files for. We can depend on the Apple frameworks
-   # to get it, but they're unfree. Since LLVM is rather central to the stdenv, we patch out TSAN support so that Hydra
-diff --git a/pkgs/development/compilers/llvm/15/compiler-rt/skip-explicit-codesign.patch b/pkgs/development/compilers/llvm/15/compiler-rt/skip-explicit-codesign.patch
-deleted file mode 100644
-index 894a74e74d46..000000000000
---- a/pkgs/development/compilers/llvm/15/compiler-rt/skip-explicit-codesign.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/cmake/Modules/AddCompilerRT.cmake b/cmake/Modules/AddCompilerRT.cmake
----- a/cmake/Modules/AddCompilerRT.cmake
--+++ b/cmake/Modules/AddCompilerRT.cmake
--@@ -406,7 +406,7 @@ function(add_compiler_rt_runtime name type)
--         if (HAD_ERROR)
--           message(FATAL_ERROR "${CMAKE_LINKER} failed with status ${HAD_ERROR}")
--         endif()
---        set(NEED_EXPLICIT_ADHOC_CODESIGN 1)
--+        set(NEED_EXPLICIT_ADHOC_CODESIGN 0) # `postLinkSignHook` handles this for us
--         if ("${LD_V_OUTPUT}" MATCHES ".*ld64-([0-9.]+).*")
--           string(REGEX REPLACE ".*ld64-([0-9.]+).*" "\\1" HOST_LINK_VERSION ${LD_V_OUTPUT})
--           if (HOST_LINK_VERSION VERSION_GREATER_EQUAL 609)
+GitHub: https://github.com/NixOS/nixpkgs/issues/218801
