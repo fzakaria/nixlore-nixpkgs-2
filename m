@@ -1,37 +1,38 @@
-From: "Ingo Blechschmidt" <iblech@speicherleck.de>
+From: "Nikita Uvarov" <uv.nikita@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] yt-dlp: 2023.1.6 -> 2023.2.17
-Date: Tue, 28 Feb 2023 14:12:45 +0000
-Message-ID: <218809.patch.d549d78a5adb@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_070/100]_webex:_42.10.0.24000_=E2=86=92_42.12.0.24485?=
+Date: Tue, 28 Feb 2023 14:12:46 +0000
+Message-ID: <218809.patch.36848f849970@nixpkgs.nixlore.dev>
 In-Reply-To: <218809@nixpkgs.nixlore.dev>
 References: <218809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218809/commits/d549d78a5adbccad0c4fe33bcefcd1a2e4ed7ac8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218809/commits/36848f849970f4e71f7fd9091abd6be93646d994
 X-GitHub-Login: Sebastiaan-Alvarez-Rodriguez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2b71a590f45f6737d42fcf057914360f1d333473)
+(cherry picked from commit 5bf53688d62ab6e8d080f6c395077b01a0804425)
 ---
- pkgs/tools/misc/yt-dlp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/webex/default.nix         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-index f99632fac2de..09771083f1c4 100644
---- a/pkgs/tools/misc/yt-dlp/default.nix
-+++ b/pkgs/tools/misc/yt-dlp/default.nix
-@@ -20,11 +20,11 @@ buildPythonPackage rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2023.1.6";
-+  version = "2023.2.17";
+diff --git a/pkgs/applications/networking/instant-messengers/webex/default.nix b/pkgs/applications/networking/instant-messengers/webex/default.nix
+index f28cc3c25f6e..1c2c3eb9fec7 100644
+--- a/pkgs/applications/networking/instant-messengers/webex/default.nix
++++ b/pkgs/applications/networking/instant-messengers/webex/default.nix
+@@ -55,11 +55,11 @@
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Ong6NnUc7RY2j0CzuoZas5swaJ7YBW8e4jRqo4OaCw8=";
-+    sha256 = "sha256-mvkt5e/8GTvbUSFtnr8oh02WGA0gL651Kw2fKmM4Dzo=";
+ stdenv.mkDerivation rec {
+   pname = "webex";
+-  version = "42.10.0.24000";
++  version = "42.12.0.24485";
+ 
+   src = fetchurl {
+-    url = "https://binaries.webex.com/WebexDesktop-Ubuntu-Gold/20221019145240/Webex_ubuntu.7z";
+-    sha256 = "03b77a3fcce76f04cf684bcdecb3bcce97c5a8b6cc36b40967cc14fa9a46c102";
++    url = "https://binaries.webex.com/WebexDesktop-Ubuntu-Gold/20221206141837/Webex_ubuntu.7z";
++    sha256 = "4c09c13b760abbdcc8bc1a74d137f8bc23386da4425cbefd8ea75bd0a877fdbf";
    };
  
-   propagatedBuildInputs = [ brotli certifi mutagen pycryptodomex websockets ];
+   buildInputs = [
