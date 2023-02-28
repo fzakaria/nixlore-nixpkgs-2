@@ -1,15 +1,15 @@
-From: "SchrodingerZhu" <SchrodingerZhu@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_15.libcxx: specify `LIBCXX_CXX_ABI_{LIBRARY_PATH,INCLUDE_PATHS}` for all cxxabis
-Date: Tue, 28 Feb 2023 16:19:20 +0000
-Message-ID: <216273.c1448468323@nixpkgs.nixlore.dev>
-In-Reply-To: <216273@nixpkgs.nixlore.dev>
-References: <216273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: Explicitly disable integration tests
+Date: Tue, 28 Feb 2023 18:19:40 +0000
+Message-ID: <216278.merged.1677608380@nixpkgs.nixlore.dev>
+In-Reply-To: <216278@nixpkgs.nixlore.dev>
+References: <216278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216273#issuecomment-1448468323
-X-GitHub-Login: SchrodingerZhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216278
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nothing urgent. I am just hoping to setup an LLVM15 environment with `libcxxStdenv`
+Merged into master as 4aba90e89f6d4ac6138939961f62842bd94ec929.
