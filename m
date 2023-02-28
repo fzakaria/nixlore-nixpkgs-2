@@ -1,27 +1,17 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.4.5.62; carla: 2.5.1 -> 2.5.3
-Date: Tue, 28 Feb 2023 14:13:05 +0000
-Message-ID: <217424.rc1120124882@nixpkgs.nixlore.dev>
-In-Reply-To: <217424.rc1119367242@nixpkgs.nixlore.dev>
-References: <217424@nixpkgs.nixlore.dev> <217424.rc1119367242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.radian: init at 0.6.4 and provide radianWrapper
+Date: Tue, 28 Feb 2023 14:34:55 +0000
+Message-ID: <217517.c1448292208@nixpkgs.nixlore.dev>
+In-Reply-To: <217517@nixpkgs.nixlore.dev>
+References: <217517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217424#discussion_r1120124882
-X-GitHub-Login: yuuyins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217517#issuecomment-1448292208
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
-> @@ -1,25 +1,38 @@
-> [...]
-> +, liblo
-> +, libpulseaudio
-> +, libsndfile
-> +, pkg-config
-> +, python3Packages
-> +, which
-> +, gtk2 ? null
-> +, gtk3 ? null
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-well for now i'll just be removing it from nativeBuildInputs. May add to builtInputs in the future if necessary.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1883
