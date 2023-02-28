@@ -1,31 +1,25 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] atuin: remove onsails from maintainers
-Date: Tue, 28 Feb 2023 17:22:19 +0000
-Message-ID: <218841.patch.0965756ffc55@nixpkgs.nixlore.dev>
-In-Reply-To: <218841@nixpkgs.nixlore.dev>
-References: <218841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent: 4.5.1 -> 4.5.2
+Date: Tue, 28 Feb 2023 17:24:41 +0000
+Message-ID: <218773.c1448576604@nixpkgs.nixlore.dev>
+In-Reply-To: <218773@nixpkgs.nixlore.dev>
+References: <218773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218841/commits/0965756ffc55851af5367fcc0d20f780174b431d
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218773#issuecomment-1448576604
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/tools/misc/atuin/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/tools/misc/atuin/default.nix b/pkgs/tools/misc/atuin/default.nix
-index b73091eef450..9d5a9fc92704 100644
---- a/pkgs/tools/misc/atuin/default.nix
-+++ b/pkgs/tools/misc/atuin/default.nix
-@@ -52,6 +52,6 @@ rustPlatform.buildRustPackage rec {
-     description = "Replacement for a shell history which records additional commands context with optional encrypted synchronization between machines";
-     homepage = "https://github.com/ellie/atuin";
-     license = licenses.mit;
--    maintainers = with maintainers; [ onsails SuperSandro2000 sciencentistguy _0x4A6F ];
-+    maintainers = with maintainers; [ SuperSandro2000 sciencentistguy _0x4A6F ];
-   };
- }
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.11
+git worktree add -d .worktree/backport-218773-to-release-22.11 origin/release-22.11
+cd .worktree/backport-218773-to-release-22.11
+git checkout -b backport-218773-to-release-22.11
+ancref=$(git merge-base da2b9ece3dce85f67abfb4ad8b62d8e39bb01923 d0c6fa6d4e09fa8a946ef81a836635ded8abded3)
+git cherry-pick -x $ancref..d0c6fa6d4e09fa8a946ef81a836635ded8abded3
+```
