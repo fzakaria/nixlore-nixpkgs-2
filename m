@@ -1,56 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] buildMozillaMach: Use rust 1.66 for versions >= 110
-Date: Tue, 28 Feb 2023 14:12:11 +0000
-Message-ID: <218809.patch.2db240615080@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] linux: 5.15.93 -> 5.15.94
+Date: Tue, 28 Feb 2023 14:12:12 +0000
+Message-ID: <218809.patch.9635022689c2@nixpkgs.nixlore.dev>
 In-Reply-To: <218809@nixpkgs.nixlore.dev>
 References: <218809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218809/commits/2db24061508084b2503b2696ffe0d100c599a66d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218809/commits/9635022689c216b91f6ba3173e937cd86bee0e72
 X-GitHub-Login: Sebastiaan-Alvarez-Rodriguez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 30e36d2e82c33cab87f1f50f4e66e1930942690f)
 ---
- .../networking/browsers/firefox/common.nix             | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-5.15.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 89af3d397bec..4fbd0cc69469 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -26,7 +26,6 @@
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.15.nix b/pkgs/os-specific/linux/kernel/linux-5.15.nix
+index d95a5ac8b457..41d298a5c346 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.15.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.15.nix
+@@ -3,7 +3,7 @@
+ with lib;
  
- # build time
- , autoconf
--, cargo
- , dump_syms
- , makeWrapper
- , nodejs
-@@ -35,9 +34,9 @@
- , pkgsCross # wasm32 rlbox
- , python3
- , runCommand
--, rustc
- , rust-cbindgen
--, rustPlatform
-+, rustPackages_1_64
-+, rustPackages_1_66
- , unzip
- , which
- , wrapGAppsHook
-@@ -144,9 +143,12 @@ assert pipewireSupport -> !waylandSupport || !webrtcSupport -> throw "${pname}:
- let
-   flag = tf: x: [(if tf then "--enable-${x}" else "--disable-${x}")];
+ buildLinux (args // rec {
+-  version = "5.15.93";
++  version = "5.15.94";
  
-+  inherit (if lib.versionAtLeast version "110" then rustPackages_1_66 else rustPackages_1_64)
-+    cargo rustPlatform rustc;
-+
-   # Target the LLVM version that rustc is built with for LTO.
-   llvmPackages0 = rustc.llvmPackages;
--  llvmPackagesBuildBuild0 = pkgsBuildBuild.rustc.llvmPackages;
-+  llvmPackagesBuildBuild0 = pkgsBuildBuild.${if lib.versionAtLeast version "110" then "rustPackages_1_66" else "rustPackages_1_64"}.rustc.llvmPackages;
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
  
-   # Force the use of lld and other llvm tools for LTO
-   llvmPackages = llvmPackages0.override {
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "1baxkkd572110p95ah1wv0b4i2hfbkf8vyncb08y3w0bd7r29vg7";
++    sha256 = "0wjsqvhp0jnisypb8yw6dncyp5k7zxbhjivh7jqivpsdwvdp14ns";
+   };
+ } // (args.argsOverride or { }))
