@@ -1,21 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-cola: update dependencies and make it work in darwin
-Date: Tue, 28 Feb 2023 17:01:07 +0000
-Message-ID: <218818.r1318092401@nixpkgs.nixlore.dev>
-In-Reply-To: <218818@nixpkgs.nixlore.dev>
-References: <218818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-22.11] vaultwarden: 1.26.0 -> 1.27.0
+Date: Tue, 28 Feb 2023 17:04:18 +0000
+Message-ID: <218631.c1448536382@nixpkgs.nixlore.dev>
+In-Reply-To: <218631@nixpkgs.nixlore.dev>
+References: <218631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218818#pullrequestreview-1318092401
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218631#issuecomment-1448536382
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for the PR! Quite a few improvements over what was already there. Darwin support is bonus for me :+1:
-
-Tested this locally on NixOS x86_64 and git-cola works fine :+1:
-
-Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
+Version `1.27.0` of vaultwarden from `nixos-unstable` is the one I started using since yesterday (clients stopped syncing otherwise), and it works for me so far.
