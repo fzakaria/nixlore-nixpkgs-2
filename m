@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.suds-jurko: remove
-Date: Tue, 28 Feb 2023 16:52:05 +0000
-Message-ID: <218612.merged.1677603125@nixpkgs.nixlore.dev>
-In-Reply-To: <218612@nixpkgs.nixlore.dev>
-References: <218612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] vscode-extensions.streetsidesoftware.code-spell-checker: 2.17.1 -> 2.18.0
+Date: Tue, 28 Feb 2023 16:52:15 +0000
+Message-ID: <218832.r1318083268@nixpkgs.nixlore.dev>
+In-Reply-To: <218832@nixpkgs.nixlore.dev>
+References: <218832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218612
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218832#pullrequestreview-1318083268
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e83729a5506674c22db756a925e482a53f5ffcf.
+Approved.
+
+Reviewed-by: datafoo <datafoo@users.noreply.github.com>
