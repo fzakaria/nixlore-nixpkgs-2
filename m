@@ -1,38 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rathole: disable tests, as they loop forever
-Date: Tue, 28 Feb 2023 10:26:18 +0000
-Message-ID: <218780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rathole: disable tests, as they loop forever
+Date: Tue, 28 Feb 2023 10:26:19 +0000
+Message-ID: <218780.patch.42748f7eea63@nixpkgs.nixlore.dev>
+In-Reply-To: <218780@nixpkgs.nixlore.dev>
+References: <218780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218780/commits/42748f7eea63167a41b4b60a2a162500379f6847
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://hydra.nixos.org/build/210755422
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218780
-base-commit: 8a89560a26f63a912d0203c9be4d882f68a001b4
+ pkgs/tools/networking/rathole/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/networking/rathole/default.nix b/pkgs/tools/networking/rathole/default.nix
+index bed5f81b55df..65cd33eb2443 100644
+--- a/pkgs/tools/networking/rathole/default.nix
++++ b/pkgs/tools/networking/rathole/default.nix
+@@ -32,6 +32,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   __darwinAllowLocalNetworking = true;
+ 
++  doCheck = false; # https://github.com/rapiz1/rathole/issues/222
++
+   meta = with lib; {
+     description = "Reverse proxy for NAT traversal";
+     homepage = "https://github.com/rapiz1/rathole";
