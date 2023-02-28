@@ -1,50 +1,30 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxPlugins: init catppuccin theme at e2561de
-Date: Tue, 28 Feb 2023 20:32:04 +0000
-Message-ID: <218877.patch.7da77056fbb4@nixpkgs.nixlore.dev>
-In-Reply-To: <218877@nixpkgs.nixlore.dev>
-References: <218877@nixpkgs.nixlore.dev>
+Subject: Package request: Collabora Online Development Edition & Nextcloud support
+Date: Tue, 28 Feb 2023 20:37:03 +0000
+Message-ID: <218878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218877/commits/7da77056fbb460b0c6b720000d35a2679676cdcb
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218878
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/tmux-plugins/default.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+**Project description**
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index 08fc063765e4..91726891d235 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -90,6 +90,27 @@ in rec {
-     };
-   };
- 
-+  catppuccin = mkTmuxPlugin {
-+    pluginName = "catppuccin";
-+    version = "unstable-2022-12-14";
-+    src = fetchFromGitHub {
-+      owner = "catppuccin";
-+      repo = "tmux";
-+      rev = "e2561decc2a4e77a0f8b7c05caf8d4f2af9714b3";
-+      sha256 = "sha256-6UmFGkUDoIe8k+FrzdzsKrDHHMNfkjAk0yyc+HV199M=";
-+    };
-+    postInstall = ''
-+      sed -i -e 's|''${PLUGIN_DIR}/catppuccin-selected-theme.tmuxtheme|''${TMUX_TMPDIR}/catppuccin-selected-theme.tmuxtheme|g' $target/catppuccin.tmux
-+    '';
-+    meta = with lib; {
-+      homepage = "https://github.com/catppuccin/tmux";
-+      description = "Soothing pastel theme for Tmux!";
-+      license = licenses.mit;
-+      platforms = platforms.unix;
-+      maintainers = with maintainers; [ jnsgruk ];
-+    };
-+  };
-+
-   continuum = mkTmuxPlugin {
-     pluginName = "continuum";
-     version = "unstable-2022-01-25";
+Collaborative online document editing software. In particular, it should be possible to integrate this into a Nextcloud server. (CC Nextcloud maintainers @schneefux @bachp @globin @ma27)
+
+See an example where someone integrated this with Nextcloud, but Collabora in a docker container:
+https://discourse.nixos.org/t/does-someone-run-nextcloud-onlyoffice/25382/2?u=turion
+
+Ideally one could do `services.nextcloud.code.enable = true;` and there would be collabora support.
+
+**Metadata**
+
+* homepage URL: https://www.collaboraoffice.com/code/
+* source URL: https://github.com/CollaboraOnline/online
+* license: "primarily under the [MPLv2](http://mozilla.org/MPL/2.0/) license. Some parts are under other open source licences, see e.g. [browser/LICENSE](https://github.com/CollaboraOnline/online/blob/master/browser/LICENSE)." (quoted from https://github.com/CollaboraOnline/online#key-features)
+* platforms: I guess linux only (the server bit)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/218878
