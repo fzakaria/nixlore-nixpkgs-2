@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.aeppl: 0.0.39 -> 0.0.50
-Date: Tue, 28 Feb 2023 17:09:02 +0000
-Message-ID: <208026.closed.1677604142@nixpkgs.nixlore.dev>
-In-Reply-To: <208026@nixpkgs.nixlore.dev>
-References: <208026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Build Electron from source
+Date: Tue, 28 Feb 2023 20:46:15 +0000
+Message-ID: <207766.c1448891050@nixpkgs.nixlore.dev>
+In-Reply-To: <207766@nixpkgs.nixlore.dev>
+References: <207766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208026
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207766#issuecomment-1448891050
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Since #218608 has been merged, can you please rebase this PR on top of master?
+
+Done
+
+With the latest commit on this branch, I have now built electron-source.electron_{21,22,23} successfully
