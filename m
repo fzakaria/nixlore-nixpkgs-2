@@ -1,19 +1,24 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mesa_23: init at 23.0.1
-Date: Tue, 28 Feb 2023 21:13:11 +0000
-Message-ID: <217883.c1448924055@nixpkgs.nixlore.dev>
-In-Reply-To: <217883@nixpkgs.nixlore.dev>
-References: <217883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.ascii-magic: 2.1.1 -> 2.3.0
+Date: Tue, 28 Feb 2023 22:43:53 +0000
+Message-ID: <217943.c1449039901@nixpkgs.nixlore.dev>
+In-Reply-To: <217943@nixpkgs.nixlore.dev>
+References: <217943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217883#issuecomment-1448924055
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217943#issuecomment-1449039901
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> even generally I wouldn't expect `.drivers` to exist commonly.
+Result of `nixpkgs-review pr 217943` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That's sort of why I wanted a mesa-specific option.
+  6 packages built:
 
-I get your points but I still think it's better to provide an option that caters towards mesa specifically as an interface to the end-user.
+- python310Packages.ascii-magic
+- python310Packages.weconnect
+- python310Packages.weconnect-mqtt
+- python311Packages.ascii-magic
+- python311Packages.weconnect
+- python311Packages.weconnect-mqtt
