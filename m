@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] rathole: disable tests, as they loop forever
-Date: Tue, 28 Feb 2023 11:21:17 +0000
-Message-ID: <218788.merged.1677583277@nixpkgs.nixlore.dev>
-In-Reply-To: <218788@nixpkgs.nixlore.dev>
-References: <218788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2: 2.24.2 -> 2.26.3
+Date: Tue, 28 Feb 2023 11:30:48 +0000
+Message-ID: <218725.c1448022457@nixpkgs.nixlore.dev>
+In-Reply-To: <218725@nixpkgs.nixlore.dev>
+References: <218725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218788
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218725#issuecomment-1448022457
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 602b9113ae12a6cce3e8b1ca63e54f8101fc03aa.
+@ofborg build webkitgtk
