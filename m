@@ -1,40 +1,53 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] icr: unstable-2021-03-14 -> 0.9.0
-Date: Tue, 28 Feb 2023 15:34:22 +0000
-Message-ID: <218821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] icr: unstable-2021-03-14 -> 0.9.0
+Date: Tue, 28 Feb 2023 15:34:23 +0000
+Message-ID: <218821.patch.a758632f014d@nixpkgs.nixlore.dev>
+In-Reply-To: <218821@nixpkgs.nixlore.dev>
+References: <218821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218821/commits/a758632f014d8160c5c5964bd351bbc1b5f84365
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upstream update.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218821
-base-commit: 4a6cd14f37b22c9d2f90e3774b8ea9601025ad6b
+ pkgs/development/tools/icr/default.nix | 6 +++---
+ pkgs/development/tools/icr/shards.nix  | 3 +--
+ 2 files changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/icr/default.nix b/pkgs/development/tools/icr/default.nix
+index 50a496d93824..7f6b0440b949 100644
+--- a/pkgs/development/tools/icr/default.nix
++++ b/pkgs/development/tools/icr/default.nix
+@@ -13,13 +13,13 @@
+ 
+ crystal.buildCrystalPackage rec {
+   pname = "icr";
+-  version = "unstable-2021-03-14";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "crystal-community";
+     repo = "icr";
+-    rev = "b6b335f40aff4c2c07d21250949935e8259f7d1b";
+-    sha256 = "sha256-Qoy37lCdHFnMAuuqyB9uT15/RLllksFyApYAGy+RmDs=";
++    rev = "v${version}";
++    hash = "sha256-29B/i8oEjwNOYjnc78QcYTl6fC/M9VfAVCCBjLBKp0Q=";
+   };
+ 
+   shardsFile = ./shards.nix;
+diff --git a/pkgs/development/tools/icr/shards.nix b/pkgs/development/tools/icr/shards.nix
+index 1dddd5a42c39..8f880fa9a6f0 100644
+--- a/pkgs/development/tools/icr/shards.nix
++++ b/pkgs/development/tools/icr/shards.nix
+@@ -1,7 +1,6 @@
+ {
+   readline = {
+-    owner = "crystal-lang";
+-    repo = "crystal-readline";
++    url = "https://github.com/crystal-lang/crystal-readline.git";
+     rev = "0fb7d186da8e1b157998d98d1c96e99699b791eb";
+     sha256 = "1rk27vw3ssldgnfgprwvz2gag02v4g6d6yg56b3sk9w3fn8jyyi8";
+   };
