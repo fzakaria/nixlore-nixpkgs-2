@@ -1,49 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python311Packages.psrpcore: disable failing tests on Python 3.11
-Date: Tue, 28 Feb 2023 08:09:34 +0000
-Message-ID: <218759.patch.f3a39f218ae3@nixpkgs.nixlore.dev>
-In-Reply-To: <218759@nixpkgs.nixlore.dev>
-References: <218759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml: 4.14.0 -> 4.14.1
+Date: Tue, 28 Feb 2023 08:11:04 +0000
+Message-ID: <218760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218759/commits/f3a39f218ae33cbebb6f26601bc083f8e1e22ee4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218760
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/psrpcore/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/psrpcore/default.nix b/pkgs/development/python-modules/psrpcore/default.nix
-index 131d49f4ac93..fc0517f0df84 100644
---- a/pkgs/development/python-modules/psrpcore/default.nix
-+++ b/pkgs/development/python-modules/psrpcore/default.nix
-@@ -3,6 +3,7 @@
- , cryptography
- , fetchFromGitHub
- , pytestCheckHook
-+, pythonAtLeast
- , pythonOlder
- , xmldiff
- }:
-@@ -30,11 +31,17 @@ buildPythonPackage rec {
-     xmldiff
-   ];
- 
--
-   pythonImportsCheck = [
-     "psrpcore"
-   ];
- 
-+  disabledTests = lib.optionals (pythonAtLeast "3.11") [
-+    # https://github.com/jborean93/psrpcore/issues/22
-+    "test_remote_stream_options"
-+    "test_ps_flags"
-+  ];
-+
-+
-   meta = with lib; {
-     description = "Library for the PowerShell Remoting Protocol (PSRP)";
-     homepage = "https://github.com/jborean93/psrpcore";
+Bump OCaml 4.14.0 to latest patch released in December.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218760
+base-commit: 43760d9cc454ade3f7f00de14c27adb40889400b
