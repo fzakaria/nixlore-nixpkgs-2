@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreddit: 0.29.3 -> 0.29.4
-Date: Tue, 28 Feb 2023 22:02:36 +0000
-Message-ID: <218886.c1448983982@nixpkgs.nixlore.dev>
-In-Reply-To: <218886@nixpkgs.nixlore.dev>
-References: <218886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frogatto: unstable-2020-12-04 -> unstable-2023-02-27
+Date: Tue, 28 Feb 2023 22:04:39 +0000
+Message-ID: <218887.r1318733228@nixpkgs.nixlore.dev>
+In-Reply-To: <218887@nixpkgs.nixlore.dev>
+References: <218887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218886#issuecomment-1448983982
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218887#pullrequestreview-1318733228
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218886` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- libreddit
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
