@@ -1,72 +1,42 @@
-From: "sir4ur0n" <sir4ur0n@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nsncd: 23.05 regression compared to 22.11
-Date: Tue, 28 Feb 2023 14:30:00 +0000
-Message-ID: <218813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gleam: 0.25.3 -> 0.26.2
+Date: Tue, 28 Feb 2023 14:34:55 +0000
+Message-ID: <218814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218813
-X-GitHub-Login: sir4ur0n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218814
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-In 23.05 `nsncd` is enabled by default.
-However we have found this seems to have changed in a breaking manner a behavior in one of our NixOS machines (CI runner).
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Have this NixOS configuration for a `nixos-22.11` version
-```nix
-{
-  security.sudo.enable = true;
-  services.openssh.passwordAuthentication = false;
-  security.sudo.wheelNeedsPassword = false;
-}
-```
-2. SSH into the machine
-3. You can run `sudo` commands, e.g. `sudo ls` or `sudo su`
-4. Have the same NixOS configuration but for a `nixos-unstable` version
-5. SSH into the machine
-6. :boom: You cannot `sudo`:
-```
-sudo: PAM account management error: User not known to the underlying authentication module
-sudo: a password is required
-```
-7. Add `services.nscd.enableNsncd = false;` to your NixOS configuration
-8. SSH into the machine
-9. `sudo` commands work
+https://github.com/gleam-lang/gleam/blob/v0.26.2/CHANGELOG.md
 
-### Expected behavior
-Either the same configuration should work in `nixos-unstable`/`nixos-23.05` (once it exists), or this breaking change / a migration guide should be added in https://nixos.org/manual/nixos/unstable/release-notes.html#sec-release-23.05-incompatibilities
+Added git as build dependency to fix failing build
 
-### Additional context
-I don't know if any of this is relevant, but just in case:
-* the machine is a GCP VM instance
-* the deployment is done via Terraform
-* we SSH using https://console.cloud.google.com/ which drops us in a browser shell
-* the user with which GCP SSHs us into the machine is not present in `/etc/passwd` nor in `users.users` in the NixOS configuration
+###### Things done
 
-### Notify maintainers
-As I don't really know what is the problem (documentation, code, other?) I am unsure who to ping :neutral_face: 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.95, NixOS, 23.05 (Stoat), 23.05pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.2`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-* Git revision of the `nixos-22.11` version: 6a0d2701705c3cf6f42c15aa92b7885f1f8a477f
-* Git revision of the `nixos-unstable` version: 7f5639fa3b68054ca0b062866dc62b22c3f11505
-
-CC @yorickvP
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/218813
+GitHub: https://github.com/NixOS/nixpkgs/pull/218814
+base-commit: 723a8c9eac09c976b55dbad19d7dff0cc2f1035b
