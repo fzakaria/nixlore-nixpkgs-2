@@ -1,42 +1,81 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] as-tree: 0.12.0 -> unstable-2021-03-09
-Date: Tue, 28 Feb 2023 23:06:43 +0000
-Message-ID: <218900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] as-tree: 0.12.0 -> unstable-2021-03-09
+Date: Tue, 28 Feb 2023 23:06:44 +0000
+Message-ID: <218900.patch.3837061baf99@nixpkgs.nixlore.dev>
+In-Reply-To: <218900@nixpkgs.nixlore.dev>
+References: <218900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218900/commits/3837061baf99ef45d15e1d322a0b01ad1406cd16
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has not seen any activity in 2 years, this update gets rid of the patch and makes migration to importCargoLock easier: https://github.com/NixOS/nixpkgs/pull/217084#discussion_r1111253151.
+Upstream has not seen any activity in 2 years, this update gets rid of
+the patch and makes migration to importCargoLock easier:
+https://github.com/NixOS/nixpkgs/pull/217084#discussion_r1111253151.
 
 Diff: https://github.com/jez/as-tree/compare/0.12.0...0036c20f66795774eb9cda3ccbae6ca1e1c19444
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218900
-base-commit: 2567f3b3178350dc96d902fb32d6b94bb65f3374
+ pkgs/tools/misc/as-tree/cargo-lock.patch | 13 -------------
+ pkgs/tools/misc/as-tree/default.nix      | 15 +++++----------
+ 2 files changed, 5 insertions(+), 23 deletions(-)
+ delete mode 100644 pkgs/tools/misc/as-tree/cargo-lock.patch
+
+diff --git a/pkgs/tools/misc/as-tree/cargo-lock.patch b/pkgs/tools/misc/as-tree/cargo-lock.patch
+deleted file mode 100644
+index f7a06c050d2d..000000000000
+--- a/pkgs/tools/misc/as-tree/cargo-lock.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/Cargo.lock b/Cargo.lock
+-index 991ecd8..9e94574 100644
+---- a/Cargo.lock
+-+++ b/Cargo.lock
+-@@ -11,7 +11,7 @@ dependencies = [
+- 
+- [[package]]
+- name = "as-tree"
+--version = "0.11.1"
+-+version = "0.12.0"
+- dependencies = [
+-  "ansi_term",
+-  "atty",
+diff --git a/pkgs/tools/misc/as-tree/default.nix b/pkgs/tools/misc/as-tree/default.nix
+index 4b2ce65d3dbf..3b0c7c270dba 100644
+--- a/pkgs/tools/misc/as-tree/default.nix
++++ b/pkgs/tools/misc/as-tree/default.nix
+@@ -1,27 +1,22 @@
+-{ lib, fetchFromGitHub, rustPlatform }:
++{ lib, rustPlatform, fetchFromGitHub }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "as-tree";
+-  version = "0.12.0";
++  version = "unstable-2021-03-09";
+ 
+   src = fetchFromGitHub {
+     owner = "jez";
+     repo = pname;
+-    rev = version;
+-    sha256 = "0c0g32pkyhyvqpgvzlw9244c80npq6s8mxy3may7q4qyd7hi3dz5";
++    rev = "0036c20f66795774eb9cda3ccbae6ca1e1c19444";
++    sha256 = "sha256-80yB89sKIuv7V68p0jEsi2hRdz+5CzE+4R0joRzO7Dk=";
+   };
+ 
+-  cargoSha256 = "1m334shcja7kg134b7lnq1ksy67j5b5vblkzamrw06f6r1hkn1rc";
+-  # the upstream 0.12.0 release didn't update the Cargo.lock file properly
+-  # they have updated their release script, so this patch can be removed
+-  # when the next version is released.
+-  cargoPatches = [ ./cargo-lock.patch ];
++  cargoSha256 = "sha256-BLEVPKO2YwcKuM/rUeMuyE38phOrbq0e8cjqh1qmJjM=";
+ 
+   meta = with lib; {
+     description = "Print a list of paths as a tree of paths";
+     homepage = "https://github.com/jez/as-tree";
+     license = with licenses; [ blueOak100 ];
+     maintainers = with maintainers; [ jshholland ];
+-    platforms = platforms.all;
+   };
+ }
