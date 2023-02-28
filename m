@@ -1,85 +1,22 @@
-From: "Tim Cuthbertson" <tim@gfxmonk.net>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] setup-hooks/strip: add stripExclude
-Date: Tue, 28 Feb 2023 10:33:17 +0000
-Message-ID: <218783.patch.0bffcc3f3cef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setup-hooks/strip: add stripExclude
+Date: Tue, 28 Feb 2023 10:37:53 +0000
+Message-ID: <218783.c1447947315@nixpkgs.nixlore.dev>
 In-Reply-To: <218783@nixpkgs.nixlore.dev>
 References: <218783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218783/commits/0bffcc3f3cef71004f130a62432cf8615eb7731b
-X-GitHub-Login: timbertson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218783#issuecomment-1447947315
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/stdenv/stdenv.chapter.md            | 22 ++++++++++++++++++++++
- pkgs/build-support/setup-hooks/strip.sh | 10 +++++++++-
- 2 files changed, 31 insertions(+), 1 deletion(-)
+> ###### Description of changes
+> **This is a mass rebuild** as it alters a stdenv hook.
+> 
+> Originally suggested in [#34227 (comment)](https://github.com/NixOS/nixpkgs/pull/34227#discussion_r163770892), and reappeared recently in #218712
+> 
+> I wanted this to be usable from nix as e.g. `stripExclude = ["*.rlib"];`, but I couldn't figure out how to pass through an `*` without bash making my life hard. So it's now a list of extensions, and we add the `*.` in the hook itself. I believe the code as written will work correctly (i.e. avoid escaping issues), but I'd appreciate extra reviews of my bash-fu.
 
-diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-index 56843467fa4a..c466e375b1af 100644
---- a/doc/stdenv/stdenv.chapter.md
-+++ b/doc/stdenv/stdenv.chapter.md
-@@ -937,6 +937,28 @@ Like `stripDebugList`, but only applies to packages’ target platform. By defau
- 
- Flags passed to the `strip` command applied to the files in the directories listed in `stripDebugList`. Defaults to `-S` (i.e. `--strip-debug`).
- 
-+##### `stripExclude` {#var-stdenv-stripExclude}
-+
-+A list of filenames or path patterns to avoid stripping. A file is excluded if its name _or_ path (from the derivation root) matches.
-+
-+This example prevents all `*.rlib` files from being stripped:
-+
-+```nix
-+stdenv.mkDerivation {
-+  # ...
-+  stripExclude = [ "*.rlib" ]
-+}
-+```
-+
-+This example prevents files within certain paths from being stripped:
-+
-+```nix
-+stdenv.mkDerivation {
-+  # ...
-+  stripExclude = [ "lib/modules/*/build/* ]
-+}
-+```
-+
- ##### `dontPatchELF` {#var-stdenv-dontPatchELF}
- 
- If set, the `patchelf` command is not used to remove unnecessary `RPATH` entries. Only applies to Linux.
-diff --git a/pkgs/build-support/setup-hooks/strip.sh b/pkgs/build-support/setup-hooks/strip.sh
-index d2422bb84234..ce41e6ea0562 100644
---- a/pkgs/build-support/setup-hooks/strip.sh
-+++ b/pkgs/build-support/setup-hooks/strip.sh
-@@ -49,11 +49,19 @@ stripDirs() {
-     local ranlibCmd="$2"
-     local paths="$3"
-     local stripFlags="$4"
-+    local excludeFlags=()
-     local pathsNew=
- 
-     [ -z "$cmd" ] && echo "stripDirs: Strip command is empty" 1>&2 && exit 1
-     [ -z "$ranlibCmd" ] && echo "stripDirs: Ranlib command is empty" 1>&2 && exit 1
- 
-+    local pattern
-+    if [ -n "${stripExclude:-}" ]; then
-+        for pattern in "${stripExclude[@]}"; do
-+            excludeFlags+=(-a '!' '(' -name "$pattern" -o -wholename "$prefix/$pattern" ')' )
-+        done
-+    fi
-+
-     local p
-     for p in ${paths}; do
-         if [ -e "$prefix/$p" ]; then
-@@ -67,7 +75,7 @@ stripDirs() {
-         local striperr
-         striperr="$(mktemp --tmpdir="$TMPDIR" 'striperr.XXXXXX')"
-         # Do not strip lib/debug. This is a directory used by setup-hooks/separate-debug-info.sh.
--        find $paths -type f -a '!' -path "$prefix/lib/debug/*" -print0 |
-+        find $paths -type f "${excludeFlags[@]}" -a '!' -path "$prefix/lib/debug/*" -print0 |
-             # Make sure we process files under symlinks only once. Otherwise
-             # 'strip` can corrupt files when writes to them in parallel:
-             #   https://github.com/NixOS/nixpkgs/issues/246147#issuecomment-1657072039
+Apologies for turning into a draft, I think that such mass rebuilds should go through staging first, our contributing guide explain how to retarget your PR (please be wary of mass pinging everyone if you include foreign commits).
