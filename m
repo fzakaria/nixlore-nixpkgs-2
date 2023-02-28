@@ -1,27 +1,27 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
-Date: Tue, 28 Feb 2023 01:08:12 +0000
-Message-ID: <218265.rc1119472034@nixpkgs.nixlore.dev>
-In-Reply-To: <218265.patch.ac64f07f9c8b@nixpkgs.nixlore.dev>
-References: <218265@nixpkgs.nixlore.dev> <218265.patch.ac64f07f9c8b@nixpkgs.nixlore.dev>
+Date: Tue, 28 Feb 2023 01:20:22 +0000
+Message-ID: <218265.rc1119479399@nixpkgs.nixlore.dev>
+In-Reply-To: <218265.rc1117935233@nixpkgs.nixlore.dev>
+References: <218265@nixpkgs.nixlore.dev> <218265.rc1117935233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1119472034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1119479399
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/flags.nix b/pkgs/development/compilers/cudatoolkit/flags.nix
-> @@ -102,38 +88,79 @@ let
+> diff --git a/pkgs/development/libraries/science/math/nccl/default.nix b/pkgs/development/libraries/science/math/nccl/default.nix
+> @@ -17,16 +15,25 @@ stdenv.mkDerivation rec {
 > [...]
-> +        forward = gencodeMapper "compute" [ (lists.last cudaCapabilities) ];
-> +      in
-> +      base ++ lib.optionals enableForwardCompat forward;
-> +  };
+>      patchShebangs src/collectives/device/gen_rules.sh
+> +    export NVCC_APPEND_FLAGS+=' --compiler-bindir=${cudatoolkit.cc}/bin'
+>    '';
 >  
->  in
-> +# A silly unit-test
-> +assert (formatCapabilities { cudaCapabilities = [ "7.5" "8.6" ]; }) == {
+>    makeFlags = [
+> -    "CUDA_HOME=${cudatoolkit}"
+> +    "CUDA_HOME=${cuda_nvcc}"
+> +    "CUDA_LIB=${cuda_cudart}/lib64"
 
-Would be more interesting to test `[ "8.6" "7.5" ]`. Should this preserve the order? Should this print a warning?
+(it builds)
