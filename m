@@ -1,45 +1,52 @@
-From: "K900" <me@0upti.me>
+From: "IndeedNotJames" <git@indeednotjames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] nixos/plasma5: make kpackage able to resolve dependencies
-Date: Tue, 28 Feb 2023 14:12:03 +0000
-Message-ID: <218809.patch.c6439ca10f94@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] caddy: 2.6.3 -> 2.6.4
+Date: Tue, 28 Feb 2023 14:12:04 +0000
+Message-ID: <218809.patch.9461072ae710@nixpkgs.nixlore.dev>
 In-Reply-To: <218809@nixpkgs.nixlore.dev>
 References: <218809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218809/commits/c6439ca10f94928ad119a13b56d2a595501094a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218809/commits/9461072ae7108baed06abb97f9fd9e1e2feb1fb4
 X-GitHub-Login: Sebastiaan-Alvarez-Rodriguez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Horrible horrible hack, but what can you do.
-
-(cherry picked from commit 9a48ce4fb2aaae9febcec4bb8ea76d37b0c18964)
+https://github.com/caddyserver/caddy/releases/tag/v2.6.4
+(cherry picked from commit 747decaf2e5afb22185e71943de5ebc48daaf41a)
 ---
- .../services/x11/desktop-managers/plasma5.nix       | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/servers/caddy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index a6ab3053087c..a006faa6cca0 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -391,7 +391,18 @@ in
+diff --git a/pkgs/servers/caddy/default.nix b/pkgs/servers/caddy/default.nix
+index 2c2f153626d1..b4cd637d3d02 100644
+--- a/pkgs/servers/caddy/default.nix
++++ b/pkgs/servers/caddy/default.nix
+@@ -7,12 +7,12 @@
+ , installShellFiles
+ }:
+ let
+-  version = "2.6.3";
++  version = "2.6.4";
+   dist = fetchFromGitHub {
+     owner = "caddyserver";
+     repo = "dist";
+     rev = "v${version}";
+-    sha256 = "sha256-SJO1q4g9uyyky9ZYSiqXJgNIvyxT5RjrpYd20YDx8ec=";
++    hash = "sha256-SJO1q4g9uyyky9ZYSiqXJgNIvyxT5RjrpYd20YDx8ec=";
+   };
+ in
+ buildGoModule {
+@@ -23,10 +23,10 @@ buildGoModule {
+     owner = "caddyserver";
+     repo = "caddy";
+     rev = "v${version}";
+-    sha256 = "sha256-YH+lo6gKqmhu1/3HZdWXnxTXaUwC8To+OCmGpji6i3k=";
++    hash = "sha256-3a3+nFHmGONvL/TyQRqgJtrSDIn0zdGy9YwhZP17mU0=";
+   };
  
-       environment.etc."X11/xkb".source = xcfg.xkbDir;
+-  vendorSha256 = "sha256-sqjN+NgwdP2qw7/CBxKvSwwA3teg/trXg/oa1Ff0N8s=";
++  vendorHash = "sha256-toi6efYZobjDV3YPT9seE/WZAzNaxgb1ioVG4txcuXM=";
  
--      environment.sessionVariables.PLASMA_USE_QT_SCALING = mkIf cfg.useQtScaling "1";
-+      environment.sessionVariables = {
-+        PLASMA_USE_QT_SCALING = mkIf cfg.useQtScaling "1";
-+
-+        # Needed for things that depend on other store.kde.org packages to install correctly,
-+        # notably Plasma look-and-feel packages (a.k.a. Global Themes)
-+        #
-+        # FIXME: this is annoyingly impure and should really be fixed at source level somehow,
-+        # but kpackage is a library so we can't just wrap the one thing invoking it and be done.
-+        # This also means things won't work for people not on Plasma, but at least this way it
-+        # works for SOME people.
-+        KPACKAGE_DEP_RESOLVERS_PATH = "${pkgs.plasma5Packages.frameworkintegration.out}/libexec/kf5/kpackagehandlers";
-+      };
+   subPackages = [ "cmd/caddy" ];
  
-       # Enable GTK applications to load SVG icons
-       services.xserver.gdk-pixbuf.modulePackages = [ pkgs.librsvg ];
