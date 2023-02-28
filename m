@@ -1,18 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.nix_2_14: init at 2.14.1
-Date: Tue, 28 Feb 2023 23:13:42 +0000
-Message-ID: <218889.c1449071289@nixpkgs.nixlore.dev>
-In-Reply-To: <218889@nixpkgs.nixlore.dev>
-References: <218889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Updates to ocamlPackages.{ffmpeg*,shine,mm}
+Date: Tue, 28 Feb 2023 23:19:45 +0000
+Message-ID: <218810.merged.1677626385@nixpkgs.nixlore.dev>
+In-Reply-To: <218810@nixpkgs.nixlore.dev>
+References: <218810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218889#issuecomment-1449071289
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218810
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checked nixpkgs-review with 2.14 as stable, two failures:
-
-- `nix-eval-jobs` @adisbladis @Mic92
-- `nix-doc` @lf-
+Merged into master as 41f45c329f8e6641c4e79463fcfd2cffaa1b39e6.
