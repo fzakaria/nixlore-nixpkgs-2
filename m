@@ -1,42 +1,42 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Fix editorconfig action
-Date: Tue, 28 Feb 2023 18:52:14 +0000
-Message-ID: <218853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] .github/workflows/editorconfig.yml: run editorconfig-checker with `nix shell`
+Date: Tue, 28 Feb 2023 18:52:15 +0000
+Message-ID: <218853.patch.f4529cd8af0c@nixpkgs.nixlore.dev>
+In-Reply-To: <218853@nixpkgs.nixlore.dev>
+References: <218853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218853/commits/f4529cd8af0cafadaaf6cc96315e1631064df86f
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-**Draft because I need to revert the last 2 commits. This is ready for review**
-
-second attempt ([previous](https://github.com/NixOS/nixpkgs/pull/218850)) at fixing this, also updates editorconfig-checker to 2.7.0
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218853
-base-commit: d52178b6e1e29c3c17e7562d968ec56df78f73ee
+ .github/workflows/editorconfig.yml | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
+index 549563d4ec26..bffacc0bec8d 100644
+--- a/.github/workflows/editorconfig.yml
++++ b/.github/workflows/editorconfig.yml
+@@ -29,15 +29,12 @@ jobs:
+         # pull_request_target checks out the base branch by default
+         ref: refs/pull/${{ github.event.pull_request.number }}/merge
+     - uses: cachix/install-nix-action@v19
+-      with:
+-        # nixpkgs commit is pinned so that it doesn't break
+-        # editorconfig-checker 2.4.0
+-        nix_path: nixpkgs=https://github.com/NixOS/nixpkgs/archive/c473cc8714710179df205b153f4e9fa007107ff9.tar.gz
+-    - name: install editorconfig-checker
+-      run: nix-env -iA editorconfig-checker -f '<nixpkgs>'
++      # nixpkgs commit is pinned so that it doesn't break
++      # editorconfig-checker 2.4.0
+     - name: Checking EditorConfig
+       run: |
+-        cat "$HOME/changed_files" | xargs -r editorconfig-checker -disable-indent-size
++        nix shell github:nixos/nixpkgs/c473cc8714710179df205b153f4e9fa007107ff9#editorconfig-checker \
++          -c xargs -r editorconfig-checker -disable-indent-size < "$HOME/changed_files"
+     - if: ${{ failure() }}
+       run: |
+         echo "::error :: Hey! It looks like your changes don't follow our editorconfig settings. Read https://editorconfig.org/#download to configure your editor so you never see this error again."
