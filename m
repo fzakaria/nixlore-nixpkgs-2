@@ -1,25 +1,17 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sunshine: 0.16.0 -> 0.18.4
-Date: Tue, 28 Feb 2023 03:24:55 +0000
-Message-ID: <214799.rc1119537099@nixpkgs.nixlore.dev>
-In-Reply-To: <214799.rc1119420502@nixpkgs.nixlore.dev>
-References: <214799@nixpkgs.nixlore.dev> <214799.rc1119420502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flaresolverr: init at 3.0.2
+Date: Tue, 28 Feb 2023 09:45:20 +0000
+Message-ID: <214563.c1447870853@nixpkgs.nixlore.dev>
+In-Reply-To: <214563@nixpkgs.nixlore.dev>
+References: <214563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214799#discussion_r1119537099
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214563#issuecomment-1447870853
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -39142,7 +39144,10 @@ with pkgs;
->  
->    stayrtr = callPackage ../servers/stayrtr {};
->  
-> -  sunshine = callPackage ../servers/sunshine {};
-> +  sunshine = callPackage ../servers/sunshine {
-> +    ffmpeg_5-full = ffmpeg_5-full.override { nv-codec-headers = nv-codec-headers-11; };
-> +    libcbs = callPackage ../servers/sunshine/libcbs.nix { };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Moved into the main file.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1882
