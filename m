@@ -1,51 +1,26 @@
 From: "akien-mga" <akien-mga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: xorg.libXi pkg-config does not include xorg.libXfixes cflags
-Date: Tue, 28 Feb 2023 09:11:06 +0000
-Message-ID: <172748.c1447824239@nixpkgs.nixlore.dev>
+Date: Tue, 28 Feb 2023 09:25:47 +0000
+Message-ID: <172748.c1447844596@nixpkgs.nixlore.dev>
 In-Reply-To: <172748@nixpkgs.nixlore.dev>
 References: <172748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172748#issuecomment-1447824239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172748#issuecomment-1447844596
 X-GitHub-Login: akien-mga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be clear, on Linux distros using the standard `/usr/include` path as default include path, the upstream X11 pkgconfig file is sufficient (example from Mageia):
+I haven't checked the Nix libXi packaging, but for the record, it should likely also depend on libXext:
 ```
-$ cat /usr/include/X11/extensions/XInput2.h | grep Xfixes
+$ cat /usr/include/X11/extensions/XInput2.h | grep include.*extensions
+#include <X11/extensions/XI2.h>
+#include <X11/extensions/Xge.h>
 #include <X11/extensions/Xfixes.h> /* PointerBarrier */
-$ ls /usr/include/X11/extensions/Xfixes.h 
-/usr/include/X11/extensions/Xfixes.h
 ```
-```
-$ cat /usr/lib64/pkgconfig/xi.pc 
-prefix=/usr
-exec_prefix=/usr
-libdir=/usr/lib64
-includedir=/usr/include
+(`Xge.h` is from libXext)
 
-Name: Xi
-Description: X Input Extension Library
-Version: 1.8
-Requires: inputproto
-Requires.private: x11 xext xfixes
-Cflags: -I${includedir}
-Libs: -L${libdir} -lXi
-```
-A project using Xinput2 like Godot does, and parsing `pkg-config --cflags --libs xi`, will properly get `-I/usr/include` added which resolves `<X11/extensions/Xfixes.h>` fine.
+It wasn't spotted as an issue for Nix users on Godot because we do use and thus have a dependency on libXext explicitly for other parts of the codebase.
 
-And Mageia's package that provides Xinput2 does properly depend on Xfixes:
-```
-$ urpmq --requires lib64xi-devel
-devel(libX11(64bit))
-devel(libXext(64bit))
-lib64xi6[== 1.8-2.mga9]
-pkgconfig
-pkgconfig(inputproto)
-pkgconfig(x11)
-pkgconfig(xext)
-pkgconfig(xfixes)
-```
-So likewise, Nix's libXi should require libXfixes, and its pkgconfig file should be amended to point to the include path prefix for libXfixes so that the cross-dependency can be resolved.
+There might be more similar intricate cross-dependencies among X11 extensions which would be worth reviewing. Otherwise X11 projects would basically need to overlink all X11 extensions to be safe, which defeats the purpose of these extensions being packaged separately.
