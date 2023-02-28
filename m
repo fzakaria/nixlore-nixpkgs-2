@@ -1,35 +1,56 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] firefox: fixup build on aarch64-linux
-Date: Tue, 28 Feb 2023 14:12:10 +0000
-Message-ID: <218809.patch.432e3a04dac4@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] buildMozillaMach: Use rust 1.66 for versions >= 110
+Date: Tue, 28 Feb 2023 14:12:11 +0000
+Message-ID: <218809.patch.2db240615080@nixpkgs.nixlore.dev>
 In-Reply-To: <218809@nixpkgs.nixlore.dev>
 References: <218809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218809/commits/432e3a04dac4d3b262d02c2d8b140551f6fea0c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218809/commits/2db24061508084b2503b2696ffe0d100c599a66d
 X-GitHub-Login: Sebastiaan-Alvarez-Rodriguez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's the issue with old libgcc_s propagated via our glibc package; e.g.
-https://github.com/NixOS/nixpkgs/pull/209113
-
-(cherry picked from commit cdf02835ebf93dae3d38f665ce3530106f59b7db)
 ---
- pkgs/applications/networking/browsers/firefox/common.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../networking/browsers/firefox/common.nix             | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 341c1c198903..89af3d397bec 100644
+index 89af3d397bec..4fbd0cc69469 100644
 --- a/pkgs/applications/networking/browsers/firefox/common.nix
 +++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -474,6 +474,8 @@ buildStdenv.mkDerivation ({
-   separateDebugInfo = enableDebugSymbols;
-   enableParallelBuilding = true;
+@@ -26,7 +26,6 @@
  
-+  NIX_LDFLAGS = if (with stdenv; isAarch64 && isLinux) then [ "-lgcc" ] else null;
+ # build time
+ , autoconf
+-, cargo
+ , dump_syms
+ , makeWrapper
+ , nodejs
+@@ -35,9 +34,9 @@
+ , pkgsCross # wasm32 rlbox
+ , python3
+ , runCommand
+-, rustc
+ , rust-cbindgen
+-, rustPlatform
++, rustPackages_1_64
++, rustPackages_1_66
+ , unzip
+ , which
+ , wrapGAppsHook
+@@ -144,9 +143,12 @@ assert pipewireSupport -> !waylandSupport || !webrtcSupport -> throw "${pname}:
+ let
+   flag = tf: x: [(if tf then "--enable-${x}" else "--disable-${x}")];
+ 
++  inherit (if lib.versionAtLeast version "110" then rustPackages_1_66 else rustPackages_1_64)
++    cargo rustPlatform rustc;
 +
-   # tests were disabled in configureFlags
-   doCheck = false;
+   # Target the LLVM version that rustc is built with for LTO.
+   llvmPackages0 = rustc.llvmPackages;
+-  llvmPackagesBuildBuild0 = pkgsBuildBuild.rustc.llvmPackages;
++  llvmPackagesBuildBuild0 = pkgsBuildBuild.${if lib.versionAtLeast version "110" then "rustPackages_1_66" else "rustPackages_1_64"}.rustc.llvmPackages;
  
+   # Force the use of lld and other llvm tools for LTO
+   llvmPackages = llvmPackages0.override {
