@@ -1,109 +1,40 @@
-From: "adrianord" <adrianord@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: awscli2
-Date: Tue, 28 Feb 2023 18:05:08 +0000
-Message-ID: <218848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildDotnetModule: point fetch-deps at module's deps file by default
+Date: Tue, 28 Feb 2023 18:05:43 +0000
+Message-ID: <218849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218848
-X-GitHub-Login: adrianord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218849
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Previously, you had to provide the path to the deps.nix of the package inside your Nixpkgs checkout as an argument manually. Now it just does that by default when no argument is passed.
 
-Steps to reproduce the behavior:
-1. use `nixos-unstable`
-2. add `awscli2` to packages home packages
-3. `darwin-rebuild build`
+###### Description of changes
 
-### Build log
-```
-Sourcing python-remove-tests-dir-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing pip-build-hook
-Using pipBuildPhase
-Using pipShellHook
-Sourcing pip-install-hook
-Using pipInstallPhase
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing python-namespaces-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing pytest-check-hook
-Using pytestCheckPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking sources
-unpacking source archive /nix/store/kmn4b6bdvb82kabsp7jicdhydysxjnqm-source
-source root is source
-setting SOURCE_DATE_EPOCH to timestamp 315619200 of file source/tox.ini
-@nix { "action": "setPhase", "phase": "patchPhase" }
-patching sources
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-configuring
-configure flags: --prefix=/nix/store/d217hi07xj42cbz11ljba0dr6jisyipm-awscli2-2.10.1 --bindir=/nix/store/d217hi07xj42cbz11ljba0dr6jisyipm-awscli2-2.10.1/bin --sbindir=/nix/store/d217hi07xj42cbz11ljba0dr6jisyipm-awscli2-2.10.1/sbin --includedir=/nix/store/d217hi07xj42cbz11ljba0dr6jisyipm-awscli2-2.10.1/include --oldincludedir=/nix/store/d217hi07xj42cbz11ljba0dr6jisyipm-awscli2-2.10.1/include --mandir=/nix/store/d217hi07xj42cbz11ljba0dr6jisyipm-awscli2-2.10.1/share/man --infodir=/nix/store/d217hi07xj42cbz11ljba0dr6jisyipm-awscli2-2.10.1/share/info --docdir=/nix/store/d217hi07xj42cbz11ljba0dr6jisyipm-awscli2-2.10.1/share/doc/awscli --libdir=/nix/store/d217hi07xj42cbz11ljba0dr6jisyipm-awscli2-2.10.1/lib --libexecdir=/nix/store/d217hi07xj42cbz11ljba0dr6jisyipm-awscli2-2.10.1/libexec --localedir=/nix/store/d217hi07xj42cbz11ljba0dr6jisyipm-awscli2-2.10.1/share/locale
-checking for a Python interpreter with version >= 3.8... python
-checking for python... /nix/store/7rjqb838snvvxcmpvck1smfxhkwzqal5-python3-3.10.10/bin/python
-checking for python version... 3.10
-checking for python platform... darwin
-checking for GNU default python prefix... ${prefix}
-checking for GNU default python exec_prefix... ${exec_prefix}
-checking for python script directory (pythondir)... ${PYTHON_PREFIX}/lib/python3.10/site-packages
-checking for python extension module directory (pyexecdir)... ${PYTHON_EXEC_PREFIX}/lib/python3.10/site-packages
-checking for sqlite3... yes
-checking for --with-install-type... system-sandbox
-checking for --with-download-deps... Traceback (most recent call last):
-  File "/nix/store/7rjqb838snvvxcmpvck1smfxhkwzqal5-python3-3.10.10/lib/python3.10/runpy.py", line 196, in _run_module_as_main
-    return _run_code(code, main_globals, None,
-  File "/nix/store/7rjqb838snvvxcmpvck1smfxhkwzqal5-python3-3.10.10/lib/python3.10/runpy.py", line 86, in _run_code
-    exec(code, run_globals)
-  File "/private/tmp/nix-build-awscli2-2.10.1.drv-0/source/./backends/build_system/__main__.py", line 125, in <module>
-    main()
-  File "/private/tmp/nix-build-awscli2-2.10.1.drv-0/source/./backends/build_system/__main__.py", line 121, in main
-    parsed_args.func(parsed_args)
-  File "/private/tmp/nix-build-awscli2-2.10.1.drv-0/source/./backends/build_system/__main__.py", line 49, in validate
-    validate_env(parsed_args.artifact)
-  File "/private/tmp/nix-build-awscli2-2.10.1.drv-0/source/./backends/build_system/validate_env.py", line 39, in validate_env
-    raise UnmetDependenciesException(unmet_deps, in_venv)
-utils.UnmetDependenciesException: Environment requires following Python dependencies:
+###### Things done
 
-cryptography (required: ('>=3.3.2', '<38.0.5')) (version installed: 39.0.1)
-
-We recommend using --with-download-deps flag to automatically create a virtualenv and download the dependencies.
-
-If you want to manage the dependencies yourself instead, run the following pip command:
-/nix/store/7rjqb838snvvxcmpvck1smfxhkwzqal5-python3-3.10.10/bin/python -m pip install --prefer-binary 'cryptography>=3.3.2,<38.0.5'
-
-We noticed you are not in a virtualenv.
-If not using --with-download-deps we highly recommend using a virtualenv to prevent dependencies from being installed into your global Python environment.
-
-configure: error: "Python dependencies not met."
-```
-### Notify maintainers
-
-@bhipple
-@davegallant
-@bryanasdev000
-@devusb
-@anthonyroussel
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.3.0, macOS 13.2`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.13.2`
- - channels(root): `"nixpkgs"`
- - channels(aordonez): `"darwin"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/218848
+GitHub: https://github.com/NixOS/nixpkgs/pull/218849
+base-commit: 36acdebd042ee2eee952bb79816095168495ead5
