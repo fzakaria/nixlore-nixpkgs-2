@@ -1,15 +1,15 @@
-From: "developer-guy" <developer-guy@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add developer-guy to cosign maintainers list
-Date: Tue, 28 Feb 2023 13:30:26 +0000
-Message-ID: <218651.c1448184128@nixpkgs.nixlore.dev>
-In-Reply-To: <218651@nixpkgs.nixlore.dev>
-References: <218651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] SDL2_mixer: 2.0.4 -> 2.6.3
+Date: Tue, 28 Feb 2023 13:31:39 +0000
+Message-ID: <218646.c1448185755@nixpkgs.nixlore.dev>
+In-Reply-To: <218646@nixpkgs.nixlore.dev>
+References: <218646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218651#issuecomment-1448184128
-X-GitHub-Login: developer-guy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218646#issuecomment-1448185755
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you so much @LeSuisse.
+This PR is ready to be reviewed & merged.
