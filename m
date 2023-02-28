@@ -1,62 +1,50 @@
 From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/33] nixos/networkd: add PFIFOHeadDrop options
-Date: Tue, 28 Feb 2023 01:19:27 +0000
-Message-ID: <218721.patch.f75ec30feea0@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/33] nixos/networkd: add PFIFOFast options
+Date: Tue, 28 Feb 2023 01:19:28 +0000
+Message-ID: <218721.patch.7a6cae0e155e@nixpkgs.nixlore.dev>
 In-Reply-To: <218721@nixpkgs.nixlore.dev>
 References: <218721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218721/commits/f75ec30feea0d0e0f1bddcf07cfa89dea795b5d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218721/commits/7a6cae0e155ec8952fcaa0add1b6f6d712e8d721
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/networkd.nix | 27 +++++++++++++++++++++++++-
- 1 file changed, 26 insertions(+), 1 deletion(-)
+ nixos/modules/system/boot/networkd.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
 diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 99c72e845198..4516c481bff5 100644
+index 4516c481bff5..00d32083378b 100644
 --- a/nixos/modules/system/boot/networkd.nix
 +++ b/nixos/modules/system/boot/networkd.nix
-@@ -1180,7 +1180,7 @@ let
-           "LimitBytes"
-         ])
-       ];
--    };
-+
-       sectionPFIFO = checkUnitConfig "PFIFO" [
-         (assertOnlyFields [
-           "Parent"
-@@ -1190,6 +1190,16 @@ let
+@@ -1200,6 +1200,13 @@ let
          (assertInt "PacketLimit")
          (assertRange "PacketLimit" 0 4294967294)
        ];
 +
-+      sectionPFIFOHeadDrop = checkUnitConfig "PFIFOHeadDrop" [
++      sectionPFIFOFast = checkUnitConfig "PFIFOFast" [
 +        (assertOnlyFields [
 +          "Parent"
 +          "Handle"
-+          "PacketLimit"
 +        ])
-+        (assertInt "PacketLimit")
-+        (assertRange "PacketLimit" 0 4294967294)
 +      ];
      };
    };
  
-@@ -1957,6 +1967,17 @@ let
+@@ -1978,6 +1985,17 @@ let
        '';
      };
  
-+    pfifoHeadDropConfig = mkOption {
++    pfifoFastConfig = mkOption {
 +      default = {};
-+      example = { Parent = "ingress"; PacketLimit = "300"; };
-+      type = types.addCheck (types.attrsOf unitOption) check.network.sectionPFIFOHeadDrop;
++      example = { Parent = "ingress"; };
++      type = types.addCheck (types.attrsOf unitOption) check.network.sectionPFIFOFast;
 +      description = lib.mdDoc ''
 +        Each attribute in this set specifies an option in the
-+        `[PFIFOHeadDrop]` section of the unit.  See
++        `[PFIFOFast]` section of the unit.  See
 +        {manpage}`systemd.network(5)` for details.
 +      '';
 +    };
@@ -64,13 +52,13 @@ index 99c72e845198..4516c481bff5 100644
      name = mkOption {
        type = types.nullOr types.str;
        default = null;
-@@ -2424,6 +2445,10 @@ let
-           [PFIFO]
-           ${attrsToSection def.pfifoConfig}
+@@ -2449,6 +2467,10 @@ let
+           [PFIFOHeadDrop]
+           ${attrsToSection def.pfifoHeadDropConfig}
          ''
-+        + optionalString (def.pfifoHeadDropConfig != { }) ''
-+          [PFIFOHeadDrop]
-+          ${attrsToSection def.pfifoHeadDropConfig}
++        + optionalString (def.pfifoFastConfig != { }) ''
++          [PFIFOFast]
++          ${attrsToSection def.pfifoFastConfig}
 +        ''
          + def.extraConfig;
      };
