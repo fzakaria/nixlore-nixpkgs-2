@@ -1,42 +1,98 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paleta: init at 0.3.1
-Date: Tue, 28 Feb 2023 03:01:04 +0000
-Message-ID: <218728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paleta: init at 0.3.1
+Date: Tue, 28 Feb 2023 03:01:05 +0000
+Message-ID: <218728.patch.3b8e89569b43@nixpkgs.nixlore.dev>
+In-Reply-To: <218728@nixpkgs.nixlore.dev>
+References: <218728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218728/commits/3b8e89569b430dfda49fb37d8896338046c84124
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Extract the dominant colors from any image.
-
-https://github.com/nate-xyz/paleta
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218728
-base-commit: c7d9f8854bd49b5dd989cb2e34e7418d0932b5ea
+ pkgs/applications/graphics/paleta/default.nix | 59 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/applications/graphics/paleta/default.nix
+
+diff --git a/pkgs/applications/graphics/paleta/default.nix b/pkgs/applications/graphics/paleta/default.nix
+new file mode 100644
+index 000000000000..4030cf4439a1
+--- /dev/null
++++ b/pkgs/applications/graphics/paleta/default.nix
+@@ -0,0 +1,59 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, wrapGAppsHook4
++, appstream-glib
++, desktop-file-utils
++, glib
++, gtk4
++, libadwaita
++}:
++
++stdenv.mkDerivation rec {
++  pname = "paleta";
++  version = "0.3.1";
++
++  src = fetchFromGitHub {
++    owner = "nate-xyz";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-c+X49bMywstRg7cSAbbpG/vd8OUB7RhdQVRumTIBDDk=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-2/ZfKvlvAY4pfUU3F9pEw+OR5oRSsSAAi3/W5x4zVs0=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
++    appstream-glib
++    desktop-file-utils
++  ] ++ (with rustPlatform; [
++    cargoSetupHook
++    rust.cargo
++    rust.rustc
++  ]);
++
++  buildInputs = [
++    glib
++    gtk4
++    libadwaita
++  ];
++
++  meta = with lib; {
++    description = "Extract the dominant colors from any image";
++    homepage = "https://github.com/nate-xyz/paleta";
++    license = licenses.gpl3Only;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ zendo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2307c7ef9ce8..49c827c193a4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32221,6 +32221,8 @@ with pkgs;
+   palemoon = callPackage ../applications/networking/browsers/palemoon { };
+   palemoon-bin = callPackage ../applications/networking/browsers/palemoon/bin.nix { };
+ 
++  paleta = callPackage ../applications/graphics/paleta { };
++
+   pamix = callPackage ../applications/audio/pamix { };
+ 
+   pamixer = callPackage ../applications/audio/pamixer { };
