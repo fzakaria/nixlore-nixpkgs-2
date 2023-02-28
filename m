@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mesa_23: init at 23.0.1
-Date: Tue, 28 Feb 2023 19:16:59 +0000
-Message-ID: <217883.c1448727233@nixpkgs.nixlore.dev>
-In-Reply-To: <217883@nixpkgs.nixlore.dev>
-References: <217883@nixpkgs.nixlore.dev>
+Subject: Re: Add `--target-host` to `nixos-generate-config` and `nixos-install`
+Date: Tue, 28 Feb 2023 19:19:34 +0000
+Message-ID: <217891.c1448730385@nixpkgs.nixlore.dev>
+In-Reply-To: <217891@nixpkgs.nixlore.dev>
+References: <217891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217883#issuecomment-1448727233
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217891#issuecomment-1448730385
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It could be improved fairly easily, but there just a couple particular packages that make sense to pass, and even generally I wouldn't expect `.drivers` to exist commonly.
+As a workaround, I have done this manually:
+
+1. `nixos-rebuild build --flake <flake>`
+2. `nix-copy-closure --to <host> result`
+3. (on remote) `nixos-install --system <system-closure>`
+
+Of course, that requires `nixos-install` on the target!
