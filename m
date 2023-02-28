@@ -1,23 +1,17 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bkt: init at version 0.6.1
-Date: Tue, 28 Feb 2023 15:00:28 +0000
-Message-ID: <218803.rc1120208005@nixpkgs.nixlore.dev>
-In-Reply-To: <218803.rc1120166746@nixpkgs.nixlore.dev>
-References: <218803@nixpkgs.nixlore.dev> <218803.rc1120166746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: allow changing the name of `name`
+Date: Tue, 28 Feb 2023 15:05:53 +0000
+Message-ID: <218812.c1448347397@nixpkgs.nixlore.dev>
+In-Reply-To: <218812@nixpkgs.nixlore.dev>
+References: <218812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218803#discussion_r1120208005
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218812#issuecomment-1448347397
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/bkt/default.nix b/pkgs/tools/misc/bkt/default.nix
-> @@ -0,0 +1,30 @@
-> +{ rustPlatform
-> +, fetchFromGitHub
-> +, lib
-> +, doCheck ? true
-> +, withFeatures ? p: p
+I thought this might have been a known issue, but couldn't find it. I certainly did not expect it to have been known [*for 9 years*](https://github.com/nix-community/home-manager/issues/3716#issuecomment-1448266142) 😅.
 
-Can't you just use `overrideAttrs` like on all other packages? I'm also not entirely sure how features interact with `cargoHash`, surely if features pull in more dependencies this hash would also need updating anyways?
+Since much better solutions are being discussed (`dependentAttrsOf`, `attrsWith`) and the issue seems to have a [workaround](https://github.com/nix-community/home-manager/issues/3716#issuecomment-1448324759) anyway, I think I'll close this.
