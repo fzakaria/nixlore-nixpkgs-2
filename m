@@ -1,32 +1,31 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixosTests.atuin: support mnemonic key (BIP39)
-Date: Tue, 28 Feb 2023 17:22:18 +0000
-Message-ID: <218841.patch.aff582bd1f9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] atuin: remove onsails from maintainers
+Date: Tue, 28 Feb 2023 17:22:19 +0000
+Message-ID: <218841.patch.0965756ffc55@nixpkgs.nixlore.dev>
 In-Reply-To: <218841@nixpkgs.nixlore.dev>
 References: <218841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218841/commits/aff582bd1f9deb2a1cb7c3c29da5ce22f13c856a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218841/commits/0965756ffc55851af5367fcc0d20f780174b431d
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- quote key in `atuin login`
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- nixos/tests/atuin.nix | 2 +-
+ pkgs/tools/misc/atuin/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/atuin.nix b/nixos/tests/atuin.nix
-index 85213d1e53ea..2bc5494f5556 100644
---- a/nixos/tests/atuin.nix
-+++ b/nixos/tests/atuin.nix
-@@ -54,7 +54,7 @@ with lib;
-     client.execute("echo 'sync_address = \"http://server:${toString testPort}\"' > ~/.config/atuin/config.toml")
- 
-     # log in to atuin server on client node
--    client.succeed(f"${atuin}/bin/atuin login -u ${testUser} -p ${testPass} -k {key}")
-+    client.succeed(f"${atuin}/bin/atuin login -u ${testUser} -p ${testPass} -k \"{key}\"")
- 
-     # pull records from atuin server
-     client.succeed("${atuin}/bin/atuin sync -f")
+diff --git a/pkgs/tools/misc/atuin/default.nix b/pkgs/tools/misc/atuin/default.nix
+index b73091eef450..9d5a9fc92704 100644
+--- a/pkgs/tools/misc/atuin/default.nix
++++ b/pkgs/tools/misc/atuin/default.nix
+@@ -52,6 +52,6 @@ rustPlatform.buildRustPackage rec {
+     description = "Replacement for a shell history which records additional commands context with optional encrypted synchronization between machines";
+     homepage = "https://github.com/ellie/atuin";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ onsails SuperSandro2000 sciencentistguy _0x4A6F ];
++    maintainers = with maintainers; [ SuperSandro2000 sciencentistguy _0x4A6F ];
+   };
+ }
