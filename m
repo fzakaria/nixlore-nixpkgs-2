@@ -1,39 +1,70 @@
-From: "CyborgPotato" <CyborgPotato@users.noreply.github.com>
+From: "DavidCromp" <davidcrompton1192@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Pynn: Init at 0.10.1
-Date: Tue, 28 Feb 2023 18:39:18 +0000
-Message-ID: <218851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lazyarray: Init at 0.5.2
+Date: Tue, 28 Feb 2023 18:39:19 +0000
+Message-ID: <218851.patch.eb8181a8e670@nixpkgs.nixlore.dev>
+In-Reply-To: <218851@nixpkgs.nixlore.dev>
+References: <218851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218851/commits/eb8181a8e6700bd03652659ef694935ccd093c09
 X-GitHub-Login: CyborgPotato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Adds PyNN (NeuralEnsemble) python package, and dependency lazyarray
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218851
-base-commit: 44e1ca49a9ed9f85603d0eb5c15e2608f63bcd95
+ .../python-modules/lazyarray/default.nix      | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lazyarray/default.nix
+
+diff --git a/pkgs/development/python-modules/lazyarray/default.nix b/pkgs/development/python-modules/lazyarray/default.nix
+new file mode 100644
+index 000000000000..10c4d2159430
+--- /dev/null
++++ b/pkgs/development/python-modules/lazyarray/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, numpy
++}:
++
++buildPythonPackage rec {
++  pname = "lazyarray";
++
++  version = "0.5.2";
++
++  src = fetchFromGitHub {
++    owner = "NeuralEnsemble";
++    repo = "lazyarray";
++    rev = "9d60f2c";
++    sha256 = "D4KzICEdCoA1S8uKRU76Q6PfcolbuZsLAtDIm4a94wo=";
++  };
++
++  # Test based on py2
++  doCheck = false;
++
++  propagatedBuildInputs = [
++    numpy
++  ];
++  meta = with lib; {
++    description = "lazyarray is a Python package that provides a lazily-evaluated numerical array class, larray, based on and compatible with NumPy arrays.";
++    homepage = "https://github.com/NeuralEnsemble/lazyarray";
++    license = with licenses; [ bsd3 ];
++    maintainers = with maintainers; [ davidcromp ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 98343756db20..7e3d9c8a889e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5266,6 +5266,8 @@ self: super: with self; {
+ 
+   lazy = callPackage ../development/python-modules/lazy { };
+ 
++  lazyarray = callPackage ../development/python-modules/lazyarray { };
++
+   lazy_import = callPackage ../development/python-modules/lazy_import { };
+ 
+   lazy-object-proxy = callPackage ../development/python-modules/lazy-object-proxy { };
