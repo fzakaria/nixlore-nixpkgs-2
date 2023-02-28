@@ -1,15 +1,15 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "SchrodingerZhu" <SchrodingerZhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesa: failed to load iris driver due to glibc
-Date: Tue, 28 Feb 2023 11:51:05 +0000
-Message-ID: <216361.c1448048602@nixpkgs.nixlore.dev>
-In-Reply-To: <216361@nixpkgs.nixlore.dev>
-References: <216361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_15.libcxx: specify `LIBCXX_CXX_ABI_{LIBRARY_PATH,INCLUDE_PATHS}` for all cxxabis
+Date: Tue, 28 Feb 2023 15:00:49 +0000
+Message-ID: <216273.c1448337802@nixpkgs.nixlore.dev>
+In-Reply-To: <216273@nixpkgs.nixlore.dev>
+References: <216273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216361#issuecomment-1448048602
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216273#issuecomment-1448337802
+X-GitHub-Login: SchrodingerZhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm is this the same problem as https://github.com/NixOS/nixpkgs/issues/218238? The fix there was adding a dependency on gcc.
+any update on this?
