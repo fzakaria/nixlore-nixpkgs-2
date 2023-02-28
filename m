@@ -1,18 +1,16 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python310Packages.aiohue: 4.6.1 -> 4.6.2
-Date: Tue, 28 Feb 2023 19:46:35 +0000
-Message-ID: <218862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] trufflehog: 3.28.2 -> 3.28.3
+Date: Tue, 28 Feb 2023 19:50:40 +0000
+Message-ID: <218863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218863
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/aiohue/compare/refs/tags/4.6.1...4.6.2
-
-Changelog: https://github.com/home-assistant-libs/aiohue/releases/tag/4.6.2
+Changelog: https://github.com/trufflesecurity/trufflehog/releases/tag/v3.28.3
 
 ###### Description of changes
 
@@ -38,5 +36,5 @@ Changelog: https://github.com/home-assistant-libs/aiohue/releases/tag/4.6.2
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218862
-base-commit: 8743e68d9af761fa412fd244220bc903c01eb256
+GitHub: https://github.com/NixOS/nixpkgs/pull/218863
+base-commit: ae8bdd2de4c23b239b5a771501641d2ef5e027d0
