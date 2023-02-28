@@ -1,40 +1,32 @@
-From: "MrFreezeex" <MrFreezeex@users.noreply.github.com>
+From: "Arthur Outhenin-Chalandre" <arthur.outhenin-chalandre@proton.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: fix @MrFreezeex githubid
-Date: Tue, 28 Feb 2023 11:35:50 +0000
-Message-ID: <218792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: fix @MrFreezeex githubid
+Date: Tue, 28 Feb 2023 11:35:51 +0000
+Message-ID: <218792.patch.4819abf7f4ba@nixpkgs.nixlore.dev>
+In-Reply-To: <218792@nixpkgs.nixlore.dev>
+References: <218792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218792/commits/4819abf7f4baa7e8ca7e9e375c28b8c51b0f1ce9
 X-GitHub-Login: MrFreezeex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I messed up my github id when I added my maintainer entry, this PR fixes it :sweat_smile:
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Arthur Outhenin-Chalandre <arthur.outhenin-chalandre@proton.ch>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218792
-base-commit: 0de5a943cdfafa49c5745cbb5518971e19e88f5c
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0de9af111070..5eacb6dc6894 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10147,7 +10147,7 @@
+     email = "arthur@cri.epita.fr";
+     github = "MrFreezeex";
+     name = "Arthur Outhenin-Chalandre";
+-    githubId = 14573967;
++    githubId = 3845213;
+   };
+   mrityunjaygr8 = {
+     email = "mrityunjaysaxena1996@gmail.com";
