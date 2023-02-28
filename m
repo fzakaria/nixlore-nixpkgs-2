@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-dist: 0.0.2 -> 0.0.3
-Date: Tue, 28 Feb 2023 02:58:50 +0000
-Message-ID: <218666.merged.1677553130@nixpkgs.nixlore.dev>
-In-Reply-To: <218666@nixpkgs.nixlore.dev>
-References: <218666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20230202101858 -> 20230227064844
+Date: Tue, 28 Feb 2023 03:00:26 +0000
+Message-ID: <218589.merged.1677553226@nixpkgs.nixlore.dev>
+In-Reply-To: <218589@nixpkgs.nixlore.dev>
+References: <218589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218589
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30e1f423056921355cb210a4a88e18be47b52b82.
+Merged into master as c7d9f8854bd49b5dd989cb2e34e7418d0932b5ea.
