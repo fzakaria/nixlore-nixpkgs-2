@@ -1,26 +1,37 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl88x2bu: 2022-12-17 -> 2023-02-24
-Date: Tue, 28 Feb 2023 16:55:52 +0000
-Message-ID: <218536.rc1120420470@nixpkgs.nixlore.dev>
-In-Reply-To: <218536.rc1119517295@nixpkgs.nixlore.dev>
-References: <218536@nixpkgs.nixlore.dev> <218536.rc1119517295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.lists: add `takeWhile` and `dropWhile`
+Date: Tue, 28 Feb 2023 17:13:37 +0000
+Message-ID: <218106.rc1120456593@nixpkgs.nixlore.dev>
+In-Reply-To: <218106.rc1117829592@nixpkgs.nixlore.dev>
+References: <218106@nixpkgs.nixlore.dev> <218106.rc1117829592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218536#discussion_r1120420470
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218106#discussion_r1120456593
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/rtl88x2bu/default.nix b/pkgs/os-specific/linux/rtl88x2bu/default.nix
-> @@ -25,6 +25,9 @@ stdenv.mkDerivation rec {
->  
->    preInstall = ''
->      mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-> +
-> +    # Install 88x2bu.conf so it works in Linux 6.2 or newer.
-> +    install -D -m 644 $src/88x2bu.conf $out/etc/modprobe.d/88x2bu.conf
+> diff --git a/lib/lists.nix b/lib/lists.nix
+> @@ -582,6 +582,38 @@ rec {
+> [...]
+> +       => [ 1 2 ]
+> +       takeWhile (x: elem x ["a" "b"]) [ "a" "a" "b" "c" "a" ]
+> +       => [ "a" "a" "b" ]
+> +  */
+> +  takeWhile = pred: list:
+> +    if list == [] || !(pred (head list))
+> +      then []
+> +      else [ (head list) ] ++ (takeWhile pred (tail list));
 
-I want to thank you for raising this. But, indeed, it doesn't work. I tried to find a way to blacklist it, but it doesn't seem to exist, except by using a NixOS module.
+> Assuming `builtins.genlist` is $\mathcal{O}(n)$ and `builtins.elemAt` $\mathcal{O}(1)$, I believe the newly pushed implementation should be $\mathcal{O}(n)$.
 
-I've removed this install command, and the user must block the module by hand.
+Seems correct.
+
+> I think they express the programmers intent very clearly when working with things like port ranges
+
+How would you use this with port ranges? If you're going to `takeWhile (x: x < n)`, wouldn't `filter` be more robust? In the module system, we generally assume that list items can appear in any order, because we don't want to depend on the ordering that follows from the actually rather awkward `imports` resolution.
+
+> parsing config
+
+I don't think they're suitable for parsing anything non-trivial, because the _n_ in O(_n_) is the size of the (large) returned value instead of the characters dropped. This makes repeated `dropWhile` perform in O(n²).
