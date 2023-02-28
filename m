@@ -1,17 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Logseq fails to open external links
-Date: Tue, 28 Feb 2023 19:37:40 +0000
-Message-ID: <218471.c1448752274@nixpkgs.nixlore.dev>
-In-Reply-To: <218471@nixpkgs.nixlore.dev>
-References: <218471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
+Date: Tue, 28 Feb 2023 19:41:49 +0000
+Message-ID: <218265.rc1120687078@nixpkgs.nixlore.dev>
+In-Reply-To: <218265.rc1119484622@nixpkgs.nixlore.dev>
+References: <218265@nixpkgs.nixlore.dev> <218265.rc1119484622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218471#issuecomment-1448752274
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1120687078
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vrinek  the [logseq documentation](https://docs.logseq.com/#/page/publishing) has the step for publishing a graph.
+> diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
+> @@ -191,7 +209,7 @@ stdenv.mkDerivation rec {
+>    preFixup =
+>      let rpath = lib.concatStringsSep ":" [
+>        (lib.makeLibraryPath (runtimeDependencies ++ [ "$lib" "$out" "$out/nvvm" ]))
+> -      "${stdenv.cc.cc.lib}/lib64"
+> +      "${gcc.cc.lib}/lib64"
 
-As for Logseq Sync, last I heard it's a beta, paid only, closed source feature, and thus probably prone to break, so until it's stable, I'm not sure it would be worth investigating the issue.
+ooh yeah not a bad idea...
