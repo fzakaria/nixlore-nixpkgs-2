@@ -1,28 +1,53 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.pygame: fix build by pinning SDL2 to 2.24.2
-Date: Tue, 28 Feb 2023 15:57:36 +0000
-Message-ID: <218824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] SDL2_2_24: init at 2.24.2
+Date: Tue, 28 Feb 2023 15:57:37 +0000
+Message-ID: <218824.patch.7668b25ad18f@nixpkgs.nixlore.dev>
+In-Reply-To: <218824@nixpkgs.nixlore.dev>
+References: <218824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218824/commits/7668b25ad18f5beaee974e840cbe4361b5260124
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* python310Packages.pygame: fix build by pinning SDL2 to 2.24.2
-* SDL2_2_24: init at 2.24.2
-
-Notes:
-
-* This PR targets staging to avoid possible conflict with: #218725 ([tracking](https://nixpk.gs/pr-tracker.html?pr=218725))
-
-* The name `SDL2_2_24` is odd, because version starts after `_`. Then, SDL2, 2 is also version, but also, not really? For example, with `SDL2_image_2_24`. So I followed that pattern. Version starting after `_`.
-  -  Maybe SDL2 should be named `SDL_2`? That would make sense. Don't blame me!
-
-* Can't fix `python311Packages.pygame`, which errors as:
-  - `fatal error: longintrepr.h: No such file or directory`
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218824
-base-commit: 3e3c94bc4afbfb23b1a4f7e72452d751bb8d2115
+ pkgs/development/libraries/SDL2/2_24.nix | 14 ++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/development/libraries/SDL2/2_24.nix
+
+diff --git a/pkgs/development/libraries/SDL2/2_24.nix b/pkgs/development/libraries/SDL2/2_24.nix
+new file mode 100644
+index 000000000000..c6b7d98def04
+--- /dev/null
++++ b/pkgs/development/libraries/SDL2/2_24.nix
+@@ -0,0 +1,14 @@
++{ fetchFromGitHub
++, SDL2
++}:
++
++SDL2.overrideAttrs(oa: rec {
++  version = "2.24.2";
++
++  src = fetchFromGitHub {
++    owner = "libsdl-org";
++    repo = "SDL";
++    rev = "refs/tags/release-${version}";
++    hash = "sha256-DABzMQLVI/lnjijq0XJtZYUtMKX7E0WtFQCcnUXMZnY=";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e11e19ea3138..c53847a66ea3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23286,6 +23286,8 @@ with pkgs;
+   SDL2 = callPackage ../development/libraries/SDL2 {
+     inherit (darwin.apple_sdk.frameworks) AudioUnit Cocoa CoreAudio CoreServices ForceFeedback OpenGL;
+   };
++  # SDL2_2_24 pinned for pygame
++  SDL2_2_24 = callPackage ../development/libraries/SDL2/2_24.nix { };
+ 
+   SDL2_image = callPackage ../development/libraries/SDL2_image {
+     inherit (darwin.apple_sdk.frameworks) Foundation;
