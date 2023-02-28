@@ -1,21 +1,24 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Add `--target-host` to `nixos-generate-config` and `nixos-install`
-Date: Tue, 28 Feb 2023 19:19:34 +0000
-Message-ID: <217891.c1448730385@nixpkgs.nixlore.dev>
+Date: Tue, 28 Feb 2023 20:07:06 +0000
+Message-ID: <217891.c1448810961@nixpkgs.nixlore.dev>
 In-Reply-To: <217891@nixpkgs.nixlore.dev>
 References: <217891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217891#issuecomment-1448730385
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217891#issuecomment-1448810961
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a workaround, I have done this manually:
+I think that's `nixos-rebuild build` in (1)?
 
-1. `nixos-rebuild build --flake <flake>`
-2. `nix-copy-closure --to <host> result`
-3. (on remote) `nixos-install --system <system-closure>`
+> Of course, that requires `nixos-install` on the target!
 
-Of course, that requires `nixos-install` on the target!
+Ideally we shouldn't even need `nixos-rebuild` on the target. I think it only needs to copy the closure, set the profile and call activate. On the target, `nix` should suffice, even just a store-only one:
+ - https://github.com/NixOS/rfcs/pull/134
+ 
+Such minimalism is up to the final configuration though. It seems like a good tradeoff to keep some of these commands on the installation media configurations:
+
+> * runs the local copy of `nixos-generate-config`
