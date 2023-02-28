@@ -1,29 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.lists: add `takeWhile` and `dropWhile`
-Date: Tue, 28 Feb 2023 14:43:14 +0000
-Message-ID: <218106.rc1120177151@nixpkgs.nixlore.dev>
-In-Reply-To: <218106.rc1117829592@nixpkgs.nixlore.dev>
-References: <218106@nixpkgs.nixlore.dev> <218106.rc1117829592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
+Date: Tue, 28 Feb 2023 15:34:37 +0000
+Message-ID: <218265.rc1120265227@nixpkgs.nixlore.dev>
+In-Reply-To: <218265.rc1119486486@nixpkgs.nixlore.dev>
+References: <218265@nixpkgs.nixlore.dev> <218265.rc1119486486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218106#discussion_r1120177151
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1120265227
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/lists.nix b/lib/lists.nix
-> @@ -582,6 +582,38 @@ rec {
+> diff --git a/pkgs/development/compilers/cudatoolkit/redist/overrides.nix b/pkgs/development/compilers/cudatoolkit/redist/overrides.nix
+> @@ -38,13 +61,13 @@ in (lib.filterAttrs (attr: _: (prev ? "${attr}")) {
 > [...]
-> +       => [ 1 2 ]
-> +       takeWhile (x: elem x ["a" "b"]) [ "a" "a" "b" "c" "a" ]
-> +       => [ "a" "a" "b" ]
-> +  */
-> +  takeWhile = pred: list:
-> +    if list == [] || !(pred (head list))
-> +      then []
-> +      else [ (head list) ] ++ (takeWhile pred (tail list));
+> +    else [ pkgs.qt6.wrapQtAppsHook ]);
+>      buildInputs = oldAttrs.buildInputs
+> -    ++ (if (lib.versionOlder prev.nsight_compute.version "2022.2.0")
+> -       then [ pkgs.qt5.qtwebview ]
+> -       else [ pkgs.qt6.qtwebview ]);
+> +      ++ (if (lib.versionOlder prev.nsight_compute.version "2022.2.0")
+> +    then [ pkgs.qt5.qtwebview ]
+> +    else [ pkgs.qt6.qtwebview ]);
 
-Assuming `builtins.genlist` is $\mathcal{O}(n)$ and `builtins.elemAt` $\mathcal{O}(1)$, I believe the newly pushed implementation should be $\mathcal{O}(n)$.
-
-As for whether they are needed, I think that these are useful when working with modules. While not *as* useful as they are with streams, and maybe not as useful as the other functions present either, I think they express the programmers intent very clearly when working with things like port ranges or parsing config for assertions.
+yeah best to preserve the git blame I think
