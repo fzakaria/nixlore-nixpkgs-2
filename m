@@ -1,19 +1,15 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.eamodio.gitlens: 2023.2.1404 -> 2023.2.2804
-Date: Tue, 28 Feb 2023 23:34:19 +0000
-Message-ID: <218903.c1449087667@nixpkgs.nixlore.dev>
-In-Reply-To: <218903@nixpkgs.nixlore.dev>
-References: <218903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.39 -> 9.2.40
+Date: Tue, 28 Feb 2023 23:37:01 +0000
+Message-ID: <218895.merged.1677627421@nixpkgs.nixlore.dev>
+In-Reply-To: <218895@nixpkgs.nixlore.dev>
+References: <218895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218903#issuecomment-1449087667
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218895
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218903` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- vscode-extensions.eamodio.gitlens
+Merged into master as 86277f1a253f2c695ff16a4c623aadd4c8cc1a42.
