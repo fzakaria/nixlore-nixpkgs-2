@@ -1,35 +1,38 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] SDL2_mixer: 2.0.4 -> 2.6.3
-Date: Tue, 28 Feb 2023 18:18:21 +0000
-Message-ID: <218646.c1448653598@nixpkgs.nixlore.dev>
-In-Reply-To: <218646@nixpkgs.nixlore.dev>
-References: <218646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] .github/workflows/editorconfig.yml: update editorconfig-checker
+Date: Tue, 28 Feb 2023 18:25:19 +0000
+Message-ID: <218850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218646#issuecomment-1448653598
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218850
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are these packages building in master for Darwin?
+###### Description of changes
 
-I can't build Darwin. =\
+###### Things done
 
-(Maybe I should check Hydra.)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I have confirmed these packages build for Linux.
-
-So it is an issue that is only appearing for Darwin.
-
-* eduke32 fails at trunk
-  - https://hydra.nixos.org/job/nixpkgs/trunk/eduke32.aarch64-darwin
-  - There is upstream Mac support: https://wiki.eduke32.com/wiki/Building_EDuke32_on_macOS
-    - Just broken in nixpkgs.
-* python310Packages.pygame-gui
-  - https://hydra.nixos.org/job/nixpkgs/trunk/python310Packages.pygame-gui.aarch64-darwin
-* python310Packages.kivy
-  - https://hydra.nixos.org/job/nixpkgs/trunk/python310Packages.kivy.aarch64-darwin
-* nsz
-  - depends python310Packages.kivy
-  - https://hydra.nixos.org/job/nixpkgs/trunk/python310Packages.nsz.aarch64-darwin
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218850
+base-commit: 4aba90e89f6d4ac6138939961f62842bd94ec929
