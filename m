@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/0]_python310Packages.packaging:_21.3_->_23.0,_add_?= =?utf-8?q?SuperSandro2000_as_mai=E2=80=A6?=
-Date: Sun, 26 Feb 2023 23:36:38 +0000
-Message-ID: <212641.merged.1677454598@nixpkgs.nixlore.dev>
-In-Reply-To: <212641@nixpkgs.nixlore.dev>
-References: <212641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.systemd: 234 -> 235, adopt, run tests
+Date: Tue, 28 Feb 2023 23:38:49 +0000
+Message-ID: <212682.merged.1677627529@nixpkgs.nixlore.dev>
+In-Reply-To: <212682@nixpkgs.nixlore.dev>
+References: <212682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212641
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212682
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as .
+Merged into master as 350527acdcccf9bd7917865704269d19d3800c2a.
