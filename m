@@ -1,22 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regctl: 0.4.5 -> 0.4.7
-Date: Tue, 28 Feb 2023 19:04:53 +0000
-Message-ID: <218823.c1448709498@nixpkgs.nixlore.dev>
-In-Reply-To: <218823@nixpkgs.nixlore.dev>
-References: <218823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix editorconfig action
+Date: Tue, 28 Feb 2023 19:05:02 +0000
+Message-ID: <218853.c1448709693@nixpkgs.nixlore.dev>
+In-Reply-To: <218853@nixpkgs.nixlore.dev>
+References: <218853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218823#issuecomment-1448709498
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218853#issuecomment-1448709693
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218823` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Hey,
 
-  4 packages built:
+Just chiming here... we also had issue with that action lately (see https://github.com/fossar/nix-phps/pull/211)
 
-- regbot
-- regclient
-- regctl
-- regsync
+Idea: How about switching to [`prettier`](https://prettier.io/) instead of the Github Action (example: https://github.com/loophp/collection/blob/master/.github/workflows/prettier.yml) WDYT ?
