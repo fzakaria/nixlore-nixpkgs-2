@@ -1,13 +1,13 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flaresolverr: init at 3.0.2
-Date: Tue, 28 Feb 2023 10:24:26 +0000
-Message-ID: <214563.rc1119854123@nixpkgs.nixlore.dev>
+Date: Tue, 28 Feb 2023 10:26:48 +0000
+Message-ID: <214563.rc1119858002@nixpkgs.nixlore.dev>
 In-Reply-To: <214563.rc1119814015@nixpkgs.nixlore.dev>
 References: <214563@nixpkgs.nixlore.dev> <214563.rc1119814015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214563#discussion_r1119854123
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214563#discussion_r1119858002
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ julienmalka ];
 > +    platforms = [ "x86_64-linux" ];
 
-Well flaresolverr is only a Python project, so its intrinsic platform support is ``platforms.all``. I am not sure it is helpful for users though because they will expect that if their platform is marked as supported then they can run the software, no?
+I guess we can settle for `lib.intersectLists chromedriver.platforms xvfb-run.platforms` and add a comment mentioning this situation I guess.
