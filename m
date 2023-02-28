@@ -1,44 +1,148 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] add: lib.foldlAttrs
-Date: Tue, 28 Feb 2023 10:07:54 +0000
-Message-ID: <218776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] init: lib.foldlAttrs
+Date: Tue, 28 Feb 2023 10:07:55 +0000
+Message-ID: <218776.patch.15a8d05ba592@nixpkgs.nixlore.dev>
+In-Reply-To: <218776@nixpkgs.nixlore.dev>
+References: <218776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218776/commits/15a8d05ba592355f37442743bb3ce9fe55b72911
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-## Add new / missing lib function.
-
-Handy shortcut for iterating over entries in an attrset and collecting the result in an accumulator.
-
-__Just like builtins.foldl', but for attrsets__
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- provide comprehensive example
+- add unit test
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218776
-base-commit: 5a273e3b834b011c14309b35ff98aac0d1c1685b
+ lib/attrsets.nix   | 60 ++++++++++++++++++++++++++++++++++++++++++++++
+ lib/default.nix    |  2 +-
+ lib/tests/misc.nix | 31 ++++++++++++++++++++++++
+ 3 files changed, 92 insertions(+), 1 deletion(-)
+
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 30952651adf4..d9a6eab0603e 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -333,6 +333,66 @@ rec {
+       ) (attrNames set)
+     );
+ 
++   /*
++    Like builtins.foldl' but for attribute sets.
++    Iterates over every name-value pair in the given attribute set.
++    The result of the callback function is often called `acc` for accumulator. It is passed between callbacks from left to right and the final `acc` is the return value of `foldlAttrs`.
++
++    Attention:
++      There is a completely different function
++      `lib.foldAttrs`
++      which has nothing to do with this function, despite the similar name.
++
++    Example:
++      foldlAttrs
++        (acc: name: value: {
++          sum = acc.sum + value;
++          names = acc.names ++ [name];
++        })
++        { sum = 0; names = []; }
++        {
++          foo = 1;
++          bar = 10;
++        }
++      ->
++        {
++          sum = 11;
++          names = ["bar" "foo"];
++        }
++
++      foldlAttrs
++        (throw "function not needed")
++        123
++        {};
++      ->
++        123
++
++      foldlAttrs
++        (_: _: v: v)
++        (throw "initial accumulator not needed")
++        { z = 3; a = 2; };
++      ->
++        3
++
++      The accumulator doesn't have to be an attrset.
++      It can be as simple as a number or string.
++
++      foldlAttrs
++        (acc: _: v: acc * 10 + v)
++        1
++        { z = 1; a = 2; };
++      ->
++        121
++
++    Type:
++      foldlAttrs :: ( a -> String -> b -> a ) -> a -> { ... :: b } -> a
++  */
++  foldlAttrs = f: init: set:
++    foldl'
++      (acc: name: f acc name set.${name})
++      init
++      (attrNames set);
++
+   /* Apply fold functions to values grouped by key.
+ 
+      Example:
+diff --git a/lib/default.nix b/lib/default.nix
+index 85303e0a5abf..0424db36b2e9 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -78,7 +78,7 @@ let
+       composeManyExtensions makeExtensible makeExtensibleWithCustomName;
+     inherit (self.attrsets) attrByPath hasAttrByPath setAttrByPath
+       getAttrFromPath attrVals attrValues getAttrs catAttrs filterAttrs
+-      filterAttrsRecursive foldAttrs collect nameValuePair mapAttrs
++      filterAttrsRecursive foldlAttrs foldAttrs collect nameValuePair mapAttrs
+       mapAttrs' mapAttrsToList concatMapAttrs mapAttrsRecursive mapAttrsRecursiveCond
+       genAttrs isDerivation toDerivation optionalAttrs
+       zipAttrsWithNames zipAttrsWith zipAttrs recursiveUpdateUntil
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 07d04f5356c7..baa382f3e589 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -533,6 +533,37 @@ runTests {
+     };
+   };
+ 
++  # code from example
++  testFoldlAttrs = {
++    expr = {
++      example = foldlAttrs
++        (acc: name: value: {
++          sum = acc.sum + value;
++          names = acc.names ++ [ name ];
++        })
++        { sum = 0; names = [ ]; }
++        {
++          foo = 1;
++          bar = 10;
++        };
++      # should just return the initial value
++      emptySet = foldlAttrs (throw "function not needed") 123 { };
++      # should just evaluate to the last value
++      accNotNeeded = foldlAttrs (_acc: _name: v: v) (throw "accumulator not needed") { z = 3; a = 2; };
++      # the accumulator doesnt have to be an attrset it can be as trivial as being just a number or string
++      trivialAcc = foldlAttrs (acc: _name: v: acc * 10 + v) 1 { z = 1; a = 2; };
++    };
++    expected = {
++      example = {
++        sum = 11;
++        names = [ "bar" "foo" ];
++      };
++      emptySet = 123;
++      accNotNeeded = 3;
++      trivialAcc = 121;
++    };
++  };
++
+   # code from the example
+   testRecursiveUpdateUntil = {
+     expr = recursiveUpdateUntil (path: l: r: path == ["foo"]) {
