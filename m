@@ -1,20 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] rathole: disable tests, as they loop forever
-Date: Tue, 28 Feb 2023 11:00:38 +0000
-Message-ID: <218788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rathole: disable tests, as they loop forever
+Date: Tue, 28 Feb 2023 11:00:39 +0000
+Message-ID: <218788.patch.c2ec147ddb8f@nixpkgs.nixlore.dev>
+In-Reply-To: <218788@nixpkgs.nixlore.dev>
+References: <218788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218788/commits/c2ec147ddb8fae0a0e847902d0d869e88db45d45
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #218780.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+https://hydra.nixos.org/build/210755422
+(cherry picked from commit 42748f7eea63167a41b4b60a2a162500379f6847)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218788
-base-commit: 1b41cb050f5c7a7bcfff3e161ad1d3391b02aebc
+ pkgs/tools/networking/rathole/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/networking/rathole/default.nix b/pkgs/tools/networking/rathole/default.nix
+index 206849bd41f7..c228016276a1 100644
+--- a/pkgs/tools/networking/rathole/default.nix
++++ b/pkgs/tools/networking/rathole/default.nix
+@@ -25,6 +25,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   __darwinAllowLocalNetworking = true;
+ 
++  doCheck = false; # https://github.com/rapiz1/rathole/issues/222
++
+   meta = with lib; {
+     description = "A lightweight and high-performance reverse proxy for NAT traversal, written in Rust";
+     homepage = "https://github.com/rapiz1/rathole";
