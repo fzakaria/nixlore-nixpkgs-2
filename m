@@ -1,79 +1,81 @@
 From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/33] nixos/networkd: add Bridge options
-Date: Tue, 28 Feb 2023 01:19:12 +0000
-Message-ID: <218721.patch.28ddd570f70d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/33] nixos/networkd: add BridgeFDB options
+Date: Tue, 28 Feb 2023 01:19:13 +0000
+Message-ID: <218721.patch.d646f7c7f2b6@nixpkgs.nixlore.dev>
 In-Reply-To: <218721@nixpkgs.nixlore.dev>
 References: <218721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218721/commits/28ddd570f70dd9fe160260672ebf687abc5f2585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218721/commits/d646f7c7f2b69ef4d085f79f7805098b80dc8467
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/networkd.nix | 51 ++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
+ nixos/modules/system/boot/networkd.nix | 46 ++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
 
 diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index b13e79b5951b..7bebe3e28116 100644
+index 7bebe3e28116..8b779ebcbf24 100644
 --- a/nixos/modules/system/boot/networkd.nix
 +++ b/nixos/modules/system/boot/networkd.nix
-@@ -960,6 +960,42 @@ let
-         (assertMacAddress "MACAddress")
+@@ -996,6 +996,23 @@ let
+         (assertInt "Priority")
+         (assertRange "Priority" 0 63)
        ];
- 
-+      sectionBridge = checkUnitConfig "Bridge" [
++
++      sectionBridgeFDB = checkUnitConfig "BridgeFDB" [
 +        (assertOnlyFields [
-+          "UnicastFlood"
-+          "MulticastFlood"
-+          "MulticastToUnicast"
-+          "NeighborSuppression"
-+          "Learning"
-+          "Hairpin"
-+          "Isolated"
-+          "UseBPDU"
-+          "FastLeave"
-+          "AllowPortToBeRoot"
-+          "ProxyARP"
-+          "ProxyARPWiFi"
-+          "MulticastRouter"
-+          "Cost"
-+          "Priority"
++          "MACAddress"
++          "Destination"
++          "VLANId"
++          "VNI"
++          "AssociatedWith"
++          "OutgoingInterface"
 +        ])
-+        (assertValueOneOf "UnicastFlood" boolValues)
-+        (assertValueOneOf "MulticastFlood" boolValues)
-+        (assertValueOneOf "MulticastToUnicast" boolValues)
-+        (assertValueOneOf "NeighborSuppression" boolValues)
-+        (assertValueOneOf "Learning" boolValues)
-+        (assertValueOneOf "Hairpin" boolValues)
-+        (assertValueOneOf "Isolated" boolValues)
-+        (assertValueOneOf "UseBPDU" boolValues)
-+        (assertValueOneOf "FastLeave" boolValues)
-+        (assertValueOneOf "AllowPortToBeRoot" boolValues)
-+        (assertValueOneOf "ProxyARP" boolValues)
-+        (assertValueOneOf "ProxyARPWiFi" boolValues)
-+        (assertValueOneOf "MulticastRouter" [ "no" "query" "permanent" "temporary" ])
-+        (assertInt "Cost")
-+        (assertRange "Cost" 1 65535)
-+        (assertInt "Priority")
-+        (assertRange "Priority" 0 63)
++        (assertHasField "MACAddress")
++        (assertInt "VLANId")
++        (assertRange "VLANId" 0 4094)
++        (assertInt "VNI")
++        (assertRange "VNI" 1 16777215)
++        (assertValueOneOf "AssociatedWith" [ "use" "self" "master" "router" ])
 +      ];
      };
    };
  
-@@ -1534,6 +1570,17 @@ let
+@@ -1431,6 +1448,21 @@ let
+     };
+   };
+ 
++  bridgeFDBOptions = {
++    options = {
++      bridgeFDBConfig = mkOption {
++        default = {};
++        example = { MACAddress = "65:43:4a:5b:d8:5f"; Destination = "192.168.1.42"; VNI = 20; };
++        type = types.addCheck (types.attrsOf unitOption) check.network.sectionBridgeFDB;
++        description = lib.mdDoc ''
++          Each attribute in this set specifies an option in the
++          `[BridgeFDB]` section of the unit.  See
++          {manpage}`systemd.network(5)` for details.
++        '';
++      };
++    };
++  };
++
+   networkOptions = commonNetworkOptions // {
+ 
+     linkConfig = mkOption {
+@@ -1581,6 +1613,16 @@ let
        '';
      };
  
-+    bridgeConfig = mkOption {
-+      default = {};
-+      example = { MulticastFlood = false; Cost = 20; };
-+      type = types.addCheck (types.attrsOf unitOption) check.network.sectionBridge;
++    bridgeFDBs = mkOption {
++      default = [];
++      example = [ { bridgeFDBConfig = { MACAddress = "90:e2:ba:43:fc:71"; Destination = "192.168.100.4"; VNI = 3600; }; } ];
++      type = with types; listOf (submodule bridgeFDBOptions);
 +      description = lib.mdDoc ''
-+        Each attribute in this set specifies an option in the
-+        `[Bridge]` section of the unit.  See
++        A list of BridgeFDB sections to be added to the unit.  See
 +        {manpage}`systemd.network(5)` for details.
 +      '';
 +    };
@@ -81,14 +83,14 @@ index b13e79b5951b..7bebe3e28116 100644
      name = mkOption {
        type = types.nullOr types.str;
        default = null;
-@@ -1941,6 +1988,10 @@ let
-           [DHCPServerStaticLease]
-           ${attrsToSection x.dhcpServerStaticLeaseConfig}
-         '')
-+        + optionalString (def.bridgeConfig != { }) ''
-+          [Bridge]
-+          ${attrsToSection def.bridgeConfig}
-+        ''
+@@ -1992,6 +2034,10 @@ let
+           [Bridge]
+           ${attrsToSection def.bridgeConfig}
+         ''
++        + flip concatMapStrings def.bridgeFDBs (x: ''
++          [BridgeFDB]
++          ${attrsToSection x.bridgeFDBConfig}
++        '')
          + def.extraConfig;
      };
  
