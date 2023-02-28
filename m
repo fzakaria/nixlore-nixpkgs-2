@@ -1,15 +1,15 @@
-From: "mrityunjaygr8" <mrityunjaygr8@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teller: init at 1.5.6
-Date: Wed, 22 Feb 2023 10:01:16 +0000
-Message-ID: <213592.closed.1677060076@nixpkgs.nixlore.dev>
-In-Reply-To: <213592@nixpkgs.nixlore.dev>
-References: <213592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pybalboa: 0.13 -> 1.0.0
+Date: Tue, 28 Feb 2023 17:30:45 +0000
+Message-ID: <213557.c1448584687@nixpkgs.nixlore.dev>
+In-Reply-To: <213557@nixpkgs.nixlore.dev>
+References: <213557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213592
-X-GitHub-Login: mrityunjaygr8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213557#issuecomment-1448584687
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Cherry-picked into #218614
