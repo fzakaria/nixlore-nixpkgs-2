@@ -1,15 +1,15 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql-shell: fix build
-Date: Tue, 28 Feb 2023 08:06:32 +0000
-Message-ID: <218544.c1447741737@nixpkgs.nixlore.dev>
-In-Reply-To: <218544@nixpkgs.nixlore.dev>
-References: <218544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podman: remove wrapper (again)
+Date: Tue, 28 Feb 2023 08:08:29 +0000
+Message-ID: <218355.merged.1677571709@nixpkgs.nixlore.dev>
+In-Reply-To: <218355@nixpkgs.nixlore.dev>
+References: <218355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218544#issuecomment-1447741737
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218355
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm thinking about moving `v8_8_x` into `mysql80` and removing it from top-level. Thoughts?
+Merged into master as 2ab049a5c7c24dab62a7c3aa53b617fb16e98092.
