@@ -1,13 +1,13 @@
-From: "hinshun" <hinshun@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] draft: per-dso .so resolution cache on glibc
-Date: Tue, 28 Feb 2023 16:29:04 +0000
-Message-ID: <207893.rc1120362628@nixpkgs.nixlore.dev>
+Date: Tue, 28 Feb 2023 16:31:55 +0000
+Message-ID: <207893.rc1120368262@nixpkgs.nixlore.dev>
 In-Reply-To: <207893.rc1113660812@nixpkgs.nixlore.dev>
 References: <207893@nixpkgs.nixlore.dev> <207893.rc1113660812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207893#discussion_r1120362628
-X-GitHub-Login: hinshun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207893#discussion_r1120368262
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++        } else if (rdi(dyn->d_tag) == DT_RUNPATH) {
 > ++            runpath = splitColonDelimitedString(strTab + rdi(dyn->d_un.d_val));
 
-Can we not just ignore the variables and continue processing the other colon delimited paths?
+no, that would change the resolution order. imagine a runpath `$ORIGIN:/some/dep`, where both contain a `libfoo.so` and the program also needs a `libfoo.so`. we have to make a note of some kind that `$ORIGIN` must be visited, otherwise we'd not use the one from `$ORIGIN`, counter to the normal resolution order
