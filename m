@@ -1,15 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
-Date: Tue, 28 Feb 2023 22:50:24 +0000
-Message-ID: <218265.c1449046958@nixpkgs.nixlore.dev>
-In-Reply-To: <218265@nixpkgs.nixlore.dev>
-References: <218265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speedtest-rs: init at 0.1.4
+Date: Tue, 28 Feb 2023 23:03:40 +0000
+Message-ID: <218429.c1449061472@nixpkgs.nixlore.dev>
+In-Reply-To: <218429@nixpkgs.nixlore.dev>
+References: <218429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#issuecomment-1449046958
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218429#issuecomment-1449061472
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: the spaghetti of `CC=` `CXX=` `GCC_HOST_COMPILER=` etc didn't help, so I went ahead with overriding `buildPythonPackage`'s `stdenv` because IIRC it did help. Rebuilding tf again, will report
+Result of `nixpkgs-review pr 218429` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- speedtest-rs
