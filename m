@@ -1,38 +1,49 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] intel-compute-runtime: 22.43.24595.41 -> 22.49.25018.24 + intel dependencies
-Date: Tue, 28 Feb 2023 16:45:55 +0000
-Message-ID: <218837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] intel-graphics-compiler: 1.0.12504.5 -> 1.0.12812.26
+Date: Tue, 28 Feb 2023 16:45:56 +0000
+Message-ID: <218837.patch.c1771c47417b@nixpkgs.nixlore.dev>
+In-Reply-To: <218837@nixpkgs.nixlore.dev>
+References: <218837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218837/commits/c1771c47417bb8f49b5ddce9da0f3d6e80776ea6
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218837
-base-commit: 5d609e47fe92a0ee3cc0f5cead172f9bafe5dee8
+ .../compilers/intel-graphics-compiler/default.nix         | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/intel-graphics-compiler/default.nix b/pkgs/development/compilers/intel-graphics-compiler/default.nix
+index 0570450b32bf..b5a5f0671ab8 100644
+--- a/pkgs/development/compilers/intel-graphics-compiler/default.nix
++++ b/pkgs/development/compilers/intel-graphics-compiler/default.nix
+@@ -19,8 +19,8 @@ let
+   vc_intrinsics_src = fetchFromGitHub {
+     owner = "intel";
+     repo = "vc-intrinsics";
+-    rev = "v0.7.1";
+-    sha256 = "sha256-bpi4hLpov1CbFy4jr9Eytc5O4ismYw0J+KgXyZtQYks=";
++    rev = "v0.11.0";
++    sha256 = "sha256-74JBW7qU8huSqwqgxNbvbGj1DlJJThgGhb3owBYmhvI=";
+   };
+ 
+   llvmPkgs = llvmPackages_11 // {
+@@ -33,13 +33,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "intel-graphics-compiler";
+-  version = "1.0.12504.5";
++  version = "1.0.12812.26";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "intel-graphics-compiler";
+     rev = "igc-${version}";
+-    sha256 = "sha256-Ok+cXMTBABrHHM4Vc2yzlou48YHoQnaB3We8mGZhSwI=";
++    sha256 = "sha256-KpaDaDYVp40H7OscDGUpzEMgIOIk397ANi+8sDk4Wow=";
+   };
+ 
+   nativeBuildInputs = [ cmake bison flex python3 ];
