@@ -1,25 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jira_cli: mark as broken
-Date: Tue, 28 Feb 2023 08:07:36 +0000
-Message-ID: <218613.rc1119696801@nixpkgs.nixlore.dev>
-In-Reply-To: <218613.rc1118975518@nixpkgs.nixlore.dev>
-References: <218613@nixpkgs.nixlore.dev> <218613.rc1118975518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump korthout/backport-action from 1.1.0 to 1.2.0
+Date: Tue, 28 Feb 2023 08:08:45 +0000
+Message-ID: <218604.merged.1677571725@nixpkgs.nixlore.dev>
+In-Reply-To: <218604@nixpkgs.nixlore.dev>
+References: <218604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218613#discussion_r1119696801
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218604
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/jira_cli/default.nix b/pkgs/development/tools/jira_cli/default.nix
-> @@ -28,5 +28,9 @@ in
->        homepage = "https://github.com/alisaifee/jira-cli";
->        maintainers = with maintainers; [ nyarly ];
->        license = licenses.mit;
-> +      # Project is unmaintained
-> +      # https://github.com/alisaifee/jira-cli#this-project-needs-a-new-owner
-> +      # Requires suds-jurko which was removed (due to the usage of use_2to3)
-> +      broken = true;
-
-SUre, done.
+Merged into master as 43760d9cc454ade3f7f00de14c27adb40889400b.
