@@ -1,19 +1,41 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add nixpkgsUpdater, new helper for nixpkgs maintainers
-Date: Tue, 28 Feb 2023 19:50:58 +0000
-Message-ID: <218834.c1448775450@nixpkgs.nixlore.dev>
-In-Reply-To: <218834@nixpkgs.nixlore.dev>
-References: <218834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.auroranoaa: 0.0.2 -> 0.0.3
+Date: Tue, 28 Feb 2023 19:51:00 +0000
+Message-ID: <218864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218834#issuecomment-1448775450
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218864
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we can do this in Nixpkgs, at least not in its current form.  The main problem is that Nix code in Nixpkgs is owned by Nixpkgs.  It's very important for the Nixpkgs development process to be able to make treewide changes, so we can ensure that all packages follow best practices, and iterate rapidly.  With this proposal, code is just copied into Nixpkgs from upstreams, so any changes made in Nixpkgs would be lost every time the package was updated.
+Diff: https://github.com/djtimca/aurora-api/compare/0.0.2...0.0.3
 
-There are also licensing considerations unless the upstream Nix code is made available under exactly the same license as Nixpkgs, including the same copyright notice.
+Changelog: https://github.com/djtimca/aurora-api/releases/tag/0.0.3
+###### Description of changes
 
-If you want to reduce duplication between Nixpkgs and Nix files in upstream projects, a better approach would be to have the upstream Nix code lean on Nixpkgs as much as possible, overriding the Nixpkgs code where required, and having the upstream maintainers be Nixpkgs package maintainers.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218864
+base-commit: 995edc972ad3a1e291ac22d74b9610821357175f
