@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc/11: apply upstream fix 103910 so openjdk builds
-Date: Sun, 26 Feb 2023 16:25:43 +0000
-Message-ID: <212363.c1445402098@nixpkgs.nixlore.dev>
-In-Reply-To: <212363@nixpkgs.nixlore.dev>
-References: <212363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubo: 0.17.0 -> 0.18.1
+Date: Tue, 28 Feb 2023 00:25:20 +0000
+Message-ID: <212503.c1447334604@nixpkgs.nixlore.dev>
+In-Reply-To: <212503@nixpkgs.nixlore.dev>
+References: <212503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212363#issuecomment-1445402098
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212503#issuecomment-1447334604
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-22.11`:
-- #218468
+Rebased.
+
+Since #209304 was merged, this PR is now ready.
