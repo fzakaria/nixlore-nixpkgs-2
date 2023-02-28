@@ -1,24 +1,19 @@
-From: "timbertson" <timbertson@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup-hooks/strip: add stripExclude
-Date: Tue, 28 Feb 2023 21:59:17 +0000
-Message-ID: <218783.rc1120839539@nixpkgs.nixlore.dev>
-In-Reply-To: <218783.rc1120295668@nixpkgs.nixlore.dev>
-References: <218783@nixpkgs.nixlore.dev> <218783.rc1120295668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frogatto: unstable-2020-12-04 -> unstable-2023-02-27
+Date: Tue, 28 Feb 2023 21:59:25 +0000
+Message-ID: <218887.c1448980447@nixpkgs.nixlore.dev>
+In-Reply-To: <218887@nixpkgs.nixlore.dev>
+References: <218887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218783#discussion_r1120839539
-X-GitHub-Login: timbertson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218887#issuecomment-1448980447
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -757,6 +757,10 @@ Like `stripDebugList`, but only applies to packages’ target platform. By defau
->  
->  Flags passed to the `strip` command applied to the files in the directories listed in `stripDebugList`. Defaults to `-S` (i.e. `--strip-debug`).
->  
-> +##### `stripExcludeExtensions` {#var-stdenv-stripExcludeExtensions}
-> +
-> +A space-separated list of file extensions to avoid stripping. E.g. setting this to `rlib` will exclude all `*.rlib` files from being stripped.
+![image](https://user-images.githubusercontent.com/5861043/221990913-e0328808-d8ea-4a02-a43a-98e36281c802.png)
 
-Done. Technically I think `[ "foo" "bar"]` will have the same effect as `[ "foo bar" ]` because of bash, but I'd prefer to document the former since that's the intent (and maybe with structuredattrs the latter will stop working).
+Nice game. Has translations to pt-br. :-)
+
+Works in X11.
