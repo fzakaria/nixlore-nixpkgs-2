@@ -1,15 +1,25 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "amardeep" <amardeep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] terraform-providers: update 2023-02-28
-Date: Tue, 28 Feb 2023 03:54:46 +0000
-Message-ID: <218732.c1447535009@nixpkgs.nixlore.dev>
-In-Reply-To: <218732@nixpkgs.nixlore.dev>
-References: <218732@nixpkgs.nixlore.dev>
+Subject: Package request: git-stack
+Date: Tue, 28 Feb 2023 04:02:48 +0000
+Message-ID: <218734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218732#issuecomment-1447535009
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218734
+X-GitHub-Login: amardeep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build terraform-providers.tencentcloud
+**Stacked branch management for Git**
+
+git-stack helps automate a lot of common workflows when dealing with PRs, especially when you start to create PRs on top of PRs.
+
+**Metadata**
+
+* homepage URL: https://github.com/gitext-rs/git-stack
+* source URL: https://github.com/gitext-rs/git-stack
+* license: mit
+* platforms: all
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/218734
