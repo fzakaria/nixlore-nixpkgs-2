@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mesa_23: init at 23.0.1
-Date: Tue, 28 Feb 2023 18:09:24 +0000
-Message-ID: <217883.c1448642565@nixpkgs.nixlore.dev>
-In-Reply-To: <217883@nixpkgs.nixlore.dev>
-References: <217883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libwacom: run tests
+Date: Tue, 28 Feb 2023 18:28:46 +0000
+Message-ID: <217606.merged.1677608926@nixpkgs.nixlore.dev>
+In-Reply-To: <217606@nixpkgs.nixlore.dev>
+References: <217606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217883#issuecomment-1448642565
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217606
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder, is there some reason why you added another pair of options instead of deleting the `internal = true;` lines?
+Merged into staging as 098644ac619be8ecf74011ba4bbb356a0170db5e.
