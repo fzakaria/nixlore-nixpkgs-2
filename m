@@ -1,70 +1,87 @@
 From: "DavidCromp" <davidcrompton1192@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lazyarray: Init at 0.5.2
-Date: Tue, 28 Feb 2023 18:39:19 +0000
-Message-ID: <218851.patch.eb8181a8e670@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pynn: Init at 0.10.1
+Date: Tue, 28 Feb 2023 18:39:20 +0000
+Message-ID: <218851.patch.bf346e54797c@nixpkgs.nixlore.dev>
 In-Reply-To: <218851@nixpkgs.nixlore.dev>
 References: <218851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218851/commits/eb8181a8e6700bd03652659ef694935ccd093c09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218851/commits/bf346e54797ce88b91254d74461ecdbb83b76aab
 X-GitHub-Login: CyborgPotato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lazyarray/default.nix      | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/lazyarray/default.nix
+ .../python-modules/pynn/default.nix           | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pynn/default.nix
 
-diff --git a/pkgs/development/python-modules/lazyarray/default.nix b/pkgs/development/python-modules/lazyarray/default.nix
+diff --git a/pkgs/development/python-modules/pynn/default.nix b/pkgs/development/python-modules/pynn/default.nix
 new file mode 100644
-index 000000000000..10c4d2159430
+index 000000000000..cda3005992bc
 --- /dev/null
-+++ b/pkgs/development/python-modules/lazyarray/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/pynn/default.nix
+@@ -0,0 +1,48 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
++, lazyarray
++, jinja2
++, docutils
++, mock
 +, numpy
++, quantities
++, neo
++, setuptools
++, h5py
++, mpi4py
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "lazyarray";
++  pname = "pynn";
 +
-+  version = "0.5.2";
++  version = "0.10.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "NeuralEnsemble";
-+    repo = "lazyarray";
-+    rev = "9d60f2c";
-+    sha256 = "D4KzICEdCoA1S8uKRU76Q6PfcolbuZsLAtDIm4a94wo=";
++    repo = "PyNN";
++    rev = version;
++    sha256 = "vsR0TJTX3Z3boq+UHZPd7+vfUZ/kKbWGH7bKzcnMU3Q=";
 +  };
 +
-+  # Test based on py2
 +  doCheck = false;
 +
 +  propagatedBuildInputs = [
++    lazyarray
++    jinja2
++    docutils
++    mock
 +    numpy
++    quantities
++    neo
++    setuptools
++    h5py
++    mpi4py
 +  ];
 +  meta = with lib; {
-+    description = "lazyarray is a Python package that provides a lazily-evaluated numerical array class, larray, based on and compatible with NumPy arrays.";
-+    homepage = "https://github.com/NeuralEnsemble/lazyarray";
-+    license = with licenses; [ bsd3 ];
++    description = "PyNN (pronounced 'pine') is a simulator-independent language for building neuronal network models.";
++    homepage = "https://github.com/NeuralEnsemble/PyNN";
++    license = with licenses; [ cecill20 ];
 +    maintainers = with maintainers; [ davidcromp ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 98343756db20..7e3d9c8a889e 100644
+index 7e3d9c8a889e..60b94f2da65a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5266,6 +5266,8 @@ self: super: with self; {
+@@ -7287,6 +7287,8 @@ self: super: with self; {
  
-   lazy = callPackage ../development/python-modules/lazy { };
+   pyngrok = callPackage ../development/python-modules/pyngrok { };
  
-+  lazyarray = callPackage ../development/python-modules/lazyarray { };
++  pynn = callPackage ../development/python-modules/pynn { };
 +
-   lazy_import = callPackage ../development/python-modules/lazy_import { };
+   pynndescent = callPackage ../development/python-modules/pynndescent { };
  
-   lazy-object-proxy = callPackage ../development/python-modules/lazy-object-proxy { };
+   pynobo = callPackage ../development/python-modules/pynobo { };
