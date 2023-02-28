@@ -1,21 +1,19 @@
-From: "emberdart" <emberdart@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Acme kills system build if it needs to renew certs and then refuses to renew with onlySSL option.
-Date: Tue, 28 Feb 2023 13:21:08 +0000
-Message-ID: <215124.c1448171446@nixpkgs.nixlore.dev>
-In-Reply-To: <215124@nixpkgs.nixlore.dev>
-References: <215124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] transmission_4: init at 4.0.3
+Date: Tue, 28 Feb 2023 17:52:28 +0000
+Message-ID: <215316.c1448614522@nixpkgs.nixlore.dev>
+In-Reply-To: <215316@nixpkgs.nixlore.dev>
+References: <215316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215124#issuecomment-1448171446
-X-GitHub-Login: emberdart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215316#issuecomment-1448614522
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As you asked...
-Before removing onlySSL I just get stuff like:
+I posted a version that keeps `transmission_3` around here: 17992eb1e451be84d6d34cce465d9e1c1e888293
 
-```
-Feb 28 13:00:48 sinistra systemd[1]: Dependency failed for Renew ACME certificate for dev.jolharg.com.
-Feb 28 13:00:48 sinistra systemd[1]: acme-dev.jolharg.com.service: Job acme-dev.jolharg.com.service/start failed with result 'dependency'.
-```
+It also updates to `4.0.1`.
+
+If that's the preferred option, I'll push it to this branch.
