@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] podman: remove wrapper (again)
-Date: Tue, 28 Feb 2023 08:08:29 +0000
-Message-ID: <218355.merged.1677571709@nixpkgs.nixlore.dev>
-In-Reply-To: <218355@nixpkgs.nixlore.dev>
-References: <218355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maestral-gui: 1.6.5 -> 1.7.1
+Date: Tue, 28 Feb 2023 09:26:50 +0000
+Message-ID: <218208.c1447845906@nixpkgs.nixlore.dev>
+In-Reply-To: <218208@nixpkgs.nixlore.dev>
+References: <218208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218355
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218208#issuecomment-1447845906
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ab049a5c7c24dab62a7c3aa53b617fb16e98092.
+Updated to 1.7.1.
