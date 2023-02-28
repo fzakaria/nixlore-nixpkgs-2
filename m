@@ -1,31 +1,19 @@
-From: "figsoda" <figsoda@pm.me>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] break editoconfig
-Date: Tue, 28 Feb 2023 18:52:18 +0000
-Message-ID: <218853.patch.8f8ccecd02dc@nixpkgs.nixlore.dev>
-In-Reply-To: <218853@nixpkgs.nixlore.dev>
-References: <218853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDotnetModule: point fetch-deps at module's deps file by default
+Date: Tue, 28 Feb 2023 18:56:29 +0000
+Message-ID: <218849.c1448698243@nixpkgs.nixlore.dev>
+In-Reply-To: <218849@nixpkgs.nixlore.dev>
+References: <218849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218853/commits/8f8ccecd02dc6401fb04d78ecd78424499b28e6c
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218849#issuecomment-1448698243
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/nix/nix-init/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I was working on something similar here: https://github.com/corngood/nixpkgs/commit/0a1b9030a1c6acd3d3e970bde173820080e9c145
 
-diff --git a/pkgs/tools/nix/nix-init/default.nix b/pkgs/tools/nix/nix-init/default.nix
-index c60f88022ccc..5545b45ad3d8 100644
---- a/pkgs/tools/nix/nix-init/default.nix
-+++ b/pkgs/tools/nix/nix-init/default.nix
-@@ -12,7 +12,7 @@
- , callPackage
- , spdx-license-list-data
- }:
--
-+  
- rustPlatform.buildRustPackage rec {
-   pname = "nix-init";
-   version = "0.1.1";
+Some of it may be useful, as it has doc updates, deals with github-runner, removes the args from the various update scripts and adds a script for updating all packages.
+
+The only TODO I had was that there's at least one package that doesn't directly reference a file in `nugetDeps`.  I think you covered that in your implementation.
