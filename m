@@ -1,165 +1,121 @@
 From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <k@galkowski.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/31] lisp-modules: manual: add self links
-Date: Tue, 28 Feb 2023 20:03:03 +0000
-Message-ID: <218870.patch.fdabf61974bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/31] lisp-modules: remove left over "..." in argument lists
+Date: Tue, 28 Feb 2023 20:03:04 +0000
+Message-ID: <218870.patch.c2d2e8272aca@nixpkgs.nixlore.dev>
 In-Reply-To: <218870@nixpkgs.nixlore.dev>
 References: <218870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870/commits/fdabf61974bbcc9c3763ed5ccef9e641fe983114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870/commits/c2d2e8272acad408deb0c66a7b03d67b9f602dfe
 X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This was left over after 84eea85ad99ac2dd4c30d22dc32004888ea73b03
 ---
- doc/languages-frameworks/lisp.section.md | 32 ++++++++++++------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ pkgs/development/compilers/abcl/default.nix     | 2 +-
+ pkgs/development/compilers/ccl/default.nix      | 2 +-
+ pkgs/development/compilers/clasp/default.nix    | 2 +-
+ pkgs/development/compilers/ecl/16.1.2.nix       | 2 +-
+ pkgs/development/compilers/ecl/default.nix      | 2 +-
+ pkgs/development/compilers/sbcl/2.x.nix         | 2 +-
+ pkgs/development/interpreters/clisp/default.nix | 2 +-
+ pkgs/development/interpreters/clisp/hg.nix      | 2 +-
+ 8 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/doc/languages-frameworks/lisp.section.md b/doc/languages-frameworks/lisp.section.md
-index 2873a2eb573f..3c408eaa09da 100644
---- a/doc/languages-frameworks/lisp.section.md
-+++ b/doc/languages-frameworks/lisp.section.md
-@@ -4,7 +4,7 @@ This document describes the Nixpkgs infrastructure for building Common Lisp
- libraries that use ASDF (Another System Definition Facility). It lives in
- `pkgs/development/lisp-modules`.
+diff --git a/pkgs/development/compilers/abcl/default.nix b/pkgs/development/compilers/abcl/default.nix
+index dcc9893dc749..2ecd08426eba 100644
+--- a/pkgs/development/compilers/abcl/default.nix
++++ b/pkgs/development/compilers/abcl/default.nix
+@@ -1,4 +1,4 @@
+-{lib, stdenv, fetchurl, ant, jre, jdk, ...}:
++{lib, stdenv, fetchurl, ant, jre, jdk}:
+ stdenv.mkDerivation rec {
+   pname = "abcl";
+   version = "1.9.0";
+diff --git a/pkgs/development/compilers/ccl/default.nix b/pkgs/development/compilers/ccl/default.nix
+index 80be9a474b9e..89c6b784b458 100644
+--- a/pkgs/development/compilers/ccl/default.nix
++++ b/pkgs/development/compilers/ccl/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchpatch, runCommand, bootstrap_cmds, coreutils, glibc, m4, runtimeShell, ... }:
++{ lib, stdenv, fetchurl, fetchpatch, runCommand, bootstrap_cmds, coreutils, glibc, m4, runtimeShell }:
  
--## Overview
-+## Overview {#lisp-overview}
- 
- The main entry point of the API are the Common Lisp implementation packages
- (e.g. `abcl`, `ccl`, `clasp-common-lisp`, `clisp` `ecl`, `sbcl`)
-@@ -33,7 +33,7 @@ together with `overrideLispAttrs` when dealing with slashy ASDF systems, because
- they should stay in the main package and be build by specifying the `systems`
- argument to `build-asdf-system`.
- 
--## The 90% use case example
-+## The 90% use case example {#lisp-use-case-example}
- 
- The most common way to use the library is to run ad-hoc wrappers like this:
- 
-@@ -65,7 +65,7 @@ buildPhase = ''
- ''
- ```
- 
--## Importing packages from Quicklisp
-+## Importing packages from Quicklisp {#lisp-importing-packages-from-quicklisp}
- 
- The library is able to very quickly import all the packages distributed by
- Quicklisp by parsing its `releases.txt` and `systems.txt` files. These files are
-@@ -94,7 +94,7 @@ The maintainer's job there is to:
- Also, the `imported.nix` file **must not be edited manually**! It should only be
- generated as described in this section.
- 
--### Adding native dependencies
-+### Adding native dependencies {#lisp-quicklisp-adding-native-dependencies}
- 
- The Quicklisp files contain ASDF dependency data, but don't include native
- library (CFFI) dependencies, and, in the case of ABCL, Java dependencies.
-@@ -104,7 +104,7 @@ can be added.
- 
- Packages defined in `packages.nix` contain these dependencies naturally.
- 
--### Trusting `systems.txt` and `releases.txt`
-+### Trusting `systems.txt` and `releases.txt` {#lisp-quicklisp-trusting}
- 
- The previous implementation of `lisp-modules` didn't fully trust the Quicklisp
- data, because there were times where the dependencies specified were not
-@@ -122,7 +122,7 @@ its data. This is an example of a situation where such fixes were used, e.g. to
- replace the `systems` attribute of the affected packages. (See the definition of
- `iolib`).
- 
--### Quirks
-+### Quirks {#lisp-quicklisp-quirks}
- 
- During Quicklisp import:
- 
-@@ -132,7 +132,7 @@ During Quicklisp import:
- - `_` in names is converted to `__` for reversibility
+ let
+   options = rec {
+diff --git a/pkgs/development/compilers/clasp/default.nix b/pkgs/development/compilers/clasp/default.nix
+index 4f6b496d2c8d..6d9ff74087d8 100644
+--- a/pkgs/development/compilers/clasp/default.nix
++++ b/pkgs/development/compilers/clasp/default.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, lib, fetchFromGitHub, llvmPackages_15, ...}:
++{ pkgs, lib, fetchFromGitHub, llvmPackages_15 }:
  
  
--## Defining packages manually inside Nixpkgs
-+## Defining packages manually inside Nixpkgs {#lisp-defining-packages-inside}
+ let
+diff --git a/pkgs/development/compilers/ecl/16.1.2.nix b/pkgs/development/compilers/ecl/16.1.2.nix
+index 2cd7a739b2fa..ef00bb19d411 100644
+--- a/pkgs/development/compilers/ecl/16.1.2.nix
++++ b/pkgs/development/compilers/ecl/16.1.2.nix
+@@ -14,7 +14,7 @@
+ , threadSupport ? false
+ , useBoehmgc ? true
+ , boehmgc
+-, ... }:
++}:
  
- New packages, that for some reason are not in Quicklisp, and so cannot be
- auto-imported, can be written in the `packages.nix` file.
-@@ -145,7 +145,7 @@ compilation.
- The `build-asdf-system` function is documented with comments in
- `nix-cl.nix`. Also, `packages.nix` is full of examples of how to use it.
+ stdenv.mkDerivation rec {
+   pname = "ecl";
+diff --git a/pkgs/development/compilers/ecl/default.nix b/pkgs/development/compilers/ecl/default.nix
+index bcab15b4ab0f..c442364d198e 100644
+--- a/pkgs/development/compilers/ecl/default.nix
++++ b/pkgs/development/compilers/ecl/default.nix
+@@ -15,7 +15,7 @@
+ , threadSupport ? true
+ , useBoehmgc ? false
+ , boehmgc
+-, ... }:
++}:
  
--## Defining packages manually outside Nixpkgs
-+## Defining packages manually outside Nixpkgs {#lisp-defining-packages-outside}
+ stdenv.mkDerivation rec {
+   pname = "ecl";
+diff --git a/pkgs/development/compilers/sbcl/2.x.nix b/pkgs/development/compilers/sbcl/2.x.nix
+index be5522ded29d..4fcccbf97041 100644
+--- a/pkgs/development/compilers/sbcl/2.x.nix
++++ b/pkgs/development/compilers/sbcl/2.x.nix
+@@ -10,7 +10,7 @@
+ , coreCompression ? lib.versionAtLeast version "2.2.6"
+ , texinfo
+ , version
+-, ... }:
++}:
  
- Lisp derivations (`abcl`, `sbcl` etc.) also export the `buildASDFSystem`
- function, which is the same as `build-asdf-system`, except for the `lisp`
-@@ -154,7 +154,7 @@ argument which is set to the given CL implementation.
- It can be used to define packages outside Nixpkgs, and, for example, add them
- into the package scope with `withOverrides` which will be discussed later on.
+ let
+   versionMap = {
+diff --git a/pkgs/development/interpreters/clisp/default.nix b/pkgs/development/interpreters/clisp/default.nix
+index ab6d12dbe710..bdd15fd4fcc1 100644
+--- a/pkgs/development/interpreters/clisp/default.nix
++++ b/pkgs/development/interpreters/clisp/default.nix
+@@ -18,7 +18,7 @@
+   ]
+   ++ lib.optionals stdenv.isLinux [ "bindings/glibc" "zlib" "wildcard" ]
+   ++ lib.optional x11Support "clx/new-clx"
+-, ... }:
++}:
  
--### Including an external package in scope
-+### Including an external package in scope {#lisp-including-external-pkg-in-scope}
+ assert x11Support -> (libX11 != null && libXau != null && libXt != null
+   && libXpm != null && xorgproto != null && libXext != null);
+diff --git a/pkgs/development/interpreters/clisp/hg.nix b/pkgs/development/interpreters/clisp/hg.nix
+index fe8ff2b0d678..8ad72842dc78 100644
+--- a/pkgs/development/interpreters/clisp/hg.nix
++++ b/pkgs/development/interpreters/clisp/hg.nix
+@@ -17,7 +17,7 @@
+   ]
+   ++ lib.optionals stdenv.isLinux [ "bindings/glibc" "zlib" ]
+   ++ lib.optional x11Support "clx/new-clx"
+-, ... }:
++}:
  
- A package defined outside Nixpkgs using `buildASDFSystem` can be woven into the
- Nixpkgs-provided scope like this:
-@@ -178,7 +178,7 @@ let
- in sbcl'.pkgs.alexandria
- ```
- 
--## Overriding package attributes
-+## Overriding package attributes {#lisp-overriding-package-attributes}
- 
- Packages export the `overrideLispAttrs` function, which can be used to build a
- new package with different parameters.
-@@ -198,7 +198,7 @@ sbcl.pkgs.alexandria.overrideLispAttrs (oldAttrs: rec {
- })
- ```
- 
--## Overriding packages in scope
-+## Overriding packages in scope {#lisp-overriding-packages-in-scope}
- 
- Packages can be woven into a new scope by using `withOverrides`:
- 
-@@ -220,7 +220,7 @@ let
- in builtins.elemAt sbcl'.pkgs.bordeaux-threads.lispLibs 0
- ```
- 
--### Dealing with slashy systems
-+### Dealing with slashy systems {#lisp-dealing-with-slashy-systems}
- 
- Slashy (secondary) systems should not exist in their own packages! Instead, they
- should be included in the parent package as an extra entry in the `systems`
-@@ -247,7 +247,7 @@ Note that sometimes the slashy systems might not only have more dependencies
- than the main one, but create a circular dependency between `.asd`
- files. Unfortunately, in this case an adhoc solution becomes necessary.
- 
--## Building Wrappers
-+## Building Wrappers {#lisp-building-wrappers}
- 
- Wrappers can be built using the `withPackages` function of Common Lisp
- implementations (`abcl`, `ecl`, `sbcl` etc.):
-@@ -262,7 +262,7 @@ Such a wrapper can then be executed like this:
- result/bin/sbcl
- ```
- 
--### Loading ASDF
-+### Loading ASDF {#lisp-loading-asdf}
- 
- For best results, avoid calling `(require 'asdf)` When using the
- library-generated wrappers.
-@@ -271,14 +271,14 @@ Use `(load (ext:getenv "ASDF"))` instead, supplying your implementation's way of
- getting an environment variable for `ext:getenv`. This will load the
- (pre-compiled to FASL) Nixpkgs-provided version of ASDF.
- 
--### Loading systems
-+### Loading systems {#lisp-loading-systems}
- 
- There, you can simply use `asdf:load-system`. This works by setting the right
- values for the `CL_SOURCE_REGISTRY`/`ASDF_OUTPUT_TRANSLATIONS` environment
- variables, so that systems are found in the Nix store and pre-compiled FASLs are
- loaded.
- 
--## Adding a new Lisp
-+## Adding a new Lisp {#lisp-adding-a-new-lisp}
- 
- The function `wrapLisp` is used to wrap Common Lisp implementations. It adds the
- `pkgs`, `withPackages`, `withOverrides` and `buildASDFSystem` attributes to the
+ assert x11Support -> (libX11 != null && libXau != null && libXt != null
+   && libXpm != null && xorgproto != null && libXext != null);
