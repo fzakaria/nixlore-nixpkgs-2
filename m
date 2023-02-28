@@ -1,51 +1,57 @@
 From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/33] nixos/networkd: add QDisc options
-Date: Tue, 28 Feb 2023 01:19:18 +0000
-Message-ID: <218721.patch.b08e5be98d9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/33] nixos/networkd: add NetworkEmulator options
+Date: Tue, 28 Feb 2023 01:19:19 +0000
+Message-ID: <218721.patch.55cd970d739f@nixpkgs.nixlore.dev>
 In-Reply-To: <218721@nixpkgs.nixlore.dev>
 References: <218721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218721/commits/b08e5be98d9eed403a2f334f2459da909114c002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218721/commits/55cd970d739f6c0cc60f846aa826e05e322b9559
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/networkd.nix | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ nixos/modules/system/boot/networkd.nix | 29 ++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
 diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 371c4cb4b9c8..905ddf06e99e 100644
+index 905ddf06e99e..c52816e876ee 100644
 --- a/nixos/modules/system/boot/networkd.nix
 +++ b/nixos/modules/system/boot/networkd.nix
-@@ -1097,6 +1097,14 @@ let
-         (assertValueOneOf "Mode" [ "datagram" "connected" ])
-         (assertValueOneOf "IgnoreUserspaceMulticastGroup" boolValues)
+@@ -1105,6 +1105,20 @@ let
+         ])
+         (assertValueOneOf "Parent" [ "clsact" "ingress" ])
        ];
 +
-+      sectionQDisc = checkUnitConfig "QDisc" [
++      sectionNetworkEmulator = checkUnitConfig "NetworkEmulator" [
 +        (assertOnlyFields [
 +          "Parent"
 +          "Handle"
++          "DelaySec"
++          "DelayJitterSec"
++          "PacketLimit"
++          "LossRate"
++          "DuplicateRate"
 +        ])
-+        (assertValueOneOf "Parent" [ "clsact" "ingress" ])
++        (assertInt "PacketLimit")
++        (assertRange "PacketLimit" 0 4294967294)
 +      ];
      };
    };
  
-@@ -1765,6 +1773,17 @@ let
+@@ -1784,6 +1798,17 @@ let
        '';
      };
  
-+    qdiscConfig = mkOption {
++    networkEmulatorConfig = mkOption {
 +      default = {};
-+      example = { Parent = "ingress"; };
-+      type = types.addCheck (types.attrsOf unitOption) check.network.sectionQDisc;
++      example = { Parent = "ingress"; DelaySec = "20msec"; };
++      type = types.addCheck (types.attrsOf unitOption) check.network.sectionNetworkEmulator;
 +      description = lib.mdDoc ''
 +        Each attribute in this set specifies an option in the
-+        `[QDisc]` section of the unit.  See
++        `[NetworkEmulator]` section of the unit.  See
 +        {manpage}`systemd.network(5)` for details.
 +      '';
 +    };
@@ -53,13 +59,13 @@ index 371c4cb4b9c8..905ddf06e99e 100644
      name = mkOption {
        type = types.nullOr types.str;
        default = null;
-@@ -2196,6 +2215,10 @@ let
-           [IPoIB]
-           ${attrsToSection def.ipoIBConfig}
+@@ -2219,6 +2244,10 @@ let
+           [QDisc]
+           ${attrsToSection def.qdiscConfig}
          ''
-+        + optionalString (def.qdiscConfig != { }) ''
-+          [QDisc]
-+          ${attrsToSection def.qdiscConfig}
++        + optionalString (def.networkEmulatorConfig != { }) ''
++          [NetworkEmulator]
++          ${attrsToSection def.networkEmulatorConfig}
 +        ''
          + def.extraConfig;
      };
