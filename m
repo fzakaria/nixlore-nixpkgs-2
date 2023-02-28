@@ -1,44 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Sania" <103497280+tksldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] curl: 7.86.0 -> 7.87.0
-Date: Tue, 28 Feb 2023 18:02:53 +0000
-Message-ID: <218847.patch.7168d935ee02@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] Update fetchurl params
+Date: Tue, 28 Feb 2023 18:02:54 +0000
+Message-ID: <218847.patch.7b429af0b6c0@nixpkgs.nixlore.dev>
 In-Reply-To: <218847@nixpkgs.nixlore.dev>
 References: <218847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218847/commits/7168d935ee02a5d2cd595258dffa306c26458179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218847/commits/7b429af0b6c010f202e82b9fe0851db332e3c03a
 X-GitHub-Login: tksldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://daniel.haxx.se/blog/2022/12/21/curl-7-87-0/
-https://curl.se/docs/CVE-2022-43551.html
-https://curl.se/docs/CVE-2022-43552.html
-
-Fixes: CVE-2022-43551, CVE-2022-43552
 ---
- pkgs/tools/networking/curl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/curl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index 3c596ff1f9d2..29ea72210989 100644
+index 29ea72210989..0aeb5e006279 100644
 --- a/pkgs/tools/networking/curl/default.nix
 +++ b/pkgs/tools/networking/curl/default.nix
-@@ -47,14 +47,14 @@ assert !(opensslSupport && wolfsslSupport);
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "curl";
--  version = "7.86.0";
-+  version = "7.87.0";
- 
-   src = fetchurl {
-     urls = [
+@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
        "https://curl.haxx.se/download/curl-${finalAttrs.version}.tar.bz2"
        "https://github.com/curl/curl/releases/download/curl-${finalAttrs.version}/curl-${finalAttrs.version}.tar.bz2"
      ];
--    sha256 = "sha256-9cpp2wPuoX+ocFvfsan1jXakbJAQUYEJuzjzExN+Cig=";
-+    hash = "sha256-XW4Sh2G3EQlG0Sdq/28PJm8rcm9eYZ9+CgV6R0FV8wc=";
+-    hash = "sha256-XW4Sh2G3EQlG0Sdq/28PJm8rcm9eYZ9+CgV6R0FV8wc=";
++    sha256 = "sha256-XW4Sh2G3EQlG0Sdq/28PJm8rcm9eYZ9+CgV6R0FV8wc=";
    };
  
    patches = [
