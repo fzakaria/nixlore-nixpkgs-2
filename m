@@ -1,31 +1,33 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] netcdf: install plugins into lib/hdf5-plugins
-Date: Tue, 28 Feb 2023 00:16:30 +0000
-Message-ID: <218715.patch.dcf95b251240@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] netcdf-cxx4: during tests, use netcdf's installed plugins
+Date: Tue, 28 Feb 2023 00:16:31 +0000
+Message-ID: <218715.patch.0760f4f3e74d@nixpkgs.nixlore.dev>
 In-Reply-To: <218715@nixpkgs.nixlore.dev>
 References: <218715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218715/commits/dcf95b25124004c0e6218e9380237f232ca85465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218715/commits/0760f4f3e74d17f3cdbd16deb443a28761d71a9d
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 981839f265b5b73dcd12fa9f5fdf78269d27e971)
+(cherry picked from commit 6123056e1840d9d56d7d8723ecd30eeb3df11675)
 ---
- pkgs/development/libraries/netcdf/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/netcdf-cxx4/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/netcdf/default.nix b/pkgs/development/libraries/netcdf/default.nix
-index 543fb2f40192..fd1aa0163122 100644
---- a/pkgs/development/libraries/netcdf/default.nix
-+++ b/pkgs/development/libraries/netcdf/default.nix
-@@ -53,6 +53,7 @@ in stdenv.mkDerivation rec {
-       "--enable-dap"
-       "--enable-shared"
-       "--disable-dap-remote-tests"
-+      "--with-plugin-dir=${placeholder "out"}/lib/hdf5-plugins"
-   ]
-   ++ (lib.optionals mpiSupport [ "--enable-parallel-tests" "CC=${mpi}/bin/mpicc" ]);
+diff --git a/pkgs/development/libraries/netcdf-cxx4/default.nix b/pkgs/development/libraries/netcdf-cxx4/default.nix
+index 698a8152a445..5f0fade2566e 100644
+--- a/pkgs/development/libraries/netcdf-cxx4/default.nix
++++ b/pkgs/development/libraries/netcdf-cxx4/default.nix
+@@ -19,6 +19,9 @@ stdenv.mkDerivation rec {
  
+   doCheck = true;
+   enableParallelChecking = false;
++  preCheck = ''
++    export HDF5_PLUGIN_PATH=${netcdf}/lib/hdf5-plugins
++  '';
+ 
+   meta = {
+     description = "C++ API to manipulate netcdf files";
