@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] vscode-extensions.streetsidesoftware.code-spell-checker: 2.17.1 -> 2.18.0
-Date: Tue, 28 Feb 2023 16:25:24 +0000
-Message-ID: <218832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.streetsidesoftware.code-spell-checker: 2.17.1 -> 2.18.0
+Date: Tue, 28 Feb 2023 16:25:25 +0000
+Message-ID: <218756.c1448477848@nixpkgs.nixlore.dev>
+In-Reply-To: <218756@nixpkgs.nixlore.dev>
+References: <218756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218756#issuecomment-1448477848
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #218756.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/218832
-base-commit: da9e1809cd89f6d6a45a8c639436b9a6471ef004
+Successfully created backport PR for `release-22.11`:
+- #218832
