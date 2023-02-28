@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pygame: marked broken for python >3.11
-Date: Tue, 28 Feb 2023 14:00:02 +0000
-Message-ID: <218680.merged.1677592802@nixpkgs.nixlore.dev>
-In-Reply-To: <218680@nixpkgs.nixlore.dev>
-References: <218680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] SDL2_mixer: 2.0.4 -> 2.6.3
+Date: Tue, 28 Feb 2023 14:01:25 +0000
+Message-ID: <218646.c1448229613@nixpkgs.nixlore.dev>
+In-Reply-To: <218646@nixpkgs.nixlore.dev>
+References: <218646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218646#issuecomment-1448229613
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83a88dea9ebefbc26594d7e39e26e739260ae336.
+@ofborg eval
