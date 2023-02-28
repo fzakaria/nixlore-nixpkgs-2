@@ -1,17 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python310Packages.angr: 9.2.39 -> 9.2.40
-Date: Tue, 28 Feb 2023 20:10:42 +0000
-Message-ID: <218873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.bleak-retry-connector: 2.13.1 -> 3.0.0
+Date: Tue, 28 Feb 2023 20:10:54 +0000
+Message-ID: <218874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218874
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/Bluetooth-Devices/bleak-retry-connector/compare/refs/tags/v2.13.1...v3.0.0
+
+Changelog: https://github.com/bluetooth-devices/bleak-retry-connector/blob/v3.0.0/CHANGELOG.md
+
 ###### Description of changes
-Bump `angr` stack to 9.2.40
 
 ###### Things done
 
@@ -35,5 +38,5 @@ Bump `angr` stack to 9.2.40
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218873
-base-commit: 2b554db6c0cc0b8f26db0d316dd925e8b94fc28b
+GitHub: https://github.com/NixOS/nixpkgs/pull/218874
+base-commit: 995edc972ad3a1e291ac22d74b9610821357175f
