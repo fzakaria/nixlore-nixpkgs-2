@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] .github/workflows/editorconfig.yml: update editorconfig-checker
-Date: Tue, 28 Feb 2023 18:34:10 +0000
-Message-ID: <218850.closed.1677609250@nixpkgs.nixlore.dev>
-In-Reply-To: <218850@nixpkgs.nixlore.dev>
-References: <218850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] SDL2_mixer: 2.0.4 -> 2.6.3
+Date: Tue, 28 Feb 2023 18:35:54 +0000
+Message-ID: <218646.merged.1677609354@nixpkgs.nixlore.dev>
+In-Reply-To: <218646@nixpkgs.nixlore.dev>
+References: <218646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218850
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218646
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as e22a91173ce3f4f43ac69d9830accc1d9abbb8a2.
