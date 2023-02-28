@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.zigpy: 0.53.1 -> 0.53.2
-Date: Tue, 28 Feb 2023 19:09:00 +0000
-Message-ID: <218506.c1448715150@nixpkgs.nixlore.dev>
-In-Reply-To: <218506@nixpkgs.nixlore.dev>
-References: <218506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
+Date: Tue, 28 Feb 2023 19:14:02 +0000
+Message-ID: <218265.c1448723512@nixpkgs.nixlore.dev>
+In-Reply-To: <218265@nixpkgs.nixlore.dev>
+References: <218265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218506#issuecomment-1448715150
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#issuecomment-1448723512
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build home-assistant-component-tests.hassio home-assistant-component-tests.homeassistant_hardware home-assistant-component-tests.homeassistant_sky_connect home-assistant-component-tests.homeassistant_yellow home-assistant-component-tests.zha
+Ahh you're right! I forgot we were still on `cudaPackages_11`.
