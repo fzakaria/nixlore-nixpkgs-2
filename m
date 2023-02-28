@@ -1,19 +1,17 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonup-qt: 2.7.4 -> 2.7.7
-Date: Tue, 28 Feb 2023 01:04:40 +0000
-Message-ID: <218685.r1316656052@nixpkgs.nixlore.dev>
-In-Reply-To: <218685@nixpkgs.nixlore.dev>
-References: <218685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libomxil-bellagio: Fix -Wstringop-truncation error
+Date: Tue, 28 Feb 2023 01:15:43 +0000
+Message-ID: <218627.c1447411699@nixpkgs.nixlore.dev>
+In-Reply-To: <218627@nixpkgs.nixlore.dev>
+References: <218627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218685#pullrequestreview-1316656052
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218627#issuecomment-1447411699
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Why is this only a problem ob riscv SMS not other platforms?
 
-Binary works as expected, should be good to merge.
-
-Reviewed-by: michaelBelsanti <michaelBelsanti@users.noreply.github.com>
+It is better to make patches platform independent otherwise they might be forgotten to be relebased.
