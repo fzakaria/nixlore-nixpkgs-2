@@ -1,19 +1,33 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-cola: update dependencies and make it work in darwin
-Date: Tue, 28 Feb 2023 16:18:45 +0000
-Message-ID: <218818.c1448467354@nixpkgs.nixlore.dev>
-In-Reply-To: <218818@nixpkgs.nixlore.dev>
-References: <218818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] configuration.nix: suggest a command line program
+Date: Tue, 28 Feb 2023 16:19:20 +0000
+Message-ID: <218830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218818#issuecomment-1448467354
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218830
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218818` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+adding two graphical programs makes a strong assmuption that users will
+use a graphical environment.
 
-  1 package built:
+related: https://github.com/NixOS/nix.dev/pull/334/files#r988695366
 
-- git-cola
+making trivial examples is easier with smaller closures.
+I don't want people to have to download gigabytes of data in order to use defaults for first steps.
+
+###### Description of changes
+
+add a command line program as an alternative suggestion that is easy to
+comment in as a first-steps measure.
+
+the choice of program is almost arbitrary, only with the following constraints:
+- useful not only for developers
+- small closure size
+- non entirely trivial to obtain on conventional systems
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218830
+base-commit: a9bf34a2e57e94c8ef1d37eeb7000ed0f18188f5
