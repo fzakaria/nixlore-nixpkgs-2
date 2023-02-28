@@ -1,106 +1,43 @@
-From: "chayleaf" <chayleaf-git@pavluk.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lalrpop: init at 0.20.0
-Date: Tue, 28 Feb 2023 17:54:52 +0000
-Message-ID: <218844.patch.631b86bfd0f9@nixpkgs.nixlore.dev>
-In-Reply-To: <218844@nixpkgs.nixlore.dev>
-References: <218844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jira_cli: remove
+Date: Tue, 28 Feb 2023 17:59:43 +0000
+Message-ID: <218845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218844/commits/631b86bfd0f9162dd3f968ecb64d099b55cd9375
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218845
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/lalrpop/default.nix    | 46 +++++++++++++++++++
- .../use-correct-binary-path-in-tests.patch    | 13 ++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/tools/lalrpop/default.nix
- create mode 100644 pkgs/development/tools/lalrpop/use-correct-binary-path-in-tests.patch
+Project is unmaintained
+https://github.com/alisaifee/jira-cli#this-project-needs-a-new-owner Requires suds-jurko which was removed (due to the usage of use_2to3)
 
-diff --git a/pkgs/development/tools/lalrpop/default.nix b/pkgs/development/tools/lalrpop/default.nix
-new file mode 100644
-index 000000000000..1679417cbdd7
---- /dev/null
-+++ b/pkgs/development/tools/lalrpop/default.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, rustPlatform
-+, rust
-+, fetchFromGitHub
-+, substituteAll
-+, stdenv
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "lalrpop";
-+  version = "0.20.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "lalrpop";
-+    repo = "lalrpop";
-+    # there's no tag for 0.20.0
-+    rev = "1584ddb243726195b540fdd2b3ccf693876288e0";
-+    # rev = version;
-+    hash = "sha256-aYlSR8XqJnj76Hm3MFqfA5d9L3SO/iCCKpzOES5YQGY=";
-+  };
-+
-+  cargoHash = "sha256-JaU5ZJbmlV/HfFT/ODpB3xFjZc2XiljhEVz/dql8o/c=";
-+
-+  patches = [
-+    (substituteAll {
-+      src = ./use-correct-binary-path-in-tests.patch;
-+      target_triple = rust.toRustTarget stdenv.hostPlatform;
-+    })
-+  ];
-+
-+  buildAndTestSubdir = "lalrpop";
-+
-+  # there are some tests in lalrpop-test and some in lalrpop
-+  checkPhase = ''
-+    buildAndTestSubdir=lalrpop-test cargoCheckHook
-+    cargoCheckHook
-+  '';
-+
-+  meta = with lib; {
-+    description = "LR(1) parser generator for Rust";
-+    homepage = "https://github.com/lalrpop/lalrpop";
-+    changelog = "https://github.com/lalrpop/lalrpop/blob/${src.rev}/RELEASES.md";
-+    license = with licenses; [ asl20 /* or */ mit ];
-+    maintainers = with maintainers; [ chayleaf ];
-+  };
-+}
-diff --git a/pkgs/development/tools/lalrpop/use-correct-binary-path-in-tests.patch b/pkgs/development/tools/lalrpop/use-correct-binary-path-in-tests.patch
-new file mode 100644
-index 000000000000..c7e691b864e8
---- /dev/null
-+++ b/pkgs/development/tools/lalrpop/use-correct-binary-path-in-tests.patch
-@@ -0,0 +1,13 @@
-+diff --git a/lalrpop-test/src/lib.rs b/lalrpop-test/src/lib.rs
-+index cb4f2b0..725b0d4 100644
-+--- a/lalrpop-test/src/lib.rs
-++++ b/lalrpop-test/src/lib.rs
-+@@ -1089,7 +1089,7 @@ fn verify_lalrpop_generates_itself() {
-+     // Don't remove the .rs file that already exist
-+     fs::copy(&grammar_file, &copied_grammar_file).expect("no grammar file found");
-+ 
-+-    assert!(Command::new("../target/debug/lalrpop")
-++    assert!(Command::new("../target/@target_triple@/release/lalrpop")
-+         .args([
-+             "--force",
-+             "--no-whitespace",
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6b8e9f361780..56b7aa66ab78 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9416,6 +9416,8 @@ with pkgs;
- 
-   lalezar-fonts = callPackage ../data/fonts/lalezar-fonts { };
- 
-+  lalrpop = callPackage ../development/tools/lalrpop { };
-+
-   last-resort = callPackage ../data/fonts/last-resort { };
- 
-   ldc = callPackage ../development/compilers/ldc { };
+#218613 was not enough as the `suds-jurko` was removed.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218845
+base-commit: 36acdebd042ee2eee952bb79816095168495ead5
