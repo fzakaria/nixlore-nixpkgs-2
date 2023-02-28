@@ -1,15 +1,15 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] androidenv: Fix avdmanager create avd
-Date: Tue, 28 Feb 2023 14:11:48 +0000
-Message-ID: <213871.c1448247171@nixpkgs.nixlore.dev>
-In-Reply-To: <213871@nixpkgs.nixlore.dev>
-References: <213871@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python310Packages.aiohttp:_try_to_fix_pytest_by?= =?utf-8?q?_removing_upstream_opt=E2=80=A6?=
+Date: Tue, 28 Feb 2023 23:35:33 +0000
+Message-ID: <213787.closed.1677627333@nixpkgs.nixlore.dev>
+In-Reply-To: <213787@nixpkgs.nixlore.dev>
+References: <213787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213871#issuecomment-1448247171
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213787
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @Artturin , @SuperSandro2000 , @numinit ! I just squashed some commits, then rebased, and force pushed. let me know if there's any problem here. Thanks!
+Closed without merging.
