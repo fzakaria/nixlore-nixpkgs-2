@@ -1,366 +1,154 @@
 From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <k@galkowski.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/31] lisp-modules: Add manual section
-Date: Tue, 28 Feb 2023 20:02:41 +0000
-Message-ID: <218870.patch.7a1ccaa997e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/31] clasp: remove
+Date: Tue, 28 Feb 2023 20:02:42 +0000
+Message-ID: <218870.patch.6c96e30a3a04@nixpkgs.nixlore.dev>
 In-Reply-To: <218870@nixpkgs.nixlore.dev>
 References: <218870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870/commits/7a1ccaa997e76d0404a962c0f8c89aab4ce61882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870/commits/6c96e30a3a0427b58b4a9c328f6df33cd934b311
 X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/index.xml       |   1 +
- doc/languages-frameworks/lisp.section.md | 328 +++++++++++++++++++++++
- 2 files changed, 329 insertions(+)
- create mode 100644 doc/languages-frameworks/lisp.section.md
+ pkgs/development/compilers/clasp/default.nix | 129 -------------------
+ 1 file changed, 129 deletions(-)
+ delete mode 100644 pkgs/development/compilers/clasp/default.nix
 
-diff --git a/doc/languages-frameworks/index.xml b/doc/languages-frameworks/index.xml
-index f089b99a0451..e1e35564e321 100644
---- a/doc/languages-frameworks/index.xml
-+++ b/doc/languages-frameworks/index.xml
-@@ -25,6 +25,7 @@
-  <xi:include href="ios.section.xml" />
-  <xi:include href="java.section.xml" />
-  <xi:include href="javascript.section.xml" />
-+ <xi:include href="lisp.section.xml" />
-  <xi:include href="lua.section.xml" />
-  <xi:include href="maven.section.xml" />
-  <xi:include href="nim.section.xml" />
-diff --git a/doc/languages-frameworks/lisp.section.md b/doc/languages-frameworks/lisp.section.md
-new file mode 100644
-index 000000000000..ef50da05c4d7
---- /dev/null
-+++ b/doc/languages-frameworks/lisp.section.md
-@@ -0,0 +1,328 @@
-+# lisp-modules {#lisp}
-+
-+This document describes the Nixpkgs infrastructure for building Common Lisp
-+libraries that use ASDF (Another System Definition Facility). It lives in
-+`pkgs/development/lisp-modules`.
-+
-+## Overview
-+
-+The main entry point of the API are the Common Lisp implementation packages
-+(e.g. `abcl`, `ccl`, `clasp-common-lisp`, `clisp` `ecl`, `sbcl`)
-+themselves. They have the `pkgs` and `withPackages` attributes, which can be
-+used to discover available packages and to build wrappers, respectively.
-+
-+The `pkgs` attribute set contains packages that were automatically imported from
-+Quicklisp, and any other manually defined ones. Not every package works for all
-+the CL implementations (e.g. `nyxt` only makes sense for `sbcl`).
-+
-+The `withPackages` function is of primary utility. It is used to build runnable
-+wrappers, with a pinned and pre-built ASDF FASL available in the `ASDF`
-+environment variable, and `CL_SOURCE_REGISTRY`/`ASDF_OUTPUT_TRANSLATIONS`
-+configured to find the desired systems on runtime.
-+
-+With a few exceptions, the primary thing that the infrastructure does is to run
-+`asdf:load-system` for each system specified in the `systems` argument to
-+`build-asdf-system`, and save the FASLs to the Nix store. Then, it makes these
-+FASLs available to wrappers. Any other use-cases, such as producing SBCL
-+executables with `sb-ext:save-lisp-and-die`, are achieved via overriding the
-+`buildPhase` etc.
-+
-+In addition, Lisps have the `packageOverrides` argument, which can be used
-+(through `override`) to substitute any package in the scope of their
-+`pkgs`. This will be useful together with `overrideLispAttrs` when dealing with
-+slashy ASDF systems, because they should stay in the main package and be build
-+by specifying the `systems` argument to `build-asdf-system`.
-+
-+## The 90% use case example
-+
-+The most common way to use the library is to run ad-hoc wrappers like this:
-+
-+`nix-shell -p 'sbcl.withPackages (ps: with ps; [ alexandria ])'`
-+
-+Then, in a shell:
-+
-+```
-+$ result/bin/sbcl
-+* (load (sb-ext:posix-getenv "ASDF"))
-+* (asdf:load-system 'alexandria)
-+```
-+
-+Also one can create a `pkgs.mkShell` environment in `shell.nix`/`flake.nix`:
-+
-+```
-+let
-+  sbcl' = sbcl.withPackages (ps: [ ps.alexandria ]);
-+in mkShell {
-+  buildInputs = [ sbcl' ];
-+}
-+```
-+
-+Such a Lisp can be now used e.g. to compile your sources:
-+
-+```
-+buildPhase = ''
-+  ${sbcl'}/bin/sbcl --load my-build-file.lisp
-+''
-+```
-+
-+## Importing packages from Quicklisp
-+
-+The library is able to very quickly import all the packages distributed by
-+Quicklisp by parsing its `releases.txt` and `systems.txt` files. These files are
-+available from [http://beta.quicklisp.org/dist/quicklisp.txt].
-+
-+The import process is implemented in the `import` directory as Common Lisp
-+functions in the `org.lispbuilds.nix` ASDF system. To run the script, one can
-+execute `ql-import.lisp`:
-+
-+```
-+nix-shell --run 'sbcl --script ql-import.lisp'
-+```
-+
-+The script will:
-+
-+1. Download the Quicklisp `systems.txt` and `releases.txt` files
-+2. Generate an SQLite database of all QL systems in `packages.sqlite`
-+3. Generate an `imported.nix` file from the database
-+
-+The maintainer's job there is to:
-+
-+1. Update the `import/main.lisp` file for new QL releases
-+2. Re-run the `ql-import.lisp` script
-+3. Add missing native dependencies in `ql.nix`
-+4. For packages that still don't build, package them manually in `packages.nix`
-+
-+Also, the `imported.nix` file **must not be edited manually**! It should only be
-+generated as described in this section.
-+
-+### Adding native dependencies
-+
-+The Quicklisp files contain ASDF dependency data, but don't include native
-+library (CFFI) dependencies, and, in the case of ABCL, Java dependencies.
-+
-+The `ql.nix` file contains a long list of overrides, where these dependencies
-+can be added.
-+
-+Packages defined in `packages.nix` contain these dependencies naturally.
-+
-+### Trusting `systems.txt` and `releases.txt`
-+
-+The previous implementation of `lisp-modules` didn't fully trust the Quicklisp
-+data, because there were times where the dependencies specified were not
-+complete, and caused broken builds. It instead used a `nix-shell` environment to
-+discover real dependencies by using the ASDF APIs.
-+
-+The current implementation has chosen to trust this data, because it's faster to
-+parse a text file than to build each system to generate its Nix file, and
-+because that way packages can be mass-imported. Because of that, there may come
-+a day where some packages will break, due to bugs in Quicklisp. In that case,
-+the fix could be a manual override in `packages.nix` and `ql.nix`.
-+
-+A known fact is that Quicklisp doesn't include dependencies on slashy systems in
-+its data. This is an example of a situation where such fixes were used, e.g. to
-+replace the `systems` attribute of the affected packages. (See the definition of
-+`iolib`).
-+
-+### Quirks
-+
-+During Quicklisp import:
-+
-+- `+` in names are converted to `_plus{_,}`: `cl+ssl`->`cl_plus_ssl`, `alexandria+`->`alexandria_plus`
-+- `.` to `_dot_`: `iolib.base`->`iolib_dot_base`
-+- names starting with a number have a `_` prepended (`3d-vectors`->`_3d-vectors`)
-+
-+
-+## Defining packages manually inside Nixpkgs
-+
-+New packages, that for some reason are not in Quicklisp, and so cannot be
-+auto-imported, can be written in the `packages.nix` file.
-+
-+In that file, use the `build-asdf-system` function, which is a wrapper around
-+`mkDerivation` for building ASDF systems. Various other hacks are present, such
-+as `build-with-compile-into-pwd` for systems which create files during
-+compilation.
-+
-+The `build-asdf-system` function is documented with comments in
-+`nix-cl.nix`. Also, `packages.nix` is full of examples of how to use it.
-+
-+## Defining packages manually outside Nixpkgs
-+
-+Lisp derivations (`abcl`, `sbcl` etc.) also export the `buildASDFSystem`
-+function, which is the same as `build-asdf-system`, except for the `lisp`
-+argument which is set to the given CL implementation.
-+
-+It can be used to define packages outside Nixpkgs, and, for example, add them
-+into the package scope with `override` and `packageOverrides`, both of which
-+will be discussed later on.
-+
-+### Including an external package in scope
-+
-+A package defined outside Nixpkgs using `buildASDFSystem` can be woven into the
-+Nixpkgs-provided scope like this:
-+
-+```
-+let
-+  alexandria = sbcl.buildASDFSystem rec {
-+    pname = "alexandria";
-+    version = "1.4";
-+    src = fetchFromGitLab {
-+      domain = "gitlab.common-lisp.net";
-+      owner = "alexandria";
-+      repo = "alexandria";
-+      rev = "v${version}";
-+      hash = "sha256-1Hzxt65dZvgOFIljjjlSGgKYkj+YBLwJCACi5DZsKmQ=";
-+    };
-+  };
-+  sbcl' = sbcl.override {
-+    packageOverrides = self: super: {
-+      inherit alexandria;
-+    };
-+  };
-+in sbcl'.pkgs.alexandria
-+```
-+
-+## Overriding package attributes
-+
-+Packages export the `overrideLispAttrs` function, which can be used to build a
-+new package with different parameters.
-+
-+Example of overriding `alexandria`:
-+
-+```
-+sbcl.pkgs.alexandria.overrideLispAttrs (oldAttrs: rec {
-+  version = "1.4";
-+  src = fetchFromGitLab {
-+    domain = "gitlab.common-lisp.net";
-+    owner = "alexandria";
-+    repo = "alexandria";
-+    rev = "v${version}";
-+    hash = "sha256-1Hzxt65dZvgOFIljjjlSGgKYkj+YBLwJCACi5DZsKmQ=";
-+  };
-+})
-+```
-+
-+## Overriding packages in scope
-+
-+Packages can be woven into a new scope by using `override` with
-+`packageOverrides`:
-+
-+```
-+let
-+  sbcl' = sbcl.override {
-+    packageOverrides = self: super: {
-+      alexandria = super.alexandria.overrideLispAttrs (oldAttrs: rec {
-+        pname = "alexandria";
-+        version = "1.4";
-+        src = fetchFromGitLab {
-+          domain = "gitlab.common-lisp.net";
-+          owner = "alexandria";
-+          repo = "alexandria";
-+          rev = "v${version}";
-+          hash = "sha256-1Hzxt65dZvgOFIljjjlSGgKYkj+YBLwJCACi5DZsKmQ=";
-+        };
-+      });
-+    };
-+  };
-+in builtins.elemAt sbcl'.pkgs.bordeaux-threads.lispLibs 0
-+```
-+
-+### Dealing with slashy systems
-+
-+Slashy (secondary) systems should not exist in their own packages! Instead, they
-+should be included in the parent package as an extra entry in the `systems`
-+argument to the `build-asdf-system`/`buildASDFSystem` functions.
-+
-+The reason is that ASDF searches for a secondary system in the `.asd` of the
-+parent package. Thus, having them separate would cause either one of them not to
-+load cleanly, because one will contains FASLs of itself but not the other, and
-+vice versa.
-+
-+To package slashy systems, use `overrideLispAttrs`, like so:
-+
-+```
-+ecl.pkgs.alexandria.overrideLispAttrs (oldAttrs: {
-+  systems = oldAttrs.systems ++ [ "alexandria/tests" ];
-+  lispLibs = oldAttrs.lispLibs ++ [ ecl.pkgs.rt ];
-+})
-+```
-+
-+See the respective section for how to weave it back into `ecl.pkgs`.
-+
-+Note that sometimes the slashy systems might not only have more dependencies
-+than the main one, but create a circular dependency between `.asd`
-+files. Unfortunately, in this case an adhoc solution becomes necessary.
-+
-+## Building Wrappers
-+
-+Wrappers can be built using the `withPackages` function of Common Lisp
-+implementations (`abcl`, `ecl`, `sbcl` etc.):
-+
-+```
-+sbcl.withPackages (ps: [ ps.alexandria ps.bordeaux-threads ])
-+```
-+
-+Such a wrapper can then be executed like this:
-+
-+```
-+result/bin/sbcl
-+```
-+
-+### Loading ASDF
-+
-+For best results, avoid calling `(require 'asdf)` When using the
-+library-generated wrappers.
-+
-+Use `(load (ext:getenv "ASDF"))` instead, supplying your implementation's way of
-+getting an environment variable for `ext:getenv`. This will load the
-+(pre-compiled to FASL) Nixpkgs-provided version of ASDF.
-+
-+### Loading systems
-+
-+There, you can simply use `asdf:load-system`. This works by setting the right
-+values for the `CL_SOURCE_REGISTRY`/`ASDF_OUTPUT_TRANSLATIONS` environment
-+variables, so that systems are found in the Nix store and pre-compiled FASLs are
-+loaded.
-+
-+## Adding a new Lisp
-+
-+Three additional functions are exposed, and are meant for wrapping Common Lisp
-+derivations: `commonLispPackagesFor`, `lispWithPackages` and`build-asdf-system`.
-+
-+`commonLispPackagesFor` returns a package set for the provided Lisp "spec". Such
-+a spec is an attribute set of the following keys:
-+
-+- `pkg`: the Lisp package derivation
-+- `program`: The name of executable file in `${pkg}/bin/`
-+- `flags`: A list of flags to always pass to `program`
-+- `faslExt`: Implementation-specific extension for FASL files
-+- `asdf`: The ASDF version to use
-+
-+The `spec` is an argument to every Lisp, and can be customized via `override`:
-+
-+```
-+sbcl.override {
-+  spec = {
-+    pkg = pkgs.sbcl_2_1_1;
-+    flags = [ "--dynamic-space-size" "4096" ];
-+    faslExt = "fasl";
-+    asdf = pkgs.asdf_3_1;
-+  };
-+}
-+```
-+
-+`lispWithPackages` returns a function to create wrappers.
-+
-+`build-asdf-system` is the wrapper around `stdenv.mkDerivation`.
-+
-+To wrap a new Lisp, include the following in its `passthru`:
-+
-+```
-+passthru = let
-+    spec' = spec // { pkg = sbcl; };
-+    pkgs = (commonLispPackagesFor spec').overrideScope' packageOverrides;
-+in {
-+  inherit pkgs;
-+  withPackages = lispWithPackages pkgs;
-+  buildASDFSystem = args: build-asdf-system (args // spec');
-+}
-+```
+diff --git a/pkgs/development/compilers/clasp/default.nix b/pkgs/development/compilers/clasp/default.nix
+deleted file mode 100644
+index 0113a9aebc08..000000000000
+--- a/pkgs/development/compilers/clasp/default.nix
++++ /dev/null
+@@ -1,129 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, fetchFromGitLab
+-, llvmPackages
+-, cmake, boehmgc, gmp, zlib, ncurses, boost, libelf
+-, python3, git, sbcl
+-, wafHook
+-}:
+-let
+-  sicl = fetchFromGitHub {
+-    owner = "Bike";
+-    repo = "SICL";
+-    rev = "78052fb5f02a3814eb7295f3dcac09f21f98702b";
+-    sha256 = "0wnmp40310ls6q9gkr5ysfkj2qirq26ljjicnkqifc53mm0ghz4i";
+-  };
+-  cst = fetchFromGitHub {
+-    owner = "robert-strandh";
+-    repo = "Concrete-Syntax-Tree";
+-    rev = "8d8c5abf8f1690cb2b765241d81c2eb86d60d77e";
+-    sha256 = "1rs8a5nbfffdyli126sccd0z1a8h5axp222b4pgwvgfxsb9w7g3s";
+-  };
+-  c2mop = fetchFromGitHub {
+-    owner = "pcostanza";
+-    repo = "closer-mop";
+-    rev = "d4d1c7aa6aba9b4ac8b7bb78ff4902a52126633f";
+-    sha256 = "1amcv0f3vbsq0aqhai7ki5bi367giway1pbfxyc47r7q3hq5hw3c";
+-  };
+-  acclimation = fetchFromGitHub {
+-    owner = "robert-strandh";
+-    repo = "Acclimation";
+-    rev = "dd15c86b0866fc5d8b474be0da15c58a3c04c45c";
+-    sha256 = "0ql224qs3zgflvdhfbca621v3byhhqfb71kzy70bslyczxv1bsh2";
+-  };
+-  eclector = fetchFromGitHub {
+-    owner = "robert-strandh";
+-    repo = "Eclector";
+-    rev = "287ce817c0478668bd389051d2cc6b26ddc62ec9";
+-    sha256 = "0v7mgkq49ddyx5vvsradcp772y5l7cv9xrll3280hyginpm8w6q3";
+-  };
+-  alexandria = fetchFromGitHub {
+-    owner = "clasp-developers";
+-    repo = "alexandria";
+-    rev = "e5c54bc30b0887c237bde2827036d17315f88737";
+-    sha256 = "14h7a9fwimiw9gqxjm2h47d95bfhrm7b81f6si7x8vy18d78fn4g";
+-  };
+-  mps = fetchFromGitHub {
+-    owner = "Ravenbrook";
+-    repo = "mps";
+-    rev = "b8a05a3846430bc36c8200f24d248c8293801503";
+-    sha256 = "1q2xqdw832jrp0w9yhgr8xihria01j4z132ac16lr9ssqznkprv6";
+-  };
+-  asdf = fetchFromGitLab {
+-    domain = "gitlab.common-lisp.net";
+-    owner = "asdf";
+-    repo = "asdf";
+-    rev = "3.3.1.2";
+-    sha256 = "0ljr2vc0cb2wrijcyjmp9hcaj2bdhh05ci3zf4f43hdq6i2fgg6g";
+-  };
+-in
+-stdenv.mkDerivation rec {
+-  pname = "clasp";
+-  version = "0.8.99.20181128";
+-
+-  src = fetchFromGitHub {
+-    owner = "drmeister";
+-    repo = "clasp";
+-    rev = "2f2b52ccb750048460562b5987a7eaf7a1aa4445";
+-    sha256 = "0ra55vdnk59lygwzlxr5cg16vb9c45fmg59wahaxclwm461w7fwz";
+-    fetchSubmodules = true;
+-  };
+-
+-  nativeBuildInputs = [ cmake python3 git sbcl wafHook ] ++
+-    (with llvmPackages; [ llvm clang ]);
+-
+-  buildInputs = with llvmPackages;
+-  (
+-   builtins.map (x: lib.overrideDerivation x
+-           (x: {NIX_CFLAGS_COMPILE= (x.NIX_CFLAGS_COMPILE or "") + " -frtti"; }))
+-   [ llvm clang clang-unwrapped clang ]) ++
+-  [
+-    gmp zlib ncurses
+-    boost boehmgc libelf
+-    (boost.override {enableStatic = true; enableShared = false;})
+-    (lib.overrideDerivation boehmgc
+-      (x: {configureFlags = (x.configureFlags or []) ++ ["--enable-static"];}))
+-  ];
+-
+-  NIX_CXXSTDLIB_COMPILE = " -frtti ";
+-
+-  postPatch = ''
+-    echo "
+-      PREFIX = '$out'
+-    " | sed -e 's/^ *//' > wscript.config
+-
+-    mkdir -p src/lisp/kernel/contrib/sicl
+-    mkdir -p src/lisp/kernel/contrib/Concrete-Syntax-Tree
+-    mkdir -p src/lisp/kernel/contrib/closer-mop
+-    mkdir -p src/lisp/kernel/contrib/Acclimation
+-    mkdir -p src/lisp/kernel/contrib/Eclector
+-    mkdir -p src/lisp/kernel/contrib/alexandria
+-    mkdir -p src/mps
+-    mkdir -p src/lisp/modules/asdf
+-
+-    cp -rfT "${sicl}" src/lisp/kernel/contrib/sicl
+-    cp -rfT "${cst}" src/lisp/kernel/contrib/Concrete-Syntax-Tree
+-    cp -rfT "${c2mop}" src/lisp/kernel/contrib/closer-mop
+-    cp -rfT "${acclimation}" src/lisp/kernel/contrib/Acclimation
+-    cp -rfT "${eclector}" src/lisp/kernel/contrib/Eclector
+-    cp -rfT "${alexandria}" src/lisp/kernel/contrib/alexandria
+-    cp -rfT "${mps}" src/mps
+-    cp -rfT "${asdf}" src/lisp/modules/asdf
+-
+-    chmod -R u+rwX src
+-    ( cd src/lisp/modules/asdf; make )
+-  '';
+-
+-  buildTargets = "build_cboehm";
+-  installTargets = "install_cboehm";
+-
+-  CLASP_SRC_DONTTOUCH = "true";
+-
+-  meta = {
+-    description = "A Common Lisp implementation based on LLVM with C++ integration";
+-    license = lib.licenses.lgpl21Plus ;
+-    maintainers = [lib.maintainers.raskin];
+-    platforms = lib.platforms.linux;
+-    # Large, long to build, a private build of clang is needed, a prerelease.
+-    hydraPlatforms = [];
+-    homepage = "https://github.com/drmeister/clasp";
+-  };
+-}
