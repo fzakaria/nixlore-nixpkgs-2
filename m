@@ -1,40 +1,50 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmuxPlugins: init catppuccin theme at e2561de
-Date: Tue, 28 Feb 2023 20:32:03 +0000
-Message-ID: <218877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmuxPlugins: init catppuccin theme at e2561de
+Date: Tue, 28 Feb 2023 20:32:04 +0000
+Message-ID: <218877.patch.7da77056fbb4@nixpkgs.nixlore.dev>
+In-Reply-To: <218877@nixpkgs.nixlore.dev>
+References: <218877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218877/commits/7da77056fbb460b0c6b720000d35a2679676cdcb
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds the [catppuccin](https://github.com/catppuccin/tmux) tmux theme.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218877
-base-commit: 481ba571d8d5a24bb27408a15e37fc8e0caec01c
+ pkgs/misc/tmux-plugins/default.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index 08fc063765e4..91726891d235 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -90,6 +90,27 @@ in rec {
+     };
+   };
+ 
++  catppuccin = mkTmuxPlugin {
++    pluginName = "catppuccin";
++    version = "unstable-2022-12-14";
++    src = fetchFromGitHub {
++      owner = "catppuccin";
++      repo = "tmux";
++      rev = "e2561decc2a4e77a0f8b7c05caf8d4f2af9714b3";
++      sha256 = "sha256-6UmFGkUDoIe8k+FrzdzsKrDHHMNfkjAk0yyc+HV199M=";
++    };
++    postInstall = ''
++      sed -i -e 's|''${PLUGIN_DIR}/catppuccin-selected-theme.tmuxtheme|''${TMUX_TMPDIR}/catppuccin-selected-theme.tmuxtheme|g' $target/catppuccin.tmux
++    '';
++    meta = with lib; {
++      homepage = "https://github.com/catppuccin/tmux";
++      description = "Soothing pastel theme for Tmux!";
++      license = licenses.mit;
++      platforms = platforms.unix;
++      maintainers = with maintainers; [ jnsgruk ];
++    };
++  };
++
+   continuum = mkTmuxPlugin {
+     pluginName = "continuum";
+     version = "unstable-2022-01-25";
