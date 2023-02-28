@@ -1,15 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python-updates - major updates - 2023-02-27
-Date: Tue, 28 Feb 2023 21:15:26 +0000
-Message-ID: <218614.reopened.1677618926@nixpkgs.nixlore.dev>
-In-Reply-To: <218614@nixpkgs.nixlore.dev>
-References: <218614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix libglibutil, libgbinder and gbinder-python cross-compilation
+Date: Tue, 28 Feb 2023 21:18:26 +0000
+Message-ID: <218881.c1448929883@nixpkgs.nixlore.dev>
+In-Reply-To: <218881@nixpkgs.nixlore.dev>
+References: <218881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218881#issuecomment-1448929883
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Can ofborg build(?):
+x86_64-linux.pkgsCross.aarch64-multiplatform.libglibutil
+x86_64-linux.pkgsCross.aarch64-multiplatform.libgbinder
+x86_64-linux.pkgsCross.aarch64-multiplatform.gbinder-python
