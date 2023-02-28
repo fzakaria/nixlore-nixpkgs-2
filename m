@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] stdenv/generic/setup.sh: enable parallel installs for parallel builds
-Date: Mon, 27 Feb 2023 10:23:59 +0000
-Message-ID: <217568.c1446068924@nixpkgs.nixlore.dev>
-In-Reply-To: <217568@nixpkgs.nixlore.dev>
-References: <217568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ArchiSteamFarm: 5.4.1.11 -> 5.4.2.13
+Date: Tue, 28 Feb 2023 23:11:12 +0000
+Message-ID: <217560.merged.1677625872@nixpkgs.nixlore.dev>
+In-Reply-To: <217560@nixpkgs.nixlore.dev>
+References: <217560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217568#issuecomment-1446068924
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217560
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jobset: https://hydra.nixos.org/jobset/nixpkgs/pr-217568-stdenv-parallel-install
+Merged into master as e4dcef2f0ac8aec81b438a251078ff50cdd93e68.
