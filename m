@@ -1,29 +1,19 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flaresolverr: init at 3.0.2
-Date: Tue, 28 Feb 2023 10:34:28 +0000
-Message-ID: <214563.rc1119868329@nixpkgs.nixlore.dev>
-In-Reply-To: <214563.patch.4f755346aa67@nixpkgs.nixlore.dev>
-References: <214563@nixpkgs.nixlore.dev> <214563.patch.4f755346aa67@nixpkgs.nixlore.dev>
+Date: Tue, 28 Feb 2023 10:36:27 +0000
+Message-ID: <214563.r1317242491@nixpkgs.nixlore.dev>
+In-Reply-To: <214563@nixpkgs.nixlore.dev>
+References: <214563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214563#discussion_r1119868329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214563#pullrequestreview-1317242491
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/flaresolverr/default.nix b/pkgs/servers/flaresolverr/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Proxy server to bypass Cloudflare protection";
-> +    homepage = "https://github.com/FlareSolverr/FlareSolverr";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ julienmalka ];
-> +    # Flaresolverr will not run without chromdriver and xvfb-run
+Approved.
 
-```suggestion
-    # Flaresolverr will not run without chromedriver and xvfb-run
-```
+LGTM
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
