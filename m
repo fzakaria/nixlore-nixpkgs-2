@@ -1,10 +1,12 @@
-From: "tksldk" <tksldk@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-22.11] curl: 7.86.0 -> 7.87.0
-Date: Tue, 28 Feb 2023 18:02:52 +0000
-Message-ID: <218847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] curl: 7.86.0 -> 7.87.0
+Date: Tue, 28 Feb 2023 18:02:53 +0000
+Message-ID: <218847.patch.7168d935ee02@nixpkgs.nixlore.dev>
+In-Reply-To: <218847@nixpkgs.nixlore.dev>
+References: <218847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218847/commits/7168d935ee02a5d2cd595258dffa306c26458179
 X-GitHub-Login: tksldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,34 +17,28 @@ https://curl.se/docs/CVE-2022-43551.html
 https://curl.se/docs/CVE-2022-43552.html
 
 Fixes: CVE-2022-43551, CVE-2022-43552
-
-parent PR: https://github.com/NixOS/nixpkgs/pull/207158
-
-###### Description of changes
-
-Update curl version to 7.87.0: https://curl.se/changes.html#7_87_0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218847
-base-commit: a0386b558e3e80c5e5cf27682bfbde7c25c3a79c
+ pkgs/tools/networking/curl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index 3c596ff1f9d2..29ea72210989 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -47,14 +47,14 @@ assert !(opensslSupport && wolfsslSupport);
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "curl";
+-  version = "7.86.0";
++  version = "7.87.0";
+ 
+   src = fetchurl {
+     urls = [
+       "https://curl.haxx.se/download/curl-${finalAttrs.version}.tar.bz2"
+       "https://github.com/curl/curl/releases/download/curl-${finalAttrs.version}/curl-${finalAttrs.version}.tar.bz2"
+     ];
+-    sha256 = "sha256-9cpp2wPuoX+ocFvfsan1jXakbJAQUYEJuzjzExN+Cig=";
++    hash = "sha256-XW4Sh2G3EQlG0Sdq/28PJm8rcm9eYZ9+CgV6R0FV8wc=";
+   };
+ 
+   patches = [
