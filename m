@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.notifications-python-client: 7.0.0 -> 8.0.0
-Date: Tue, 28 Feb 2023 00:05:37 +0000
-Message-ID: <218713.c1447311568@nixpkgs.nixlore.dev>
-In-Reply-To: <218713@nixpkgs.nixlore.dev>
-References: <218713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang_15: mark hardeningUnsupportedFlags fortify3
+Date: Tue, 28 Feb 2023 00:06:52 +0000
+Message-ID: <218676.c1447313114@nixpkgs.nixlore.dev>
+In-Reply-To: <218676@nixpkgs.nixlore.dev>
+References: <218676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218713#issuecomment-1447311568
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218676#issuecomment-1447313114
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218713` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I didn't realize there are _already_ so many `clang_15` rdeps confused; is this okay to target `master`?
 
-  2 packages built:
-
-- python310Packages.notifications-python-client
-- python311Packages.notifications-python-client
+It is not.  I'll retarget it.
