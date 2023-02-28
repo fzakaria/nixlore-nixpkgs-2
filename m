@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Retire committers who haven't contributed since 2022-01-01 (RFC55)
-Date: Tue, 28 Feb 2023 15:31:47 +0000
-Message-ID: <216177.c1448389694@nixpkgs.nixlore.dev>
-In-Reply-To: <216177@nixpkgs.nixlore.dev>
-References: <216177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_15.libcxx: specify `LIBCXX_CXX_ABI_{LIBRARY_PATH,INCLUDE_PATHS}` for all cxxabis
+Date: Tue, 28 Feb 2023 16:00:30 +0000
+Message-ID: <216273.c1448436656@nixpkgs.nixlore.dev>
+In-Reply-To: <216273@nixpkgs.nixlore.dev>
+References: <216273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216177#issuecomment-1448389694
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216273#issuecomment-1448436656
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Removed listed members, note that you can reapply for commit access if you wish so!
-
-@domenkozar They should have been added to https://github.com/orgs/NixOS/teams/retired-nixpkgs-contributors/members
+@SchrodingerZhu I'll work through the remaining TODOs in the next couple of days; is this blocking something else for you?
