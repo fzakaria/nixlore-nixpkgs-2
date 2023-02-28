@@ -1,43 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] trufflehog: 3.28.3 -> 3.28.4
-Date: Tue, 28 Feb 2023 19:50:42 +0000
-Message-ID: <218863.patch.784a88b8eff8@nixpkgs.nixlore.dev>
-In-Reply-To: <218863@nixpkgs.nixlore.dev>
-References: <218863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add nixpkgsUpdater, new helper for nixpkgs maintainers
+Date: Tue, 28 Feb 2023 19:50:58 +0000
+Message-ID: <218834.c1448775450@nixpkgs.nixlore.dev>
+In-Reply-To: <218834@nixpkgs.nixlore.dev>
+References: <218834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218863/commits/784a88b8eff853de378c40712442582910d2f1e1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218834#issuecomment-1448775450
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/trufflesecurity/trufflehog/releases/tag/v3.28.4
----
- pkgs/tools/security/trufflehog/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I don't think we can do this in Nixpkgs, at least not in its current form.  The main problem is that Nix code in Nixpkgs is owned by Nixpkgs.  It's very important for the Nixpkgs development process to be able to make treewide changes, so we can ensure that all packages follow best practices, and iterate rapidly.  With this proposal, code is just copied into Nixpkgs from upstreams, so any changes made in Nixpkgs would be lost every time the package was updated.
 
-diff --git a/pkgs/tools/security/trufflehog/default.nix b/pkgs/tools/security/trufflehog/default.nix
-index 5eb29a14ba5b..83786aced77a 100644
---- a/pkgs/tools/security/trufflehog/default.nix
-+++ b/pkgs/tools/security/trufflehog/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "trufflehog";
--  version = "3.28.3";
-+  version = "3.28.4";
- 
-   src = fetchFromGitHub {
-     owner = "trufflesecurity";
-     repo = "trufflehog";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-zuNDTf7OvlUTg7DUzqeTL3qijcSTQXbOF9pO+uoNANU=";
-+    hash = "sha256-GEmWgS8Y56LJbVxmDXVUk5MHZwP9W0Wo7o/YKvZD7ts=";
-   };
- 
--  vendorHash = "sha256-xWPH3vbYQu6cBqZjq739S+I7xyQgQ8feJc1PBUbnJZo=";
-+  vendorHash = "sha256-d8xc7yCyG1xfno/8ANe5eu7irP2yKDY2LKs3XdlktQk=";
- 
-   # Test cases run git clone and require network access
-   doCheck = false;
+There are also licensing considerations unless the upstream Nix code is made available under exactly the same license as Nixpkgs, including the same copyright notice.
+
+If you want to reduce duplication between Nixpkgs and Nix files in upstream projects, a better approach would be to have the upstream Nix code lean on Nixpkgs as much as possible, overriding the Nixpkgs code where required, and having the upstream maintainers be Nixpkgs package maintainers.
