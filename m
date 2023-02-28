@@ -1,37 +1,31 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] go_1_20: 1.20 -> 1.20.1
-Date: Tue, 28 Feb 2023 14:12:53 +0000
-Message-ID: <218809.patch.908b78f971cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] nixos/tests/pass-secret-service: fix eval
+Date: Tue, 28 Feb 2023 14:12:54 +0000
+Message-ID: <218809.patch.d76d12a965c3@nixpkgs.nixlore.dev>
 In-Reply-To: <218809@nixpkgs.nixlore.dev>
 References: <218809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218809/commits/908b78f971ccaa6bc1598301513508102cfb969e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218809/commits/d76d12a965c3dbb24c9371a02442b033534f63fb
 X-GitHub-Login: Sebastiaan-Alvarez-Rodriguez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ffd5a8684e9ab7e519904c1fcda051917b278b4)
+(cherry picked from commit a456da3490fc245c908654d6efed64a78b67763e)
 ---
- pkgs/development/compilers/go/1.20.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/pass-secret-service.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/go/1.20.nix b/pkgs/development/compilers/go/1.20.nix
-index b82898910133..42208b7773d8 100644
---- a/pkgs/development/compilers/go/1.20.nix
-+++ b/pkgs/development/compilers/go/1.20.nix
-@@ -45,11 +45,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.20";
-+  version = "1.20.1";
+diff --git a/nixos/tests/pass-secret-service.nix b/nixos/tests/pass-secret-service.nix
+index a85a508bfe16..e0dddf0ad29e 100644
+--- a/nixos/tests/pass-secret-service.nix
++++ b/nixos/tests/pass-secret-service.nix
+@@ -1,6 +1,6 @@
+ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+   name = "pass-secret-service";
+-  meta.maintainers = with lib; [ aidalgol ];
++  meta.maintainers = [ lib.maintainers.aidalgol ];
  
-   src = fetchurl {
-     url = "https://go.dev/dl/go${version}.src.tar.gz";
--    sha256 = "sha256-Oin/BCG+r2MpKSuKRjEcn78GyAAHfO3e9ft/jVsazjM=";
-+    hash = "sha256-tcGjr1LDhabRx2rtU2HPJkWQI5gNAyDedli645FYMaI=";
-   };
- 
-   strictDeps = true;
+   nodes.machine = { nodes, pkgs, ... }:
+     {
