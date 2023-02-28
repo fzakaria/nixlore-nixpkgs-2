@@ -1,17 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mdadm is unconditionally installed, even when the boot.initrd.services.swraid.enable is set to false
-Date: Tue, 28 Feb 2023 19:35:33 +0000
-Message-ID: <215642.c1448749801@nixpkgs.nixlore.dev>
-In-Reply-To: <215642@nixpkgs.nixlore.dev>
-References: <215642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Replace lisp-modules with implementation based on github:uthar/nix-cl
+Date: Tue, 28 Feb 2023 20:03:07 +0000
+Message-ID: <216051.c1448802363@nixpkgs.nixlore.dev>
+In-Reply-To: <216051@nixpkgs.nixlore.dev>
+References: <216051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215642#issuecomment-1448749801
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216051#issuecomment-1448802363
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> boot.initrd.services.swraid.enable = lib.mkForce false
-
-This option is only relevant for the new initr (which is not done iirc). I didnt want to touch more than the initrd because I was afraid of regressions.
+See https://github.com/NixOS/nixpkgs/pull/218870
