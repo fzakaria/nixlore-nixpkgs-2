@@ -1,40 +1,54 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] imagemagick: 7.1.0-61 -> 7.1.0-62
-Date: Tue, 28 Feb 2023 14:11:52 +0000
-Message-ID: <218809.patch.9ff088d1dca5@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] openssh/openssh_hpn: Fix CVE-2023-25136
+Date: Tue, 28 Feb 2023 14:11:53 +0000
+Message-ID: <218809.patch.85ed14815e71@nixpkgs.nixlore.dev>
 In-Reply-To: <218809@nixpkgs.nixlore.dev>
 References: <218809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218809/commits/9ff088d1dca5fe5907b0d677179a40246dfc5df9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218809/commits/85ed14815e71e6860ab2270a2e95e996f0d81f17
 X-GitHub-Login: Sebastiaan-Alvarez-Rodriguez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.0-61...7.1.0-62
-(cherry picked from commit 6ab66c744ffaf54951a2054f20501fc312a8d02e)
 ---
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/openssh/default.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 5adb53b401c6..0c8a861e9d04 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -47,13 +47,13 @@ in
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index f9ad037d55da..426e6bcca7ef 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -13,7 +13,16 @@ in
+       hash = "sha256-GfhQCcfj4jeH8CNvuxV4OSq01L+fjsX+a8HNfov90og=";
+     };
  
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "7.1.0-61";
-+  version = "7.1.0-62";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = version;
--    hash = "sha256-g7WeqPpPd1gceU+s+vRDpb41IX1lzpiqh3cAYeFdUlg=";
-+    hash = "sha256-K74BWxGTpkaE+KBrdOCVd+m/2MJP6YUkB2CFh/YEHyI=";
+-    extraPatches = [ ./ssh-keysign-8.5.patch ];
++    extraPatches = [
++      ./ssh-keysign-8.5.patch
++
++      (fetchpatch {
++        name = "CVE-2023-25136.patch";
++        url = "https://ftp.openbsd.org/pub/OpenBSD/patches/7.2/common/017_sshd.patch.sig";
++        stripLen = 1;
++        hash = "sha256-ol/YXXb2gJNBfvg9JKmIEdwGK8RaDfW53aKKT6HU++M=";
++      })
++    ];
+     extraMeta.maintainers = with lib.maintainers; [ das_j ];
    };
  
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+@@ -37,6 +46,13 @@ in
+         stripLen = 1;
+         sha256 = "sha256-p3CmMqTgrqFZUo4ZuqaPLczAhjmPufkCvptVW5dI+MI=";
+       })
++
++      (fetchpatch {
++        name = "CVE-2023-25136.patch";
++        url = "https://ftp.openbsd.org/pub/OpenBSD/patches/7.2/common/017_sshd.patch.sig";
++        stripLen = 1;
++        hash = "sha256-ol/YXXb2gJNBfvg9JKmIEdwGK8RaDfW53aKKT6HU++M=";
++      })
+     ];
+ 
+     extraNativeBuildInputs = [ autoreconfHook ];
