@@ -1,30 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vt-cli: add mainProgram
-Date: Tue, 28 Feb 2023 13:18:50 +0000
-Message-ID: <218805.patch.6ef8111cc762@nixpkgs.nixlore.dev>
-In-Reply-To: <218805@nixpkgs.nixlore.dev>
-References: <218805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: remove unused code
+Date: Tue, 28 Feb 2023 13:19:07 +0000
+Message-ID: <218802.r1317568467@nixpkgs.nixlore.dev>
+In-Reply-To: <218802@nixpkgs.nixlore.dev>
+References: <218802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218805/commits/6ef8111cc762e85ccc2a5fb57529fab1837f88bf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218802#pullrequestreview-1317568467
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/vt-cli/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Changes requested.
 
-diff --git a/pkgs/tools/security/vt-cli/default.nix b/pkgs/tools/security/vt-cli/default.nix
-index 26338528758a..3a549d7e6f1a 100644
---- a/pkgs/tools/security/vt-cli/default.nix
-+++ b/pkgs/tools/security/vt-cli/default.nix
-@@ -27,6 +27,7 @@ buildGoModule rec {
-     homepage = "https://github.com/VirusTotal/vt-cli";
-     changelog = "https://github.com/VirusTotal/vt-cli/releases/tag/${version}";
-     license = licenses.asl20;
-+    mainProgram = "vt";
-     maintainers = with maintainers; [ dit7ya ];
-   };
- }
+Please wait until #218355 has been in channels for a week so we can do a clean revert if necessary.
