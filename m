@@ -1,19 +1,15 @@
-From: "danth" <danth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coreboot-configurator: 2022-08-22 -> 2023-01-17, use pkexec instead of sudo.
-Date: Tue, 28 Feb 2023 08:52:46 +0000
-Message-ID: <217842.r1317047996@nixpkgs.nixlore.dev>
-In-Reply-To: <217842@nixpkgs.nixlore.dev>
-References: <217842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: unstable-2023-02-13 -> unstable-2023-02-22
+Date: Tue, 28 Feb 2023 09:43:20 +0000
+Message-ID: <217990.merged.1677577400@nixpkgs.nixlore.dev>
+In-Reply-To: <217990@nixpkgs.nixlore.dev>
+References: <217990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217842#pullrequestreview-1317047996
-X-GitHub-Login: danth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217990
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me!
-
-Reviewed-by: danth <danth@users.noreply.github.com>
+Merged into master as be9dae49504ccff704f89efad739abe56b6e612d.
