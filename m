@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flaresolverr: init at 3.0.2
-Date: Tue, 28 Feb 2023 09:45:20 +0000
-Message-ID: <214563.c1447870853@nixpkgs.nixlore.dev>
-In-Reply-To: <214563@nixpkgs.nixlore.dev>
-References: <214563@nixpkgs.nixlore.dev>
+Date: Tue, 28 Feb 2023 09:52:20 +0000
+Message-ID: <214563.rc1119814015@nixpkgs.nixlore.dev>
+In-Reply-To: <214563.patch.4f755346aa67@nixpkgs.nixlore.dev>
+References: <214563@nixpkgs.nixlore.dev> <214563.patch.4f755346aa67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214563#issuecomment-1447870853
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214563#discussion_r1119814015
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/servers/flaresolverr/default.nix b/pkgs/servers/flaresolverr/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Proxy server to bypass Cloudflare protection";
+> +    homepage = "https://github.com/FlareSolverr/FlareSolverr";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ julienmalka ];
+> +    platforms = [ "x86_64-linux" ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1882
+this seems to support at least `*-linux` for `*` reasonable (i.e. i686, x86_64, armv7, aarch64)?
