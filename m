@@ -1,36 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
-Date: Tue, 28 Feb 2023 01:36:32 +0000
-Message-ID: <218265.rc1119487327@nixpkgs.nixlore.dev>
-In-Reply-To: <218265.patch.ac64f07f9c8b@nixpkgs.nixlore.dev>
-References: <218265@nixpkgs.nixlore.dev> <218265.patch.ac64f07f9c8b@nixpkgs.nixlore.dev>
+Date: Tue, 28 Feb 2023 01:37:01 +0000
+Message-ID: <218265.rc1119487621@nixpkgs.nixlore.dev>
+In-Reply-To: <218265.rc1117935145@nixpkgs.nixlore.dev>
+References: <218265@nixpkgs.nixlore.dev> <218265.rc1117935145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1119487327
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1119487621
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/flags.nix b/pkgs/development/compilers/cudatoolkit/flags.nix
-> @@ -102,38 +88,79 @@ let
+> diff --git a/pkgs/development/libraries/science/math/nccl/default.nix b/pkgs/development/libraries/science/math/nccl/default.nix
+> @@ -17,16 +15,25 @@ stdenv.mkDerivation rec {
 > [...]
-> +  inherit formatCapabilities;
-> +
-> +  # cudaArchNameToVersions :: String => String
-> +  inherit cudaArchNameToVersions;
-> +
-> +  # cudaComputeCapabilityToName :: String => String
-> +  inherit cudaComputeCapabilityToName;
-> +} // formatCapabilities {
+> -  buildInputs = [ cudatoolkit ];
+> +  buildInputs = [
+> +    cuda_cudart
+> +  ];
+>  
+>    preConfigure = ''
+>      patchShebangs src/collectives/device/gen_rules.sh
+> +    export NVCC_APPEND_FLAGS+=' --compiler-bindir=${cudatoolkit.cc}/bin'
 
-I'm thinking about actually moving this call over to `extension.nix`.
-And moving the functions and name->capability maps one level up into `cudaPackages`
-
-S.t. we'd have
-
-- `cudaPackages.formatCapabilities :: List Capability -> { ... }`
-- `cudaPackages.cudaArchNameToVersion :: String => String`
-- ...
-- `cudaPackages.cudaFlags.archNames`
-- ...and maybe then we can rename the formatted `cudaCapabilities` `cudaPackages.cudaFlags.capabilities`
+might be worth adding a comment? this is quite subtle
