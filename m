@@ -1,31 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ofek-ts" <ofek-ts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocm-cmake: 5.4.2 -> 5.4.3
-Date: Tue, 28 Feb 2023 09:51:16 +0000
-Message-ID: <218774.patch.dbfe0825c7d0@nixpkgs.nixlore.dev>
-In-Reply-To: <218774@nixpkgs.nixlore.dev>
-References: <218774@nixpkgs.nixlore.dev>
+Subject: Re: Akeyless CLI package
+Date: Tue, 28 Feb 2023 09:57:07 +0000
+Message-ID: <218588.c1447886729@nixpkgs.nixlore.dev>
+In-Reply-To: <218588@nixpkgs.nixlore.dev>
+References: <218588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218774/commits/dbfe0825c7d0659a6124f38e59eb2b321ffb361c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218588#issuecomment-1447886729
+X-GitHub-Login: ofek-ts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/rocm-cmake/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I have created this nix package, maybe it will help:
+```
+{ nixpkgs ? import <nixpkgs> {} }:
 
-diff --git a/pkgs/development/tools/build-managers/rocm-cmake/default.nix b/pkgs/development/tools/build-managers/rocm-cmake/default.nix
-index aa49b956edc8..1d7f2cc38997 100644
---- a/pkgs/development/tools/build-managers/rocm-cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/rocm-cmake/default.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rocm-cmake";
--  version = "5.4.2";
-+  version = "5.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "RadeonOpenCompute";
+let
+  version = "latest";
+  sha256 = "03x792gqgxfsiyd7m03p2hbdm4qnf4y6pdxr40qz5zf7a4rvmz58";
+  src = nixpkgs.fetchurl {
+    url = "https://akeyless-cli.s3.us-east-2.amazonaws.com/cli/${version}/production/cli-linux-amd64";
+    sha256 = sha256;
+  };
+in
+nixpkgs.stdenv.mkDerivation {
+  name = "akeyless-cli-${version}";
+  src = src;
+  phases = [ "installPhase" ];
+  installPhase = ''
+    mkdir -p $out/bin
+    install -m755 ${src} $out/bin/akeyless
+  '';
+}
+```
+But it doesn't really track anything to its source, it just adds the binary
