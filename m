@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: 6.0.20 -> 6.0.22
-Date: Tue, 28 Feb 2023 03:01:13 +0000
-Message-ID: <218593.merged.1677553273@nixpkgs.nixlore.dev>
-In-Reply-To: <218593@nixpkgs.nixlore.dev>
-References: <218593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] zotero: 6.0.20 -> 6.0.22
+Date: Tue, 28 Feb 2023 03:01:48 +0000
+Message-ID: <218729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218593
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218729
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bee00c5234064686f20bd6a39fa394489c4cfda.
+Bot-based backport to `release-22.11`, triggered by a label in #218593.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218729
+base-commit: b26d52c9feb6476580016e78935cbf96eb3e2115
