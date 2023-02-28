@@ -1,17 +1,19 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix editorconfig action
-Date: Tue, 28 Feb 2023 19:39:06 +0000
-Message-ID: <218853.c1448754107@nixpkgs.nixlore.dev>
-In-Reply-To: <218853@nixpkgs.nixlore.dev>
-References: <218853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lalrpop: init at 0.20.0
+Date: Tue, 28 Feb 2023 19:39:25 +0000
+Message-ID: <218844.c1448754494@nixpkgs.nixlore.dev>
+In-Reply-To: <218844@nixpkgs.nixlore.dev>
+References: <218844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218853#issuecomment-1448754107
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218844#issuecomment-1448754494
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is the "right" solution for now: https://github.com/NixOS/nixpkgs/pull/218858
+Result of `nixpkgs-review pr 218844` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We can chase the actual issue upstream (namely, `~/.nix-profile/bin` not existing in `$PATH`).
+  1 package built:
+
+- lalrpop
