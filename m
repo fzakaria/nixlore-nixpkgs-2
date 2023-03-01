@@ -1,27 +1,42 @@
-From: "henrirosten" <henrirosten@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjxl: 0.7.0 -> 0.8.1
-Date: Wed, 01 Mar 2023 06:35:49 +0000
-Message-ID: <217986.rc1121218173@nixpkgs.nixlore.dev>
-In-Reply-To: <217986.rc1120633319@nixpkgs.nixlore.dev>
-References: <217986@nixpkgs.nixlore.dev> <217986.rc1120633319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb: Split into tbb_2020_3 and tbb_2021_8
+Date: Wed, 01 Mar 2023 06:40:47 +0000
+Message-ID: <217585.rc1121222227@nixpkgs.nixlore.dev>
+In-Reply-To: <217585.patch.cc541cb750a3@nixpkgs.nixlore.dev>
+References: <217585@nixpkgs.nixlore.dev> <217585.patch.cc541cb750a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217986#discussion_r1121218173
-X-GitHub-Login: henrirosten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217585#discussion_r1121222227
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libjxl/default.nix b/pkgs/development/libraries/libjxl/default.nix
-> @@ -21,28 +21,19 @@
+> diff --git a/pkgs/development/libraries/tbb/default.nix b/pkgs/development/libraries/tbb/default.nix
+> @@ -1,91 +1,53 @@
 > [...]
->    outputs = [ "out" "dev" ];
->  
->    src = fetchFromGitHub {
->      owner = "libjxl";
->      repo = "libjxl";
->      rev = "v${version}";
-> -    sha256 = "sha256-9DBLQ/gMyy2ZUm7PCWYJ7XOzkgQM0cAewJZzMNo8UPs=";
-> +    sha256 = "sha256-WWuvUTMrlR6ePbEs01ulLnuMiUqGrh4qELWFh0QMaGU=";
+> -    (fetchurl {
+> -      name = "aarch64-darwin.patch";
+> -      url = "https://github.com/oneapi-src/oneTBB/pull/258/commits/86f6dcdc17a8f5ef2382faaef860cfa5243984fe.patch";
+> -      sha256 = "sha256-JXqrFPCb3q1vfxk752tQu7HhApCB4YH2LoVnGRwmspk=";
+> +    # Fix/suppress warnings on gcc12.1 from https://github.com/oneapi-src/oneTBB/pull/866
+> +    (fetchpatch {
+> +      url = "https://patch-diff.githubusercontent.com/raw/oneapi-src/oneTBB/pull/866.patch";
+> +      hash = "sha256-zT+tRPnPVGUqKvob0RWjASRm4bPYYLtaaqTzA4EdU/8=";
 
-Fixed in [6e579a856509bb30af20e78bcf5a6fe0712729d](https://github.com/NixOS/nixpkgs/commit/66e579a856509bb30af20e78bcf5a6fe0712729d)
+Could it be that you used hash from the wrong version of the patch? If failed to fetch for me. I had to change the hash locally as:
+
+```diff
+--- a/pkgs/development/libraries/tbb/default.nix
++++ b/pkgs/development/libraries/tbb/default.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+     # Fix/suppress warnings on gcc12.1 from https://github.com/oneapi-src/oneTBB/pull/866
+     (fetchpatch {
+       url = "https://patch-diff.githubusercontent.com/raw/oneapi-src/oneTBB/pull/866.patch";
+-      hash = "sha256-zT+tRPnPVGUqKvob0RWjASRm4bPYYLtaaqTzA4EdU/8=";
++      hash = "sha256-e44Yv84Hfl5xoxWWTnLJLSGeNA1RBbah4/L43gPLS+c=";
+     })
+   ];
+```
+
+If you still have previous patch locally try to compare what changed if it's an expected difference.
