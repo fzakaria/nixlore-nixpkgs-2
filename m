@@ -1,106 +1,80 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] clevis: 18 -> 19
-Date: Wed, 01 Mar 2023 22:32:13 +0000
-Message-ID: <219067.patch.36c9dc57b5ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tang: 7 -> 12
+Date: Wed, 01 Mar 2023 22:32:14 +0000
+Message-ID: <219067.patch.3ddfa29f5108@nixpkgs.nixlore.dev>
 In-Reply-To: <219067@nixpkgs.nixlore.dev>
 References: <219067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219067/commits/36c9dc57b5efeaba48bc6d52110861d15bbfcf23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219067/commits/3ddfa29f5108a75aa47ba320db25b3830dc51f49
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/latchset/clevis/compare/refs/tags/v18...v19
-
-Changelog: https://github.com/latchset/clevis/releases/tag/v19
+Changelogs:
+https://github.com/latchset/tang/releases/tag/v12
+https://github.com/latchset/tang/releases/tag/v11
+https://github.com/latchset/tang/releases/tag/v10
+https://github.com/latchset/tang/releases/tag/v9
+https://github.com/latchset/tang/releases/tag/v8
 ---
- pkgs/tools/security/clevis/default.nix | 57 +++++++++++++++-----------
- 1 file changed, 33 insertions(+), 24 deletions(-)
+ pkgs/servers/tang/default.nix          | 43 +++++++++++++++++++-------
+ pkgs/tools/security/clevis/default.nix |  8 ++---
+ 2 files changed, 35 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/tools/security/clevis/default.nix b/pkgs/tools/security/clevis/default.nix
-index d1d41365b870..af803a92247b 100644
---- a/pkgs/tools/security/clevis/default.nix
-+++ b/pkgs/tools/security/clevis/default.nix
-@@ -1,43 +1,34 @@
- { lib
- , stdenv
--, fetchFromGitHub
--, fetchurl
--, meson
--, ninja
--, pkg-config
- , asciidoc
--, makeWrapper
--, jansson
--, jose
-+, coreutils
- , cryptsetup
- , curl
+diff --git a/pkgs/servers/tang/default.nix b/pkgs/servers/tang/default.nix
+index 8c5a64f22955..fdcadc4bb28d 100644
+--- a/pkgs/servers/tang/default.nix
++++ b/pkgs/servers/tang/default.nix
+@@ -1,31 +1,50 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, asciidoc
+-, jansson, jose, http-parser, systemd
++{ lib
++, stdenv
 +, fetchFromGitHub
-+, gnugrep
-+, gnused
++, pkg-config
++, asciidoc
 +, jansson
 +, jose
- , libpwquality
- , luksmeta
--, coreutils
-+, makeWrapper
++, http-parser
++, systemd
 +, meson
 +, ninja
-+, pkg-config
- , tpm2-tools
--, gnugrep
--, gnused
  }:
  
  stdenv.mkDerivation rec {
-   pname = "clevis";
--  version = "18";
-+  version = "19";
+   pname = "tang";
+-  version = "7";
++  version = "12";
  
    src = fetchFromGitHub {
      owner = "latchset";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-m1UhyjD5ydSgCTBu6sECLlxFx0rnQxFnBA7frbdUqU8=";
-+    hash = "sha256-3J3ti/jRiv+p3eVvJD7u0ko28rPd8Gte0mCJaVaqyOs=";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0y5w1jrq5djh9gpy2r98ja7676nfxss17s1dk7jvgblsijx9qsd7";
++    repo = "tang";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-wfZFOJrVzjtysh0VKdw5O+DJybYkV9bYJNnaku6YctE=";
    };
  
--  patches = [
--    # sss: use BN_set_word(x, 0) instead of BN_zero(), fixes build issue with different versions of openssl
--    (fetchurl {
--      url = "https://github.com/latchset/clevis/commit/ee1dfedb9baca107e66a0fec76693c9d479dcfd9.patch";
--      sha256 = "sha256-GeklrWWlAMALDLdnn6+0Bi0l+bXrIbYkgIyI94WEybM=";
--    })
--  ];
--
-   postPatch = ''
-     for f in $(find src/ -type f); do
-       grep -q "/bin/cat" "$f" && substituteInPlace "$f" \
-@@ -51,10 +42,28 @@ stdenv.mkDerivation rec {
-       --prefix PATH ':' "${lib.makeBinPath [tpm2-tools jose cryptsetup libpwquality luksmeta gnugrep gnused coreutils]}:${placeholder "out"}/bin"
-   '';
- 
--  nativeBuildInputs = [ meson ninja pkg-config asciidoc makeWrapper ];
--  buildInputs = [ jansson jose cryptsetup curl libpwquality luksmeta tpm2-tools ];
+-  configureFlags = [
+-    "--localstatedir=/var"
+-    "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
 +  nativeBuildInputs = [
++    asciidoc
 +    meson
 +    ninja
 +    pkg-config
-+    asciidoc
-+    makeWrapper
-+  ];
-+
+   ];
+ 
+-  nativeBuildInputs = [ autoreconfHook pkg-config asciidoc ];
+-  buildInputs = [ jansson jose http-parser systemd ];
 +  buildInputs = [
 +    jansson
 +    jose
-+    cryptsetup
-+    curl
-+    libpwquality
-+    luksmeta
-+    tpm2-tools
++    http-parser
++    systemd
 +  ];
  
 -  outputs = [ "out" "man" ];
@@ -109,5 +83,37 @@ index d1d41365b870..af803a92247b 100644
 +    "man"
 +  ];
  
-   meta = with lib; {
-     description = "Automated Encryption Framework";
+   meta = {
+     description = "Server for binding data to network presence";
+     homepage = "https://github.com/latchset/tang";
++    changelog = "https://github.com/latchset/tang/releases/tag/v${version}";
+     maintainers = with lib.maintainers; [ fpletz ];
+     license = lib.licenses.gpl3Plus;
+   };
+diff --git a/pkgs/tools/security/clevis/default.nix b/pkgs/tools/security/clevis/default.nix
+index af803a92247b..0498f0599052 100644
+--- a/pkgs/tools/security/clevis/default.nix
++++ b/pkgs/tools/security/clevis/default.nix
+@@ -43,18 +43,18 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = [
++    asciidoc
++    makeWrapper
+     meson
+     ninja
+     pkg-config
+-    asciidoc
+-    makeWrapper
+   ];
+ 
+   buildInputs = [
+-    jansson
+-    jose
+     cryptsetup
+     curl
++    jansson
++    jose
+     libpwquality
+     luksmeta
+     tpm2-tools
