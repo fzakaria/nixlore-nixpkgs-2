@@ -1,39 +1,29 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tbb: Split into tbb_2020_3 and tbb_2021_8
-Date: Wed, 01 Mar 2023 07:24:38 +0000
-Message-ID: <217585.rc1121263334@nixpkgs.nixlore.dev>
-In-Reply-To: <217585.rc1121214533@nixpkgs.nixlore.dev>
-References: <217585@nixpkgs.nixlore.dev> <217585.rc1121214533@nixpkgs.nixlore.dev>
+Date: Wed, 01 Mar 2023 07:29:33 +0000
+Message-ID: <217585.rc1121268270@nixpkgs.nixlore.dev>
+In-Reply-To: <217585.rc1121222227@nixpkgs.nixlore.dev>
+References: <217585@nixpkgs.nixlore.dev> <217585.rc1121222227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217585#discussion_r1121263334
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217585#discussion_r1121268270
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tbb/2020_3.nix b/pkgs/development/libraries/tbb/2020_3.nix
-> @@ -0,0 +1,104 @@
+> diff --git a/pkgs/development/libraries/tbb/default.nix b/pkgs/development/libraries/tbb/default.nix
+> @@ -1,91 +1,53 @@
 > [...]
-> +      expressing parallelism in a C++ program. It is a library that helps you
-> +      take advantage of multi-core processor performance without having to be a
-> +      threading expert. Intel TBB is not just a threads-replacement library. It
-> +      represents a higher-level, task-based parallelism that abstracts platform
-> +      details and threading mechanisms for scalability and performance.
-> +    '';
-> +    platforms = platforms.unix;
-> +    maintainers = with maintainers; [ thoughtpolice tmarkus ];
+> -    (fetchurl {
+> -      name = "aarch64-darwin.patch";
+> -      url = "https://github.com/oneapi-src/oneTBB/pull/258/commits/86f6dcdc17a8f5ef2382faaef860cfa5243984fe.patch";
+> -      sha256 = "sha256-JXqrFPCb3q1vfxk752tQu7HhApCB4YH2LoVnGRwmspk=";
+> +    # Fix/suppress warnings on gcc12.1 from https://github.com/oneapi-src/oneTBB/pull/866
+> +    (fetchpatch {
+> +      url = "https://patch-diff.githubusercontent.com/raw/oneapi-src/oneTBB/pull/866.patch";
+> +      hash = "sha256-zT+tRPnPVGUqKvob0RWjASRm4bPYYLtaaqTzA4EdU/8=";
 
-> this was suggested by @SuperSandro2000 in
-https://github.com/NixOS/nixpkgs/pull/214762#discussion_r1111990017
+I also get that hash now.
 
-The suggestion makes sense for 2021.8 as it uses `cmake` in it's `nativeBuildInputs`. One of it's non-trivial side-effects is to import `setup-hook.sh` into every builder that uses it: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L128-L131. There it enables parallelism by default:
-
-```bash
-    if ! [[ -v enableParallelBuilding ]]; then
-        enableParallelBuilding=1
-        echo "cmake: enabled parallel building"
-    fi
-```
-
-But `2020.3` does not use `cmake` and uses plain `make`. I think it's still needed for `2020.3`.
+I guess the only change i made is to use `hash =` instead of `sha256 =`, but that shouldn't make a difference?
