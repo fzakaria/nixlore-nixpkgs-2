@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/x11: default to the modesetting driver
-Date: Wed, 01 Mar 2023 08:43:41 +0000
-Message-ID: <218437.r1319295737@nixpkgs.nixlore.dev>
-In-Reply-To: <218437@nixpkgs.nixlore.dev>
-References: <218437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgee: clean up
+Date: Wed, 01 Mar 2023 09:13:47 +0000
+Message-ID: <218130.merged.1677662027@nixpkgs.nixlore.dev>
+In-Reply-To: <218130@nixpkgs.nixlore.dev>
+References: <218130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218437#pullrequestreview-1319295737
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218130
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as 4b577494fd9c74a3fdca082bdd2f9445fb04a49c.
