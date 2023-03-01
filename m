@@ -1,15 +1,24 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.470 -> 0.473
-Date: Wed, 01 Mar 2023 12:35:54 +0000
-Message-ID: <218978.merged.1677674154@nixpkgs.nixlore.dev>
-In-Reply-To: <218978@nixpkgs.nixlore.dev>
-References: <218978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins: init catppuccin theme at e2561de
+Date: Wed, 01 Mar 2023 12:38:18 +0000
+Message-ID: <218877.rc1121655807@nixpkgs.nixlore.dev>
+In-Reply-To: <218877.rc1121647768@nixpkgs.nixlore.dev>
+References: <218877@nixpkgs.nixlore.dev> <218877.rc1121647768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218978
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218877#discussion_r1121655807
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4d99c0a794cb460343349a664860a53621a0ca8.
+> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+> @@ -90,6 +90,27 @@ in rec {
+>      };
+>    };
+>  
+> +  catppuccin = mkTmuxPlugin {
+> +    pluginName = "catppuccin";
+> +    version = "e2561de";
+
+Ah nice. Done, thanks!
