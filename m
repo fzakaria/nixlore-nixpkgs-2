@@ -1,23 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pygame: fix build by pinning SDL2 to 2.24.2
-Date: Wed, 01 Mar 2023 10:44:52 +0000
-Message-ID: <218824.rc1121506759@nixpkgs.nixlore.dev>
-In-Reply-To: <218824.patch.9550048bffe9@nixpkgs.nixlore.dev>
-References: <218824@nixpkgs.nixlore.dev> <218824.patch.9550048bffe9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.myst-parser: 0.18.1 -> 0.19.0
+Date: Wed, 01 Mar 2023 10:47:44 +0000
+Message-ID: <218964.rc1121510593@nixpkgs.nixlore.dev>
+In-Reply-To: <218964.patch.b87e0810c7be@nixpkgs.nixlore.dev>
+References: <218964@nixpkgs.nixlore.dev> <218964.patch.b87e0810c7be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218824#discussion_r1121506759
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218964#discussion_r1121510593
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -8123,6 +8123,7 @@ self: super: with self; {
+> diff --git a/pkgs/development/python-modules/myst-parser/default.nix b/pkgs/development/python-modules/myst-parser/default.nix
+> @@ -28,7 +28,7 @@ buildPythonPackage rec {
+>      owner = "executablebooks";
+>      repo = pname;
+>      rev = "refs/tags/v${version}";
+> -    sha256 = "sha256-wgRZwafAF05LtwjH6SVKzsY7bKeZ6lUlM3dB5PdOn1E=";
+> +    sha256 = "sha256-5l22iEteXNcgyW8Qq7MTZeHfN8CvledBPq7dZiytPkw=";
+>    };
 >  
->    pygame = callPackage ../development/python-modules/pygame {
->      inherit (pkgs.darwin.apple_sdk.frameworks) AppKit;
-> +    SDL2 = pkgs.SDL2_2_24;
->      SDL2_image = pkgs.SDL2_image_2_0_5;
+>    postPatch = ''
 
-Same with SDL2_image here
+Would you mind removing these `substituteInPlace`? since it's no longer needed
