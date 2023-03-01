@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] syncthingtray: 1.3.1 -> 1.3.2
-Date: Wed, 01 Mar 2023 16:51:23 +0000
-Message-ID: <209062.rc1122046422@nixpkgs.nixlore.dev>
-In-Reply-To: <209062.rc1061904834@nixpkgs.nixlore.dev>
-References: <209062@nixpkgs.nixlore.dev> <209062.rc1061904834@nixpkgs.nixlore.dev>
+Date: Wed, 01 Mar 2023 16:52:22 +0000
+Message-ID: <209062.rc1122047878@nixpkgs.nixlore.dev>
+In-Reply-To: <209062.rc1061904309@nixpkgs.nixlore.dev>
+References: <209062@nixpkgs.nixlore.dev> <209062.rc1061904309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209062#discussion_r1122046422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209062#discussion_r1122047878
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
 > @@ -19,30 +19,24 @@
->  , kioPluginSupport ? true
->  , plasmoidSupport  ? true
->  , systemdSupport ? true
-> +# It is possible to set via this option the exec path that is found in the
-> +# generated `~/.config/autostart/syncthingtray.desktop` file. See
-> +# https://github.com/NixOS/nixpkgs/issues/199596#issuecomment-1310136382 If you
-> +# use home-manager for example, you might need to change this path.
-> +, autostartExecPath ? "/run/current-system/sw/bin/syncthingtray"
+> [...]
+> -  patches = [
+> -    # Fix Exec= path in runtime-generated
+> -    # ~/.config/autostart/syncthingtray.desktop file - this is required because
+> -    # we are wrapping the executable. We can't use `substituteAll` because we
+> -    # can't use `${placeholder "out"}` because that will produce the $out of
+> -    # the patch derivation itself, and not of syncthing's "out" placeholder.
+> -    # Hence we use a C definition with NIX_CFLAGS_COMPILE
+> -    ./use-nix-path-in-autostart.patch
 
-> Doesn't it support relative path (`syncthingtray`) in the desktop file? I was under the impression that was preferred, because it avoids bitrot and doesn't require hardcoding anything.
+> Patch gets unreferenced but not remoed from nixpkgs?
 
-I'm working now with upstream on making it automatically detect the path of the `syncthingtray`, in case it is wrapped. However, I still think that using this path - `/run/current-system/...` is better, since it doesn't change when your update your system.
+Thanks for catching that! Removed it.
