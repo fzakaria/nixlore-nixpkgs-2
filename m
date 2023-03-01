@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gitea/forgejo: create static gzip and brotli files
-Date: Wed, 01 Mar 2023 10:31:21 +0000
-Message-ID: <218171.rc1121489065@nixpkgs.nixlore.dev>
-In-Reply-To: <218171.patch.f01862e271ca@nixpkgs.nixlore.dev>
-References: <218171@nixpkgs.nixlore.dev> <218171.patch.f01862e271ca@nixpkgs.nixlore.dev>
+Date: Wed, 01 Mar 2023 10:40:21 +0000
+Message-ID: <218171.rc1121501074@nixpkgs.nixlore.dev>
+In-Reply-To: <218171.rc1121489065@nixpkgs.nixlore.dev>
+References: <218171@nixpkgs.nixlore.dev> <218171.rc1121489065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218171#discussion_r1121489065
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218171#discussion_r1121501074
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      brotli --best -f $file -o $file.br
 > +    done
 
-This can take a good 5 minutes to run and if the settings in nginx are disabled it is a complete waste of time. Can we move this into passthru and make the gitea nixos module pick it, if one of the recommneded settings is on?
-
-/cc @Ma27
+Add option `withStatic`?
