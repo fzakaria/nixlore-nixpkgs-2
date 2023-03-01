@@ -1,38 +1,117 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lustre-v6: rename from ocamlPackages.lustre-v6
-Date: Wed, 01 Mar 2023 21:16:02 +0000
-Message-ID: <219052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lustre-v6: rename from ocamlPackages.lustre-v6
+Date: Wed, 01 Mar 2023 21:16:03 +0000
+Message-ID: <219052.patch.3a8586988dda@nixpkgs.nixlore.dev>
+In-Reply-To: <219052@nixpkgs.nixlore.dev>
+References: <219052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219052/commits/3a8586988dda2e6eacb3f471713cd62c39572e76
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219052
-base-commit: 147e433e8026737eb0152014a447d1ecbef2676d
+ .../compilers/lustre-v6/default.nix           | 28 +++++++++++++++++++
+ .../ocaml-modules/lustre-v6/default.nix       | 28 -------------------
+ pkgs/top-level/all-packages.nix               |  2 ++
+ pkgs/top-level/ocaml-packages.nix             |  2 --
+ 4 files changed, 30 insertions(+), 30 deletions(-)
+ create mode 100644 pkgs/development/compilers/lustre-v6/default.nix
+ delete mode 100644 pkgs/development/ocaml-modules/lustre-v6/default.nix
+
+diff --git a/pkgs/development/compilers/lustre-v6/default.nix b/pkgs/development/compilers/lustre-v6/default.nix
+new file mode 100644
+index 000000000000..146e14718a0f
+--- /dev/null
++++ b/pkgs/development/compilers/lustre-v6/default.nix
+@@ -0,0 +1,28 @@
++{ lib, ocamlPackages, fetchurl }:
++
++ocamlPackages.buildDunePackage rec {
++  pname = "lustre-v6";
++  version = "6.107.3";
++
++  minimalOCamlVersion = "4.12";
++
++  src = fetchurl {
++    url = "https://www-verimag.imag.fr/DIST-TOOLS/SYNCHRONE/pool/lustre-v6.v${version}.tgz";
++    hash = "sha256-z3cljDyxtotCGUIdYEzYu7fQd04RC3hhWpROcMh6Zng=";
++  };
++
++  propagatedBuildInputs = with ocamlPackages; [
++    extlib
++    lutils
++    rdbg
++    yaml
++  ];
++
++  meta = with lib; {
++    description = "Lustre V6 compiler";
++    homepage = "https://www-verimag.imag.fr/lustre-v6.html";
++    license = licenses.cecill21;
++    maintainers = with maintainers; [ delta wegank ];
++    mainProgram = "lv6";
++  };
++}
+diff --git a/pkgs/development/ocaml-modules/lustre-v6/default.nix b/pkgs/development/ocaml-modules/lustre-v6/default.nix
+deleted file mode 100644
+index 97084b913edb..000000000000
+--- a/pkgs/development/ocaml-modules/lustre-v6/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ lib, buildDunePackage, fetchurl, extlib, lutils, rdbg, yaml }:
+-
+-buildDunePackage rec {
+-  pname = "lustre-v6";
+-  version = "6.107.3";
+-
+-  minimalOCamlVersion = "4.12";
+-
+-  src = fetchurl {
+-    url = "https://www-verimag.imag.fr/DIST-TOOLS/SYNCHRONE/pool/lustre-v6.v${version}.tgz";
+-    hash = "sha256-z3cljDyxtotCGUIdYEzYu7fQd04RC3hhWpROcMh6Zng=";
+-  };
+-
+-  propagatedBuildInputs = [
+-    extlib
+-    lutils
+-    rdbg
+-    yaml
+-  ];
+-
+-  meta = with lib; {
+-    description = "Lustre V6 compiler";
+-    homepage = "https://www-verimag.imag.fr/lustre-v6.html";
+-    license = licenses.cecill21;
+-    maintainers = with maintainers; [ delta wegank ];
+-    mainProgram = "lv6";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a07b7d8e8e05..55841b296698 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15411,6 +15411,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+   };
+ 
++  lustre-v6 = callPackage ../development/compilers/lustre-v6 { };
++
+   manticore = callPackage ../development/compilers/manticore { };
+ 
+   marst = callPackage ../development/compilers/marst { };
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index b91c1ae009ba..6b5db6b0c4b3 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -775,8 +775,6 @@ let
+ 
+     lua-ml = callPackage ../development/ocaml-modules/lua-ml { };
+ 
+-    lustre-v6 = callPackage ../development/ocaml-modules/lustre-v6 { };
+-
+     lutils = callPackage ../development/ocaml-modules/lutils { };
+ 
+     luv = callPackage ../development/ocaml-modules/luv {
