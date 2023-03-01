@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-synapse: fix .well-known delegation of federated traffic
-Date: Mon, 27 Feb 2023 01:02:35 +0000
-Message-ID: <205225.merged.1677459755@nixpkgs.nixlore.dev>
-In-Reply-To: <205225@nixpkgs.nixlore.dev>
-References: <205225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jabref: 5.7 -> 5.9
+Date: Wed, 01 Mar 2023 12:28:43 +0000
+Message-ID: <205299.c1450070227@nixpkgs.nixlore.dev>
+In-Reply-To: <205299@nixpkgs.nixlore.dev>
+References: <205299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205225
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205299#issuecomment-1450070227
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbc988ba00cb04c69225606cf887371bab6a8e26.
+I patch the source to pin the snapshot versions. I don't know why but today jabref can't find some libs suddenly. I add them to LD_LIBRARY_PATH.
