@@ -1,30 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.dde-daemon: init at 5.14.122
-Date: Wed, 01 Mar 2023 03:21:38 +0000
-Message-ID: <217806.rc1121088523@nixpkgs.nixlore.dev>
-In-Reply-To: <217806.rc1118006293@nixpkgs.nixlore.dev>
-References: <217806@nixpkgs.nixlore.dev> <217806.rc1118006293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb: Split into tbb_2020_3 and tbb_2021_8
+Date: Wed, 01 Mar 2023 03:35:47 +0000
+Message-ID: <217585.rc1121096799@nixpkgs.nixlore.dev>
+In-Reply-To: <217585.rc1113938519@nixpkgs.nixlore.dev>
+References: <217585@nixpkgs.nixlore.dev> <217585.rc1113938519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217806#discussion_r1121088523
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217585#discussion_r1121096799
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-> @@ -12,6 +12,47 @@ let
+> diff --git a/pkgs/development/libraries/tbb/2021_8.nix b/pkgs/development/libraries/tbb/2021_8.nix
+> @@ -0,0 +1,58 @@
 > [...]
 > +
-> +    getPatchFrom = commonRp:
-> +      let
-> +        rpstr = s1: s2: " --replace \"${s1}\" \"${s2}\"";
-> +        # rpstr "t1" "t2" => " --replace \"t1\" \"t2\""
-> +        rpstrL = l: if lib.length l == 2 then rpstr (lib.head l) (lib.last l) else (throw "input must be a list of 2 string: [ s1 s2 ]");
-> +        # rpstrL [ "t1" "t2" ] => rpstr "t1" "t2"
-> +        rpfile = filePath: replaceLists:
+> +  nativeBuildInputs = [
+> +    cmake
+> +  ];
+> +
+> +  patches = [
+> +    # Fix musl build; vendored from https://github.com/oneapi-src/oneTBB/pull/899
+> +    ./musl.patch
 
-\> a bit faster
-\> nix
-
-Not convincing.
+Maybe the reason it was made as a file is that it's not yet merged and if so, the link will break. But we can update it then.
