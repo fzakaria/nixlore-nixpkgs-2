@@ -1,31 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plymouth: unstable-2021-10-18 -> unstable-2023-02-22
-Date: Wed, 01 Mar 2023 11:18:06 +0000
-Message-ID: <217728.rc1121549779@nixpkgs.nixlore.dev>
-In-Reply-To: <217728.rc1121023511@nixpkgs.nixlore.dev>
-References: <217728@nixpkgs.nixlore.dev> <217728.rc1121023511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome-icon-theme: fix cross
+Date: Wed, 01 Mar 2023 11:38:40 +0000
+Message-ID: <217754.c1449967193@nixpkgs.nixlore.dev>
+In-Reply-To: <217754@nixpkgs.nixlore.dev>
+References: <217754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217728#discussion_r1121549779
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217754#issuecomment-1449967193
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
-> @@ -19,30 +19,10 @@ let
-> [...]
-> -    ln -s $logo $out/share/plymouth/themes/spinner/watermark.png
-> -
-> -    # Logo for spinfinity theme
-> -    # See: https://gitlab.freedesktop.org/plymouth/plymouth/-/issues/106
-> -    mkdir -p $out/share/plymouth/themes/spinfinity
-> -    ln -s $logo $out/share/plymouth/themes/spinfinity/header-image.png
-> -  '';
-> -
+> I just wanted to say that rhe absence of dependences is not because it is an icon theme. The way it has been said in the comments may wrongly suggest that this is the reason.
 
-Is this not sufficient for stage-1?
-
-https://github.com/NixOS/nixpkgs/blob/54b1d155046952c41c79bb0a7da834f52effe3b4/nixos/modules/system/boot/plymouth.nix#L164
-
-Or if it is maybe keep the first five lines and have the rest of the symlinks in the derivation?
+Ah, I understand now. Thanks. I've removed the comment and the misleading description from my commit message.
