@@ -1,17 +1,29 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netdata-go-d-plugin: 0.50.0 -> 0.51.2 + expose
-Date: Wed, 01 Mar 2023 11:52:01 +0000
-Message-ID: <218980.c1449994041@nixpkgs.nixlore.dev>
-In-Reply-To: <218980@nixpkgs.nixlore.dev>
-References: <218980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gittyup: init at 1.2.2
+Date: Wed, 01 Mar 2023 11:59:49 +0000
+Message-ID: <218846.rc1121605663@nixpkgs.nixlore.dev>
+In-Reply-To: <218846.rc1121077900@nixpkgs.nixlore.dev>
+References: <218846@nixpkgs.nixlore.dev> <218846.rc1121077900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218980#issuecomment-1449994041
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218846#discussion_r1121605663
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally, this fixes the shebangs in libexec so that the cgroups plugin works. Should this go in a separate PR?
+> diff --git a/pkgs/applications/version-management/gittyup/default.nix b/pkgs/applications/version-management/gittyup/default.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +  };
+> +
+> +  cmakeFlags = [
+> +    "-DBUILD_SHARED_LIBS=OFF"
+> +    "-DUSE_SYSTEM_CMARK=ON"
+> +    "-DUSE_SYSTEM_GIT=ON"
+> +    "-DUSE_SYSTEM_HUNSPELL=ON"
+> +    # "-DUSE_SYSTEM_LIBGIT2=ON" # upstream uses its own fork of libgit2
 
-Also, I'm adding bash to buildInputs for this, but I assume that means it also replaces the nativeBuildInputs bash, thus breaking cross builds? Is there a better approach?
+When I said "commented", I was referring to the whole line.
+
+It makes few to no sense to comment a whole line of otherwise executable code - it looks like "I forgot to cleanup the debugging session".
