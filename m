@@ -1,21 +1,19 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openaiauth: init at 0.3.2
-Date: Wed, 01 Mar 2023 08:11:37 +0000
-Message-ID: <217725.r1319215398@nixpkgs.nixlore.dev>
-In-Reply-To: <217725@nixpkgs.nixlore.dev>
-References: <217725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb: Split into tbb_2020_3 and tbb_2021_8
+Date: Wed, 01 Mar 2023 08:13:56 +0000
+Message-ID: <217585.c1449533326@nixpkgs.nixlore.dev>
+In-Reply-To: <217585@nixpkgs.nixlore.dev>
+References: <217585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217725#pullrequestreview-1319215398
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217585#issuecomment-1449533326
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> They are identical to `i686-linux`, but they don't imply that you run it on a `i686-linux` system
 
-Please also reword your commits message to:
+@trofi what are you suggesting here?
 
-```
-python3Packages.openaiauth: init at 0.3.2
-```
+Should i build `pkgsi686Linux.tbb` instead of `tbb --system i686-linux` when testing if a package builds on i686-linux? What advantage does that have? (i'm on x86_64-linux)
