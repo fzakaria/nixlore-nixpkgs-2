@@ -1,51 +1,40 @@
-From: "x418" <x418@users.noreply.github.com>
+From: "CyborgPotato" <CyborgPotato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use old versions of terraform
-Date: Wed, 01 Mar 2023 18:05:17 +0000
-Message-ID: <218617.c1450622387@nixpkgs.nixlore.dev>
-In-Reply-To: <218617@nixpkgs.nixlore.dev>
-References: <218617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] godot: 4.0-rc1 -> 4.0-stable
+Date: Wed, 01 Mar 2023 18:07:34 +0000
+Message-ID: <219029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218617#issuecomment-1450622387
-X-GitHub-Login: x418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219029
+X-GitHub-Login: CyborgPotato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also don't know if there's any other way, but I quite like using flakes & have recently been using the following workflow to work with older versions of terraform.  I have a couple of rudimentary nix flake templates in my private repo that I bootstrapped following the nix flake tutorial. 
+###### Description of changes
 
-1. Found the revision of packages for terraform 1.0.8 using the excellent (_but what sadly appears to be unmaintained_) https://lazamar.co.uk/nix-versions/ and created the following rudimentary flake (pinned to `1.0.8` which is the version I use on a daily basis). 
+Updates godot to the stable release of godot 4!
 
-```
-{
-  description = "A flake for terraform pinned to specific version";
+###### Things done
 
-  inputs = {
-    nixpkgs.url = "nixpkgs"; # Resolves to github:NixOS/nixpkgs
-    # Helpers for system-specific outputs
-    flake-utils.url = "github:numtide/flake-utils";
-  };
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  outputs = { self, nixpkgs, flake-utils }:
-    flake-utils.lib.eachDefaultSystem (system:
-     # Fetched via https://lazamar.co.uk/nix-versions/?channel=nixpkgs-unstable&package=terraform
-      let oldPkgs = import (builtins.fetchTarball {
-                                url = "https://github.com/NixOS/nixpkgs/archive/2cdd608fab0af07647da29634627a42852a8c97f.tar.gz";
-                                sha256= "sha256:1szv364xr25yqlljrlclv8z2lm2n1qva56ad9vd02zcmn2pimdih";
-                            }) { inherit system;};
-      terraform_1_0_8 = oldPkgs.terraform;
-      pkgs = nixpkgs.legacyPackages.x86_64-linux;
-      in
-      {
-         devShell = pkgs.mkShell { buildInputs = [ terraform_1_0_8 pkgs.tflint pkgs.terraform-docs ]; };
-      });
-}
-```
-2. Added my private flake templates repo to the registry like so 
-`nix registry add myflakes github:x418/nix-flake-templates`
-3.  Then all I need to do after checking out a repo containing terraform modules is to run `nix flake init -t myflakes#terraform`. 
-4. Use .envrc & direnv to enable automatically use the flake (The flake template repo already has an `.envrc` file with a `use flake` line)
-
-So far, this is all I needed. But, I can imagine extending this to make it a bit more configurable with various version.
-
-Hope that helps
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219029
+base-commit: d2eff09f508dedafb907d8a8212f5fbc7da7ef75
