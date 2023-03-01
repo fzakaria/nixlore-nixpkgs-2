@@ -1,48 +1,17 @@
-From: "Trundle" <Trundle@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDotnetModule: add support for args with spaces in makeWrapperArgs
-Date: Wed, 01 Mar 2023 14:17:07 +0000
-Message-ID: <218991.c1450225754@nixpkgs.nixlore.dev>
-In-Reply-To: <218991@nixpkgs.nixlore.dev>
-References: <218991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newt: add darwin support
+Date: Wed, 01 Mar 2023 14:25:14 +0000
+Message-ID: <218963.r1319958037@nixpkgs.nixlore.dev>
+In-Reply-To: <218963@nixpkgs.nixlore.dev>
+References: <218963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218991#issuecomment-1450225754
-X-GitHub-Login: Trundle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218963#pullrequestreview-1319958037
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218991` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  30 packages built:
-
-- ArchiSteamFarm
-- BeatSaberModManager
-- alttpr-opentracker
-- baget
-- boogie
-- btcpayserver
-- btcpayserver-altcoins
-- denaro
-- depotdownloader
-- discordchatexporter-cli
-- eventstore
-- formula
-- galaxy-buds-client
-- inklecate
-- jackett
-- jellyfin
-- marksman
-- msbuild
-- nbxplorer
-- netcoredbg
-- omnisharp-roslyn
-- opentabletdriver
-- osu-lazer
-- pinta
-- ps3-disc-dumper
-- roslyn
-- ryujinx
-- scarab
-- wasabibackend
-- xivlauncher
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
