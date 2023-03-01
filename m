@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AlexMouton" <AlexMouton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.zipp: 3.11.0 -> 3.12.1
-Date: Tue, 28 Feb 2023 23:35:17 +0000
-Message-ID: <215331.closed.1677627317@nixpkgs.nixlore.dev>
-In-Reply-To: <215331@nixpkgs.nixlore.dev>
-References: <215331@nixpkgs.nixlore.dev>
+Subject: Re: Bun crashes immediately
+Date: Wed, 01 Mar 2023 05:16:22 +0000
+Message-ID: <215517.c1449364309@nixpkgs.nixlore.dev>
+In-Reply-To: <215517@nixpkgs.nixlore.dev>
+References: <215517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215331
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215517#issuecomment-1449364309
+X-GitHub-Login: AlexMouton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+fwiw I am getting this as well using nixos on an i5 using @kilianar example
+
+Thanks
+A
