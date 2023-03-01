@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.nix_2_14: init at 2.14.1
-Date: Wed, 01 Mar 2023 09:55:43 +0000
-Message-ID: <218889.c1449740784@nixpkgs.nixlore.dev>
-In-Reply-To: <218889@nixpkgs.nixlore.dev>
-References: <218889@nixpkgs.nixlore.dev>
+Subject: Re: Nsncd: 23.05 regression compared to 22.11
+Date: Wed, 01 Mar 2023 09:56:02 +0000
+Message-ID: <218813.c1449741620@nixpkgs.nixlore.dev>
+In-Reply-To: <218813@nixpkgs.nixlore.dev>
+References: <218813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218889#issuecomment-1449740784
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218813#issuecomment-1449741620
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we merge this without setting it as a default and than I will fix nix-eval-jobs and issue a new release?
+@sir4ur0n hmmh, we do have a `nixos/tests/sudo.nix` which does succeed, and we also have `nixos/tests/google-oslogin/default.nix` which does succeed, testing ssh over sudo.
+
+What is the user you ssh in as? Is oslogin enabled, or how does it work?
