@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_crystfel:_0.10.1_=E2=86=92_0.10.2?=
-Date: Wed, 01 Mar 2023 10:45:16 +0000
-Message-ID: <217982.merged.1677667516@nixpkgs.nixlore.dev>
-In-Reply-To: <217982@nixpkgs.nixlore.dev>
-References: <217982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plymouth: unstable-2021-10-18 -> unstable-2023-02-22
+Date: Wed, 01 Mar 2023 11:09:24 +0000
+Message-ID: <217728.rc1121539050@nixpkgs.nixlore.dev>
+In-Reply-To: <217728.rc1120996906@nixpkgs.nixlore.dev>
+References: <217728@nixpkgs.nixlore.dev> <217728.rc1120996906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217982
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217728#discussion_r1121539050
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b687a76e0e708f86ecf84ad3549ef0f5265cc45b.
+> diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
+> @@ -1,95 +1,93 @@
+> [...]
+> -    "--enable-drm"
+> -    "--enable-gtk"
+> -    "--enable-pango"
+> -    "--enable-systemd-integration"
+> -    "--enable-tracing"
+> -    "--localstatedir=/var"
+> +  mesonFlags = [
+>      "--sysconfdir=/etc"
+
+That is IMO more fragile than patch. New compile definitions can be introduced and we will not know about that until Plymouth breaks at runtime.
