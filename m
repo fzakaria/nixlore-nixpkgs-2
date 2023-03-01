@@ -1,26 +1,49 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] lisp-modules: replace with an implementation based on github:uthar/nix-cl
-Date: Wed, 01 Mar 2023 20:39:32 +0000
-Message-ID: <218870.c1450814556@nixpkgs.nixlore.dev>
-In-Reply-To: <218870@nixpkgs.nixlore.dev>
-References: <218870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pijul: 1.0.0-beta.2 -> 1.0.0-beta.4
+Date: Wed, 01 Mar 2023 20:40:11 +0000
+Message-ID: <218977.r1320589781@nixpkgs.nixlore.dev>
+In-Reply-To: <218977@nixpkgs.nixlore.dev>
+References: <218977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870#issuecomment-1450814556
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218977#pullrequestreview-1320589781
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Left to discuss:
+Approved.
 
-- [x] Flags is an array of strings
+Built, tested and works TY!
 
-- [x] patches = [] defaults to empty anyway
-       Yes, patches are empty by default, but it also appears in `args` which is merged into the final attrset. We want to `applyPatches` manually and set it to an empty list "afterwards"
- 
-- [x] checksummed vs latest
-      ~I would leave it as it is. It seems good enough. It's documented in `lisp.section.md`~
-      I implemented auto fetching if the latest quicklip distribution
-  
-- [x] Finish "Adding a new lisp" section
+```
+1 package built:
+pijul
+
+$ /nix/store/513i3g7cqxzy6a2smnika69qwy9rwbga-nix-2.13.3/bin/nix-shell /home/fabian/.cache/nixpkgs-review/pr-218977/shell.nix
+
+[nix-shell:~/.cache/nixpkgs-review/pr-218977]$ cd
+
+[nix-shell:~]$ cd Development/Open/pijul/
+
+[nix-shell:~/Development/Open/pijul]$ pijul pull
+Downloading changes [==================================>               ] 130/186                                                                 
+  Downloading changes [==================================>               ] 130/186                                                               
+             Applying [==================================================] 130/130                                                               
+   Completing changes [==================================================] 0/0                                                                 
+Outputting repository ↘                                                                                                                           
+
+There were conflicts:
+
+  - File has multiple names: "Cargo.lock"
+  - File has multiple names: "Cargo.lock"
+
+[nix-shell:~/Development/Open/pijul]$ rm Cargo.lock 
+
+[nix-shell:~/Development/Open/pijul]$ pijul pull
+Downloading changes [==================================================] 0/0                                                                   
+Nothing to pull
+
+  ```
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
