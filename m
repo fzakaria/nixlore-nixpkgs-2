@@ -1,38 +1,127 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "leiserfg" <leiserfg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vokoscreen-ng: 3.0.8 -> 3.5.0
-Date: Wed, 01 Mar 2023 22:46:42 +0000
-Message-ID: <219070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vokoscreen-ng: 3.0.8 -> 3.5.0
+Date: Wed, 01 Mar 2023 22:46:43 +0000
+Message-ID: <219070.patch.15f01878c843@nixpkgs.nixlore.dev>
+In-Reply-To: <219070@nixpkgs.nixlore.dev>
+References: <219070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219070/commits/15f01878c8433ee3b453d2df09c0bd82c9d28fee
 X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219070
-base-commit: 04031fdb823ca620ef797f73a70fb74cba5c9ac5
+ .../video/vokoscreen-ng/default.nix           | 17 +++++---
+ .../linux-support-installation-target.patch   | 40 -------------------
+ 2 files changed, 12 insertions(+), 45 deletions(-)
+ delete mode 100644 pkgs/applications/video/vokoscreen-ng/linux-support-installation-target.patch
+
+diff --git a/pkgs/applications/video/vokoscreen-ng/default.nix b/pkgs/applications/video/vokoscreen-ng/default.nix
+index 1e042461ebd2..ebc3e6f6096f 100644
+--- a/pkgs/applications/video/vokoscreen-ng/default.nix
++++ b/pkgs/applications/video/vokoscreen-ng/default.nix
+@@ -15,28 +15,30 @@
+ , gst-plugins-good
+ , gst-plugins-bad
+ , gst-plugins-ugly
++, wayland
++, wrapQtAppsHook
+ }:
+ mkDerivation rec {
+ 
+   pname = "vokoscreen-ng";
+-  version = "3.0.8";
++  version = "3.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "vkohaupt";
+     repo = "vokoscreenNG";
+     rev = version;
+-    sha256 = "1302663hyp2xxhaavhfky24a2p9gz23i3rykmrc6c1n23h24snri";
++    sha256 = "sha256-4VEIQj9/rSzXM5EQFt2I+cKKOM1URKlblf+6vlWEuO0=";
+   };
+ 
+   patches = [
+     # Adaptation of previously used https://github.com/City-busz/vokoscreenNG/commit/0a3784095ecca582f7eb09551ceb34c309d83637 patch
+     # used for 3.0.5 but incompatible at least since 3.0.8. The issue is addressed here https://github.com/vkohaupt/vokoscreenNG/issues/139
+-    ./linux-support-installation-target.patch
++    /* ./linux-support-installation-target.patch */
+   ];
+ 
+   qmakeFlags = [ "src/vokoscreenNG.pro" ];
+ 
+-  nativeBuildInputs = [ qttools pkg-config qmake ];
++  nativeBuildInputs = [ qttools pkg-config qmake wrapQtAppsHook ];
+   buildInputs = [
+     gstreamer
+     libX11
+@@ -44,7 +46,7 @@ mkDerivation rec {
+     qtbase
+     qtmultimedia
+     qtx11extras
+-
++    wayland
+     gst-plugins-base
+     gst-plugins-good
+     gst-plugins-bad
+@@ -57,7 +59,12 @@ mkDerivation rec {
+   '';
+ 
+   postInstall = ''
++    mkdir -p $out/bin $out/share/applications $out/share/icons
++    cp ./vokoscreenNG $out/bin/
++    cp ./src/applications/vokoscreenNG.desktop $out/share/applications/
++    cp ./src/applications/vokoscreenNG.png $out/share/icons/
+     qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
++    wrapQtApp $out/bin/vokoscreenNG
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/applications/video/vokoscreen-ng/linux-support-installation-target.patch b/pkgs/applications/video/vokoscreen-ng/linux-support-installation-target.patch
+deleted file mode 100644
+index 4f1b63c342d8..000000000000
+--- a/pkgs/applications/video/vokoscreen-ng/linux-support-installation-target.patch
++++ /dev/null
+@@ -1,40 +0,0 @@
+-Seulement dans b: patch.patch
+-Seulement dans b: ..rej
+-diff --color -ur a/src/vokoscreenNG.pro b/src/vokoscreenNG.pro
+---- a/src/vokoscreenNG.pro	2021-02-03 15:00:57.377401016 +0100
+-+++ b/src/vokoscreenNG.pro	2021-02-03 15:09:18.141905863 +0100
+-@@ -160,7 +160,32 @@
+- # systrayAlternative
+- include(systrayAlternative/systrayAlternative.pri)
+- 
+-+unix:!macx {
+-+  isEmpty(PREFIX) {
+-+    PREFIX = /usr/local
+-+  }
+-+  isEmpty(BINDIR) {
+-+    BINDIR = $$PREFIX/bin
+-+  }
+-+  isEmpty(DATADIR) {
+-+    DATADIR = $$PREFIX/share
+-+  }
+-+
+-+  target.path = $$BINDIR
+-+
+-+  icon.files = applications/vokoscreenNG.png
+-+  icon.path = $$DATADIR/icons/hicolor/256x256/apps/
+-+
+-+  desktop.files = applications/vokoscreenNG.desktop
+-+  desktop.path = $$DATADIR/applications/
+-+
+-+  appdata.files = applications/vokoscreenNG.appdata.xml
+-+  appdata.path = $$DATADIR/metainfo/
+-+
+-+  INSTALLS += target icon desktop appdata
+-+}
+- # ciscoOpenh264
+- win32:include(ciscoOpenh264/ciscoOpenh264.pri)
+- 
+--unix:include(wayland/wayland.pri)
+-\ Pas de fin de ligne à la fin du fichier
+-+unix:include(wayland/wayland.pri)
+-+
