@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.nix_2_14: init at 2.14.1
-Date: Wed, 01 Mar 2023 10:58:52 +0000
-Message-ID: <218889.c1449880081@nixpkgs.nixlore.dev>
-In-Reply-To: <218889@nixpkgs.nixlore.dev>
-References: <218889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmind: add meta.mainProgram
+Date: Wed, 01 Mar 2023 11:00:04 +0000
+Message-ID: <218959.merged.1677668404@nixpkgs.nixlore.dev>
+In-Reply-To: <218959@nixpkgs.nixlore.dev>
+References: <218959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218889#issuecomment-1449880081
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218959
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we merge this without setting it as a default
-
-Yes, that's why I did `unstable -> 2.14`. Or do you mean I should drop the unstable commit?
+Merged into master as 54b1d155046952c41c79bb0a7da834f52effe3b4.
