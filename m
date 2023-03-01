@@ -1,38 +1,101 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] .github/workflows: update cachix/install-nix-action to v20
-Date: Wed, 01 Mar 2023 06:18:56 +0000
-Message-ID: <218943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] .github/workflows: update cachix/install-nix-action to v20
+Date: Wed, 01 Mar 2023 06:18:57 +0000
+Message-ID: <218943.patch.6a174c65c28d@nixpkgs.nixlore.dev>
+In-Reply-To: <218943@nixpkgs.nixlore.dev>
+References: <218943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218943/commits/6a174c65c28d9594d0bc855869c0c0d833873e71
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218943
-base-commit: d680957e110a76f30f1986be839f7b3498b58f26
+ .github/workflows/basic-eval.yml                 | 2 +-
+ .github/workflows/editorconfig.yml               | 2 +-
+ .github/workflows/manual-nixos.yml               | 2 +-
+ .github/workflows/manual-nixpkgs.yml             | 2 +-
+ .github/workflows/manual-rendering.yml           | 2 +-
+ .github/workflows/update-terraform-providers.yml | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/.github/workflows/basic-eval.yml b/.github/workflows/basic-eval.yml
+index 1199a699c74c..de1e85fe6572 100644
+--- a/.github/workflows/basic-eval.yml
++++ b/.github/workflows/basic-eval.yml
+@@ -19,7 +19,7 @@ jobs:
+     # we don't limit this action to only NixOS repo since the checks are cheap and useful developer feedback
+     steps:
+     - uses: actions/checkout@v3
+-    - uses: cachix/install-nix-action@v19
++    - uses: cachix/install-nix-action@v20
+       with:
+         install_url: https://releases.nixos.org/nix/nix-2.13.3/install
+     - uses: cachix/cachix-action@v12
+diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
+index 597a5bf1fa3a..a47396e2b445 100644
+--- a/.github/workflows/editorconfig.yml
++++ b/.github/workflows/editorconfig.yml
+@@ -28,7 +28,7 @@ jobs:
+       with:
+         # pull_request_target checks out the base branch by default
+         ref: refs/pull/${{ github.event.pull_request.number }}/merge
+-    - uses: cachix/install-nix-action@v19
++    - uses: cachix/install-nix-action@v20
+       with:
+         # nixpkgs commit is pinned so that it doesn't break
+         # editorconfig-checker 2.4.0
+diff --git a/.github/workflows/manual-nixos.yml b/.github/workflows/manual-nixos.yml
+index 559a290ab396..95c4e59ce9d2 100644
+--- a/.github/workflows/manual-nixos.yml
++++ b/.github/workflows/manual-nixos.yml
+@@ -18,7 +18,7 @@ jobs:
+         with:
+           # pull_request_target checks out the base branch by default
+           ref: refs/pull/${{ github.event.pull_request.number }}/merge
+-      - uses: cachix/install-nix-action@v19
++      - uses: cachix/install-nix-action@v20
+         with:
+           # explicitly enable sandbox
+           extra_nix_config: sandbox = true
+diff --git a/.github/workflows/manual-nixpkgs.yml b/.github/workflows/manual-nixpkgs.yml
+index fb01d7504b15..1b5c64b45ea9 100644
+--- a/.github/workflows/manual-nixpkgs.yml
++++ b/.github/workflows/manual-nixpkgs.yml
+@@ -18,7 +18,7 @@ jobs:
+         with:
+           # pull_request_target checks out the base branch by default
+           ref: refs/pull/${{ github.event.pull_request.number }}/merge
+-      - uses: cachix/install-nix-action@v19
++      - uses: cachix/install-nix-action@v20
+         with:
+           # explicitly enable sandbox
+           extra_nix_config: sandbox = true
+diff --git a/.github/workflows/manual-rendering.yml b/.github/workflows/manual-rendering.yml
+index f54553049bb7..907f5b420ac0 100644
+--- a/.github/workflows/manual-rendering.yml
++++ b/.github/workflows/manual-rendering.yml
+@@ -18,7 +18,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v3
+-      - uses: cachix/install-nix-action@v19
++      - uses: cachix/install-nix-action@v20
+         with:
+           # explicitly enable sandbox
+           extra_nix_config: sandbox = true
+diff --git a/.github/workflows/update-terraform-providers.yml b/.github/workflows/update-terraform-providers.yml
+index 2808cee9155e..ca7ff52fe231 100644
+--- a/.github/workflows/update-terraform-providers.yml
++++ b/.github/workflows/update-terraform-providers.yml
+@@ -17,7 +17,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v3
+-      - uses: cachix/install-nix-action@v19
++      - uses: cachix/install-nix-action@v20
+         with:
+           nix_path: nixpkgs=channel:nixpkgs-unstable
+           install_url: https://releases.nixos.org/nix/nix-2.13.3/install
