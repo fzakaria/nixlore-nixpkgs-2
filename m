@@ -1,17 +1,16 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "henrirosten" <henrirosten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbb: Split into tbb_2020_3 and tbb_2021_8
-Date: Wed, 01 Mar 2023 04:47:10 +0000
-Message-ID: <217585.c1449334555@nixpkgs.nixlore.dev>
-In-Reply-To: <217585@nixpkgs.nixlore.dev>
-References: <217585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dav1d: 1.0.0 -> 1.1.0
+Date: Wed, 01 Mar 2023 06:15:06 +0000
+Message-ID: <218004.c1449413010@nixpkgs.nixlore.dev>
+In-Reply-To: <218004@nixpkgs.nixlore.dev>
+References: <218004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217585#issuecomment-1449334555
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218004#issuecomment-1449413010
+X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build of both packages work now on i686-linux.
-
-Thanks to @trofi for the great feedback!
+Labels: "**8.has: clean-up**" and "**8.has: package (new)**" got added by ofborg after my incorrect rebase against master that was fixed in 4040da1900d3c7c6e3a273a2b6fa94fdeb2dfe55.
+Those two labels should be removed, but I'm unable to manually change them.
