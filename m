@@ -1,15 +1,19 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "cfhammill" <cfhammill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jabref: 5.7 -> 5.9
-Date: Wed, 01 Mar 2023 12:28:43 +0000
-Message-ID: <205299.c1450070227@nixpkgs.nixlore.dev>
-In-Reply-To: <205299@nixpkgs.nixlore.dev>
-References: <205299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rstudioServerWrapper: inherit meta from rstudio
+Date: Wed, 01 Mar 2023 17:08:34 +0000
+Message-ID: <205122.c1450508249@nixpkgs.nixlore.dev>
+In-Reply-To: <205122@nixpkgs.nixlore.dev>
+References: <205122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205299#issuecomment-1450070227
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205122#issuecomment-1450508249
+X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I patch the source to pin the snapshot versions. I don't know why but today jabref can't find some libs suddenly. I add them to LD_LIBRARY_PATH.
+Hi @teto, sorry this took me a while to get to. I went back through the notes on the original PR:
+
+https://github.com/NixOS/nixpkgs/pull/95831#issuecomment-988500963
+
+it looks like you're correct in determining that `rserver` is the correct program to run, if I remember correctly the `rstudio-server` program is just a shell script to communicate with rstudio-server running as a service. @bcdarwin do you remember if the nixos module uses `rstudio-server`?
