@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-bigquery-datatransfer: 3.10.1 -> 3.11.0
-Date: Wed, 01 Mar 2023 19:33:38 +0000
-Message-ID: <219028.merged.1677699218@nixpkgs.nixlore.dev>
-In-Reply-To: <219028@nixpkgs.nixlore.dev>
-References: <219028@nixpkgs.nixlore.dev>
+Subject: Re: systemd overrideStrategy clobbers $PATH
+Date: Wed, 01 Mar 2023 19:34:57 +0000
+Message-ID: <219013.c1450740965@nixpkgs.nixlore.dev>
+In-Reply-To: <219013@nixpkgs.nixlore.dev>
+References: <219013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219028
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219013#issuecomment-1450740965
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26e6c5fd5d58af941c2781b99b24fef960c6a504.
+Are these `systemctl cat` outputs with `--no-pager` set? The `>` at the end suggests you should scroll to the right…
