@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sunweg: 0.0.11 -> 1.0.0
-Date: Wed, 01 Mar 2023 08:19:48 +0000
-Message-ID: <218949.c1449540200@nixpkgs.nixlore.dev>
-In-Reply-To: <218949@nixpkgs.nixlore.dev>
-References: <218949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conmon: 2.1.6 -> 2.1.7
+Date: Wed, 01 Mar 2023 08:19:50 +0000
+Message-ID: <218892.r1319243208@nixpkgs.nixlore.dev>
+In-Reply-To: <218892@nixpkgs.nixlore.dev>
+References: <218892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218949#issuecomment-1449540200
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218892#pullrequestreview-1319243208
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218949` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- python310Packages.sunweg
-- python311Packages.sunweg
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
