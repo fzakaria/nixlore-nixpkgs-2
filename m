@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glew: fix cmake's FindGLEW.cmake by adding more cmake target properties (fixes flightgear)
-Date: Wed, 01 Mar 2023 09:58:08 +0000
-Message-ID: <218352.merged.1677664688@nixpkgs.nixlore.dev>
-In-Reply-To: <218352@nixpkgs.nixlore.dev>
-References: <218352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubports-click: init at 22-02-2023
+Date: Wed, 01 Mar 2023 10:04:55 +0000
+Message-ID: <218182.r1319500096@nixpkgs.nixlore.dev>
+In-Reply-To: <218182@nixpkgs.nixlore.dev>
+References: <218182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218352
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218182#pullrequestreview-1319500096
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab409758772d87f2b094876d3d65d74a0be4e5fd.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
