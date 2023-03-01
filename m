@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixpkgs manual in CommonMark using sphinx+myst and jupyter-book
-Date: Fri, 17 Feb 2023 08:47:21 +0000
-Message-ID: <105036.c1434310813@nixpkgs.nixlore.dev>
-In-Reply-To: <105036@nixpkgs.nixlore.dev>
-References: <105036@nixpkgs.nixlore.dev>
+Subject: Re: some applications from kde or gnome don't work when installed
+Date: Wed, 01 Mar 2023 15:36:43 +0000
+Message-ID: <105052.c1450354439@nixpkgs.nixlore.dev>
+In-Reply-To: <105052@nixpkgs.nixlore.dev>
+References: <105052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105036#issuecomment-1434310813
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105052#issuecomment-1450354439
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+For me, to make kaddressbook work, what did it was to have 
+```
+kaddressbook
+plasma5Packages.akonadi
+plasma5Packages.kdepim-runtime
+```
+in my config.
 
-https://discourse.nixos.org/t/2023-01-19-documentation-team-meeting-notes-24/25537/1
+You may want to try with adding kdepim-runtime and then restart akonadi `akonadictl restart` and also restart the client that you want to use.
+
+EDIT: I guess it would be better to have `plasma5Packages.akonadi` and `plasma5Packages.kdepim-runtime` as dependencies of kaddressbook
