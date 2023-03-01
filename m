@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.nix_2_14: init at 2.14.1
-Date: Wed, 01 Mar 2023 23:48:53 +0000
-Message-ID: <218889.c1451041087@nixpkgs.nixlore.dev>
-In-Reply-To: <218889@nixpkgs.nixlore.dev>
-References: <218889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lustre-v6: rename from ocamlPackages.lustre-v6
+Date: Wed, 01 Mar 2023 23:52:37 +0000
+Message-ID: <219052.c1451043936@nixpkgs.nixlore.dev>
+In-Reply-To: <219052@nixpkgs.nixlore.dev>
+References: <219052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218889#issuecomment-1451041087
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219052#issuecomment-1451043936
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will need https://github.com/NixOS/nixpkgs/pull/146515 before a stable bump
+Right. But what about the `lustre-v6` library?
