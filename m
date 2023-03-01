@@ -1,38 +1,50 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xnotify: fix rev
-Date: Wed, 01 Mar 2023 19:51:23 +0000
-Message-ID: <219041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xnotify: fix rev
+Date: Wed, 01 Mar 2023 19:51:24 +0000
+Message-ID: <219041.patch.de14574dced0@nixpkgs.nixlore.dev>
+In-Reply-To: <219041@nixpkgs.nixlore.dev>
+References: <219041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219041/commits/de14574dced07680afef14ea652b9053bc4036a1
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219041
-base-commit: f597e0db52fba321473756948ce5ff122df820f0
+ pkgs/tools/X11/xnotify/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/X11/xnotify/default.nix b/pkgs/tools/X11/xnotify/default.nix
+index dd153adfa73b..e5c6c31e7dbb 100644
+--- a/pkgs/tools/X11/xnotify/default.nix
++++ b/pkgs/tools/X11/xnotify/default.nix
+@@ -8,7 +8,6 @@
+ , libXft
+ , libXinerama
+ , conf ? null
+-, nix-update-script
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -18,8 +17,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "phillbush";
+     repo = "xnotify";
+-    rev = "58c7d5763c3fb1c32a76560c85d20a25f59d4687";
+-    sha256 = "sha256-BSZesuBGAWYp3IMiiZi6CAyZEiz3sBJLQe6/JnxviLs=";
++    rev = "v${version}";
++    hash = "sha256-RfnmiAEFTPqQZursyVPDIZ6J3KBouvaaxyhTc1liqBc=";
+   };
+ 
+   buildInputs = [
+@@ -40,8 +39,6 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
+ 
+-  passthru.updateScript = nix-update-script { };
+-
+   meta = with lib; {
+     description = "A tool to read notifications from stdin and pop them up on the screen";
+     longDescription = ''
