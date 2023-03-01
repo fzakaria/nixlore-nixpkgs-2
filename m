@@ -1,15 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] ocamlPackages.lustre-v6: 6.107.1 -> 6.107.3
-Date: Wed, 01 Mar 2023 20:52:20 +0000
-Message-ID: <219025.c1450828075@nixpkgs.nixlore.dev>
-In-Reply-To: <219025@nixpkgs.nixlore.dev>
-References: <219025@nixpkgs.nixlore.dev>
+Subject: Package request: vimPlugins.edgedb-vim
+Date: Wed, 01 Mar 2023 20:58:47 +0000
+Message-ID: <219050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219025#issuecomment-1450828075
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219050
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ocamlPackages.lustre-v6
+**Project description**
+
+Syntax highlighting for EdgeQL and ESDL in vim/neovim
+
+**Metadata**
+
+* homepage URL: https://github.com/edgedb/edgedb-vim
+* source URL: https://github.com/edgedb/edgedb-vim
+* license: none
+* platforms: all
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/219050
