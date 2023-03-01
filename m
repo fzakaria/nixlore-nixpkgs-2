@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arcuru" <arcuru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawiki: 1.39.1 -> 1.39.2
-Date: Wed, 01 Mar 2023 18:29:00 +0000
-Message-ID: <218226.merged.1677695340@nixpkgs.nixlore.dev>
-In-Reply-To: <218226@nixpkgs.nixlore.dev>
-References: <218226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: 2022.5 -> 2023.1
+Date: Wed, 01 Mar 2023 18:33:40 +0000
+Message-ID: <218231.c1450657968@nixpkgs.nixlore.dev>
+In-Reply-To: <218231@nixpkgs.nixlore.dev>
+References: <218231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218226
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218231#issuecomment-1450657968
+X-GitHub-Login: arcuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86585752562957f8a489a343dfd3f3e5833ae48c.
+I applied this change to my config, and it works fine for me :+1:
