@@ -1,39 +1,45 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant: update component-packages
-Date: Wed, 01 Mar 2023 17:26:07 +0000
-Message-ID: <219023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant: update component-packages
+Date: Wed, 01 Mar 2023 17:26:08 +0000
+Message-ID: <219023.patch.f7887e9c15de@nixpkgs.nixlore.dev>
+In-Reply-To: <219023@nixpkgs.nixlore.dev>
+References: <219023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219023/commits/f7887e9c15de714ae5d0a137d8ae8041dba406a4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add `mopeka-iot-ble` which was introduced with #217935
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219023
-base-commit: f6ddacbf89ad2eb9fd277732ea56e3fa86c8f50e
+ pkgs/servers/home-assistant/component-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index dafb5b4976d2..5697db26831e 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2381,12 +2381,13 @@
+       home-assistant-frontend
+       ifaddr
+       janus
++      mopeka-iot-ble
+       pillow
+       pyserial
+       pyudev
+       sqlalchemy
+       zeroconf
+-    ]; # missing inputs: mopeka_iot_ble
++    ];
+     "motion_blinds" = ps: with ps; [
+       aiohttp-cors
+       fnvhash
+@@ -4804,6 +4805,7 @@
+     "modern_forms"
+     "mold_indicator"
+     "moon"
++    "mopeka"
+     "motion_blinds"
+     "motioneye"
+     "mqtt"
