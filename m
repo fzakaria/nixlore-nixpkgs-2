@@ -1,97 +1,30 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yubikey-manager4: cleanup
-Date: Wed, 01 Mar 2023 00:47:30 +0000
-Message-ID: <218909.patch.d0e6ae382a68@nixpkgs.nixlore.dev>
-In-Reply-To: <218909@nixpkgs.nixlore.dev>
-References: <218909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catch2_3: 3.3.1 -> 3.3.2
+Date: Wed, 01 Mar 2023 00:48:42 +0000
+Message-ID: <218888.r1318879202@nixpkgs.nixlore.dev>
+In-Reply-To: <218888@nixpkgs.nixlore.dev>
+References: <218888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218909/commits/d0e6ae382a68a2c1151567d509e829e8585530ad
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218888#pullrequestreview-1318879202
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/yubikey-manager/4.nix | 40 +++++++++++++--------------
- 1 file changed, 19 insertions(+), 21 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/yubikey-manager/4.nix b/pkgs/tools/misc/yubikey-manager/4.nix
-index 3b5b430df0d2..b03e5fa93bb1 100644
---- a/pkgs/tools/misc/yubikey-manager/4.nix
-+++ b/pkgs/tools/misc/yubikey-manager/4.nix
-@@ -1,4 +1,4 @@
--{ python3Packages, fetchFromGitHub, lib, yubikey-personalization, libu2f-host, libusb1, procps
-+{ python3Packages, fetchFromGitHub, lib, installShellFiles, yubikey-personalization, libu2f-host, libusb1, procps
- , stdenv, pyOpenSSLSupport ? !(stdenv.isDarwin && stdenv.isAarch64) }:
- 
- python3Packages.buildPythonPackage rec {
-@@ -7,9 +7,9 @@ python3Packages.buildPythonPackage rec {
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-+    owner = "Yubico";
-     repo = "yubikey-manager";
-     rev = "refs/tags/${version}";
--    owner = "Yubico";
-     sha256 = "sha256-MwM/b1QP6pkyBjz/r6oC4sW1mKC0CKMay45a0wCktk0=";
-   };
- 
-@@ -24,23 +24,23 @@ python3Packages.buildPythonPackage rec {
-       --replace 'pkill' '${if stdenv.isLinux then "${procps}" else "/usr"}/bin/pkill'
-   '';
- 
--  nativeBuildInputs = with python3Packages; [ poetry-core ];
-+  nativeBuildInputs = [ installShellFiles ]
-+    ++ (with python3Packages; [ poetry-core ]);
- 
--  propagatedBuildInputs =
--    with python3Packages; ([
--      click
--      cryptography
--      pyscard
--      pyusb
--      six
--      fido2
--    ] ++ lib.optionals pyOpenSSLSupport [
--      pyopenssl
--    ]) ++ [
--      libu2f-host
--      libusb1
--      yubikey-personalization
--    ];
-+  propagatedBuildInputs = with python3Packages; ([
-+    click
-+    cryptography
-+    pyscard
-+    pyusb
-+    six
-+    fido2
-+  ] ++ lib.optionals pyOpenSSLSupport [
-+    pyopenssl
-+  ]) ++ [
-+    libu2f-host
-+    libusb1
-+    yubikey-personalization
-+  ];
- 
-   makeWrapperArgs = [
-     "--prefix" "LD_LIBRARY_PATH" ":"
-@@ -48,8 +48,7 @@ python3Packages.buildPythonPackage rec {
-   ];
- 
-   postInstall = ''
--    mkdir -p "$out/man/man1"
--    cp man/ykman.1 "$out/man/man1"
-+    installManPage man/ykman.1
- 
-     mkdir -p $out/share/bash-completion/completions
-     _YKMAN_COMPLETE=source $out/bin/ykman > $out/share/bash-completion/completions/ykman || :
-@@ -64,7 +63,6 @@ python3Packages.buildPythonPackage rec {
-   meta = with lib; {
-     homepage = "https://developers.yubico.com/yubikey-manager";
-     description = "Previous release of command line tool for configuring any YubiKey over all USB transports";
--
-     license = licenses.bsd2;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ benley lassulus pinpox ];
+LGTM
+
+```
+1 package marked as broken and skipped:
+truvari
+
+6 packages failed to build:
+pynitrokey python311Packages.autofaiss python311Packages.fire python311Packages.nkdfu python311Packages.paperwork-backend python311Packages.paperwork-shell
+
+44 packages built:
+adl anime-downloader apostrophe atomic-operator catch2_3 ibus-engines.uniemoji jarowinkler-cpp ledger-autosync paperless-ngx paperwork poetry poetryPlugins.poetry-audit-plugin poetryPlugins.poetry-plugin-up puddletag python310Packages.autofaiss python310Packages.cleo python310Packages.fire python310Packages.fuzzywuzzy python310Packages.jarowinkler python310Packages.levenshtein python310Packages.nkdfu python310Packages.paperwork-backend python310Packages.paperwork-shell python310Packages.rapidfuzz python310Packages.syncedlyrics python310Packages.thefuzz trytond python310Packages.videocr python311Packages.cleo python311Packages.fuzzywuzzy python311Packages.jarowinkler python311Packages.levenshtein python311Packages.rapidfuzz python311Packages.syncedlyrics python311Packages.thefuzz python311Packages.trytond python311Packages.videocr rapidfuzz-cpp shell-genie sonic-pi spotdl sublime-music ulauncher waybar
+```
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
