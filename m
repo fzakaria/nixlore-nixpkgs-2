@@ -1,76 +1,40 @@
-From: "poscat" <poscat@poscat.moe>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql: enable more features
-Date: Wed, 01 Mar 2023 04:22:34 +0000
-Message-ID: <218934.patch.442ed278ff5d@nixpkgs.nixlore.dev>
-In-Reply-To: <218934@nixpkgs.nixlore.dev>
-References: <218934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grass-sass: init at 0.12.3
+Date: Wed, 01 Mar 2023 04:25:31 +0000
+Message-ID: <218935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218934/commits/442ed278ff5da0e6264e376d4a42b97d64d95299
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218935
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-features enabled: openldap, pam, llvm
----
- pkgs/servers/sql/postgresql/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 38f3dfb96f2a..30d808cb08ff 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -4,7 +4,7 @@ let
-       # dependencies
-       { stdenv, lib, fetchurl, makeWrapper
-       , glibc, zlib, readline, openssl, icu, lz4, zstd, systemd, libossp_uuid
--      , pkg-config, libxml2, tzdata, libkrb5
-+      , pkg-config, libxml2, tzdata, libkrb5, pam, openldap, llvmPackages_latest
- 
-       # This is important to obtain a version of `libpq` that does not depend on systemd.
-       , enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd && !stdenv.hostPlatform.isStatic
-@@ -23,6 +23,7 @@ let
-     atLeast = lib.versionAtLeast version;
-     lz4Enabled = atLeast "14";
-     zstdEnabled = atLeast "15";
-+    llvmEnabled = atLeast "13";
- 
-   in stdenv.mkDerivation rec {
-     pname = "postgresql";
-@@ -44,11 +45,14 @@ let
-       openssl
-       libxml2
-       icu
-+      pam
-+      openldap
-     ]
-       ++ lib.optionals lz4Enabled [ lz4 ]
-       ++ lib.optionals zstdEnabled [ zstd ]
-       ++ lib.optionals enableSystemd [ systemd ]
-       ++ lib.optionals gssSupport [ libkrb5 ]
-+      ++ lib.optionals llvmEnabled [ llvmPackages_latest.llvm llvmPackages_latest.clang ]
-       ++ lib.optionals (!stdenv.isDarwin) [ libossp_uuid ];
- 
-     nativeBuildInputs = [
-@@ -68,17 +72,19 @@ let
-     preConfigure = "CC=${stdenv.cc.targetPrefix}cc";
- 
-     configureFlags = [
-+      "--with-pam"
-+      "--with-ldap"
-       "--with-openssl"
-       "--with-libxml"
-       "--with-icu"
-       "--sysconfdir=/etc"
-       "--libdir=$(lib)/lib"
-       "--with-system-tzdata=${tzdata}/share/zoneinfo"
--      "--enable-debug"
-       (lib.optionalString enableSystemd "--with-systemd")
-       (if stdenv.isDarwin then "--with-uuid=e2fs" else "--with-ossp-uuid")
-     ] ++ lib.optionals lz4Enabled [ "--with-lz4" ]
-       ++ lib.optionals zstdEnabled [ "--with-zstd" ]
-+      ++ lib.optionals llvmEnabled [ "--with-llvm" ]
-       ++ lib.optionals gssSupport [ "--with-gssapi" ]
-       ++ lib.optionals stdenv.hostPlatform.isRiscV [ "--disable-spinlocks" ];
- 
+https://github.com/connorskees/grass
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218935
+base-commit: 47993510dcb7713a29591517cb6ce682cc40f0ca
