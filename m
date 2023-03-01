@@ -1,15 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "legymhueck" <legymhueck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.numba: Backport support for numpy 1.24.x
-Date: Wed, 01 Mar 2023 15:31:41 +0000
-Message-ID: <218929.merged.1677684701@nixpkgs.nixlore.dev>
-In-Reply-To: <218929@nixpkgs.nixlore.dev>
-References: <218929@nixpkgs.nixlore.dev>
+Subject: Re: Bellsoft Liberica JDK/JRE
+Date: Wed, 01 Mar 2023 15:33:42 +0000
+Message-ID: <218777.c1450349519@nixpkgs.nixlore.dev>
+In-Reply-To: <218777@nixpkgs.nixlore.dev>
+References: <218777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218929
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218777#issuecomment-1450349519
+X-GitHub-Login: legymhueck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as .
+Bellsoft provides Liberica OpenJDK packages that **INCLUDE JavaFX** in their "Full JDK" package versions,
+My students in secondary education need JavaFX.
+Downloading openjfx and configuring it in IntelliJ is not needed with Bellsoft's Full JDK.
+That's why this package is extremely beneficial to me.
