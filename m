@@ -1,27 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sparse: 0.13.0 -> 0.14.0
-Date: Wed, 01 Mar 2023 22:30:21 +0000
-Message-ID: <218672.c1450944831@nixpkgs.nixlore.dev>
-In-Reply-To: <218672@nixpkgs.nixlore.dev>
-References: <218672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.torchmetrics: 0.11.2 -> 0.11.3
+Date: Wed, 01 Mar 2023 22:32:49 +0000
+Message-ID: <219022.merged.1677709969@nixpkgs.nixlore.dev>
+In-Reply-To: <219022@nixpkgs.nixlore.dev>
+References: <219022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218672#issuecomment-1450944831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219022
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218672` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages marked as broken and skipped:
-
-- python310Packages.dask-glm
-- python310Packages.dask-ml
-- python310Packages.qiskit
-- python310Packages.qiskit-machine-learning
-
-  2 packages built:
-
-- python310Packages.clifford
-- python310Packages.sparse
+Merged into master as 0e221d5cafa41f63b580d4200318342ffde5cc11.
