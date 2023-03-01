@@ -1,15 +1,15 @@
-From: "shinzui" <shinzui@users.noreply.github.com>
+From: "sloane-shark" <sloane-shark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: haskell packages with separate bin outputs fail due to a reference cycle on aarch64-darwin
-Date: Wed, 01 Mar 2023 01:16:04 +0000
-Message-ID: <140774.c1449170229@nixpkgs.nixlore.dev>
+Date: Wed, 01 Mar 2023 02:25:20 +0000
+Message-ID: <140774.c1449231753@nixpkgs.nixlore.dev>
 In-Reply-To: <140774@nixpkgs.nixlore.dev>
 References: <140774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140774#issuecomment-1449170229
-X-GitHub-Login: shinzui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140774#issuecomment-1449231753
+X-GitHub-Login: sloane-shark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewess Does this fix also work on `9.4.x`?
+@shinzui I haven't tested it myself, you could check out my PR and try applying the patch to the appropriate `configuration-ghc-9.4.x.nix` file or whatnot
