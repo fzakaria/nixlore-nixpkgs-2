@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/opentracker: add declarative configuration
-Date: Mon, 27 Feb 2023 23:26:33 +0000
-Message-ID: <162013.rc1119418879@nixpkgs.nixlore.dev>
-In-Reply-To: <162013.patch.24943bb3d6b0@nixpkgs.nixlore.dev>
-References: <162013@nixpkgs.nixlore.dev> <162013.patch.24943bb3d6b0@nixpkgs.nixlore.dev>
+Date: Wed, 01 Mar 2023 10:16:10 +0000
+Message-ID: <162013.rc1121468726@nixpkgs.nixlore.dev>
+In-Reply-To: <162013.rc1119418879@nixpkgs.nixlore.dev>
+References: <162013@nixpkgs.nixlore.dev> <162013.rc1119418879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162013#discussion_r1119418879
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162013#discussion_r1121468726
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          "tracker.redirect_url" = "https://nixos.org/";
 > +        }
 
-This looks like a json style setting, why not use a json type for everything?
+Not really, it just key value pairs: <https://erdgeist.org/gitweb/opentracker/tree/opentracker.conf.sample>
