@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gittyup: init at 1.2.2
-Date: Wed, 01 Mar 2023 11:59:49 +0000
-Message-ID: <218846.rc1121605663@nixpkgs.nixlore.dev>
+Date: Wed, 01 Mar 2023 12:03:09 +0000
+Message-ID: <218846.rc1121609799@nixpkgs.nixlore.dev>
 In-Reply-To: <218846.rc1121077900@nixpkgs.nixlore.dev>
 References: <218846@nixpkgs.nixlore.dev> <218846.rc1121077900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218846#discussion_r1121605663
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218846#discussion_r1121609799
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "-DUSE_SYSTEM_HUNSPELL=ON"
 > +    # "-DUSE_SYSTEM_LIBGIT2=ON" # upstream uses its own fork of libgit2
 
-When I said "commented", I was referring to the whole line.
-
-It makes few to no sense to comment a whole line of otherwise executable code - it looks like "I forgot to cleanup the debugging session".
+It makes if there is desire to enable it in the future. This is what I want to do it someday, since ideally we shouldn't be using embedded libraries from upstream.
