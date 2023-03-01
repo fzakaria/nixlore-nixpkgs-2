@@ -1,16 +1,17 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "DaKingof" <DaKingof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A call for Darwin maintainers
-Date: Tue, 28 Feb 2023 06:50:45 +0000
-Message-ID: <145230.c1447671698@nixpkgs.nixlore.dev>
-In-Reply-To: <145230@nixpkgs.nixlore.dev>
-References: <145230@nixpkgs.nixlore.dev>
+Subject: Re: vscode-fhs: Cannot open links from vscode-fhs under KDE Plasma 5
+Date: Wed, 01 Mar 2023 10:11:10 +0000
+Message-ID: <145354.c1449777508@nixpkgs.nixlore.dev>
+In-Reply-To: <145354@nixpkgs.nixlore.dev>
+References: <145354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145230#issuecomment-1447671698
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145354#issuecomment-1449777508
+X-GitHub-Login: DaKingof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd love to help!
-About 2 months into this new world with my old Intel MacBook and a new Apple Silicon MacBook.
+Still, an issue even though I tried all these fixed.
+
+Is this why I can't install plugins without using the nix repo versions as well(i.e. pkgs.vscode-extensions.matklad.rust-analyzer)? I thought the point of using this FHS  version was so we didn't have to use the versions in the repo.
