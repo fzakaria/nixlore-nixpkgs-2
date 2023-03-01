@@ -1,27 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gittyup: init at 1.2.2
-Date: Wed, 01 Mar 2023 12:33:24 +0000
-Message-ID: <218846.rc1121649864@nixpkgs.nixlore.dev>
-In-Reply-To: <218846.rc1121077900@nixpkgs.nixlore.dev>
-References: <218846@nixpkgs.nixlore.dev> <218846.rc1121077900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.470 -> 0.473
+Date: Wed, 01 Mar 2023 12:34:27 +0000
+Message-ID: <218978.c1450077065@nixpkgs.nixlore.dev>
+In-Reply-To: <218978@nixpkgs.nixlore.dev>
+References: <218978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218846#discussion_r1121649864
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218978#issuecomment-1450077065
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gittyup/default.nix b/pkgs/applications/version-management/gittyup/default.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +  };
-> +
-> +  cmakeFlags = [
-> +    "-DBUILD_SHARED_LIBS=OFF"
-> +    "-DUSE_SYSTEM_CMARK=ON"
-> +    "-DUSE_SYSTEM_GIT=ON"
-> +    "-DUSE_SYSTEM_HUNSPELL=ON"
-> +    # "-DUSE_SYSTEM_LIBGIT2=ON" # upstream uses its own fork of libgit2
+Result of `nixpkgs-review pr 218978` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Updated the comment at 82e3a36. Does this looks better?
+  1 package built:
+
+- flyctl
