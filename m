@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lustre-v6: rename from ocamlPackages.lustre-v6
-Date: Wed, 01 Mar 2023 23:31:34 +0000
-Message-ID: <219052.c1451025915@nixpkgs.nixlore.dev>
-In-Reply-To: <219052@nixpkgs.nixlore.dev>
-References: <219052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.nix_2_14: init at 2.14.1
+Date: Wed, 01 Mar 2023 23:48:53 +0000
+Message-ID: <218889.c1451041087@nixpkgs.nixlore.dev>
+In-Reply-To: <218889@nixpkgs.nixlore.dev>
+References: <218889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219052#issuecomment-1451025915
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218889#issuecomment-1451041087
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The motivation is that the Lustre compiler does not behave differently in different versions of OCaml (https://github.com/NixOS/nixpkgs/pull/194417#issuecomment-1267182359), so it should be on the same level as Heptagon.
+Will need https://github.com/NixOS/nixpkgs/pull/146515 before a stable bump
