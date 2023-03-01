@@ -1,43 +1,40 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/52] haskellPackages.espial: drop upstreamed patch
-Date: Wed, 01 Mar 2023 17:43:00 +0000
-Message-ID: <219027.patch.74ff13b12d27@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/52] haskellPackages: reflect haskelline 0.8.2 -> 0.8.2.1
+Date: Wed, 01 Mar 2023 17:43:01 +0000
+Message-ID: <219027.patch.21b993296fbf@nixpkgs.nixlore.dev>
 In-Reply-To: <219027@nixpkgs.nixlore.dev>
 References: <219027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219027/commits/74ff13b12d2762c997ab418f39e81a3fdd909298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219027/commits/21b993296fbfd80543fbe14fa0ff6b093ba54502
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix       | 14 --------------
- 1 file changed, 14 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index e08dd156df44..4615f305ec64 100644
+index 4615f305ec64..3e5a9b7fa8bd 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1329,20 +1329,6 @@ self: super: {
-     })
-   ] super.svgcairo;
+@@ -1338,7 +1338,7 @@ self: super: {
+   # Fails with encoding problems, likely needs locale data.
+   # Test can be executed by adding which to testToolDepends and
+   # $PWD/dist/build/haskeline-examples-Test to $PATH.
+-  haskeline_0_8_2 = dontCheck super.haskeline_0_8_2;
++  haskeline_0_8_2_1 = doDistribute (dontCheck super.haskeline_0_8_2_1);
  
--  # Espial is waiting for a hackage release to be compatible with GHC 9.X.
--  # [This issue](https://github.com/jonschoning/espial/issues/49) can be followed
--  # to track the status of the new release.
--  espial =
--    let ghc9-compat = fetchpatch {
--          url = "https://github.com/jonschoning/espial/commit/70177f9efb9666c3616e8a474681d3eb763d0e84.patch";
--          sha256 = "sha256-aJtwZGp9DUpACBV0WYRL7k32m6qWf5vq6eKBFq/G23s=";
--          excludes = ["package.yaml" "stack.yaml" "stack.yaml.lock"];
--        };
--    in overrideCabal (drv: {
--      jailbreak = assert super.espial.version == "0.0.11"; true;
--      patches = [ ghc9-compat ];
--    }) super.espial;
--
-   # Upstream PR: https://github.com/jkff/splot/pull/9
-   splot = appendPatch (fetchpatch {
-     url = "https://github.com/jkff/splot/commit/a6710b05470d25cb5373481cf1cfc1febd686407.patch";
+   # Too strict upper bound on HTF
+   # https://github.com/nikita-volkov/stm-containers/issues/29
+@@ -1529,7 +1529,7 @@ self: super: {
+   # 2022-03-19: strict upper bounds https://github.com/poscat0x04/hinit/issues/2
+   hinit = doJailbreak
+     (self.generateOptparseApplicativeCompletions [ "hi" ]
+-      (super.hinit.override { haskeline = self.haskeline_0_8_2; }));
++      (super.hinit.override { haskeline = self.haskeline_0_8_2_1; }));
+ 
+   # 2020-11-23: https://github.com/Rufflewind/blas-hs/issues/8
+   blas-hs = dontCheck super.blas-hs;
