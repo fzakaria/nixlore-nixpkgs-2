@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python-updates - major updates - 2023-02-27
-Date: Wed, 01 Mar 2023 10:49:25 +0000
-Message-ID: <218614.rc1121512874@nixpkgs.nixlore.dev>
-In-Reply-To: <218614@nixpkgs.nixlore.dev>
-References: <218614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pygame: fix build by pinning SDL2 to 2.24.2
+Date: Wed, 01 Mar 2023 10:49:33 +0000
+Message-ID: <218824.rc1121513047@nixpkgs.nixlore.dev>
+In-Reply-To: <218824.rc1121506759@nixpkgs.nixlore.dev>
+References: <218824@nixpkgs.nixlore.dev> <218824.rc1121506759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614#discussion_r1121512874
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218824#discussion_r1121513047
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydocstyle/default.nix b/pkgs/development/python-modules/pydocstyle/default.nix
-> @@ -1,32 +1,44 @@
-> [...]
->    propagatedBuildInputs = [
->      snowballstemmer
-> +  ] ++ lib.optionals (pythonOlder "3.11") [
-> +    tomli
-> +  ];
-> +
-> +  passthru.optional-dependencies.toml = [
-> +    tomli
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -8123,6 +8123,7 @@ self: super: with self; {
+>  
+>    pygame = callPackage ../development/python-modules/pygame {
+>      inherit (pkgs.darwin.apple_sdk.frameworks) AppKit;
+> +    SDL2 = pkgs.SDL2_2_24;
+>      SDL2_image = pkgs.SDL2_image_2_0_5;
 
-This is duplicated, we could just condense this to always include tomli
+What do you mean?
