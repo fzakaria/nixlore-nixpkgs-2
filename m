@@ -1,25 +1,22 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl88x2bu: 2022-12-17 -> 2023-02-24
-Date: Wed, 01 Mar 2023 04:10:34 +0000
-Message-ID: <218536.c1449309382@nixpkgs.nixlore.dev>
-In-Reply-To: <218536@nixpkgs.nixlore.dev>
-References: <218536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/x11: default to the modesetting driver
+Date: Wed, 01 Mar 2023 05:10:41 +0000
+Message-ID: <218437.rc1121155570@nixpkgs.nixlore.dev>
+In-Reply-To: <218437.rc1119269630@nixpkgs.nixlore.dev>
+References: <218437@nixpkgs.nixlore.dev> <218437.rc1119269630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218536#issuecomment-1449309382
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218437#discussion_r1121155570
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -134,6 +134,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+>    [upstream's release notes](https://github.com/iputils/iputils/releases/tag/20221126)
+>    for more details and available replacements.
+>  
+> +- [services.xserver.videoDrivers](options.html#opt-services.xserver.videoDrivers) now defaults to the `modesetting` driver over device-specific ones. The `radeon`, `amdgpu` and `nouveau` drivers are still available, but effectively unmaintained and not recommended for use.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-218536-to-release-22.11 origin/release-22.11
-cd .worktree/backport-218536-to-release-22.11
-git checkout -b backport-218536-to-release-22.11
-ancref=$(git merge-base 1769f295d8d3254cb458000f54b966099e24bc5d 2ce6d7392a8bb235fce03c0b9ef3157f86217b45)
-git cherry-pick -x $ancref..2ce6d7392a8bb235fce03c0b9ef3157f86217b45
-```
+This is the kernel bits, not the DDX.
