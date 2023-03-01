@@ -1,19 +1,26 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntfy-sh: 2.1.0 -> 2.1.1
-Date: Wed, 01 Mar 2023 20:38:44 +0000
-Message-ID: <219038.c1450813759@nixpkgs.nixlore.dev>
-In-Reply-To: <219038@nixpkgs.nixlore.dev>
-References: <219038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] lisp-modules: replace with an implementation based on github:uthar/nix-cl
+Date: Wed, 01 Mar 2023 20:39:32 +0000
+Message-ID: <218870.c1450814556@nixpkgs.nixlore.dev>
+In-Reply-To: <218870@nixpkgs.nixlore.dev>
+References: <218870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219038#issuecomment-1450813759
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870#issuecomment-1450814556
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 219038` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Left to discuss:
 
-  1 package built:
+- [x] Flags is an array of strings
 
-- ntfy-sh
+- [x] patches = [] defaults to empty anyway
+       Yes, patches are empty by default, but it also appears in `args` which is merged into the final attrset. We want to `applyPatches` manually and set it to an empty list "afterwards"
+ 
+- [x] checksummed vs latest
+      ~I would leave it as it is. It seems good enough. It's documented in `lisp.section.md`~
+      I implemented auto fetching if the latest quicklip distribution
+  
+- [x] Finish "Adding a new lisp" section
