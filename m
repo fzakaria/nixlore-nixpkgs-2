@@ -1,15 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaynotificationcenter: 0.7.3 -> 0.8.0
-Date: Wed, 01 Mar 2023 11:47:10 +0000
-Message-ID: <218442.merged.1677671230@nixpkgs.nixlore.dev>
-In-Reply-To: <218442@nixpkgs.nixlore.dev>
-References: <218442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fwupd: 1.8.10 -> 1.8.12
+Date: Wed, 01 Mar 2023 12:33:43 +0000
+Message-ID: <218459.rc1121650266@nixpkgs.nixlore.dev>
+In-Reply-To: <218459.patch.74be655fa96a@nixpkgs.nixlore.dev>
+References: <218459@nixpkgs.nixlore.dev> <218459.patch.74be655fa96a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218442
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218459#discussion_r1121650266
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98580952f5b52eb512f38715cb43cf8cf8243646.
+> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+> @@ -396,4 +414,5 @@ let
+>      };
+>    };
+>  
+> -in self
+> +in
+> +self
+
+Might be time to replace `self` with `finalAttrs.finalPackage`.
