@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipxe: unstable-2023-02-20 -> unstable-2023-02-28
-Date: Wed, 01 Mar 2023 04:49:20 +0000
-Message-ID: <218936.patch.45b33173d6f9@nixpkgs.nixlore.dev>
-In-Reply-To: <218936@nixpkgs.nixlore.dev>
-References: <218936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pyrogram: 2.0.99 -> 2.0.100
+Date: Wed, 01 Mar 2023 04:53:15 +0000
+Message-ID: <218937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218936/commits/45b33173d6f9f4fdbf1e3ebab76685d4a36ffe9a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218937
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ipxe/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
+Diff: https://github.com/pyrogram/pyrogram/compare/v2.0.99...v2.0.100
 
-diff --git a/pkgs/tools/misc/ipxe/default.nix b/pkgs/tools/misc/ipxe/default.nix
-index f0fa269360e3..3e788ad0d14b 100644
---- a/pkgs/tools/misc/ipxe/default.nix
-+++ b/pkgs/tools/misc/ipxe/default.nix
-@@ -30,7 +30,7 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "ipxe";
--  version = "unstable-2023-02-20";
-+  version = "unstable-2023-02-28";
- 
-   nativeBuildInputs = [ gnu-efi mtools openssl perl xorriso xz ] ++ lib.optional stdenv.hostPlatform.isx86 syslinux;
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-@@ -40,8 +40,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "ipxe";
-     repo = "ipxe";
--    rev = "471599dc7721d454b6658062c901b52038a78be2";
--    sha256 = "F158oUVsfIvuWDHwUnJlyyCFsfn0varRA6Borf9VZ60=";
-+    rev = "04e60a278abcda47301f6be2c23755e5e1004661";
-+    sha256 = "/p+mSn9ZL5H9aTIygpbgFaW5uBBBlSQfh/OksI0bMbY=";
-   };
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isAarch64 ''
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/218937
+base-commit: d5dfcf220a590a1a539b98d80ab1b786233e2276
