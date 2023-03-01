@@ -1,17 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] ocaml: 4.14.0 -> 4.14.1
-Date: Wed, 01 Mar 2023 17:16:33 +0000
-Message-ID: <218986.r1320293376@nixpkgs.nixlore.dev>
-In-Reply-To: <218986@nixpkgs.nixlore.dev>
-References: <218986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-22.11] curl: 7.86.0 -> 7.87.0
+Date: Wed, 01 Mar 2023 17:16:35 +0000
+Message-ID: <218847.c1450525519@nixpkgs.nixlore.dev>
+In-Reply-To: <218847@nixpkgs.nixlore.dev>
+References: <218847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218986#pullrequestreview-1320293376
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218847#issuecomment-1450525519
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: vbgl <vbgl@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1887
