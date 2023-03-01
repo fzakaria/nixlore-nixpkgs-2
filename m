@@ -1,15 +1,15 @@
-From: "AlexMouton" <AlexMouton@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bun crashes immediately
-Date: Wed, 01 Mar 2023 06:10:56 +0000
-Message-ID: <215517.c1449408442@nixpkgs.nixlore.dev>
-In-Reply-To: <215517@nixpkgs.nixlore.dev>
-References: <215517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.spacy_models.*: add Croatian, Korean, Finnish and Ukrainian language models
+Date: Wed, 01 Mar 2023 22:26:54 +0000
+Message-ID: <215176.merged.1677709614@nixpkgs.nixlore.dev>
+In-Reply-To: <215176@nixpkgs.nixlore.dev>
+References: <215176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215517#issuecomment-1449408442
-X-GitHub-Login: AlexMouton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215176
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-anyway, not a nixpkgs thing then
+Merged into master as 603d31c59def402d7ae6480b58c7530534479f39.
