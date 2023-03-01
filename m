@@ -1,48 +1,38 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox, spidermonkey: remove NIX_LDFLAGS
-Date: Wed, 01 Mar 2023 16:01:34 +0000
-Message-ID: <219011.patch.11b07d930dda@nixpkgs.nixlore.dev>
-In-Reply-To: <219011@nixpkgs.nixlore.dev>
-References: <219011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arrow-cpp: unbreak on aarch64-linux
+Date: Wed, 01 Mar 2023 16:09:36 +0000
+Message-ID: <219012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219011/commits/11b07d930ddab70c3a82234fe83ed5d649b2ac52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219012
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit reverts #210859, since aarch64-linux now uses GCC 12 by default.
----
- pkgs/applications/networking/browsers/firefox/common.nix | 3 ---
- pkgs/development/interpreters/spidermonkey/common.nix    | 3 ---
- 2 files changed, 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 948b32172489..8c8fca65c66d 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -471,9 +471,6 @@ buildStdenv.mkDerivation ({
-   separateDebugInfo = enableDebugSymbols;
-   enableParallelBuilding = true;
- 
--  # https://github.com/NixOS/nixpkgs/issues/201254
--  NIX_LDFLAGS = if (with stdenv; isAarch64 && isLinux) then [ "-lgcc" ] else null;
--
-   # tests were disabled in configureFlags
-   doCheck = false;
- 
-diff --git a/pkgs/development/interpreters/spidermonkey/common.nix b/pkgs/development/interpreters/spidermonkey/common.nix
-index a6b0282ce5c1..244a699fd54b 100644
---- a/pkgs/development/interpreters/spidermonkey/common.nix
-+++ b/pkgs/development/interpreters/spidermonkey/common.nix
-@@ -136,9 +136,6 @@ stdenv.mkDerivation (finalAttrs: rec {
-   # while we have a double-float toolchain
-   env.NIX_CFLAGS_COMPILE = lib.optionalString (with stdenv.hostPlatform; isRiscV && is64bit && lib.versionOlder version "91") "-mabi=lp64d";
- 
--  # https://github.com/NixOS/nixpkgs/issues/201254
--  NIX_LDFLAGS = if (with stdenv; isAarch64 && isLinux) then [ "-lgcc" ] else null;
--
-   postPatch = lib.optionalString (lib.versionOlder version "102") ''
-     # This patch is a manually applied fix of
-     #   https://bugzilla.mozilla.org/show_bug.cgi?id=1644600
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219012
+base-commit: f8b103122192de8026aae14c9db6d35aec741a1f
