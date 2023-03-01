@@ -1,30 +1,17 @@
-From: "Sam Willcocks" <sam@wlcx.cc>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esptool: enable on darwin
-Date: Wed, 01 Mar 2023 17:10:01 +0000
-Message-ID: <219021.patch.0501c3cf7770@nixpkgs.nixlore.dev>
-In-Reply-To: <219021@nixpkgs.nixlore.dev>
-References: <219021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] ocaml: 4.14.0 -> 4.14.1
+Date: Wed, 01 Mar 2023 17:16:33 +0000
+Message-ID: <218986.r1320293376@nixpkgs.nixlore.dev>
+In-Reply-To: <218986@nixpkgs.nixlore.dev>
+References: <218986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219021/commits/0501c3cf7770425cb702216b76aba12d41e9e40c
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218986#pullrequestreview-1320293376
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/esptool/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/esptool/default.nix b/pkgs/tools/misc/esptool/default.nix
-index 9efa31d36537..7953f316d3f2 100644
---- a/pkgs/tools/misc/esptool/default.nix
-+++ b/pkgs/tools/misc/esptool/default.nix
-@@ -45,6 +45,6 @@ python3.pkgs.buildPythonApplication rec {
-     homepage = "https://github.com/espressif/esptool";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ dezgeg dotlambda ] ++ teams.lumiguide.members;
--    platforms = platforms.linux;
-+    platforms = with platforms; linux ++ darwin;
-   };
- }
+Reviewed-by: vbgl <vbgl@users.noreply.github.com>
