@@ -1,15 +1,15 @@
-From: "bheesham" <bheesham@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] publicsuffix-list: unstable-2021-09-03 -> unstable-2023-02-16
-Date: Wed, 01 Mar 2023 03:27:57 +0000
-Message-ID: <216743.c1449278510@nixpkgs.nixlore.dev>
-In-Reply-To: <216743@nixpkgs.nixlore.dev>
-References: <216743@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.compcert:_3.11_=E2=86=92_3.12?=
+Date: Wed, 01 Mar 2023 09:45:32 +0000
+Message-ID: <216633.merged.1677663932@nixpkgs.nixlore.dev>
+In-Reply-To: <216633@nixpkgs.nixlore.dev>
+References: <216633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216743#issuecomment-1449278510
-X-GitHub-Login: bheesham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216633
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, @SuperSandro2000!
+Merged into master as 82d2212d29ca5e7536451d735750ce669087f322.
