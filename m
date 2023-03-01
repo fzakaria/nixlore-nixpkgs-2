@@ -1,19 +1,15 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webex: 42.12.0.24485 -> 43.2.0.25211
-Date: Wed, 01 Mar 2023 08:43:53 +0000
-Message-ID: <218860.r1319296182@nixpkgs.nixlore.dev>
-In-Reply-To: <218860@nixpkgs.nixlore.dev>
-References: <218860@nixpkgs.nixlore.dev>
+Subject: Re: Nsncd: 23.05 regression compared to 22.11
+Date: Wed, 01 Mar 2023 08:44:21 +0000
+Message-ID: <218813.c1449583233@nixpkgs.nixlore.dev>
+In-Reply-To: <218813@nixpkgs.nixlore.dev>
+References: <218813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218860#pullrequestreview-1319296182
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218813#issuecomment-1449583233
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested, everything looks good. Added backport label. Ping @SuperSandro2000
-
-Reviewed-by: uvNikita <uvNikita@users.noreply.github.com>
+cc @flokli
