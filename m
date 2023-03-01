@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.nuheat: init at 1.0.1
-Date: Wed, 01 Mar 2023 17:34:24 +0000
-Message-ID: <219024.c1450559530@nixpkgs.nixlore.dev>
-In-Reply-To: <219024@nixpkgs.nixlore.dev>
-References: <219024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: update component-packages
+Date: Wed, 01 Mar 2023 17:36:20 +0000
+Message-ID: <219023.c1450562957@nixpkgs.nixlore.dev>
+In-Reply-To: <219023@nixpkgs.nixlore.dev>
+References: <219023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219024#issuecomment-1450559530
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219023#issuecomment-1450562957
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#219023 needs to go first.
+@ofborg build home-assistant-component-tests.mopeka
