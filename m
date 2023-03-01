@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin-mpv-shim: 2.4.2 -> 2.5.0
-Date: Wed, 01 Mar 2023 18:49:54 +0000
-Message-ID: <218485.c1450685819@nixpkgs.nixlore.dev>
-In-Reply-To: <218485@nixpkgs.nixlore.dev>
-References: <218485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urbit: 1.20 -> 1.21
+Date: Wed, 01 Mar 2023 21:17:28 +0000
+Message-ID: <218541.merged.1677705448@nixpkgs.nixlore.dev>
+In-Reply-To: <218541@nixpkgs.nixlore.dev>
+References: <218541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218485#issuecomment-1450685819
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218541
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1888
+Merged into master as 66006127381c4766cb22816eb42b5375367d7353.
