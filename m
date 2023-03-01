@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scikit-misc: init at 0.1.4
-Date: Thu, 26 Jan 2023 00:37:57 +0000
-Message-ID: <137464.closed.1674693477@nixpkgs.nixlore.dev>
-In-Reply-To: <137464@nixpkgs.nixlore.dev>
-References: <137464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc: add patch to revert alias to abseil mutex
+Date: Wed, 01 Mar 2023 01:30:31 +0000
+Message-ID: <137456.c1449180886@nixpkgs.nixlore.dev>
+In-Reply-To: <137456@nixpkgs.nixlore.dev>
+References: <137456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137464
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137456#issuecomment-1449180886
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Patch dropped in #218614, tested libtensorflow and sysdig build to confirm it is not required anymore.
