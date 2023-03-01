@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins: init catppuccin theme at e2561de
-Date: Wed, 01 Mar 2023 12:31:46 +0000
-Message-ID: <218877.r1319746909@nixpkgs.nixlore.dev>
-In-Reply-To: <218877@nixpkgs.nixlore.dev>
-References: <218877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gittyup: init at 1.2.2
+Date: Wed, 01 Mar 2023 12:33:24 +0000
+Message-ID: <218846.rc1121649864@nixpkgs.nixlore.dev>
+In-Reply-To: <218846.rc1121077900@nixpkgs.nixlore.dev>
+References: <218846@nixpkgs.nixlore.dev> <218846.rc1121077900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218877#pullrequestreview-1319746909
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218846#discussion_r1121649864
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/version-management/gittyup/default.nix b/pkgs/applications/version-management/gittyup/default.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +  };
+> +
+> +  cmakeFlags = [
+> +    "-DBUILD_SHARED_LIBS=OFF"
+> +    "-DUSE_SYSTEM_CMARK=ON"
+> +    "-DUSE_SYSTEM_GIT=ON"
+> +    "-DUSE_SYSTEM_HUNSPELL=ON"
+> +    # "-DUSE_SYSTEM_LIBGIT2=ON" # upstream uses its own fork of libgit2
+
+Updated the comment at 82e3a36. Does this looks better?
