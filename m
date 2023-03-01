@@ -1,48 +1,15 @@
-From: "rewine" <lhongxu@outlook.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/waybar: allow change waybar package to use
-Date: Wed, 01 Mar 2023 03:04:16 +0000
-Message-ID: <218921.patch.ffcf148a8dd6@nixpkgs.nixlore.dev>
-In-Reply-To: <218921@nixpkgs.nixlore.dev>
-References: <218921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pantheon updates 2023-03-01
+Date: Wed, 01 Mar 2023 03:08:42 +0000
+Message-ID: <218918.c1449266304@nixpkgs.nixlore.dev>
+In-Reply-To: <218918@nixpkgs.nixlore.dev>
+References: <218918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218921/commits/ffcf148a8dd6e8d1e240137e3f8071af5fa92a28
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218918#issuecomment-1449266304
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also add waybar package to environment.systemPackages
----
- nixos/modules/programs/waybar.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/programs/waybar.nix b/nixos/modules/programs/waybar.nix
-index 4697d0f7a622..2c49ae140813 100644
---- a/nixos/modules/programs/waybar.nix
-+++ b/nixos/modules/programs/waybar.nix
-@@ -2,17 +2,22 @@
- 
- with lib;
- 
-+let
-+  cfg = config.programs.waybar;
-+in
- {
-   options.programs.waybar = {
-     enable = mkEnableOption (lib.mdDoc "waybar");
-+    package = mkPackageOptionMD pkgs "waybar" { };
-   };
- 
--  config = mkIf config.programs.waybar.enable {
-+  config = mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-     systemd.user.services.waybar = {
-       description = "Waybar as systemd service";
-       wantedBy = [ "graphical-session.target" ];
-       partOf = [ "graphical-session.target" ];
--      script = "${pkgs.waybar}/bin/waybar";
-+      script = "${cfg.package}/bin/waybar";
-     };
-   };
- 
+~~The wingpanel-indicator-network airplane mode does not work, looking into it.~~ Let's see if 7.0.1 helps
