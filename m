@@ -1,15 +1,15 @@
-From: "emptyflask" <emptyflask@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-java-format: 1.15.0 -> 1.16.0
-Date: Wed, 01 Mar 2023 04:33:30 +0000
-Message-ID: <218854.c1449325325@nixpkgs.nixlore.dev>
-In-Reply-To: <218854@nixpkgs.nixlore.dev>
-References: <218854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clusterctl: 1.3.3 -> 1.3.4
+Date: Wed, 01 Mar 2023 04:42:26 +0000
+Message-ID: <218906.merged.1677645746@nixpkgs.nixlore.dev>
+In-Reply-To: <218906@nixpkgs.nixlore.dev>
+References: <218906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218854#issuecomment-1449325325
-X-GitHub-Login: emptyflask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218906
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on NixOS, looks good to me.
+Merged into master as d5dfcf220a590a1a539b98d80ab1b786233e2276.
