@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urbit: 1.20 -> 1.21
-Date: Wed, 01 Mar 2023 21:17:28 +0000
-Message-ID: <218541.merged.1677705448@nixpkgs.nixlore.dev>
-In-Reply-To: <218541@nixpkgs.nixlore.dev>
-References: <218541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin-mpv-shim: 2.4.2 -> 2.5.0
+Date: Wed, 01 Mar 2023 21:34:29 +0000
+Message-ID: <218485.merged.1677706469@nixpkgs.nixlore.dev>
+In-Reply-To: <218485@nixpkgs.nixlore.dev>
+References: <218485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218541
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218485
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66006127381c4766cb22816eb42b5375367d7353.
+Merged into master as fd449a33c1209d2aabc1cd4819e384b21f520eef.
