@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xgroleau" <xgroleau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alertmanager-irc-relay: 0.5.0 -> 0.5.1
-Date: Wed, 01 Mar 2023 23:49:07 +0000
-Message-ID: <219079.patch.1c63793ac6a8@nixpkgs.nixlore.dev>
-In-Reply-To: <219079@nixpkgs.nixlore.dev>
-References: <219079@nixpkgs.nixlore.dev>
+Subject: github-runner: file not found when using `workDir` and relative path
+Date: Wed, 01 Mar 2023 23:54:35 +0000
+Message-ID: <219080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219079/commits/1c63793ac6a875e156b4348df17a7ba0e71a580b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219080
+X-GitHub-Login: xgroleau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/alertmanager-irc-relay/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+A file cannot be found because of the systemd dynamic user private directory when using relative paths.
 
-diff --git a/pkgs/servers/monitoring/alertmanager-irc-relay/default.nix b/pkgs/servers/monitoring/alertmanager-irc-relay/default.nix
-index fdaf7bdcb21b..7b06eed72ce6 100644
---- a/pkgs/servers/monitoring/alertmanager-irc-relay/default.nix
-+++ b/pkgs/servers/monitoring/alertmanager-irc-relay/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "alertmanager-irc-relay";
--  version = "0.5.0";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "alertmanager-irc-relay";
-     rev = "v${version}";
--    sha256 = "sha256-qE+cKwn/rqxL5/LUSirflmnFCow6IxjCcGvu2bbBmsk=";
-+    sha256 = "sha256-Rl7o2QPa/IU1snlx/LiJxQok9pnkw9XANnJsu41vNlY=";
-   };
- 
--  vendorSha256 = "sha256-VLG15IXS/fXFMTCJKEqGW6qZ9aOLPhazidVsOywG+w4=";
-+  vendorHash = "sha256-KX+TR0n14+95lldF+0KUo5DbqOKpUDaZNuKMBf0KHFQ=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+For example, when using the [`action/cache`](https://github.com/actions/cache), the post cache cleanup job fails.
+```
+0s
+Post job cleanup.
+/nix/store/c1bnxbgp7r1h2wzg3ifz9yah71ym5qrq-gnutar-1.34/bin/tar --posix -cf cache.tgz --exclude cache.tgz -P -C /var/lib/github-runner-work/nixos-runner/chow/chow --files-from manifest.txt -z
+/nix/store/c1bnxbgp7r1h2wzg3ifz9yah71ym5qrq-gnutar-1.34/bin/tar: ../../../../private/github-runner-work/nixos-runner/chow/chow/target: Cannot stat: No such file or directory
+/nix/store/c1bnxbgp7r1h2wzg3ifz9yah71ym5qrq-gnutar-1.34/bin/tar: Exiting with failure status due to previous errors
+Warning: Failed to save: "/nix/store/c1bnxbgp7r1h2wzg3ifz9yah71ym5qrq-gnutar-1.34/bin/tar" failed with error: The process '/nix/store/c1bnxbgp7r1h2wzg3ifz9yah71ym5qrq-gnutar-1.34/bin/tar' failed with exit code 2
+```
+The valid path is actually  ` ../../../../github-runner-work/nixos-runner` instead of ` ../../../../private/github-runner-work/nixos-runner`.
+
+I'm not really sure what we can do about since we use dynamic users. Ideally actions should not use relative paths, but that is out of our control. Feel free to close if this issue is not relevant.
+### Steps To Reproduce
+Setup a runner
+```nix
+      services.github-runners.nixos-runner = {
+        enable = true;
+        replace = true;
+        url = "https://github.com/HOP-Tech-Canada";
+        tokenFile = config.age.secrets.ghRunner.path;
+        workDir = "%S/github-runner-work/nixos-runner";
+      };
+```
+Use [`action/cache`](https://github.com/actions/cache) and cache any file in the workflow,
+
+### Expected behavior
+The post target cache should work as expected.
+
+### Notify maintainers
+Maintainers: @veehaitch @newAM @kfollesdal @aanderse
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/219080
