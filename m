@@ -1,23 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tbb: Split into tbb_2020_3 and tbb_2021_8
-Date: Wed, 01 Mar 2023 06:51:26 +0000
-Message-ID: <217585.rc1121231197@nixpkgs.nixlore.dev>
-In-Reply-To: <217585.rc1121210188@nixpkgs.nixlore.dev>
-References: <217585@nixpkgs.nixlore.dev> <217585.rc1121210188@nixpkgs.nixlore.dev>
+Date: Wed, 01 Mar 2023 06:56:38 +0000
+Message-ID: <217585.c1449447573@nixpkgs.nixlore.dev>
+In-Reply-To: <217585@nixpkgs.nixlore.dev>
+References: <217585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217585#discussion_r1121231197
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217585#issuecomment-1449447573
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tbb/default.nix b/pkgs/development/libraries/tbb/default.nix
-> @@ -101,6 +63,6 @@ stdenv.mkDerivation rec {
->        details and threading mechanisms for scalability and performance.
->      '';
->      platforms = platforms.unix;
-> -    maintainers = with maintainers; [ thoughtpolice ];
-> +    maintainers = with maintainers; [ thoughtpolice tmarkus ];
+> Build of both packages work now on i686-linux.
 
-@hesiod initially started this effort (https://github.com/NixOS/nixpkgs/pull/215689) and i wanted to help to fix the build and it escalated at bit. At this point i might be qualified to maintain it, but i already maintain too many packages!
+A note on `i686-linux`: hydra does not run `i686-linux` builds. Thus many unrelated failures are expected.
+
+What hydra usually runs instead is a small subset of it as `wine` dependency via `pkgsi686Linux.*` namespace. Thus package name that targets `i686` is normally `pkgsi686Linux.tbb_2021_8` and `pkgsi686Linux.tbb`. They are identical to `i686-linux`, but they don't imply that you run it on a `i686-linux` system (I'm pretty sure your host is running a 64-bit `x86_64` kernel and not a 32-bit `i686` one).
