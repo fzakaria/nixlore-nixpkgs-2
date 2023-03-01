@@ -1,19 +1,27 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] garage: 0.8.0 -> 0.8.1
-Date: Wed, 01 Mar 2023 16:58:00 +0000
-Message-ID: <218843.r1320260911@nixpkgs.nixlore.dev>
-In-Reply-To: <218843@nixpkgs.nixlore.dev>
-References: <218843@nixpkgs.nixlore.dev>
+Date: Wed, 01 Mar 2023 16:58:20 +0000
+Message-ID: <218843.rc1122057459@nixpkgs.nixlore.dev>
+In-Reply-To: <218843.rc1122052416@nixpkgs.nixlore.dev>
+References: <218843@nixpkgs.nixlore.dev> <218843.rc1122052416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218843#pullrequestreview-1320260911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218843#discussion_r1122057459
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
+> @@ -36,20 +40,19 @@ let
+> [...]
+>      checkFeatures = [
+>        "k2v"
+>        "kubernetes-discovery"
+>      ] ++
+>      (lib.optional (lib.versionAtLeast version "0.8") [
+>        "bundled-libs"
+>        "sled"
+> -      "metrics"
 
-Sounds good to me.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+nvm
