@@ -1,39 +1,53 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.jupyter-book: 0.13.2 -> 0.14.0
-Date: Wed, 01 Mar 2023 10:51:27 +0000
-Message-ID: <218974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.sphinx-book-theme: 1.0.0rc2 -> 1.0.0
+Date: Wed, 01 Mar 2023 10:51:28 +0000
+Message-ID: <218974.patch.37343e1557ae@nixpkgs.nixlore.dev>
+In-Reply-To: <218974@nixpkgs.nixlore.dev>
+References: <218974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218974/commits/37343e1557ae267f58f665dd4d98c7b125639e6f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/executablebooks/jupyter-book/releases/tag/v0.14.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/218974
-base-commit: 96c0fdeb6accc9f76f18871b154fcb6680e3afdb
+ .../python-modules/sphinx-book-theme/default.nix          | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sphinx-book-theme/default.nix b/pkgs/development/python-modules/sphinx-book-theme/default.nix
+index 12a5878024b8..cb7c3a593b19 100644
+--- a/pkgs/development/python-modules/sphinx-book-theme/default.nix
++++ b/pkgs/development/python-modules/sphinx-book-theme/default.nix
+@@ -4,13 +4,12 @@
+ , fetchPypi
+ , sphinx
+ , pydata-sphinx-theme
+-, pyyaml
+ , jupyter-book
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "sphinx-book-theme";
+-  version = "1.0.0rc2";
++  version = "1.0.0";
+ 
+   format = "wheel";
+ 
+@@ -21,13 +20,12 @@ buildPythonPackage rec {
+     dist = "py3";
+     python = "py3";
+     pname = "sphinx_book_theme";
+-    sha256 = "43977402f55b79706e117c6de6f50e67dac6dad698eb9b75be07dc2e6a689bde";
++    sha256 = "sha256-9rq6eIjVpjMoohDplgp6bpUeljLXTttvzkjJ1djCh2g=";
+   };
+ 
+   propagatedBuildInputs = [
+-    sphinx
+     pydata-sphinx-theme
+-    pyyaml
++    sphinx
+   ];
+ 
+   pythonImportsCheck = [
