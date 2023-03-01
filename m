@@ -1,53 +1,24 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clusterctl: 1.3.3 -> 1.3.4
-Date: Wed, 01 Mar 2023 00:30:13 +0000
-Message-ID: <218906.patch.33441ddbc2c8@nixpkgs.nixlore.dev>
-In-Reply-To: <218906@nixpkgs.nixlore.dev>
-References: <218906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.haversine: 2.7.0 -> 2.8.0
+Date: Wed, 01 Mar 2023 00:34:55 +0000
+Message-ID: <218869.r1318870613@nixpkgs.nixlore.dev>
+In-Reply-To: <218869@nixpkgs.nixlore.dev>
+References: <218869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218906/commits/33441ddbc2c81c5915c36ae94e629c21a7c474c8
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218869#pullrequestreview-1318870613
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kubernetes-sigs/cluster-api/compare/v1.3.3...v1.3.4
+Approved.
 
-Changelog: https://github.com/kubernetes-sigs/cluster-api/releases/tag/v1.3.4
----
- .../applications/networking/cluster/clusterctl/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+LGTM on NixOS x86_64
 
-diff --git a/pkgs/applications/networking/cluster/clusterctl/default.nix b/pkgs/applications/networking/cluster/clusterctl/default.nix
-index 69862bd51559..3f614815f7a5 100644
---- a/pkgs/applications/networking/cluster/clusterctl/default.nix
-+++ b/pkgs/applications/networking/cluster/clusterctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "clusterctl";
--  version = "1.3.3";
-+  version = "1.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = "cluster-api";
-     rev = "v${version}";
--    hash = "sha256-O/InVEWSqdcfqchVMYetZ3RCOxgEjQ9XvnKpOIjV2zE=";
-+    hash = "sha256-bkjtJidG+UHma15axlLcXtqtWTqesOdHHmH4db5hoAY=";
-   };
- 
--  vendorHash = "sha256-0C3tQgmu7YQgHyXh8lIYTrLFksCvFQp0uvIhQRuqbYM=";
-+  vendorHash = "sha256-VPeaT4vPhBa6V+Ir+vNRIWgyVBzEgTDSnDtGrxxdZ0c=";
- 
-   subPackages = [ "cmd/clusterctl" ];
- 
-@@ -39,6 +39,7 @@ buildGoModule rec {
-   };
- 
-   meta = with lib; {
-+    changelog = "https://github.com/kubernetes-sigs/cluster-api/releases/tag/${src.rev}";
-     description = "Kubernetes cluster API tool";
-     homepage = "https://cluster-api.sigs.k8s.io/";
-     license = licenses.asl20;
+```
+45 packages built:
+home-assistant-component-tests.gdacs home-assistant-component-tests.geo_json_events home-assistant-component-tests.geo_rss_events home-assistant-component-tests.geonetnz_quakes home-assistant-component-tests.geonetnz_volcano home-assistant-component-tests.ign_sismologia home-assistant-component-tests.nsw_rural_fire_service_feed home-assistant-component-tests.qld_bushfire home-assistant-component-tests.usgs_earthquakes_feed python310Packages.aio-geojson-client python310Packages.aio-geojson-generic-client python310Packages.aio-geojson-geonetnz-quakes python310Packages.aio-geojson-geonetnz-volcano python310Packages.aio-geojson-nsw-rfs-incidents python310Packages.aio-geojson-usgs-earthquakes python310Packages.aio-georss-client python310Packages.aio-georss-gdacs python310Packages.geojson-client python310Packages.georss-client python310Packages.georss-generic-client python310Packages.georss-ign-sismologia-client python310Packages.georss-ingv-centro-nazionale-terremoti-client python310Packages.georss-nrcan-earthquakes-client python310Packages.georss-qld-bushfire-alert-client python310Packages.georss-tfs-incidents-client python310Packages.georss-wa-dfes-client python310Packages.haversine python311Packages.aio-geojson-client python311Packages.aio-geojson-generic-client python311Packages.aio-geojson-geonetnz-quakes python311Packages.aio-geojson-geonetnz-volcano python311Packages.aio-geojson-nsw-rfs-incidents python311Packages.aio-geojson-usgs-earthquakes python311Packages.aio-georss-client python311Packages.aio-georss-gdacs python311Packages.geojson-client python311Packages.georss-client python311Packages.georss-generic-client python311Packages.georss-ign-sismologia-client python311Packages.georss-ingv-centro-nazionale-terremoti-client python311Packages.georss-nrcan-earthquakes-client python311Packages.georss-qld-bushfire-alert-client python311Packages.georss-tfs-incidents-client python311Packages.georss-wa-dfes-client python311Packages.haversine
+```
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
