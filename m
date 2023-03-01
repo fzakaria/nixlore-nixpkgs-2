@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.rpyc: 5.3.0 -> 5.3.1
-Date: Wed, 01 Mar 2023 23:12:30 +0000
-Message-ID: <218972.r1320776977@nixpkgs.nixlore.dev>
-In-Reply-To: <218972@nixpkgs.nixlore.dev>
-References: <218972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.exrex: 0.10.5 -> unstable-2021-04-22
+Date: Wed, 01 Mar 2023 23:12:54 +0000
+Message-ID: <218979.r1320777491@nixpkgs.nixlore.dev>
+In-Reply-To: <218979@nixpkgs.nixlore.dev>
+References: <218979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218972#pullrequestreview-1320776977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218979#pullrequestreview-1320777491
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
