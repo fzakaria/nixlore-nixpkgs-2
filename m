@@ -1,13 +1,13 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "JonaEnz" <JonaEnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] microsoft-edge: 107.0.1418.52 -> 111.0.1661.44
-Date: Wed, 01 Mar 2023 20:01:59 +0000
-Message-ID: <218037.rc1122244158@nixpkgs.nixlore.dev>
-In-Reply-To: <218037.patch.c4b7a1439f90@nixpkgs.nixlore.dev>
-References: <218037@nixpkgs.nixlore.dev> <218037.patch.c4b7a1439f90@nixpkgs.nixlore.dev>
+Date: Wed, 01 Mar 2023 21:05:11 +0000
+Message-ID: <218037.rc1122297668@nixpkgs.nixlore.dev>
+In-Reply-To: <218037.rc1122244158@nixpkgs.nixlore.dev>
+References: <218037@nixpkgs.nixlore.dev> <218037.rc1122244158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218037#discussion_r1122244158
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218037#discussion_r1122297668
+X-GitHub-Login: JonaEnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -      --set-rpath "${libPath.libsmartscreen}" \
 > -      opt/microsoft/${shortName}/libsmartscreen.so
 
-I know you've removed this because it breaks dev but by removing it have you broken beta or main?
+All channels no longer include libsmartscreen.so. Microsoft has deprecated the old version of SmartScreen around version 108.
