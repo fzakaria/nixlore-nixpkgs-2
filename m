@@ -1,25 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rbw: 1.4.3 -> 1.5.0
-Date: Wed, 01 Mar 2023 07:27:31 +0000
-Message-ID: <217161.rc1121266234@nixpkgs.nixlore.dev>
-In-Reply-To: <217161.patch.16f68c3db5e4@nixpkgs.nixlore.dev>
-References: <217161@nixpkgs.nixlore.dev> <217161.patch.16f68c3db5e4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: set environment variables in zshenv instead of zprofile
+Date: Wed, 01 Mar 2023 08:57:58 +0000
+Message-ID: <217205.rc1121369702@nixpkgs.nixlore.dev>
+In-Reply-To: <217205.patch.8e2e741ab5bd@nixpkgs.nixlore.dev>
+References: <217205@nixpkgs.nixlore.dev> <217205.patch.8e2e741ab5bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217161#discussion_r1121266234
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217205#discussion_r1121369702
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/rbw/default.nix b/pkgs/tools/security/rbw/default.nix
-> @@ -26,61 +26,47 @@
->  
->  rustPlatform.buildRustPackage rec {
->    pname = "rbw";
-> -  version = "1.4.3";
-> +  version = "1.5.0";
->  
->    src = fetchCrate {
+> diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
+> @@ -42,7 +42,7 @@ stdenv.mkDerivation {
+>      "--enable-multibyte"
+>      "--with-tcsetpgrp"
+>      "--enable-pcre"
+> -    "--enable-zprofile=${placeholder "out"}/etc/zprofile"
+> +    "--enable-zshenv=${placeholder "out"}/etc/zshenv"
 
-Why don't we use `fetchgit`?
+We would also need to move `/etc/zprofile` in the zsh module to `/etc/zshenv` and deprecate its use there in case people have added to `environment.etc.zprofile.text` i.e. by doing a warning. This file currently also sources `/etc/zprofile.local` which would need to deprecate with a warning as well.
