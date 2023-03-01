@@ -1,27 +1,40 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron-bin: rename from electron
-Date: Wed, 01 Mar 2023 15:00:41 +0000
-Message-ID: <218608.rc1121874011@nixpkgs.nixlore.dev>
-In-Reply-To: <218608.rc1121500547@nixpkgs.nixlore.dev>
-References: <218608@nixpkgs.nixlore.dev> <218608.rc1121500547@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_libpanel:_1.0.2_=E2=86=92_1.1.1?=
+Date: Wed, 01 Mar 2023 15:02:29 +0000
+Message-ID: <219001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218608#discussion_r1121874011
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219001
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17170,23 +17170,40 @@ with pkgs;
-> [...]
-> +  electron_16 = electron_16-bin;
-> +  electron_17 = electron_17-bin;
-> +  electron_18 = electron_18-bin;
-> +  electron_19 = electron_19-bin;
-> +  electron_20 = electron_20-bin;
-> +  electron_21 = electron_21-bin;
-> +  electron_22 = electron_22-bin;
-> +  electron_23 = electron_23-bin;
+https://gitlab.gnome.org/GNOME/libpanel/-/compare/1.0.2...1.1.1
 
-They will be removed once everything is built from source.
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219001
+base-commit: 1e00e82f9d195490f84df4eba962c1b8db63d8c4
