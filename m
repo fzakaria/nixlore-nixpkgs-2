@@ -1,15 +1,27 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_crystfel:_0.10.1_=E2=86=92_0.10.2?=
-Date: Wed, 01 Mar 2023 07:53:42 +0000
-Message-ID: <217982.c1449505478@nixpkgs.nixlore.dev>
-In-Reply-To: <217982@nixpkgs.nixlore.dev>
-References: <217982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb: Split into tbb_2020_3 and tbb_2021_8
+Date: Wed, 01 Mar 2023 07:59:39 +0000
+Message-ID: <217585.rc1121303418@nixpkgs.nixlore.dev>
+In-Reply-To: <217585.rc1121214533@nixpkgs.nixlore.dev>
+References: <217585@nixpkgs.nixlore.dev> <217585.rc1121214533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217982#issuecomment-1449505478
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217585#discussion_r1121303418
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Anything else? Thanks for the review btw.!
+> diff --git a/pkgs/development/libraries/tbb/2020_3.nix b/pkgs/development/libraries/tbb/2020_3.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +      expressing parallelism in a C++ program. It is a library that helps you
+> +      take advantage of multi-core processor performance without having to be a
+> +      threading expert. Intel TBB is not just a threads-replacement library. It
+> +      represents a higher-level, task-based parallelism that abstracts platform
+> +      details and threading mechanisms for scalability and performance.
+> +    '';
+> +    platforms = platforms.unix;
+> +    maintainers = with maintainers; [ thoughtpolice tmarkus ];
+
+Good catch. I was not aware of that.
