@@ -1,39 +1,29 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openblas: Fix include path in generated .pc file
-Date: Wed, 01 Mar 2023 08:47:03 +0000
-Message-ID: <218958.patch.3193ea682eb5@nixpkgs.nixlore.dev>
-In-Reply-To: <218958@nixpkgs.nixlore.dev>
-References: <218958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gittyup: init at 1.2.2
+Date: Wed, 01 Mar 2023 08:50:12 +0000
+Message-ID: <218846.rc1121361180@nixpkgs.nixlore.dev>
+In-Reply-To: <218846.rc1121077900@nixpkgs.nixlore.dev>
+References: <218846@nixpkgs.nixlore.dev> <218846.rc1121077900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218958/commits/3193ea682eb5251691220f2d6dade6d48fc2043b
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218846#discussion_r1121361180
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/openblas/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/version-management/gittyup/default.nix b/pkgs/applications/version-management/gittyup/default.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +  };
+> +
+> +  cmakeFlags = [
+> +    "-DBUILD_SHARED_LIBS=OFF"
+> +    "-DUSE_SYSTEM_CMARK=ON"
+> +    "-DUSE_SYSTEM_GIT=ON"
+> +    "-DUSE_SYSTEM_HUNSPELL=ON"
+> +    # "-DUSE_SYSTEM_LIBGIT2=ON" # upstream uses its own fork of libgit2
 
-diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-index 0477f859eef5..2de466907304 100644
---- a/pkgs/development/libraries/science/math/openblas/default.nix
-+++ b/pkgs/development/libraries/science/math/openblas/default.nix
-@@ -183,6 +183,7 @@ stdenv.mkDerivation rec {
-     FC = "${stdenv.cc.targetPrefix}gfortran";
-     CC = "${stdenv.cc.targetPrefix}${if stdenv.cc.isClang then "clang" else "cc"}";
-     PREFIX = placeholder "out";
-+    OPENBLAS_INCLUDE_DIR = "${placeholder "dev"}/include";
-     NUM_THREADS = 64;
-     INTERFACE64 = blas64;
-     NO_STATIC = !enableStatic;
-@@ -218,7 +219,7 @@ stdenv.mkDerivation rec {
- Name: $alias
- Version: ${version}
- Description: $alias provided by the OpenBLAS package.
--Cflags: -I$out/include
-+Cflags: -I$dev/include
- Libs: -L$out/lib -lopenblas
- EOF
-     done
+The idea of leaving this flag commented is because maybe someday in the future it will make sense to use it (upstream is in the process of updating their fork of `libgit2`). But not the case right now.
+
+Setting it to `OFF` without the comment doesn't make sense for the same reason.
