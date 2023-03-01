@@ -1,31 +1,32 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/52] haskell.packages.ghc94.aeson: 2.1.1.0 -> 2.1.2.1
-Date: Wed, 01 Mar 2023 17:43:03 +0000
-Message-ID: <219027.patch.295066c43d74@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/52] haskell.packages.ghc94.lens: 5.2 -> 5.2.1
+Date: Wed, 01 Mar 2023 17:43:04 +0000
+Message-ID: <219027.patch.335f3cf3906b@nixpkgs.nixlore.dev>
 In-Reply-To: <219027@nixpkgs.nixlore.dev>
 References: <219027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219027/commits/295066c43d74b2ac73439dcc1d17639d2e55298b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219027/commits/335f3cf3906b77a5e0d73dc435b4177c1f50a67d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index 41b26b1e9d2d..b09cd1144125 100644
+index b09cd1144125..8bfa2bf69a16 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -71,7 +71,7 @@ in {
+@@ -147,8 +147,7 @@ in {
+     ] ++ drv.testFlags or [];
+   }) (doJailbreak super.hpack);
  
-   # Jailbreaks & Version Updates
+-  # lens >= 5.1 supports 9.2.1
+-  lens = doDistribute self.lens_5_2;
++  lens = doDistribute self.lens_5_2_1;
  
--  aeson = self.aeson_2_1_1_0;
-+  aeson = doDistribute self.aeson_2_1_2_1;
- 
-   assoc = doJailbreak super.assoc;
-   async = doJailbreak super.async;
+   # Apply patches from head.hackage.
+   language-haskell-extract = appendPatch (pkgs.fetchpatch {
