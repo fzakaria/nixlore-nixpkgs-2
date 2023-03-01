@@ -1,42 +1,42 @@
-From: "irishgreencitrus" <irishgreencitrus@users.noreply.github.com>
+From: "irishgreencitrus" <irishgreencitrus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update zscroll to version 2.0.1
-Date: Wed, 01 Mar 2023 21:21:51 +0000
-Message-ID: <219053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update zscroll to version 2.0.1
+Date: Wed, 01 Mar 2023 21:21:52 +0000
+Message-ID: <219053.patch.4b4d3a16aeec@nixpkgs.nixlore.dev>
+In-Reply-To: <219053@nixpkgs.nixlore.dev>
+References: <219053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219053/commits/4b4d3a16aeec11cb1dd9462dd5cdc1a5dda84bb6
 X-GitHub-Login: irishgreencitrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updated zscroll package to version 2.0.1
-
-It doesn't seem to have been updated for a while, so it is now.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219053
-base-commit: 8bebe53507258bf9b43e186d15ef487bca19f2c7
+ pkgs/applications/misc/zscroll/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/zscroll/default.nix b/pkgs/applications/misc/zscroll/default.nix
+index d3424938dd9b..8d31281e3590 100644
+--- a/pkgs/applications/misc/zscroll/default.nix
++++ b/pkgs/applications/misc/zscroll/default.nix
+@@ -2,7 +2,7 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "zscroll";
+-  version = "1.0";
++  version = "2.0.1";
+ 
+   # don't prefix with python version
+   namePrefix = "";
+@@ -10,8 +10,8 @@ python3Packages.buildPythonApplication rec {
+   src = fetchFromGitHub {
+     owner = "noctuid";
+     repo = "zscroll";
+-    rev = "v${version}";
+-    sha256 = "0rf9m1czy19hzpcp8dq9c5zawk0nhwfzzjxlhk9r2n06lhb81ig5";
++    rev = "${version}";
++    sha256 = "04s9qzcav2wxrrasc7irvjbzn4fvzsk1a7aw6ywd7klv61dnwjc0";
+   };
+ 
+   doCheck = false;
