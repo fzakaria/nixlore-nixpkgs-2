@@ -1,20 +1,22 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbb: Split into tbb_2020_3 and tbb_2021_8
-Date: Wed, 01 Mar 2023 08:30:06 +0000
-Message-ID: <217585.c1449554115@nixpkgs.nixlore.dev>
-In-Reply-To: <217585@nixpkgs.nixlore.dev>
-References: <217585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openaiauth: init at 0.3.2
+Date: Wed, 01 Mar 2023 08:33:01 +0000
+Message-ID: <217725.rc1121343528@nixpkgs.nixlore.dev>
+In-Reply-To: <217725.rc1121315598@nixpkgs.nixlore.dev>
+References: <217725@nixpkgs.nixlore.dev> <217725.rc1121315598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217585#issuecomment-1449554115
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217725#discussion_r1121343528
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 217585` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18310,6 +18310,8 @@ with pkgs;
+>  
+>    openai = with python3Packages; toPythonApplication openai;
+>  
+> +  openaiauth = with python3.pkgs; toPythonApplication openaiauth;
 
-  2 packages built:
-
-- tbb_2021_8
-- tbb_2021_8.dev (tbb_2021_8.dev.dev)
+done
