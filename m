@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] opentracker: add overridable build flags
-Date: Mon, 27 Feb 2023 23:23:58 +0000
-Message-ID: <156795.rc1119417373@nixpkgs.nixlore.dev>
-In-Reply-To: <156795.patch.6012c686544d@nixpkgs.nixlore.dev>
-References: <156795@nixpkgs.nixlore.dev> <156795.patch.6012c686544d@nixpkgs.nixlore.dev>
+Date: Wed, 01 Mar 2023 10:14:13 +0000
+Message-ID: <156795.rc1121466129@nixpkgs.nixlore.dev>
+In-Reply-To: <156795.rc1119417373@nixpkgs.nixlore.dev>
+References: <156795@nixpkgs.nixlore.dev> <156795.rc1119417373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156795#discussion_r1119417373
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156795#discussion_r1121466129
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    FULLSCRAPE = fullscrape;
 > +  };
 
-How about we allow just passing in a features attr instead of doing mapping for all the options?
+Maybe, but this way they are nicely handled by `.override`.
