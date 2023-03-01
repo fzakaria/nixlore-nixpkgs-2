@@ -1,27 +1,40 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "zoriya" <zoriya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garage: 0.8.0 -> 0.8.1
-Date: Wed, 01 Mar 2023 16:58:20 +0000
-Message-ID: <218843.rc1122057459@nixpkgs.nixlore.dev>
-In-Reply-To: <218843.rc1122052416@nixpkgs.nixlore.dev>
-References: <218843@nixpkgs.nixlore.dev> <218843.rc1122052416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linuxPackages.tuxedo-keyboard: 3.1.1 -> 3.1.4
+Date: Wed, 01 Mar 2023 17:03:12 +0000
+Message-ID: <219020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218843#discussion_r1122057459
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219020
+X-GitHub-Login: zoriya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
-> @@ -36,20 +40,19 @@ let
-> [...]
->      checkFeatures = [
->        "k2v"
->        "kubernetes-discovery"
->      ] ++
->      (lib.optional (lib.versionAtLeast version "0.8") [
->        "bundled-libs"
->        "sled"
-> -      "metrics"
+###### Description of changes
 
-nvm
+This change contains a fix for a compilation error with linux kernels 6.2.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219020
+base-commit: e16a8baa41fcdf35251898e0069ce4931fec6c98
