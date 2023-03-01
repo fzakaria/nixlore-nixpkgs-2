@@ -1,30 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.rpyc: add changelog to meta
-Date: Wed, 01 Mar 2023 10:18:10 +0000
-Message-ID: <218972.patch.debb75dbb5f0@nixpkgs.nixlore.dev>
-In-Reply-To: <218972@nixpkgs.nixlore.dev>
-References: <218972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fixup editorconfig action with Nix 2.14.0
+Date: Wed, 01 Mar 2023 10:37:10 +0000
+Message-ID: <218858.c1449834862@nixpkgs.nixlore.dev>
+In-Reply-To: <218858@nixpkgs.nixlore.dev>
+References: <218858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218972/commits/debb75dbb5f0325aa1c7c1050609def7ab9aaeaf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218858#issuecomment-1449834862
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rpyc/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Investigated this a bit. The issue is indeed due to https://github.com/NixOS/nix/pull/5226 . There was supposed to be some backwards-compat logic to make the old paths still work, but it's evidently broken, as well as the corresponding tests.
 
-diff --git a/pkgs/development/python-modules/rpyc/default.nix b/pkgs/development/python-modules/rpyc/default.nix
-index 15d418826fe2..0d02b9b3d93a 100644
---- a/pkgs/development/python-modules/rpyc/default.nix
-+++ b/pkgs/development/python-modules/rpyc/default.nix
-@@ -56,6 +56,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Remote Python Call (RPyC), a transparent and symmetric RPC library";
-     homepage = "https://rpyc.readthedocs.org";
-+    changelog = "https://github.com/tomerfiliba-org/rpyc/blob/${version}/CHANGELOG.rst";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+There's already a fix on cachix's side (https://github.com/cachix/install-nix-action/releases/tag/v20, thanks @domenkozar for the incredible reactivity :) ) and I'll try to submit one for Nix itself today
