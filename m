@@ -1,32 +1,17 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "tomhoule" <tomhoule@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dgraph: use --prefix to prefix PATH
-Date: Wed, 01 Mar 2023 13:26:52 +0000
-Message-ID: <218990.patch.86053e5ec2c1@nixpkgs.nixlore.dev>
-In-Reply-To: <218990@nixpkgs.nixlore.dev>
-References: <218990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages.prisma: 4.10.1 -> 4.11.0
+Date: Wed, 01 Mar 2023 13:34:41 +0000
+Message-ID: <218840.r1319854584@nixpkgs.nixlore.dev>
+In-Reply-To: <218840@nixpkgs.nixlore.dev>
+References: <218840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218990/commits/86053e5ec2c1ed023e543cf753922a989055fc1c
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218840#pullrequestreview-1319854584
+X-GitHub-Login: tomhoule
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is more robust in case PATH is empty or otherwise weird.
----
- nixos/modules/services/databases/dgraph.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/databases/dgraph.nix b/nixos/modules/services/databases/dgraph.nix
-index 887164fa5b94..7f005a9971a6 100644
---- a/nixos/modules/services/databases/dgraph.nix
-+++ b/nixos/modules/services/databases/dgraph.nix
-@@ -12,7 +12,7 @@ let
-   ''
-     mkdir -p $out/bin
-     makeWrapper ${cfg.package}/bin/dgraph $out/bin/dgraph \
--      --set PATH '${lib.makeBinPath [ pkgs.nodejs ]}:$PATH' \
-+      --prefix PATH : "${lib.makeBinPath [ pkgs.nodejs ]}" \
-   '';
-   securityOptions = {
-       NoNewPrivileges = true;
+Reviewed-by: tomhoule <tomhoule@users.noreply.github.com>
