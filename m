@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ali: init at 0.7.5
-Date: Thu, 02 Mar 2023 08:28:22 +0000
-Message-ID: <218652.merged.1677745702@nixpkgs.nixlore.dev>
-In-Reply-To: <218652@nixpkgs.nixlore.dev>
-References: <218652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytest-md-report: init at 0.3.0
+Date: Thu, 02 Mar 2023 08:38:22 +0000
+Message-ID: <218706.rc1122755488@nixpkgs.nixlore.dev>
+In-Reply-To: <218706.rc1122735316@nixpkgs.nixlore.dev>
+References: <218706@nixpkgs.nixlore.dev> <218706.rc1122735316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218652
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218706#discussion_r1122755488
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f74ea5e4c2687aca106960a2d74b32dc501386ec.
+> diff --git a/pkgs/development/python-modules/pytest-md-report/default.nix b/pkgs/development/python-modules/pytest-md-report/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    pytablewriter
+> +    pytest
+> +    tcolorpy
+> +    typepy
+> +
+> +    setuptools
+
+good catch, thanks!
