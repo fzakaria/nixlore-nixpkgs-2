@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tanshihaj" <tanshihaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jabref: 5.7 -> 5.9
-Date: Thu, 02 Mar 2023 05:21:07 +0000
-Message-ID: <205299.c1451317822@nixpkgs.nixlore.dev>
-In-Reply-To: <205299@nixpkgs.nixlore.dev>
-References: <205299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lens: add aarch64-darwin support
+Date: Thu, 02 Mar 2023 20:25:38 +0000
+Message-ID: <205348.c1452499671@nixpkgs.nixlore.dev>
+In-Reply-To: <205348@nixpkgs.nixlore.dev>
+References: <205348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205299#issuecomment-1451317822
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205348#issuecomment-1452499671
+X-GitHub-Login: tanshihaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/852
+@wegank ?
