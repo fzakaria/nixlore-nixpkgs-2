@@ -1,27 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writers.writeNginxConfig: use crossplane to test the output
-Date: Thu, 02 Mar 2023 23:19:06 +0000
-Message-ID: <219247.rc1123850803@nixpkgs.nixlore.dev>
-In-Reply-To: <219247.rc1123826694@nixpkgs.nixlore.dev>
-References: <219247@nixpkgs.nixlore.dev> <219247.rc1123826694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: 1.11.1.1224 -> 1.11.1.1237
+Date: Thu, 02 Mar 2023 23:22:17 +0000
+Message-ID: <219241.r1322854477@nixpkgs.nixlore.dev>
+In-Reply-To: <219241@nixpkgs.nixlore.dev>
+References: <219241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219247#discussion_r1123850803
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219241#pullrequestreview-1322854477
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
-> @@ -225,11 +225,12 @@ let
-> [...]
->      passAsFile = [ "text" ];
-> -    nativeBuildInputs = [ gixy ];
-> +    nativeBuildInputs = [ gixy nginx ];
->    } /* sh */ ''
->      # nginx-config-formatter has an error - https://github.com/1connect/nginx-config-formatter/issues/16
->      awk -f ${awkFormatNginx} "$textPath" | sed '/^\s*$/d' > $out
->      gixy $out
-> +    nginx -c $out -e /dev/null -t
+Approved.
 
-Maybe we need to use another syntax checker like https://github.com/nginxinc/crossplane instead of `nginx -t` then. Let me see if it would have caught the issue in the discord or not
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
