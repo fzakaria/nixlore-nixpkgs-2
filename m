@@ -1,17 +1,15 @@
 From: "loicreynier" <loicreynier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] python3Packages.myst parser 0.19.1
-Date: Thu, 02 Mar 2023 13:33:17 +0000
-Message-ID: <219173@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] Merge staging-next into staging
+Date: Thu, 02 Mar 2023 13:33:18 +0000
+Message-ID: <219173.patch.6b3777193049@nixpkgs.nixlore.dev>
+In-Reply-To: <219173@nixpkgs.nixlore.dev>
+References: <219173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/6b3777193049e9ed1a362bab16622acdf11c66d6
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR closed due to wrong rebase.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/219173
-base-commit: 63576d1c14524eb186c097c733f130d9ec7c71bd
+[nixlore: commit 6b3777193049e9ed1a362bab16622acdf11c66d6 is a merge and has no patch of its own.]
