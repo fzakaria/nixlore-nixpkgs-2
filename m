@@ -1,88 +1,57 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] libical: re-disable introspection if no emulator
-Date: Thu, 02 Mar 2023 12:01:12 +0000
-Message-ID: <219155.patch.9144866bb796@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] tracker: disable introspection if no emulator
+Date: Thu, 02 Mar 2023 12:01:13 +0000
+Message-ID: <219155.patch.2654807c757b@nixpkgs.nixlore.dev>
 In-Reply-To: <219155@nixpkgs.nixlore.dev>
 References: <219155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219155/commits/9144866bb79628ffd0a92875474429664d70250f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219155/commits/2654807c757bc23c52863307775000535b8576bf
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 e.g. when cross compiling from Linux to FreeBSD.
-
-We have to get the build libical from pkgsBuildBuild, to avoid picking
-up a propagated gobject-introspection host dependency.
-
-Fixes: 1bd8727a4ca ("various: enable gobject-introspection when cross-compiling")
 ---
- .../development/libraries/libical/default.nix | 20 ++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/tracker/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libical/default.nix b/pkgs/development/libraries/libical/default.nix
-index f85181d376a9..2cb8642ca87e 100644
---- a/pkgs/development/libraries/libical/default.nix
-+++ b/pkgs/development/libraries/libical/default.nix
-@@ -1,7 +1,8 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, buildPackages
-+, pkgsBuildBuild
-+, pkgsBuildHost
- , cmake
- , glib
- , icu
-@@ -13,6 +14,7 @@
- , python3
- , tzdata
- , fixDarwinDylibNames
-+, withIntrospection ? stdenv.hostPlatform.emulatorAvailable pkgsBuildHost
+diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
+index 9027c14de90c..f66c08684d10 100644
+--- a/pkgs/development/libraries/tracker/default.nix
++++ b/pkgs/development/libraries/tracker/default.nix
+@@ -7,6 +7,8 @@
+ , pkg-config
+ , asciidoc
  , gobject-introspection
- , vala
- }:
-@@ -31,20 +33,24 @@ stdenv.mkDerivation rec {
-   };
- 
-   strictDeps = true;
-+
-+  depsBuildBuild = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+    # provides ical-glib-src-generator that runs during build
-+    libical
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     ninja
-     perl
++, buildPackages
++, withIntrospection ? stdenv.hostPlatform.emulatorAvailable buildPackages
+ , python3
+ , docbook-xsl-nons
+ , docbook_xml_dtd_45
+@@ -52,12 +54,14 @@ stdenv.mkDerivation rec {
      pkg-config
+     asciidoc
+     gettext
++    glib
+     libxslt
+     wrapGAppsNoGuiHook
+-    gobject-introspection
+     docbook-xsl-nons
+     docbook_xml_dtd_45
+     (python3.pythonForBuild.withPackages (p: [ p.pygobject3 ]))
 +  ] ++ lib.optionals withIntrospection [
-     gobject-introspection
-     vala
-     # Docs building fails:
-     # https://github.com/NixOS/nixpkgs/pull/67204
-     # previously with https://github.com/NixOS/nixpkgs/pull/61657#issuecomment-495579489
-     # gtk-doc docbook_xsl docbook_xml_dtd_43 # for docs
--  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--    # provides ical-glib-src-generator that runs during build
--    libical
-   ] ++ lib.optionals stdenv.isDarwin [
-     fixDarwinDylibNames
-   ];
-@@ -63,10 +69,10 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [
-     "-DENABLE_GTK_DOC=False"
--    "-DGOBJECT_INTROSPECTION=True"
--    "-DICAL_GLIB_VAPI=True"
-+    "-DGOBJECT_INTROSPECTION=${if withIntrospection then "True" else "False"}"
-+    "-DICAL_GLIB_VAPI=${if withIntrospection then "True" else "False"}"
-   ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--    "-DIMPORT_ICAL_GLIB_SRC_GENERATOR=${lib.getDev buildPackages.libical}/lib/cmake/LibIcal/IcalGlibSrcGenerator.cmake"
-+    "-DIMPORT_ICAL_GLIB_SRC_GENERATOR=${lib.getDev pkgsBuildBuild.libical}/lib/cmake/LibIcal/IcalGlibSrcGenerator.cmake"
++    gobject-introspection
    ];
  
-   patches = [
+   buildInputs = [
+@@ -77,6 +81,8 @@ stdenv.mkDerivation rec {
+ 
+   mesonFlags = [
+     "-Ddocs=true"
++    (lib.mesonEnable "introspection" withIntrospection)
++    (lib.mesonBool "test_utils" withIntrospection)
+   ] ++ (
+     let
+       # https://gitlab.gnome.org/GNOME/tracker/-/blob/master/meson.build#L159
