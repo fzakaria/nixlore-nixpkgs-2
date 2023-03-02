@@ -1,27 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitea/forgejo: create static gzip and brotli files
-Date: Thu, 02 Mar 2023 16:42:28 +0000
-Message-ID: <218171.r1322215232@nixpkgs.nixlore.dev>
-In-Reply-To: <218171@nixpkgs.nixlore.dev>
-References: <218171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
+Date: Thu, 02 Mar 2023 16:43:07 +0000
+Message-ID: <218265.rc1123407587@nixpkgs.nixlore.dev>
+In-Reply-To: <218265.rc1119467887@nixpkgs.nixlore.dev>
+References: <218265@nixpkgs.nixlore.dev> <218265.rc1119467887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218171#pullrequestreview-1322215232
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1123407587
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/cudatoolkit/flags.nix b/pkgs/development/compilers/cudatoolkit/flags.nix
+> @@ -102,38 +88,79 @@ let
+> [...]
+> -  # A list of CUDA gencode arguments to pass to NVCC.
+> -  cudaGencode =
+> -    let
+> -      base = gencodeMapper "sm" cudaComputeCapabilities;
+> -      forwardCompat = gencodeMapper "compute" [ (lists.last cudaComputeCapabilities) ];
+> -    in
+> -    base ++ lists.optionals (config.cudaForwardCompat or true) forwardCompat;
+> +  formatCapabilities = { cudaCapabilities, enableForwardCompat ? true }: rec {
 
-I'm fine with this to be an opt-in feature, but I don't want to have it on by default: gitea is supposed to be a somewhat minimal thing to deploy, so I don't want to have static files in the out path for **several** compression algorithms in the runtime closure.
-
-I'm fine with either an option that's **not** on by default or separate derivation outputs (although I guess Sandro won't like that because it implies an increased build-time by default).
-
-> Add option withStatic?
-
-That one is IMHO pretty misleading since I'd expect a `withStatic` to have something to do with static linking.
-
-I'd suggest something like `withGzippedArtifacts`/`withBrotliArtifacts` (though I'm wondering if there's an even better choice than *Artifacts.
-
-Also, speaking of closure-size: would it be an option to only include the compressed artifacts in the output (of gzip xor brotli) and remove the static files? Most likely not by default, though.
+I'm OK with `cudaFlags`, because we often `inherit (cudaPackages) cudaFlags` and use it as `cudaFlags` ever since
