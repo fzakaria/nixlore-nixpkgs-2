@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] tracker: disable introspection if no emulator
-Date: Thu, 02 Mar 2023 12:01:13 +0000
-Message-ID: <219155.patch.2654807c757b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] libmanette: disable introspection if no emulator
+Date: Thu, 02 Mar 2023 12:01:14 +0000
+Message-ID: <219155.patch.fef0a52db9b6@nixpkgs.nixlore.dev>
 In-Reply-To: <219155@nixpkgs.nixlore.dev>
 References: <219155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219155/commits/2654807c757bc23c52863307775000535b8576bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219155/commits/fef0a52db9b674209e22162ff89f7602ba98c148
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,44 +14,61 @@ Content-Transfer-Encoding: 8bit
 
 e.g. when cross compiling from Linux to FreeBSD.
 ---
- pkgs/development/libraries/tracker/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../development/libraries/libmanette/default.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
-index 9027c14de90c..f66c08684d10 100644
---- a/pkgs/development/libraries/tracker/default.nix
-+++ b/pkgs/development/libraries/tracker/default.nix
-@@ -7,6 +7,8 @@
+diff --git a/pkgs/development/libraries/libmanette/default.nix b/pkgs/development/libraries/libmanette/default.nix
+index 7629dd8a6f1a..0bc649780c81 100644
+--- a/pkgs/development/libraries/libmanette/default.nix
++++ b/pkgs/development/libraries/libmanette/default.nix
+@@ -6,6 +6,8 @@
  , pkg-config
- , asciidoc
+ , vala
  , gobject-introspection
 +, buildPackages
 +, withIntrospection ? stdenv.hostPlatform.emulatorAvailable buildPackages
- , python3
+ , gtk-doc
  , docbook-xsl-nons
- , docbook_xml_dtd_45
-@@ -52,12 +54,14 @@ stdenv.mkDerivation rec {
+ , docbook_xml_dtd_43
+@@ -19,7 +21,7 @@ stdenv.mkDerivation rec {
+   pname = "libmanette";
+   version = "0.2.6";
+ 
+-  outputs = [ "out" "dev" "devdoc" ];
++  outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+@@ -30,23 +32,29 @@ stdenv.mkDerivation rec {
+     meson
+     ninja
      pkg-config
-     asciidoc
-     gettext
 +    glib
-     libxslt
-     wrapGAppsNoGuiHook
--    gobject-introspection
-     docbook-xsl-nons
-     docbook_xml_dtd_45
-     (python3.pythonForBuild.withPackages (p: [ p.pygobject3 ]))
 +  ] ++ lib.optionals withIntrospection [
-+    gobject-introspection
+     vala
+     gobject-introspection
+     gtk-doc
+     docbook-xsl-nons
+     docbook_xml_dtd_43
+-  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++  ] ++ lib.optionals (withIntrospection && !stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+     mesonEmulatorHook
    ];
  
    buildInputs = [
-@@ -77,6 +81,8 @@ stdenv.mkDerivation rec {
+     glib
+-    libgudev
+     libevdev
++  ] ++ lib.optionals withIntrospection [
++    libgudev
+   ];
  
    mesonFlags = [
-     "-Ddocs=true"
-+    (lib.mesonEnable "introspection" withIntrospection)
-+    (lib.mesonBool "test_utils" withIntrospection)
-   ] ++ (
-     let
-       # https://gitlab.gnome.org/GNOME/tracker/-/blob/master/meson.build#L159
+-    "-Ddoc=true"
++    (lib.mesonBool "doc" withIntrospection)
++    (lib.mesonEnable "gudev" withIntrospection)
++    (lib.mesonBool "introspection" withIntrospection)
++    (lib.mesonBool "vapi" withIntrospection)
+   ];
+ 
+   doCheck = true;
