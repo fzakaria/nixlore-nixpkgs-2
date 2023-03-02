@@ -1,13 +1,13 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] writers.writeNginxConfig: use crossplane to test the output
-Date: Thu, 02 Mar 2023 23:05:58 +0000
-Message-ID: <219247.rc1123836722@nixpkgs.nixlore.dev>
+Date: Thu, 02 Mar 2023 23:07:55 +0000
+Message-ID: <219247.rc1123839155@nixpkgs.nixlore.dev>
 In-Reply-To: <219247.rc1123826694@nixpkgs.nixlore.dev>
 References: <219247@nixpkgs.nixlore.dev> <219247.rc1123826694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219247#discussion_r1123836722
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219247#discussion_r1123839155
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      gixy $out
 > +    nginx -c $out -e /dev/null -t
 
-Is there a flag to let you only do the syntax test part? (Or maybe exit code is different?)
-
-It would also be a problem for includes and such too
+There's not, the only flags related to testing are the regular test (`-t`) and the test and dump config (`-T`).
