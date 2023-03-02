@@ -1,72 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python310Packages.blinkstick: Normalize attribute name and pname
-Date: Thu, 02 Mar 2023 13:34:20 +0000
-Message-ID: <219173.patch.34ff0bd1b5da@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python310Packages.colanderalchemy: Normalize attribute and pname
+Date: Thu, 02 Mar 2023 13:34:21 +0000
+Message-ID: <219173.patch.0b0d92d893f3@nixpkgs.nixlore.dev>
 In-Reply-To: <219173@nixpkgs.nixlore.dev>
 References: <219173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/34ff0bd1b5da368ef0e0c2ff27f6066d1400810a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/0b0d92d893f36b96bee8097c72cc73291a5ea3a4
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/blinkstick/default.nix | 2 +-
- pkgs/servers/home-assistant/component-packages.nix     | 2 +-
- pkgs/top-level/python-aliases.nix                      | 1 +
- pkgs/top-level/python-packages.nix                     | 2 +-
- 4 files changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/colanderalchemy/default.nix | 2 +-
+ pkgs/top-level/python-aliases.nix                           | 1 +
+ pkgs/top-level/python-packages.nix                          | 2 +-
+ 3 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/blinkstick/default.nix b/pkgs/development/python-modules/blinkstick/default.nix
-index 8e7dd0b11fb5..d3de7561bec2 100644
---- a/pkgs/development/python-modules/blinkstick/default.nix
-+++ b/pkgs/development/python-modules/blinkstick/default.nix
-@@ -5,7 +5,7 @@
+diff --git a/pkgs/development/python-modules/colanderalchemy/default.nix b/pkgs/development/python-modules/colanderalchemy/default.nix
+index 20f45f1fa75f..1c45b6b619e2 100644
+--- a/pkgs/development/python-modules/colanderalchemy/default.nix
++++ b/pkgs/development/python-modules/colanderalchemy/default.nix
+@@ -6,7 +6,7 @@
  }:
  
  buildPythonPackage rec {
--  pname = "BlinkStick";
-+  pname = "blinkstick";
-   version = "1.2.0";
+-  pname = "ColanderAlchemy";
++  pname = "colanderclchemy";
+   version = "0.3.4";
  
    src = fetchPypi {
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index dafb5b4976d2..06993e1c977a 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -331,7 +331,7 @@
-       blinkpy
-     ];
-     "blinksticklight" = ps: with ps; [
--      BlinkStick
-+      blinkstick
-     ];
-     "bliss_automation" = ps: with ps; [
-     ];
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index c0592212d3df..dcabc44b59a2 100644
+index dcabc44b59a2..f798ffeeb3ec 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -44,6 +44,7 @@ mapAliases ({
-   Babel = babel; # added 2022-05-06
-   bedup = throw "bedup was removed because it was broken and abandoned upstream"; # added 2023-02-04
-   bitcoin-price-api = throw "bitcoin-price-api has been removed, it was using setuptools 2to3 translation feautre, which has been removed in setuptools 58"; # added 2022-02-15
-+  BlinkStick = blinkstick; # added 2023-02-19
-   blockdiagcontrib-cisco = throw "blockdiagcontrib-cisco is not compatible with blockdiag 2.0.0 and has been removed."; # added 2020-11-29
-   bsblan = python-bsblan; # added 2022-11-04
-   bt_proximity = bt-proximity; # added 2021-07-02
+@@ -52,6 +52,7 @@ mapAliases ({
+   carrot = throw "carrot has been removed, as its development was discontinued in 2012"; # added 2022-01-18
+   class-registry = phx-class-registry; # added 2021-10-05
+   codespell = throw "codespell has been promoted to a top-level attribute"; # Added 2022-10-02
++  ColanderAlchemy = colanderalchemy; # added 2023-02-19
+   ConfigArgParse = configargparse; # added 2021-03-18
+   cozy = throw "cozy was removed because it was not actually https://pypi.org/project/Cozy/."; # added 2022-01-14
+   cryptography_vectors = "cryptography_vectors is no longer exposed in python*Packages because it is used for testing cryptography only."; # Added 2022-03-23
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 42e6204c69b1..f6900e6d566b 100644
+index f6900e6d566b..38d7cb252017 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1324,7 +1324,7 @@ self: super: with self; {
+@@ -1911,7 +1911,7 @@ self: super: with self; {
  
-   blinkpy = callPackage ../development/python-modules/blinkpy { };
+   coinmetrics-api-client = callPackage ../development/python-modules/coinmetrics-api-client { };
  
--  BlinkStick = callPackage ../development/python-modules/blinkstick { };
-+  blinkstick = callPackage ../development/python-modules/blinkstick { };
+-  ColanderAlchemy = callPackage ../development/python-modules/colanderalchemy { };
++  colanderalchemy = callPackage ../development/python-modules/colanderalchemy { };
  
-   blis = callPackage ../development/python-modules/blis { };
+   colander = callPackage ../development/python-modules/colander { };
  
