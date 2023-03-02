@@ -1,15 +1,19 @@
-From: "Amanse" <Amanse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] game-rs: init at 0.1.3
-Date: Thu, 02 Mar 2023 05:58:22 +0000
-Message-ID: <218590.c1451340916@nixpkgs.nixlore.dev>
-In-Reply-To: <218590@nixpkgs.nixlore.dev>
-References: <218590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.elina: fixup build by using older make
+Date: Thu, 02 Mar 2023 06:12:55 +0000
+Message-ID: <218933.c1451353915@nixpkgs.nixlore.dev>
+In-Reply-To: <218933@nixpkgs.nixlore.dev>
+References: <218933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590#issuecomment-1451340916
-X-GitHub-Login: Amanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218933#issuecomment-1451353915
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is that the cargo256sum? oh it needs updating after every change in dependencies, i'll use the lockFile argument then
+Result of `nixpkgs-review pr 218933` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- ocamlPackages.elina
