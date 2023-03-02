@@ -1,13 +1,13 @@
-From: "wozeparrot" <wozeparrot@users.noreply.github.com>
+From: "Amanse" <Amanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] game-rs: init at 0.1.3
-Date: Thu, 02 Mar 2023 08:04:44 +0000
-Message-ID: <218590.rc1122721965@nixpkgs.nixlore.dev>
-In-Reply-To: <218590@nixpkgs.nixlore.dev>
-References: <218590@nixpkgs.nixlore.dev>
+Date: Thu, 02 Mar 2023 08:08:23 +0000
+Message-ID: <218590.rc1122725272@nixpkgs.nixlore.dev>
+In-Reply-To: <218590.rc1122721965@nixpkgs.nixlore.dev>
+References: <218590@nixpkgs.nixlore.dev> <218590.rc1122721965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590#discussion_r1122721965
-X-GitHub-Login: wozeparrot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590#discussion_r1122725272
+X-GitHub-Login: Amanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchurl {
 
-This part
+i was using that previously but it gave "cannot unpack this archive" error
