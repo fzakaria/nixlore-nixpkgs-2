@@ -1,271 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python310Packages.nikola: Normalize attribute, pname, dirname
-Date: Thu, 02 Mar 2023 13:34:34 +0000
-Message-ID: <219173.patch.02c762461830@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python310Packages.nuitka: Normalize attribute & pname
+Date: Thu, 02 Mar 2023 13:34:35 +0000
+Message-ID: <219173.patch.743ad736bb1e@nixpkgs.nixlore.dev>
 In-Reply-To: <219173@nixpkgs.nixlore.dev>
 References: <219173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/02c7624618302b6a1f01454df14c1a866e8854be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/743ad736bb1ee87cfce2efd8b53af2be1360c117
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/Nikola/default.nix         | 112 ------------------
- .../python-modules/nikola/default.nix         | 112 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +-
- 3 files changed, 113 insertions(+), 113 deletions(-)
- delete mode 100644 pkgs/development/python-modules/Nikola/default.nix
- create mode 100644 pkgs/development/python-modules/nikola/default.nix
+ pkgs/development/python-modules/nuitka/default.nix | 2 +-
+ pkgs/top-level/python-aliases.nix                  | 1 +
+ pkgs/top-level/python-packages.nix                 | 2 +-
+ 3 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/Nikola/default.nix b/pkgs/development/python-modules/Nikola/default.nix
-deleted file mode 100644
-index 5b213a7bd6cb..000000000000
---- a/pkgs/development/python-modules/Nikola/default.nix
-+++ /dev/null
-@@ -1,112 +0,0 @@
--{ lib
--, aiohttp
--, babel
--, blinker
--, buildPythonPackage
--, python-dateutil
--, docutils
--, doit
--, fetchPypi
--, freezegun
--, ghp-import
--, hsluv
--, html5lib
--, ipykernel
--, jinja2
--, lxml
--, mako
--, markdown
--, micawber
--, mock
--, natsort
--, notebook
--, phpserialize
--, piexif
--, pillow
--, pygal
--, pygments
--, pyphen
--, PyRSS2Gen
--, pytestCheckHook
--, pythonOlder
--, requests
--, ruamel-yaml
--, stdenv
--, toml
--, typogrify
--, unidecode
--, watchdog
--, Yapsy
--}:
--
--buildPythonPackage rec {
--  pname = "Nikola";
--  version = "8.2.3";
--  disabled = pythonOlder "3.7";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-c8eadkmYWS88nGwi6QwPqHg7FBXlkdazKSrbWDMw/UA=";
--  };
--
--  propagatedBuildInputs = [
--    aiohttp
--    babel
--    blinker
--    python-dateutil
--    docutils
--    doit
--    ghp-import
--    hsluv
--    html5lib
--    ipykernel
--    jinja2
--    lxml
--    mako
--    markdown
--    micawber
--    natsort
--    notebook
--    phpserialize
--    piexif
--    pillow
--    pygal
--    pygments
--    pyphen
--    PyRSS2Gen
--    requests
--    ruamel-yaml
--    toml
--    typogrify
--    unidecode
--    watchdog
--    Yapsy
--  ];
--
--  nativeCheckInputs = [
--    freezegun
--    mock
--    pytestCheckHook
--  ];
--
--  postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace "--cov nikola --cov-report term-missing" ""
--  '';
--
--  disabledTests = [
--    # AssertionError
--    "test_compiling_markdown"
--  ];
--
--  pythonImportsCheck = [ "nikola" ];
--
--  meta = with lib; {
--    description = "Static website and blog generator";
--    homepage = "https://getnikola.com/";
--    license = licenses.mit;
--    maintainers = with maintainers; [ jluttine ];
--    # All tests fail
--    broken = stdenv.isDarwin;
--  };
--}
-diff --git a/pkgs/development/python-modules/nikola/default.nix b/pkgs/development/python-modules/nikola/default.nix
-new file mode 100644
-index 000000000000..a254348cd02f
---- /dev/null
-+++ b/pkgs/development/python-modules/nikola/default.nix
-@@ -0,0 +1,112 @@
-+{ lib
-+, aiohttp
-+, babel
-+, blinker
-+, buildPythonPackage
-+, python-dateutil
-+, docutils
-+, doit
-+, fetchPypi
-+, freezegun
-+, ghp-import
-+, hsluv
-+, html5lib
-+, ipykernel
-+, jinja2
-+, lxml
-+, mako
-+, markdown
-+, micawber
-+, mock
-+, natsort
-+, notebook
-+, phpserialize
-+, piexif
-+, pillow
-+, pygal
-+, pygments
-+, pyphen
-+, PyRSS2Gen
-+, pytestCheckHook
-+, pythonOlder
-+, requests
-+, ruamel-yaml
-+, stdenv
-+, toml
-+, typogrify
-+, unidecode
-+, watchdog
-+, Yapsy
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "nikola";
-+  version = "8.2.3";
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-c8eadkmYWS88nGwi6QwPqHg7FBXlkdazKSrbWDMw/UA=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+    babel
-+    blinker
-+    python-dateutil
-+    docutils
-+    doit
-+    ghp-import
-+    hsluv
-+    html5lib
-+    ipykernel
-+    jinja2
-+    lxml
-+    mako
-+    markdown
-+    micawber
-+    natsort
-+    notebook
-+    phpserialize
-+    piexif
-+    pillow
-+    pygal
-+    pygments
-+    pyphen
-+    PyRSS2Gen
-+    requests
-+    ruamel-yaml
-+    toml
-+    typogrify
-+    unidecode
-+    watchdog
-+    Yapsy
-+  ];
-+
-+  nativeCheckInputs = [
-+    freezegun
-+    mock
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "--cov nikola --cov-report term-missing" ""
-+  '';
-+
-+  disabledTests = [
-+    # AssertionError
-+    "test_compiling_markdown"
-+  ];
-+
-+  pythonImportsCheck = [ "nikola" ];
-+
-+  meta = with lib; {
-+    description = "Static website and blog generator";
-+    homepage = "https://getnikola.com/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jluttine ];
-+    # All tests fail
-+    broken = stdenv.isDarwin;
-+  };
-+}
+diff --git a/pkgs/development/python-modules/nuitka/default.nix b/pkgs/development/python-modules/nuitka/default.nix
+index 4e52fc4dcd1d..a16f6cf5d27d 100644
+--- a/pkgs/development/python-modules/nuitka/default.nix
++++ b/pkgs/development/python-modules/nuitka/default.nix
+@@ -10,8 +10,8 @@
+ }:
+ 
+ buildPythonPackage rec {
++  pname = "nuitka";
+   version = "1.1.5";
+-  pname = "Nuitka";
+ 
+   # Latest version is not yet on PyPi
+   src = fetchFromGitHub {
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index e1cd6fcdbdbb..ea239e070315 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -149,6 +149,7 @@ mapAliases ({
+   net2grid = gridnet; # add 2022-04-22
+   nose-cover3 = throw "nose-cover3 has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2022-02-16
+   notifymuch = throw "notifymuch has been promoted to a top-level attribute"; # added 2022-10-02
++  Nuitka = nuitka; # added 2023-02-19
+   ordereddict = throw "ordereddict has been removed because it is only useful on unsupported python versions."; # added 2022-05-28
+   pafy = throw "pafy has been removed because it is unmaintained and only a dependency of mps-youtube, itself superseded by yewtube"; # Added 2023-01-19
+   pam = python-pam; # added 2020-09-07.
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8492b82ca4cd..616a1a3aee9a 100644
+index 616a1a3aee9a..da0088642c14 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6378,7 +6378,7 @@ self: super: with self; {
+@@ -6512,7 +6512,7 @@ self: super: with self; {
  
-   nidaqmx = callPackage ../development/python-modules/nidaqmx { };
+   ntplib = callPackage ../development/python-modules/ntplib { };
  
--  Nikola = callPackage ../development/python-modules/Nikola { };
-+  nikola = callPackage ../development/python-modules/nikola { };
+-  Nuitka = callPackage ../development/python-modules/nuitka { };
++  nuitka = callPackage ../development/python-modules/nuitka { };
  
-   niko-home-control = callPackage ../development/python-modules/niko-home-control { };
+   nulltype = callPackage ../development/python-modules/nulltype { };
  
