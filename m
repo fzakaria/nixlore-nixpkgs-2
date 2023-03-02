@@ -1,15 +1,22 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] as-tree: 0.12.0 -> unstable-2021-03-09
-Date: Thu, 02 Mar 2023 17:26:48 +0000
-Message-ID: <218900.merged.1677778008@nixpkgs.nixlore.dev>
-In-Reply-To: <218900@nixpkgs.nixlore.dev>
-References: <218900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] lisp-modules: replace with an implementation based on github:uthar/nix-cl
+Date: Thu, 02 Mar 2023 17:28:18 +0000
+Message-ID: <218870.rc1123476343@nixpkgs.nixlore.dev>
+In-Reply-To: <218870.rc1123396534@nixpkgs.nixlore.dev>
+References: <218870@nixpkgs.nixlore.dev> <218870.rc1123396534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218900
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870#discussion_r1123476343
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85c34ed9e210a509a20eb5697d8e5e29dfeccfc0.
+> diff --git a/pkgs/development/lisp-modules/COPYING b/pkgs/development/lisp-modules/COPYING
+> @@ -0,0 +1,22 @@
+> +Copyright 2021-2023 Kasper Gałkowski
+> +
+> +Redistribution and use in source and binary forms, with or without
+> +modification, are permitted provided that the following conditions are met:
+
+OK, let it be under Nixpkgs MIT
