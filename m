@@ -1,177 +1,110 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python310Packages.commonmark: Normalize attribute name
-Date: Thu, 02 Mar 2023 13:34:22 +0000
-Message-ID: <219173.patch.225dbad50b68@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python310Packages.easyprocess: Normalize attribute and pname
+Date: Thu, 02 Mar 2023 13:34:23 +0000
+Message-ID: <219173.patch.6325bb101989@nixpkgs.nixlore.dev>
 In-Reply-To: <219173@nixpkgs.nixlore.dev>
 References: <219173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/225dbad50b68f42853fc53510d78d3fa7e335269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/6325bb1019899b05968545b81d5ef73c778239cf
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/recommonmark/default.nix      | 4 ++--
- pkgs/development/python-modules/rich/default.nix              | 4 ++--
- .../python-modules/sphinx-markdown-parser/default.nix         | 4 ++--
- pkgs/servers/mautrix-facebook/default.nix                     | 2 +-
- pkgs/servers/mautrix-googlechat/default.nix                   | 2 +-
- pkgs/servers/mautrix-signal/default.nix                       | 2 +-
- pkgs/servers/mautrix-telegram/default.nix                     | 2 +-
- pkgs/top-level/python-aliases.nix                             | 1 +
- pkgs/top-level/python-packages.nix                            | 2 +-
- 9 files changed, 12 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/easyprocess/default.nix  | 5 +++--
+ pkgs/development/python-modules/entrypoint2/default.nix  | 4 ++--
+ pkgs/development/python-modules/pyscreenshot/default.nix | 4 ++--
+ pkgs/top-level/python-aliases.nix                        | 1 +
+ pkgs/top-level/python-packages.nix                       | 2 +-
+ 5 files changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/recommonmark/default.nix b/pkgs/development/python-modules/recommonmark/default.nix
-index 7804029c0d9b..ebe070f2735f 100644
---- a/pkgs/development/python-modules/recommonmark/default.nix
-+++ b/pkgs/development/python-modules/recommonmark/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/python-modules/easyprocess/default.nix b/pkgs/development/python-modules/easyprocess/default.nix
+index 97707e0e9fd4..502c0f64e6b4 100644
+--- a/pkgs/development/python-modules/easyprocess/default.nix
++++ b/pkgs/development/python-modules/easyprocess/default.nix
+@@ -1,11 +1,12 @@
+ { lib, buildPythonPackage, fetchPypi }:
+ 
+ buildPythonPackage rec {
+-  pname = "EasyProcess";
++  pname = "easyprocess";
+   version = "1.1";
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "EasyProcess";
++    inherit version;
+     sha256 = "sha256-iFiYMCpXqrlIlz6LXTKkIpOSufstmGqx1P/VkOW6kOw=";
+   };
+ 
+diff --git a/pkgs/development/python-modules/entrypoint2/default.nix b/pkgs/development/python-modules/entrypoint2/default.nix
+index 812749b3beec..6e81b70f5991 100644
+--- a/pkgs/development/python-modules/entrypoint2/default.nix
++++ b/pkgs/development/python-modules/entrypoint2/default.nix
+@@ -1,7 +1,7 @@
+ { lib
  , buildPythonPackage
- , fetchFromGitHub
+ , fetchPypi
+-, EasyProcess
++, easyprocess
+ , path
  , pytestCheckHook
--, CommonMark
-+, commonmark
- , docutils
- , sphinx
- , isPy3k
+ , pythonOlder
 @@ -20,7 +20,7 @@ buildPythonPackage rec {
    };
  
-   nativeCheckInputs = [ pytestCheckHook ];
--  propagatedBuildInputs = [ CommonMark docutils sphinx ];
-+  propagatedBuildInputs = [ commonmark docutils sphinx ];
- 
-   dontUseSetuptoolsCheck = true;
- 
-diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
-index b263a2d08cbe..80110a6998fa 100644
---- a/pkgs/development/python-modules/rich/default.nix
-+++ b/pkgs/development/python-modules/rich/default.nix
+   nativeCheckInputs = [
+-    EasyProcess
++    easyprocess
+     path
+     pytestCheckHook
+   ];
+diff --git a/pkgs/development/python-modules/pyscreenshot/default.nix b/pkgs/development/python-modules/pyscreenshot/default.nix
+index 8fbd0801dd69..0457edb1450e 100644
+--- a/pkgs/development/python-modules/pyscreenshot/default.nix
++++ b/pkgs/development/python-modules/pyscreenshot/default.nix
 @@ -2,7 +2,7 @@
  , buildPythonPackage
- , fetchFromGitHub
- , pythonOlder
--, CommonMark
-+, commonmark
- , poetry-core
- , pygments
- , typing-extensions
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-   nativeBuildInputs = [ poetry-core ];
+ , fetchPypi
+ , isPy3k
+-, EasyProcess
++, easyprocess
+ , entrypoint2
+ , jeepney
+ , mss
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   };
  
    propagatedBuildInputs = [
--    CommonMark
-+    commonmark
-     pygments
-   ] ++ lib.optionals (pythonOlder "3.9") [
-     typing-extensions
-diff --git a/pkgs/development/python-modules/sphinx-markdown-parser/default.nix b/pkgs/development/python-modules/sphinx-markdown-parser/default.nix
-index cd5b1927d102..626e8dba585b 100644
---- a/pkgs/development/python-modules/sphinx-markdown-parser/default.nix
-+++ b/pkgs/development/python-modules/sphinx-markdown-parser/default.nix
-@@ -4,7 +4,7 @@
- , fetchFromGitHub
- , sphinx
- , markdown
--, CommonMark
-+, commonmark
- , recommonmark
- , pydash
- , pyyaml
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     sha256 = "0i0hhapmdmh83yx61lxi2h4bsmhnzddamz95844g2ghm132kw5mv";
-   };
- 
--  propagatedBuildInputs = [ sphinx markdown CommonMark pydash pyyaml unify yapf recommonmark ];
-+  propagatedBuildInputs = [ sphinx markdown commonmark pydash pyyaml unify yapf recommonmark ];
- 
-   # Avoids running broken tests in test_markdown.py
-   checkPhase = ''
-diff --git a/pkgs/servers/mautrix-facebook/default.nix b/pkgs/servers/mautrix-facebook/default.nix
-index 017501ded007..1da6346c1e08 100644
---- a/pkgs/servers/mautrix-facebook/default.nix
-+++ b/pkgs/servers/mautrix-facebook/default.nix
-@@ -18,9 +18,9 @@ python3.pkgs.buildPythonPackage rec {
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
--    CommonMark
-     aiohttp
-     asyncpg
-+    commonmark
-     mautrix
-     paho-mqtt
+-    EasyProcess
++    easyprocess
+     entrypoint2
      pillow
-diff --git a/pkgs/servers/mautrix-googlechat/default.nix b/pkgs/servers/mautrix-googlechat/default.nix
-index 74389663455f..be82fa1eaab0 100644
---- a/pkgs/servers/mautrix-googlechat/default.nix
-+++ b/pkgs/servers/mautrix-googlechat/default.nix
-@@ -48,10 +48,10 @@
- 
-   propagatedBuildInputs = with python3.pkgs; [
-     aiohttp
-+    commonmark
-     yarl
-     asyncpg
-     ruamel-yaml
--    CommonMark
-     python-magic
-     protobuf3
-     mautrix
-diff --git a/pkgs/servers/mautrix-signal/default.nix b/pkgs/servers/mautrix-signal/default.nix
-index 8ff6f1d36694..ee9ff4031a11 100644
---- a/pkgs/servers/mautrix-signal/default.nix
-+++ b/pkgs/servers/mautrix-signal/default.nix
-@@ -26,10 +26,10 @@ python3.pkgs.buildPythonPackage rec {
-   ];
- 
-   propagatedBuildInputs = with python3.pkgs; [
--    CommonMark
-     aiohttp
-     asyncpg
-     attrs
-+    commonmark
-     mautrix
-     phonenumbers
-     pillow
-diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
-index 2284a677b656..95320a871315 100644
---- a/pkgs/servers/mautrix-telegram/default.nix
-+++ b/pkgs/servers/mautrix-telegram/default.nix
-@@ -39,7 +39,7 @@ python.pkgs.buildPythonPackage rec {
-   propagatedBuildInputs = with python.pkgs; ([
-     ruamel-yaml
-     python-magic
--    CommonMark
-+    commonmark
-     aiohttp
-     yarl
-     mautrix
+   ] ++ lib.optionals (isPy3k) [
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index f798ffeeb3ec..15433e538eaf 100644
+index 15433e538eaf..c65563b90948 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -53,6 +53,7 @@ mapAliases ({
-   class-registry = phx-class-registry; # added 2021-10-05
-   codespell = throw "codespell has been promoted to a top-level attribute"; # Added 2022-10-02
-   ColanderAlchemy = colanderalchemy; # added 2023-02-19
-+  CommonMark = commonmark; # added 2023-02-19
-   ConfigArgParse = configargparse; # added 2021-03-18
-   cozy = throw "cozy was removed because it was not actually https://pypi.org/project/Cozy/."; # added 2022-01-14
-   cryptography_vectors = "cryptography_vectors is no longer exposed in python*Packages because it is used for testing cryptography only."; # Added 2022-03-23
+@@ -82,6 +82,7 @@ mapAliases ({
+   dogpile_cache = dogpile-cache; # added 2021-10-28
+   dogpile-core = throw "dogpile-core is no longer maintained, use dogpile-cache instead"; # added 2021-11-20
+   eebrightbox = throw "eebrightbox is unmaintained upstream and has therefore been removed"; # added 2022-02-03
++  EasyProcess = easyprocess; # added 2023-02-19
+   email_validator = email-validator; # added 2022-06-22
+   face_recognition = face-recognition; # added 2022-10-15
+   face_recognition_models = face-recognition-models; # added 2022-10-15
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 38d7cb252017..0da91f13067a 100644
+index 0da91f13067a..c976a455bff6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1955,7 +1955,7 @@ self: super: with self; {
+@@ -2928,7 +2928,7 @@ self: super: with self; {
  
-   commoncode = callPackage ../development/python-modules/commoncode { };
+   easyocr = callPackage ../development/python-modules/easyocr { };
  
--  CommonMark = callPackage ../development/python-modules/commonmark { };
-+  commonmark = callPackage ../development/python-modules/commonmark { };
+-  EasyProcess = callPackage ../development/python-modules/easyprocess { };
++  easyprocess = callPackage ../development/python-modules/easyprocess { };
  
-   compiledb = callPackage ../development/python-modules/compiledb { };
+   easy-thumbnails = callPackage ../development/python-modules/easy-thumbnails { };
  
