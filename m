@@ -1,54 +1,39 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3.pkgs.crate: 0.29.0 -> 0.30.0
-Date: Thu, 02 Mar 2023 15:25:18 +0000
-Message-ID: <219189.patch.5a207fd8c963@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.crate: add changelog to meta
+Date: Thu, 02 Mar 2023 15:25:19 +0000
+Message-ID: <219189.patch.7c922af83317@nixpkgs.nixlore.dev>
 In-Reply-To: <219189@nixpkgs.nixlore.dev>
 References: <219189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219189/commits/5a207fd8c963affc6803378a25c0ad0e8daf6822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219189/commits/7c922af83317ae44a557bf5a0028dcc5718b3a41
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/crate/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/crate/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/crate/default.nix b/pkgs/development/python-modules/crate/default.nix
-index 5ba9a0f7695a..198c0662351b 100644
+index 198c0662351b..f144a9c51fc5 100644
 --- a/pkgs/development/python-modules/crate/default.nix
 +++ b/pkgs/development/python-modules/crate/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonPackage rec {
-   pname = "crate";
--  version = "0.29.0";
-+  version = "0.30.0";
-   disabled = !isPy3k;
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-SywW/b4DnVeSzzRiHbDaKTjcuwDnkwrK6vFfaQVIZhQ=";
-+    sha256 = "sha256-8xraDCFZbpJZsh3sO5VlSHwnEfH4u4AJZkXA+L4TB60=";
+-    sha256 = "sha256-8xraDCFZbpJZsh3sO5VlSHwnEfH4u4AJZkXA+L4TB60=";
++    hash = "sha256-8xraDCFZbpJZsh3sO5VlSHwnEfH4u4AJZkXA+L4TB60=";
    };
  
    propagatedBuildInputs = [
-@@ -32,8 +32,15 @@ buildPythonPackage rec {
-   ];
- 
-   disabledTests = [
--    # network access
-+    # the following tests require network access
-     "test_layer_from_uri"
-+    "test_additional_settings"
-+    "test_basic"
-+    "test_cluster"
-+    "test_default_settings"
-+    "test_dynamic_http_port"
-+    "test_environment_variables"
-+    "test_verbosity"
-   ];
- 
-   disabledTestPaths = [
+@@ -51,6 +51,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     homepage = "https://github.com/crate/crate-python";
+     description = "A Python client library for CrateDB";
++    changelog = "https://github.com/crate/crate-python/blob/${version}/CHANGES.txt";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ doronbehar ];
+   };
