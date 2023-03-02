@@ -1,67 +1,72 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python310Packages.btrees: Normalize attribute name
-Date: Thu, 02 Mar 2023 13:34:19 +0000
-Message-ID: <219173.patch.7a2ddfb354d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python310Packages.blinkstick: Normalize attribute name and pname
+Date: Thu, 02 Mar 2023 13:34:20 +0000
+Message-ID: <219173.patch.34ff0bd1b5da@nixpkgs.nixlore.dev>
 In-Reply-To: <219173@nixpkgs.nixlore.dev>
 References: <219173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/7a2ddfb354d1139ecebeb3517066cba1b7cc7a13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/34ff0bd1b5da368ef0e0c2ff27f6066d1400810a
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zodb/default.nix | 4 ++--
- pkgs/top-level/python-aliases.nix                | 1 +
- pkgs/top-level/python-packages.nix               | 2 +-
- 3 files changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/blinkstick/default.nix | 2 +-
+ pkgs/servers/home-assistant/component-packages.nix     | 2 +-
+ pkgs/top-level/python-aliases.nix                      | 1 +
+ pkgs/top-level/python-packages.nix                     | 2 +-
+ 4 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zodb/default.nix b/pkgs/development/python-modules/zodb/default.nix
-index d44642d7515b..735ad7407215 100644
---- a/pkgs/development/python-modules/zodb/default.nix
-+++ b/pkgs/development/python-modules/zodb/default.nix
-@@ -10,7 +10,7 @@
- , zconfig
- , persistent
- , zc_lockfile
--, BTrees
-+, btrees
- , manuel
+diff --git a/pkgs/development/python-modules/blinkstick/default.nix b/pkgs/development/python-modules/blinkstick/default.nix
+index 8e7dd0b11fb5..d3de7561bec2 100644
+--- a/pkgs/development/python-modules/blinkstick/default.nix
++++ b/pkgs/development/python-modules/blinkstick/default.nix
+@@ -5,7 +5,7 @@
  }:
  
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-     zconfig
-     persistent
-     zc_lockfile
--    BTrees
-+    btrees
-   ];
+ buildPythonPackage rec {
+-  pname = "BlinkStick";
++  pname = "blinkstick";
+   version = "1.2.0";
  
-   nativeCheckInputs = [
+   src = fetchPypi {
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index dafb5b4976d2..06993e1c977a 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -331,7 +331,7 @@
+       blinkpy
+     ];
+     "blinksticklight" = ps: with ps; [
+-      BlinkStick
++      blinkstick
+     ];
+     "bliss_automation" = ps: with ps; [
+     ];
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 3d01d67c4d4f..c0592212d3df 100644
+index c0592212d3df..dcabc44b59a2 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -47,6 +47,7 @@ mapAliases ({
+@@ -44,6 +44,7 @@ mapAliases ({
+   Babel = babel; # added 2022-05-06
+   bedup = throw "bedup was removed because it was broken and abandoned upstream"; # added 2023-02-04
+   bitcoin-price-api = throw "bitcoin-price-api has been removed, it was using setuptools 2to3 translation feautre, which has been removed in setuptools 58"; # added 2022-02-15
++  BlinkStick = blinkstick; # added 2023-02-19
    blockdiagcontrib-cisco = throw "blockdiagcontrib-cisco is not compatible with blockdiag 2.0.0 and has been removed."; # added 2020-11-29
    bsblan = python-bsblan; # added 2022-11-04
    bt_proximity = bt-proximity; # added 2021-07-02
-+  BTrees = btrees; # added 2023-02-19
-   carrot = throw "carrot has been removed, as its development was discontinued in 2012"; # added 2022-01-18
-   class-registry = phx-class-registry; # added 2021-10-05
-   codespell = throw "codespell has been promoted to a top-level attribute"; # Added 2022-10-02
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d0c8ac5a2e8b..42e6204c69b1 100644
+index 42e6204c69b1..f6900e6d566b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1457,7 +1457,7 @@ self: super: with self; {
+@@ -1324,7 +1324,7 @@ self: super: with self; {
  
-   bt-proximity = callPackage ../development/python-modules/bt-proximity { };
+   blinkpy = callPackage ../development/python-modules/blinkpy { };
  
--  BTrees = callPackage ../development/python-modules/btrees { };
-+  btrees = callPackage ../development/python-modules/btrees { };
+-  BlinkStick = callPackage ../development/python-modules/blinkstick { };
++  blinkstick = callPackage ../development/python-modules/blinkstick { };
  
-   btrfs = callPackage ../development/python-modules/btrfs { };
+   blis = callPackage ../development/python-modules/blis { };
  
