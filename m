@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valent: init at unstable-2023-03-02
-Date: Thu, 02 Mar 2023 11:02:14 +0000
-Message-ID: <218401.c1451685025@nixpkgs.nixlore.dev>
-In-Reply-To: <218401@nixpkgs.nixlore.dev>
-References: <218401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fwupd: 1.8.10 -> 1.8.12
+Date: Thu, 02 Mar 2023 11:12:06 +0000
+Message-ID: <218459.c1451698159@nixpkgs.nixlore.dev>
+In-Reply-To: <218459@nixpkgs.nixlore.dev>
+References: <218459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218401#issuecomment-1451685025
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218459#issuecomment-1451698159
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Although the tests are supposed to be skipped when the data is not available according to https://github.com/fwupd/fwupd/blob/eeeac4e9ba8a6513428b456a551bffd95d533e50/docs/device-emulation.md
+>
+> Not sure how relevant they are for us. Will defer to you.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1891
+@jtojnar the tests seem to download the missing data from the fwupd site, which is why they fail to run in the nix sandbox. I don't think it's worth it to create FODs to prefetch them.
