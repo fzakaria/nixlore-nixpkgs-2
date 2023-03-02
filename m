@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] writers.writeNginxConfig: use crossplane to test the output
-Date: Thu, 02 Mar 2023 23:00:06 +0000
-Message-ID: <219247.rc1123828978@nixpkgs.nixlore.dev>
+Date: Thu, 02 Mar 2023 23:01:59 +0000
+Message-ID: <219247.rc1123831356@nixpkgs.nixlore.dev>
 In-Reply-To: <219247.rc1123826694@nixpkgs.nixlore.dev>
 References: <219247@nixpkgs.nixlore.dev> <219247.rc1123826694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219247#discussion_r1123828978
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219247#discussion_r1123831356
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      gixy $out
 > +    nginx -c $out -e /dev/null -t
 
-As far as I can tell, it only sets the log file. It will still output to stdout. It tried opening `/var/log` without it but I tried that with a broken nginx config and it works as intended.
+Ohh I see the issue. Yeah that might be a problem for access logs and stuff too, wouldn't it?
