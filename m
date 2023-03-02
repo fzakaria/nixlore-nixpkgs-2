@@ -1,21 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitea/forgejo: create static gzip and brotli files
-Date: Thu, 02 Mar 2023 16:56:46 +0000
-Message-ID: <218171.c1452201575@nixpkgs.nixlore.dev>
-In-Reply-To: <218171@nixpkgs.nixlore.dev>
-References: <218171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
+Date: Thu, 02 Mar 2023 16:59:18 +0000
+Message-ID: <218265.rc1123432792@nixpkgs.nixlore.dev>
+In-Reply-To: <218265.rc1119472034@nixpkgs.nixlore.dev>
+References: <218265@nixpkgs.nixlore.dev> <218265.rc1119472034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218171#issuecomment-1452201575
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1123432792
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd suggest something like `withGzippedArtifacts`/`withBrotliArtifacts` (though I'm wondering if there's an even better choice than *Artifacts.
+> diff --git a/pkgs/development/compilers/cudatoolkit/flags.nix b/pkgs/development/compilers/cudatoolkit/flags.nix
+> @@ -102,38 +88,79 @@ let
+> [...]
+> +        forward = gencodeMapper "compute" [ (lists.last cudaCapabilities) ];
+> +      in
+> +      base ++ lib.optionals enableForwardCompat forward;
+> +  };
+>  
+>  in
+> +# A silly unit-test
+> +assert (formatCapabilities { cudaCapabilities = [ "7.5" "8.6" ]; }) == {
 
-Can choose this `withPreCompress` option.
-
-> Also, speaking of closure-size: would it be an option to only include the compressed artifacts in the output (of gzip xor brotli) and remove the static files? Most likely not by default, though.
-
-Probably shouldn't delete the files, because if the client does not support compression, there will be a 404 error.
+It's my opinion that capabilities should be sorted, so I would want the order of the output to be invariant with respect to the order of the input (which should already be sorted). Although, I'd love to hear other views!
