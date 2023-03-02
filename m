@@ -1,15 +1,24 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-assume-role: init at 0.3.2
-Date: Wed, 01 Mar 2023 22:46:22 +0000
-Message-ID: <208952.merged.1677710782@nixpkgs.nixlore.dev>
-In-Reply-To: <208952@nixpkgs.nixlore.dev>
-References: <208952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3: allow enabling framework on darwin
+Date: Thu, 02 Mar 2023 13:46:23 +0000
+Message-ID: <208636.rc1123123282@nixpkgs.nixlore.dev>
+In-Reply-To: <208636.patch.a440e955e049@nixpkgs.nixlore.dev>
+References: <208636@nixpkgs.nixlore.dev> <208636.patch.a440e955e049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208952
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208636#discussion_r1123123282
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04031fdb823ca620ef797f73a70fb74cba5c9ac5.
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -41,6 +42,7 @@
+>  , stripBytecode ? true
+>  , includeSiteCustomize ? true
+>  , static ? stdenv.hostPlatform.isStatic
+> +, enableFramework ? false
+
+Name shouldn't be `frameworks` because it is a name and not a plural?
+
+(Considering source is from: `darwin.apple_sdk.frameworks`)
