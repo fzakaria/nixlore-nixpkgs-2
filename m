@@ -1,55 +1,40 @@
-From: "mryndzionek" <mryndzionek@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `cubicsdr` crashes on start
-Date: Thu, 02 Mar 2023 17:07:30 +0000
-Message-ID: <219206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ookla-speedtest: armv7l-linux and i686-linux support
+Date: Thu, 02 Mar 2023 17:08:20 +0000
+Message-ID: <219207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219206
-X-GitHub-Login: mryndzionek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219207
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-CubicSDR installed from unstable crashes almost immediately.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run 'CubicSDR'
-2. Observe the crash - 'Program received signal SIGILL, Illegal instruction.'
+###### Things done
 
-### Expected behavior
-The application should start, GUI should appear.
-
-### Additional context
-Backtrace from GDB:
-```
-Program received signal SIGILL, Illegal instruction.
-0x00007ffff7c2cc78 in nco_crcf_create () from /nix/store/h9cm2ycz9yk615fspx59nji6v1z98qd4-liquid-dsp-1.5.0/lib/libliquid.so
-(gdb) backtrace 
-#0  0x00007ffff7c2cc78 in nco_crcf_create () from /nix/store/h9cm2ycz9yk615fspx59nji6v1z98qd4-liquid-dsp-1.5.0/lib/libliquid.so
-#1  0x00000000005a6c4a in SpectrumVisualProcessor::SpectrumVisualProcessor() ()
-#2  0x00000000005b3408 in SpectrumVisualDataThread::SpectrumVisualDataThread() ()
-#3  0x00000000004bd72b in CubicSDR::OnInit() ()
-#4  0x00007ffff6ff8c2a in wxEntry(int&, wchar_t**) () from /nix/store/ihsr9861xnbccs8d2gmz0kbkzjy3ack1-wxwidgets-3.2.2.1/lib/libwx_baseu-3.2.so.0
-#5  0x00000000004a9a7e in main ()
-```
-
-### Notify maintainers
-@lasandell
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.0-67-generic, Linux Mint, 21.1 (Vera), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.14.0`
- - nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] armv7l-linux
+  - [X] i686-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/219206
+GitHub: https://github.com/NixOS/nixpkgs/pull/219207
+base-commit: f8bbedfcac6a4719e754d988cdf19f1af623bf94
