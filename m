@@ -1,57 +1,73 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] wrapGAppsHook: move dconf.lib to depsTargetTargetPropagated
-Date: Thu, 02 Mar 2023 13:33:44 +0000
-Message-ID: <219173.patch.c4e7fb103648@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] wrapGAppsHook: run tests with strictDeps
+Date: Thu, 02 Mar 2023 13:33:45 +0000
+Message-ID: <219173.patch.216861167727@nixpkgs.nixlore.dev>
 In-Reply-To: <219173@nixpkgs.nixlore.dev>
 References: <219173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/c4e7fb103648a624ba4a55b0d3633585941e90fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/2168611677275aa5cfbf334fc0392e6a540986e6
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-luckily the lib output does not contain binaries therefore its safe to
-remove it from propagatedBuildInputs
+'nix build -f . "wrapGAppsHook.tests"' pass
 ---
- .../setup-hooks/wrap-gapps-hook/default.nix   | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ .../build-support/setup-hooks/wrap-gapps-hook/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-index 99633a3c7c9a..702e0ec72842 100644
+index 702e0ec72842..cb773e33b6e1 100644
 --- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
 +++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-@@ -17,16 +17,6 @@ makeSetupHook {
-   propagatedBuildInputs = [
-     # We use the wrapProgram function.
-     makeWrapper
--  ] ++ lib.optionals (!stdenv.isDarwin) [
--    # It is highly probable that a program will use GSettings,
--    # at minimum through GTK file chooser dialogue.
--    # Let’s add a GIO module for “dconf” GSettings backend
--    # to avoid falling back to “memory” backend. This is
--    # required for GSettings-based settings to be persisted.
--    # Unfortunately, it also requires the user to have dconf
--    # D-Bus service enabled globally (e.g. through a NixOS module).
--    dconf.lib
--
-   ] ++ lib.optionals isGraphical [
-     # TODO: remove this, packages should depend on GTK explicitly.
-     gtk3
-@@ -42,6 +32,15 @@ makeSetupHook {
-     # graphics in GTK (e.g. cross for closing window in window title bar)
-     # so it is pretty much required for applications using GTK.
-     librsvg
-+  ] ++ lib.optionals (!stdenv.isDarwin) [
-+    # It is highly probable that a program will use GSettings,
-+    # at minimum through GTK file chooser dialogue.
-+    # Let’s add a GIO module for “dconf” GSettings backend
-+    # to avoid falling back to “memory” backend. This is
-+    # required for GSettings-based settings to be persisted.
-+    # Unfortunately, it also requires the user to have dconf
-+    # D-Bus service enabled globally (e.g. through a NixOS module).
-+    dconf.lib
-   ];
-   passthru = {
-     tests = let
+@@ -55,6 +55,7 @@ makeSetupHook {
+ 
+         src = sample-project;
+ 
++        strictDeps = true;
+         nativeBuildInputs = [ wrapGAppsHook ];
+ 
+         installFlags = [ "bin-foo" "libexec-bar" ];
+@@ -85,6 +86,8 @@ makeSetupHook {
+ 
+         src = sample-project;
+ 
++        strictDeps = true;
++
+         installFlags = [ "typelib-Mahjong" ];
+       };
+ 
+@@ -94,6 +97,7 @@ makeSetupHook {
+ 
+         src = sample-project;
+ 
++        strictDeps = true;
+         nativeBuildInputs = [
+           gobject-introspection
+           wrapGAppsHook
+@@ -125,6 +129,8 @@ makeSetupHook {
+ 
+         src = sample-project;
+ 
++        strictDeps = true;
++
+         makeFlags = [
+           "LIBDIR=${placeholder "lib"}/lib"
+         ];
+@@ -138,6 +144,7 @@ makeSetupHook {
+ 
+         src = sample-project;
+ 
++        strictDeps = true;
+         nativeBuildInputs = [
+           gobject-introspection
+           wrapGAppsHook
+@@ -168,6 +175,7 @@ makeSetupHook {
+ 
+         src = sample-project;
+ 
++        strictDeps = true;
+         nativeBuildInputs = [
+           gobject-introspection
+           wrapGAppsHook
