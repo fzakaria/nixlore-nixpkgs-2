@@ -1,15 +1,27 @@
-From: "rbreslow" <rbreslow@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] betterbird: init at 102.8.0-bb30
-Date: Thu, 02 Mar 2023 01:19:56 +0000
-Message-ID: <217930.c1451134513@nixpkgs.nixlore.dev>
-In-Reply-To: <217930@nixpkgs.nixlore.dev>
-References: <217930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-daemon: init at 5.14.122
+Date: Thu, 02 Mar 2023 01:45:29 +0000
+Message-ID: <217806.rc1122516478@nixpkgs.nixlore.dev>
+In-Reply-To: <217806.rc1118006293@nixpkgs.nixlore.dev>
+References: <217806@nixpkgs.nixlore.dev> <217806.rc1118006293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217930#issuecomment-1451134513
-X-GitHub-Login: rbreslow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217806#discussion_r1122516478
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So excited. I was just googling "Betterbird" NixOS.
+> diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+> @@ -12,6 +12,47 @@ let
+> [...]
+> +
+> +    getPatchFrom = commonRp:
+> +      let
+> +        rpstr = s1: s2: " --replace \"${s1}\" \"${s2}\"";
+> +        # rpstr "t1" "t2" => " --replace \"t1\" \"t2\""
+> +        rpstrL = l: if lib.length l == 2 then rpstr (lib.head l) (lib.last l) else (throw "input must be a list of 2 string: [ s1 s2 ]");
+> +        # rpstrL [ "t1" "t2" ] => rpstr "t1" "t2"
+> +        rpfile = filePath: replaceLists:
+
+Maybe we can avoid using this function
