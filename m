@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg: update to ffmpeg_6
-Date: Thu, 02 Mar 2023 21:03:24 +0000
-Message-ID: <219190.c1452541371@nixpkgs.nixlore.dev>
-In-Reply-To: <219190@nixpkgs.nixlore.dev>
-References: <219190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] asnmap: 1.0.0 -> 1.0.1
+Date: Thu, 02 Mar 2023 21:03:26 +0000
+Message-ID: <219232.c1452541425@nixpkgs.nixlore.dev>
+In-Reply-To: <219232@nixpkgs.nixlore.dev>
+References: <219232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219190#issuecomment-1452541371
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219232#issuecomment-1452541425
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, 5.1 is LTS and should be maintained by upstream for two years, if I got it right.
+Result of `nixpkgs-review pr 219232` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- asnmap
