@@ -1,19 +1,178 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fwupd: 1.8.10 -> 1.8.12
-Date: Thu, 02 Mar 2023 11:12:06 +0000
-Message-ID: <218459.c1451698159@nixpkgs.nixlore.dev>
-In-Reply-To: <218459@nixpkgs.nixlore.dev>
-References: <218459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
+Date: Thu, 02 Mar 2023 11:31:14 +0000
+Message-ID: <218265.c1451721482@nixpkgs.nixlore.dev>
+In-Reply-To: <218265@nixpkgs.nixlore.dev>
+References: <218265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218459#issuecomment-1451698159
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#issuecomment-1451721482
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Although the tests are supposed to be skipped when the data is not available according to https://github.com/fwupd/fwupd/blob/eeeac4e9ba8a6513428b456a551bffd95d533e50/docs/device-emulation.md
->
-> Not sure how relevant they are for us. Will defer to you.
+Result of `nixpkgs-review pr 218265 --extra-nixpkgs-config '{ cudaCapabilities = [ "8.6" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@jtojnar the tests seem to download the missing data from the fwupd site, which is why they fail to run in the nix sandbox. I don't think it's worth it to create FODs to prefetch them.
+  31 packages failed to build:
+
+- cudaPackages.nvidia_driver
+- cudaPackages.tensorrt
+- cudaPackages.tensorrt.dev
+- mathematica-cuda
+- python310Packages.dalle-mini
+- python310Packages.dalle-mini.dist
+- python310Packages.distrax
+- python310Packages.distrax.dist
+- python310Packages.dm-sonnet
+- python310Packages.dm-sonnet.dist
+- python310Packages.elegy
+- python310Packages.elegy.dist
+- python310Packages.mask-rcnn
+- python310Packages.mask-rcnn.dist
+- python310Packages.optuna
+- python310Packages.optuna.dist
+- python310Packages.rl-coach
+- python310Packages.rl-coach.dist
+- python310Packages.rlax
+- python310Packages.rlax.dist
+- python310Packages.scikit-tda
+- python310Packages.scikit-tda.dist
+- python310Packages.tensorflow-datasets
+- python310Packages.tensorflow-datasets.dist
+- python310Packages.tensorrt
+- python310Packages.tensorrt.dist
+- python310Packages.treex
+- python310Packages.treex.dist
+- python311Packages.tensorrt
+- python311Packages.tensorrt.dist
+- truecrack-cuda
+
+  124 packages built:
+
+- caffeWithCuda
+- caffeWithCuda.bin
+- colmapWithCuda
+- cudaPackages.backendStdenv
+- cudaPackages.cuda_cccl
+- cudaPackages.cuda_cudart
+- cudaPackages.cuda_cuobjdump
+- cudaPackages.cuda_cupti
+- cudaPackages.cuda_cuxxfilt
+- cudaPackages.cuda_demo_suite
+- cudaPackages.cuda_documentation
+- cudaPackages.cuda_gdb
+- cudaPackages.cuda_memcheck
+- cudaPackages.cuda_nsight
+- cudaPackages.cuda_nvcc
+- cudaPackages.cuda_nvdisasm
+- cudaPackages.cuda_nvml_dev
+- cudaPackages.cuda_nvprof
+- cudaPackages.cuda_nvprune
+- cudaPackages.cuda_nvrtc
+- cudaPackages.cuda_nvtx
+- cudaPackages.cuda_nvvp
+- cudaPackages.cuda_sanitizer_api
+- cudaPackages.cudatoolkit
+- cudaPackages.cudatoolkit.doc
+- cudaPackages.cudatoolkit.lib
+- cudaPackages.cudnn
+- cudaPackages.cudnn_8_4_1
+- cudaPackages.cudnn_8_5_0
+- cudaPackages.cudnn_8_6_0
+- cudaPackages.cudnn_8_7_0
+- cudaPackages.cutensor
+- cudaPackages.cutensor.dev
+- cudaPackages.fabricmanager
+- cudaPackages.libcublas
+- cudaPackages.libcufft
+- cudaPackages.libcufile
+- cudaPackages.libcurand
+- cudaPackages.libcusolver
+- cudaPackages.libcusparse
+- cudaPackages.libnpp
+- cudaPackages.libnvidia_nscq
+- cudaPackages.libnvjpeg
+- cudaPackages.nccl
+- cudaPackages.nccl.dev
+- cudaPackages.nsight_compute
+- cudaPackages.nsight_systems
+- cudaPackages.nvidia_fs
+- forge
+- gpt2tc
+- gpu-burn
+- gpu-screen-recorder
+- gpu-screen-recorder-gtk
+- gromacsCudaMpi
+- gwe
+- hip-nvidia
+- hip-nvidia.doc
+- katagoWithCuda
+- librealsenseWithCuda
+- librealsenseWithCuda.dev
+- libtensorflow (libtensorflow.python)
+- nvtop
+- nvtop-nvidia
+- python310Packages.TheanoWithCuda
+- python310Packages.TheanoWithCuda.dist
+- python310Packages.baselines
+- python310Packages.baselines.dist
+- python310Packages.caffeWithCuda
+- python310Packages.caffeWithCuda.bin
+- python310Packages.cupy
+- python310Packages.cupy.dist
+- python310Packages.edward
+- python310Packages.edward.dist
+- python310Packages.flax
+- python310Packages.flax.dist
+- python310Packages.gpt-2-simple
+- python310Packages.gpt-2-simple.dist
+- python310Packages.jaxlibWithCuda
+- python310Packages.jaxlibWithCuda.dist
+- python310Packages.n3fit
+- python310Packages.n3fit.dist
+- python310Packages.numbaWithCuda
+- python310Packages.numbaWithCuda.dist
+- python310Packages.pot
+- python310Packages.pot.dist
+- python310Packages.pycuda
+- python310Packages.pycuda.dist
+- python310Packages.pymanopt
+- python310Packages.pymanopt.dist
+- python310Packages.pynvml
+- python310Packages.pynvml.dist
+- python310Packages.pyrealsense2WithCuda
+- python310Packages.pyrealsense2WithCuda.dev
+- python310Packages.tensorflow (python310Packages.tensorflow-build ,python310Packages.tensorflowWithoutCuda)
+- python310Packages.tensorflow.dist (python310Packages.tensorflow-build.dist ,python310Packages.tensorflowWithoutCuda.dist)
+- python310Packages.tensorflow-probability
+- python310Packages.tensorflow-probability.dist
+- python310Packages.tensorflowWithCuda
+- python310Packages.tensorflowWithCuda.dist
+- python310Packages.tflearn
+- python310Packages.tflearn.dist
+- python310Packages.trfl
+- python310Packages.trfl.dist
+- python310Packages.umap-learn
+- python310Packages.umap-learn.dist
+- python310Packages.vqgan-jax
+- python310Packages.vqgan-jax.dist
+- python311Packages.TheanoWithCuda
+- python311Packages.TheanoWithCuda.dist
+- python311Packages.cupy
+- python311Packages.cupy.dist
+- python311Packages.jaxlibWithCuda
+- python311Packages.jaxlibWithCuda.dist
+- python311Packages.pycuda
+- python311Packages.pycuda.dist
+- python311Packages.pynvml
+- python311Packages.pynvml.dist
+- python311Packages.pyrealsense2WithCuda
+- python311Packages.pyrealsense2WithCuda.dev
+- tts
+- tts.dist
+- xgboostWithCuda
+- xpraWithNvenc
+- xpraWithNvenc.dist
+
+Generated using a [WIP version of nixpkgs-review](https://github.com/Mic92/nixpkgs-review/pull/315)
