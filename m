@@ -1,178 +1,43 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
-Date: Thu, 02 Mar 2023 11:31:14 +0000
-Message-ID: <218265.c1451721482@nixpkgs.nixlore.dev>
+Date: Thu, 02 Mar 2023 11:37:48 +0000
+Message-ID: <218265.c1451728506@nixpkgs.nixlore.dev>
 In-Reply-To: <218265@nixpkgs.nixlore.dev>
 References: <218265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#issuecomment-1451721482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#issuecomment-1451728506
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218265 --extra-nixpkgs-config '{ cudaCapabilities = [ "8.6" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  31 packages failed to build:
+###### Failed derivations
 
-- cudaPackages.nvidia_driver
-- cudaPackages.tensorrt
-- cudaPackages.tensorrt.dev
-- mathematica-cuda
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
-- python310Packages.distrax
-- python310Packages.distrax.dist
-- python310Packages.dm-sonnet
-- python310Packages.dm-sonnet.dist
-- python310Packages.elegy
-- python310Packages.elegy.dist
-- python310Packages.mask-rcnn
-- python310Packages.mask-rcnn.dist
-- python310Packages.optuna
-- python310Packages.optuna.dist
-- python310Packages.rl-coach
-- python310Packages.rl-coach.dist
-- python310Packages.rlax
-- python310Packages.rlax.dist
-- python310Packages.scikit-tda
-- python310Packages.scikit-tda.dist
-- python310Packages.tensorflow-datasets
-- python310Packages.tensorflow-datasets.dist
-- python310Packages.tensorrt
-- python310Packages.tensorrt.dist
-- python310Packages.treex
-- python310Packages.treex.dist
-- python311Packages.tensorrt
-- python311Packages.tensorrt.dist
-- truecrack-cuda
-
-  124 packages built:
-
-- caffeWithCuda
-- caffeWithCuda.bin
-- colmapWithCuda
-- cudaPackages.backendStdenv
-- cudaPackages.cuda_cccl
-- cudaPackages.cuda_cudart
-- cudaPackages.cuda_cuobjdump
-- cudaPackages.cuda_cupti
-- cudaPackages.cuda_cuxxfilt
-- cudaPackages.cuda_demo_suite
-- cudaPackages.cuda_documentation
-- cudaPackages.cuda_gdb
-- cudaPackages.cuda_memcheck
-- cudaPackages.cuda_nsight
-- cudaPackages.cuda_nvcc
-- cudaPackages.cuda_nvdisasm
-- cudaPackages.cuda_nvml_dev
-- cudaPackages.cuda_nvprof
-- cudaPackages.cuda_nvprune
-- cudaPackages.cuda_nvrtc
-- cudaPackages.cuda_nvtx
-- cudaPackages.cuda_nvvp
-- cudaPackages.cuda_sanitizer_api
-- cudaPackages.cudatoolkit
-- cudaPackages.cudatoolkit.doc
-- cudaPackages.cudatoolkit.lib
-- cudaPackages.cudnn
-- cudaPackages.cudnn_8_4_1
-- cudaPackages.cudnn_8_5_0
-- cudaPackages.cudnn_8_6_0
-- cudaPackages.cudnn_8_7_0
-- cudaPackages.cutensor
-- cudaPackages.cutensor.dev
-- cudaPackages.fabricmanager
-- cudaPackages.libcublas
-- cudaPackages.libcufft
-- cudaPackages.libcufile
-- cudaPackages.libcurand
-- cudaPackages.libcusolver
-- cudaPackages.libcusparse
-- cudaPackages.libnpp
-- cudaPackages.libnvidia_nscq
-- cudaPackages.libnvjpeg
-- cudaPackages.nccl
-- cudaPackages.nccl.dev
-- cudaPackages.nsight_compute
-- cudaPackages.nsight_systems
-- cudaPackages.nvidia_fs
-- forge
-- gpt2tc
-- gpu-burn
-- gpu-screen-recorder
-- gpu-screen-recorder-gtk
-- gromacsCudaMpi
-- gwe
-- hip-nvidia
-- hip-nvidia.doc
-- katagoWithCuda
-- librealsenseWithCuda
-- librealsenseWithCuda.dev
-- libtensorflow (libtensorflow.python)
-- nvtop
-- nvtop-nvidia
-- python310Packages.TheanoWithCuda
-- python310Packages.TheanoWithCuda.dist
-- python310Packages.baselines
-- python310Packages.baselines.dist
-- python310Packages.caffeWithCuda
-- python310Packages.caffeWithCuda.bin
-- python310Packages.cupy
-- python310Packages.cupy.dist
-- python310Packages.edward
-- python310Packages.edward.dist
-- python310Packages.flax
-- python310Packages.flax.dist
-- python310Packages.gpt-2-simple
-- python310Packages.gpt-2-simple.dist
-- python310Packages.jaxlibWithCuda
-- python310Packages.jaxlibWithCuda.dist
-- python310Packages.n3fit
-- python310Packages.n3fit.dist
-- python310Packages.numbaWithCuda
-- python310Packages.numbaWithCuda.dist
-- python310Packages.pot
-- python310Packages.pot.dist
-- python310Packages.pycuda
-- python310Packages.pycuda.dist
-- python310Packages.pymanopt
-- python310Packages.pymanopt.dist
-- python310Packages.pynvml
-- python310Packages.pynvml.dist
-- python310Packages.pyrealsense2WithCuda
-- python310Packages.pyrealsense2WithCuda.dev
-- python310Packages.tensorflow (python310Packages.tensorflow-build ,python310Packages.tensorflowWithoutCuda)
-- python310Packages.tensorflow.dist (python310Packages.tensorflow-build.dist ,python310Packages.tensorflowWithoutCuda.dist)
-- python310Packages.tensorflow-probability
-- python310Packages.tensorflow-probability.dist
-- python310Packages.tensorflowWithCuda
-- python310Packages.tensorflowWithCuda.dist
-- python310Packages.tflearn
-- python310Packages.tflearn.dist
-- python310Packages.trfl
-- python310Packages.trfl.dist
-- python310Packages.umap-learn
-- python310Packages.umap-learn.dist
-- python310Packages.vqgan-jax
-- python310Packages.vqgan-jax.dist
-- python311Packages.TheanoWithCuda
-- python311Packages.TheanoWithCuda.dist
-- python311Packages.cupy
-- python311Packages.cupy.dist
-- python311Packages.jaxlibWithCuda
-- python311Packages.jaxlibWithCuda.dist
-- python311Packages.pycuda
-- python311Packages.pycuda.dist
-- python311Packages.pynvml
-- python311Packages.pynvml.dist
-- python311Packages.pyrealsense2WithCuda
-- python311Packages.pyrealsense2WithCuda.dev
-- tts
-- tts.dist
-- xgboostWithCuda
-- xpraWithNvenc
-- xpraWithNvenc.dist
-
-Generated using a [WIP version of nixpkgs-review](https://github.com/Mic92/nixpkgs-review/pull/315)
+- [ ] truecrack-3.6.drv (derivation hash: zynbwsrdn4nabqr7znl15b253npgj8lz)
+  - https://gist.github.com/fe0d3485b5ba685e5da0c43657c4983f
+- [ ] nvidia_driver-515.43.04.drv (derivation hash: mkl9y4dz4z3y3rqpwi2acjyvw6rm2r71)
+  - https://gist.github.com/dfc5d52139815c8ac8853f1a9468c5c2
+- [ ] Mathematica_13.2.1_BNDL_LINUX.sh.drv (derivation hash: k0ax7r2wlih654v84pldqc32fvmr0ran)
+  - https://gist.github.com/f19a572f73612698a80b32891b401186
+- [ ] TensorRT-8.4.0.6.Linux.x86_64-gnu.cuda-11.6.cudnn8.3.tar.gz.drv (derivation hash: j1x9k3h8f058gjqixjpr57h161b3qmcp)
+  - https://gist.github.com/49216784c477b21baed572d8e80d83d0
+- [ ] python3.10-imgaug-0.4.0.drv (derivation hash: a7fr005i2vg5kmlc1f0bmijpdnm2vjqr)
+  - https://gist.github.com/8947e25c1bc82d49babc8fb7a311c55d
+- [ ] python3.10-kmapper-2.0.1.drv (derivation hash: f5cn224zf0763irfigqbira9lglsc5gp)
+  - https://gist.github.com/e0c9bf57281636781f75dd2f55afe1fc
+- [ ] python3.10-scikit-optimize-0.9.0.drv (derivation hash: pmzv887g864mhi47q2f22nm15an73d2a)
+  - https://gist.github.com/3a2dea4c2331bcca6ee61fb3ab0fad16
+- [ ] gdal-3.6.2.drv (derivation hash: imvmzcp7caixfqzj8m0zgcmw19ralgc4)
+  - https://gist.github.com/164a46a72357410e0a6e5746c657188c
+- [ ] python3.10-rl-coach-1.0.1.drv (derivation hash: 4xsh2v0kqq5f5lw9f2pjn8wg2w5k7b6r)
+  - https://gist.github.com/4be2cbe17a2537198a9beaf38fae8205
+- [ ] python3.10-tensorflow-datasets-4.8.0.drv (derivation hash: q9fv99wi2pj5zg4bdlf3rsj67yb61ngd)
+  - https://gist.github.com/15550ef2580ad898d9caf8a3b96e3715
+- [ ] python3.10-dalle-mini-0.1.1.drv (derivation hash: 652svw33z8cwc0f627b9x9qshvy5a4b7)
+  - https://gist.github.com/4363e5821a803318799499aa43e1ab23
+- [ ] python3.10-treex-0.6.11.drv (derivation hash: 0g0b8nhsj35f0q1jiyimqy12qzl7127m)
+  - https://gist.github.com/f17ac440479b96231cb78beeec2ea94a
+- [ ] python3.10-distrax-0.1.2.drv (derivation hash: faclxkcmlpb02z0x71vc1kmd19y0594n)
+  - https://gist.github.com/49619ba85bbece84eb9ae67883b61890
