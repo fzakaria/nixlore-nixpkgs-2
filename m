@@ -1,23 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libwacom-surface: init at 2.4.0
-Date: Thu, 02 Mar 2023 03:57:49 +0000
-Message-ID: <217608.c1451261708@nixpkgs.nixlore.dev>
+Date: Thu, 02 Mar 2023 04:38:52 +0000
+Message-ID: <217608.c1451289081@nixpkgs.nixlore.dev>
 In-Reply-To: <217608@nixpkgs.nixlore.dev>
 References: <217608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217608#issuecomment-1451261708
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217608#issuecomment-1451289081
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should have tested this beforehand but I'm getting infinite recursion when setting
+This should work:
 ```nix
-nixpkgs.overlay = [
-  (self: super: {
-    libwacom = super.libwacom-surface;
-  })
-];
+(self: super: {
+  libwacom = self.libwacom-surface.override { inherit (super) libwacom; };
+})
 ```
-Any idea how to fix that?
