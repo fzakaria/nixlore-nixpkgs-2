@@ -1,283 +1,195 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python310Packages.theano: Normalize attribute, pname, dirname
-Date: Thu, 02 Mar 2023 13:34:49 +0000
-Message-ID: <219173.patch.71d6e2167088@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python310Packages.wsme: Normalize attribute, pname, dirname
+Date: Thu, 02 Mar 2023 13:34:50 +0000
+Message-ID: <219173.patch.0347d27afa4e@nixpkgs.nixlore.dev>
 In-Reply-To: <219173@nixpkgs.nixlore.dev>
 References: <219173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/71d6e2167088c53bcf5f29b09d639ffacf0ddb5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/0347d27afa4e39511a48ac5b4e5aa91d4f1fa539
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also normalizes the overrides `theanoWithCuda` and `theanoWithoutCuda`.
 ---
- .../python-modules/Theano/default.nix         | 104 ------------------
- .../python-modules/theano/default.nix         | 104 ++++++++++++++++++
- pkgs/top-level/python-aliases.nix             |   3 +
- pkgs/top-level/python-packages.nix            |   6 +-
- 4 files changed, 110 insertions(+), 107 deletions(-)
- delete mode 100644 pkgs/development/python-modules/Theano/default.nix
- create mode 100644 pkgs/development/python-modules/theano/default.nix
+ .../python-modules/WSME/default.nix           | 67 ------------------
+ .../python-modules/wsme/default.nix           | 68 +++++++++++++++++++
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 4 files changed, 70 insertions(+), 68 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/WSME/default.nix
+ create mode 100644 pkgs/development/python-modules/wsme/default.nix
 
-diff --git a/pkgs/development/python-modules/Theano/default.nix b/pkgs/development/python-modules/Theano/default.nix
+diff --git a/pkgs/development/python-modules/WSME/default.nix b/pkgs/development/python-modules/WSME/default.nix
 deleted file mode 100644
-index e931875605bc..000000000000
---- a/pkgs/development/python-modules/Theano/default.nix
+index a88b843a6152..000000000000
+--- a/pkgs/development/python-modules/WSME/default.nix
 +++ /dev/null
-@@ -1,104 +0,0 @@
--{ lib, stdenv
--, runCommandCC
--, fetchPypi
+@@ -1,67 +0,0 @@
+-{ lib
 -, buildPythonPackage
--, isPyPy
--, pythonOlder
--, isPy3k
--, nose
--, numpy
--, scipy
--, setuptools
+-, fetchPypi
+-, pythonAtLeast
+-, pbr
 -, six
--, libgpuarray
--, cudaSupport ? false, cudaPackages ? {}
--, cudnnSupport ? false
+-, simplegeneric
+-, netaddr
+-, pytz
+-, webob
+-# Test inputs
+-, cherrypy
+-, flask
+-, flask-restful
+-, glibcLocales
+-, nose
+-, pecan
+-, sphinx
+-, transaction
+-, webtest
 -}:
 -
--let
--  inherit (cudaPackages) cudatoolkit cudnn;
--in
+-buildPythonPackage rec {
+-  pname = "WSME";
+-  version = "0.11.0";
 -
--assert cudnnSupport -> cudaSupport;
--
--let
--  wrapped = command: buildTop: buildInputs:
--    runCommandCC "${command}-wrapped" { inherit buildInputs; } ''
--      type -P '${command}' || { echo '${command}: not found'; exit 1; }
--      cat > "$out" <<EOF
--      #!$(type -P bash)
--      $(declare -xp | sed -e '/^[^=]\+="\('"''${NIX_STORE//\//\\/}"'\|[^\/]\)/!d')
--      declare -x NIX_BUILD_TOP="${buildTop}"
--      $(type -P '${command}') "\$@"
--      EOF
--      chmod +x "$out"
--    '';
--
--  # Theano spews warnings and disabled flags if the compiler isn't named g++
--  cxx_compiler_name =
--    if stdenv.cc.isGNU then "g++" else
--    if stdenv.cc.isClang then "clang++" else
--    throw "Unknown C++ compiler";
--  cxx_compiler = wrapped cxx_compiler_name "\\$HOME/.theano"
--    (    lib.optional cudaSupport libgpuarray_
--      ++ lib.optional cudnnSupport cudnn );
--
--  # We need to be careful with overriding Python packages within the package set
--  # as this can lead to collisions!
--  libgpuarray_ = libgpuarray.override { inherit cudaSupport cudaPackages; };
--
--in buildPythonPackage rec {
--  pname = "Theano";
--  version = "1.0.5";
--
--  disabled = isPyPy || pythonOlder "2.6" || (isPy3k && pythonOlder "3.3");
+-  disabled = pythonAtLeast "3.9";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "129f43ww2a6badfdr6b88kzjzz2b0wk0dwkvwb55z6dsagfkk53f";
+-    sha256 = "bd2dfc715bedcc8f4649611bc0c8a238f483dc01cff7102bc1efa6bea207b64b";
 -  };
 -
--  postPatch = ''
--    substituteInPlace theano/configdefaults.py \
--      --replace 'StrParam(param, is_valid=warn_cxx)' 'StrParam('\'''${cxx_compiler}'\''', is_valid=warn_cxx)' \
--      --replace 'rc == 0 and config.cxx != ""' 'config.cxx != ""'
--  '' + lib.optionalString cudaSupport ''
--    substituteInPlace theano/configdefaults.py \
--      --replace 'StrParam(get_cuda_root)' 'StrParam('\'''${cudatoolkit}'\''')'
--  '' + lib.optionalString cudnnSupport ''
--    substituteInPlace theano/configdefaults.py \
--      --replace 'StrParam(default_dnn_base_path)' 'StrParam('\'''${cudnn}'\''')'
--  '';
+-  nativeBuildInputs = [ pbr ];
 -
--  # needs to be postFixup so it runs before pythonImportsCheck even when
--  # doCheck = false (meaning preCheck would be disabled)
--  postFixup = ''
--    mkdir -p check-phase
--    export HOME=$(pwd)/check-phase
--  '';
--  doCheck = false;
--  # takes far too long, also throws "TypeError: sort() missing 1 required positional argument: 'a'"
--  # when run from the installer, and testing with Python 3.5 hits github.com/Theano/Theano/issues/4276,
--  # the fix for which hasn't been merged yet.
--
--  # keep Nose around since running the tests by hand is possible from Python or bash
--  nativeCheckInputs = [ nose ];
--  # setuptools needed for cuda support
 -  propagatedBuildInputs = [
--    libgpuarray_
--    numpy
--    numpy.blas
--    scipy
--    setuptools
+-    netaddr
+-    pytz
+-    simplegeneric
 -    six
+-    webob
 -  ];
 -
--  pythonImportsCheck = [ "theano" ];
+-  nativeCheckInputs = [
+-    nose
+-    cherrypy
+-    flask
+-    flask-restful
+-    glibcLocales
+-    pecan
+-    sphinx
+-    transaction
+-    webtest
+-  ];
+-
+-  # from tox.ini, tests don't work with pytest
+-  checkPhase = ''
+-    nosetests wsme/tests tests/pecantest tests/test_sphinxext.py tests/test_flask.py --verbose
+-  '';
 -
 -  meta = with lib; {
--    homepage = "https://github.com/Theano/Theano";
--    description = "A Python library for large-scale array computation";
--    license = licenses.bsd3;
--    maintainers = [ ];
+-    description = "Simplify the writing of REST APIs, and extend them with additional protocols";
+-    homepage = "https://pythonhosted.org/WSME/";
+-    changelog = "https://pythonhosted.org/WSME/changes.html";
+-    license = licenses.mit;
 -  };
 -}
-diff --git a/pkgs/development/python-modules/theano/default.nix b/pkgs/development/python-modules/theano/default.nix
+diff --git a/pkgs/development/python-modules/wsme/default.nix b/pkgs/development/python-modules/wsme/default.nix
 new file mode 100644
-index 000000000000..627941e6bc4a
+index 000000000000..a818b3baf4b4
 --- /dev/null
-+++ b/pkgs/development/python-modules/theano/default.nix
-@@ -0,0 +1,104 @@
-+{ lib, stdenv
-+, runCommandCC
-+, fetchPypi
++++ b/pkgs/development/python-modules/wsme/default.nix
+@@ -0,0 +1,68 @@
++{ lib
 +, buildPythonPackage
-+, isPyPy
-+, pythonOlder
-+, isPy3k
-+, nose
-+, numpy
-+, scipy
-+, setuptools
++, fetchPypi
++, pythonAtLeast
++, pbr
 +, six
-+, libgpuarray
-+, cudaSupport ? false, cudaPackages ? {}
-+, cudnnSupport ? false
++, simplegeneric
++, netaddr
++, pytz
++, webob
++# Test inputs
++, cherrypy
++, flask
++, flask-restful
++, glibcLocales
++, nose
++, pecan
++, sphinx
++, transaction
++, webtest
 +}:
 +
-+let
-+  inherit (cudaPackages) cudatoolkit cudnn;
-+in
++buildPythonPackage rec {
++  pname = "wsme";
++  version = "0.11.0";
 +
-+assert cudnnSupport -> cudaSupport;
-+
-+let
-+  wrapped = command: buildTop: buildInputs:
-+    runCommandCC "${command}-wrapped" { inherit buildInputs; } ''
-+      type -P '${command}' || { echo '${command}: not found'; exit 1; }
-+      cat > "$out" <<EOF
-+      #!$(type -P bash)
-+      $(declare -xp | sed -e '/^[^=]\+="\('"''${NIX_STORE//\//\\/}"'\|[^\/]\)/!d')
-+      declare -x NIX_BUILD_TOP="${buildTop}"
-+      $(type -P '${command}') "\$@"
-+      EOF
-+      chmod +x "$out"
-+    '';
-+
-+  # Theano spews warnings and disabled flags if the compiler isn't named g++
-+  cxx_compiler_name =
-+    if stdenv.cc.isGNU then "g++" else
-+    if stdenv.cc.isClang then "clang++" else
-+    throw "Unknown C++ compiler";
-+  cxx_compiler = wrapped cxx_compiler_name "\\$HOME/.theano"
-+    (    lib.optional cudaSupport libgpuarray_
-+      ++ lib.optional cudnnSupport cudnn );
-+
-+  # We need to be careful with overriding Python packages within the package set
-+  # as this can lead to collisions!
-+  libgpuarray_ = libgpuarray.override { inherit cudaSupport cudaPackages; };
-+
-+in buildPythonPackage rec {
-+  pname = "theano";
-+  version = "1.0.5";
-+
-+  disabled = isPyPy || pythonOlder "2.6" || (isPy3k && pythonOlder "3.3");
++  disabled = pythonAtLeast "3.9";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "129f43ww2a6badfdr6b88kzjzz2b0wk0dwkvwb55z6dsagfkk53f";
++    pname = "WSME";
++    inherit version;
++    sha256 = "bd2dfc715bedcc8f4649611bc0c8a238f483dc01cff7102bc1efa6bea207b64b";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace theano/configdefaults.py \
-+      --replace 'StrParam(param, is_valid=warn_cxx)' 'StrParam('\'''${cxx_compiler}'\''', is_valid=warn_cxx)' \
-+      --replace 'rc == 0 and config.cxx != ""' 'config.cxx != ""'
-+  '' + lib.optionalString cudaSupport ''
-+    substituteInPlace theano/configdefaults.py \
-+      --replace 'StrParam(get_cuda_root)' 'StrParam('\'''${cudatoolkit}'\''')'
-+  '' + lib.optionalString cudnnSupport ''
-+    substituteInPlace theano/configdefaults.py \
-+      --replace 'StrParam(default_dnn_base_path)' 'StrParam('\'''${cudnn}'\''')'
-+  '';
++  nativeBuildInputs = [ pbr ];
 +
-+  # needs to be postFixup so it runs before pythonImportsCheck even when
-+  # doCheck = false (meaning preCheck would be disabled)
-+  postFixup = ''
-+    mkdir -p check-phase
-+    export HOME=$(pwd)/check-phase
-+  '';
-+  doCheck = false;
-+  # takes far too long, also throws "TypeError: sort() missing 1 required positional argument: 'a'"
-+  # when run from the installer, and testing with Python 3.5 hits github.com/Theano/Theano/issues/4276,
-+  # the fix for which hasn't been merged yet.
-+
-+  # keep Nose around since running the tests by hand is possible from Python or bash
-+  nativeCheckInputs = [ nose ];
-+  # setuptools needed for cuda support
 +  propagatedBuildInputs = [
-+    libgpuarray_
-+    numpy
-+    numpy.blas
-+    scipy
-+    setuptools
++    netaddr
++    pytz
++    simplegeneric
 +    six
++    webob
 +  ];
 +
-+  pythonImportsCheck = [ "theano" ];
++  nativeCheckInputs = [
++    nose
++    cherrypy
++    flask
++    flask-restful
++    glibcLocales
++    pecan
++    sphinx
++    transaction
++    webtest
++  ];
++
++  # from tox.ini, tests don't work with pytest
++  checkPhase = ''
++    nosetests wsme/tests tests/pecantest tests/test_sphinxext.py tests/test_flask.py --verbose
++  '';
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/Theano/Theano";
-+    description = "A Python library for large-scale array computation";
-+    license = licenses.bsd3;
-+    maintainers = [ ];
++    description = "Simplify the writing of REST APIs, and extend them with additional protocols";
++    homepage = "https://pythonhosted.org/WSME/";
++    changelog = "https://pythonhosted.org/WSME/changes.html";
++    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index fdd5218529b2..e9241fe9d8f0 100644
+index e9241fe9d8f0..46e0ad73a351 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -258,6 +258,9 @@ mapAliases ({
-   tensorflow-estimator_2 = tensorflow-estimator; # added 2021-11-25
-   tensorflow-tensorboard = tensorboard; # added 2022-03-06
-   tensorflow-tensorboard_2 = tensorflow-tensorboard; # added 2021-11-25
-+  Theano = theano; # added 2023-02-19
-+  TheanoWithCuda = theanoWithCuda; # added 2023-02-19
-+  TheanoWithoutCuda = theanoWithoutCuda; # added 2023-02-19
-   tumpa = throw "tumpa was promoted to a top-level attribute"; # added 2022-11-19
-   tvnamer = throw "tvnamer was moved to pkgs.tvnamer"; # added 2021-07-05
-   types-cryptography = throw "types-cryptography has been removed because it is obsolete since cryptography version 3.4.4."; # added 2022-05-30
+@@ -274,6 +274,7 @@ mapAliases ({
+   weakrefmethod = throw "weakrefmethod was removed since it's not needed in Python >= 3.4"; # added 2022-12-01
+   webapp2 = throw "webapp2 is unmaintained since 2012"; # added 2022-05-29
+   websocket_client = websocket-client; # added 2021-06-15
++  WSME = wsme; # added 2023-02-19
+   xenomapper = throw "xenomapper was moved to pkgs.xenomapper"; # added 2021-12-31
+   zc-buildout221 = zc-buildout; # added 2021-07-21
+   zc_buildout_nix = throw "zc_buildout_nix was pinned to a version no longer compatible with other modules";
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ed7ae60dd9d8..204a4b33a5eb 100644
+index 204a4b33a5eb..c828ae03ad4d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11443,17 +11443,17 @@ self: super: with self; {
+@@ -12404,7 +12404,7 @@ self: super: with self; {
  
-   theano-pymc = callPackage ../development/python-modules/theano-pymc { };
+   wsgitools = callPackage ../development/python-modules/wsgitools { };
  
--  Theano = callPackage ../development/python-modules/Theano rec {
-+  theano = callPackage ../development/python-modules/theano rec {
-     cudaSupport = pkgs.config.cudaSupport or false;
-     cudnnSupport = cudaSupport;
-   };
+-  WSME = callPackage ../development/python-modules/WSME { };
++  wsme = callPackage ../development/python-modules/wsme { };
  
--  TheanoWithCuda = self.Theano.override {
-+  theanoWithCuda = self.theano.override {
-     cudaSupport = true;
-     cudnnSupport = true;
-   };
+   wsnsimpy = callPackage ../development/python-modules/wsnsimpy { };
  
--  TheanoWithoutCuda = self.Theano.override {
-+  theanoWithoutCuda = self.theano.override {
-     cudaSupport = false;
-     cudnnSupport = false;
-   };
