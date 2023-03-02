@@ -1,13 +1,13 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sonobus: init at 1.6.2
-Date: Thu, 02 Mar 2023 15:18:38 +0000
-Message-ID: <211341.rc1123268178@nixpkgs.nixlore.dev>
+Date: Thu, 02 Mar 2023 15:44:15 +0000
+Message-ID: <211341.rc1123310226@nixpkgs.nixlore.dev>
 In-Reply-To: <211341.rc1118123449@nixpkgs.nixlore.dev>
 References: <211341@nixpkgs.nixlore.dev> <211341.rc1118123449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211341#discussion_r1123268178
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211341#discussion_r1123310226
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +  NIX_LDFLAGS = "-rpath ${lib.makeLibraryPath buildInputs}";
 > +  dontPatchELF = true;
 
-Well as I understand rpath is supposed to be cleaner than `LD_LIBRARY_LOAD` no? (e.g. it works with setuid binaries, doesn't need wrapper, works for standalone libraries…). It's just that by default nix over-optimizes the rpath without `dontPatchELF`. Also, the wrapper would not work for the stand-alone libraries (lv2 plugins).
+Yeah but `dontPatchELF` prevents it from removing a lot of unnecessary runtime references. See the difference in closure size below:
+
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-211341/nixpkgs]$ nix path-info -Sh /nix/store/p32vnnl6pw72zs53m9c3w0qpbbpk5q1q-sonobus-1.6.2  # straight from this PR as of d0ad888a4
+/nix/store/p32vnnl6pw72zs53m9c3w0qpbbpk5q1q-sonobus-1.6.2	 593.3M
+
+[nix-shell:~/.cache/nixpkgs-review/pr-211341/nixpkgs]$ nix path-info -Sh /nix/store/c1w40v5wfkva9l5b1vi2i9q3ybbxrqir-sonobus-1.6.2  # with my suggested change
+/nix/store/c1w40v5wfkva9l5b1vi2i9q3ybbxrqir-sonobus-1.6.2	  97.2M
+```
+
+If we want to set rpath manually (e.g. if it does turn out to be needed for the vst plugins, which I didn't test), I would add it in a `postFixup` like `patchelf --add-rpath ${lib.makeLibraryPath [ libGL libX11 libXcursor libXext libXinerama libXrandr ]} $out/bin/sonobus $out/lib/vst3/*/Contents/x86_64-linux/*.so` and remove them from `buildInputs` since the cross splicing would still resolve the target deps correctly
