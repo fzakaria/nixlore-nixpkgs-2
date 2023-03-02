@@ -1,109 +1,40 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.evaluate: init at 0.4.0
-Date: Thu, 02 Mar 2023 22:23:44 +0000
-Message-ID: <219249.patch.31af3b364706@nixpkgs.nixlore.dev>
-In-Reply-To: <219249@nixpkgs.nixlore.dev>
-References: <219249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strings: add escapeQuery for url encoding
+Date: Thu, 02 Mar 2023 22:25:02 +0000
+Message-ID: <219235.rc1123798867@nixpkgs.nixlore.dev>
+In-Reply-To: <219235.patch.7089294f1006@nixpkgs.nixlore.dev>
+References: <219235@nixpkgs.nixlore.dev> <219235.patch.7089294f1006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219249/commits/31af3b36470621269e548af71ebf776e8a95ee4f
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219235#discussion_r1123798867
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/evaluate/default.nix       | 70 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/development/python-modules/evaluate/default.nix
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -355,6 +355,21 @@ rec {
+> [...]
+> +       escapeQuery "foo bar"
+> +       => "foo%20bar"
+> +  */
+> +  escapeQuery = s:
+> +    let
+> +      list = [ "!" "#" "$" "&" "'" "(" ")" "*" "+" "," "/" ";" "=" "?" "@" "[" "]" " " "%" "." "<" ">" "\\" "^" "_" "`" "{" "|" "}" "~" ];
+> +    in
+> +      replaceStrings list (map (c: "%${lib.toHexString (charToInt c)}") list) s;
 
-diff --git a/pkgs/development/python-modules/evaluate/default.nix b/pkgs/development/python-modules/evaluate/default.nix
-new file mode 100644
-index 000000000000..1ada1243bf72
---- /dev/null
-+++ b/pkgs/development/python-modules/evaluate/default.nix
-@@ -0,0 +1,70 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, pythonRelaxDepsHook
-+, pytestCheckHook
-+, datasets
-+, dill
-+, fsspec
-+, huggingface-hub
-+, importlib-metadata
-+, multiprocess
-+, numpy
-+, packaging
-+, pandas
-+, requests
-+, responses
-+, tqdm
-+, xxhash
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "evaluate";
-+  version = "0.4.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "huggingface";
-+    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-O3W2m12R94iY3F7xgkIiiIyqI6vqiZPXn4jAqEDjVCw=";
-+  };
-+
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
-+  pythonRelaxDeps = [ "responses" ];
-+
-+  propagatedBuildInputs = [
-+    datasets
-+    numpy
-+    dill
-+    pandas
-+    requests
-+    tqdm
-+    xxhash
-+    multiprocess
-+    fsspec
-+    huggingface-hub
-+    packaging
-+    responses
-+  ] ++ lib.optionals (pythonOlder "3.8") [
-+    importlib-metadata
-+  ];
-+
-+  # most tests require internet access.
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "evaluate"
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://huggingface.co/docs/evaluate/index";
-+    description = "Easily evaluate machine learning models and datasets";
-+    changelog = "https://github.com/huggingface/evaluate/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ bcdarwin ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 259f5de93347..8d8da69b1a33 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3161,6 +3161,8 @@ self: super: with self; {
- 
-   et_xmlfile = callPackage ../development/python-modules/et_xmlfile { };
- 
-+  evaluate = callPackage ../development/python-modules/evaluate { };
-+
-   ev3dev2 = callPackage ../development/python-modules/ev3dev2 { };
- 
-   evdev = callPackage ../development/python-modules/evdev { };
+```suggestion
+  escapeURL = let
+    unreserved = [ "A" "B" "C" "D" "E" "F" "G" "H" "I" "J" "K" "L" "M" "N" "O" "P" "Q" "R" "S" "T" "U" "V" "W" "X" "Y" "Z" "a" "b" "c" "d" "e" "f" "g" "h" "i" "j" "k" "l" "m" "n" "o" "p" "q" "r" "s" "t" "u" "v" "w" "x" "y" "z" "0" "1" "2" "3" "4" "5" "6" "7" "8" "9" "-" "_" "." "~" ];
+    escaped = builtins.removeAttrs asciiTable unreserved;
+  in replaceStrings (builtins.attrNames escaped) (lib.mapAttrsToList (_: c: "%${lib.toHexString c}") escaped);
+```
+
+(where `asciiTable` is the binding from `charToInt`, moved to the top of the file)
+
+Escape all known ASCII characters that *aren't* in the unreserved set. This is less error-prone than listing the disallowed characters. Note that `.`, `_` and `~` are unreserved.
+
+Note that in theory non-ASCII characters should be encoded as well (all bytes not in the unreserved set, really), but Nix makes this hard so this is fine.
+
+About the name: I suggest `escapeURL` since this is not specific to query strings, it can be used to encode any string meant to be included in a URL.
