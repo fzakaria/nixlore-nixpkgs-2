@@ -1,62 +1,57 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] curtail: dont propagate unnecessary packages
-Date: Thu, 02 Mar 2023 13:33:43 +0000
-Message-ID: <219173.patch.ab3ba31f1c9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] wrapGAppsHook: move dconf.lib to depsTargetTargetPropagated
+Date: Thu, 02 Mar 2023 13:33:44 +0000
+Message-ID: <219173.patch.c4e7fb103648@nixpkgs.nixlore.dev>
 In-Reply-To: <219173@nixpkgs.nixlore.dev>
 References: <219173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/ab3ba31f1c9b3aff23b01e509335fd4042980196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/c4e7fb103648a624ba4a55b0d3633585941e90fb
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pygobject3 has to be propagated for the import line in the python file
-in bin
-
-$ ./result/bin/curtail
-Traceback (most recent call last):
-  File "/nix/store/fqjld9nchfwqd9x1pywmjfdsqrk4lxds-curtail-1.3.1/bin/.curtail-wrapped", line 37, in <module>
-    import gi
-ModuleNotFoundError: No module named 'gi'
+luckily the lib output does not contain binaries therefore its safe to
+remove it from propagatedBuildInputs
 ---
- pkgs/applications/graphics/curtail/default.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ .../setup-hooks/wrap-gapps-hook/default.nix   | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/graphics/curtail/default.nix b/pkgs/applications/graphics/curtail/default.nix
-index 7e6b253360ab..1d7df76c214e 100644
---- a/pkgs/applications/graphics/curtail/default.nix
-+++ b/pkgs/applications/graphics/curtail/default.nix
-@@ -40,19 +40,27 @@ python3.pkgs.buildPythonApplication rec {
-     gobject-introspection
-   ];
- 
--  propagatedBuildInputs = [
-+  buildInputs = [
-     appstream-glib
--    python3.pkgs.pygobject3
-     gettext
+diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
+index 99633a3c7c9a..702e0ec72842 100644
+--- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
++++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
+@@ -17,16 +17,6 @@ makeSetupHook {
+   propagatedBuildInputs = [
+     # We use the wrapProgram function.
+     makeWrapper
+-  ] ++ lib.optionals (!stdenv.isDarwin) [
+-    # It is highly probable that a program will use GSettings,
+-    # at minimum through GTK file chooser dialogue.
+-    # Let’s add a GIO module for “dconf” GSettings backend
+-    # to avoid falling back to “memory” backend. This is
+-    # required for GSettings-based settings to be persisted.
+-    # Unfortunately, it also requires the user to have dconf
+-    # D-Bus service enabled globally (e.g. through a NixOS module).
+-    dconf.lib
+-
+   ] ++ lib.optionals isGraphical [
+     # TODO: remove this, packages should depend on GTK explicitly.
      gtk3
+@@ -42,6 +32,15 @@ makeSetupHook {
+     # graphics in GTK (e.g. cross for closing window in window title bar)
+     # so it is pretty much required for applications using GTK.
+     librsvg
++  ] ++ lib.optionals (!stdenv.isDarwin) [
++    # It is highly probable that a program will use GSettings,
++    # at minimum through GTK file chooser dialogue.
++    # Let’s add a GIO module for “dconf” GSettings backend
++    # to avoid falling back to “memory” backend. This is
++    # required for GSettings-based settings to be persisted.
++    # Unfortunately, it also requires the user to have dconf
++    # D-Bus service enabled globally (e.g. through a NixOS module).
++    dconf.lib
    ];
- 
-+  propagatedBuildInputs = [
-+    python3.pkgs.pygobject3
-+  ];
-+
-   preInstall = ''
-     patchShebangs ../build-aux/meson/postinstall.py
-   '';
- 
--  postInstall = ''
--    wrapProgram $out/bin/curtail --prefix PATH : ${lib.makeBinPath [ jpegoptim libwebp optipng pngquant ]}
-+  dontWrapGApps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=(
-+      "''${gappsWrapperArgs[@]}"
-+      "--prefix" "PATH" ":" "${lib.makeBinPath [ jpegoptim libwebp optipng pngquant ]}"
-+    )
-   '';
- 
-   meta = with lib; {
+   passthru = {
+     tests = let
