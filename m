@@ -1,23 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
-Date: Thu, 02 Mar 2023 12:25:47 +0000
-Message-ID: <218265.rc1123018756@nixpkgs.nixlore.dev>
-In-Reply-To: <218265.rc1123001602@nixpkgs.nixlore.dev>
-References: <218265@nixpkgs.nixlore.dev> <218265.rc1123001602@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_[staging]_ffmpeg:_ffmpeg=5F4_=E2=86=92_ffmpeg?= =?utf-8?q?=5F5?=
+Date: Thu, 02 Mar 2023 12:41:25 +0000
+Message-ID: <218309.c1451808097@nixpkgs.nixlore.dev>
+In-Reply-To: <218309@nixpkgs.nixlore.dev>
+References: <218309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1123018756
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218309#issuecomment-1451808097
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -99,10 +99,12 @@
->  
->  , disabledTestPaths ? []
->  
-> +# Allow passing in a custom stdenv to buildPython*
-> +, stdenv ? python.stdenv
-
-Could it break cross for anything other than `tensorflow`?
+Thanks for taking a look @doronbehar but could you open a separate issue on that (and ping me)?
