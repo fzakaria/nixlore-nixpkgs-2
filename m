@@ -1,43 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/33] python310Packages.python-matter-server: 2.1.0 -> 3.1.0
-Date: Thu, 02 Mar 2023 01:50:41 +0000
-Message-ID: <219095.patch.bf65313eae66@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/33] python310Packages.velbus-aio: 2022.12.0 -> 2023.2.0
+Date: Thu, 02 Mar 2023 01:50:42 +0000
+Message-ID: <219095.patch.14eec01b9f2e@nixpkgs.nixlore.dev>
 In-Reply-To: <219095@nixpkgs.nixlore.dev>
 References: <219095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219095/commits/bf65313eae66aa7edf364fc59970ab4626ec7f6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219095/commits/14eec01b9f2e06b722afc79e866742ab6b292f44
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/python-matter-server/compare/refs/tags/2.1.0...3.1.0
+Diff: https://github.com/Cereal2nd/velbus-aio/compare/2022.12.0...2023.2.0
 
-Changelog: https://github.com/home-assistant-libs/python-matter-server/releases/tag/3.1.0
+Changelog: https://github.com/Cereal2nd/velbus-aio/releases/tag/2023.2.0
 ---
- .../python-modules/python-matter-server/default.nix           | 4 ++--
+ pkgs/development/python-modules/velbus-aio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
-index e59781180b38..0caf9f85e3e9 100644
---- a/pkgs/development/python-modules/python-matter-server/default.nix
-+++ b/pkgs/development/python-modules/python-matter-server/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/development/python-modules/velbus-aio/default.nix b/pkgs/development/python-modules/velbus-aio/default.nix
+index 3c7b7ba03254..881c24d25b12 100644
+--- a/pkgs/development/python-modules/velbus-aio/default.nix
++++ b/pkgs/development/python-modules/velbus-aio/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "python-matter-server";
--  version = "2.1.0";
-+  version = "3.1.0";
-   format = "pyproject";
+   pname = "velbus-aio";
+-  version = "2022.12.0";
++  version = "2023.2.0";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.9";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "python-matter-server";
-     rev = "refs/tags/${version}";
--    hash = "sha256-T7afZsrvvJeEfLZm4jopAtfQ0Bhqa+s77SyrJToyUWU=";
-+    hash = "sha256-nNf0Q3J5nrYDinMnl+p3HC4FYMX+GubYmtchfuATWms=";
+   disabled = pythonOlder "3.7";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "Cereal2nd";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-hhomNynH2X2tnCzVBmyF/sYsHLHyGGaR9oX6M7kcWVc=";
++    hash = "sha256-y8M9Zf/CMM7NH0Sr7E9sx7JnOFGlExEk7cFEGrHBi7g=";
+     fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [
