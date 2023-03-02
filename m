@@ -1,22 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] various: (re-)disable introspection if no emulator
-Date: Thu, 02 Mar 2023 14:26:02 +0000
-Message-ID: <219155.rc1123181302@nixpkgs.nixlore.dev>
-In-Reply-To: <219155.rc1123057503@nixpkgs.nixlore.dev>
-References: <219155@nixpkgs.nixlore.dev> <219155.rc1123057503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: wrapper rewrite
+Date: Thu, 02 Mar 2023 14:30:18 +0000
+Message-ID: <219166.c1451958739@nixpkgs.nixlore.dev>
+In-Reply-To: <219166@nixpkgs.nixlore.dev>
+References: <219166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219155#discussion_r1123181302
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219166#issuecomment-1451958739
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-> @@ -49,6 +51,8 @@
->  , testers
->  }:
->  
-> +assert withGtkDoc -> withIntrospection;
-
-Yeah, that should no longer be issue with gi-docgen.
+Kind of unfortunate we cannot move all the wrapping to wrapped (make cheap stuff not cause huge rebuilds), but Gapp/Qt wrappers need build inputs, right?
