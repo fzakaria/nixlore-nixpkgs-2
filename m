@@ -1,56 +1,62 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] dogtail: remove issue 56943 workaround
-Date: Thu, 02 Mar 2023 13:33:42 +0000
-Message-ID: <219173.patch.7242c23f1207@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] curtail: dont propagate unnecessary packages
+Date: Thu, 02 Mar 2023 13:33:43 +0000
+Message-ID: <219173.patch.ab3ba31f1c9b@nixpkgs.nixlore.dev>
 In-Reply-To: <219173@nixpkgs.nixlore.dev>
 References: <219173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/7242c23f1207a074f87b966406da42ee439cb562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/ab3ba31f1c9b3aff23b01e509335fd4042980196
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and fix double wrapping
+pygobject3 has to be propagated for the import line in the python file
+in bin
 
-it still fails to launch though but its not a regression
-
-$ ./result/bin/dogtail-logout
+$ ./result/bin/curtail
 Traceback (most recent call last):
-  File "/nix/store/az8mw2pmhbwlm08176wd62hn0hfzwv8s-python3.10-dogtail-0.9.11/bin/.dogtail-logout-wrapped", line 8, in <module>
-    from dogtail.tree import *
-  File "/nix/store/az8mw2pmhbwlm08176wd62hn0hfzwv8s-python3.10-dogtail-0.9.11/lib/python3.10/site-packages/dogtail/tree.py", line 5, in <module>
-    from dogtail import predicate
-  File "/nix/store/az8mw2pmhbwlm08176wd62hn0hfzwv8s-python3.10-dogtail-0.9.11/lib/python3.10/site-packages/dogtail/predicate.py", line 6, in <module>
-    from gi.repository import GLib
+  File "/nix/store/fqjld9nchfwqd9x1pywmjfdsqrk4lxds-curtail-1.3.1/bin/.curtail-wrapped", line 37, in <module>
+    import gi
 ModuleNotFoundError: No module named 'gi'
 ---
- pkgs/development/python-modules/dogtail/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/applications/graphics/curtail/default.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dogtail/default.nix b/pkgs/development/python-modules/dogtail/default.nix
-index cc4430ddb399..2f8a02dc3ec6 100644
---- a/pkgs/development/python-modules/dogtail/default.nix
-+++ b/pkgs/development/python-modules/dogtail/default.nix
-@@ -37,7 +37,6 @@ buildPythonPackage {
+diff --git a/pkgs/applications/graphics/curtail/default.nix b/pkgs/applications/graphics/curtail/default.nix
+index 7e6b253360ab..1d7df76c214e 100644
+--- a/pkgs/applications/graphics/curtail/default.nix
++++ b/pkgs/applications/graphics/curtail/default.nix
+@@ -40,19 +40,27 @@ python3.pkgs.buildPythonApplication rec {
+     gobject-introspection
+   ];
  
-   nativeBuildInputs = [ gobject-introspection dbus xvfb-run wrapGAppsHook ]; # for setup hooks
-   propagatedBuildInputs = [ at-spi2-core gtk3 pygobject3 pyatspi pycairo ];
--  strictDeps = false; # issue 56943
+-  propagatedBuildInputs = [
++  buildInputs = [
+     appstream-glib
+-    python3.pkgs.pygobject3
+     gettext
+     gtk3
+   ];
  
-   checkPhase = ''
-     runHook preCheck
-@@ -50,6 +49,12 @@ buildPythonPackage {
-     runHook postCheck
++  propagatedBuildInputs = [
++    python3.pkgs.pygobject3
++  ];
++
+   preInstall = ''
+     patchShebangs ../build-aux/meson/postinstall.py
    '';
  
+-  postInstall = ''
+-    wrapProgram $out/bin/curtail --prefix PATH : ${lib.makeBinPath [ jpegoptim libwebp optipng pngquant ]}
 +  dontWrapGApps = true;
 +
 +  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-   # TODO: Tests require accessibility
-   doCheck = false;
++    makeWrapperArgs+=(
++      "''${gappsWrapperArgs[@]}"
++      "--prefix" "PATH" ":" "${lib.makeBinPath [ jpegoptim libwebp optipng pngquant ]}"
++    )
+   '';
  
+   meta = with lib; {
