@@ -1,31 +1,38 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writers.writeNginxConfig: use crossplane to test the output
-Date: Thu, 02 Mar 2023 23:40:25 +0000
-Message-ID: <219247.rc1123869853@nixpkgs.nixlore.dev>
-In-Reply-To: <219247.rc1123826694@nixpkgs.nixlore.dev>
-References: <219247@nixpkgs.nixlore.dev> <219247.rc1123826694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metasploit: 6.3.4 -> 6.3.5
+Date: Thu, 02 Mar 2023 23:40:53 +0000
+Message-ID: <219263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219247#discussion_r1123869853
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219263
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
-> @@ -225,11 +225,12 @@ let
-> [...]
->      passAsFile = [ "text" ];
-> -    nativeBuildInputs = [ gixy ];
-> +    nativeBuildInputs = [ gixy nginx ];
->    } /* sh */ ''
->      # nginx-config-formatter has an error - https://github.com/1connect/nginx-config-formatter/issues/16
->      awk -f ${awkFormatNginx} "$textPath" | sed '/^\s*$/d' > $out
->      gixy $out
-> +    nginx -c $out -e /dev/null -t
+###### Description of changes
 
-Yeah I think the best we're going to get is `crossplane parse --single-file $out | jq '.status != "ok" and (.errors | map(.error) | join("\n") + "\n" | halt_error) // empty'` (apologies for probably inefficient `jq` expression, I am no `jq` expert)
+###### Things done
 
-It doesn't catch the `server_name *;` example from the Discord, but that does catch more than gixy does (like bad syntax), so maybe that's worth it
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-There is a `--strict` option for crossplane but I worry if people have custom modules it might get upset about that in strict mode so probably best to leave it out or make it opt-in for the writer
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219263
+base-commit: b781c835ed3364076814c86f5df42dbc3243a680
