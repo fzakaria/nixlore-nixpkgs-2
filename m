@@ -1,40 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/33] python3Packages.nibe: 1.6.0 -> 2.0.0
-Date: Thu, 02 Mar 2023 01:50:35 +0000
-Message-ID: <219095.patch.f15e7abe51ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/33] python3Packages.pyairnow: 1.1.0 -> 1.2.1
+Date: Thu, 02 Mar 2023 01:50:36 +0000
+Message-ID: <219095.patch.2bdf9b045211@nixpkgs.nixlore.dev>
 In-Reply-To: <219095@nixpkgs.nixlore.dev>
 References: <219095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219095/commits/f15e7abe51cebac587fa1779d0fb54e8060a2c9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219095/commits/2bdf9b0452117f0a233ebb0829a9906aa1c266b5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nibe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pyairnow/default.nix           | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nibe/default.nix b/pkgs/development/python-modules/nibe/default.nix
-index 825f89354e56..ee51cdd7cd50 100644
---- a/pkgs/development/python-modules/nibe/default.nix
-+++ b/pkgs/development/python-modules/nibe/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/pyairnow/default.nix b/pkgs/development/python-modules/pyairnow/default.nix
+index 04206796d4d6..e398643aa510 100644
+--- a/pkgs/development/python-modules/pyairnow/default.nix
++++ b/pkgs/development/python-modules/pyairnow/default.nix
+@@ -3,7 +3,6 @@
+ , aioresponses
+ , buildPythonPackage
+ , fetchFromGitHub
+-, fetchpatch
+ , pytest-aiohttp
+ , poetry-core
+ , pytest-asyncio
+@@ -13,24 +12,16 @@
  
  buildPythonPackage rec {
-   pname = "nibe";
--  version = "1.6.0";
-+  version = "2.0.0";
+   pname = "pyairnow";
+-  version = "1.1.0";
++  version = "1.2.1";
    format = "pyproject";
  
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "yozik04";
+   src = fetchFromGitHub {
+     owner = "asymworks";
      repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-6pQsVGb26FpoV2LgOrs+Cfq2rATRqbljrVJ+NsZUSuc=";
-+    hash = "sha256-e5rKtVFSlB4sFBrBHKrZmHq/sJEL9VZejSpUgeCwCzw=";
+-    rev = "v${version}";
+-    sha256 = "1hkpfl8rdwyzqrr1drqlmcw3xpv3pi1jf19h1divspbzwarqxs1c";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-aab+3xrEiCjysa+DzXWelQwz8V2tr74y8v0NpDZiuTk=";
    };
  
-   nativeBuildInputs = [
+-  patches = [
+-    (fetchpatch {
+-      name = "switch-to-poetry-core.patch";
+-      url = "https://github.com/asymworks/pyairnow/commit/f7a01733a41c648563fc2fe4b559f61ef08b9153.patch";
+-      hash = "sha256-lcHnFP3bwkPTi9Zq1dZtShLKyXcxO0XoDF+PgjbWOqs=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ poetry-core ];
+ 
+   propagatedBuildInputs = [ aiohttp ];
