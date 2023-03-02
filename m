@@ -1,15 +1,19 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.473 -> 0.474
-Date: Thu, 02 Mar 2023 09:33:24 +0000
-Message-ID: <219117.merged.1677749604@nixpkgs.nixlore.dev>
-In-Reply-To: <219117@nixpkgs.nixlore.dev>
-References: <219117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lima: 0.14.2 -> 0.15.0
+Date: Thu, 02 Mar 2023 09:39:34 +0000
+Message-ID: <219065.r1321386787@nixpkgs.nixlore.dev>
+In-Reply-To: <219065@nixpkgs.nixlore.dev>
+References: <219065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219117
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219065#pullrequestreview-1321386787
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8d6b68a175174c8204066b1d5a81d7d649c9100.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
