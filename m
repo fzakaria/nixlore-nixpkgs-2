@@ -1,27 +1,15 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] lisp-modules: replace with an implementation based on github:uthar/nix-cl
-Date: Thu, 02 Mar 2023 18:07:44 +0000
-Message-ID: <218870.rc1123526582@nixpkgs.nixlore.dev>
-In-Reply-To: <218870.rc1123416521@nixpkgs.nixlore.dev>
-References: <218870@nixpkgs.nixlore.dev> <218870.rc1123416521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stayrtr: 0.4.0 -> 0.5.1
+Date: Thu, 02 Mar 2023 18:08:07 +0000
+Message-ID: <219055.c1452312970@nixpkgs.nixlore.dev>
+In-Reply-To: <219055@nixpkgs.nixlore.dev>
+References: <219055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870#discussion_r1123526582
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219055#issuecomment-1452312970
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lisp-modules/import/main.lisp b/pkgs/development/lisp-modules/import/main.lisp
-> @@ -0,0 +1,42 @@
-> [...]
-> +          (truename "packages.sqlite")))
-> +
-> +(defun gen-nix-file ()
-> +  (database->nix-expression *sqlite* "imported.nix")
-> +  (format t "Dumped nix file to ~a~%"
-> +          (truename "imported.nix")))
-> +
-> +(defun main ()
-
-Do you think that solves the problem?
+- [x] 0.5.1 requires `-lang go1.17`
