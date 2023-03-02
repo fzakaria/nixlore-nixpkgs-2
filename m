@@ -1,35 +1,46 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: wrapper rewrite
+Subject: [PATCH 1/1] vscode: 1.75.1 -> 1.76.0
 Date: Thu, 02 Mar 2023 15:51:34 +0000
-Message-ID: <219166.c1452093437@nixpkgs.nixlore.dev>
-In-Reply-To: <219166@nixpkgs.nixlore.dev>
-References: <219166@nixpkgs.nixlore.dev>
+Message-ID: <219193.patch.9c3b025931e1@nixpkgs.nixlore.dev>
+In-Reply-To: <219193@nixpkgs.nixlore.dev>
+References: <219193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219166#issuecomment-1452093437
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219193/commits/9c3b025931e19ddf3f67a8cc8502cfecace58ace
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but if this is a list that needs maintaining
+---
+ pkgs/applications/editors/vscode/vscode.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Theoretically it does require maintenance, but I'm not sure practically it will. For instance now, opening the wrapped executable  in a text editor shows:
-
-```
-# ------------------------------------------------------------------------------------
-# The C-code for this binary wrapper has been generated using the following command:
-
-
-makeCWrapper '/nix/store/7ykydc4m2akw8pnliba2nqsqmi1994xp-libreoffice-7.3.7.2/bin/.soffice-wrapped' \
-    --inherit-argv0 \
-    --prefix 'GIO_EXTRA_MODULES' ':' '/nix/store/sarmffgvwncpdhgzrn631285f54wkpgy-dconf-0.40.0-lib/lib/gio/modules' \
-    --prefix 'GIO_EXTRA_MODULES' ':' '/nix/store/sarmffgvwncpdhgzrn631285f54wkpgy-dconf-0.40.0-lib/lib/gio/modules' \
-    --set 'GDK_PIXBUF_MODULE_FILE' '/nix/store/9vn32f9zhg0v5qkxvb09bkznrkdjv6lw-librsvg-2.55.1/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache' \
-    --prefix 'XDG_DATA_DIRS' ':' '/nix/store/66mzgzydwls5h28kcnzrnjps054xdcgi-gsettings-desktop-schemas-43.0/share/gsettings-schemas/gsettings-desktop-schemas-43.0:/nix/store/0z70flbcxfvkp3qap9jdbi6mjjadwwkx-gtk+3-3.24.36/share/gsettings-schemas/gtk+3-3.24.36' \
-    --prefix 'XDG_DATA_DIRS' ':' '/nix/store/7ykydc4m2akw8pnliba2nqsqmi1994xp-libreoffice-7.3.7.2/share' \
-    --prefix 'GST_PLUGIN_SYSTEM_PATH_1_0' ':' '/nix/store/vlsjrglavg7xhrc7dn7ssxs7cnlg9jhr-gst-libav-1.20.3/lib/gstreamer-1.0:/nix/store/nfsb9n33mlb9hkyhnhsp14zdwfmzq3p2-gst-plugins-bad-1.20.3/lib/gstreamer-1.0:/nix/store/7sqcp998g235mw6dmw87i6lw28ch5fp1-gstreamer-1.20.3/lib/gstreamer-1.0:/nix/store/bam6j63fzcyq0sk9sw6xb3f9xizlq0pk-gst-plugins-base-1.20.3/lib/gstreamer-1.0:/nix/store/qbi6j713iaiachpnh815x4p539v7bhkw-gst-plugins-good-1.20.3/lib/gstreamer-1.0:/nix/store/dc0wgfa8402zfkgq3c0krj0xky90zcz2-gst-plugins-ugly-1.20.3/lib/gstreamer-1.0:/nix/store/vlsjrglavg7xhrc7dn7ssxs7cnlg9jhr-gst-libav-1.20.3/lib/gstreamer-1.0:/nix/store/nfsb9n33mlb9hkyhnhsp14zdwfmzq3p2-gst-plugins-bad-1.20.3/lib/gstreamer-1.0:/nix/store/7sqcp998g235mw6dmw87i6lw28ch5fp1-gstreamer-1.20.3/lib/gstreamer-1.0:/nix/store/bam6j63fzcyq0sk9sw6xb3f9xizlq0pk-gst-plugins-base-1.20.3/lib/gstreamer-1.0:/nix/store/qbi6j713iaiachpnh815x4p539v7bhkw-gst-plugins-good-1.20.3/lib/gstreamer-1.0:/nix/store/dc0wgfa8402zfkgq3c0krj0xky90zcz2-gst-plugins-ugly-1.20.3/lib/gstreamer-1.0' \
-    --set-default 'JAVA_HOME' '/nix/store/jkv8vb24ab371hlsp55fj953kwh01m8n-openjdk-17.0.6+10'
-```
-
-And the list of dependencies there seem pretty stable to me. In the worst case, we need to rebuild the wrapper, which takes only a few seconds.
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+index 9fde08c747aa..c178aec86517 100644
+--- a/pkgs/applications/editors/vscode/vscode.nix
++++ b/pkgs/applications/editors/vscode/vscode.nix
+@@ -18,17 +18,17 @@ let
+   archive_fmt = if stdenv.isDarwin then "zip" else "tar.gz";
+ 
+   sha256 = {
+-    x86_64-linux = "0661qkcljxdpi5f6cyfqr8vyf87p94amzdspcg8hjrz18j1adb0h";
+-    x86_64-darwin = "0781ad52vcqgam3iprm56kvcv5v12pba0i5spazr5zssnn3w3ym0";
+-    aarch64-linux = "0fwl12yngq3z2f18hp43q7nmnjdikly05q9rar9vcjc63h2pzfc5";
+-    aarch64-darwin = "1nldkg14zvk6nc72l50w4lv9k490vn34ms6z9x2b9zkx15d09v7x";
+-    armv7l-linux = "0mhriqi6hzn7wwfzl98dvcghkpkfa4rbbxvmyvzzc5ycgbs6r1mx";
++    x86_64-linux = "00n7mykr8dyn9chiwsp0s8pk53c39by4wl0hyx1inb0zqxaszw25";
++    x86_64-darwin = "1q41x23jbpisbwcxgmx18g0bcdsj5g1w3pbj9m6mxlssvbc2xiw6";
++    aarch64-linux = "1kaj8g50m8imk34whf6sq41a2b1751mjqxvpwnprlx0i7xj2l832";
++    aarch64-darwin = "1h6plmyv3xkkbpwka5rrkc1bdrgj9d8jp0q6qyhch368x8mp781m";
++    armv7l-linux = "0q46nzhn8agsif9s50dbdbx6ds3ll39yp5lrp9n7y9a26m4cwjmv";
+   }.${system} or throwSystem;
+ in
+   callPackage ./generic.nix rec {
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
+-    version = "1.75.1";
++    version = "1.76.0";
+     pname = "vscode";
+ 
+     executableName = "code" + lib.optionalString isInsiders "-insiders";
