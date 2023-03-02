@@ -1,71 +1,97 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] polkit: re-disable introspection if no emulator
-Date: Thu, 02 Mar 2023 12:01:15 +0000
-Message-ID: <219155.patch.52a479d024e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] gtk3: re-disable introspection if no emulator
+Date: Thu, 02 Mar 2023 12:01:16 +0000
+Message-ID: <219155.patch.0913507b1360@nixpkgs.nixlore.dev>
 In-Reply-To: <219155@nixpkgs.nixlore.dev>
 References: <219155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219155/commits/52a479d024e6eba3ce7bc3178d3b53591d9a92ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219155/commits/0913507b1360c55a62f48a82b13314db001a1f3e
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 e.g. when cross compiling from Linux to FreeBSD.
-
-Fixes: 1bd8727a4ca ("various: enable gobject-introspection when cross-compiling")
 ---
- pkgs/development/libraries/polkit/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/gtk/3.x.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
-index ec05f890f779..e5a556517125 100644
---- a/pkgs/development/libraries/polkit/default.nix
-+++ b/pkgs/development/libraries/polkit/default.nix
-@@ -24,6 +24,8 @@
- , useSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdMinimal
- , systemdMinimal
- , elogind
+diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+index af81a55fcaa1..5a1cc8ca9c5e 100644
+--- a/pkgs/development/libraries/gtk/3.x.nix
++++ b/pkgs/development/libraries/gtk/3.x.nix
+@@ -8,6 +8,7 @@
+ , docbook_xml_dtd_43
+ , gtk-doc
+ , meson
++, mesonEmulatorHook
+ , ninja
+ , python3
+ , makeWrapper
+@@ -21,6 +22,8 @@
+ , atk
+ , at-spi2-atk
+ , gobject-introspection
 +, buildPackages
 +, withIntrospection ? stdenv.hostPlatform.emulatorAvailable buildPackages
- # A few tests currently fail on musl (polkitunixusertest, polkitunixgrouptest, polkitidentitytest segfault).
- # Not yet investigated; it may be due to the "Make netgroup support optional"
- # patch not updating the tests correctly yet, or doing something wrong,
-@@ -65,14 +67,12 @@ stdenv.mkDerivation rec {
+ , fribidi
+ , xorg
+ , libepoxy
+@@ -39,7 +42,6 @@
+ , wayland-protocols
+ , xineramaSupport ? stdenv.isLinux
+ , cupsSupport ? stdenv.isLinux
+-, withGtkDoc ? stdenv.isLinux && (stdenv.buildPlatform == stdenv.hostPlatform)
+ , cups
+ , AppKit
+ , Cocoa
+@@ -63,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "gtk+3";
+   version = "3.24.36";
  
+-  outputs = [ "out" "dev" ] ++ lib.optional withGtkDoc "devdoc";
++  outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
+   outputBin = "dev";
+ 
+   setupHooks = [
+@@ -94,7 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
    nativeBuildInputs = [
-     glib
--    gtk-doc
-     pkg-config
      gettext
+-    gobject-introspection
+     makeWrapper
      meson
      ninja
-     perl
-     rsync
--    gobject-introspection
-     (python3.pythonForBuild.withPackages (pp: with pp; [
-       dbus-python
-       (python-dbusmock.overridePythonAttrs (attrs: {
-@@ -85,7 +85,10 @@ stdenv.mkDerivation rec {
-     libxslt
-     docbook-xsl-nons
-     docbook_xml_dtd_412
--  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+  ] ++ lib.optionals withIntrospection [
+@@ -102,12 +103,15 @@ stdenv.mkDerivation (finalAttrs: {
+     python3
+     sassc
+     gdk-pixbuf
+-  ] ++ finalAttrs.setupHooks ++ lib.optionals withGtkDoc [
++  ] ++ finalAttrs.setupHooks ++ lib.optionals withIntrospection [
 +    gobject-introspection
-+    gtk-doc
+     docbook_xml_dtd_43
+     docbook-xsl-nons
+     gtk-doc
+     # For xmllint
+     libxml2
 +  ] ++ lib.optionals (withIntrospection && !stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-     mesonEmulatorHook
++    mesonEmulatorHook
+   ] ++ lib.optionals waylandSupport [
+     wayland-scanner
+   ];
+@@ -157,12 +161,13 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
-@@ -113,7 +116,9 @@ stdenv.mkDerivation rec {
-     "-Dsystemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
-     "-Dpolkitd_user=polkituser" #TODO? <nixos> config.ids.uids.polkituser
-     "-Dos_type=redhat" # only affects PAM includes
-+    "-Dintrospection=${lib.boolToString withIntrospection}"
-     "-Dtests=${lib.boolToString doCheck}"
+   mesonFlags = [
+-    "-Dgtk_doc=${lib.boolToString withGtkDoc}"
 +    "-Dgtk_doc=${lib.boolToString withIntrospection}"
-     "-Dman=true"
-   ] ++ lib.optionals stdenv.isLinux [
-     "-Dsession_tracking=${if useSystemd then "libsystemd-login" else "libelogind"}"
+     "-Dtests=false"
+     "-Dtracker3=${lib.boolToString trackerSupport}"
+     "-Dbroadway_backend=${lib.boolToString broadwaySupport}"
+     "-Dx11_backend=${lib.boolToString x11Support}"
+     "-Dquartz_backend=${lib.boolToString (stdenv.isDarwin && !x11Support)}"
++    "-Dintrospection=${lib.boolToString withIntrospection}"
+   ];
+ 
+   doCheck = false; # needs X11
