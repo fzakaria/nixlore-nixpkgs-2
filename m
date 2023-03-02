@@ -1,15 +1,17 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudioServerWrapper: inherit meta from rstudio
-Date: Wed, 01 Mar 2023 18:06:55 +0000
-Message-ID: <205122.c1450624663@nixpkgs.nixlore.dev>
-In-Reply-To: <205122@nixpkgs.nixlore.dev>
-References: <205122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jabref: 5.7 -> 5.9
+Date: Thu, 02 Mar 2023 05:21:07 +0000
+Message-ID: <205299.c1451317822@nixpkgs.nixlore.dev>
+In-Reply-To: <205299@nixpkgs.nixlore.dev>
+References: <205299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205122#issuecomment-1450624663
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205299#issuecomment-1451317822
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks here like it's using `rserver` too, not the `rstudio-server` script: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/development/rstudio-server/default.nix#L82
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/852
