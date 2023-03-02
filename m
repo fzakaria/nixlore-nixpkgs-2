@@ -1,43 +1,88 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] trustymail: init at 0.8.1
-Date: Thu, 02 Mar 2023 22:19:44 +0000
-Message-ID: <219248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.publicsuffixlist: init at 0.9.3
+Date: Thu, 02 Mar 2023 22:19:45 +0000
+Message-ID: <219248.patch.d29fc882073b@nixpkgs.nixlore.dev>
+In-Reply-To: <219248@nixpkgs.nixlore.dev>
+References: <219248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219248/commits/d29fc882073b1b1ba72588851fb28978042ae64b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Tool to scan domains and return data based on trustworthy email best practices
-
-https://github.com/cisagov/trustymail
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219248
-base-commit: bc58b1f732737ceb92f6a8a3a37fa76e20750122
+ .../publicsuffixlist/default.nix              | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/publicsuffixlist/default.nix
+
+diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
+new file mode 100644
+index 000000000000..91eafd150dd6
+--- /dev/null
++++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pandoc
++, pytestCheckHook
++, pythonOlder
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "publicsuffixlist";
++  version = "0.9.3";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-9iQZb9v8aV7hg6UqLfxWGByPWb8mn+14vktIvCRX4hg=";
++  };
++
++  passthru.optional-dependencies = {
++    update = [
++      requests
++    ];
++    readme = [
++      pandoc
++    ];
++  };
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "publicsuffixlist"
++  ];
++
++  pytestFlagsArray = [
++    "publicsuffixlist/test.py"
++  ];
++
++  meta = with lib; {
++    description = "Public Suffix List parser implementation";
++    homepage = "https://github.com/ko-zu/psl";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 259f5de93347..99a23d49feaa 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7685,6 +7685,8 @@ self: super: with self; {
+ 
+   publicsuffix = callPackage ../development/python-modules/publicsuffix { };
+ 
++  publicsuffixlist = callPackage ../development/python-modules/publicsuffixlist { };
++
+   pubnub = callPackage ../development/python-modules/pubnub { };
+ 
+   pubnubsub-handler = callPackage ../development/python-modules/pubnubsub-handler { };
