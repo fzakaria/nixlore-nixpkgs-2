@@ -1,55 +1,40 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Ultima Underworld: The Stygian Abyss
-Date: Thu, 02 Mar 2023 08:57:20 +0000
-Message-ID: <219129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] monkeysAudio: 3.99 -> 9.20
+Date: Thu, 02 Mar 2023 09:01:40 +0000
+Message-ID: <219130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219129
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219130
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+###### Motivation for this change
 
-[From Wikipedia](https://en.wikipedia.org/w/index.php?title=Ultima_Underworld:_The_Stygian_Abyss&oldid=1140169870):
 
->  Ultima Underworld: The Stygian Abyss is a first-person role-playing video game developed by Blue Sky Productions (later Looking Glass Studios) and published by Origin Systems. Released in March 1992, the game is set in the fantasy world of the Ultima series. It takes place inside the Great Stygian Abyss: a large cave system that contains the remnants of a failed utopian civilization. The player assumes the role of the Avatar—the Ultima series's protagonist—and attempts to find and rescue a baron's kidnapped daughter.
+###### Things done
 
-Hopefully this can be installed similarly to [Descent 1 & 2](https://github.com/NixOS/nixpkgs/blob/d70f5cd5c3bef45f7f52698f39e7cc7a89daa7f0/pkgs/games/dxx-rebirth/assets.nix) by using `gogUnpackHook`.
-
-I've attempted to install using both Lutris and playonlinux, but neither of them work out of the box on NixOS 22.11. See [How to install libstdc++.so.6 for DOSBox in Lutris?](https://discourse.nixos.org/t/how-to-install-libstdc-so-6-for-dosbox-in-lutris/25887) and #219126. The only way I've been able to create a runnable version is this:
-
-1. `wine setup_ultima_underworld_1.0_cs_\(28190\).exe`
-2. `nix-shell --packages dosbox-staging`
-3. `cd ~/.wine/drive_c/GOG\ Games/Ultima\ Underworld`
-4. Save this [patch](https://www.gog.com/forum/ultima_series/ultima_underworld_in_linux/page1) as `dosboxULTIMA1_single.conf.patch`:
-
-   ```
-   --- dosboxULTIMA1_single.conf.orig	2023-03-02 20:42:12.706179781 +1300
-   +++ dosboxULTIMA1_single.conf	2023-03-02 22:20:54.399556136 +1300
-   @@ -6,9 +6,9 @@
-    [autoexec]
-    # Lines in this section will be run at startup.
-    @echo off
-   -mount C ".."
-   +mount C "~/.wine/drive_c/GOG Games/Ultima Underworld"
-    #mount C "..\cloud_saves" -t overlay
-   -imgmount d "..\game.gog" -t iso -fs iso
-   +imgmount d "~/.wine/drive_c/GOG Games/Ultima Underworld/game.gog" -t iso -fs iso 
-    d:
-    goto launcher
-    
-   ```
-5. Apply the patch with `patch -p0 < dosboxULTIMA1_single.conf.patch`
-6. Run the game with `dosbox -conf ~/.wine/drive_c/GOG\ Games/Ultima\ Underworld/dosboxULTIMA1.conf -conf ~/.wine/drive_c/GOG\ Games/Ultima\ Underworld/dosboxULTIMA1_single.conf`
-
-**Metadata**
-
-* homepage URL: https://www.gog.com/en/game/ultima_underworld_1_2
-* source URL: N/A
-* license: Unfree
-* platforms: Any, via DOSBox
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/219129
+GitHub: https://github.com/NixOS/nixpkgs/pull/219130
+base-commit: a87b99a3c708dc91d2a7149fa28302aa0fae8c84
