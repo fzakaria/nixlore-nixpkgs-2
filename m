@@ -1,22 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "uvNikita" <uvNikita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python-updates - major updates - 2023-02-27
-Date: Thu, 02 Mar 2023 19:13:41 +0000
-Message-ID: <218614.rc1123594276@nixpkgs.nixlore.dev>
-In-Reply-To: <218614.rc1122555150@nixpkgs.nixlore.dev>
-References: <218614@nixpkgs.nixlore.dev> <218614.rc1122555150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] webex: 42.12.0.24485 -> 43.2.0.25211
+Date: Thu, 02 Mar 2023 19:50:49 +0000
+Message-ID: <218966.r1322513442@nixpkgs.nixlore.dev>
+In-Reply-To: <218966@nixpkgs.nixlore.dev>
+References: <218966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614#discussion_r1123594276
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218966#pullrequestreview-1322513442
+X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -50,6 +50,7 @@ mapAliases ({
->    bt_proximity = bt-proximity; # added 2021-07-02
->    BTrees = btrees; # added 2023-02-19
->    carrot = throw "carrot has been removed, as its development was discontinued in 2012"; # added 2022-01-18
-> +  cchardet = faust-cchardet; # added 2023-02-14
+Approved.
 
-Yes, I forgot to change the references.
+Reviewed-by: uvNikita <uvNikita@users.noreply.github.com>
