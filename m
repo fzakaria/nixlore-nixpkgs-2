@@ -1,17 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unit: 1.29.0 -> 1.29.1
-Date: Thu, 02 Mar 2023 17:13:51 +0000
-Message-ID: <219197.r1322275193@nixpkgs.nixlore.dev>
-In-Reply-To: <219197@nixpkgs.nixlore.dev>
-References: <219197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yutto: 2.0.0b18 -> 2.0.0b20
+Date: Thu, 02 Mar 2023 17:15:42 +0000
+Message-ID: <219145.r1322278653@nixpkgs.nixlore.dev>
+In-Reply-To: <219145@nixpkgs.nixlore.dev>
+References: <219145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219197#pullrequestreview-1322275193
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219145#pullrequestreview-1322278653
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
