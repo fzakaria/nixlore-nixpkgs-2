@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teos: 0.1.2 -> 0.2.0
-Date: Thu, 02 Mar 2023 01:13:39 +0000
-Message-ID: <215182.c1451129626@nixpkgs.nixlore.dev>
-In-Reply-To: <215182@nixpkgs.nixlore.dev>
-References: <215182@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.1.10-unstable-2023-01-24_?= =?utf-8?q?=E2=86=92_2.1.10-unstable-2023-03-02?=
+Date: Thu, 02 Mar 2023 05:35:05 +0000
+Message-ID: <215259.c1451326150@nixpkgs.nixlore.dev>
+In-Reply-To: <215259@nixpkgs.nixlore.dev>
+References: <215259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215182#issuecomment-1451129626
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215259#issuecomment-1451326150
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-opened #219088 as an alternative
+re-ping @jcumming @globin @jonringer @wizeman
