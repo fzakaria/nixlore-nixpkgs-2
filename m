@@ -1,97 +1,45 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] gtk3: re-disable introspection if no emulator
-Date: Thu, 02 Mar 2023 12:01:16 +0000
-Message-ID: <219155.patch.0913507b1360@nixpkgs.nixlore.dev>
-In-Reply-To: <219155@nixpkgs.nixlore.dev>
-References: <219155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pcsx2: 1.7.3331 -> 1.7.4554
+Date: Thu, 02 Mar 2023 12:02:16 +0000
+Message-ID: <219156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219155/commits/0913507b1360c55a62f48a82b13314db001a1f3e
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219156
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-e.g. when cross compiling from Linux to FreeBSD.
----
- pkgs/development/libraries/gtk/3.x.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-index af81a55fcaa1..5a1cc8ca9c5e 100644
---- a/pkgs/development/libraries/gtk/3.x.nix
-+++ b/pkgs/development/libraries/gtk/3.x.nix
-@@ -8,6 +8,7 @@
- , docbook_xml_dtd_43
- , gtk-doc
- , meson
-+, mesonEmulatorHook
- , ninja
- , python3
- , makeWrapper
-@@ -21,6 +22,8 @@
- , atk
- , at-spi2-atk
- , gobject-introspection
-+, buildPackages
-+, withIntrospection ? stdenv.hostPlatform.emulatorAvailable buildPackages
- , fribidi
- , xorg
- , libepoxy
-@@ -39,7 +42,6 @@
- , wayland-protocols
- , xineramaSupport ? stdenv.isLinux
- , cupsSupport ? stdenv.isLinux
--, withGtkDoc ? stdenv.isLinux && (stdenv.buildPlatform == stdenv.hostPlatform)
- , cups
- , AppKit
- , Cocoa
-@@ -63,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "gtk+3";
-   version = "3.24.36";
- 
--  outputs = [ "out" "dev" ] ++ lib.optional withGtkDoc "devdoc";
-+  outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
-   outputBin = "dev";
- 
-   setupHooks = [
-@@ -94,7 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   nativeBuildInputs = [
-     gettext
--    gobject-introspection
-     makeWrapper
-     meson
-     ninja
-@@ -102,12 +103,15 @@ stdenv.mkDerivation (finalAttrs: {
-     python3
-     sassc
-     gdk-pixbuf
--  ] ++ finalAttrs.setupHooks ++ lib.optionals withGtkDoc [
-+  ] ++ finalAttrs.setupHooks ++ lib.optionals withIntrospection [
-+    gobject-introspection
-     docbook_xml_dtd_43
-     docbook-xsl-nons
-     gtk-doc
-     # For xmllint
-     libxml2
-+  ] ++ lib.optionals (withIntrospection && !stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+    mesonEmulatorHook
-   ] ++ lib.optionals waylandSupport [
-     wayland-scanner
-   ];
-@@ -157,12 +161,13 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   mesonFlags = [
--    "-Dgtk_doc=${lib.boolToString withGtkDoc}"
-+    "-Dgtk_doc=${lib.boolToString withIntrospection}"
-     "-Dtests=false"
-     "-Dtracker3=${lib.boolToString trackerSupport}"
-     "-Dbroadway_backend=${lib.boolToString broadwaySupport}"
-     "-Dx11_backend=${lib.boolToString x11Support}"
-     "-Dquartz_backend=${lib.boolToString (stdenv.isDarwin && !x11Support)}"
-+    "-Dintrospection=${lib.boolToString withIntrospection}"
-   ];
- 
-   doCheck = false; # needs X11
+Brings PCSX2 to the latest version, which moves to Qt among many other things.
+
+~This is a draft because there is an issue not present in the AppImage: if you press the "Shut Down Virtual Machine" hotkey while the game is fullscreen, the window asking you to confirm shutting down the game doesn't appear, and you are forced to force-close PCSX2.~ EDIT: The issue has been solved upstream.
+
+Also, I guess closes #104850.
+Closes #233498.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219156
+base-commit: 4627ee741d12abbe3c401677d330f2e89cfa5d4a
