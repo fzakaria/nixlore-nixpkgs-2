@@ -1,17 +1,19 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] webex: 42.12.0.24485 -> 43.2.0.25211
-Date: Thu, 02 Mar 2023 19:50:49 +0000
-Message-ID: <218966.r1322513442@nixpkgs.nixlore.dev>
-In-Reply-To: <218966@nixpkgs.nixlore.dev>
-References: <218966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stayrtr: 0.4.0 -> 0.5.1
+Date: Thu, 02 Mar 2023 20:06:23 +0000
+Message-ID: <219055.c1452478608@nixpkgs.nixlore.dev>
+In-Reply-To: <219055@nixpkgs.nixlore.dev>
+References: <219055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218966#pullrequestreview-1322513442
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219055#issuecomment-1452478608
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 219055` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: uvNikita <uvNikita@users.noreply.github.com>
+  1 package built:
+
+- stayrtr
