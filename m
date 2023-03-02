@@ -1,15 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kb: init at 0.1.7
-Date: Thu, 02 Mar 2023 14:21:21 +0000
-Message-ID: <218509.merged.1677766881@nixpkgs.nixlore.dev>
-In-Reply-To: <218509@nixpkgs.nixlore.dev>
-References: <218509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
+Date: Thu, 02 Mar 2023 14:45:15 +0000
+Message-ID: <218265.rc1123212639@nixpkgs.nixlore.dev>
+In-Reply-To: <218265.rc1123001602@nixpkgs.nixlore.dev>
+References: <218265@nixpkgs.nixlore.dev> <218265.rc1123001602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218509
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1123212639
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f84f78787490cb3a786bc869c6490699dff4c216.
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -99,10 +99,12 @@
+>  
+>  , disabledTestPaths ? []
+>  
+> +# Allow passing in a custom stdenv to buildPython*
+> +, stdenv ? python.stdenv
+
+How do we test this? 😆
