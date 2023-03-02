@@ -1,15 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.kiwisolver: fix NIX_CFLAGS_COMPILE definition
-Date: Thu, 02 Mar 2023 12:24:05 +0000
-Message-ID: <218243.c1451785104@nixpkgs.nixlore.dev>
-In-Reply-To: <218243@nixpkgs.nixlore.dev>
-References: <218243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
+Date: Thu, 02 Mar 2023 12:25:47 +0000
+Message-ID: <218265.rc1123018756@nixpkgs.nixlore.dev>
+In-Reply-To: <218265.rc1123001602@nixpkgs.nixlore.dev>
+References: <218265@nixpkgs.nixlore.dev> <218265.rc1123001602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218243#issuecomment-1451785104
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1123018756
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-doesn't really matter where this is merged
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -99,10 +99,12 @@
+>  
+>  , disabledTestPaths ? []
+>  
+> +# Allow passing in a custom stdenv to buildPython*
+> +, stdenv ? python.stdenv
+
+Could it break cross for anything other than `tensorflow`?
