@@ -1,60 +1,72 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/33] python3Packages.voluptuous-serialize: 2.5.0 -> 2.6.0
-Date: Thu, 02 Mar 2023 01:50:24 +0000
-Message-ID: <219095.patch.cbf6d89a8204@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/33] python310Packages.syrupy: 3.0.6 -> 4.0.1
+Date: Thu, 02 Mar 2023 01:50:25 +0000
+Message-ID: <219095.patch.fc31b4f09aaa@nixpkgs.nixlore.dev>
 In-Reply-To: <219095@nixpkgs.nixlore.dev>
 References: <219095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219095/commits/cbf6d89a8204599966bdb93b49d5e9730fc0e80d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219095/commits/fc31b4f09aaac53c6d801db864ce436fc79b3801
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/voluptuous-serialize/releases/tag/2.6.0
+https://github.com/tophat/syrupy/releases/tag/v4.0.0
+https://github.com/tophat/syrupy/releases/tag/v4.0.1
 ---
- .../voluptuous-serialize/default.nix            | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ .../python-modules/syrupy/default.nix         | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/voluptuous-serialize/default.nix b/pkgs/development/python-modules/voluptuous-serialize/default.nix
-index 2cb55c69cec7..f35ab607a07c 100644
---- a/pkgs/development/python-modules/voluptuous-serialize/default.nix
-+++ b/pkgs/development/python-modules/voluptuous-serialize/default.nix
-@@ -8,25 +8,30 @@
+diff --git a/pkgs/development/python-modules/syrupy/default.nix b/pkgs/development/python-modules/syrupy/default.nix
+index 3ad320751acb..8b22b098a8ce 100644
+--- a/pkgs/development/python-modules/syrupy/default.nix
++++ b/pkgs/development/python-modules/syrupy/default.nix
+@@ -1,22 +1,25 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, pythonOlder
+ , poetry-core
+ , pytest
+ , colored
+-, pytestCheckHook
++, invoke
+ }:
  
- buildPythonPackage rec  {
-   pname = "voluptuous-serialize";
--  version = "2.5.0";
-+  version = "2.6.0";
-+  format = "setuptools";
+ buildPythonPackage rec {
+   pname = "syrupy";
+-  version = "3.0.6";
++  version = "4.0.1";
+   format = "pyproject";
  
-   disabled = !isPy3k;
- 
++  disabled = pythonOlder "3.8.1";
++
    src = fetchFromGitHub {
-     owner = "home-assistant-libs";
--    repo = pname;
--    rev = version;
--    sha256 = "sha256-8rWMz8tBanxHdU/F4HhBxxz3ltqbdRoP4JED2dmZfTk=";
-+    repo = "voluptuous-serialize";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-vvreXSQDkA3JkZpOKZqJgMRyObJX/cSR8r+A26h9fNE=";
+     owner = "tophat";
+     repo = "syrupy";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-8DdPgah1cWVY9YZT78otlAv7X00iwxfi+Fkn3OmLgeM=";
++    hash = "sha256-BL1Z1hPMwU1duAZb3ZTWWKS/XGv8RJ6/4YoBhktd5NE=";
    };
  
--  propagatedBuildInputs = [ voluptuous ];
-+  propagatedBuildInputs = [
-+    voluptuous
-+  ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-     voluptuous
+   nativeBuildInputs = [
+@@ -32,9 +35,17 @@ buildPythonPackage rec {
    ];
  
--  pythonImportsCheck = [ "voluptuous_serialize" ];
-+  pythonImportsCheck = [
-+    "voluptuous_serialize"
-+  ];
+   nativeCheckInputs = [
+-    pytestCheckHook
++    invoke
++    pytest
+   ];
  
++  checkPhase = ''
++    runHook preCheck
++    # https://github.com/tophat/syrupy/blob/main/CONTRIBUTING.md#local-development
++    invoke test
++    runHook postCheck
++  '';
++
    meta = with lib; {
-     homepage = "https://github.com/home-assistant-libs/voluptuous-serialize";
+     changelog = "https://github.com/tophat/syrupy/releases/tag/v${version}";
+     description = "Pytest Snapshot Test Utility";
