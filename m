@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "aquifolly" <aquifolly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.elina: fixup build by using older make
-Date: Thu, 02 Mar 2023 06:13:46 +0000
-Message-ID: <218933.c1451354481@nixpkgs.nixlore.dev>
-In-Reply-To: <218933@nixpkgs.nixlore.dev>
-References: <218933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findex: 0.7.1 -> 0.7.2
+Date: Thu, 02 Mar 2023 06:32:32 +0000
+Message-ID: <219032.c1451367851@nixpkgs.nixlore.dev>
+In-Reply-To: <219032@nixpkgs.nixlore.dev>
+References: <219032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218933#issuecomment-1451354481
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219032#issuecomment-1451367851
+X-GitHub-Login: aquifolly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ocamlPackages.elina
+and the linux builds fail because upstream forgot to update the cargo lockfile
