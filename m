@@ -1,178 +1,205 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python310Packages.fabric: Normalize attribute name and dirname
-Date: Thu, 02 Mar 2023 13:34:24 +0000
-Message-ID: <219173.patch.80192e201a71@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python310Packages.formencode: Normalize attribute, pname and dirname
+Date: Thu, 02 Mar 2023 13:34:25 +0000
+Message-ID: <219173.patch.985f638488d0@nixpkgs.nixlore.dev>
 In-Reply-To: <219173@nixpkgs.nixlore.dev>
 References: <219173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/80192e201a719247b78b27a8641b6567d7ba6d67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/985f638488d0a9490f4d4c1f63755e9b0ccf262d
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/Fabric/default.nix         | 45 -------------------
- .../python-modules/fabric/default.nix         | 45 +++++++++++++++++++
- pkgs/tools/admin/azure-cli/default.nix        |  2 +-
- pkgs/top-level/all-packages.nix               |  2 +-
+ .../python-modules/FormEncode/default.nix     | 49 ------------------
+ .../python-modules/formencode/default.nix     | 50 +++++++++++++++++++
+ .../python-modules/pywbem/default.nix         |  4 +-
+ .../python-modules/sqlobject/default.nix      |  4 +-
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 +-
- 6 files changed, 49 insertions(+), 48 deletions(-)
- delete mode 100644 pkgs/development/python-modules/Fabric/default.nix
- create mode 100644 pkgs/development/python-modules/fabric/default.nix
+ 6 files changed, 56 insertions(+), 54 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/FormEncode/default.nix
+ create mode 100644 pkgs/development/python-modules/formencode/default.nix
 
-diff --git a/pkgs/development/python-modules/Fabric/default.nix b/pkgs/development/python-modules/Fabric/default.nix
+diff --git a/pkgs/development/python-modules/FormEncode/default.nix b/pkgs/development/python-modules/FormEncode/default.nix
 deleted file mode 100644
-index 9b44b552648c..000000000000
---- a/pkgs/development/python-modules/Fabric/default.nix
+index 307ad10b304a..000000000000
+--- a/pkgs/development/python-modules/FormEncode/default.nix
 +++ /dev/null
-@@ -1,45 +0,0 @@
+@@ -1,49 +0,0 @@
 -{ lib
 -, buildPythonPackage
+-, isPy27
 -, fetchPypi
--, cryptography
--, invoke
--, mock
--, paramiko
+-, setuptools-scm
+-, six
+-, dnspython
+-, pycountry
 -, pytestCheckHook
--, pytest-relaxed
 -}:
 -
 -buildPythonPackage rec {
--  pname = "fabric";
--  version = "2.7.1";
+-  pname = "FormEncode";
+-  version = "2.0.1";
+-
+-  disabled = isPy27;
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "sha256-dvj+9ZzyBh29hJu85P5JvdggiEOFAEsMpZE2rD2xKeQ=";
+-    sha256 = "8f2974112c2557839d5bae8b76490104c03830785d923abbdef148bf3f710035";
 -  };
 -
--  # only relevant to python < 3.4
 -  postPatch = ''
--    substituteInPlace setup.py \
--        --replace ', "pathlib2"' ' '
+-    sed -i '/setuptools_scm_git_archive/d' setup.py
 -  '';
 -
--  propagatedBuildInputs = [ invoke paramiko cryptography ];
+-  nativeBuildInputs = [ setuptools-scm ];
 -
--  nativeCheckInputs = [ pytestCheckHook pytest-relaxed mock ];
+-  propagatedBuildInputs = [ six ];
 -
--  # ==================================== ERRORS ====================================
--  # ________________________ ERROR collecting test session _________________________
--  # Direct construction of SpecModule has been deprecated, please use SpecModule.from_parent
--  # See https://docs.pytest.org/en/stable/deprecations.html#node-construction-changed-to-node-from-parent for more details.
--  doCheck = false;
+-  nativeCheckInputs = [
+-    dnspython
+-    pycountry
+-    pytestCheckHook
+-  ];
 -
--  pythonImportsCheck = [ "fabric" ];
+-  disabledTests = [
+-    # requires network for DNS resolution
+-    "test_doctests"
+-    "test_unicode_ascii_subgroup"
+-  ];
 -
 -  meta = with lib; {
--    description = "Pythonic remote execution";
--    homepage = "https://www.fabfile.org/";
--    license = licenses.bsd2;
--    maintainers = [ maintainers.costrouc ];
+-    description = "FormEncode validates and converts nested structures";
+-    homepage = "http://formencode.org";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ ];
 -  };
 -}
-diff --git a/pkgs/development/python-modules/fabric/default.nix b/pkgs/development/python-modules/fabric/default.nix
+diff --git a/pkgs/development/python-modules/formencode/default.nix b/pkgs/development/python-modules/formencode/default.nix
 new file mode 100644
-index 000000000000..9b44b552648c
+index 000000000000..1323f2902cfc
 --- /dev/null
-+++ b/pkgs/development/python-modules/fabric/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/formencode/default.nix
+@@ -0,0 +1,50 @@
 +{ lib
 +, buildPythonPackage
++, isPy27
 +, fetchPypi
-+, cryptography
-+, invoke
-+, mock
-+, paramiko
++, setuptools-scm
++, six
++, dnspython
++, pycountry
 +, pytestCheckHook
-+, pytest-relaxed
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "fabric";
-+  version = "2.7.1";
++  pname = "formencode";
++  version = "2.0.1";
++
++  disabled = isPy27;
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-dvj+9ZzyBh29hJu85P5JvdggiEOFAEsMpZE2rD2xKeQ=";
++    pname = "FormEncode";
++    inherit version;
++    sha256 = "8f2974112c2557839d5bae8b76490104c03830785d923abbdef148bf3f710035";
 +  };
 +
-+  # only relevant to python < 3.4
 +  postPatch = ''
-+    substituteInPlace setup.py \
-+        --replace ', "pathlib2"' ' '
++    sed -i '/setuptools_scm_git_archive/d' setup.py
 +  '';
 +
-+  propagatedBuildInputs = [ invoke paramiko cryptography ];
++  nativeBuildInputs = [ setuptools-scm ];
 +
-+  nativeCheckInputs = [ pytestCheckHook pytest-relaxed mock ];
++  propagatedBuildInputs = [ six ];
 +
-+  # ==================================== ERRORS ====================================
-+  # ________________________ ERROR collecting test session _________________________
-+  # Direct construction of SpecModule has been deprecated, please use SpecModule.from_parent
-+  # See https://docs.pytest.org/en/stable/deprecations.html#node-construction-changed-to-node-from-parent for more details.
-+  doCheck = false;
++  nativeCheckInputs = [
++    dnspython
++    pycountry
++    pytestCheckHook
++  ];
 +
-+  pythonImportsCheck = [ "fabric" ];
++  disabledTests = [
++    # requires network for DNS resolution
++    "test_doctests"
++    "test_unicode_ascii_subgroup"
++  ];
 +
 +  meta = with lib; {
-+    description = "Pythonic remote execution";
-+    homepage = "https://www.fabfile.org/";
-+    license = licenses.bsd2;
-+    maintainers = [ maintainers.costrouc ];
++    description = "FormEncode validates and converts nested structures";
++    homepage = "http://formencode.org";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ];
 +  };
 +}
-diff --git a/pkgs/tools/admin/azure-cli/default.nix b/pkgs/tools/admin/azure-cli/default.nix
-index 189ae296fa50..eb784133103b 100644
---- a/pkgs/tools/admin/azure-cli/default.nix
-+++ b/pkgs/tools/admin/azure-cli/default.nix
-@@ -131,7 +131,7 @@ py.pkgs.toPythonApplication (py.pkgs.buildAzureCliPackage {
-     colorama
-     cryptography
-     distro
--    Fabric
-+    fabric
-     jsmin
-     knack
-     mock
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b76b8f73cccc..e0a77a2849e2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7147,7 +7147,7 @@ with pkgs;
+diff --git a/pkgs/development/python-modules/pywbem/default.nix b/pkgs/development/python-modules/pywbem/default.nix
+index e02d767ce938..0b32bf7f545b 100644
+--- a/pkgs/development/python-modules/pywbem/default.nix
++++ b/pkgs/development/python-modules/pywbem/default.nix
+@@ -2,7 +2,7 @@
+ , buildPythonPackage
+ , decorator
+ , fetchPypi
+-, FormEncode
++, formencode
+ , httpretty
+ , libxml2
+ , lxml
+@@ -47,7 +47,7 @@ buildPythonPackage rec {
  
-   f2fs-tools = callPackage ../tools/filesystems/f2fs-tools { };
+   nativeCheckInputs = [
+     decorator
+-    FormEncode
++    formencode
+     httpretty
+     libxml2
+     lxml
+diff --git a/pkgs/development/python-modules/sqlobject/default.nix b/pkgs/development/python-modules/sqlobject/default.nix
+index 4b30f56a9f27..21c48ad86ef7 100644
+--- a/pkgs/development/python-modules/sqlobject/default.nix
++++ b/pkgs/development/python-modules/sqlobject/default.nix
+@@ -2,7 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pytestCheckHook
+-, FormEncode
++, formencode
+ , pastedeploy
+ , paste
+ , pydispatcher
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   };
  
--  Fabric = with python3Packages; toPythonApplication Fabric;
-+  Fabric = with python3Packages; toPythonApplication fabric;
- 
-   fail2ban = callPackage ../tools/security/fail2ban { };
- 
+   propagatedBuildInputs = [
+-    FormEncode
++    formencode
+     paste
+     pastedeploy
+     pydispatcher
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index c65563b90948..42299240441e 100644
+index 42299240441e..a6c20a4da99c 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -84,6 +84,7 @@ mapAliases ({
-   eebrightbox = throw "eebrightbox is unmaintained upstream and has therefore been removed"; # added 2022-02-03
-   EasyProcess = easyprocess; # added 2023-02-19
-   email_validator = email-validator; # added 2022-06-22
-+  Fabric = fabric; # addedd 2023-02-19
-   face_recognition = face-recognition; # added 2022-10-15
-   face_recognition_models = face-recognition-models; # added 2022-10-15
-   fake_factory = throw "fake_factory has been removed because it is unused and deprecated by upstream since 2016."; # added 2022-05-30
+@@ -95,6 +95,7 @@ mapAliases ({
+   flask_sqlalchemy = flask-sqlalchemy; # added 2022-07-20
+   flask_testing = flask-testing; # added 2022-04-25
+   flask_wtf = flask-wtf; # added 2022-05-24
++  FormEncode = formencode; # added 2023-02-19
+   functorch = throw "functorch is now part of the torch package and has therefore been removed. See https://github.com/pytorch/functorch/releases/tag/v1.13.0 for more info."; # added 2022-12-01
+   garages-amsterdam = throw "garages-amsterdam has been renamed odp-amsterdam."; # added 2023-01-04
+   garminconnect-ha = garminconnect; # added 2022-02-05
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c976a455bff6..5157603f22c5 100644
+index 5157603f22c5..985ac8554332 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3218,7 +3218,7 @@ self: super: with self; {
+@@ -3597,7 +3597,7 @@ self: super: with self; {
  
-   f90nml = callPackage ../development/python-modules/f90nml { };
+   fortiosapi = callPackage ../development/python-modules/fortiosapi { };
  
--  Fabric = callPackage ../development/python-modules/Fabric { };
-+  fabric = callPackage ../development/python-modules/fabric { };
+-  FormEncode = callPackage ../development/python-modules/FormEncode { };
++  formencode = callPackage ../development/python-modules/formencode { };
  
-   faadelays = callPackage ../development/python-modules/faadelays { };
- 
+   foundationdb51 = callPackage ../servers/foundationdb/python.nix { foundationdb = pkgs.foundationdb51; };
+   foundationdb52 = callPackage ../servers/foundationdb/python.nix { foundationdb = pkgs.foundationdb52; };
