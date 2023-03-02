@@ -1,15 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.dde-daemon: init at 5.14.122
-Date: Thu, 02 Mar 2023 06:18:57 +0000
-Message-ID: <217806.c1451358096@nixpkgs.nixlore.dev>
-In-Reply-To: <217806@nixpkgs.nixlore.dev>
-References: <217806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openaiauth: init at 0.3.2
+Date: Thu, 02 Mar 2023 06:27:44 +0000
+Message-ID: <217725.r1321102444@nixpkgs.nixlore.dev>
+In-Reply-To: <217725@nixpkgs.nixlore.dev>
+References: <217725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217806#issuecomment-1451358096
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217725#pullrequestreview-1321102444
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build deepin.dde-daemon
+Approved.
+
+Reviewed-by: NobbZ <NobbZ@users.noreply.github.com>
