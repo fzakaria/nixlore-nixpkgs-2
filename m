@@ -1,52 +1,57 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] librsvg: withIntrospection when stdenv.hostPlatform.emulatorAvailable buildPackages
-Date: Thu, 02 Mar 2023 13:33:53 +0000
-Message-ID: <219173.patch.7637168dd21b@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] librsvg: create loaders.cache even when cross-compiling
+Date: Thu, 02 Mar 2023 13:33:54 +0000
+Message-ID: <219173.patch.d5b6b6232c36@nixpkgs.nixlore.dev>
 In-Reply-To: <219173@nixpkgs.nixlore.dev>
 References: <219173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/7637168dd21b4ab0c64499ea20065b532ba11858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/d5b6b6232c368279a48e8b6907a637b652d378ba
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/librsvg/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/librsvg/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index a78bf86a18c3..36bd6ef90a93 100644
+index 36bd6ef90a93..57ed620fbf8d 100644
 --- a/pkgs/development/libraries/librsvg/default.nix
 +++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -20,7 +20,8 @@
+@@ -20,6 +20,7 @@
  , python3Packages
  , gnome
  , vala
--, withIntrospection ? stdenv.hostPlatform == stdenv.buildPlatform
-+, withIntrospection ? stdenv.hostPlatform.emulatorAvailable buildPackages
-+, buildPackages
++, writeScript
+ , withIntrospection ? stdenv.hostPlatform.emulatorAvailable buildPackages
+ , buildPackages
  , gobject-introspection
- , _experimental-update-script-combinators
- , common-updater-scripts
-@@ -71,6 +72,7 @@ stdenv.mkDerivation rec {
-     bzip2
-     pango
-     libintl
-+    vala # for share/vala/Makefile.vapigen
-   ] ++ lib.optionals stdenv.isDarwin [
-     ApplicationServices
-     Foundation
-@@ -93,6 +95,11 @@ stdenv.mkDerivation rec {
+@@ -95,6 +96,10 @@ stdenv.mkDerivation rec {
  
    doCheck = false; # all tests fail on libtool-generated rsvg-convert not being able to find coreutils
  
-+  preConfigure = ''
-+    PKG_CONFIG_VAPIGEN_VAPIGEN="$(type -p vapigen)"
-+    export PKG_CONFIG_VAPIGEN_VAPIGEN
++  GDK_PIXBUF_QUERYLOADERS = writeScript "gdk-pixbuf-loader-loaders-wrapped" ''
++    ${lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (stdenv.hostPlatform.emulator buildPackages)} ${lib.getDev gdk-pixbuf}/bin/gdk-pixbuf-query-loaders
 +  '';
 +
-   # It wants to add loaders and update the loaders.cache in gdk-pixbuf
-   # Patching the Makefiles to it creates rsvg specific loaders and the
-   # relevant loader.cache here.
+   preConfigure = ''
+     PKG_CONFIG_VAPIGEN_VAPIGEN="$(type -p vapigen)"
+     export PKG_CONFIG_VAPIGEN_VAPIGEN
+@@ -121,10 +126,14 @@ stdenv.mkDerivation rec {
+ 
+     # 'error: linker `cc` not found' when cross-compiling
+     export RUSTFLAGS="-Clinker=$CC"
++  '' + lib.optionalString ((stdenv.buildPlatform != stdenv.hostPlatform) && (stdenv.hostPlatform.emulatorAvailable buildPackages)) ''
++    # the replacement is the native conditional
++    substituteInPlace gdk-pixbuf-loader/Makefile \
++      --replace 'RUN_QUERY_LOADER_TEST = false' 'RUN_QUERY_LOADER_TEST = test -z "$(DESTDIR)"' \
+   '';
+ 
+   # Not generated when cross compiling.
+-  postInstall = lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
++  postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
+     # Merge gdkpixbuf and librsvg loaders
+     cat ${lib.getLib gdk-pixbuf}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache $GDK_PIXBUF/loaders.cache > $GDK_PIXBUF/loaders.cache.tmp
+     mv $GDK_PIXBUF/loaders.cache.tmp $GDK_PIXBUF/loaders.cache
