@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] book-summary: switch to fetchCrate to remove patch
-Date: Thu, 02 Mar 2023 14:49:44 +0000
-Message-ID: <218383.merged.1677768584@nixpkgs.nixlore.dev>
-In-Reply-To: <218383@nixpkgs.nixlore.dev>
-References: <218383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fwupd: 1.8.10 -> 1.8.12
+Date: Thu, 02 Mar 2023 14:55:53 +0000
+Message-ID: <218459.rc1123231521@nixpkgs.nixlore.dev>
+In-Reply-To: <218459.patch.74be655fa96a@nixpkgs.nixlore.dev>
+References: <218459@nixpkgs.nixlore.dev> <218459.patch.74be655fa96a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218383
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218459#discussion_r1123231521
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3793d20049b93a78c12c9762fee0d66d7a4cb600.
+> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+> @@ -103,266 +111,282 @@ let
+> [...]
+> -    src = fetchurl {
+> -      url = "https://people.freedesktop.org/~hughsient/releases/fwupd-${version}.tar.xz";
+> -      hash = "sha256-vvNUidNdhW9xeksjEVnkIR7CZ4oBQizZJRMFtZUq6Ow=";
+>      };
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "fwupd";
+> +  version = "1.8.10";
+
+Forgot to update this, now it's all broken.
