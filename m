@@ -1,43 +1,81 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pyexploitdb: init at 0.2.9
-Date: Thu, 02 Mar 2023 08:46:22 +0000
-Message-ID: <219127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pyexploitdb: init at 0.2.9
+Date: Thu, 02 Mar 2023 08:46:23 +0000
+Message-ID: <219127.patch.b7da4371dfc0@nixpkgs.nixlore.dev>
+In-Reply-To: <219127@nixpkgs.nixlore.dev>
+References: <219127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219127/commits/b7da4371dfc0267ad8f8ebe73bda6f77b8b7995b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Library to fetch the most recent exploit-database
-
-https://github.com/GoVanguard/pyExploitDb
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219127
-base-commit: a87b99a3c708dc91d2a7149fa28302aa0fae8c84
+ .../python-modules/pyexploitdb/default.nix    | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyexploitdb/default.nix
+
+diff --git a/pkgs/development/python-modules/pyexploitdb/default.nix b/pkgs/development/python-modules/pyexploitdb/default.nix
+new file mode 100644
+index 000000000000..c59205aa3f1a
+--- /dev/null
++++ b/pkgs/development/python-modules/pyexploitdb/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, gitpython
++, pytestCheckHook
++, pythonOlder
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "pyexploitdb";
++  version = "0.2.9";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    pname = "pyExploitDb";
++    inherit version;
++    hash = "sha256-q16YB0lLlw9nXohcT20l41Bv40CqshWzE8nVBBSEppE=";
++  };
++
++  propagatedBuildInputs = [
++    gitpython
++    requests
++  ];
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "pyExploitDb"
++  ];
++
++  meta = with lib; {
++    description = "Library to fetch the most recent exploit-database";
++    homepage = "https://github.com/GoVanguard/pyExploitDb";
++    changelog = "https://github.com/GoVanguard/pyExploitDb/blob/master/Changelog.txt";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2b8cc7341e01..fa6ac818f93f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8077,6 +8077,8 @@ self: super: with self; {
+ 
+   pyexcel-xls = callPackage ../development/python-modules/pyexcel-xls { };
+ 
++  pyexploitdb = callPackage ../development/python-modules/pyexploitdb { };
++
+   pyezviz = callPackage ../development/python-modules/pyezviz { };
+ 
+   pyface = callPackage ../development/python-modules/pyface { };
