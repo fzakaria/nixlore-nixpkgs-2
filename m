@@ -1,59 +1,94 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python310Packages.nuitka: Normalize attribute & pname
-Date: Thu, 02 Mar 2023 13:34:35 +0000
-Message-ID: <219173.patch.743ad736bb1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python310Packages.pmw: Normalize attribute, pname, dirname
+Date: Thu, 02 Mar 2023 13:34:36 +0000
+Message-ID: <219173.patch.d1fb8a3019bd@nixpkgs.nixlore.dev>
 In-Reply-To: <219173@nixpkgs.nixlore.dev>
 References: <219173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/743ad736bb1ee87cfce2efd8b53af2be1360c117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/d1fb8a3019bdc7f1473f7aa06256e71215aecbf8
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nuitka/default.nix | 2 +-
- pkgs/top-level/python-aliases.nix                  | 1 +
- pkgs/top-level/python-packages.nix                 | 2 +-
- 3 files changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/Pmw/default.nix            | 23 ------------------
+ .../python-modules/pmw/default.nix            | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 3 files changed, 25 insertions(+), 24 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/Pmw/default.nix
+ create mode 100644 pkgs/development/python-modules/pmw/default.nix
 
-diff --git a/pkgs/development/python-modules/nuitka/default.nix b/pkgs/development/python-modules/nuitka/default.nix
-index 4e52fc4dcd1d..a16f6cf5d27d 100644
---- a/pkgs/development/python-modules/nuitka/default.nix
-+++ b/pkgs/development/python-modules/nuitka/default.nix
-@@ -10,8 +10,8 @@
- }:
- 
- buildPythonPackage rec {
-+  pname = "nuitka";
-   version = "1.1.5";
--  pname = "Nuitka";
- 
-   # Latest version is not yet on PyPi
-   src = fetchFromGitHub {
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index e1cd6fcdbdbb..ea239e070315 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -149,6 +149,7 @@ mapAliases ({
-   net2grid = gridnet; # add 2022-04-22
-   nose-cover3 = throw "nose-cover3 has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2022-02-16
-   notifymuch = throw "notifymuch has been promoted to a top-level attribute"; # added 2022-10-02
-+  Nuitka = nuitka; # added 2023-02-19
-   ordereddict = throw "ordereddict has been removed because it is only useful on unsupported python versions."; # added 2022-05-28
-   pafy = throw "pafy has been removed because it is unmaintained and only a dependency of mps-youtube, itself superseded by yewtube"; # Added 2023-01-19
-   pam = python-pam; # added 2020-09-07.
+diff --git a/pkgs/development/python-modules/Pmw/default.nix b/pkgs/development/python-modules/Pmw/default.nix
+deleted file mode 100644
+index f88346d66489..000000000000
+--- a/pkgs/development/python-modules/Pmw/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ lib , buildPythonPackage , fetchPypi, tkinter }:
+-
+-buildPythonPackage rec {
+-  pname = "Pmw";
+-  version = "2.1.1";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-lIQSRXz8zwx3XdCOCRP7APkIlqM8eXN9VxxzEq6vVcY=";
+-  };
+-
+-  propagatedBuildInputs = [ tkinter ];
+-
+-  # Disable tests due to their xserver requirement
+-  doCheck = false;
+-
+-  meta = {
+-    description = "A toolkit for building high-level compound widgets in Python using the Tkinter module";
+-    homepage = "https://pmw.sourceforge.net/";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ mounium ];
+-  };
+-}
+diff --git a/pkgs/development/python-modules/pmw/default.nix b/pkgs/development/python-modules/pmw/default.nix
+new file mode 100644
+index 000000000000..ec120848a8c2
+--- /dev/null
++++ b/pkgs/development/python-modules/pmw/default.nix
+@@ -0,0 +1,24 @@
++{ lib , buildPythonPackage , fetchPypi, tkinter }:
++
++buildPythonPackage rec {
++  pname = "pmw";
++  version = "2.1.1";
++
++  src = fetchPypi {
++    pname = "Pmw";
++    inherit version;
++    sha256 = "sha256-lIQSRXz8zwx3XdCOCRP7APkIlqM8eXN9VxxzEq6vVcY=";
++  };
++
++  propagatedBuildInputs = [ tkinter ];
++
++  # Disable tests due to their xserver requirement
++  doCheck = false;
++
++  meta = {
++    description = "A toolkit for building high-level compound widgets in Python using the Tkinter module";
++    homepage = "https://pmw.sourceforge.net/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ mounium ];
++  };
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 616a1a3aee9a..da0088642c14 100644
+index da0088642c14..418b8d12a851 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6512,7 +6512,7 @@ self: super: with self; {
+@@ -7445,7 +7445,7 @@ self: super: with self; {
  
-   ntplib = callPackage ../development/python-modules/ntplib { };
+   plyvel = callPackage ../development/python-modules/plyvel { };
  
--  Nuitka = callPackage ../development/python-modules/nuitka { };
-+  nuitka = callPackage ../development/python-modules/nuitka { };
+-  Pmw = callPackage ../development/python-modules/Pmw { };
++  pmw = callPackage ../development/python-modules/pmw { };
  
-   nulltype = callPackage ../development/python-modules/nulltype { };
+   pocket = callPackage ../development/python-modules/pocket { };
  
