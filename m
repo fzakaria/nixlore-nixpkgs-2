@@ -1,28 +1,27 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/31] lisp-modules: replace with an implementation based on github:uthar/nix-cl
-Date: Thu, 02 Mar 2023 15:31:57 +0000
-Message-ID: <218870.rc1123290478@nixpkgs.nixlore.dev>
-In-Reply-To: <218870.rc1123197188@nixpkgs.nixlore.dev>
-References: <218870@nixpkgs.nixlore.dev> <218870.rc1123197188@nixpkgs.nixlore.dev>
+Date: Thu, 02 Mar 2023 16:17:10 +0000
+Message-ID: <218870.rc1123366265@nixpkgs.nixlore.dev>
+In-Reply-To: <218870.patch.fdabf61974bb@nixpkgs.nixlore.dev>
+References: <218870@nixpkgs.nixlore.dev> <218870.patch.fdabf61974bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870#discussion_r1123290478
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870#discussion_r1123366265
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/languages-frameworks/lisp.section.md b/doc/languages-frameworks/lisp.section.md
-> @@ -0,0 +1,282 @@
+> @@ -0,0 +1,321 @@
 > [...]
-> +The import process is implemented in the `import` directory as Common Lisp
-> +functions in the `org.lispbuilds.nix` ASDF system. To run the script, one can
-> +execute `ql-import.lisp`:
+> +Slashy (secondary) systems should not exist in their own packages! Instead, they
+> +should be included in the parent package as an extra entry in the `systems`
+> +argument to the `build-asdf-system`/`buildASDFSystem` functions.
 > +
-> +```
-> +$ nix-shell
-> +$ sbcl --script ql-import.lisp
-> +```
+> +The reason is that ASDF searches for a secondary system in the `.asd` of the
+> +parent package. Thus, having them separate would cause either one of them not to
+> +load cleanly, because one will contains FASLs of itself but not the other, and
+> +vice versa.
 
-OK 
-https://github.com/NixOS/nixpkgs/compare/f7d59f31a8a5a7b34a17772cbbc0447fa73baa73..6f26e173cf901372eb22e88d0c1a786984eb75ad#diff-e863f334ae54fd0ec4369e5fbe4fb69e36a4f1bcc2c69968cc0e57566b2c21e1
+Of course, there are some bad cases like `cl-ppcre/unicode` → `cl-unicode` → `cl-ppcre` (if I remember correctly)… I think even if there is nothing encouraging to tell about such situations, maybe it is better to mention as something to look out for?
