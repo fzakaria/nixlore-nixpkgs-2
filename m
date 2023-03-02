@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] json-glib: re-disable introspection if no emulator
-Date: Thu, 02 Mar 2023 12:01:09 +0000
-Message-ID: <219155.patch.ffb1b62b5f33@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] libsoup: re-disable introspection if no emulator
+Date: Thu, 02 Mar 2023 12:01:10 +0000
+Message-ID: <219155.patch.e1bd8afb0794@nixpkgs.nixlore.dev>
 In-Reply-To: <219155@nixpkgs.nixlore.dev>
 References: <219155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219155/commits/ffb1b62b5f338a27232bac210c9dc22831f6d151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219155/commits/e1bd8afb0794c0af1b35bcd623e0d9e88cf845b4
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,52 +16,36 @@ e.g. when cross compiling from Linux to FreeBSD.
 
 Fixes: 1bd8727a4ca ("various: enable gobject-introspection when cross-compiling")
 ---
- pkgs/development/libraries/json-glib/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libsoup/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/json-glib/default.nix b/pkgs/development/libraries/json-glib/default.nix
-index efac3690851e..4b54ccc06644 100644
---- a/pkgs/development/libraries/json-glib/default.nix
-+++ b/pkgs/development/libraries/json-glib/default.nix
-@@ -7,6 +7,8 @@
- , nixosTests
- , pkg-config
- , gettext
-+, withIntrospection ? stdenv.hostPlatform.emulatorAvailable buildPackages
+diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
+index 05bf4b15523f..df9ce5c5b6e1 100644
+--- a/pkgs/development/libraries/libsoup/default.nix
++++ b/pkgs/development/libraries/libsoup/default.nix
+@@ -15,6 +15,8 @@
+ , gnomeSupport ? true
+ , sqlite
+ , glib-networking
 +, buildPackages
- , gobject-introspection
- , gi-docgen
- , libxslt
-@@ -18,7 +20,8 @@ stdenv.mkDerivation rec {
-   pname = "json-glib";
-   version = "1.6.6";
++, withIntrospection ? stdenv.hostPlatform.emulatorAvailable buildPackages
+ }:
  
--  outputs = [ "out" "dev" "devdoc" "installedTests" ];
-+  outputs = [ "out" "dev" "installedTests" ]
-+    ++ lib.optional withIntrospection "devdoc";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-@@ -43,10 +46,11 @@ stdenv.mkDerivation rec {
-     gettext
+ stdenv.mkDerivation rec {
+@@ -37,6 +39,7 @@ stdenv.mkDerivation rec {
+     ninja
+     pkg-config
      glib
-     libxslt
--    gobject-introspection
--    gi-docgen
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     fixDarwinDylibNames
 +  ] ++ lib.optionals withIntrospection [
-+    gobject-introspection
-+    gi-docgen
+     gobject-introspection
+     vala
    ];
- 
-   propagatedBuildInputs = [
-@@ -55,6 +59,8 @@ stdenv.mkDerivation rec {
- 
+@@ -58,6 +61,8 @@ stdenv.mkDerivation rec {
    mesonFlags = [
-     "-Dinstalled_test_prefix=${placeholder "installedTests"}"
-+    (lib.mesonEnable "introspection" withIntrospection)
-+    (lib.mesonEnable "gtk_doc" withIntrospection)
-   ];
- 
-   # Run-time dependency gi-docgen found: NO (tried pkgconfig and cmake)
+     "-Dtls_check=false" # glib-networking is a runtime dependency, not a compile-time dependency
+     "-Dgssapi=disabled"
++    "-Dvapi=${if withIntrospection then "enabled" else "disabled"}"
++    "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
+     "-Dgnome=${lib.boolToString gnomeSupport}"
+     "-Dntlm=disabled"
+   ] ++ lib.optionals (!stdenv.isLinux) [
