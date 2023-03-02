@@ -1,155 +1,67 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python310Packages.pyvirtualdisplay: Normalize attribute, pname, dirname
-Date: Thu, 02 Mar 2023 13:34:44 +0000
-Message-ID: <219173.patch.dd0c18a42475@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python310Packages.pyro4: Normalize attribute name
+Date: Thu, 02 Mar 2023 13:34:45 +0000
+Message-ID: <219173.patch.d0f1db1efd4b@nixpkgs.nixlore.dev>
 In-Reply-To: <219173@nixpkgs.nixlore.dev>
 References: <219173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/dd0c18a42475991a47ffa3c57b12febad21b57f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/d0f1db1efd4bdd02db1a5508cb2c470be53a7ddb
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../PyVirtualDisplay/default.nix              | 23 ------------------
- .../python-modules/nocturne/default.nix       |  6 ++---
- .../python-modules/pytest-xvfb/default.nix    |  4 ++--
- .../pyvirtualdisplay/default.nix              | 24 +++++++++++++++++++
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 +-
- 6 files changed, 31 insertions(+), 29 deletions(-)
- delete mode 100644 pkgs/development/python-modules/PyVirtualDisplay/default.nix
- create mode 100644 pkgs/development/python-modules/pyvirtualdisplay/default.nix
+ pkgs/development/python-modules/kombu/default.nix | 4 ++--
+ pkgs/top-level/python-aliases.nix                 | 1 +
+ pkgs/top-level/python-packages.nix                | 2 +-
+ 3 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/PyVirtualDisplay/default.nix b/pkgs/development/python-modules/PyVirtualDisplay/default.nix
-deleted file mode 100644
-index bc7469e1d61a..000000000000
---- a/pkgs/development/python-modules/PyVirtualDisplay/default.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{ lib, buildPythonPackage, fetchPypi, EasyProcess }:
--
--buildPythonPackage rec {
--  pname = "PyVirtualDisplay";
--  version = "3.0";
--
--  propagatedBuildInputs = [ EasyProcess ];
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-CXVbw86263JfsH7KVCX0PyNY078I4A0qm3kqGu3RYVk=";
--  };
--
--  # requires X server
--  doCheck = false;
--
--  meta = with lib; {
--    description = "Python wrapper for Xvfb, Xephyr and Xvnc";
--    homepage = "https://github.com/ponty/pyvirtualdisplay";
--    license = licenses.bsdOriginal;
--    maintainers = with maintainers; [ layus ];
--  };
--}
-diff --git a/pkgs/development/python-modules/nocturne/default.nix b/pkgs/development/python-modules/nocturne/default.nix
-index 42424f1dacc9..036c3af91e19 100644
---- a/pkgs/development/python-modules/nocturne/default.nix
-+++ b/pkgs/development/python-modules/nocturne/default.nix
+diff --git a/pkgs/development/python-modules/kombu/default.nix b/pkgs/development/python-modules/kombu/default.nix
+index 28fe591d80c2..ee023a5e34bc 100644
+--- a/pkgs/development/python-modules/kombu/default.nix
++++ b/pkgs/development/python-modules/kombu/default.nix
 @@ -6,7 +6,7 @@
- , lib
- , nlohmann_json
- , pybind11
--, PyVirtualDisplay
-+, pyvirtualdisplay
- , sfml
- , substituteAll
- }:
-@@ -42,8 +42,8 @@ buildPythonPackage rec {
- 
-   buildInputs = [ sfml ];
- 
--  # hydra-core and PyVirtualDisplay are not declared as dependences but they are requirements
--  propagatedBuildInputs = [ hydra-core PyVirtualDisplay ];
-+  # hydra-core and pyvirtualdisplay are not declared as dependences but they are requirements
-+  propagatedBuildInputs = [ hydra-core pyvirtualdisplay ];
- 
-   # Test suite requires hydra-submitit-launcher which is not packaged as of 2022-01-02
-   doCheck = false;
-diff --git a/pkgs/development/python-modules/pytest-xvfb/default.nix b/pkgs/development/python-modules/pytest-xvfb/default.nix
-index f4038c557797..ba067c19658a 100644
---- a/pkgs/development/python-modules/pytest-xvfb/default.nix
-+++ b/pkgs/development/python-modules/pytest-xvfb/default.nix
-@@ -2,7 +2,7 @@
- , buildPythonPackage
+ , case
  , fetchPypi
- , pytest
--, PyVirtualDisplay
-+, pyvirtualdisplay
- , isPy27
- }:
- 
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   buildInputs = [ pytest ];
- 
-   propagatedBuildInputs = [
--    PyVirtualDisplay
-+    pyvirtualdisplay
+ , importlib-metadata
+-, Pyro4
++, pyro4
+ , pytestCheckHook
+ , pythonOlder
+ , pytz
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     azure-servicebus
+     case
+-    Pyro4
++    pyro4
+     pytestCheckHook
+     pytz
    ];
- 
-   meta = with lib; {
-diff --git a/pkgs/development/python-modules/pyvirtualdisplay/default.nix b/pkgs/development/python-modules/pyvirtualdisplay/default.nix
-new file mode 100644
-index 000000000000..1f70791ea8b1
---- /dev/null
-+++ b/pkgs/development/python-modules/pyvirtualdisplay/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, buildPythonPackage, fetchPypi, EasyProcess }:
-+
-+buildPythonPackage rec {
-+  pname = "pyvirtualdisplay";
-+  version = "3.0";
-+
-+  propagatedBuildInputs = [ EasyProcess ];
-+
-+  src = fetchPypi {
-+    pname = "PyVirtualDisplay";
-+    inherit version;
-+    sha256 = "sha256-CXVbw86263JfsH7KVCX0PyNY078I4A0qm3kqGu3RYVk=";
-+  };
-+
-+  # requires X server
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Python wrapper for Xvfb, Xephyr and Xvnc";
-+    homepage = "https://github.com/ponty/pyvirtualdisplay";
-+    license = licenses.bsdOriginal;
-+    maintainers = with maintainers; [ layus ];
-+  };
-+}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 73fd51cf83c4..79f4324bda72 100644
+index 79f4324bda72..945178c6da06 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -222,6 +222,7 @@ mapAliases ({
-   pytorchWithCuda = torchWithCuda; # added 2022-09-30
-   pytorchWithoutCuda = torchWithoutCuda; # added 2022-09-30
-   pytwitchapi = twitchapi; # added 2022-03-07
-+  PyVirtualDisplay = pyvirtualdisplay; # added 2023-02-19
-   qasm2image = throw "qasm2image is no longer maintained (since November 2018), and is not compatible with the latest pythonPackages.qiskit versions."; # added 2020-12-09
-   qiskit-aqua = throw "qiskit-aqua has been removed due to deprecation, with its functionality moved to different qiskit packages";
-   rdflib-jsonld = throw "rdflib-jsonld is not compatible with rdflib 6"; # added 2021-11-05
+@@ -196,6 +196,7 @@ mapAliases ({
+   pyroute2-nftables = throw "pyroute2 migrated back to a single package scheme in version 0.7.1"; # added 2022-07-16
+   pyroute2-nslink = throw "pyroute2 migrated back to a single package scheme in version 0.7.1"; # added 2022-07-16
+   pyroute2-protocols = throw "pyroute2 migrated back to a single package scheme in version 0.7.1"; # added 2022-07-16
++  Pyro4 = pyro4; # added 2023-02-19
+   PyRSS2Gen = pyrss2gen; # added 2023-02-19
+   pysmart-smartx = pysmart; # added 2021-10-22
+   pyspotify = throw "pyspotify has been removed because Spotify stopped supporting libspotify"; # added 2022-05-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f64b8e4b39be..5daebbb95ce3 100644
+index 5daebbb95ce3..4026082bc3f1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9646,7 +9646,7 @@ self: super: with self; {
+@@ -8733,7 +8733,7 @@ self: super: with self; {
  
-   pyvicare = callPackage ../development/python-modules/pyvicare { };
+   pyrmvtransport = callPackage ../development/python-modules/pyrmvtransport { };
  
--  PyVirtualDisplay = callPackage ../development/python-modules/PyVirtualDisplay { };
-+  pyvirtualdisplay = callPackage ../development/python-modules/pyvirtualdisplay { };
+-  Pyro4 = callPackage ../development/python-modules/pyro4 { };
++  pyro4 = callPackage ../development/python-modules/pyro4 { };
  
-   pyvis = callPackage ../development/python-modules/pyvis { };
+   Pyro5 = callPackage ../development/python-modules/pyro5 { };
  
