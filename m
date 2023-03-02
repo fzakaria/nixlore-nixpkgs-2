@@ -1,17 +1,23 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openaiauth: init at 0.3.2
-Date: Thu, 02 Mar 2023 06:27:44 +0000
-Message-ID: <217725.r1321102444@nixpkgs.nixlore.dev>
-In-Reply-To: <217725@nixpkgs.nixlore.dev>
-References: <217725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwacom-surface: init at 2.4.0
+Date: Thu, 02 Mar 2023 06:35:50 +0000
+Message-ID: <217608.c1451370090@nixpkgs.nixlore.dev>
+In-Reply-To: <217608@nixpkgs.nixlore.dev>
+References: <217608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217725#pullrequestreview-1321102444
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217608#issuecomment-1451370090
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> This should work:
+> 
+> ```nix
+> (self: super: {
+>   libwacom = self.libwacom-surface.override { inherit (super) libwacom; };
+> })
+> ```
 
-Reviewed-by: NobbZ <NobbZ@users.noreply.github.com>
+It sadly doesn't. It still results in infinite recursion.
