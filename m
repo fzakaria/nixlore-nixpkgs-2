@@ -1,13 +1,13 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fwupd: 1.8.10 -> 1.8.12
-Date: Thu, 02 Mar 2023 15:04:51 +0000
-Message-ID: <218459.rc1123246120@nixpkgs.nixlore.dev>
+Date: Thu, 02 Mar 2023 16:01:28 +0000
+Message-ID: <218459.rc1123337717@nixpkgs.nixlore.dev>
 In-Reply-To: <218459.rc1123231521@nixpkgs.nixlore.dev>
 References: <218459@nixpkgs.nixlore.dev> <218459.rc1123231521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218459#discussion_r1123246120
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218459#discussion_r1123337717
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "fwupd";
 > +  version = "1.8.10";
 
-How did that happen? I guess the pr was wrongly rebased
+Ugh, sorry about that.
