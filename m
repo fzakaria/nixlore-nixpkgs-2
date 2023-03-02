@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fwupd: 1.8.10 -> 1.8.12
-Date: Thu, 02 Mar 2023 14:55:53 +0000
-Message-ID: <218459.rc1123231521@nixpkgs.nixlore.dev>
-In-Reply-To: <218459.patch.74be655fa96a@nixpkgs.nixlore.dev>
-References: <218459@nixpkgs.nixlore.dev> <218459.patch.74be655fa96a@nixpkgs.nixlore.dev>
+Date: Thu, 02 Mar 2023 15:04:51 +0000
+Message-ID: <218459.rc1123246120@nixpkgs.nixlore.dev>
+In-Reply-To: <218459.rc1123231521@nixpkgs.nixlore.dev>
+References: <218459@nixpkgs.nixlore.dev> <218459.rc1123231521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218459#discussion_r1123231521
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218459#discussion_r1123246120
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "fwupd";
 > +  version = "1.8.10";
 
-Forgot to update this, now it's all broken.
+How did that happen? I guess the pr was wrongly rebased
