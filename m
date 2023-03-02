@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] replaceDependency: use runCommandLocal
-Date: Thu, 02 Mar 2023 12:25:50 +0000
-Message-ID: <218984.merged.1677759950@nixpkgs.nixlore.dev>
-In-Reply-To: <218984@nixpkgs.nixlore.dev>
-References: <218984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages*.clang_manpages: drop the sphinx `find_package` patch
+Date: Thu, 02 Mar 2023 12:34:34 +0000
+Message-ID: <218640.merged.1677760474@nixpkgs.nixlore.dev>
+In-Reply-To: <218640@nixpkgs.nixlore.dev>
+References: <218640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218984
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218640
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09b11341b9c1e0ac8368e58917048c9c549c3c87.
+Merged into staging as b06ac37f38c11ac800ae8d4a3b094baa6a60072e.
