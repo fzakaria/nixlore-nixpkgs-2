@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garage: 0.8.0 -> 0.8.1
-Date: Thu, 02 Mar 2023 14:44:08 +0000
-Message-ID: <218843.c1451982472@nixpkgs.nixlore.dev>
-In-Reply-To: <218843@nixpkgs.nixlore.dev>
-References: <218843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.jc: 1.22.5 -> 1.23.0
+Date: Thu, 02 Mar 2023 15:05:55 +0000
+Message-ID: <218955.r1322009950@nixpkgs.nixlore.dev>
+In-Reply-To: <218955@nixpkgs.nixlore.dev>
+References: <218955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218843#issuecomment-1451982472
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218955#pullrequestreview-1322009950
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1892
+Result of `nixpkgs-review pr 218955` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- jc (python310Packages.jc)
+- python311Packages.jc
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
