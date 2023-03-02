@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/33] python3Packages.zigpy-znp: 0.9.2 -> 0.9.3
-Date: Thu, 02 Mar 2023 01:50:49 +0000
-Message-ID: <219095.patch.f625263e0ea2@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/33] python3Packages.zwave-js-server-python: 0.44.0 -> 0.46.0
+Date: Thu, 02 Mar 2023 01:50:50 +0000
+Message-ID: <219095.patch.bf6996773fe3@nixpkgs.nixlore.dev>
 In-Reply-To: <219095@nixpkgs.nixlore.dev>
 References: <219095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219095/commits/f625263e0ea2ff53c62df1f216862516304a851e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219095/commits/bf6996773fe380782375ac1357f6baec493d8f4d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zigpy-znp/default.nix | 4 ++--
+ .../python-modules/zwave-js-server-python/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy-znp/default.nix b/pkgs/development/python-modules/zigpy-znp/default.nix
-index f1b846e9482b..e4d6ddad8de3 100644
---- a/pkgs/development/python-modules/zigpy-znp/default.nix
-+++ b/pkgs/development/python-modules/zigpy-znp/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/zwave-js-server-python/default.nix b/pkgs/development/python-modules/zwave-js-server-python/default.nix
+index 3a759b15815e..ca8b65b34137 100644
+--- a/pkgs/development/python-modules/zwave-js-server-python/default.nix
++++ b/pkgs/development/python-modules/zwave-js-server-python/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "zigpy-znp";
--  version = "0.9.2";
-+  version = "0.9.3";
+   pname = "zwave-js-server-python";
+-  version = "0.44.0";
++  version = "0.46.0";
    format = "setuptools";
  
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
+   disabled = pythonOlder "3.9";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-orJDOnkZH9siDg8H8M8C0UTxJfWPTB+gBNtUM6s4F94=";
-+    sha256 = "sha256-UTL7g9tIXtMVeBRq5Fdw5VqUB9H/LaobASwHlFPoO2s=";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-AG8LXdQvutlgeg7543bDx8Znidf67CzusnnD6GOakf4=";
++    hash = "sha256-EeQ0gUSDsHIJnp1Oc2Imld4ZFa5maX8xj6GzchHlCoc=";
    };
  
    propagatedBuildInputs = [
