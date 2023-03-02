@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nftables: add checkRuleset option
-Date: Thu, 02 Mar 2023 09:28:02 +0000
-Message-ID: <216531.merged.1677749282@nixpkgs.nixlore.dev>
-In-Reply-To: <216531@nixpkgs.nixlore.dev>
-References: <216531@nixpkgs.nixlore.dev>
+Subject: Re: Retire committers who haven't contributed since 2022-01-01 (RFC55)
+Date: Thu, 02 Mar 2023 12:46:55 +0000
+Message-ID: <216177.c1451814547@nixpkgs.nixlore.dev>
+In-Reply-To: <216177@nixpkgs.nixlore.dev>
+References: <216177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216531
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216177#issuecomment-1451814547
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55da71c10edda3b85f84ab50a34143d760a708d4.
+> Mhm it seems to show merge commits in 2021 but than it stopped doing this for 2022.
+
+Probably because I clicked rebase instead of merge?
