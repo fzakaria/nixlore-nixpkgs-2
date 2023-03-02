@@ -1,47 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgweb: 0.13.1 -> 0.14.1
-Date: Thu, 02 Mar 2023 12:34:46 +0000
-Message-ID: <219162.patch.e7d3f44d5a81@nixpkgs.nixlore.dev>
-In-Reply-To: <219162@nixpkgs.nixlore.dev>
-References: <219162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.questionary: increase open files for testing
+Date: Thu, 02 Mar 2023 12:35:15 +0000
+Message-ID: <219163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219162/commits/e7d3f44d5a817f8bfa9b4bcd3ec68cc5254dac5d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219163
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/pgweb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/database/pgweb/default.nix b/pkgs/development/tools/database/pgweb/default.nix
-index 7cdf913736a6..160ded02359f 100644
---- a/pkgs/development/tools/database/pgweb/default.nix
-+++ b/pkgs/development/tools/database/pgweb/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "pgweb";
--  version = "0.13.1";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "sosedoff";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-+sU+kNTOv78g4mvynXoIyNtmeIDxzfAs4Kr/Lx9zfiU=";
-+    sha256 = "sha256-0wwDye7Iku9+brYoVqlCpnm+A3xsr8tL2dyWaBVvres=";
-   };
- 
-   postPatch = ''
-@@ -16,7 +16,7 @@ buildGoModule rec {
-     rm -f pkg/client/{client,dump}_test.go
-   '';
- 
--  vendorSha256 = "sha256-W+Vybea4oppD4BHRqcyouQL79cF+y+sONY9MRggti20=";
-+  vendorHash = "sha256-Jpvf6cST3kBvYzCQLoJ1fijUC/hP1ouptd2bQZ1J/Lo=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+The tests open a lot of sockets. This runs into darwin's default limits.
+
+See https://hydra.nixos.org/build/210952744/nixlog/1
+```
+self = <selectors.KqueueSelector object at 0x11abe3400>
+
+    def __init__(self):
+        super().__init__()
+>       self._selector = select.kqueue()
+E       OSError: [Errno 24] Too many open files
+```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219163
+base-commit: 09b11341b9c1e0ac8368e58917048c9c549c3c87
