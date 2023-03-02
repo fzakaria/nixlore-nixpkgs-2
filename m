@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: fix RUNPATH patching
-Date: Thu, 02 Mar 2023 08:04:32 +0000
-Message-ID: <217044.c1451452421@nixpkgs.nixlore.dev>
-In-Reply-To: <217044@nixpkgs.nixlore.dev>
-References: <217044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet-sdk_7: 7.0.102 -> 7.0.200
+Date: Thu, 02 Mar 2023 17:06:38 +0000
+Message-ID: <216963.c1452217299@nixpkgs.nixlore.dev>
+In-Reply-To: <216963@nixpkgs.nixlore.dev>
+References: <216963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217044#issuecomment-1451452421
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216963#issuecomment-1452217299
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think there's anything to wait for with this, but feel free to work on further improvements.
+Nice, closing in favour of #219205
