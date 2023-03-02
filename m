@@ -1,51 +1,68 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] libsoup: re-disable introspection if no emulator
-Date: Thu, 02 Mar 2023 12:01:10 +0000
-Message-ID: <219155.patch.e1bd8afb0794@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] libsecret: disable introspection if no emulator
+Date: Thu, 02 Mar 2023 12:01:11 +0000
+Message-ID: <219155.patch.5ecef164cb5c@nixpkgs.nixlore.dev>
 In-Reply-To: <219155@nixpkgs.nixlore.dev>
 References: <219155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219155/commits/e1bd8afb0794c0af1b35bcd623e0d9e88cf845b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219155/commits/5ecef164cb5c0edd7368f816812ca8d3f889e60b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-e.g. when cross compiling from Linux to FreeBSD.
-
-Fixes: 1bd8727a4ca ("various: enable gobject-introspection when cross-compiling")
 ---
- pkgs/development/libraries/libsoup/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/libsecret/default.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
-index 05bf4b15523f..df9ce5c5b6e1 100644
---- a/pkgs/development/libraries/libsoup/default.nix
-+++ b/pkgs/development/libraries/libsoup/default.nix
-@@ -15,6 +15,8 @@
- , gnomeSupport ? true
- , sqlite
- , glib-networking
+diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
+index 4a2ad99af4d9..607f038b8840 100644
+--- a/pkgs/development/libraries/libsecret/default.nix
++++ b/pkgs/development/libraries/libsecret/default.nix
+@@ -12,6 +12,8 @@
+ , docbook_xml_dtd_42
+ , libgcrypt
+ , gobject-introspection
 +, buildPackages
 +, withIntrospection ? stdenv.hostPlatform.emulatorAvailable buildPackages
- }:
+ , vala
+ , gi-docgen
+ , gnome
+@@ -24,7 +26,7 @@ stdenv.mkDerivation rec {
+   pname = "libsecret";
+   version = "0.20.5";
  
- stdenv.mkDerivation rec {
-@@ -37,6 +39,7 @@ stdenv.mkDerivation rec {
-     ninja
-     pkg-config
+-  outputs = [ "out" "dev" "devdoc" ];
++  outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+@@ -44,10 +46,11 @@ stdenv.mkDerivation rec {
+     docbook-xsl-nons
+     docbook_xml_dtd_42
+     libintl
+-    gobject-introspection
+     vala
+-    gi-docgen
      glib
 +  ] ++ lib.optionals withIntrospection [
-     gobject-introspection
-     vala
++    gi-docgen
++    gobject-introspection
    ];
-@@ -58,6 +61,8 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     "-Dtls_check=false" # glib-networking is a runtime dependency, not a compile-time dependency
-     "-Dgssapi=disabled"
-+    "-Dvapi=${if withIntrospection then "enabled" else "disabled"}"
-+    "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
-     "-Dgnome=${lib.boolToString gnomeSupport}"
-     "-Dntlm=disabled"
-   ] ++ lib.optionals (!stdenv.isLinux) [
+ 
+   buildInputs = [
+@@ -66,7 +69,12 @@ stdenv.mkDerivation rec {
+     gjs
+   ];
+ 
+-  doCheck = stdenv.isLinux;
++  mesonFlags = [
++    (lib.mesonBool "introspection" withIntrospection)
++    (lib.mesonBool "gtk_doc" withIntrospection)
++  ];
++
++  doCheck = stdenv.isLinux && withIntrospection;
+ 
+   postPatch = ''
+     patchShebangs ./tool/test-*.sh
