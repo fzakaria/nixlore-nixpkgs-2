@@ -1,47 +1,38 @@
-From: "Danil Suetin" <suetin085@pm.me>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ledger-live-desktop: 2.53.2 -> 2.54.0
-Date: Thu, 02 Mar 2023 04:08:26 +0000
-Message-ID: <219111.patch.c9f0b5789629@nixpkgs.nixlore.dev>
-In-Reply-To: <219111@nixpkgs.nixlore.dev>
-References: <219111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anytype: 0.30.0 -> 0.31.0
+Date: Thu, 02 Mar 2023 04:17:26 +0000
+Message-ID: <219112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219111/commits/c9f0b578962970c5cc19ff235d10150ab4ab1938
-X-GitHub-Login: dani0854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219112
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../blockchains/ledger-live-desktop/default.nix           | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/blockchains/ledger-live-desktop/default.nix b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-index 5aee9eaee9fe..819f14ce456f 100644
---- a/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-+++ b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-@@ -2,11 +2,11 @@
- 
- let
-   pname = "ledger-live-desktop";
--  version = "2.53.2";
-+  version = "2.54.0";
- 
-   src = fetchurl {
-     url = "https://download.live.ledger.com/${pname}-${version}-linux-x86_64.AppImage";
--    hash = "sha256-RGeJWUMZagXM/8SHHOpTpcnsz+BShnGp2yvt31qo5lI=";
-+    hash = "sha256-3UCsMzpoHq4gD4bw/MT1qbl8AnXQnFJqpMi1mlPvv5w=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
-@@ -27,8 +27,8 @@ appimageTools.wrapType2 rec {
-   '';
- 
-   meta = with lib; {
--    description = "Wallet app for Ledger Nano S and Ledger Blue";
--    homepage = "https://www.ledger.com/live";
-+    description = "App for Ledger hardware wallets";
-+    homepage = "https://www.ledger.com/ledger-live/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ andresilva thedavidmeister nyanloutre RaghavSood th0rgal WeebSorceress ];
-     platforms = [ "x86_64-linux" ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219112
+base-commit: 58227cccc64185d0d91541f958252efd2b2dff06
