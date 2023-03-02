@@ -1,40 +1,68 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] monkeysAudio: 3.99 -> 9.20
-Date: Thu, 02 Mar 2023 09:01:40 +0000
-Message-ID: <219130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] monkeysAudio: 3.99 -> 9.20
+Date: Thu, 02 Mar 2023 09:01:41 +0000
+Message-ID: <219130.patch.e5eaf4918dd3@nixpkgs.nixlore.dev>
+In-Reply-To: <219130@nixpkgs.nixlore.dev>
+References: <219130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219130/commits/e5eaf4918dd3c99fa902b18f74430dfcb2c0a7bd
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219130
-base-commit: a87b99a3c708dc91d2a7149fa28302aa0fae8c84
+ .../audio/monkeys-audio/default.nix           | 37 +++++++++----------
+ 1 file changed, 17 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/applications/audio/monkeys-audio/default.nix b/pkgs/applications/audio/monkeys-audio/default.nix
+index 05647af2201a..12ab5e8a1425 100644
+--- a/pkgs/applications/audio/monkeys-audio/default.nix
++++ b/pkgs/applications/audio/monkeys-audio/default.nix
+@@ -1,28 +1,25 @@
+-{lib, gcc10Stdenv, fetchurl}:
++{ lib
++, stdenv
++, fetchzip
++, cmake
++}:
+ 
+-gcc10Stdenv.mkDerivation rec {
+-  version = "3.99-u4-b5";
+-  pname = "monkeys-audio-old";
++stdenv.mkDerivation rec {
++  version = "9.20";
++  pname = "monkeys-audio";
+ 
+-  patches = [ ./buildfix.diff ];
+-
+-  src = fetchurl {
+-    /*
+-    The real homepage is <https://monkeysaudio.com/>, but in fact we are
+-    getting an old, ported to Linux version of the sources, made by (quoting
+-    from the AUTHORS file found in the source):
+-
+-    Frank Klemm : First port to linux (with makefile)
+-
+-    SuperMMX <SuperMMX AT GMail DOT com> : Package the source, include the frontend and shared lib,
+-         porting to Big Endian platform and adding other non-win32 enhancement.
+-    */
+-    url = "https://deb-multimedia.org/pool/main/m/${pname}/${pname}_${version}.orig.tar.gz";
+-    sha256 = "0kjfwzfxfx7f958b2b1kf8yj655lp0ppmn0sh57gbkjvj8lml7nz";
++  src = fetchzip {
++    url = "https://monkeysaudio.com/files/MAC_${
++      builtins.concatStringsSep "" (lib.strings.splitString "." version)}_SDK.zip";
++    sha256 = "sha256-8cJ88plR9jrrLdzRHzRotGBrn6qIqOWvl+oOTXxY/TE=";
++    stripRoot = false;
+   };
++  nativeBuildInputs = [
++    cmake
++  ];
+ 
+   meta = with lib; {
+-    description = "Lossless audio codec";
++    description = "APE codec and decompressor";
+     platforms = platforms.linux;
+     # This is not considered a GPL license, but it seems rather free although
+     # it's not standard, see a quote of it:
