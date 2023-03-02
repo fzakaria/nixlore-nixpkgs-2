@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ulauncher, wrong executable path at shipped systemd user service.
-Date: Thu, 02 Mar 2023 17:48:12 +0000
-Message-ID: <218425.c1452271438@nixpkgs.nixlore.dev>
-In-Reply-To: <218425@nixpkgs.nixlore.dev>
-References: <218425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitea: Move to lib.getExe
+Date: Thu, 02 Mar 2023 18:46:38 +0000
+Message-ID: <218269.r1322424400@nixpkgs.nixlore.dev>
+In-Reply-To: <218269@nixpkgs.nixlore.dev>
+References: <218269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218425#issuecomment-1452271438
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218269#pullrequestreview-1322424400
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please submit a pr replacing the path using `substituteInPlace` in `postInstall`
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
