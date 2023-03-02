@@ -1,22 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] various: (re-)disable introspection if no emulator
-Date: Thu, 02 Mar 2023 12:51:35 +0000
-Message-ID: <219155.rc1123050235@nixpkgs.nixlore.dev>
-In-Reply-To: <219155.patch.7c643c33121f@nixpkgs.nixlore.dev>
-References: <219155@nixpkgs.nixlore.dev> <219155.patch.7c643c33121f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 9.3.6 -> 9.4.2
+Date: Thu, 02 Mar 2023 12:52:40 +0000
+Message-ID: <219149.merged.1677761560@nixpkgs.nixlore.dev>
+In-Reply-To: <219149@nixpkgs.nixlore.dev>
+References: <219149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219155#discussion_r1123050235
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219149
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-> @@ -35,6 +38,10 @@ stdenv.mkDerivation rec {
->      patchShebangs build-aux/meson/post-install.py
->    '';
->  
-> +  mesonFlags = [
-
-Please keep the declarative attributes before phases and hooks in GNOME packages as per https://discourse.nixos.org/t/document-attribute-ordering-in-package-expressions/4887.
+Merged into master as 63576d1c14524eb186c097c733f130d9ec7c71bd.
