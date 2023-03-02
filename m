@@ -1,43 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gomplate: 3.11.3 -> 3.11.4
-Date: Thu, 02 Mar 2023 01:57:30 +0000
-Message-ID: <219097.patch.412dbc6a624e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gomplate: add changelog to meta
+Date: Thu, 02 Mar 2023 01:57:31 +0000
+Message-ID: <219097.patch.ea23ad383330@nixpkgs.nixlore.dev>
 In-Reply-To: <219097@nixpkgs.nixlore.dev>
 References: <219097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219097/commits/412dbc6a624efd0f31038be5942d8401912d73da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219097/commits/ea23ad383330210877e69bd471e72f321bc573bf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/gomplate/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/gomplate/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/gomplate/default.nix b/pkgs/development/tools/gomplate/default.nix
-index ada936ed540b..8301e1fea206 100644
+index 8301e1fea206..7d8ea6453c83 100644
 --- a/pkgs/development/tools/gomplate/default.nix
 +++ b/pkgs/development/tools/gomplate/default.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "gomplate";
--  version = "3.11.3";
-+  version = "3.11.4";
-   owner = "hairyhenderson";
-   rev = "v${version}";
- 
-   src = fetchFromGitHub {
-     inherit owner rev;
-     repo = pname;
--    sha256 = "sha256-NvTwiGyBHhHiVHdWeXnJONNkHkrvsc1zmHPK8rSHaQw=";
-+    sha256 = "sha256-3WTscK2nmjd7+cUKGaAi9i+C3HFpuxb7eRCn0fOHFV4=";
+@@ -38,7 +38,8 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "A flexible commandline tool for template rendering";
+     homepage = "https://gomplate.ca/";
+-    maintainers = with maintainers; [ ris jlesquembre ];
++    changelog = "https://github.com/hairyhenderson/gomplate/releases/tag/v${version}";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ris jlesquembre ];
    };
- 
--  vendorSha256 = "sha256-BIcOErtlcnE70Mo6fjmA/btvSpw95RaKLqNWsgyJgpc=";
-+  vendorHash = "sha256-X3o00WATVlWoc1Axug5ErPtLDQ+BL3CtO/QyNtavIpg=";
- 
-   postPatch = ''
-     # some tests require network access
+ }
