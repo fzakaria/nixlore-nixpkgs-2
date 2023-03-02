@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mxkrsv" <mxkrsv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] hassil: 0.2.6 -> 1.0.6
-Date: Wed, 01 Mar 2023 22:06:50 +0000
-Message-ID: <214467.merged.1677708410@nixpkgs.nixlore.dev>
-In-Reply-To: <214467@nixpkgs.nixlore.dev>
-References: <214467@nixpkgs.nixlore.dev>
+Subject: Re: xonotic doesn't render UTF-8
+Date: Thu, 02 Mar 2023 16:36:56 +0000
+Message-ID: <214550.c1452172325@nixpkgs.nixlore.dev>
+In-Reply-To: <214550@nixpkgs.nixlore.dev>
+References: <214550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214467
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214550#issuecomment-1452172325
+X-GitHub-Login: mxkrsv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as .
+Same here. Xonotic should have its own Xolonium font, but somewhy that one on screenshots is used instead.
