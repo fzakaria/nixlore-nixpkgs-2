@@ -1,94 +1,64 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python310Packages.pmw: Normalize attribute, pname, dirname
-Date: Thu, 02 Mar 2023 13:34:36 +0000
-Message-ID: <219173.patch.d1fb8a3019bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python310Packages.pweave: Normalize attribute & pname
+Date: Thu, 02 Mar 2023 13:34:37 +0000
+Message-ID: <219173.patch.8a20c5e473af@nixpkgs.nixlore.dev>
 In-Reply-To: <219173@nixpkgs.nixlore.dev>
 References: <219173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/d1fb8a3019bdc7f1473f7aa06256e71215aecbf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/8a20c5e473af5bc8dbcceef3c044cdfbac69a63d
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/Pmw/default.nix            | 23 ------------------
- .../python-modules/pmw/default.nix            | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +-
- 3 files changed, 25 insertions(+), 24 deletions(-)
- delete mode 100644 pkgs/development/python-modules/Pmw/default.nix
- create mode 100644 pkgs/development/python-modules/pmw/default.nix
+ pkgs/development/python-modules/pweave/default.nix | 5 +++--
+ pkgs/top-level/python-aliases.nix                  | 1 +
+ pkgs/top-level/python-packages.nix                 | 2 +-
+ 3 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/Pmw/default.nix b/pkgs/development/python-modules/Pmw/default.nix
-deleted file mode 100644
-index f88346d66489..000000000000
---- a/pkgs/development/python-modules/Pmw/default.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{ lib , buildPythonPackage , fetchPypi, tkinter }:
--
--buildPythonPackage rec {
--  pname = "Pmw";
--  version = "2.1.1";
--
--  src = fetchPypi {
+diff --git a/pkgs/development/python-modules/pweave/default.nix b/pkgs/development/python-modules/pweave/default.nix
+index c9e2ff020f82..bea63909ab5b 100644
+--- a/pkgs/development/python-modules/pweave/default.nix
++++ b/pkgs/development/python-modules/pweave/default.nix
+@@ -11,11 +11,12 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "Pweave";
++  pname = "pweave";
+   version = "0.30.3";
+ 
+   src = fetchPypi {
 -    inherit pname version;
--    sha256 = "sha256-lIQSRXz8zwx3XdCOCRP7APkIlqM8eXN9VxxzEq6vVcY=";
--  };
--
--  propagatedBuildInputs = [ tkinter ];
--
--  # Disable tests due to their xserver requirement
--  doCheck = false;
--
--  meta = {
--    description = "A toolkit for building high-level compound widgets in Python using the Tkinter module";
--    homepage = "https://pmw.sourceforge.net/";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ mounium ];
--  };
--}
-diff --git a/pkgs/development/python-modules/pmw/default.nix b/pkgs/development/python-modules/pmw/default.nix
-new file mode 100644
-index 000000000000..ec120848a8c2
---- /dev/null
-+++ b/pkgs/development/python-modules/pmw/default.nix
-@@ -0,0 +1,24 @@
-+{ lib , buildPythonPackage , fetchPypi, tkinter }:
-+
-+buildPythonPackage rec {
-+  pname = "pmw";
-+  version = "2.1.1";
-+
-+  src = fetchPypi {
-+    pname = "Pmw";
++    pname = "Pweave";
 +    inherit version;
-+    sha256 = "sha256-lIQSRXz8zwx3XdCOCRP7APkIlqM8eXN9VxxzEq6vVcY=";
-+  };
-+
-+  propagatedBuildInputs = [ tkinter ];
-+
-+  # Disable tests due to their xserver requirement
-+  doCheck = false;
-+
-+  meta = {
-+    description = "A toolkit for building high-level compound widgets in Python using the Tkinter module";
-+    homepage = "https://pmw.sourceforge.net/";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ mounium ];
-+  };
-+}
+     sha256 = "5e5298d90e06414a01f48e0d6aa4c36a70c5f223d929f2a9c7e2d388451c7357";
+   };
+ 
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index ea239e070315..f9fac5df68ff 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -168,6 +168,7 @@ mapAliases ({
+   protonup = protonup-ng; # Added 2022-11-06
+   pur = throw "pur has been renamed to pkgs.pur"; # added 2021-11-08
+   pushbullet = pushbullet-py;  # Added 2022-10-15
++  Pweave = pweave; # added 2023-02-19
+   pyalmond = throw "pyalmond has been removed, since its API endpoints have been shutdown"; # added 2023-02-02
+   pydrive = throw "pydrive is broken and deprecated and has been replaced with pydrive2."; # added 2022-06-01
+   pyGtkGlade = throw "Glade support for pygtk has been removed"; # added 2022-01-15
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index da0088642c14..418b8d12a851 100644
+index 418b8d12a851..4aa8969fc3f6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7445,7 +7445,7 @@ self: super: with self; {
+@@ -7691,7 +7691,7 @@ self: super: with self; {
  
-   plyvel = callPackage ../development/python-modules/plyvel { };
+   pvo = callPackage ../development/python-modules/pvo { };
  
--  Pmw = callPackage ../development/python-modules/Pmw { };
-+  pmw = callPackage ../development/python-modules/pmw { };
+-  Pweave = callPackage ../development/python-modules/pweave { };
++  pweave = callPackage ../development/python-modules/pweave { };
  
-   pocket = callPackage ../development/python-modules/pocket { };
- 
+   pwntools = callPackage ../development/python-modules/pwntools {
+     debugger = pkgs.gdb;
