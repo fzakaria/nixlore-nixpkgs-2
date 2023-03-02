@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "peterbecich" <peterbecich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.breezy: 3.2.2 -> 3.3.2
-Date: Thu, 02 Mar 2023 02:57:15 +0000
-Message-ID: <218970.merged.1677725835@nixpkgs.nixlore.dev>
-In-Reply-To: <218970@nixpkgs.nixlore.dev>
-References: <218970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `haskell-updates`: update Hackage, in particular `Cabal-3.8.1.0`
+Date: Thu, 02 Mar 2023 03:00:14 +0000
+Message-ID: <218740.c1451206335@nixpkgs.nixlore.dev>
+In-Reply-To: <218740@nixpkgs.nixlore.dev>
+References: <218740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218970
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218740#issuecomment-1451206335
+X-GitHub-Login: peterbecich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f16b8f48ea836282c81c915d6a16b0663a89d2d.
+Thanks
