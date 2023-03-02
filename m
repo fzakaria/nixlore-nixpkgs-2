@@ -1,41 +1,51 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Timothy DeHerrera" <tim@nrdxp.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] wrapGAppsHook: add gtk3 to depsTargetTargetPropagated
-Date: Thu, 02 Mar 2023 13:33:46 +0000
-Message-ID: <219173.patch.2c471e647963@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] patch-shebangs: handle env -S shebangs
+Date: Thu, 02 Mar 2023 13:33:47 +0000
+Message-ID: <219173.patch.792907e3bf42@nixpkgs.nixlore.dev>
 In-Reply-To: <219173@nixpkgs.nixlore.dev>
 References: <219173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/2c471e647963e8bf50934580fe38c5ea176c6b34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219173/commits/792907e3bf429784a42ca57805025f2737c98eed
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for typelibs and girs
+`env -S` allows one to set more than one argument in a shebang. This
+small patch allows the patch-shebangs hook to handle this case
+appropriately.
 ---
- pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/build-support/setup-hooks/patch-shebangs.sh | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-index cb773e33b6e1..3c5199be3132 100644
---- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-+++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-@@ -25,13 +25,16 @@ makeSetupHook {
-   ];
+diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+index a26113abea88..9a48440debec 100644
+--- a/pkgs/build-support/setup-hooks/patch-shebangs.sh
++++ b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+@@ -62,15 +62,21 @@ patchShebangs() {
+         fi
  
-   # depsTargetTargetPropagated will essentially be buildInputs when wrapGAppsHook is placed into nativeBuildInputs
--  # the librsvg above should be removed but kept to not break anything that implicitly depended on its binaries
-+  # the librsvg and gtk3 above should be removed but kept to not break anything that implicitly depended on its binaries
-   depsTargetTargetPropagated = assert (lib.assertMsg (!targetPackages ? raw) "wrapGAppsHook must be in nativeBuildInputs"); lib.optionals isGraphical [
-     # librsvg provides a module for gdk-pixbuf to allow rendering
-     # SVG icons. Most icon themes are SVG-based and so are some
-     # graphics in GTK (e.g. cross for closing window in window title bar)
-     # so it is pretty much required for applications using GTK.
-     librsvg
+         if [[ "$oldPath" == *"/bin/env" ]]; then
++            if [[ $arg0 == "-S" ]]; then
++                arg0=${args%% *}
++                args=${args#* }
++                newPath="$(PATH="${!pathName}" command -v "env" || true)"
++                args="-S $(PATH="${!pathName}" command -v "$arg0" || true) $args"
 +
-+    # TODO: remove this, packages should depend on GTK explicitly.
-+    gtk3
-   ] ++ lib.optionals (!stdenv.isDarwin) [
-     # It is highly probable that a program will use GSettings,
-     # at minimum through GTK file chooser dialogue.
+             # Check for unsupported 'env' functionality:
+-            # - options: something starting with a '-'
++            # - options: something starting with a '-' besides '-S'
+             # - environment variables: foo=bar
+-            if [[ $arg0 == "-"* || $arg0 == *"="* ]]; then
++            elif [[ $arg0 == "-"* || $arg0 == *"="* ]]; then
+                 echo "$f: unsupported interpreter directive \"$oldInterpreterLine\" (set dontPatchShebangs=1 and handle shebang patching yourself)" >&2
+                 exit 1
++            else
++                newPath="$(PATH="${!pathName}" command -v "$arg0" || true)"
+             fi
+-
+-            newPath="$(PATH="${!pathName}" command -v "$arg0" || true)"
+         else
+             if [[ -z $oldPath ]]; then
+                 # If no interpreter is specified linux will use /bin/sh. Set
