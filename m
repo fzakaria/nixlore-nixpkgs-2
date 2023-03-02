@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plasma5: Make dolphin/dolphin-plugins, more, optional
-Date: Thu, 02 Mar 2023 01:24:17 +0000
-Message-ID: <218994.c1451137524@nixpkgs.nixlore.dev>
-In-Reply-To: <218994@nixpkgs.nixlore.dev>
-References: <218994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pantheon: add mutter to services.udev.packages
+Date: Thu, 02 Mar 2023 01:53:51 +0000
+Message-ID: <219004.c1451155700@nixpkgs.nixlore.dev>
+In-Reply-To: <219004@nixpkgs.nixlore.dev>
+References: <219004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218994#issuecomment-1451137524
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219004#issuecomment-1451155700
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we add more thinks to the optionalPackages list, I think we should also update the nixos option description with something along the lines of: "while your desktop probably will not break if you start removing optional packages, please note that the vast majority of users across distributions will be running KDE *with* these packages installed and as such you may discover breakage simply from a lack of testing"
+Built the pantheon test locally. I decided that it will be rude to ask ofborg to (re-)test the [flaky test](//github.com/NixOS/nixpkgs/issues/211366) when webkitgtk needs to be rebuilt...
