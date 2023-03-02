@@ -1,38 +1,86 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uhd: 4.1.0.5 -> 4.4.0.0, volk: 2.5.0 -> 3.0.0
-Date: Thu, 02 Mar 2023 14:20:49 +0000
-Message-ID: <219179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] uhd: 4.1.0.5 -> 4.4.0.0
+Date: Thu, 02 Mar 2023 14:20:50 +0000
+Message-ID: <219179.patch.c3c40d562c25@nixpkgs.nixlore.dev>
+In-Reply-To: <219179@nixpkgs.nixlore.dev>
+References: <219179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219179/commits/c3c40d562c254c260b959f513424db6fba3cb7e9
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/EttusResearch/uhd/compare/v4.1.0.5...4.4.0.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219179
-base-commit: f84f78787490cb3a786bc869c6490699dff4c216
+ pkgs/applications/radio/uhd/default.nix         | 13 +++++++++----
+ .../radio/uhd/no-adapter-tests.patch            | 17 +++++++++++++++++
+ 2 files changed, 26 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/applications/radio/uhd/no-adapter-tests.patch
+
+diff --git a/pkgs/applications/radio/uhd/default.nix b/pkgs/applications/radio/uhd/default.nix
+index 6fa8462ec10c..3eb5b9a679dc 100644
+--- a/pkgs/applications/radio/uhd/default.nix
++++ b/pkgs/applications/radio/uhd/default.nix
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+   pname = "uhd";
+   # UHD seems to use three different version number styles: x.y.z, xxx_yyy_zzz
+   # and xxx.yyy.zzz. Hrmpf... style keeps changing
+-  version = "4.1.0.5";
++  version = "4.4.0.0";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -47,12 +47,12 @@ stdenv.mkDerivation rec {
+     owner = "EttusResearch";
+     repo = "uhd";
+     rev = "v${version}";
+-    sha256 = "sha256-XBq4GkLRR2SFunFRvpPOMiIbTuUkMYf8tPAoHCoveRA=";
++    sha256 = "sha256-khVOHlvacZc4EMg4m55rxEqPvLY1xURpAfOW905/3jg=";
+   };
+   # Firmware images are downloaded (pre-built) from the respective release on Github
+   uhdImagesSrc = fetchurl {
+     url = "https://github.com/EttusResearch/uhd/releases/download/v${version}/uhd-images_${version}.tar.xz";
+-    sha256 = "HctHB90ikOMkrYNyWmjGE/2HvA7xXKCUezdtiqzN+1A=";
++    sha256 = "V8ldW8bvYWbrDAvpWpHcMeLf9YvF8PIruDAyNK/bru4=";
+   };
+ 
+   cmakeFlags = [
+@@ -116,7 +116,12 @@ stdenv.mkDerivation rec {
+   preConfigure = "cd host";
+   # TODO: Check if this still needed, perhaps relevant:
+   # https://files.ettus.com/manual_archive/v3.15.0.0/html/page_build_guide.html#build_instructions_unix_arm
+-  patches = if stdenv.isAarch32 then ./neon.patch else null;
++  patches = [
++    # Disable tests that fail in the sandbox
++    ./no-adapter-tests.patch
++  ] ++ lib.optionals stdenv.isAarch32 [
++    ./neon.patch
++  ];
+ 
+   postPhases = [ "installFirmware" "removeInstalledTests" ]
+     ++ optionals (enableUtils) [ "moveUdevRules" ]
+diff --git a/pkgs/applications/radio/uhd/no-adapter-tests.patch b/pkgs/applications/radio/uhd/no-adapter-tests.patch
+new file mode 100644
+index 000000000000..38865f418101
+--- /dev/null
++++ b/pkgs/applications/radio/uhd/no-adapter-tests.patch
+@@ -0,0 +1,17 @@
++diff --git i/host/tests/CMakeLists.txt w/host/tests/CMakeLists.txt
++index f40c252ad..b8a07d341 100644
++--- i/host/tests/CMakeLists.txt
+++++ w/host/tests/CMakeLists.txt
++@@ -453,12 +453,6 @@ UHD_ADD_NONAPI_TEST(
++     ${UHD_SOURCE_DIR}/lib/utils/compat_check.cpp
++ )
++ 
++-UHD_ADD_NONAPI_TEST(
++-    TARGET "xport_adapter_ctrl_test.cpp"
++-    EXTRA_SOURCES
++-    ${UHD_SOURCE_DIR}/lib/usrp/cores/xport_adapter_ctrl.cpp
++-)
++-
++ ########################################################################
++ # demo of a loadable module
++ ########################################################################
