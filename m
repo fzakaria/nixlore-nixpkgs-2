@@ -1,29 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: Move to lib.getExe
-Date: Thu, 02 Mar 2023 16:27:08 +0000
-Message-ID: <218269.r1322182747@nixpkgs.nixlore.dev>
-In-Reply-To: <218269@nixpkgs.nixlore.dev>
-References: <218269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
+Date: Thu, 02 Mar 2023 16:40:18 +0000
+Message-ID: <218265.rc1123403009@nixpkgs.nixlore.dev>
+In-Reply-To: <218265.rc1119467887@nixpkgs.nixlore.dev>
+References: <218265@nixpkgs.nixlore.dev> <218265.rc1119467887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218269#pullrequestreview-1322182747
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1123403009
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/cudatoolkit/flags.nix b/pkgs/development/compilers/cudatoolkit/flags.nix
+> @@ -102,38 +88,79 @@ let
+> [...]
+> -  # A list of CUDA gencode arguments to pass to NVCC.
+> -  cudaGencode =
+> -    let
+> -      base = gencodeMapper "sm" cudaComputeCapabilities;
+> -      forwardCompat = gencodeMapper "compute" [ (lists.last cudaComputeCapabilities) ];
+> -    in
+> -    base ++ lists.optionals (config.cudaForwardCompat or true) forwardCompat;
+> +  formatCapabilities = { cudaCapabilities, enableForwardCompat ? true }: rec {
 
-The module doesn't evaluate, e.g. when trying to build `tests.gitea.postgres` I get the following error:
-
-```
-error: undefined variable 'gitea'
-
-       at /home/ma27/Projects/nixpkgs/nixos/modules/services/misc/gitea.nix:251:19:
-
-          250|         type = types.either types.str types.path;
-          251|         default = gitea.data;
-             |                   ^
-          252|         defaultText = literalExpression "package.data";
-(use '--show-trace' to show detailed location information)
-```
+You're right, there's a lot of repetition! I just saw that inside `cudaPackages` things generally had a `cuda` prefix and made sure to do that for everything inside `cudaFlags`. I'm down to change to something else if you think it'd be more helpful -- `cudaPackages.flags.capabilities` is certainly less a mouthful.
