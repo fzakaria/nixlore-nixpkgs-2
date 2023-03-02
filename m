@@ -1,75 +1,47 @@
-From: "snicket2100" <57048005+snicket2100@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ndeflib: init at 0.3.3
-Date: Thu, 02 Mar 2023 22:35:22 +0000
-Message-ID: <219251.patch.cc66bcdbcb82@nixpkgs.nixlore.dev>
-In-Reply-To: <219251@nixpkgs.nixlore.dev>
-References: <219251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] regreet: init at unstable-2023-02-27
+Date: Thu, 02 Mar 2023 22:40:32 +0000
+Message-ID: <219252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219251/commits/cc66bcdbcb82e12d0055abefde3f7b3949c53751
-X-GitHub-Login: snicket2100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219252
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ndeflib/default.nix        | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/ndeflib/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/ndeflib/default.nix b/pkgs/development/python-modules/ndeflib/default.nix
-new file mode 100644
-index 000000000000..32bacc233838
---- /dev/null
-+++ b/pkgs/development/python-modules/ndeflib/default.nix
-@@ -0,0 +1,36 @@
-+{ buildPythonPackage
-+, fetchPypi
-+, fetchpatch
-+, lib
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ndeflib";
-+  version = "0.3.3";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-HVaChVi5sW8oIqQFGCQ0Y0e2at9TIOqGBwdItvJFSog";
-+  };
-+
-+  patches = [
-+    # test reliability fix made after version 0.3.3, but 0.3.3 is the last one in pypi
-+    (fetchpatch {
-+      name = "struct.unpack_from-exception-message-has-changed";
-+      url = "https://github.com/nfcpy/ndeflib/commit/f9e40f436ef0543148ae227c9e8a46b17e2ffc98.patch";
-+      hash = "sha256-3uHy/1KsQJ0ERaKmLNbUhM1K+oMawwLTjfsihoSIIFI=";
-+    })
-+  ];
-+
-+  checkInputs = [ pytestCheckHook ];
-+
-+  meta = {
-+    description = "NFC Data Exchange Format decoder and encoder";
-+    homepage = "https://github.com/nfcpy/ndeflib";
-+    license = lib.licenses.isc;
-+    maintainers = with lib.maintainers; [
-+      snicket2100
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 259f5de93347..af773f6c82c2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6314,6 +6314,8 @@ self: super: with self; {
- 
-   nclib = callPackage ../development/python-modules/nclib { };
- 
-+  ndeflib = callPackage ../development/python-modules/ndeflib { };
-+
-   ndg-httpsclient = callPackage ../development/python-modules/ndg-httpsclient { };
- 
-   ndjson = callPackage ../development/python-modules/ndjson { };
+Add [ReGreet](https://github.com/rharish101/ReGreet) greetd greeter.
+
+Needs this to remember past sessions per-user and write logs:
+```nix
+  systemd.tmpfiles.rules = [
+    "d /var/log/regreet 0755 greeter greeter - -"
+    "d /var/cache/regreet 0755 greeter greeter - -"
+  ];
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219252
+base-commit: cfb7a2bc29d046f3ad6540cd7db9eed4eb6c7ad6
