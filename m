@@ -1,15 +1,15 @@
-From: "aquifolly" <aquifolly@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findex: 0.7.1 -> 0.7.2
-Date: Thu, 02 Mar 2023 06:32:32 +0000
-Message-ID: <219032.c1451367851@nixpkgs.nixlore.dev>
-In-Reply-To: <219032@nixpkgs.nixlore.dev>
-References: <219032@nixpkgs.nixlore.dev>
+Subject: Re: VokoscreenNG application file is incorrect
+Date: Thu, 02 Mar 2023 06:56:33 +0000
+Message-ID: <219018.c1451385776@nixpkgs.nixlore.dev>
+In-Reply-To: <219018@nixpkgs.nixlore.dev>
+References: <219018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219032#issuecomment-1451367851
-X-GitHub-Login: aquifolly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219018#issuecomment-1451385776
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and the linux builds fail because upstream forgot to update the cargo lockfile
+This is not required if #219070 gets merged.
