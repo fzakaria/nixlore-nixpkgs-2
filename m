@@ -1,21 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyfibaro: 0.6.8 -> 0.6.9
-Date: Fri, 03 Mar 2023 21:01:06 +0000
-Message-ID: <219403.c1454123697@nixpkgs.nixlore.dev>
-In-Reply-To: <219403@nixpkgs.nixlore.dev>
-References: <219403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/gitea: keep calling the file itself evaluatable
+Date: Fri, 03 Mar 2023 21:02:13 +0000
+Message-ID: <219203.rc1125006535@nixpkgs.nixlore.dev>
+In-Reply-To: <219203.rc1123547214@nixpkgs.nixlore.dev>
+References: <219203@nixpkgs.nixlore.dev> <219203.rc1123547214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219403#issuecomment-1454123697
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219203#discussion_r1125006535
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 219403` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
+> @@ -1,6 +1,6 @@
+>  { system ? builtins.currentSystem,
+>    config ? {},
+> -  giteaPackage,
+> +  giteaPackage ? "gitea",
 
-  3 packages built:
-
-- home-assistant-component-tests.fibaro
-- python310Packages.pyfibaro
-- python311Packages.pyfibaro
+Generally I don't think it's very nice to pass in a package from a different package-set, but considering that there are a bunch other tests doing the same (and >1 nixpkgs is instantiated anyways), we can save ourselves the discussion and I'll just do it :)
