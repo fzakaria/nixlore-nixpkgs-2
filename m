@@ -1,23 +1,19 @@
-From: "MortenSlingsby" <MortenSlingsby@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.bytewax: init at 0.15.1
-Date: Fri, 03 Mar 2023 14:51:30 +0000
-Message-ID: <219366.c1453645012@nixpkgs.nixlore.dev>
-In-Reply-To: <219366@nixpkgs.nixlore.dev>
-References: <219366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "shadowsocks-v2ray-plugin: 1.3.1 -> 1.3.2"
+Date: Fri, 03 Mar 2023 14:56:04 +0000
+Message-ID: <219367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219366#issuecomment-1453645012
-X-GitHub-Login: MortenSlingsby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219367
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 219366` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Reverts NixOS/nixpkgs#190399. Closes #219343.
 
-  1 package failed to build:
+https://github.com/shadowsocks/v2ray-plugin/issues/292
 
-- python311Packages.bytewax
-
-  1 package built:
-
-- python310Packages.bytewax
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219367
+base-commit: 9fc7ebf855d976652badfe14760c8cb53136081d
