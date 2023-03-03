@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] authelia: init at 4.37.5
-Date: Fri, 03 Mar 2023 12:47:46 +0000
-Message-ID: <180469.rc1124409207@nixpkgs.nixlore.dev>
+Date: Fri, 03 Mar 2023 12:48:41 +0000
+Message-ID: <180469.rc1124410264@nixpkgs.nixlore.dev>
 In-Reply-To: <180469.rc1124350817@nixpkgs.nixlore.dev>
 References: <180469@nixpkgs.nixlore.dev> <180469.rc1124350817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#discussion_r1124409207
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#discussion_r1124410264
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      jwtSecretFile = mkOption {
 
-I think a general environment option is good but I think a secrets section is still useful to promote setting them properly.
-I'll maybe put these under `secrets.X` and have a separate environment and then merge the results
+It's also nice to know when you missed setting some, because enabling one might require another.
