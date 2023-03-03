@@ -1,15 +1,19 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sasquatch: 4.4 -> 4.5.1-1
-Date: Fri, 03 Mar 2023 09:25:28 +0000
-Message-ID: <219169.c1453225118@nixpkgs.nixlore.dev>
-In-Reply-To: <219169@nixpkgs.nixlore.dev>
-References: <219169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai-full: create variant that includes optional deps
+Date: Fri, 03 Mar 2023 09:26:04 +0000
+Message-ID: <219324.c1453225862@nixpkgs.nixlore.dev>
+In-Reply-To: <219324@nixpkgs.nixlore.dev>
+References: <219324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219169#issuecomment-1453225118
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219324#issuecomment-1453225862
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, figured keeping the existing test doesn't make sense as it will just use squashfs-tools anyway.
+Result of `nixpkgs-review pr 219324` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- openai-full
