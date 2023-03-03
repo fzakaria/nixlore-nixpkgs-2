@@ -1,19 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] appimage-env: remove xorg.libxshmfence
-Date: Thu, 02 Mar 2023 10:05:36 +0000
-Message-ID: <194230.c1451611285@nixpkgs.nixlore.dev>
+Date: Fri, 03 Mar 2023 21:15:02 +0000
+Message-ID: <194230.r1324601389@nixpkgs.nixlore.dev>
 In-Reply-To: <194230@nixpkgs.nixlore.dev>
 References: <194230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194230#issuecomment-1451611285
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194230#pullrequestreview-1324601389
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 194230` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- tusk
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
