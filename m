@@ -1,41 +1,90 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.ulid-transform: init at 0.4.0
-Date: Fri, 03 Mar 2023 23:59:11 +0000
-Message-ID: <219432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.ulid-transform: init at 0.4.0
+Date: Fri, 03 Mar 2023 23:59:12 +0000
+Message-ID: <219432.patch.0385ba7150bb@nixpkgs.nixlore.dev>
+In-Reply-To: <219432@nixpkgs.nixlore.dev>
+References: <219432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219432/commits/0385ba7150bb07c8d2efadcf8aeedb50e91aa912
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Library to create and transform ULIDs
-
-https://github.com/bdraco/ulid-transform
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219432
-base-commit: 50671dba7320af512d32b9f4489775a5d2ce870e
+ .../python-modules/ulid-transform/default.nix | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ulid-transform/default.nix
+
+diff --git a/pkgs/development/python-modules/ulid-transform/default.nix b/pkgs/development/python-modules/ulid-transform/default.nix
+new file mode 100644
+index 000000000000..d53281f5f062
+--- /dev/null
++++ b/pkgs/development/python-modules/ulid-transform/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, cython
++, buildPythonPackage
++, fetchFromGitHub
++, poetry-core
++, pytestCheckHook
++, pythonOlder
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "ulid-transform";
++  version = "0.4.0";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "bdraco";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-JuTIE8FAVZkfn+byJ1z9/ep9Oih1uXpz/QTB2OfM0WU=";
++  };
++
++  nativeBuildInputs = [
++    cython
++    poetry-core
++    setuptools
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace " --cov=ulid_transform --cov-report=term-missing:skip-covered" ""
++  '';
++
++  pythonImportsCheck = [
++    "ulid_transform"
++  ];
++
++  meta = with lib; {
++    description = "Library to create and transform ULIDs";
++    homepage = "https://github.com/bdraco/ulid-transform";
++    changelog = "https://github.com/bdraco/ulid-transform/releases/tag/v${version}";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9646f4aa624b..591cb71293b7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11985,6 +11985,8 @@ self: super: with self; {
+ 
+   ukrainealarm = callPackage ../development/python-modules/ukrainealarm { };
+ 
++  ulid-transform = callPackage ../development/python-modules/ulid-transform { };
++
+   ultraheat-api = callPackage ../development/python-modules/ultraheat-api { };
+ 
+   umalqurra = callPackage ../development/python-modules/umalqurra { };
