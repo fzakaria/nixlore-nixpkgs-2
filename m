@@ -1,27 +1,37 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
-Date: Fri, 03 Mar 2023 02:57:44 +0000
-Message-ID: <218265.rc1123979382@nixpkgs.nixlore.dev>
+Date: Fri, 03 Mar 2023 02:59:34 +0000
+Message-ID: <218265.rc1123980149@nixpkgs.nixlore.dev>
 In-Reply-To: <218265.patch.0c25f5aa7ffb@nixpkgs.nixlore.dev>
 References: <218265@nixpkgs.nixlore.dev> <218265.patch.0c25f5aa7ffb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1123979382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1123980149
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/extension.nix b/pkgs/development/compilers/cudatoolkit/extension.nix
-> @@ -7,11 +7,28 @@ final: prev: let
+> diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
+> @@ -151,9 +150,31 @@ stdenv.mkDerivation rec {
 > [...]
->    cudatoolkitVersions = final.lib.importTOML ./versions.toml;
->  
-> +  finalVersion = cudatoolkitVersions.${final.cudaVersion};
+> +    # https://cmake.org/cmake/help/latest/envvar/CUDAHOSTCXX.html
+> +    # https://cmake.org/cmake/help/latest/variable/CMAKE_CUDA_HOST_COMPILER.html
 > +
-> +  # Exposed as cudaPackages.backendStdenv.
-> +  # We don't call it just "stdenv" to avoid confusion: e.g. this toolchain doesn't contain nvcc.
-> +  # Instead, it's the back-end toolchain for nvcc to use.
-> +  # We also use this to link a compatible libstdc++ (backendStdenv.cc.cc.lib)
+> +    # For non-CMake projects:
+> +    # FIXME: results in "incompatible redefinition" warnings ...but we keep
+> +    # both this and cmake variables until we come up with a more general
+> +    # solution
+> +    # https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html#compiler-bindir-directory-ccbin
 
-might be good to link with the issue/logs showing what goes wrong without this
+can we move these to nix comments to keep them from affecting the drv hash? maybe like
+
+```nix
+''
+lots of stuff
+'' + 
+# comment
+''
+rest of stuff
+''
+```
