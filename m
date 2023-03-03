@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.datasets: 2.10.0 -> 2.10.1
-Date: Fri, 03 Mar 2023 14:08:27 +0000
-Message-ID: <219183.merged.1677852507@nixpkgs.nixlore.dev>
-In-Reply-To: <219183@nixpkgs.nixlore.dev>
-References: <219183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] pijul: 1.0.0-beta.2 -> 1.0.0-beta.4
+Date: Fri, 03 Mar 2023 14:09:51 +0000
+Message-ID: <219362.c1453588092@nixpkgs.nixlore.dev>
+In-Reply-To: <219362@nixpkgs.nixlore.dev>
+References: <219362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219183
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219362#issuecomment-1453588092
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 506360c8fd1d5a232960608f81942d0715291573.
+/cc @a12l
