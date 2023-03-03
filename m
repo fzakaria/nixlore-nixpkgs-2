@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml: 1.2023.1 -> 1.2023.2
-Date: Fri, 03 Mar 2023 20:23:10 +0000
-Message-ID: <219136.merged.1677874990@nixpkgs.nixlore.dev>
-In-Reply-To: <219136@nixpkgs.nixlore.dev>
-References: <219136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tvbrowser: clean up derivation file
+Date: Fri, 03 Mar 2023 20:24:09 +0000
+Message-ID: <219386.rc1124971693@nixpkgs.nixlore.dev>
+In-Reply-To: <219386.patch.2ac465b2302d@nixpkgs.nixlore.dev>
+References: <219386@nixpkgs.nixlore.dev> <219386.patch.2ac465b2302d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219136
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219386#discussion_r1124971693
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91d40b6a629dc86221dff0675db8217d7d2cf2e1.
+> diff --git a/pkgs/applications/misc/tvbrowser/default.nix b/pkgs/applications/misc/tvbrowser/default.nix
+> @@ -40,27 +39,28 @@ stdenv.mkDerivation rec {
+>    installPhase = ''
+>      runHook preInstall
+>  
+> -    mkdir -p $out/share/${pname}
+> -    cp -R runtime/tvbrowser_linux/* $out/share/${pname}
+> +    mkdir -p $out/share/tvbrowser
+
+@aaronArinder
