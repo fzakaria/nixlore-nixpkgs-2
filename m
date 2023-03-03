@@ -1,21 +1,28 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
-Date: Fri, 03 Mar 2023 21:04:46 +0000
-Message-ID: <218265.c1454127636@nixpkgs.nixlore.dev>
-In-Reply-To: <218265@nixpkgs.nixlore.dev>
-References: <218265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptime-kuma: 1.20.0 -> 1.21.2
+Date: Fri, 03 Mar 2023 21:07:52 +0000
+Message-ID: <218483.rc1125011120@nixpkgs.nixlore.dev>
+In-Reply-To: <218483.patch.2b8d42a720c0@nixpkgs.nixlore.dev>
+References: <218483@nixpkgs.nixlore.dev> <218483.patch.2b8d42a720c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#issuecomment-1454127636
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218483#discussion_r1125011120
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(`nixpkgs-review` evaluates with `allowBroken`)
-(idk why we didn't notice this before)
-(yes, it fails on master too)
+> diff --git a/pkgs/servers/monitoring/uptime-kuma/default.nix b/pkgs/servers/monitoring/uptime-kuma/default.nix
+> @@ -38,6 +38,7 @@ buildNpmPackage rec {
+>    meta = with lib; {
+>      description = "A fancy self-hosted monitoring tool";
+>      homepage = "https://github.com/louislam/uptime-kuma";
+> +    changelog = "https://github.com/louislam/uptime-kuma/releases/tag/${version}";
+>      license = licenses.mit;
+>      maintainers = with maintainers; [ julienmalka ];
 
-We should either fix it, or drop it from the attrset. May be worth taking a look at the driver in `linuxPackages`. If the latter uses another run-file, it might be worth the effort to fix the redist module. Out of scope right now though.
-
-P.S. I'm still not running rebase so as to keep the diffs stable while we're inspecting them
+```suggestion
+    maintainers = with maintainers; [ julienmalka ];
+    # FileNotFoundError: [Errno 2] No such file or directory: 'xcrun'
+    broken = stdenv.isDarwin;
+```
