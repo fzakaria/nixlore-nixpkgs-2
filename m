@@ -1,47 +1,48 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openjfx11: fix build
-Date: Fri, 03 Mar 2023 19:02:54 +0000
-Message-ID: <219392.patch.5b404b69c6ea@nixpkgs.nixlore.dev>
-In-Reply-To: <219392@nixpkgs.nixlore.dev>
-References: <219392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] teams-for-linux: 1.0.45 -> 1.0.53
+Date: Fri, 03 Mar 2023 19:08:41 +0000
+Message-ID: <219393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219392/commits/5b404b69c6ea297fcf8c4acc7185d59887335f41
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219393
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/openjfx/11.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
-index 276767fa37a8..20e5bda2eae2 100644
---- a/pkgs/development/compilers/openjdk/openjfx/11.nix
-+++ b/pkgs/development/compilers/openjdk/openjfx/11.nix
-@@ -1,5 +1,6 @@
- { stdenv, lib, fetchFromGitHub, writeText, gradle_7, pkg-config, perl, cmake
- , gperf, gtk3, libXtst, libXxf86vm, glib, alsa-lib, ffmpeg_4-headless, python3, ruby, icu68
-+, gtk2
- , openjdk11-bootstrap
- , withMedia ? true
- , withWebKit ? false
-@@ -24,7 +25,16 @@ let
-       sha256 = "sha256-46DjIzcBHkmp5vnhYnLu78CG72bIBRM4A6mgk2OLOko=";
-     };
- 
--    buildInputs = [ gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless icu68 ];
-+    buildInputs = [
-+      alsa-lib
-+      ffmpeg_4-headless
-+      glib
-+      gtk2
-+      gtk3
-+      icu68
-+      libXtst
-+      libXxf86vm
-+    ];
-     nativeBuildInputs = [ gradle_ perl pkg-config cmake gperf python3 ruby ];
- 
-     dontUseCmakeConfigure = true;
+The biggest changes are having macOS support and having a multi-account command-line flag. Other release notes at https://github.com/ismaelmartinez/teams-for-linux/releases
+
+I added myself as maintainer and am letting OfBorg test to see if it builds on macOS or not (and I'll mark it broken if not)
+
+Versions in-between these were waiting on #214062 but this version works without it again (so some of the drive-by changes were originally related to getting it to work with that)
+
+I also tossed in a fix for notification sounds
+
+Fixes #215593
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219393
+base-commit: 788f0a6b4f64197993f1e7a6693f615177685f63
