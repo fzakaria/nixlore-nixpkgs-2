@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gojq: 0.12.11 -> 0.12.12
-Date: Fri, 03 Mar 2023 12:20:10 +0000
-Message-ID: <219255.c1453451937@nixpkgs.nixlore.dev>
-In-Reply-To: <219255@nixpkgs.nixlore.dev>
-References: <219255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-forgit: 23.02.0 -> 23.03.0
+Date: Fri, 03 Mar 2023 12:21:43 +0000
+Message-ID: <219278.r1323709089@nixpkgs.nixlore.dev>
+In-Reply-To: <219278@nixpkgs.nixlore.dev>
+References: <219278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219255#issuecomment-1453451937
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219278#pullrequestreview-1323709089
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 219255` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Tested on x86_64-linux
 
-- gojq
+Reviewed-by: deejayem <deejayem@users.noreply.github.com>
