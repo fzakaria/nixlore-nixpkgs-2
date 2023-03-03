@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.py-dormakaba-dkey: init at 1.0.4
-Date: Fri, 03 Mar 2023 02:56:26 +0000
-Message-ID: <219268.merged.1677812186@nixpkgs.nixlore.dev>
-In-Reply-To: <219268@nixpkgs.nixlore.dev>
-References: <219268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] python3.pkgs: Migrate fetchers to use hash
+Date: Fri, 03 Mar 2023 03:12:54 +0000
+Message-ID: <219276.merged.1677813174@nixpkgs.nixlore.dev>
+In-Reply-To: <219276@nixpkgs.nixlore.dev>
+References: <219276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219276
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd4d66987d6d64d2d013680f9e776c078d7da2f0.
+Merged into python-updates as .
