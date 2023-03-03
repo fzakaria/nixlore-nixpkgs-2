@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gomplate: 3.11.3 -> 3.11.4
-Date: Fri, 03 Mar 2023 00:45:35 +0000
-Message-ID: <219097.merged.1677804335@nixpkgs.nixlore.dev>
-In-Reply-To: <219097@nixpkgs.nixlore.dev>
-References: <219097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writers.writeNginxConfig: use crossplane to test the output
+Date: Fri, 03 Mar 2023 00:46:42 +0000
+Message-ID: <219247.rc1123921873@nixpkgs.nixlore.dev>
+In-Reply-To: <219247.rc1123826694@nixpkgs.nixlore.dev>
+References: <219247@nixpkgs.nixlore.dev> <219247.rc1123826694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219097
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219247#discussion_r1123921873
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f54f794afb7afd7a3b454dca964fbc8e24d831db.
+> diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
+> @@ -225,11 +225,12 @@ let
+> [...]
+>      passAsFile = [ "text" ];
+> -    nativeBuildInputs = [ gixy ];
+> +    nativeBuildInputs = [ gixy nginx ];
+>    } /* sh */ ''
+>      # nginx-config-formatter has an error - https://github.com/1connect/nginx-config-formatter/issues/16
+>      awk -f ${awkFormatNginx} "$textPath" | sed '/^\s*$/d' > $out
+>      gixy $out
+> +    nginx -c $out -e /dev/null -t
+
+Well, nginx checks it. But `crossplane` doesn't though (maybe should make an upstream issue about that?)
