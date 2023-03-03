@@ -1,15 +1,26 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coursier: 2.1.0-M7 -> 2.1.0-RC6
-Date: Fri, 03 Mar 2023 08:57:32 +0000
-Message-ID: <218491.merged.1677833852@nixpkgs.nixlore.dev>
-In-Reply-To: <218491@nixpkgs.nixlore.dev>
-References: <218491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
+Date: Fri, 03 Mar 2023 09:17:39 +0000
+Message-ID: <218265.rc1124202506@nixpkgs.nixlore.dev>
+In-Reply-To: <218265.rc1123973163@nixpkgs.nixlore.dev>
+References: <218265@nixpkgs.nixlore.dev> <218265.rc1123973163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218491
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1124202506
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9f7c4726097d3099cf259bfc2151584a3892d96.
+> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+> @@ -30,7 +32,27 @@
+>  }:
+>  
+>  let
+> -  inherit (cudaPackages) cudatoolkit cudaFlags cudnn nccl;
+> +  originalStdenv = stdenv;
+> +in
+> +let
+> +  # Tensorflow looks at many toolchain-related variables which may diverge.
+
+Wouldn't it lead to infinite recursion?
