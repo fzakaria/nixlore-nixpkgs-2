@@ -1,41 +1,66 @@
 From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] phoc: 0.21.1 -> 0.25.0
-Date: Fri, 03 Mar 2023 13:43:47 +0000
-Message-ID: <219355.patch.2c1261127770@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] phosh: 0.23.0 -> 0.25.1
+Date: Fri, 03 Mar 2023 13:43:48 +0000
+Message-ID: <219355.patch.2455dfab0da8@nixpkgs.nixlore.dev>
 In-Reply-To: <219355@nixpkgs.nixlore.dev>
 References: <219355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219355/commits/2c1261127770f1886e49903742e4e989fdae6ad2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219355/commits/2455dfab0da8bb2158d9c404ec13ccf42250ed3e
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/phoc/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ nixos/modules/services/x11/desktop-managers/phosh.nix | 2 +-
+ pkgs/applications/window-managers/phosh/default.nix   | 9 ++-------
+ 2 files changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
-index 0fae80fc14e4..d1367524679a 100644
---- a/pkgs/applications/misc/phoc/default.nix
-+++ b/pkgs/applications/misc/phoc/default.nix
-@@ -52,7 +52,7 @@ let
-   });
- in stdenv.mkDerivation rec {
-   pname = "phoc";
--  version = "0.21.1";
-+  version = "0.25.0";
+diff --git a/nixos/modules/services/x11/desktop-managers/phosh.nix b/nixos/modules/services/x11/desktop-managers/phosh.nix
+index e889c0e34e7d..3cfa6e044b73 100644
+--- a/nixos/modules/services/x11/desktop-managers/phosh.nix
++++ b/nixos/modules/services/x11/desktop-managers/phosh.nix
+@@ -173,7 +173,7 @@ in
+     systemd.services.phosh = {
+       wantedBy = [ "graphical.target" ];
+       serviceConfig = {
+-        ExecStart = "${cfg.package}/bin/phosh";
++        ExecStart = "${cfg.package}/bin/phosh-session";
+         User = cfg.user;
+         Group = cfg.group;
+         PAMName = "login";
+diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
+index 5b4480499d95..95b546a0b1cb 100644
+--- a/pkgs/applications/window-managers/phosh/default.nix
++++ b/pkgs/applications/window-managers/phosh/default.nix
+@@ -36,7 +36,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "phosh";
+-  version = "0.23.0";
++  version = "0.25.1";
  
    src = fetchFromGitLab {
      domain = "gitlab.gnome.org";
-@@ -60,7 +60,8 @@ in stdenv.mkDerivation rec {
-     owner = "Phosh";
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-HPqhro6TE/Ukh4txBPrDoIuDaxSxd/ZkDVZU3+m3GFg=";
-+    sha256 = "sha256-1cbv4vzQ+RcRoT1pOT8Q0nxuZzKUlec38KCNMYaceeE=";
-+    fetchSubmodules = true;
+     fetchSubmodules = true; # including gvc and libcall-ui which are designated as subprojects
+-    sha256 = "sha256-EMPqBKrtlwI9SJlqZjyAN5CtV4/BNwc5LapfeCEIYxc=";
++    sha256 = "sha256-ysAZdmkFEuqJDTPe246F2I4Qp+fjtomia42PS8BuMM8=";
    };
  
    nativeBuildInputs = [
+@@ -97,11 +97,6 @@ stdenv.mkDerivation rec {
+     "-Dc_args=-I${glib.dev}/include/gio-unix-2.0"
+   ];
+ 
+-  postPatch = ''
+-    chmod +x build-aux/post_install.py
+-    patchShebangs build-aux/post_install.py
+-  '';
+-
+   checkPhase = ''
+     runHook preCheck
+     export NO_AT_BRIDGE=1
