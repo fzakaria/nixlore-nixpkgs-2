@@ -1,40 +1,87 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shotcut: 21.09.20 -> 22.12.21
-Date: Fri, 03 Mar 2023 20:11:22 +0000
-Message-ID: <219398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shotcut: 21.09.20 -> 22.12.21
+Date: Fri, 03 Mar 2023 20:11:23 +0000
+Message-ID: <219398.patch.6c3dbb326eef@nixpkgs.nixlore.dev>
+In-Reply-To: <219398@nixpkgs.nixlore.dev>
+References: <219398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219398/commits/6c3dbb326eeff83b11d7cb353c3cead30820e373
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrades shotcut from 21.09.20 -> 22.12.21, they seem to have changed the build system from QMake to CMake. I've done a few minimal changes, which means that it builds successfully, but my derivation probably isn't quite right and requires more changes, which is why I've made this a draft PR.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219398
-base-commit: c161aeca1488f584226f160687c29932621418a5
+ pkgs/applications/video/shotcut/default.nix | 26 +++++++++------------
+ 1 file changed, 11 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
+index 5abc6c47a134..b0aa9b76ac36 100644
+--- a/pkgs/applications/video/shotcut/default.nix
++++ b/pkgs/applications/video/shotcut/default.nix
+@@ -14,26 +14,29 @@
+ , qtwebsockets
+ , qtquickcontrols2
+ , qtgraphicaleffects
+-, qmake
++, cmake
++, libsForQt5
+ , qttools
+ , gitUpdater
++, fftw
+ }:
+ 
+ assert lib.versionAtLeast mlt.version "6.24.0";
+ 
+ mkDerivation rec {
+   pname = "shotcut";
+-  version = "21.09.20";
++  version = "22.12.21";
+ 
+   src = fetchFromGitHub {
+     owner = "mltframework";
+     repo = "shotcut";
+     rev = "v${version}";
+-    sha256 = "1y46n5gmlayfl46l0vhg5g5dbbc0sg909mxb68sia0clkaas8xrh";
++    sha256 = "sha256-bUwKBWEtAzVSR5/ry24q8SMVnnMsRJEP+HbPrLm3kME=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config qmake ];
++  nativeBuildInputs = [ pkg-config cmake ];
+   buildInputs = [
++    libsForQt5.qt5.qttools
+     SDL2
+     frei0r
+     ladspaPlugins
+@@ -45,14 +48,12 @@ mkDerivation rec {
+     qtwebsockets
+     qtquickcontrols2
+     qtgraphicaleffects
++    fftw
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = "-I${mlt.dev}/include/mlt++ -I${mlt.dev}/include/mlt";
+-  qmakeFlags = [
+-    "QMAKE_LRELEASE=${lib.getDev qttools}/bin/lrelease"
+-    "SHOTCUT_VERSION=${version}"
+-    "DEFINES+=SHOTCUT_NOUPGRADE"
+-  ];
++  env.NIX_CFLAGS_COMPILE = "-DSHOTCUT_NOUPGRADE=1";
++
++  cmakeFlags = [ "-DSHOTCUT_VERSION=${version}" ];
+ 
+   prePatch = ''
+     sed 's_shotcutPath, "melt[^"]*"_"${mlt}/bin/melt"_' -i src/jobs/meltjob.cpp
+@@ -69,11 +70,6 @@ mkDerivation rec {
+     "--prefix PATH : ${mlt}/bin"
+   ];
+ 
+-  postInstall = ''
+-    mkdir -p $out/share/shotcut
+-    cp -r src/qml $out/share/shotcut/
+-  '';
+-
+   passthru.updateScript = gitUpdater {
+     rev-prefix = "v";
+   };
