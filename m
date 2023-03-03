@@ -1,17 +1,15 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.4.5.62; carla: 2.5.1 -> 2.5.3
-Date: Fri, 03 Mar 2023 11:22:54 +0000
-Message-ID: <217424.c1453381206@nixpkgs.nixlore.dev>
-In-Reply-To: <217424@nixpkgs.nixlore.dev>
-References: <217424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] revolt-desktop: init at 1.0.6
+Date: Fri, 03 Mar 2023 14:06:50 +0000
+Message-ID: <217352.c1453583640@nixpkgs.nixlore.dev>
+In-Reply-To: <217352@nixpkgs.nixlore.dev>
+References: <217352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217424#issuecomment-1453381206
-X-GitHub-Login: yuuyins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217352#issuecomment-1453583640
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i removed the commit which removed the optional gtk2 and gtk3 dependencies. see https://github.com/NixOS/nixpkgs/pull/217424#discussion_r1124312831
-
-i do not expect to change this PR anymore. I hope someone can merge as it is.
+Why is this conflicting?
