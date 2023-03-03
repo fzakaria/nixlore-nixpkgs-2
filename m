@@ -1,17 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssl: better check that withPerl=false prevents perl reference
-Date: Wed, 01 Mar 2023 20:40:39 +0000
-Message-ID: <156776.c1450815641@nixpkgs.nixlore.dev>
+Date: Fri, 03 Mar 2023 06:54:33 +0000
+Message-ID: <156776.c1453063737@nixpkgs.nixlore.dev>
 In-Reply-To: <156776@nixpkgs.nixlore.dev>
 References: <156776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156776#issuecomment-1450815641
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156776#issuecomment-1453063737
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Anything left to do on this PR? Would be great to have this merged.
+Rebase done!
 
-A rebase would be a good start.
+I think the solution in https://github.com/NixOS/nixpkgs/issues/19965#issuecomment-1242707773 is better though.
