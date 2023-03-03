@@ -1,44 +1,17 @@
-From: "Alexandre Iooss" <erdnaxe@crans.org>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tracker: enable strictDeps
-Date: Fri, 03 Mar 2023 22:01:49 +0000
-Message-ID: <219418.patch.92b9dce61b89@nixpkgs.nixlore.dev>
-In-Reply-To: <219418@nixpkgs.nixlore.dev>
-References: <219418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tarpaulin: add aarch64 support
+Date: Fri, 03 Mar 2023 22:10:42 +0000
+Message-ID: <219411.r1324663942@nixpkgs.nixlore.dev>
+In-Reply-To: <219411@nixpkgs.nixlore.dev>
+References: <219411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219418/commits/92b9dce61b89475164f82f5fa070afd409a9294d
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219411#pullrequestreview-1324663942
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable strictDeps and fix "dbus-run-session: command not found" error
-during test phase.
----
- pkgs/development/libraries/tracker/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
-index f66c08684d10..2cf6cdf7ddbd 100644
---- a/pkgs/development/libraries/tracker/default.nix
-+++ b/pkgs/development/libraries/tracker/default.nix
-@@ -44,6 +44,8 @@ stdenv.mkDerivation rec {
-     patchShebangs utils/data-generators/cc/generate
-   '';
- 
-+  strictDeps = true;
-+
-   depsBuildBuild = [
-     pkg-config
-   ];
-@@ -79,6 +81,10 @@ stdenv.mkDerivation rec {
-     systemd
-   ];
- 
-+  nativeCheckInputs = [
-+    dbus
-+  ];
-+
-   mesonFlags = [
-     "-Ddocs=true"
-     (lib.mesonEnable "introspection" withIntrospection)
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
