@@ -1,33 +1,53 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python310Packages.py_stringmatching: add pythonImportsCheck
-Date: Fri, 03 Mar 2023 15:37:14 +0000
-Message-ID: <219375.patch.1fe9600d6fd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python310Packages.py_stringmatching: normalize pname
+Date: Fri, 03 Mar 2023 15:37:15 +0000
+Message-ID: <219375.patch.9bedd92dd902@nixpkgs.nixlore.dev>
 In-Reply-To: <219375@nixpkgs.nixlore.dev>
 References: <219375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219375/commits/1fe9600d6fd22031ed5c576640ef0c257918eb93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219375/commits/9bedd92dd9022a395f89aff29286bebc9fd94900
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py_stringmatching/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../python-modules/py_stringmatching/default.nix   | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/py_stringmatching/default.nix b/pkgs/development/python-modules/py_stringmatching/default.nix
-index 42f4b8eb9ab3..9479fbe9c814 100644
+index 9479fbe9c814..8c49de1e5287 100644
 --- a/pkgs/development/python-modules/py_stringmatching/default.nix
 +++ b/pkgs/development/python-modules/py_stringmatching/default.nix
-@@ -23,6 +23,10 @@ buildPythonPackage rec {
+@@ -8,20 +8,26 @@
+ }:
  
-   propagatedBuildInputs = [ numpy six ];
+ buildPythonPackage rec {
+-  pname = "py_stringmatching";
++  pname = "py-stringmatching";
+   version = "0.4.3";
+   format = "setuptools";
  
-+  pythonImportsCheck = [
-+    "py_stringmatching"
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "py_stringmatching";
++    inherit version;
+     sha256 = "sha256-khubsWOzEN80HDOCORMgT3sMqfajGfW0UUCDAL03je4=";
+   };
+ 
+-  nativeCheckInputs = [ nose ];
++  propagatedBuildInputs = [
++    numpy
++    six
 +  ];
-+
-   meta = with lib; {
-     description = "Python string matching library including string tokenizers and string similarity measures";
-     homepage = "https://github.com/anhaidgroup/py_stringmatching";
+ 
+-  propagatedBuildInputs = [ numpy six ];
++  nativeCheckInputs = [
++    nose
++  ];
+ 
+   pythonImportsCheck = [
+     "py_stringmatching"
