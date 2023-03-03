@@ -1,27 +1,25 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writers.writeNginxConfig: use crossplane to test the output
-Date: Fri, 03 Mar 2023 00:51:22 +0000
-Message-ID: <219247.rc1123924155@nixpkgs.nixlore.dev>
-In-Reply-To: <219247.rc1123826694@nixpkgs.nixlore.dev>
-References: <219247@nixpkgs.nixlore.dev> <219247.rc1123826694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] r-modules: Replace MRAN with Posit
+Date: Fri, 03 Mar 2023 00:51:58 +0000
+Message-ID: <219275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219247#discussion_r1123924155
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219275
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
-> @@ -225,11 +225,12 @@ let
-> [...]
->      passAsFile = [ "text" ];
-> -    nativeBuildInputs = [ gixy ];
-> +    nativeBuildInputs = [ gixy nginx ];
->    } /* sh */ ''
->      # nginx-config-formatter has an error - https://github.com/1connect/nginx-config-formatter/issues/16
->      awk -f ${awkFormatNginx} "$textPath" | sed '/^\s*$/d' > $out
->      gixy $out
-> +    nginx -c $out -e /dev/null -t
+###### Description of changes
 
-I changed it to use crossplane now.
+This PR switches to the [Posit mirror](https://packagemanager.rstudio.com/client/#/repos/2/overview) for CRAN, since [MRAN is retiring](https://techcommunity.microsoft.com/t5/azure-sql-blog/microsoft-r-application-network-retirement/ba-p/3707161). I have not configured for [private mirrors](https://discourse.nixos.org/t/mran-microsoft-r-application-network-being-shutdown-will-this-affect-how-r-packages-get-into-nixpkgs/24671), yet. Resolves #209871.
+
+@alexvorobiev @jbedo @Kupac
+
+###### Things done
+
+- Generated cran-packages.nix and built dplyr on aarch64-darwin.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219275
+base-commit: 236bc362bac6d46ef62a3249f4dd1e5acb8cd1b9
