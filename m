@@ -1,17 +1,35 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: wayland support
-Date: Fri, 03 Mar 2023 12:32:45 +0000
-Message-ID: <219242.r1323725442@nixpkgs.nixlore.dev>
-In-Reply-To: <219242@nixpkgs.nixlore.dev>
-References: <219242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] mpvScripts.{blacklistExtensions, seekTo}: Init at unstable-2022-10-02
+Date: Fri, 03 Mar 2023 12:35:19 +0000
+Message-ID: <219349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219242#pullrequestreview-1323725442
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219349
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>
+- Add nicoo to `lib.maintainers`
+- `mpvScripts.seekTo`: Init at 2022-10-02
+
+`seek-to.lua` is a 3rd-party mpv script that enables users to seek to a
+specific timestamp, rather than manually go to some position "close enough"
+to where they meant to be.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219349
+base-commit: b565bad140210ea39c8531c63bdaee9305c61ebd
