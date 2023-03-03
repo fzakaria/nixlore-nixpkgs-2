@@ -1,49 +1,46 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] tvbrowser: clean up derivation file
-Date: Fri, 03 Mar 2023 18:39:03 +0000
-Message-ID: <219386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] tvbrowser: use alias for old tvbrowser-bin
+Date: Fri, 03 Mar 2023 18:39:04 +0000
+Message-ID: <219386.patch.35055175c3e5@nixpkgs.nixlore.dev>
+In-Reply-To: <219386@nixpkgs.nixlore.dev>
+References: <219386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219386/commits/35055175c3e56c50a10d784eb80269b264e3b132
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This pull introduces several tiny improvements to `tvbrowser`, based on a post-merge review https://github.com/NixOS/nixpkgs/pull/210902#pullrequestreview-1286075436 by @SuperSandro2000 :
-
-* use a proper alias for the old package name,
-* use correct indentation for inline shell script in nix file,
-* remove definition of `mainProgram` as it was identical to the default value,
-* remove `pname` substitutions from inline shell scripts,
-* remove the jdk version check.
-
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Note that `nixpkgs-review` was skipped due to https://github.com/NixOS/nixpkgs/pull/219385 .
-
+...instead of a hard throw.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219386
-base-commit: 69ee51d6793b10db35fba0927c6d4fd539bc9256
+ nixos/doc/manual/release-notes/rl-2305.section.md | 2 --
+ pkgs/top-level/aliases.nix                        | 2 +-
+ 2 files changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index f6a37b92a098..38b149e6b166 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -269,8 +269,6 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - [Xastir](https://xastir.org/index.php/Main_Page) can now access AX.25 interfaces via the `libax25` package.
+ 
+-- `tvbrowser-bin` was removed, and now `tvbrowser` is built from source.
+-
+ - `nixos-version` now accepts `--configuration-revision` to display more information about the current generation revision
+ 
+ - The option `services.nomad.extraSettingsPlugins` has been fixed to allow more than one plugin in the path.
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index efcad38414ca..429134681e37 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1571,7 +1571,7 @@ mapAliases ({
+   truecrypt = throw "'truecrypt' has been renamed to/replaced by 'veracrypt'"; # Converted to throw 2022-02-22
+   tuijam = throw "tuijam has been removed because Google Play Music was discontinued"; # Added 2021-03-07
+   turbo-geth = throw "turbo-geth has been renamed to erigon"; # Added 2021-08-08
+-  tvbrowser-bin = throw "tvbrowser-bin was removed because it is now built from sources; use 'tvbrowser' instead"; # Added 2023-02-04
++  tvbrowser-bin = tvbrowser; # Added 2023-03-02
+   twister = throw "twister has been removed: abandoned by upstream and python2-only"; # Added 2022-04-26
+   tychus = throw "tychus has been dropped due to the lack of maintenance from upstream since 2018"; # Added 2022-06-03
+   typora = throw "Newer versions of typora use anti-user encryption and refuse to start. As such it has been removed"; # Added 2021-09-11
