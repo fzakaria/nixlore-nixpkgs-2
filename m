@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geoserver: 2.22.0 -> 2.22.2
-Date: Fri, 03 Mar 2023 06:05:08 +0000
-Message-ID: <219298.patch.30de7323c3de@nixpkgs.nixlore.dev>
-In-Reply-To: <219298@nixpkgs.nixlore.dev>
-References: <219298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.10.3 -> 2.10.4
+Date: Fri, 03 Mar 2023 06:05:47 +0000
+Message-ID: <219212.merged.1677823547@nixpkgs.nixlore.dev>
+In-Reply-To: <219212@nixpkgs.nixlore.dev>
+References: <219212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219298/commits/30de7323c3de5158081879a5ef77c7215f814dbc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219212
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/geospatial/geoserver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/geospatial/geoserver/default.nix b/pkgs/servers/geospatial/geoserver/default.nix
-index 8f96952fde76..c782382574ee 100644
---- a/pkgs/servers/geospatial/geoserver/default.nix
-+++ b/pkgs/servers/geospatial/geoserver/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "geoserver";
--  version = "2.22.0";
-+  version = "2.22.2";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/geoserver/GeoServer/${version}/geoserver-${version}-bin.zip";
--    sha256 = "sha256-68+IvbOCBjTdBg5dQb+ydp2ntt07fvWwm4ALc6m1aN4=";
-+    sha256 = "sha256-usVqjXXjMCvbjEz6TKz7RM5A2oUVryjsjFBDUftQcRI=";
-   };
- 
-   sourceRoot = ".";
+Merged into master as 78c4d33c16092e535bc4ba1284ba49e3e138483a.
