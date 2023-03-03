@@ -1,15 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgreen: 1.6.1 -> 1.6.2
-Date: Fri, 03 Mar 2023 20:55:10 +0000
-Message-ID: <218999.merged.1677876910@nixpkgs.nixlore.dev>
-In-Reply-To: <218999@nixpkgs.nixlore.dev>
-References: <218999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] safe: 1.7.0 -> 1.8.0
+Date: Fri, 03 Mar 2023 20:57:33 +0000
+Message-ID: <218997.c1454119969@nixpkgs.nixlore.dev>
+In-Reply-To: <218997@nixpkgs.nixlore.dev>
+References: <218997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218997#issuecomment-1454119969
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f109775da2771235c4352734bdc322106701192.
+Result of `nixpkgs-review pr 218997` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- safe
