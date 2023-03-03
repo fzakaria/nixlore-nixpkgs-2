@@ -1,37 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.guessit: 3.5.0 -> 3.7.1
-Date: Fri, 03 Mar 2023 02:54:15 +0000
-Message-ID: <219287.patch.bd44028f4742@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.guessit: equalize
+Date: Fri, 03 Mar 2023 02:54:16 +0000
+Message-ID: <219287.patch.f1833c557770@nixpkgs.nixlore.dev>
 In-Reply-To: <219287@nixpkgs.nixlore.dev>
 References: <219287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219287/commits/bd44028f4742096cd529b86a3cfb682e2fa01882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219287/commits/f1833c557770a794cc6b8d01c809fff1b0b41440
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/guessit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/guessit/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/guessit/default.nix b/pkgs/development/python-modules/guessit/default.nix
-index 824cb8f1ae5a..bcc7895c065f 100644
+index bcc7895c065f..94b68a982225 100644
 --- a/pkgs/development/python-modules/guessit/default.nix
 +++ b/pkgs/development/python-modules/guessit/default.nix
-@@ -15,12 +15,12 @@
+@@ -27,9 +27,17 @@ buildPythonPackage rec {
+     rebulk
+     babelfish
+     python-dateutil
+-  ] ++ lib.optionals (pythonOlder "3.9") [ importlib-resources ];
++  ] ++ lib.optionals (pythonOlder "3.9") [
++   importlib-resources
++ ];
  
- buildPythonPackage rec {
-   pname = "guessit";
--  version = "3.5.0";
-+  version = "3.7.1";
-   format = "setuptools";
+-  nativeCheckInputs = [ py pytestCheckHook pytest-mock pytest-benchmark pyyaml ];
++  nativeCheckInputs = [
++    py
++    pytestCheckHook
++    pytest-mock
++    pytest-benchmark
++    pyyaml
++  ];
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-eiaeOlfMBz5htWJZiT6rPFwC0a2Ky8iuLnjF6DnxELw=";
-+    hash = "sha256-LBjZgu5tsw211ZVXrdAySitJvzlAp1KUdRBjKitYo8E=";
-   };
+   pytestFlagsArray = [ "--benchmark-disable" ];
  
-   propagatedBuildInputs = [
