@@ -1,38 +1,44 @@
-From: "kmarker1101" <kmarker1101@users.noreply.github.com>
+From: "Kevin" <kmarker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mitscheme: 11.2 -> 12.1
-Date: Fri, 03 Mar 2023 21:50:51 +0000
-Message-ID: <219414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mitscheme:11.2 -> 12.1 https://www.gnu.org/software/mit-scheme/release.html
+Date: Fri, 03 Mar 2023 21:50:52 +0000
+Message-ID: <219414.patch.8e95f0ac6059@nixpkgs.nixlore.dev>
+In-Reply-To: <219414@nixpkgs.nixlore.dev>
+References: <219414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219414/commits/8e95f0ac605955a686b79250963f6a3085da2e11
 X-GitHub-Login: kmarker1101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219414
-base-commit: d16c79b22de3e5de4fde3342dae29876208ab766
+ pkgs/development/compilers/mit-scheme/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/mit-scheme/default.nix b/pkgs/development/compilers/mit-scheme/default.nix
+index 3d62434a57cf..ea5d15489863 100644
+--- a/pkgs/development/compilers/mit-scheme/default.nix
++++ b/pkgs/development/compilers/mit-scheme/default.nix
+@@ -14,7 +14,7 @@
+ }:
+ 
+ let
+-  version = "11.2";
++  version = "12.1";
+   bootstrapFromC = ! ((stdenv.isLinux && stdenv.isAarch64) || stdenv.isx86_64);
+ 
+   arch = if stdenv.isLinux && stdenv.isAarch64 then
+@@ -34,10 +34,10 @@ stdenv.mkDerivation {
+     if stdenv.isLinux && stdenv.isAarch64
+     then fetchurl {
+       url = "mirror://gnu/mit-scheme/stable.pkg/${version}/mit-scheme-${version}-aarch64le.tar.gz";
+-      sha256 = "11maixldk20wqb5js5p4imq221zz9nf27649v9pqkdf8fv7rnrs9";
++      sha256 = "12ra9bc93x8g07impbd8jr6djjzwpb9qvh9zhxvvrba3332zx3vh";
+   } else fetchurl {
+       url = "mirror://gnu/mit-scheme/stable.pkg/${version}/mit-scheme-${version}-x86-64.tar.gz";
+-      sha256 = "17822hs9y07vcviv2af17p3va7qh79dird49nj50bwi9rz64ia3w";
++      sha256 = "035f92vni0vqmgj9hq2i7vwasz7crx52wll4823vhfkm1qdv5ywc";
+     };
+ 
+   buildInputs = [ ncurses ] ++ lib.optionals enableX11 [ libX11 ];
