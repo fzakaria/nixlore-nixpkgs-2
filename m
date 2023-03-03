@@ -1,33 +1,34 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.invoke: 1.7.3 -> 2.0.0
-Date: Fri, 03 Mar 2023 13:50:21 +0000
-Message-ID: <219359.patch.dcfcb828975f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.textual: fix build
+Date: Fri, 03 Mar 2023 13:50:22 +0000
+Message-ID: <219359.patch.45f34e6d442e@nixpkgs.nixlore.dev>
 In-Reply-To: <219359@nixpkgs.nixlore.dev>
 References: <219359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219359/commits/dcfcb828975f1a6dc5e9071580fc7a056a034933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219359/commits/45f34e6d442e48ed2344aca42e92e93c19829f98
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/pyinvoke/invoke/releases/tag/2.0.0
-Diff: https://github.com/pyinvoke/invoke/compare/1.7.3...2.0.0
 ---
- pkgs/development/python-modules/invoke/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/textual/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/invoke/default.nix b/pkgs/development/python-modules/invoke/default.nix
-index 3b154063404f..d46e8ee38e5e 100644
---- a/pkgs/development/python-modules/invoke/default.nix
-+++ b/pkgs/development/python-modules/invoke/default.nix
-@@ -28,6 +28,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
+index e983b4e56d10..c7b94c49947b 100644
+--- a/pkgs/development/python-modules/textual/default.nix
++++ b/pkgs/development/python-modules/textual/default.nix
+@@ -65,11 +65,6 @@ buildPythonPackage rec {
+     time-machine
+   ];
  
-   meta = with lib; {
-     description = "Pythonic task execution";
-+    changelog = "https://github.com/pyinvoke/invoke/releases/tag/${version}";
-+    downloadPage = "https://github.com/pyinvoke/invoke";
-     homepage = "https://www.pyinvoke.org/";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ ];
+-  disabledTestPaths = [
+-    # snapshot tests require syrupy<4
+-    "tests/snapshot_tests/test_snapshots.py"
+-  ];
+-
+   pythonImportsCheck = [
+     "textual"
+   ];
