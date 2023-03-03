@@ -1,15 +1,26 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_[staging]_ffmpeg:_ffmpeg=5F4_=E2=86=92_ffmpeg?= =?utf-8?q?=5F5?=
-Date: Fri, 03 Mar 2023 18:46:22 +0000
-Message-ID: <218309.c1453953341@nixpkgs.nixlore.dev>
-In-Reply-To: <218309@nixpkgs.nixlore.dev>
-References: <218309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
+Date: Fri, 03 Mar 2023 18:47:00 +0000
+Message-ID: <218265.rc1124886367@nixpkgs.nixlore.dev>
+In-Reply-To: <218265.rc1123973163@nixpkgs.nixlore.dev>
+References: <218265@nixpkgs.nixlore.dev> <218265.rc1123973163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218309#issuecomment-1453953341
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1124886367
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please pull https://github.com/Atemu/nixpkgs/tree/ffmpeg_5
+> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+> @@ -30,7 +32,27 @@
+>  }:
+>  
+>  let
+> -  inherit (cudaPackages) cudatoolkit cudaFlags cudnn nccl;
+> +  originalStdenv = stdenv;
+> +in
+> +let
+> +  # Tensorflow looks at many toolchain-related variables which may diverge.
+
+Fair enough, either way seems totally acceptable imho
