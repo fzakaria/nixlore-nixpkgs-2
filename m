@@ -1,17 +1,16 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotcut: 21.09.20 -> 22.12.21
-Date: Fri, 03 Mar 2023 23:08:26 +0000
-Message-ID: <219398.r1324728165@nixpkgs.nixlore.dev>
-In-Reply-To: <219398@nixpkgs.nixlore.dev>
-References: <219398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octoprint: 1.8.6 -> 1.8.7
+Date: Fri, 03 Mar 2023 23:10:47 +0000
+Message-ID: <219347.c1454247411@nixpkgs.nixlore.dev>
+In-Reply-To: <219347@nixpkgs.nixlore.dev>
+References: <219347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219398#pullrequestreview-1324728165
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219347#issuecomment-1454247411
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks for your work! Please see my requested change so Help->About shows the correct version.
+Thanks.
+I guess this update can still be merged, right?
