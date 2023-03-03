@@ -1,15 +1,15 @@
-From: "lvitaly" <lvitaly@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_Coursier_2.1.0-M7_=E2=86=92_2.1.0-RC6?=
-Date: Fri, 03 Mar 2023 19:44:58 +0000
-Message-ID: <218492.closed.1677872698@nixpkgs.nixlore.dev>
-In-Reply-To: <218492@nixpkgs.nixlore.dev>
-References: <218492@nixpkgs.nixlore.dev>
+Subject: Re: current system in binfmt.emulatedSystems breaks with Too many levels of symbolic links
+Date: Fri, 03 Mar 2023 20:05:27 +0000
+Message-ID: <218465.c1454067001@nixpkgs.nixlore.dev>
+In-Reply-To: <218465@nixpkgs.nixlore.dev>
+References: <218465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218492
-X-GitHub-Login: lvitaly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218465#issuecomment-1454067001
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+the way to fix this would be to use `type = types.listOf (types.enum [ ... ]);` but it would have to be kept up to date manually
