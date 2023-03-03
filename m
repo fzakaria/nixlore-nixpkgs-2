@@ -1,19 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubo: 0.17.0 -> 0.18.1
-Date: Wed, 01 Mar 2023 01:02:41 +0000
-Message-ID: <212503.r1318888080@nixpkgs.nixlore.dev>
-In-Reply-To: <212503@nixpkgs.nixlore.dev>
-References: <212503@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: can't enable `connman`+`wpa_supplicant` due to missing `/etc/wpa_supplicant.conf`
+Date: Fri, 03 Mar 2023 10:17:28 +0000
+Message-ID: <212347.c1453292896@nixpkgs.nixlore.dev>
+In-Reply-To: <212347@nixpkgs.nixlore.dev>
+References: <212347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212503#pullrequestreview-1318888080
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212347#issuecomment-1453292896
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Do this help the issue https://github.com/NixOS/nixpkgs/issues/199753?
 
-Build, ran, works, NixOS x86_64
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+P.S.: I would like to maintain connman.
