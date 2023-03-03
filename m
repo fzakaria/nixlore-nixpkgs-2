@@ -1,37 +1,20 @@
-From: "figsoda" <figsoda@pm.me>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atuin: fix build on darwin
-Date: Fri, 03 Mar 2023 21:39:53 +0000
-Message-ID: <219412.patch.18ac4c095e18@nixpkgs.nixlore.dev>
-In-Reply-To: <219412@nixpkgs.nixlore.dev>
-References: <219412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writers.writeNginxConfig: use crossplane to test the output
+Date: Fri, 03 Mar 2023 21:42:52 +0000
+Message-ID: <219247.c1454165207@nixpkgs.nixlore.dev>
+In-Reply-To: <219247@nixpkgs.nixlore.dev>
+References: <219247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219412/commits/18ac4c095e180806dfebb880e1974a630c50797e
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219247#issuecomment-1454165207
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xvfb-run is not available on darwin
----
- pkgs/tools/misc/atuin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I see that the line where the error occurs at is:
+```
+proxy_pass ;;;;
+```
 
-diff --git a/pkgs/tools/misc/atuin/default.nix b/pkgs/tools/misc/atuin/default.nix
-index 9d5a9fc92704..a1f7df1d4597 100644
---- a/pkgs/tools/misc/atuin/default.nix
-+++ b/pkgs/tools/misc/atuin/default.nix
-@@ -34,11 +34,11 @@ rustPlatform.buildRustPackage rec {
-       --zsh <($out/bin/atuin gen-completions -s zsh)
-   '';
- 
--  nativeCheckInputs = [
-+  nativeCheckInputs = lib.optionals xvfb-run.meta.available [
-     xvfb-run
-   ];
- 
--  checkPhase = ''
-+  checkPhase = lib.optionalString xvfb-run.meta.available ''
-     runHook preCheck
-     xvfb-run cargo test
-     runHook postCheck
+I looked at the documentation for the [proxy module's `proxy_pass`](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) command and it looks like it requires an argument so we just need to change it.
