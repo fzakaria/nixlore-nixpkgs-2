@@ -1,50 +1,19 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octoprint: 1.8.6 -> 1.8.7
-Date: Fri, 03 Mar 2023 12:17:35 +0000
-Message-ID: <219347.patch.ae00f6e42e90@nixpkgs.nixlore.dev>
-In-Reply-To: <219347@nixpkgs.nixlore.dev>
-References: <219347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gojq: 0.12.11 -> 0.12.12
+Date: Fri, 03 Mar 2023 12:20:10 +0000
+Message-ID: <219255.c1453451937@nixpkgs.nixlore.dev>
+In-Reply-To: <219255@nixpkgs.nixlore.dev>
+References: <219255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219347/commits/ae00f6e42e90b8e99b401a5373d2b4ffcccf71f9
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219255#issuecomment-1453451937
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/OctoPrint/OctoPrint/releases/tag/1.8.7
+Result of `nixpkgs-review pr 219255` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- pkgs/applications/misc/octoprint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+  1 package built:
 
-diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
-index 4ca54221c2fc..c1a4f6aec922 100644
---- a/pkgs/applications/misc/octoprint/default.nix
-+++ b/pkgs/applications/misc/octoprint/default.nix
-@@ -16,7 +16,7 @@ let
-     packageOverrides = lib.foldr lib.composeExtensions (self: super: { }) (
-       [
-         (
--          # with version 3 of flask-limiter octoprint 1.8.6 fails to start with
-+          # with version 3 of flask-limiter octoprint 1.8.7 fails to start with
-           #  TypeError: Limiter.__init__() got multiple values for argument 'key_func'
-           self: super: {
-             flask-limiter = super.flask-limiter.overridePythonAttrs (oldAttrs: rec {
-@@ -105,13 +105,13 @@ let
-           self: super: {
-             octoprint = self.buildPythonPackage rec {
-               pname = "OctoPrint";
--              version = "1.8.6";
-+              version = "1.8.7";
- 
-               src = fetchFromGitHub {
-                 owner = "OctoPrint";
-                 repo = "OctoPrint";
-                 rev = version;
--                hash = "sha256-DCUesPy4/g7DYN/9CDRvwAWHcv4dFsF+gsysg5UWThQ=";
-+                hash = "sha256-g4PYB9YbkX0almRPgMFlb8D633Y5fc3H+Boa541suqc=";
-               };
- 
-               propagatedBuildInputs = with self; [
+- gojq
