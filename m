@@ -1,63 +1,44 @@
 From: "Charles Duffy" <charles@dyfis.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pcsc-safenet: switch from fetchurl to fetchzip
-Date: Fri, 03 Mar 2023 18:49:44 +0000
-Message-ID: <219388.patch.aed907112c71@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pcsc-safenet: add comments documenting library symlink munging
+Date: Fri, 03 Mar 2023 18:49:45 +0000
+Message-ID: <219388.patch.8b5a5c29f7ed@nixpkgs.nixlore.dev>
 In-Reply-To: <219388@nixpkgs.nixlore.dev>
 References: <219388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219388/commits/aed907112c7108a25ff9a7bb9a29e9205217ae64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219388/commits/8b5a5c29f7ed0ab739b8581518ba9aabd2b74ffd
 X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/pcsc-safenet/default.nix | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ pkgs/tools/security/pcsc-safenet/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/tools/security/pcsc-safenet/default.nix b/pkgs/tools/security/pcsc-safenet/default.nix
-index be86f9cd643d..c424dfb32667 100644
+index c424dfb32667..2fcbd302e8cc 100644
 --- a/pkgs/tools/security/pcsc-safenet/default.nix
 +++ b/pkgs/tools/security/pcsc-safenet/default.nix
-@@ -1,7 +1,7 @@
- { stdenv
- , lib
- , runCommand
--, fetchurl
-+, fetchzip
- , autoPatchelfHook
- , dpkg
- , gtk3
-@@ -14,24 +14,22 @@ stdenv.mkDerivation rec {
-   pname = "pcsc-safenet";
-   version = "10.8.28";
+@@ -57,15 +57,17 @@ stdenv.mkDerivation rec {
+     mkdir "$out"
+     cp -r ./* "$out/"
  
-+  debName = "Installation/Standard/Ubuntu-2004/safenetauthenticationclient_${version}_amd64.deb";
-+
-   # extract debian package from larger zip file
--  src = runCommand "sac.deb" {
--    zipSrc = let
-+  src =
-+    let
-       versionWithUnderscores = builtins.replaceStrings ["."] ["_"] version;
--    in fetchurl {
-+    in fetchzip {
-       url = "https://www.digicert.com/StaticFiles/SAC_${versionWithUnderscores}_GA_Build.zip";
--      hash = "sha256-bh+TB7ZGDMh9G4lcPtv7mc0XeGhmCfMMqrlqtyGIIaA=";
-+      hash = "sha256-7XWj3T9/KnmgQ05urOJV6dqgkAS/A2G7efnqjQO2ing=";
-     };
--    debName = "SAC ${version} GA Build/Installation/Standard/Ubuntu-2004/safenetauthenticationclient_${version}_amd64.deb";
--  } ''
--    ${unzip}/bin/unzip -p "$zipSrc" "$debName" >"$out"
--  '';
++    # for each library like libfoo.so.1.2.3, create symlinks to it from libfoo.so, libfoo.so.1, libfoo.so.1.2
+     (
+       cd "$out/lib/" || exit
+-      for f in *.so.*.*.*; do
+-        ln -sf "$f" "''${f%.*}" || exit
+-        ln -sf "$f" "''${f%.*.*}" || exit
+-        ln -sf "$f" "''${f%.*.*.*}" || exit
++      for f in *.so.*.*.*; do                # find library names with three-layer suffixes
++        ln -sf "$f" "''${f%.*}" || exit      # strip only one suffix layer
++        ln -sf "$f" "''${f%.*.*}" || exit    # strip two suffix layers
++        ln -sf "$f" "''${f%.*.*.*}" || exit  # strip all three suffix layers
+       done
+     ) || exit
  
-   dontBuild = true;
-   dontConfigure = true;
- 
-   unpackPhase = ''
--    dpkg-deb -x $src .
-+    dpkg-deb -x "$src/$debName" .
-   '';
- 
-   buildInputs = [
++    # when library links are missing in pcsc/drivers, create them
+     (
+       cd "$out/pcsc/drivers" || exit
+       for f in *; do
