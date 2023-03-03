@@ -1,15 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust, firefox, spidermonkey: cleanup
-Date: Fri, 03 Mar 2023 14:23:20 +0000
-Message-ID: <219011.merged.1677853400@nixpkgs.nixlore.dev>
-In-Reply-To: <219011@nixpkgs.nixlore.dev>
-References: <219011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-stack: init at 0.10.12
+Date: Fri, 03 Mar 2023 14:41:05 +0000
+Message-ID: <218928.rc1124549045@nixpkgs.nixlore.dev>
+In-Reply-To: <218928.patch.4389e5f7237d@nixpkgs.nixlore.dev>
+References: <218928@nixpkgs.nixlore.dev> <218928.patch.4389e5f7237d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219011
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218928#discussion_r1124549045
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b44213aac1289bc3fe92065574a588d44a764a99.
+> diff --git a/pkgs/applications/version-management/git-stack/default.nix b/pkgs/applications/version-management/git-stack/default.nix
+> @@ -0,0 +1,40 @@
+> +{ lib
+> +, rustPlatform
+> +, fetchFromGitHub
+> +, stdenv
+> +, Security
+> +, testers
+> +, git-stack
+> +}:
+
+```suggestion
+}:
+
+```
