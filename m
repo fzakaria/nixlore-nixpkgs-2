@@ -1,31 +1,27 @@
-From: "Ivan Trubach" <mr.trubach@icloud.com>
+From: "sir4ur0n" <sir4ur0n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/iso-image: s/efi/EFI in documentation
-Date: Fri, 03 Mar 2023 13:00:00 +0000
-Message-ID: <219351.patch.905be9f8c5d0@nixpkgs.nixlore.dev>
-In-Reply-To: <219351@nixpkgs.nixlore.dev>
-References: <219351@nixpkgs.nixlore.dev>
+Subject: `nixosTest`: How to get `stdout`/`stderr` as they come during a `execute` or `succeed`?
+Date: Fri, 03 Mar 2023 13:11:19 +0000
+Message-ID: <219352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219351/commits/905be9f8c5d0bcc95dbd26f9d5a53f61c48d9798
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219352
+X-GitHub-Login: sir4ur0n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/installer/cd-dvd/iso-image.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I have started using `nixosTest` (which is great!) for integration tests in a project, and so far I have not found a way to print the `stdout/stderr` as they come while using `execute` or `succeed`. Printing `stdout` once the command is done is not good enough.
 
-diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index 0245a522f7e1..8fa070b03db3 100644
---- a/nixos/modules/installer/cd-dvd/iso-image.nix
-+++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -545,7 +545,7 @@ in
-     isoImage.makeEfiBootable = mkOption {
-       default = false;
-       description = lib.mdDoc ''
--        Whether the ISO image should be an efi-bootable volume.
-+        Whether the ISO image should be an EFI-bootable volume.
-       '';
-     };
- 
+My use case:
+* the integration tests can take time to run (tens of minutes).
+* there is no way to know if a test is stuck because nothing is printing until it's done
+* even then, there is no way to see what time was spent where, as everything is printed at the end
+
+Is this possible?
+* If not, is it possible to support this use case?
+* If yes, can we please document it in https://nixos.org/manual/nixos/stable/index.html#sec-nixos-tests?
+
+cc @roberth who seemed active on `nixosTest` issues in the past :sweat_smile:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/219352
