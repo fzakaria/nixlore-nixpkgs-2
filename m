@@ -1,40 +1,33 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openai-full: create variant that includes optional deps
-Date: Fri, 03 Mar 2023 09:23:15 +0000
-Message-ID: <219324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openai-full: create variant that includes optional deps
+Date: Fri, 03 Mar 2023 09:23:16 +0000
+Message-ID: <219324.patch.1bf8d63f8fe9@nixpkgs.nixlore.dev>
+In-Reply-To: <219324@nixpkgs.nixlore.dev>
+References: <219324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219324/commits/1bf8d63f8fe9b48225ed58a561b991bc4ba00398
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Creates a `-full` variant of the `openai` package that includes all optional dependencies.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219324
-base-commit: c9f7c4726097d3099cf259bfc2151584a3892d96
+ pkgs/top-level/all-packages.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index da31cb1c716a..60ca6594a46b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18424,6 +18424,10 @@ with pkgs;
+ 
+   openai = with python3Packages; toPythonApplication openai;
+ 
++  openai-full = with python3Packages; toPythonApplication (openai.override {
++   withOptionalDependencies = true;
++  });
++
+   openai-whisper = with python3.pkgs; toPythonApplication openai-whisper;
+ 
+   openai-whisper-cpp = callPackage ../tools/audio/openai-whisper-cpp {
