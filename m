@@ -1,46 +1,51 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] root: remove -lgcc from NIX_LDFLAGS
-Date: Fri, 03 Mar 2023 22:38:23 +0000
-Message-ID: <219425.patch.ac62a206b79e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] bobcat: remove -lgcc from NIX_LDFLAGS
+Date: Fri, 03 Mar 2023 22:38:24 +0000
+Message-ID: <219425.patch.3cbc5144cce6@nixpkgs.nixlore.dev>
 In-Reply-To: <219425@nixpkgs.nixlore.dev>
 References: <219425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219425/commits/ac62a206b79eee171cfcf85d209ae4e35694b70f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219425/commits/3cbc5144cce6e783216f441d472050525d88ded8
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/misc/root/default.nix | 3 ---
- pkgs/top-level/all-packages.nix                 | 2 --
- 2 files changed, 5 deletions(-)
+ pkgs/development/libraries/bobcat/default.nix | 4 ----
+ pkgs/top-level/all-packages.nix               | 6 +-----
+ 2 files changed, 1 insertion(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
-index cfda819a42ca..5c4d666f3d1e 100644
---- a/pkgs/applications/science/misc/root/default.nix
-+++ b/pkgs/applications/science/misc/root/default.nix
-@@ -207,9 +207,6 @@ stdenv.mkDerivation rec {
-     "-Druntime_cxxmodules=OFF"
-   ];
+diff --git a/pkgs/development/libraries/bobcat/default.nix b/pkgs/development/libraries/bobcat/default.nix
+index 47fc87af143b..3047cf539ceb 100644
+--- a/pkgs/development/libraries/bobcat/default.nix
++++ b/pkgs/development/libraries/bobcat/default.nix
+@@ -26,10 +26,6 @@ stdenv.mkDerivation rec {
+     patchShebangs .
+   '';
  
+-  # have to link to static gcc lib on aarch64-linux explicitly
 -  # https://github.com/NixOS/nixpkgs/issues/201254
--  NIX_LDFLAGS = lib.optionalString (stdenv.isLinux && stdenv.isAarch64 && stdenv.cc.isGNU) "-lgcc";
+-  NIX_LDFLAGS = lib.optionalString (with stdenv.targetPlatform; isAarch64 && isLinux) "-lgcc";
 -
-   # Workaround the xrootd runpath bug #169677 by prefixing [DY]LD_LIBRARY_PATH with ${lib.makeLibraryPath xrootd}.
-   # TODO: Remove the [DY]LDLIBRARY_PATH prefix for xrootd when #200830 get merged.
-   postInstall = ''
+   buildPhase = ''
+     ./build libraries all
+     ./build man
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index caee689f2e0d..b1e43073a99a 100644
+index b1e43073a99a..e3ad3a1a3e0e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -37522,8 +37522,6 @@ with pkgs;
-   root = callPackage ../applications/science/misc/root {
-     python = python3;
-     inherit (darwin.apple_sdk.frameworks) Cocoa CoreSymbolication OpenGL;
+@@ -19255,11 +19255,7 @@ with pkgs;
+     else callPackage ../os-specific/linux/bionic-prebuilt { };
+ 
+ 
+-  bobcat = callPackage ../development/libraries/bobcat {
+-    # C++20 is required, aarch64-linux has gcc 9 by default
 -    # https://github.com/NixOS/nixpkgs/issues/201254
 -    stdenv = if stdenv.isLinux && stdenv.isAarch64 && stdenv.cc.isGNU then gcc12Stdenv else stdenv;
-   };
+-  };
++  bobcat = callPackage ../development/libraries/bobcat { };
  
-   root5 = lowPrio (callPackage ../applications/science/misc/root/5.nix {
+   boehmgc = callPackage ../development/libraries/boehm-gc { };
+ 
