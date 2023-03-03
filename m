@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regreet: init at unstable-2023-02-27
-Date: Fri, 03 Mar 2023 01:48:51 +0000
-Message-ID: <219252.c1452818666@nixpkgs.nixlore.dev>
-In-Reply-To: <219252@nixpkgs.nixlore.dev>
-References: <219252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gojq: 0.12.11 -> 0.12.12
+Date: Fri, 03 Mar 2023 01:56:51 +0000
+Message-ID: <219255.r1322997101@nixpkgs.nixlore.dev>
+In-Reply-To: <219255@nixpkgs.nixlore.dev>
+References: <219255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219252#issuecomment-1452818666
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219255#pullrequestreview-1322997101
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/regreet-package/25977/2
+Reviewed-by: aaronjheng <aaronjheng@users.noreply.github.com>
