@@ -1,38 +1,44 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yt-dlp: 2023.2.17 -> 2023.3.3
-Date: Fri, 03 Mar 2023 23:54:42 +0000
-Message-ID: <219430.patch.6b9e53d5da19@nixpkgs.nixlore.dev>
-In-Reply-To: <219430@nixpkgs.nixlore.dev>
-References: <219430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] darwin.apple_sdk_11_0.clang{12-15}Stdenv: init
+Date: Fri, 03 Mar 2023 23:56:18 +0000
+Message-ID: <219431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219430/commits/6b9e53d5da193cadc93561c75e34cfe4fef0614f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219431
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/yt-dlp/yt-dlp/releases/tag/2023.03.03
-(cherry picked from commit 7a368839a2893a6841856595b365a7b622c8764d)
----
- pkgs/tools/misc/yt-dlp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-index 09771083f1c4..3442c1987caa 100644
---- a/pkgs/tools/misc/yt-dlp/default.nix
-+++ b/pkgs/tools/misc/yt-dlp/default.nix
-@@ -20,11 +20,11 @@ buildPythonPackage rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2023.2.17";
-+  version = "2023.3.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-mvkt5e/8GTvbUSFtnr8oh02WGA0gL651Kw2fKmM4Dzo=";
-+    sha256 = "sha256-d/017Y9ZtYDP9RYbE9137pklYZpzVTt8A+srCt6nH7c=";
-   };
- 
-   propagatedBuildInputs = [ brotli certifi mutagen pycryptodomex websockets ];
+There currently isn't a clean way to use different Clang `stdenv`s with `darwin.apple_sdk_11_0` on `x86_64-darwin` system.
+
+This PR adds `darwin.apple_sdk_11_0.clang{12-15}Stdenv` (all Clang versions above the current default), and demonstrates the use of `darwin.apple_sdk_11_0.clang14Stdenv` with a package that requires it to build on Darwin systems.
+
+(This PR supersedes #215059.)
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219431
+base-commit: e3184a5b7f6ea1441c9228cb7010073ec9595e3c
