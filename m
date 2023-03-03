@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] naev: 0.5.0 -> 0.10.4
-Date: Fri, 03 Mar 2023 17:30:44 +0000
-Message-ID: <217863.r1324343136@nixpkgs.nixlore.dev>
-In-Reply-To: <217863@nixpkgs.nixlore.dev>
-References: <217863@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_coqPackages.mathcomp-analysis:_0.5.3_=E2=86=92_?= =?utf-8?q?0.6.0?=
+Date: Fri, 03 Mar 2023 17:38:40 +0000
+Message-ID: <217810.c1453873915@nixpkgs.nixlore.dev>
+In-Reply-To: <217810@nixpkgs.nixlore.dev>
+References: <217810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217863#pullrequestreview-1324343136
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217810#issuecomment-1453873915
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> I’ve just updated the PR. Tests went through.
+
+:+1: let's merge.
