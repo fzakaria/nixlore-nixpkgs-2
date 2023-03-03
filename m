@@ -1,19 +1,20 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Build Electron from source
-Date: Wed, 01 Mar 2023 10:45:38 +0000
-Message-ID: <207766.c1449852024@nixpkgs.nixlore.dev>
-In-Reply-To: <207766@nixpkgs.nixlore.dev>
-References: <207766@nixpkgs.nixlore.dev>
+Subject: Re: Androidenv is missing cmdline-tools
+Date: Fri, 03 Mar 2023 16:03:27 +0000
+Message-ID: <208047.c1453752232@nixpkgs.nixlore.dev>
+In-Reply-To: <208047@nixpkgs.nixlore.dev>
+References: <208047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207766#issuecomment-1449852024
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208047#issuecomment-1453752232
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That probably takes to long to build.
+Finally I merged most of the code inside this branch, so it's time to close this issue. Some more work that comes to my mind:
 
-I have tinkered with gclient in the past to make it do shallow clones, which reduced the initial sync time to less than ten minutes with a gigabit downlink.
+ - Use dependencies of each package in the XML files to automatically add dependencies of a package. It needs a refactor.
+ - The way we handle ndk-bundle here needs to be reviewed.
 
-This would have to be re-packed into a tar.xz though because the output exceeds Hydra size limits otherwise. We had this with qtwebengine in the past.
+Maybe I'll spend some time in the future on them, but I don't have any plan to do so. In the end, especial thanks to @numinit, @Artturin , @SuperSandro2000.
