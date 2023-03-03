@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lens: add aarch64-darwin support
-Date: Thu, 02 Mar 2023 22:30:50 +0000
-Message-ID: <205348.merged.1677796250@nixpkgs.nixlore.dev>
-In-Reply-To: <205348@nixpkgs.nixlore.dev>
-References: <205348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stgit: 1.5 -> 2.3.0
+Date: Fri, 03 Mar 2023 14:46:34 +0000
+Message-ID: <205220.c1453638255@nixpkgs.nixlore.dev>
+In-Reply-To: <205220@nixpkgs.nixlore.dev>
+References: <205220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205348
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205220#issuecomment-1453638255
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0e0383744d76da7c3b9a01f5d835df2130ff6ab.
+Still needs rebase.
