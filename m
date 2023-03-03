@@ -1,39 +1,44 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arti: 1.1.1 -> 1.1.2
-Date: Fri, 03 Mar 2023 08:15:42 +0000
-Message-ID: <219317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arti: 1.1.1 -> 1.1.2
+Date: Fri, 03 Mar 2023 08:15:43 +0000
+Message-ID: <219317.patch.72d6373df732@nixpkgs.nixlore.dev>
+In-Reply-To: <219317@nixpkgs.nixlore.dev>
+References: <219317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219317/commits/72d6373df73214ffe0a6286434655ec136e1f5b7
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://blog.torproject.org/arti_112_released/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219317
-base-commit: f055ce8af7685710ce18c77387c10a9e21ae7206
+ pkgs/tools/security/arti/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/arti/default.nix b/pkgs/tools/security/arti/default.nix
+index 8180f9013df8..8dc9a0708751 100644
+--- a/pkgs/tools/security/arti/default.nix
++++ b/pkgs/tools/security/arti/default.nix
+@@ -10,7 +10,7 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "arti";
+-  version = "1.1.1";
++  version = "1.1.2";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.torproject.org";
+@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage rec {
+     owner = "core";
+     repo = "arti";
+     rev = "arti-v${version}";
+-    sha256 = "sha256-A5enH7JqnLZ9Tte+FMpMVqq1g1JveYJbzH1Qum5In5E=";
++    sha256 = "sha256-mBs/euuIcVU9ETzfgirg2K/l+sV0OCyyfduvHR5vvek=";
+   };
+ 
+-  cargoHash = "sha256-LVc7CgRS57p7TUaTo8L94YArYC7eI0wegzNMcTiJrEg=";
++  cargoHash = "sha256-OgoYWHMgHVkjyRKr0w3hPNfFpN3VmrkVohiaQclIiA0=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
+ 
