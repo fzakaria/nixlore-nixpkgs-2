@@ -1,28 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uptime-kuma: 1.20.0 -> 1.21.2
-Date: Fri, 03 Mar 2023 21:07:52 +0000
-Message-ID: <218483.rc1125011120@nixpkgs.nixlore.dev>
-In-Reply-To: <218483.patch.2b8d42a720c0@nixpkgs.nixlore.dev>
-References: <218483@nixpkgs.nixlore.dev> <218483.patch.2b8d42a720c0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valent: init at unstable-2023-03-02
+Date: Fri, 03 Mar 2023 21:14:35 +0000
+Message-ID: <218401.rc1125016253@nixpkgs.nixlore.dev>
+In-Reply-To: <218401.patch.9acd60aa46f2@nixpkgs.nixlore.dev>
+References: <218401@nixpkgs.nixlore.dev> <218401.patch.9acd60aa46f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218483#discussion_r1125011120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218401#discussion_r1125016253
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/uptime-kuma/default.nix b/pkgs/servers/monitoring/uptime-kuma/default.nix
-> @@ -38,6 +38,7 @@ buildNpmPackage rec {
->    meta = with lib; {
->      description = "A fancy self-hosted monitoring tool";
->      homepage = "https://github.com/louislam/uptime-kuma";
-> +    changelog = "https://github.com/louislam/uptime-kuma/releases/tag/${version}";
->      license = licenses.mit;
->      maintainers = with maintainers; [ julienmalka ];
+> diff --git a/pkgs/applications/misc/valent/default.nix b/pkgs/applications/misc/valent/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  pname = "valent";
+> +  version = "unstable-2023-02-27";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "andyholmes";
+> +    repo = "valent";
+> +    rev = "e35147fd334b9dc5e3ae71f5943fd94286611a4a";
+> +    fetchSubmodules = true;
 
-```suggestion
-    maintainers = with maintainers; [ julienmalka ];
-    # FileNotFoundError: [Errno 2] No such file or directory: 'xcrun'
-    broken = stdenv.isDarwin;
-```
+Why not package https://gitlab.gnome.org/GNOME/libgnome-volume-control ?
