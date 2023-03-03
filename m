@@ -1,27 +1,33 @@
-From: "Hofer-Julian" <Hofer-Julian@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable dataframe support in nushell
-Date: Fri, 03 Mar 2023 11:50:51 +0000
-Message-ID: <210646.c1453416620@nixpkgs.nixlore.dev>
-In-Reply-To: <210646@nixpkgs.nixlore.dev>
-References: <210646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discordo: init at unstable-2023-04-07
+Date: Fri, 03 Mar 2023 14:08:12 +0000
+Message-ID: <210667.r1323866840@nixpkgs.nixlore.dev>
+In-Reply-To: <210667@nixpkgs.nixlore.dev>
+References: <210667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210646#issuecomment-1453416620
-X-GitHub-Login: Hofer-Julian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210667#pullrequestreview-1323866840
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 
+Approved.
 
+Looks good on darwin, too. This commit is now a month behind upstream.
 
+Result of `nixpkgs-review pr 210667` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-> The release note says:
-> 
-> > Nu's dataframe support is extensive, impressive, and very useful to users who rely on it. However, it comes at a high cost in terms of compile time, binary size, and complexity. Starting with version 0.72, dataframe commands are no longer included in the release binaries published on GitHub or the default binaries published via package managers (like Homebrew, winget, Scoop). As a result of this change, the main Nu executable is now about 50% smaller.
-> 
-> This sounds sensible to me, and following the same way as other package managers would make some sense (I'd be surprised if a package works differently between some package managers). But this isn't a strong opinion, if you believe it's an acceptable trade-off, feel free to add it.
+  1 package built:
 
-From a user perspective, I would expect that the default would indeed exclude dataframes.
-However, ideally there would be an easy way to opt into dataframes.
-I am not familiar enough with Nix to know if there is a good way to do this, or if there should be a second package `nushell-df`.
+- discordo
+
+---
+
+Result of `nixpkgs-review pr 210667` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- discordo
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
