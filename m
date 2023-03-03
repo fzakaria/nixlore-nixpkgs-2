@@ -1,18 +1,16 @@
-From: "linyinfeng" <linyinfeng@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {ibus,fcitx5}-rime: support user provided RIME data packages
-Date: Fri, 03 Mar 2023 14:18:32 +0000
-Message-ID: <219315.c1453600182@nixpkgs.nixlore.dev>
-In-Reply-To: <219315@nixpkgs.nixlore.dev>
-References: <219315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stayrtr: 0.4.0 -> 0.5.0
+Date: Fri, 03 Mar 2023 14:19:31 +0000
+Message-ID: <219331.c1453601442@nixpkgs.nixlore.dev>
+In-Reply-To: <219331@nixpkgs.nixlore.dev>
+References: <219331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219315#issuecomment-1453600182
-X-GitHub-Login: linyinfeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219331#issuecomment-1453601442
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with ibus on GNOME and fcitx5 on KDE using this flake.
-<https://gist.github.com/linyinfeng/fad9e88e02c36197ba82a373758ff258>
-
-Currently, `rime-ice` and `rime-data` have overlap files and cannot be used together, so I tried to package some fine-grained RIME packages in [my nur-packages repository](https://github.com/linyinfeng/nur-packages) for testing.
+LGTM.
+There is also #219055.
