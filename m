@@ -1,15 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python-updates - major updates - 2023-02-27
-Date: Fri, 03 Mar 2023 23:38:26 +0000
-Message-ID: <218614.merged.1677886706@nixpkgs.nixlore.dev>
-In-Reply-To: <218614@nixpkgs.nixlore.dev>
-References: <218614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.markdown2: 2.4.3 -> 2.4.8
+Date: Fri, 03 Mar 2023 23:51:22 +0000
+Message-ID: <218969.c1454274496@nixpkgs.nixlore.dev>
+In-Reply-To: <218969@nixpkgs.nixlore.dev>
+References: <218969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218969#issuecomment-1454274496
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3e3c94bc4afbfb23b1a4f7e72452d751bb8d2115.
+> Was already in #218614.
+
+Sorry about messing up with the large PR.
+Now I wonder if I should target branch `python-updates` every time for python.
