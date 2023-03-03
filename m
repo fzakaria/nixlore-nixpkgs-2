@@ -1,27 +1,17 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 22.11 GUI install on Pinebook Pro fails due to read-only efivarfs / bootctl SIGSEGV
-Date: Fri, 03 Mar 2023 10:06:53 +0000
-Message-ID: <219330.c1453279491@nixpkgs.nixlore.dev>
-In-Reply-To: <219330@nixpkgs.nixlore.dev>
-References: <219330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.38.0 -> 0.38.1
+Date: Fri, 03 Mar 2023 10:08:24 +0000
+Message-ID: <219312.r1323441434@nixpkgs.nixlore.dev>
+In-Reply-To: <219312@nixpkgs.nixlore.dev>
+References: <219312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219330#issuecomment-1453279491
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219312#pullrequestreview-1323441434
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aborting with `^C` and rerunning above `nixos-install` with `--no-bootloader` this time seemingly finishes the installation:
-```
-[...]
-setting up /etc...
-setting up /etc...
-setting root password...
-New password:
-Retype new password:
-passwd: password updated successfully
-installation finished!
+Approved.
 
-```
-(Yes, /etc is set up twice this time.)
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
