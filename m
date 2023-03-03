@@ -1,46 +1,32 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] rpm-ostree: remove -lgcc from NIX_LDFLAGS
-Date: Fri, 03 Mar 2023 22:38:26 +0000
-Message-ID: <219425.patch.791eaf7816a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] openmm: remove -lgcc from NIX_LDFLAGS
+Date: Fri, 03 Mar 2023 22:38:27 +0000
+Message-ID: <219425.patch.eea9614456fd@nixpkgs.nixlore.dev>
 In-Reply-To: <219425@nixpkgs.nixlore.dev>
 References: <219425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219425/commits/791eaf7816a3e62bb6060cc72b49f2f7aed6e055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219425/commits/eea9614456fd9ed28d2f55523ff81a20a5b0ca4b
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/rpm-ostree/default.nix | 3 ---
- pkgs/top-level/all-packages.nix        | 2 --
- 2 files changed, 5 deletions(-)
+ .../development/libraries/science/chemistry/openmm/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/rpm-ostree/default.nix b/pkgs/tools/misc/rpm-ostree/default.nix
-index 3c3b02dd3f98..e52fc7dc34b4 100644
---- a/pkgs/tools/misc/rpm-ostree/default.nix
-+++ b/pkgs/tools/misc/rpm-ostree/default.nix
-@@ -114,9 +114,6 @@ stdenv.mkDerivation rec {
-     env NOCONFIGURE=1 ./autogen.sh
-   '';
+diff --git a/pkgs/development/libraries/science/chemistry/openmm/default.nix b/pkgs/development/libraries/science/chemistry/openmm/default.nix
+index ad3bb4f6ecd0..2ad84249758a 100644
+--- a/pkgs/development/libraries/science/chemistry/openmm/default.nix
++++ b/pkgs/development/libraries/science/chemistry/openmm/default.nix
+@@ -78,9 +78,6 @@ stdenv.mkDerivation rec {
+     "-DCMAKE_LIBRARY_PATH=${cudaPackages.cudatoolkit}/lib64/stubs"
+   ];
  
 -  # https://github.com/NixOS/nixpkgs/issues/201254
 -  NIX_LDFLAGS = lib.optionalString (stdenv.isLinux && stdenv.isAarch64 && stdenv.cc.isGNU) "-lgcc";
 -
-   meta = with lib; {
-     description = "A hybrid image/package system. It uses OSTree as an image format, and uses RPM as a component model";
-     homepage = "https://coreos.github.io/rpm-ostree/";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7040780d8479..fd6985e90233 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11708,8 +11708,6 @@ with pkgs;
- 
-   rpm-ostree = callPackage ../tools/misc/rpm-ostree {
-     gperf = gperf_3_0;
--    # https://github.com/NixOS/nixpkgs/issues/201254
--    stdenv = if stdenv.isLinux && stdenv.isAarch64 && stdenv.cc.isGNU then gcc12Stdenv else stdenv;
-   };
- 
-   rpm2targz = callPackage ../tools/archivers/rpm2targz { };
+   postInstall = lib.strings.optionalString enablePython ''
+       export OPENMM_LIB_PATH=$out/lib
+       export OPENMM_INCLUDE_PATH=$out/include
