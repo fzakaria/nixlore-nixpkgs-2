@@ -1,65 +1,41 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] signalbackup-tools: 20230223-1 -> 20230304-3
-Date: Fri, 03 Mar 2023 23:56:22 +0000
-Message-ID: <219431.patch.919dd0892c74@nixpkgs.nixlore.dev>
-In-Reply-To: <219431@nixpkgs.nixlore.dev>
-References: <219431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.ulid-transform: init at 0.4.0
+Date: Fri, 03 Mar 2023 23:59:11 +0000
+Message-ID: <219432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219431/commits/919dd0892c74a6cbca47000182909766d8380385
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219432
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../signalbackup-tools/default.nix                  |  8 ++------
- .../fix-build-darwin-clang14.patch                  | 13 -------------
- 2 files changed, 2 insertions(+), 19 deletions(-)
- delete mode 100644 pkgs/applications/networking/instant-messengers/signalbackup-tools/fix-build-darwin-clang14.patch
+###### Description of changes
+Library to create and transform ULIDs
 
-diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-index 643bc76c332d..3793b3a66868 100644
---- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-@@ -2,19 +2,15 @@
- 
- (if stdenv.isDarwin then clang14Stdenv else stdenv).mkDerivation rec {
-   pname = "signalbackup-tools";
--  version = "20230223-1";
-+  version = "20230304-3";
- 
-   src = fetchFromGitHub {
-     owner = "bepaald";
-     repo = pname;
-     rev = version;
--    hash = "sha256-tBjMg+aYXmIhS2tw+D5NkBieWKiWwEVBWs6LA3rFaQQ=";
-+    hash = "sha256-y6ApImUkS25kUPih/hl1ngLAkeBAX+MhJ6XuiVU9aZQ=";
-   };
- 
--  patches = [
--    ./fix-build-darwin-clang14.patch
--  ];
--
-   postPatch = ''
-     patchShebangs BUILDSCRIPT_MULTIPROC.bash44
-   '';
-diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/fix-build-darwin-clang14.patch b/pkgs/applications/networking/instant-messengers/signalbackup-tools/fix-build-darwin-clang14.patch
-deleted file mode 100644
-index 564d91fe97a7..000000000000
---- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/fix-build-darwin-clang14.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/signalbackup/signalbackup.h b/signalbackup/signalbackup.h
--index e9fc3fb..a620571 100644
----- a/signalbackup/signalbackup.h
--+++ b/signalbackup/signalbackup.h
--@@ -148,7 +148,7 @@ class SignalBackup
--     std::string pre;
--     std::string replacement;
--     std::string post;
---    bool operator<(Range const &other)
--+    bool operator<(Range const &other) const
--     {
--       return (start < other.start) ||
--         (start == other.start && start + length < other.start + other.length) ||
+https://github.com/bdraco/ulid-transform
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219432
+base-commit: 50671dba7320af512d32b9f4489775a5d2ce870e
