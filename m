@@ -1,46 +1,47 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] dolphin-emu: remove -lgcc from NIX_LDFLAGS
-Date: Fri, 03 Mar 2023 22:38:20 +0000
-Message-ID: <219425.patch.8f040ec40644@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] ladybird: remove -lgcc from NIX_LDFLAGS
+Date: Fri, 03 Mar 2023 22:38:21 +0000
+Message-ID: <219425.patch.98049c501d59@nixpkgs.nixlore.dev>
 In-Reply-To: <219425@nixpkgs.nixlore.dev>
 References: <219425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219425/commits/8f040ec40644961eb997ecdfcd71bc19e748fa4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219425/commits/98049c501d599b81fe0e61de58f92ac080656cfe
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/dolphin-emu/default.nix | 3 ---
- pkgs/top-level/all-packages.nix                     | 2 --
- 2 files changed, 5 deletions(-)
+ pkgs/applications/networking/browsers/ladybird/default.nix | 3 ---
+ pkgs/top-level/all-packages.nix                            | 3 +--
+ 2 files changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/emulators/dolphin-emu/default.nix b/pkgs/applications/emulators/dolphin-emu/default.nix
-index b9ef4682e87d..13eec39fefbe 100644
---- a/pkgs/applications/emulators/dolphin-emu/default.nix
-+++ b/pkgs/applications/emulators/dolphin-emu/default.nix
-@@ -135,9 +135,6 @@ stdenv.mkDerivation rec {
-     "--set QT_QPA_PLATFORM xcb"
-   ];
+diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
+index da5f18386796..c4e16d432692 100644
+--- a/pkgs/applications/networking/browsers/ladybird/default.nix
++++ b/pkgs/applications/networking/browsers/ladybird/default.nix
+@@ -57,9 +57,6 @@ stdenv.mkDerivation {
+     "-Daligned_alloc=_mm_malloc"
+   ]);
  
 -  # https://github.com/NixOS/nixpkgs/issues/201254
 -  NIX_LDFLAGS = lib.optionalString (stdenv.isLinux && stdenv.isAarch64 && stdenv.cc.isGNU) "-lgcc";
 -
-   # Use nix-provided libraries instead of submodules
-   postPatch = lib.optionalString stdenv.isDarwin ''
-     substituteInPlace CMakeLists.txt \
+   # https://github.com/SerenityOS/serenity/issues/10055
+   postInstall = lib.optionalString stdenv.isDarwin ''
+     install_name_tool -add_rpath $out/lib $out/bin/ladybird
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1855ab69fccc..c697b97494eb 100644
+index c697b97494eb..949e55102434 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2320,8 +2320,6 @@ with pkgs;
-     inherit (darwin) moltenvk;
-     stdenv =
-       if stdenv.isDarwin && stdenv.isAarch64 then llvmPackages_14.stdenv
--      # https://github.com/NixOS/nixpkgs/issues/201254
--      else if stdenv.isLinux && stdenv.isAarch64 && stdenv.cc.isGNU then gcc12Stdenv
-       else stdenv;
+@@ -31153,8 +31153,7 @@ with pkgs;
+   ladspa-sdk = callPackage ../applications/audio/ladspa-sdk { };
+ 
+   ladybird = qt6Packages.callPackage ../applications/networking/browsers/ladybird {
+-    # https://github.com/NixOS/nixpkgs/issues/201254
+-    stdenv = if stdenv.isDarwin then llvmPackages_14.stdenv else gcc12Stdenv;
++    stdenv = if stdenv.isDarwin then llvmPackages_14.stdenv else stdenv;
    };
  
+   lazpaint = callPackage ../applications/graphics/lazpaint { };
