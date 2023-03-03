@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uptime-kuma: 1.20.0 -> 1.21.2
-Date: Fri, 03 Mar 2023 17:19:48 +0000
-Message-ID: <218483.c1453853328@nixpkgs.nixlore.dev>
-In-Reply-To: <218483@nixpkgs.nixlore.dev>
-References: <218483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickmu: fix for spice-client-glib-usb-acl-helper
+Date: Fri, 03 Mar 2023 17:34:16 +0000
+Message-ID: <218179.c1453868892@nixpkgs.nixlore.dev>
+In-Reply-To: <218179@nixpkgs.nixlore.dev>
+References: <218179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218483#issuecomment-1453853328
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218179#issuecomment-1453868892
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1897
+@ofborg build quickemu
