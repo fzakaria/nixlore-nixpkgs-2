@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.py-dormakaba-dkey: init at 1.0.4
-Date: Fri, 03 Mar 2023 06:52:39 +0000
-Message-ID: <219268.c1453062258@nixpkgs.nixlore.dev>
-In-Reply-To: <219268@nixpkgs.nixlore.dev>
-References: <219268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.mirage-crypto: 0.10.7 -> 0.11.0
+Date: Fri, 03 Mar 2023 06:53:27 +0000
+Message-ID: <219188.c1453062864@nixpkgs.nixlore.dev>
+In-Reply-To: <219188@nixpkgs.nixlore.dev>
+References: <219188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219268#issuecomment-1453062258
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219188#issuecomment-1453062864
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 219268` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant-component-tests.dormakaba_dkey
-- python310Packages.py-dormakaba-dkey
-- python311Packages.py-dormakaba-dkey
+The list of packages that are broken by this PR seems a bit long. It might be a good idea to wait for the availability of the patch for the `git` library.
