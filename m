@@ -1,15 +1,15 @@
-From: "arcuru" <arcuru@users.noreply.github.com>
+From: "loicreynier" <loicreynier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] textadept:11.4 -> 12.0
-Date: Wed, 01 Mar 2023 17:43:08 +0000
-Message-ID: <214780.c1450576604@nixpkgs.nixlore.dev>
-In-Reply-To: <214780@nixpkgs.nixlore.dev>
-References: <214780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ruff-lsp: init at 0.0.24
+Date: Fri, 03 Mar 2023 10:03:28 +0000
+Message-ID: <214720.c1453274671@nixpkgs.nixlore.dev>
+In-Reply-To: <214720@nixpkgs.nixlore.dev>
+References: <214720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214780#issuecomment-1450576604
-X-GitHub-Login: arcuru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214720#issuecomment-1453274671
+X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For housekeeping, the changes proposed to aliases.nix will close #175768.
+`ruff-lsp` can be updated to 0.0.19 before merging.
