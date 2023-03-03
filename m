@@ -1,17 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openjfx*: add gtk2
-Date: Fri, 03 Mar 2023 19:12:37 +0000
-Message-ID: <219391.r1324468918@nixpkgs.nixlore.dev>
-In-Reply-To: <219391@nixpkgs.nixlore.dev>
-References: <219391@nixpkgs.nixlore.dev>
+Subject: Re: fractal-next breaks on startup
+Date: Fri, 03 Mar 2023 19:18:03 +0000
+Message-ID: <219216.c1454007902@nixpkgs.nixlore.dev>
+In-Reply-To: <219216@nixpkgs.nixlore.dev>
+References: <219216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219391#pullrequestreview-1324468918
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219216#issuecomment-1454007902
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+I believe this is related to #216770. I will look into it again soon, sorry, I had a buncha things to do recently!
