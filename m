@@ -1,23 +1,16 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 22.11 GUI install on Pinebook Pro fails due to read-only efivarfs / bootctl SIGSEGV
-Date: Fri, 03 Mar 2023 12:01:03 +0000
-Message-ID: <219330.c1453428581@nixpkgs.nixlore.dev>
-In-Reply-To: <219330@nixpkgs.nixlore.dev>
-References: <219330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreswan: 4.9 -> 4.10
+Date: Fri, 03 Mar 2023 12:02:43 +0000
+Message-ID: <219336.c1453430976@nixpkgs.nixlore.dev>
+In-Reply-To: <219336@nixpkgs.nixlore.dev>
+References: <219336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219330#issuecomment-1453428581
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219336#issuecomment-1453430976
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reinstalling with the latest 23.05 unstable KDE GUI installer as of today looks like it worked, i.e. no error, ticking 'Restart Now' and clicking 'Done'...
-
-but it is stuck in a boot loop:
-```
-    EFI Default Loader
-[long line of garbled, repeating glyphs]
-        Boot in 10 s.
-```
-is all I see.  It counts down, briefly blanks (might be a boot attempt?) and reenters the same screen. Forever.
+https://libreswan.org/security/CVE-2023-23009/CVE-2023-23009.txt
+https://download.libreswan.org/CHANGES
