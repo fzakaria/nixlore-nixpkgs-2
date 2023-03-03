@@ -1,21 +1,19 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writers.writeNginxConfig: use crossplane to test the output
-Date: Fri, 03 Mar 2023 21:32:47 +0000
-Message-ID: <219247.c1454156077@nixpkgs.nixlore.dev>
-In-Reply-To: <219247@nixpkgs.nixlore.dev>
-References: <219247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.28.6 -> 3.28.7
+Date: Fri, 03 Mar 2023 21:33:06 +0000
+Message-ID: <219408.c1454156359@nixpkgs.nixlore.dev>
+In-Reply-To: <219408@nixpkgs.nixlore.dev>
+References: <219408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219247#issuecomment-1454156077
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219408#issuecomment-1454156359
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you also adjust the title and commit message.
+Result of `nixpkgs-review pr 219408` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done
+  1 package built:
 
-> invalid number of arguments in "proxy_pass" directive in /nix/store/h007vhip0yxyp05mh34grsakz6y8dd2m-nginx.conf:44
-
-I'll take a look at this, where's the test defined?
+- trufflehog
