@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] godns: 2.9.3 -> 2.9.4
-Date: Fri, 03 Mar 2023 08:45:59 +0000
-Message-ID: <219320.patch.b470aeb2ecae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] godns: add changelog to meta
+Date: Fri, 03 Mar 2023 08:46:00 +0000
+Message-ID: <219320.patch.76ba8f5d3cc2@nixpkgs.nixlore.dev>
 In-Reply-To: <219320@nixpkgs.nixlore.dev>
 References: <219320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219320/commits/b470aeb2ecae541b083546420ffb60418eb72488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219320/commits/76ba8f5d3cc254f6239bfde773180348bfa411cb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/godns/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/godns/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/networking/godns/default.nix b/pkgs/tools/networking/godns/default.nix
-index 0daf963bf3e6..99490a0b18cb 100644
+index 99490a0b18cb..f81262952d58 100644
 --- a/pkgs/tools/networking/godns/default.nix
 +++ b/pkgs/tools/networking/godns/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "godns";
--  version = "2.9.3";
-+  version = "2.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "TimothyYe";
-     repo = "godns";
-     rev = "v${version}";
--    sha256 = "sha256-b83cJUTUbJ9Rwvj7HUIGNNq9RJQLkH1CaaS+4dQ2I2o=";
-+    sha256 = "sha256-7AIr35vsjI5jamvdA1EwTwkr8MiEOjTntFeeg4b7RCw=";
+@@ -23,6 +23,7 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "A dynamic DNS client tool supports AliDNS, Cloudflare, Google Domains, DNSPod, HE.net & DuckDNS & DreamHost, etc";
+     homepage = "https://github.com/TimothyYe/godns";
++    changelog = "https://github.com/TimothyYe/godns/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ yinfeng ];
    };
- 
--  vendorSha256 = "sha256-PGqknRGtN0XRGPnAsWzQrlJZG5BzQIhlSysGefkxysE=";
-+  vendorSha256 = "sha256-+wnaTrY7Mt6bCNTRZbJDFD75RCHyz5gtFi4DN0ng0/M=";
- 
-   # Some tests require internet access, broken in sandbox
-   doCheck = false;
