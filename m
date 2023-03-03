@@ -1,32 +1,21 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
-Date: Fri, 03 Mar 2023 02:42:54 +0000
-Message-ID: <218265.rc1123973163@nixpkgs.nixlore.dev>
-In-Reply-To: <218265.patch.5f4bdbe6c387@nixpkgs.nixlore.dev>
-References: <218265@nixpkgs.nixlore.dev> <218265.patch.5f4bdbe6c387@nixpkgs.nixlore.dev>
+Date: Fri, 03 Mar 2023 02:45:06 +0000
+Message-ID: <218265.rc1123974115@nixpkgs.nixlore.dev>
+In-Reply-To: <218265.patch.d378cc6fb23d@nixpkgs.nixlore.dev>
+References: <218265@nixpkgs.nixlore.dev> <218265.patch.d378cc6fb23d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1123973163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1123974115
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-> @@ -30,7 +32,27 @@
->  }:
->  
->  let
-> -  inherit (cudaPackages) cudatoolkit cudaFlags cudnn nccl;
-> +  originalStdenv = stdenv;
-> +in
-> +let
-> +  # Tensorflow looks at many toolchain-related variables which may diverge.
+> diff --git a/pkgs/development/libraries/science/math/nccl/default.nix b/pkgs/development/libraries/science/math/nccl/default.nix
+> @@ -1,11 +1,19 @@
+> -{ lib, stdenv, fetchFromGitHub, which, cudaPackages, addOpenGLRunpath }:
+> +{ lib
+> +, stdenv
 
-```suggestion
-  originalStdenv = stdenv;
-
-  # Tensorflow looks at many toolchain-related variables which may diverge.
-```
-
-`let ... in let ... in` is redundant
+should this also be called `backendStdenv` for consistency?
