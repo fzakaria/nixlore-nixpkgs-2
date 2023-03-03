@@ -1,41 +1,40 @@
-From: =?utf-8?q?=E7=99=BE=E5=9C=B0_=E5=B8=8C=E7=95=99=E8=80=B6?= <65301509+KiruyaMomochi@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] microsoft-edge: override default.nix file silently
-Date: Fri, 03 Mar 2023 19:51:28 +0000
-Message-ID: <219395.patch.6db4d235b4d8@nixpkgs.nixlore.dev>
-In-Reply-To: <219395@nixpkgs.nixlore.dev>
-References: <219395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flyctl: 0.0.474 -> 0.0.475
+Date: Fri, 03 Mar 2023 19:52:28 +0000
+Message-ID: <219396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219395/commits/6db4d235b4d8e8a245e3a6b08810eba1b1059e67
-X-GitHub-Login: KiruyaMomochi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219396
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/microsoft-edge/update.py     | 12 ------------
- 1 file changed, 12 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/microsoft-edge/update.py b/pkgs/applications/networking/browsers/microsoft-edge/update.py
-index 118825fd181f..c5a80d7e608e 100755
---- a/pkgs/applications/networking/browsers/microsoft-edge/update.py
-+++ b/pkgs/applications/networking/browsers/microsoft-edge/update.py
-@@ -61,18 +61,6 @@ def write_expression():
-     latest = latest_packages(packages())
-     channel_strs = nix_expressions(latest)
-     nix_expr = '{\n' + textwrap.indent('\n'.join(channel_strs), '  ') + '\n}'
--
--    print(textwrap.dedent(
--        '''
--        This script will update the default.nix file with the following contents:
--        {}\n
--        Are you sure you want to continue [y/N]?
--        '''
--    ).format(nix_expr))
--    response = input('> ')
--    if response.lower() != 'y':
--        print('Aborting')
--        exit(1)
-     with open('default.nix', 'w') as f:
-         f.write(nix_expr)
- 
+https://github.com/superfly/flyctl/releases/tag/v0.0.475
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219396
+base-commit: 7a0348749105b219fe5ef969d18634e4b80ac239
