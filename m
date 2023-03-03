@@ -1,41 +1,96 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/iso-image: add an option to disable BIOS boot
-Date: Fri, 03 Mar 2023 12:59:58 +0000
-Message-ID: <219351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/iso-image: add an option to disable BIOS boot
+Date: Fri, 03 Mar 2023 12:59:59 +0000
+Message-ID: <219351.patch.e5b072eca165@nixpkgs.nixlore.dev>
+In-Reply-To: <219351@nixpkgs.nixlore.dev>
+References: <219351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219351/commits/e5b072eca165430efc4d7a179011a42aab4470a2
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This change adds an option to disable legacy BIOS boot support for ISO images. The implementation uses syslinux package that currently cannot be cross-compiled from non-x86 platforms, e.g. `aarch64-linux` system.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-   - Cross-compiled from `aarch64-linux` and and successfully booted the resulting ISO using Ventoy.
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This change adds an option to disable legacy BIOS boot support for ISO
+images. The implementation uses syslinux package that currently does not
+support non-x86 platforms and thus cannot be cross-compiled, e.g. from
+AArch64 system.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219351
-base-commit: f41a4ab75d39ba36be3e8ad1f47851505f484b44
+ .../installer/cd-dvd/installation-cd-base.nix |  3 +++
+ nixos/modules/installer/cd-dvd/iso-image.nix  | 19 +++++++++++++------
+ 2 files changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
+index 3f92b779d60a..3c7c7e30a0bf 100644
+--- a/nixos/modules/installer/cd-dvd/installation-cd-base.nix
++++ b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
+@@ -21,6 +21,9 @@ with lib;
+   # ISO naming.
+   isoImage.isoName = "${config.isoImage.isoBaseName}-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}.iso";
+ 
++  # BIOS booting
++  isoImage.makeBiosBootable = true;
++
+   # EFI booting
+   isoImage.makeEfiBootable = true;
+ 
+diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
+index 86c2cd1a8c73..0245a522f7e1 100644
+--- a/nixos/modules/installer/cd-dvd/iso-image.nix
++++ b/nixos/modules/installer/cd-dvd/iso-image.nix
+@@ -535,6 +535,13 @@ in
+       '';
+     };
+ 
++    isoImage.makeBiosBootable = mkOption {
++      default = false;
++      description = lib.mdDoc ''
++        Whether the ISO image should be a BIOS-bootable disk.
++      '';
++    };
++
+     isoImage.makeEfiBootable = mkOption {
+       default = false;
+       description = lib.mdDoc ''
+@@ -693,7 +700,7 @@ in
+     boot.loader.grub.enable = false;
+ 
+     environment.systemPackages =  [ grubPkgs.grub2 grubPkgs.grub2_efi ]
+-      ++ optional canx86BiosBoot pkgs.syslinux
++      ++ optional (config.isoImage.makeBiosBootable && canx86BiosBoot) pkgs.syslinux
+     ;
+ 
+     # In stage 1 of the boot, mount the CD as the root FS by label so
+@@ -744,7 +751,7 @@ in
+         { source = pkgs.writeText "version" config.system.nixos.label;
+           target = "/version.txt";
+         }
+-      ] ++ optionals canx86BiosBoot [
++      ] ++ optionals (config.isoImage.makeBiosBootable && canx86BiosBoot) [
+         { source = config.isoImage.splashImage;
+           target = "/isolinux/background.png";
+         }
+@@ -771,7 +778,7 @@ in
+         { source = config.isoImage.efiSplashImage;
+           target = "/EFI/boot/efi-background.png";
+         }
+-      ] ++ optionals (config.boot.loader.grub.memtest86.enable && canx86BiosBoot) [
++      ] ++ optionals (config.boot.loader.grub.memtest86.enable && config.isoImage.makeBiosBootable && canx86BiosBoot) [
+         { source = "${pkgs.memtest86plus}/memtest.bin";
+           target = "/boot/memtest.bin";
+         }
+@@ -786,10 +793,10 @@ in
+     # Create the ISO image.
+     system.build.isoImage = pkgs.callPackage ../../../lib/make-iso9660-image.nix ({
+       inherit (config.isoImage) isoName compressImage volumeID contents;
+-      bootable = canx86BiosBoot;
++      bootable = config.isoImage.makeBiosBootable && canx86BiosBoot;
+       bootImage = "/isolinux/isolinux.bin";
+-      syslinux = if canx86BiosBoot then pkgs.syslinux else null;
+-    } // optionalAttrs (config.isoImage.makeUsbBootable && canx86BiosBoot) {
++      syslinux = if config.isoImage.makeBiosBootable && canx86BiosBoot then pkgs.syslinux else null;
++    } // optionalAttrs (config.isoImage.makeUsbBootable && config.isoImage.makeBiosBootable && canx86BiosBoot) {
+       usbBootable = true;
+       isohybridMbrImage = "${pkgs.syslinux}/share/syslinux/isohdpfx.bin";
+     } // optionalAttrs config.isoImage.makeEfiBootable {
