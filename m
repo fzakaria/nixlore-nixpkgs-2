@@ -1,19 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai-full: create variant that includes optional deps
-Date: Fri, 03 Mar 2023 09:26:04 +0000
-Message-ID: <219324.c1453225862@nixpkgs.nixlore.dev>
-In-Reply-To: <219324@nixpkgs.nixlore.dev>
-References: <219324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [openssl] remove run-time dependency of perl due to c_rehash
+Date: Fri, 03 Mar 2023 09:27:29 +0000
+Message-ID: <219323.c1453227615@nixpkgs.nixlore.dev>
+In-Reply-To: <219323@nixpkgs.nixlore.dev>
+References: <219323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219324#issuecomment-1453225862
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219323#issuecomment-1453227615
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 219324` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- openai-full
+Need to add these changes for `quictls`?
