@@ -1,15 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.pybigwig: 0.3.18 -> 0.3.20
-Date: Fri, 03 Mar 2023 17:55:41 +0000
-Message-ID: <219377.merged.1677866141@nixpkgs.nixlore.dev>
-In-Reply-To: <219377@nixpkgs.nixlore.dev>
-References: <219377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strings: add escapeQuery for url encoding
+Date: Fri, 03 Mar 2023 17:55:48 +0000
+Message-ID: <219235.rc1124827375@nixpkgs.nixlore.dev>
+In-Reply-To: <219235.rc1123798867@nixpkgs.nixlore.dev>
+References: <219235@nixpkgs.nixlore.dev> <219235.rc1123798867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219377
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219235#discussion_r1124827375
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1b3ba6fe1800fca4175bca8e6c9d88e93c5907e.
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -355,6 +355,21 @@ rec {
+> [...]
+> +       escapeQuery "foo bar"
+> +       => "foo%20bar"
+> +  */
+> +  escapeQuery = s:
+> +    let
+> +      list = [ "!" "#" "$" "&" "'" "(" ")" "*" "+" "," "/" ";" "=" "?" "@" "[" "]" " " "%" "." "<" ">" "\\" "^" "_" "`" "{" "|" "}" "~" ];
+> +    in
+> +      replaceStrings list (map (c: "%${lib.toHexString (charToInt c)}") list) s;
+
+Ok I guess Nix does file caching anyway, so the remaining argument is to avoid code duplication.
