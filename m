@@ -1,73 +1,97 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fortify-headers: init at 1.1alpine1
-Date: Fri, 03 Mar 2023 22:19:12 +0000
-Message-ID: <219421.patch.842726c6dc3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cc-wrapper: include fortify-headers before libc includes for musl
+Date: Fri, 03 Mar 2023 22:19:13 +0000
+Message-ID: <219421.patch.95c4a1fe96f2@nixpkgs.nixlore.dev>
 In-Reply-To: <219421@nixpkgs.nixlore.dev>
 References: <219421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219421/commits/842726c6dc3bea1bbed2c3227fc9ed360196e301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219421/commits/95c4a1fe96f2f6f406b805754099cb724aafdf42
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/fortify-headers/default.nix     | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/libraries/fortify-headers/default.nix
+ pkgs/build-support/cc-wrapper/default.nix | 18 ++++++++++++++++++
+ pkgs/stdenv/linux/default.nix             |  3 +++
+ 2 files changed, 21 insertions(+)
 
-diff --git a/pkgs/development/libraries/fortify-headers/default.nix b/pkgs/development/libraries/fortify-headers/default.nix
-new file mode 100644
-index 000000000000..befead87e6a1
---- /dev/null
-+++ b/pkgs/development/libraries/fortify-headers/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "fortify-headers";
-+  version = "1.1alpine1";
-+
-+  # upstream only accessible via git - unusable during bootstrap, hence
-+  # extract from the alpine package
-+  src = fetchurl {
-+    url = "https://dl-cdn.alpinelinux.org/alpine/v3.17/main/x86_64/fortify-headers-1.1-r1.apk";
-+    name = "fortify-headers.tar.gz";  # ensure it's extracted as a .tar.gz
-+    hash = "sha256-A67NzUv+dldARY+MTaoVnezTg+Es8ZK/b7XOxA6KzpI=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    cp -r include/fortify $out/include
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Standalone header-based fortify-source implementation";
-+    homepage = "https://git.2f30.org/fortify-headers";
-+    license = lib.licenses.bsd0;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ ris ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ed0ff4e5ffe..9676e7e62c7f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21096,6 +21096,8 @@ with pkgs;
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 53141cac5dfb..b4104f351cae 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -51,6 +51,8 @@
  
-   folks = callPackage ../development/libraries/folks { };
+ # the derivation at which the `-B` and `-L` flags added by `useCcForLibs` will point
+ , gccForLibs ? if useCcForLibs then cc else null
++, fortify-headers ? null
++, includeFortifyHeaders ? null
+ }:
  
-+  fortify-headers = callPackage ../development/libraries/fortify-headers { };
+ with lib;
+@@ -65,6 +67,10 @@ let
+   stdenv = stdenvNoCC;
+   inherit (stdenv) hostPlatform targetPlatform;
+ 
++  includeFortifyHeaders' = if includeFortifyHeaders != null
++    then includeFortifyHeaders
++    else targetPlatform.libc == "musl";
 +
-   makeFontsConf = let fontconfig_ = fontconfig; in {fontconfig ? fontconfig_, fontDirectories}:
-     callPackage ../development/libraries/fontconfig/make-fonts-conf.nix {
-       inherit fontconfig fontDirectories;
+   # Prefix for binaries. Customarily ends with a dash separator.
+   #
+   # TODO(@Ericson2314) Make unconditional, or optional but always true by
+@@ -165,6 +171,8 @@ let
+     stdenv.targetPlatform.darwinMinVersionVariable;
+ in
+ 
++assert includeFortifyHeaders' -> fortify-headers != null;
++
+ # Ensure bintools matches
+ assert libc_bin == bintools.libc_bin;
+ assert libc_dev == bintools.libc_dev;
+@@ -414,6 +422,16 @@ stdenv.mkDerivation {
+ 
+       echo "${libc_lib}" > $out/nix-support/orig-libc
+       echo "${libc_dev}" > $out/nix-support/orig-libc-dev
++    ''
++    # fortify-headers is a set of wrapper headers that augment libc
++    # and use #include_next to pass through to libc's true
++    # implementations, so must appear before them in search order.
++    # in theory a correctly placed -idirafter could be used, but in
++    # practice the compiler may have been built with a --with-headers
++    # like option that forces the libc headers before all -idirafter,
++    # hence -isystem here.
++    + optionalString includeFortifyHeaders' ''
++      echo "-isystem ${fortify-headers}/include" >> $out/nix-support/libc-cflags
+     '')
+ 
+     ##
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 0e483321b935..34fffd36aa6a 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -194,6 +194,7 @@ let
+           inherit lib;
+           inherit (prevStage) coreutils gnugrep;
+           stdenvNoCC = prevStage.ccWrapperStdenv;
++          fortify-headers = prevStage.fortify-headers;
+         }).overrideAttrs(a: lib.optionalAttrs (prevStage.gcc-unwrapped.passthru.isXgcc or false) {
+           # This affects only `xgcc` (the compiler which compiles the final compiler).
+           postFixup = (a.postFixup or "") + ''
+@@ -568,6 +569,7 @@ in
+         inherit lib;
+         inherit (self) stdenvNoCC coreutils gnugrep;
+         shell = self.bash + "/bin/bash";
++        fortify-headers = self.fortify-headers;
+       };
+     };
+     extraNativeBuildInputs = [
+@@ -645,6 +647,7 @@ in
+         ++  [ linuxHeaders # propagated from .dev
+             binutils gcc gcc.cc gcc.cc.lib gcc.expand-response-params gcc.cc.libgcc glibc.passthru.libgcc
+           ]
++        ++ lib.optionals (localSystem.libc == "musl") [ fortify-headers ]
+         ++ [ prevStage.updateAutotoolsGnuConfigScriptsHook prevStage.gnu-config ]
+         ++ (with gcc-unwrapped.passthru; [
+           gmp libmpc mpfr isl
