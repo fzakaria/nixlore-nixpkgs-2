@@ -1,13 +1,13 @@
-From: "patwid" <patwid@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] strings: add escapeQuery for url encoding
-Date: Fri, 03 Mar 2023 17:35:25 +0000
-Message-ID: <219235.rc1124801683@nixpkgs.nixlore.dev>
+Date: Fri, 03 Mar 2023 17:44:30 +0000
+Message-ID: <219235.rc1124813413@nixpkgs.nixlore.dev>
 In-Reply-To: <219235.rc1123798867@nixpkgs.nixlore.dev>
 References: <219235@nixpkgs.nixlore.dev> <219235.rc1123798867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219235#discussion_r1124801683
-X-GitHub-Login: patwid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219235#discussion_r1124813413
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    in
 > +      replaceStrings list (map (c: "%${lib.toHexString (charToInt c)}") list) s;
 
-What is the benefit of declaring `asciiTable` at the top of the file? Is it to do with caching?
+Currently the file would be imported every time the function is called. You can avoid that by η-reducing the `s` argument away, but it would still be imported twice if one uses both `charToInt` and `escapeURL`. If you bind it at the top of the file, it should only be imported once.
