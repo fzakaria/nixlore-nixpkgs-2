@@ -1,41 +1,88 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.py-dormakaba-dkey: init at 1.0.4
-Date: Fri, 03 Mar 2023 00:07:46 +0000
-Message-ID: <219268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.py-dormakaba-dkey: init at 1.0.4
+Date: Fri, 03 Mar 2023 00:07:47 +0000
+Message-ID: <219268.patch.554cd3933415@nixpkgs.nixlore.dev>
+In-Reply-To: <219268@nixpkgs.nixlore.dev>
+References: <219268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219268/commits/554cd39334159def25a046100c891ca5fb648674
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Library to interact with a Dormakaba dkey lock
-
-https://github.com/emontnemery/py-dormakaba-dkey
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219268
-base-commit: 125ae1e7e89b2eb2bc83d9c90dcc992ef306220c
+ .../py-dormakaba-dkey/default.nix             | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py-dormakaba-dkey/default.nix
+
+diff --git a/pkgs/development/python-modules/py-dormakaba-dkey/default.nix b/pkgs/development/python-modules/py-dormakaba-dkey/default.nix
+new file mode 100644
+index 000000000000..6c70ad8861c7
+--- /dev/null
++++ b/pkgs/development/python-modules/py-dormakaba-dkey/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, bleak
++, bleak-retry-connector
++, buildPythonPackage
++, cryptography
++, fetchFromGitHub
++, pythonOlder
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "py-dormakaba-dkey";
++  version = "1.0.4";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.10";
++
++  src = fetchFromGitHub {
++    owner = "emontnemery";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-1jIsKQa27XNVievU02jjanRWFtJDYsHolgPBab6qpM0=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    bleak
++    bleak-retry-connector
++    cryptography
++  ];
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "py_dormakaba_dkey"
++  ];
++
++  meta = with lib; {
++    description = "Library to interact with a Dormakaba dkey lock";
++    homepage = "https://github.com/emontnemery/py-dormakaba-dkey";
++    changelog = "https://github.com/emontnemery/py-dormakaba-dkey/releases/tag/${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e63ad2a6fe9e..bfc540b317fb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7743,6 +7743,8 @@ self: super: with self; {
+ 
+   py-dmidecode = callPackage ../development/python-modules/py-dmidecode { };
+ 
++  py-dormakaba-dkey = callPackage ../development/python-modules/py-dormakaba-dkey { };
++
+   py-nightscout = callPackage ../development/python-modules/py-nightscout { };
+ 
+   py-synologydsm-api = callPackage ../development/python-modules/py-synologydsm-api { };
