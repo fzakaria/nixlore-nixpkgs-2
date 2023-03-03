@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/contributing: clarify pname in package naming
-Date: Tue, 07 Feb 2023 19:32:27 +0000
-Message-ID: <121249.closed.1675798347@nixpkgs.nixlore.dev>
-In-Reply-To: <121249@nixpkgs.nixlore.dev>
-References: <121249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] github/workflows/editorconfig: add check for nixpkgs-fmt
+Date: Fri, 03 Mar 2023 19:25:21 +0000
+Message-ID: <121508.c1454019380@nixpkgs.nixlore.dev>
+In-Reply-To: <121508@nixpkgs.nixlore.dev>
+References: <121508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121249
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121508#issuecomment-1454019380
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopen when https://github.com/NixOS/rfcs/pull/101 is merged
