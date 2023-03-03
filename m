@@ -1,15 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "LongerHV" <LongerHV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] authelia: init at 4.37.5
-Date: Thu, 02 Mar 2023 21:31:57 +0000
-Message-ID: <180469.c1452577058@nixpkgs.nixlore.dev>
-In-Reply-To: <180469@nixpkgs.nixlore.dev>
-References: <180469@nixpkgs.nixlore.dev>
+Date: Fri, 03 Mar 2023 11:50:06 +0000
+Message-ID: <180469.rc1124350817@nixpkgs.nixlore.dev>
+In-Reply-To: <180469.patch.f1a2adbcbb53@nixpkgs.nixlore.dev>
+References: <180469@nixpkgs.nixlore.dev> <180469.patch.f1a2adbcbb53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#issuecomment-1452577058
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#discussion_r1124350817
+X-GitHub-Login: LongerHV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did some updates based on the comments. Will finish off the docs tomorrow
+> diff --git a/nixos/modules/services/web-servers/authelia.nix b/nixos/modules/services/web-servers/authelia.nix
+> @@ -0,0 +1,181 @@
+> [...]
+> +        type = types.str;
+> +      };
+> +      group = mkOption {
+> +        default = "authelia-${name}";
+> +        type = types.str;
+> +      };
+> +
+> +      jwtSecretFile = mkOption {
+
+I think a generic `environment` option would be better than defining all possible secret files this way.
