@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_[staging]_ffmpeg:_ffmpeg=5F4_=E2=86=92_ffmpeg?= =?utf-8?q?=5F5?=
-Date: Fri, 03 Mar 2023 14:38:22 +0000
-Message-ID: <218309.c1453627369@nixpkgs.nixlore.dev>
-In-Reply-To: <218309@nixpkgs.nixlore.dev>
-References: <218309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
+Date: Fri, 03 Mar 2023 15:33:45 +0000
+Message-ID: <218265.rc1124623697@nixpkgs.nixlore.dev>
+In-Reply-To: <218265.rc1123979382@nixpkgs.nixlore.dev>
+References: <218265@nixpkgs.nixlore.dev> <218265.rc1123979382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218309#issuecomment-1453627369
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1124623697
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Wait hold on, that list is broken. I'll need to get tmux to copy and paste properly somehow after eating. The list of broken packages is correct though.~~
+> diff --git a/pkgs/development/compilers/cudatoolkit/extension.nix b/pkgs/development/compilers/cudatoolkit/extension.nix
+> @@ -7,11 +7,28 @@ final: prev: let
+> [...]
+>    cudatoolkitVersions = final.lib.importTOML ./versions.toml;
+>  
+> +  finalVersion = cudatoolkitVersions.${final.cudaVersion};
+> +
+> +  # Exposed as cudaPackages.backendStdenv.
+> +  # We don't call it just "stdenv" to avoid confusion: e.g. this toolchain doesn't contain nvcc.
+> +  # Instead, it's the back-end toolchain for nvcc to use.
+> +  # We also use this to link a compatible libstdc++ (backendStdenv.cc.cc.lib)
+
+perfect!
