@@ -1,86 +1,45 @@
-From: "Icy-Thought" <icy-thought@pm.me>
+From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whatsapp-for-linux: 1.3.1 -> 1.6.1
-Date: Fri, 03 Mar 2023 08:52:29 +0000
-Message-ID: <219322.patch.9196dbce78a7@nixpkgs.nixlore.dev>
-In-Reply-To: <219322@nixpkgs.nixlore.dev>
-References: <219322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [openssl] remove run-time dependency of perl due to c_rehash
+Date: Fri, 03 Mar 2023 09:14:06 +0000
+Message-ID: <219323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219322/commits/9196dbce78a73d7cc5a8d1dc4d8b8be72493945d
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219323
+X-GitHub-Login: adrian-gierakowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../whatsapp-for-linux/default.nix            | 35 ++++++++++++++++---
- 1 file changed, 31 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
-index 34bd755b7835..00f413b3d68e 100644
---- a/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
-@@ -5,22 +5,35 @@
- , glib-networking
- , gst_all_1
- , gtkmm3
--, libappindicator-gtk3
-+, libayatana-appindicator
-+, libcanberra
-+, libepoxy
-+, libpsl
-+, libdatrie
-+, libdeflate
-+, libselinux
-+, libsepol
-+, libsysprof-capture
-+, libthai
-+, libxkbcommon
-+, sqlite
- , pcre
-+, pcre2
- , pkg-config
- , webkitgtk
- , wrapGAppsHook
-+, xorg
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "whatsapp-for-linux";
--  version = "1.3.1";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "eneshecan";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-TX6fMuhe6VHbhWJSsPM0iOV4CuCfULD5McJyHuTW4lI=";
-+    sha256 = "sha256-oghO6DNVJqWFHRjUAkqfnoWc7qHJnK3givVLq6xGJeo=";
-   };
- 
-   nativeBuildInputs = [
-@@ -36,9 +49,23 @@ stdenv.mkDerivation rec {
-     gst_all_1.gst-plugins-base
-     gst_all_1.gst-plugins-good
-     gtkmm3
--    libappindicator-gtk3
-+    libayatana-appindicator
-+    libcanberra
-+    libdatrie
-+    libdeflate
-+    libepoxy
-+    libpsl
-+    libselinux
-+    libsepol
-+    libsysprof-capture
-+    libthai
-+    libxkbcommon
-     pcre
-+    pcre2
-+    sqlite
-     webkitgtk
-+    xorg.libXdmcp
-+    xorg.libXtst
-   ];
- 
-   meta = with lib; {
+Replaces perl based c_rehash script with shell script wrapping `openssl rehash`
+with the same functionality.
+
+Fixes: #19965
+Supersedes: #156776, #83446
+Possibly related to: #157093, #82924
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219323
+base-commit: aec607305a135cf667ce377b9333a4fa408f74cf
