@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.0.474 -> 0.0.475
-Date: Fri, 03 Mar 2023 21:30:27 +0000
-Message-ID: <219396.merged.1677879027@nixpkgs.nixlore.dev>
-In-Reply-To: <219396@nixpkgs.nixlore.dev>
-References: <219396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] pijul: 1.0.0-beta.2 -> 1.0.0-beta.4
+Date: Fri, 03 Mar 2023 21:30:50 +0000
+Message-ID: <219362.merged.1677879050@nixpkgs.nixlore.dev>
+In-Reply-To: <219362@nixpkgs.nixlore.dev>
+References: <219362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219396
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219362
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ccf6bebdee43d4f21e715b33aa9bbddb648ca24.
+Merged into release-22.11 as 9c951e688231c47a51034e2aa66c1951f9bb80d0.
