@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python310Packages.py_stringmatching: 0.4.2 -> 0.4.3
+Subject: Re: [PATCH 0/1] wpa_supplicant: better compatibility with entreprise WiFi networks
 Date: Fri, 03 Mar 2023 19:46:03 +0000
-Message-ID: <219375.c1454048113@nixpkgs.nixlore.dev>
-In-Reply-To: <219375@nixpkgs.nixlore.dev>
-References: <219375@nixpkgs.nixlore.dev>
+Message-ID: <219390.c1454048121@nixpkgs.nixlore.dev>
+In-Reply-To: <219390@nixpkgs.nixlore.dev>
+References: <219390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219375#issuecomment-1454048113
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219390#issuecomment-1454048121
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+First of all please change the commit message, `wpa_supplicant: patch` isn't very helpful, the first line should be a brief summary.
+
+Also, what's the rationale for this?
