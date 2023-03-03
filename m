@@ -1,26 +1,24 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
-Date: Fri, 03 Mar 2023 15:44:25 +0000
-Message-ID: <218265.rc1124638567@nixpkgs.nixlore.dev>
-In-Reply-To: <218265.rc1123973163@nixpkgs.nixlore.dev>
-References: <218265@nixpkgs.nixlore.dev> <218265.rc1123973163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitea/forgejo: create static gzip and brotli files
+Date: Fri, 03 Mar 2023 16:19:08 +0000
+Message-ID: <218171.rc1124686628@nixpkgs.nixlore.dev>
+In-Reply-To: <218171.patch.f01862e271ca@nixpkgs.nixlore.dev>
+References: <218171@nixpkgs.nixlore.dev> <218171.patch.f01862e271ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1124638567
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218171#discussion_r1124686628
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-> @@ -30,7 +32,27 @@
->  }:
->  
->  let
-> -  inherit (cudaPackages) cudatoolkit cudaFlags cudnn nccl;
-> +  originalStdenv = stdenv;
-> +in
-> +let
-> +  # Tensorflow looks at many toolchain-related variables which may diverge.
+> diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
+> @@ -15,6 +15,7 @@
+>  , pam
+>  , pamSupport ? true
+>  , sqliteSupport ? true
+> +, withPreCompress ? false, brotli
 
-Maybe. The derivation was already using `stdenv` in several places, and although I modify most of  them any way, I didn't feel like changing the name. For one thing, someone might not notice that there's `stdenv'` and introduce the old `stdenv` where it doesn't belong. Idk
+Please keep this alphabetical for forgejo :)
+
+Recently: https://github.com/NixOS/nixpkgs/pull/214298#discussion_r1096823441
