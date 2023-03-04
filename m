@@ -1,36 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libreswan fixes
-Date: Sat, 04 Mar 2023 22:13:05 +0000
-Message-ID: <219580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/libreswan: attempt to fix flakiness
+Date: Sat, 04 Mar 2023 22:13:06 +0000
+Message-ID: <219580.patch.6a6349cc338d@nixpkgs.nixlore.dev>
+In-Reply-To: <219580@nixpkgs.nixlore.dev>
+References: <219580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219580/commits/6a6349cc338df56f6d7092382ba22338f1077f03
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-A couple of fixes for libreswan
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested via `libreswan.tests`
-- [x] Tested compilation of all packages that depend on this change (`libreswan`)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219580
-base-commit: 0fffe58eafd7e5baceedbf3b2f9676bbbd07997c
+ nixos/tests/libreswan.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/tests/libreswan.nix b/nixos/tests/libreswan.nix
+index ff3d2344a679..aadba941fab1 100644
+--- a/nixos/tests/libreswan.nix
++++ b/nixos/tests/libreswan.nix
+@@ -107,6 +107,8 @@ in
+ 
+       with subtest("Network is up"):
+           alice.wait_until_succeeds("ping -c1 bob")
++          alice.succeed("systemctl restart ipsec")
++          bob.succeed("systemctl restart ipsec")
+ 
+       with subtest("Eve can eavesdrop cleartext traffic"):
+           eavesdrop()
