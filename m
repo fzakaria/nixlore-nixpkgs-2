@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openloco: init at 23.02
-Date: Wed, 01 Mar 2023 03:36:03 +0000
-Message-ID: <217559.merged.1677641763@nixpkgs.nixlore.dev>
-In-Reply-To: <217559@nixpkgs.nixlore.dev>
-References: <217559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtiff: add patches for many related CVEs
+Date: Sat, 04 Mar 2023 01:05:49 +0000
+Message-ID: <217557.c1454312746@nixpkgs.nixlore.dev>
+In-Reply-To: <217557@nixpkgs.nixlore.dev>
+References: <217557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217559
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217557#issuecomment-1454312746
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79649aea8b4c40eeab53c9819530f0ef88b7bb10.
+Built on aarch64-linux and aarch64-darwin on master.
