@@ -1,13 +1,13 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongosh: 1.6.2 -> 1.8.0
-Date: Sat, 04 Mar 2023 08:47:22 +0000
-Message-ID: <219450.closed.1677919642@nixpkgs.nixlore.dev>
-In-Reply-To: <219450@nixpkgs.nixlore.dev>
-References: <219450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] revchatgpt 2.3.5
+Date: Sat, 04 Mar 2023 08:47:55 +0000
+Message-ID: <219458.closed.1677919675@nixpkgs.nixlore.dev>
+In-Reply-To: <219458@nixpkgs.nixlore.dev>
+References: <219458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219450
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219458
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
