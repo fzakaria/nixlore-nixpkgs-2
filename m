@@ -1,33 +1,15 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] lkl: fix lkl-hijack on aarch64 with gcc10+
-Date: Sat, 04 Mar 2023 01:47:38 +0000
-Message-ID: <219444.patch.5d6b2ea5fb73@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] Merge pull request #220002 from yu-re-ka/lkl-aarch64
+Date: Sat, 04 Mar 2023 01:47:39 +0000
+Message-ID: <219444.patch.8bd52cd37d1e@nixpkgs.nixlore.dev>
 In-Reply-To: <219444@nixpkgs.nixlore.dev>
 References: <219444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219444/commits/5d6b2ea5fb738f418953ada20f4f5d860e286d2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219444/commits/8bd52cd37d1e9f42e3c8bb05ec40ac5ec06a2766
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/lkl/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/applications/virtualization/lkl/default.nix b/pkgs/applications/virtualization/lkl/default.nix
-index 839022a8d551..f091aad6bf54 100644
---- a/pkgs/applications/virtualization/lkl/default.nix
-+++ b/pkgs/applications/virtualization/lkl/default.nix
-@@ -58,6 +58,10 @@ stdenv.mkDerivation rec {
-   #   crypto/jitterentropy.c:54:3: error: #error "The CPU Jitter random number generator must not be compiled with optimizations. See documentation. Use the compiler switch -O0 for compiling jitterentropy.c."
-   hardeningDisable = [ "format" "fortify" ];
- 
-+  # Fixes the following error when using liblkl-hijack.so on aarch64-linux:
-+  # symbol lookup error: liblkl-hijack.so: undefined symbol: __aarch64_ldadd4_sync
-+  env.NIX_CFLAGS_LINK = "-lgcc_s";
-+
-   makeFlags = [
-     "-C tools/lkl"
-     "CC=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
+[nixlore: commit 8bd52cd37d1e9f42e3c8bb05ec40ac5ec06a2766 is a merge and has no patch of its own.]
