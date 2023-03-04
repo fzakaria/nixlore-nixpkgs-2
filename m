@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis: 7.0.8 -> 7.0.9
-Date: Sat, 04 Mar 2023 02:11:08 +0000
-Message-ID: <219157.closed.1677895868@nixpkgs.nixlore.dev>
-In-Reply-To: <219157@nixpkgs.nixlore.dev>
-References: <219157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] redis: 7.0.8 -> 7.0.9
+Date: Sat, 04 Mar 2023 02:11:45 +0000
+Message-ID: <219445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219157
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219445
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-22.11`, triggered by a label in #218971.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219445
+base-commit: 5eb98948b66de29f899c7fe27ae112a47964baf8
