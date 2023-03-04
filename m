@@ -1,17 +1,17 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "undefined-moe" <undefined-moe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {ibus,fcitx5}-rime: support user provided RIME data packages
-Date: Sat, 04 Mar 2023 06:13:58 +0000
-Message-ID: <219315.r1324947097@nixpkgs.nixlore.dev>
-In-Reply-To: <219315@nixpkgs.nixlore.dev>
-References: <219315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongosh: 1.6.2 -> 1.8.0
+Date: Sat, 04 Mar 2023 06:20:20 +0000
+Message-ID: <219450.c1454531760@nixpkgs.nixlore.dev>
+In-Reply-To: <219450@nixpkgs.nixlore.dev>
+References: <219450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219315#pullrequestreview-1324947097
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219450#issuecomment-1454531760
+X-GitHub-Login: undefined-moe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
+![image](https://user-images.githubusercontent.com/29992205/222879571-ec59aa75-1dd7-4b4a-a61f-ea69257cdff0.png)
+mongosh is using node-analytics, however if the telemetry server is unreachable, the whole mongosh process crashes.
+It might be better to introduce a patch to remove this `throw`.
