@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maturin: 0.14.13 -> 0.14.15
-Date: Sat, 04 Mar 2023 10:43:56 +0000
-Message-ID: <219473.patch.a6ad1facb04a@nixpkgs.nixlore.dev>
-In-Reply-To: <219473@nixpkgs.nixlore.dev>
-References: <219473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenith-nvidia: 0.13.1 -> 0.14.0
+Date: Sat, 04 Mar 2023 10:44:29 +0000
+Message-ID: <219291.c1454696068@nixpkgs.nixlore.dev>
+In-Reply-To: <219291@nixpkgs.nixlore.dev>
+References: <219291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219473/commits/a6ad1facb04a75f6001222646b82b82ba1bbe34b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219291#issuecomment-1454696068
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/maturin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 219291` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/rust/maturin/default.nix b/pkgs/development/tools/rust/maturin/default.nix
-index 3c3dd234e202..e5c32722807d 100644
---- a/pkgs/development/tools/rust/maturin/default.nix
-+++ b/pkgs/development/tools/rust/maturin/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "maturin";
--  version = "0.14.13";
-+  version = "0.14.15";
- 
-   src = fetchFromGitHub {
-     owner = "PyO3";
-     repo = "maturin";
-     rev = "v${version}";
--    hash = "sha256-a/i4pe+vjQRB4j0K6wBA5XVAih+a1ijLlDvROBjjxOw=";
-+    hash = "sha256-+Fb0oaUr8oL5L3uGxN8jojrc6lQ3eTYqzVg4qNITQRA=";
-   };
- 
--  cargoHash = "sha256-8IsXD6bKAkzxVOM04tA5+z1qQxZiV+enlTZrwiik4Ik=";
-+  cargoHash = "sha256-HBHcoQT1rBd2DKMwQdBLS3r8QhMowdv6fBcsABGW9Xw=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+  2 packages built:
+
+- zenith
+- zenith-nvidia
