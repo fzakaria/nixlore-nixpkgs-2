@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: 1.12.3 -> 1.13.0
-Date: Sat, 04 Mar 2023 12:22:32 +0000
-Message-ID: <219159.merged.1677932552@nixpkgs.nixlore.dev>
-In-Reply-To: <219159@nixpkgs.nixlore.dev>
-References: <219159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Quick patches
+Date: Sat, 04 Mar 2023 12:22:47 +0000
+Message-ID: <219487.c1454722307@nixpkgs.nixlore.dev>
+In-Reply-To: <219487@nixpkgs.nixlore.dev>
+References: <219487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219159
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219487#issuecomment-1454722307
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a07f690efa7271c4cea84548829e49d1732466e8.
+@nichtsfrei any comments?
