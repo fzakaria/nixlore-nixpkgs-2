@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: beancount-black fails to build
-Date: Sat, 04 Mar 2023 01:52:31 +0000
-Message-ID: <213458.closed.1677894751@nixpkgs.nixlore.dev>
-In-Reply-To: <213458@nixpkgs.nixlore.dev>
-References: <213458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] steam: add extraEnv argument
+Date: Sat, 04 Mar 2023 13:08:42 +0000
+Message-ID: <213378.c1454734787@nixpkgs.nixlore.dev>
+In-Reply-To: <213378@nixpkgs.nixlore.dev>
+References: <213378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213458
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213378#issuecomment-1454734787
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bump.
