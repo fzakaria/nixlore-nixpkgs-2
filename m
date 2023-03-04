@@ -1,23 +1,17 @@
-From: "Krutonium" <Krutonium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Celeste
-Date: Sat, 04 Mar 2023 02:30:19 +0000
-Message-ID: <215322.c1454341481@nixpkgs.nixlore.dev>
-In-Reply-To: <215322@nixpkgs.nixlore.dev>
-References: <215322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spamassassin: add smoke-test
+Date: Sat, 04 Mar 2023 07:54:49 +0000
+Message-ID: <215464.c1454657633@nixpkgs.nixlore.dev>
+In-Reply-To: <215464@nixpkgs.nixlore.dev>
+References: <215464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215322#issuecomment-1454341481
-X-GitHub-Login: Krutonium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215464#issuecomment-1454657633
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Tracking down the line mentioned, it looks like it's failing to find `rclone` https://github.com/hwittenborn/celeste/blob/main/celeste/src/login/gdrive.rs#L41-L46
-> 
-> I added rclone to the executable's `$PATH`.
-> 
-> > When I attempted to syncronize my Dropbox, I went to select a local folder to sync and it crashed with
-> 
-> No idea how to fix this. What desktop environment are you running? I hope it just works in GNOME and KDE.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Sorry about the delay, I'm running on Gnome.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1899
