@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-manager: init at 2.0.785
-Date: Fri, 24 Feb 2023 08:24:00 +0000
-Message-ID: <192829.c1443106127@nixpkgs.nixlore.dev>
-In-Reply-To: <192829@nixpkgs.nixlore.dev>
-References: <192829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: enable unit tests
+Date: Sat, 04 Mar 2023 19:16:08 +0000
+Message-ID: <192962.c1454846776@nixpkgs.nixlore.dev>
+In-Reply-To: <192962@nixpkgs.nixlore.dev>
+References: <192962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192829#issuecomment-1443106127
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192962#issuecomment-1454846776
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/git-credential-manager-on-nixos/25742/1
+Going to merge this - have tried the tests on all bumps I've reviewed since I published this and not had a problem.
