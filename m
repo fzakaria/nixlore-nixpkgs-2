@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] terraform-providers: update 2023-03-04
-Date: Sat, 04 Mar 2023 04:46:50 +0000
-Message-ID: <219451.merged.1677905210@nixpkgs.nixlore.dev>
-In-Reply-To: <219451@nixpkgs.nixlore.dev>
-References: <219451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.drunken-bishop: unbreak (jail-break)
+Date: Sat, 04 Mar 2023 05:01:43 +0000
+Message-ID: <219442.c1454440466@nixpkgs.nixlore.dev>
+In-Reply-To: <219442@nixpkgs.nixlore.dev>
+References: <219442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219451
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219442#issuecomment-1454440466
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce2f08f142ab289720f317f2f8d313e6347e67db.
+@ofborg build haskellPackages.drunken-bishop haskellPackages.diohs
