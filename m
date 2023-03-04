@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feishin: init at 0.2.0
-Date: Sat, 04 Mar 2023 05:19:00 +0000
-Message-ID: <219005.c1454461039@nixpkgs.nixlore.dev>
-In-Reply-To: <219005@nixpkgs.nixlore.dev>
-References: <219005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garage: 0.8.0 -> 0.8.1
+Date: Sat, 04 Mar 2023 06:58:27 +0000
+Message-ID: <218843.c1454575152@nixpkgs.nixlore.dev>
+In-Reply-To: <218843@nixpkgs.nixlore.dev>
+References: <218843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219005#issuecomment-1454461039
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218843#issuecomment-1454575152
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for reviewing, fixed the issues :)
+> Do we really need the garage_0_7_3 garage_0_8_1 aliases?
+> 
+> Also we should work with nixos release numbers and gradually remove older verisons with new releases.
+
+Yes because of state versions.
