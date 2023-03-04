@@ -1,37 +1,40 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: separateDebugInfo breaks static builds on libs without executables/bin outputs
-Date: Sat, 04 Mar 2023 09:58:59 +0000
-Message-ID: <219466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 9.4.2 -> 9.4.3
+Date: Sat, 04 Mar 2023 09:59:34 +0000
+Message-ID: <219467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219466
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219467
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-If a derivation only outputs non-elf files and static libraries (which is often the case on libraries in pkgsStatic) then setting separateDebugInfo to true will break the build with:
-```
-error: builder for '/nix/store/kv4ha6bxy6983cpyrsiikdj8d371snix-unibilium-static-x86_64-unknown-linux-musl-2.1.1.drv' failed to produce output path for output 'debug' at '/nix/store/kv4ha6bxy6983cpyrsiikdj8d371snix-unibilium-static-x86_64-unknown-linux-musl-2.1.1.drv.chroot/nix/store/2kxkaxkjckk4hl0kq8gqz8ggl7sbmjsi-unibilium-static-x86_64-unknown-linux-musl-2.1.1-debug'
 
-```
-because no elf files were stripped to $debug, so $debug was not created at all.
+###### Description of changes
+ChangeLog: https://github.com/grafana/grafana/releases/tag/v9.4.3
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. edit unibilium to have separateDebugInfo set to true
-2. build pkgsStatic.unibilium
+###### Things done
 
-### Expected behavior
-it builds
-
-### Additional context
-See #219400 
-
-I think this only comes up now because for example glib has a bin output, and this is enough to create a debug output even in pkgsStatic.
-
-Reproduced on dcc47fef8bd1e91baeab8fb34a35337ab8f3a3fd (current nixos-unstable-small)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/219466
+GitHub: https://github.com/NixOS/nixpkgs/pull/219467
+base-commit: afee2c9ce832991b6a5ff60ddd3129e3da0dc077
