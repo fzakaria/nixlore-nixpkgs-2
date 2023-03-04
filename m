@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tailscale-systray: init at 2022-10-19
-Date: Sat, 04 Mar 2023 17:16:36 +0000
-Message-ID: <219502.c1454809901@nixpkgs.nixlore.dev>
+Date: Sat, 04 Mar 2023 17:19:59 +0000
+Message-ID: <219502.c1454810997@nixpkgs.nixlore.dev>
 In-Reply-To: <219502@nixpkgs.nixlore.dev>
 References: <219502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219502#issuecomment-1454809901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219502#issuecomment-1454810997
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-URL: https://github.com/mattn/tailscale-systray
+Why is this not building on `aarch64-darwin` and `x86_64-darwin` ?
