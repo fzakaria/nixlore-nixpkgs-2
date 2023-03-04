@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.radian: init at 0.6.4 and provide radianWrapper
-Date: Fri, 03 Mar 2023 21:41:05 +0000
-Message-ID: <217517.rc1125038948@nixpkgs.nixlore.dev>
-In-Reply-To: <217517.patch.73f2d0074aa0@nixpkgs.nixlore.dev>
-References: <217517@nixpkgs.nixlore.dev> <217517.patch.73f2d0074aa0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongosh 1.6.2 -> 1.8.0
+Date: Sat, 04 Mar 2023 06:00:38 +0000
+Message-ID: <217459.rc1125370935@nixpkgs.nixlore.dev>
+In-Reply-To: <217459.patch.2c02d0ba1168@nixpkgs.nixlore.dev>
+References: <217459@nixpkgs.nixlore.dev> <217459.patch.2c02d0ba1168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217517#discussion_r1125038948
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217459#discussion_r1125370935
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rchitect/default.nix b/pkgs/development/python-modules/rchitect/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/development/tools/mongosh/generate.sh b/pkgs/development/tools/mongosh/generate.sh
+> @@ -1,13 +1,12 @@
 > [...]
-> +  nativeCheckInputs = [
-> +    pytest
-> +    pytest-mock
-> +    R
-> +  ];
-> +
-> +  checkPhase = ''
-> +    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:${R}/lib/R/lib
+> -    --no-copy-node-env \
+> -    --node-env ../../node-packages/node-env.nix \
+> -    --input packages.json \
+> -    --output packages.nix \
+> -    --composition composition.nix \
+> -    --strip-optional-dependencies \
+> -    --nodejs-16
+> +mkdir mongosh
 
-Then this should be moved to preCheck
+Use `mktemp -d` here.
