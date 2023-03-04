@@ -1,27 +1,17 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "noisersup" <noisersup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qtile-extras: init at 0.22.1
-Date: Sat, 04 Mar 2023 19:39:00 +0000
-Message-ID: <215333.rc1125519594@nixpkgs.nixlore.dev>
-In-Reply-To: <215333.rc1112789718@nixpkgs.nixlore.dev>
-References: <215333@nixpkgs.nixlore.dev> <215333.rc1112789718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blkhash: init at 0.7.1
+Date: Sat, 04 Mar 2023 20:04:04 +0000
+Message-ID: <215551.c1454859361@nixpkgs.nixlore.dev>
+In-Reply-To: <215551@nixpkgs.nixlore.dev>
+References: <215551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215333#discussion_r1125519594
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215551#issuecomment-1454859361
+X-GitHub-Login: noisersup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qtile-extras/default.nix b/pkgs/development/python-modules/qtile-extras/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    hash = "sha256-2dMpGLtwIp7+aoOgYav2SAjaKMiXHmmvsWTBEIMKEW4=";
-> +  };
-> +
-> +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-> +
-> +  nativeBuildInputs = [ setuptools-scm ];
-> +
-> +  doCheck = false; # do not run tests because it can't find libqtile anyway
+> @noisersup anything blocking this PR?
 
-@SuperSandro2000 sorry for pinging you, but do you have any more ideas about this PR?
+The lack of reviewers. I'll ask in community.
