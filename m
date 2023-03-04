@@ -1,36 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_04/12]_terraform-providers.equinix:_1.12.0_=E2=86=92_1.1?= =?utf-8?q?3.0?=
-Date: Sat, 04 Mar 2023 03:41:03 +0000
-Message-ID: <219451.patch.fc5b8e6714a2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_05/12]_terraform-providers.flexibleengine:_1.36.0_?= =?utf-8?q?=E2=86=92_1.36.1?=
+Date: Sat, 04 Mar 2023 03:41:04 +0000
+Message-ID: <219451.patch.4187e9056022@nixpkgs.nixlore.dev>
 In-Reply-To: <219451@nixpkgs.nixlore.dev>
 References: <219451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219451/commits/fc5b8e6714a2c66b372662c7802d774df88f3c64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219451/commits/4187e9056022c44524a03c92d5a22247db3bb3fe
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 813b29ec1707..26be4579125d 100644
+index 26be4579125d..f087c392927c 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -355,11 +355,11 @@
-     "vendorHash": "sha256-oVTanZpCWs05HwyIKW2ajiBPz1HXOFzBAt5Us+EtTRw="
+@@ -391,13 +391,13 @@
+     "vendorHash": null
    },
-   "equinix": {
--    "hash": "sha256-aah3f/5Bd+IgXbyJpDhcyklIYHlK3yy16UkYlOprh0c=",
-+    "hash": "sha256-zyRPpAaDgjRafn5RcrzmbVTzO6gGS1HMmvLR8VFdKow=",
-     "homepage": "https://registry.terraform.io/providers/equinix/equinix",
-     "owner": "equinix",
-     "repo": "terraform-provider-equinix",
--    "rev": "v1.12.0",
-+    "rev": "v1.13.0",
-     "spdx": "MIT",
-     "vendorHash": "sha256-Zi2e/Vg9iKTrU8Mb37Y8xHYIBL+IfDnWMUUg5Vqrbfo="
+   "flexibleengine": {
+-    "hash": "sha256-uT8BmACMMJKVPAhL/7rudCXG9AOb4kS1Lswr5ZxY6M4=",
++    "hash": "sha256-0wpyi397+5YAa3epZZII312rK1SnPU5k9a1/iVTbqmU=",
+     "homepage": "https://registry.terraform.io/providers/FlexibleEngineCloud/flexibleengine",
+     "owner": "FlexibleEngineCloud",
+     "repo": "terraform-provider-flexibleengine",
+-    "rev": "v1.36.0",
++    "rev": "v1.36.1",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-obBN7Q/gKbvERJIUVz+GgPjn7/OKjXCiFI6WuOd0hic="
++    "vendorHash": "sha256-HcyUGKbgj322fU7keN/lBEn6UJhV3QXScBJHZHJkCII="
    },
+   "fortios": {
+     "deleteVendor": true,
