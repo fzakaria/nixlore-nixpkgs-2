@@ -1,15 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: Install shell completion files
-Date: Sat, 04 Mar 2023 22:56:20 +0000
-Message-ID: <219533.closed.1677970580@nixpkgs.nixlore.dev>
-In-Reply-To: <219533@nixpkgs.nixlore.dev>
-References: <219533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] taskwarrior: cleanup postInstall
+Date: Sat, 04 Mar 2023 23:07:30 +0000
+Message-ID: <219544.rc1125571020@nixpkgs.nixlore.dev>
+In-Reply-To: <219544.rc1125564103@nixpkgs.nixlore.dev>
+References: <219544@nixpkgs.nixlore.dev> <219544.rc1125564103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219544#discussion_r1125571020
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/misc/taskwarrior/default.nix b/pkgs/applications/misc/taskwarrior/default.nix
+> @@ -26,10 +26,11 @@ stdenv.mkDerivation rec {
+> [...]
+> -    ln -s "../../doc/task/scripts/bash/task.sh" "$out/share/bash-completion/completions/task.bash"
+> -    mkdir -p "$out/share/fish/vendor_completions.d"
+> -    ln -s "../../../share/doc/task/scripts/fish/task.fish" "$out/share/fish/vendor_completions.d/"
+> +    installShellCompletion --bash $out/share/doc/task/scripts/bash/task.sh
+> +    rm -r $out/share/doc/task/scripts/bash
+> +    installShellCompletion --fish $out/share/doc/task/scripts/fish/task.fish
+> +    rm -r $out/share/doc/task/scripts/fish
+> +    mv $out/share/doc/task/scripts/vim $out/share/vim-plugins
+
+Thanks for the offer! Added `vimPlugins.taskwarrior`.
