@@ -1,13 +1,13 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zsh: set environment variables in zshenv instead of zprofile
-Date: Sat, 04 Mar 2023 08:59:45 +0000
-Message-ID: <217205.rc1125422897@nixpkgs.nixlore.dev>
+Date: Sat, 04 Mar 2023 11:07:21 +0000
+Message-ID: <217205.rc1125443399@nixpkgs.nixlore.dev>
 In-Reply-To: <217205.rc1121369702@nixpkgs.nixlore.dev>
 References: <217205@nixpkgs.nixlore.dev> <217205.rc1121369702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217205#discussion_r1125422897
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217205#discussion_r1125443399
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    "--enable-zprofile=${placeholder "out"}/etc/zprofile"
 > +    "--enable-zshenv=${placeholder "out"}/etc/zshenv"
 
-Also, please note that `$out/etc/zprofile` generates `/nix/store/hash-zsh-version/etc/zprofile` and `environment.etc.zprofile` generates `/etc/zprofile`.  They are different files.
+Ok. Still seems to work.
