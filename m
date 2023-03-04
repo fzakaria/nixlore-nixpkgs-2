@@ -1,17 +1,15 @@
-From: "GoogleBot42" <GoogleBot42@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Sat, 04 Mar 2023 06:14:15 +0000
-Message-ID: <216245.c1454524539@nixpkgs.nixlore.dev>
-In-Reply-To: <216245@nixpkgs.nixlore.dev>
-References: <216245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpdecimal: split C++ library into separate output
+Date: Sat, 04 Mar 2023 11:51:30 +0000
+Message-ID: <216534.merged.1677930690@nixpkgs.nixlore.dev>
+In-Reply-To: <216534@nixpkgs.nixlore.dev>
+References: <216534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-1454524539
-X-GitHub-Login: GoogleBot42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216534
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed this works on my Razer blade 14 2021.
-
-I only needed `services.howdy.enable = true;`, enrolled my face, then tried sudo. It just works. :+1:
+Merged into master as 0360354af68bec3b7b9c31a8e2705d3998f5b0cd.
