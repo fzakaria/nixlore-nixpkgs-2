@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpa_supplicant: better compatibility with entreprise WiFi networks
-Date: Sat, 04 Mar 2023 00:00:29 +0000
-Message-ID: <219390.c1454281616@nixpkgs.nixlore.dev>
-In-Reply-To: <219390@nixpkgs.nixlore.dev>
-References: <219390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.youless-api: 1.0 -> 1.0.1
+Date: Sat, 04 Mar 2023 00:00:34 +0000
+Message-ID: <219410.merged.1677888034@nixpkgs.nixlore.dev>
+In-Reply-To: <219410@nixpkgs.nixlore.dev>
+References: <219410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219390#issuecomment-1454281616
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219410
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why don't we apply https://w1.fi/cgit/hostap/commit/?id=566ce69a8d0e64093309cbde80235aa522fbf84e so that people can set `allow_unsafe_renegotiation=1` themselves?
+Merged into master as 8103bd3c578450c80b0dbfb798e235deea65b7b8.
