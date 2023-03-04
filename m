@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wxsqlite3: 4.9.1 -> 4.9.2
-Date: Sat, 04 Mar 2023 16:24:31 +0000
-Message-ID: <219521.patch.34bc815a3153@nixpkgs.nixlore.dev>
-In-Reply-To: <219521@nixpkgs.nixlore.dev>
-References: <219521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: fix file picker and `substituteInPlace`
+Date: Sat, 04 Mar 2023 16:31:27 +0000
+Message-ID: <219170.r1325066740@nixpkgs.nixlore.dev>
+In-Reply-To: <219170@nixpkgs.nixlore.dev>
+References: <219170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219521/commits/34bc815a31530b942d0a4238159293afbe0e6f9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219170#pullrequestreview-1325066740
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wxsqlite3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Whats with this dangling symlink?
 
-diff --git a/pkgs/development/libraries/wxsqlite3/default.nix b/pkgs/development/libraries/wxsqlite3/default.nix
-index b610e903ba30..f09b5277d6a1 100644
---- a/pkgs/development/libraries/wxsqlite3/default.nix
-+++ b/pkgs/development/libraries/wxsqlite3/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wxsqlite3";
--  version = "4.9.1";
-+  version = "4.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "utelle";
-     repo = "wxsqlite3";
-     rev = "v${version}";
--    hash = "sha256-n7m94QdQf0s5I9z8ScpCu+r2h7XOKO2F1OX44IjdBn4=";
-+    hash = "sha256-LYQky0tIzZrxroa4korlE+RK2MJTVLgw3T2kGZOyY2s=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+```
+ ▶ ls -lah result/bin/microsoft-edge-stable
+lrwxrwxrwx root root 36 B Thu Jan  1 01:00:01 1970  result/bin/microsoft-edge-stable ⇒ /opt/microsoft/msedge/microsoft-edge
+```
