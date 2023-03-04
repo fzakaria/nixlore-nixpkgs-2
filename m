@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb_lite: 7.9.2 -> 7.10.2
-Date: Sat, 04 Mar 2023 22:25:08 +0000
-Message-ID: <219274.merged.1677968708@nixpkgs.nixlore.dev>
-In-Reply-To: <219274@nixpkgs.nixlore.dev>
-References: <219274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gamescope: 3.11.49 -> 3.11.52-beta6
+Date: Sat, 04 Mar 2023 22:30:58 +0000
+Message-ID: <219548.c1454907841@nixpkgs.nixlore.dev>
+In-Reply-To: <219548@nixpkgs.nixlore.dev>
+References: <219548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219274
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219548#issuecomment-1454907841
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2da8d6d95aad8f4e4b5a4806d52331dc575667bb.
+As an aside: I would be interested in co-maintaining gamescope and maybe libliftoff, as I maintained packages for these on the Arch Linux User Repository, before moving to NixOS.
