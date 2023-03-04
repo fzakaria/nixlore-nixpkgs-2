@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argo-rollouts: 1.4.0 -> 1.4.1
-Date: Sat, 04 Mar 2023 09:59:59 +0000
-Message-ID: <219468.patch.8738f7950c7c@nixpkgs.nixlore.dev>
-In-Reply-To: <219468@nixpkgs.nixlore.dev>
-References: <219468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim, libuv: add debug output
+Date: Sat, 04 Mar 2023 10:01:48 +0000
+Message-ID: <219400.c1454685259@nixpkgs.nixlore.dev>
+In-Reply-To: <219400@nixpkgs.nixlore.dev>
+References: <219400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219468/commits/8738f7950c7cd38cbce2f7103f7251a44b9079db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219400#issuecomment-1454685259
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/cluster/argo-rollouts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> this seems to break static build, see ofborg logs
 
-diff --git a/pkgs/applications/networking/cluster/argo-rollouts/default.nix b/pkgs/applications/networking/cluster/argo-rollouts/default.nix
-index 266ec0e6a457..09d31ffcb2af 100644
---- a/pkgs/applications/networking/cluster/argo-rollouts/default.nix
-+++ b/pkgs/applications/networking/cluster/argo-rollouts/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "argo-rollouts";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo-rollouts";
-     rev = "v${version}";
--    sha256 = "sha256-HdYbrcz1uumwfUleDayc7obv4Grpg3TiUxKr8aF5bXM=";
-+    sha256 = "sha256-MpiKdPjQRF1LzNxBvPucoeRkDfboJdStfQ6X+d2jiwk=";
-   };
- 
-   vendorHash = "sha256-ZIFZCMyhpfKK/Irq2/MvkXuXX1jExDaSK/nXZgzCZgU=";
+This seems to be a more general problem with static libraries and separateDebugInfo. I opened an issue https://github.com/NixOS/nixpkgs/issues/219466
+Meanwhile, I'll put this PR on hold.
