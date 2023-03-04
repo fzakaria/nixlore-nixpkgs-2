@@ -1,37 +1,19 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] networkmanager: 1.40.12 -> 1.40.16
-Date: Sat, 04 Mar 2023 16:10:51 +0000
-Message-ID: <219519.patch.d5bf11a7edf4@nixpkgs.nixlore.dev>
-In-Reply-To: <219519@nixpkgs.nixlore.dev>
-References: <219519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: 9.18.11 -> 9.18.12
+Date: Sat, 04 Mar 2023 16:17:06 +0000
+Message-ID: <219333.r1325065299@nixpkgs.nixlore.dev>
+In-Reply-To: <219333@nixpkgs.nixlore.dev>
+References: <219333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219519/commits/d5bf11a7edf436eb5143a0274bdad211a270f471
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219333#pullrequestreview-1325065299
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 78367e1bffa0fe7d60472d5367b65cc1e3bfeda8)
----
- pkgs/tools/networking/networkmanager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
-index 5cd15525da72..89cc38ca34a5 100644
---- a/pkgs/tools/networking/networkmanager/default.nix
-+++ b/pkgs/tools/networking/networkmanager/default.nix
-@@ -58,11 +58,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "networkmanager";
--  version = "1.40.12";
-+  version = "1.40.16";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/NetworkManager/${lib.versions.majorMinor version}/NetworkManager-${version}.tar.xz";
--    sha256 = "sha256-wCJ+BKttAylmLfoKftxGbgQGJek2odjo4CoFM6cRca8=";
-+    sha256 = "sha256-fhDT76j9TzYzJlFyU9HniXd0WN5MvbTMG7XUYf+cq0s=";
-   };
- 
-   outputs = [ "out" "dev" "devdoc" "man" "doc" ];
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64. `pkgsMusl` & `pkgsCross.aarch64-multiplatform` variants build. Tests from #192962 pass (I should refresh & merge those).
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
