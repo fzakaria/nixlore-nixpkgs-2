@@ -1,30 +1,34 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocaml-freestanding: mark as broken
-Date: Sat, 04 Mar 2023 22:32:22 +0000
-Message-ID: <219585.patch.a3f3ede0cfd0@nixpkgs.nixlore.dev>
-In-Reply-To: <219585@nixpkgs.nixlore.dev>
-References: <219585@nixpkgs.nixlore.dev>
+Subject: Re: obs-ndi does not build
+Date: Sat, 04 Mar 2023 22:38:05 +0000
+Message-ID: <219578.c1454909372@nixpkgs.nixlore.dev>
+In-Reply-To: <219578@nixpkgs.nixlore.dev>
+References: <219578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219585/commits/a3f3ede0cfd0a31d65637296cac21b7e28506e5d
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219578#issuecomment-1454909372
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/ocaml-freestanding/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Hum, the full log is not very helpful
+```
+⌂14.11 [:~/Downloads] % nix log /nix/store/y7vda101cq3l5xgys39px2ak33s6n84c-Install_NDI_SDK_v5_Linux.tar.gz.drv
 
-diff --git a/pkgs/development/ocaml-modules/ocaml-freestanding/default.nix b/pkgs/development/ocaml-modules/ocaml-freestanding/default.nix
-index 3588495884f8..85b741dbc199 100644
---- a/pkgs/development/ocaml-modules/ocaml-freestanding/default.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-freestanding/default.nix
-@@ -64,6 +64,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
-+    broken = true; # Not compatible with solo5 ≥ 0.7
-     description = "Freestanding OCaml runtime";
-     license = licenses.mit;
-     maintainers = [ maintainers.sternenseemann ];
+***
+In order to use NDI SDK version 5.5.2, you need to comply with
+NewTek's license and download the appropriate Linux tarball from:
+
+  https://ndi.tv/sdk/
+
+Once you have downloaded the file, please use the following command and
+re-run the installation:
+
+  $ nix-prefetch-url file://$PWD/Install_NDI_SDK_v5_Linux.tar.gz
+
+***
+
+⌂13.92 [:~/Downloads] %
+```
+However, the workaround that you gave works fine, thank you for that.
