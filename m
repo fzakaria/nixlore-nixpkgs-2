@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.31.0.6654-02189b09f -> 1.31.1.6733-bc0674160
-Date: Sat, 04 Mar 2023 21:25:59 +0000
-Message-ID: <218867.closed.1677965159@nixpkgs.nixlore.dev>
-In-Reply-To: <218867@nixpkgs.nixlore.dev>
-References: <218867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yapesdl: 0.70.2 -> 0.71.2
+Date: Sat, 04 Mar 2023 21:32:05 +0000
+Message-ID: <218926.merged.1677965525@nixpkgs.nixlore.dev>
+In-Reply-To: <218926@nixpkgs.nixlore.dev>
+References: <218926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218867
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218926
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 9cfcd0c884234b51c774292e284cb3b56d58a6c5.
