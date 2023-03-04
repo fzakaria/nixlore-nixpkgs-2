@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zenith-nvidia: 0.13.1 -> 0.14.0
-Date: Sat, 04 Mar 2023 10:46:17 +0000
-Message-ID: <219291.merged.1677926777@nixpkgs.nixlore.dev>
-In-Reply-To: <219291@nixpkgs.nixlore.dev>
-References: <219291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtualbox: 6.1.40 -> 7.0.6
+Date: Sat, 04 Mar 2023 10:46:41 +0000
+Message-ID: <219463.c1454696599@nixpkgs.nixlore.dev>
+In-Reply-To: <219463@nixpkgs.nixlore.dev>
+References: <219463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219291
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219463#issuecomment-1454696599
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 210b5809921c2a069323efbd1b1e573b60a394c3.
+This _should_ now work but I'm running nixpkgs-review again to confirm.
