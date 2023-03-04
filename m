@@ -1,38 +1,58 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obliv-c: migrate to OCaml 4.14
-Date: Sat, 04 Mar 2023 23:41:22 +0000
-Message-ID: <219598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obliv-c: migrate to OCaml 4.14
+Date: Sat, 04 Mar 2023 23:41:23 +0000
+Message-ID: <219598.patch.50e35e9b6c8f@nixpkgs.nixlore.dev>
+In-Reply-To: <219598@nixpkgs.nixlore.dev>
+References: <219598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219598/commits/50e35e9b6c8fbd2e84bf569bfb3c7dd9ab6a6329
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219598
-base-commit: b8ee5476bb8b7565798938e1fd71a28a28b9b321
+ pkgs/development/compilers/obliv-c/default.nix | 4 ++++
+ pkgs/top-level/all-packages.nix                | 6 ++++--
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/obliv-c/default.nix b/pkgs/development/compilers/obliv-c/default.nix
+index 3e13b9247fb9..f2eadee57937 100644
+--- a/pkgs/development/compilers/obliv-c/default.nix
++++ b/pkgs/development/compilers/obliv-c/default.nix
+@@ -7,6 +7,7 @@ stdenv.mkDerivation rec {
+   strictDeps = true;
+   nativeBuildInputs = [ perl ]
+   ++ (with ocamlPackages; [ ocaml findlib ocamlbuild ]);
++  buildInputs = [ ocamlPackages.num ];
+   propagatedBuildInputs = [ libgcrypt ];
+   src = fetchFromGitHub {
+     owner = "samee";
+@@ -19,6 +20,9 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./ignore-complex-float128.patch ];
+ 
++  # https://github.com/samee/obliv-c/issues/76#issuecomment-438958209
++  env.OCAMLBUILD = "ocamlbuild -package num -ocamlopt 'ocamlopt -dontlink num' -ocamlc 'ocamlc -dontlink num'";
++
+   preBuild = ''
+     patchShebangs .
+   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8086a44fe793..85ba768df5a7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15529,8 +15529,10 @@ with pkgs;
+ 
+   nvidia_cg_toolkit = callPackage ../development/compilers/nvidia-cg-toolkit { };
+ 
+-  obliv-c = callPackage ../development/compilers/obliv-c
+-    { stdenv = gcc10StdenvCompat; ocamlPackages = ocaml-ng.ocamlPackages_4_05; };
++  obliv-c = callPackage ../development/compilers/obliv-c {
++    stdenv = gcc10StdenvCompat;
++    ocamlPackages = ocaml-ng.ocamlPackages_4_14;
++  };
+ 
+   ocaml-ng = callPackage ./ocaml-packages.nix { };
+   ocaml = ocamlPackages.ocaml;
