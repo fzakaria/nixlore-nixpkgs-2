@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocksdb: 7.9.2 -> 7.10.2
-Date: Sat, 04 Mar 2023 22:48:12 +0000
-Message-ID: <219586.patch.befcf544cfa0@nixpkgs.nixlore.dev>
-In-Reply-To: <219586@nixpkgs.nixlore.dev>
-References: <219586@nixpkgs.nixlore.dev>
+Subject: Re: obs-ndi does not build
+Date: Sat, 04 Mar 2023 22:50:16 +0000
+Message-ID: <219578.c1454912187@nixpkgs.nixlore.dev>
+In-Reply-To: <219578@nixpkgs.nixlore.dev>
+References: <219578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219586/commits/befcf544cfa0e0d3483980ce77afdeafb3383995
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219578#issuecomment-1454912187
+X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/rocksdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-index 4b7bd0b9fd94..ffad392c6216 100644
---- a/pkgs/development/libraries/rocksdb/default.nix
-+++ b/pkgs/development/libraries/rocksdb/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rocksdb";
--  version = "7.9.2";
-+  version = "7.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-5P7IqJ14EZzDkbjaBvbix04ceGGdlWBuVFH/5dpD5VM=";
-+    sha256 = "sha256-U2ReSrJwjAXUdRmwixC0DQXht/h/6rV8SOf5e2NozIs=";
-   };
- 
-   nativeBuildInputs = [ cmake ninja ];
+https://github.com/NixOS/nixpkgs/issues/82617#issue-581388990
