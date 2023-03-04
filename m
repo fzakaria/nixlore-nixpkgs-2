@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-runner: file not found when using `workDir` and relative path
-Date: Sat, 04 Mar 2023 13:50:25 +0000
-Message-ID: <219080.c1454746557@nixpkgs.nixlore.dev>
-In-Reply-To: <219080@nixpkgs.nixlore.dev>
-References: <219080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xanmod-kernels: update
+Date: Sat, 04 Mar 2023 13:57:06 +0000
+Message-ID: <219401.c1454748306@nixpkgs.nixlore.dev>
+In-Reply-To: <219401@nixpkgs.nixlore.dev>
+References: <219401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219080#issuecomment-1454746557
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219401#issuecomment-1454748306
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tried not using a dynamic user? It sounds like that will solve your problem.
+Indeed we do. I'd expect we wait a little until bumping _latest but I guess we like to live dangerously.
