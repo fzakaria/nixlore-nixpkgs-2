@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "laalsaas" <laalsaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.bpycv: 0.2.43 -> 0.3.6
-Date: Sat, 04 Mar 2023 18:33:33 +0000
-Message-ID: <219545.patch.353859c8fb49@nixpkgs.nixlore.dev>
-In-Reply-To: <219545@nixpkgs.nixlore.dev>
-References: <219545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: Install shell completion files
+Date: Sat, 04 Mar 2023 18:34:34 +0000
+Message-ID: <219533.c1454834826@nixpkgs.nixlore.dev>
+In-Reply-To: <219533@nixpkgs.nixlore.dev>
+References: <219533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219545/commits/353859c8fb494a5c99ba61266605181347f0eb0a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219533#issuecomment-1454834826
+X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bpycv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fzf's shell completion is *special*. Normally, shell completion files are scripts which contain some shell-specific code, to make the shell offer context-sensitive tab completion of the arguments for the given command.
 
-diff --git a/pkgs/development/python-modules/bpycv/default.nix b/pkgs/development/python-modules/bpycv/default.nix
-index 5052cf2eb173..90931af25457 100644
---- a/pkgs/development/python-modules/bpycv/default.nix
-+++ b/pkgs/development/python-modules/bpycv/default.nix
-@@ -15,11 +15,11 @@
- 
- buildPythonPackage rec {
-   pname = "bpycv";
--  version = "0.2.43";
-+  version = "0.3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-6LXhKuNkX3yKeZARLXmOVNAUQhJghtzKhnszJ1G/a8U=";
-+    sha256 = "sha256-4N4rCVhbfJx7H7jS88QR3EcRupISIhnLuZ+cgfwIzg4=";
-   };
- 
-   propagatedBuildInputs = [
+Fzf's completion script is different. While it contains code offering said features, it also contains code to make fzf the mechanism to select from tab-completion options for *other programs*. I tried what you did some time ago, and if i recall currently, it didn't work. I had to manually source the completion file to get completion for fzf, which also results in using fzf as a picker. (As for why it didn't work at all, i blame NixOS's way of installing completion, but i haven't looked into it). 
+
+However, using fzf for selecting completions for other programs is something not everyone wants to do esspeccially since it interferes with the normal completion mechanisms.
+
+See: [fzf's examples for fuzzy completion](https://github.com/junegunn/fzf#fuzzy-completion-for-bash-and-zsh), as well as [my issue complainig about it, which resulted in the dev announcing to eventually remove "normal tab completion"](https://github.com/junegunn/fzf/issues/3033)
+
+That's why i went for implementing completion as a module. I think it's the better way (Maybe the best way would be to split up "normal completion" and "fuzzy completion for other programs", in a nixos-specific patch if the dev doesn't want to.). If you agree to this reasoning, just close this PR. If you still think it's a good idea to enable fuzzy completion for all programs by default, write something to convince me.
