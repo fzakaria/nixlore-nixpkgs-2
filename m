@@ -1,62 +1,20 @@
-From: "Alexandre Iooss" <erdnaxe@crans.org>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] readline: enable strictDeps
-Date: Sat, 04 Mar 2023 09:58:19 +0000
-Message-ID: <219465.patch.2c8cfc60c63b@nixpkgs.nixlore.dev>
-In-Reply-To: <219465@nixpkgs.nixlore.dev>
-References: <219465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer: 2023.207.0 -> 2023.301.0
+Date: Sat, 04 Mar 2023 09:58:43 +0000
+Message-ID: <219192.c1454684355@nixpkgs.nixlore.dev>
+In-Reply-To: <219192@nixpkgs.nixlore.dev>
+References: <219192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219465/commits/2c8cfc60c63b5f3a27d8f141020fa36f46e83d56
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219192#issuecomment-1454684355
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/readline/6.3.nix | 3 ++-
- pkgs/development/libraries/readline/7.0.nix | 3 ++-
- pkgs/development/libraries/readline/8.2.nix | 3 ++-
- 3 files changed, 6 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 219192` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/readline/6.3.nix b/pkgs/development/libraries/readline/6.3.nix
-index 88ad884bd489..853078b5561c 100644
---- a/pkgs/development/libraries/readline/6.3.nix
-+++ b/pkgs/development/libraries/readline/6.3.nix
-@@ -11,7 +11,8 @@ stdenv.mkDerivation {
- 
-   outputs = [ "out" "dev" "man" "doc" "info" ];
- 
--  propagatedBuildInputs = [ncurses];
-+  strictDeps = true;
-+  propagatedBuildInputs = [ ncurses ];
- 
-   patchFlags = [ "-p0" ];
- 
-diff --git a/pkgs/development/libraries/readline/7.0.nix b/pkgs/development/libraries/readline/7.0.nix
-index 25ef4b97a863..3b643a9e15fe 100644
---- a/pkgs/development/libraries/readline/7.0.nix
-+++ b/pkgs/development/libraries/readline/7.0.nix
-@@ -12,7 +12,8 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "dev" "man" "doc" "info" ];
- 
--  propagatedBuildInputs = [ncurses];
-+  strictDeps = true;
-+  propagatedBuildInputs = [ ncurses ];
- 
-   patchFlags = [ "-p0" ];
- 
-diff --git a/pkgs/development/libraries/readline/8.2.nix b/pkgs/development/libraries/readline/8.2.nix
-index 0fedcdc9397f..1c53da3cdfa4 100644
---- a/pkgs/development/libraries/readline/8.2.nix
-+++ b/pkgs/development/libraries/readline/8.2.nix
-@@ -12,7 +12,8 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "dev" "man" "doc" "info" ];
- 
--  propagatedBuildInputs = [ncurses];
-+  strictDeps = true;
-+  propagatedBuildInputs = [ ncurses ];
- 
-   patchFlags = [ "-p0" ];
- 
+  2 packages built:
+
+- osu-lazer
+- osu-lazer-bin
