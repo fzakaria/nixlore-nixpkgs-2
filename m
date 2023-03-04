@@ -1,22 +1,36 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracker: enable strictDeps
-Date: Sat, 04 Mar 2023 12:01:57 +0000
-Message-ID: <219418.rc1125453167@nixpkgs.nixlore.dev>
-In-Reply-To: <219418.rc1125433867@nixpkgs.nixlore.dev>
-References: <219418@nixpkgs.nixlore.dev> <219418.rc1125433867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isolate: init at 1.10
+Date: Sat, 04 Mar 2023 12:04:27 +0000
+Message-ID: <219479.rc1125453650@nixpkgs.nixlore.dev>
+In-Reply-To: <219479.r1325002765@nixpkgs.nixlore.dev>
+References: <219479@nixpkgs.nixlore.dev> <219479.r1325002765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219418#discussion_r1125453167
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219479#discussion_r1125453650
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
-> @@ -46,7 +46,9 @@ stdenv.mkDerivation rec {
->      pkg-config
->    ];
->  
-> +  strictDeps = true;
+> diff --git a/pkgs/os-specific/linux/isolate/default.nix b/pkgs/os-specific/linux/isolate/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    make isolate isolate.1
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/{bin,share/man/man1}
+> +    cp ./isolate $out/bin/
+> +    cp ./isolate.1 $out/share/man/man1/
+> +  '';
 
-Moved, thanks!
+```suggestion
+  installPhase = ''
+    runHook preInstall
+
+    install -Dm755 ./isolate $out/bin/
+    installManPage isolate.1
+
+    runHook postInstall
+  '';
+```
