@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_03/12]_terraform-providers.azuread:_2.35.0_=E2=86=92_2.3?= =?utf-8?q?6.0?=
-Date: Sat, 04 Mar 2023 03:41:02 +0000
-Message-ID: <219451.patch.3a2270a1399f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_04/12]_terraform-providers.equinix:_1.12.0_=E2=86=92_1.1?= =?utf-8?q?3.0?=
+Date: Sat, 04 Mar 2023 03:41:03 +0000
+Message-ID: <219451.patch.fc5b8e6714a2@nixpkgs.nixlore.dev>
 In-Reply-To: <219451@nixpkgs.nixlore.dev>
 References: <219451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219451/commits/3a2270a1399f6f6f5b6e90a7318ba8602ab2d0d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219451/commits/fc5b8e6714a2c66b372662c7802d774df88f3c64
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 76f0690489fc..813b29ec1707 100644
+index 813b29ec1707..26be4579125d 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -119,11 +119,11 @@
-     "vendorHash": "sha256-OBWwMNDpeoPR6NLIgsjiYGQdePEWDMWGN1Y0nHsecYs="
+@@ -355,11 +355,11 @@
+     "vendorHash": "sha256-oVTanZpCWs05HwyIKW2ajiBPz1HXOFzBAt5Us+EtTRw="
    },
-   "azuread": {
--    "hash": "sha256-vfkheaRQoDpItMEFzuDkkOOoVvj07MyCkAaybef71nc=",
-+    "hash": "sha256-MGCGfocs16qmJnvMRRD7TRHnPkS17h+oNUkMARAQhLs=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/azuread",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-azuread",
--    "rev": "v2.35.0",
-+    "rev": "v2.36.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
+   "equinix": {
+-    "hash": "sha256-aah3f/5Bd+IgXbyJpDhcyklIYHlK3yy16UkYlOprh0c=",
++    "hash": "sha256-zyRPpAaDgjRafn5RcrzmbVTzO6gGS1HMmvLR8VFdKow=",
+     "homepage": "https://registry.terraform.io/providers/equinix/equinix",
+     "owner": "equinix",
+     "repo": "terraform-provider-equinix",
+-    "rev": "v1.12.0",
++    "rev": "v1.13.0",
+     "spdx": "MIT",
+     "vendorHash": "sha256-Zi2e/Vg9iKTrU8Mb37Y8xHYIBL+IfDnWMUUg5Vqrbfo="
    },
