@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwpe: 1.14.0 -> 1.14.1
-Date: Sat, 04 Mar 2023 12:09:16 +0000
-Message-ID: <219342.c1454718686@nixpkgs.nixlore.dev>
-In-Reply-To: <219342@nixpkgs.nixlore.dev>
-References: <219342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.angrop: 9.2.7 -> 9.2.8
+Date: Sat, 04 Mar 2023 12:09:19 +0000
+Message-ID: <219472.merged.1677931759@nixpkgs.nixlore.dev>
+In-Reply-To: <219472@nixpkgs.nixlore.dev>
+References: <219472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219342#issuecomment-1454718686
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219472
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks harmless then.
+Merged into master as 38366af5a8257d3d892800fdc4af0f9849aec5e4.
