@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: Install shell completion files
-Date: Sat, 04 Mar 2023 17:55:16 +0000
-Message-ID: <219533.c1454821625@nixpkgs.nixlore.dev>
-In-Reply-To: <219533@nixpkgs.nixlore.dev>
-References: <219533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb_lite: 7.9.2 -> 7.10.2
+Date: Sat, 04 Mar 2023 18:00:39 +0000
+Message-ID: <219274.c1454823559@nixpkgs.nixlore.dev>
+In-Reply-To: <219274@nixpkgs.nixlore.dev>
+References: <219274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219533#issuecomment-1454821625
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219274#issuecomment-1454823559
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now I notice that my change makes the `fzf` nixos module's option `fuzzyCompletion` a bit redundant? Is there any reason for anyone to install `fzf` yet not enable shell completion?
+@ofborg build haskellPackages.rocksdb-haskell
 
-cc @laalsaas.
+Failing for me on macos 10.15
