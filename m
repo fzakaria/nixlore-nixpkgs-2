@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] androidenv: Fix avdmanager create avd
-Date: Fri, 03 Mar 2023 15:05:04 +0000
-Message-ID: <213871.merged.1677855904@nixpkgs.nixlore.dev>
-In-Reply-To: <213871@nixpkgs.nixlore.dev>
-References: <213871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: virtualbox: 6.1.40 -> 7.0.6
+Date: Sat, 04 Mar 2023 14:03:34 +0000
+Message-ID: <213934.closed.1677938614@nixpkgs.nixlore.dev>
+In-Reply-To: <213934@nixpkgs.nixlore.dev>
+References: <213934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213871
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213934
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 117fc28b9883ab7a7bcbc2762f9ed8a55458a338.
+Closed without merging.
