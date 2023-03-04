@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdatovka: 0.2.1 -> 0.3.0
-Date: Sat, 04 Mar 2023 09:41:14 +0000
-Message-ID: <219341.merged.1677922874@nixpkgs.nixlore.dev>
-In-Reply-To: <219341@nixpkgs.nixlore.dev>
-References: <219341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 73.0.0 -> 74.0.0
+Date: Sat, 04 Mar 2023 09:41:47 +0000
+Message-ID: <219325.r1324980101@nixpkgs.nixlore.dev>
+In-Reply-To: <219325@nixpkgs.nixlore.dev>
+References: <219325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219341
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219325#pullrequestreview-1324980101
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c24adfc27609bd71ffab3312f70317b4e9a3f8b.
+Approved.
+
+Built and tested execution of all commands.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
