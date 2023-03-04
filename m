@@ -1,29 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.textnets: init at 0.8.7
-Date: Sat, 04 Mar 2023 12:01:04 +0000
-Message-ID: <219174.r1325009040@nixpkgs.nixlore.dev>
-In-Reply-To: <219174@nixpkgs.nixlore.dev>
-References: <219174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracker: enable strictDeps
+Date: Sat, 04 Mar 2023 12:01:37 +0000
+Message-ID: <219418.rc1125453105@nixpkgs.nixlore.dev>
+In-Reply-To: <219418.rc1125433292@nixpkgs.nixlore.dev>
+References: <219418@nixpkgs.nixlore.dev> <219418.rc1125433292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219174#pullrequestreview-1325009040
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219418#discussion_r1125453105
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
+> @@ -46,7 +46,9 @@ stdenv.mkDerivation rec {
+>      pkg-config
+>    ];
+>  
+> +  strictDeps = true;
+>    nativeBuildInputs = [
+> +    dbus
 
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.maintainers` is set
-- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/219174#issuecomment-1454707247)
-- [ ] all depending packages build
-- [x] tested on x86_64
-
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Done! It turned out that I missed the fact that the error happens during the check phase, so I moved `dbus` to `nativeCheckInputs` which seems to make more sense.
