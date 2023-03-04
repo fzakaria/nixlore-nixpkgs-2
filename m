@@ -1,32 +1,19 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/interpreters/trealla/default.nix
-Date: Sat, 04 Mar 2023 21:13:05 +0000
-Message-ID: <219568.patch.72ac00005530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trealla: only put valgrind in checkInputs if not darwin
+Date: Sat, 04 Mar 2023 21:16:15 +0000
+Message-ID: <219568.c1454886000@nixpkgs.nixlore.dev>
 In-Reply-To: <219568@nixpkgs.nixlore.dev>
 References: <219568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219568/commits/72ac00005530d52c89b262f3c39e2bf8668eb45f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219568#issuecomment-1454886000
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Gabriel Dougherty <gabrieljosephdougherty@gmail.com>
----
- pkgs/development/interpreters/trealla/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 219568` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/trealla/default.nix b/pkgs/development/interpreters/trealla/default.nix
-index 7e7196282bd2..84637bed1d09 100644
---- a/pkgs/development/interpreters/trealla/default.nix
-+++ b/pkgs/development/interpreters/trealla/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ xxd ];
-   buildInputs = [ readline openssl libffi ];
--  checkInputs = lib.optionals (!stdenv.isDarwin) [ valgrind ];
-+  checkInputs = lib.optionals (!(stdenv.isDarwin && stdenv.isAarch64)) [ valgrind ];
-   enableParallelBuilding = true;
- 
-   installPhase = ''
+  1 package built:
+
+- trealla
