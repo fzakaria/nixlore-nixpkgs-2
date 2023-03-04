@@ -1,19 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer: 2023.207.0 -> 2023.301.0
-Date: Sat, 04 Mar 2023 00:59:25 +0000
-Message-ID: <219192.c1454310366@nixpkgs.nixlore.dev>
-In-Reply-To: <219192@nixpkgs.nixlore.dev>
-References: <219192@nixpkgs.nixlore.dev>
+Subject: Re: `python39Packages.python-lz4` build failure on x86_64-linux as of `58227ccc`
+Date: Sat, 04 Mar 2023 01:05:48 +0000
+Message-ID: <219147.c1454312741@nixpkgs.nixlore.dev>
+In-Reply-To: <219147@nixpkgs.nixlore.dev>
+References: <219147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219192#issuecomment-1454310366
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219147#issuecomment-1454312741
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there!
-
-Can I modify `pkgs/games/osu-lazer/bin.nix` to add support for Darwin systems? 
-
-I want to check beforehand to prevent unwanted changes, thanks!
+hi @kirillrdy, thanks for investigating! huh yeah the flake builds fine for me as well... i guess i'll close this and we can revisit if it comes up again
