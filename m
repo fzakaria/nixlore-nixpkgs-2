@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zsh: set environment variables in zshenv instead of zprofile
-Date: Sat, 04 Mar 2023 01:15:52 +0000
-Message-ID: <217205.rc1125189715@nixpkgs.nixlore.dev>
+Date: Sat, 04 Mar 2023 08:52:53 +0000
+Message-ID: <217205.rc1125422126@nixpkgs.nixlore.dev>
 In-Reply-To: <217205.rc1121369702@nixpkgs.nixlore.dev>
 References: <217205@nixpkgs.nixlore.dev> <217205.rc1121369702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217205#discussion_r1125189715
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217205#discussion_r1125422126
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,16 +20,18 @@ Content-Transfer-Encoding: 8bit
 > -    "--enable-zprofile=${placeholder "out"}/etc/zprofile"
 > +    "--enable-zshenv=${placeholder "out"}/etc/zshenv"
 
-> > We would also need to move /etc/zprofile in the zsh module to /etc/zshenv and deprecate its use there in case people have added to environment.etc.zprofile.text i.e. by doing a warning.
-> 
-> I do not understand what you suggest doing and the reason behind it. Could you elaborate them?
-> 
-> > This file currently also sources /etc/zprofile.local which would need to deprecate with a warning as well.
-> 
-> Why does that file need to be deperated?
+@testplayername  I do not think you understand the init files **nixpkgs's zsh** reads correctly.
 
-I think the concern is with non-NixOS. With the changes in this PR, Zsh no longer reads `$out/etc/zprofile` (note the `$out`. It differentiates Nix's `/etc` and the host's `/etc`).  `environment.etc.zprofile.text`, as well as `environment.etc.zprofile.source`, both of which modify `$out/etc/zprofile`, no longer have any effect. All configurations that currently use `environment.etc.zprofile` would be surprised to see this setting suddenly have no effect.
+Without this patch, zsh reads:
 
-This is not an issue on NixOS because in NixOS `$out/etc/zprofile` and `/etc/zprofile` are effectively the same. When built without `--enable-zprofile=/some/path`, Zsh will read `/etc/zprofile` instead[^1], which means `environment.etc.zprofile` on NixOS still works.
+1. `/etc/zshenv`
+2. .zshenv of users'
+3. `/nix/store/hash-zsh-version/etc/zprofile` (ignore that it will be compiled to zprofile.zwc).  In `/nix/store/hash-zsh-version/etc/zprofile`, zsh reads `/etc/zprofile` if that exists and otherwise `/etc/profile` on nixos; on non-nixos, zsh reads `/etc/zprofile`.
+4. some more init files
 
-[^1]: https://github.com/zsh-users/zsh/blob/86a5278f9f5ab516ff2b099d64af2d5567983b5a/INSTALL#L439
+With this patch, zsh reads:
+
+1. `/nix/store/hash-zsh-version/etc/zshenv` (ignore that it will be compiled to zshenv.zwc).  In `/nix/store/hash-zsh-version/etc/zshenv`, zsh reads `/etc/zshenv` if that exists and otherwise `/etc/profile` on nixos; on non-nixos, zsh reads `/etc/zshenv`.
+2. .zshenv of users'
+3. `/etc/zprofile`
+4. some more init files
