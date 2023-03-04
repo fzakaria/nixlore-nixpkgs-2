@@ -1,12 +1,12 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] openjdk17: revert back to gnumake-4.4 as gnumake-4.4.1 breaks the build
-Date: Sat, 04 Mar 2023 22:07:10 +0000
-Message-ID: <219579.patch.e6d4aecb9716@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] openjdk11: revert back to gnumake-4.4 as gnumake-4.4.1 breaks the build
+Date: Sat, 04 Mar 2023 22:07:11 +0000
+Message-ID: <219579.patch.3c99ad4dd48c@nixpkgs.nixlore.dev>
 In-Reply-To: <219579@nixpkgs.nixlore.dev>
 References: <219579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219579/commits/e6d4aecb9716afeeeecefc12b8ea7ac10ec856c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219579/commits/3c99ad4dd48cd30d88b5092232f4eb215fe9953c
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,13 +18,13 @@ Without the change `openjdk` build fails on `staging-next` as:
        > mv: missing destination file operand after '/nix/store/pwgvafi1xwa6l0dygmcyr1sl27dhpy67-openjdk-19.0.2+7/lib/openjdk'
        > Try 'mv --help' for more information.
 ---
- pkgs/development/compilers/openjdk/17.nix | 5 ++++-
+ pkgs/development/compilers/openjdk/11.nix | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/openjdk/17.nix b/pkgs/development/compilers/openjdk/17.nix
-index 4714bf11c555..c085d669971a 100644
---- a/pkgs/development/compilers/openjdk/17.nix
-+++ b/pkgs/development/compilers/openjdk/17.nix
+diff --git a/pkgs/development/compilers/openjdk/11.nix b/pkgs/development/compilers/openjdk/11.nix
+index d350c937110f..75e2d9c17148 100644
+--- a/pkgs/development/compilers/openjdk/11.nix
++++ b/pkgs/development/compilers/openjdk/11.nix
 @@ -6,6 +6,9 @@
  , headless ? false
  , enableJavaFX ? false, openjfx
@@ -35,8 +35,8 @@ index 4714bf11c555..c085d669971a 100644
  }:
  
  let
-@@ -26,7 +29,7 @@ let
-       sha256 = "sha256-zPpINi++3Ct0PCwlwlfhceh/ploMkclw+MgeI9dULdc=";
+@@ -25,7 +28,7 @@ let
+       sha256 = "sha256-QGOpMIrWwOtIcUY/CLbTRDvcVTG2xioZu46v+n+IIQ4=";
      };
  
 -    nativeBuildInputs = [ pkg-config autoconf unzip ];
