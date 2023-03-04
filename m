@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyfritzhome: 0.6.7 -> 0.6.8
-Date: Sat, 04 Mar 2023 23:13:54 +0000
-Message-ID: <219590.c1454917861@nixpkgs.nixlore.dev>
-In-Reply-To: <219590@nixpkgs.nixlore.dev>
-References: <219590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml-freestanding: mark as broken
+Date: Sat, 04 Mar 2023 23:14:16 +0000
+Message-ID: <219585.r1325134998@nixpkgs.nixlore.dev>
+In-Reply-To: <219585@nixpkgs.nixlore.dev>
+References: <219585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219590#issuecomment-1454917861
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219585#pullrequestreview-1325134998
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 219590` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
-
-- home-assistant-component-tests.fritzbox
-- python310Packages.pyfritzhome
-- python311Packages.pyfritzhome
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
