@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] listmonk: 2.2.0 -> 2.3.0
-Date: Sat, 04 Mar 2023 17:07:56 +0000
-Message-ID: <219528.patch.39770732723f@nixpkgs.nixlore.dev>
-In-Reply-To: <219528@nixpkgs.nixlore.dev>
-References: <219528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] piping-server-rust: 0.15.0 -> 0.16.0
+Date: Sat, 04 Mar 2023 17:13:04 +0000
+Message-ID: <219529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219528/commits/39770732723f53afde0d35d0a76a8e855dfbe1a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219529
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/listmonk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/nwtgck/piping-server-rust/compare/v0.15.0...v0.16.0
 
-diff --git a/pkgs/servers/mail/listmonk/default.nix b/pkgs/servers/mail/listmonk/default.nix
-index 97ec1924c2a8..11ef19e882a4 100644
---- a/pkgs/servers/mail/listmonk/default.nix
-+++ b/pkgs/servers/mail/listmonk/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "listmonk";
--  version = "2.2.0";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "knadh";
-     repo = "listmonk";
-     rev = "v${version}";
--    sha256 = "sha256-dtIM0dkr8y+GbyCqrBlR5VRq6qMiZdmQyFvIoVY1eUg=";
-+    sha256 = "sha256-ttAkUZ8gSJ2WBxbh1n6yIrjpzbPKMUEdJa7YEDtAC3s=";
-   };
- 
--  vendorSha256 = "sha256-qeBuDM3REUxgu3ty02d7qsULH04USE0JUvBrtVnW8vg=";
-+  vendorHash = "sha256-FmvSSRdOAW0mpBG454I7dYPY9crda2iTcA0UpJin6G8=";
- 
-   nativeBuildInputs = [
-     stuffbin
+Changelog: https://github.com/nwtgck/piping-server-rust/blob/v0.16.0/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219529
+base-commit: 1bd77e9b80a4a625f9fbc3a7e9f90800c534038a
