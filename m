@@ -1,15 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfutils: 0.188 -> 0.189
-Date: Sat, 04 Mar 2023 00:35:21 +0000
-Message-ID: <219426.merged.1677890121@nixpkgs.nixlore.dev>
-In-Reply-To: <219426@nixpkgs.nixlore.dev>
-References: <219426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rPackages: sparklyr environment variables
+Date: Sat, 04 Mar 2023 00:40:12 +0000
+Message-ID: <219439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219426
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219439
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 841527059c7e07f331da8dc96bace1fd4ffcb85a.
+This PR sets the default SPARK_HOME and JAVA_HOME for R's sparklyr package using a patch for .onload. Preset value take precedence. SPARK_HOME points to python3Packages.pyspark rather than pkgs.spark because the former is actively maintained.
+
+Is there a way to automatically infer and set the python version in this line?
+```
+${pkgs.python3Packages.pyspark}/lib/python3.10/site-packages/pyspark
+```
+@alexvorobiev
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219439
+base-commit: bebc55113c2b68611ddebc7236779a1635ece703
