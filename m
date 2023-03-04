@@ -1,39 +1,80 @@
-From: "Alper-Celik" <Alper-Celik@users.noreply.github.com>
+From: =?utf-8?q?Alper_=C3=87elik?= <dev.alpercelik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plasma-desktop: fix opening orca screen reader settings from kde systemsettings and kcmshell5 in kcm_access kcm
-Date: Sat, 04 Mar 2023 13:48:03 +0000
-Message-ID: <219498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plasma-desktop: fix opening orca screen reader settings from kde systemsettings and kcmshell5 in kcm_access kcm
+Date: Sat, 04 Mar 2023 13:48:04 +0000
+Message-ID: <219498.patch.3c7b83c71e24@nixpkgs.nixlore.dev>
+In-Reply-To: <219498@nixpkgs.nixlore.dev>
+References: <219498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219498/commits/3c7b83c71e24357f10cfc8979d2944cc0065375f
 X-GitHub-Login: Alper-Celik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-fix opening orca screen reader settings from kde systemsettings and kcmshell5 in kcm_access kcm
+Update pkgs/desktops/plasma-5/plasma-desktop/default.nix
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219498
-base-commit: c7f79ffaee0968cbd46af0dff02193b3eb158918
+ .../plasma-5/plasma-desktop/default.nix       | 19 ++++++++++++++++---
+ .../plasma-5/plasma-desktop/kcm-access.patch  | 13 +++++++++++++
+ 2 files changed, 29 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/desktops/plasma-5/plasma-desktop/kcm-access.patch
+
+diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
+index 5c71b38eaaf1..f4ab7969cfea 100644
+--- a/pkgs/desktops/plasma-5/plasma-desktop/default.nix
++++ b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
+@@ -53,6 +53,10 @@
+ , plasma-workspace
+ , qqc2-desktop-style
+ , xf86inputlibinput
++, glib
++, gsettings-desktop-schemas
++, runCommandLocal
++, makeWrapper
+ }:
+ 
+ mkDerivation {
+@@ -115,10 +119,19 @@ mkDerivation {
+   patches = [
+     ./hwclock-path.patch
+     ./tzdir.patch
++    ./kcm-access.patch
+   ];
+-  CXXFLAGS = [
+-    ''-DNIXPKGS_HWCLOCK=\"${lib.getBin util-linux}/sbin/hwclock\"''
+-  ];
++  CXXFLAGS =
++    let
++      # run gsettings with desktop schemas for using in kcm_accces kcm
++      gsettings-wrapper = runCommandLocal "gsettings-wrapper" { nativeBuildInputs = [ makeWrapper ]; } ''
++        makeWrapper ${glib}/bin/gsettings $out --prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas.out}/share/gsettings-schemas/${gsettings-desktop-schemas.name}
++      '';
++    in
++    [
++      ''-DNIXPKGS_HWCLOCK=\"${lib.getBin util-linux}/bin/hwclock\"''
++      ''-DNIXPKGS_GSETTINGS=\"${gsettings-wrapper}\"''
++    ];
+   postInstall = ''
+     # Display ~/Desktop contents on the desktop by default.
+     sed -i "''${!outputBin}/share/plasma/shells/org.kde.plasma.desktop/contents/defaults" \
+diff --git a/pkgs/desktops/plasma-5/plasma-desktop/kcm-access.patch b/pkgs/desktops/plasma-5/plasma-desktop/kcm-access.patch
+new file mode 100644
+index 000000000000..89f6dd8b84f7
+--- /dev/null
++++ b/pkgs/desktops/plasma-5/plasma-desktop/kcm-access.patch
+@@ -0,0 +1,13 @@
++diff --git a/kcms/access/kcmaccess.cpp b/kcms/access/kcmaccess.cpp
++index 4f8d3e2..a96f755 100644
++--- a/kcms/access/kcmaccess.cpp
+++++ b/kcms/access/kcmaccess.cpp
++@@ -176,7 +176,7 @@ void KAccessConfig::launchOrcaConfiguration()
++                                       QStringLiteral("screen-reader-enabled"),
++                                       QStringLiteral("true")};
++ 
++-    int ret = QProcess::execute(QStringLiteral("gsettings"), gsettingArgs);
+++    int ret = QProcess::execute(QStringLiteral(NIXPKGS_GSETTINGS), gsettingArgs);
++     if (ret) {
++         const QString errorStr = QLatin1String("gsettings ") + gsettingArgs.join(QLatin1Char(' '));
++         setOrcaLaunchFeedback(i18n("Could not set gsettings for Orca: \"%1\" failed", errorStr));
