@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phosh: add tomfitzhenry@ as maintainer
-Date: Sat, 04 Mar 2023 11:42:11 +0000
-Message-ID: <219358.merged.1677930131@nixpkgs.nixlore.dev>
-In-Reply-To: <219358@nixpkgs.nixlore.dev>
-References: <219358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-kernels: {6.1.13-lqx2,6.2-zen1} -> {6.1.14-lqx1,6.2.2-zen1}
+Date: Sat, 04 Mar 2023 11:42:47 +0000
+Message-ID: <219443.r1325000456@nixpkgs.nixlore.dev>
+In-Reply-To: <219443@nixpkgs.nixlore.dev>
+References: <219443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219358
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219443#pullrequestreview-1325000456
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f17e8835a5d42bd5807feb2b40bd36b3c0faabb.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
