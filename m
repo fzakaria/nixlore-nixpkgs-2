@@ -1,89 +1,207 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] poetry: update dependencies
-Date: Sat, 04 Mar 2023 01:46:53 +0000
-Message-ID: <219444.patch.29646474f420@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] gnumake44: reintrocude older 4.4 version for openjdk
+Date: Sat, 04 Mar 2023 01:46:54 +0000
+Message-ID: <219444.patch.d78148fb3944@nixpkgs.nixlore.dev>
 In-Reply-To: <219444@nixpkgs.nixlore.dev>
 References: <219444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219444/commits/29646474f420350a6e93f7433bb7dd3642696229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219444/commits/d78148fb3944aca23adc5e72c782384ce9208f15
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+openjdk fails to build after gnumake-4.4.1 update. Let's bring back 4.4
+release until we sort out openjdk.
 ---
- pkgs/tools/package-management/poetry/default.nix   | 9 ---------
- pkgs/tools/package-management/poetry/unwrapped.nix | 7 ++++---
- 2 files changed, 4 insertions(+), 12 deletions(-)
+ .../gnumake/4.4/0001-No-impure-bin-sh.patch   | 35 +++++++++
+ .../gnumake/4.4/0002-remove-impure-dirs.patch | 40 ++++++++++
+ .../build-managers/gnumake/4.4/default.nix    | 75 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 4 files changed, 152 insertions(+)
+ create mode 100644 pkgs/development/tools/build-managers/gnumake/4.4/0001-No-impure-bin-sh.patch
+ create mode 100644 pkgs/development/tools/build-managers/gnumake/4.4/0002-remove-impure-dirs.patch
+ create mode 100644 pkgs/development/tools/build-managers/gnumake/4.4/default.nix
 
-diff --git a/pkgs/tools/package-management/poetry/default.nix b/pkgs/tools/package-management/poetry/default.nix
-index f2d07bbb2581..590639db3669 100644
---- a/pkgs/tools/package-management/poetry/default.nix
-+++ b/pkgs/tools/package-management/poetry/default.nix
-@@ -9,15 +9,6 @@ let
-       poetry = self.callPackage ./unwrapped.nix { };
+diff --git a/pkgs/development/tools/build-managers/gnumake/4.4/0001-No-impure-bin-sh.patch b/pkgs/development/tools/build-managers/gnumake/4.4/0001-No-impure-bin-sh.patch
+new file mode 100644
+index 000000000000..58ee2d6fe09b
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/gnumake/4.4/0001-No-impure-bin-sh.patch
+@@ -0,0 +1,35 @@
++From e00a5257a6ca5fedbf68b09eee7df3502971a057 Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
++Date: Sat, 24 Apr 2021 10:11:40 +0200
++Subject: [PATCH 1/2] No impure bin sh
++
++default_shell is used to populuate default shell used to execute jobs.
++Unless SHELL is set to a different value this would be /bin/sh.
++Our stdenv provides sh in form of bash anyway. Having this value not
++hard-coded has some advantages:
++
++- It would ensure that on all systems it uses sh from its PATH rather
++  than /bin/sh, which helps as different systems might have different
++  shells there (bash vs. dash)
++- In the past I had issues with LD_PRELOAD with BEAR, where /bin/sh
++  used a different glibc than BEAR which came from my development shell.
++---
++ src/job.c | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/src/job.c b/src/job.c
++index ae1f18b..6b4ddb3 100644
++--- a/src/job.c
+++++ b/src/job.c
++@@ -77,7 +77,7 @@ char * vms_strsignal (int status);
++ 
++ #else
++ 
++-const char *default_shell = "/bin/sh";
+++const char *default_shell = "sh";
++ int batch_mode_shell = 0;
++ 
++ #endif
++-- 
++2.31.1
++
+diff --git a/pkgs/development/tools/build-managers/gnumake/4.4/0002-remove-impure-dirs.patch b/pkgs/development/tools/build-managers/gnumake/4.4/0002-remove-impure-dirs.patch
+new file mode 100644
+index 000000000000..e62aee7d9993
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/gnumake/4.4/0002-remove-impure-dirs.patch
+@@ -0,0 +1,40 @@
++From 795d63d3c8b5c0dbb7e544954f75507b371b7228 Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
++Date: Sat, 24 Apr 2021 10:20:16 +0200
++Subject: [PATCH 2/2] remove impure dirs
++
++---
++ src/read.c   | 3 ---
++ src/remake.c | 2 --
++ 2 files changed, 5 deletions(-)
++
++diff --git a/src/read.c b/src/read.c
++index fa197fb..defacfb 100644
++--- a/src/read.c
+++++ b/src/read.c
++@@ -109,9 +109,6 @@ static const char *default_include_directories[] =
++ #endif
++     INCLUDEDIR,
++ #ifndef _AMIGA
++-    "/usr/gnu/include",
++-    "/usr/local/include",
++-    "/usr/include",
++ #endif
++     0
++   };
++diff --git a/src/remake.c b/src/remake.c
++index fb237c5..94bff7d 100644
++--- a/src/remake.c
+++++ b/src/remake.c
++@@ -1601,8 +1601,6 @@ library_search (const char *lib, FILE_TIMESTAMP *mtime_ptr)
++   static const char *dirs[] =
++     {
++ #ifndef _AMIGA
++-      "/lib",
++-      "/usr/lib",
++ #endif
++ #if defined(WINDOWS32) && !defined(LIBDIR)
++ /*
++-- 
++2.31.1
++
+diff --git a/pkgs/development/tools/build-managers/gnumake/4.4/default.nix b/pkgs/development/tools/build-managers/gnumake/4.4/default.nix
+new file mode 100644
+index 000000000000..3057a0a4d40b
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/gnumake/4.4/default.nix
+@@ -0,0 +1,75 @@
++{ lib
++, stdenv
++, fetchurl
++, guileSupport ? false, guile
++# avoid guile depend on bootstrap to prevent dependency cycles
++, inBootstrap ? false
++, pkg-config
++, gnumake
++}:
++
++let
++  guileEnabled = guileSupport && !inBootstrap;
++in
++
++stdenv.mkDerivation rec {
++  pname = "gnumake";
++  version = "4.4";
++
++  src = fetchurl {
++    url = "mirror://gnu/make/make-${version}.tar.gz";
++    hash = "sha256-WB9NToctp0s5Qch0IViYp9NYAvA3Mr3M7h1KeXkQXRg=";
++  };
++
++  # to update apply these patches with `git am *.patch` to https://git.savannah.gnu.org/git/make.git
++  patches = [
++    # Replaces /bin/sh with sh, see patch file for reasoning
++    ./0001-No-impure-bin-sh.patch
++    # Purity: don't look for library dependencies (of the form `-lfoo') in /lib
++    # and /usr/lib. It's a stupid feature anyway. Likewise, when searching for
++    # included Makefiles, don't look in /usr/include and friends.
++    ./0002-remove-impure-dirs.patch
++  ];
++
++  nativeBuildInputs = lib.optionals guileEnabled [ pkg-config ];
++  buildInputs = lib.optionals guileEnabled [ guile ];
++
++  configureFlags = lib.optional guileEnabled "--with-guile"
++
++    # Make uses this test to decide whether it should keep track of
++    # subseconds. Apple made this possible with APFS and macOS 10.13.
++    # However, we still support macOS 10.11 and 10.12. Binaries built
++    # in Nixpkgs will be unable to use futimens to set mtime less than
++    # a second. So, tell Make to ignore nanoseconds in mtime here by
++    # overriding the autoconf test for the struct.
++    # See https://github.com/NixOS/nixpkgs/issues/51221 for discussion.
++    ++ lib.optional stdenv.isDarwin "ac_cv_struct_st_mtim_nsec=no";
++
++  outputs = [ "out" "man" "info" ];
++  separateDebugInfo = true;
++
++  passthru.tests = {
++    # make sure that the override doesn't break bootstrapping
++    gnumakeWithGuile = gnumake.override { guileSupport = true; };
++  };
++
++  meta = with lib; {
++    description = "A tool to control the generation of non-source files from sources";
++    longDescription = ''
++      Make is a tool which controls the generation of executables and
++      other non-source files of a program from the program's source files.
++
++      Make gets its knowledge of how to build your program from a file
++      called the makefile, which lists each of the non-source files and
++      how to compute it from other files. When you write a program, you
++      should write a makefile for it, so that it is possible to use Make
++      to build and install the program.
++    '';
++    homepage = "https://www.gnu.org/software/make/";
++
++    license = licenses.gpl3Plus;
++    maintainers = [ maintainers.vrthra ];
++    mainProgram = "make";
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1855ab69fccc..d6f39375faf2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18037,6 +18037,8 @@ with pkgs;
  
-       # version overrides required by poetry and its plugins
--      dulwich = super.dulwich.overridePythonAttrs (old: rec {
--        version = "0.21.3";
--        src = self.fetchPypi {
--          inherit (old) pname;
--          inherit version;
--          hash = "sha256-fKO0U9dn64Oz7Fjwz83JNIdaNBzf2w3FXBQxyWYIz4M=";
--        };
--      });
--
-       platformdirs = super.platformdirs.overridePythonAttrs (old: rec {
-         version = "2.6.2";
-         src = fetchFromGitHub {
-diff --git a/pkgs/tools/package-management/poetry/unwrapped.nix b/pkgs/tools/package-management/poetry/unwrapped.nix
-index 371bd63d48b4..56958df7e82f 100644
---- a/pkgs/tools/package-management/poetry/unwrapped.nix
-+++ b/pkgs/tools/package-management/poetry/unwrapped.nix
-@@ -14,6 +14,7 @@
- , installer
- , jsonschema
- , keyring
-+, lockfile
- , packaging
- , pexpect
- , pkginfo
-@@ -26,11 +27,11 @@
- , shellingham
- , tomlkit
- , trove-classifiers
-+, urllib3
- , virtualenv
- , xattr
- , tomli
- , importlib-metadata
--, backports-cached-property
- , cachy
- , deepdiff
- , flatdict
-@@ -70,6 +71,7 @@ buildPythonPackage rec {
-     installer
-     jsonschema
-     keyring
-+    lockfile
-     packaging
-     pexpect
-     pkginfo
-@@ -82,6 +84,7 @@ buildPythonPackage rec {
-     shellingham
-     tomlkit
-     trove-classifiers
-+    urllib3
-     virtualenv
-   ] ++ lib.optionals (stdenv.isDarwin) [
-     xattr
-@@ -89,8 +92,6 @@ buildPythonPackage rec {
-     tomli
-   ] ++ lib.optionals (pythonOlder "3.10") [
-     importlib-metadata
--  ] ++ lib.optionals (pythonOlder "3.8") [
--    backports-cached-property
-   ] ++ cachecontrol.optional-dependencies.filecache;
+   gnumake = callPackage ../development/tools/build-managers/gnumake { };
+   gnumake42 = callPackage ../development/tools/build-managers/gnumake/4.2 { };
++  # openjdk-17 fails on 4.4.1. Provide 4.4 until we fix it.
++  gnumake44 = callPackage ../development/tools/build-managers/gnumake/4.4 { };
  
-   postInstall = ''
+   gob2 = callPackage ../development/tools/misc/gob2 { };
+ 
