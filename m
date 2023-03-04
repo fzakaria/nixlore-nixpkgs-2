@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fortune: 3.14.1 -> 3.16.0
-Date: Sat, 04 Mar 2023 16:25:53 +0000
-Message-ID: <218366.merged.1677947153@nixpkgs.nixlore.dev>
-In-Reply-To: <218366@nixpkgs.nixlore.dev>
-References: <218366@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/10]_texlive.combine:_move_dependencies_to_attribu?= =?utf-8?q?te_tlDeps,_resolve_them_=E2=80=A6?=
+Date: Sat, 04 Mar 2023 17:15:42 +0000
+Message-ID: <218331.c1454809615@nixpkgs.nixlore.dev>
+In-Reply-To: <218331@nixpkgs.nixlore.dev>
+References: <218331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218366
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218331#issuecomment-1454809615
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bd77e9b80a4a625f9fbc3a7e9f90800c534038a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1901
