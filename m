@@ -1,41 +1,43 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libadwaita: 1.2.2 -> 1.2.3
-Date: Sat, 04 Mar 2023 17:31:10 +0000
-Message-ID: <219532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libadwaita: 1.2.2 -> 1.2.3
+Date: Sat, 04 Mar 2023 17:31:11 +0000
+Message-ID: <219532.patch.b9995b8d4ce0@nixpkgs.nixlore.dev>
+In-Reply-To: <219532@nixpkgs.nixlore.dev>
+References: <219532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219532/commits/b9995b8d4ce090bbcd53a0dca51837ee8f606fcc
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 Diff: https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.2.2...1.2.3
 
 Changelog: https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.2.3/NEWS
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219532
-base-commit: 5aee86add3e576f6b1862d1e6c005e63c409f669
+ pkgs/development/libraries/libadwaita/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
+index d6917fe7f2da..75e70ff1dddc 100644
+--- a/pkgs/development/libraries/libadwaita/default.nix
++++ b/pkgs/development/libraries/libadwaita/default.nix
+@@ -20,7 +20,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libadwaita";
+-  version = "1.2.2";
++  version = "1.2.3";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+   outputBin = "devdoc"; # demo app
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+     owner = "GNOME";
+     repo = "libadwaita";
+     rev = version;
+-    hash = "sha256-ftq7PLbTmhAAAhAYfrwicWn8t88+dG45G8q/vQa2cKw=";
++    hash = "sha256-m69TpXCs6QpVrN+6auig71ik+HvVprHi0OnlyDwTL7U=";
+   };
+ 
+   depsBuildBuild = [
