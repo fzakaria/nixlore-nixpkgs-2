@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] root: separateDebugInfo = true
-Date: Sat, 04 Mar 2023 18:35:21 +0000
-Message-ID: <216864.rc1125512657@nixpkgs.nixlore.dev>
+Date: Sat, 04 Mar 2023 19:08:53 +0000
+Message-ID: <216864.rc1125516171@nixpkgs.nixlore.dev>
 In-Reply-To: <216864.rc1125447132@nixpkgs.nixlore.dev>
 References: <216864@nixpkgs.nixlore.dev> <216864.rc1125447132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216864#discussion_r1125512657
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216864#discussion_r1125516171
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # e.g. Darwin fails to support it (#203380)
 > +  separateDebugInfo = stdenv.hostPlatform.isLinux;
 
-It could hint users whether the `.debug` output is available or not.
-
-It's quite surprising to see evaluation error about the missing `.debug` output when `.separateDebugInfo` is true.
-
-Besides, separateDebugInfo should trigger the debug build, which changes the building process. (The corresponding logic to have CMake build with "RelWithDebInfo" when `seprateDebugInfo` is true and `cmakeBuildType` not set is not yet implemented. Once it does, ROOT will build extra stuff in response to the CMake flag.)
+well if we start doing that everywhere in nixpkgs the day separateDebugInfo starts being available for darwin (which does not seem unlikely, thanks to this thread I discovered https://github.com/NixOS/nixpkgs/pull/188347 ) we will have to modify a lot of packages to benefit from it.
