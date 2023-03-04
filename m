@@ -1,19 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: 3.108.12 -> 3.109.4
-Date: Sat, 04 Mar 2023 09:15:53 +0000
-Message-ID: <219048.c1454673513@nixpkgs.nixlore.dev>
-In-Reply-To: <219048@nixpkgs.nixlore.dev>
-References: <219048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bkt: init at version 0.6.1
+Date: Sat, 04 Mar 2023 11:13:54 +0000
+Message-ID: <218803.rc1125444170@nixpkgs.nixlore.dev>
+In-Reply-To: <218803.rc1120166746@nixpkgs.nixlore.dev>
+References: <218803@nixpkgs.nixlore.dev> <218803.rc1120166746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219048#issuecomment-1454673513
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218803#discussion_r1125444170
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You are currently using an outdated Tutanota version. Support for your version will be discontinued within the *next few days*. - Tutanota Team
+> diff --git a/pkgs/tools/misc/bkt/default.nix b/pkgs/tools/misc/bkt/default.nix
+> @@ -0,0 +1,30 @@
+> +{ rustPlatform
+> +, fetchFromGitHub
+> +, lib
+> +, doCheck ? true
+> +, withFeatures ? p: p
 
-Please update asap.
-
-#219459
+Hi, any news here? Should I change this?
