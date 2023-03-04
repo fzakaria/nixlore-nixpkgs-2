@@ -1,30 +1,22 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "rikhuijzer" <rikhuijzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vtk: 9.2.5 -> 9.2.6
-Date: Sat, 04 Mar 2023 16:41:30 +0000
-Message-ID: <219524.patch.411c5684fd2f@nixpkgs.nixlore.dev>
-In-Reply-To: <219524@nixpkgs.nixlore.dev>
-References: <219524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: fix file picker and `substituteInPlace`
+Date: Sat, 04 Mar 2023 16:41:54 +0000
+Message-ID: <219170.c1454798551@nixpkgs.nixlore.dev>
+In-Reply-To: <219170@nixpkgs.nixlore.dev>
+References: <219170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219524/commits/411c5684fd2f11a6764d228a479cf7e22953d834
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219170#issuecomment-1454798551
+X-GitHub-Login: rikhuijzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/vtk/9.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Whats with this dangling symlink?
+> 
+> ```
+>  ▶ ls -lah result/bin/microsoft-edge-stable
+> lrwxrwxrwx root root 36 B Thu Jan  1 01:00:01 1970  result/bin/microsoft-edge-stable ⇒ /opt/microsoft/msedge/microsoft-edge
+> ```
 
-diff --git a/pkgs/development/libraries/vtk/9.x.nix b/pkgs/development/libraries/vtk/9.x.nix
-index 7f7fc22f549b..3734c20f0e05 100644
---- a/pkgs/development/libraries/vtk/9.x.nix
-+++ b/pkgs/development/libraries/vtk/9.x.nix
-@@ -1,5 +1,5 @@
- import ./generic.nix {
-   majorVersion = "9.2";
--  minorVersion = "5";
--  sourceSha256 = "sha256-Eo1gG6qYDpjuA0IHl0sz+zjSyYq5z0pXVu/bCe1sCUk=";
-+  minorVersion = "6";
-+  sourceSha256 = "sha256-BvyNScTlb0mMQPyzilY+2NTsMTWNAQHomI8LtNU53RI=";
- }
+I have no idea. I considered it out of scope for this PR.
