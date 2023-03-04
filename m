@@ -1,43 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.herepy: 3.5.8 -> 3.6.0
-Date: Sat, 04 Mar 2023 00:03:17 +0000
-Message-ID: <219433.patch.b982a3dcc1d3@nixpkgs.nixlore.dev>
-In-Reply-To: <219433@nixpkgs.nixlore.dev>
-References: <219433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lkl: downgrade to 5.15
+Date: Sat, 04 Mar 2023 00:05:37 +0000
+Message-ID: <219434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219433/commits/b982a3dcc1d391ecb5f4af4f9f0e09e18b7f2f2e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219434
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/abdullahselek/HerePy/compare/refs/tags/3.5.8...3.6.0
+###### Description of changes
 
-Changelog: https://github.com/abdullahselek/HerePy/releases/tag/3.6.0
+This should fix `nix build -f nixos/release-combined.nix nixos.ova` and thus unblock the unstable channel
+
+I bisected lkl to find out that >=5.16 breaks the cptofs thing, but 5.15 still works fine for nftables checkRuleset purposes.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/herepy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/herepy/default.nix b/pkgs/development/python-modules/herepy/default.nix
-index c0c5fb0742f1..379790d4b79b 100644
---- a/pkgs/development/python-modules/herepy/default.nix
-+++ b/pkgs/development/python-modules/herepy/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "herepy";
--  version = "3.5.8";
-+  version = "3.6.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.5";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "abdullahselek";
-     repo = "HerePy";
-     rev = "refs/tags/${version}";
--    hash = "sha256-BwuH3GxEXiIFFM0na8Jhgp7J5TPW41/u89LWf+EprG4=";
-+    hash = "sha256-wz6agxPKQvWobRIiYKYU2og33tzswd0qG1hawPCh1qI=";
-   };
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/219434
+base-commit: 8103bd3c578450c80b0dbfb798e235deea65b7b8
