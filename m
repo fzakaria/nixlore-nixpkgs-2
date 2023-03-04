@@ -1,32 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python310Packages.python-keycloak: Relax requests-toolbelt constraint
-Date: Sat, 04 Mar 2023 01:47:07 +0000
-Message-ID: <219444.patch.69d2b12cdb54@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] displaycal: use pychromecast (not PyChromecast alias)
+Date: Sat, 04 Mar 2023 01:47:08 +0000
+Message-ID: <219444.patch.c63cea442c18@nixpkgs.nixlore.dev>
 In-Reply-To: <219444@nixpkgs.nixlore.dev>
 References: <219444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219444/commits/69d2b12cdb5431e59342bdcd6456bdc365794741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219444/commits/c63cea442c18396dceb60f2f190d1c1467f1fb83
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-keycloak/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/graphics/displaycal/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/python-keycloak/default.nix b/pkgs/development/python-modules/python-keycloak/default.nix
-index ea96e00abeaf..f3d105c6bad8 100644
---- a/pkgs/development/python-modules/python-keycloak/default.nix
-+++ b/pkgs/development/python-modules/python-keycloak/default.nix
-@@ -25,7 +25,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/applications/graphics/displaycal/default.nix b/pkgs/applications/graphics/displaycal/default.nix
+index 3f5fc3d12f76..e5fc811d43ff 100644
+--- a/pkgs/applications/graphics/displaycal/default.nix
++++ b/pkgs/applications/graphics/displaycal/default.nix
+@@ -29,7 +29,7 @@ python3.pkgs.buildPythonApplication rec {
+     wxPython_4_2
+     dbus-python
+     distro
+-    PyChromecast
++    pychromecast
+     send2trash
+   ];
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace 'version = "0.0.0"' 'version = "${version}"'
-+      --replace 'version = "0.0.0"' 'version = "${version}"' \
-+      --replace 'requests-toolbelt = "^0.9.1"' 'requests-toolbelt = "*"'
-   '';
- 
-   buildInputs = [
