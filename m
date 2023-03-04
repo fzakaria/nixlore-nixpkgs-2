@@ -1,40 +1,30 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ncurses,readline: enable strictDeps
-Date: Sat, 04 Mar 2023 09:58:17 +0000
-Message-ID: <219465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ncurses: enable strictDeps
+Date: Sat, 04 Mar 2023 09:58:18 +0000
+Message-ID: <219465.patch.915a1920232a@nixpkgs.nixlore.dev>
+In-Reply-To: <219465@nixpkgs.nixlore.dev>
+References: <219465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219465/commits/915a1920232aa1447d2804e3f04c91e933d680b1
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Enable `strictDeps` in `ncurses` and `readline`. This reduces the amount of packages to rebuild when enabling `strictDepsByDefault`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219465
-base-commit: d93f7721dbd2dc993a1bf08bb824ac4a5f9544cb
+ pkgs/development/libraries/ncurses/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+index 4e2c731d7e2b..c79f1c908993 100644
+--- a/pkgs/development/libraries/ncurses/default.nix
++++ b/pkgs/development/libraries/ncurses/default.nix
+@@ -53,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # Only the C compiler, and explicitly not C++ compiler needs this flag on solaris:
+   CFLAGS = lib.optionalString stdenv.isSunOS "-D_XOPEN_SOURCE_EXTENDED";
+ 
++  strictDeps = true;
+   depsBuildBuild = [
+     buildPackages.stdenv.cc
+   ];
