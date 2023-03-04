@@ -1,31 +1,19 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/google-oslogin: start after network target
-Date: Sat, 04 Mar 2023 15:48:28 +0000
-Message-ID: <219510.rc1125493990@nixpkgs.nixlore.dev>
-In-Reply-To: <219510.patch.e911e0cd95b5@nixpkgs.nixlore.dev>
-References: <219510@nixpkgs.nixlore.dev> <219510.patch.e911e0cd95b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aiodnsbrute: use python3.pkgs
+Date: Sat, 04 Mar 2023 15:50:40 +0000
+Message-ID: <219514.c1454783559@nixpkgs.nixlore.dev>
+In-Reply-To: <219514@nixpkgs.nixlore.dev>
+References: <219514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219510#discussion_r1125493990
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219514#issuecomment-1454783559
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/google_oslogin.nix b/nixos/modules/security/google_oslogin.nix
-> @@ -50,6 +50,9 @@ in
->      systemd.packages = [ package ];
->      systemd.timers.google-oslogin-cache.wantedBy = [ "timers.target" ];
->  
-> +    # Without network this will fail to fetch users which causes sudo not to work.
-> +    systemd.services.google-oslogin-cache.after = [ "network.target" ];
+Result of `nixpkgs-review pr 219514` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    systemd.services.google-oslogin-cache = {
-      after = [ "network-online.target" ];
-      wants = [ "network-online.target" ];
-    };
-```
+  1 package built:
 
-`man system.special`:
-> Units that strictly require a configured network connection should pull in network-online.target (via a Wants= type dependency) and order themselves after it.
+- aiodnsbrute
