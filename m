@@ -1,13 +1,13 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Sat, 04 Mar 2023 23:07:28 +0000
-Message-ID: <216245.rc1125571016@nixpkgs.nixlore.dev>
+Date: Sat, 04 Mar 2023 23:09:22 +0000
+Message-ID: <216245.rc1125571234@nixpkgs.nixlore.dev>
 In-Reply-To: <216245.rc1125512706@nixpkgs.nixlore.dev>
 References: <216245@nixpkgs.nixlore.dev> <216245.rc1125512706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#discussion_r1125571016
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#discussion_r1125571234
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        type = settingsType.type;
 > +        default = import ./config.nix;
 
-I hope the way I did it is fine.
+nope, that won't work. the default value really has to be set in the module body, not in the option default :(
