@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 12.2.1 -> 12.2.6
-Date: Sat, 04 Mar 2023 10:08:14 +0000
-Message-ID: <219454.merged.1677924494@nixpkgs.nixlore.dev>
-In-Reply-To: <219454@nixpkgs.nixlore.dev>
-References: <219454@nixpkgs.nixlore.dev>
+Subject: Re: separateDebugInfo breaks static builds on libs without executables/bin outputs
+Date: Sat, 04 Mar 2023 10:09:37 +0000
+Message-ID: <219466.c1454687279@nixpkgs.nixlore.dev>
+In-Reply-To: <219466@nixpkgs.nixlore.dev>
+References: <219466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219454
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219466#issuecomment-1454687279
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8993a094f730b095d8bbecc1348a622078c44cd4.
+Honestly I'm not even sure what would be the desired result of separate debug info for static libs.
