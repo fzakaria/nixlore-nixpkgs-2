@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.textnets: init at 0.8.7
-Date: Sat, 04 Mar 2023 11:28:17 +0000
-Message-ID: <219174.c1454707247@nixpkgs.nixlore.dev>
-In-Reply-To: <219174@nixpkgs.nixlore.dev>
-References: <219174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] automatic-timezoned: 1.0.62 -> 1.0.68
+Date: Sat, 04 Mar 2023 11:29:33 +0000
+Message-ID: <219470.r1324999437@nixpkgs.nixlore.dev>
+In-Reply-To: <219470@nixpkgs.nixlore.dev>
+References: <219470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219174#issuecomment-1454707247
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219470#pullrequestreview-1324999437
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 219174` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+dep bump only.
 
-- python310Packages.textnets
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
