@@ -1,36 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_12/12]_terraform-providers.tencentcloud:_1.79.12_?= =?utf-8?q?=E2=86=92_1.79.13?=
-Date: Sat, 04 Mar 2023 03:41:11 +0000
-Message-ID: <219451.patch.308a2dee2887@nixpkgs.nixlore.dev>
-In-Reply-To: <219451@nixpkgs.nixlore.dev>
-References: <219451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] docs/rust: improve docs for nightly usage
+Date: Sat, 04 Mar 2023 03:46:43 +0000
+Message-ID: <219447.rc1125283541@nixpkgs.nixlore.dev>
+In-Reply-To: <219447.rc1125277587@nixpkgs.nixlore.dev>
+References: <219447@nixpkgs.nixlore.dev> <219447.rc1125277587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219451/commits/308a2dee2887372a3698546948f9bc7fd3106116
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219447#discussion_r1125283541
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+> @@ -686,148 +686,126 @@ $ cargo build
+> [...]
+>  
+> -### Controlling Rust Version Inside `nix-shell` {#controlling-rust-version-inside-nix-shell}
+> +## Using community maintained Rust toolchains {#using-community-maintained-rust-toolchains}
+>  
+> -To control your rust version (i.e. use nightly) from within `shell.nix` (or
+> -other nix expressions) you can use the following `shell.nix`
+> +> Note: The following projects cannot be used within nixpkgs since [IFD](#ssec-import-from-derivation) is disallowed.
+> +> To package things that require Rust nightly, `RUSTC_BOOTSTRAP = true;` can sometimes be used as a hack.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 662950d711d0..9f1e72eeeda4 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1099,11 +1099,11 @@
-     "vendorHash": "sha256-tltQNtTsPoT5CTrKM7vLDVkmmW2FTd6MBubfXZveGxI="
-   },
-   "tencentcloud": {
--    "hash": "sha256-aqi6lEGVj0PhIMwUfU/4lu5uGgbU4+R42UhINbHgMjY=",
-+    "hash": "sha256-91efifPY9ErjqtNPzm3+XSy1Jy+eQs2znxYzez74J/0=",
-     "homepage": "https://registry.terraform.io/providers/tencentcloudstack/tencentcloud",
-     "owner": "tencentcloudstack",
-     "repo": "terraform-provider-tencentcloud",
--    "rev": "v1.79.12",
-+    "rev": "v1.79.13",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+Thanks, that's exactly what I wanted
