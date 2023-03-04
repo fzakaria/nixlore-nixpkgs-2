@@ -1,36 +1,31 @@
-From: "Jonas Nick" <jonasd.nick@gmail.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clightning: 22.11.1 -> 23.02
-Date: Sat, 04 Mar 2023 20:11:32 +0000
-Message-ID: <219561.patch.56b839cd96a0@nixpkgs.nixlore.dev>
-In-Reply-To: <219561@nixpkgs.nixlore.dev>
-References: <219561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: 3.11.9 -> 3.11.10
+Date: Sat, 04 Mar 2023 20:19:45 +0000
+Message-ID: <219560.c1454863499@nixpkgs.nixlore.dev>
+In-Reply-To: <219560@nixpkgs.nixlore.dev>
+References: <219560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219561/commits/56b839cd96a0cbb391d3eb3cb5981273e42e3e34
-X-GitHub-Login: jonasnick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219560#issuecomment-1454863499
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/clightning/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/applications/blockchains/clightning/default.nix b/pkgs/applications/blockchains/clightning/default.nix
-index 45854ddcd631..700a65f3a58d 100644
---- a/pkgs/applications/blockchains/clightning/default.nix
-+++ b/pkgs/applications/blockchains/clightning/default.nix
-@@ -22,11 +22,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "clightning";
--  version = "22.11.1";
-+  version = "23.02";
- 
-   src = fetchurl {
-     url = "https://github.com/ElementsProject/lightning/releases/download/v${version}/clightning-v${version}.zip";
--    sha256 = "sha256-F48jmG9voNp6+IMRVkJi6O0DXVQxKyYkOA0UBCKktIw=";
-+    sha256 = "sha256-uvk7sApIwlrkH8eERBetf/nsAkN2d35T/IEtICFflzY=";
-   };
- 
-   # when building on darwin we need dawin.cctools to provide the correct libtool
+Result of `nixpkgs-review pr 219560` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- rabbitmq-server
+- rabbitmq-server.doc
+- rabbitmq-server.man
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+rabbitmq-server:
+
+warning: EvalError
+Cannot evaluate attribute ‘rabbitmq-server’ in ‘/nix/store/b0n1fr8py2rsy02b9xbhnrdm8f9q9qlw-nixpkgs’.
