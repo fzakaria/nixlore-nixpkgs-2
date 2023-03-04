@@ -1,41 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] esptool: 4.5 -> 4.5.1
-Date: Sat, 04 Mar 2023 00:09:04 +0000
-Message-ID: <219436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] esptool: 4.5 -> 4.5.1
+Date: Sat, 04 Mar 2023 00:09:05 +0000
+Message-ID: <219436.patch.0ff1b6ed70d1@nixpkgs.nixlore.dev>
+In-Reply-To: <219436@nixpkgs.nixlore.dev>
+References: <219436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219436/commits/0ff1b6ed70d13907a8d3d552fd90ac77d1b96bea
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 Diff: https://github.com/espressif/esptool/compare/v4.5...v4.5.1
 
 Changelog: https://github.com/espressif/esptool/releases/tag/v4.5.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219436
-base-commit: 8103bd3c578450c80b0dbfb798e235deea65b7b8
+ pkgs/tools/misc/esptool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/esptool/default.nix b/pkgs/tools/misc/esptool/default.nix
+index 7953f316d3f2..2bf7b280d254 100644
+--- a/pkgs/tools/misc/esptool/default.nix
++++ b/pkgs/tools/misc/esptool/default.nix
+@@ -5,13 +5,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "esptool";
+-  version = "4.5";
++  version = "4.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "espressif";
+     repo = "esptool";
+     rev = "v${version}";
+-    hash = "sha256-SwMdemCk3e3RyXTzoXIqDRywpg3ogE9nQjXGBz0BjwE=";
++    hash = "sha256-FKFw7czXzC8F3OXjlLoJEFaqsSgqWz0ZEqd7KjCy5Ik=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [
