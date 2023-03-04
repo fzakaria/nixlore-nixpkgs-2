@@ -1,30 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wmenu: init at 0.1.2
-Date: Sat, 04 Mar 2023 11:23:14 +0000
-Message-ID: <218300.c1454706001@nixpkgs.nixlore.dev>
-In-Reply-To: <218300@nixpkgs.nixlore.dev>
-References: <218300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
+Date: Sat, 04 Mar 2023 11:34:35 +0000
+Message-ID: <218265.rc1125446324@nixpkgs.nixlore.dev>
+In-Reply-To: <218265.rc1125236419@nixpkgs.nixlore.dev>
+References: <218265@nixpkgs.nixlore.dev> <218265.rc1125236419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218300#issuecomment-1454706001
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1125446324
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Eken-beep currently this PR contains 15 commits. Can you please squash so that its only 2 commits
+> diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
+> @@ -62,19 +62,32 @@ let
+> [...]
+> +
+> +  cudaArchitecturesString = strings.concatStringsSep ";" cudaArchitectures;
+> +  minArch =
+> +    let
+> +      minArch' = builtins.head (builtins.sort builtins.lessThan cudaArchitectures);
+> +    in
+> +    # If this fails some day, something must've changed and we should re-validate our assumptions
+> +    assert builtins.stringLength minArch' == 2;
 
-the reason for squash is to have commits that evaluate so that it can be used for automated git bisect to find any regressions.
-
-I can also see that you have a merge with your own branch ( commits appear twice )
-
-maybe simplest way is to do
-
-```
-git reset 06365e2b599e852409efa892beff6f22681c1d8d # this is where you started your work
-```
-
-then git add maintainers list as first commit 
-and changes to all-packages.nix and and wmenu/default.nix as second commit
-
-after that I think if this works for you we should be good
+Ouch
