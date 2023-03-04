@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add fastai
-Date: Sat, 04 Mar 2023 13:17:41 +0000
-Message-ID: <215614.merged.1677935861@nixpkgs.nixlore.dev>
-In-Reply-To: <215614@nixpkgs.nixlore.dev>
-References: <215614@nixpkgs.nixlore.dev>
+Subject: Re: wine: The Elder Scrolls IV: Oblivion crashes on startup
+Date: Sat, 04 Mar 2023 14:04:36 +0000
+Message-ID: <215831.c1454750639@nixpkgs.nixlore.dev>
+In-Reply-To: <215831@nixpkgs.nixlore.dev>
+References: <215831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215614
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215831#issuecomment-1454750639
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9918d65381e4e8cbfff3895d5265e419d7472fb7.
+Never mind, duplicate of #132352.
+If I use Wine 32 bit, the game launches, with working music. It crashes however if I don't launch it from the launcher. (And the launcher refuses to launch the game if you open it with from new prefix, that's why I didn't notice before. https://libreddit.spike.codes/r/linux_gaming/comments/pijhgt/fix_oblivion_launcher_has_all_options/)
