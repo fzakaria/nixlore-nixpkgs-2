@@ -1,15 +1,17 @@
-From: "Eken-beep" <Eken-beep@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wmenu: init at 0.1.2
-Date: Sat, 04 Mar 2023 07:57:54 +0000
-Message-ID: <218300.c1454658248@nixpkgs.nixlore.dev>
-In-Reply-To: <218300@nixpkgs.nixlore.dev>
-References: <218300@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_43_=E2=86=92_44?=
+Date: Sat, 04 Mar 2023 09:31:50 +0000
+Message-ID: <218143.c1454677498@nixpkgs.nixlore.dev>
+In-Reply-To: <218143@nixpkgs.nixlore.dev>
+References: <218143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218300#issuecomment-1454658248
-X-GitHub-Login: Eken-beep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218143#issuecomment-1454677498
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently gnome doesn't support gtk layer shell, i fell for that too. I got it working in hyprland though. The patch only removes the warning.
+Thanks, VM (with gnome-photos excluded) works at 2daf5ef3ec7016ea15d24042e1e93f38a16e8ab1.
+
+![Screenshot from 2023-03-04 10-25-30](https://user-images.githubusercontent.com/705123/222890463-247722af-e3f3-4005-ac57-f04a512a657e.png)
