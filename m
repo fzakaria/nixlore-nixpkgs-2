@@ -1,76 +1,40 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_multiple-outputs.sh:_silence_'rmdir:_failed_to_?= =?utf-8?q?remove_..._Directory_n=E2=80=A6?=
-Date: Sat, 04 Mar 2023 12:52:34 +0000
-Message-ID: <219182.c1454730095@nixpkgs.nixlore.dev>
-In-Reply-To: <219182@nixpkgs.nixlore.dev>
-References: <219182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tutanota-desktop: 3.108.12 -> 3.110.0
+Date: Sat, 04 Mar 2023 12:56:26 +0000
+Message-ID: <219489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219182#issuecomment-1454730095
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219489
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```diff
-diff --git a/pkgs/build-support/setup-hooks/multiple-outputs.sh b/pkgs/build-support/setup-hooks/multiple-outputs.sh
-index 44579209c68..d0ce2cf8ff5 100644
---- a/pkgs/build-support/setup-hooks/multiple-outputs.sh
-+++ b/pkgs/build-support/setup-hooks/multiple-outputs.sh
-@@ -137,12 +137,15 @@ moveToOutput() {
-             fi
- 
-             # remove empty directories, printing iff at least one gets removed
-+            set -x
-+            echo HERE
-             local srcParent="$(readlink -m "$srcPath/..")"
-             if [ -n "$(find "$srcParent" -maxdepth 0 -type d -empty 2>/dev/null)" ]; then
-                 echo "Removing empty $srcParent/ and (possibly) its parents"
-                 rmdir -p --ignore-fail-on-non-empty "$srcParent" \
-                     2> /dev/null || true # doesn't ignore failure for some reason
-             fi
-+            set +x
-         done
-     done
- }
+###### Description of changes
 
-```
+Closes #219459
 
-```
-zlib> Moving /nix/store/rsqz2zva6iy1li4l2wj8y2j82d9bns1v-zlib-1.2.13/lib/libz.a to /nix/store/v694zc38b9j6lrjhljkb5bdr6swdn934-zlib-1.2.13-st
-atic/lib/libz.a
-zlib> ++++ echo HERE
-zlib> HERE
-zlib> +++++ readlink -m /nix/store/rsqz2zva6iy1li4l2wj8y2j82d9bns1v-zlib-1.2.13/lib/libz.a/..
-xz> checking for sys/types.h... yes
-zlib> ++++ local srcParent=/nix/store/rsqz2zva6iy1li4l2wj8y2j82d9bns1v-zlib-1.2.13/lib
-zlib> +++++ find /nix/store/rsqz2zva6iy1li4l2wj8y2j82d9bns1v-zlib-1.2.13/lib -maxdepth 0 -type d -empty
-zlib> ++++ '[' -n '' ']'
-zlib> ++++ set +x
-```
+###### Things done
 
-```
-perl> Moving /nix/store/q80sghqakkc0xyl5vc86yndhyyfyf32n-perl-5.36.0/share/man to /nix/store/kjayzxg4x1g9xljiym349kn0b5xxzkyb-perl-5.36.0-man
-/share/man
-perl> ++ echo HERE
-perl> HERE
-perl> +++ readlink -m /nix/store/q80sghqakkc0xyl5vc86yndhyyfyf32n-perl-5.36.0/share/man/..
-perl> ++ local srcParent=/nix/store/q80sghqakkc0xyl5vc86yndhyyfyf32n-perl-5.36.0/share
-perl> +++ find /nix/store/q80sghqakkc0xyl5vc86yndhyyfyf32n-perl-5.36.0/share -maxdepth 0 -type d -empty
-perl> ++ '[' -n /nix/store/q80sghqakkc0xyl5vc86yndhyyfyf32n-perl-5.36.0/share ']'
-perl> ++ echo 'Removing empty /nix/store/q80sghqakkc0xyl5vc86yndhyyfyf32n-perl-5.36.0/share/ and (possibly) its parents'
-perl> Removing empty /nix/store/q80sghqakkc0xyl5vc86yndhyyfyf32n-perl-5.36.0/share/ and (possibly) its parents
-perl> ++ rmdir -p --ignore-fail-on-non-empty /nix/store/q80sghqakkc0xyl5vc86yndhyyfyf32n-perl-5.36.0/share
-perl> ++ set +x
-perl> Moving /nix/store/kjayzxg4x1g9xljiym349kn0b5xxzkyb-perl-5.36.0-man/share/man/man3 to /nix/store/ipk8hnrhqia8c9552pgasa8ls41fvlhk-perl-5
-.36.0-devdoc/share/man/man3
-perl> ++ echo HERE
-perl> HERE
-perl> +++ readlink -m /nix/store/kjayzxg4x1g9xljiym349kn0b5xxzkyb-perl-5.36.0-man/share/man/man3/..
-perl> ++ local srcParent=/nix/store/kjayzxg4x1g9xljiym349kn0b5xxzkyb-perl-5.36.0-man/share/man
-perl> +++ find /nix/store/kjayzxg4x1g9xljiym349kn0b5xxzkyb-perl-5.36.0-man/share/man -maxdepth 0 -type d -empty
-perl> ++ '[' -n '' ']'
-perl> ++ set +x
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-works
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219489
+base-commit: df4084e1dd48960102e0d60f64887aa997eabc79
