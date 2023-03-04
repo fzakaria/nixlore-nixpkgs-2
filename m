@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
-Date: Sat, 04 Mar 2023 06:01:17 +0000
-Message-ID: <105153.c1454509749@nixpkgs.nixlore.dev>
-In-Reply-To: <105153@nixpkgs.nixlore.dev>
-References: <105153@nixpkgs.nixlore.dev>
+Subject: Re: Issue to track version incongruity mentioned in 96828
+Date: Sat, 04 Mar 2023 16:04:32 +0000
+Message-ID: <105423.closed.1677945872@nixpkgs.nixlore.dev>
+In-Reply-To: <105423@nixpkgs.nixlore.dev>
+References: <105423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-1454509749
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105423
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `master` into `staging-next` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/4329638183).
+Closed.
