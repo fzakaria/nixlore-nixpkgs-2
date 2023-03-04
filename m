@@ -1,17 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_43_=E2=86=92_44?=
-Date: Sat, 04 Mar 2023 09:31:50 +0000
-Message-ID: <218143.c1454677498@nixpkgs.nixlore.dev>
-In-Reply-To: <218143@nixpkgs.nixlore.dev>
-References: <218143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wmenu: init at 0.1.2
+Date: Sat, 04 Mar 2023 11:23:14 +0000
+Message-ID: <218300.c1454706001@nixpkgs.nixlore.dev>
+In-Reply-To: <218300@nixpkgs.nixlore.dev>
+References: <218300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218143#issuecomment-1454677498
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218300#issuecomment-1454706001
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, VM (with gnome-photos excluded) works at 2daf5ef3ec7016ea15d24042e1e93f38a16e8ab1.
+@Eken-beep currently this PR contains 15 commits. Can you please squash so that its only 2 commits
 
-![Screenshot from 2023-03-04 10-25-30](https://user-images.githubusercontent.com/705123/222890463-247722af-e3f3-4005-ac57-f04a512a657e.png)
+the reason for squash is to have commits that evaluate so that it can be used for automated git bisect to find any regressions.
+
+I can also see that you have a merge with your own branch ( commits appear twice )
+
+maybe simplest way is to do
+
+```
+git reset 06365e2b599e852409efa892beff6f22681c1d8d # this is where you started your work
+```
+
+then git add maintainers list as first commit 
+and changes to all-packages.nix and and wmenu/default.nix as second commit
+
+after that I think if this works for you we should be good
