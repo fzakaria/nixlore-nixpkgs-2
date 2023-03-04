@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shairport-sync: 3.3.9 -> 4.1.1
-Date: Mon, 27 Feb 2023 21:35:17 +0000
-Message-ID: <203869.merged.1677533717@nixpkgs.nixlore.dev>
-In-Reply-To: <203869@nixpkgs.nixlore.dev>
-References: <203869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] listmonk: 2.2.0 -> 2.3.0
+Date: Sat, 04 Mar 2023 11:13:17 +0000
+Message-ID: <203558.c1454703583@nixpkgs.nixlore.dev>
+In-Reply-To: <203558@nixpkgs.nixlore.dev>
+References: <203558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203869
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203558#issuecomment-1454703583
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7afa5caf5f657e81ed8abb96d6f565b28231c5b2.
+I will block this upgrade for now as it contains a panic which will be fixed in the next release.
+
+See https://github.com/knadh/listmonk/commit/a555fd38763b1486e2ad30ce01c7c68f557d7aa5 / https://github.com/knadh/listmonk/issues/1085
