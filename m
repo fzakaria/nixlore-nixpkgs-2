@@ -1,41 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.adb-enhanced: update disabled
-Date: Sat, 04 Mar 2023 13:31:19 +0000
-Message-ID: <219494.patch.754f04afd41a@nixpkgs.nixlore.dev>
-In-Reply-To: <219494@nixpkgs.nixlore.dev>
-References: <219494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.ciscoconfparse: 1.7.15 -> 1.7.18
+Date: Sat, 04 Mar 2023 13:35:43 +0000
+Message-ID: <219495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219494/commits/754f04afd41a11a83a7c6a5641534e9d8454eee3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219495
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/adb-enhanced/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Diff: https://github.com/mpenning/ciscoconfparse/compare/refs/tags/1.7.15...1.7.18
 
-diff --git a/pkgs/development/python-modules/adb-enhanced/default.nix b/pkgs/development/python-modules/adb-enhanced/default.nix
-index 12a1f9f59fed..7f6c2d109801 100644
---- a/pkgs/development/python-modules/adb-enhanced/default.nix
-+++ b/pkgs/development/python-modules/adb-enhanced/default.nix
-@@ -10,14 +10,15 @@
- buildPythonPackage rec {
-   pname = "adb-enhanced";
-   version = "2.5.16";
-+  format = "setuptools";
- 
--  disabled = pythonOlder "3.4";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "ashishb";
-     repo = pname;
--    rev = version;
--    sha256 = "sha256-+CMXKg3LLxEXGcFQ9zSqy/1HPZS9MsQ1fZxClJ0Vrnw=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-+CMXKg3LLxEXGcFQ9zSqy/1HPZS9MsQ1fZxClJ0Vrnw=";
-   };
- 
-   propagatedBuildInputs = [
+Changelog: https://github.com/mpenning/ciscoconfparse/blob/1.7.18/CHANGES.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219495
+base-commit: 9918d65381e4e8cbfff3895d5265e419d7472fb7
