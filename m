@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] pkgsMusl: disable for i686-linux
-Date: Sat, 04 Mar 2023 16:48:50 +0000
-Message-ID: <219491.merged.1677948530@nixpkgs.nixlore.dev>
-In-Reply-To: <219491@nixpkgs.nixlore.dev>
-References: <219491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wireshark: format, 4.0.3 -> 4.0.4 and add missing dependencies.
+Date: Sat, 04 Mar 2023 16:51:22 +0000
+Message-ID: <219480.c1454801558@nixpkgs.nixlore.dev>
+In-Reply-To: <219480@nixpkgs.nixlore.dev>
+References: <219480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219491
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219480#issuecomment-1454801558
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as d51554151a91cd4543a7620843cc378e3cbc767e.
+What's the closure size before/after?
