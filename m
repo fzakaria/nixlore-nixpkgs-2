@@ -1,17 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.11] libreswan: add patch for CVE-2023-23009
-Date: Sat, 04 Mar 2023 21:48:12 +0000
-Message-ID: <219550.r1325129074@nixpkgs.nixlore.dev>
-In-Reply-To: <219550@nixpkgs.nixlore.dev>
-References: <219550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qrupdate: 1.1.2 -> 1.1.5
+Date: Sat, 04 Mar 2023 22:06:42 +0000
+Message-ID: <219172.r1325130373@nixpkgs.nixlore.dev>
+In-Reply-To: <219172@nixpkgs.nixlore.dev>
+References: <219172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219550#pullrequestreview-1325129074
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219172#pullrequestreview-1325130373
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+LGTM, `nixpkgs-review` happy, macos 10.15 & nixos x86_64. Package builds, aarch64-linux
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
