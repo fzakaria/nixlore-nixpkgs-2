@@ -1,31 +1,44 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python310Packages.bottle: Fix tests on darwin
-Date: Sat, 04 Mar 2023 01:46:48 +0000
-Message-ID: <219444.patch.535fe958203e@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python310Packages.jupyer-core: Fix tests on darwin
+Date: Sat, 04 Mar 2023 01:46:49 +0000
+Message-ID: <219444.patch.a40463a37a72@nixpkgs.nixlore.dev>
 In-Reply-To: <219444@nixpkgs.nixlore.dev>
 References: <219444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219444/commits/535fe958203ee2a908b341a78b9809ae02e59708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219444/commits/a40463a37a72bb4d997bd0f7dcffa0d53824d133
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The platformdirs library in version 3 changed the config directory used
+on MacOS. Apply a patch, that updates the tests accordingly.
 ---
- pkgs/development/python-modules/bottle/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/jupyter-core/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/bottle/default.nix b/pkgs/development/python-modules/bottle/default.nix
-index 45d6a8dab773..3d12ba7e3ae3 100644
---- a/pkgs/development/python-modules/bottle/default.nix
-+++ b/pkgs/development/python-modules/bottle/default.nix
-@@ -29,6 +29,8 @@ buildPythonPackage rec {
-     "test_error_in_generator_callback"
+diff --git a/pkgs/development/python-modules/jupyter-core/default.nix b/pkgs/development/python-modules/jupyter-core/default.nix
+index 6c5678be2cd9..a25681dda45a 100644
+--- a/pkgs/development/python-modules/jupyter-core/default.nix
++++ b/pkgs/development/python-modules/jupyter-core/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , pythonOlder
+ , fetchFromGitHub
++, fetchpatch
+ , hatchling
+ , platformdirs
+ , traitlets
+@@ -24,6 +25,11 @@ buildPythonPackage rec {
+ 
+   patches = [
+     ./tests_respect_pythonpath.patch
++    (fetchpatch {
++      # add support for platformdirs>=3
++      url = "https://github.com/jupyter/jupyter_core/commit/ff4086cdbdac2ea79c18632e4e35acebc1f7cf57.patch";
++      hash = "sha256-UhHO58xZ4hH47NBhOhsfBjgsUtA+1EIHxPBvnKA5w28=";
++    })
    ];
  
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = with lib; {
-     homepage = "https://bottlepy.org/";
-     description = "A fast and simple micro-framework for small web-applications";
+   nativeBuildInputs = [
