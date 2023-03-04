@@ -1,15 +1,15 @@
-From: "Eken-beep" <Eken-beep@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wmenu: init at 0.1.2
-Date: Sat, 04 Mar 2023 12:17:17 +0000
-Message-ID: <218300.c1454720926@nixpkgs.nixlore.dev>
-In-Reply-To: <218300@nixpkgs.nixlore.dev>
-References: <218300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [release-22.11] linux: build with support for Multi-Gen LRU
+Date: Sat, 04 Mar 2023 12:55:15 +0000
+Message-ID: <218420.merged.1677934515@nixpkgs.nixlore.dev>
+In-Reply-To: <218420@nixpkgs.nixlore.dev>
+References: <218420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218300#issuecomment-1454720926
-X-GitHub-Login: Eken-beep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218420
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for taking your time helping me, this seems to be what CONTRIBUTING.md is after.
+Merged into release-22.11 as 3d7920603f017f0a9c9dab98eebc8a8c38a3f938.
