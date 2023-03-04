@@ -1,38 +1,61 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.python-velbus: 2.1.4 -> 2.1.9
-Date: Sat, 04 Mar 2023 23:21:23 +0000
-Message-ID: <219592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.python-velbus: 2.1.4 -> 2.1.9
+Date: Sat, 04 Mar 2023 23:21:24 +0000
+Message-ID: <219592.patch.0305c482a9ad@nixpkgs.nixlore.dev>
+In-Reply-To: <219592@nixpkgs.nixlore.dev>
+References: <219592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219592/commits/0305c482a9adbd18d02b53db437727c4e53fd8cc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219592
-base-commit: 50f26bcb1b9e7e037e04cadf788c8639fc3b37e6
+ .../python-modules/python-velbus/default.nix  | 20 +++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-velbus/default.nix b/pkgs/development/python-modules/python-velbus/default.nix
+index c83ff853f1d5..c2357f2df32a 100644
+--- a/pkgs/development/python-modules/python-velbus/default.nix
++++ b/pkgs/development/python-modules/python-velbus/default.nix
+@@ -1,18 +1,20 @@
+ { lib
+ , buildPythonPackage
+-, fetchFromGitHub
++, fetchPypi
+ , pyserial
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-velbus";
+-  version = "2.1.4";
++  version = "2.1.9";
++  format = "setuptools";
+ 
+-  src = fetchFromGitHub {
+-    owner = "thomasdelaet";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "1z0a7fc9xfrcpwi9xiimxsgbzbp2iwyi1rij6vqd5z47mzi49fv9";
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-SbuECT6851E+QNyyPaNTnKmH54fYovemSto8gvfMIKg=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -22,7 +24,9 @@ buildPythonPackage rec {
+   # Project has not tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "velbus" ];
++  pythonImportsCheck = [
++    "velbus"
++  ];
+ 
+   meta = with lib; {
+     description = "Python library to control the Velbus home automation system";
