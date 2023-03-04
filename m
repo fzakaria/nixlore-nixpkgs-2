@@ -1,19 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] janusgraph: 0.6.2 -> 0.6.3
-Date: Sat, 04 Mar 2023 10:47:58 +0000
-Message-ID: <219236.c1454696923@nixpkgs.nixlore.dev>
-In-Reply-To: <219236@nixpkgs.nixlore.dev>
-References: <219236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/profiles: optimize base and minimal profiles
+Date: Sat, 04 Mar 2023 10:48:13 +0000
+Message-ID: <219354.c1454696980@nixpkgs.nixlore.dev>
+In-Reply-To: <219354@nixpkgs.nixlore.dev>
+References: <219354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219236#issuecomment-1454696923
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219354#issuecomment-1454696980
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 219236` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> Used is maximum compression - https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/make-squashfs.nix#L8
 
-  1 package built:
-
-- janusgraph
+Do you have the numbers of `systemd-analyze blame` when you boot?
