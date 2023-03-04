@@ -1,29 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isolate: init at 1.10
-Date: Sat, 04 Mar 2023 12:26:59 +0000
-Message-ID: <219479.rc1125458209@nixpkgs.nixlore.dev>
-In-Reply-To: <219479.patch.84c3cb10083b@nixpkgs.nixlore.dev>
-References: <219479@nixpkgs.nixlore.dev> <219479.patch.84c3cb10083b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix the nixpkgs manual, build it on lib changes
+Date: Sat, 04 Mar 2023 12:27:46 +0000
+Message-ID: <219488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219479#discussion_r1125458209
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219488
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -39436,4 +39436,6 @@ with pkgs;
->    gnss-share = callPackage ../servers/gnss-share { };
->  
->    ali = callPackage ../tools/networking/ali { };
-> +
-> +  isolate = callPackage ../os-specific/linux/isolate { };
+https://github.com/NixOS/nixpkgs/pull/219235 broke the nixpkgs manual because it introduced `lib.strings.asciiTable`, an attribute set, and the code for generating lib function locations naively recurses into attribute sets to determine what subsets we have. See also https://github.com/NixOS/nixpkgs/issues/116472#issuecomment-1377236109
 
-```suggestion
-  isolate = callPackage ../tools/misc/isolate { };
-```
+This wasn't detected because we don't build the nixpkgs manual when `lib` changes. This PR addresses that, and hides `asciiTable` for now (I don't think it should be exposed anyway).
 
-`os-specific` is for low-level programs that are not made for other environments - things like device drivers, kernel patches...
+The workflow change won't affect this PR but I can confirm it builds locally.
 
-When in doubt, just throw the things under `tools/misc/`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219488
+base-commit: 6918910b4ff796fe93503543f6f6064c0227857a
