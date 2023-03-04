@@ -1,17 +1,21 @@
-From: "clhodapp" <clhodapp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacs: Add basic tree-sitter support
-Date: Sat, 04 Mar 2023 23:36:40 +0000
-Message-ID: <219559.c1454922908@nixpkgs.nixlore.dev>
-In-Reply-To: <219559@nixpkgs.nixlore.dev>
-References: <219559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.homematicip: 1.0.13 -> 1.0.14
+Date: Sat, 04 Mar 2023 23:38:59 +0000
+Message-ID: <219595.c1454923387@nixpkgs.nixlore.dev>
+In-Reply-To: <219595@nixpkgs.nixlore.dev>
+References: <219595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219559#issuecomment-1454922908
-X-GitHub-Login: clhodapp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219595#issuecomment-1454923387
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does setting that variable on the emacs mkDerivation args actually do anything?
+Result of `nixpkgs-review pr 219595` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm not aware of anything that reads it and everything seems to work just fine without it on my Linux system. Is it possibly relevant on Darwin?
+  3 packages built:
+
+- home-assistant-component-tests.homematicip_cloud
+- python310Packages.homematicip
+- python311Packages.homematicip
