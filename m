@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudfox: 1.9.1 -> 1.10.0
-Date: Sat, 04 Mar 2023 20:59:22 +0000
-Message-ID: <219566.patch.7b8f071f5538@nixpkgs.nixlore.dev>
-In-Reply-To: <219566@nixpkgs.nixlore.dev>
-References: <219566@nixpkgs.nixlore.dev>
+Subject: meta.mainProgram missing
+Date: Sat, 04 Mar 2023 21:03:36 +0000
+Message-ID: <219567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219566/commits/7b8f071f55380162248f5c1d02190502d779dca0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219567
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cloudfox/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/security/cloudfox/default.nix b/pkgs/tools/security/cloudfox/default.nix
-index f03a1a17171a..dc58effa2ac2 100644
---- a/pkgs/tools/security/cloudfox/default.nix
-+++ b/pkgs/tools/security/cloudfox/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "cloudfox";
--  version = "1.9.1";
-+  version = "1.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "BishopFox";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-TV2knPG5n5l8APeAmpDfu6vQLtEhjqH21JXAZLk0DDI=";
-+    hash = "sha256-kB6nH/5/76r9SGyaFPXjwgZ+b5ha85Z7v1GFNgqluDY=";
-   };
- 
--  vendorHash = "sha256-xMHlooXuLECQi7co2/WvY0TIoV0S5OgcBklICCFk3ls=";
-+  vendorHash = "sha256-v8rEsp2mDgfjCO2VvWNIxex8F350MDnZ40bR4szv+3o=";
- 
-   # Some tests are failing because of wrong filename/path
-   doCheck = false;
+For many packages, `nix run` does not work, because `meta.mainProgram` is missing.
+
+Example error:
+
+```
+[davidak@gaming:~]$ nix run nixpkgs#calls
+error: unable to execute '/nix/store/b1ylix7xwgknn5pypja89nh6i2s80icz-calls-43.2/bin/calls': No such file or directory
+```
+
+I don't want to create issues for every case and would prefer a systematic solution.
+
+**Please add any package name with this issue here or as comment!**
+
+Affected packages:
+
+- [ ] calls
+- [ ] linphone
+
+It would also be nice to add an automatic test if `meta.mainProgram` exist. Maybe it should be added to nixpkgs-review?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/219567
