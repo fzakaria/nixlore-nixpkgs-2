@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] waf-tester: 0.6.12 -> 0.6.13
-Date: Sat, 04 Mar 2023 09:37:13 +0000
-Message-ID: <219461.patch.1bca4bbc8aea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] waf-tester: add changelog to meta
+Date: Sat, 04 Mar 2023 09:37:14 +0000
+Message-ID: <219461.patch.58347c6d96a1@nixpkgs.nixlore.dev>
 In-Reply-To: <219461@nixpkgs.nixlore.dev>
 References: <219461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219461/commits/1bca4bbc8aea29fce9ab85bc796a8cfae9e8f1b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219461/commits/58347c6d96a12ea7d4691f9ace76ce2d1be2c80a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/waf-tester/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/waf-tester/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/security/waf-tester/default.nix b/pkgs/tools/security/waf-tester/default.nix
-index 427bb1db2c31..3372e09d2c7b 100644
+index 3372e09d2c7b..b8dd01ed19b8 100644
 --- a/pkgs/tools/security/waf-tester/default.nix
 +++ b/pkgs/tools/security/waf-tester/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "waf-tester";
--  version = "0.6.12";
-+  version = "0.6.13";
- 
+@@ -12,7 +12,7 @@ buildGoModule rec {
    src = fetchFromGitHub {
      owner = "jreisinger";
      repo = pname;
-     rev = "v${version}";
--    hash = "sha256-baj9JuC4PF5c50K2aY+xwdE9t4aTzOu+isqJ6r1pWuc=";
-+    hash = "sha256-UPviooQNGRVwf/bTz9ApedJDAGeCvh9iD1HXFOQXPcw=";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-UPviooQNGRVwf/bTz9ApedJDAGeCvh9iD1HXFOQXPcw=";
    };
  
--  vendorSha256 = "sha256-qVzgZX4HVXZ3qgYAu3a46vcGl4Pk2D1Zx/giEmPEG88=";
-+  vendorHash = "sha256-HOYHrR1LtVcXMKFHPaA7PYH4Fp9nhqal2oxYTq/i4/8=";
- 
-   ldflags = [
-     "-s"
+@@ -33,6 +33,7 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "Tool to test Web Application Firewalls (WAFs)";
+     homepage = "https://github.com/jreisinger/waf-tester";
++    changelog = "https://github.com/jreisinger/waf-tester/releases/tag/v${version}";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ fab ];
+   };
