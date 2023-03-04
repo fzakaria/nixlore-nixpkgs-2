@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flaresolverr: init at 3.0.2
-Date: Fri, 03 Mar 2023 21:23:04 +0000
-Message-ID: <214563.rc1125023490@nixpkgs.nixlore.dev>
-In-Reply-To: <214563.patch.4f755346aa67@nixpkgs.nixlore.dev>
-References: <214563@nixpkgs.nixlore.dev> <214563.patch.4f755346aa67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e2fsprogs: 1.46.5 -> 1.46.6
+Date: Sat, 04 Mar 2023 01:34:41 +0000
+Message-ID: <214676.merged.1677893681@nixpkgs.nixlore.dev>
+In-Reply-To: <214676@nixpkgs.nixlore.dev>
+References: <214676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214563#discussion_r1125023490
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214676
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/flaresolverr/default.nix b/pkgs/servers/flaresolverr/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  buildInputs = [ makeWrapper ];
-> +  nativeBuildInputs = [ chromedriver ];
-> +  patches = [ ./chromedriver_path.patch ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace src/utils.py \
-> +    --replace "NIX_STORE_DRIVER_PATH" "${chromedriver}/bin/chromedriver"
-> +  '';
-
-This should be done at the patch level with substituteAll
+Merged into staging as 0194653ccc9c2a4731977d1e9dbe6672247a0eca.
