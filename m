@@ -1,15 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexRaw: 1.31.0.6654-02189b09f -> 1.31.1.6733-bc0674160
-Date: Sat, 04 Mar 2023 12:46:19 +0000
-Message-ID: <219483.merged.1677933979@nixpkgs.nixlore.dev>
-In-Reply-To: <219483@nixpkgs.nixlore.dev>
-References: <219483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreswan: 4.9 -> 4.10
+Date: Sat, 04 Mar 2023 12:50:45 +0000
+Message-ID: <219336.c1454729606@nixpkgs.nixlore.dev>
+In-Reply-To: <219336@nixpkgs.nixlore.dev>
+References: <219336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219483
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219336#issuecomment-1454729606
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 571650c799dd633e2a3d0547c1e05ebe9ff6718f.
+I'd rather patch 22.11 because
+ - they explicitly include a patch in the announcement
+ - the bug was _introduced_ by a +0.1 release ;)
