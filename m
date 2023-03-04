@@ -1,27 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Eken-beep" <Eken-beep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitea/forgejo: create static gzip and brotli files
-Date: Sat, 04 Mar 2023 11:54:08 +0000
-Message-ID: <218171.rc1125448792@nixpkgs.nixlore.dev>
-In-Reply-To: <218171.patch.f01862e271ca@nixpkgs.nixlore.dev>
-References: <218171@nixpkgs.nixlore.dev> <218171.patch.f01862e271ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wmenu: init at 0.1.2
+Date: Sat, 04 Mar 2023 12:17:17 +0000
+Message-ID: <218300.c1454720926@nixpkgs.nixlore.dev>
+In-Reply-To: <218300@nixpkgs.nixlore.dev>
+References: <218300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218171#discussion_r1125448792
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218300#issuecomment-1454720926
+X-GitHub-Login: Eken-beep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
-> @@ -57,7 +58,13 @@ buildGoModule rec {
-> [...]
->  
-> -  postInstall = ''
-> +  postInstall = lib.optionalString withPreCompress ''
-> +     # Create static gzip and brotli files
-> +     find public -type f -regextype posix-extended -iregex '.*\.(css|html|js|svg|ttf|txt)' | while read file; do
-> +       gzip -9 -n -c $file > $file.gz
-> +       brotli --best -f $file -o $file.br
-> +     done
-
-Is there a reason why we provide both brotli and gzip things here btw? This seems kinda redundant to me.
+Thank you for taking your time helping me, this seems to be what CONTRIBUTING.md is after.
