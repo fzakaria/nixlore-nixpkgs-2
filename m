@@ -1,42 +1,41 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lkl: downgrade to 5.15
-Date: Sat, 04 Mar 2023 00:05:37 +0000
-Message-ID: <219434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lkl: downgrade to 5.15
+Date: Sat, 04 Mar 2023 00:05:38 +0000
+Message-ID: <219434.patch.a84a25c3ae07@nixpkgs.nixlore.dev>
+In-Reply-To: <219434@nixpkgs.nixlore.dev>
+References: <219434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219434/commits/a84a25c3ae077754d5571623cb3f34b60fa29d4e
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This should fix `nix build -f nixos/release-combined.nix nixos.ova` and thus unblock the unstable channel
-
-I bisected lkl to find out that >=5.16 breaks the cptofs thing, but 5.15 still works fine for nftables checkRuleset purposes.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219434
-base-commit: 8103bd3c578450c80b0dbfb798e235deea65b7b8
+ pkgs/applications/virtualization/lkl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/lkl/default.nix b/pkgs/applications/virtualization/lkl/default.nix
+index 0247cd433b04..f9b5b7f62695 100644
+--- a/pkgs/applications/virtualization/lkl/default.nix
++++ b/pkgs/applications/virtualization/lkl/default.nix
+@@ -6,15 +6,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lkl";
+-  version = "2023-01-27";
++  version = "2022-08-08";
+ 
+   outputs = [ "dev" "lib" "out" ];
+ 
+   src = fetchFromGitHub {
+     owner  = "lkl";
+     repo   = "linux";
+-    rev  = "b00f0fbcd5ae24636a9315fea3af32f411cf93be";
+-    sha256 = "sha256-GZpnTVdcnS5uAUHsVre539+0Qlv36Fui0WGjOPwvWrE=";
++    rev  = "ffbb4aa67b3e0a64f6963f59385a200d08cb2d8b";
++    sha256 = "sha256-24sNREdnhkF+P+3P0qEh2tF1jHKF7KcbFSn/rPK2zWs=";
+   };
+ 
+   nativeBuildInputs = [ bc bison flex python3 ];
