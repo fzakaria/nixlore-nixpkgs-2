@@ -1,34 +1,41 @@
-From: "colin-heffernan" <colin-heffernan@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: tree-sitter-gitignore and tree-sitter-yuck
-Date: Sat, 04 Mar 2023 03:08:35 +0000
-Message-ID: <219448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.sedlex: 3.0 -> 3.1
+Date: Sat, 04 Mar 2023 03:09:34 +0000
+Message-ID: <219449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219448
-X-GitHub-Login: colin-heffernan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219449
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Tree-Sitter grammars for `.gitignore` files and `.yuck` files (configuration files for ElKowar's Wacky Widgets).
 
-**Metadata for `tree-sitter-gitignore`**
+###### Description of changes
 
-* homepage URL: https://github.com/shunsambongi/tree-sitter-gitignore
-* source URL: https://github.com/shunsambongi/tree-sitter-gitignore
-* license: mit
-* platforms: linux
+https://github.com/ocaml-community/sedlex/releases/tag/v3.1
 
-**Metadata for `tree-sitter-yuck`**
+###### Things done
 
-* homepage URL: https://github.com/Philipp-M/tree-sitter-yuck
-* source URL: https://github.com/Philipp-M/tree-sitter-yuck
-* license: mit
-* platforms: linux
-
-**Note**
-I am willing to add them myself if someone can show me how to do so.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/219448
+GitHub: https://github.com/NixOS/nixpkgs/pull/219449
+base-commit: 0fffe58eafd7e5baceedbf3b2f9676bbbd07997c
