@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgadmin: fix python dependencies, uvloop: skip test
-Date: Sun, 05 Mar 2023 19:44:31 +0000
-Message-ID: <219701.merged.1678045471@nixpkgs.nixlore.dev>
-In-Reply-To: <219701@nixpkgs.nixlore.dev>
-References: <219701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monero-{cli,gui}: 0.18.1.2 -> 0.18.2.0
+Date: Sun, 05 Mar 2023 19:50:50 +0000
+Message-ID: <219570.c1455186492@nixpkgs.nixlore.dev>
+In-Reply-To: <219570@nixpkgs.nixlore.dev>
+References: <219570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219701
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219570#issuecomment-1455186492
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as b126db35fc8f9284dc38ab66f4de795280f37841.
+> I'd prefer not to complicate the update process if we save only couple of seconds.
+
+It cuts by about a half the sources: 62M to 34M.
