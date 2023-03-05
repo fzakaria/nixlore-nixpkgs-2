@@ -1,15 +1,15 @@
-From: "a12l" <a12l@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [tor-browser] Proxy server refusing connections
-Date: Sun, 05 Mar 2023 22:51:17 +0000
-Message-ID: <219750.c1455232953@nixpkgs.nixlore.dev>
-In-Reply-To: <219750@nixpkgs.nixlore.dev>
-References: <219750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-pihole-exporter: 0.3.0 -> 0.4.0
+Date: Sun, 05 Mar 2023 22:56:02 +0000
+Message-ID: <219756.merged.1678056962@nixpkgs.nixlore.dev>
+In-Reply-To: <219756@nixpkgs.nixlore.dev>
+References: <219756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219750#issuecomment-1455232953
-X-GitHub-Login: a12l
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219756
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting `network.proxy.socks` to `file:///run/user/1000/Tor` also doesn't work.
+Merged into master as b5978fdcb509aa734cc3c6718756458051b23f95.
