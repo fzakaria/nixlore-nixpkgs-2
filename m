@@ -1,27 +1,29 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.radian: init at 0.6.4 and provide radianWrapper
-Date: Sun, 05 Mar 2023 14:39:08 +0000
-Message-ID: <217517.rc1125678235@nixpkgs.nixlore.dev>
-In-Reply-To: <217517.rc1113798595@nixpkgs.nixlore.dev>
-References: <217517@nixpkgs.nixlore.dev> <217517.rc1113798595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xborders: init at 3.4
+Date: Sun, 05 Mar 2023 16:31:07 +0000
+Message-ID: <217402.rc1125696168@nixpkgs.nixlore.dev>
+In-Reply-To: <217402.patch.3d173e9635eb@nixpkgs.nixlore.dev>
+References: <217402@nixpkgs.nixlore.dev> <217402.patch.3d173e9635eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217517#discussion_r1125678235
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217402#discussion_r1125696168
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rchitect/default.nix b/pkgs/development/python-modules/rchitect/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/tools/X11/xborders/default.nix b/pkgs/tools/X11/xborders/default.nix
+> @@ -0,0 +1,58 @@
 > [...]
-> +    pytest
-> +    pytest-mock
-> +    R
-> +  ];
+> +      inherit pname version;
+> +    };
+> +  in ''
+> +    ln -s ${setup} setup.py
+> +  '';
 > +
-> +  checkPhase = ''
-> +    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:${pkgs.R}/lib/R/lib
-> +    pytest
+> +  meta = with lib; {
+> +    description = "Active window border replacement for window managers.";
 
-Going to mark this as resolved as well, I don't think there's much to be gained by changing this.
+```suggestion
+    description = "Active window border replacement for window managers";
+```
