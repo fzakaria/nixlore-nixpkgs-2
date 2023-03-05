@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-pihole-exporter: 0.3.0 -> 0.4.0
-Date: Sun, 05 Mar 2023 22:56:02 +0000
-Message-ID: <219756.merged.1678056962@nixpkgs.nixlore.dev>
-In-Reply-To: <219756@nixpkgs.nixlore.dev>
-References: <219756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monero-{cli,gui}: 0.18.1.2 -> 0.18.2.0
+Date: Sun, 05 Mar 2023 23:05:04 +0000
+Message-ID: <219570.merged.1678057504@nixpkgs.nixlore.dev>
+In-Reply-To: <219570@nixpkgs.nixlore.dev>
+References: <219570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219756
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219570
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5978fdcb509aa734cc3c6718756458051b23f95.
+Merged into master as c62f50e86d942d868f7fb96f0450ec0f8ba6bc04.
