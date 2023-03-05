@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "samnystrom" <samnystrom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fnotifystat: 0.02.09 -> 0.02.10
-Date: Sun, 05 Mar 2023 03:12:12 +0000
-Message-ID: <219547.merged.1677985932@nixpkgs.nixlore.dev>
-In-Reply-To: <219547@nixpkgs.nixlore.dev>
-References: <219547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] someblocks: init at 1.0.1
+Date: Sun, 05 Mar 2023 03:14:52 +0000
+Message-ID: <219543.rc1125590146@nixpkgs.nixlore.dev>
+In-Reply-To: <219543.rc1125568196@nixpkgs.nixlore.dev>
+References: <219543@nixpkgs.nixlore.dev> <219543.rc1125568196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219547
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219543#discussion_r1125590146
+X-GitHub-Login: samnystrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e65c24542ae9ea0259fb80d8773d72f30809662e.
+> diff --git a/pkgs/applications/misc/someblocks/default.nix b/pkgs/applications/misc/someblocks/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  dontConfigure = true;
+> +
+> +  NIX_CFLAGS_COMPILE = [ "-Wno-unused-result" ];
+> +
+> +  installPhase = ''
+> +    make install PREFIX="$out"
+> +  '';
+
+I think I might have done it wrong though, I’ll try again tomorrow.
