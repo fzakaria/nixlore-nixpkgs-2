@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bemenu: enable strictDeps
-Date: Sun, 05 Mar 2023 12:05:50 +0000
-Message-ID: <219678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bemenu: enable strictDeps
+Date: Sun, 05 Mar 2023 12:05:51 +0000
+Message-ID: <219678.patch.f1953063d59a@nixpkgs.nixlore.dev>
+In-Reply-To: <219678@nixpkgs.nixlore.dev>
+References: <219678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219678/commits/f1953063d59a1b568218b87647f99a5cc4441242
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,30 +17,62 @@ fixes cross
 remove useless nulls
 
 add scdoc to build man page
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219678
-base-commit: a9e661eaf382dc81b0c110798399e8d3dda8c2b2
+ pkgs/applications/misc/bemenu/default.nix | 30 +++++++++++------------
+ 1 file changed, 14 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/misc/bemenu/default.nix b/pkgs/applications/misc/bemenu/default.nix
+index ced6a70a2468..abd2962e1387 100644
+--- a/pkgs/applications/misc/bemenu/default.nix
++++ b/pkgs/applications/misc/bemenu/default.nix
+@@ -1,14 +1,10 @@
+ { stdenv, lib, fetchFromGitHub, fetchpatch, cairo, libxkbcommon
+-, pango, fribidi, harfbuzz, pcre, pkg-config
+-, ncursesSupport ? true, ncurses ? null
+-, waylandSupport ? true, wayland ? null, wayland-protocols ? null
+-, x11Support ? true, xorg ? null
++, pango, fribidi, harfbuzz, pcre, pkg-config, scdoc
++, ncursesSupport ? true, ncurses
++, waylandSupport ? true, wayland, wayland-protocols, wayland-scanner
++, x11Support ? true, xorg
+ }:
+ 
+-assert ncursesSupport -> ncurses != null;
+-assert waylandSupport -> ! lib.elem null [wayland wayland-protocols];
+-assert x11Support -> xorg != null;
+-
+ stdenv.mkDerivation rec {
+   pname = "bemenu";
+   version = "0.6.14";
+@@ -20,14 +16,9 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-bMnnuT+LNNKphmvVcD1aaNZxasSGOEcAveC4stCieG8=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config pcre ];
+-
+-  makeFlags = ["PREFIX=$(out)"];
+-
+-  buildFlags = ["clients"]
+-    ++ lib.optional ncursesSupport "curses"
+-    ++ lib.optional waylandSupport "wayland"
+-    ++ lib.optional x11Support "x11";
++  strictDeps = true;
++  nativeBuildInputs = [ pkg-config scdoc ]
++    ++ lib.optionals waylandSupport [ wayland-scanner ];
+ 
+   buildInputs = with lib; [
+     cairo
+@@ -42,6 +33,13 @@ stdenv.mkDerivation rec {
+       xorg.libXdmcp xorg.libpthreadstubs xorg.libxcb
+     ];
+ 
++  makeFlags = ["PREFIX=$(out)"];
++
++  buildFlags = ["clients"]
++    ++ lib.optional ncursesSupport "curses"
++    ++ lib.optional waylandSupport "wayland"
++    ++ lib.optional x11Support "x11";
++
+   meta = with lib; {
+     homepage = "https://github.com/Cloudef/bemenu";
+     description = "Dynamic menu library and client program inspired by dmenu";
