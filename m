@@ -1,38 +1,59 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elisp-packages/manual-packages.nix: get rid of `with`
-Date: Sun, 05 Mar 2023 16:09:07 +0000
-Message-ID: <219698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elisp-packages/manual-packages.nix: get rid of `with`
+Date: Sun, 05 Mar 2023 16:09:08 +0000
+Message-ID: <219698.patch.451dfa6d8458@nixpkgs.nixlore.dev>
+In-Reply-To: <219698@nixpkgs.nixlore.dev>
+References: <219698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219698/commits/451dfa6d84586b5cb83e6a7254689dff66b4523a
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+As related in https://nix.dev/anti-patterns/language#with-attrset-expression:
 
-###### Things done
+- Static analysis can’t reason about the code, because it would have to actually
+  evaluate this file to see what variables are in scope;
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- As soon as there are two with used, it’s not clear anymore from which the
+  variables are coming from;
 
+- Scoping rules around with are not intuitive. Examples:
+  - https://github.com/NixOS/nix/issues/490
+  - https://github.com/pikajude/nixpkgs/commit/eea78e554e03906524f87406bb3a17d5c5264029
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219698
-base-commit: 3ce09002488bf7103f5e4486ccfba5640c82ba6b
+ .../emacs/elisp-packages/manual-packages.nix      | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index 5e70f86f1228..3f6cd1e40c0a 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -1,7 +1,10 @@
+ { lib, pkgs }:
+ 
+-self: with self; {
+-
++self:
++let
++  inherit (pkgs) callPackage;
++in
++{
+   agda-input = callPackage ./manual-packages/agda-input { };
+ 
+   agda2-mode = callPackage ./manual-packages/agda2-mode { };
+@@ -84,8 +87,8 @@ self: with self; {
+   sunrise-commander = callPackage ./manual-packages/sunrise-commander { };
+ 
+   # camelCase aliases for some of the kebab-case expressions above
+-  colorThemeSolarized = color-theme-solarized;
+-  emacsSessionManagement = session-management-for-emacs;
+-  rectMark = rect-mark;
+-  sunriseCommander = sunrise-commander;
++  colorThemeSolarized = self.color-theme-solarized;
++  emacsSessionManagement = self.session-management-for-emacs;
++  rectMark = self.rect-mark;
++  sunriseCommander = self.sunrise-commander;
+ }
