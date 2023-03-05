@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blaze: 3.8.1 -> 3.8.2
-Date: Sun, 05 Mar 2023 19:52:35 +0000
-Message-ID: <219730.patch.c0a41e924b33@nixpkgs.nixlore.dev>
-In-Reply-To: <219730@nixpkgs.nixlore.dev>
-References: <219730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig: build offline documentation
+Date: Sun, 05 Mar 2023 19:53:52 +0000
+Message-ID: <219634.c1455187158@nixpkgs.nixlore.dev>
+In-Reply-To: <219634@nixpkgs.nixlore.dev>
+References: <219634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219730/commits/c0a41e924b33d6e05b807f2f7816814d91b028d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219634#issuecomment-1455187158
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/blaze/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/blaze/default.nix b/pkgs/development/libraries/blaze/default.nix
-index d09f5083a948..ad68b6df4d59 100644
---- a/pkgs/development/libraries/blaze/default.nix
-+++ b/pkgs/development/libraries/blaze/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "blaze";
--  version = "3.8.1";
-+  version = "3.8.2";
- 
-   src = fetchFromBitbucket {
-     owner = "blaze-lib";
-     repo = finalAttrs.pname;
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-fe6J0aquk4j+b11Sq+ihagWA/LMTYnAgIHbaDCZacP0=";
-+    hash = "sha256-Jl9ZWFqBvLgQwCoMNX3g7z02yc7oYx+d6mbyLBzBJOs=";
-   };
- 
-   strictDeps = true;
+Applied suggestions.
