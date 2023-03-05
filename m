@@ -1,25 +1,23 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitea/forgejo: create static gzip and brotli files
-Date: Sun, 05 Mar 2023 19:42:26 +0000
-Message-ID: <218171.rc1125722414@nixpkgs.nixlore.dev>
-In-Reply-To: <218171.rc1125708348@nixpkgs.nixlore.dev>
-References: <218171@nixpkgs.nixlore.dev> <218171.rc1125708348@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/10]_texlive.combine:_move_dependencies_to_attribu?= =?utf-8?q?te_tlDeps,_resolve_them_=E2=80=A6?=
+Date: Sun, 05 Mar 2023 20:50:52 +0000
+Message-ID: <218331.rc1125732386@nixpkgs.nixlore.dev>
+In-Reply-To: <218331.rc1125510984@nixpkgs.nixlore.dev>
+References: <218331@nixpkgs.nixlore.dev> <218331.rc1125510984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218171#discussion_r1125722414
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218331#discussion_r1125732386
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
-> @@ -57,7 +58,13 @@ buildGoModule rec {
->      "-X 'main.Tags=${lib.concatStringsSep " " tags}'"
->    ];
->  
-> -  postInstall = ''
-> +  postInstall = lib.optionalString withPreCompress ''
-> +     # Create static gzip and brotli files
-> +     find public -type f -regextype posix-extended -iregex '.*\.(css|html|js|svg|ttf|txt)' | while read file; do
+> diff --git a/pkgs/applications/misc/auto-multiple-choice/default.nix b/pkgs/applications/misc/auto-multiple-choice/default.nix
+> @@ -23,14 +23,16 @@
+>  , poppler
+>  , auto-multiple-choice
+>  }:
+> -stdenv.mkDerivation rec {
+> +lib.fix (self: stdenv.mkDerivation rec {
 
-and images in `.png` format.
+Done! All in separate commits now, to have a good per-package history.
