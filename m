@@ -1,13 +1,13 @@
-From: "mutantmell" <mutantmell@users.noreply.github.com>
+From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/wireguard add endpointFile option
-Date: Sun, 05 Mar 2023 06:02:08 +0000
-Message-ID: <219618.rc1125603347@nixpkgs.nixlore.dev>
+Date: Sun, 05 Mar 2023 06:08:50 +0000
+Message-ID: <219618.rc1125603896@nixpkgs.nixlore.dev>
 In-Reply-To: <219618.rc1125602295@nixpkgs.nixlore.dev>
 References: <219618@nixpkgs.nixlore.dev> <219618.rc1125602295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219618#discussion_r1125603347
-X-GitHub-Login: mutantmell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219618#discussion_r1125603896
+X-GitHub-Login: GabrielDougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +            wg-snakeoil-keys.peer1.privateKey;
 > +          environment.etc."wireguard/endpoint".text =
 
-I could modify the existing test to have peer0 specify peer1's ipv6 endpoint, would that suffice, or is that too much in a single test?
+> would that suffice
+
+Yes - IMO that is fine since there are existing tests that don't use the IP file
