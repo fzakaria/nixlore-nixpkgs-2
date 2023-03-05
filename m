@@ -1,39 +1,15 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modemmanager: 1.20.4 -> 1.20.6
-Date: Sun, 05 Mar 2023 13:06:34 +0000
-Message-ID: <219684.patch.9c64da6ed40c@nixpkgs.nixlore.dev>
-In-Reply-To: <219684@nixpkgs.nixlore.dev>
-References: <219684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] httm: 0.22.2 -> 0.23.0
+Date: Sun, 05 Mar 2023 13:08:45 +0000
+Message-ID: <219660.merged.1678021725@nixpkgs.nixlore.dev>
+In-Reply-To: <219660@nixpkgs.nixlore.dev>
+References: <219660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219684/commits/9c64da6ed40c9de48c17d4742318e2389e276126
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219660
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/modemmanager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/modemmanager/default.nix b/pkgs/tools/networking/modemmanager/default.nix
-index 752cd74d77ab..d66c277f1dac 100644
---- a/pkgs/tools/networking/modemmanager/default.nix
-+++ b/pkgs/tools/networking/modemmanager/default.nix
-@@ -23,14 +23,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "modemmanager";
--  version = "1.20.4";
-+  version = "1.20.6";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "mobile-broadband";
-     repo = "ModemManager";
-     rev = version;
--    hash = "sha256-OWP23EQ7a8rghhV7AC9yinCxRI0xwcntB5dl9XtgK6M=";
-+    hash = "sha256-/A4WTsUQVeZDi5ei6qBvqoWYLKdRcZaYZU8/qWOPrvM=";
-   };
- 
-   patches = [
+Merged into master as 99068e4aec76e295dac9e9174f0597ab52b47479.
