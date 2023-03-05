@@ -1,17 +1,17 @@
-From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
+From: "nullishamy" <nullishamy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: 2.2.19 -> 2.3.4
-Date: Sun, 05 Mar 2023 16:44:42 +0000
-Message-ID: <219237.c1455142416@nixpkgs.nixlore.dev>
-In-Reply-To: <219237@nixpkgs.nixlore.dev>
-References: <219237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim, libuv: add debug output
+Date: Sun, 05 Mar 2023 17:01:02 +0000
+Message-ID: <219400.c1455146086@nixpkgs.nixlore.dev>
+In-Reply-To: <219400@nixpkgs.nixlore.dev>
+References: <219400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219237#issuecomment-1455142416
-X-GitHub-Login: GabrielDougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219400#issuecomment-1455146086
+X-GitHub-Login: nullishamy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue. Here is the full log from `nix log /nix/store/k3k9yxaffh4v0c90sapp7bpb3n6v3xb5-ruby2.7.7-grpc-1.52.0.drv`
+> [neovim/neovim#21467](https://github.com/neovim/neovim/issues/21467) Maybe, this problem has been improved. After using gitgutter instead of gitsigns and switching to kernel 6.1, the crash rarely happened. And my laptop performance is not good, so unfortunately I cannot review this. I am so sorry. @nullishamy has the same problem, maybe she can give some help.
 
-[pr-219237.txt](https://github.com/NixOS/nixpkgs/files/10892315/pr-219237.txt)
+I'd be down to give it a go. How exactly do you get this version to run locally? I'm new to doing nixpkgs development in this fashion haha!
