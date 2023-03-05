@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: 2023.3.0 -> 2023.3.1
-Date: Sun, 05 Mar 2023 16:13:35 +0000
-Message-ID: <219623.merged.1678032815@nixpkgs.nixlore.dev>
-In-Reply-To: <219623@nixpkgs.nixlore.dev>
-References: <219623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modemmanager: 1.20.4 -> 1.20.6
+Date: Sun, 05 Mar 2023 16:15:13 +0000
+Message-ID: <219684.rc1125693530@nixpkgs.nixlore.dev>
+In-Reply-To: <219684.rc1125666540@nixpkgs.nixlore.dev>
+References: <219684@nixpkgs.nixlore.dev> <219684.rc1125666540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219623
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219684#discussion_r1125693530
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ce09002488bf7103f5e4486ccfba5640c82ba6b.
+> diff --git a/pkgs/tools/networking/modemmanager/default.nix b/pkgs/tools/networking/modemmanager/default.nix
+> @@ -74,6 +68,7 @@ stdenv.mkDerivation rec {
+>      "--sysconfdir=/etc"
+>      "--localstatedir=/var"
+>      "-Dvapi=true"
+> +    "-Dexamples=false"
+
+Ah, yeah, I see that. I'll revert that change and push it to be a clean bump.
