@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "girlmaya" <girlmaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: remove deprecated functions
-Date: Sun, 05 Mar 2023 17:40:58 +0000
-Message-ID: <218042.r1325253725@nixpkgs.nixlore.dev>
-In-Reply-To: <218042@nixpkgs.nixlore.dev>
-References: <218042@nixpkgs.nixlore.dev>
+Subject: Re: Package request: maloja / malojaserver
+Date: Sun, 05 Mar 2023 18:20:10 +0000
+Message-ID: <217711.c1455164896@nixpkgs.nixlore.dev>
+In-Reply-To: <217711@nixpkgs.nixlore.dev>
+References: <217711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218042#pullrequestreview-1325253725
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217711#issuecomment-1455164896
+X-GitHub-Login: girlmaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+related https://github.com/NixOS/nixpkgs/pull/162546
