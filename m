@@ -1,27 +1,23 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mako: add jq and systemd to PATH of makoctl
-Date: Sat, 04 Mar 2023 22:33:31 +0000
-Message-ID: <217830.rc1125568156@nixpkgs.nixlore.dev>
-In-Reply-To: <217830.rc1123778781@nixpkgs.nixlore.dev>
-References: <217830@nixpkgs.nixlore.dev> <217830.rc1123778781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/gitea: add nginx configuration
+Date: Sun, 05 Mar 2023 09:55:20 +0000
+Message-ID: <218020.rc1125633307@nixpkgs.nixlore.dev>
+In-Reply-To: <218020.rc1123408247@nixpkgs.nixlore.dev>
+References: <218020@nixpkgs.nixlore.dev> <218020.rc1123408247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217830#discussion_r1125568156
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#discussion_r1125633307
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/mako/default.nix b/pkgs/applications/misc/mako/default.nix
-> @@ -22,6 +22,17 @@ stdenv.mkDerivation rec {
-> [...]
-> +      # make sure busctl and jq are available
-> +      runtimePath = lib.makeBinPath [ systemd jq ];
-> +    in
-> +    ''
-> +      gappsWrapperArgs+=(
-> +        --prefix PATH : "${runtimePath}"
-> +      )
-> +    '';
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -571,7 +623,7 @@ in
+>          RuntimeDirectory = "gitea";
+>          RuntimeDirectoryMode = "0755";
+>          # Access write directories
+> -        ReadWritePaths = [ cfg.dump.backupDir cfg.repositoryRoot cfg.stateDir cfg.lfs.contentDir ];
+> +        ReadWritePaths = [ cfg.dump.backupDir cfg.repositoryRoot cfg.stateDir cfg.lfs.contentDir ] ++ lib.optional cfg.configureNginx "/var/empty";
 
-done
+Added a comment.
