@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "aktaboot" <aktaboot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsStatic.iproute2
-Date: Sun, 05 Mar 2023 15:29:29 +0000
-Message-ID: <216904.c1455123216@nixpkgs.nixlore.dev>
-In-Reply-To: <216904@nixpkgs.nixlore.dev>
-References: <216904@nixpkgs.nixlore.dev>
+Subject: Re: zellij stopped working
+Date: Sun, 05 Mar 2023 16:44:29 +0000
+Message-ID: <216961.c1455142354@nixpkgs.nixlore.dev>
+In-Reply-To: <216961@nixpkgs.nixlore.dev>
+References: <216961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216904#issuecomment-1455123216
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216961#issuecomment-1455142354
+X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed as https://github.com/NixOS/nixpkgs/pull/219695
+same here, although running zellij with `-l compact` does not cause it to crash for me fwiw
