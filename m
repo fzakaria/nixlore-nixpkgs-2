@@ -1,34 +1,31 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gitea/forgejo: create static gzip and brotli files
-Date: Sun, 05 Mar 2023 19:06:46 +0000
-Message-ID: <218171.rc1125717400@nixpkgs.nixlore.dev>
-In-Reply-To: <218171.rc1125710411@nixpkgs.nixlore.dev>
-References: <218171@nixpkgs.nixlore.dev> <218171.rc1125710411@nixpkgs.nixlore.dev>
+Date: Sun, 05 Mar 2023 19:37:28 +0000
+Message-ID: <218171.rc1125721732@nixpkgs.nixlore.dev>
+In-Reply-To: <218171.rc1125708348@nixpkgs.nixlore.dev>
+References: <218171@nixpkgs.nixlore.dev> <218171.rc1125708348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218171#discussion_r1125717400
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218171#discussion_r1125721732
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
 > @@ -57,7 +58,13 @@ buildGoModule rec {
-> [...]
+>      "-X 'main.Tags=${lib.concatStringsSep " " tags}'"
 >    ];
 >  
 > -  postInstall = ''
 > +  postInstall = lib.optionalString withPreCompress ''
 > +     # Create static gzip and brotli files
 > +     find public -type f -regextype posix-extended -iregex '.*\.(css|html|js|svg|ttf|txt)' | while read file; do
-> +       gzip -9 -n -c $file > $file.gz
-> +       brotli --best -f $file -o $file.br
 
-By default gzip deletes the source file.
-I was recommended to add the `-n` option in one of the mastodon/peertube PRs. Now I can't find this place.
+Thanks for sharing!
 
-I'll change it to this one:
-```
-  gzip --best --keep $file
-  brotli --best --keep $file
-```
+I still lean towards dropping that allowlist, though.
+
+Yes, the nixos module for nginx has that set of mime types configured, but users might extend that or use an entirely different web server such as Caddy, which can serve precompressed files as well.
+
+@Ma27 what do you think?
