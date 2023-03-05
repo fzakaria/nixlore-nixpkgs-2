@@ -1,19 +1,27 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "samnystrom" <samnystrom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] darwin.apple_sdk_11_0.clang{12-15}Stdenv: init
-Date: Sun, 05 Mar 2023 11:49:08 +0000
-Message-ID: <219431.r1325201811@nixpkgs.nixlore.dev>
-In-Reply-To: <219431@nixpkgs.nixlore.dev>
-References: <219431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] someblocks: init at 1.0.1
+Date: Sun, 05 Mar 2023 11:51:09 +0000
+Message-ID: <219543.rc1125650851@nixpkgs.nixlore.dev>
+In-Reply-To: <219543.rc1125568196@nixpkgs.nixlore.dev>
+References: <219543@nixpkgs.nixlore.dev> <219543.rc1125568196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219431#pullrequestreview-1325201811
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219543#discussion_r1125650851
+X-GitHub-Login: samnystrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/someblocks/default.nix b/pkgs/applications/misc/someblocks/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  dontConfigure = true;
+> +
+> +  NIX_CFLAGS_COMPILE = [ "-Wno-unused-result" ];
+> +
+> +  installPhase = ''
+> +    make install PREFIX="$out"
+> +  '';
 
-LGTM, though I do wonder whether the many `{}` -> `{ }` formatting changes are necessary?
-
-Reviewed-by: toonn <toonn@users.noreply.github.com>
+Okay, done!
