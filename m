@@ -1,13 +1,13 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gitea/forgejo: create static gzip and brotli files
-Date: Sun, 05 Mar 2023 19:37:28 +0000
-Message-ID: <218171.rc1125721732@nixpkgs.nixlore.dev>
+Date: Sun, 05 Mar 2023 19:41:31 +0000
+Message-ID: <218171.rc1125722283@nixpkgs.nixlore.dev>
 In-Reply-To: <218171.rc1125708348@nixpkgs.nixlore.dev>
 References: <218171@nixpkgs.nixlore.dev> <218171.rc1125708348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218171#discussion_r1125721732
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218171#discussion_r1125722283
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,10 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +     # Create static gzip and brotli files
 > +     find public -type f -regextype posix-extended -iregex '.*\.(css|html|js|svg|ttf|txt)' | while read file; do
 
-Thanks for sharing!
-
-I still lean towards dropping that allowlist, though.
-
-Yes, the nixos module for nginx has that set of mime types configured, but users might extend that or use an entirely different web server such as Caddy, which can serve precompressed files as well.
-
-@Ma27 what do you think?
+`.woff2` fonts do not compress well.
