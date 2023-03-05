@@ -1,55 +1,38 @@
-From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.temporal_tables: 1.2.0 -> 2021-02-20
-Date: Sat, 04 Mar 2023 23:57:09 +0000
-Message-ID: <219603.patch.e88449419a9b@nixpkgs.nixlore.dev>
-In-Reply-To: <219603@nixpkgs.nixlore.dev>
-References: <219603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] glsurf: migrate to OCaml 4.14
+Date: Sun, 05 Mar 2023 00:04:22 +0000
+Message-ID: <219604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219603/commits/e88449419a9b9b69dec6ed3586a5cb09e7a55d24
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219604
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 1.2.0 was released in 2017, and there have been no releases
-since then. However, commit 3ce22da adds support for PostgreSQL 13.
+###### Description of changes
 
-Move the repository owner to `arkhipov`, since it's the one used by PGXN
-https://pgxn.org/dist/temporal_tables/
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/sql/postgresql/ext/temporal_tables.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/ext/temporal_tables.nix b/pkgs/servers/sql/postgresql/ext/temporal_tables.nix
-index 66b8b10e8783..ec654c4a09fa 100644
---- a/pkgs/servers/sql/postgresql/ext/temporal_tables.nix
-+++ b/pkgs/servers/sql/postgresql/ext/temporal_tables.nix
-@@ -2,15 +2,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "temporal_tables";
--  version = "1.2.0";
-+  version = "unstable-2021-02-20";
- 
-   buildInputs = [ postgresql ];
- 
-   src = fetchFromGitHub {
--    owner  = "mlt";
-+    owner  = "arkhipov";
-     repo   = pname;
--    rev    = "6cc86eb03d618d6b9fc09ae523f1a1e5228d22b5";
--    sha256 = "0ykv37rm511n5955mbh9dcp7pgg88z1nwgszav7z6pziaj3nba8x";
-+    rev    = "3ce22da51f2549e8f8b8fbf2850c63eb3a2f1fbb";
-+    sha256 = "sha256-kmcl6vVHRZj2G5GijEyaZgDpZBDcdIUKzXv0rYYqUu4=";
-   };
- 
-   installPhase = ''
-@@ -22,7 +22,6 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    broken = stdenv.isDarwin;
-     description = "Temporal Tables PostgreSQL Extension ";
-     homepage    = "https://github.com/mlt/temporal_tables";
-     maintainers = with maintainers; [ ggpeti ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/219604
+base-commit: a6c145df9e5da19ec59b69fae40a4fbdf905fc5f
