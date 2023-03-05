@@ -1,22 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/10]_texlive.combine:_move_dependencies_to_attribu?= =?utf-8?q?te_tlDeps,_resolve_them_=E2=80=A6?=
-Date: Sun, 05 Mar 2023 21:03:49 +0000
-Message-ID: <218331.rc1125734129@nixpkgs.nixlore.dev>
-In-Reply-To: <218331.rc1125511282@nixpkgs.nixlore.dev>
-References: <218331@nixpkgs.nixlore.dev> <218331.rc1125511282@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python38Packages.meson
+Date: Sun, 05 Mar 2023 21:20:47 +0000
+Message-ID: <218108.closed.1678051247@nixpkgs.nixlore.dev>
+In-Reply-To: <218108@nixpkgs.nixlore.dev>
+References: <218108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218331#discussion_r1125734129
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218108
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-> @@ -107,6 +102,8 @@ let
->              # the fake derivations are used for filtering of hyphenation patterns and formats
->            else {
->              inherit pname version;
-> +            outPath = "FAKE-PKG-${pname}-${version}"; # required by resolveDeps
-
-(Bonus of removing the hack: I figured how to make the code a bit easier, though still not any faster.)
+Closed.
