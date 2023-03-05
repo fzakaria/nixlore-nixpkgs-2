@@ -1,8 +1,8 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] temporal: include database schemas
-Date: Sun, 05 Mar 2023 17:39:25 +0000
-Message-ID: <160984.closed.1678037965@nixpkgs.nixlore.dev>
+Date: Sun, 05 Mar 2023 17:39:57 +0000
+Message-ID: <160984.reopened.1678037997@nixpkgs.nixlore.dev>
 In-Reply-To: <160984@nixpkgs.nixlore.dev>
 References: <160984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
