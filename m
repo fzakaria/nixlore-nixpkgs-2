@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] texlive.combine: split static $TEXMFDIST into a separate derivation
-Date: Sat, 04 Mar 2023 17:15:41 +0000
-Message-ID: <119362.c1454809609@nixpkgs.nixlore.dev>
-In-Reply-To: <119362@nixpkgs.nixlore.dev>
-References: <119362@nixpkgs.nixlore.dev>
+Date: Sun, 05 Mar 2023 17:18:56 +0000
+Message-ID: <119362.rc1125703182@nixpkgs.nixlore.dev>
+In-Reply-To: <119362.patch.40a8b1a8053e@nixpkgs.nixlore.dev>
+References: <119362@nixpkgs.nixlore.dev> <119362.patch.40a8b1a8053e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119362#issuecomment-1454809609
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119362#discussion_r1125703182
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+> @@ -38,16 +38,44 @@ let
+> [...]
+> +    nativeBuildInputs = [ perl bin.core.out ];
+> +
+> +    postBuild = # generate ls-R database
+> +    ''
+> +      perl -I "${bin.core.out}/share/texmf-dist/scripts/texlive" \
+> +        -- "$out/scripts/texlive/mktexlsr.pl" --sort "$out"
+> +    '';
+> +  }).overrideAttrs (_: { allowSubstitutes = true; });
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1901
+Does buildEnv really not take allowSubstitutes? If so we should fix this at buildEnv level.
