@@ -1,27 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ttop: init at 0.8.6
-Date: Sun, 05 Mar 2023 12:10:00 +0000
-Message-ID: <219675.rc1125654053@nixpkgs.nixlore.dev>
-In-Reply-To: <219675.rc1125653258@nixpkgs.nixlore.dev>
-References: <219675@nixpkgs.nixlore.dev> <219675.rc1125653258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.temporal_tables: 1.2.0 -> 2021-02-20
+Date: Sun, 05 Mar 2023 12:22:44 +0000
+Message-ID: <219603.merged.1678018964@nixpkgs.nixlore.dev>
+In-Reply-To: <219603@nixpkgs.nixlore.dev>
+References: <219603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219675#discussion_r1125654053
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219603
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/ttop/default.nix b/pkgs/tools/system/ttop/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    repo = "ttop";
-> +    rev = "v${version}";
-> +    hash = "sha256-2TuDaStWRsO02l8WhYLWX7vqsC0ne2adxrzqrFF9BfQ=";
-> +  };
-> +
-> +  buildInputs = with nimPackages; [ asciigraph illwill parsetoml zippy ];
-> +
-> +  meta = with lib; {
-
-OK, fixed
+Merged into master as e4f88b6d943d777d7addacd14555c986cfa6373c.
