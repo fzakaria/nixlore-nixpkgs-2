@@ -1,17 +1,22 @@
-From: "nullishamy" <nullishamy@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim, libuv: add debug output
-Date: Sun, 05 Mar 2023 17:01:02 +0000
-Message-ID: <219400.c1455146086@nixpkgs.nixlore.dev>
-In-Reply-To: <219400@nixpkgs.nixlore.dev>
-References: <219400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireguard: fix mtu after switching netns.
+Date: Sun, 05 Mar 2023 17:12:27 +0000
+Message-ID: <219549.r1325250506@nixpkgs.nixlore.dev>
+In-Reply-To: <219549@nixpkgs.nixlore.dev>
+References: <219549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219400#issuecomment-1455146086
-X-GitHub-Login: nullishamy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219549#pullrequestreview-1325250506
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [neovim/neovim#21467](https://github.com/neovim/neovim/issues/21467) Maybe, this problem has been improved. After using gitgutter instead of gitsigns and switching to kernel 6.1, the crash rarely happened. And my laptop performance is not good, so unfortunately I cannot review this. I am so sorry. @nullishamy has the same problem, maybe she can give some help.
+Approved.
 
-I'd be down to give it a go. How exactly do you get this version to run locally? I'm new to doing nixpkgs development in this fashion haha!
+Nice catch!
+Seems to have slipped through #189176
+
+Applies to 22.11 as well, so I added the backport label
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
