@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] displaycal: init at 3.9.10
-Date: Sun, 05 Mar 2023 15:11:33 +0000
-Message-ID: <187303.rc1125683690@nixpkgs.nixlore.dev>
+Date: Sun, 05 Mar 2023 16:18:49 +0000
+Message-ID: <187303.rc1125694073@nixpkgs.nixlore.dev>
 In-Reply-To: <187303.rc1125683617@nixpkgs.nixlore.dev>
 References: <187303@nixpkgs.nixlore.dev> <187303.rc1125683617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187303#discussion_r1125683690
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187303#discussion_r1125694073
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  propagatedBuildInputs = with python3.pkgs; [
 
-Please fixup, this currently breaks eval/nixpkgs-review.
+There is no `python3Pkgs`. There is `python310Pkgs`. I just ran a `nixpkgs-review` successfully @ https://github.com/NixOS/nixpkgs/pull/219584#pullrequestreview-1325241857 and I'm on a commit with these changes. Can you give more info because this proposed change doesn't even compile because of `python3Pkgs`?
