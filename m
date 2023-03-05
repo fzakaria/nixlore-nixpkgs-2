@@ -1,27 +1,17 @@
-From: "samnystrom" <samnystrom@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] someblocks: init at 1.0.1
-Date: Sun, 05 Mar 2023 03:08:15 +0000
-Message-ID: <219543.rc1125589673@nixpkgs.nixlore.dev>
-In-Reply-To: <219543.rc1125568196@nixpkgs.nixlore.dev>
-References: <219543@nixpkgs.nixlore.dev> <219543.rc1125568196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ft2-clone: 1.63 -> 1.65
+Date: Sun, 05 Mar 2023 03:09:56 +0000
+Message-ID: <219523.r1325148573@nixpkgs.nixlore.dev>
+In-Reply-To: <219523@nixpkgs.nixlore.dev>
+References: <219523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219543#discussion_r1125589673
-X-GitHub-Login: samnystrom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219523#pullrequestreview-1325148573
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/someblocks/default.nix b/pkgs/applications/misc/someblocks/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  dontConfigure = true;
-> +
-> +  NIX_CFLAGS_COMPILE = [ "-Wno-unused-result" ];
-> +
-> +  installPhase = ''
-> +    make install PREFIX="$out"
-> +  '';
+Approved.
 
-I tried that first, but it didn’t work - make just tried to create /usr/local.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
