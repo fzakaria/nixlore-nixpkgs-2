@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpcap: 1.10.1 -> 1.10.3
-Date: Sun, 05 Mar 2023 00:47:52 +0000
-Message-ID: <219609.patch.d3b862c45703@nixpkgs.nixlore.dev>
-In-Reply-To: <219609@nixpkgs.nixlore.dev>
-References: <219609@nixpkgs.nixlore.dev>
+Subject: Re: obs-ndi does not build
+Date: Sun, 05 Mar 2023 00:50:53 +0000
+Message-ID: <219578.c1454941854@nixpkgs.nixlore.dev>
+In-Reply-To: <219578@nixpkgs.nixlore.dev>
+References: <219578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219609/commits/d3b862c457039208bd98f61cf6730dd87c0fee36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219578#issuecomment-1454941854
+X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libpcap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libpcap/default.nix b/pkgs/development/libraries/libpcap/default.nix
-index 312e1dbf87cd..0f429062e48c 100644
---- a/pkgs/development/libraries/libpcap/default.nix
-+++ b/pkgs/development/libraries/libpcap/default.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libpcap";
--  version = "1.10.1";
-+  version = "1.10.3";
- 
-   src = fetchurl {
-     url = "https://www.tcpdump.org/release/${pname}-${version}.tar.gz";
--    sha256 = "sha256-7ShfSsyvBTRPkJdXV7Pb/ncrpB0cQBwmSLf6RbcRvdQ=";
-+    sha256 = "sha256-KoiFxANRbPewkz7UsU1sqjDgIFJInr1BTcdaxS51WeY=";
-   };
- 
-   buildInputs = lib.optionals withRemote [ libxcrypt ];
+`Tools` -> `obs-ndi Settings` I had the same confusion when I first installed it.
