@@ -1,28 +1,15 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_qtcreator_5.0.3_=E2=86=92_9.0.2?=
-Date: Sun, 05 Mar 2023 20:17:49 +0000
-Message-ID: <219735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig: build offline documentation
+Date: Sun, 05 Mar 2023 20:19:01 +0000
+Message-ID: <219634.c1455193886@nixpkgs.nixlore.dev>
+In-Reply-To: <219634@nixpkgs.nixlore.dev>
+References: <219634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219735
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219634#issuecomment-1455193886
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: qtcreator
-- Latest released version: 9.0.2
-
-- Current version on the unstable channel: 5.0.3
-- Current version on the stable/release channel: 5.0.3
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-@akaWolf
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/219735
+Does it work on Zig 0.9?
