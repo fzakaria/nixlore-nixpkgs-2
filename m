@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome-Builder crashes while trying to run project
-Date: Sun, 05 Mar 2023 11:12:18 +0000
-Message-ID: <219669.c1455060241@nixpkgs.nixlore.dev>
-In-Reply-To: <219669@nixpkgs.nixlore.dev>
-References: <219669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlangR24: 24.3.4.8 -> 24.3.4.9
+Date: Sun, 05 Mar 2023 11:16:19 +0000
+Message-ID: <219636.merged.1678014979@nixpkgs.nixlore.dev>
+In-Reply-To: <219636@nixpkgs.nixlore.dev>
+References: <219636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219669#issuecomment-1455060241
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219636
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting, opened https://gitlab.gnome.org/GNOME/gnome-builder/-/merge_requests/712
+Merged into master as b093ec05545d979da676f796d25898aa9eb675fd.
