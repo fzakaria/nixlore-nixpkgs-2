@@ -1,39 +1,69 @@
-From: "i-am-logger" <i-am-logger@users.noreply.github.com>
+From: "SnIcK" <ido.samuelson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pydantic: 1.10.4 -> 1.10.5
-Date: Sun, 05 Mar 2023 16:35:46 +0000
-Message-ID: <219704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pydantic: 1.10.4 -> 1.10.5
+Date: Sun, 05 Mar 2023 16:35:47 +0000
+Message-ID: <219704.patch.f5da35f48bf5@nixpkgs.nixlore.dev>
+In-Reply-To: <219704@nixpkgs.nixlore.dev>
+References: <219704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219704/commits/f5da35f48bf580d9b5526076fd44dd38209cbd42
 X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-update 1.10.4 to 1.10.5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219704
-base-commit: bdcc7d55406c7a189b97485ef21cf36184d32f06
+ .../development/python-modules/pydantic/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
+index 93af15c4e0d9..c8c3eac57224 100644
+--- a/pkgs/development/python-modules/pydantic/default.nix
++++ b/pkgs/development/python-modules/pydantic/default.nix
+@@ -13,8 +13,8 @@
+ , pythonOlder
+ , pyupgrade
+ , typing-extensions
+-# dependencies for building documentation.
+-# docs fail to build in Darwin sandbox: https://github.com/samuelcolvin/pydantic/issues/4245
++  # dependencies for building documentation.
++  # docs fail to build in Darwin sandbox: https://github.com/samuelcolvin/pydantic/issues/4245
+ , withDocs ? (stdenv.hostPlatform == stdenv.buildPlatform && !stdenv.isDarwin && pythonAtLeast "3.10")
+ , ansi2html
+ , markdown-include
+@@ -30,7 +30,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pydantic";
+-  version = "1.10.4";
++  version = "1.10.5";
+ 
+   outputs = [
+     "out"
+@@ -44,7 +44,7 @@ buildPythonPackage rec {
+     owner = "samuelcolvin";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-BFyv1uVq2pLcJeS5955G/pDA3ce9YTqZ6F7kAkwnuvY=";
++    sha256 = "sha256-hcjnFqHTQiCIJh7L9JfpHHTm8GEZ+Vac6HO59cbEpWM=";
+   };
+ 
+   postPatch = ''
+@@ -83,7 +83,8 @@ buildPythonPackage rec {
+ 
+   pytestFlagsArray = [
+     # https://github.com/pydantic/pydantic/issues/4817
+-    "-W" "ignore::pytest.PytestReturnNotNoneWarning"
++    "-W"
++    "ignore::pytest.PytestReturnNotNoneWarning"
+   ];
+ 
+   preCheck = ''
+@@ -110,6 +111,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/samuelcolvin/pydantic";
+     description = "Data validation and settings management using Python type hinting";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ wd15 ];
++    maintainers = with maintainers; [ wd15 realsnick ];
+   };
+ }
