@@ -1,19 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [tor-browser] Proxy server refusing connections
-Date: Sun, 05 Mar 2023 22:06:10 +0000
-Message-ID: <219750.c1455221263@nixpkgs.nixlore.dev>
-In-Reply-To: <219750@nixpkgs.nixlore.dev>
-References: <219750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.Nuitka: 1.1.5 -> 1.4.8
+Date: Sun, 05 Mar 2023 22:08:08 +0000
+Message-ID: <219723.rc1125742981@nixpkgs.nixlore.dev>
+In-Reply-To: <219723.rc1125741616@nixpkgs.nixlore.dev>
+References: <219723@nixpkgs.nixlore.dev> <219723.rc1125741616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219750#issuecomment-1455221263
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219723#discussion_r1125742981
+X-GitHub-Login: GabrielDougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When you try to visit a website after being shown the big red error message your get the error message
+> diff --git a/pkgs/development/python-modules/nuitka/default.nix b/pkgs/development/python-modules/nuitka/default.nix
+> @@ -10,15 +10,15 @@
+>  }:
+>  
+>  buildPythonPackage rec {
+> -  version = "1.1.5";
+> +  version = "1.4.8";
+>    pname = "Nuitka";
+>  
+>    # Latest version is not yet on PyPi
 
-The red error message indicates that Tor cannot find the tor socket. Everything else is bound to not work unless it goes over the normal internet.
-
-Please see https://github.com/NixOS/nixpkgs/pull/205463#issuecomment-1345749870 and https://github.com/NixOS/nixpkgs/pull/205463#issuecomment-1436064480 for the underlying problem  and please check if the firefox setting points to the right socket file.
+Done, nice spot
