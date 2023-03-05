@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leo-editor: 6.7.1 -> 6.7.2
-Date: Sun, 05 Mar 2023 02:02:53 +0000
-Message-ID: <219619.patch.82a2790d2900@nixpkgs.nixlore.dev>
-In-Reply-To: <219619@nixpkgs.nixlore.dev>
-References: <219619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apsw: 3.40.0.0 -> 3.41.0.0
+Date: Sun, 05 Mar 2023 02:05:17 +0000
+Message-ID: <219564.merged.1677981917@nixpkgs.nixlore.dev>
+In-Reply-To: <219564@nixpkgs.nixlore.dev>
+References: <219564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219619/commits/82a2790d2900d56b2943bbd1cc57c2a5e3d44ccf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219564
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/leo-editor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/leo-editor/default.nix b/pkgs/applications/editors/leo-editor/default.nix
-index 9b248df95b66..2eabf9b9d648 100644
---- a/pkgs/applications/editors/leo-editor/default.nix
-+++ b/pkgs/applications/editors/leo-editor/default.nix
-@@ -2,13 +2,13 @@
- 
- mkDerivation rec {
-   pname = "leo-editor";
--  version = "6.7.1";
-+  version = "6.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "leo-editor";
-     repo = "leo-editor";
-     rev = version;
--    sha256 = "sha256-4sD/gN9cbgZ9Z5Xiyx2velX5q6J6vOQAeRor10Zamyw=";
-+    sha256 = "sha256-n9Ze02Dvoci3QS5slJNpb3CI3zlTq6FsdVbxvZHCJ2A=";
-   };
- 
-   dontBuild = true;
+Merged into staging-next as 68dbe3e018c52c2c492b893a4542d3339a04cc87.
