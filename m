@@ -1,22 +1,26 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim, libuv: add debug output
-Date: Sun, 05 Mar 2023 13:08:24 +0000
-Message-ID: <219400.rc1125663651@nixpkgs.nixlore.dev>
-In-Reply-To: <219400.rc1125651080@nixpkgs.nixlore.dev>
-References: <219400@nixpkgs.nixlore.dev> <219400.rc1125651080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tvbrowser: clean up derivation file
+Date: Sun, 05 Mar 2023 13:23:52 +0000
+Message-ID: <219386.rc1125666204@nixpkgs.nixlore.dev>
+In-Reply-To: <219386.rc1124971693@nixpkgs.nixlore.dev>
+References: <219386@nixpkgs.nixlore.dev> <219386.rc1124971693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219400#discussion_r1125663651
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219386#discussion_r1125666204
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-> @@ -74,6 +74,9 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/misc/tvbrowser/default.nix b/pkgs/applications/misc/tvbrowser/default.nix
+> @@ -40,27 +39,28 @@ stdenv.mkDerivation rec {
+>    installPhase = ''
+>      runHook preInstall
 >  
->    enableParallelBuilding = true;
->  
-> +  # https://github.com/NixOS/nixpkgs/issues/219466
+> -    mkdir -p $out/share/${pname}
+> -    cp -R runtime/tvbrowser_linux/* $out/share/${pname}
+> +    mkdir -p $out/share/tvbrowser
 
-added
+Nope, it is OK.
+
+The only problem is now ofborg is not evaluating...
