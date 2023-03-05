@@ -1,27 +1,23 @@
-From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathgl: init at 8.0.1
-Date: Sun, 05 Mar 2023 21:39:56 +0000
-Message-ID: <219573.rc1125739194@nixpkgs.nixlore.dev>
-In-Reply-To: <219573.rc1125735547@nixpkgs.nixlore.dev>
-References: <219573@nixpkgs.nixlore.dev> <219573.rc1125735547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wireguard add endpointFile option
+Date: Sun, 05 Mar 2023 21:41:39 +0000
+Message-ID: <219618.r1325284119@nixpkgs.nixlore.dev>
+In-Reply-To: <219618@nixpkgs.nixlore.dev>
+References: <219618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219573#discussion_r1125739194
-X-GitHub-Login: GabrielDougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219618#pullrequestreview-1325284119
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mathgl/default.nix b/pkgs/development/libraries/mathgl/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    libGL
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "A library for scientific data visualization";
-> +    homepage = "https://https://mathgl.sourceforge.net/";
-> +    license = with licenses; [ gpl3 lgpl3 ];
-> +    platforms = platforms.linux ++ platforms.windows;
+Changes requested.
 
-No, but the underlying project mathgl supports Windows.
+I am sorry, I don't understand very well the motivations of these changes.
+
+First, there is a mention of changing IPs and DNS resolution, why the set of dynamicEndpointRefresh options not enough for this usecase?
+
+Second, endpoint not ending up in public configuration, it seems to me that this is a completely different matter. Why not doing something like `builtins.readFile ./endpoint.txt` and not checking in the `endpoint.txt` file?
+
+Also, if you want to provide this completely at runtime, I would argue this might be beyond this module's scope and maybe we should check if wireguard in systemd-networkd support or not this usecase?
