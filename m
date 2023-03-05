@@ -1,33 +1,17 @@
-From: "Rose Hogenson" <rhogenson@posteo.net>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lutris: Include libnghttp2 in the FHS.
-Date: Sun, 05 Mar 2023 03:37:25 +0000
-Message-ID: <219632.patch.b6388ae3ee77@nixpkgs.nixlore.dev>
-In-Reply-To: <219632@nixpkgs.nixlore.dev>
-References: <219632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otpauth: 0.5.0 -> 0.5.1
+Date: Sun, 05 Mar 2023 03:44:52 +0000
+Message-ID: <219624.r1325150637@nixpkgs.nixlore.dev>
+In-Reply-To: <219624@nixpkgs.nixlore.dev>
+References: <219624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219632/commits/b6388ae3ee77d7fd38dbcba94414fd735a9292e6
-X-GitHub-Login: rhogenson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219624#pullrequestreview-1325150637
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This library is needed for the lutris runtime version of curl.
----
- pkgs/applications/misc/lutris/fhsenv.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/applications/misc/lutris/fhsenv.nix b/pkgs/applications/misc/lutris/fhsenv.nix
-index 075755bf217d..7a5333d22ba7 100644
---- a/pkgs/applications/misc/lutris/fhsenv.nix
-+++ b/pkgs/applications/misc/lutris/fhsenv.nix
-@@ -24,6 +24,9 @@ in buildFHSUserEnv {
-     # Adventure Game Studio
-     allegro dumb
- 
-+    # Curl
-+    libnghttp2
-+
-     # Desmume
-     lua agg soundtouch openal desktop-file-utils atk
- 
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
