@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim, libuv: add debug output
-Date: Sun, 05 Mar 2023 11:52:43 +0000
-Message-ID: <219400.c1455068943@nixpkgs.nixlore.dev>
-In-Reply-To: <219400@nixpkgs.nixlore.dev>
-References: <219400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3sup: 0.12.12 -> 0.12.13
+Date: Sun, 05 Mar 2023 11:56:27 +0000
+Message-ID: <219505.merged.1678017387@nixpkgs.nixlore.dev>
+In-Reply-To: <219505@nixpkgs.nixlore.dev>
+References: <219505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219400#issuecomment-1455068943
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219505
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-could @CnTeng test this to see if he indeed gets a better coredump ?
+Merged into master as c9ba9630583de693b0a7676574580041e5b5574e.
