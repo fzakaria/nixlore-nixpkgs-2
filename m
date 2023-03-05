@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openfortivpn: 1.19.0 -> 1.20.1
-Date: Sun, 05 Mar 2023 21:21:13 +0000
-Message-ID: <219748.patch.fddd8787d374@nixpkgs.nixlore.dev>
-In-Reply-To: <219748@nixpkgs.nixlore.dev>
-References: <219748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netdata: fix netdata-go-plugins package name
+Date: Sun, 05 Mar 2023 21:22:53 +0000
+Message-ID: <219741.c1455210416@nixpkgs.nixlore.dev>
+In-Reply-To: <219741@nixpkgs.nixlore.dev>
+References: <219741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219748/commits/fddd8787d374141fbbb45ed68debba11483450b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219741#issuecomment-1455210416
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/openfortivpn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+>The gomodule thing, are you sure about that?
 
-diff --git a/pkgs/tools/networking/openfortivpn/default.nix b/pkgs/tools/networking/openfortivpn/default.nix
-index 87b7ae1970cb..c63ae2968f5f 100644
---- a/pkgs/tools/networking/openfortivpn/default.nix
-+++ b/pkgs/tools/networking/openfortivpn/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openfortivpn";
--  version = "1.19.0";
-+  version = "1.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "adrienverge";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-HwKkgRS3Hccym78T+suFkIP5nmQDWRAwm0l/PaS1p7o=";
-+    sha256 = "sha256-xsH/Nb1/69R2EvAisDnrHWehjDIMBmElCV6evuTwBIQ=";
-   };
- 
-   # we cannot write the config file to /etc and as we don't need the file, so drop it
+Yes, it should okay since currently they are the same https://github.com/NixOS/nixpkgs/blob/6082d5bd0ad4a32e488c0f0e8398ff34aef283d6/pkgs/top-level/all-packages.nix#L24226
+Also, this would help us when we move to Go 1.20, since it's used by upstream https://github.com/netdata/go.d.plugin/blob/v0.51.2/go.mod#L3
