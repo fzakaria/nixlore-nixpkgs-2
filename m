@@ -1,23 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/gitea: add nginx configuration
-Date: Sun, 05 Mar 2023 09:55:20 +0000
-Message-ID: <218020.rc1125633307@nixpkgs.nixlore.dev>
-In-Reply-To: <218020.rc1123408247@nixpkgs.nixlore.dev>
-References: <218020@nixpkgs.nixlore.dev> <218020.rc1123408247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: remove deprecated functions
+Date: Sun, 05 Mar 2023 17:40:58 +0000
+Message-ID: <218042.r1325253725@nixpkgs.nixlore.dev>
+In-Reply-To: <218042@nixpkgs.nixlore.dev>
+References: <218042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#discussion_r1125633307
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218042#pullrequestreview-1325253725
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -571,7 +623,7 @@ in
->          RuntimeDirectory = "gitea";
->          RuntimeDirectoryMode = "0755";
->          # Access write directories
-> -        ReadWritePaths = [ cfg.dump.backupDir cfg.repositoryRoot cfg.stateDir cfg.lfs.contentDir ];
-> +        ReadWritePaths = [ cfg.dump.backupDir cfg.repositoryRoot cfg.stateDir cfg.lfs.contentDir ] ++ lib.optional cfg.configureNginx "/var/empty";
+Approved.
 
-Added a comment.
+Reviewed-by: trofi <trofi@users.noreply.github.com>
