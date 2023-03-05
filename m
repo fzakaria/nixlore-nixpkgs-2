@@ -1,21 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rafa-dot-el" <rafa-dot-el@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bthome-ble: 2.7.0 -> 2.8.0
-Date: Sun, 05 Mar 2023 20:35:44 +0000
-Message-ID: <219739.c1455198362@nixpkgs.nixlore.dev>
-In-Reply-To: <219739@nixpkgs.nixlore.dev>
-References: <219739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zap: Fix configuration persistence
+Date: Sun, 05 Mar 2023 20:41:25 +0000
+Message-ID: <219740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219739#issuecomment-1455198362
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219740
+X-GitHub-Login: rafa-dot-el
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 219739` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Fixed the reference for the home direction on ZAP initialization script. Closes #219737.
 
-  3 packages built:
+###### Description of changes
 
-- home-assistant-component-tests.bthome
-- python310Packages.bthome-ble
-- python311Packages.bthome-ble
+Fixed the reference for the `$HOME` directory.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219740
+base-commit: c9b146ea24d7b2277ac87899485ac6d719609d6d
