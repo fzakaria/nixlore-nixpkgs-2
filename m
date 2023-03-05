@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mutantmell" <mutantmell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuc: 0.11.0 -> 1.0.0
-Date: Sun, 05 Mar 2023 05:33:07 +0000
-Message-ID: <219641.patch.d3f5c0e2c8cc@nixpkgs.nixlore.dev>
-In-Reply-To: <219641@nixpkgs.nixlore.dev>
-References: <219641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wireguard add endpointFile option
+Date: Sun, 05 Mar 2023 05:46:14 +0000
+Message-ID: <219618.rc1125602102@nixpkgs.nixlore.dev>
+In-Reply-To: <219618.rc1125599784@nixpkgs.nixlore.dev>
+References: <219618@nixpkgs.nixlore.dev> <219618.rc1125599784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219641/commits/d3f5c0e2c8cc5df008ac8a5463b86dd78dc4434f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219618#discussion_r1125602102
+X-GitHub-Login: mutantmell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/tuc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+> @@ -223,7 +223,30 @@ let
+> [...]
+> +      };
+> +
+> +      endpointFile = mkOption {
+> +        default = null;
+> +        example = "/run/secrets/peer.address";
+> +        type = with types; nullOr str;
+> +        description = lib.mdDoc ''
+> +          File Containing the endpoint IP or hostname of the peer,
 
-diff --git a/pkgs/tools/text/tuc/default.nix b/pkgs/tools/text/tuc/default.nix
-index 5401515d0fbc..3598a317633f 100644
---- a/pkgs/tools/text/tuc/default.nix
-+++ b/pkgs/tools/text/tuc/default.nix
-@@ -1,16 +1,16 @@
- { lib, fetchFromGitHub, rustPlatform }:
- rustPlatform.buildRustPackage rec {
-   pname = "tuc";
--  version = "0.11.0";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "riquito";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-M2SK6KF8R0WcyFf8eTyYNK5oXj/DfCrAkUZJ3J2LF6U=";
-+    sha256 = "sha256-zEWQ1wGpEowVPdlezC/LZhoPGS546nuqREfavo3fbTs=";
-   };
- 
--  cargoSha256 = "sha256-MhEIDRC40zQ8mBXxONavtPr87SrueV57HhmIRLIagGA=";
-+  cargoHash = "sha256-YRw1HxVy1/SOWfareR6rh6M78xFm+Im//klhXGGt95g=";
- 
-   meta = with lib; {
-     description = "When cut doesn't cut it";
+I made a local change to the `file-config` test to make it use IPv6, and it worked.  In general, this should support anything that's usable by directly specifying it in `endpoint`.
