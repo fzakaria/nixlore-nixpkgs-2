@@ -1,46 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chxp82q" <chxp82q@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulumi: 3.55.0 -> 3.56.0
-Date: Sun, 05 Mar 2023 04:29:07 +0000
-Message-ID: <219637.patch.3deeaf4c68ba@nixpkgs.nixlore.dev>
-In-Reply-To: <219637@nixpkgs.nixlore.dev>
-References: <219637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.xfce4-wavelan-plugin: init at 0.6.3
+Date: Sun, 05 Mar 2023 04:41:07 +0000
+Message-ID: <219639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219637/commits/3deeaf4c68ba50804fee36ebc991912ad2c64765
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219639
+X-GitHub-Login: chxp82q
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/pulumi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/admin/pulumi/default.nix b/pkgs/tools/admin/pulumi/default.nix
-index 68a0936c7eba..fc050ca6b716 100644
---- a/pkgs/tools/admin/pulumi/default.nix
-+++ b/pkgs/tools/admin/pulumi/default.nix
-@@ -14,7 +14,7 @@
- 
- buildGoModule rec {
-   pname = "pulumi";
--  version = "3.55.0";
-+  version = "3.56.0";
- 
-   # Used in pulumi-language packages, which inherit this prop
-   sdkVendorHash = "sha256-ZE+df01jRx3nDiPGdlh1JNJn5NqsHW22fiUzeNlkzF8=";
-@@ -23,12 +23,12 @@ buildGoModule rec {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-x5XebYFpxFi2QgrrK+wdMFOLiJLnRmar4gsply8F718=";
-+    hash = "sha256-cXNYg5zNfZTTuv+EaSGuaA9mbMPq7vKTKcsxfnM3NbQ=";
-     # Some tests rely on checkout directory name
-     name = "pulumi";
-   };
- 
--  vendorSha256 = "sha256-8vchyD3MTi9Fxrd6SiywFK4tadyauvDxjs9RmoJuULA=";
-+  vendorHash = "sha256-TWpH3y+7kLknPy+CExhnjfEvaIWWs1d5JCVF3FA1Z7I=";
- 
-   sourceRoot = "${src.name}/pkg";
- 
+https://docs.xfce.org/panel-plugins/xfce4-wavelan-plugin
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219639
+base-commit: 937da5b85d67a6ecc3dd7d11346e3170b6e4d2c0
