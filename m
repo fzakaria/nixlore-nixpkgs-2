@@ -1,40 +1,85 @@
-From: "chxp82q" <chxp82q@users.noreply.github.com>
+From: "Gokul Swaminathan" <gokulswamilive@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfce4-wavelan-plugin: init at 0.6.3
-Date: Sun, 05 Mar 2023 04:41:07 +0000
-Message-ID: <219639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-wavelan-plugin: init at 0.6.3
+Date: Sun, 05 Mar 2023 04:41:08 +0000
+Message-ID: <219639.patch.084535bfb815@nixpkgs.nixlore.dev>
+In-Reply-To: <219639@nixpkgs.nixlore.dev>
+References: <219639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219639/commits/084535bfb815361033e75dc4d0b5cf6bf0fabe91
 X-GitHub-Login: chxp82q
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://docs.xfce.org/panel-plugins/xfce4-wavelan-plugin
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219639
-base-commit: 937da5b85d67a6ecc3dd7d11346e3170b6e4d2c0
+ pkgs/desktops/xfce/default.nix                |  2 +
+ .../xfce4-wavelan-plugin/default.nix          | 46 +++++++++++++++++++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-wavelan-plugin/default.nix
+
+diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
+index 5dc21338a72c..e46072d1a8e0 100644
+--- a/pkgs/desktops/xfce/default.nix
++++ b/pkgs/desktops/xfce/default.nix
+@@ -161,6 +161,8 @@ makeScopeWithSplicing
+ 
+       xfce4-xkb-plugin = callPackage ./panel-plugins/xfce4-xkb-plugin { };
+ 
++      xfce4-wavelan-plugin = callPackage ./panel-plugins/xfce4-wavelan-plugin { };
++
+       xfce4-weather-plugin = callPackage ./panel-plugins/xfce4-weather-plugin { };
+ 
+       xfce4-whiskermenu-plugin = callPackage ./panel-plugins/xfce4-whiskermenu-plugin { };
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-wavelan-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-wavelan-plugin/default.nix
+new file mode 100644
+index 000000000000..41cb1908b513
+--- /dev/null
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-wavelan-plugin/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, stdenv
++, fetchurl
++, pkg-config
++, intltool
++, xfce4-panel
++, libxfce4ui
++, xfconf
++, gitUpdater
++}:
++
++let
++  category = "panel-plugins";
++in stdenv.mkDerivation rec {
++  pname  = "xfce4-wavelan-plugin";
++  version = "0.6.3";
++
++  src = fetchurl {
++    url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
++    sha256 = "sha256-YcDC9Wy3CHLUA7dw3XY0nfn/JMDb6QXuG0+RPDTY9ys=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    intltool
++  ];
++
++  buildInputs = [
++    libxfce4ui
++    xfce4-panel
++    xfconf
++  ];
++
++  passthru.updateScript = gitUpdater {
++    url = "https://gitlab.xfce.org/panel-plugins/${pname}";
++    rev-prefix = "${pname}-";
++  };
++
++  meta = with lib; {
++    homepage = "https://docs.xfce.org/panel-plugins/xfce4-wavelan-plugin";
++    description = "Display stats from a wireless LAN interface in the Xfce panel";
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ ] ++ teams.xfce.members;
++  };
++}
