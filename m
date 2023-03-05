@@ -1,12 +1,12 @@
 From: "Hofer-Julian" <Hofer-Julian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Enable dataframe support in nushell
-Date: Sat, 04 Mar 2023 08:56:48 +0000
-Message-ID: <210646.c1454668779@nixpkgs.nixlore.dev>
+Date: Sun, 05 Mar 2023 09:54:14 +0000
+Message-ID: <210646.c1455041972@nixpkgs.nixlore.dev>
 In-Reply-To: <210646@nixpkgs.nixlore.dev>
 References: <210646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210646#issuecomment-1454668779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210646#issuecomment-1455041972
 X-GitHub-Login: Hofer-Julian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -41,5 +41,16 @@ Content-Transfer-Encoding: 8bit
 > }
 > ```
 
-Sounds good, maybe with the exception that most other packages with a "full" variant still follow kebab-case.
-So probably `nushell-full` instead of `nushellFull`
+I see that this has now been covered by https://github.com/NixOS/nixpkgs/pull/218030
+Not sure, though, how to modify the home-manager entry to get the dataframe plugin.
+
+EDIT: seems like this does the trick:
+```nix
+{ pkgs, ... }:
+{
+   programs.nushell = {
+    enable = true;
+    package = pkgs.nushell.override { additionalFeatures = (p: p ++ ["dataframe"]); };
+  };
+}
+```
