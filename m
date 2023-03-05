@@ -1,27 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/sgtpuzzles: init
-Date: Fri, 03 Mar 2023 13:55:19 +0000
-Message-ID: <202995.rc1124487169@nixpkgs.nixlore.dev>
-In-Reply-To: <202995.rc1087887127@nixpkgs.nixlore.dev>
-References: <202995@nixpkgs.nixlore.dev> <202995.rc1087887127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] activitywatch: init at 0.12.2
+Date: Sun, 05 Mar 2023 05:33:47 +0000
+Message-ID: <202935.c1454995566@nixpkgs.nixlore.dev>
+In-Reply-To: <202935@nixpkgs.nixlore.dev>
+References: <202935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202995#discussion_r1124487169
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202935#issuecomment-1454995566
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/sgtpuzzles.nix b/nixos/tests/sgtpuzzles.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    start_all()
-> +    machine.wait_for_x()
-> +
-> +    machine.execute("mines >&2 &")
-> +
-> +    machine.wait_for_window("Mines")
-> +    machine.wait_for_text("Game Type Help")
-> +    machine.wait_for_text("Marked")
-
-Worked around by removing one of the wait_for_text calls. It was superfluous.
+@noisersup I'll work on the systemd unit, lemme know if you find any bugs! I'm also using this on my daily driver machine, so far it's been pretty good but I don't use it super intensively either, so it's nice to have some more bug testers :)
