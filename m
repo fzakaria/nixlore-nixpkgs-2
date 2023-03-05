@@ -1,17 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] frigate: init at 0.12.0
-Date: Sun, 05 Mar 2023 16:46:37 +0000
-Message-ID: <214428.c1455142888@nixpkgs.nixlore.dev>
-In-Reply-To: <214428@nixpkgs.nixlore.dev>
-References: <214428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsForQt5.qtsystems: init at unstable-2019-01-03
+Date: Sun, 05 Mar 2023 17:08:28 +0000
+Message-ID: <214179.rc1125701696@nixpkgs.nixlore.dev>
+In-Reply-To: <214179.patch.a7d5904ab99a@nixpkgs.nixlore.dev>
+References: <214179@nixpkgs.nixlore.dev> <214179.patch.a7d5904ab99a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214428#issuecomment-1455142888
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214179#discussion_r1125701696
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Config file via `CONFIG_FILE` environment variable:
+> diff --git a/pkgs/development/libraries/qtsystems/default.nix b/pkgs/development/libraries/qtsystems/default.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +    done
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Qt Systems";
+> +    homepage = "https://github.com/qt/qtsystems";
+> +    license = with licenses; [ lgpl3Only /* or */ gpl2Plus ];
+> +    platforms = platforms.all;
 
-https://github.com/blakeblackshear/frigate/blob/dev/frigate/app.py#LL73C23-L73C23
+```suggestion
+    platforms = platforms.unix;
+```
+all other qt things are also unix
