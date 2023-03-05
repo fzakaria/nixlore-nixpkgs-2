@@ -1,15 +1,15 @@
-From: "heyimnova" <heyimnova@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] revolt-desktop: init at 1.0.6
-Date: Sun, 05 Mar 2023 05:07:39 +0000
-Message-ID: <217352.c1454992160@nixpkgs.nixlore.dev>
-In-Reply-To: <217352@nixpkgs.nixlore.dev>
-References: <217352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winetricks: 20220411 -> 20230212
+Date: Sun, 05 Mar 2023 08:29:23 +0000
+Message-ID: <217480.merged.1678004963@nixpkgs.nixlore.dev>
+In-Reply-To: <217480@nixpkgs.nixlore.dev>
+References: <217480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217352#issuecomment-1454992160
-X-GitHub-Login: heyimnova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217480
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure why this is conflicting, I can confirm it wasn't conflicting when I originally opened this pull request
+Merged into master as cea0757370d6cb7881f7c10cf90355e87620016d.
