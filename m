@@ -1,15 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-mirror: 0.12.2 -> 0.13.0
-Date: Sun, 05 Mar 2023 10:29:49 +0000
-Message-ID: <219517.merged.1678012189@nixpkgs.nixlore.dev>
-In-Reply-To: <219517@nixpkgs.nixlore.dev>
-References: <219517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ginkgo: 2.8.3 -> 2.8.4
+Date: Sun, 05 Mar 2023 10:31:48 +0000
+Message-ID: <219516.c1455050994@nixpkgs.nixlore.dev>
+In-Reply-To: <219516@nixpkgs.nixlore.dev>
+References: <219516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219516#issuecomment-1455050994
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ce954f32f7c241e89e8d21c41bdfc2affdcae9c.
+Result of `nixpkgs-review pr 219516` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ginkgo
