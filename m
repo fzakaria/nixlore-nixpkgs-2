@@ -1,29 +1,17 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xborders: init at 3.4
-Date: Sun, 05 Mar 2023 16:32:54 +0000
-Message-ID: <217402.rc1125696519@nixpkgs.nixlore.dev>
-In-Reply-To: <217402.patch.3d173e9635eb@nixpkgs.nixlore.dev>
-References: <217402@nixpkgs.nixlore.dev> <217402.patch.3d173e9635eb@nixpkgs.nixlore.dev>
+Date: Sun, 05 Mar 2023 16:33:29 +0000
+Message-ID: <217402.r1325244987@nixpkgs.nixlore.dev>
+In-Reply-To: <217402@nixpkgs.nixlore.dev>
+References: <217402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217402#discussion_r1125696519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217402#pullrequestreview-1325244987
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xborders/default.nix b/pkgs/tools/X11/xborders/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  , gtk3
-> +  , libnotify
-> +  , wrapGAppsHook
-> +  , gobject-introspection
-> +  , substituteAll
-> +}:
-> +
-> +buildPythonPackage rec {
+Changes requested.
 
-```suggestion
-python3Packages.buildPythonPackage rec {
-```
+Otherwise lgtm
