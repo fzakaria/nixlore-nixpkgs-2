@@ -1,17 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] taskwarrior: cleanup postInstall
-Date: Sun, 05 Mar 2023 18:03:29 +0000
-Message-ID: <219544.r1325256222@nixpkgs.nixlore.dev>
-In-Reply-To: <219544@nixpkgs.nixlore.dev>
-References: <219544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bindfs: 1.17.1 -> 1.17.2
+Date: Sun, 05 Mar 2023 18:20:31 +0000
+Message-ID: <219477.merged.1678040431@nixpkgs.nixlore.dev>
+In-Reply-To: <219477@nixpkgs.nixlore.dev>
+References: <219477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219544#pullrequestreview-1325256222
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219477
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+Merged into master as ffd8e57774455e1560e0c7f60c2263e306e3200d.
