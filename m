@@ -1,22 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "linuxissuper" <linuxissuper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modemmanager: 1.20.4 -> 1.20.6
-Date: Sun, 05 Mar 2023 13:25:41 +0000
-Message-ID: <219684.rc1125666540@nixpkgs.nixlore.dev>
-In-Reply-To: <219684.patch.9c64da6ed40c@nixpkgs.nixlore.dev>
-References: <219684@nixpkgs.nixlore.dev> <219684.patch.9c64da6ed40c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udict: init at 0.1.2
+Date: Sun, 05 Mar 2023 13:26:51 +0000
+Message-ID: <219676.rc1125666734@nixpkgs.nixlore.dev>
+In-Reply-To: <219676.rc1125652728@nixpkgs.nixlore.dev>
+References: <219676@nixpkgs.nixlore.dev> <219676.rc1125652728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219684#discussion_r1125666540
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219676#discussion_r1125666734
+X-GitHub-Login: linuxissuper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/modemmanager/default.nix b/pkgs/tools/networking/modemmanager/default.nix
-> @@ -74,6 +68,7 @@ stdenv.mkDerivation rec {
->      "--sysconfdir=/etc"
->      "--localstatedir=/var"
->      "-Dvapi=true"
-> +    "-Dexamples=false"
+> diff --git a/pkgs/tools/networking/udict/default.nix b/pkgs/tools/networking/udict/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-vcyzMw2tWil4MULEkf25S6kXzqMG6JXIx6GibxxspkY=";
+> +  };
+> +  
+> +  cargoHash = "sha256-WI+dz7FKa3kot3gWr/JK/v6Ua/u2ioZ04Jwk8t9r1ls=";
+> +
+> +  cargoPatches = [
+> +    # a patch file to update version of udict in lockfile
 
-As discussed in https://github.com/NixOS/nixpkgs/pull/214086#issuecomment-1427115102, I do not think we want that.
+I see
