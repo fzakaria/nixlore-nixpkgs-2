@@ -1,44 +1,40 @@
-From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vale: 2.23.0 -> 2.23.3
-Date: Sun, 05 Mar 2023 09:00:32 +0000
-Message-ID: <219656.patch.dca713c46b6e@nixpkgs.nixlore.dev>
-In-Reply-To: <219656@nixpkgs.nixlore.dev>
-References: <219656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/hardware/intel: add opencl option
+Date: Sun, 05 Mar 2023 09:03:08 +0000
+Message-ID: <219657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219656/commits/dca713c46b6e3c5d1ec38fe9468425b15c917dc5
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219657
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/vale/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/text/vale/default.nix b/pkgs/tools/text/vale/default.nix
-index 1bfdfadd03a8..20c9226efd9f 100644
---- a/pkgs/tools/text/vale/default.nix
-+++ b/pkgs/tools/text/vale/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "vale";
--  version = "2.23.0";
-+  version = "2.23.3";
- 
-   subPackages = [ "cmd/vale" ];
-   outputs = [ "out" "data" ];
-@@ -11,10 +11,10 @@ buildGoModule rec {
-     owner = "errata-ai";
-     repo = "vale";
-     rev = "v${version}";
--    hash = "sha256-HvdopsSI5CZOAA+C+FJGc7WhrA2qt43cAHe9HoxO91o=";
-+    hash = "sha256-M4tq/gUpI0tGMJJOHE2TtGIbFzbv9/pP6yZGDf68VHI=";
-   };
- 
--  vendorHash = "sha256-aH8KWvTXRlWVR/RdYlGjpZ4bOncQfLap1PVKxEnaz6A=";
-+  vendorHash = "sha256-ZgBt4BgZWViNqYCuqb/Wt1zVjFM9h1UsmsYox7kMJ1A=";
- 
-   postInstall = ''
-     mkdir -p $data/share/vale
+Part of https://github.com/NixOS/nixos-hardware/pull/573
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219657
+base-commit: 75c624a627f4cc59570e880d2893bdee6e14bdac
