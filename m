@@ -1,61 +1,63 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nimPackages.parsetoml: init at 0.7.0
-Date: Sun, 05 Mar 2023 11:44:41 +0000
-Message-ID: <219675.patch.0e9b0f60bb2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ttop: init at 0.8.6
+Date: Sun, 05 Mar 2023 11:44:42 +0000
+Message-ID: <219675.patch.2b1a74088b3f@nixpkgs.nixlore.dev>
 In-Reply-To: <219675@nixpkgs.nixlore.dev>
 References: <219675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219675/commits/0e9b0f60bb2db1e783d6b163344930510123a93e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219675/commits/2b1a74088b3f20a3d5a0e45a15e5d87c9c25f4f3
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nim-packages/parsetoml/default.nix        | 22 +++++++++++++++++++
- pkgs/top-level/nim-packages.nix               |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/nim-packages/parsetoml/default.nix
+ pkgs/tools/system/ttop/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/system/ttop/default.nix
 
-diff --git a/pkgs/development/nim-packages/parsetoml/default.nix b/pkgs/development/nim-packages/parsetoml/default.nix
+diff --git a/pkgs/tools/system/ttop/default.nix b/pkgs/tools/system/ttop/default.nix
 new file mode 100644
-index 000000000000..0c2e31dd41f4
+index 000000000000..e22054eeefa8
 --- /dev/null
-+++ b/pkgs/development/nim-packages/parsetoml/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, buildNimPackage, fetchFromGitHub }:
++++ b/pkgs/tools/system/ttop/default.nix
+@@ -0,0 +1,24 @@
++{ lib, nimPackages, fetchFromGitHub }:
 +
-+buildNimPackage rec {
-+  pname = "parsetoml";
-+  version = "0.7.0";
++nimPackages.buildNimPackage rec {
++  pname = "ttop";
++  version = "0.8.6";
++  nimBinOnly = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "NimParsers";
-+    repo = "parsetoml";
++    owner = "inv2004";
++    repo = "ttop";
 +    rev = "v${version}";
-+    hash = "sha256-jtqn59x2ZRRgrPir6u/frsDHnl4kvTJWpbejxti8aHY=";
++    hash = "sha256-2TuDaStWRsO02l8WhYLWX7vqsC0ne2adxrzqrFF9BfQ=";
 +  };
 +
-+  doCheck = true;
++  buildInputs = with nimPackages; [ asciigraph illwill parsetoml zippy ];
 +
 +  meta = with lib;
 +    src.meta // {
-+      description = "A Nim library to parse TOML files";
-+      license = [ licenses.mit ];
++      description = "Top-like system monitoring tool";
++      license = licenses.mit;
++      platforms = platforms.linux;
 +      maintainers = with maintainers; [ sikmir ];
 +    };
 +}
-diff --git a/pkgs/top-level/nim-packages.nix b/pkgs/top-level/nim-packages.nix
-index c44d9ac0350a..ecc5a9e0bb7e 100644
---- a/pkgs/top-level/nim-packages.nix
-+++ b/pkgs/top-level/nim-packages.nix
-@@ -69,6 +69,8 @@ lib.makeScope newScope (self:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8086a44fe793..f7437b9794fc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12900,6 +12900,8 @@ with pkgs;
+   };
+   ttfautohint-nox = ttfautohint.override { enableGUI = false; };
  
-     packedjson = callPackage ../development/nim-packages/packedjson { };
- 
-+    parsetoml = callPackage ../development/nim-packages/parsetoml { };
++  ttop = callPackage ../tools/system/ttop { };
 +
-     pixie = callPackage ../development/nim-packages/pixie { };
+   tty-clock = callPackage ../tools/misc/tty-clock { };
  
-     redis = callPackage ../development/nim-packages/redis { };
+   tty-share = callPackage ../applications/misc/tty-share { };
