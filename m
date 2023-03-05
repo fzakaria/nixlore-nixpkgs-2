@@ -1,53 +1,41 @@
-From: "Philipp Schuster" <phip1611@gmail.com>
+From: "avi-jois" <avi-jois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paging-calculator: update to 0.2.0
-Date: Sun, 05 Mar 2023 21:48:42 +0000
-Message-ID: <219752.patch.9cb6ab45d783@nixpkgs.nixlore.dev>
-In-Reply-To: <219752@nixpkgs.nixlore.dev>
-References: <219752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] saxon-he: 9.9.0.1 -> 11.5
+Date: Sun, 05 Mar 2023 21:49:45 +0000
+Message-ID: <219753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219752/commits/9cb6ab45d783cdc8aeb0d5e097d731a149624a5b
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219753
+X-GitHub-Login: avi-jois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/paging-calculator/default.nix            | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Update the default version of saxon-he to 11.5.
+Create a new saxon_9-he package for compatibility.
 
-diff --git a/pkgs/development/tools/paging-calculator/default.nix b/pkgs/development/tools/paging-calculator/default.nix
-index f57d7b137b1a..eeb45802e381 100644
---- a/pkgs/development/tools/paging-calculator/default.nix
-+++ b/pkgs/development/tools/paging-calculator/default.nix
-@@ -5,23 +5,23 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "paging-calculator";
--  version = "0.1.2";
-+  version = "0.2.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-9DbpfJbarWXYGNzTqfHHSaKFqSJ59E/VhOhuMUWk8ho=";
-+    hash = "sha256-GxugaNLkLy71X/E9EAn/2p2ReSHvs5TvXAxg8csu9uc=";
-   };
- 
--  cargoHash = "sha256-IfOhJwR5eRHeeAbEZ8zeUVojQXtrYHdzAeht/lvdlUQ=";
-+  cargoHash = "sha256-a1yryyKCcNQVurqnb+AZiBQ0rilNsuXmSsFoaaBe+r8=";
- 
-   meta = {
-     description = "CLI utility that helps calculating page table indices from a virtual address";
-     longDescription = ''
--      paging-calculator is a CLI utility written in Rust that helps you find the indices that a virtual
--      address will have on different architectures or paging implementations.
-+      paging-calculator is a CLI utility written in Rust that helps you finding the indices that a
-+      virtual address will have into the page tables on different architectures.
- 
--      It takes a (virtual) address in hexadecimal format and shows you which index will be used for
--      what page-table level. It can be installed with $ cargo install paging-calculator.
-+      It takes a (virtual) address in hexadecimal format and shows you which index is used for
-+      which level of the page table.
-     '';
-     homepage = "https://github.com/phip1611/paging-calculator";
-     changelog = "https://github.com/phip1611/paging-calculator/blob/v${version}/CHANGELOG.md";
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219753
+base-commit: dfffdee431cb1b0a086ea8c13b391f69068fec0f
