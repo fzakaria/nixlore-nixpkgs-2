@@ -1,38 +1,55 @@
-From: "rdhale92" <rdhale92@users.noreply.github.com>
+From: "Robert Hale" <rdhale92@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsodium: Add `meta.pkgConfigModules` and test
-Date: Sun, 05 Mar 2023 00:59:00 +0000
-Message-ID: <219611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsodium: Add `meta.pkgConfigModules` and test
+Date: Sun, 05 Mar 2023 00:59:01 +0000
+Message-ID: <219611.patch.9856006976e2@nixpkgs.nixlore.dev>
+In-Reply-To: <219611@nixpkgs.nixlore.dev>
+References: <219611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219611/commits/9856006976e2276d474a1aff80725240125d7241
 X-GitHub-Login: rdhale92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219611
-base-commit: e3184a5b7f6ea1441c9228cb7010073ec9595e3c
+ pkgs/development/libraries/libsodium/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libsodium/default.nix b/pkgs/development/libraries/libsodium/default.nix
+index bc8a2ced7cd5..14e730d69e52 100644
+--- a/pkgs/development/libraries/libsodium/default.nix
++++ b/pkgs/development/libraries/libsodium/default.nix
+@@ -1,11 +1,13 @@
+-{ lib, stdenv, fetchurl, autoreconfHook }:
++{ lib, stdenv, fetchurl, autoreconfHook
++, testers
++}:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libsodium";
+   version = "1.0.18";
+ 
+   src = fetchurl {
+-    url = "https://download.libsodium.org/libsodium/releases/${pname}-${version}.tar.gz";
++    url = "https://download.libsodium.org/libsodium/releases/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
+     sha256 = "1h9ncvj23qbbni958knzsli8dvybcswcjbx0qjjgi922nf848l3g";
+   };
+ 
+@@ -26,11 +28,14 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
+   meta = with lib; {
+     description = "A modern and easy-to-use crypto library";
+     homepage = "http://doc.libsodium.org/";
+     license = licenses.isc;
+     maintainers = with maintainers; [ raskin ];
++    pkgConfigModules = [ "libsodium" ];
+     platforms = platforms.all;
+   };
+-}
++})
