@@ -1,15 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: 1.40.16 -> 1.42.2
-Date: Sun, 05 Mar 2023 16:50:02 +0000
-Message-ID: <219688.merged.1678035002@nixpkgs.nixlore.dev>
-In-Reply-To: <219688@nixpkgs.nixlore.dev>
-References: <219688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/tools/wayland: mark all linux only
+Date: Sun, 05 Mar 2023 16:50:20 +0000
+Message-ID: <219685.r1325247472@nixpkgs.nixlore.dev>
+In-Reply-To: <219685@nixpkgs.nixlore.dev>
+References: <219685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219688
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219685#pullrequestreview-1325247472
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f27fc4ec25db147ad10b46a0b2ecf892fc723f17.
+Approved.
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
