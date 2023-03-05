@@ -1,25 +1,17 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dtv-scan-tables: use linuxtv-version, drop tvheadend-version
-Date: Sun, 05 Mar 2023 07:04:37 +0000
-Message-ID: <219387.c1455009124@nixpkgs.nixlore.dev>
-In-Reply-To: <219387@nixpkgs.nixlore.dev>
-References: <219387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpsoffice: 11.1.0.11664 -> 11.1.0.11691
+Date: Sun, 05 Mar 2023 09:05:22 +0000
+Message-ID: <219553.r1325176463@nixpkgs.nixlore.dev>
+In-Reply-To: <219553@nixpkgs.nixlore.dev>
+References: <219553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219387#issuecomment-1455009124
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219553#pullrequestreview-1325176463
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages marked as broken and skipped:
-
-- dtv-scan-tables_linuxtv
-- dtv-scan-tables_tvheadend
-
-  2 packages built:
-
-- dtv-scan-tables
-- tvheadend
+Reviewed-by: wineee <wineee@users.noreply.github.com>
