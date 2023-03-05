@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cemu: 2.0-26 -> 2.0-28
-Date: Sun, 05 Mar 2023 21:26:44 +0000
-Message-ID: <219749.patch.437508639df0@nixpkgs.nixlore.dev>
-In-Reply-To: <219749@nixpkgs.nixlore.dev>
-References: <219749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morgen: 2.6.6 -> 2.6.7
+Date: Sun, 05 Mar 2023 21:27:17 +0000
+Message-ID: <219640.c1455211491@nixpkgs.nixlore.dev>
+In-Reply-To: <219640@nixpkgs.nixlore.dev>
+References: <219640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219749/commits/437508639df090459b1a9f1871ab7966913687b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219640#issuecomment-1455211491
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/cemu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/applications/emulators/cemu/default.nix b/pkgs/applications/emulators/cemu/default.nix
-index 91f6cb0de1a6..45257fbf7545 100644
---- a/pkgs/applications/emulators/cemu/default.nix
-+++ b/pkgs/applications/emulators/cemu/default.nix
-@@ -31,13 +31,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cemu";
--  version = "2.0-26";
-+  version = "2.0-28";
- 
-   src = fetchFromGitHub {
-     owner = "cemu-project";
-     repo = "Cemu";
-     rev = "v${version}";
--    hash = "sha256-+y+PJE2biRvuxIwrFVMjmkZyD8/zhHVMw6vzNKlsOZE=";
-+    hash = "sha256-qKrj3XPtFVy0/KH18D0oCeVUQQmIdkYJYrCKD82c/+s=";
-   };
- 
-   patches = [
+Result of `nixpkgs-review pr 219640` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- morgen
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+morgen:
+
+warning: EvalError
+Cannot evaluate attribute ‘morgen’ in ‘/nix/store/gx1ar08cba8cggwyfqmdrdmz2kbv7wwi-nixpkgs’.
