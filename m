@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "linuxissuper" <linuxissuper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: 2023-03-01 -> 2023-03-04
-Date: Sun, 05 Mar 2023 12:33:32 +0000
-Message-ID: <219674.merged.1678019612@nixpkgs.nixlore.dev>
-In-Reply-To: <219674@nixpkgs.nixlore.dev>
-References: <219674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udict: init at 0.1.2
+Date: Sun, 05 Mar 2023 12:36:28 +0000
+Message-ID: <219676.rc1125658398@nixpkgs.nixlore.dev>
+In-Reply-To: <219676.rc1125652728@nixpkgs.nixlore.dev>
+References: <219676@nixpkgs.nixlore.dev> <219676.rc1125652728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219674
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219676#discussion_r1125658398
+X-GitHub-Login: linuxissuper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c549a86475ae0fbce3a1fb008166dd4b59e5df5.
+> diff --git a/pkgs/tools/networking/udict/default.nix b/pkgs/tools/networking/udict/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-vcyzMw2tWil4MULEkf25S6kXzqMG6JXIx6GibxxspkY=";
+> +  };
+> +  
+> +  cargoHash = "sha256-WI+dz7FKa3kot3gWr/JK/v6Ua/u2ioZ04Jwk8t9r1ls=";
+> +
+> +  cargoPatches = [
+> +    # a patch file to update version of udict in lockfile
+
+I'm sorry, I don't understand this suggestion
