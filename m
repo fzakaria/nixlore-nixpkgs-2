@@ -1,37 +1,32 @@
-From: "Martin Puppe" <dev@mpuppe.de>
+From: "gou4shi1" <gou4shi1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dehydrated: add missing dependency hexdump
-Date: Sun, 05 Mar 2023 14:54:25 +0000
-Message-ID: <219694.patch.1e1a1e0e853d@nixpkgs.nixlore.dev>
-In-Reply-To: <219694@nixpkgs.nixlore.dev>
-References: <219694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tesseract: fix missing utilities
+Date: Sun, 05 Mar 2023 14:56:29 +0000
+Message-ID: <219680.c1455114624@nixpkgs.nixlore.dev>
+In-Reply-To: <219680@nixpkgs.nixlore.dev>
+References: <219680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219694/commits/1e1a1e0e853da0d66285398d85fc5b4cdb7f72c6
-X-GitHub-Login: puppe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219680#issuecomment-1455114624
+X-GitHub-Login: gou4shi1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/dehydrated/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/admin/dehydrated/default.nix b/pkgs/tools/admin/dehydrated/default.nix
-index 5ecb40f3c395..d36028e3b227 100644
---- a/pkgs/tools/admin/dehydrated/default.nix
-+++ b/pkgs/tools/admin/dehydrated/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, coreutils, curl, diffutils, gawk, gnugrep, gnused, openssl, makeWrapper, fetchFromGitHub, installShellFiles }:
-+{ lib, stdenv, coreutils, curl, diffutils, gawk, gnugrep, gnused, hexdump, openssl, makeWrapper, fetchFromGitHub, installShellFiles }:
- stdenv.mkDerivation rec {
-   pname = "dehydrated";
-   version = "0.7.1";
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
- 
-     mkdir -p $out/bin
-     cp -a dehydrated $out/bin
--    wrapProgram "$out/bin/dehydrated" --prefix PATH : "${lib.makeBinPath [ openssl coreutils gnused gnugrep diffutils curl gawk ]}"
-+    wrapProgram "$out/bin/dehydrated" --prefix PATH : "${lib.makeBinPath [ openssl coreutils gnused gnugrep diffutils curl gawk hexdump ]}"
-   '';
- 
-   meta = with lib; {
+`nixpkgs-review` failed:
+```
+error: builder for '/nix/store/l7k78l28lb46k8q20bmny4sbyybli7ca-imagescan-3.65.0.drv' failed with exit code 2;
+       last 10 log lines:
+       >    41 | #error "SANE installation violates versioning portability constraints."
+       >       |  ^~~~~
+       > make[3]: *** [Makefile:637: backend.lo] Error 1
+       > make[3]: *** Waiting for unfinished jobs....
+       > make[3]: Leaving directory '/build/source/sane'
+       > make[2]: *** [Makefile:652: all-recursive] Error 1
+       > make[2]: Leaving directory '/build/source/sane'
+       > make[1]: *** [Makefile:619: all-recursive] Error 1
+       > make[1]: Leaving directory '/build/source'
+       > make: *** [Makefile:527: all] Error 2
+       For full logs, run 'nix log /nix/store/l7k78l28lb46k8q20bmny4sbyybli7ca-imagescan-3.65.0.drv'.
+error: 1 dependencies of derivation '/nix/store/1xa7wzr7k0p7wpgc72n3wylmzj0m7n6r-review-shell.drv' failed to build
+```
+why?
