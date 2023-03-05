@@ -1,27 +1,27 @@
-From: "mutantmell" <mutantmell@users.noreply.github.com>
+From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/wireguard add endpointFile option
-Date: Sun, 05 Mar 2023 05:46:14 +0000
-Message-ID: <219618.rc1125602102@nixpkgs.nixlore.dev>
-In-Reply-To: <219618.rc1125599784@nixpkgs.nixlore.dev>
-References: <219618@nixpkgs.nixlore.dev> <219618.rc1125599784@nixpkgs.nixlore.dev>
+Date: Sun, 05 Mar 2023 05:48:55 +0000
+Message-ID: <219618.rc1125602295@nixpkgs.nixlore.dev>
+In-Reply-To: <219618.patch.e2323e985602@nixpkgs.nixlore.dev>
+References: <219618@nixpkgs.nixlore.dev> <219618.patch.e2323e985602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219618#discussion_r1125602102
-X-GitHub-Login: mutantmell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219618#discussion_r1125602295
+X-GitHub-Login: GabrielDougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-> @@ -223,7 +223,30 @@ let
+> diff --git a/nixos/tests/wireguard/file-config.nix b/nixos/tests/wireguard/file-config.nix
+> @@ -0,0 +1,78 @@
 > [...]
-> +      };
-> +
-> +      endpointFile = mkOption {
-> +        default = null;
-> +        example = "/run/secrets/peer.address";
-> +        type = with types; nullOr str;
-> +        description = lib.mdDoc ''
-> +          File Containing the endpoint IP or hostname of the peer,
+> +      peer1 = peer {
+> +        ip4 = "192.168.0.2";
+> +        ip6 = "fd00::2";
+> +        extraConfig = {
+> +          boot = lib.mkIf (kernelPackages != null) { inherit kernelPackages; };
+> +          environment.etc."wireguard/private".text =
+> +            wg-snakeoil-keys.peer1.privateKey;
+> +          environment.etc."wireguard/endpoint".text =
 
-I made a local change to the `file-config` test to make it use IPv6, and it worked.  In general, this should support anything that's usable by directly specifying it in `endpoint`.
+suggestion (non-blocking): add a test that uses an endpoint file with an IPv6 address in it
