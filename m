@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bemenu: enable strictDeps
-Date: Sun, 05 Mar 2023 16:53:51 +0000
-Message-ID: <219678.r1325247880@nixpkgs.nixlore.dev>
-In-Reply-To: <219678@nixpkgs.nixlore.dev>
-References: <219678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modemmanager: 1.20.4 -> 1.20.6
+Date: Sun, 05 Mar 2023 16:55:24 +0000
+Message-ID: <219684.merged.1678035324@nixpkgs.nixlore.dev>
+In-Reply-To: <219684@nixpkgs.nixlore.dev>
+References: <219684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219678#pullrequestreview-1325247880
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219684
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Merged into staging as b94628254a30400667407d2ef79c4cbccd6a5daa.
