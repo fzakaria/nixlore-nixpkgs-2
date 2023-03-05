@@ -1,19 +1,18 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/profiles: optimize base and minimal profiles
-Date: Sun, 05 Mar 2023 21:28:00 +0000
-Message-ID: <219354.r1325282129@nixpkgs.nixlore.dev>
-In-Reply-To: <219354@nixpkgs.nixlore.dev>
-References: <219354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rPackages: sparklyr environment variables
+Date: Sun, 05 Mar 2023 21:32:42 +0000
+Message-ID: <219439.c1455212908@nixpkgs.nixlore.dev>
+In-Reply-To: <219439@nixpkgs.nixlore.dev>
+References: <219439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219354#pullrequestreview-1325282129
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219439#issuecomment-1455212908
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Yes, you can get the prefix from the python interpreter:
+```
+${pkgs.python3Packages.pyspark}/lib/${pkgs.python3Packages.python.libPrefix}/site-packages/pyspark
+```
