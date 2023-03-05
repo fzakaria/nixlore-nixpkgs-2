@@ -1,22 +1,23 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim, libuv: add debug output
-Date: Sun, 05 Mar 2023 17:17:34 +0000
-Message-ID: <219400.c1455150162@nixpkgs.nixlore.dev>
-In-Reply-To: <219400@nixpkgs.nixlore.dev>
-References: <219400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: include fortify-headers before libc includes for musl
+Date: Sun, 05 Mar 2023 17:20:10 +0000
+Message-ID: <219421.rc1125703368@nixpkgs.nixlore.dev>
+In-Reply-To: <219421.patch.95c4a1fe96f2@nixpkgs.nixlore.dev>
+References: <219421@nixpkgs.nixlore.dev> <219421.patch.95c4a1fe96f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219400#issuecomment-1455150162
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219421#discussion_r1125703368
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-with `git-extras` installed:
-```
-git clone https://github.com/NixOS/nixpkgs
-cd nixpkgs
-git pr https://github.com/NixOS/nixpkgs/pull/219400
-nix-build -A neovim
-```
-the compiled neovim is `./result/bin/nvim`
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -347,6 +355,8 @@ stdenv.mkDerivation {
+>        touch "$out/nix-support/libc-cflags"
+>        touch "$out/nix-support/libc-ldflags"
+>        echo "-B${libc_lib}${libc.libdir or "/lib/"}" >> $out/nix-support/libc-crt1-cflags
+> +    '' + optionalString includeFortifyHeaders' ''
+> +      echo "-isystem ${fortify-headers}/include" >> $out/nix-support/libc-cflags
+
+Silly question: why `-isystem` and not `-idirafter` like other entries in this file?
