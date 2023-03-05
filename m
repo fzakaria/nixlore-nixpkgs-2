@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-musicfox: 3.7.0 -> 3.7.2
-Date: Sun, 05 Mar 2023 15:15:42 +0000
-Message-ID: <219686.merged.1678029342@nixpkgs.nixlore.dev>
-In-Reply-To: <219686@nixpkgs.nixlore.dev>
-References: <219686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigenmath: init at unstable-2023-03-05
+Date: Sun, 05 Mar 2023 15:19:25 +0000
+Message-ID: <219625.rc1125684847@nixpkgs.nixlore.dev>
+In-Reply-To: <219625.rc1125600978@nixpkgs.nixlore.dev>
+References: <219625@nixpkgs.nixlore.dev> <219625.rc1125600978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219686
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219625#discussion_r1125684847
+X-GitHub-Login: GabrielDougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2991ec8ed2995bf49492b4a6b1b3fbd8d7c24c3.
+> diff --git a/pkgs/applications/science/math/eigenmath/default.nix b/pkgs/applications/science/math/eigenmath/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm555 eigenmath "$out/bin/eigenmath"
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib;{
+> +    description = "Symbolic math app";
+
+Much appreciated
