@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] `rover` 0.5.1 -> 0.11.0, with darwin support
-Date: Sat, 04 Mar 2023 21:22:43 +0000
-Message-ID: <215180.merged.1677964963@nixpkgs.nixlore.dev>
-In-Reply-To: <215180@nixpkgs.nixlore.dev>
-References: <215180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] transmission_4: init at 4.0.3
+Date: Sun, 05 Mar 2023 15:14:17 +0000
+Message-ID: <215316.c1455119216@nixpkgs.nixlore.dev>
+In-Reply-To: <215316@nixpkgs.nixlore.dev>
+References: <215316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215180
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215316#issuecomment-1455119216
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe7f18cc7a416d656b2154fc5c32b8ee2935cd23.
+@ajs124  Sounds good. Though since the transmission 3 is temporary, I would not bother making the expression generic and just clone it, it will be much cleaner that way. Also there is some opportunity for removing the third-party dependencies, see https://github.com/jtojnar/nixpkgs/commits/transmission
