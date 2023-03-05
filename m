@@ -1,31 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/10]_texlive.combine:_move_dependencies_to_attribu?= =?utf-8?q?te_tlDeps,_resolve_them_=E2=80=A6?=
-Date: Sun, 05 Mar 2023 17:16:15 +0000
-Message-ID: <218331.rc1125702886@nixpkgs.nixlore.dev>
-In-Reply-To: <218331.patch.35b698d0b219@nixpkgs.nixlore.dev>
-References: <218331@nixpkgs.nixlore.dev> <218331.patch.35b698d0b219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wstunnel: init
+Date: Sun, 05 Mar 2023 17:24:56 +0000
+Message-ID: <218545.rc1125704034@nixpkgs.nixlore.dev>
+In-Reply-To: <218545.patch.2cc3a13bd246@nixpkgs.nixlore.dev>
+References: <218545@nixpkgs.nixlore.dev> <218545.patch.2cc3a13bd246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218331#discussion_r1125702886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218545#discussion_r1125704034
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/mftrace/default.nix b/pkgs/tools/typesetting/tex/mftrace/default.nix
-> @@ -45,8 +45,8 @@ let self = stdenv.mkDerivation rec {
->    # experimental texlive.combine support
->    # (note that only the bin/ folder will be combined into texlive)
->    passthru.tlType = "bin";
-> -  passthru.pkgs = [ self ] ++
-> -    (with texlive; kpathsea.pkgs ++ t1utils.pkgs ++ metafont.pkgs);
-> +  passthru.tlDeps = with texlive; [ kpathsea t1utils metafont ];
-> +  passthru.pkgs = [ self ];
+> diff --git a/nixos/modules/services/networking/wstunnel.nix b/nixos/modules/services/networking/wstunnel.nix
+> @@ -0,0 +1,341 @@
+> [...]
+> +      type = types.attrsOf (types.submodule serverOptions);
+> +      default = {};
+> +      example = {
+> +        "wg-tunnel" = {
+> +          port = 443;
+> +          enableHTTPS = true;
+> +          tlsCertificate = "/var/lib/acme/example.com/fullchain.pem";
+> +          tlsKey = "/var/lib/acme/example.com/key.pem";
 
-```suggestion
-  passthru = {
-    tlType = "bin";
-    tlDeps = with texlive; [ kpathsea t1utils metafont ];
-    pkgs = [ self ];
-  };
-```
+Would be great if this has integration with the acme module
