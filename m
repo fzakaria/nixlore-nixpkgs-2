@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winetricks: 20220411 -> 20230212
-Date: Sun, 05 Mar 2023 08:29:32 +0000
-Message-ID: <219654.closed.1678004972@nixpkgs.nixlore.dev>
-In-Reply-To: <219654@nixpkgs.nixlore.dev>
-References: <219654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.thinc: 8.1.7 -> 8.1.8
+Date: Sun, 05 Mar 2023 08:34:25 +0000
+Message-ID: <219650.r1325172455@nixpkgs.nixlore.dev>
+In-Reply-To: <219650@nixpkgs.nixlore.dev>
+References: <219650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219654
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219650#pullrequestreview-1325172455
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
