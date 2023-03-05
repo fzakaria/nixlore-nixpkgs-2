@@ -1,58 +1,40 @@
-From: "sagehane" <sagehane@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `qt6.wrapQtAppsHook` doesn't add `qtwayland` to `QT_PLUGIN_PATH`
-Date: Sun, 05 Mar 2023 18:30:16 +0000
-Message-ID: <219724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awscli2: 2.10.4 -> 2.11.0
+Date: Sun, 05 Mar 2023 18:30:29 +0000
+Message-ID: <219725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219724
-X-GitHub-Login: sagehane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219725
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Strictly not a bug but QT6 applications don't run natively on Wayland while QT5 does.
-This is because the QT5 wrapper script adds `qtwayland` to `QT_PLUGIN_PATH` but QT6's doesn't.
-```sh-session
-$ nix why-depends nixpkgs#qt6.wrapQtAppsHook nixpkgs#qt6.qtwayland
-this path will be fetched (0.94 MiB download, 6.27 MiB unpacked):
-  /nix/store/2ipm79yag9wk6vm99gcipn1yig6pwdsx-qtwayland-6.4.2
-'flake:nixpkgs#qt6.wrapQtAppsHook' does not depend on 'flake:nixpkgs#qt6.qtwayland'
-```
-### Steps To Reproduce
-The following command returns nothing:
-```sh-session
-$ cat $(which <QT6 application>) | grep qtwayland
-```
-### Expected behavior
-`wrapQtAppsHook` should depend on `qtwayland` like with Qt5 and should be added to `QT_PLUGIN_PATH`.
-```sh-session
-$ nix why-depends nixpkgs#libsForQt5.qt5.wrapQtAppsHook nixpkgs#libsForQt5.qt5.qtwayland
-/nix/store/2fh9czcdfxfpdwr36zgyp58q2q326fxs-wrap-qt5-apps-hook
-└───/nix/store/pfyknhahjbnglqiyxkdg1xpq8pi9rrs4-qtwayland-5.15.8-dev
-    └───/nix/store/1bzzap06qa5ywr37538f2i4qggh2q177-qtwayland-5.15.8-bin
-```
-```sh-session
-$ cat $(which mgba-qt) | grep wayland
-QT_PLUGIN_PATH=${QT_PLUGIN_PATH/':''/nix/store/ijydh84zxhny22sdkad9m8fqmmcyi9c0-qtwayland-5.15.8-bin/lib/qt-5.15.8/plugins'':'/':'}
-QT_PLUGIN_PATH='/nix/store/ijydh84zxhny22sdkad9m8fqmmcyi9c0-qtwayland-5.15.8-bin/lib/qt-5.15.8/plugins'$QT_PLUGIN_PATH
-QML2_IMPORT_PATH=${QML2_IMPORT_PATH/':''/nix/store/ijydh84zxhny22sdkad9m8fqmmcyi9c0-qtwayland-5.15.8-bin/lib/qt-5.15.8/qml'':'/':'}
-QML2_IMPORT_PATH='/nix/store/ijydh84zxhny22sdkad9m8fqmmcyi9c0-qtwayland-5.15.8-bin/lib/qt-5.15.8/qml'$QML2_IMPORT_PATH
-```
-### Notify maintainers
-@milahu @NickCao (Maintainers from https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/qt-6/qtModule.nix#L85)
+###### Description of changes
 
-### Metadata
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.0, NixOS, 23.05 (Stoat), 23.05.20230225.b1f87ca`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.2`
- - channels(root): `"nixos-22.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+https://github.com/aws/aws-cli/releases/tag/2.11.0
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/219724
+GitHub: https://github.com/NixOS/nixpkgs/pull/219725
+base-commit: ffd8e57774455e1560e0c7f60c2263e306e3200d
