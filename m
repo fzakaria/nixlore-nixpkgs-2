@@ -1,17 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python38Packages.meson
-Date: Sun, 05 Mar 2023 17:03:28 +0000
-Message-ID: <218108.c1455146680@nixpkgs.nixlore.dev>
-In-Reply-To: <218108@nixpkgs.nixlore.dev>
-References: <218108@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/10]_texlive.combine:_move_dependencies_to_attribu?= =?utf-8?q?te_tlDeps,_resolve_them_=E2=80=A6?=
+Date: Sun, 05 Mar 2023 17:14:36 +0000
+Message-ID: <218331.rc1125702638@nixpkgs.nixlore.dev>
+In-Reply-To: <218331.patch.a66723d4bf4f@nixpkgs.nixlore.dev>
+References: <218331@nixpkgs.nixlore.dev> <218331.patch.a66723d4bf4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218108#issuecomment-1455146680
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218331#discussion_r1125702638
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * `katawa-shoujo` -> `unrpa` (extracting icon for desktop file) -> `uncompyle6` requires python38:
+> diff --git a/pkgs/applications/misc/auto-multiple-choice/default.nix b/pkgs/applications/misc/auto-multiple-choice/default.nix
+> @@ -23,14 +23,16 @@
+> [...]
+>    src = fetchurl {
+>      url = "https://download.auto-multiple-choice.net/${pname}_${version}_precomp.tar.gz";
+>      sha256 = "sha256-AjonJOooSe53Fww3QU6Dft95ojNqWrTuPul3nkIbctM=";
+>    };
+> -  tlType = "run";
+> +
+> +  passthru.tlType = "run";
+> +  passthru.pkgs = [ self ];
 
-uncompyle6 is an optional dependency, it should work fine without.
+```suggestion
+  passthru = {
+    tlType = "run";
+    pkgs = [ self ];
+  };
+```
+I doubt that we want to passthru self as pkgs here
