@@ -1,38 +1,45 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weidu: patch against OCaml 4.14
-Date: Mon, 06 Mar 2023 21:13:09 +0000
-Message-ID: <219881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weidu: patch against OCaml 4.14
+Date: Mon, 06 Mar 2023 21:13:10 +0000
+Message-ID: <219881.patch.9b985ffb118d@nixpkgs.nixlore.dev>
+In-Reply-To: <219881@nixpkgs.nixlore.dev>
+References: <219881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219881/commits/9b985ffb118dc36281b728570c1bc77ca4bd9ef4
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219881
-base-commit: e073af1b905fea86b46acc4d96faf3825f8b8cb1
+ pkgs/tools/games/weidu/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/games/weidu/default.nix b/pkgs/tools/games/weidu/default.nix
+index 91c6217d893a..f63e5d41d3fe 100644
+--- a/pkgs/tools/games/weidu/default.nix
++++ b/pkgs/tools/games/weidu/default.nix
+@@ -9,10 +9,10 @@
+ }:
+ 
+ let
+-  # 1. Needs ocaml >= 4.04 and <= 4.11
++  # 1. Needs ocaml >= 4.04 and <= 4.11 (patched against 4.14)
+   # 2. ocaml 4.10 defaults to safe (immutable) strings so we need a version with
+   #    that disabled as weidu is strongly dependent on mutable strings
+-  ocaml' = ocaml-ng.ocamlPackages_4_11.ocaml.override {
++  ocaml' = ocaml-ng.ocamlPackages_4_14.ocaml.override {
+     unsafeStringSupport = true;
+   };
+ 
+@@ -34,6 +34,9 @@ stdenv.mkDerivation rec {
+       --replace elkhound ${elkhound}/bin/elkhound
+ 
+     mkdir -p obj/{.depend,x86_LINUX}
++
++    # undefined reference to `caml_hash_univ_param'
++    sed -i "20,21d;s/old_hash_param/hash_param/" hashtbl-4.03.0/myhashtbl.ml
+   '';
+ 
+   nativeBuildInputs = [ elkhound ocaml' perl which gnumake42 ];
