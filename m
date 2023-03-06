@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] treewide: remove -lgcc from NIX_LDFLAGS
-Date: Mon, 06 Mar 2023 14:05:13 +0000
-Message-ID: <219425.merged.1678111513@nixpkgs.nixlore.dev>
-In-Reply-To: <219425@nixpkgs.nixlore.dev>
-References: <219425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uhd: 4.1.0.5 -> 4.4.0.0, volk: 2.5.0 -> 3.0.0
+Date: Mon, 06 Mar 2023 14:36:08 +0000
+Message-ID: <219179.merged.1678113368@nixpkgs.nixlore.dev>
+In-Reply-To: <219179@nixpkgs.nixlore.dev>
+References: <219179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219425
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219179
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 2fe364054060a383cc0da8fe72fd3a6e543111c9.
+Merged into master as 83d926eff026c1ec350cde546109cdcc83accdfe.
