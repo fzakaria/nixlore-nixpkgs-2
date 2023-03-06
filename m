@@ -1,36 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluejeans-gui: 2.31.0.83 -> 2.32.1.3
-Date: Mon, 06 Mar 2023 22:17:45 +0000
-Message-ID: <219896.patch.6ced8d96e391@nixpkgs.nixlore.dev>
-In-Reply-To: <219896@nixpkgs.nixlore.dev>
-References: <219896@nixpkgs.nixlore.dev>
+Subject: fastly: fastly compute serve does not work, viceroy not nix'fieid
+Date: Mon, 06 Mar 2023 22:20:47 +0000
+Message-ID: <219897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219896/commits/6ced8d96e3912ce4b9c5583c6e19667814a3fa9e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219897
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/bluejeans/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The `fastly compute serve` command uses the Rust program <https://github.com/fastly/Viceroy/> to run stuff. It automatically fetches the latest release, but then that binary doesn’t work:
+```
+$ fastly compute serve
+…
 
-diff --git a/pkgs/applications/networking/instant-messengers/bluejeans/default.nix b/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
-index 477ff10de30c..e1bc3b3b560f 100644
---- a/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
-@@ -44,11 +44,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "bluejeans";
--  version = "2.31.0.83";
-+  version = "2.32.1.3";
- 
-   src = fetchurl {
-     url = "https://swdl.bluejeans.com/desktop-app/linux/${getFirst 3 version}/BlueJeans_${version}.rpm";
--    sha256 = "sha256-dzT6S6124l70uYqkB6fGgCpqZBXS2irgwOfkmupN8HU=";
-+    sha256 = "sha256-lsUS7JymCMOa5wlWJOwLFm4KRnAYixi9Kk5CYHB17Ac=";
-   };
- 
-   nativeBuildInputs = [ rpmextract makeWrapper ];
+✓ Fetching latest Viceroy release
+✓ Running local server
+
+INFO: Command output:
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+ERROR: fork/exec /home/jojo/.config/fastly/viceroy: no such file or directory.
+
+This error may be caused by a problem with your host environment, for example too-restrictive file permissions, files that already exist, or a full disk.
+```
+As usual on NixOS, the wrong linker is the (or at least one) problem:
+```
+/home/jojo/.config/fastly/viceroy: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=ad6929dea160708e4501e5e365ca6b80469a480e, for GNU/Linux 3.2.0, stripped
+```
+I see two possible ways to approach the problem:
+
+ 1. Package `viceroy` for nixpkgs (straightforward `rustPlatform.buildRustPackage` seems to work), patch `fastly` to always use that version, disable auto-updating `viceroy`.
+ 2. Let `fastly` fetch the binary release, but patch it to run `patchelf` on it after downloading.
+
+@ereslibre @shyim, do you have thoughts on this?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/219897
