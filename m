@@ -1,42 +1,40 @@
-From: =?utf-8?q?Stephan_He=C3=9Felmann?= <shesselm@redhat.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ginkgo: fix darwin build
-Date: Mon, 06 Mar 2023 03:27:54 +0000
-Message-ID: <219793.patch.9780b8e2673d@nixpkgs.nixlore.dev>
-In-Reply-To: <219793@nixpkgs.nixlore.dev>
-References: <219793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wine: fix build failure on Darwin
+Date: Mon, 06 Mar 2023 03:28:54 +0000
+Message-ID: <219794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219793/commits/9780b8e2673dfd01279e4147f410887b93f3e032
-X-GitHub-Login: stehessel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219794
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ginkgo/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/ginkgo/default.nix b/pkgs/development/tools/ginkgo/default.nix
-index 9ef3a6e2099c..67ff6886225b 100644
---- a/pkgs/development/tools/ginkgo/default.nix
-+++ b/pkgs/development/tools/ginkgo/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub, testers, ginkgo }:
- 
- buildGoModule rec {
-   pname = "ginkgo";
-@@ -16,6 +16,13 @@ buildGoModule rec {
-   # types tests are missing CodeLocation
-   excludedPackages = [ "integration" "types" ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = ginkgo;
-+    command = "ginkgo version";
-+  };
-+
-   meta = with lib; {
-     homepage = "https://onsi.github.io/ginkgo/";
-     changelog = "https://github.com/onsi/ginkgo/blob/master/CHANGELOG.md";
+It appears a change between Wine 7.20 and 8.0 upstream causes the build to fail the 10.12 SDK in nixpkgs, which requires `pthread/qos.h` to be included explicitly (while Apple’s does not). This patch fixes the failure and allows Wine 8.x to build on Darwin.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219794
+base-commit: d6d742cf89e417cef066a30284a1e94ac44aeb9d
