@@ -1,17 +1,21 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Mon, 06 Mar 2023 16:01:28 +0000
-Message-ID: <216245.c1456408361@nixpkgs.nixlore.dev>
-In-Reply-To: <216245@nixpkgs.nixlore.dev>
-References: <216245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk_6: 6.0.405 -> 6.0.406
+Date: Mon, 06 Mar 2023 21:35:42 +0000
+Message-ID: <216498.r1327228325@nixpkgs.nixlore.dev>
+In-Reply-To: <216498@nixpkgs.nixlore.dev>
+References: <216498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-1456408361
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216498#pullrequestreview-1327228325
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GoogleBot42 can you override the howdy package to point its src to this commit? https://github.com/fufexan/howdy/commit/dceebf0f194e55429baaf9696ed5ae38ab9ddf92
+Approved.
 
-It works for me, but for some reason doesn't work in swaylock.
+Changes looks good and it builds fine.
+
+Automatic backport to stable will not work. The previous one in #206767 has already failed, some manual work is likely needed.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
