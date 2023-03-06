@@ -1,40 +1,64 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kwin: drop gcc12stdenv on aarch64 hack
-Date: Mon, 06 Mar 2023 14:04:49 +0000
-Message-ID: <219837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kwin: drop gcc12stdenv on aarch64 hack
+Date: Mon, 06 Mar 2023 14:04:50 +0000
+Message-ID: <219837.patch.62d6cdcf99b6@nixpkgs.nixlore.dev>
+In-Reply-To: <219837@nixpkgs.nixlore.dev>
+References: <219837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219837/commits/62d6cdcf99b65ccbc4362ea7630b78295a0387e6
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Finally.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219837
-base-commit: a5961d953498cd3dbb0dd63d1242a3d3d1171280
+ pkgs/desktops/plasma-5/default.nix      | 2 +-
+ pkgs/desktops/plasma-5/kwin/default.nix | 7 +------
+ 2 files changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
+index f8fc60a5409d..f33688245b13 100644
+--- a/pkgs/desktops/plasma-5/default.nix
++++ b/pkgs/desktops/plasma-5/default.nix
+@@ -110,7 +110,7 @@ let
+                 broken = meta.broken or broken;
+               };
+           in
+-          (args.stdenv or qtStdenv).mkDerivation (args // {
++          qtStdenv.mkDerivation (args // {
+             inherit pname version meta outputs setupHook src nativeBuildInputs;
+           });
+       };
+diff --git a/pkgs/desktops/plasma-5/kwin/default.nix b/pkgs/desktops/plasma-5/kwin/default.nix
+index 6269dd4d0c2a..47ddcc95451c 100644
+--- a/pkgs/desktops/plasma-5/kwin/default.nix
++++ b/pkgs/desktops/plasma-5/kwin/default.nix
+@@ -1,5 +1,4 @@
+ { mkDerivation
+-, stdenv
+ , lib
+ , extra-cmake-modules
+ , kdoctools
+@@ -57,7 +56,6 @@
+ , plasma-framework
+ , libqaccessibilityclient
+ , python3
+-, gcc12Stdenv
+ }:
+ 
+ # TODO (ttuegel): investigate qmlplugindump failure
+@@ -145,12 +143,9 @@ mkDerivation {
+     })
+   ];
+ 
+-  stdenv = if stdenv.isAarch64 then gcc12Stdenv else stdenv;
+-
+   CXXFLAGS = [
+     ''-DNIXPKGS_XWAYLAND=\"${lib.getBin xwayland}/bin/Xwayland\"''
+-  ]
+-  ++ lib.optional stdenv.isAarch64 "-mno-outline-atomics";
++  ];
+ 
+   postInstall = ''
+     # Some package(s) refer to these service types by the wrong name.
