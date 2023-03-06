@@ -1,55 +1,38 @@
 From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.jaxlib: 0.3.22 -> 0.4.4
-Date: Mon, 06 Mar 2023 01:31:39 +0000
-Message-ID: <219778.patch.11687d060971@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.jaxlib-bin: fix ofborg evaluation
+Date: Mon, 06 Mar 2023 01:31:40 +0000
+Message-ID: <219778.patch.3fa9f1f00e32@nixpkgs.nixlore.dev>
 In-Reply-To: <219778@nixpkgs.nixlore.dev>
 References: <219778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219778/commits/11687d0609719a8904a7863b33a0ac67af7ca5f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219778/commits/3fa9f1f00e32bc3f90ab08c32ecb57f3ad3a05ee
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See https://discourse.nixos.org/t/ofborg-does-not-respect-meta-platforms/27019 for more info.
 ---
- pkgs/development/python-modules/jaxlib/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/jaxlib/bin.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-index ae919f66364a..cc4a7fe8b16f 100644
---- a/pkgs/development/python-modules/jaxlib/default.nix
-+++ b/pkgs/development/python-modules/jaxlib/default.nix
-@@ -52,7 +52,7 @@ let
-   inherit (cudaPackages) backendStdenv cudatoolkit cudaFlags cudnn nccl;
+diff --git a/pkgs/development/python-modules/jaxlib/bin.nix b/pkgs/development/python-modules/jaxlib/bin.nix
+index 43c51ef7c2a4..c7e84e4c11a2 100644
+--- a/pkgs/development/python-modules/jaxlib/bin.nix
++++ b/pkgs/development/python-modules/jaxlib/bin.nix
+@@ -77,7 +77,13 @@ buildPythonPackage rec {
+   # python version.
+   disabled = !(pythonVersion == "3.10");
  
-   pname = "jaxlib";
--  version = "0.3.22";
-+  version = "0.4.4";
+-  src = if !cudaSupport then cpuSrcs."${stdenv.hostPlatform.system}" else gpuSrc;
++  # See https://discourse.nixos.org/t/ofborg-does-not-respect-meta-platforms/27019/6.
++  src =
++    if !cudaSupport then
++      (
++        cpuSrcs."${stdenv.hostPlatform.system}"
++          or (throw "jaxlib-bin is not supported on ${stdenv.hostPlatform.system}")
++      ) else gpuSrc;
  
-   meta = with lib; {
-     description = "JAX is Autograd and XLA, brought together for high-performance machine learning research.";
-@@ -137,8 +137,9 @@ let
-     src = fetchFromGitHub {
-       owner = "google";
-       repo = "jax";
--      rev = "${pname}-v${version}";
--      hash = "sha256-bnczJ8ma/UMKhA5MUQ6H4az+Tj+By14ZTG6lQQwptQs=";
-+      # google/jax contains tags for jax and jaxlib. Only use jaxlib tags!
-+      rev = "refs/tags/${pname}-v${version}";
-+      hash = "sha256-DP68UwS9bg243iWU4MLHN0pwl8LaOcW3Sle1ZjsLOHo=";
-     };
- 
-     nativeBuildInputs = [
-@@ -242,9 +243,9 @@ let
- 
-       sha256 =
-         if cudaSupport then
--          "sha256-4yu4y4SwSQoeaOz9yojhvCRGSC6jp61ycVDIKyIK/l8="
-+          "sha256-cgsiloW77p4+TKRrYequZ/UwKwfO2jsHKtZ+aA30H7E="
-         else
--          "sha256-CyRfPfJc600M7VzR3/SQX/EAyeaXRJwDQWot5h2XnFU=";
-+          "sha256-D7WYG3YUaWq+4APYx8WpA191VVtoHG0fth3uEHXOeos=";
-     };
- 
-     buildAttrs = {
+   # Prebuilt wheels are dynamically linked against things that nix can't find.
+   # Run `autoPatchelfHook` to automagically fix them.
