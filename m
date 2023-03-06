@@ -1,15 +1,23 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] liquidsoap 2.1.3 -> 2.1.4, and update dependencies
-Date: Mon, 06 Mar 2023 09:26:59 +0000
-Message-ID: <219552.r1325808756@nixpkgs.nixlore.dev>
-In-Reply-To: <219552@nixpkgs.nixlore.dev>
-References: <219552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: include fortify-headers before libc includes for musl
+Date: Mon, 06 Mar 2023 09:28:18 +0000
+Message-ID: <219421.rc1126144028@nixpkgs.nixlore.dev>
+In-Reply-To: <219421.rc1125703368@nixpkgs.nixlore.dev>
+References: <219421@nixpkgs.nixlore.dev> <219421.rc1125703368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219552#pullrequestreview-1325808756
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219421#discussion_r1126144028
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash together the commits updating `srt` and `liquidsoap`, as they both depend on each other.
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -347,6 +355,8 @@ stdenv.mkDerivation {
+>        touch "$out/nix-support/libc-cflags"
+>        touch "$out/nix-support/libc-ldflags"
+>        echo "-B${libc_lib}${libc.libdir or "/lib/"}" >> $out/nix-support/libc-crt1-cflags
+> +    '' + optionalString includeFortifyHeaders' ''
+> +      echo "-isystem ${fortify-headers}/include" >> $out/nix-support/libc-cflags
+
+Proposed removal of `sys-include` as https://github.com/NixOS/nixpkgs/pull/219811
