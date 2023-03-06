@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mesa: enable vulkan intel drivers on 32bit
-Date: Mon, 06 Mar 2023 08:26:07 +0000
-Message-ID: <219802.rc1126077160@nixpkgs.nixlore.dev>
-In-Reply-To: <219802.rc1126038489@nixpkgs.nixlore.dev>
-References: <219802@nixpkgs.nixlore.dev> <219802.rc1126038489@nixpkgs.nixlore.dev>
+Date: Mon, 06 Mar 2023 08:26:31 +0000
+Message-ID: <219802.rc1126077590@nixpkgs.nixlore.dev>
+In-Reply-To: <219802.rc1126041633@nixpkgs.nixlore.dev>
+References: <219802@nixpkgs.nixlore.dev> <219802.rc1126041633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219802#discussion_r1126077160
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219802#discussion_r1126077590
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,7 +19,5 @@ Content-Transfer-Encoding: 8bit
 >      ]
 > -    ++ lib.optionals stdenv.isx86_64 [
 > -      "intel" # Intel (aka ANV), could work on non-x86_64 with PCIe cards, but doesn't build as of 22.3.4
-> -      "intel_hasvk" # Intel Haswell/Broadwell, experimental, x86_64 only
-> +    ++ lib.optionals (stdenv.isx86_64 || stdenv.isx86_32) [
 
-`stdenv.hostPlatform.isx86` is what I ended up with for the OpenGL bits
+Done.
