@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: intel vulkan driver not built for 32 bit
-Date: Mon, 06 Mar 2023 07:42:11 +0000
-Message-ID: <219799.c1455618479@nixpkgs.nixlore.dev>
-In-Reply-To: <219799@nixpkgs.nixlore.dev>
-References: <219799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: enable vulkan intel drivers on 32bit
+Date: Mon, 06 Mar 2023 07:44:09 +0000
+Message-ID: <219802.rc1126041633@nixpkgs.nixlore.dev>
+In-Reply-To: <219802.patch.6ea505ee4ea6@nixpkgs.nixlore.dev>
+References: <219802@nixpkgs.nixlore.dev> <219802.patch.6ea505ee4ea6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219799#issuecomment-1455618479
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219802#discussion_r1126041633
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could already test https://github.com/NixOS/nixpkgs/pull/219802
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -51,9 +51,9 @@
+>        "imagination-experimental" # PowerVR Rogue (currently N/A)
+>        "panfrost" # ARM Mali Midgard and up (T/G series)
+>      ]
+> -    ++ lib.optionals stdenv.isx86_64 [
+> -      "intel" # Intel (aka ANV), could work on non-x86_64 with PCIe cards, but doesn't build as of 22.3.4
+
+This comment should probably be updated to "x86" instead of removed, because it still doesn't build on aarch64 AFAICT.
