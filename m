@@ -1,25 +1,28 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add tacentview
-Date: Mon, 06 Mar 2023 12:38:16 +0000
-Message-ID: <219830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine: fix build failure on Darwin
+Date: Mon, 06 Mar 2023 12:39:37 +0000
+Message-ID: <219794.c1456061210@nixpkgs.nixlore.dev>
+In-Reply-To: <219794@nixpkgs.nixlore.dev>
+References: <219794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219830
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219794#issuecomment-1456061210
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 219794` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-An image and texture viewer for tga, png, apng, exr, dds, ktx, ktx2, astc, qoi, gif, hdr, jpg, tif, ico, webp, and bmp files. Uses Dear ImGui, OpenGL, and Tacent. Useful for game devs as it displays information like the presence of an alpha channel and querying specific pixels for their colour.
+  1 package failed to build:
 
-**Metadata**
+- wine64Packages.minimal
 
-* homepage URL: https://github.com/bluescan/tacentview
-* source URL: https://github.com/bluescan/tacentview
-* license: isc
-* platforms: linux
+  6 packages built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/219830
+- wine64 (wine64Packages.full ,wine64Packages.stableFull)
+- wine64Packages.base (wine64Packages.stable)
+- wine64Packages.staging
+- wine64Packages.stagingFull
+- wine64Packages.unstable
+- wine64Packages.unstableFull
