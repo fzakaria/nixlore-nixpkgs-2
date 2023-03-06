@@ -1,25 +1,23 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netcoredbg: 2.0.0-895 -> 2.2.0-961
-Date: Mon, 06 Mar 2023 19:48:14 +0000
-Message-ID: <217815.r1327086920@nixpkgs.nixlore.dev>
-In-Reply-To: <217815@nixpkgs.nixlore.dev>
-References: <217815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p7zip: 17.04 -> 17.05
+Date: Mon, 06 Mar 2023 20:20:10 +0000
+Message-ID: <217846.rc1126991752@nixpkgs.nixlore.dev>
+In-Reply-To: <217846.patch.cf7cd6f15156@nixpkgs.nixlore.dev>
+References: <217846@nixpkgs.nixlore.dev> <217846.patch.cf7cd6f15156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217815#pullrequestreview-1327086920
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217846#discussion_r1126991752
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/extractcode/7z.nix b/pkgs/development/python-modules/extractcode/7z.nix
+> @@ -27,7 +27,7 @@ buildPythonPackage rec {
+>  
+>      rm 7z 7z.so
+>      ln -s ${p7zip}/bin/7z 7z
+> -    ln -s ${p7zip}/lib/p7zip/7z.so 7z.so
+> +    ln -s ${p7zip.lib}/lib/p7zip/7z.so 7z.so
 
-LGTM :)
-
-If you want to add yourself as a maintainer, you just change and commit (best as a separate commit in this PR) `maintainers/maintainer-list.nix` and then the `maintainer` field of this package.
-
-As far as I know, we don't really have any official "becoming a maintainer process". Adding yourself to that field will cause ofborg to notify you of future PRs to this packages, and your email will be visible as maintainer in search.nixos.org.
-
-Also if your PR won't get merged for a while, you can try posting it to https://discourse.nixos.org/t/prs-ready-for-review/3032 (and try to review other PRs posted there in exchange ;) )
-
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+Maybe getLib then?
