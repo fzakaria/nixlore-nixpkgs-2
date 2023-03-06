@@ -1,38 +1,62 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ddnet: 16.7.2 -> 16.8
-Date: Mon, 06 Mar 2023 15:32:52 +0000
-Message-ID: <219844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ddnet: 16.7.2 -> 16.8
+Date: Mon, 06 Mar 2023 15:32:53 +0000
+Message-ID: <219844.patch.37cb89729485@nixpkgs.nixlore.dev>
+In-Reply-To: <219844@nixpkgs.nixlore.dev>
+References: <219844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219844/commits/37cb89729485c70a324076b465f10a019733d629
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://ddnet.org/downloads/#16.8
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219844
-base-commit: dbb9642b6097d5405d7e9ac5bbb1bb13cd7b0b6e
+ pkgs/games/ddnet/default.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/games/ddnet/default.nix b/pkgs/games/ddnet/default.nix
+index 1aaa752fbd6e..57d69bebfa42 100644
+--- a/pkgs/games/ddnet/default.nix
++++ b/pkgs/games/ddnet/default.nix
+@@ -33,19 +33,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ddnet";
+-  version = "16.7.2";
++  version = "16.8";
+ 
+   src = fetchFromGitHub {
+     owner = "ddnet";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-dK46ubcq/sYSXLeZwAeomj9+jpSNpgHsTmXKdrllLTc=";
++    hash = "sha256-QhRJJQ87WMsf2yTac2lDRj7B+mTaw2r+RProUr+3zoo=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     name = "${pname}-${version}";
+     inherit src;
+-    hash = "sha256-jLR/XriiKXmpHGBHtPa1vpE5ms3Dw1wrNt/4KARyM74=";
++    hash = "sha256-36Afg0Tsf1/dGhZhd5tbxjMX4dKHqGEhIXS4Lal/rXI=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -82,15 +82,6 @@ stdenv.mkDerivation rec {
+     spirv-tools
+   ] ++ lib.optionals stdenv.isDarwin [ Carbon Cocoa OpenGL Security ];
+ 
+-  patches = [
+-    (fetchpatch {
+-      # error: use of undeclared identifier 'pthread_attr_set_qos_class_np'
+-      # https://github.com/ddnet/ddnet/pull/5913
+-      url = "https://github.com/ddnet/ddnet/pull/5913/commits/ccc6cd59de58905dce3a3bd5d8461a03b1adb249.patch";
+-      hash = "sha256-CkHckE+bOMKDcoijNYDo+zEQ9Eq9ePDV18LybzCMPYs=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace src/engine/shared/storage.cpp \
+       --replace /usr/ $out/
