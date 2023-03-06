@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.exchangelib: 4.7.6 -> 4.9.0
-Date: Mon, 06 Mar 2023 18:28:23 +0000
-Message-ID: <219840.merged.1678127303@nixpkgs.nixlore.dev>
-In-Reply-To: <219840@nixpkgs.nixlore.dev>
-References: <219840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writeShellApplication: Prefer lib.getExe over unwrapped ShellChecked
+Date: Mon, 06 Mar 2023 18:29:41 +0000
+Message-ID: <219860.c1456725831@nixpkgs.nixlore.dev>
+In-Reply-To: <219860@nixpkgs.nixlore.dev>
+References: <219860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219840
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219860#issuecomment-1456725831
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e55a3504dcc2e4b4b994f900f6950607ca02682f.
+You could also use `lib.getExe` no?
