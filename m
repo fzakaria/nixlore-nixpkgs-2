@@ -1,57 +1,92 @@
 From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.jaxlib-bin: 0.3.22 -> 0.4.4
-Date: Mon, 06 Mar 2023 01:31:37 +0000
-Message-ID: <219778.patch.0ab0cbb25aad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.jax: 0.4.1 -> 0.4.5 and fix aarch64-darwin build
+Date: Mon, 06 Mar 2023 01:31:38 +0000
+Message-ID: <219778.patch.a6c0e4d21c04@nixpkgs.nixlore.dev>
 In-Reply-To: <219778@nixpkgs.nixlore.dev>
 References: <219778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219778/commits/0ab0cbb25aad456e6dd18c447746a5bfcad27edd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219778/commits/a6c0e4d21c0450ed59759c2605c82d4584a08768
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jaxlib/bin.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../python-modules/jax/default.nix            | 23 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jaxlib/bin.nix b/pkgs/development/python-modules/jaxlib/bin.nix
-index 8574ed207754..43c51ef7c2a4 100644
---- a/pkgs/development/python-modules/jaxlib/bin.nix
-+++ b/pkgs/development/python-modules/jaxlib/bin.nix
-@@ -39,7 +39,7 @@ assert cudaSupport -> lib.versionAtLeast cudatoolkit.version "11.1";
- assert cudaSupport -> lib.versionAtLeast cudnn.version "8.2";
+diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
+index 26f89695ee16..12a69358b45e 100644
+--- a/pkgs/development/python-modules/jax/default.nix
++++ b/pkgs/development/python-modules/jax/default.nix
+@@ -5,6 +5,7 @@
+ , etils
+ , fetchFromGitHub
+ , jaxlib
++, jaxlib-bin
+ , lapack
+ , matplotlib
+ , numpy
+@@ -13,15 +14,20 @@
+ , pytest-xdist
+ , pythonOlder
+ , scipy
++, stdenv
+ , typing-extensions
+ }:
  
  let
--  version = "0.3.22";
-+  version = "0.4.4";
- 
-   pythonVersion = python.pythonVersion;
- 
-@@ -50,21 +50,21 @@ let
-   cpuSrcs = {
-     "x86_64-linux" = fetchurl {
-       url = "https://storage.googleapis.com/jax-releases/nocuda/jaxlib-${version}-cp310-cp310-manylinux2014_x86_64.whl";
--      hash = "sha256-w2wo0jk+1BdEkNwfSZRQbebdI4Ac8Kgn0MB0cIMcWU4=";
-+      hash = "sha256-4VT909AB+ti5HzQvsaZWNY6MS/GItlVEFH9qeZnUuKQ=";
-     };
-     "aarch64-darwin" = fetchurl {
-       url = "https://storage.googleapis.com/jax-releases/mac/jaxlib-${version}-cp310-cp310-macosx_11_0_arm64.whl";
--      hash = "sha256-7Ir55ZhBkccqfoa56WVBF8QwFAC2ws4KFHDkfVw6zm0=";
-+      hash = "sha256-wuOmoCeTldslSa0MommQeTe+RYKhUMam1ZXrgSov+8U=";
-     };
-     "x86_64-darwin" = fetchurl {
-       url = "https://storage.googleapis.com/jax-releases/mac/jaxlib-${version}-cp310-cp310-macosx_10_14_x86_64.whl";
--      hash = "sha256-bOoQI+T+YsTUNA+cDu6wwYTcq9fyyzCpK9qrdCrNVoA=";
-+      hash = "sha256-arfiTw8yafJwjRwJhKby2O7y3+4ksh3PjaKW9JgJ1ok=";
-     };
-   };
- 
-   gpuSrc = fetchurl {
-     url = "https://storage.googleapis.com/jax-releases/cuda11/jaxlib-${version}+cuda11.cudnn82-cp310-cp310-manylinux2014_x86_64.whl";
--    hash = "sha256-rabU62p4fF7Tu/6t8LNYZdf6YO06jGry/JtyFZeamCs=";
-+    hash = "sha256-bJ62DdzuPSV311ZI2R/LJQ3fOkDibtz2+8wDKw31FLk=";
-   };
+   usingMKL = blas.implementation == "mkl" || lapack.implementation == "mkl";
++  # jaxlib is broken on aarch64-* as of 2023-03-05, but the binary wheels work
++  # fine. jaxlib is only used in the checkPhase, so switching backends does not
++  # impact package behavior. Get rid of this once jaxlib is fixed on aarch64-*.
++  jaxlib' = if jaxlib.meta.broken then jaxlib-bin else jaxlib;
  in
  buildPythonPackage rec {
+   pname = "jax";
+-  version = "0.4.1";
++  version = "0.4.5";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -29,14 +35,14 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = pname;
+-    rev = "refs/tags/jaxlib-v${version}";
+-    hash = "sha256-ajLI0iD0YZRK3/uKSbhlIZGc98MdW174vA34vhoy7Iw=";
++    # google/jax contains tags for jax and jaxlib. Only use jax tags!
++    rev = "refs/tags/${pname}-v${version}";
++    hash = "sha256-UJzX8zP3qaEUIV5hPJhiGiLJO7k8p962MHWxIHDY1ZA=";
+   };
+ 
+   # jaxlib is _not_ included in propagatedBuildInputs because there are
+   # different versions of jaxlib depending on the desired target hardware. The
+-  # JAX project ships separate wheels for CPU, GPU, and TPU. Currently only the
+-  # CPU wheel is packaged.
++  # JAX project ships separate wheels for CPU, GPU, and TPU.
+   propagatedBuildInputs = [
+     absl-py
+     etils
+@@ -47,7 +53,7 @@ buildPythonPackage rec {
+   ] ++ etils.optional-dependencies.epath;
+ 
+   nativeCheckInputs = [
+-    jaxlib
++    jaxlib'
+     matplotlib
+     pytestCheckHook
+     pytest-xdist
+@@ -83,6 +89,11 @@ buildPythonPackage rec {
+     "test_custom_linear_solve_cholesky"
+     "test_custom_root_with_aux"
+     "testEigvalsGrad_shape"
++  ] ++ lib.optionals (stdenv.isAarch64 && stdenv.isDarwin) [
++    # See https://github.com/google/jax/issues/14793.
++    "test_for_loop_fixpoint_correctly_identifies_loop_varying_residuals_unrolled_for_loop"
++    "testQdwhWithRandomMatrix3"
++    "testScanGrad_jit_scan"
+   ];
+ 
+   # See https://github.com/google/jax/issues/11722. This is a temporary fix in
