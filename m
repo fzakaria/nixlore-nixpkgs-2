@@ -1,38 +1,92 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llpp: 33 -> 41
-Date: Mon, 06 Mar 2023 19:15:44 +0000
-Message-ID: <219867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llpp: 33 -> 41
+Date: Mon, 06 Mar 2023 19:15:45 +0000
+Message-ID: <219867.patch.a4384ecfb23b@nixpkgs.nixlore.dev>
+In-Reply-To: <219867@nixpkgs.nixlore.dev>
+References: <219867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219867/commits/a4384ecfb23b72e8e37103df64aee9bcae0d53ef
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219867
-base-commit: 3dc1645883bde255cb0997442e95f9bb7d814693
+ pkgs/applications/misc/llpp/default.nix | 32 ++++++++++++++-----------
+ pkgs/top-level/all-packages.nix         |  2 +-
+ 2 files changed, 19 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/applications/misc/llpp/default.nix b/pkgs/applications/misc/llpp/default.nix
+index 443a03c2ad22..427be6031585 100644
+--- a/pkgs/applications/misc/llpp/default.nix
++++ b/pkgs/applications/misc/llpp/default.nix
+@@ -1,27 +1,34 @@
+-{ stdenv, lib, substituteAll, makeWrapper, fetchgit, ocaml, mupdf, libX11, jbig2dec, openjpeg, libjpeg , lcms2, harfbuzz,
++{ stdenv, lib, substituteAll, makeWrapper, fetchFromGitHub, fetchpatch, ocaml, pkg-config, mupdf, libX11, jbig2dec, openjpeg, libjpeg , lcms2, harfbuzz,
+ libGLU, libGL, gumbo, freetype, zlib, xclip, inotify-tools, procps }:
+ 
+ assert lib.versionAtLeast (lib.getVersion ocaml) "4.07";
+ 
+ stdenv.mkDerivation rec {
+   pname = "llpp";
+-  version = "33";
++  version = "41";
+ 
+-  src = fetchgit {
+-    url = "git://repo.or.cz/llpp.git";
++  src = fetchFromGitHub {
++    owner = "criticic";
++    repo = pname;
+     rev = "v${version}";
+-    sha256 = "0shqzhaflm2yhkx6c0csq9lxp1s1r7lh5kgpx9q5k06xya2a7yvs";
+-    fetchSubmodules = false;
++    hash = "sha256-Doj0zLYI1pi7eK01+29xFLYPtc8+fWzj10292+PmToE=";
+   };
+ 
+-  patches = (substituteAll {
+-    inherit version;
+-    src = ./fix-build-bash.patch;
+-  });
++  patches = [
++    (fetchpatch {
++      name = "system-makedeps.patch";
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/system-makedeps.patch?h=llpp&id=0d2913056aaf3dbf7431e57b7b08b55568ba076c";
++      hash = "sha256-t9PLXsM8+exCeYqJBe0LSDK0D2rpktmozS8qNcEAcHo=";
++    })
++  ];
++
++  postPatch = ''
++    sed -i "2d;s/ver=.*/ver=${version}/" build.bash
++  '';
+ 
+   strictDeps = true;
+ 
+-  nativeBuildInputs = [ makeWrapper ocaml ];
++  nativeBuildInputs = [ makeWrapper ocaml pkg-config ];
+   buildInputs = [ mupdf libX11 libGLU libGL freetype zlib gumbo jbig2dec openjpeg libjpeg lcms2 harfbuzz ];
+ 
+   dontStrip = true;
+@@ -53,9 +60,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://repo.or.cz/w/llpp.git";
+     description = "A MuPDF based PDF pager written in OCaml";
+     platforms = platforms.linux;
+-    # Project is unmaintained and fails to build:
+-    # link.c:987:27: error: invalid operands to binary >= (have 'fz_location' and 'int')
+-    broken = true;
+     maintainers = with maintainers; [ pSub ];
+     license = licenses.gpl3;
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 55967d9fd84d..8180f1ab5191 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31287,7 +31287,7 @@ with pkgs;
+   linuxsampler = callPackage ../applications/audio/linuxsampler { };
+ 
+   llpp = callPackage ../applications/misc/llpp {
+-    inherit (ocaml-ng.ocamlPackages_4_09) ocaml;
++    inherit (ocaml-ng.ocamlPackages_4_14) ocaml;
+   };
+ 
+   lls = callPackage ../applications/networking/lls { };
