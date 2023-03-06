@@ -1,39 +1,15 @@
-From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sphinx-rtd-theme: fix missing docutils for cross compilation
-Date: Mon, 06 Mar 2023 13:33:50 +0000
-Message-ID: <219835.patch.2d29fbd4b6ec@nixpkgs.nixlore.dev>
-In-Reply-To: <219835@nixpkgs.nixlore.dev>
-References: <219835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mnemosyne: fix build on darwin
+Date: Mon, 06 Mar 2023 13:42:38 +0000
+Message-ID: <219833.c1456158626@nixpkgs.nixlore.dev>
+In-Reply-To: <219833@nixpkgs.nixlore.dev>
+References: <219833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219835/commits/2d29fbd4b6ec03b53d63dc126ce27f7e45e083bf
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219833#issuecomment-1456158626
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests are disabled when cross compiling. The effect of adding
-pythonRelaxDepsHook to check inputs is that it is skipped when cross
-compiling or when checks are disabled.
----
- pkgs/development/python-modules/sphinx-rtd-theme/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/sphinx-rtd-theme/default.nix b/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
-index 3ec142f14035..613f19981216 100644
---- a/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
-+++ b/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
-@@ -31,9 +31,12 @@ buildPythonPackage rec {
-     sphinxcontrib-jquery
-   ];
- 
-+  nativeBuildInputs = [
-+    pythonRelaxDepsHook
-+  ];
-+
-   nativeCheckInputs = [
-     pytestCheckHook
--    pythonRelaxDepsHook
-     readthedocs-sphinx-ext
-   ];
- 
+@ofborg eval
