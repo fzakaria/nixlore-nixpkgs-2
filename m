@@ -1,15 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gvm-libs: 21.4.4 -> 22.4.4
-Date: Mon, 06 Mar 2023 02:44:54 +0000
-Message-ID: <219769.merged.1678070694@nixpkgs.nixlore.dev>
-In-Reply-To: <219769@nixpkgs.nixlore.dev>
-References: <219769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-beta-bin-unwrapped: 111.0b6 -> 111.0b8
+Date: Mon, 06 Mar 2023 02:46:46 +0000
+Message-ID: <219781.r1325446398@nixpkgs.nixlore.dev>
+In-Reply-To: <219781@nixpkgs.nixlore.dev>
+References: <219781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219781#pullrequestreview-1325446398
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7c9cd81087397d58e484e90a2e125429eef843e.
+Approved.
+
+launches and renders webpage.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
