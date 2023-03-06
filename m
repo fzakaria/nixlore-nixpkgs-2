@@ -1,28 +1,24 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: fix MinGW link failures with import libs
-Date: Mon, 06 Mar 2023 13:05:16 +0000
-Message-ID: <219831.c1456097418@nixpkgs.nixlore.dev>
-In-Reply-To: <219831@nixpkgs.nixlore.dev>
-References: <219831@nixpkgs.nixlore.dev>
+Subject: Re: [tor-browser] Proxy server refusing connections
+Date: Mon, 06 Mar 2023 13:05:28 +0000
+Message-ID: <219750.c1456097807@nixpkgs.nixlore.dev>
+In-Reply-To: <219750@nixpkgs.nixlore.dev>
+References: <219750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219831#issuecomment-1456097418
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219750#issuecomment-1456097807
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 219831` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Just to avoid ambiguities,  did you set `network.proxy.socks` to `file:///run/user/1000/Tor/socks.socket` (with **socks.socket** file name part)?
 
-  6 packages failed to build:
+TBB is still working fine for me with the workaround.
 
-- wine64 (wine64Packages.stableFull)
-- wine64Packages.base (wine64Packages.stable)
-- wine64Packages.staging
-- wine64Packages.stagingFull
-- wine64Packages.unstable
-- wine64Packages.unstableFull
+> nothing under /run is persistently saved between boots.
 
-  1 package built:
+Likewise for me, `/run/user/1000` is a tmpfs.
 
-- dxvk
+Have you modified (and forgotten about it) your torrc, e.g. to use a different control port/mechanism?
+What is your XDG_SESSION_TYPE? The person on [discourse](https://discourse.nixos.org/t/tor-browser-crash/25799) uses wayland (with sway). I currently still use x11 (with i3) and haven't tested it with wayland.
