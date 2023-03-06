@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fftwQuad: Fix build on Darwin by forcing gcc
-Date: Mon, 06 Mar 2023 09:26:19 +0000
-Message-ID: <217074.merged.1678094779@nixpkgs.nixlore.dev>
-In-Reply-To: <217074@nixpkgs.nixlore.dev>
-References: <217074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] RFC: Migrate all Rust packages to `importCargoLock`
+Date: Mon, 06 Mar 2023 20:04:53 +0000
+Message-ID: <217084.c1456888973@nixpkgs.nixlore.dev>
+In-Reply-To: <217084@nixpkgs.nixlore.dev>
+References: <217084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217074
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217084#issuecomment-1456888973
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4964aecf712ab7f5bf928c168a110caab8f1b631.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2023-03-06-nixpkgs-architecture-team-meeting-31/26070/1
