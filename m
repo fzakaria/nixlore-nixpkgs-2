@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aliyun-python-sdk-iot: 8.51.0 -> 8.52.0
-Date: Mon, 06 Mar 2023 16:26:43 +0000
-Message-ID: <219850.closed.1678120003@nixpkgs.nixlore.dev>
-In-Reply-To: <219850@nixpkgs.nixlore.dev>
-References: <219850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cachix: 1.2 -> 1.3
+Date: Mon, 06 Mar 2023 16:31:03 +0000
+Message-ID: <219849.c1456462191@nixpkgs.nixlore.dev>
+In-Reply-To: <219849@nixpkgs.nixlore.dev>
+References: <219849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219850
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219849#issuecomment-1456462191
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Needs a patch for hercules-ci-agent, cc @roberth
+
+Are you fine if I add a patch as part of this PR and make a PR?
