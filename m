@@ -1,40 +1,135 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-appservice-slack: 2.0.2 -> 2.1.0
-Date: Mon, 06 Mar 2023 20:33:31 +0000
-Message-ID: <219878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-appservice-slack: 2.0.2 -> 2.1.0
+Date: Mon, 06 Mar 2023 20:33:32 +0000
+Message-ID: <219878.patch.6e060c01b8a5@nixpkgs.nixlore.dev>
+In-Reply-To: <219878@nixpkgs.nixlore.dev>
+References: <219878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219878/commits/6e060c01b8a5e85ccfc5dadaef9ffe5a1332f1ab
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 https://github.com/matrix-org/matrix-appservice-slack/releases/tag/2.1.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219878
-base-commit: f9394c1dfed83461cc42f97989a2caff77083c3c
+ .../matrix-appservice-slack/package.json      | 32 +++++++++++++++----
+ .../matrix-appservice-slack/pin.json          |  6 ++--
+ .../matrix-appservice-slack/update.sh         |  2 +-
+ 3 files changed, 29 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-slack/package.json b/pkgs/servers/matrix-synapse/matrix-appservice-slack/package.json
+index e52f1221327c..dd5c93989c8d 100644
+--- a/pkgs/servers/matrix-synapse/matrix-appservice-slack/package.json
++++ b/pkgs/servers/matrix-synapse/matrix-appservice-slack/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "matrix-appservice-slack",
+-  "version": "2.0.2",
++  "version": "2.1.0",
+   "description": "A Matrix <--> Slack bridge",
+   "engines": {
+     "node": ">=16 <=18"
+@@ -9,12 +9,14 @@
+   "scripts": {
+     "prepare": "yarn build",
+     "start": "node ./lib/app.js",
+-    "build": "tsc --build",
++    "build": "yarn build:app && yarn build:widget",
++    "build:app": "tsc --build",
++    "build:widget": "vite build --config widget/vite.config.ts",
+     "test": "yarn test:unit && yarn test:integration",
+     "test:unit": "mocha --require ts-node/register --recursive tests/unit/*.ts",
+     "test:integration": "mocha --exit --reporter list --ui bdd --require ts-node/register --recursive tests/integration/*.ts",
+     "test:postgres": "SLACKBRIDGE_TEST_ENABLEPG=yes mocha --reporter list --ui bdd --require ts-node/register --recursive tests/integration/PgDatastoreTest.ts",
+-    "lint": "eslint -c .eslintrc.js ./src"
++    "lint": "eslint -c .eslintrc.js ./src && eslint -c ./widget/.eslintrc.js 'widget/src/**/*.{ts,tsx}'"
+   },
+   "repository": {
+     "type": "git",
+@@ -36,9 +38,12 @@
+     "@slack/rtm-api": "^6.0.0",
+     "@slack/web-api": "^6.7.2",
+     "Slackdown": "git+https://Half-Shot@github.com/half-shot/slackdown.git",
++    "ajv": "^8.12.0",
+     "axios": "^0.27.2",
++    "classnames": "^2.3.2",
+     "escape-string-regexp": "^4.0.0",
+-    "matrix-appservice-bridge": "^6.0.0",
++    "matrix-appservice-bridge": "^8.1.0",
++    "matrix-widget-api": "^1.1.1",
+     "minimist": "^1.2.6",
+     "nedb": "^1.8.0",
+     "node-emoji": "^1.10.0",
+@@ -46,10 +51,14 @@
+     "p-queue": "^6.0.0",
+     "pg-promise": "^10.11.1",
+     "randomstring": "^1.2.1",
++    "react": "^18.2.0",
++    "react-dom": "^18.2.0",
++    "url-join": "^5.0.0",
+     "uuid": "^8.3.2",
+     "yargs": "17.5.1"
+   },
+   "devDependencies": {
++    "@tailwindcss/forms": "^0.5.3",
+     "@tsconfig/node16": "^1.0.3",
+     "@types/chai": "^4.2.21",
+     "@types/js-yaml": "^4.0.2",
+@@ -59,19 +68,28 @@
+     "@types/node-emoji": "^1.8.1",
+     "@types/nunjucks": "^3.1.5",
+     "@types/randomstring": "^1.1.7",
++    "@types/react": "^18.0.27",
++    "@types/react-dom": "^18.0.10",
+     "@types/uuid": "^8.3.1",
+     "@types/yargs": "17.0.10",
+-    "@typescript-eslint/eslint-plugin": "^5.31.0",
+-    "@typescript-eslint/parser": "^5.31.0",
++    "@typescript-eslint/eslint-plugin": "^5.0.0",
++    "@typescript-eslint/parser": "^5.50.0",
++    "@vitejs/plugin-react": "^3.1.0",
++    "autoprefixer": "^10.4.13",
+     "chai": "^4.3.4",
+     "eslint": "^8.20.0",
+     "eslint-plugin-jsdoc": "^39.3.3",
+     "eslint-plugin-prefer-arrow": "^1.2.3",
++    "eslint-plugin-react": "^7.32.2",
++    "eslint-plugin-react-hooks": "^4.6.0",
+     "js-yaml": "^4.1.0",
+     "mocha": "^10.0.0",
++    "postcss": "^8.4.21",
+     "prom-client": "^14.0.1",
+     "source-map-support": "^0.5.19",
++    "tailwindcss": "^3.2.4",
+     "ts-node": "^10.1.0",
+-    "typescript": "^4.4.3"
++    "typescript": "^4.4.3",
++    "vite": "^4.1.1"
+   }
+ }
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-slack/pin.json b/pkgs/servers/matrix-synapse/matrix-appservice-slack/pin.json
+index f842fda7ba5f..06d4e4b14266 100644
+--- a/pkgs/servers/matrix-synapse/matrix-appservice-slack/pin.json
++++ b/pkgs/servers/matrix-synapse/matrix-appservice-slack/pin.json
+@@ -1,5 +1,5 @@
+ {
+-  "version": "2.0.2",
+-  "srcHash": "Z8PQuAOQbQMxmso/KV9n8fu2FqzqLsADqLczmm584QQ=",
+-  "yarnHash": "1ngmgr9li7jagvzfl0jq4bxqw0q1sdqh8k9wlar6q292263g287z"
++  "version": "2.1.0",
++  "srcHash": "qAmbW/aDeBWTi1czQtrsb6d5TEYw9gYJ4lpJbaX9nb0=",
++  "yarnHash": "1r5fqw7y8fzgjnl5xlr8djfmmkm8kqw5p3w12ffll6irwz90wajx"
+ }
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-slack/update.sh b/pkgs/servers/matrix-synapse/matrix-appservice-slack/update.sh
+index 647daae22144..92494a3c8beb 100755
+--- a/pkgs/servers/matrix-synapse/matrix-appservice-slack/update.sh
++++ b/pkgs/servers/matrix-synapse/matrix-appservice-slack/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -I nixpkgs=../../../../ -i bash -p nix curl jq prefetch-yarn-deps nix-prefetch-github
++#!nix-shell -I nixpkgs=../../../../ -i bash -p nix curl jq prefetch-yarn-deps nix-prefetch-github nix-prefetch-git
+ 
+ if [ "$#" -gt 1 ] || [[ "$1" == -* ]]; then
+   echo "Regenerates packaging data for matrix-appservice-slack."
