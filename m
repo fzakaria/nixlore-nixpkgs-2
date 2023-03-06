@@ -1,19 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.11.23 -> 1.11.24
-Date: Mon, 06 Mar 2023 10:45:30 +0000
-Message-ID: <219478.c1455896917@nixpkgs.nixlore.dev>
-In-Reply-To: <219478@nixpkgs.nixlore.dev>
-References: <219478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darwin.apple_sdk_11_0.clang{12-15}Stdenv: init
+Date: Mon, 06 Mar 2023 10:54:24 +0000
+Message-ID: <219431.merged.1678100064@nixpkgs.nixlore.dev>
+In-Reply-To: <219431@nixpkgs.nixlore.dev>
+References: <219431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219478#issuecomment-1455896917
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219431
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Upstream still uses electron 22
-
-It uses 23: 
-https://github.com/vector-im/element-desktop/blob/v1.11.24/package.json#L75
-https://github.com/vector-im/element-desktop/commit/1462e879450c8bd386b8a4cfc910b58f9ff23c85
+Merged into master as 6b5a55c85a7612459ceda556bdf7cbe1b316da9b.
