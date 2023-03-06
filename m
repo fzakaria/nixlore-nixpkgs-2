@@ -1,39 +1,61 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Carlos Garcia Ortiz karliatto" <yo@carlosgo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] element-{web,desktop}: 1.11.23 -> 1.11.24
-Date: Mon, 06 Mar 2023 10:43:39 +0000
-Message-ID: <219816.patch.d2fc52c3f356@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] electron_23: init at 23.1.1
+Date: Mon, 06 Mar 2023 10:43:40 +0000
+Message-ID: <219816.patch.c3513294896c@nixpkgs.nixlore.dev>
 In-Reply-To: <219816@nixpkgs.nixlore.dev>
 References: <219816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219816/commits/d2fc52c3f356baa70ac0d9f956c86975833e2ee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219816/commits/c3513294896c28410750a103c17c40c91493fd6e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog web: https://github.com/vector-im/element-web/releases/tag/v1.11.24
-ChangeLog desktop: https://github.com/vector-im/element-desktop/releases/tag/v1.11.24
-
-(cherry picked from commit c777db77a3e0aab5f406142fadc7ad43838b8d73)
+(cherry picked from commit 830bc9eb2aed5949160e181fdcdd12f6c71cf8f7)
 ---
- .../networking/instant-messengers/element/pin.json     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/tools/electron/default.nix | 11 ++++++++++-
+ pkgs/top-level/all-packages.nix             |  3 ++-
+ 2 files changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.json b/pkgs/applications/networking/instant-messengers/element/pin.json
-index bf1458c264eb..05cfe1d87b67 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.json
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.json
-@@ -1,7 +1,7 @@
- {
--  "version": "1.11.23",
--  "desktopSrcHash": "Q3kyAiBvedTy4jiBkYmEJeonRf6HesdpKgmtOT2sYwI=",
--  "desktopYarnHash": "8lHIkUkFAo7m8XjfnFSAkp4mIKyrXOsnbstRIPXI+vE=",
--  "webSrcHash": "JOfuzo0DQ0v2rC80/HkucLgc2xsCb3eujaH0fg7j0nI=",
--  "webYarnHash": "0Cb7TuRFHcQvYbnVAnXOIwt6NXa7ITrMPJnmbUFaPNU="
-+  "version": "1.11.24",
-+  "desktopSrcHash": "eAcJwoifIg0yCcYyeueVOL6CeGVMwmHpbr58MOUpK9I=",
-+  "desktopYarnHash": "175ln40xp4djzc9wrx2vfg6did4rxy7nyxm6vs95pcbpv1i84g97",
-+  "webSrcHash": "45xyfflTGA9LQxKi2WghYdDN0+R4ntjIPONnm+CJ5Dk=",
-+  "webYarnHash": "1rwlx73chgq7x4zki9w4y3br8ypvk37vi6agqhk2dvq6y4znr93y"
+diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
+index 717f66b4ccf6..ae1a158ec11a 100644
+--- a/pkgs/development/tools/electron/default.nix
++++ b/pkgs/development/tools/electron/default.nix
+@@ -24,7 +24,7 @@ let
+ in
+ rec {
+ 
+-  electron = electron_22;
++  electron = electron_23;
+ 
+   electron_9 = mkElectron "9.4.4" {
+     x86_64-linux = "781d6ca834d415c71078e1c2c198faba926d6fce19e31448bbf4450869135450";
+@@ -159,4 +159,13 @@ rec {
+     aarch64-darwin = "4ebf838308e93ad9956f3ce3a14b8d41607ffec5cd2054818d0c91b79df101a2";
+     headers = "1vydsk4fxk5hlpcs0r1s21gdr1kvxip8qc88ncs5w7ybqg31hzsh";
+   };
++
++  electron_23 = mkElectron "23.1.1" {
++    armv7l-linux = "0f2db28e672021b3c03309155e36d94ec59c7541497847140d500fdec45baf09";
++    aarch64-linux = "5b5b6bf0a40d063e2a21e2868f3f97ce08a400690389355f2b68d606d4ae614f";
++    x86_64-linux = "4e820dc1ca957fbe9dbd168925ddf496b9b14c2001bbe5362159411a6bed0cea";
++    x86_64-darwin = "fb93e045e57410ecf046aee46a0baf413c55256ab7cf170f648a53b5d2e2a055";
++    aarch64-darwin = "49b0357aa21f317832dd8f620ff18cbf6bcd9aef264113ac67b9d306186c8eef";
++    headers = "1jq77kqkcy234nsqlizkcmzqs3wsy53438r4cnhhyfr6zx50f5sb";
++  };
  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 55497c7521ff..b0d51447c680 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16380,7 +16380,8 @@ with pkgs;
+     electron_19
+     electron_20
+     electron_21
+-    electron_22;
++    electron_22
++    electron_23;
+ 
+   autobuild = callPackage ../development/tools/misc/autobuild { };
+ 
