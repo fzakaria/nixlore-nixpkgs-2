@@ -1,23 +1,15 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r-modules: Replace MRAN with Posit
-Date: Mon, 06 Mar 2023 10:36:33 +0000
-Message-ID: <219275.c1455884472@nixpkgs.nixlore.dev>
-In-Reply-To: <219275@nixpkgs.nixlore.dev>
-References: <219275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.11.23 -> 1.11.24
+Date: Mon, 06 Mar 2023 10:42:47 +0000
+Message-ID: <219478.c1455893172@nixpkgs.nixlore.dev>
+In-Reply-To: <219478@nixpkgs.nixlore.dev>
+References: <219478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219275#issuecomment-1455884472
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219478#issuecomment-1455893172
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's possible to retrieve the JSON list of available dates via: https://packagemanager.rstudio.com/__api__/repos/2/transaction-dates
-Take the last one of the list, and you're at the latest version.
-
-You may also want to consider this:
-
-> For projects that require strict reproducibility, selecting the Lock Package Data
-check box will guarantee you always receive same packages.
-
-https://packagemanager.rstudio.com/__docs__/admin/getting-started/user-guide/#ui-frozen-urls
+Upstream still uses electron 22 and it seems to be maintained [until July](https://endoflife.date/electron).
