@@ -1,20 +1,15 @@
-From: "sir4ur0n" <sir4ur0n@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixosTest`: How to get `stdout`/`stderr` as they come during a `execute` or `succeed`?
-Date: Mon, 06 Mar 2023 08:53:40 +0000
-Message-ID: <219352.c1455726151@nixpkgs.nixlore.dev>
-In-Reply-To: <219352@nixpkgs.nixlore.dev>
-References: <219352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.jool: fix build
+Date: Mon, 06 Mar 2023 08:56:38 +0000
+Message-ID: <219138.merged.1678092998@nixpkgs.nixlore.dev>
+In-Reply-To: <219138@nixpkgs.nixlore.dev>
+References: <219138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219352#issuecomment-1455726151
-X-GitHub-Login: sir4ur0n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219138
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @AleXoundOS that does the trick indeed! :heart: 
-
-It might be worth adding to the documentation, what do you all think? The only occurrence of `>&2` is in:
-> If the command detaches, it must close stdout, as execute will wait for this to consume all output reliably. This can be achieved by redirecting stdout to stderr >&2, to /dev/console, /dev/null or a file.
-
-but I read that several times and it wasn't clear it applied in my case. It's not that my command detaches, it's that I want stdout streamed, not dumped at the end :sweat_smile:
+Merged into master as e6c8a2f3e340cbf7dbecfd5c66baf716b212a139.
