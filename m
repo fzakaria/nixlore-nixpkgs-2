@@ -2,11 +2,11 @@ From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] element-desktop: electron_22 -> electron_23
 Date: Mon, 06 Mar 2023 11:33:29 +0000
-Message-ID: <219823.c1455967635@nixpkgs.nixlore.dev>
+Message-ID: <219823.c1455967636@nixpkgs.nixlore.dev>
 In-Reply-To: <219823@nixpkgs.nixlore.dev>
 References: <219823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219823#issuecomment-1455967635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219823#issuecomment-1455967636
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
