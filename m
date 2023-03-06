@@ -1,34 +1,20 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] dart: format
-Date: Mon, 06 Mar 2023 20:19:09 +0000
-Message-ID: <219875.patch.d8164446a474@nixpkgs.nixlore.dev>
-In-Reply-To: <219875@nixpkgs.nixlore.dev>
-References: <219875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] xmind: add meta.mainProgram
+Date: Mon, 06 Mar 2023 20:19:11 +0000
+Message-ID: <219876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219875/commits/d8164446a474dfcdf2a284fd2de231e3bde23a28
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219876
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/dart/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-22.11`, triggered by a label in #218959.
 
-diff --git a/pkgs/development/compilers/dart/default.nix b/pkgs/development/compilers/dart/default.nix
-index fc9f02daa325..461e359d3711 100644
---- a/pkgs/development/compilers/dart/default.nix
-+++ b/pkgs/development/compilers/dart/default.nix
-@@ -69,7 +69,10 @@ stdenv.mkDerivation (finalAttrs: {
-       touch $out
-     '';
- 
--    testCompile = runCommand "dart-test-compile" { nativeBuildInputs = [ finalAttrs.finalPackage ] ++ lib.optionals stdenv.isDarwin [ darwin.cctools darwin.sigtool ]; } ''
-+    testCompile = runCommand "dart-test-compile" {
-+      nativeBuildInputs = [ finalAttrs.finalPackage ]
-+        ++ lib.optionals stdenv.isDarwin [ darwin.cctools darwin.sigtool ];
-+    } ''
-       HELLO_MESSAGE="Hello, world!"
-       echo "void main() => print('$HELLO_MESSAGE');" > hello.dart
-       dart compile exe hello.dart
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219876
+base-commit: a45745ac9e4e1eb86397ab22e2a8823120ab9a4c
