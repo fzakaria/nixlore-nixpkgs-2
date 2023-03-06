@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: 0.215.1 -> 0.218.0
-Date: Mon, 06 Mar 2023 12:40:53 +0000
-Message-ID: <218807.merged.1678106453@nixpkgs.nixlore.dev>
-In-Reply-To: <218807@nixpkgs.nixlore.dev>
-References: <218807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add nixpkgsUpdater, new helper for nixpkgs maintainers
+Date: Mon, 06 Mar 2023 12:46:10 +0000
+Message-ID: <218834.c1456068828@nixpkgs.nixlore.dev>
+In-Reply-To: <218834@nixpkgs.nixlore.dev>
+References: <218834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218807
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218834#issuecomment-1456068828
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27390e6807788f7da8150dab9a55277d0ff1c1b8.
+@alyssais While to some degree this problem already exists in Nixpkgs (there's lots of generated files), this currently mostly only happens with large auto-generated package sets like node2nix, Haskell, etc. which imo should be generated as JSON instead anyways. Considering that, I agree that this PR here is different and potentially problematic for tree-wide updates as you describe. 
+
+I also like your suggestion for upstream to reuse the Nixpkgs expressions as much as possible. We could maybe add a documentation section and some associated tooling for automation for that.
