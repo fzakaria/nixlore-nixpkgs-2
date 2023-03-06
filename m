@@ -1,34 +1,44 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.yattag: update meta
-Date: Mon, 06 Mar 2023 15:17:47 +0000
-Message-ID: <219843.patch.c37be28c5ce3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python310Packages.yattag: disable on unsupported Python releases
+Date: Mon, 06 Mar 2023 15:17:48 +0000
+Message-ID: <219843.patch.a22c1ad46586@nixpkgs.nixlore.dev>
 In-Reply-To: <219843@nixpkgs.nixlore.dev>
 References: <219843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219843/commits/c37be28c5ce35a9ce27f282aad7b3ee5b00dd7af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219843/commits/a22c1ad4658695d83a0c2511e86dc4703abf24e7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/yattag/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/yattag/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/yattag/default.nix b/pkgs/development/python-modules/yattag/default.nix
-index 2a04ace1e00c..16b2ac364e71 100644
+index 16b2ac364e71..ea66c259b212 100644
 --- a/pkgs/development/python-modules/yattag/default.nix
 +++ b/pkgs/development/python-modules/yattag/default.nix
-@@ -10,8 +10,9 @@ buildPythonPackage rec {
+@@ -1,12 +1,19 @@
+-{ lib, buildPythonPackage, fetchPypi }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++}:
+ 
+ buildPythonPackage rec {
+   pname = "yattag";
+   version = "1.15.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-lg+lS+EinZb0MXgTPgsZXAAzkf3Ens22tptzdNtr5BY=";
++    hash = "sha256-lg+lS+EinZb0MXgTPgsZXAAzkf3Ens22tptzdNtr5BY=";
    };
  
    meta = with lib; {
--    description = "Generate HTML or XML in a pythonic way. Pure python alternative to web template engines. Can fill HTML forms with default values and error messages.";
--    license = [ licenses.lgpl21 ];
-+    description = "Library to generate HTML or XML";
-     homepage = "https://www.yattag.org/";
-+    license = licenses.lgpl21Only;
-+    maintainers = with maintainers; [ ];
-   };
- }
