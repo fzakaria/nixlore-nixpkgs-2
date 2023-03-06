@@ -1,15 +1,23 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfortivpn: 1.19.0 -> 1.20.1
-Date: Mon, 06 Mar 2023 09:00:47 +0000
-Message-ID: <219748.merged.1678093247@nixpkgs.nixlore.dev>
-In-Reply-To: <219748@nixpkgs.nixlore.dev>
-References: <219748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] colima: patch `sw_vers` on darwin
+Date: Mon, 06 Mar 2023 09:02:22 +0000
+Message-ID: <219807.rc1126114987@nixpkgs.nixlore.dev>
+In-Reply-To: <219807.rc1126110412@nixpkgs.nixlore.dev>
+References: <219807@nixpkgs.nixlore.dev> <219807.rc1126110412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219748
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219807#discussion_r1126114987
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f7c3679d329dd8474f82002fc968d957029a14d.
+> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
+> @@ -31,7 +32,7 @@ buildGoModule rec {
+>      '';
+>    };
+>  
+> -  nativeBuildInputs = [ installShellFiles makeWrapper ];
+> +  nativeBuildInputs = [ installShellFiles makeWrapper darwin.DarwinTools ];
+
+Yeah, I realised it just after pushing and corrected it now.
