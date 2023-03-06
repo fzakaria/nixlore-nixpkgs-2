@@ -1,40 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aliyun-python-sdk-iot: 8.51.0 -> 8.52.0
-Date: Mon, 06 Mar 2023 17:33:36 +0000
-Message-ID: <219856.patch.8ba93b07f9cc@nixpkgs.nixlore.dev>
-In-Reply-To: <219856@nixpkgs.nixlore.dev>
-References: <219856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zeek: 5.1.2 -> 5.2.0
+Date: Mon, 06 Mar 2023 17:39:47 +0000
+Message-ID: <219857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219856/commits/8ba93b07f9cc5533070c9df076b727ee2178d071
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219857
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/aliyun/aliyun-openapi-python-sdk/blob/master/aliyun-python-sdk-iot/ChangeLog.txt
----
- .../python-modules/aliyun-python-sdk-iot/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/zeek/zeek/releases/tag/v5.2.0
+https://github.com/zeek/spicy/releases/tag/v1.7.0
 
-diff --git a/pkgs/development/python-modules/aliyun-python-sdk-iot/default.nix b/pkgs/development/python-modules/aliyun-python-sdk-iot/default.nix
-index e421d0b9d709..5fb603a22788 100644
---- a/pkgs/development/python-modules/aliyun-python-sdk-iot/default.nix
-+++ b/pkgs/development/python-modules/aliyun-python-sdk-iot/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "aliyun-python-sdk-iot";
--  version = "8.51.0";
-+  version = "8.52.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Aqyvlb+a6Hos6zc6xkd249WUlk8RpdK475eozjwVDDA=";
-+    hash = "sha256-ztuOTjWBlmTS9IvHqNW+mBi1AT0YW3RjwCZTwEcddpE=";
-   };
- 
-   propagatedBuildInputs = [
+closes #219751.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219857
+base-commit: 8f6cebc5a5eef89cf4eeb9b05df7fe7b30bced5f
