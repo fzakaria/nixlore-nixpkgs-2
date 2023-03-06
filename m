@@ -1,44 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] element-desktop: electron_22 -> electron_23
-Date: Mon, 06 Mar 2023 11:19:05 +0000
-Message-ID: <219823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] element-desktop: electron_22 -> electron_23
+Date: Mon, 06 Mar 2023 11:19:06 +0000
+Message-ID: <219823.patch.6a0f4ed9f494@nixpkgs.nixlore.dev>
+In-Reply-To: <219823@nixpkgs.nixlore.dev>
+References: <219823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219823/commits/6a0f4ed9f49415c74237560d906e3c52f3509bb8
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Apparently this got changed in 1.11.24[1], but wasn't mentioned in the
+release notes.
 
-###### Description of changes
-Apparently this got changed in 1.11.24[1], but wasn't mentioned in the release notes.
-
-Thank you @yu-re-ka for pointing that out!
+Thank you yu-re-ka for pointing that out!
 
 [1] https://github.com/vector-im/element-desktop/commit/1462e879450c8bd386b8a4cfc910b58f9ff23c85
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219823
-base-commit: bebc55113c2b68611ddebc7236779a1635ece703
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bac25804dd8b..55967d9fd84d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4570,7 +4570,7 @@ with pkgs;
+ 
+   element-desktop = callPackage ../applications/networking/instant-messengers/element/element-desktop.nix {
+     inherit (darwin.apple_sdk.frameworks) Security AppKit CoreServices;
+-    electron = electron_22;
++    electron = electron_23;
+   };
+   element-desktop-wayland = writeScriptBin "element-desktop" ''
+     #!/bin/sh
