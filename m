@@ -1,17 +1,19 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opera: 95.0.4635.37 -> 96.0.4693.31
-Date: Mon, 06 Mar 2023 12:54:21 +0000
-Message-ID: <219508.r1326160634@nixpkgs.nixlore.dev>
-In-Reply-To: <219508@nixpkgs.nixlore.dev>
-References: <219508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r-modules: Replace MRAN with Posit
+Date: Mon, 06 Mar 2023 13:16:23 +0000
+Message-ID: <219275.c1456117394@nixpkgs.nixlore.dev>
+In-Reply-To: <219275@nixpkgs.nixlore.dev>
+References: <219275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219508#pullrequestreview-1326160634
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219275#issuecomment-1456117394
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zendo <zendo@users.noreply.github.com>
+```R
+# needs jsonlite
+dates <- jsonlite::stream_in(url("https://packagemanager.rstudio.com/__api__/repos/2/transaction-dates"))
+snapshotDate <- as.Date(dates[nrow(dates), "alias"])
+```
