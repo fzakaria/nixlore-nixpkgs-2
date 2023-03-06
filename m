@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-iot: 2.8.1 -> 2.9.0
-Date: Mon, 06 Mar 2023 14:53:39 +0000
-Message-ID: <219841.patch.f8560b606d8b@nixpkgs.nixlore.dev>
-In-Reply-To: <219841@nixpkgs.nixlore.dev>
-References: <219841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pokefinder: Add `qtwayland`
+Date: Mon, 06 Mar 2023 14:57:31 +0000
+Message-ID: <219839.rc1126543828@nixpkgs.nixlore.dev>
+In-Reply-To: <219839.patch.4b23fea83c5f@nixpkgs.nixlore.dev>
+References: <219839@nixpkgs.nixlore.dev> <219839.patch.4b23fea83c5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219841/commits/f8560b606d8bccadce7643de99bbbff3dba2fbae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219839#discussion_r1126543828
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/google-cloud-iot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/games/pokefinder/default.nix b/pkgs/tools/games/pokefinder/default.nix
+> @@ -35,7 +36,7 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ cmake wrapQtAppsHook ];
+>  
+> -  buildInputs = [ qtbase qttools ];
+> +  buildInputs = [ qtbase qttools qtwayland ];
 
-diff --git a/pkgs/development/python-modules/google-cloud-iot/default.nix b/pkgs/development/python-modules/google-cloud-iot/default.nix
-index f3fdc38124aa..2aab21e7e785 100644
---- a/pkgs/development/python-modules/google-cloud-iot/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-iot/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-iot";
--  version = "2.8.1";
-+  version = "2.9.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Rh23HbHv1FVmiZtyofv0bktv7tZWN3IS5jQawzbFfRk=";
-+    hash = "sha256-mr14CDo+M01ZRfNLerFNeikExmIcV0j17zX/Xn8JT80=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+  buildInputs = [ qtbase qttools ]
+    ++ lib.optionals stdenv.isLinux [ qtwayland ];
+```
