@@ -1,49 +1,42 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemd-initrd does not follow symlinks in `init`
-Date: Mon, 06 Mar 2023 00:13:05 +0000
-Message-ID: <219767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdbook: 0.4.26 -> 0.4.28
+Date: Mon, 06 Mar 2023 00:15:17 +0000
+Message-ID: <219768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219767
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219768
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Diff: https://github.com/rust-lang/mdBook/compare/refs/tags/v0.4.26...v0.4.28
 
-The `initrd-nixos-activation` script does not (consistently) follow symlinks in the `init=` parameter, which it uses to locate the system closure to activate.
+Changelog: https://github.com/rust-lang/mdBook/blob/v0.4.28/CHANGELOG.md
 
-This breaks when used with `boot.loader.generationsDir`, which creates a `/boot/default/init` symlink. When the kernel command line has `init=/boot/default/init`, the script looks for `/boot/default/prepare-root`, which does not exist.
+###### Description of changes
 
-~(**Workaround:** generationsDir users can pass `init=/boot/default/system/init` instead.)~ **Update:** That doesn't work either.
+###### Things done
 
-### Steps To Reproduce
-
-1. `boot.initrd.systemd.enable = true`
-2. `boot.loader.generationsDir.enable = true`
-3. Boot with `init=/boot/default/init`
-4. Boot will fail in strange ways, ultimately stemming from `initrd-nixos-activation` not calling `prepare-root`.
-
-### Expected behavior
-
-System should boot successfully when using generationsDir and systemd-initrd together.
-
-### Additional context
-
-Symlink resolution was partially addressed in https://github.com/NixOS/nixpkgs/pull/210505, but only for cases where `prepare-root` is a symlink. Booting also fails if the `init` given is a symlink, or if any part of the path to `init` is an _absolute_ symlink (because filesystems are mounted at `/sysroot`, not `/`).
-
-I took a stab at fixing this in https://github.com/NixOS/nixpkgs/pull/209964/commits/eebf78ca20e20008c0cb60fa2461a1071d0b572d (https://github.com/NixOS/nixpkgs/pull/209964), but it does not handle absolute symlinks correctly. Since generationsDir creates absolute symlinks to `/boot`, this fix alone does not fix compatibility. (https://github.com/NixOS/nixpkgs/pull/198728 changes those symlinks to relative, and together the PRs fix the compatibility issue.)
-
-Ideally, the script should follow symlinks in any part of the `init=` param, even if they cross filesystems. One option is to resolve the links inside the chroot. I couldn't figure out a clean way to make this work. (Can we trust that `/sysroot/nix` will have the `realpath` we're looking for? We can't use `/run/current-system` because we're still trying to establish which system that is.)
-
-Another option is to somehow [resolve symlinks relative to a given root](https://unix.stackexchange.com/questions/650794/resolving-paths-with-absolute-symlinks-against-a-base-prefix). (At time of writing, this question has no answers.)
-
-### Notify maintainers
-
-_(guessing based on git log):_
-
-@ElvishJerricco @lilyinstarlight @notgne2 @K900
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/219767
+GitHub: https://github.com/NixOS/nixpkgs/pull/219768
+base-commit: c62f50e86d942d868f7fb96f0450ec0f8ba6bc04
