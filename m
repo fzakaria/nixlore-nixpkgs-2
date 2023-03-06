@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "a12l" <a12l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ginkgo: fix darwin tests
-Date: Mon, 06 Mar 2023 13:49:12 +0000
-Message-ID: <219793.merged.1678110552@nixpkgs.nixlore.dev>
-In-Reply-To: <219793@nixpkgs.nixlore.dev>
-References: <219793@nixpkgs.nixlore.dev>
+Subject: Re: [tor-browser] Proxy server refusing connections
+Date: Mon, 06 Mar 2023 13:52:18 +0000
+Message-ID: <219750.c1456174643@nixpkgs.nixlore.dev>
+In-Reply-To: <219750@nixpkgs.nixlore.dev>
+References: <219750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219793
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219750#issuecomment-1456174643
+X-GitHub-Login: a12l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 522313bc68eebbe4ac291eb32322872ff48f61c7.
+> Just to avoid ambiguities, did you set `network.proxy.socks` to `file:///run/user/1000/Tor/socks.socket` (with **socks.socket** file name part)?
+
+That did it! I missed that you should specify the `socks.socket` file in the path.
+
+```console
+$ echo $XDG_SESSION_TYPE
+x11
+```
+I'm using AwesomeWM.
