@@ -1,33 +1,71 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] ocaml-ng.ocamlPackages_4_14_unsafe_string: init
-Date: Mon, 06 Mar 2023 13:43:00 +0000
-Message-ID: <219836.patch.6b52f88815a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] treewide: use ocaml-ng.ocamlPackages_4_14_unsafe_string
+Date: Mon, 06 Mar 2023 13:43:01 +0000
+Message-ID: <219836.patch.da3dacd0e6c3@nixpkgs.nixlore.dev>
 In-Reply-To: <219836@nixpkgs.nixlore.dev>
 References: <219836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219836/commits/6b52f88815a5a539e940fdb191c480aded2a400a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219836/commits/da3dacd0e6c3a2002cf124e9c30f588859aaf1a5
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/ocaml-packages.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/games/weidu/default.nix |  4 +---
+ pkgs/top-level/all-packages.nix    | 12 +++---------
+ 2 files changed, 4 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 967d61aa0a6c..7fb8e255198b 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1692,4 +1692,10 @@ in let inherit (pkgs) callPackage; in rec
-   ocamlPackages_latest = ocamlPackages_5_0;
+diff --git a/pkgs/tools/games/weidu/default.nix b/pkgs/tools/games/weidu/default.nix
+index f63e5d41d3fe..580eea067031 100644
+--- a/pkgs/tools/games/weidu/default.nix
++++ b/pkgs/tools/games/weidu/default.nix
+@@ -12,9 +12,7 @@ let
+   # 1. Needs ocaml >= 4.04 and <= 4.11 (patched against 4.14)
+   # 2. ocaml 4.10 defaults to safe (immutable) strings so we need a version with
+   #    that disabled as weidu is strongly dependent on mutable strings
+-  ocaml' = ocaml-ng.ocamlPackages_4_14.ocaml.override {
+-    unsafeStringSupport = true;
+-  };
++  ocaml' = ocaml-ng.ocamlPackages_4_14_unsafe_string.ocaml;
  
-   ocamlPackages = ocamlPackages_4_14;
-+
-+  # We still have packages that rely on unsafe-string, which is deprecated in OCaml 4.06.0.
-+  # Below are aliases for porting them to the latest versions of the OCaml 4 series.
-+  ocamlPackages_4_14_unsafe_string = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.14.nix {
-+    unsafeStringSupport = true;
-+  });
- }
+ in
+ stdenv.mkDerivation rec {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5d7fa20a7195..d86808acf5d9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20193,9 +20193,7 @@ with pkgs;
+   glpk = callPackage ../development/libraries/glpk { };
+ 
+   glsurf = callPackage ../applications/science/math/glsurf {
+-    ocamlPackages = ocaml-ng.mkOcamlPackages (ocaml-ng.ocamlPackages_4_14.ocaml.override {
+-      unsafeStringSupport = true;
+-    });
++    ocamlPackages = ocaml-ng.ocamlPackages_4_14_unsafe_string;
+   };
+ 
+   glui = callPackage ../development/libraries/glui {};
+@@ -31564,9 +31562,7 @@ with pkgs;
+   mjpg-streamer = callPackage ../applications/video/mjpg-streamer { };
+ 
+   mldonkey = callPackage ../applications/networking/p2p/mldonkey {
+-    ocamlPackages = ocaml-ng.mkOcamlPackages (ocaml-ng.ocamlPackages_4_14.ocaml.override {
+-      unsafeStringSupport = true;
+-    });
++    ocamlPackages = ocaml-ng.ocamlPackages_4_14_unsafe_string;
+   };
+ 
+   mlvwm = callPackage ../applications/window-managers/mlvwm { };
+@@ -37104,9 +37100,7 @@ with pkgs;
+   drat-trim = callPackage ../applications/science/logic/drat-trim {};
+ 
+   ekrhyper = callPackage ../applications/science/logic/ekrhyper {
+-    ocaml = ocaml-ng.ocamlPackages_4_14.ocaml.override {
+-      unsafeStringSupport = true;
+-    };
++    ocaml = ocaml-ng.ocamlPackages_4_14_unsafe_string.ocaml;
+   };
+ 
+   eprover = callPackage ../applications/science/logic/eprover { };
