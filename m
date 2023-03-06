@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.screenlogicpy: 0.7.2 -> 0.8.0
-Date: Mon, 06 Mar 2023 11:19:57 +0000
-Message-ID: <219818.c1455949564@nixpkgs.nixlore.dev>
-In-Reply-To: <219818@nixpkgs.nixlore.dev>
-References: <219818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] gitlab: 15.8.3 -> 15.8.4
+Date: Mon, 06 Mar 2023 11:20:31 +0000
+Message-ID: <219806.merged.1678101631@nixpkgs.nixlore.dev>
+In-Reply-To: <219806@nixpkgs.nixlore.dev>
+References: <219806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219818#issuecomment-1455949564
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219806
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 219818` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant-component-tests.screenlogic
-- python310Packages.screenlogicpy
-- python311Packages.screenlogicpy
+Merged into release-22.11 as 934e613c31cf7af0624dcf088b9e2d9b802d0717.
