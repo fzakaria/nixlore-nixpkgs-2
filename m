@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: include fortify-headers before libc includes for musl
-Date: Mon, 06 Mar 2023 17:04:24 +0000
-Message-ID: <219421.rc1126767110@nixpkgs.nixlore.dev>
-In-Reply-To: <219421.patch.95c4a1fe96f2@nixpkgs.nixlore.dev>
-References: <219421@nixpkgs.nixlore.dev> <219421.patch.95c4a1fe96f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regreet: init at unstable-2023-02-27
+Date: Mon, 06 Mar 2023 17:04:39 +0000
+Message-ID: <219252.merged.1678122279@nixpkgs.nixlore.dev>
+In-Reply-To: <219252@nixpkgs.nixlore.dev>
+References: <219252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219421#discussion_r1126767110
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219252
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-> @@ -546,6 +548,7 @@ in
->          ++  [ /*propagated from .dev*/ linuxHeaders
->              binutils gcc gcc.cc gcc.cc.lib gcc.expand-response-params
->            ]
-> +          ++ lib.optionals (localSystem.libc == "musl") [ fortify-headers ]
->            ++ lib.optionals (!localSystem.isx86 || localSystem.libc == "musl")
-
-Can we use ``isMusl`` here?
+Merged into master as 115528bba1078676e5eebbcffcd504bc4f52fcae.
