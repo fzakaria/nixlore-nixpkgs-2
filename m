@@ -1,71 +1,54 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] treewide: use ocaml-ng.ocamlPackages_4_14_unsafe_string
-Date: Mon, 06 Mar 2023 13:43:01 +0000
-Message-ID: <219836.patch.da3dacd0e6c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] leo2: add darwin support
+Date: Mon, 06 Mar 2023 13:43:02 +0000
+Message-ID: <219836.patch.3d70562dfd22@nixpkgs.nixlore.dev>
 In-Reply-To: <219836@nixpkgs.nixlore.dev>
 References: <219836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219836/commits/da3dacd0e6c3a2002cf124e9c30f588859aaf1a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219836/commits/3d70562dfd2253df3c1ae1731af3f8dfba5b88b0
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/games/weidu/default.nix |  4 +---
- pkgs/top-level/all-packages.nix    | 12 +++---------
- 2 files changed, 4 insertions(+), 12 deletions(-)
+ pkgs/applications/science/logic/leo2/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix                  | 2 +-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/games/weidu/default.nix b/pkgs/tools/games/weidu/default.nix
-index f63e5d41d3fe..580eea067031 100644
---- a/pkgs/tools/games/weidu/default.nix
-+++ b/pkgs/tools/games/weidu/default.nix
-@@ -12,9 +12,7 @@ let
-   # 1. Needs ocaml >= 4.04 and <= 4.11 (patched against 4.14)
-   # 2. ocaml 4.10 defaults to safe (immutable) strings so we need a version with
-   #    that disabled as weidu is strongly dependent on mutable strings
--  ocaml' = ocaml-ng.ocamlPackages_4_14.ocaml.override {
--    unsafeStringSupport = true;
--  };
-+  ocaml' = ocaml-ng.ocamlPackages_4_14_unsafe_string.ocaml;
+diff --git a/pkgs/applications/science/logic/leo2/default.nix b/pkgs/applications/science/logic/leo2/default.nix
+index 4087763aa0c5..a72444adbba0 100644
+--- a/pkgs/applications/science/logic/leo2/default.nix
++++ b/pkgs/applications/science/logic/leo2/default.nix
+@@ -31,6 +31,8 @@ stdenv.mkDerivation rec {
  
- in
- stdenv.mkDerivation rec {
+   buildFlags = [ "opt" ];
+ 
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-reserved-user-defined-literal";
++
+   preInstall = "mkdir -p $out/bin";
+ 
+   postInstall = ''
+@@ -44,7 +46,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "A high-performance typed higher order prover";
+     maintainers = [ maintainers.raskin ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     license = licenses.bsd3;
+     homepage = "http://www.leoprover.org/";
+   };
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5d7fa20a7195..d86808acf5d9 100644
+index d86808acf5d9..5ea14dcd365c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20193,9 +20193,7 @@ with pkgs;
-   glpk = callPackage ../development/libraries/glpk { };
+@@ -37168,7 +37168,7 @@ with pkgs;
+   mathlibtools = with python3Packages; toPythonApplication mathlibtools;
  
-   glsurf = callPackage ../applications/science/math/glsurf {
--    ocamlPackages = ocaml-ng.mkOcamlPackages (ocaml-ng.ocamlPackages_4_14.ocaml.override {
--      unsafeStringSupport = true;
--    });
-+    ocamlPackages = ocaml-ng.ocamlPackages_4_14_unsafe_string;
-   };
+   leo2 = callPackage ../applications/science/logic/leo2
+-    { inherit (ocaml-ng.ocamlPackages_4_05) ocaml camlp4; };
++    { inherit (ocaml-ng.ocamlPackages_4_14_unsafe_string) ocaml camlp4; };
  
-   glui = callPackage ../development/libraries/glui {};
-@@ -31564,9 +31562,7 @@ with pkgs;
-   mjpg-streamer = callPackage ../applications/video/mjpg-streamer { };
+   leo3-bin = callPackage ../applications/science/logic/leo3/binary.nix {};
  
-   mldonkey = callPackage ../applications/networking/p2p/mldonkey {
--    ocamlPackages = ocaml-ng.mkOcamlPackages (ocaml-ng.ocamlPackages_4_14.ocaml.override {
--      unsafeStringSupport = true;
--    });
-+    ocamlPackages = ocaml-ng.ocamlPackages_4_14_unsafe_string;
-   };
- 
-   mlvwm = callPackage ../applications/window-managers/mlvwm { };
-@@ -37104,9 +37100,7 @@ with pkgs;
-   drat-trim = callPackage ../applications/science/logic/drat-trim {};
- 
-   ekrhyper = callPackage ../applications/science/logic/ekrhyper {
--    ocaml = ocaml-ng.ocamlPackages_4_14.ocaml.override {
--      unsafeStringSupport = true;
--    };
-+    ocaml = ocaml-ng.ocamlPackages_4_14_unsafe_string.ocaml;
-   };
- 
-   eprover = callPackage ../applications/science/logic/eprover { };
