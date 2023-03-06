@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rnote: 0.5.14 -> 0.5.16
-Date: Mon, 06 Mar 2023 03:20:07 +0000
-Message-ID: <219531.merged.1678072807@nixpkgs.nixlore.dev>
-In-Reply-To: <219531@nixpkgs.nixlore.dev>
-References: <219531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.sedlex: 3.0 -> 3.1
+Date: Mon, 06 Mar 2023 06:11:33 +0000
+Message-ID: <219449.merged.1678083093@nixpkgs.nixlore.dev>
+In-Reply-To: <219449@nixpkgs.nixlore.dev>
+References: <219449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219531
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219449
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6d742cf89e417cef066a30284a1e94ac44aeb9d.
+Merged into master as 684306b246d05168e42425a3610df7e2c4d51fcd.
