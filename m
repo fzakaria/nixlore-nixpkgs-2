@@ -1,25 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: electron_22 -> electron_23
-Date: Mon, 06 Mar 2023 11:33:29 +0000
-Message-ID: <219823.c1455967636@nixpkgs.nixlore.dev>
-In-Reply-To: <219823@nixpkgs.nixlore.dev>
-References: <219823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] element-desktop: bump electron to 22.x
+Date: Mon, 06 Mar 2023 11:49:47 +0000
+Message-ID: <219824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219823#issuecomment-1455967636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219824
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-22.11`, triggered by a label in #214055.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-219823-to-release-22.11 origin/release-22.11
-cd .worktree/backport-219823-to-release-22.11
-git checkout -b backport-219823-to-release-22.11
-ancref=$(git merge-base bebc55113c2b68611ddebc7236779a1635ece703 6a0f4ed9f49415c74237560d906e3c52f3509bb8)
-git cherry-pick -x $ancref..6a0f4ed9f49415c74237560d906e3c52f3509bb8
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219824
+base-commit: 934e613c31cf7af0624dcf088b9e2d9b802d0717
