@@ -1,15 +1,18 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rPackages: sparklyr environment variables
-Date: Mon, 06 Mar 2023 11:08:35 +0000
-Message-ID: <219439.c1455930586@nixpkgs.nixlore.dev>
-In-Reply-To: <219439@nixpkgs.nixlore.dev>
-References: <219439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.11.23 -> 1.11.24
+Date: Mon, 06 Mar 2023 11:08:59 +0000
+Message-ID: <219478.c1455931178@nixpkgs.nixlore.dev>
+In-Reply-To: <219478@nixpkgs.nixlore.dev>
+References: <219478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219439#issuecomment-1455930586
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219478#issuecomment-1455931178
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 219439` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Meh, only looked at the changelog where they usually document that :facepalm: 
+Sorry, will file a follow-up in a minute!
+
+EDIT: #219823
