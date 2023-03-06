@@ -1,15 +1,17 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.kornia: init at 0.6.7
-Date: Mon, 06 Mar 2023 16:55:47 +0000
-Message-ID: <193229.closed.1678121747@nixpkgs.nixlore.dev>
-In-Reply-To: <193229@nixpkgs.nixlore.dev>
-References: <193229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nimbus: init at 23.2.0
+Date: Mon, 06 Mar 2023 17:07:03 +0000
+Message-ID: <193216.c1456539488@nixpkgs.nixlore.dev>
+In-Reply-To: <193216@nixpkgs.nixlore.dev>
+References: <193216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193229
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216#issuecomment-1456539488
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1910
