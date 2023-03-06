@@ -1,25 +1,30 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: include fortify-headers before libc includes for musl
-Date: Mon, 06 Mar 2023 22:38:31 +0000
-Message-ID: <219421.rc1127114355@nixpkgs.nixlore.dev>
-In-Reply-To: <219421.rc1125703368@nixpkgs.nixlore.dev>
-References: <219421@nixpkgs.nixlore.dev> <219421.rc1125703368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rPackages: sparklyr environment variables
+Date: Mon, 06 Mar 2023 22:53:51 +0000
+Message-ID: <219439.rc1127134060@nixpkgs.nixlore.dev>
+In-Reply-To: <219439.patch.7939447527bf@nixpkgs.nixlore.dev>
+References: <219439@nixpkgs.nixlore.dev> <219439.patch.7939447527bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219421#discussion_r1127114355
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219439#discussion_r1127134060
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -347,6 +355,8 @@ stdenv.mkDerivation {
->        touch "$out/nix-support/libc-cflags"
->        touch "$out/nix-support/libc-ldflags"
->        echo "-B${libc_lib}${libc.libdir or "/lib/"}" >> $out/nix-support/libc-crt1-cflags
-> +    '' + optionalString includeFortifyHeaders' ''
-> +      echo "-isystem ${fortify-headers}/include" >> $out/nix-support/libc-cflags
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -1275,6 +1275,17 @@ let
+> [...]
+> +    sparklyr = old.sparklyr.overrideAttrs (attrs: {
+> +      # Pyspark's spark is full featured and better maintained than pkgs.spark
+> +      preConfigure = ''
+> +        substituteInPlace R/zzz.R \
+> +          --replace ".onLoad <- function(...) {" \
+> +            ".onLoad <- function(...) {
+> +          Sys.setenv(\"SPARK_HOME\" = Sys.getenv(\"SPARK_HOME\", unset = \"${pkgs.python3Packages.pyspark}/lib/${pkgs.python3Packages.python.libPrefix}/site-packages/pyspark\"))
+> +          Sys.setenv(\"JAVA_HOME\" = Sys.getenv(\"JAVA_HOME\", unset = \"${pkgs.openjdk}\"))"
 
-`ignoring duplicate directory "/nix/store/pd1dj9hbndmhndv34yffnr3m7dy4503p-musl-1.2.3-dev/include"` might be a hint.
-
-I suspect it comes from default `gcc`'s embedded path set by `--with-native-system-header-dir=`. I've been meaning to remove that from default search paths as well, but did not come up yet with a clean way to do it yet :(
+```suggestion
+          Sys.setenv(\"JAVA_HOME\" = Sys.getenv(\"JAVA_HOME\", unset = \"${pkgs.jdk}\"))"
+```
+Sorry for not noticing this earlier, this is more general if openjdk is not specifically required.
