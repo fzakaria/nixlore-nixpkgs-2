@@ -1,15 +1,183 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libadwaita: 1.2.2 -> 1.2.3
-Date: Mon, 06 Mar 2023 16:40:51 +0000
-Message-ID: <219532.c1456487870@nixpkgs.nixlore.dev>
+Date: Mon, 06 Mar 2023 16:41:43 +0000
+Message-ID: <219532.c1456489832@nixpkgs.nixlore.dev>
 In-Reply-To: <219532@nixpkgs.nixlore.dev>
 References: <219532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219532#issuecomment-1456487870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219532#issuecomment-1456489832
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Must have been some problem with my remote builder.
+Result of `nixpkgs-review pr 219532` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- gnome.gnome-todo
+- pantheon.file-roller
+
+  1 package failed to build:
+
+- gnomeExtensions.easyScreenCast
+
+  156 packages built:
+
+- adapta-gtk-theme
+- amberol
+- ashpd-demo
+- authenticator
+- bada-bib
+- banking
+- baobab (gnome.baobab)
+- blackbox-terminal
+- blanket
+- bottles
+- bottles-unwrapped
+- cambalache
+- cavalier
+- celluloid
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.nemo-fileroller
+- cinnamon.nemo-with-extensions
+- citations
+- clapper
+- contrast
+- d-spy
+- deja-dup
+- denaro
+- dialect
+- dino
+- dippi
+- dropbox-cli
+- dynamic-wallpaper
+- eartag
+- easyeffects
+- eiciel
+- emblem
+- emulsion-palette
+- endeavour
+- eyedropper
+- flare-signal
+- fractal-next
+- fragments
+- furtherance
+- giara
+- gnome-browser-connector
+- gnome-builder
+- gnome-console
+- gnome-decoder
+- gnome-extension-manager
+- gnome-firmware
+- gnome-frog
+- gnome-obfuscate
+- gnome-secrets
+- gnome-solanum
+- gnome-text-editor
+- gnome-tour
+- gnome.file-roller
+- gnome.ghex
+- gnome.gnome-bluetooth
+- gnome.gnome-calculator
+- gnome.gnome-calendar
+- gnome.gnome-characters
+- gnome.gnome-chess
+- gnome.gnome-clocks
+- gnome.gnome-contacts
+- gnome.gnome-control-center
+- gnome.gnome-flashback
+- gnome.gnome-font-viewer
+- gnome.gnome-initial-setup
+- gnome.gnome-logs
+- gnome.gnome-maps
+- gnome.gnome-music
+- gnome.gnome-session
+- gnome.gnome-shell
+- gnome.gnome-software
+- gnome.gnome-sound-recorder
+- gnome.gnome-terminal
+- gnome.gnome-tweaks
+- gnome.gnome-weather
+- gnome.gpaste
+- gnome.mutter
+- gnome.mutter42 (pantheon.mutter)
+- gnome.nautilus
+- gnome.nautilus-python
+- gnome.nixos-gsettings-overrides
+- gnome.polari
+- gnomeExtensions.gsconnect
+- gnomeExtensions.system-monitor
+- headlines
+- icon-library
+- iotas
+- junction
+- karlender
+- khronos
+- kooha
+- libadwaita
+- libpanel
+- lxi-tools-gui
+- malcontent-ui
+- metadata-cleaner
+- mojave-gtk-theme
+- monitor
+- mousai
+- nautilus-open-any-terminal
+- netease-cloud-music-gtk
+- newsflash
+- notejot
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-onboarding
+- pantheon.elementary-session-settings
+- pantheon.file-roller-contract
+- pantheon.gala
+- pantheon.switchboard-plug-a11y
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-session
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-with-indicators
+- paper-note
+- phoc
+- phosh
+- phosh-mobile-settings
+- pika-backup
+- pods
+- raider
+- rnote
+- shortwave
+- spot
+- symbolic-preview
+- sysprof
+- tagger
+- tangram
+- text-engine
+- textpieces
+- vala-language-server
+- video-trimmer
+- vimix-gtk-themes
+- warp
+- watchmate
+- whatip
+- whitesur-gtk-theme
+- wingpanel-indicator-ayatana
+- wordbook
+- xdg-desktop-portal-gnome
+- zrythm
