@@ -1,65 +1,40 @@
-From: "mzabani" <mzabani@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Segmentation fault running Android emulator provided by androidenv.composeAndroidPackages
-Date: Mon, 06 Mar 2023 23:44:10 +0000
-Message-ID: <219745.c1457224656@nixpkgs.nixlore.dev>
-In-Reply-To: <219745@nixpkgs.nixlore.dev>
-References: <219745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] torq: 0.18.17 -> 0.18.19
+Date: Mon, 06 Mar 2023 23:45:51 +0000
+Message-ID: <219903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219745#issuecomment-1457224656
-X-GitHub-Login: mzabani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219903
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick answer! I also have `CC=gcc` in my environment.
+###### Description of changes
 
-One thing I noticed different in the outputs of our runs is mine has the following line:
+Package update, fixes first-time install https://github.com/lncapital/torq/releases/tag/v0.18.19
 
-```
-INFO    | Info: Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway. ((null):0, (null))
-```
+###### Things done
 
-I tried setting that environment variable but got a different error (and running the emulator under `nix develop -i` triggers this error as well):
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-$ QT_QPA_PLATFORM=wayland emulator -avd cmdline-created-android
-INFO    | Android emulator version 31.3.14.0 (build_id 9322596) (CL:N/A)
-emulator: INFO: Found systemPath /nix/store/4rajkmxxg1zj6l2gbirqcamv6xhixl79-androidsdk/libexec/android-sdk/system-images/android-33/google_apis_playstore/x86_64/
-INFO    | Duplicate loglines will be removed, if you wish to see each indiviudal line launch with the -log-nofilter flag.
-INFO    | Info: Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway. ((null):0, (null))
-
-INFO    | Warning: Could not find the Qt platform plugin "wayland" in "/nix/store/pqv3rgrv790myywlk8qlcrvf50h7mj3k-emulator-31.3.14/libexec/android-sdk/emulator/lib64/qt/plugins" ((null):0, (null))
-
-Fatal: This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-
-Available platform plugins are: xcb.
- ((null):0, (null))
-INFO    | Fatal: This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-
-Available platform plugins are: xcb.
- ((null):0, (null))
-
-Aborted (core dumped)
-```
-
-Which is strange, since it says it's ignoring XDG_SESSION_TYPE again, but then crashes with a very different error.
-
-Suspecting my graphical stack, I tried using `-no-window`, and indeed it doesn't crash (only last lines pasted):
-
-```
-$ emulator -avd cmdline-created-android -no-window
-...
-...
-INFO    | setDisplayConfigs w 320 h 640 dpiX 160 dpiY 160
-INFO    | boot completed
-INFO    | boot time 19692 ms
-INFO    | Increasing screen off timeout, logcat buffer size to 2M.
-INFO    | Revoking microphone permissions for Google App.
-```
-
-So it seems it might be Wayland + my GPU/driver?
-
-Oh, before I finish this, I discovered a new option and tried it, and it worked! It's `emulator -avd cmdline-created-android -gpu swiftshader_indirect`.
-
-I wonder if we should dismiss all of this as a non-supported LLVM thing in my driver/graphical stack or not? Or if at least `nix develop -i` should've worked?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219903
+base-commit: 33c9fd85e52f925e05f4a6bd69811f97e5ccdc15
