@@ -1,17 +1,15 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfce4-wavelan-plugin: init at 0.6.3
-Date: Mon, 06 Mar 2023 09:00:33 +0000
-Message-ID: <219639.r1325762871@nixpkgs.nixlore.dev>
-In-Reply-To: <219639@nixpkgs.nixlore.dev>
-References: <219639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfortivpn: 1.19.0 -> 1.20.1
+Date: Mon, 06 Mar 2023 09:00:47 +0000
+Message-ID: <219748.merged.1678093247@nixpkgs.nixlore.dev>
+In-Reply-To: <219748@nixpkgs.nixlore.dev>
+References: <219748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219639#pullrequestreview-1325762871
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219748
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>
+Merged into master as 4f7c3679d329dd8474f82002fc968d957029a14d.
