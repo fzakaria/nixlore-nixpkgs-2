@@ -1,37 +1,17 @@
-From: "deftdawg" <deftdawg@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_swt:_4.5=E2=86=92_4.33?=
-Date: Mon, 06 Mar 2023 00:42:57 +0000
-Message-ID: <219771@nixpkgs.nixlore.dev>
+Subject: nixos-generate-config should not create fileSystems entries for non-legacy ZFS mounts, unless needed by initrd
+Date: Mon, 06 Mar 2023 00:49:04 +0000
+Message-ID: <219772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219771
-X-GitHub-Login: deftdawg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219772
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: swt
-- Latest released version: 4.33
-
-- Current version on the unstable channel: 4.5
-- Current version on the stable/release channel: 4.5
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-Link to upstream download page: https://download.eclipse.org/eclipse/downloads/index.html#Latest_Release
-
-**Notify maintainers**
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
-The swt package (which dates from 2015) no longer works with Gtk2 shipped in NixPkgs as it 21 point releases behind being current:
-```
-***WARNING: GTK+ version too new (major mismatch)
-***WARNING: SWT requires GTK 2.18.0
-***WARNING: Detected: 2.24.33
-```
+### Describe the bug
+ZFS will mount stage 2 file systems itself if they have a non-legacy mountpoint. If the `mountpoint` property is out of sync with a mountpoint in `/etc/fstab`, systemd will fail to mount the dataset, consider the out-of-sync mount unit failed, and the boot will enter emergency mode.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/219771
+GitHub: https://github.com/NixOS/nixpkgs/issues/219772
