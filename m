@@ -1,66 +1,43 @@
-From: "figsoda" <figsoda@pm.me>
+From: "raymens" <raymens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-auditable: 0.6.0 -> 0.6.1
-Date: Mon, 06 Mar 2023 23:20:07 +0000
-Message-ID: <219901.patch.4a3699c08b51@nixpkgs.nixlore.dev>
-In-Reply-To: <219901@nixpkgs.nixlore.dev>
-References: <219901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains-clion/rider-eap: init at 2023.1-EAP7
+Date: Mon, 06 Mar 2023 23:30:28 +0000
+Message-ID: <219902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219901/commits/4a3699c08b5184eaf6576e3de105e66d68fcd252
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219902
+X-GitHub-Login: raymens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rust-secure-code/cargo-auditable/compare/v0.6.0...v0.6.1
+###### Description of changes
 
-Changelog: https://github.com/rust-secure-code/cargo-auditable/blob/v0.6.1/cargo-auditable/CHANGELOG.md
+Init some of the jetbrains editors with their corresponding EAP (early access program) version.
+For now I've added and run:
+- Clion
+- Rider
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../compilers/rust/cargo-auditable.nix        | 21 +++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/compilers/rust/cargo-auditable.nix b/pkgs/development/compilers/rust/cargo-auditable.nix
-index 1c621276021a..1745ae266c28 100644
---- a/pkgs/development/compilers/rust/cargo-auditable.nix
-+++ b/pkgs/development/compilers/rust/cargo-auditable.nix
-@@ -1,18 +1,23 @@
--{ lib, fetchFromGitHub, makeRustPlatform, rustc, cargo }:
-+{ lib, fetchFromGitHub, makeRustPlatform, rustc, cargo, installShellFiles }:
- 
- let
-   args = rec {
-     pname = "cargo-auditable";
--    version = "0.6.0";
-+    version = "0.6.1";
- 
-     src = fetchFromGitHub {
-       owner = "rust-secure-code";
-       repo = pname;
-       rev = "v${version}";
--      sha256 = "sha256-mSiEC+9QtRjWmywJnGgUqp+q8fhY0qUYrgjrAVaY114=";
-+      sha256 = "sha256-MKMPLv8jeST0l4tq+MMPC18qfZMmBixdj6Ng19YKepU=";
-     };
- 
--    cargoSha256 = "sha256-Wz5My/QxPpZVsPBUe3KHT3ttD6CTU8NCY8rhFEC+UlA=";
-+    cargoSha256 = "sha256-6/f7pNaTL+U6bI6jMakU/lfwYYxN/EM3WkKZcydsyLk=";
-+
-+    # Cargo.lock is outdated
-+    preConfigure = ''
-+      cargo update --offline
-+    '';
- 
-     meta = with lib; {
-       description = "A tool to make production Rust binaries auditable";
-@@ -37,4 +42,12 @@ in
- 
- rustPlatform.buildRustPackage.override { cargo-auditable = bootstrap; } (args // {
-   auditable = true; # TODO: remove when this is the default
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  postInstall = ''
-+    installManPage cargo-auditable/cargo-auditable.1
-+  '';
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/219902
+base-commit: 33c9fd85e52f925e05f4a6bd69811f97e5ccdc15
