@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {libqalculate, qalculate-gtk, qalculate-qt}: 4.5.1 -> 4.6.0
-Date: Mon, 06 Mar 2023 23:11:37 +0000
-Message-ID: <219838.merged.1678144297@nixpkgs.nixlore.dev>
-In-Reply-To: <219838@nixpkgs.nixlore.dev>
-References: <219838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] youtube-tui: init at 0.7.0
+Date: Mon, 06 Mar 2023 23:17:47 +0000
+Message-ID: <219832.rc1127149221@nixpkgs.nixlore.dev>
+In-Reply-To: <219832.rc1127136735@nixpkgs.nixlore.dev>
+References: <219832@nixpkgs.nixlore.dev> <219832.rc1127136735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219838
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219832#discussion_r1127149221
+X-GitHub-Login: Ruixi-rebirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33c9fd85e52f925e05f4a6bd69811f97e5ccdc15.
+> diff --git a/pkgs/applications/video/youtube-tui/default.nix b/pkgs/applications/video/youtube-tui/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "sha256-Rz13mGqxfCU+6k2Ejvk+ZoaLirDT6VkmAIhvFdNRvuI=";
+> +  };
+> +  cargoHash = "sha256-qcWuh8qaOQBBebdX3D01k5yXZfifbFC+ZP0d6bJeOr0=";
+> +  nativeBuildInputs = [ pkg-config python3 ];
+> +  buildInputs = [ libsixel libxcb openssl ];
+> +
+> +  doCheck = false;
+
+aha,no need to set **doCheck=false**
