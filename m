@@ -1,67 +1,122 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.material-color-utilities: init at 0.1.5
-Date: Mon, 06 Mar 2023 03:19:59 +0000
-Message-ID: <219792.patch.2ddd3e3b9f78@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gradience: init at 0.4.1
+Date: Mon, 06 Mar 2023 03:20:00 +0000
+Message-ID: <219792.patch.d8a9138b172f@nixpkgs.nixlore.dev>
 In-Reply-To: <219792@nixpkgs.nixlore.dev>
 References: <219792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219792/commits/2ddd3e3b9f7834afb8644147a20a231c226d0922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219792/commits/d8a9138b172fb5735ae2d32d90933f2f88b7cffa
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../material-color-utilities/default.nix      | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/material-color-utilities/default.nix
+ pkgs/applications/misc/gradience/default.nix | 83 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 85 insertions(+)
+ create mode 100644 pkgs/applications/misc/gradience/default.nix
 
-diff --git a/pkgs/development/python-modules/material-color-utilities/default.nix b/pkgs/development/python-modules/material-color-utilities/default.nix
+diff --git a/pkgs/applications/misc/gradience/default.nix b/pkgs/applications/misc/gradience/default.nix
 new file mode 100644
-index 000000000000..52e873570b92
+index 000000000000..7577cf97defc
 --- /dev/null
-+++ b/pkgs/development/python-modules/material-color-utilities/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/applications/misc/gradience/default.nix
+@@ -0,0 +1,83 @@
 +{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, poetry-core
-+, pillow
-+, regex
++, fetchFromGitHub
++, python3Packages
++, wrapGAppsHook
++, blueprint-compiler
++, desktop-file-utils
++, gobject-introspection
++, libadwaita
++, libsoup_3
++, libportal-gtk4
++, meson
++, ninja
++, pkg-config
++, sassc
 +,
 +}:
-+buildPythonPackage rec {
-+  pname = "material-color-utilities";
-+  version = "0.1.5";
++let
++  pythonDeps = with python3Packages; [
++    pygobject3
++    anyascii
++    cssutils
++    jinja2
++    lxml
++    material-color-utilities
++    pillow
++    pluggy
++    regex
++    svglib
++    Yapsy
++  ];
++in
++python3Packages.buildPythonApplication rec {
++  pname = "gradience";
++  version = "0.4.1";
++  format = "other";
 +
-+  src = fetchPypi {
-+    pname = "${pname}-python";
-+    inherit version;
-+    sha256 = "sha256-PG8C585wWViFRHve83z3b9NijHyV+iGY2BdMJpyVH64=";
++  src = fetchFromGitHub {
++    owner = "GradienceTeam";
++    repo = "Gradience";
++    rev = version;
++    sha256 = "sha256-xR3wPU0ax9U4995GckC8UGJqrUErd+jS5z3D/jWCdXQ=";
 +  };
 +
-+  buildInputs = [ poetry-core ];
-+  propagatedBuildInputs = [ pillow regex ];
++  nativeBuildInputs =
++    [
++      meson
++      ninja
++      blueprint-compiler
++      desktop-file-utils
++      gobject-introspection
++      libsoup_3
++      pkg-config
++      sassc
++      wrapGAppsHook
++    ]
++    ++ pythonDeps;
++
++  buildInputs = [
++    libadwaita
++    libportal-gtk4
++    libsoup_3
++  ];
++
++  pythonPath = pythonDeps;
++
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
++  postFixup = ''
++    wrapPythonProgramsIn "$out/bin" "$out/lib $pythonPath"
++  '';
 +
 +  meta = with lib; {
-+    description = "Python port of material-color-utilities used for Material You colors";
-+    license = licenses.asl20;
++    description = "A tool for customizing Libadwaita applications and the adw-gtk3 theme.";
++    homepage = "https://gradienceteam.github.io/";
++    license = licenses.gpl3;
 +    maintainers = with maintainers; [ getchoo ];
-+    platforms = platforms.all;
++    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 21e75c132962..09bf55417881 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5793,6 +5793,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5c5bedadba5e..3be06c919587 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -805,6 +805,8 @@ with pkgs;
  
-   matchpy = callPackage ../development/python-modules/matchpy { };
+   gomi = callPackage ../tools/misc/gomi { };
  
-+  material-color-utilities = callPackage ../development/python-modules/material-color-utilities { };
++  gradience = callPackage ../applications/misc/gradience { };
 +
-   mathlibtools = callPackage ../development/python-modules/mathlibtools { };
+   graph-easy = callPackage ../tools/graphics/graph-easy { };
  
-   matlink-gpapi = callPackage ../development/python-modules/matlink-gpapi { };
+   mangal = callPackage ../applications/misc/mangal { };
