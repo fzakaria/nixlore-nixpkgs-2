@@ -1,38 +1,53 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mnemosyne: fix build on darwin
-Date: Mon, 06 Mar 2023 12:54:59 +0000
-Message-ID: <219833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mnemosyne: fix build on darwin
+Date: Mon, 06 Mar 2023 12:55:00 +0000
+Message-ID: <219833.patch.4056bd515fcf@nixpkgs.nixlore.dev>
+In-Reply-To: <219833@nixpkgs.nixlore.dev>
+References: <219833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219833/commits/4056bd515fcf848a63c3e009c078f51f06b1cd07
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219833
-base-commit: acddb9f5fbc2159eeae36929b3f013da20628a29
+ pkgs/games/mnemosyne/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/games/mnemosyne/default.nix b/pkgs/games/mnemosyne/default.nix
+index 4a92b8c1014a..33392d6ca05d 100644
+--- a/pkgs/games/mnemosyne/default.nix
++++ b/pkgs/games/mnemosyne/default.nix
+@@ -1,5 +1,7 @@
+-{ fetchurl
++{ lib
++, stdenv
+ , python
++, fetchurl
+ , anki
+ }:
+ 
+@@ -29,18 +31,16 @@ python.pkgs.buildPythonApplication rec {
+   ];
+ 
+   prePatch = ''
+-    substituteInPlace setup.py --replace /usr $out
+-    find . -type f -exec grep -H sys.exec_prefix {} ';' | cut -d: -f1 | xargs sed -i s,sys.exec_prefix,\"$out\",
++    substituteInPlace setup.py \
++      --replace '("", ["/usr/local/bin/mplayer"])' ""
+   '';
+ 
+-  # No tests/ directrory in tarball
++  # No tests/ directory in tarball
+   doCheck = false;
+ 
+   postInstall = ''
+     mkdir -p $out/share/applications
+-    mv $out/${python.sitePackages}/$out/share/locale $out/share
+     mv mnemosyne.desktop $out/share/applications
+-    rm -r $out/${python.sitePackages}/nix
+   '';
+ 
+   dontWrapQtApps = true;
