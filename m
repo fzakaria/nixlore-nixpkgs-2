@@ -1,92 +1,42 @@
-From: "Aaron Bieber" <aaron@bolddaemon.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] step-kms-plugin: init at 0.7.0
+Subject: [PATCH 0/1] cargo-auditable: 0.6.0 -> 0.6.1
 Date: Mon, 06 Mar 2023 23:20:06 +0000
-Message-ID: <219900.patch.a259a28151bc@nixpkgs.nixlore.dev>
-In-Reply-To: <219900@nixpkgs.nixlore.dev>
-References: <219900@nixpkgs.nixlore.dev>
+Message-ID: <219901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219900/commits/a259a28151bc4f8036ad8f63fa36b1c8da485c62
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219901
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../security/step-kms-plugin/default.nix      | 53 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/tools/security/step-kms-plugin/default.nix
+Diff: https://github.com/rust-secure-code/cargo-auditable/compare/v0.6.0...v0.6.1
 
-diff --git a/pkgs/tools/security/step-kms-plugin/default.nix b/pkgs/tools/security/step-kms-plugin/default.nix
-new file mode 100644
-index 000000000000..eacfea39bd76
---- /dev/null
-+++ b/pkgs/tools/security/step-kms-plugin/default.nix
-@@ -0,0 +1,53 @@
-+{ stdenv
-+, lib
-+, buildGoModule
-+, fetchFromGitHub
-+, pkg-config
-+, pcsclite
-+, softhsm
-+, opensc
-+, yubihsm-shell
-+, writeScriptBin }:
-+
-+buildGoModule rec {
-+  pname = "step-kms-plugin";
-+  version = "0.7.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "smallstep";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-5oMkR997ZbPpOqazpyxEvLKbak7THAu855FC6a/Tr+4=";
-+  };
-+
-+  vendorHash = "sha256-Zd2rZez5vP9uL5dolGHO8FR0ARoYP78amcakK/lKtdc=";
-+
-+  proxyVendor = true;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    opensc
-+    pcsclite
-+    softhsm
-+    yubihsm-shell
-+  ];
-+
-+  ldflags = [
-+    "-w"
-+    "-s"
-+    "-X github.com/smallstep/step-kms-plugin/cmd.Version=${version}"
-+  ];
-+
-+  meta = with lib; {
-+    description = "step plugin to manage keys and certificates on cloud KMSs and HSMs";
-+    homepage = "https://smallstep.com/cli/";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ qbit ];
-+    mainProgram = "step-kms-plugin";
-+    # can't find pcsclite header files
-+    broken = stdenv.isDarwin;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d24ae3dfb64..d37424502e1d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5601,6 +5601,8 @@ with pkgs;
- 
-   step-cli = callPackage ../tools/security/step-cli { };
- 
-+  step-kms-plugin = callPackage ../tools/security/step-kms-plugin { };
-+
-   string-machine = callPackage ../applications/audio/string-machine { };
- 
-   stripe-cli = callPackage ../tools/admin/stripe-cli {
+Changelog: https://github.com/rust-secure-code/cargo-auditable/blob/v0.6.1/cargo-auditable/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s) (`cargo-auditable` and `fd` on master)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219901
+base-commit: e7d2f87d54d471348c6e4ea14da1dbeef756cff5
