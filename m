@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doppler: 3.55.0 -> 3.56.0
-Date: Mon, 06 Mar 2023 20:30:20 +0000
-Message-ID: <219877.patch.67b2ca1b16f1@nixpkgs.nixlore.dev>
-In-Reply-To: <219877@nixpkgs.nixlore.dev>
-References: <219877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpi-imager: 1.7.3 -> 1.7.4
+Date: Mon, 06 Mar 2023 20:30:36 +0000
+Message-ID: <219732.merged.1678134636@nixpkgs.nixlore.dev>
+In-Reply-To: <219732@nixpkgs.nixlore.dev>
+References: <219732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219877/commits/67b2ca1b16f1c0d377cc3f71cf9022973cd5b13f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219732
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/doppler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/doppler/default.nix b/pkgs/tools/security/doppler/default.nix
-index c6b5581a334f..1141b9d3ccdb 100644
---- a/pkgs/tools/security/doppler/default.nix
-+++ b/pkgs/tools/security/doppler/default.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "doppler";
--  version = "3.55.0";
-+  version = "3.56.0";
- 
-   src = fetchFromGitHub {
-     owner = "dopplerhq";
-     repo = "cli";
-     rev = version;
--    sha256 = "sha256-Gbf82zOyVr66ZKS7JJ8esiF8RzDG3KkzQah5wdPfeoY=";
-+    sha256 = "sha256-jYPcuSX+p+T95o1vNIPIL0k+wpN9+JkZkztOnOvXoEQ=";
-   };
- 
-   vendorHash = "sha256-TwcEH+LD0E/JcptMCYb3UycO3HhZX3igzSlBW4hS784=";
+Merged into master as fe52fd19bb6c0b1e85044fa9c3df1e5d9500889b.
