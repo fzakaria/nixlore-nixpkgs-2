@@ -1,44 +1,20 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-workspace: 1.1.0 -> 1.2.1
-Date: Mon, 06 Mar 2023 18:10:58 +0000
-Message-ID: <219861.patch.df70514c9732@nixpkgs.nixlore.dev>
-In-Reply-To: <219861@nixpkgs.nixlore.dev>
-References: <219861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aliyun-python-sdk-iot: 8.51.0 -> 8.52.0
+Date: Mon, 06 Mar 2023 18:17:47 +0000
+Message-ID: <219856.c1456703129@nixpkgs.nixlore.dev>
+In-Reply-To: <219856@nixpkgs.nixlore.dev>
+References: <219856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219861/commits/df70514c973227bf1be0b758ecec7a743e0cd0c8
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219856#issuecomment-1456703129
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/orf/git-workspace/releases/tag/v1.2.1
-https://github.com/orf/git-workspace/compare/v1.1.0...v1.2.1
----
- .../version-management/git-workspace/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 219856` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/version-management/git-workspace/default.nix b/pkgs/applications/version-management/git-workspace/default.nix
-index 6ccfafeb70ee..e225d5b55ceb 100644
---- a/pkgs/applications/version-management/git-workspace/default.nix
-+++ b/pkgs/applications/version-management/git-workspace/default.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "git-workspace";
--  version = "1.1.0";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "orf";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-rCy6+cjjFgcMqYn48Gfw+tTIMmsTD9lz8h14EfXWatI=";
-+    sha256 = "sha256-Ppb42u31/iJd743vKX+5RdI7aITsWg9Jg0Aheguep5s=";
-   };
- 
--  cargoSha256 = "sha256-aO9DYD20KQL2cLWy3uIQLJ1oR4PHNbgZLYi/Y8O6UHk=";
-+  cargoSha256 = "sha256-O0wyNdgY1meEBJh/tEHxwzjNQdzxbKn5Ji+gdd146vQ=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+  2 packages built:
+
+- python310Packages.aliyun-python-sdk-iot
+- python311Packages.aliyun-python-sdk-iot
