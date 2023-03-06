@@ -1,15 +1,27 @@
-From: "RyanGibb" <RyanGibb@users.noreply.github.com>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4: No HDMI console output after upgrade from 21.11 ceaca998029
-Date: Fri, 03 Mar 2023 14:09:09 +0000
-Message-ID: <179701.c1453587093@nixpkgs.nixlore.dev>
-In-Reply-To: <179701@nixpkgs.nixlore.dev>
-References: <179701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/system/boot/luksroot.nix: fallback on invalid keyfile
+Date: Mon, 06 Mar 2023 13:39:16 +0000
+Message-ID: <179836.rc1126426866@nixpkgs.nixlore.dev>
+In-Reply-To: <179836.rc1087032929@nixpkgs.nixlore.dev>
+References: <179836@nixpkgs.nixlore.dev> <179836.rc1087032929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179701#issuecomment-1453587093
-X-GitHub-Login: RyanGibb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179836#discussion_r1126426866
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're welcome! Glad I could help :)
+> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+> @@ -206,19 +206,18 @@ let
+> [...]
+> -            echo " - failing back to interactive password prompt"
+> -            do_open_passphrase
+>          fi
+> -        '' else ''
+> -        do_open_passphrase
+> +        echo " - failing back to interactive password prompt"
+>          ''}
+> +        do_open_passphrase
+
+@SuperSandro2000 are you ok with this explanation?
