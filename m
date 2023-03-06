@@ -1,40 +1,48 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ponyc: fix build
-Date: Mon, 06 Mar 2023 15:00:26 +0000
-Message-ID: <219842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ponyc: fix build
+Date: Mon, 06 Mar 2023 15:00:27 +0000
+Message-ID: <219842.patch.97a2554073bc@nixpkgs.nixlore.dev>
+In-Reply-To: <219842@nixpkgs.nixlore.dev>
+References: <219842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219842/commits/97a2554073bc9aca7faf0bdf39c2f392f55d1ca0
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #214604.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219842
-base-commit: e16a8baa41fcdf35251898e0069ce4931fec6c98
+ pkgs/development/compilers/ponyc/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+index 18443efae7a2..9311c3112c82 100644
+--- a/pkgs/development/compilers/ponyc/default.nix
++++ b/pkgs/development/compilers/ponyc/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, fetchurl, makeWrapper, pcre2, coreutils, which, openssl, libxml2, cmake, z3, substituteAll, python3,
++{ lib, stdenv, fetchFromGitHub, fetchpatch, makeWrapper, pcre2, coreutils, which, openssl, libxml2, cmake, z3, substituteAll, python3,
+   cc ? stdenv.cc, lto ? !stdenv.isDarwin }:
+ 
+ stdenv.mkDerivation (rec {
+@@ -36,6 +36,11 @@ stdenv.mkDerivation (rec {
+         sha256 = "1zbmab9295scgg4z2vclgfgjchfjailjnvzc6f5x9jvlsdi3dpwz";
+       };
+     })
++    (fetchpatch {
++      name = "remove-decnet-header.patch";
++      url = "https://github.com/ponylang/ponyc/commit/e5b9b5daec5b19415d519b09954cbd3cf5f34220.patch";
++      hash = "sha256-60cOhBBwQxWLwEx+svtFtJ7POQkHzJo2LDPRJ5L/bNk=";
++    })
+   ];
+ 
+   postUnpack = ''
+@@ -93,6 +98,6 @@ stdenv.mkDerivation (rec {
+     homepage = "https://www.ponylang.org";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ kamilchm patternspandemic redvers ];
+-    platforms = [ "x86_64-linux" "x86_64-darwin" ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" ];
+   };
+ })
