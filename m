@@ -1,38 +1,119 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_omake:_0.10.5_=E2=86=92_0.10.6?=
-Date: Mon, 06 Mar 2023 17:25:30 +0000
-Message-ID: <219855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.camlimages_4_2_4: remove broken
+Date: Mon, 06 Mar 2023 17:25:31 +0000
+Message-ID: <219855.patch.1bf51415baa7@nixpkgs.nixlore.dev>
+In-Reply-To: <219855@nixpkgs.nixlore.dev>
+References: <219855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219855/commits/1bf51415baa7bcbeca221a702441694e9a5b2b7b
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219855
-base-commit: d270ccbd390b077e2b72aae4784548ce16758841
+ .../ocaml-modules/camlimages/4.2.4.nix        | 80 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  2 -
+ 2 files changed, 82 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/camlimages/4.2.4.nix
+
+diff --git a/pkgs/development/ocaml-modules/camlimages/4.2.4.nix b/pkgs/development/ocaml-modules/camlimages/4.2.4.nix
+deleted file mode 100644
+index 53115c4ecb8e..000000000000
+--- a/pkgs/development/ocaml-modules/camlimages/4.2.4.nix
++++ /dev/null
+@@ -1,80 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchFromGitLab
+-, ocaml
+-, findlib
+-, omake
+-, graphicsmagick
+-, libpng
+-, libjpeg
+-, libexif
+-, libtiff
+-, libXpm
+-, freetype
+-, giflib
+-, ghostscript
+-}:
+-
+-lib.throwIfNot (lib.versionAtLeast ocaml.version "4.02" && lib.versionOlder ocaml.version "4.10")
+-  "camlimages 4.2.4 is not available for OCaml ${ocaml.version}"
+-
+-stdenv.mkDerivation rec {
+-  name = "ocaml${ocaml.version}-${pname}-${version}";
+-  pname = "camlimages";
+-  version = "4.2.4";
+-
+-  src = fetchFromGitLab {
+-    owner = "camlspotter";
+-    repo = pname;
+-    rev = "c4f0ec4178fd18cb85872181965c5f020c349160";
+-    sha256 = "17hvsql5dml7ialjcags8wphs7w6z88b2rgjir1382bg8vn62bkr";
+-  };
+-
+-  strictDeps = true;
+-
+-  nativeBuildInputs = [
+-    omake
+-    ocaml
+-    findlib
+-    graphicsmagick
+-  ];
+-
+-  propagatedBuildInputs = [
+-    libpng
+-    libjpeg
+-    libexif
+-    libtiff
+-    libXpm
+-    freetype
+-    giflib
+-    ghostscript
+-  ];
+-
+-  buildPhase = ''
+-    runHook preBuild
+-    omake
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-    omake install
+-    runHook postInstall
+-  '';
+-
+-  createFindlibDestdir = true;
+-
+-  meta = with lib; {
+-    # 4.2.5 requires OCaml >= 4.06
+-    branch = "4.2.4";
+-    # incompatible with omake >= 0.10
+-    broken = true;
+-    homepage = "https://gitlab.com/camlspotter/camlimages";
+-    description = "OCaml image processing library";
+-    license = licenses.lgpl2Only;
+-    maintainers = [
+-      maintainers.vbgl
+-      maintainers.sternenseemann
+-    ];
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index b91c1ae009ba..967d61aa0a6c 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -144,8 +144,6 @@ let
+       then callPackage ../development/ocaml-modules/camomile { }
+       else callPackage ../development/ocaml-modules/camomile/0.8.5.nix { };
+ 
+-    camlimages_4_2_4 = callPackage ../development/ocaml-modules/camlimages/4.2.4.nix { };
+-
+     camlimages = callPackage ../development/ocaml-modules/camlimages { };
+ 
+     class_group_vdf = callPackage ../development/ocaml-modules/class_group_vdf { };
