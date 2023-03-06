@@ -1,17 +1,21 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpvScripts.acompressor: Init at 0.35.1
-Date: Mon, 06 Mar 2023 15:14:31 +0000
-Message-ID: <219348.c1456322025@nixpkgs.nixlore.dev>
-In-Reply-To: <219348@nixpkgs.nixlore.dev>
-References: <219348@nixpkgs.nixlore.dev>
+Subject: Re: `nixosTest`: How to get `stdout`/`stderr` as they come during a `execute` or `succeed`?
+Date: Mon, 06 Mar 2023 15:34:42 +0000
+Message-ID: <219352.c1456358744@nixpkgs.nixlore.dev>
+In-Reply-To: <219352@nixpkgs.nixlore.dev>
+References: <219352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219348#issuecomment-1456322025
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219352#issuecomment-1456358744
+X-GitHub-Login: AleXoundOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dawidsowa @rileyinman Would you be open to refactoring the derivations of scripts shipping with mpv?
+What I do not like about `>&2` is that this is a change to the command itself, rather than outputs routing on the test-driver side.
 
-Currently the definitions of `acompressor`, `autocrop`, `autodeint`, and `autoload` are mostly duplicate, with the script name and description being the only meaningful differences.
+> rename succeed to readStdout
+
+The first idea that came to mind about improving the `nixosTest` interface was to add an optional parameter to `succeed` function, to control `stdout`/`stderr` outputs routing.
+
+`readStdout` may be indeed closer to conventional programming. But on the other hand, we need to think twice before introducing more methods and deprecating something...
