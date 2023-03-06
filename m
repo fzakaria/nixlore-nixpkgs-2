@@ -1,29 +1,17 @@
 From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ydotool: module init
-Date: Mon, 06 Mar 2023 07:38:17 +0000
-Message-ID: <191911.rc1126037055@nixpkgs.nixlore.dev>
-In-Reply-To: <191911.patch.a6a168353549@nixpkgs.nixlore.dev>
-References: <191911@nixpkgs.nixlore.dev> <191911.patch.a6a168353549@nixpkgs.nixlore.dev>
+Date: Mon, 06 Mar 2023 07:50:22 +0000
+Message-ID: <191911.r1325642449@nixpkgs.nixlore.dev>
+In-Reply-To: <191911@nixpkgs.nixlore.dev>
+References: <191911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191911#discussion_r1126037055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191911#pullrequestreview-1325642449
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/ydotool.nix b/nixos/modules/programs/ydotool.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +
-> +    environment.systemPackages = [ pkgs.ydotool ];
-> +
-> +    systemd.user.services.ydotoold = {
-> +      description = "Starts ydotoold service";
+Looks great! I've tried it in a VM and it works well!
 
-```suggestion
-      description = "Daemon for ydotool";
-```
+In addition to adding the options we discussed offline, I only have two very minor nitpicks: as it's technically a service, it should be in the `services` options category and the service description should be a short description of the program it's running.
