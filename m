@@ -1,15 +1,15 @@
 From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-runner fails with "Could not find a part of the path '/proc/1/cgroup'"
-Date: Wed, 01 Mar 2023 09:41:19 +0000
-Message-ID: <191358.c1449709807@nixpkgs.nixlore.dev>
-In-Reply-To: <191358@nixpkgs.nixlore.dev>
-References: <191358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: use buildDotnetModule, add update script
+Date: Mon, 06 Mar 2023 17:13:03 +0000
+Message-ID: <191541.c1456553213@nixpkgs.nixlore.dev>
+In-Reply-To: <191541@nixpkgs.nixlore.dev>
+References: <191541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191358#issuecomment-1449709807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191541#issuecomment-1456553213
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's true. If you have any suggestions on how to make using containers easier/more accessible, feel free to open a PR 🙂
+Superseded by #218455
