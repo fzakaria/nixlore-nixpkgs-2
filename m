@@ -1,80 +1,24 @@
-From: "alyaeanyx" <alyaeanyx@mailbox.org>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libqalculate, qalculate-gtk: 4.5.1 -> 4.6.0
-Date: Mon, 06 Mar 2023 14:18:47 +0000
-Message-ID: <219838.patch.2d1959e4451b@nixpkgs.nixlore.dev>
-In-Reply-To: <219838@nixpkgs.nixlore.dev>
-References: <219838@nixpkgs.nixlore.dev>
+Subject: Re: sgdisk crashes with segmentation fault, can't create partition in GNOME Disks
+Date: Mon, 06 Mar 2023 14:26:56 +0000
+Message-ID: <219775.c1456237838@nixpkgs.nixlore.dev>
+In-Reply-To: <219775@nixpkgs.nixlore.dev>
+References: <219775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219838/commits/2d1959e4451ba8920d4cf2c38cbdd002fc51eb37
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219775#issuecomment-1456237838
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/qalculate-gtk/default.nix | 4 ++--
- pkgs/applications/science/math/qalculate-qt/default.nix  | 4 ++--
- pkgs/development/libraries/libqalculate/default.nix      | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+Looks like `gptfdisk` bug, `sgdisk --version` just crashes:
 
-diff --git a/pkgs/applications/science/math/qalculate-gtk/default.nix b/pkgs/applications/science/math/qalculate-gtk/default.nix
-index dd1b7c301ae2..0c82e7ebf376 100644
---- a/pkgs/applications/science/math/qalculate-gtk/default.nix
-+++ b/pkgs/applications/science/math/qalculate-gtk/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qalculate-gtk";
--  version = "4.5.1";
-+  version = "4.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "qalculate";
-     repo = "qalculate-gtk";
-     rev = "v${version}";
--    sha256 = "sha256-ilPz2W9pcbK5dnYl7Tuxf9p7ag/KmEufckooXBUcCk0=";
-+    sha256 = "sha256-RdvoBs/QeBR032nMh79TLMGU6U7dsY6Ep+QKq4IKRTk=";
-   };
- 
-   hardeningDisable = [ "format" ];
-diff --git a/pkgs/applications/science/math/qalculate-qt/default.nix b/pkgs/applications/science/math/qalculate-qt/default.nix
-index dbcacb36be6b..e610297a9020 100644
---- a/pkgs/applications/science/math/qalculate-qt/default.nix
-+++ b/pkgs/applications/science/math/qalculate-qt/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qalculate-qt";
--  version = "4.5.1";
-+  version = "4.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "qalculate";
-     repo = "qalculate-qt";
-     rev = "v${version}";
--    hash = "sha256-1MU/Wici+NQWbjoNpE9q6jKx8aKt85OAfb+ZsN/oK5w=";
-+    hash = "sha256-/TDzjlB8rW/TorndcLbxY9pc3q7vY3M6eLxBRfnBs9Y=";
-   };
- 
-   nativeBuildInputs = [ qmake intltool pkg-config wrapQtAppsHook ];
-diff --git a/pkgs/development/libraries/libqalculate/default.nix b/pkgs/development/libraries/libqalculate/default.nix
-index 29cccbd5708e..3f02ec4515b4 100644
---- a/pkgs/development/libraries/libqalculate/default.nix
-+++ b/pkgs/development/libraries/libqalculate/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libqalculate";
--  version = "4.5.1";
-+  version = "4.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "qalculate";
-     repo = "libqalculate";
-     rev = "v${version}";
--    sha256 = "sha256-ipnWrh3L+wp6Qaw9UQVBVHLJvzrpyPFnKbi0U5zlxWU=";
-+    sha256 = "sha256-Chjkpb0v+nzl63UWprEl+BB4+cFtXrLQzTELhf7u/KY=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ];
+```gdb backtrace
+#0  __strlen_avx2 () at ../sysdeps/x86_64/multiarch/strlen-avx2.S:74
+#1  0x00007fe7bb29b6c2 in __GI___strdup (s=0x0) at strdup.c:41
+#2  0x000000000041e07c in GPTDataCL::DoOptions(int, char**) ()
+#3  0x00000000004046fb in main ()
+```
+
+cc @ehmry
