@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: avoid tests on aarch64-linux for now
-Date: Mon, 06 Mar 2023 11:24:21 +0000
-Message-ID: <219822.merged.1678101861@nixpkgs.nixlore.dev>
-In-Reply-To: <219822@nixpkgs.nixlore.dev>
-References: <219822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop: electron_22 -> electron_23
+Date: Mon, 06 Mar 2023 11:25:37 +0000
+Message-ID: <219823.merged.1678101937@nixpkgs.nixlore.dev>
+In-Reply-To: <219823@nixpkgs.nixlore.dev>
+References: <219823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219822
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219823
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 008784947472f191c9e1d816c16afdd175a75788.
+Merged into master as b6cc2f2979a19ec2983cef156d5d44b2fe0e545f.
