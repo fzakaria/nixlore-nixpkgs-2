@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "l5r" <l5r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cylp: init at 0.91.4
-Date: Mon, 23 Jan 2023 17:31:01 +0000
-Message-ID: <154026.r1266036517@nixpkgs.nixlore.dev>
-In-Reply-To: <154026@nixpkgs.nixlore.dev>
-References: <154026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [DRAFT] nocodb: init at 0.84.1
+Date: Mon, 06 Mar 2023 20:31:42 +0000
+Message-ID: <153749.c1456932618@nixpkgs.nixlore.dev>
+In-Reply-To: <153749@nixpkgs.nixlore.dev>
+References: <153749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154026#pullrequestreview-1266036517
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153749#issuecomment-1456932618
+X-GitHub-Login: l5r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-please rebase
+I managed to package it for myself by writing a [small wrapper application](https://github.com/l5r/nixcfg/tree/master/pkgs/nocodb)
