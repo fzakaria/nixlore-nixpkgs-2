@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autorestic: 1.7.6 -> 1.7.7
-Date: Mon, 06 Mar 2023 21:39:01 +0000
-Message-ID: <219890.patch.983d0143d07d@nixpkgs.nixlore.dev>
-In-Reply-To: <219890@nixpkgs.nixlore.dev>
-References: <219890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xorg.xf86video{suncg6,sunffb,sunleo,trident,qxl}: bumps
+Date: Mon, 06 Mar 2023 21:40:51 +0000
+Message-ID: <219864.r1327235013@nixpkgs.nixlore.dev>
+In-Reply-To: <219864@nixpkgs.nixlore.dev>
+References: <219864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219890/commits/983d0143d07d494d10cb7368d18852aa815fb3f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219864#pullrequestreview-1327235013
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/autorestic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/backup/autorestic/default.nix b/pkgs/tools/backup/autorestic/default.nix
-index 163172145415..b4c873554241 100644
---- a/pkgs/tools/backup/autorestic/default.nix
-+++ b/pkgs/tools/backup/autorestic/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "autorestic";
--  version = "1.7.6";
-+  version = "1.7.7";
- 
-   src = fetchFromGitHub {
-     owner = "cupcakearmy";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-jlCCARbZSAHK0ojlTdtUl7fo+MAtuQYo64lZeKyQ9ho=";
-+    sha256 = "sha256-drinKUJAlgY1PEP7NHOFfmvDVib1AFjT8hRktQgxJ4A=";
-   };
- 
-   vendorHash = "sha256-K3+5DRXcx56sJ4XHikVtmoxmpJbBeAgPkN9KtHVgvYA=";
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
