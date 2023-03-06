@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Gartral" <Gartral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] txt2tags: 2.6 -> 3.7
-Date: Thu, 23 Feb 2023 20:06:25 +0000
-Message-ID: <163189.closed.1677182785@nixpkgs.nixlore.dev>
-In-Reply-To: <163189@nixpkgs.nixlore.dev>
-References: <163189@nixpkgs.nixlore.dev>
+Subject: Re: Wireplumber completely broke audio and video playback
+Date: Mon, 06 Mar 2023 15:57:24 +0000
+Message-ID: <163066.c1456399894@nixpkgs.nixlore.dev>
+In-Reply-To: <163066@nixpkgs.nixlore.dev>
+References: <163066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163189
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163066#issuecomment-1456399894
+X-GitHub-Login: Gartral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> systemctl --user status wireplumber
+
+where do you put this?
