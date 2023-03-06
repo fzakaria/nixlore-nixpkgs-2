@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "xinyangli" <xinyangli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dune_3: 3.6.2 -> 3.7.0
-Date: Sun, 05 Mar 2023 21:51:10 +0000
-Message-ID: <216897.merged.1678053070@nixpkgs.nixlore.dev>
-In-Reply-To: <216897@nixpkgs.nixlore.dev>
-References: <216897@nixpkgs.nixlore.dev>
+Subject: Re: zellij stopped working
+Date: Mon, 06 Mar 2023 01:50:57 +0000
+Message-ID: <216961.c1455307715@nixpkgs.nixlore.dev>
+In-Reply-To: <216961@nixpkgs.nixlore.dev>
+References: <216961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216897
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216961#issuecomment-1455307715
+X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 145f5812c400634936f5aeb5997cd520f9cac8de.
+Fixed by removing `$HOME/.cache/zellij`, [according to this answer](https://github.com/zellij-org/zellij/issues/2170#issuecomment-1451883326).
+
+@aktaboot
