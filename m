@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeek: 5.1.2 -> 5.1.3
+Subject: Re: [PATCH 0/1] duden: init at 0.18.0
 Date: Mon, 06 Mar 2023 20:31:20 +0000
-Message-ID: <219751.closed.1678134680@nixpkgs.nixlore.dev>
-In-Reply-To: <219751@nixpkgs.nixlore.dev>
-References: <219751@nixpkgs.nixlore.dev>
+Message-ID: <219869.c1456932115@nixpkgs.nixlore.dev>
+In-Reply-To: <219869@nixpkgs.nixlore.dev>
+References: <219869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219751
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219869#issuecomment-1456932115
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 219869` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- duden
