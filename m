@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.django-ipware: 4.0.2 -> 5.0.0
-Date: Mon, 06 Mar 2023 09:13:41 +0000
-Message-ID: <219809.patch.bf864baaa285@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.django-ipware: add changelog to meta
+Date: Mon, 06 Mar 2023 09:13:42 +0000
+Message-ID: <219809.patch.a6ad4d5146fd@nixpkgs.nixlore.dev>
 In-Reply-To: <219809@nixpkgs.nixlore.dev>
 References: <219809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219809/commits/bf864baaa28514dbd4714fcfeb5714e7f3af4343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219809/commits/a6ad4d5146fdb18c504102e45c842a667eb40d41
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django-ipware/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/django-ipware/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/django-ipware/default.nix b/pkgs/development/python-modules/django-ipware/default.nix
-index ba8f1d79db8c..1a718ff69180 100644
+index 1a718ff69180..00d3ab7bc3ec 100644
 --- a/pkgs/development/python-modules/django-ipware/default.nix
 +++ b/pkgs/development/python-modules/django-ipware/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "django-ipware";
--  version = "4.0.2";
-+  version = "5.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "602a58325a4808bd19197fef2676a0b2da2df40d0ecf21be414b2ff48c72ad05";
-+    sha256 = "sha256-T6VgfuheEu5eFYvHVp/x4TT7FXloGqH/Pw7QS+Ib4VM=";
+@@ -20,6 +20,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "A Django application to retrieve user's IP address";
+     homepage = "https://github.com/un33k/django-ipware";
++    changelog = "https://github.com/un33k/django-ipware/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ];
    };
- 
-   propagatedBuildInputs = [ django ];
