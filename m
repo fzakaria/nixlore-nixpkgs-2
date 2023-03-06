@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] intel-compute-runtime: 22.43.24595.41 -> 22.49.25018.24 + intel dependencies
-Date: Mon, 06 Mar 2023 00:18:52 +0000
-Message-ID: <218837.merged.1678061932@nixpkgs.nixlore.dev>
-In-Reply-To: <218837@nixpkgs.nixlore.dev>
-References: <218837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakatime: 1.61.0 -> 1.68.1
+Date: Mon, 06 Mar 2023 01:55:43 +0000
+Message-ID: <218560.c1455310522@nixpkgs.nixlore.dev>
+In-Reply-To: <218560@nixpkgs.nixlore.dev>
+References: <218560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218837
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218560#issuecomment-1455310522
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de09d3aea1d13e4c8535d05e671011b796c2fa71.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1907
