@@ -1,15 +1,17 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xd: 0.4.2 -> 0.4.4
-Date: Mon, 06 Mar 2023 20:41:00 +0000
-Message-ID: <219789.merged.1678135260@nixpkgs.nixlore.dev>
-In-Reply-To: <219789@nixpkgs.nixlore.dev>
-References: <219789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: 0.12.3 -> 0.13.2
+Date: Mon, 06 Mar 2023 20:41:25 +0000
+Message-ID: <219783.r1327159741@nixpkgs.nixlore.dev>
+In-Reply-To: <219783@nixpkgs.nixlore.dev>
+References: <219783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219783#pullrequestreview-1327159741
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4b4def1754c09808f319b71b69f445c593b7f3c.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
