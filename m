@@ -1,183 +1,67 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libadwaita: 1.2.2 -> 1.2.3
-Date: Mon, 06 Mar 2023 08:18:46 +0000
-Message-ID: <219532.c1455684393@nixpkgs.nixlore.dev>
-In-Reply-To: <219532@nixpkgs.nixlore.dev>
-References: <219532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: 9.18.11 -> 9.18.12
+Date: Mon, 06 Mar 2023 08:20:56 +0000
+Message-ID: <219333.c1455687736@nixpkgs.nixlore.dev>
+In-Reply-To: <219333@nixpkgs.nixlore.dev>
+References: <219333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219532#issuecomment-1455684393
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219333#issuecomment-1455687736
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 219532` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Tests started (sometimes) failing on aarch64-linux on Hydra:
+```
+[ RUN      ] tlsdns_recv_half_send
+[       OK ] tlsdns_recv_half_send
+[ RUN      ] tlsdns_half_recv_send
+[       OK ] tlsdns_half_recv_send
+[ RUN      ] tlsdns_half_recv_half_send
+netmgr/tlsdns.c:367: REQUIRE(sslctx != ((void *)0)) failed, back trace
+/build/bind-9.18.12/lib/isc/.libs/libisc-9.18.12.so(+0x3bb38)[0xfffff7a3bb38]
+/build/bind-9.18.12/lib/isc/.libs/libisc-9.18.12.so(isc_assertion_failed+0x14)[0xfffff7a3ba6c]
+/build/bind-9.18.12/lib/isc/.libs/libisc-9.18.12.so(isc_nm_tlsdnsconnect+0x460)[0xfffff7a363d0]
+/build/bind-9.18.12/tests/isc/.libs/lt-netmgr_test[0x40cee0]
+/build/bind-9.18.12/tests/isc/.libs/lt-netmgr_test[0x40e8fc]
+/build/bind-9.18.12/lib/isc/.libs/libisc-9.18.12.so(isc__trampoline_run+0x1c)[0xfffff7a6431c]
+/nix/store/d28cdic91i8y33297zhmm3ykvlz7md2w-glibc-2.35-224/lib/libc.so.6(+0x7bdb4)[0xfffff730bdb4]
+/nix/store/d28cdic91i8y33297zhmm3ykvlz7md2w-glibc-2.35-224/lib/libc.so.6(+0xe289c)[0xfffff737289c]
+FAIL netmgr_test (exit status: 134)
 
-  2 packages marked as broken and skipped:
 
-- gnome.gnome-todo
-- pantheon.file-roller
+[ RUN      ] doh_recv_half_send_GET
+[       OK ] doh_recv_half_send_GET
+[ RUN      ] doh_recv_half_send_POST
+[       OK ] doh_recv_half_send_POST
+[ RUN      ] doh_recv_half_send_GET_TLS
+FAIL doh_test (exit status: 255)
+```
+https://hydra.nixos.org/build/211627172#tabs-buildsteps
 
-  54 packages failed to build:
-
-- adapta-gtk-theme
-- cinnamon.cinnamon-gsettings-overrides
-- fractal-next
-- gnome-browser-connector
-- gnome-builder
-- gnome-solanum
-- gnome.gnome-control-center
-- gnome.gnome-session
-- gnome.gnome-shell
-- gnome.gnome-terminal
-- gnome.gnome-tweaks
-- gnome.gpaste
-- gnome.mutter
-- gnome.mutter42 (pantheon.mutter)
-- gnome.nixos-gsettings-overrides
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.system-monitor
-- mojave-gtk-theme
-- monitor
-- newsflash
-- pantheon.elementary-greeter
-- pantheon.elementary-gsettings-schemas
-- pantheon.elementary-session-settings
-- pantheon.gala
-- pantheon.switchboard-plug-a11y
-- pantheon.switchboard-plug-bluetooth
-- pantheon.switchboard-plug-mouse-touchpad
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-a11y
-- pantheon.wingpanel-indicator-bluetooth
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-indicator-keyboard
-- pantheon.wingpanel-indicator-network
-- pantheon.wingpanel-indicator-nightlight
-- pantheon.wingpanel-indicator-notifications
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-indicator-session
-- pantheon.wingpanel-indicator-sound
-- pantheon.wingpanel-with-indicators
-- phoc
-- phosh
-- phosh-mobile-settings
-- pods
-- spot
-- vala-language-server
-- vimix-gtk-themes
-- whitesur-gtk-theme
-- wingpanel-indicator-ayatana
-
-  103 packages built:
-
-- amberol
-- ashpd-demo
-- authenticator
-- bada-bib
-- banking
-- baobab (gnome.baobab)
-- blackbox-terminal
-- blanket
-- bottles
-- bottles-unwrapped
-- cambalache
-- cavalier
-- celluloid
-- cinnamon.nemo-fileroller
-- cinnamon.nemo-with-extensions
-- citations
-- clapper
-- contrast
-- d-spy
-- deja-dup
-- denaro
-- dialect
-- dino
-- dippi
-- dropbox-cli
-- dynamic-wallpaper
-- eartag
-- easyeffects
-- eiciel
-- emblem
-- emulsion-palette
-- endeavour
-- eyedropper
-- flare-signal
-- fragments
-- furtherance
-- giara
-- gnome-console
-- gnome-decoder
-- gnome-extension-manager
-- gnome-firmware
-- gnome-frog
-- gnome-obfuscate
-- gnome-secrets
-- gnome-text-editor
-- gnome-tour
-- gnome.file-roller
-- gnome.ghex
-- gnome.gnome-bluetooth
-- gnome.gnome-calculator
-- gnome.gnome-calendar
-- gnome.gnome-characters
-- gnome.gnome-chess
-- gnome.gnome-clocks
-- gnome.gnome-contacts
-- gnome.gnome-flashback
-- gnome.gnome-font-viewer
-- gnome.gnome-initial-setup
-- gnome.gnome-logs
-- gnome.gnome-maps
-- gnome.gnome-music
-- gnome.gnome-software
-- gnome.gnome-sound-recorder
-- gnome.gnome-weather
-- gnome.nautilus
-- gnome.nautilus-python
-- gnome.polari
-- headlines
-- icon-library
-- iotas
-- junction
-- karlender
-- khronos
-- kooha
-- libadwaita
-- libpanel
-- lxi-tools-gui
-- malcontent-ui
-- metadata-cleaner
-- mousai
-- nautilus-open-any-terminal
-- netease-cloud-music-gtk
-- notejot
-- pantheon.elementary-onboarding
-- pantheon.file-roller-contract
-- paper-note
-- pika-backup
-- raider
-- rnote
-- shortwave
-- symbolic-preview
-- sysprof
-- tagger
-- tangram
-- text-engine
-- textpieces
-- video-trimmer
-- warp
-- watchmate
-- whatip
-- wordbook
-- xdg-desktop-portal-gnome
-- zrythm
+EDIT: more variations
+```
+[ RUN      ] tlsdns_recv_half_send
+[       OK ] tlsdns_recv_half_send
+[ RUN      ] tlsdns_half_recv_send
+[       OK ] tlsdns_half_recv_send
+[ RUN      ] tlsdns_half_recv_half_send
+netmgr/tlsdns.c:367: REQUIRE(sslctx != ((void *)0)) failed, back trace
+/build/bind-9.18.12/lib/isc/.libs/libisc-9.18.12.so(+0x3bb38)[0xfffff7a3bb38]
+netmgr/tlsdns.c:367: REQUIRE(sslctx != ((void *)0)) failed, back trace
+/build/bind-9.18.12/lib/isc/.libs/libisc-9.18.12.so(isc_assertion_failed+0x14)[0xfffff7a3ba6c]
+/build/bind-9.18.12/lib/isc/.libs/libisc-9.18.12.so(+0x3bb38)[0xfffff7a3bb38]
+/build/bind-9.18.12/lib/isc/.libs/libisc-9.18.12.so(isc_nm_tlsdnsconnect+0x460)[0xfffff7a363d0]
+netmgr/tlsdns.c:367: REQUIRE(sslctx != ((void *)0)) failed, back trace
+/build/bind-9.18.12/tests/isc/.libs/lt-netmgr_test[0x40cee0]
+/build/bind-9.18.12/lib/isc/.libs/libisc-9.18.12.so(+0x3bb38)[0xfffff7a3bb38]
+/build/bind-9.18.12/tests/isc/.libs/lt-netmgr_test[0x40e8fc]
+/build/bind-9.18.12/lib/isc/.libs/libisc-9.18.12.so(isc__trampoline_run+0x1c)[0xfffff7a6431c]
+/nix/store/d28cdic91i8y33297zhmm3ykvlz7md2w-glibc-2.35-224/lib/libc.so.6(+0x7bdb4)[0xfffff730bdb4]
+/nix/store/d28cdic91i8y33297zhmm3ykvlz7md2w-glibc-2.35-224/lib/libc.so.6(+0xe289c)[0xfffff737289c]
+/build/bind-9.18.12/lib/isc/.libs/libisc-9.18.12.so(isc_assertion_failed+0x14)[0xfffff7a3ba6c]
+/build/bind-9.18.12/lib/isc/.libs/libisc-9.18.12.so(isc_assertion_failed+0x14)[0xfffff7a3ba6c]
+/build/bind-9.18.12/lib/isc/.libs/libisc-9.18.12.so(isc_nm_tlsdnsconnect+0x460)[0xfffff7a363d0]
+FAIL netmgr_test (exit status: 134)
+```
