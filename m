@@ -1,15 +1,19 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.blobfile: init at 2.0.1
-Date: Tue, 07 Mar 2023 20:32:58 +0000
-Message-ID: <219647.r1329482705@nixpkgs.nixlore.dev>
-In-Reply-To: <219647@nixpkgs.nixlore.dev>
-References: <219647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] masscan: add patch to fix resume functionality
+Date: Tue, 07 Mar 2023 20:33:32 +0000
+Message-ID: <219905.r1329483459@nixpkgs.nixlore.dev>
+In-Reply-To: <219905@nixpkgs.nixlore.dev>
+References: <219905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219647#pullrequestreview-1329482705
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219905#pullrequestreview-1329483459
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I left a few comments that should probably be addressed, but otherwise this looks pretty good!
+Approved.
+
+Thank you! I built masscan and `--resumed` is now working again.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
