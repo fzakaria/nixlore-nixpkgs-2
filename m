@@ -1,12 +1,12 @@
 From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/33] nixos/networkd: add some missing options
-Date: Tue, 07 Mar 2023 06:23:04 +0000
-Message-ID: <218721.rc1127388544@nixpkgs.nixlore.dev>
+Date: Tue, 07 Mar 2023 06:25:40 +0000
+Message-ID: <218721.rc1127390213@nixpkgs.nixlore.dev>
 In-Reply-To: <218721.patch.0ddfb0a5dfc4@nixpkgs.nixlore.dev>
 References: <218721@nixpkgs.nixlore.dev> <218721.patch.0ddfb0a5dfc4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218721#discussion_r1127388544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218721#discussion_r1127390213
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,10 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
 > @@ -918,6 +953,465 @@ let
->          (assertMacAddress "MACAddress")
->        ];
->  
-> +      sectionBridge = checkUnitConfig "Bridge" [
+> [...]
+> +        (assertRange "Priority" 0 63)
+> +      ];
+> +
+> +      sectionBridgeFDB = checkUnitConfig "BridgeFDB" [
 > +        (assertOnlyFields [
+> +          "MACAddress"
+> +          "Destination"
+> +          "VLANid"
 
-there's two more fields, `Learning` and `HairPin`. are they left out on purpose?
+```suggestion
+          "VLANId"
+```
+same below
