@@ -1,15 +1,27 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] woodpecker: module init
-Date: Tue, 07 Mar 2023 12:42:59 +0000
-Message-ID: <219906.c1458107339@nixpkgs.nixlore.dev>
-In-Reply-To: <219906@nixpkgs.nixlore.dev>
-References: <219906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-kms-plugin: init at 0.7.0
+Date: Tue, 07 Mar 2023 12:43:03 +0000
+Message-ID: <219900.rc1127797319@nixpkgs.nixlore.dev>
+In-Reply-To: <219900.rc1127270896@nixpkgs.nixlore.dev>
+References: <219900@nixpkgs.nixlore.dev> <219900.rc1127270896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219906#issuecomment-1458107339
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219900#discussion_r1127797319
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I know, but sometimes reviewers also miss stuff, for example the asterisk module doesn't have any hardening options set even if they don't need all the permissions they have :)
+> diff --git a/pkgs/tools/security/step-kms-plugin/default.nix b/pkgs/tools/security/step-kms-plugin/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +, pkg-config
+> +, pcsclite
+> +, softhsm
+> +, writeScriptBin }:
+> +
+> +let
+> +  getScriptName = "get_softhsm_so_path";
+> +  getSoftHSMsoPath = writeScriptBin getScriptName ''
+
+We can't just hardcode that?
