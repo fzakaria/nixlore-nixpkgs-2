@@ -1,15 +1,20 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add connorbaker
-Date: Tue, 07 Mar 2023 18:28:46 +0000
-Message-ID: <220011.c1458635767@nixpkgs.nixlore.dev>
-In-Reply-To: <220011@nixpkgs.nixlore.dev>
-References: <220011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] mindustry: 141.2 -> 142
+Date: Tue, 07 Mar 2023 18:35:22 +0000
+Message-ID: <220024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220011#issuecomment-1458635767
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220024
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, happy to merge once you're ready
+Bot-based backport to `release-22.11`, triggered by a label in #218173.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220024
+base-commit: 102629027be091ba362350f61df29a952e6e5db2
