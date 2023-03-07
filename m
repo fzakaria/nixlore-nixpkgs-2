@@ -1,19 +1,31 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calcure: init at 2.8.2
-Date: Tue, 07 Mar 2023 16:02:54 +0000
-Message-ID: <219983.c1458422768@nixpkgs.nixlore.dev>
-In-Reply-To: <219983@nixpkgs.nixlore.dev>
-References: <219983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.lsp-bridge: init at 20230309.554
+Date: Tue, 07 Mar 2023 16:03:48 +0000
+Message-ID: <219993.rc1128114057@nixpkgs.nixlore.dev>
+In-Reply-To: <219993.patch.861156414d40@nixpkgs.nixlore.dev>
+References: <219993@nixpkgs.nixlore.dev> <219993.patch.861156414d40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219983#issuecomment-1458422768
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219993#discussion_r1128114057
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 219983` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +    })
+> +  ];
+> +
+> +  packageRequires = [
+> +    markdown-mode
+> +    posframe
+> +    yasnippet
+> +  ];
 
-  1 package built:
+Could you also add [acm-terminal][1] for terminal support?
 
-- calcure
+Just a suggestion.
+
+[1]: https://github.com/twlz0ne/acm-terminal
