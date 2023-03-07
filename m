@@ -1,30 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.sphinxext-opengraph: add changelog to meta
-Date: Tue, 07 Mar 2023 22:18:34 +0000
-Message-ID: <220064.patch.41ec7e2fefb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.sphinxext-opengraph: disable on unsupported Python releases
+Date: Tue, 07 Mar 2023 22:18:35 +0000
+Message-ID: <220064.patch.2a508fbf2c3b@nixpkgs.nixlore.dev>
 In-Reply-To: <220064@nixpkgs.nixlore.dev>
 References: <220064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220064/commits/41ec7e2fefb0c3b8942cbfc47e579a052bdc5c49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220064/commits/2a508fbf2c3bfd4130d7390b6ff9b1b29ccbbc44
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sphinxext-opengraph/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../python-modules/sphinxext-opengraph/default.nix            | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/sphinxext-opengraph/default.nix b/pkgs/development/python-modules/sphinxext-opengraph/default.nix
-index 5058fc82ff88..7fd4973c0ed4 100644
+index 7fd4973c0ed4..4109e513dd35 100644
 --- a/pkgs/development/python-modules/sphinxext-opengraph/default.nix
 +++ b/pkgs/development/python-modules/sphinxext-opengraph/default.nix
-@@ -40,6 +40,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Sphinx extension to generate unique OpenGraph metadata";
-     homepage = "https://github.com/wpilibsuite/sphinxext-opengraph";
-+    changelog = "https://github.com/wpilibsuite/sphinxext-opengraph/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ Luflosi ];
-   };
+@@ -4,6 +4,7 @@
+ , sphinx
+ , matplotlib
+ , pytestCheckHook
++, pythonOlder
+ , beautifulsoup4
+ , setuptools-scm
+ }:
+@@ -11,6 +12,9 @@
+ buildPythonPackage rec {
+   pname = "sphinxext-opengraph";
+   version = "0.8.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "wpilibsuite";
