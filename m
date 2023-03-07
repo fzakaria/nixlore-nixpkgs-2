@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-auditable: 0.5.5 -> 0.6.0
-Date: Tue, 07 Mar 2023 02:20:58 +0000
-Message-ID: <205273.closed.1678155658@nixpkgs.nixlore.dev>
-In-Reply-To: <205273@nixpkgs.nixlore.dev>
-References: <205273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jabref: 5.7 -> 5.9
+Date: Tue, 07 Mar 2023 11:29:09 +0000
+Message-ID: <205299.c1458006157@nixpkgs.nixlore.dev>
+In-Reply-To: <205299@nixpkgs.nixlore.dev>
+References: <205299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205273
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205299#issuecomment-1458006157
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The missing lib problem is fixed. The arm build is fixed.
