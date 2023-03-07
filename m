@@ -1,41 +1,98 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.cemm: init at 0.5.1
-Date: Tue, 07 Mar 2023 22:35:57 +0000
-Message-ID: <220069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.cemm: init at 0.5.1
+Date: Tue, 07 Mar 2023 22:35:58 +0000
+Message-ID: <220069.patch.2011b1f0030f@nixpkgs.nixlore.dev>
+In-Reply-To: <220069@nixpkgs.nixlore.dev>
+References: <220069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220069/commits/2011b1f0030f2f51537a22c5a24beb25ce9326d1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Module for interacting with CEMM devices
-
-https://github.com/klaasnicolaas/python-cemm
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220069
-base-commit: 0c009e1824a56da4f0ac6284111cf786b4e8af96
+ .../python-modules/cemm/default.nix           | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cemm/default.nix
+
+diff --git a/pkgs/development/python-modules/cemm/default.nix b/pkgs/development/python-modules/cemm/default.nix
+new file mode 100644
+index 000000000000..3036393344c9
+--- /dev/null
++++ b/pkgs/development/python-modules/cemm/default.nix
+@@ -0,0 +1,59 @@
++{ lib
++, aiohttp
++, aresponses
++, buildPythonPackage
++, fetchFromGitHub
++, poetry-core
++, pytest-asyncio
++, pytestCheckHook
++, pythonOlder
++, yarl
++}:
++
++buildPythonPackage rec {
++  pname = "cemm";
++  version = "0.5.1";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "klaasnicolaas";
++    repo = "python-cemm";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-BorgGHxoEeIGyJKqe9mFRDpcGHhi6/8IV7ubEI8yQE4=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace '"0.0.0"' '"${version}"' \
++      --replace 'addopts = "--cov"' ""
++  '';
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++    yarl
++  ];
++
++  nativeCheckInputs = [
++    aresponses
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "cemm"
++  ];
++
++  meta = with lib; {
++    description = "Module for interacting with CEMM devices";
++    homepage = "https://github.com/klaasnicolaas/python-cemm";
++    changelog = "https://github.com/klaasnicolaas/python-cemm/releases/tag/v${version}";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1ac6c38143bb..18941bfff1ae 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1631,6 +1631,8 @@ self: super: with self; {
+ 
+   cement = callPackage ../development/python-modules/cement { };
+ 
++  cemm = callPackage ../development/python-modules/cemm { };
++
+   censys = callPackage ../development/python-modules/censys { };
+ 
+   cexprtk = callPackage ../development/python-modules/cexprtk { };
