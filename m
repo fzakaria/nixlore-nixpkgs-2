@@ -1,15 +1,26 @@
-From: "i-am-logger" <i-am-logger@users.noreply.github.com>
+From: "bfcns" <bfcns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.blobfile: init at 2.0.1
-Date: Tue, 07 Mar 2023 19:13:45 +0000
-Message-ID: <219647.c1458689773@nixpkgs.nixlore.dev>
-In-Reply-To: <219647@nixpkgs.nixlore.dev>
-References: <219647@nixpkgs.nixlore.dev>
+Subject: Douane Application Firewall
+Date: Tue, 07 Mar 2023 19:15:19 +0000
+Message-ID: <220029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219647#issuecomment-1458689773
-X-GitHub-Login: i-am-logger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220029
+X-GitHub-Login: bfcns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nobbz hope you don't mind i added you as reviewer.... for some reason no reviewers were added
+**Project description**
+
+[The Douane firewall](https://douaneapp.com/) filters and limits the outgoing network traffic per application.
+You can allow network traffic for some applications and deny network traffic for others.
+
+**Metadata**
+
+* homepage URL: https://douaneapp.com
+* source URL:https://gitlab.com/douaneapp/Douane/-/wikis/home
+* license: gpl2
+* platforms:  linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/220029
