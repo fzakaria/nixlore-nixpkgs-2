@@ -1,18 +1,23 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hugin crashes
-Date: Tue, 07 Mar 2023 12:10:02 +0000
-Message-ID: <218452.c1458061718@nixpkgs.nixlore.dev>
-In-Reply-To: <218452@nixpkgs.nixlore.dev>
-References: <218452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yash: 2.53 -> 2.54
+Date: Tue, 07 Mar 2023 13:25:30 +0000
+Message-ID: <218264.c1458168757@nixpkgs.nixlore.dev>
+In-Reply-To: <218264@nixpkgs.nixlore.dev>
+References: <218264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218452#issuecomment-1458061718
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218264#issuecomment-1458168757
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, the new bug should be fixed here:
-https://github.com/NixOS/nixpkgs/pull/217828
+Result of `nixpkgs-review pr 218264` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I guess it is best to wait for this PR and then cherry-pick everything onto stable.
+  1 package failed to build:
+
+- getoptions
+
+  1 package built:
+
+- yash
