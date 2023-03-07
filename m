@@ -1,37 +1,85 @@
 From: "huantian" <davidtianli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tetrio-plus: 0.25.2 -> 0.25.3
-Date: Tue, 07 Mar 2023 06:36:41 +0000
-Message-ID: <219936.patch.64abbb60cdd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tetrio-desktop: use dpkg for unpack, cleanup
+Date: Tue, 07 Mar 2023 06:36:42 +0000
+Message-ID: <219936.patch.20781aa192bb@nixpkgs.nixlore.dev>
 In-Reply-To: <219936@nixpkgs.nixlore.dev>
 References: <219936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219936/commits/64abbb60cdd69b1b42fa75c8c9cfb26edba0b744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219936/commits/20781aa192bbc1c4f483e59fa1fa7115cbace0b9
 X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/tetrio-desktop/tetrio-plus.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/games/tetrio-desktop/default.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/games/tetrio-desktop/tetrio-plus.nix b/pkgs/games/tetrio-desktop/tetrio-plus.nix
-index 04e2f4673a5c..64f5dd5d85cc 100644
---- a/pkgs/games/tetrio-desktop/tetrio-plus.nix
-+++ b/pkgs/games/tetrio-desktop/tetrio-plus.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tetrio-plus";
--  version = "0.25.2";
-+  version = "0.25.3";
- 
-   src = fetchzip {
--    url = "https://gitlab.com/UniQMG/tetrio-plus/uploads/5c720489d2bcd35629b4f8a1f36d28b1/tetrio-plus_0.25.2_app.asar.zip";
--    sha256 = "sha256-8Xc2wftRYIMZ2ee67IJEIGGrAAS02CL0XzDqQ/luYVE=";
-+    url = "https://gitlab.com/UniQMG/tetrio-plus/uploads/684477053451cd0819e2c84e145966eb/tetrio-plus_0.25.3_app.asar.zip";
-+    sha256 = "sha256-GQgt4GZNeKx/uzmVsuKppW2zg8AAiGqsk2JYJIkqfVE=";
+diff --git a/pkgs/games/tetrio-desktop/default.nix b/pkgs/games/tetrio-desktop/default.nix
+index 221f0160ca95..a48f2b22138a 100644
+--- a/pkgs/games/tetrio-desktop/default.nix
++++ b/pkgs/games/tetrio-desktop/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchurl
++, dpkg
+ , autoPatchelfHook
+ , wrapGAppsHook
+ , alsa-lib
+@@ -29,10 +30,13 @@ stdenv.mkDerivation rec {
    };
  
+   nativeBuildInputs = [
++    dpkg
+     autoPatchelfHook
+     wrapGAppsHook
+   ];
+ 
++  dontWrapGApps = true;
++
+   buildInputs = [
+     alsa-lib
+     cups
+@@ -44,24 +48,20 @@ stdenv.mkDerivation rec {
+     gtk3
+   ];
+ 
+-  dontWrapGApps = true;
+-
+   libPath = lib.makeLibraryPath [
+     libpulseaudio
+     systemd
+   ];
+ 
+-  unpackPhase = ''
+-    mkdir -p $TMP/tetrio-desktop $out/bin
+-    cp $src $TMP/tetrio-desktop.deb
+-    ar vx $TMP/tetrio-desktop.deb
+-    tar --no-overwrite-dir -xvf data.tar.xz -C $TMP/tetrio-desktop/
+-  '';
++  unpackCmd = "dpkg -x $curSrc src";
+ 
    installPhase = ''
+     runHook preInstall
+ 
+-    cp -R $TMP/tetrio-desktop/{usr/share,opt} $out/
++    mkdir $out
++    cp -r opt/ usr/share/ $out
++
++    mkdir $out/bin
+     ln -s $out/opt/TETR.IO/tetrio-desktop $out/bin/
+ 
+     substituteInPlace $out/share/applications/tetrio-desktop.desktop \
+@@ -71,8 +71,8 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postInstall = lib.strings.optionalString withTetrioPlus ''
+-      cp ${tetrio-plus} $out/opt/TETR.IO/resources/app.asar
+-    '';
++    cp ${tetrio-plus} $out/opt/TETR.IO/resources/app.asar
++  '';
+ 
+   postFixup = ''
+     wrapProgram $out/opt/TETR.IO/tetrio-desktop \
