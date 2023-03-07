@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "kstrafe" <kstrafe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] xmind: add meta.mainProgram
-Date: Tue, 07 Mar 2023 11:55:40 +0000
-Message-ID: <219876.merged.1678190140@nixpkgs.nixlore.dev>
-In-Reply-To: <219876@nixpkgs.nixlore.dev>
-References: <219876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webex: Wrap application for wayland
+Date: Tue, 07 Mar 2023 11:56:33 +0000
+Message-ID: <219974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219876
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219974
+X-GitHub-Login: kstrafe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as fc82728eda361079d2aa46d1dd0d6babbd072138.
+###### Description of changes
+
+Otherwise unable to enter the SSO login screen on wayland
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219974
+base-commit: 95d880e0351edc0f2c702c190799e1f32f3611ea
