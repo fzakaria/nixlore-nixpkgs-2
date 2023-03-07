@@ -1,17 +1,22 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add wrapGAppsHook to hugin
-Date: Tue, 07 Mar 2023 09:35:57 +0000
-Message-ID: <217828.c1457847740@nixpkgs.nixlore.dev>
-In-Reply-To: <217828@nixpkgs.nixlore.dev>
-References: <217828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netcoredbg: 2.0.0-895 -> 2.2.0-961
+Date: Tue, 07 Mar 2023 10:27:37 +0000
+Message-ID: <217815.rc1127654093@nixpkgs.nixlore.dev>
+In-Reply-To: <217815.rc1127257318@nixpkgs.nixlore.dev>
+References: <217815@nixpkgs.nixlore.dev> <217815.rc1127257318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217828#issuecomment-1457847740
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217815#discussion_r1127654093
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your contribution!
-Please change the name of the commit to samething like `hugin: add wrapGAppsHook`.
-See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md for more information.
+> diff --git a/pkgs/development/tools/misc/netcoredbg/default.nix b/pkgs/development/tools/misc/netcoredbg/default.nix
+> @@ -49,19 +47,32 @@ let
+>      inherit pname version src dotnet-sdk;
+>  
+>      projectFile = "src/managed/ManagedPart.csproj";
+> +    # nix run .#legacyPackages.x86_64-linux.netcoredbg.passthru.fetch-deps
+
+added a simple updateScript, tested and seems to work ok
