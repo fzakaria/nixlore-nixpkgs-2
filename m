@@ -1,31 +1,31 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] coqPackages.coq-ext-lib: enable for Coq 8.17
-Date: Tue, 07 Mar 2023 20:41:24 +0000
-Message-ID: <220042.patch.5917ae6ef919@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] coqPackages.paco: enable for Coq 8.17
+Date: Tue, 07 Mar 2023 20:41:25 +0000
+Message-ID: <220042.patch.0bca98af7049@nixpkgs.nixlore.dev>
 In-Reply-To: <220042@nixpkgs.nixlore.dev>
 References: <220042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220042/commits/5917ae6ef919828e674052561b8edf5c3d2d100b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220042/commits/0bca98af7049b4564cab9dd713efd13df828d582
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/coq-ext-lib/default.nix | 2 +-
+ pkgs/development/coq-modules/paco/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/coq-modules/coq-ext-lib/default.nix b/pkgs/development/coq-modules/coq-ext-lib/default.nix
-index d555e55389b1..8991787873ff 100644
---- a/pkgs/development/coq-modules/coq-ext-lib/default.nix
-+++ b/pkgs/development/coq-modules/coq-ext-lib/default.nix
-@@ -5,7 +5,7 @@ mkCoqDerivation rec {
-   owner = "coq-ext-lib";
+diff --git a/pkgs/development/coq-modules/paco/default.nix b/pkgs/development/coq-modules/paco/default.nix
+index e9163c16132c..cbc947092ab8 100644
+--- a/pkgs/development/coq-modules/paco/default.nix
++++ b/pkgs/development/coq-modules/paco/default.nix
+@@ -5,7 +5,7 @@ mkCoqDerivation {
+   owner = "snu-sf";
    inherit version;
    defaultVersion = with lib.versions; lib.switch coq.coq-version [
--    { case = range "8.11" "8.16"; out = "0.11.7"; }
-+    { case = range "8.11" "8.17"; out = "0.11.7"; }
-     { case = range "8.8" "8.16"; out = "0.11.6"; }
-     { case = range "8.8" "8.14"; out = "0.11.4"; }
-     { case = range "8.8" "8.13"; out = "0.11.3"; }
+-    { case = range "8.12" "8.16"; out = "4.1.2"; }
++    { case = range "8.12" "8.17"; out = "4.1.2"; }
+     { case = range "8.9" "8.13"; out = "4.1.1"; }
+     { case = range "8.6" "8.13"; out = "4.0.2"; }
+     { case = isEq "8.5";         out = "1.2.8"; }
