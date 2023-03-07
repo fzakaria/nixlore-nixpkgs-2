@@ -1,39 +1,27 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pianotrans: Use torch-bin on darwin
-Date: Tue, 07 Mar 2023 02:12:56 +0000
-Message-ID: <219104.c1457392557@nixpkgs.nixlore.dev>
-In-Reply-To: <219104@nixpkgs.nixlore.dev>
-References: <219104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: wrapper rewrite
+Date: Tue, 07 Mar 2023 02:13:07 +0000
+Message-ID: <219166.rc1127268498@nixpkgs.nixlore.dev>
+In-Reply-To: <219166.patch.3966519d12be@nixpkgs.nixlore.dev>
+References: <219166@nixpkgs.nixlore.dev> <219166.patch.3966519d12be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219104#issuecomment-1457392557
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219166#discussion_r1127268498
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wow, that difference is striking. Is it only reproducible on darwin?
+> diff --git a/pkgs/applications/office/libreoffice/wrapper.nix b/pkgs/applications/office/libreoffice/wrapper.nix
+> @@ -1,33 +1,101 @@
+> [...]
+> +let
+> +  makeWrapperArgs = builtins.concatStringsSep " " ([
+> +    "--set" "GDK_PIXBUF_MODULE_FILE" "${librsvg}/${gdk-pixbuf.moduleDir}.cache"
+> +    "--prefix" "GIO_EXTRA_MODULES" ":" "${lib.getLib dconf}/lib/gio/modules"
+> +    "--prefix" "XDG_DATA_DIRS" ":" "${unwrapped.gtk3}/share/gsettings-schemas/${unwrapped.gtk3.name}"
+> +    "--prefix" "XDG_DATA_DIRS" ":" "$out/share"
+> +    "--prefix" "XDG_DATA_DIRS" ":" "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
+> +    "--prefix" "XDG_DATA_DIRS" ":" "${hicolor-icon-theme}/share"
 
-@mweinelt I think so. I believe some important build flags or deps are missing on nixpkgs built darwin torch.
-
-> @azuwis are you running an intel machine?
-
-@SomeoneSerge No, the results in the OP is on M1 Mac.
-
-In https://github.com/NixOS/nixpkgs/pull/219104#issuecomment-1456940784, cuda is enabled in the 2nd test, so it's much faster.
-
-I think you can also enable cuda using:
-
-```
-nix-shell -p '(pianotrans.override { python3 = python3.override { packageOverrides = self: super: { torch = super.torchWithCuda; }; }; })'  --command "pianotrans cut_liszt.opus"
-```
-
-But I don't have a nvidia card to test.
-
-You can use:
-
-```
-CUDA_VISIBLE_DEVICES=-1 nix-shell -p '(pianotrans.override { python3 = python3.override { packageOverrides = self: super: { torch = super.torch-bin; }; }; })'  --command "pianotrans cut_liszt.opus"
-```
-
-to test torch-bin but disable cuda.
+Does makeWrapper generate less shell if we combine this?
