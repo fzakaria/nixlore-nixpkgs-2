@@ -1,17 +1,27 @@
-From: "bfcns" <bfcns@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] blender: 3.3.1 -> 3.4.1
-Date: Mon, 06 Mar 2023 13:16:34 +0000
-Message-ID: <208434.c1456117657@nixpkgs.nixlore.dev>
-In-Reply-To: <208434@nixpkgs.nixlore.dev>
-References: <208434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.appnope: Make available on non-Darwin, styling, update homepage
+Date: Tue, 07 Mar 2023 19:06:56 +0000
+Message-ID: <208545.rc1128421708@nixpkgs.nixlore.dev>
+In-Reply-To: <208545.rc1125702172@nixpkgs.nixlore.dev>
+References: <208545@nixpkgs.nixlore.dev> <208545.rc1125702172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208434#issuecomment-1456117657
-X-GitHub-Login: bfcns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208545#discussion_r1128421708
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @phpcitizen: Does this PR work on your machine?
+> diff --git a/pkgs/development/python-modules/appnope/default.nix b/pkgs/development/python-modules/appnope/default.nix
+> @@ -1,21 +1,27 @@
+> [...]
+> +  checkInputs = [
+> +    pytestCheckHook
+> +  ];
+> +
+>    meta = {
+>      description = "Disable App Nap on macOS";
+> -    homepage    = "https://pypi.python.org/pypi/appnope";
+> -    platforms   = lib.platforms.darwin;
 
-@dritter I don't know how to make it work if the package is not on binaries yet. I am using blender-bin package for now.
+Not sure if I'm the best person to maintain this Python module, or if "to fix this, you must sign up to maintain it" is the best approach, but if that's what it takes to get this merged then *sure*…
