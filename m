@@ -1,26 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kouyk" <kouyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloudPackages: update
-Date: Tue, 07 Mar 2023 11:08:58 +0000
-Message-ID: <219929.rc1127701045@nixpkgs.nixlore.dev>
-In-Reply-To: <219929.rc1127641687@nixpkgs.nixlore.dev>
-References: <219929@nixpkgs.nixlore.dev> <219929.rc1127641687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-clion/rider-eap: init at 2023.1-EAP7
+Date: Tue, 07 Mar 2023 11:15:15 +0000
+Message-ID: <219902.c1457989066@nixpkgs.nixlore.dev>
+In-Reply-To: <219902@nixpkgs.nixlore.dev>
+References: <219902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219929#discussion_r1127701045
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219902#issuecomment-1457989066
+X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/25.json b/pkgs/servers/nextcloud/packages/25.json
-> @@ -80,19 +90,19 @@
->      ]
->    },
->    "mail": {
-> -    "sha256": "161ksx7g32fkpwxq3vij2vw6sxblv7xrxggsxnx2wj14ik3wxclv",
-> -    "url": "https://github.com/nextcloud-releases/mail/releases/download/v2.3.0-alpha.4/mail-v2.3.0-alpha.4.tar.gz",
-> -    "version": "2.3.0-alpha.4",
-> +    "sha256": "0sk19y9iwnbw6ci4hq9xxrn5qgnlgqlb5hpzc50i706s1z5n9cmc",
-> +    "url": "https://github.com/nextcloud-releases/mail/releases/download/v2.2.4/mail-v2.2.4.tar.gz",
+It is often difficult to keep the release channel updated, eap channel with its frequent update might be even more challenging, is it better for the user to create an overlay and override the `version.json`? My worry is that if one chooses to be using EAP they would want to stay on the bleeding edge, and it is likely better for them to maintain an overlay and keep the version updated. Since JetBrains IDEs are non-free, there's no build cache to utilise anyway.
 
-I haven't looked at how the update script works but 2.2.4 was released after 2.3.0-alpha.4: https://github.com/nextcloud-releases/mail/releases
+I do imagine the original intention of abstracting out `version.json` is to make it possible to change all the channels entirely.
