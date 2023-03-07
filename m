@@ -1,56 +1,54 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.torch: Fix performance problem on darwin
-Date: Tue, 07 Mar 2023 17:20:12 +0000
-Message-ID: <220017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.torch: Enable Accelerate.framework on darwin to increase performance
+Date: Tue, 07 Mar 2023 17:20:13 +0000
+Message-ID: <220017.patch.4e59252a2a6a@nixpkgs.nixlore.dev>
+In-Reply-To: <220017@nixpkgs.nixlore.dev>
+References: <220017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220017/commits/4e59252a2a6afaaa8b6d712e4c572ceaac1ded2b
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Enable Accelerate.framework, disable mkldnn.
-
-In my test in a Macbook Pro M1 2020, using [pianotrans][1] to transcribe
-[cut_liszt.opus][2], transcription time:
-
-Without this patch: ~88s
-
-Disable mkldnn: ~21s
-
-Disable mkldnn and enable Accelerate.framework: ~9s
-
-The final result is close to using torch-bin.
-
-See also https://github.com/NixOS/nixpkgs/pull/219104
-
-[1]: https://github.com/azuwis/pianotrans
-[2]: https://github.com/azuwis/pianotrans/raw/master/test/cut_liszt.opus
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220017
-base-commit: 48e4e2a15d74663fa369cd1d2b22de81a4a0b860
+ pkgs/development/python-modules/torch/default.nix | 4 ++--
+ pkgs/top-level/python-packages.nix                | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+index b00146b573fe..7a399f54512a 100644
+--- a/pkgs/development/python-modules/torch/default.nix
++++ b/pkgs/development/python-modules/torch/default.nix
+@@ -9,7 +9,7 @@
+ 
+   # Build inputs
+   numactl,
+-  CoreServices, libobjc,
++  Accelerate, CoreServices, libobjc,
+ 
+   # Propagated build inputs
+   numpy, pyyaml, cffi, click, typing-extensions,
+@@ -275,7 +275,7 @@ in buildPythonPackage rec {
+     ++ lib.optionals rocmSupport [ openmp ]
+     ++ lib.optionals (cudaSupport || rocmSupport) [ magma ]
+     ++ lib.optionals stdenv.isLinux [ numactl ]
+-    ++ lib.optionals stdenv.isDarwin [ CoreServices libobjc ];
++    ++ lib.optionals stdenv.isDarwin [ Accelerate CoreServices libobjc ];
+ 
+   propagatedBuildInputs = [
+     cffi
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 21e75c132962..9bf6a2e922dc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11675,7 +11675,7 @@ self: super: with self; {
+ 
+   torch = callPackage ../development/python-modules/torch {
+     cudaSupport = pkgs.config.cudaSupport or false;
+-    inherit (pkgs.darwin.apple_sdk.frameworks) CoreServices;
++    inherit (pkgs.darwin.apple_sdk.frameworks) Accelerate CoreServices;
+     inherit (pkgs.darwin) libobjc;
+     inherit (pkgs.llvmPackages_rocm) openmp;
+   };
