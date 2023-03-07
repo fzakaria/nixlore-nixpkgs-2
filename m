@@ -1,69 +1,56 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python310Packages.openapi-spec-validator: 0.5.1 -> 0.5.5
-Date: Tue, 07 Mar 2023 03:12:03 +0000
-Message-ID: <219921.patch.f1479a8e9ff0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python310Packages.openapi-core: 0.16.6 -> 0.17.0
+Date: Tue, 07 Mar 2023 03:12:04 +0000
+Message-ID: <219921.patch.9ca5356d8d44@nixpkgs.nixlore.dev>
 In-Reply-To: <219921@nixpkgs.nixlore.dev>
 References: <219921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219921/commits/f1479a8e9ff0c57a4d90b7ea1a86777be152330c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219921/commits/9ca5356d8d4475a12e9ad4d3d611fddbc02d4aa6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/p1c2u/openapi-spec-validator/compare/0.5.1...0.5.5
----
- .../openapi-spec-validator/default.nix              | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Diff: https://github.com/p1c2u/openapi-core/compare/refs/tags/0.16.6...0.17.0
 
-diff --git a/pkgs/development/python-modules/openapi-spec-validator/default.nix b/pkgs/development/python-modules/openapi-spec-validator/default.nix
-index 371661e2feb8..296bcd7b9932 100644
---- a/pkgs/development/python-modules/openapi-spec-validator/default.nix
-+++ b/pkgs/development/python-modules/openapi-spec-validator/default.nix
-@@ -1,8 +1,8 @@
- { lib
- , buildPythonPackage
-+, pythonOlder
- , fetchFromGitHub
- , poetry-core
--, setuptools
- 
- # propagates
- , importlib-resources
-@@ -22,29 +22,30 @@
+Changelog: https://github.com/python-openapi/openapi-core/releases/tag/0.17.0
+---
+ .../python-modules/openapi-core/default.nix            | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/openapi-core/default.nix b/pkgs/development/python-modules/openapi-core/default.nix
+index 987f5cf6b14d..e024138b4cfb 100644
+--- a/pkgs/development/python-modules/openapi-core/default.nix
++++ b/pkgs/development/python-modules/openapi-core/default.nix
+@@ -27,7 +27,7 @@
  
  buildPythonPackage rec {
-   pname = "openapi-spec-validator";
--  version = "0.5.1";
-+  version = "0.5.5";
+   pname = "openapi-core";
+-  version = "0.16.6";
++  version = "0.17.0";
    format = "pyproject";
  
-+  disabled = pythonOlder "3.7";
-+
-   # no tests via pypi sdist
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.7";
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
      owner = "p1c2u";
-     repo = pname;
-     rev = version;
--    hash = "sha256-8VhD57dNG0XrPUdcq39GEfHUAgdDwJ8nv+Lp57OpTLg=";
-+    hash = "sha256-t7u0p6V2woqIFsqywv7k5s5pbbnmcn45YnlFWH1PEi4=";
+     repo = "openapi-core";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-cpWEZ+gX4deTxMQ5BG+Qh863jcqUkOlNSY3KtOwOcBo=";
++    hash = "sha256-LxCaP8r+89UmV/VfqtA/mWV/CXd6ZfRQnNnM0Jde7ko=";
    };
  
-   nativeBuildInputs = [
-     poetry-core
--    setuptools
-   ];
+   postPatch = ''
+@@ -84,11 +84,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+     responses
+     webob
+-  ] ++ passthru.optional-dependencies.flask
+-  ++ passthru.optional-dependencies.falcon
+-  ++ passthru.optional-dependencies.django
+-  ++ passthru.optional-dependencies.starlette
+-  ++ passthru.optional-dependencies.requests;
++  ] ++ lib.flatten (lib.attrValues passthru.optional-dependencies);
  
-   propagatedBuildInputs = [
--    importlib-resources
-     jsonschema
-     jsonschema-spec
-     lazy-object-proxy
-     openapi-schema-validator
--    pyyaml
-+  ] ++ lib.optionals (pythonOlder "3.9") [
-+    importlib-resources
-   ];
- 
-   passthru.optional-dependencies.requests = [
+   disabledTestPaths = [
+     # Requires secrets and additional configuration
