@@ -1,42 +1,79 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fastly: use viceroy from nix
-Date: Tue, 07 Mar 2023 21:47:14 +0000
-Message-ID: <220060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fastly: use viceroy from nix
+Date: Tue, 07 Mar 2023 21:47:15 +0000
+Message-ID: <220060.patch.c117bbae1ba3@nixpkgs.nixlore.dev>
+In-Reply-To: <220060@nixpkgs.nixlore.dev>
+References: <220060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220060/commits/c117bbae1ba35a8782fc7711349611a125937fa4
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes: https://github.com/NixOS/nixpkgs/issues/219897
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-/cc @shyim @nomeata
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220060
-base-commit: a5bcb6e77a0d579d4792049461b52f74e77f065d
+ pkgs/misc/fastly/default.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
+index e8db6a8eeccf..743d8cd1c5f2 100644
+--- a/pkgs/misc/fastly/default.nix
++++ b/pkgs/misc/fastly/default.nix
+@@ -4,17 +4,19 @@
+ , installShellFiles
+ , buildGoModule
+ , go
++, makeWrapper
++, viceroy
+ }:
+ 
+ buildGoModule rec {
+   pname = "fastly";
+-  version = "7.0.1";
++  version = "8.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "fastly";
+     repo = "cli";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-6M1vdwtw+qjKldW642JN2sanaKV3u9J1qWAoLRNupzE=";
++    hash = "sha256-Bwof1Np0eSjmBXQ6dqFmw3TA/2u+VzzyIn/95m9eXVo=";
+     # The git commit is part of the `fastly version` original output;
+     # leave that output the same in nixpkgs. Use the `.git` directory
+     # to retrieve the commit SHA, and remove the directory afterwards,
+@@ -31,10 +33,11 @@ buildGoModule rec {
+     "cmd/fastly"
+   ];
+ 
+-  vendorHash = "sha256-oQwlhlZHpUvGaOyozBpK5W9glzo8VKH7S3vih5c15OA=";
++  vendorHash = "sha256-/tdvIX839NkhUoj/bfJ/68K8RtPCidydNQZCdDvizzU=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
++    makeWrapper
+   ];
+ 
+   # Flags as provided by the build automation of the project:
+@@ -49,14 +52,19 @@ buildGoModule rec {
+   ];
+   preBuild = let
+     cliConfigToml = fetchurl {
+-      url = "https://web.archive.org/web/20230207211120/https://developer.fastly.com/api/internal/cli-config";
+-      hash = "sha256-Vkl8V5AkiJMZLswSN0vTnz7S7/5lXftlWD5UZh//vUw=";
++      url = "https://web.archive.org/web/20230308181550/https://developer.fastly.com/api/internal/cli-config";
++      hash = "sha256-Y2KBTiUQlugKjfhOY+8W7/IUSjgeRVc2NgmL+nhb6aQ=";
+     };
+   in ''
+     cp ${cliConfigToml} ./pkg/config/config.toml
+     ldflags+=" -X github.com/fastly/cli/pkg/revision.GitCommit=$(cat COMMIT)"
+   '';
+ 
++  preFixup = ''
++    wrapProgram $out/bin/fastly --prefix PATH : ${lib.makeBinPath [ viceroy ]} \
++      --set FASTLY_VICEROY_USE_PATH 1
++  '';
++
+   postInstall = ''
+     export HOME="$(mktemp -d)"
+     installShellCompletion --cmd fastly \
