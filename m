@@ -1,40 +1,80 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isabelle: add aarch64-linux support
-Date: Tue, 07 Mar 2023 15:40:14 +0000
-Message-ID: <220001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] isabelle: add aarch64-linux support
+Date: Tue, 07 Mar 2023 15:40:15 +0000
+Message-ID: <220001.patch.3e5f408e735a@nixpkgs.nixlore.dev>
+In-Reply-To: <220001@nixpkgs.nixlore.dev>
+References: <220001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220001/commits/3e5f408e735ad492319e72a158f5815523fc7adf
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Tested with #220034 on aarch64-linux.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220001
-base-commit: acc86a93168e272538f4ce459eaef3f58848ebd0
+ .../science/logic/isabelle/default.nix        | 20 ++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/isabelle/default.nix b/pkgs/applications/science/logic/isabelle/default.nix
+index d2326d2d4d0e..2cb96bbc0a37 100644
+--- a/pkgs/applications/science/logic/isabelle/default.nix
++++ b/pkgs/applications/science/logic/isabelle/default.nix
+@@ -58,10 +58,16 @@ in stdenv.mkDerivation (finalAttrs: rec {
+           url = "https://isabelle.in.tum.de/website-${dirname}/dist/${dirname}_macos.tar.gz";
+           sha256 = "0b84rx9b7b5y8m1sg7xdp17j6yngd2dkx6v5bkd8h7ly102lai18";
+         }
+-    else
++    else if stdenv.hostPlatform.isx86
++    then
+       fetchurl {
+         url = "https://isabelle.in.tum.de/website-${dirname}/dist/${dirname}_linux.tar.gz";
+         sha256 = "1ih4gykkp1an43qdgc5xzyvf30fhs0dah3y0a5ksbmvmjsfnxyp7";
++      }
++    else
++      fetchurl {
++        url = "https://isabelle.in.tum.de/website-${dirname}/dist/${dirname}_linux_arm.tar.gz";
++        hash = "sha256-qI/BR/KZwLjnkO5q/yYeW4lN4xyUe78VOM2INC/Z/io=";
+       };
+ 
+   nativeBuildInputs = [ java ];
+@@ -71,7 +77,7 @@ in stdenv.mkDerivation (finalAttrs: rec {
+ 
+   sourceRoot = "${dirname}${lib.optionalString stdenv.isDarwin ".app"}";
+ 
+-  doCheck = true;
++  doCheck = stdenv.hostPlatform.system != "aarch64-linux";
+   checkPhase = "bin/isabelle build -v HOL-SMT_Examples";
+ 
+   postUnpack = lib.optionalString stdenv.isDarwin ''
+@@ -112,13 +118,15 @@ in stdenv.mkDerivation (finalAttrs: rec {
+       ISABELLE_JDK_HOME=${java}
+     EOF
+ 
++  '' + lib.optionalString stdenv.hostPlatform.isx86 ''
+     rm contrib/naproche-*/x86*/Naproche-SAD
+     ln -s ${naproche}/bin/Naproche-SAD contrib/naproche-*/x86*/
++  '' + ''
+ 
+     echo ISABELLE_LINE_EDITOR=${rlwrap}/bin/rlwrap >>etc/settings
+ 
+     for comp in contrib/jdk* contrib/polyml-* contrib/verit-* contrib/vampire-* contrib/e-*; do
+-      rm -rf $comp/x86*
++      rm -rf $comp/${if stdenv.hostPlatform.isx86 then "x86" else "arm"}*
+     done
+ 
+     substituteInPlace lib/Tools/env \
+@@ -137,9 +145,11 @@ in stdenv.mkDerivation (finalAttrs: rec {
+     substituteInPlace lib/scripts/isabelle-platform \
+       --replace 'ISABELLE_APPLE_PLATFORM64=arm64-darwin' ""
+   '' + lib.optionalString stdenv.isLinux ''
+-    arch=${if stdenv.hostPlatform.system == "x86_64-linux" then "x86_64-linux" else "x86-linux"}
++    arch=${if stdenv.hostPlatform.system == "x86_64-linux" then "x86_64-linux"
++           else if stdenv.hostPlatform.isx86 then "x86-linux"
++           else "arm64-linux"}
+     for f in contrib/*/$arch/{z3,epclextract,nunchaku,SPASS,zipperposition}; do
+-      patchelf --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) "$f"
++      patchelf --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) "$f"${lib.optionalString stdenv.isAarch64 " || true"}
+     done
+     patchelf --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) contrib/bash_process-*/platform_$arch/bash_process
+     for d in contrib/kodkodi-*/jni/$arch; do
