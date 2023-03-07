@@ -1,17 +1,19 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] youtube-tui: init at 0.7.0
-Date: Tue, 07 Mar 2023 01:10:36 +0000
-Message-ID: <219832.r1327473377@nixpkgs.nixlore.dev>
-In-Reply-To: <219832@nixpkgs.nixlore.dev>
-References: <219832@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidiaPackages.legacy_470
+Date: Tue, 07 Mar 2023 01:12:02 +0000
+Message-ID: <219907.c1457314426@nixpkgs.nixlore.dev>
+In-Reply-To: <219907@nixpkgs.nixlore.dev>
+References: <219907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219832#pullrequestreview-1327473377
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219907#issuecomment-1457314426
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Looks like this is the patch other distros are using:
+https://gist.github.com/joanbm/963906fc6772d8955faf1b9cc46c6b04
 
-Also I totally missed it, you need to add the `callPackage` to `pkgs/top-level/all-packages.nix`.
+Bonus patch for 6.3 if Nvidia doesn't release a maintenance update:
+https://gist.github.com/joanbm/d10e9cbbbb8e245b6e7e27b2db338faf
