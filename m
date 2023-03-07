@@ -1,23 +1,17 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustCrate + strip produces invalid rlib on Darwin
-Date: Tue, 07 Mar 2023 09:33:38 +0000
-Message-ID: <218712.c1457843928@nixpkgs.nixlore.dev>
-In-Reply-To: <218712@nixpkgs.nixlore.dev>
-References: <218712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CrystFEL: support aarch64-linux and HDF5 on Darwin
+Date: Tue, 07 Mar 2023 10:58:01 +0000
+Message-ID: <218968.c1457965098@nixpkgs.nixlore.dev>
+In-Reply-To: <218968@nixpkgs.nixlore.dev>
+References: <218968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218712#issuecomment-1457843928
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218968#issuecomment-1457965098
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those who want a fix while we wait for the PR to land, you can add the following overlay:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```nix
-(self: super: self.lib.optionalAttrs self.stdenv.hostPlatform.isDarwin {
-    buildRustCrate = arg: super.buildRustCrate ({ dontStrip = true; } // arg);
-})
-```
-
-This breaks using `buildRustCrateForPkgs` from crate2nix but I'm sure someone else can figure out how to fix that...
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1913
