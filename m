@@ -1,32 +1,17 @@
-From: "realweezerfan93" <aidendscheller@gmail.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] fix trailing whitespace
-Date: Tue, 07 Mar 2023 20:35:13 +0000
-Message-ID: <220039.patch.08eb62728a94@nixpkgs.nixlore.dev>
-In-Reply-To: <220039@nixpkgs.nixlore.dev>
-References: <220039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blobfile: init at 2.0.1
+Date: Tue, 07 Mar 2023 20:38:37 +0000
+Message-ID: <219647.c1458841413@nixpkgs.nixlore.dev>
+In-Reply-To: <219647@nixpkgs.nixlore.dev>
+References: <219647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220039/commits/08eb62728a9400b5db2360fe0fb2b51712ac2168
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219647#issuecomment-1458841413
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9ba9d009ac391b9ac2a855f66722df634dca7942)
----
- pkgs/tools/security/masscan/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> much appreciated! would you mind if i add you as a reviewer for additional packages? i need all the feedback i can get :)
 
-diff --git a/pkgs/tools/security/masscan/default.nix b/pkgs/tools/security/masscan/default.nix
-index 1d7597bc8166..107ffe92b2cc 100644
---- a/pkgs/tools/security/masscan/default.nix
-+++ b/pkgs/tools/security/masscan/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   patches = [
--    # Patches the missing "--resume" functionality 
-+    # Patches the missing "--resume" functionality
-     (fetchpatch {
-       name = "resume.patch";
-       url = "https://github.com/robertdavidgraham/masscan/commit/90791550bbdfac8905917a109ed74024161f14b3.patch";
+Feel free to, but note that I won't always have time to review or respond (but if my review is requested I'll usually get to it at some point)
