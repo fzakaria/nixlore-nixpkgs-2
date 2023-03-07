@@ -1,21 +1,25 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.scipy can't be build with other blasProvider than openBlas
-Date: Tue, 07 Mar 2023 08:37:34 +0000
-Message-ID: <206866.c1457764348@nixpkgs.nixlore.dev>
-In-Reply-To: <206866@nixpkgs.nixlore.dev>
-References: <206866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet-sdk_6.0: 6.0.403 -> 6.0.405
+Date: Tue, 07 Mar 2023 21:04:31 +0000
+Message-ID: <206767.c1458872560@nixpkgs.nixlore.dev>
+In-Reply-To: <206767@nixpkgs.nixlore.dev>
+References: <206767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206866#issuecomment-1457764348
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206767#issuecomment-1458872560
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Scipy using Meson needs to be configured explicitly with a blas/lapack implementation. They've introduced the `-Dblas` and `-Dlapack` flags for that. Because we need a wheel we use the `meson-python` build backend, which invokes `meson`. This bypasses our setup hook so it is not possible to just set 
-```
-mesonFlags = ["-Dblas=${blas.implementation}" "-Dlapack=${lapack.implementation}"];
-```
-Instead, we need to pass these options to `pip` which then passes it to `meson-python`. As it is now, our `pip-build-hook.sh` does not support passing `--config-settings`. This needs to be added. Maybe just a `pipBuildFlags` analogous to our `pipInstallFlags`.
+Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
 
-A more crude approach would be to patch `meson-python` to pick up our `mesonFlags`. Probably easiest though.
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.11
+git worktree add -d .worktree/backport-206767-to-release-22.11 origin/release-22.11
+cd .worktree/backport-206767-to-release-22.11
+git checkout -b backport-206767-to-release-22.11
+ancref=$(git merge-base 9852294f15c380cd61fd441538982426f8ee8ccc 6cb0f3d70ba06cff5e7f47fd5134b17c89c90291)
+git cherry-pick -x $ancref..6cb0f3d70ba06cff5e7f47fd5134b17c89c90291
+```
