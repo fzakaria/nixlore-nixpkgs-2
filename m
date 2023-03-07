@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isabelle: add aarch64-linux support
-Date: Tue, 07 Mar 2023 15:41:50 +0000
-Message-ID: <220001.c1458389264@nixpkgs.nixlore.dev>
-In-Reply-To: <220001@nixpkgs.nixlore.dev>
-References: <220001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goreleaser: add developer-guy to maintainers list
+Date: Tue, 07 Mar 2023 15:43:36 +0000
+Message-ID: <219949.c1458392459@nixpkgs.nixlore.dev>
+In-Reply-To: <219949@nixpkgs.nixlore.dev>
+References: <219949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220001#issuecomment-1458389264
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219949#issuecomment-1458392459
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build isabelle
+Changes lgtm, not sure if you need to split this into 2 commits (i think you might)
