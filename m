@@ -1,27 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] woodpecker: module init
-Date: Tue, 07 Mar 2023 09:34:08 +0000
-Message-ID: <219906.rc1127588741@nixpkgs.nixlore.dev>
-In-Reply-To: <219906.rc1127277663@nixpkgs.nixlore.dev>
-References: <219906@nixpkgs.nixlore.dev> <219906.rc1127277663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goreleaser: add developer-guy to maintainers list
+Date: Tue, 07 Mar 2023 09:36:42 +0000
+Message-ID: <219949.r1327987771@nixpkgs.nixlore.dev>
+In-Reply-To: <219949@nixpkgs.nixlore.dev>
+References: <219949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219906#discussion_r1127588741
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219949#pullrequestreview-1327987771
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/woodpecker/agent.nix b/nixos/modules/services/continuous-integration/woodpecker/agent.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +          ''
-> +            {
-> +              WOODPECKER_AGENT_SECRET="your-shared-secret-goes-here";
-> +              WOODPECKER_SERVER="localhost:9000";
-> +              WOODPECKER_BACKEND="docker";
-> +              DOCKER_HOST = "unix:///run/user/0/podman/podman.sock";
-> +            }
-> +          '';
+Approved.
 
-Changing that
+Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
