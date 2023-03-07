@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] step-kms-plugin: init at 0.7.0
-Date: Tue, 07 Mar 2023 12:43:48 +0000
-Message-ID: <219900.rc1127798483@nixpkgs.nixlore.dev>
-In-Reply-To: <219900.rc1127271149@nixpkgs.nixlore.dev>
-References: <219900@nixpkgs.nixlore.dev> <219900.rc1127271149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.0.476 -> 0.0.477
+Date: Tue, 07 Mar 2023 12:46:22 +0000
+Message-ID: <219969.merged.1678193182@nixpkgs.nixlore.dev>
+In-Reply-To: <219969@nixpkgs.nixlore.dev>
+References: <219969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219900#discussion_r1127798483
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219969
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/step-kms-plugin/default.nix b/pkgs/tools/security/step-kms-plugin/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +
-> +  ldflags = [
-> +    "-w"
-> +    "-s"
-> +    "-X github.com/smallstep/step-kms-plugin/cmd.Version=${version}"
-> +  ];
-> +
-> +  vendorHash = "sha256-Z1hMZGRLiLlrYlyV4GBL+zCPJv+i/EcZPI07RinpY2Q=";
-
-Unlikely but could be. Are you using a case insensetive FS? Can you try proxyVendor?
+Merged into master as 66145255cb2001c6f892c76f28ba2814e4d915ac.
