@@ -1,43 +1,48 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] RFC: Migrate all Rust packages to `importCargoLock`
-Date: Mon, 06 Mar 2023 21:39:57 +0000
-Message-ID: <217084.c1457041653@nixpkgs.nixlore.dev>
+Date: Tue, 07 Mar 2023 13:07:07 +0000
+Message-ID: <217084.c1458140039@nixpkgs.nixlore.dev>
 In-Reply-To: <217084@nixpkgs.nixlore.dev>
 References: <217084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217084#issuecomment-1457041653
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217084#issuecomment-1458140039
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I skimmed through the recording, seems like the size increase is the biggest drawback that was brought up. A few things I want to explore/clear up:
+I'm very much in favor of this PR.
 
-The 32.6MiB shouldn't be as big of impact on the tarball size, as it was mentioned since this number is uncompressed, and there are quite a lot of repetition like `source = "registry+https://github.com/rust-lang/crates.io-index"` that should be quite efficiently compressed.
+> as it was mentioned since this number is uncompressed
 
-Another thing we can look into is minifying the lock files, in addition to the aforementioned `source = ...`s, there are things like `dependencies` that can be removed from these lock files
-  for example, an entry like this
-```toml
-[[package]]
-name = "aes"
-version = "0.7.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9e8b47f52ea9bae42228d07ec09eb676433d7c4ed1ebdf0f1d1c29ed446f1ab8"
-dependencies = [
- "cfg-if",
- "cipher",
- "cpufeatures",
- "opaque-debug",
-]
-```
-can ideally be minified to something like this
-```toml
-[[p]]
-n="aes"
-v="0.7.5"
-h="9e8b47f52ea9bae42228d07ec09eb676433d7c4ed1ebdf0f1d1c29ed446f1ab8"
-```
-which is a >60% decrease in size
+Indeed.  The git history (which is what really matters) grows by less than 19MB.
+<pre>
+$ git clone -b import-cargo-lock-migration-poc https://github.com/winterqt/nixpkgs
+$ git -C nixpkgs reset --hard a3c24f953573af4e6964f2f0099a34a9dc4ba236
+$ mkdir clean-clone
+$ cd clean-clone
+$ git -C ../nixpkgs rev-parse HEAD
+a3c24f953573af4e6964f2f0099a34a9dc4ba236
+$ git clone --bare --single-branch --no-local ../nixpkgs
+$ cd nixpkgs.git/
+$ git gc
+$ du -sk .
+2715740 .
+$ git -C ../nixpkgs rev-parse import-cargo-lock-migration-poc
+b2045f8adb5b836eaee7740d310e6c15a00eda24
+$ git fetch ../nixpkgs import-cargo-lock-migration-poc
+$ git gc
+$ du -sk .
+2734548 .
+$ dc
+10k
+2734548 2715740-f
+18808
+</pre>
 
-Another thing to consider is that the vendor tarballs `fetchTarball` creates are large compared to just symlinks which `importCargoLock` does, and the process of obtaining the hash is rather time consuming.
+`Cargo.lock` encodes the same information as `haskell-packages.nix` (12MB!).  Can we not do for Rust what we already do for Haskell?  Lua (rocks) does the same thing, but for a much smaller ecosystem.  I'm sure there are other examples.  If TOML offends people, vendor `nix eval 'builtins.parseTOML Cargo.lock'` instead.
+
+Not having IFD-free eval-time access to the contents of `Cargo.lock` is a huge source of pain.  Right now [we can't override `buildRustPackage` dependencies](https://discourse.nixos.org/t/is-it-possible-to-override-cargosha256-in-buildrustpackage/4393/8) without resorting to [ugly hacks like `cargo update --offline`](https://github.com/NixOS/nixpkgs/pull/187838).
+
+Nixpkgs is supposed to contain copies of the dependency graphs of its packages, in eval-time-manipulatable form.  Usually that means hand-transcription into Nix source code.  For `buildRustPackage` it means ~`Cargo.toml`~`Cargo.lock`.
