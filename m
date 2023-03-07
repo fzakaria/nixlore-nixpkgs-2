@@ -1,39 +1,61 @@
-From: "Florian Engel" <florianengel39@gmail.com>
+From: "nullishamy" <nullishamy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: change StillerHarpo
-Date: Tue, 07 Mar 2023 21:53:39 +0000
-Message-ID: <220061.patch.3c9e3937c00a@nixpkgs.nixlore.dev>
-In-Reply-To: <220061@nixpkgs.nixlore.dev>
-References: <220061@nixpkgs.nixlore.dev>
+Subject: grapejuice can be broken by new wine versions
+Date: Tue, 07 Mar 2023 21:58:09 +0000
+Message-ID: <220062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220061/commits/3c9e3937c00a89c2587ba09fa8c8c88dcc7f7dc9
-X-GitHub-Login: StillerHarpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220062
+X-GitHub-Login: nullishamy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- change mail
-- add signig key
-- add matrix
----
- maintainers/maintainer-list.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+### Describe the bug
+When a new version of wine is packaged, the version pointed to by the config (.config/brinkervii/grapejuice/user_settings.json) (a store link) becomes invalid. At best, this will use an old wine version, and at worst will cause the app to fail to launch.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6050096d958c..8ca0be5929f1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14251,10 +14251,12 @@
-     name = "Stijn DW";
-   };
-   StillerHarpo = {
--    email = "florianengel39@gmail.com";
-+    email = "engelflorian@posteo.de";
-     github = "StillerHarpo";
-     githubId = 25526706;
-     name = "Florian Engel";
-+    keys = [{ fingerprint = "4E2D9B26940E0DABF376B7AF76762421D45837DE"; }];
-+    matrix = "@qe7ftcyrpg:matrix.org";
-   };
-   stites = {
-     email = "sam@stites.io";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install old wine
+2. Generate initial config (`grapejuice first-time-setup`)
+3. Update wine
+4. Run `grapejuice app`
+5. Observe
+
+### Expected behavior
+The app should not crash.
+
+### Screenshots
+N/A
+
+### Additional context
+Unsure how Nix should handle this one. The *best* solution is to update the config file (which conforms to xdg), however that may be out of scope. A warning / doc would also help.
+
+### Notify maintainers
+@artturin @helium
+
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.91, NixOS, 22.11 (Raccoon), 22.11.20230204.8e82401`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"home-manager-22.05.tar.gz, nixos-22.11, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+```console
+amy:~/ $ nix-shell -p nix-info --run "nix-info -m"                                          [21:56:17]
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.91, NixOS, 22.11 (Raccoon), 22.11.20230204.8e82401`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"home-manager-22.05.tar.gz, nixos-22.11, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+amy:~/ $
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/220062
