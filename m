@@ -1,33 +1,26 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lkl: fix lkl-hijack on aarch64 with gcc10+
-Date: Tue, 07 Mar 2023 15:45:04 +0000
-Message-ID: <220002.patch.5d6b2ea5fb73@nixpkgs.nixlore.dev>
-In-Reply-To: <220002@nixpkgs.nixlore.dev>
-References: <220002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lkl: fix lkl-hijack on aarch64 with gcc10+
+Date: Tue, 07 Mar 2023 15:47:47 +0000
+Message-ID: <220002.rc1128086986@nixpkgs.nixlore.dev>
+In-Reply-To: <220002.patch.5d6b2ea5fb73@nixpkgs.nixlore.dev>
+References: <220002@nixpkgs.nixlore.dev> <220002.patch.5d6b2ea5fb73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220002/commits/5d6b2ea5fb738f418953ada20f4f5d860e286d2c
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220002#discussion_r1128086986
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/lkl/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/applications/virtualization/lkl/default.nix b/pkgs/applications/virtualization/lkl/default.nix
+> @@ -58,6 +58,8 @@ stdenv.mkDerivation rec {
+>    #   crypto/jitterentropy.c:54:3: error: #error "The CPU Jitter random number generator must not be compiled with optimizations. See documentation. Use the compiler switch -O0 for compiling jitterentropy.c."
+>    hardeningDisable = [ "format" "fortify" ];
+>  
+> +  NIX_CFLAGS_LINK = "-lgcc_s";
 
-diff --git a/pkgs/applications/virtualization/lkl/default.nix b/pkgs/applications/virtualization/lkl/default.nix
-index 839022a8d551..f091aad6bf54 100644
---- a/pkgs/applications/virtualization/lkl/default.nix
-+++ b/pkgs/applications/virtualization/lkl/default.nix
-@@ -58,6 +58,10 @@ stdenv.mkDerivation rec {
-   #   crypto/jitterentropy.c:54:3: error: #error "The CPU Jitter random number generator must not be compiled with optimizations. See documentation. Use the compiler switch -O0 for compiling jitterentropy.c."
-   hardeningDisable = [ "format" "fortify" ];
- 
-+  # Fixes the following error when using liblkl-hijack.so on aarch64-linux:
-+  # symbol lookup error: liblkl-hijack.so: undefined symbol: __aarch64_ldadd4_sync
-+  env.NIX_CFLAGS_LINK = "-lgcc_s";
-+
-   makeFlags = [
-     "-C tools/lkl"
-     "CC=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
+```suggestion
+  env.NIX_CFLAGS_LINK = "-lgcc_s";
+```
+
+Passing this explicitly as an environment variable is preferred.
