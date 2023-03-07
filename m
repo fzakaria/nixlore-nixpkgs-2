@@ -1,46 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: add eufylife-ble-client to component-packages
-Date: Tue, 07 Mar 2023 23:15:38 +0000
-Message-ID: <220074.patch.22aa2d8cffa2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.eufylife-ble-client: init at 0.1.7
+Date: Tue, 07 Mar 2023 23:25:06 +0000
+Message-ID: <220074.c1459021175@nixpkgs.nixlore.dev>
 In-Reply-To: <220074@nixpkgs.nixlore.dev>
 References: <220074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220074/commits/22aa2d8cffa2299956fbb624cceb16789005d70d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220074#issuecomment-1459021175
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 220074` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 2d0c9af9620d..00b8f30fe503 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -1019,13 +1019,14 @@
-       bluetooth-data-tools
-       dbus-fast
-       esphome-dashboard-api
-+      eufylife-ble-client
-       fnvhash
-       ifaddr
-       pyserial
-       pyudev
-       sqlalchemy
-       zeroconf
--    ]; # missing inputs: eufylife_ble_client
-+    ];
-     "everlights" = ps: with ps; [
-       pyeverlights
-     ];
-@@ -4485,6 +4486,7 @@
-     "epson"
-     "escea"
-     "esphome"
-+    "eufylife_ble"
-     "everlights"
-     "evil_genius_labs"
-     "ezviz"
+  3 packages built:
+
+- home-assistant-component-tests.eufylife_ble
+- python310Packages.eufylife-ble-client
+- python311Packages.eufylife-ble-client
