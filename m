@@ -1,85 +1,15 @@
-From: "huantian" <davidtianli@gmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tetrio-desktop: use dpkg for unpack, cleanup
-Date: Tue, 07 Mar 2023 06:36:42 +0000
-Message-ID: <219936.patch.20781aa192bb@nixpkgs.nixlore.dev>
-In-Reply-To: <219936@nixpkgs.nixlore.dev>
-References: <219936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] masscan: add patch to fix resume functionality
+Date: Tue, 07 Mar 2023 06:41:03 +0000
+Message-ID: <219905.c1457627027@nixpkgs.nixlore.dev>
+In-Reply-To: <219905@nixpkgs.nixlore.dev>
+References: <219905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219936/commits/20781aa192bbc1c4f483e59fa1fa7115cbace0b9
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219905#issuecomment-1457627027
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/tetrio-desktop/default.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/games/tetrio-desktop/default.nix b/pkgs/games/tetrio-desktop/default.nix
-index 221f0160ca95..a48f2b22138a 100644
---- a/pkgs/games/tetrio-desktop/default.nix
-+++ b/pkgs/games/tetrio-desktop/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , lib
- , fetchurl
-+, dpkg
- , autoPatchelfHook
- , wrapGAppsHook
- , alsa-lib
-@@ -29,10 +30,13 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [
-+    dpkg
-     autoPatchelfHook
-     wrapGAppsHook
-   ];
- 
-+  dontWrapGApps = true;
-+
-   buildInputs = [
-     alsa-lib
-     cups
-@@ -44,24 +48,20 @@ stdenv.mkDerivation rec {
-     gtk3
-   ];
- 
--  dontWrapGApps = true;
--
-   libPath = lib.makeLibraryPath [
-     libpulseaudio
-     systemd
-   ];
- 
--  unpackPhase = ''
--    mkdir -p $TMP/tetrio-desktop $out/bin
--    cp $src $TMP/tetrio-desktop.deb
--    ar vx $TMP/tetrio-desktop.deb
--    tar --no-overwrite-dir -xvf data.tar.xz -C $TMP/tetrio-desktop/
--  '';
-+  unpackCmd = "dpkg -x $curSrc src";
- 
-   installPhase = ''
-     runHook preInstall
- 
--    cp -R $TMP/tetrio-desktop/{usr/share,opt} $out/
-+    mkdir $out
-+    cp -r opt/ usr/share/ $out
-+
-+    mkdir $out/bin
-     ln -s $out/opt/TETR.IO/tetrio-desktop $out/bin/
- 
-     substituteInPlace $out/share/applications/tetrio-desktop.desktop \
-@@ -71,8 +71,8 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postInstall = lib.strings.optionalString withTetrioPlus ''
--      cp ${tetrio-plus} $out/opt/TETR.IO/resources/app.asar
--    '';
-+    cp ${tetrio-plus} $out/opt/TETR.IO/resources/app.asar
-+  '';
- 
-   postFixup = ''
-     wrapProgram $out/opt/TETR.IO/tetrio-desktop \
+In this case you should backport only the fix [commit](https://github.com/robertdavidgraham/masscan/commit/90791550bbdfac8905917a109ed74024161f14b3.patch) commit using `fetchpatch`. See 9ace1d895c246d5a6fa9a405897d40f64b5167cd for example.
