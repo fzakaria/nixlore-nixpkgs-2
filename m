@@ -1,19 +1,40 @@
-From: "raymens" <raymens@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-clion/rider-eap: init at 2023.1-EAP7
-Date: Tue, 07 Mar 2023 11:22:30 +0000
-Message-ID: <219902.c1457998122@nixpkgs.nixlore.dev>
-In-Reply-To: <219902@nixpkgs.nixlore.dev>
-References: <219902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] teleport: 12.0.2 -> 12.1.0
+Date: Tue, 07 Mar 2023 11:24:31 +0000
+Message-ID: <219971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219902#issuecomment-1457998122
-X-GitHub-Login: raymens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219971
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It is often difficult to keep the release channel updated, eap channel with its frequent update might be even more challenging, is it better for the user to create an overlay and override the `version.json`? My worry is that if one chooses to be using EAP they would want to stay on the bleeding edge, and it is likely better for them to maintain an overlay and keep the version updated. Since JetBrains IDEs are non-free, there's no build cache to utilise anyway.
-> 
-> I do imagine the original intention of abstracting out `version.json` is to make it possible to change all the channels entirely.
+###### Description of changes
 
-Thanks for your input, keeping it up to date is a valid concern I share. I will await other input before continuing.
+New minor upstream version. Also fixes the unintended breakage in Darwin reported in https://github.com/NixOS/nixpkgs/pull/217852#issuecomment-1457600821
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219971
+base-commit: 95d880e0351edc0f2c702c190799e1f32f3611ea
