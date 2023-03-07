@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gobgp: 3.11.0 -> 3.12.0
-Date: Tue, 07 Mar 2023 09:18:39 +0000
-Message-ID: <219957.patch.0fd67b467ad3@nixpkgs.nixlore.dev>
-In-Reply-To: <219957@nixpkgs.nixlore.dev>
-References: <219957@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libliftoff Project version: 0.5.0-dev
+Date: Tue, 07 Mar 2023 09:25:16 +0000
+Message-ID: <219571.c1457832269@nixpkgs.nixlore.dev>
+In-Reply-To: <219571@nixpkgs.nixlore.dev>
+References: <219571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219957/commits/0fd67b467ad31cb7af901989df3e5e4a59f9e91d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219571#issuecomment-1457832269
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/gobgp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Costabo1 thank you for providing configuration.
 
-diff --git a/pkgs/tools/networking/gobgp/default.nix b/pkgs/tools/networking/gobgp/default.nix
-index b0de8d09c7af..d624d1f48d75 100644
---- a/pkgs/tools/networking/gobgp/default.nix
-+++ b/pkgs/tools/networking/gobgp/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "gobgp";
--  version = "3.11.0";
-+  version = "3.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "osrg";
-     repo = "gobgp";
-     rev = "v${version}";
--    sha256 = "sha256-UGRGJqeVWrt8NVf9d5Mk7k+k2Is/fwHv2X0hmyXvTZs=";
-+    sha256 = "sha256-keev3DZ3xN5UARuYKfSdox0KKBjrM5RoMD273Aw0AGY=";
-   };
- 
--  vendorHash = "sha256-9Vi8qrcFC2SazcGVgAf1vbKvxd8rTMgye63wSCaFonk=";
-+  vendorHash = "sha256-5lRW9gWQZRRqZoVB16kI1VEnr0XsiPtLUuioK/0f8w0=";
- 
-   postConfigure = ''
-     export CGO_ENABLED=0
+With this I was able to reproduce the issue.
+
+There are actually 2 issues libliftoff and wlroots don't build on `aarch64-linux` due to C compiler warnings being treated as errors
+specifically       "-W-error=sign-conversion" for libliftoff and       "-W-error=maybe-uninitialized" for wlroots
+
+simplest way to reproduce the error is to run on you raberrypi4 
+```
+nix build github:hyprwm/Hyprland
+```
+
+You can/should report this to Hyprland as they seem to support `aarch64-linux` and you can also report this upstream to libliftoff and wlroots, eg for libliftoff similar issue were fixed very recently in https://gitlab.freedesktop.org/emersion/libliftoff/-/commit/25dd6d662e6ee2ef756d3e6d6cf836dad9bdad85
+
+meanwhile as a work around I was able to build Hyperland or aarch64-linux but disabling compile warnings
+by adding
+
+```
+    env.NIX_CFLAGS_COMPILE = toString [
+      "-Wno-error=sign-conversion"
+    ];
+
+```
+to libliftoff derivation
+
+and
+```
+    env.NIX_CFLAGS_COMPILE = toString [
+       "-Wno-error=maybe-uninitialized"
+    ];
+
+```
+to wlroots
+
+
+hopefully this helps,
+
+as for this issue, its not related to nixpkgs
