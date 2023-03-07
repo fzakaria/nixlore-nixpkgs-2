@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: wrapper rewrite
-Date: Tue, 07 Mar 2023 02:13:07 +0000
-Message-ID: <219166.rc1127268498@nixpkgs.nixlore.dev>
-In-Reply-To: <219166.patch.3966519d12be@nixpkgs.nixlore.dev>
-References: <219166@nixpkgs.nixlore.dev> <219166.patch.3966519d12be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pianotrans: Use torch-bin on darwin
+Date: Tue, 07 Mar 2023 02:23:05 +0000
+Message-ID: <219104.c1457401276@nixpkgs.nixlore.dev>
+In-Reply-To: <219104@nixpkgs.nixlore.dev>
+References: <219104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219166#discussion_r1127268498
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219104#issuecomment-1457401276
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/libreoffice/wrapper.nix b/pkgs/applications/office/libreoffice/wrapper.nix
-> @@ -1,33 +1,101 @@
-> [...]
-> +let
-> +  makeWrapperArgs = builtins.concatStringsSep " " ([
-> +    "--set" "GDK_PIXBUF_MODULE_FILE" "${librsvg}/${gdk-pixbuf.moduleDir}.cache"
-> +    "--prefix" "GIO_EXTRA_MODULES" ":" "${lib.getLib dconf}/lib/gio/modules"
-> +    "--prefix" "XDG_DATA_DIRS" ":" "${unwrapped.gtk3}/share/gsettings-schemas/${unwrapped.gtk3.name}"
-> +    "--prefix" "XDG_DATA_DIRS" ":" "$out/share"
-> +    "--prefix" "XDG_DATA_DIRS" ":" "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
-> +    "--prefix" "XDG_DATA_DIRS" ":" "${hicolor-icon-theme}/share"
+I've just run a test on a old x86_64-linux machine (i5-4250U) without nvidia card, torch and torch-bin show consistent similar results (49.641s vs 48.227s).
 
-Does makeWrapper generate less shell if we combine this?
+On aarch64-darwin, the different is significant (86.738s vs 8.796s).
+
+Can someone run the test on x86_64-darwin?
