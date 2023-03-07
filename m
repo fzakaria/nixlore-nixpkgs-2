@@ -1,40 +1,68 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages_6_2.nvidia_x11_legacy470: add patch
-Date: Tue, 07 Mar 2023 15:55:59 +0000
-Message-ID: <220003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages_6_2.nvidia_x11_legacy470: add patch
+Date: Tue, 07 Mar 2023 15:56:00 +0000
+Message-ID: <220003.patch.1e338049757a@nixpkgs.nixlore.dev>
+In-Reply-To: <220003@nixpkgs.nixlore.dev>
+References: <220003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220003/commits/1e338049757a67c487babb604bc566daa59db52e
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Patch kernel support for 6.2/6.3, fixes #219907
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+fixes #219907
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220003
-base-commit: b611afeb7432ef244a55f67e73084e0e84149264
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 16 ++++++++++++++++
+ pkgs/os-specific/linux/nvidia-x11/generic.nix |  3 ++-
+ 2 files changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index 40ac5eb65b57..be0978ffe644 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -71,6 +71,22 @@ rec {
+     sha256_64bit = "sha256-Xagqf4x254Hn1/C+e3mNtNNE8mvU+s+avPPHHHH+dkA=";
+     settingsSha256 = "sha256-ryUSiI8PsY3knkJLg0k1EmyYW5OWkhuZma/hmXNuojw=";
+     persistencedSha256 = "sha256-/2h90Gq9NQd9Q+9eLVE6vrxXmINXxlLcSNOHxKToOEE=";
++
++    prePatch = "pushd kernel";
++    postPatch = "popd";
++
++    patches = [
++      # source: https://gist.github.com/joanbm/963906fc6772d8955faf1b9cc46c6b04
++      (fetchpatch {
++        url = "https://gist.github.com/joanbm/963906fc6772d8955faf1b9cc46c6b04/raw/0f99aa10d47b524aa0e6e3845664deac3a1ad9d9/nvidia-470xx-fix-linux-6.2.patch";
++        hash = "sha256-5n5/4ivK8od8EJNJf0PI9ZZ4U5RjOw+h4HakA+lmW1c=";
++      })
++      # source: https://gist.github.com/joanbm/d10e9cbbbb8e245b6e7e27b2db338faf
++      (fetchpatch {
++        url = "https://gist.github.com/joanbm/d10e9cbbbb8e245b6e7e27b2db338faf/raw/f5d5238bdbaa16cd4008658a0f82b9dd84f1b38f/nvidia-470xx-fix-linux-6.3.patch";
++        hash = "sha256-mR+vXDHgVhWC0JeLgGlbNVCH8XTs7XnhEJS6BV75tI8=";
++      })
++    ];
+   };
+ 
+   # Last one supporting x86
+diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+index ea9dbcabd0e9..e56318deca96 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+@@ -13,6 +13,7 @@
+ , settings32Bit ? false
+ 
+ , prePatch ? ""
++, postPatch ? null
+ , patches ? []
+ , broken ? false
+ , brokenOpen ? broken
+@@ -68,7 +69,7 @@ let
+       else throw "nvidia-x11 does not support platform ${stdenv.hostPlatform.system}";
+ 
+     patches = if libsOnly then null else patches;
+-    inherit prePatch;
++    inherit prePatch postPatch;
+     inherit version useGLVND useProfiles;
+     inherit (stdenv.hostPlatform) system;
+     inherit i686bundled;
