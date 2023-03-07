@@ -1,21 +1,17 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdisplay-info: 0.1.0 -> 0.1.1
-Date: Tue, 07 Mar 2023 21:47:44 +0000
-Message-ID: <220046.r1329588322@nixpkgs.nixlore.dev>
-In-Reply-To: <220046@nixpkgs.nixlore.dev>
-References: <220046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] linuxPackages.tuxedo-keyboard: 3.1.1 -> 3.1.4
+Date: Tue, 07 Mar 2023 21:55:48 +0000
+Message-ID: <220031.r1329598463@nixpkgs.nixlore.dev>
+In-Reply-To: <220031@nixpkgs.nixlore.dev>
+References: <220031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220046#pullrequestreview-1329588322
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220031#pullrequestreview-1329598463
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested building it and I noticed that it created `result/lib/pkgconfig/libdisplay-info.pc` instead of `result/lib/pkgconfig/display-info.pc` which matches the changelog.
-
-**UPDATE** Tested this commit within this PR: https://github.com/NixOS/nixpkgs/pull/215343
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
