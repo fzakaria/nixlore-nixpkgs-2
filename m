@@ -1,40 +1,30 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.lsp-bridge: init at 20230309.554
-Date: Tue, 07 Mar 2023 19:57:17 +0000
-Message-ID: <219993.rc1128489576@nixpkgs.nixlore.dev>
-In-Reply-To: <219993.rc1128165779@nixpkgs.nixlore.dev>
-References: <219993@nixpkgs.nixlore.dev> <219993.rc1128165779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] osu-lazer: 2023.301.0 -> 2023.305.0
+Date: Tue, 07 Mar 2023 19:58:40 +0000
+Message-ID: <219954.c1458759263@nixpkgs.nixlore.dev>
+In-Reply-To: <219954@nixpkgs.nixlore.dev>
+References: <219954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219993#discussion_r1128489576
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219954#issuecomment-1458759263
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-> @@ -0,0 +1,124 @@
-> [...]
-> +    mkfifo test.log
-> +    cat < test.log &
-> +    HOME=$(mktemp -d) python -m test.test
-> +
-> +    runHook postCheck
-> +  '';
-> +
-> +  installPhase = ''
+Thanks for the work!
 
-> but this isn't an elpa package so that doesn't really make any sense.
+I took a look at the sha256 for darwin systems and they are incorrect, the correct ones are:
+```
+aarch64-darwin = "sha256-nL5j0b4vD/tTYPPBLiMxiPWLHnP5hqco0DJ+7EZRSZY=";
+x86_64-darwin = "sha256-Er48BIzJlSzDaGb6IfhZoV62kj5GJ/rw9ifUw+ZCJkc=";
+```
+About the cause: it seems like darwin systems are using `fetchzip` instead of `fetchurl`, the sha256 output is based on the unpacked file content instead of the zip file's sha256.
 
-ELPA stands for emacs lisp package aechive and [A package archive is simply a directory in which the package files, and associated files, are stored.][info]. [GNU ELPA][gnu], [GNU-devel ELPA][gnud], [MELPA][melpa] and your self-hosted MELPA, all are ELPAs. A local directory can also be an ELPA.
+This:
+```
+nix-build -E "(import <nixpkgs> {}).fetchzip {url = \"https://github.com/ppy/osu/releases/download/2023.305.0/osu.app.Intel.zip\"; sha256=\"\"; stripRoot = false; }"
+```
+gave the correct sha256 but I can't figure out a cleaner way of getting it when running on a non-darwin system.
 
-> We could install lsp-bridge to the elpa directory 
-
-There is no problem to do so. For example, MELPA packages are also installed there.
-
-https://github.com/NixOS/nixpkgs/blob/7eeb326217be38cf0c86e38edf1ec57aa2a974be/pkgs/build-support/emacs/melpa.nix#L101
-
-[info]: https://www.gnu.org/software/emacs/manual/html_node/elisp/Package-Archives.html
-[gnu]: https://elpa.gnu.org/
-[gnud]: https://elpa.gnu.org/devel/index.html
-[melpa]: https://melpa.org/#/
+Any suggestions?
