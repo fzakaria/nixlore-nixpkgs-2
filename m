@@ -1,21 +1,29 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networkd-dispatcher: add rules option
-Date: Tue, 07 Mar 2023 20:34:27 +0000
-Message-ID: <218633.r1329479895@nixpkgs.nixlore.dev>
-In-Reply-To: <218633@nixpkgs.nixlore.dev>
-References: <218633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CrystFEL: support aarch64-linux and HDF5 on Darwin
+Date: Tue, 07 Mar 2023 20:34:48 +0000
+Message-ID: <218968.rc1128554767@nixpkgs.nixlore.dev>
+In-Reply-To: <218968.patch.f43390024ce7@nixpkgs.nixlore.dev>
+References: <218968@nixpkgs.nixlore.dev> <218968.patch.f43390024ce7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218633#pullrequestreview-1329479895
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218968#discussion_r1128554767
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/physics/crystfel/default.nix b/pkgs/applications/science/physics/crystfel/default.nix
+> @@ -38,30 +37,25 @@
+> [...]
+> -    version = "6.5.1";
+> +    version = "8.0.0";
+>      src = fetchurl {
+> -      # Original mirror, now times out
+> -      # url = "ftp://ftp.ccp4.ac.uk/opensource/${pname}-${version}.tar.gz";
+> -      url = "https://deb.debian.org/debian/pool/main/libc/${pname}/${pname}_${version}.orig.tar.gz";
+> -      sha256 = "1rfvjliny29vy5bdi6rrjaw9hhhhh72pw536xwvqipqcjlylf2r8";
+> +      url = "http://ftp.ccp4.ac.uk/opensource/${pname}-${version}.tar.gz";
 
-Even tho I haven't tested them, these changes seem sensible and I couldn't spot anything when going trough the nix code.
-
-A simple (Adding and removing a dummy interface and logging these events into some file /tmp and some grepping out of that) module test (just ensuring the scripts are called to validate the somewhat dynamic script inclusion bit that needed a patch) would be quite nice, but not required for me.
-
-Reviewed-by: e1mo <e1mo@users.noreply.github.com>
+```suggestion
+      url = "https://ftp.ccp4.ac.uk/opensource/${pname}-${version}.tar.gz";
+```
