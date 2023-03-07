@@ -1,23 +1,27 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r-modules: Replace MRAN with Posit
-Date: Tue, 07 Mar 2023 03:46:57 +0000
-Message-ID: <219275.r1327594013@nixpkgs.nixlore.dev>
-In-Reply-To: <219275@nixpkgs.nixlore.dev>
-References: <219275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: wrapper rewrite
+Date: Tue, 07 Mar 2023 05:34:57 +0000
+Message-ID: <219166.rc1127362735@nixpkgs.nixlore.dev>
+In-Reply-To: <219166.rc1127267472@nixpkgs.nixlore.dev>
+References: <219166@nixpkgs.nixlore.dev> <219166.rc1127267472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219275#pullrequestreview-1327594013
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219166#discussion_r1127362735
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+> @@ -557,20 +564,56 @@ in
+> [...]
+> +      phonon
+> +      qtbase
+> +      qtdeclarative
+> +      qtsvg
+> +      qttools
+> +      qtwayland
+> +      sonnet
+> +    ];
 
-The json package prints some junk to stdout which prevents piping the results to a file, e.g.,:
-```
-^M Found 1 records...^M Imported 1 records. Simplifying...             
-# This file is generated from generate-r-packages.R. DO NOT EDIT.
-...
-```
-Is there a way to silence it?
+What do you mean not used? These are the packages used for generating the paths in the wrappers.
