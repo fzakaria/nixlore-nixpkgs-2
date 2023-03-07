@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.aioesphomeapi: 13.4.1 -> 13.5.0
-Date: Tue, 07 Mar 2023 08:02:45 +0000
-Message-ID: <219946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.aioesphomeapi: 13.4.1 -> 13.5.0
+Date: Tue, 07 Mar 2023 08:02:46 +0000
+Message-ID: <219946.patch.b879ef25813d@nixpkgs.nixlore.dev>
+In-Reply-To: <219946@nixpkgs.nixlore.dev>
+References: <219946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219946/commits/b879ef25813dff5803fdbb1423d1aa0d014ad0ed
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/esphome/aioesphomeapi/compare/refs/tags/v13.4.1...v13.5.0
 
 Changelog: https://github.com/esphome/aioesphomeapi/releases/tag/v13.5.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219946
-base-commit: d0d2029151a610708f25ab7a96dfefd5bdadaa68
+ pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
+index 7d8bdd5d3a3b..866d597ae8b5 100644
+--- a/pkgs/development/python-modules/aioesphomeapi/default.nix
++++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
+@@ -12,7 +12,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioesphomeapi";
+-  version = "13.4.1";
++  version = "13.5.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.9";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "esphome";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-J0nhHJQkmcAPpkNRfyFyhJun54J3g18js47dSS3pvas=";
++    hash = "sha256-e0gkjri3PknwY2Si6vJV8S2LNZI/0EBDC7mliI33aTU=";
+   };
+ 
+   propagatedBuildInputs = [
