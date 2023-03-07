@@ -1,61 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python310Packages.labelbox: fix tests
-Date: Tue, 07 Mar 2023 22:30:20 +0000
-Message-ID: <220067.patch.42802d8a6dfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python310Packages.basemap: relax version constraints
+Date: Tue, 07 Mar 2023 22:30:21 +0000
+Message-ID: <220067.patch.ad62e9b164e4@nixpkgs.nixlore.dev>
 In-Reply-To: <220067@nixpkgs.nixlore.dev>
 References: <220067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220067/commits/42802d8a6dfe48d0dab1e686814b7dab97606aa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220067/commits/ad62e9b164e4a6fb7588bfd54d8c8c76dfc5c21a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/labelbox/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/basemap/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/labelbox/default.nix b/pkgs/development/python-modules/labelbox/default.nix
-index cac243e72b1d..f5c9bdfed9e2 100644
---- a/pkgs/development/python-modules/labelbox/default.nix
-+++ b/pkgs/development/python-modules/labelbox/default.nix
-@@ -5,6 +5,8 @@
- , geojson
- , google-api-core
- , imagesize
-+, nbconvert
-+, nbformat
- , ndjson
- , numpy
- , opencv
-@@ -42,7 +44,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/basemap/default.nix b/pkgs/development/python-modules/basemap/default.nix
+index aa7bfea43157..07ebb4ebc475 100644
+--- a/pkgs/development/python-modules/basemap/default.nix
++++ b/pkgs/development/python-modules/basemap/default.nix
+@@ -11,6 +11,7 @@
+ , pyproj
+ , pyshp
+ , python
++, pythonRelaxDepsHook
+ , setuptools
+ }:
  
-   postPatch = ''
-     substituteInPlace pytest.ini \
--      --replace "-s -vv -x --reruns 5 --reruns-delay 10 --durations=20" "-s -vv -x --durations=20"
-+      --replace "--reruns 5 --reruns-delay 10" ""
-   '';
- 
+@@ -30,9 +31,12 @@ buildPythonPackage rec {
    nativeBuildInputs = [
-@@ -79,6 +81,8 @@ buildPythonPackage rec {
-   };
- 
-   nativeCheckInputs = [
-+    nbconvert
-+    nbformat
-     pytest-cases
-     pytestCheckHook
-   ] ++ passthru.optional-dependencies.data;
-@@ -90,6 +94,11 @@ buildPythonPackage rec {
-     "tests/data"
+     cython
+     geos
++    pythonRelaxDepsHook
+     setuptools
    ];
  
-+  pytestFlagsArray = [
-+    # see tox.ini
-+    "-k 'not notebooks'"
-+  ];
++  pythonRelaxDeps = true;
 +
-   pythonImportsCheck = [
-     "labelbox"
-   ];
+   propagatedBuildInputs = [
+     basemap-data
+     numpy
