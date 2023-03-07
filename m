@@ -1,19 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nextcloudPackages: update
-Date: Tue, 07 Mar 2023 11:04:48 +0000
-Message-ID: <219929.rc1127696875@nixpkgs.nixlore.dev>
-In-Reply-To: <219929.rc1127643995@nixpkgs.nixlore.dev>
-References: <219929@nixpkgs.nixlore.dev> <219929.rc1127643995@nixpkgs.nixlore.dev>
+Date: Tue, 07 Mar 2023 11:05:56 +0000
+Message-ID: <219929.rc1127698000@nixpkgs.nixlore.dev>
+In-Reply-To: <219929.rc1127642188@nixpkgs.nixlore.dev>
+References: <219929@nixpkgs.nixlore.dev> <219929.rc1127642188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219929#discussion_r1127696875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219929#discussion_r1127698000
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/24.json b/pkgs/servers/nextcloud/packages/24.json
-> @@ -110,9 +110,9 @@
+> diff --git a/pkgs/servers/nextcloud/packages/25.json b/pkgs/servers/nextcloud/packages/25.json
+> @@ -80,19 +90,19 @@
 > [...]
 >    },
 >    "news": {
