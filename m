@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "a12l" <a12l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tsung: 1.7.0 -> 1.8.0
-Date: Tue, 07 Mar 2023 23:31:19 +0000
-Message-ID: <220041.merged.1678231879@nixpkgs.nixlore.dev>
-In-Reply-To: <220041@nixpkgs.nixlore.dev>
-References: <220041@nixpkgs.nixlore.dev>
+Subject: Re: [tor-browser] Proxy server refusing connections
+Date: Tue, 07 Mar 2023 23:44:36 +0000
+Message-ID: <219750.c1459041721@nixpkgs.nixlore.dev>
+In-Reply-To: <219750@nixpkgs.nixlore.dev>
+References: <219750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220041
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219750#issuecomment-1459041721
+X-GitHub-Login: a12l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5eaf06bd9cd0d0aaf848dafcc8b3ad53e34e02b.
+Why did you close this issue @panicgh? You can't seriously think that this temporary workaround is an acceptable permanent solution to this problem? While we still don't have a permanent solution, it should be as easy as possible for users to find information about this workaround. By closing this issue we signal to people that this problem has been solved. And people currently experiencing this problem on a fully up-to-date system will probably not think about looking into closed issues, because the issue is still there.
