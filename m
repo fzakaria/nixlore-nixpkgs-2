@@ -1,15 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] activitywatch: init at 0.12.2
-Date: Sun, 05 Mar 2023 05:33:47 +0000
-Message-ID: <202935.c1454995566@nixpkgs.nixlore.dev>
-In-Reply-To: <202935@nixpkgs.nixlore.dev>
-References: <202935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-update-script: add version regex support
+Date: Tue, 07 Mar 2023 08:43:06 +0000
+Message-ID: <202828.c1457770884@nixpkgs.nixlore.dev>
+In-Reply-To: <202828@nixpkgs.nixlore.dev>
+References: <202828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202935#issuecomment-1454995566
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202828#issuecomment-1457770884
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@noisersup I'll work on the systemd unit, lemme know if you find any bugs! I'm also using this on my daily driver machine, so far it's been pretty good but I don't use it super intensively either, so it's nice to have some more bug testers :)
+I can just use the `extraArgs` parameter that was added in another pr
