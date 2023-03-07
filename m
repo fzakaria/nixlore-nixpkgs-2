@@ -1,37 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] liburcu: 0.13.2 -> 0.14.0
-Date: Tue, 07 Mar 2023 01:16:45 +0000
-Message-ID: <219910.patch.740ab71253c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] liburcu: add changelog to meta
+Date: Tue, 07 Mar 2023 01:16:46 +0000
+Message-ID: <219910.patch.7590ada96f56@nixpkgs.nixlore.dev>
 In-Reply-To: <219910@nixpkgs.nixlore.dev>
 References: <219910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219910/commits/740ab71253c1e052422925355252654078848e94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219910/commits/7590ada96f561c77b9c5b9e564ab684b9eb34d97
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/liburcu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/liburcu/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/libraries/liburcu/default.nix b/pkgs/development/libraries/liburcu/default.nix
-index 8eab8d6beeef..a7204b913175 100644
+index a7204b913175..22e2c2a248a9 100644
 --- a/pkgs/development/libraries/liburcu/default.nix
 +++ b/pkgs/development/libraries/liburcu/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, perl }:
- 
- stdenv.mkDerivation rec {
--  version = "0.13.2";
-+  version = "0.14.0";
-   pname = "liburcu";
- 
-   src = fetchurl {
-     url = "https://lttng.org/files/urcu/userspace-rcu-${version}.tar.bz2";
--    sha256 = "sha256-EhP9nxsLdNp94rt0M1t2CY25c4/sXTzcB8DFJPNPwDI=";
-+    sha256 = "sha256-ykO/Jh1NOSz/IN+uRAg2YDvwCfziT9ybJpfYN6IjnU8=";
-   };
- 
-   nativeCheckInputs = [ perl ];
+@@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Userspace RCU (read-copy-update) library";
+     homepage = "https://lttng.org/urcu";
++    changelog = "https://github.com/urcu/userspace-rcu/raw/v${version}/ChangeLog";
+     license = licenses.lgpl21Plus;
+     platforms = platforms.unix;
+     maintainers = [ maintainers.bjornfor ];
