@@ -1,17 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel_6: 6.0.0 -> 6.1.0
-Date: Tue, 07 Mar 2023 22:07:09 +0000
-Message-ID: <220005.r1329614474@nixpkgs.nixlore.dev>
-In-Reply-To: <220005@nixpkgs.nixlore.dev>
-References: <220005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.faust-cchardet: Fake cchardet dist-info
+Date: Tue, 07 Mar 2023 22:08:37 +0000
+Message-ID: <220052.merged.1678226917@nixpkgs.nixlore.dev>
+In-Reply-To: <220052@nixpkgs.nixlore.dev>
+References: <220052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220005#pullrequestreview-1329614474
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220052
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: uri-canva <uri-canva@users.noreply.github.com>
+Merged into staging-next as 4bcdad712e877370dcc48eea9b194b4ad4371800.
