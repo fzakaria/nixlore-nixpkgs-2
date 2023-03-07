@@ -1,31 +1,51 @@
-From: =?utf-8?q?Batuhan_Apayd=C4=B1n?= <batuhan.apaydin@trendyol.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitsign: add developer-guy to maintainers list
-Date: Tue, 07 Mar 2023 08:07:24 +0000
-Message-ID: <219948.patch.1f1271bd764e@nixpkgs.nixlore.dev>
-In-Reply-To: <219948@nixpkgs.nixlore.dev>
-References: <219948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aioesphomeapi: 13.4.1 -> 13.5.0
+Date: Tue, 07 Mar 2023 08:08:33 +0000
+Message-ID: <219946.c1457728611@nixpkgs.nixlore.dev>
+In-Reply-To: <219946@nixpkgs.nixlore.dev>
+References: <219946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219948/commits/1f1271bd764e3732666c1bc389aec7089f293bdc
-X-GitHub-Login: developer-guy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219946#issuecomment-1457728611
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Batuhan Apaydın <batuhan.apaydin@trendyol.com>
----
- pkgs/applications/version-management/gitsign/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 219946` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/version-management/gitsign/default.nix b/pkgs/applications/version-management/gitsign/default.nix
-index 11a8394a63c4..c85daaed79b9 100644
---- a/pkgs/applications/version-management/gitsign/default.nix
-+++ b/pkgs/applications/version-management/gitsign/default.nix
-@@ -27,6 +27,6 @@ buildGoModule rec {
-     changelog = "https://github.com/sigstore/gitsign/releases/tag/v${version}";
-     description = "Keyless Git signing using Sigstore";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ lesuisse ];
-+    maintainers = with lib.maintainers; [ lesuisse developer-guy ];
-   };
- }
+  33 packages built:
+
+- esphome
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.esphome
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- python310Packages.aioesphomeapi
+- python311Packages.aioesphomeapi
