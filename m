@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ssm-session-manager: Build from source; 1.2.331.0 -> 1.2.398.0
-Date: Mon, 06 Mar 2023 03:07:15 +0000
-Message-ID: <210082.merged.1678072035@nixpkgs.nixlore.dev>
-In-Reply-To: <210082@nixpkgs.nixlore.dev>
-References: <210082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.mathcomp-analysis: 0.5.3 -> 0.6.0
+Date: Tue, 07 Mar 2023 12:56:42 +0000
+Message-ID: <210234.c1458125007@nixpkgs.nixlore.dev>
+In-Reply-To: <210234@nixpkgs.nixlore.dev>
+References: <210234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210082
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210234#issuecomment-1458125007
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e03208c79ad97bcb962c606c88b8c37070afaf4f.
+Closing as superseded by https://github.com/NixOS/nixpkgs/pull/217810 (sorry @vbgl, looks like I forgot to ping you here)
