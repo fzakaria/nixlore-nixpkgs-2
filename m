@@ -1,27 +1,19 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] woodpecker: module init
-Date: Tue, 07 Mar 2023 10:40:04 +0000
-Message-ID: <219906.rc1127668714@nixpkgs.nixlore.dev>
-In-Reply-To: <219906.rc1127278079@nixpkgs.nixlore.dev>
-References: <219906@nixpkgs.nixlore.dev> <219906.rc1127278079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kord: 0.4.2 -> 0.5.1
+Date: Tue, 07 Mar 2023 10:41:53 +0000
+Message-ID: <219848.rc1127670711@nixpkgs.nixlore.dev>
+In-Reply-To: <219848.patch.814fa297a4dc@nixpkgs.nixlore.dev>
+References: <219848@nixpkgs.nixlore.dev> <219848.patch.814fa297a4dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219906#discussion_r1127668714
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219848#discussion_r1127670711
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/woodpecker/agent.nix b/nixos/modules/services/continuous-integration/woodpecker/agent.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +          ''
-> +            {
-> +              WOODPECKER_AGENT_SECRET="your-shared-secret-goes-here";
-> +              WOODPECKER_SERVER="localhost:9000";
-> +              WOODPECKER_BACKEND="docker";
-> +              DOCKER_HOST = "unix:///run/user/0/podman/podman.sock";
-> +            }
-> +          '';
+> diff --git a/pkgs/applications/misc/kord/default.nix b/pkgs/applications/misc/kord/default.nix
+> @@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
+>      sha256 = "sha256-B/UwnbzXI3ER8IMOVtn0ErVqFrkZXKoL+l7ll1AlzDg=";
 
-that would make a good example to put into the textual description of the environmentFile option! if you really want to keep documentation right here that secrets have to be set somehow we'd recommend replacing the value of the secret with something that clarifies how not-secret it is (we did that in `firefox-syncserver.secrets`). it's very unfortunate that we do not have standardized secret handling procedures yet :disappointed:
+Maybe this also needs an update?
