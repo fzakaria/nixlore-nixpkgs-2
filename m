@@ -1,38 +1,74 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jimtcl: 0.81 -> 0.82
-Date: Tue, 07 Mar 2023 09:55:04 +0000
-Message-ID: <219960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jimtcl: 0.81 -> 0.82
+Date: Tue, 07 Mar 2023 09:55:05 +0000
+Message-ID: <219960.patch.5fc58a9cb437@nixpkgs.nixlore.dev>
+In-Reply-To: <219960@nixpkgs.nixlore.dev>
+References: <219960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219960/commits/5fc58a9cb4370cf4cecbbeeaf101211beee8b61e
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219960
-base-commit: c62c05afba49bc8c685762aa6dddab6d6709dd2a
+ .../development/interpreters/jimtcl/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/interpreters/jimtcl/default.nix b/pkgs/development/interpreters/jimtcl/default.nix
+index 60202544adc1..ed0ddc7da22f 100644
+--- a/pkgs/development/interpreters/jimtcl/default.nix
++++ b/pkgs/development/interpreters/jimtcl/default.nix
+@@ -10,17 +10,18 @@
+ , readline
+ , SDL
+ , SDL_gfx
++, openssl
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "jimtcl";
+-  version = "0.81";
++  version = "0.82";
+ 
+   src = fetchFromGitHub {
+     owner = "msteveb";
+     repo = "jimtcl";
+     rev = version;
+-    sha256 = "sha256-OpM9y7fQ+18qxl3/5wUCrNA9qiCdA0vTHqLYSw2lvJs=";
++    sha256 = "sha256-CDjjrxpoTbLESAbCiCjQ8+E/oJP87gDv9SedQOzH3QY=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -29,7 +30,11 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    sqlite readline SDL SDL_gfx
++    sqlite
++    readline
++    SDL
++    SDL_gfx
++    openssl
+   ];
+ 
+   configureFlags = [
+@@ -51,15 +56,13 @@ stdenv.mkDerivation rec {
+   preCheck = ''
+     # test exec2-3.2 fails depending on platform or sandboxing (?)
+     rm tests/exec2.test
++    # requires internet access
++    rm tests/ssl.test
+   '';
+ 
+   # test posix-1.6 needs the "hostname" command
+   nativeCheckInputs = [ inetutils ];
+ 
+-  postInstall = ''
+-    ln -sr $out/lib/libjim.so.${version} $out/lib/libjim.so
+-  '';
+-
+   meta = {
+     description = "An open source small-footprint implementation of the Tcl programming language";
+     homepage = "http://jim.tcl.tk/";
