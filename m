@@ -1,15 +1,23 @@
-From: "takov751" <takov751@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uboot: 2022.10 -> 2023.01
-Date: Tue, 07 Mar 2023 08:24:09 +0000
-Message-ID: <218816.c1457748041@nixpkgs.nixlore.dev>
-In-Reply-To: <218816@nixpkgs.nixlore.dev>
-References: <218816@nixpkgs.nixlore.dev>
+Subject: Re: buildRustCrate + strip produces invalid rlib on Darwin
+Date: Tue, 07 Mar 2023 09:33:38 +0000
+Message-ID: <218712.c1457843928@nixpkgs.nixlore.dev>
+In-Reply-To: <218712@nixpkgs.nixlore.dev>
+References: <218712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218816#issuecomment-1457748041
-X-GitHub-Login: takov751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218712#issuecomment-1457843928
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still new to participating in project that has more than a handful people and I have messed up rebasing. Now it should  be fine.
+For those who want a fix while we wait for the PR to land, you can add the following overlay:
+
+```nix
+(self: super: self.lib.optionalAttrs self.stdenv.hostPlatform.isDarwin {
+    buildRustCrate = arg: super.buildRustCrate ({ dontStrip = true; } // arg);
+})
+```
+
+This breaks using `buildRustCrateForPkgs` from crate2nix but I'm sure someone else can figure out how to fix that...
