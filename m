@@ -1,17 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-22.11] masscan: add patch to fix resume functionality
-Date: Tue, 07 Mar 2023 21:46:32 +0000
-Message-ID: <220039.r1329586877@nixpkgs.nixlore.dev>
-In-Reply-To: <220039@nixpkgs.nixlore.dev>
-References: <220039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdisplay-info: 0.1.0 -> 0.1.1
+Date: Tue, 07 Mar 2023 21:47:44 +0000
+Message-ID: <220046.r1329588322@nixpkgs.nixlore.dev>
+In-Reply-To: <220046@nixpkgs.nixlore.dev>
+References: <220046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220039#pullrequestreview-1329586877
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220046#pullrequestreview-1329588322
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Commits should be cleaned-up before merging.
+Tested building it and I noticed that it created `result/lib/pkgconfig/libdisplay-info.pc` instead of `result/lib/pkgconfig/display-info.pc` which matches the changelog.
+
+**UPDATE** Tested this commit within this PR: https://github.com/NixOS/nixpkgs/pull/215343
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
