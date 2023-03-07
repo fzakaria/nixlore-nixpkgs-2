@@ -1,32 +1,22 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.hostname: stop using deprecated nodes.machine.config
-Date: Tue, 07 Mar 2023 12:32:01 +0000
-Message-ID: <219979.patch.5566961d2e43@nixpkgs.nixlore.dev>
-In-Reply-To: <219979@nixpkgs.nixlore.dev>
-References: <219979@nixpkgs.nixlore.dev>
+Subject: Re: mutter: Enabling rt-scheduler fails
+Date: Tue, 07 Mar 2023 12:32:02 +0000
+Message-ID: <219926.c1458093021@nixpkgs.nixlore.dev>
+In-Reply-To: <219926@nixpkgs.nixlore.dev>
+References: <219926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219979/commits/5566961d2e43a688b0892fafe6c0f65aea1bf6b5
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219926#issuecomment-1458093021
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module argument `nodes.machine.config` is deprecated.
----
- nixos/tests/hostname.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+How did you enable rtkit? Are you sure you have `security.rtkit.enable 
+= true;` in your configuration?
 
-diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
-index 27265d195626..6122e2ffeb83 100644
---- a/nixos/tests/hostname.nix
-+++ b/nixos/tests/hostname.nix
-@@ -37,7 +37,7 @@ let
-         machine.wait_for_unit("network-online.target")
- 
-         # Test if NixOS computes the correct FQDN (either a FQDN or an error/null):
--        assert "${getStr nodes.machine.config.networking.fqdn}" == "${getStr fqdnOrNull}"
-+        assert "${getStr nodes.machine.networking.fqdn}" == "${getStr fqdnOrNull}"
- 
-         # The FQDN, domain name, and hostname detection should work as expected:
-         assert "${fqdn}" == machine.succeed("hostname --fqdn").strip()
+On Mon, Mar 6 2023 at 20:26:27 -08:00:00, Luis O. 
+***@***.***> wrote:
+> Steps to reproduce the behavior:
+> Enable rtkit
+> Message ID: ***@***.***>
