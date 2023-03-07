@@ -1,44 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vsharathchandra" <vsharathchandra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] browserpass: 3.0.10 -> 3.1.0
-Date: Tue, 07 Mar 2023 07:23:50 +0000
-Message-ID: <219941.patch.3e79b30f642c@nixpkgs.nixlore.dev>
-In-Reply-To: <219941@nixpkgs.nixlore.dev>
-References: <219941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/druid: init module and package
+Date: Tue, 07 Mar 2023 07:28:18 +0000
+Message-ID: <219942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219941/commits/3e79b30f642ccaf6b3f25c851ada5b34d94f42ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942
+X-GitHub-Login: vsharathchandra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/browserpass/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/security/browserpass/default.nix b/pkgs/tools/security/browserpass/default.nix
-index ba96e2a70fe5..31a0bd63db03 100644
---- a/pkgs/tools/security/browserpass/default.nix
-+++ b/pkgs/tools/security/browserpass/default.nix
-@@ -1,18 +1,18 @@
- { lib, buildGoModule, fetchFromGitHub, makeWrapper, gnupg }:
- buildGoModule rec {
-   pname = "browserpass";
--  version = "3.0.10";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "browserpass";
-     repo = "browserpass-native";
-     rev = version;
--    sha256 = "8eAwUwcRTnhVDkQc3HsvTP0TqC4LfVrUelxdbJxe9t0=";
-+    sha256 = "sha256-UZzOPRRiCUIG7uSSp9AEPMDN/+4cgyK47RhrI8oUx8U=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
--  vendorSha256 = "gWXcYyIp86b/Pn6vj7qBj/VZS9rTr4weVw0YWmg+36c=";
-+  vendorHash = "sha256-CjuH4ANP2bJDeA+o+1j+obbtk5/NVLet/OFS3Rms4r0=";
- 
-   doCheck = false;
- 
+- init apache druid at 29.0.0
+- init druid module
+- init druid nixos tests
+
+Druid is a high performance, real-time analytics database that delivers sub-second queries on streaming and batch data at scale and under load.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219942
+base-commit: 8c4fe10ef07f2e723d7d29c8cd1604f96e97c16c
