@@ -1,42 +1,62 @@
-From: "Trundle" <Trundle@users.noreply.github.com>
+From: =?utf-8?q?Andreas_St=C3=BChrk?= <andy@yaxi.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulumi: 3.55.0 -> 3.56.0
-Date: Tue, 07 Mar 2023 07:29:51 +0000
-Message-ID: <219943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulumi: 3.55.0 -> 3.56.0
+Date: Tue, 07 Mar 2023 07:29:52 +0000
+Message-ID: <219943.patch.d966df07bf78@nixpkgs.nixlore.dev>
+In-Reply-To: <219943@nixpkgs.nixlore.dev>
+References: <219943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219943/commits/d966df07bf7846a471ee1186c7039e1ca91f9080
 X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[New upstream release](https://github.com/pulumi/pulumi/releases/tag/v3.56.0)
-
-Supersedes #219637
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219943
-base-commit: ff951cd1c2fc8e639814b88ba2a2d9358916b03d
+ pkgs/development/python-modules/pulumi/default.nix | 2 +-
+ pkgs/tools/admin/pulumi/default.nix                | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pulumi/default.nix b/pkgs/development/python-modules/pulumi/default.nix
+index b0d11e59d964..68e5391b9691 100644
+--- a/pkgs/development/python-modules/pulumi/default.nix
++++ b/pkgs/development/python-modules/pulumi/default.nix
+@@ -44,7 +44,7 @@ buildPythonPackage rec {
+     cp ../../README.md .
+     substituteInPlace setup.py \
+       --replace "3.0.0" "${version}" \
+-      --replace "grpcio==1.50" "grpcio"
++      --replace "grpcio==1.51.3" "grpcio"
+   '';
+ 
+   # Allow local networking in tests on Darwin
+diff --git a/pkgs/tools/admin/pulumi/default.nix b/pkgs/tools/admin/pulumi/default.nix
+index 68a0936c7eba..0f1cbb65f91e 100644
+--- a/pkgs/tools/admin/pulumi/default.nix
++++ b/pkgs/tools/admin/pulumi/default.nix
+@@ -14,21 +14,21 @@
+ 
+ buildGoModule rec {
+   pname = "pulumi";
+-  version = "3.55.0";
++  version = "3.56.0";
+ 
+   # Used in pulumi-language packages, which inherit this prop
+-  sdkVendorHash = "sha256-ZE+df01jRx3nDiPGdlh1JNJn5NqsHW22fiUzeNlkzF8=";
++  sdkVendorHash = "sha256-oXsU4h4CwukJHttYLT7JiW2He8Yq5qAwnxL8+G5FIpc=";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-x5XebYFpxFi2QgrrK+wdMFOLiJLnRmar4gsply8F718=";
++    hash = "sha256-cXNYg5zNfZTTuv+EaSGuaA9mbMPq7vKTKcsxfnM3NbQ=";
+     # Some tests rely on checkout directory name
+     name = "pulumi";
+   };
+ 
+-  vendorSha256 = "sha256-8vchyD3MTi9Fxrd6SiywFK4tadyauvDxjs9RmoJuULA=";
++  vendorHash = "sha256-TWpH3y+7kLknPy+CExhnjfEvaIWWs1d5JCVF3FA1Z7I=";
+ 
+   sourceRoot = "${src.name}/pkg";
+ 
