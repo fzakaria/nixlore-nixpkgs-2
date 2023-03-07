@@ -1,15 +1,15 @@
-From: "kstrafe" <kstrafe@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webex: Wrap application for wayland
-Date: Tue, 07 Mar 2023 12:00:02 +0000
-Message-ID: <219974.closed.1678190402@nixpkgs.nixlore.dev>
-In-Reply-To: <219974@nixpkgs.nixlore.dev>
-References: <219974@nixpkgs.nixlore.dev>
+Subject: Re: `image_optim` fails due to missing `oxipng`
+Date: Tue, 07 Mar 2023 12:02:37 +0000
+Message-ID: <219804.c1458046927@nixpkgs.nixlore.dev>
+In-Reply-To: <219804@nixpkgs.nixlore.dev>
+References: <219804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219974
-X-GitHub-Login: kstrafe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219804#issuecomment-1458046927
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This will be fixed by #178368.
