@@ -1,27 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "caarlos0" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] woodpecker: module init
-Date: Tue, 07 Mar 2023 14:10:58 +0000
-Message-ID: <219906.rc1127921976@nixpkgs.nixlore.dev>
-In-Reply-To: <219906.rc1127278079@nixpkgs.nixlore.dev>
-References: <219906@nixpkgs.nixlore.dev> <219906.rc1127278079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goreleaser: add developer-guy to maintainers list
+Date: Tue, 07 Mar 2023 14:13:33 +0000
+Message-ID: <219949.r1328576931@nixpkgs.nixlore.dev>
+In-Reply-To: <219949@nixpkgs.nixlore.dev>
+References: <219949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219906#discussion_r1127921976
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219949#pullrequestreview-1328576931
+X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/woodpecker/agent.nix b/nixos/modules/services/continuous-integration/woodpecker/agent.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +          ''
-> +            {
-> +              WOODPECKER_AGENT_SECRET="your-shared-secret-goes-here";
-> +              WOODPECKER_SERVER="localhost:9000";
-> +              WOODPECKER_BACKEND="docker";
-> +              DOCKER_HOST = "unix:///run/user/0/podman/podman.sock";
-> +            }
-> +          '';
+Approved.
 
-Okay, I will look at implementing it the way you are suggesting.
+Reviewed-by: caarlos0 <caarlos0@users.noreply.github.com>
