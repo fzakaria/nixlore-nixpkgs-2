@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkip: 0.44.2 -> 0.45.1
-Date: Tue, 07 Mar 2023 16:32:38 +0000
-Message-ID: <220010.patch.9bfeb0d751e7@nixpkgs.nixlore.dev>
-In-Reply-To: <220010@nixpkgs.nixlore.dev>
-References: <220010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.lsp-bridge: init at 20230309.554
+Date: Tue, 07 Mar 2023 16:33:10 +0000
+Message-ID: <219993.rc1128165779@nixpkgs.nixlore.dev>
+In-Reply-To: <219993.patch.861156414d40@nixpkgs.nixlore.dev>
+References: <219993@nixpkgs.nixlore.dev> <219993.patch.861156414d40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220010/commits/9bfeb0d751e7bbffb3d078f6a87804dd26ceae19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219993#discussion_r1128165779
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/checkip/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +    mkfifo test.log
+> +    cat < test.log &
+> +    HOME=$(mktemp -d) python -m test.test
+> +
+> +    runHook postCheck
+> +  '';
+> +
+> +  installPhase = ''
 
-diff --git a/pkgs/tools/networking/checkip/default.nix b/pkgs/tools/networking/checkip/default.nix
-index 3b9f12bdb493..a9470217ac89 100644
---- a/pkgs/tools/networking/checkip/default.nix
-+++ b/pkgs/tools/networking/checkip/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "checkip";
--  version = "0.44.2";
-+  version = "0.45.1";
- 
-   src = fetchFromGitHub {
-     owner = "jreisinger";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-jU0k6V3NoTdv/62VVa33WEo65eiYTCti0cWalsAiQwI=";
-+    sha256 = "sha256-GUVyeQtUNnW8yu/dhfip61jxQtgQmjBUDzsOW233laQ=";
-   };
- 
--  vendorSha256 = "sha256-lZZH9QyqPeO1m5UET9HUnxOzzz3M9y6QkL36T6BUia0=";
-+  vendorHash = "sha256-9/z1mtZGqrvcvq8cWBpYN7kaPHaPqtyMwMNxuRRP4Cs=";
- 
-   # Requires network
-   doCheck = false;
+Is it possible to support `;;;###autoload` as what `elpaBuild` [does][1]?
+
+[1]: https://github.com/NixOS/nixpkgs/blob/acc86a93168e272538f4ce459eaef3f58848ebd0/pkgs/build-support/emacs/elpa.nix#L26
