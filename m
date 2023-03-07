@@ -1,40 +1,32 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "yangm97" <yangm97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.blobfile: init at 2.0.1
-Date: Tue, 07 Mar 2023 20:25:04 +0000
-Message-ID: <219647.rc1128544070@nixpkgs.nixlore.dev>
-In-Reply-To: <219647.patch.7e4ddf69e2f7@nixpkgs.nixlore.dev>
-References: <219647@nixpkgs.nixlore.dev> <219647.patch.7e4ddf69e2f7@nixpkgs.nixlore.dev>
+Subject: bind (named) should be reloaded instead of restarted
+Date: Tue, 07 Mar 2023 20:25:31 +0000
+Message-ID: <220038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219647#discussion_r1128544070
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220038
+X-GitHub-Login: yangm97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/blobfile/default.nix b/pkgs/development/python-modules/blobfile/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version format;
-> +    python = "py3";
-> +    dist = "py3";
-> +
-> +    hash = "sha256-b1Gz6UjzCpLnNKl0sk/ND2pRhB/Qg96WiJkjFIE1jaI=";
-> +  };
+## Issue description
 
-```suggestion
-  format = "setuptools";
+Since bind keeps the cache in memory, restarting whenever config changes can cause issues with rate limiting by upstream servers.
+Bind has the wheels in place to be reloaded on config change but the way the service is implemented in nixOS forces restarts even for noop changes.
 
-  src = fetchFromGitHub {
-    owner = "christopher-hesse";
-    repo = "blobfile";
-    rev = "v${version}";
-    hash = "sha256-EUU/ZORqri3EIUUAho6cNdRgH+we13AgHyTjsY6tCWg=";
-  };
-```
+### Steps to reproduce
 
-It's a bit silly that they don't provide a source dist on pypi (only wheel), but building from GitHub is probably preferred to building from a wheel
+- nixos-rebuild ...
 
-(I don't feel that strongly about it, though, and an actual Python maintainer might have better input there)
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.94, NixOS, 22.11 (Raccoon), 22.11.20230218.e6d5772`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/220038
