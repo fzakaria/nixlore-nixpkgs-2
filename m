@@ -1,43 +1,27 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zellij: 0.34.4 -> 0.35.1
-Date: Tue, 07 Mar 2023 09:45:28 +0000
-Message-ID: <219959.patch.106f543e505a@nixpkgs.nixlore.dev>
-In-Reply-To: <219959@nixpkgs.nixlore.dev>
-References: <219959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] woodpecker: module init
+Date: Tue, 07 Mar 2023 09:46:49 +0000
+Message-ID: <219906.rc1127604409@nixpkgs.nixlore.dev>
+In-Reply-To: <219906.rc1127248171@nixpkgs.nixlore.dev>
+References: <219906@nixpkgs.nixlore.dev> <219906.rc1127248171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219959/commits/106f543e505af38b360748388cbb0e1e0adb9637
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219906#discussion_r1127604409
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/tools/misc/zellij/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/continuous-integration/woodpecker/server.nix b/nixos/modules/services/continuous-integration/woodpecker/server.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +      environment = lib.mkOption {
+> +        default = {};
+> +        type = lib.types.attrsOf lib.types.str;
+> +        example = lib.literalExpression
+> +          ''
+> +            {
+> +              WOODPECKER_AGENT_SECRET = "your-shared-secret-goes-here";
+> +              WOODPECKER_HOST = "https://woodpecker.example.tld";
 
-diff --git a/pkgs/tools/misc/zellij/default.nix b/pkgs/tools/misc/zellij/default.nix
-index 371e22724d56..3cddd9a0c20b 100644
---- a/pkgs/tools/misc/zellij/default.nix
-+++ b/pkgs/tools/misc/zellij/default.nix
-@@ -15,16 +15,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zellij";
--  version = "0.34.4";
-+  version = "0.35.1";
- 
-   src = fetchFromGitHub {
-     owner = "zellij-org";
-     repo = "zellij";
-     rev = "v${version}";
--    sha256 = "sha256-ILjORslelnMTXfuVHS9UPa5qkXuYup/+wT/s1rTSpIY=";
-+    sha256 = "sha256-ntLEZDUCnEliehq2/NN7cLO2E7bh1RxXVTdzMt8jee4=";
-   };
- 
--  cargoSha256 = "sha256-HzuCzqpq99dJnTStOc0LxZ7bLuqmvPZerX69arNU6HU=";
-+  cargoSha256 = "sha256-TlXrpAaeJQqm7xnXzeJ/IsAlFDFYe3TuM2PWcos8kSc=";
- 
-   nativeBuildInputs = [
-     mandown
+changed that
