@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: Fix include path in generated .pc file
-Date: Tue, 07 Mar 2023 18:48:11 +0000
-Message-ID: <218958.merged.1678214891@nixpkgs.nixlore.dev>
-In-Reply-To: <218958@nixpkgs.nixlore.dev>
-References: <218958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beamPackages.hex: 1.0.1 -> 2.0.6
+Date: Tue, 07 Mar 2023 19:45:28 +0000
+Message-ID: <218569.c1458734641@nixpkgs.nixlore.dev>
+In-Reply-To: <218569@nixpkgs.nixlore.dev>
+References: <218569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218958
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218569#issuecomment-1458734641
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 60ec5345e74e6b0241094e8c6af895e1aa61ca34.
+I'll give the @NixOS/beam team another 2 days.
