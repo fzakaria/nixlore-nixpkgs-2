@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dotnet license
-Date: Tue, 28 Feb 2023 14:01:03 +0000
-Message-ID: <169427.c1448228933@nixpkgs.nixlore.dev>
-In-Reply-To: <169427@nixpkgs.nixlore.dev>
-References: <169427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
+Date: Tue, 07 Mar 2023 04:54:55 +0000
+Message-ID: <169116.c1457529717@nixpkgs.nixlore.dev>
+In-Reply-To: <169116@nixpkgs.nixlore.dev>
+References: <169116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169427#issuecomment-1448228933
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#issuecomment-1457529717
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the link. Looking forward to reading through this
+I've pushed a new rebase including both OpenVPN and `flushBeforeStage2` support. I think this is ready for review.
