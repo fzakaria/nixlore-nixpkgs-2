@@ -1,25 +1,28 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wstunnel: init
-Date: Tue, 07 Mar 2023 11:00:07 +0000
-Message-ID: <218545.rc1127691478@nixpkgs.nixlore.dev>
-In-Reply-To: <218545.patch.2cc3a13bd246@nixpkgs.nixlore.dev>
-References: <218545@nixpkgs.nixlore.dev> <218545.patch.2cc3a13bd246@nixpkgs.nixlore.dev>
+Subject: Re: Hugin crashes
+Date: Tue, 07 Mar 2023 11:17:48 +0000
+Message-ID: <218452.c1457992366@nixpkgs.nixlore.dev>
+In-Reply-To: <218452@nixpkgs.nixlore.dev>
+References: <218452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218545#discussion_r1127691478
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218452#issuecomment-1457992366
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wstunnel.nix b/nixos/modules/services/networking/wstunnel.nix
-> @@ -0,0 +1,369 @@
-> +{ config, lib, options, pkgs, utils, ... }:
-> +with lib;
-> +let
-> +  cfg = config.services.wstunnel;
-> +  attrsToArgs = attrs: utils.escapeSystemdExecArgs (
-> +    mapAttrsToList
-> +    (name: value: if value == true then "--${name}" else "--${name}=\"${value}\"")
+Hi! Thanks for the reply.
 
-escaping here will also escape the `"` you've inserted around the value, that's probably not what's wanted here. removing them will be safe since escaping already packs the entire argument into a double-quoted string
+I can confirm that installing hugin from unstable does not complain about addr2line and also does not crash.
+Would be good to backport.
+
+EDIT: until I click on "Load Images..." at which stage it crashes again with
+```
+hugin:93422): GLib-GIO-ERROR **: 16:48:31.385: No GSettings schemas are installed on the system
+zsh: trace trap (core dumped)  hugin
+```
+I have gsettings-desktop-schemas in my config but from stable channel
+
+EDIT2: I also have gnome.nixos-gsettings-overrides installed
+I'm on KDE
