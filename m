@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "trepetti" <trepetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Tue, 07 Mar 2023 01:41:48 +0000
-Message-ID: <216245.c1457357548@nixpkgs.nixlore.dev>
-In-Reply-To: <216245@nixpkgs.nixlore.dev>
-References: <216245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatcam: pin shapely at 1.8.4
+Date: Tue, 07 Mar 2023 11:52:18 +0000
+Message-ID: <216115.c1458033426@nixpkgs.nixlore.dev>
+In-Reply-To: <216115@nixpkgs.nixlore.dev>
+References: <216115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-1457357548
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216115#issuecomment-1458033426
+X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-at this point it probably makes sense to restore explicit default setting to the module, as it was just prior to it being removed, and removing it again once upstream catches up. the module seems fine, blocking it on an aesthetic issue like this one shouldn't be necessary :)
+Sorry for the delayed review. Longer term I think we will switch to their fork flatcam-beta, since indeed upstream is dead. That branch too is still on the older shapely, but it has a higher likelihood of switching in the future.
