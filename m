@@ -1,45 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.faust-cchardet: Fake cchardet dist-info
-Date: Tue, 07 Mar 2023 21:18:28 +0000
-Message-ID: <220052.patch.2d5301979dc8@nixpkgs.nixlore.dev>
-In-Reply-To: <220052@nixpkgs.nixlore.dev>
-References: <220052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python310Packages.angr: 9.2.40 -> 9.2.41
+Date: Tue, 07 Mar 2023 21:19:00 +0000
+Message-ID: <220053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220052/commits/2d5301979dc8b0f797c47f515ec2fe03e1d220e5
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220053
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To allow using faust-cchardet as a drop-in replacement, when cchardet
-is pinned. Fixes e.g. appdaemon.
----
- pkgs/development/python-modules/faust-cchardet/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Description of changes
+Bump `angr` stack to 9.2.41
 
-diff --git a/pkgs/development/python-modules/faust-cchardet/default.nix b/pkgs/development/python-modules/faust-cchardet/default.nix
-index ca2cdc02162e..ad979dbaf6ab 100644
---- a/pkgs/development/python-modules/faust-cchardet/default.nix
-+++ b/pkgs/development/python-modules/faust-cchardet/default.nix
-@@ -7,6 +7,7 @@
- , setuptools
- , wheel
- , pytestCheckHook
-+, python
- }:
- 
- buildPythonPackage rec {
-@@ -29,6 +30,12 @@ buildPythonPackage rec {
-     wheel
-   ];
- 
-+  postFixup = ''
-+    # fake cchardet distinfo, so packages that depend on cchardet
-+    # accept it as a drop-in replacement
-+    ln -s $out/${python.sitePackages}/{faust_,}cchardet-${version}.dist-info
-+  '';
-+
-   pythonImportsCheck = [
-     "cchardet"
-   ];
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220053
+base-commit: 8425791f4c652cfdf64afadd46f1951535a0588a
