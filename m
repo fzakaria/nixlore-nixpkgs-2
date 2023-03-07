@@ -1,27 +1,22 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtwirediff: init at unstable-2022-01-15
-Date: Tue, 07 Mar 2023 13:58:19 +0000
-Message-ID: <216364.rc1127903072@nixpkgs.nixlore.dev>
-In-Reply-To: <216364.rc1127871390@nixpkgs.nixlore.dev>
-References: <216364@nixpkgs.nixlore.dev> <216364.rc1127871390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nftables: add checkRuleset option
+Date: Tue, 07 Mar 2023 14:06:56 +0000
+Message-ID: <216531.c1458235287@nixpkgs.nixlore.dev>
+In-Reply-To: <216531@nixpkgs.nixlore.dev>
+References: <216531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216364#discussion_r1127903072
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216531#issuecomment-1458235287
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sniffers/qtwirediff/default.nix b/pkgs/applications/networking/sniffers/qtwirediff/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    qtbase
-> +    qtwayland
-> +  ];
-> +
-> +  postInstall = ''
-> +    mkdir $out/bin
-> +    cp qtwirediff $out/bin
-> +  '';
+Looks like this regressed on aarch64-linux on staging-next, which will turn into a channel blocker unless fixed.
 
-same as above is there a reason to call the hook explicitly?
+https://hydra.nixos.org/build/211742721
+https://hydra.nixos.org/build/211742732
+
+```
+/nix/store/40ic8f7lwjdrrllx2m08nd8xy0dmmafs-nftables-1.0.6/bin/nft: symbol lookup error: /nix/store/a5jx2bxmv7xy00vb1y02i3i0l0590008-lkl-2022-08-08-lib/lib/liblkl-hijack.so: undefined symbol: __aarch64_ldadd4_sync
+```
