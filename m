@@ -1,44 +1,35 @@
-From: "vsharathchandra" <vsharathchandra@users.noreply.github.com>
+From: "sharath.v" <sharath.v@media.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/druid: init module and package
-Date: Tue, 07 Mar 2023 07:28:18 +0000
-Message-ID: <219942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mantainers: add vsharathchandra
+Date: Tue, 07 Mar 2023 07:28:19 +0000
+Message-ID: <219942.patch.0d41cda7df9c@nixpkgs.nixlore.dev>
+In-Reply-To: <219942@nixpkgs.nixlore.dev>
+References: <219942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942/commits/0d41cda7df9c8df8cc0869e98fae064ca75364da
 X-GitHub-Login: vsharathchandra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- init apache druid at 29.0.0
-- init druid module
-- init druid nixos tests
-
-Druid is a high performance, real-time analytics database that delivers sub-second queries on streaming and batch data at scale and under load.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/219942
-base-commit: 8c4fe10ef07f2e723d7d29c8cd1604f96e97c16c
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 33d88965d81b..20ff44bf9085 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -20595,6 +20595,12 @@
+     githubId = 70410;
+     name = "Rahul Gopinath";
+   };
++  vsharathchandra = {
++    email = "chandrasharath.v@gmail.com";
++    github = "vsharathchandra";
++    githubId = 12689380;
++    name = "sharath chandra";
++  };
+   vskilet = {
+     email = "victor@sene.ovh";
+     github = "Vskilet";
