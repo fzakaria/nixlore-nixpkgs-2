@@ -1,15 +1,20 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] woodpecker: module init
-Date: Tue, 07 Mar 2023 10:46:55 +0000
-Message-ID: <219906.c1457950766@nixpkgs.nixlore.dev>
-In-Reply-To: <219906@nixpkgs.nixlore.dev>
-References: <219906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] vscode-extensions.streetsidesoftware.code-spell-checker: 2.18.0 -> 2.19.0
+Date: Tue, 07 Mar 2023 10:49:19 +0000
+Message-ID: <219967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219906#issuecomment-1457950766
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219967
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-besides the summary score you also get, for each unit, a detailed breakdown of options `systemd-analyze` scores and how many points it scored for. the breakdown also includes a description of what to do about each item it complains about (and not all of them need to be acted on, despite what the listing may imply). usually the options themselves are listed with suggested values to set/add, so it's mostly an exercise in checking what the service works with and adding it to the module.
+Bot-based backport to `release-22.11`, triggered by a label in #219803.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/219967
+base-commit: 7edcdf7b169c33cd3eef9aba50521ce93ee666b8
