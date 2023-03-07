@@ -1,103 +1,334 @@
 From: "sharath.v" <sharath.v@media.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] druid: init at 30.0.0
-Date: Tue, 07 Mar 2023 07:28:20 +0000
-Message-ID: <219942.patch.52eab3767957@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/druid: init module
+Date: Tue, 07 Mar 2023 07:28:21 +0000
+Message-ID: <219942.patch.4bfc173d8f33@nixpkgs.nixlore.dev>
 In-Reply-To: <219942@nixpkgs.nixlore.dev>
 References: <219942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942/commits/52eab37679574d8a725b032c3efdcb8ccd828df7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942/commits/4bfc173d8f3317b34a9282c0c8f5ccd63b028993
 X-GitHub-Login: vsharathchandra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dr/druid/package.nix | 78 +++++++++++++++++++++++++++++++
- 1 file changed, 78 insertions(+)
- create mode 100644 pkgs/by-name/dr/druid/package.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/cluster/druid/default.nix        | 296 ++++++++++++++++++
+ 2 files changed, 297 insertions(+)
+ create mode 100644 nixos/modules/services/cluster/druid/default.nix
 
-diff --git a/pkgs/by-name/dr/druid/package.nix b/pkgs/by-name/dr/druid/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 41e369ac1c65..25d8c142c048 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -389,6 +389,7 @@
+   ./services/blockchain/ethereum/geth.nix
+   ./services/blockchain/ethereum/lighthouse.nix
+   ./services/cluster/corosync/default.nix
++  ./services/cluster/druid/default.nix
+   ./services/cluster/hadoop/default.nix
+   ./services/cluster/k3s/default.nix
+   ./services/cluster/kubernetes/addon-manager.nix
+diff --git a/nixos/modules/services/cluster/druid/default.nix b/nixos/modules/services/cluster/druid/default.nix
 new file mode 100644
-index 000000000000..b51e4f5da763
+index 000000000000..f28e5c90270c
 --- /dev/null
-+++ b/pkgs/by-name/dr/druid/package.nix
-@@ -0,0 +1,78 @@
++++ b/nixos/modules/services/cluster/druid/default.nix
+@@ -0,0 +1,296 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  fetchurl,
-+  extensions ? { },
-+  libJars ? [ ],
-+  nixosTests,
-+  mysqlSupport ? true,
++  pkgs,
++  ...
 +}:
 +let
++  cfg = config.services.druid;
 +  inherit (lib)
++    concatStrings
 +    concatStringsSep
-+    licenses
-+    maintainers
 +    mapAttrsToList
-+    optionalString
-+    forEach
++    concatMap
++    attrByPath
++    mkIf
++    mkMerge
++    mkEnableOption
++    mkOption
++    types
++    mkPackageOption
 +    ;
++
++  druidServiceOption = serviceName: {
++    enable = mkEnableOption serviceName;
++
++    restartIfChanged = mkOption {
++      type = types.bool;
++      description = ''
++        Automatically restart the service on config change.
++        This can be set to false to defer restarts on clusters running critical applications.
++        Please consider the security implications of inadvertently running an older version,
++        and the possibility of unexpected behavior caused by inconsistent versions across a cluster when disabling this option.
++      '';
++      default = false;
++    };
++
++    config = mkOption {
++      default = { };
++      type = types.attrsOf types.anything;
++      description = ''
++        (key=value) Configuration to be written to runtime.properties of the druid ${serviceName}
++        <https://druid.apache.org/docs/latest/configuration/index.html>
++      '';
++      example = {
++        "druid.plainTextPort" = "8082";
++        "druid.service" = "servicename";
++      };
++    };
++
++    jdk = mkPackageOption pkgs "JDK" { default = [ "jdk17_headless" ]; };
++
++    jvmArgs = mkOption {
++      type = types.str;
++      default = "";
++      description = "Arguments to pass to the JVM";
++    };
++
++    openFirewall = mkOption {
++      type = types.bool;
++      default = false;
++      description = "Open firewall ports for ${serviceName}.";
++    };
++
++    internalConfig = mkOption {
++      default = { };
++      type = types.attrsOf types.anything;
++      internal = true;
++      description = "Internal Option to add to runtime.properties for ${serviceName}.";
++    };
++  };
++
++  druidServiceConfig =
++    {
++      name,
++      serviceOptions ? cfg."${name}",
++      allowedTCPPorts ? [ ],
++      tmpDirs ? [ ],
++      extraConfig ? { },
++    }:
++    (mkIf serviceOptions.enable (mkMerge [
++      {
++        systemd = {
++          services."druid-${name}" = {
++            after = [ "network.target" ];
++
++            description = "Druid ${name}";
++
++            wantedBy = [ "multi-user.target" ];
++
++            inherit (serviceOptions) restartIfChanged;
++
++            path = [
++              cfg.package
++              serviceOptions.jdk
++            ];
++
++            script =
++              let
++                cfgFile =
++                  fileName: properties:
++                  pkgs.writeTextDir fileName (
++                    concatStringsSep "\n" (mapAttrsToList (n: v: "${n}=${toString v}") properties)
++                  );
++
++                commonConfigFile = cfgFile "common.runtime.properties" cfg.commonConfig;
++
++                configFile = cfgFile "runtime.properties" (serviceOptions.config // serviceOptions.internalConfig);
++
++                extraClassPath = concatStrings (map (path: ":" + path) cfg.extraClassPaths);
++
++                extraConfDir = concatStrings (map (dir: ":" + dir + "/*") cfg.extraConfDirs);
++              in
++              ''
++                run-java -Dlog4j.configurationFile=file:${cfg.log4j} \
++                  -Ddruid.extensions.directory=${cfg.package}/extensions \
++                  -Ddruid.extensions.hadoopDependenciesDir=${cfg.package}/hadoop-dependencies \
++                  -classpath  ${commonConfigFile}:${configFile}:${cfg.package}/lib/\*${extraClassPath}${extraConfDir} \
++                  ${serviceOptions.jvmArgs} \
++                  org.apache.druid.cli.Main server ${name}
++              '';
++
++            serviceConfig = {
++              User = "druid";
++              SyslogIdentifier = "druid-${name}";
++              Restart = "always";
++            };
++          };
++
++          tmpfiles.rules = concatMap (x: [ "d ${x} 0755 druid druid" ]) (cfg.commonTmpDirs ++ tmpDirs);
++        };
++        networking.firewall.allowedTCPPorts = mkIf (attrByPath [
++          "openFirewall"
++        ] false serviceOptions) allowedTCPPorts;
++
++        users = {
++          users.druid = {
++            description = "Druid user";
++            group = "druid";
++            isNormalUser = true;
++          };
++          groups.druid = { };
++        };
++      }
++      extraConfig
++    ]));
 +in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "apache-druid";
-+  version = "30.0.0";
++{
++  options.services.druid = {
++    package = mkPackageOption pkgs "apache-druid" { default = [ "druid" ]; };
 +
-+  src = fetchurl {
-+    url = "mirror://apache/druid/${finalAttrs.version}/apache-druid-${finalAttrs.version}-bin.tar.gz";
-+    hash = "sha256-mRYorVkNzM94LP53G78eW20N5UsvMP7Lv4rAysmPwXw=";
++    commonConfig = mkOption {
++      default = { };
++
++      type = types.attrsOf types.anything;
++
++      description = "(key=value) Configuration to be written to common.runtime.properties";
++
++      example = {
++        "druid.zk.service.host" = "localhost:2181";
++        "druid.metadata.storage.type" = "mysql";
++        "druid.metadata.storage.connector.connectURI" = "jdbc:mysql://localhost:3306/druid";
++        "druid.extensions.loadList" = ''[ "mysql-metadata-storage" ]'';
++      };
++    };
++
++    commonTmpDirs = mkOption {
++      default = [ "/var/log/druid/requests" ];
++      type = types.listOf types.str;
++      description = "Common List of directories used by druid processes";
++    };
++
++    log4j = mkOption {
++      type = types.path;
++      description = "Log4j Configuration for the druid process";
++    };
++
++    extraClassPaths = mkOption {
++      default = [ ];
++      type = types.listOf types.str;
++      description = "Extra classpath to include in the jvm";
++    };
++
++    extraConfDirs = mkOption {
++      default = [ ];
++      type = types.listOf types.path;
++      description = "Extra Conf Dirs to include in the jvm";
++    };
++
++    overlord = druidServiceOption "Druid Overlord";
++
++    coordinator = druidServiceOption "Druid Coordinator";
++
++    broker = druidServiceOption "Druid Broker";
++
++    historical = (druidServiceOption "Druid Historical") // {
++      segmentLocations = mkOption {
++
++        default = null;
++
++        description = "Locations where the historical will store its data.";
++
++        type =
++          with types;
++          nullOr (
++            listOf (submodule {
++              options = {
++                path = mkOption {
++                  type = path;
++                  description = "the path to store the segments";
++                };
++
++                maxSize = mkOption {
++                  type = str;
++                  description = "Max size the druid historical can occupy";
++                };
++
++                freeSpacePercent = mkOption {
++                  type = float;
++                  default = 1.0;
++                  description = "Druid Historical will fail to write if it exceeds this value";
++                };
++              };
++            })
++          );
++
++      };
++    };
++
++    middleManager = druidServiceOption "Druid middleManager";
++    router = druidServiceOption "Druid Router";
 +  };
++  config = mkMerge [
++    (druidServiceConfig rec {
++      name = "overlord";
++      allowedTCPPorts = [ (attrByPath [ "druid.plaintextPort" ] 8090 cfg."${name}".config) ];
++    })
 +
-+  mysqlConnector = fetchurl {
-+    url = "https://repo1.maven.org/maven2/mysql/mysql-connector-java/5.1.48/mysql-connector-java-5.1.48.jar";
-+    hash = "sha256-VuJsqqOCH1rkr0T5x09mz4uE6gFRatOAPLsOkEm27Kg=";
-+  };
++    (druidServiceConfig rec {
++      name = "coordinator";
++      allowedTCPPorts = [ (attrByPath [ "druid.plaintextPort" ] 8081 cfg."${name}".config) ];
++    })
 +
-+  dontBuild = true;
++    (druidServiceConfig rec {
++      name = "broker";
 +
-+  loadExtensions = (
-+    concatStringsSep "\n" (
-+      mapAttrsToList (
-+        dir: files:
-+        ''
-+          if ! test -d $out/extensions/${dir}; then
-+               mkdir $out/extensions/${dir};
-+           fi
-+        ''
-+        + concatStringsSep "\n" (
-+          forEach files (file: ''
-+            if test -d ${file} ; then
-+              cp  ${file}/* $out/extensions/${dir}/
-+            else
-+              cp ${file} $out/extensions/${dir}/
-+            fi
-+          '')
-+        )
-+      ) extensions
-+    )
-+  );
++      tmpDirs = [ (attrByPath [ "druid.lookup.snapshotWorkingDir" ] "" cfg."${name}".config) ];
 +
-+  loadJars = concatStringsSep "\n" (forEach libJars (jar: "cp ${jar} $out/lib/"));
++      allowedTCPPorts = [ (attrByPath [ "druid.plaintextPort" ] 8082 cfg."${name}".config) ];
++    })
 +
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir $out
-+    mv * $out
-+    ${optionalString mysqlSupport "cp ${finalAttrs.mysqlConnector} $out/extensions/mysql-metadata-storage"}
-+    ${finalAttrs.loadExtensions}
-+    ${finalAttrs.loadJars}
-+    runHook postInstall
-+  '';
++    (druidServiceConfig rec {
++      name = "historical";
 +
-+  meta = {
-+    description = "Apache Druid: a high performance real-time analytics database";
-+    homepage = "https://github.com/apache/druid";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ vsharathchandra ];
-+    mainProgram = "druid";
-+  };
++      tmpDirs = [
++        (attrByPath [ "druid.lookup.snapshotWorkingDir" ] "" cfg."${name}".config)
++      ] ++ (map (x: x.path) cfg."${name}".segmentLocations);
 +
-+})
++      allowedTCPPorts = [ (attrByPath [ "druid.plaintextPort" ] 8083 cfg."${name}".config) ];
++
++      extraConfig.services.druid.historical.internalConfig."druid.segmentCache.locations" = builtins.toJSON cfg.historical.segmentLocations;
++    })
++
++    (druidServiceConfig rec {
++      name = "middleManager";
++
++      tmpDirs = [
++        "/var/log/druid/indexer"
++      ] ++ [ (attrByPath [ "druid.indexer.task.baseTaskDir" ] "" cfg."${name}".config) ];
++
++      allowedTCPPorts = [ (attrByPath [ "druid.plaintextPort" ] 8091 cfg."${name}".config) ];
++
++      extraConfig = {
++        services.druid.middleManager.internalConfig = {
++          "druid.indexer.runner.javaCommand" = "${cfg.middleManager.jdk}/bin/java";
++          "druid.indexer.runner.javaOpts" =
++            (attrByPath [ "druid.indexer.runner.javaOpts" ] "" cfg.middleManager.config)
++            + " -Dlog4j.configurationFile=file:${cfg.log4j}";
++        };
++
++        networking.firewall.allowedTCPPortRanges = mkIf cfg.middleManager.openFirewall [
++          {
++            from = attrByPath [ "druid.indexer.runner.startPort" ] 8100 cfg.middleManager.config;
++            to = attrByPath [ "druid.indexer.runner.endPort" ] 65535 cfg.middleManager.config;
++          }
++        ];
++      };
++    })
++
++    (druidServiceConfig rec {
++      name = "router";
++
++      allowedTCPPorts = [ (attrByPath [ "druid.plaintextPort" ] 8888 cfg."${name}".config) ];
++    })
++  ];
++
++}
