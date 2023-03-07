@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] android-ndk: allow -no-pie
-Date: Tue, 07 Mar 2023 16:52:38 +0000
-Message-ID: <219453.merged.1678207958@nixpkgs.nixlore.dev>
-In-Reply-To: <219453@nixpkgs.nixlore.dev>
-References: <219453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pianotrans: Use torch-bin on darwin
+Date: Tue, 07 Mar 2023 16:54:30 +0000
+Message-ID: <219104.c1458507483@nixpkgs.nixlore.dev>
+In-Reply-To: <219104@nixpkgs.nixlore.dev>
+References: <219104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219453
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219104#issuecomment-1458507483
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 102629027be091ba362350f61df29a952e6e5db2.
+Well, I guess we keep looking. Can you also `gist` the full `nix log ...`?
+
+For what it's worth, here's how I do the comparison, since I don't know better.
+I strip the dates from the upstream to match formatting, like so: https://gist.github.com/SomeoneSerge/5f3b78a5a10abadd54c9cff7bbd4890e
+Then I use nvim's diffsplit:
+
+```console
+❯ unzip 5f3b78a5a10abadd54c9cff7bbd4890e-f2d146ce3977933be3ecef280ef0b6a1015d52dd.zip
+❯ nvim -O 5f3b78a5a10abadd54c9cff7bbd4890e-f2d146ce3977933be3ecef280ef0b6a1015d52dd/*
+:diffthis
+C-w l
+:diffthis
+```
