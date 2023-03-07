@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems/parse: stop considering armv8a able to execute armv7l
-Date: Mon, 06 Mar 2023 18:15:30 +0000
-Message-ID: <211950.c1456696131@nixpkgs.nixlore.dev>
-In-Reply-To: <211950@nixpkgs.nixlore.dev>
-References: <211950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchelfStable: 0.15.0 -> 0.17.2
+Date: Tue, 07 Mar 2023 07:47:36 +0000
+Message-ID: <211691.c1457702577@nixpkgs.nixlore.dev>
+In-Reply-To: <211691@nixpkgs.nixlore.dev>
+References: <211691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211950#issuecomment-1456696131
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211691#issuecomment-1457702577
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If there are no objections, I'll merge this.
+I think updating it should be fine.
