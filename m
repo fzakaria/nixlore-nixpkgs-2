@@ -1,27 +1,20 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] youtube-tui: init at 0.7.0
-Date: Tue, 07 Mar 2023 12:37:36 +0000
-Message-ID: <219832.rc1127790403@nixpkgs.nixlore.dev>
-In-Reply-To: <219832.patch.4830391e7184@nixpkgs.nixlore.dev>
-References: <219832@nixpkgs.nixlore.dev> <219832.patch.4830391e7184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.snapcast: 2.3.1 -> 2.3.2
+Date: Tue, 07 Mar 2023 12:39:19 +0000
+Message-ID: <219977.c1458102299@nixpkgs.nixlore.dev>
+In-Reply-To: <219977@nixpkgs.nixlore.dev>
+References: <219977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219832#discussion_r1127790403
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219977#issuecomment-1458102299
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/youtube-tui/default.nix b/pkgs/applications/video/youtube-tui/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  buildInputs = [
-> +    openssl
-> +    xorg.libxcb
-> +    libsixel
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    CoreFoundation
-> +    Security
-> +    AppKit
+Result of `nixpkgs-review pr 219977` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-is AppKit needed?
+  2 packages built:
+
+- python310Packages.snapcast
+- python311Packages.snapcast
