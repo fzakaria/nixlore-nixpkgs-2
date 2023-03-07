@@ -1,15 +1,21 @@
-From: "jesskay" <jesskay@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xivlauncher: closure does not include aria2
-Date: Tue, 07 Mar 2023 22:25:54 +0000
-Message-ID: <220065.c1458957478@nixpkgs.nixlore.dev>
-In-Reply-To: <220065@nixpkgs.nixlore.dev>
-References: <220065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.easyenergy: init at 0.2.0
+Date: Tue, 07 Mar 2023 22:28:22 +0000
+Message-ID: <220063.c1458959833@nixpkgs.nixlore.dev>
+In-Reply-To: <220063@nixpkgs.nixlore.dev>
+References: <220063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220065#issuecomment-1458957478
-X-GitHub-Login: jesskay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220063#issuecomment-1458959833
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(My gut instinct here is that the process of compiling to CLR is, as an unintentional side effect, obfuscating the path enough that nix doesn't pick up on it, but I'm not sure how I'd go about verifying that, nor how to get nix to pick up the path anyway.)
+Result of `nixpkgs-review pr 220063` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant-component-tests.easyenergy
+- python310Packages.easyenergy
+- python311Packages.easyenergy
