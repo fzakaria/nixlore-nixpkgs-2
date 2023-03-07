@@ -1,32 +1,31 @@
-From: "mzabani" <mzabani@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Segmentation fault running Android emulator provided by androidenv.composeAndroidPackages
-Date: Tue, 07 Mar 2023 22:20:46 +0000
-Message-ID: <219745.c1458952774@nixpkgs.nixlore.dev>
-In-Reply-To: <219745@nixpkgs.nixlore.dev>
-References: <219745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.lsp-bridge: init at 20230309.554
+Date: Tue, 07 Mar 2023 22:26:10 +0000
+Message-ID: <219993.rc1128672832@nixpkgs.nixlore.dev>
+In-Reply-To: <219993.rc1128165779@nixpkgs.nixlore.dev>
+References: <219993@nixpkgs.nixlore.dev> <219993.rc1128165779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219745#issuecomment-1458952774
-X-GitHub-Login: mzabani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219993#discussion_r1128672832
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. @Tanish2002 what GPU do you have and what driver are you using? Are you on Wayland or on X?
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +    mkfifo test.log
+> +    cat < test.log &
+> +    HOME=$(mktemp -d) python -m test.test
+> +
+> +    runHook postCheck
+> +  '';
+> +
+> +  installPhase = ''
 
-I'm on Wayland, using the `amdgpu` driver with a Radeon RX 6700 XT card:
-```
-$ lspci -v
-09:00.0 VGA compatible controller: Advanced Micro Devices, Inc. [AMD/ATI] Navi 22 [Radeon RX 6700/6700 XT/6750 XT / 6800M/6850M XT] (rev c1) (prog-if 00 [VGA controller])
-        Subsystem: ASRock Incorporation Device 5222
-        Flags: bus master, fast devsel, latency 0, IRQ 100, IOMMU group 18
-        Memory at d0000000 (64-bit, prefetchable) [size=256M]
-        Memory at e0000000 (64-bit, prefetchable) [size=2M]
-        I/O ports at e000 [size=256]
-        Memory at fca00000 (32-bit, non-prefetchable) [size=1M]
-        Expansion ROM at 000c0000 [disabled] [size=128K]
-        Capabilities: <access denied>
-        Kernel driver in use: amdgpu
-        Kernel modules: amdgpu
-```
-I wonder if some other graphical driver would work.. I might have to try it out some time.
+Oh thanks! I already knew what ELPA stands for, but my misunderstanding was thinking ELPA was more structured like other package formats. I didn't realize it could just be an archive of the lisp file(s) without required metadata like `<PACKAGE NAME>-pkg.el` (and that `package-unpack` automatically generates the autoloads file).
+
+I still don't think using `elpaBuild` is the right approach though. I want to hard-code the python dependencies and run tests, but `elpaBuild` doesn't support that because all it does is run `package-unpack` on the `$src` tarball and doesn't actually run the `unpackPhase`.
+
+It looks like maybe we could generate a tarball and hand it off to `elpa2nix.nix` like `melpaBuild` does though?
