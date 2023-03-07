@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cachix: 1.2 -> 1.3
-Date: Tue, 07 Mar 2023 06:58:24 +0000
-Message-ID: <219849.merged.1678172304@nixpkgs.nixlore.dev>
-In-Reply-To: <219849@nixpkgs.nixlore.dev>
-References: <219849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dart: 2.18.4 -> 2.19.3, refactor, and add tests
+Date: Tue, 07 Mar 2023 07:03:20 +0000
+Message-ID: <219875.c1457653955@nixpkgs.nixlore.dev>
+In-Reply-To: <219875@nixpkgs.nixlore.dev>
+References: <219875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219849
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219875#issuecomment-1457653955
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54b967b5724b87233363c647fddd53088a58b7de.
+@SuperSandro2000 is this what you wanted? can you check?
