@@ -1,15 +1,15 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamPackages.hex: 1.0.1 -> 2.0.6
-Date: Tue, 07 Mar 2023 19:45:28 +0000
-Message-ID: <218569.c1458734641@nixpkgs.nixlore.dev>
-In-Reply-To: <218569@nixpkgs.nixlore.dev>
-References: <218569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opensearch: 2.5.0 -> 2.6.0
+Date: Tue, 07 Mar 2023 20:10:24 +0000
+Message-ID: <218880.merged.1678219824@nixpkgs.nixlore.dev>
+In-Reply-To: <218880@nixpkgs.nixlore.dev>
+References: <218880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218569#issuecomment-1458734641
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218880
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll give the @NixOS/beam team another 2 days.
+Merged into master as 79bdc62c880e699c748c3fad210ad89245cd7412.
