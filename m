@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] CrystFEL: support aarch64-linux and HDF5 on Darwin
-Date: Tue, 07 Mar 2023 10:58:01 +0000
-Message-ID: <218968.c1457965098@nixpkgs.nixlore.dev>
-In-Reply-To: <218968@nixpkgs.nixlore.dev>
-References: <218968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgit2: 1.5.1 -> 1.6.1
+Date: Tue, 07 Mar 2023 11:11:39 +0000
+Message-ID: <218707.c1457984054@nixpkgs.nixlore.dev>
+In-Reply-To: <218707@nixpkgs.nixlore.dev>
+References: <218707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218968#issuecomment-1457965098
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218707#issuecomment-1457984054
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Bisect claims [f042604](https://github.com/NixOS/nixpkgs/commit/f04260448a6a71830911c38323ee95bb803ed78e) `libgit2: 1.5.1 -> 1.6.1` broke `rav1e` build in `staging` as:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1913
+that got fixed at least on python-updates
+
+
+
+> Broke pygit2, which does not support 1.6.x yet.
+
+that got also fixed on python-updates
