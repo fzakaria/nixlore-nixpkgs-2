@@ -1,26 +1,15 @@
-From: "bfcns" <bfcns@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Douane Application Firewall
-Date: Tue, 07 Mar 2023 19:15:19 +0000
-Message-ID: <220029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add connorbaker
+Date: Tue, 07 Mar 2023 19:17:17 +0000
+Message-ID: <220011.merged.1678216637@nixpkgs.nixlore.dev>
+In-Reply-To: <220011@nixpkgs.nixlore.dev>
+References: <220011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220029
-X-GitHub-Login: bfcns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220011
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-[The Douane firewall](https://douaneapp.com/) filters and limits the outgoing network traffic per application.
-You can allow network traffic for some applications and deny network traffic for others.
-
-**Metadata**
-
-* homepage URL: https://douaneapp.com
-* source URL:https://gitlab.com/douaneapp/Douane/-/wikis/home
-* license: gpl2
-* platforms:  linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/220029
+Merged into master as 71d459bb63de3b9127b5898a8d7e59656a57d268.
