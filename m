@@ -1,22 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mutter: Enabling rt-scheduler fails
-Date: Tue, 07 Mar 2023 12:32:02 +0000
-Message-ID: <219926.c1458093021@nixpkgs.nixlore.dev>
-In-Reply-To: <219926@nixpkgs.nixlore.dev>
-References: <219926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] woodpecker: module init
+Date: Tue, 07 Mar 2023 12:32:44 +0000
+Message-ID: <219906.c1458093864@nixpkgs.nixlore.dev>
+In-Reply-To: <219906@nixpkgs.nixlore.dev>
+References: <219906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219926#issuecomment-1458093021
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219906#issuecomment-1458093864
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How did you enable rtkit? Are you sure you have `security.rtkit.enable 
-= true;` in your configuration?
-
-On Mon, Mar 6 2023 at 20:26:27 -08:00:00, Luis O. 
-***@***.***> wrote:
-> Steps to reproduce the behavior:
-> Enable rtkit
-> Message ID: ***@***.***>
+Thanks for explaining, I will add Rules. That make sense and helped to understand Systemd better ^^
+Wouldn't it make sense to add a check to the ci that gives a warning and maybe even links to documentation describing why that might be an issue, or even an nixos option that allows a service to be an insecure systemd service?
