@@ -1,17 +1,27 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fastly: fastly compute serve does not work, viceroy not nix'fieid
-Date: Tue, 07 Mar 2023 11:00:58 +0000
-Message-ID: <219897.c1457969443@nixpkgs.nixlore.dev>
-In-Reply-To: <219897@nixpkgs.nixlore.dev>
-References: <219897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloudPackages: update
+Date: Tue, 07 Mar 2023 11:04:48 +0000
+Message-ID: <219929.rc1127696875@nixpkgs.nixlore.dev>
+In-Reply-To: <219929.rc1127643995@nixpkgs.nixlore.dev>
+References: <219929@nixpkgs.nixlore.dev> <219929.rc1127643995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219897#issuecomment-1457969443
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219929#discussion_r1127696875
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should package it
+> diff --git a/pkgs/servers/nextcloud/packages/24.json b/pkgs/servers/nextcloud/packages/24.json
+> @@ -110,9 +110,9 @@
+> [...]
+>    },
+>    "news": {
+> -    "sha256": "17kz5499jkv43w8wcd1p982hpkw2akgzpv9cjj8qqjhvzv4qr171",
+> -    "url": "https://github.com/nextcloud/news/releases/download/21.0.0-beta1/news.tar.gz",
+> -    "version": "21.0.0-beta1",
+> +    "sha256": "1j7iqnjm1f1kqhhfw1kc36a740mnlkwf4yn2rszlkdgizmfcwvra",
+> +    "url": "https://github.com/nextcloud/news/releases/download/21.0.0/news.tar.gz",
+> +    "version": "21.0.0",
 
-I will open a couple of PR's tonight, for adding viceroy and another one to wrap fastly with the PATH properly set.
+No, 21.0.0 comes after the beta: https://github.com/nextcloud/news/releases
