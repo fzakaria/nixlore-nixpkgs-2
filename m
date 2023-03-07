@@ -1,24 +1,26 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] woodpecker: module init
-Date: Tue, 07 Mar 2023 10:12:42 +0000
-Message-ID: <219906.c1457901991@nixpkgs.nixlore.dev>
-In-Reply-To: <219906@nixpkgs.nixlore.dev>
-References: <219906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloudPackages: update
+Date: Tue, 07 Mar 2023 10:17:19 +0000
+Message-ID: <219929.rc1127641687@nixpkgs.nixlore.dev>
+In-Reply-To: <219929.patch.e293f6669a20@nixpkgs.nixlore.dev>
+References: <219929@nixpkgs.nixlore.dev> <219929.patch.e293f6669a20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219906#issuecomment-1457901991
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219929#discussion_r1127641687
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the services should really have some proper hardening applied (cf `systemd-analyze security`) since they're likely to be juicy targets.
+> diff --git a/pkgs/servers/nextcloud/packages/25.json b/pkgs/servers/nextcloud/packages/25.json
+> @@ -80,19 +90,19 @@
+>      ]
+>    },
+>    "mail": {
+> -    "sha256": "161ksx7g32fkpwxq3vij2vw6sxblv7xrxggsxnx2wj14ik3wxclv",
+> -    "url": "https://github.com/nextcloud-releases/mail/releases/download/v2.3.0-alpha.4/mail-v2.3.0-alpha.4.tar.gz",
+> -    "version": "2.3.0-alpha.4",
+> +    "sha256": "0sk19y9iwnbw6ci4hq9xxrn5qgnlgqlb5hpzc50i706s1z5n9cmc",
+> +    "url": "https://github.com/nextcloud-releases/mail/releases/download/v2.2.4/mail-v2.2.4.tar.gz",
 
-@pennae 
-I'm quite new to creating my own systemd services could you elaborate a bit and give some hint's to point me in the right direction to harden the service?
-
-What parameters does `systemd-analyze security` use to calculate those scores?
-```
-woodpecker-agent.service                   9.2 UNSAFE    😨
-woodpecker-server.service                  9.2 UNSAFE    😨
-```
+this is a downgrade?
