@@ -1,17 +1,15 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] vscode-extensions.streetsidesoftware.code-spell-checker: 2.18.0 -> 2.19.0
-Date: Tue, 07 Mar 2023 11:33:41 +0000
-Message-ID: <219967.r1328188677@nixpkgs.nixlore.dev>
-In-Reply-To: <219967@nixpkgs.nixlore.dev>
-References: <219967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckdb: 0.7.0 -> 0.7.1
+Date: Tue, 07 Mar 2023 11:49:28 +0000
+Message-ID: <219808.c1458030127@nixpkgs.nixlore.dev>
+In-Reply-To: <219808@nixpkgs.nixlore.dev>
+References: <219808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219967#pullrequestreview-1328188677
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219808#issuecomment-1458030127
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: datafoo <datafoo@users.noreply.github.com>
+@lovesegfault Would you mind reviewing/merging?
