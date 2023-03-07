@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] woodpecker: module init
-Date: Tue, 07 Mar 2023 02:34:53 +0000
-Message-ID: <219906.r1327540524@nixpkgs.nixlore.dev>
-In-Reply-To: <219906@nixpkgs.nixlore.dev>
-References: <219906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-c-io: 0.13.15 -> 0.13.18
+Date: Tue, 07 Mar 2023 02:35:52 +0000
+Message-ID: <219908.merged.1678156552@nixpkgs.nixlore.dev>
+In-Reply-To: <219908@nixpkgs.nixlore.dev>
+References: <219908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219906#pullrequestreview-1327540524
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219908
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the services should really have some proper hardening applied (cf `systemd-analyze security`) since they're likely to be juicy targets.
+Merged into master as f378cf8113cbfe99df5c4d48961ad385c3399db8.
