@@ -1,27 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] woodpecker: module init
-Date: Tue, 07 Mar 2023 13:53:46 +0000
-Message-ID: <219906.rc1127896434@nixpkgs.nixlore.dev>
-In-Reply-To: <219906.rc1127278079@nixpkgs.nixlore.dev>
-References: <219906@nixpkgs.nixlore.dev> <219906.rc1127278079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-kms-plugin: init at 0.7.0
+Date: Tue, 07 Mar 2023 13:58:31 +0000
+Message-ID: <219900.rc1127903425@nixpkgs.nixlore.dev>
+In-Reply-To: <219900.rc1127271149@nixpkgs.nixlore.dev>
+References: <219900@nixpkgs.nixlore.dev> <219900.rc1127271149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219906#discussion_r1127896434
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219900#discussion_r1127903425
+X-GitHub-Login: GabrielDougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/woodpecker/agent.nix b/nixos/modules/services/continuous-integration/woodpecker/agent.nix
-> @@ -0,0 +1,78 @@
+> diff --git a/pkgs/tools/security/step-kms-plugin/default.nix b/pkgs/tools/security/step-kms-plugin/default.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +          ''
-> +            {
-> +              WOODPECKER_AGENT_SECRET="your-shared-secret-goes-here";
-> +              WOODPECKER_SERVER="localhost:9000";
-> +              WOODPECKER_BACKEND="docker";
-> +              DOCKER_HOST = "unix:///run/user/0/podman/podman.sock";
-> +            }
-> +          '';
+> +
+> +  ldflags = [
+> +    "-w"
+> +    "-s"
+> +    "-X github.com/smallstep/step-kms-plugin/cmd.Version=${version}"
+> +  ];
+> +
+> +  vendorHash = "sha256-Z1hMZGRLiLlrYlyV4GBL+zCPJv+i/EcZPI07RinpY2Q=";
 
-it doesn't matter where and how the secret is stored if nix can see the plain text, because that plain text *will* be in the store in a world-readable location once nix has seen it. only if the secret is decrypted on the machine that uses it, *after* the config has been built, is it in any way secret. and doing so requires usage of files.
+No I'm just on Linux with a normal filesystem
