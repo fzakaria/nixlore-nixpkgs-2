@@ -1,15 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/netdata: bring RFC42 to health configuration
-Date: Tue, 07 Mar 2023 22:04:19 +0000
-Message-ID: <220047.c1458936161@nixpkgs.nixlore.dev>
-In-Reply-To: <220047@nixpkgs.nixlore.dev>
-References: <220047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazel_6: 6.0.0 -> 6.1.0
+Date: Tue, 07 Mar 2023 22:07:09 +0000
+Message-ID: <220005.r1329614474@nixpkgs.nixlore.dev>
+In-Reply-To: <220005@nixpkgs.nixlore.dev>
+References: <220005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220047#issuecomment-1458936161
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220005#pullrequestreview-1329614474
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible to split the configuration into separate files? - `health.d/cpu.conf`, `health.d/net.conf` and etc,
+Approved.
+
+Reviewed-by: uri-canva <uri-canva@users.noreply.github.com>
