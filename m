@@ -1,31 +1,19 @@
-From: "Dmitry Ivankov" <dmitry.ivankov@cognite.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/python-modules/tensorflow-probability/default.nix
-Date: Tue, 07 Mar 2023 16:02:33 +0000
-Message-ID: <220005.patch.a7a1df5e6081@nixpkgs.nixlore.dev>
-In-Reply-To: <220005@nixpkgs.nixlore.dev>
-References: <220005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calcure: init at 2.8.2
+Date: Tue, 07 Mar 2023 16:02:54 +0000
+Message-ID: <219983.c1458422768@nixpkgs.nixlore.dev>
+In-Reply-To: <219983@nixpkgs.nixlore.dev>
+References: <219983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220005/commits/a7a1df5e6081d537152a3ff0daf026401aa38a96
-X-GitHub-Login: dmivankov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219983#issuecomment-1458422768
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tensorflow-probability/default.nix           | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 219983` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/tensorflow-probability/default.nix b/pkgs/development/python-modules/tensorflow-probability/default.nix
-index 37a02cf241c9..b85eea444358 100644
---- a/pkgs/development/python-modules/tensorflow-probability/default.nix
-+++ b/pkgs/development/python-modules/tensorflow-probability/default.nix
-@@ -54,7 +54,7 @@ let
-     LIBTOOL = lib.optionalString stdenv.isDarwin "${cctools}/bin/libtool";
- 
-     fetchAttrs = {
--      sha256 = lib.fakeHash;
-+      sha256 = "sha256-9i0ExaIeNz7+ddNAoU2ak8JY7lI2aY6eBDiPzJYuJUk=";
-     };
- 
-     buildAttrs = {
+  1 package built:
+
+- calcure
