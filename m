@@ -1,15 +1,24 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium{Beta,Dev}: Switch to LLVM 15
-Date: Tue, 07 Mar 2023 20:54:50 +0000
-Message-ID: <219892.merged.1678222490@nixpkgs.nixlore.dev>
-In-Reply-To: <219892@nixpkgs.nixlore.dev>
-References: <219892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aioairq: 0.2.4 -> 0.3.0
+Date: Tue, 07 Mar 2023 20:55:35 +0000
+Message-ID: <220044.c1458862547@nixpkgs.nixlore.dev>
+In-Reply-To: <220044@nixpkgs.nixlore.dev>
+References: <220044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219892
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220044#issuecomment-1458862547
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd84c435b3c5684bcf5869dfcf7a44c258cf5745.
+Result of `nixpkgs-review pr 220044` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant-component-tests.airq
+
+  2 packages built:
+
+- python310Packages.aioairq
+- python311Packages.aioairq
