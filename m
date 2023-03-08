@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] katawa-shoujo: init at 1.3.1
-Date: Wed, 08 Mar 2023 10:13:55 +0000
-Message-ID: <214941.merged.1678270435@nixpkgs.nixlore.dev>
-In-Reply-To: <214941@nixpkgs.nixlore.dev>
-References: <214941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/tests/gnupg: init
+Date: Wed, 08 Mar 2023 21:05:45 +0000
+Message-ID: <214910.c1460875066@nixpkgs.nixlore.dev>
+In-Reply-To: <214910@nixpkgs.nixlore.dev>
+References: <214910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214941
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214910#issuecomment-1460875066
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f917aebcd9add0424a1a8828bfdcf665640ac2a.
+> * Tested with `gnupg.tests`
+
+I don't think this is good enough. EDIT: for the change to the test framework. We should build a test suite for the test framework that doesn't involve running all NixOS tests, because that's just not feasible to do for every change to the test framework.
