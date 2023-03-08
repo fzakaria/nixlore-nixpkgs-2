@@ -1,40 +1,35 @@
-From: "cidkidnix" <cidkidnix@protonmail.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildRustCrate: add libiconv to nativeBuildInputs on darwin
-Date: Wed, 08 Mar 2023 21:42:34 +0000
-Message-ID: <220221.patch.626c01515fe2@nixpkgs.nixlore.dev>
-In-Reply-To: <220221@nixpkgs.nixlore.dev>
-References: <220221@nixpkgs.nixlore.dev>
+Subject: Re: rootcint not available
+Date: Wed, 08 Mar 2023 21:45:21 +0000
+Message-ID: <220160.c1460918507@nixpkgs.nixlore.dev>
+In-Reply-To: <220160@nixpkgs.nixlore.dev>
+References: <220160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220221/commits/626c01515fe27b1e2754a6457e07f9cd3629c0be
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220160#issuecomment-1460918507
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes linker errors while building build.rs where it tries to link libiconv but cannot find it.
+It's still there in `/nix/store/8w34q85dfpwvqam09vvv99h98l4j9251-root-6.26.10/bin` built from a3d745e701c337e65ef467d5a9400d9336a303a1 (on branch release-22.11), but not in `/nix/store/f9ib3wh2shbrwldcx58mvy0fyg80ci4k-root-6.26.10` built from d0d55259081f0b97c828f38559cad899d351cad1 (on bratch master).
 
-Rust executable build for Darwin need libiconv, and indeed buildInputs already has this case handled.
-So why is another change needed? Suppose we are cross compiling from Darwin (the build platform) to something else, and the package has a build.rs build script.
-The build script is built for the build platform (Darwin) and is also a regular Rust executable, needing libiconv, but due to cross compilation (and strict deps) we need an extra nativeBuildInput.
-
-(cherry picked from commit 856936abc863e1f9b95368c4ac300b0ac82c4e03)
----
- pkgs/build-support/rust/build-rust-crate/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/rust/build-rust-crate/default.nix b/pkgs/build-support/rust/build-rust-crate/default.nix
-index 98030225bcbb..207790b5583e 100644
---- a/pkgs/build-support/rust/build-rust-crate/default.nix
-+++ b/pkgs/build-support/rust/build-rust-crate/default.nix
-@@ -276,7 +276,9 @@ crate_: lib.makeOverridable
-       name = "rust_${crate.crateName}-${crate.version}${lib.optionalString buildTests_ "-test"}";
-       version = crate.version;
-       depsBuildBuild = [ pkgsBuildBuild.stdenv.cc ];
--      nativeBuildInputs = [ rust stdenv.cc cargo jq ] ++ (crate.nativeBuildInputs or [ ]) ++ nativeBuildInputs_;
-+      nativeBuildInputs = [ rust stdenv.cc cargo jq ]
-+        ++ lib.optionals stdenv.buildPlatform.isDarwin [ libiconv ]
-+        ++ (crate.nativeBuildInputs or [ ]) ++ nativeBuildInputs_;
-       buildInputs = lib.optionals stdenv.isDarwin [ libiconv ] ++ (crate.buildInputs or [ ]) ++ buildInputs_;
-       dependencies = map lib.getLib dependencies_;
-       buildDependencies = map lib.getLib buildDependencies_;
+```console
+bash-5.1$ ls /nix/store/8w34q85dfpwvqam09vvv99h98l4j9251-root-6.26.10/bin
+genreflex           rootls
+hadd                rootmkdir
+hist2workspace      rootmv
+prepareHistFactory  rootnb.exe
+proofserv           rootn.exe
+proofserv.exe       rootprint
+rmkdepend           rootrm
+root                roots
+rootbrowse          roots.exe
+rootcint            rootslimtree
+rootcling           setxrd.csh
+root-config         setxrd.sh
+rootcp              thisroot.csh
+rootdrawtree        thisroot.fish
+rooteventselector   thisroot.sh
+root.exe            xpdtest
+```
