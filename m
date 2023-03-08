@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.dde-daemon: init at 5.14.122
-Date: Wed, 08 Mar 2023 02:12:47 +0000
-Message-ID: <217806.c1459160245@nixpkgs.nixlore.dev>
-In-Reply-To: <217806@nixpkgs.nixlore.dev>
-References: <217806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: remove deprecated functions
+Date: Wed, 08 Mar 2023 02:57:38 +0000
+Message-ID: <218042.merged.1678244258@nixpkgs.nixlore.dev>
+In-Reply-To: <218042@nixpkgs.nixlore.dev>
+References: <218042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217806#issuecomment-1459160245
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218042
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1916
+Merged into master as 61852b7faa8b47aad422adca0fea90fe007e9ead.
