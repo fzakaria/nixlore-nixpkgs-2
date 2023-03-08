@@ -1,17 +1,15 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.ionide.ionide-fsharp: 6.0.5 -> 7.5.1
-Date: Wed, 08 Mar 2023 19:52:15 +0000
-Message-ID: <220173.r1331337710@nixpkgs.nixlore.dev>
+Date: Wed, 08 Mar 2023 19:52:34 +0000
+Message-ID: <220173.merged.1678305154@nixpkgs.nixlore.dev>
 In-Reply-To: <220173@nixpkgs.nixlore.dev>
 References: <220173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220173#pullrequestreview-1331337710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220173
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Merged into master as 3b12bfe6c4e11e91865f4d244d13fdc9860bd322.
