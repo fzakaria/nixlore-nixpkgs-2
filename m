@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] syncthingtray: 1.3.2 -> 1.3.3 and deps updates
+Subject: Re: [PATCH 0/2] Offpunk 1.9
 Date: Wed, 08 Mar 2023 13:06:24 +0000
-Message-ID: <220140.merged.1678280784@nixpkgs.nixlore.dev>
-In-Reply-To: <220140@nixpkgs.nixlore.dev>
-References: <220140@nixpkgs.nixlore.dev>
+Message-ID: <220149.c1460126156@nixpkgs.nixlore.dev>
+In-Reply-To: <220149@nixpkgs.nixlore.dev>
+References: <220149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220140
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220149#issuecomment-1460126156
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1432d3f67bb590d0461f06146da72e19b34c56cd.
+Result of `nixpkgs-review pr 220149` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- offpunk
