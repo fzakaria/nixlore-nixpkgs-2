@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 110.0.5481.177 -> 111.0.5563.64
-Date: Wed, 08 Mar 2023 20:16:39 +0000
-Message-ID: <220070.c1460810152@nixpkgs.nixlore.dev>
-In-Reply-To: <220070@nixpkgs.nixlore.dev>
-References: <220070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: link `$out/share/vim-plugin/${pname}` to `nvim/site`
+Date: Wed, 08 Mar 2023 20:24:59 +0000
+Message-ID: <220136.c1460826014@nixpkgs.nixlore.dev>
+In-Reply-To: <220136@nixpkgs.nixlore.dev>
+References: <220136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220070#issuecomment-1460810152
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220136#issuecomment-1460826014
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #220210
+I don't really see the benefits of this PR. Why specially handle the path for `nvim` in each packages? These plugins are not specific for neovim, at least `fzf` does not.
+If we want to make neovim automatically pick up system-wide `share/vim-plugins`, we can just:
+```viml
+set runtimepath^=/run/current-system/sw/share/vim-plugins
+```
