@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.grpcio: Fix build parallelism
-Date: Wed, 08 Mar 2023 12:31:06 +0000
-Message-ID: <217687.merged.1678278666@nixpkgs.nixlore.dev>
-In-Reply-To: <217687@nixpkgs.nixlore.dev>
-References: <217687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/gitea: add nginx configuration
+Date: Wed, 08 Mar 2023 18:03:48 +0000
+Message-ID: <218020.c1460613085@nixpkgs.nixlore.dev>
+In-Reply-To: <218020@nixpkgs.nixlore.dev>
+References: <218020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217687
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#issuecomment-1460613085
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 379ab86ded0f5bb7b5f0b7d8d6c7d9b1e15b80da.
+Don't need access to `/var/empty`.
