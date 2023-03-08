@@ -1,36 +1,21 @@
-From: "Et7f3" <cadeaudeelie@gmail.com>
+From: "rtesse" <rtesse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ansible: 2.15.0 -> 2.15.1
-Date: Wed, 08 Mar 2023 18:26:57 +0000
-Message-ID: <220183.patch.4cc592333dad@nixpkgs.nixlore.dev>
-In-Reply-To: <220183@nixpkgs.nixlore.dev>
-References: <220183@nixpkgs.nixlore.dev>
+Subject: Re: rootcint not available
+Date: Wed, 08 Mar 2023 18:28:59 +0000
+Message-ID: <220160.c1460660561@nixpkgs.nixlore.dev>
+In-Reply-To: <220160@nixpkgs.nixlore.dev>
+References: <220160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220183/commits/4cc592333dad227c4e6b3335f02df08b284ed910
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220160#issuecomment-1460660561
+X-GitHub-Login: rtesse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansible/core.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hello, thanks for your answer. It is interesting, I am moving from homebrew to nix and rootcint is installed with brew (root version 6.29). I tested to install root from scratch and rootcint is also present in the install directory. 
 
-diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
-index 6b960b8c6b92..728a46e2efd6 100644
---- a/pkgs/development/python-modules/ansible/core.nix
-+++ b/pkgs/development/python-modules/ansible/core.nix
-@@ -24,11 +24,11 @@
- 
- buildPythonPackage rec {
-   pname = "ansible-core";
--  version = "2.15.0";
-+  version = "2.15.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-z2kP1Ou0BZDgDFrNwGJHWMpMWNHksrAuwCagNAcOv00=";
-+    hash = "sha256-7SjrSUPkgABO3Juh6b7peaBlDLL5Nyzkor1XKDjGDSs=";
-   };
- 
-   # ansible_connection is already wrapped, so don't pass it through
+If it is not a bug, I think we can close the issue, I will modify my script and use rootcling. 
+
+Maybe could I suggest removing rootcint from the root package on nixos.search ? 
+
+![image](https://user-images.githubusercontent.com/26649180/223802915-f3458f61-626b-41ed-98cc-b2db226fad2d.png)
