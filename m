@@ -1,45 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonaslanglotz" <jonaslanglotz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erigon: 2.39.0 -> 2.40.1
-Date: Wed, 08 Mar 2023 17:40:13 +0000
-Message-ID: <220177.patch.fb9389386b48@nixpkgs.nixlore.dev>
-In-Reply-To: <220177@nixpkgs.nixlore.dev>
-References: <220177@nixpkgs.nixlore.dev>
+Subject: Build failure: plausible
+Date: Wed, 08 Mar 2023 17:51:50 +0000
+Message-ID: <220178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220177/commits/fb9389386b4829d65d635a95f21c0df00caa97f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220178
+X-GitHub-Login: jonaslanglotz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/erigon/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/blockchains/erigon/default.nix b/pkgs/applications/blockchains/erigon/default.nix
-index e4823f1a66c3..fd864e65eb1d 100644
---- a/pkgs/applications/blockchains/erigon/default.nix
-+++ b/pkgs/applications/blockchains/erigon/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "erigon";
--  version = "2.39.0";
-+  version = "2.40.1";
- in
- buildGoModule {
-   inherit pname version;
-@@ -11,11 +11,11 @@ buildGoModule {
-     owner = "ledgerwatch";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-HlAnuc6n/de6EzHTit3xGCFLrc2+S+H/o0gCxH8d0aU=";
-+    sha256 = "sha256-iuJ/iajZiqKBP4hgrwt8KKkWEdYa+idpai/aWpCOjQw=";
-     fetchSubmodules = true;
-   };
- 
--  vendorSha256 = "sha256-kKwaA6NjRdg97tTEzEI+TWMSx7izzFWcefR5B086cUY=";
-+  vendorSha256 = "sha256-0xHu7uvk7kRxyLXGvrT9U8vgfZPrs7Rmg2lFH49YOSI=";
-   proxyVendor = true;
- 
-   # Build errors in mdbx when format hardening is enabled:
+Steps to reproduce the behavior:
+1. build a system configuration with plausible as a service (I'm on NixOS 22.11)
+
+### Build log
+https://gist.github.com/jonaslanglotz/57e0dd20303ab4c3e6586a4ad96dc4ee
+
+### Additional context
+I'm new to Nix, so I can't make the changes myself, but I've analyzed the issue and have found the problem.
+
+The issue is that when the package was made, nodejs included an older npm version (<9) which still had the `npm bin` command. This has been removed in newer nodejs versions however. This causes an error, because `npm bin` is used in the repository of plausible (atleast for the version that is pinned here). It can either be fixed by using an older nodejs package, using a newer version of the plausible repository or not using the deploy script from the repository and instead calling webpack manually using npm exec.
+
+### Notify maintainers
+
+Unfortunately, there are currently no maintainers. @Ma27 was originally a maintainer, but has removed himself.
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.97, NixOS, 22.11 (Raccoon), 22.11.git.47c00341629M`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(jonaslanglotz): `"home-manager"`
+ - channels(root): `"nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/220178
