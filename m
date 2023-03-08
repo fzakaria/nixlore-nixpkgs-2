@@ -1,30 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.aioslimproto: add changelog to meta
-Date: Wed, 08 Mar 2023 08:36:28 +0000
-Message-ID: <220115.patch.410dfd651a82@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.aioslimproto: 2.1.1 -> 2.2.0
+Date: Wed, 08 Mar 2023 08:53:01 +0000
+Message-ID: <220115.c1459772408@nixpkgs.nixlore.dev>
 In-Reply-To: <220115@nixpkgs.nixlore.dev>
 References: <220115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220115/commits/410dfd651a828131ee0cd6f9a043310b07539db5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220115#issuecomment-1459772408
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioslimproto/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 220115` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/aioslimproto/default.nix b/pkgs/development/python-modules/aioslimproto/default.nix
-index 8a5bb023e7f3..c790d12b1bfa 100644
---- a/pkgs/development/python-modules/aioslimproto/default.nix
-+++ b/pkgs/development/python-modules/aioslimproto/default.nix
-@@ -35,6 +35,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Module to control Squeezebox players";
-     homepage = "https://github.com/home-assistant-libs/aioslimproto";
-+    changelog = "https://github.com/home-assistant-libs/aioslimproto/releases/tag/${version}";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ fab ];
-   };
+  3 packages built:
+
+- home-assistant-component-tests.slimproto
+- python310Packages.aioslimproto
+- python311Packages.aioslimproto
