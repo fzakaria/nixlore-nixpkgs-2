@@ -1,19 +1,17 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "nullishamy" <nullishamy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: link `$out/share/vim-plugin/${pname}` to `nvim/site`
-Date: Wed, 08 Mar 2023 20:24:59 +0000
-Message-ID: <220136.c1460826014@nixpkgs.nixlore.dev>
-In-Reply-To: <220136@nixpkgs.nixlore.dev>
-References: <220136@nixpkgs.nixlore.dev>
+Subject: Re: grapejuice can be broken by new wine versions
+Date: Wed, 08 Mar 2023 20:29:26 +0000
+Message-ID: <220062.c1460836863@nixpkgs.nixlore.dev>
+In-Reply-To: <220062@nixpkgs.nixlore.dev>
+References: <220062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220136#issuecomment-1460826014
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220062#issuecomment-1460836863
+X-GitHub-Login: nullishamy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really see the benefits of this PR. Why specially handle the path for `nvim` in each packages? These plugins are not specific for neovim, at least `fzf` does not.
-If we want to make neovim automatically pick up system-wide `share/vim-plugins`, we can just:
-```viml
-set runtimepath^=/run/current-system/sw/share/vim-plugins
-```
+It stores it under the key `default_wine_home`, implying that will be used as a fallback(?)
+
+Could open an issue on the grapejuice repo and see what they have to say. Worth noting that regenerating the config file with `grapejuice first-time-setup` will resolve the new path and work fine.
