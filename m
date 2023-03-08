@@ -1,22 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixosTests.pantheon "Login with elementary-greeter" subtest is flaky
-Date: Tue, 07 Mar 2023 15:15:31 +0000
-Message-ID: <211366.c1458347790@nixpkgs.nixlore.dev>
-In-Reply-To: <211366@nixpkgs.nixlore.dev>
-References: <211366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo/hooks: make vendored deps writeable if dir
+Date: Wed, 08 Mar 2023 13:11:03 +0000
+Message-ID: <211249.c1460133536@nixpkgs.nixlore.dev>
+In-Reply-To: <211249@nixpkgs.nixlore.dev>
+References: <211249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211366#issuecomment-1458347790
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211249#issuecomment-1460133536
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going to give this some try in #219677 since there is no webkitgtk rebuild on master right now.
-
-The main idea:
-
-```py
-machine.succeed("XAUTHORITY=/var/lib/lightdm/.Xauthority DISPLAY=:0 xdotool mousemove 512 505 click 1")
-machine.sleep(2)
-```
+I didn't see this PR and merged https://github.com/NixOS/nixpkgs/pull/218472 which is almost identical, sorry about that @bennofs
