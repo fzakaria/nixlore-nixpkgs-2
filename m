@@ -1,110 +1,104 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.blosc: init at 2.1.1
-Date: Wed, 08 Mar 2023 02:23:48 +0000
-Message-ID: <220086.patch.9d62ef926503@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.tables: Fix build, update tests
+Date: Wed, 08 Mar 2023 02:23:49 +0000
+Message-ID: <220086.patch.b0723a0ac696@nixpkgs.nixlore.dev>
 In-Reply-To: <220086@nixpkgs.nixlore.dev>
 References: <220086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220086/commits/9d62ef9265030a2a60faf788e531d4666d5d7db6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220086/commits/b0723a0ac69660a92257f8310e90f9ada6c61358
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packaged as a dependency for tables.
----
- .../python-modules/blosc2/default.nix         | 70 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/development/python-modules/blosc2/default.nix
+The build now requires blosc2, packaged in the previous commit.
 
-diff --git a/pkgs/development/python-modules/blosc2/default.nix b/pkgs/development/python-modules/blosc2/default.nix
-new file mode 100644
-index 000000000000..027dd0ca8e19
---- /dev/null
-+++ b/pkgs/development/python-modules/blosc2/default.nix
-@@ -0,0 +1,70 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+
-+# build-system
-+, setuptools
-+, scikit-build
-+, cython
-+, cmake
-+, ninja
-+
-+# propagates
-+, msgpack
-+, ndindex
-+, numpy
-+, py-cpuinfo
-+, rich
-+
-+# tests
-+, psutil
-+, pytestCheckHook
-+, torch
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "blosc2";
-+  version = "2.1.1";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "Blosc";
-+    repo = "python-blosc2";
-+    rev = "refs/tags/v${version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-nbPMLkTye0/Q05ubE35LssN677sUIQErPTxjAtSuGgI=";
-+  };
-+
+The tests via pytest were stuck, so I looked up how they run their tests
+and adapted our check phase.
+---
+ .../python-modules/tables/default.nix         | 32 ++++++++++++++-----
+ 1 file changed, 24 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tables/default.nix b/pkgs/development/python-modules/tables/default.nix
+index 39c6a5860c21..c2a2cd5e11a8 100644
+--- a/pkgs/development/python-modules/tables/default.nix
++++ b/pkgs/development/python-modules/tables/default.nix
+@@ -3,6 +3,7 @@
+ , fetchpatch
+ , buildPythonPackage
+ , pythonOlder
++, blosc2
+ , bzip2
+ , c-blosc
+ , cython
+@@ -11,8 +12,10 @@
+ , numpy
+ , numexpr
+ , packaging
++, sphinx
+   # Test inputs
+-, pytestCheckHook
++, python
++, pytest
+ }:
+ 
+ buildPythonPackage rec {
+@@ -25,7 +28,11 @@ buildPythonPackage rec {
+     hash = "sha256-NPP6I2bOILGPHfVzp3wdJzBs4fKkHZ+e/2IbUZLqh4g=";
+   };
+ 
+-  nativeBuildInputs = [ cython ];
 +  nativeBuildInputs = [
-+    cmake
++    blosc2
 +    cython
-+    ninja
-+    numpy
-+    scikit-build
-+    setuptools
++    sphinx
 +  ];
-+
-+  dontUseCmakeConfigure = true;
-+
-+  propagatedBuildInputs = [
-+    msgpack
-+    ndindex
-+    numpy
-+    py-cpuinfo
-+    rich
-+  ];
-+
+ 
+   buildInputs = [
+     bzip2
+@@ -34,6 +41,7 @@ buildPythonPackage rec {
+     lzo
+   ];
+   propagatedBuildInputs = [
++    blosc2
+     numpy
+     numexpr
+     packaging  # uses packaging.version at runtime
+@@ -46,6 +54,8 @@ buildPythonPackage rec {
+     substituteInPlace tables/tests/test_suite.py \
+       --replace "return 0" "assert result.wasSuccessful(); return 0" \
+       --replace "return 1" "assert result.wasSuccessful(); return 1"
++    substituteInPlace requirements.txt \
++      --replace "blosc2~=2.0.0" "blosc2"
+   '';
+ 
+   # Regenerate C code with Cython
+@@ -60,15 +70,21 @@ buildPythonPackage rec {
+     "--blosc=${lib.getDev c-blosc}"
+   ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
 +  nativeCheckInputs = [
-+    psutil
-+    pytestCheckHook
-+    torch
++    pytest
 +  ];
 +
-+  meta = with lib; {
-+    description = "Python wrapper for the extremely fast Blosc2 compression library";
-+    homepage = "https://github.com/Blosc/python-blosc2";
-+    changelog = "https://github.com/Blosc/python-blosc2/releases/tag/v${version}";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 67c81459281a..3bb4fa899448 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1354,6 +1354,8 @@ self: super: with self; {
- 
-   blocksat-cli = callPackage ../development/python-modules/blocksat-cli { };
- 
-+  blosc2 = callPackage ../development/python-modules/blosc2 { };
+   preCheck = ''
+     cd ..
+   '';
+-  # Runs the test suite as one single test via unittest. The whole "heavy" test suite supposedly takes ~5 hours to run.
+-  pytestFlagsArray = [
+-    "--pyargs"
+-    "tables.tests.test_suite"
+-  ];
 +
-   blspy = callPackage ../development/python-modules/blspy { };
++  # Runs the light (yet comprehensive) subset of the test suite.
++  # The whole "heavy" test suite supposedly takes ~4 hours to run.
++  checkPhase = ''
++    runHook preCheck
++    ${python.interpreter} -m tables.tests.test_all
++    runHook postCheck
++  '';
  
-   bluemaestro-ble = callPackage ../development/python-modules/bluemaestro-ble { };
+   pythonImportsCheck = [ "tables" ];
+ 
