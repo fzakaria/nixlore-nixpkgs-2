@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ruby0b" <ruby0b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roxctl: 3.73.2 -> 3.73.3
-Date: Wed, 08 Mar 2023 11:04:14 +0000
-Message-ID: <220134.patch.de5d476c79a2@nixpkgs.nixlore.dev>
-In-Reply-To: <220134@nixpkgs.nixlore.dev>
-References: <220134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] krabby: init at 0.1.6
+Date: Wed, 08 Mar 2023 11:07:40 +0000
+Message-ID: <220135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220134/commits/de5d476c79a274566289b40e9c82b07519d9a3e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220135
+X-GitHub-Login: ruby0b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/roxctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
+Adds [krabby](https://github.com/yannjor/krabby), a simple rust program that prints pokemon sprites in your terminal.
 
-diff --git a/pkgs/applications/networking/cluster/roxctl/default.nix b/pkgs/applications/networking/cluster/roxctl/default.nix
-index 5ef93e307cfb..971f43117e89 100644
---- a/pkgs/applications/networking/cluster/roxctl/default.nix
-+++ b/pkgs/applications/networking/cluster/roxctl/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "roxctl";
--  version = "3.73.2";
-+  version = "3.73.3";
- 
-   src = fetchFromGitHub {
-     owner = "stackrox";
-     repo = "stackrox";
-     rev = version;
--    sha256 = "sha256-5MMSQy7SUFZhUycv1Kfkz46aY2tMldNZOH63wlQjq6o=";
-+    sha256 = "sha256-ri4ir5mOfefB23gVk+XltXNYEz1jMoIVbJ5b0sS444k=";
-   };
- 
-   vendorHash = "sha256-YRNOOn/Ei0rHLZrTtQxlBBn48pePDHllnI65Iil160k=";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220135
+base-commit: 1bf544bf5e11c0862e4117d0879dc9bc5a6345ec
