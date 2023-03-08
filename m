@@ -1,40 +1,51 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notable: add seccomp-fix for AppImage
-Date: Wed, 08 Mar 2023 13:56:02 +0000
-Message-ID: <220154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notable: add seccomp-fix for AppImage
+Date: Wed, 08 Mar 2023 13:56:03 +0000
+Message-ID: <220154.patch.c10bdd233c4b@nixpkgs.nixlore.dev>
+In-Reply-To: <220154@nixpkgs.nixlore.dev>
+References: <220154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220154/commits/c10bdd233c4bc96b5232fabb8a79540563969d44
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Notable crashed on start due to missing flag `--disable-seccomp-filter-sandbox`. Fixed by adding a wrapper with the required flag.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220154
-base-commit: cf29f748bd5ca3d0c7938c2c5ca37c57c4a4760d
+ pkgs/applications/misc/notable/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/notable/default.nix b/pkgs/applications/misc/notable/default.nix
+index 9e701cdb33f6..e51e49fd8931 100644
+--- a/pkgs/applications/misc/notable/default.nix
++++ b/pkgs/applications/misc/notable/default.nix
+@@ -1,4 +1,4 @@
+-{ appimageTools, fetchurl, lib }:
++{ appimageTools, makeWrapper, fetchurl, lib }:
+ 
+ let
+   pname = "notable";
+@@ -16,10 +16,11 @@ let
+     inherit name src;
+   };
+ 
++  nativeBuildInputs = [ makeWrapper ];
+ in
+ appimageTools.wrapType2 rec {
+ 
+-  inherit name src;
++  inherit pname version src;
+ 
+   profile = ''
+     export LC_ALL=C.UTF-8
+@@ -34,6 +35,9 @@ appimageTools.wrapType2 rec {
+       $out/share/icons/hicolor/1024x1024/apps/notable.png
+     substituteInPlace $out/share/applications/notable.desktop \
+       --replace 'Exec=AppRun' 'Exec=${pname}'
++    source "${makeWrapper}/nix-support/setup-hook"
++    wrapProgram "$out/bin/${pname}" \
++      --add-flags "--disable-seccomp-filter-sandbox"
+   '';
+ 
+   meta = with lib; {
