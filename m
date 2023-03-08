@@ -1,17 +1,17 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sphinx-rtd-theme: fix missing docutils for cross compilation
-Date: Wed, 08 Mar 2023 07:48:48 +0000
-Message-ID: <219835.c1459677624@nixpkgs.nixlore.dev>
-In-Reply-To: <219835@nixpkgs.nixlore.dev>
-References: <219835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viceroy: init at 0.3.5
+Date: Wed, 08 Mar 2023 07:55:16 +0000
+Message-ID: <220051.r1330111661@nixpkgs.nixlore.dev>
+In-Reply-To: <220051@nixpkgs.nixlore.dev>
+References: <220051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219835#issuecomment-1459677624
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220051#pullrequestreview-1330111661
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM. Please target `staging`
+Approved.
 
-Done.
+Reviewed-by: shyim <shyim@users.noreply.github.com>
