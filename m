@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobgp: 3.11.0 -> 3.12.0
-Date: Wed, 08 Mar 2023 07:10:53 +0000
-Message-ID: <219957.merged.1678259453@nixpkgs.nixlore.dev>
-In-Reply-To: <219957@nixpkgs.nixlore.dev>
-References: <219957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conftest: 0.39.1 -> 0.39.2
+Date: Wed, 08 Mar 2023 07:11:34 +0000
+Message-ID: <219940.r1330067324@nixpkgs.nixlore.dev>
+In-Reply-To: <219940@nixpkgs.nixlore.dev>
+References: <219940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219940#pullrequestreview-1330067324
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecaa01deb44f6bce10627a482a48d5a1c2388869.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
