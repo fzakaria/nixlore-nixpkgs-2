@@ -1,12 +1,12 @@
 From: "Daniel Hancock" <dhancock@camelot.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] linux_xanmod: 5.15.89 -> 6.1.15
-Date: Wed, 08 Mar 2023 09:53:11 +0000
-Message-ID: <220121.patch.c70c23e08809@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] linux_xanmod_latest: 6.1.14 -> 6.2.2
+Date: Wed, 08 Mar 2023 09:53:12 +0000
+Message-ID: <220121.patch.32af296bbed9@nixpkgs.nixlore.dev>
 In-Reply-To: <220121@nixpkgs.nixlore.dev>
 References: <220121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220121/commits/c70c23e08809f0266076427567d25a8f8bc28764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220121/commits/32af296bbed999d10a5e0f54c1a1ad062b4030dc
 X-GitHub-Login: Pheoxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 05078bb8410e..638070db218c 100644
+index 638070db218c..aaa7a5f30cb2 100644
 --- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -3,8 +3,8 @@
- let
-   # These names are how they are designated in https://xanmod.org.
-   ltsVariant = {
--    version = "5.15.89";
--    hash = "sha256-wlb6er8L2EaqgJbmbATBdSxx1BGcJXNcsu+/4UBmYdQ=";
-+    version = "6.1.15";
-+    hash = "sha256-KQ/1C8/nCQL8y/eTHQNJDYb/BSjwzdrUKdK05bSwuSI=";
-     variant = "lts";
+@@ -9,8 +9,8 @@ let
+   };
+ 
+   mainVariant = {
+-    version = "6.1.14";
+-    hash = "sha256-4Gx+kz4YfwooCfb/1l1PZLMLk36WwC2WocBTGmAYD+M=";
++    version = "6.2.2";
++    hash = "sha256-YQSaIiGzszuOSO3rYnuBeucvhVlnue24b3ECRTH55bg=";
+     variant = "main";
    };
  
