@@ -1,17 +1,21 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "Pheoxy" <Pheoxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-22.11] tailscale 1.32.3 -> 1.36.2
-Date: Wed, 08 Mar 2023 10:56:51 +0000
-Message-ID: <220127.r1330413729@nixpkgs.nixlore.dev>
-In-Reply-To: <220127@nixpkgs.nixlore.dev>
-References: <220127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux_xanmod: 5.15.89 -> 6.1.15, linux_xanmod_latest: 6.1.13 -> 6.2.2
+Date: Wed, 08 Mar 2023 10:59:35 +0000
+Message-ID: <220121.c1459987341@nixpkgs.nixlore.dev>
+In-Reply-To: <220121@nixpkgs.nixlore.dev>
+References: <220121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220127#pullrequestreview-1330413729
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220121#issuecomment-1459987341
+X-GitHub-Login: Pheoxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> L36-39 needs to go.
 
-Reviewed-by: xanderio <xanderio@users.noreply.github.com>
+Included by default now?
+
+EDIT: Answered my own question.
+
+https://github.com/NixOS/nixpkgs/pull/205269
