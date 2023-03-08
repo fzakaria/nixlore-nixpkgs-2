@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opcr-policy: 0.1.50 -> 0.1.51
-Date: Wed, 08 Mar 2023 14:32:52 +0000
-Message-ID: <220158.patch.79394fd6901b@nixpkgs.nixlore.dev>
-In-Reply-To: <220158@nixpkgs.nixlore.dev>
-References: <220158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_19: 1.19.6 -> 1.19.7
+Date: Wed, 08 Mar 2023 14:33:42 +0000
+Message-ID: <220082.c1460252487@nixpkgs.nixlore.dev>
+In-Reply-To: <220082@nixpkgs.nixlore.dev>
+References: <220082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220158/commits/79394fd6901b04c75465b855146f771079033de4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220082#issuecomment-1460252487
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/opcr-policy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Looks like we have some regressions on aarch64-linux. E.g.
 
-diff --git a/pkgs/development/tools/opcr-policy/default.nix b/pkgs/development/tools/opcr-policy/default.nix
-index 919c8c0a48b8..46365e23fd77 100644
---- a/pkgs/development/tools/opcr-policy/default.nix
-+++ b/pkgs/development/tools/opcr-policy/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "opcr-policy";
--  version = "0.1.50";
-+  version = "0.1.51";
- 
-   src = fetchFromGitHub {
-     owner = "opcr-io";
-     repo = "policy";
-     rev = "v${version}";
--    sha256 = "sha256-u7epE09WcbXAX1W+zkCOTDECnBTIOFC3gjNowtpuYtI=";
-+    sha256 = "sha256-RpjuKtxiZA6l0ZW0TsEUn2AMLjU/V2RRfQLmfa0imW4=";
-   };
-   vendorHash = "sha256-QoD6J+is+InumLiFdbL/y1tuWwBCdBebx6RrIZ4Irik=";
- 
+- age https://hydra.nixos.org/build/211774213
+- coredns https://hydra.nixos.org/build/211769869
+- pcp https://hydra.nixos.org/build/211762903
+- reproxy https://hydra.nixos.org/build/211760614
+- vouch-proxy https://hydra.nixos.org/build/211768480
+
+Edit: They seem to be racy.
+
+https://hydra.nixos.org/eval/1791631
