@@ -1,27 +1,50 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] woodpecker: module init
-Date: Wed, 08 Mar 2023 11:34:04 +0000
-Message-ID: <219906.rc1129294514@nixpkgs.nixlore.dev>
-In-Reply-To: <219906.rc1127248625@nixpkgs.nixlore.dev>
-References: <219906@nixpkgs.nixlore.dev> <219906.rc1127248625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.torch: Fix performance problem on darwin
+Date: Wed, 08 Mar 2023 11:36:00 +0000
+Message-ID: <220017.c1460027477@nixpkgs.nixlore.dev>
+In-Reply-To: <220017@nixpkgs.nixlore.dev>
+References: <220017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219906#discussion_r1129294514
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220017#issuecomment-1460027477
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/woodpecker/server.nix b/nixos/modules/services/continuous-integration/woodpecker/server.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +          User = cfg.user;
-> +          WorkingDirectory = cfg.stateDir;
-> +          ExecStart = "${pkgs.woodpecker-server}/bin/woodpecker-server";
-> +          Restart = "on-failure";
-> +          RestartSec = 120;
-> +        };
-> +        environment = {
-> +        } // cfg.environment;
+To anyone possessing an `x86_64-darwin` machine, I think we need to see the difference between:
+```bash
+❯ cat << EOF > pianotrans-tests.nix
+let
+  # github:azuwis/nixpkgs/62b4df51ee3c01968ac2ac30831b1f989ab917f9
+  nixpkgs = builtins.getFlake github:azuwis/nixpkgs/torch;
+  pkgs = import nixpkgs { system = "x86_64-darwin"; };
+  mkPy = mklDnnSupport: pkgs.python3.override
+    {
+      packageOverrides = self: super: { torch = super.torch.override { inherit mklDnnSupport; }; };
+    };
+in
+{
+  mklDnnOn = (pkgs.pianotrans.override {
+    python3 = mkPy true;
+  });
+  mklDnnOff = (pkgs.pianotrans.override {
+    python3 = mkPy false;
+  });
+}
+EOF
+❯ nix eval -f pianotrans-tests.nix mklDnnOff.outPath
+"/nix/store/6zlk47rgzv6vck640vl5qi0fqmi4n18c-pianotrans-1.0.1"
+❯ nix eval -f pianotrans-tests.nix mklDnnOn.outPath
+"/nix/store/58mxcypwkn2idk89d6z9as66pm28j08h-pianotrans-1.0.1"
+❯ wget https://github.com/azuwis/pianotrans/raw/master/test/cut_liszt.opus
+❯ nix shell -f pianotrans-tests.nix mklDnnOn --command pianotrans cut_liszt.opus
+...
+Transcribe time: XX.XXX s
+...
+❯ nix shell -f pianotrans-tests.nix mklDnnOff --command pianotrans cut_liszt.opus
+...
+Transcribe time: YY.YYY s
+...
 
-This is the more idiomatic way in nixpkgs, so it's the convention. Also you don't need to merge an empty attrset with environment.
+</details>
