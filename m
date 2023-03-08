@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] endless-sky:0.9.14 -> 0.9.16.1
-Date: Wed, 08 Mar 2023 16:50:08 +0000
-Message-ID: <219429.merged.1678294208@nixpkgs.nixlore.dev>
-In-Reply-To: <219429@nixpkgs.nixlore.dev>
-References: <219429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] docs/rust: improve docs for nightly usage
+Date: Wed, 08 Mar 2023 17:33:56 +0000
+Message-ID: <219447.merged.1678296836@nixpkgs.nixlore.dev>
+In-Reply-To: <219447@nixpkgs.nixlore.dev>
+References: <219447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219429
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219447
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9e3269e49cf8fc14f6d03586149ffbfe4eb3d1e.
+Merged into master as 37094157ea5eca716639183615801ae8c95bc2f8.
