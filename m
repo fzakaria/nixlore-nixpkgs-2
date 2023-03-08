@@ -1,17 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenmpt: 0.6.8 -> 0.6.9
-Date: Wed, 08 Mar 2023 00:50:51 +0000
-Message-ID: <219847.r1329795884@nixpkgs.nixlore.dev>
-In-Reply-To: <219847@nixpkgs.nixlore.dev>
-References: <219847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-kms-plugin: init at 0.7.0
+Date: Wed, 08 Mar 2023 00:50:56 +0000
+Message-ID: <219900.c1459096419@nixpkgs.nixlore.dev>
+In-Reply-To: <219900@nixpkgs.nixlore.dev>
+References: <219900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219847#pullrequestreview-1329795884
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219900#issuecomment-1459096419
+X-GitHub-Login: GabrielDougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 219900` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+  1 package built:
+
+- step-kms-plugin
