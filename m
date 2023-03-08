@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conftest: 0.39.1 -> 0.39.2
-Date: Wed, 08 Mar 2023 07:11:39 +0000
-Message-ID: <219940.merged.1678259499@nixpkgs.nixlore.dev>
-In-Reply-To: <219940@nixpkgs.nixlore.dev>
-References: <219940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autorestic: 1.7.6 -> 1.7.7
+Date: Wed, 08 Mar 2023 07:12:50 +0000
+Message-ID: <219890.r1330068387@nixpkgs.nixlore.dev>
+In-Reply-To: <219890@nixpkgs.nixlore.dev>
+References: <219890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219890#pullrequestreview-1330068387
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ef18e230ca5e950da1c5644667d613e492d6fc4.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
