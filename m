@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vamega" <vamega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
-Date: Fri, 17 Feb 2023 08:47:20 +0000
-Message-ID: <108063.c1434310779@nixpkgs.nixlore.dev>
-In-Reply-To: <108063@nixpkgs.nixlore.dev>
-References: <108063@nixpkgs.nixlore.dev>
+Subject: Re: Clash between awscli2 and aws-sam-cli's botocore
+Date: Wed, 08 Mar 2023 23:07:57 +0000
+Message-ID: <108516.c1461010461@nixpkgs.nixlore.dev>
+In-Reply-To: <108516@nixpkgs.nixlore.dev>
+References: <108516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#issuecomment-1434310779
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108516#issuecomment-1461010461
+X-GitHub-Login: vamega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I'm not seeing this anymore.
 
-https://discourse.nixos.org/t/2023-01-19-documentation-team-meeting-notes-24/25537/1
+Tested with nixpkgs at `3ad64d9e2d5`, not on nixos.
