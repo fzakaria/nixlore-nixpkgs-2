@@ -1,15 +1,19 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zen-kernels: {6.2.2-zen1,6.1.14-lqx1}->{6.2.2-zen2,6.1.15-lqx2}
-Date: Wed, 08 Mar 2023 19:50:47 +0000
-Message-ID: <220146.merged.1678305047@nixpkgs.nixlore.dev>
-In-Reply-To: <220146@nixpkgs.nixlore.dev>
-References: <220146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ionide.ionide-fsharp: 6.0.5 -> 7.5.1
+Date: Wed, 08 Mar 2023 19:51:48 +0000
+Message-ID: <220173.c1460763544@nixpkgs.nixlore.dev>
+In-Reply-To: <220173@nixpkgs.nixlore.dev>
+References: <220173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220173#issuecomment-1460763544
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0a7b1ee78529835ca194375faeb3052a51c4afc.
+Result of `nixpkgs-review pr 220173` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vscode-extensions.ionide.ionide-fsharp
