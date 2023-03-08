@@ -1,42 +1,50 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] consul: 1.15.0 -> 1.15.1
-Date: Wed, 08 Mar 2023 18:55:38 +0000
-Message-ID: <220190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] consul: 1.15.0 -> 1.15.1
+Date: Wed, 08 Mar 2023 18:55:39 +0000
+Message-ID: <220190.patch.c0c01af367f0@nixpkgs.nixlore.dev>
+In-Reply-To: <220190@nixpkgs.nixlore.dev>
+References: <220190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220190/commits/c0c01af367f0c8962b3bad15f5557eb34b2a25fd
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/hashicorp/consul/compare/v1.15.0...v1.15.1
-
-###### Description of changes
-
-https://github.com/hashicorp/consul/releases/tag/v1.15.1
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220190
-base-commit: a5bcb6e77a0d579d4792049461b52f74e77f065d
+ pkgs/servers/consul/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
+index 19284bd52da9..d41e5f0df6e6 100644
+--- a/pkgs/servers/consul/default.nix
++++ b/pkgs/servers/consul/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "consul";
+-  version = "1.15.0";
++  version = "1.15.1";
+   rev = "v${version}";
+ 
+   # Note: Currently only release tags are supported, because they have the Consul UI
+@@ -17,7 +17,7 @@ buildGoModule rec {
+     owner = "hashicorp";
+     repo = pname;
+     inherit rev;
+-    sha256 = "sha256-WJQHBSwmcJiUGt69DMMZxs+xEk3z+fadSHoHvxb48ZU=";
++    sha256 = "sha256-U7/et05WOBP7TT8iSXD447dBzRDzrmoeOYFofp/Cwh0=";
+   };
+ 
+   passthru.tests.consul = nixosTests.consul;
+@@ -26,7 +26,7 @@ buildGoModule rec {
+   # has a split module structure in one repo
+   subPackages = ["." "connect/certgen"];
+ 
+-  vendorHash = "sha256-XwoZ/iwsZ/zXgPRGfBit5TO2NDS2pTEO0FT4KSUhJtA=";
++  vendorHash = "sha256-6lYIwOpQjpw7cmeEhDtTs5FzagcAagD+NbfHCO9D/6M=";
+ 
+   doCheck = false;
+ 
