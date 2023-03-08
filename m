@@ -1,15 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_netcoredbg_2.0.0-895_=E2=86=92_2.2.0-961?=
-Date: Wed, 08 Mar 2023 10:36:11 +0000
-Message-ID: <217720.closed.1678271771@nixpkgs.nixlore.dev>
-In-Reply-To: <217720@nixpkgs.nixlore.dev>
-References: <217720@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: odoo (failure with python module 'werkzeug')
+Date: Wed, 08 Mar 2023 11:58:08 +0000
+Message-ID: <217671.c1460048899@nixpkgs.nixlore.dev>
+In-Reply-To: <217671@nixpkgs.nixlore.dev>
+References: <217671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217720
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217671#issuecomment-1460048899
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is not a problem of werkzeug but odoo.
