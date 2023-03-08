@@ -1,75 +1,40 @@
-From: "shhht" <sebastian.smeding@outlook.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mainsail: init at 2.4.1
-Date: Wed, 08 Mar 2023 12:56:42 +0000
-Message-ID: <220148.patch.d3b4a6ee385c@nixpkgs.nixlore.dev>
-In-Reply-To: <220148@nixpkgs.nixlore.dev>
-References: <220148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Offpunk 1.9
+Date: Wed, 08 Mar 2023 12:57:07 +0000
+Message-ID: <220149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220148/commits/d3b4a6ee385c2d4aa332855a7dda7f3073932f19
-X-GitHub-Login: shhht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220149
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mainsail/default.nix | 36 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/misc/mainsail/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/mainsail/default.nix b/pkgs/applications/misc/mainsail/default.nix
-new file mode 100644
-index 000000000000..1866dd5a3da2
---- /dev/null
-+++ b/pkgs/applications/misc/mainsail/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, stdenvNoCC
-+, fetchzip
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "mainsail";
-+  version = "2.4.1";
-+
-+  src = fetchzip {
-+    url = "https://github.com/mainsail-crew/mainsail/releases/download/v${version}/mainsail.zip";
-+    sha256 = "sha256-WgTzRVycrZcJ5JVXJQHLvQGg8FLm4y020/eULAqDpmA=";
-+    stripRoot = false;
-+  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/mainsail
-+    cp -r ./* $out/share/mainsail
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Web interface for managing and controlling 3D printers with Klipper";
-+    homepage = "https://docs.mainsail.xyz";
-+    changelog = "https://github.com/mainsail-crew/mainsail/releases/tag/v${version}";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ shhht ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7d4d7a4ff91b..89ce33fe5f38 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2187,6 +2187,8 @@ with pkgs;
- 
-   maiko = callPackage ../applications/emulators/maiko { };
- 
-+  mainsail = callPackage ../applications/misc/mainsail { };
-+
-   mame = libsForQt5.callPackage ../applications/emulators/mame { };
- 
-   mame-tools = lib.addMetaAttrs {
+https://git.sr.ht/~lioploum/offpunk/refs/v1.9
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220149
+base-commit: 2ea5e5d0e0e6f8566a576418bff813de69ca0be5
