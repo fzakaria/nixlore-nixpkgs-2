@@ -1,59 +1,40 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prismlauncher: use qtWrapperArgs
-Date: Wed, 08 Mar 2023 10:09:49 +0000
-Message-ID: <220126.patch.2f9b913c50b0@nixpkgs.nixlore.dev>
-In-Reply-To: <220126@nixpkgs.nixlore.dev>
-References: <220126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-22.11] tailscale 1.32.3 -> 1.36.2
+Date: Wed, 08 Mar 2023 10:11:05 +0000
+Message-ID: <220127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220126/commits/2f9b913c50b0966192b96a857ad2edd534197c31
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220127
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/games/prismlauncher/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
-index 4abd40e24ab0..b3875245f872 100644
---- a/pkgs/games/prismlauncher/default.nix
-+++ b/pkgs/games/prismlauncher/default.nix
-@@ -55,7 +55,6 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = lib.optionals (msaClientID != "") [ "-DLauncher_MSA_CLIENT_ID=${msaClientID}" ]
-     ++ lib.optionals (lib.versionAtLeast qtbase.version "6") [ "-DLauncher_QT_VERSION_MAJOR=6" ];
--  dontWrapQtApps = true;
- 
-   postUnpack = ''
-     rm -rf source/libraries/libnbtplusplus
-@@ -65,7 +64,7 @@ stdenv.mkDerivation rec {
-     chown -R $USER: source/libraries/libnbtplusplus
-   '';
- 
--  postInstall =
-+  qtWrapperArgs =
-     let
-       libpath = with xorg;
-         lib.makeLibraryPath [
-@@ -81,13 +80,12 @@ stdenv.mkDerivation rec {
-           stdenv.cc.cc.lib
-         ];
-     in
--    ''
-+    [
-+      "--set LD_LIBRARY_PATH /run/opengl-driver/lib:${libpath}"
-+      "--prefix PRISMLAUNCHER_JAVA_PATHS : ${lib.makeSearchPath "bin/java" jdks}"
-       # xorg.xrandr needed for LWJGL [2.9.2, 3) https://github.com/LWJGL/lwjgl/issues/128
--      wrapQtApp $out/bin/prismlauncher \
--        --set LD_LIBRARY_PATH /run/opengl-driver/lib:${libpath} \
--        --prefix PRISMLAUNCHER_JAVA_PATHS : ${lib.makeSearchPath "bin/java" jdks} \
--        --prefix PATH : ${lib.makeBinPath [xorg.xrandr]}
--    '';
-+      "--prefix PATH : ${lib.makeBinPath [xorg.xrandr]}"
-+    ];
- 
-   meta = with lib; {
-     homepage = "https://prismlauncher.org/";
+This PR backports a whole slew of tailscale updates to 22.11. This also contains at least [one security fix](https://tailscale.com/security-bulletins/#ts-2023-002) and [impressive performance improvements](https://tailscale.com/blog/throughput-improvements/).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220127
+base-commit: 523b39618444fa921d3230c8f10f1563612d785d
