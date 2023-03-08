@@ -1,15 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linvstmanager: init at 1.1.1
-Date: Wed, 08 Mar 2023 10:14:28 +0000
-Message-ID: <219919.merged.1678270468@nixpkgs.nixlore.dev>
-In-Reply-To: <219919@nixpkgs.nixlore.dev>
-References: <219919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-kms-plugin: init at 0.7.0
+Date: Wed, 08 Mar 2023 10:16:48 +0000
+Message-ID: <219900.rc1129221050@nixpkgs.nixlore.dev>
+In-Reply-To: <219900.patch.a259a28151bc@nixpkgs.nixlore.dev>
+References: <219900@nixpkgs.nixlore.dev> <219900.patch.a259a28151bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219900#discussion_r1129221050
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44779f29ac3381f4a6c08ff7dd6030fa3d7a535f.
+> diff --git a/pkgs/tools/security/step-kms-plugin/default.nix b/pkgs/tools/security/step-kms-plugin/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "step plugin to manage keys and certificates on cloud KMSs and HSMs";
+> +    homepage = "https://smallstep.com/cli/";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ qbit ];
+> +    mainProgram = "step-kms-plugin";
+
+```suggestion
+    mainProgram = "step-kms-plugin";
+    # can't find pcsclite header files
+    broken = stdenv.isDarwin;
+```
