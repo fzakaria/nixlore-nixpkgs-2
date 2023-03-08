@@ -1,12 +1,12 @@
 From: "thomasdesr" <thomasdesr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mutagen-compose: 0.16.5 -> 0.17.0
-Date: Wed, 08 Mar 2023 22:10:50 +0000
-Message-ID: <219554.rc1130108767@nixpkgs.nixlore.dev>
-In-Reply-To: <219554.patch.768de7fd4d6b@nixpkgs.nixlore.dev>
-References: <219554@nixpkgs.nixlore.dev> <219554.patch.768de7fd4d6b@nixpkgs.nixlore.dev>
+Date: Wed, 08 Mar 2023 22:20:19 +0000
+Message-ID: <219554.rc1130130070@nixpkgs.nixlore.dev>
+In-Reply-To: <219554.rc1130108767@nixpkgs.nixlore.dev>
+References: <219554@nixpkgs.nixlore.dev> <219554.rc1130108767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219554#discussion_r1130108767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219554#discussion_r1130130070
 X-GitHub-Login: thomasdesr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  tags = [ "mutagencompose" ] ++ lib.optional withSSPL "mutagensspl";
 
-I think you need to include `mutagencli` as well in order for the `mutagen` cli to work as well per https://github.com/mutagen-io/mutagen/blob/master/cmd/mutagen/tagcheck.go#LL1C13-L1C23 & local testing :D
+Oh I can't read, I read this as for `mutagen` itself. Please ignore!
