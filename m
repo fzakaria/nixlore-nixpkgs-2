@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] go-ethereum service: Added option to enable IPC
-Date: Wed, 08 Mar 2023 11:19:06 +0000
-Message-ID: <202679.rc1129280070@nixpkgs.nixlore.dev>
+Date: Wed, 08 Mar 2023 12:43:26 +0000
+Message-ID: <202679.rc1129373714@nixpkgs.nixlore.dev>
 In-Reply-To: <202679.rc1031585363@nixpkgs.nixlore.dev>
 References: <202679@nixpkgs.nixlore.dev> <202679.rc1031585363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202679#discussion_r1129280070
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202679#discussion_r1129373714
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,7 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        path = mkOption {
 > +          type = types.str;
 
-```suggestion
-          type = types.nullOr types.str;
-```
-types.path only works for absolute paths that are present at evaluation time. using type.str is fine here
+I see, thanks for explaining.
