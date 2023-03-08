@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "raehik" <raehik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell.compiler.ghcHEAD: 9.7.20221224 -> 9.7.20230217
-Date: Wed, 08 Mar 2023 16:12:18 +0000
-Message-ID: <217168.merged.1678291938@nixpkgs.nixlore.dev>
-In-Reply-To: <217168@nixpkgs.nixlore.dev>
-References: <217168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keystone: make sure dylib's install name is correct on darwin
+Date: Wed, 08 Mar 2023 17:24:58 +0000
+Message-ID: <217201.c1460537269@nixpkgs.nixlore.dev>
+In-Reply-To: <217201@nixpkgs.nixlore.dev>
+References: <217201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217168
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217201#issuecomment-1460537269
+X-GitHub-Login: raehik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 97d55ec923b0cd3798a6a84e2e0a6b2c6b54f6a9.
+A note: I'm baffled that we only see this issue for heystone. It gets libkeystone via a `pkgconfig-depends` entry in the Cabal file. I assume most other C binding Haskell libs do the same. Is there something wrong with how libkeystone is packaged, or might this Darwin issue also occur elsewhere...?
