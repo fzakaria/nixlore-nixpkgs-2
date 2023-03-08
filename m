@@ -1,43 +1,35 @@
 From: "Andrew Brooks" <andrewgrantbrooks@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] dockerTools: Correctly unpack duplicate rootfs diffs
-Date: Wed, 08 Mar 2023 17:56:02 +0000
-Message-ID: <220179.patch.ddd92a11cf43@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] dockerTools: ensure runAsRoot script not optimized away in test
+Date: Wed, 08 Mar 2023 17:56:03 +0000
+Message-ID: <220179.patch.b257ed37d46a@nixpkgs.nixlore.dev>
 In-Reply-To: <220179@nixpkgs.nixlore.dev>
 References: <220179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220179/commits/ddd92a11cf4386acfcc9e473e612a2c4e712cda2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220179/commits/b257ed37d46af3c1ba9b568838eaefc3bb656018
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR addresses issue #214434 by preventing
-dockerTools.buildImage from deleting rootfs diffs until after
-they've been unpacked.
-
-(cherry picked from commit f4e4cac0c86f0e16aac773083aebbfc0e7daea43)
+Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
+(cherry picked from commit eb38ad04efae0ebcd7217c4ccace3da0102d85af)
 ---
- pkgs/build-support/docker/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/tests/docker-tools.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 394cb186b052..1feecc915e90 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -258,13 +258,14 @@ rec {
- 
-             mkdir -p image/$extractionID/layer
-             tar -C image/$extractionID/layer -xpf image/$layerTar
--            rm image/$layerTar
- 
-             find image/$extractionID/layer -name ".wh.*" -exec bash -c 'name="$(basename {}|sed "s/^.wh.//")"; mknod "$(dirname {})/$name" c 0 0; rm {}' \;
- 
-             # Get the next lower directory and continue the loop.
-             lowerdir=image/$extractionID/layer''${lowerdir:+:}$lowerdir
-           done
-+          # Don't remove tarballs until all unpacked in case some are used more than once
-+          awk '{print "image/"$0}' layer-list | xargs rm -f
- 
-           mkdir work
-           mkdir layer
+diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
+index 8d28ce2ef120..48c13588e165 100644
+--- a/nixos/tests/docker-tools.nix
++++ b/nixos/tests/docker-tools.nix
+@@ -41,7 +41,9 @@ let
+       name = "repeated-layer-test";
+       copyToRoot = pkgs.bash;
+       # A runAsRoot script is required to force previous layers to be unpacked
+-      runAsRoot = "";
++      runAsRoot = ''
++        echo 'runAsRoot has run.'
++      '';
+     };
+ in {
+   name = "docker-tools";
