@@ -1,31 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] step-kms-plugin: init at 0.7.0
-Date: Wed, 08 Mar 2023 10:16:48 +0000
-Message-ID: <219900.rc1129221050@nixpkgs.nixlore.dev>
-In-Reply-To: <219900.patch.a259a28151bc@nixpkgs.nixlore.dev>
-References: <219900@nixpkgs.nixlore.dev> <219900.patch.a259a28151bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-hypervisor: 29.0 -> 30.0
+Date: Wed, 08 Mar 2023 10:17:17 +0000
+Message-ID: <219797.merged.1678270637@nixpkgs.nixlore.dev>
+In-Reply-To: <219797@nixpkgs.nixlore.dev>
+References: <219797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219900#discussion_r1129221050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219797
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/step-kms-plugin/default.nix b/pkgs/tools/security/step-kms-plugin/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "step plugin to manage keys and certificates on cloud KMSs and HSMs";
-> +    homepage = "https://smallstep.com/cli/";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ qbit ];
-> +    mainProgram = "step-kms-plugin";
-
-```suggestion
-    mainProgram = "step-kms-plugin";
-    # can't find pcsclite header files
-    broken = stdenv.isDarwin;
-```
+Merged into master as bcbcda200fdd5199a40bd9c6bd8ff0b4c3367513.
