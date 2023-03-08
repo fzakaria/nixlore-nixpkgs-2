@@ -1,69 +1,63 @@
-From: "norpol" <norpol@users.noreply.github.com>
+From: "duxovni" <duxovni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] bambu-studio: init at 01.06.02.04
-Date: Tue, 07 Mar 2023 20:54:05 +0000
-Message-ID: <206495.c1458860963@nixpkgs.nixlore.dev>
-In-Reply-To: <206495@nixpkgs.nixlore.dev>
-References: <206495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] decker: init at 1.31
+Date: Wed, 08 Mar 2023 04:27:31 +0000
+Message-ID: <206472.rc1128961997@nixpkgs.nixlore.dev>
+In-Reply-To: <206472.r1329957648@nixpkgs.nixlore.dev>
+References: <206472@nixpkgs.nixlore.dev> <206472.r1329957648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206495#issuecomment-1458860963
-X-GitHub-Login: norpol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206472#discussion_r1128961997
+X-GitHub-Login: duxovni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also built https://github.com/SoftFever/BambuStudio-SoftFever, which supports other printers + several calibration gcode generators.
+> diff --git a/pkgs/applications/misc/decker/default.nix b/pkgs/applications/misc/decker/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    SDL2
+> +    SDL2_image
+> +    multimarkdown
+> +    unixtools.xxd
+> +  ];
+> +
+> +  doCheck = true;
+> +
 
-Might also be worth  packaging the @SoftFever version as it looks quite useful.
+```suggestion
+, fetchFromGitHub
+, fetchpatch
+, SDL2
+, SDL2_image
+, unixtools
+, multimarkdown
+}:
 
-There is a known bug showing up, that's also affecting their app-image version and I've created a separate report for that https://github.com/SoftFever/BambuStudio-SoftFever/issues/442
+stdenv.mkDerivation rec {
+  pname = "decker";
+  version = "1.12";
 
+  src = fetchFromGitHub {
+    owner = "JohnEarnest";
+    repo = "Decker";
+    rev = "v${version}";
+    sha256 = "sha256-NZudcJIxLq9dk7ayT8RdpOh6ObP0FANZu9CI0UCyKjg=";
+  };
 
-```patch
-diff --git a/pkgs/applications/misc/bambu-studio/default.nix b/pkgs/applications/misc/bambu-studio/default.nix
-index 5ffceb22fd..acb2a0fb8b 100644
---- a/pkgs/applications/misc/bambu-studio/default.nix
-+++ b/pkgs/applications/misc/bambu-studio/default.nix
-@@ -50,14 +50,15 @@ let
-   });
- in
- stdenv.mkDerivation rec {
--  pname = "bambu-studio";
--  version = "01.05.00.59";
-+  pname = "bambu-studio-softfever";
-+  version = "1.4.5";
+  buildInputs = [
+    SDL2
+    SDL2_image
+    multimarkdown
+    unixtools.xxd
+  ];
 
-   src = fetchFromGitHub {
--    owner = "bambulab";
--    repo = "BambuStudio";
-+    owner = "softfever";
-+    repo = "BambuStudio-SoftFever";
-     rev = "v${version}";
--    hash = "sha256-NCd2hT6xVaTySYkacAV1wT1fOe8yq4qPxmEzUdVHEDw=";
-+    hash = "sha256-jwtYzcDQb3LpABf8btgiKRuLPUMhrDTRE/lqtaTgGU4=";
-   };
+  doCheck = true;
 
-   nativeBuildInputs = [
-@@ -158,7 +159,7 @@ stdenv.mkDerivation rec {
+  patches = [
+    (fetchpatch {
+      url = "https://patch-diff.githubusercontent.com/raw/JohnEarnest/Decker/pull/53.diff";
+      sha256 = "sha256-7X0KBuNV+yp0HBTJ17WfJhFudv6QqFn+nYbADV1A+BA=";
+    })
+  ];
 
-   meta = with lib; {
-     description = "PC Software for BambuLab's 3D printers";
--    homepage = "https://github.com/bambulab/BambuStudio";
-+    homepage = "https://github.com/SoftFever/BambuStudio-SoftFever";
-     license = licenses.agpl3;
-     maintainers = with maintainers; [ zhaofengli ];
-     mainProgram = "bambu-studio";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 255e4b0a69..c1528d4f7d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33244,7 +33244,7 @@ with pkgs;
-
-   super-slicer-latest = super-slicer.latest;
-
--  bambu-studio = callPackage ../applications/misc/bambu-studio {
-+  bambu-studio-softfever = callPackage ../applications/misc/bambu-studio {
-     inherit (gst_all_1) gstreamer gst-plugins-base gst-plugins-bad;
-
-     # Needs to be the same version as in the closed-source networking plugin.
 ```
