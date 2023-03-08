@@ -1,41 +1,31 @@
-From: "Luabee" <Luabee@users.noreply.github.com>
+From: "Bob Blackmon" <Luabee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] abseil-cpp: use multiple outputs
-Date: Wed, 08 Mar 2023 21:34:42 +0000
-Message-ID: <220220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] abseil-202206 multiple outputs
+Date: Wed, 08 Mar 2023 21:34:43 +0000
+Message-ID: <220220.patch.e8ce0ea8ef21@nixpkgs.nixlore.dev>
+In-Reply-To: <220220@nixpkgs.nixlore.dev>
+References: <220220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220220/commits/e8ce0ea8ef218849f03dc8ee268fa58dee840624
 X-GitHub-Login: Luabee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Use multiple outputs for headers and libs on abseil-cpp
-
-Small change with big rebuilds. Sorry about that.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220220
-base-commit: a91401f3100d41a6fe305294188bfcdf65ffda96
+ pkgs/development/libraries/abseil-cpp/202206.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/abseil-cpp/202206.nix b/pkgs/development/libraries/abseil-cpp/202206.nix
+index 7ca25f414040..0ae8963e7140 100644
+--- a/pkgs/development/libraries/abseil-cpp/202206.nix
++++ b/pkgs/development/libraries/abseil-cpp/202206.nix
+@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
+     rev = "refs/tags/${version}";
+     hash = "sha256-Od1FZOOWEXVQsnZBwGjDIExi6LdYtomyL0STR44SsG8=";
+   };
++  
++  outputs = [ "out" "dev" ];
+ 
+   cmakeFlags = [
+     "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
