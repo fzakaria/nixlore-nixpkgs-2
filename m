@@ -1,12 +1,12 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] keystone: make sure dylib's install name is correct on darwin
-Date: Wed, 08 Mar 2023 13:07:21 +0000
-Message-ID: <217201.c1460128198@nixpkgs.nixlore.dev>
+Date: Wed, 08 Mar 2023 13:23:51 +0000
+Message-ID: <217201.c1460151399@nixpkgs.nixlore.dev>
 In-Reply-To: <217201@nixpkgs.nixlore.dev>
 References: <217201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217201#issuecomment-1460128198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217201#issuecomment-1460151399
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
