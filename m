@@ -1,17 +1,15 @@
-From: "stehessel" <stehessel@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roxctl: 3.73.2 -> 3.73.3
-Date: Wed, 08 Mar 2023 12:58:25 +0000
-Message-ID: <220134.r1330617926@nixpkgs.nixlore.dev>
-In-Reply-To: <220134@nixpkgs.nixlore.dev>
-References: <220134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: link `$out/share/vim-plugin/${pname}` to `nvim/site`
+Date: Wed, 08 Mar 2023 13:04:58 +0000
+Message-ID: <220136.c1460123200@nixpkgs.nixlore.dev>
+In-Reply-To: <220136@nixpkgs.nixlore.dev>
+References: <220136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220134#pullrequestreview-1330617926
-X-GitHub-Login: stehessel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220136#issuecomment-1460123200
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: stehessel <stehessel@users.noreply.github.com>
+Thanks for the quick reviews!
