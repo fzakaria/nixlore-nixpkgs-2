@@ -1,25 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_19: 1.19.6 -> 1.19.7
-Date: Wed, 08 Mar 2023 14:33:42 +0000
-Message-ID: <220082.c1460252487@nixpkgs.nixlore.dev>
-In-Reply-To: <220082@nixpkgs.nixlore.dev>
-References: <220082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] go_1_20: 1.20.1 -> 1.20.2
+Date: Wed, 08 Mar 2023 14:35:32 +0000
+Message-ID: <220094.c1460255661@nixpkgs.nixlore.dev>
+In-Reply-To: <220094@nixpkgs.nixlore.dev>
+References: <220094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220082#issuecomment-1460252487
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220094#issuecomment-1460255661
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we have some regressions on aarch64-linux. E.g.
+Result of `nixpkgs-review pr 220094` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- age https://hydra.nixos.org/build/211774213
-- coredns https://hydra.nixos.org/build/211769869
-- pcp https://hydra.nixos.org/build/211762903
-- reproxy https://hydra.nixos.org/build/211760614
-- vouch-proxy https://hydra.nixos.org/build/211768480
+  4 packages built:
 
-Edit: They seem to be racy.
-
-https://hydra.nixos.org/eval/1791631
+- go_1_20
+- nomad (nomad_1_3)
+- nomad_1_2
+- nomad_1_4
