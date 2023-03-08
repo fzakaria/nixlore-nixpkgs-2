@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] geph: init at 4.7.8
-Date: Wed, 08 Mar 2023 08:22:01 +0000
-Message-ID: <206817.c1459710827@nixpkgs.nixlore.dev>
-In-Reply-To: <206817@nixpkgs.nixlore.dev>
-References: <206817@nixpkgs.nixlore.dev>
+Date: Wed, 08 Mar 2023 22:15:36 +0000
+Message-ID: <206817.rc1130121606@nixpkgs.nixlore.dev>
+In-Reply-To: <206817.patch.6f7320ac806b@nixpkgs.nixlore.dev>
+References: <206817@nixpkgs.nixlore.dev> <206817.patch.6f7320ac806b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206817#issuecomment-1459710827
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206817#discussion_r1130121606
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/geph/default.nix b/pkgs/applications/networking/geph/default.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +        mv flatpak/icons/$name $dir
+> +      done
+> +      install -Dt $out/share/applications flatpak/icons/io.geph.GephGui.desktop
+> +      sed -i -e '/StartupWMClass/s/=.*/=gephgui-wry/' $out/share/applications/io.geph.GephGui.desktop
+> +    '';
+> +
+> +    meta = geph-meta // {
+> +      mainProgram = "gephgui-wry";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/857
+```suggestion
+```
+mainProgram defaults to pname
