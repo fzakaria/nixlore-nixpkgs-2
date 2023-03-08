@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glooctl: 1.13.8 -> 1.13.9
-Date: Wed, 08 Mar 2023 07:08:44 +0000
-Message-ID: <220028.merged.1678259324@nixpkgs.nixlore.dev>
-In-Reply-To: <220028@nixpkgs.nixlore.dev>
-References: <220028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobgp: 3.11.0 -> 3.12.0
+Date: Wed, 08 Mar 2023 07:10:25 +0000
+Message-ID: <219957.r1330066299@nixpkgs.nixlore.dev>
+In-Reply-To: <219957@nixpkgs.nixlore.dev>
+References: <219957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219957#pullrequestreview-1330066299
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 585b6b55b3925ce423e17a56c700d55d5742e461.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
