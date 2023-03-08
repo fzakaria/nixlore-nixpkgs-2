@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Tue, 07 Mar 2023 04:54:55 +0000
-Message-ID: <169116.c1457529717@nixpkgs.nixlore.dev>
-In-Reply-To: <169116@nixpkgs.nixlore.dev>
-References: <169116@nixpkgs.nixlore.dev>
+Subject: Re: git 2.35.2 breaks nixos-rebuild with flake repo owned by non-root user
+Date: Wed, 08 Mar 2023 09:18:23 +0000
+Message-ID: <169193.closed.1678267103@nixpkgs.nixlore.dev>
+In-Reply-To: <169193@nixpkgs.nixlore.dev>
+References: <169193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#issuecomment-1457529717
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169193
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've pushed a new rebase including both OpenVPN and `flushBeforeStage2` support. I think this is ready for review.
+Closed.
