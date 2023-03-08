@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtwirediff: init at unstable-2022-01-15
-Date: Wed, 08 Mar 2023 15:05:57 +0000
-Message-ID: <216364.c1460301037@nixpkgs.nixlore.dev>
-In-Reply-To: <216364@nixpkgs.nixlore.dev>
-References: <216364@nixpkgs.nixlore.dev>
+Subject: Re: Mesa: failed to load iris driver due to glibc
+Date: Wed, 08 Mar 2023 21:24:55 +0000
+Message-ID: <216361.c1460896601@nixpkgs.nixlore.dev>
+In-Reply-To: <216361@nixpkgs.nixlore.dev>
+References: <216361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216364#issuecomment-1460301037
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216361#issuecomment-1460896601
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for explaining, and reviewing :)
+i ran into this on my occasionally used laptop, `steam-run prusa-slicer` seems like a viable workaround
