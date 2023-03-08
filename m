@@ -1,65 +1,40 @@
-From: "Andrew Brooks" <andrewgrantbrooks@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] dockerTools: Preprocess layers list before unpack to handle repeated layers
-Date: Wed, 08 Mar 2023 17:56:06 +0000
-Message-ID: <220179.patch.c296bb99f109@nixpkgs.nixlore.dev>
-In-Reply-To: <220179@nixpkgs.nixlore.dev>
-References: <220179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] home-assistant: 2023.3.1 -> 2023.3.2
+Date: Wed, 08 Mar 2023 17:58:44 +0000
+Message-ID: <220180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220179/commits/c296bb99f10966bcf3864a499594e3ac06f0f180
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220180
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 84e04ccf8570e9f8072486f7d750d326225c7117)
----
- pkgs/build-support/docker/default.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+https://github.com/home-assistant/core/releases/tag/2023.3.2
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 1feecc915e90..f3097c283cf4 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -228,6 +228,15 @@ rec {
-           mount /dev/${vmTools.hd} disk
-           cd disk
- 
-+          function dedup() {
-+            declare -A seen
-+            while read ln; do
-+              if [[ -z "''${seen["$ln"]:-}" ]]; then
-+                echo "$ln"; seen["$ln"]=1
-+              fi
-+            done
-+          }
-+
-           if [[ -n "$fromImage" ]]; then
-             echo "Unpacking base image..."
-             mkdir image
-@@ -244,7 +253,8 @@ rec {
-               parentID="$(cat "image/manifest.json" | jq -r '.[0].Config | rtrimstr(".json")')"
-             fi
- 
--            cat ./image/manifest.json  | jq -r '.[0].Layers | .[]' > layer-list
-+            # In case of repeated layers, unpack only the last occurrence of each
-+            cat ./image/manifest.json  | jq -r '.[0].Layers | .[]' | tac | dedup | tac > layer-list
-           else
-             touch layer-list
-           fi
-@@ -258,14 +268,13 @@ rec {
- 
-             mkdir -p image/$extractionID/layer
-             tar -C image/$extractionID/layer -xpf image/$layerTar
-+            rm image/$layerTar
- 
-             find image/$extractionID/layer -name ".wh.*" -exec bash -c 'name="$(basename {}|sed "s/^.wh.//")"; mknod "$(dirname {})/$name" c 0 0; rm {}' \;
- 
-             # Get the next lower directory and continue the loop.
-             lowerdir=image/$extractionID/layer''${lowerdir:+:}$lowerdir
-           done
--          # Don't remove tarballs until all unpacked in case some are used more than once
--          awk '{print "image/"$0}' layer-list | xargs rm -f
- 
-           mkdir work
-           mkdir layer
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220180
+base-commit: 1e383aada51b416c6c27d4884d2e258df201bc11
