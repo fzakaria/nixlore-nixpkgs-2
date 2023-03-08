@@ -1,148 +1,41 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opam_1_2: drop
-Date: Wed, 08 Mar 2023 08:35:47 +0000
-Message-ID: <220114.patch.8d42f2aa9d5e@nixpkgs.nixlore.dev>
-In-Reply-To: <220114@nixpkgs.nixlore.dev>
-References: <220114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.aioslimproto: 2.1.1 -> 2.2.0
+Date: Wed, 08 Mar 2023 08:36:26 +0000
+Message-ID: <220115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220114/commits/8d42f2aa9d5e8d46b968db1a2b5efd7a5531c62e
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220115
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/opam/1.2.2.nix | 95 ---------------------
- pkgs/top-level/aliases.nix                  |  1 +
- pkgs/top-level/all-packages.nix             |  3 -
- 3 files changed, 1 insertion(+), 98 deletions(-)
- delete mode 100644 pkgs/development/tools/ocaml/opam/1.2.2.nix
+Diff: https://github.com/home-assistant-libs/aioslimproto/compare/refs/tags/2.1.1...2.2.0
 
-diff --git a/pkgs/development/tools/ocaml/opam/1.2.2.nix b/pkgs/development/tools/ocaml/opam/1.2.2.nix
-deleted file mode 100644
-index 23a73002e6fe..000000000000
---- a/pkgs/development/tools/ocaml/opam/1.2.2.nix
-+++ /dev/null
-@@ -1,95 +0,0 @@
--{ stdenv, lib, fetchurl, makeWrapper,
--  ocaml, unzip, ncurses, curl, aspcud
--}:
--
--assert lib.versionAtLeast ocaml.version "3.12.1";
--
--let
--  srcs = {
--    cudf = fetchurl {
--      url = "https://gforge.inria.fr/frs/download.php/file/33593/cudf-0.7.tar.gz";
--      sha256 = "92c8a9ed730bbac73f3513abab41127d966c9b9202ab2aaffcd02358c030a701";
--    };
--    extlib = fetchurl {
--      url = "http://ocaml-extlib.googlecode.com/files/extlib-1.5.3.tar.gz";
--      sha256 = "c095eef4202a8614ff1474d4c08c50c32d6ca82d1015387785cf03d5913ec021";
--    };
--    ocaml_re = fetchurl {
--      url = "https://github.com/ocaml/ocaml-re/archive/ocaml-re-1.2.0.tar.gz";
--      sha256 = "a34dd9d6136731436a963bbab5c4bbb16e5d4e21b3b851d34887a3dec451999f";
--    };
--    ocamlgraph = fetchurl {
--      url = "http://ocamlgraph.lri.fr/download/ocamlgraph-1.8.5.tar.gz";
--      sha256 = "d167466435a155c779d5ec25b2db83ad851feb42ebc37dca8ffa345ddaefb82f";
--    };
--    dose3 = fetchurl {
--      url = "https://gforge.inria.fr/frs/download.php/file/34277/dose3-3.3.tar.gz";
--      sha256 = "8dc4dae9b1a81bb3a42abb283df785ba3eb00ade29b13875821c69f03e00680e";
--    };
--    cmdliner = fetchurl {
--      url = "https://erratique.ch/software/cmdliner/releases/cmdliner-0.9.7.tbz";
--      sha256 = "9c19893cffb5d3c3469ee0cce85e3eeeba17d309b33b9ace31aba06f68f0bf7a";
--    };
--    uutf = fetchurl {
--      url = "https://erratique.ch/software/uutf/releases/uutf-0.9.3.tbz";
--      sha256 = "1f364f89b1179e5182a4d3ad8975f57389d45548735d19054845e06a27107877";
--    };
--    jsonm = fetchurl {
--      url = "https://erratique.ch/software/jsonm/releases/jsonm-0.9.1.tbz";
--      sha256 = "3fd4dca045d82332da847e65e981d8b504883571d299a3f7e71447d46bc65f73";
--    };
--    opam = fetchurl {
--      url = "https://github.com/ocaml/opam/archive/1.2.2.zip";
--      sha256 = "c590ce55ae69ec74f46215cf16a156a02b23c5f3ecb22f23a3ad9ba3d91ddb6e";
--    };
--  };
--in stdenv.mkDerivation {
--  pname = "opam";
--  version = "1.2.2";
--
--  strictDeps = true;
--
--  nativeBuildInputs = [ makeWrapper unzip curl ocaml ];
--  buildInputs = [ ncurses ];
--
--  src = srcs.opam;
--
--  postUnpack = ''
--    ln -sv ${srcs.cudf} $sourceRoot/src_ext/${srcs.cudf.name}
--    ln -sv ${srcs.extlib} $sourceRoot/src_ext/${srcs.extlib.name}
--    ln -sv ${srcs.ocaml_re} $sourceRoot/src_ext/${srcs.ocaml_re.name}
--    ln -sv ${srcs.ocamlgraph} $sourceRoot/src_ext/${srcs.ocamlgraph.name}
--    ln -sv ${srcs.dose3} $sourceRoot/src_ext/${srcs.dose3.name}
--    ln -sv ${srcs.cmdliner} $sourceRoot/src_ext/${srcs.cmdliner.name}
--    ln -sv ${srcs.uutf} $sourceRoot/src_ext/${srcs.uutf.name}
--    ln -sv ${srcs.jsonm} $sourceRoot/src_ext/${srcs.jsonm.name}
--  '';
--
--  preConfigure = ''
--    substituteInPlace ./src_ext/Makefile --replace "%.stamp: %.download" "%.stamp:"
--  '';
--
--  postConfigure = "make lib-ext";
--
--  # Dirty, but apparently ocp-build requires a TERM
--  makeFlags = ["TERM=screen"];
--
--  # change argv0 to "opam" as a workaround for
--  # https://github.com/ocaml/opam/issues/2142
--  postInstall = ''
--    mv $out/bin/opam $out/bin/.opam-wrapped
--    makeWrapper $out/bin/.opam-wrapped $out/bin/opam \
--      --argv0 "opam" \
--      --suffix PATH : ${aspcud}/bin:${unzip}/bin:${curl}/bin
--  '';
--
--  doCheck = false;
--
--  meta = with lib; {
--    description = "A package manager for OCaml";
--    homepage = "http://opam.ocamlpro.com/";
--    maintainers = [ maintainers.henrytill ];
--    platforms = platforms.all;
--    license = licenses.lgpl21Plus;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 9d82d78b42cd..ce4b05315542 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1095,6 +1095,7 @@ mapAliases ({
-   odpdown = throw "odpdown has been removed because it lacks python3 support"; # Added 2022-04-25
-   ofp = throw "ofp is not compatible with odp-dpdk";
-   olifant = throw "olifant has been removed from nixpkgs, as it was unmaintained"; # Added 2021-08-05
-+  opam_1_2 = throw "'opam_1_2' has been renamed to/replaced by 'opam'"; # Added 2023-03-08
-   openafs_1_8 = openafs; # Added 2022-08-22
-   openbazaar = throw "openbazzar has been removed from nixpkgs as upstream has abandoned the project"; # Added 2022-01-06
-   openbazaar-client = throw "openbazzar-client has been removed from nixpkgs as upstream has abandoned the project"; # Added 2022-01-06
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 700123efe7b6..f8471f062cce 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15589,9 +15589,6 @@ with pkgs;
-   opam = callPackage ../development/tools/ocaml/opam {
-     inherit (darwin.apple_sdk.frameworks) Foundation;
-   };
--  opam_1_2 = callPackage ../development/tools/ocaml/opam/1.2.2.nix {
--    inherit (ocaml-ng.ocamlPackages_4_05) ocaml;
--  };
- 
-   opam-installer = callPackage ../development/tools/ocaml/opam/installer.nix { };
- 
+Changelog: https://github.com/home-assistant-libs/aioslimproto/releases/tag/2.2.0
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220115
+base-commit: f9befec2a878bde0ca1dfcbb995ce658f9ca2b04
