@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xorgserver: fixup build on *-darwin
-Date: Wed, 08 Mar 2023 09:26:25 +0000
-Message-ID: <219852.c1459846785@nixpkgs.nixlore.dev>
-In-Reply-To: <219852@nixpkgs.nixlore.dev>
-References: <219852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.114.0 -> 0.114.1
+Date: Wed, 08 Mar 2023 09:37:39 +0000
+Message-ID: <219870.merged.1678268259@nixpkgs.nixlore.dev>
+In-Reply-To: <219870@nixpkgs.nixlore.dev>
+References: <219870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219852#issuecomment-1459846785
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219870
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, the xcode errors do reproduce on Hydra:
-  https://hydra.nixos.org/build/211742341
-  https://hydra.nixos.org/build/211741717
+Merged into master as 90ef5c3c337d8d9f0c97e7641ece70a41f6c16a2.
