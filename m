@@ -1,15 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magma: fix for cuda_profiler_api.h for CUDA 11.8+
-Date: Wed, 08 Mar 2023 01:43:21 +0000
-Message-ID: <219200.c1459138054@nixpkgs.nixlore.dev>
-In-Reply-To: <219200@nixpkgs.nixlore.dev>
-References: <219200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-control-center: init at 5.6.3
+Date: Wed, 08 Mar 2023 02:12:46 +0000
+Message-ID: <219121.c1459160237@nixpkgs.nixlore.dev>
+In-Reply-To: <219121@nixpkgs.nixlore.dev>
+References: <219121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219200#issuecomment-1459138054
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219121#issuecomment-1459160237
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge @samuela would either of you have the bandwidth to review? Still no issues on my end with CUDA 11.7 (the default) or CUDA 11.8.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1916
