@@ -1,17 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viceroy: init at 0.3.5
-Date: Wed, 08 Mar 2023 09:00:05 +0000
-Message-ID: <220051.r1330200102@nixpkgs.nixlore.dev>
-In-Reply-To: <220051@nixpkgs.nixlore.dev>
-References: <220051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.gmetadom: remove at 0.2.6
+Date: Wed, 08 Mar 2023 09:01:01 +0000
+Message-ID: <219711.c1459790039@nixpkgs.nixlore.dev>
+In-Reply-To: <219711@nixpkgs.nixlore.dev>
+References: <219711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220051#pullrequestreview-1330200102
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219711#issuecomment-1459790039
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+This is unnecessary band-aid. An other fix would be to just remove the package from `nixpkgs`.
