@@ -1,27 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fizz: 2023.02.27.00 -> 2023.03.06.00
-Date: Wed, 08 Mar 2023 00:22:43 +0000
-Message-ID: <219985.c1459075738@nixpkgs.nixlore.dev>
-In-Reply-To: <219985@nixpkgs.nixlore.dev>
-References: <219985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsmasq: 2.88 -> 2.89
+Date: Wed, 08 Mar 2023 00:22:54 +0000
+Message-ID: <220015.r1329773915@nixpkgs.nixlore.dev>
+In-Reply-To: <220015@nixpkgs.nixlore.dev>
+References: <220015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219985#issuecomment-1459075738
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220015#pullrequestreview-1329773915
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 219985` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  9 packages built:
+Bugfix release: https://thekelleys.org.uk/dnsmasq/CHANGELOG
 
-- buck
-- fb303
-- fbthrift
-- fizz
-- python310Packages.pywatchman
-- python311Packages.pywatchman
-- rs-git-fsmonitor
-- wangle
-- watchman
+> version 2.89
+        Fix bug introduced in 2.88 (commit fe91134b) which can result
+	in corruption of the DNS cache internal data structures and
+	logging of "cache internal error". This has only been seen
+	in one place in the wild, and it took considerable effort
+	to even generate a test case to reproduce it, but there's
+	no way to be sure it won't strike, and the effect is to break
+	the cache badly. Installations with DNSSEC enabled are more
+	likely to see the problem, but not running DNSSEC does not
+	guarantee that it won't happen. Thanks to Timo van Roermund
+	for reporting the bug and for his great efforts in chasing
+	it down.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
