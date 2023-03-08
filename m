@@ -1,12 +1,12 @@
 From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] authelia: init at 4.37.5
-Date: Wed, 08 Mar 2023 20:59:26 +0000
-Message-ID: <180469.rc1130017221@nixpkgs.nixlore.dev>
-In-Reply-To: <180469.rc1128735241@nixpkgs.nixlore.dev>
-References: <180469@nixpkgs.nixlore.dev> <180469.rc1128735241@nixpkgs.nixlore.dev>
+Date: Wed, 08 Mar 2023 21:36:59 +0000
+Message-ID: <180469.rc1130049260@nixpkgs.nixlore.dev>
+In-Reply-To: <180469.rc1128456722@nixpkgs.nixlore.dev>
+References: <180469@nixpkgs.nixlore.dev> <180469.rc1128456722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#discussion_r1130017221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#discussion_r1130049260
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-servers/authelia.nix b/nixos/modules/services/web-servers/authelia.nix
 > @@ -0,0 +1,397 @@
 > [...]
-> +  cfg = config.services.authelia;
+> +            Group = instance.group;
+> +            ExecStart = "${execCommand} ${configArg}";
+> +            Restart = "always";
+> +            RestartSec = "5s";
+> +            StateDirectory = "authelia-${instance.name}";
 > +
-> +  format = pkgs.formats.yaml { };
-> +  configFile = format.generate "config.yml" cfg.settings;
-> +
-> +  autheliaOpts = with lib; { name, ... }: {
-> +    options = {
-> +      enable = mkEnableOption (lib.mdDoc "Authelia instance");
+> +            # Security options:
+> +            AmbientCapabilities = "";
 
-And I guess you've never missed one line 🙃
+Tried strict and it was happy at least in the vm test. Also added a couple more options from other areas. seemed to all run fine.
+After some real world use we might need to tweak these :shrug:
