@@ -1,23 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isabelle: add aarch64-linux support
-Date: Wed, 08 Mar 2023 00:31:57 +0000
-Message-ID: <220001.rc1128794568@nixpkgs.nixlore.dev>
-In-Reply-To: <220001.patch.3e5f408e735a@nixpkgs.nixlore.dev>
-References: <220001@nixpkgs.nixlore.dev> <220001.patch.3e5f408e735a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pantheon.elementary-files: 6.2.2 -> 6.3.0 + nixosTests.pantheon: ensure the password box is focused when login
+Date: Wed, 08 Mar 2023 00:32:29 +0000
+Message-ID: <219677.merged.1678235549@nixpkgs.nixlore.dev>
+In-Reply-To: <219677@nixpkgs.nixlore.dev>
+References: <219677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220001#discussion_r1128794568
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219677
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/isabelle/default.nix b/pkgs/applications/science/logic/isabelle/default.nix
-> @@ -71,7 +77,7 @@ in stdenv.mkDerivation (finalAttrs: rec {
->  
->    sourceRoot = "${dirname}${lib.optionalString stdenv.isDarwin ".app"}";
->  
-> -  doCheck = true;
-> +  doCheck = stdenv.hostPlatform.system != "aarch64-linux";
-
-If it builds and runs on Linux/arm64, why don't the tests work?
+Merged into master as 5fb8b948bf521e0c497fc413d704a8519c9fd127.
