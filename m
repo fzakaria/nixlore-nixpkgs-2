@@ -1,38 +1,39 @@
-From: "Gerolf Vent" <dev@gerolfvent.de>
+From: "shhht" <shhht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stage-1: resolved conflict of reserved delimiter ':' in device names bcachefs uses ':' in device paths to separate multiple devices, but it might occur in valid device paths too. If for example a device path in /dev/disk/by-id is used that contains a ':', the stage 1 init will split that path and wait for two devices that will never exist. This additional check for bcachefs tests, whether the splitted paths are absolute and in /dev, which very likely would not happen with normal device paths.
-Date: Wed, 08 Mar 2023 12:49:43 +0000
-Message-ID: <220147.patch.6e877749c697@nixpkgs.nixlore.dev>
-In-Reply-To: <220147@nixpkgs.nixlore.dev>
-References: <220147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mainsail: init at 2.4.1
+Date: Wed, 08 Mar 2023 12:56:40 +0000
+Message-ID: <220148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220147/commits/6e877749c697413f3be12025ef9e4fda1563648f
-X-GitHub-Login: gerolf-vent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220148
+X-GitHub-Login: shhht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/stage-1-init.sh | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Description of changes
+This adds [mainsail](https://docs.mainsail.xyz), a web interface for managing and controlling 3D printers with Klipper. I have tested it with moonraker and nginx.
 
-diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-index af57310bda7d..7c8229d7a48d 100644
---- a/nixos/modules/system/boot/stage-1-init.sh
-+++ b/nixos/modules/system/boot/stage-1-init.sh
-@@ -90,6 +90,15 @@ waitDevice() {
-     # uses this for multi-device filesystems, i.e. /dev/sda1:/dev/sda2:/dev/sda3
-     local IFS=':'
- 
-+    # Check whether the delimiter is really used for bcachefs (i.e. it's
-+    # elements are device nodes). In other cases the delimiter might occur in
-+    # valid device filenames (e.g. /dev/disk/by-id/...)
-+    for dev in $device; do
-+        if ! [ "${dev:0:5}" = "/dev/" ]; then
-+            IFS=
-+        fi
-+    done
-+
-     # USB storage devices tend to appear with some delay.  It would be
-     # great if we had a way to synchronously wait for them, but
-     # alas...  So just wait for a few seconds for the device to
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220148
+base-commit: e40b5250ab10f98a5343d78e2c6c83db6a6c4bec
