@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Wed, 08 Mar 2023 09:31:15 +0000
-Message-ID: <209870.c1459857029@nixpkgs.nixlore.dev>
-In-Reply-To: <209870@nixpkgs.nixlore.dev>
-References: <209870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlens: init at 6.4.5
+Date: Wed, 08 Mar 2023 20:11:10 +0000
+Message-ID: <209778.r1331368793@nixpkgs.nixlore.dev>
+In-Reply-To: <209778@nixpkgs.nixlore.dev>
+References: <209778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1459857029
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209778#pullrequestreview-1331368793
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased again.
+Approved.
+
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>
