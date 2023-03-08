@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go-mockery: add package test
-Date: Wed, 08 Mar 2023 11:16:07 +0000
-Message-ID: <217547.rc1129277489@nixpkgs.nixlore.dev>
+Date: Wed, 08 Mar 2023 11:16:20 +0000
+Message-ID: <217547.rc1129277717@nixpkgs.nixlore.dev>
 In-Reply-To: <217547.patch.9670b19ce8f7@nixpkgs.nixlore.dev>
 References: <217547@nixpkgs.nixlore.dev> <217547.patch.9670b19ce8f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217547#discussion_r1129277489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217547#discussion_r1129277717
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +20,9 @@ Content-Transfer-Encoding: 8bit
 > +  passthru.tests = {
 > +    generateMock = runCommand "${pname}-test" {
 > +      buildInputs = [ go ];
+> +    } ''
+> +      if [[ `${go-mockery}/bin/mockery --version` != *"${version}"* ]]; then
 
 ```suggestion
-    generateMock = runCommand "${pname}-test" {
-      nativeBuildInputs = [ go-mockery ];
-      buildInputs = [ go ];
+      if [[ $(mockery --version) != *"${version}"* ]]; then
 ```
