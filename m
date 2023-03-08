@@ -1,54 +1,25 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby_3_1,ruby_3_0,ruby_2_7: allow enabling dtrace support on linux
-Date: Wed, 08 Mar 2023 05:55:43 +0000
-Message-ID: <220103.patch.c1a2a95aacd4@nixpkgs.nixlore.dev>
-In-Reply-To: <220103@nixpkgs.nixlore.dev>
-References: <220103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_1,ruby_3_0,ruby_2_7: allow enabling dtrace support on linux
+Date: Wed, 08 Mar 2023 05:58:53 +0000
+Message-ID: <220103.rc1129007058@nixpkgs.nixlore.dev>
+In-Reply-To: <220103.patch.c1a2a95aacd4@nixpkgs.nixlore.dev>
+References: <220103@nixpkgs.nixlore.dev> <220103.patch.c1a2a95aacd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220103/commits/c1a2a95aacd4a5c4b5fd278b31977b09d758b259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220103#discussion_r1129007058
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/ruby/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+> @@ -34,6 +35,7 @@ let
+>        , libyaml, yamlSupport ? true
+>        , libffi, fiddleSupport ? true
+>        , jemalloc, jemallocSupport ? false
+> +      , linuxPackages, systemtap ? linuxPackages.systemtap, libsystemtap, dtraceSupport ? false
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 2bab78ecd419..bdb34a49e870 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -5,6 +5,7 @@
- , buildEnv, bundler, bundix
- , makeWrapper, buildRubyGem, defaultGemConfig, removeReferencesTo
- , openssl, openssl_1_1
-+, linuxPackages, libsystemtap
- } @ args:
- 
- let
-@@ -34,6 +35,7 @@ let
-       , libyaml, yamlSupport ? true
-       , libffi, fiddleSupport ? true
-       , jemalloc, jemallocSupport ? false
-+      , linuxPackages, systemtap ? linuxPackages.systemtap, libsystemtap, dtraceSupport ? false
-       # By default, ruby has 3 observed references to stdenv.cc:
-       #
-       # - If you run:
-@@ -71,6 +73,7 @@ let
- 
-         nativeBuildInputs = [ autoreconfHook bison ]
-           ++ (op docSupport groff)
-+          ++ (ops (dtraceSupport && stdenv.isLinux) [ systemtap libsystemtap ])
-           ++ op useBaseRuby baseRuby;
-         buildInputs = [ autoconf ]
-           ++ (op fiddleSupport libffi)
-@@ -141,6 +144,7 @@ let
-           (lib.enableFeature true "pthread")
-           (lib.withFeatureAs true "soname" "ruby-${version}")
-           (lib.withFeatureAs useBaseRuby "baseruby" "${baseRuby}/bin/ruby")
-+          (lib.enableFeature dtraceSupport "dtrace")
-           (lib.enableFeature jitSupport "jit-support")
-           (lib.enableFeature docSupport "install-doc")
-           (lib.withFeature jemallocSupport "jemalloc")
+`systemtap` in theory depends on the kernel version. In practice it (currently) doesn't for the `dtrace` utility.
+This may get less messy in the future.
+
+I thought `systemtap` overrideable attribute will be easier to understand / provide a substitute for.
