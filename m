@@ -1,15 +1,24 @@
-From: "Eken-beep" <Eken-beep@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wmenu: init at 0.1.2
-Date: Wed, 08 Mar 2023 08:28:16 +0000
-Message-ID: <218300.c1459721375@nixpkgs.nixlore.dev>
-In-Reply-To: <218300@nixpkgs.nixlore.dev>
-References: <218300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/murmur: expose dbus
+Date: Wed, 08 Mar 2023 12:14:02 +0000
+Message-ID: <218530.rc1129336304@nixpkgs.nixlore.dev>
+In-Reply-To: <218530.patch.d8d8b55e7dcc@nixpkgs.nixlore.dev>
+References: <218530@nixpkgs.nixlore.dev> <218530.patch.d8d8b55e7dcc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218300#issuecomment-1459721375
-X-GitHub-Login: Eken-beep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218530#discussion_r1129336304
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry but I tried fixing it with the GitHub web editor and broke it I'll try later.
+> diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
+> @@ -282,6 +284,12 @@ in
+>            `murmur` is running.
+>          '';
+>        };
+> +
+> +      dbus = mkOption {
+> +        type = types.enum [ null "session" "system" ];
+
+Shouldn't this be nullOr types.enum?
