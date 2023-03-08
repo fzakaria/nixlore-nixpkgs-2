@@ -1,105 +1,110 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.ndindex: init at 1.6
-Date: Wed, 08 Mar 2023 02:23:47 +0000
-Message-ID: <220086.patch.3c6b652d68bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.blosc: init at 2.1.1
+Date: Wed, 08 Mar 2023 02:23:48 +0000
+Message-ID: <220086.patch.9d62ef926503@nixpkgs.nixlore.dev>
 In-Reply-To: <220086@nixpkgs.nixlore.dev>
 References: <220086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220086/commits/3c6b652d68bdc163739d24f7f92ab07a23afec51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220086/commits/9d62ef9265030a2a60faf788e531d4666d5d7db6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packages as a dependency for blosc2, which will be packaged as a
-depdency for tables.
+Packaged as a dependency for tables.
 ---
- .../python-modules/ndindex/default.nix        | 64 +++++++++++++++++++
+ .../python-modules/blosc2/default.nix         | 70 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/ndindex/default.nix
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/python-modules/blosc2/default.nix
 
-diff --git a/pkgs/development/python-modules/ndindex/default.nix b/pkgs/development/python-modules/ndindex/default.nix
+diff --git a/pkgs/development/python-modules/blosc2/default.nix b/pkgs/development/python-modules/blosc2/default.nix
 new file mode 100644
-index 000000000000..6a749e4b8d30
+index 000000000000..027dd0ca8e19
 --- /dev/null
-+++ b/pkgs/development/python-modules/ndindex/default.nix
-@@ -0,0 +1,64 @@
++++ b/pkgs/development/python-modules/blosc2/default.nix
+@@ -0,0 +1,70 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +
 +# build-system
++, setuptools
++, scikit-build
 +, cython
++, cmake
++, ninja
 +
-+# optional
++# propagates
++, msgpack
++, ndindex
 +, numpy
++, py-cpuinfo
++, rich
 +
 +# tests
-+, hypothesis
-+, pytest-cov
++, psutil
 +, pytestCheckHook
++, torch
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ndindex";
-+  version = "1.6";
-+  format = "setuptools";
++  pname = "blosc2";
++  version = "2.1.1";
++  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "Quansight-Labs";
-+    repo = "ndindex";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-QLWGgbF5nNTa1SsSkupo+fAs9K7eTexTK9n9yDLVgrQ=";
++    owner = "Blosc";
++    repo = "python-blosc2";
++    rev = "refs/tags/v${version}";
++    fetchSubmodules = true;
++    hash = "sha256-nbPMLkTye0/Q05ubE35LssN677sUIQErPTxjAtSuGgI=";
 +  };
 +
 +  nativeBuildInputs = [
++    cmake
 +    cython
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace pytest.ini \
-+      --replace "--cov=ndindex/ --cov-report=term-missing --flakes" ""
-+  '';
-+
-+  passthru.optional-dependencies.arrays = [
++    ninja
 +    numpy
++    scikit-build
++    setuptools
 +  ];
 +
-+  pythonImportsCheck = [
-+    "ndindex"
++  dontUseCmakeConfigure = true;
++
++  propagatedBuildInputs = [
++    msgpack
++    ndindex
++    numpy
++    py-cpuinfo
++    rich
 +  ];
 +
 +  nativeCheckInputs = [
-+    hypothesis
-+    pytest-cov # uses cov markers
++    psutil
 +    pytestCheckHook
-+  ] ++ passthru.optional-dependencies.arrays;
-+
-+  pytestFlagsArray = [
-+    # pytest.PytestRemovedIn8Warning: Passing None has been deprecated.
-+    "--deselect=ndindex/tests/test_ndindex.py::test_ndindex_invalid"
++    torch
 +  ];
 +
 +  meta = with lib; {
-+    description = "";
-+    homepage = "https://github.com/Quansight-Labs/ndindex";
-+    changelog = "https://github.com/Quansight-Labs/ndindex/releases/tag/${version}";
-+    license = licenses.mit;
++    description = "Python wrapper for the extremely fast Blosc2 compression library";
++    homepage = "https://github.com/Blosc/python-blosc2";
++    changelog = "https://github.com/Blosc/python-blosc2/releases/tag/v${version}";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eaacd7b786e1..67c81459281a 100644
+index 67c81459281a..3bb4fa899448 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6347,6 +6347,8 @@ self: super: with self; {
+@@ -1354,6 +1354,8 @@ self: super: with self; {
  
-   ndg-httpsclient = callPackage ../development/python-modules/ndg-httpsclient { };
+   blocksat-cli = callPackage ../development/python-modules/blocksat-cli { };
  
-+  ndindex = callPackage ../development/python-modules/ndindex { };
++  blosc2 = callPackage ../development/python-modules/blosc2 { };
 +
-   ndjson = callPackage ../development/python-modules/ndjson { };
+   blspy = callPackage ../development/python-modules/blspy { };
  
-   ndms2-client = callPackage ../development/python-modules/ndms2-client { };
+   bluemaestro-ble = callPackage ../development/python-modules/bluemaestro-ble { };
