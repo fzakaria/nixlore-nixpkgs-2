@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notable: add seccomp-fix for AppImage
-Date: Wed, 08 Mar 2023 23:12:16 +0000
-Message-ID: <220154.r1331657566@nixpkgs.nixlore.dev>
-In-Reply-To: <220154@nixpkgs.nixlore.dev>
-References: <220154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-22.11] tailscale 1.32.3 -> 1.36.2
+Date: Wed, 08 Mar 2023 23:17:35 +0000
+Message-ID: <220127.c1461019003@nixpkgs.nixlore.dev>
+In-Reply-To: <220127@nixpkgs.nixlore.dev>
+References: <220127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220154#pullrequestreview-1331657566
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220127#issuecomment-1461019003
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> LGTM on the backport, looks like the docstring needs updating to get CI passing (or maybe its flaky / ignorable?)
 
-while we are at it: all app image tools support pname+version and not longer require a manual constructed name
+@twitchyliquid64 Do you know what it is complaining about? It's not like this PR touched any docs.
