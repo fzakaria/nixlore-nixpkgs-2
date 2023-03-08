@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Nodejs 18 arm64
-Date: Wed, 08 Mar 2023 01:57:39 +0000
-Message-ID: <220013.c1459147870@nixpkgs.nixlore.dev>
-In-Reply-To: <220013@nixpkgs.nixlore.dev>
-References: <220013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circleci-cli: 0.1.23667 -> 0.1.23816
+Date: Wed, 08 Mar 2023 02:07:53 +0000
+Message-ID: <219950.merged.1678241273@nixpkgs.nixlore.dev>
+In-Reply-To: <219950@nixpkgs.nixlore.dev>
+References: <219950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220013#issuecomment-1459147870
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219950
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-<del>Looks like this PR also contains two unrelated commits. Please clean up the branch while rebasing.</del>
-
-Please update the PR description and split the python changes off into a separate PR.
+Merged into master as 0f118b14add28b924f1aa05010a3252d93135b7d.
