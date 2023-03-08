@@ -1,45 +1,45 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glibc_multi: fix invalid 32bit glibc when cross compiling
-Date: Wed, 08 Mar 2023 19:14:06 +0000
-Message-ID: <220192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glibc_multi: fix invalid 32bit glibc when cross compiling
+Date: Wed, 08 Mar 2023 19:14:07 +0000
+Message-ID: <220192.patch.3f2a4831f689@nixpkgs.nixlore.dev>
+In-Reply-To: <220192@nixpkgs.nixlore.dev>
+References: <220192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220192/commits/3f2a4831f689ce9188430d04006c110b7d5356da
 X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The issue this fixes happens when cross compilation is used. The
+pkgsCross.*.buildPackages.glibc_multi actually combined x86_64 with
+target's. That is because pkgsi686Linux actually is package set where
+target and host are the same and thus buildPackages.pkgsi686Linux
+actually is the same as using directly pkgsi686Linux. To overcome that
+we need packages that have cross platform target but host and build
+platform has to be set to i686.
 
-###### Description of changes
-
-The issue this fixes happens when cross compilation is used. The pkgsCross.*.buildPackages.glibc_multi actually combined x86_64 with target's. That is because pkgsi686Linux actually is package set where target and host are the same and thus buildPackages.pkgsi686Linux actually is the same as using directly pkgsi686Linux. To overcome that we need packages that have cross platform target but host and build platform has to be set to i686.
-
-This change does not affect usage outside cross compilation because in that case buildPackages set is the same as the current set.
-
-In short, I hit this https://github.com/NixOS/nixpkgs/issues/212494 again. Please read on that issue to understand what is happening.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This change does not affect usage outside cross compilation because in
+that case buildPackages set is the same as the current set.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220192
-base-commit: a5bcb6e77a0d579d4792049461b52f74e77f065d
+ pkgs/top-level/all-packages.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 930a9c58276d..0f13dcd232c4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20193,7 +20193,11 @@ with pkgs;
+   glibcInfo = callPackage ../development/libraries/glibc/info.nix { };
+ 
+   glibc_multi = callPackage ../development/libraries/glibc/multi.nix {
+-    glibc32 = pkgsi686Linux.glibc;
++    # The buildPackages is required for cross-compilation. The pkgsi686Linux set
++    # has target and host always set to the same value based on target platform
++    # of the current set. We need host to be same as build to correctly get i686
++    # variant of glibc.
++    glibc32 = pkgsi686Linux.buildPackages.glibc;
+   };
+ 
+   glm = callPackage ../development/libraries/glm { };
