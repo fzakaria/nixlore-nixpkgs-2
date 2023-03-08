@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.1.489 -> 1.1.643
-Date: Wed, 08 Mar 2023 22:19:21 +0000
-Message-ID: <216988.merged.1678313961@nixpkgs.nixlore.dev>
-In-Reply-To: <216988@nixpkgs.nixlore.dev>
-References: <216988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: add elfutils to fhsenv
+Date: Wed, 08 Mar 2023 22:31:07 +0000
+Message-ID: <216883.c1460969502@nixpkgs.nixlore.dev>
+In-Reply-To: <216883@nixpkgs.nixlore.dev>
+References: <216883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216988
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216883#issuecomment-1460969502
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db230269baa5c3bf623effbc45282c28bb4a35d8.
+I'm asking because Dota2 was breaking for me in stable (since a week ago) and now is fixed after moving to the unstable version of this package.
