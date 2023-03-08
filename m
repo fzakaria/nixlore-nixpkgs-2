@@ -1,27 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos-render-docs: use packageOverrides to construct python packages
-Date: Wed, 08 Mar 2023 03:31:04 +0000
-Message-ID: <218673.r1329927110@nixpkgs.nixlore.dev>
-In-Reply-To: <218673@nixpkgs.nixlore.dev>
-References: <218673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CrystFEL: support aarch64-linux and HDF5 on Darwin
+Date: Wed, 08 Mar 2023 07:58:18 +0000
+Message-ID: <218968.rc1129080540@nixpkgs.nixlore.dev>
+In-Reply-To: <218968.rc1128554767@nixpkgs.nixlore.dev>
+References: <218968@nixpkgs.nixlore.dev> <218968.rc1128554767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218673#pullrequestreview-1329927110
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218968#discussion_r1129080540
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/science/physics/crystfel/default.nix b/pkgs/applications/science/physics/crystfel/default.nix
+> @@ -38,30 +37,25 @@
+> [...]
+> -    version = "6.5.1";
+> +    version = "8.0.0";
+>      src = fetchurl {
+> -      # Original mirror, now times out
+> -      # url = "ftp://ftp.ccp4.ac.uk/opensource/${pname}-${version}.tar.gz";
+> -      url = "https://deb.debian.org/debian/pool/main/libc/${pname}/${pname}_${version}.orig.tar.gz";
+> -      sha256 = "1rfvjliny29vy5bdi6rrjaw9hhhhh72pw536xwvqipqcjlylf2r8";
+> +      url = "http://ftp.ccp4.ac.uk/opensource/${pname}-${version}.tar.gz";
 
-unfortunately this breaks `myst-parser` tests:
-```
-=========================== short test summary info ============================
-FAILED tests/test_renderers/test_myst_config.py::test_cmdline[28-linkify] - SystemExit: 1
-FAILED tests/test_renderers/test_myst_config.py::test_cmdline[38-gfm-strikethrough] - SystemExit: 1
-FAILED tests/test_renderers/test_myst_config.py::test_cmdline[56-gfm-disallowed-html] - SystemExit: 1
-FAILED tests/test_renderers/test_myst_config.py::test_cmdline[83-gfm-autolink] - SystemExit: 1
-FAILED tests/test_sphinx/test_sphinx_builds.py::test_extended_syntaxes - ModuleNotFoundError: Linkify enabled but not installed.
-=== 5 failed, 936 passed, 7 skipped, 67 deselected, 18782 warnings in 5.73s ====
-```
-and in doing so also breaks every single homeassistant test (which make up the bulk of the rebuild count)
+Fixed, thanks!
