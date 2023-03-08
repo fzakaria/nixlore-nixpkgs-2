@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asusctl: 4.5.6 -> 4.5.8
-Date: Wed, 08 Mar 2023 15:30:32 +0000
-Message-ID: <220161.merged.1678289432@nixpkgs.nixlore.dev>
-In-Reply-To: <220161@nixpkgs.nixlore.dev>
-References: <220161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux_xanmod: 5.15.89 -> 6.1.15, linux_xanmod_latest: 6.1.13 -> 6.2.2
+Date: Wed, 08 Mar 2023 15:31:30 +0000
+Message-ID: <220121.merged.1678289490@nixpkgs.nixlore.dev>
+In-Reply-To: <220121@nixpkgs.nixlore.dev>
+References: <220121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220161
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220121
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3333c279062d0513c34766cbd0c1257e0aeb0712.
+Merged into master as 9cf385d10390c7e0473ee42cc0e1301203389db3.
