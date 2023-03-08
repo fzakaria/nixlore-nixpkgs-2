@@ -1,15 +1,23 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rcodesign: init at 0.22.0
-Date: Wed, 08 Mar 2023 09:26:12 +0000
-Message-ID: <207380.c1459846301@nixpkgs.nixlore.dev>
-In-Reply-To: <207380@nixpkgs.nixlore.dev>
-References: <207380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] freeipa: init at 4.10.1
+Date: Wed, 08 Mar 2023 12:43:57 +0000
+Message-ID: <207115.rc1129374250@nixpkgs.nixlore.dev>
+In-Reply-To: <207115.rc1090433794@nixpkgs.nixlore.dev>
+References: <207115@nixpkgs.nixlore.dev> <207115.rc1090433794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207380#issuecomment-1459846301
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115#discussion_r1129374250
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've now used this to sign a darwin binary, and it works just as well as it says on the tin, so I'm pretty confident this nix packaging of it is correct :D
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -20325,7 +20338,7 @@ with pkgs;
+>    krb5 = callPackage ../development/libraries/kerberos/krb5.nix {
+>      inherit (buildPackages.darwin) bootstrap_cmds;
+>    };
+> -  libkrb5 = krb5.override { type = "lib"; };
+> +  libkrb5 = krb5.override { type = "lib"; withVerto = false; };
+
+Fixed.
