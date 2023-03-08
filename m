@@ -1,19 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] docs/rust: improve docs for nightly usage
-Date: Wed, 08 Mar 2023 04:59:50 +0000
-Message-ID: <219447.r1329976014@nixpkgs.nixlore.dev>
-In-Reply-To: <219447@nixpkgs.nixlore.dev>
-References: <219447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.eradicate: 2.1.0 -> 2.2.0
+Date: Wed, 08 Mar 2023 07:00:54 +0000
+Message-ID: <219538.c1459635177@nixpkgs.nixlore.dev>
+In-Reply-To: <219538@nixpkgs.nixlore.dev>
+References: <219538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219447#pullrequestreview-1329976014
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219538#issuecomment-1459635177
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm
-
-Reviewed-by: zowoq <zowoq@users.noreply.github.com>
+`topydo` and `zimport` are already broken.
