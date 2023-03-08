@@ -1,35 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: 112.0.5615.12 -> 112.0.5615.20
-Date: Wed, 08 Mar 2023 22:31:23 +0000
-Message-ID: <220226.patch.cbbc0750671c@nixpkgs.nixlore.dev>
-In-Reply-To: <220226@nixpkgs.nixlore.dev>
-References: <220226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] buildRustCrate: add libiconv to nativeBuildInputs on darwin
+Date: Wed, 08 Mar 2023 22:39:47 +0000
+Message-ID: <220221.merged.1678315187@nixpkgs.nixlore.dev>
+In-Reply-To: <220221@nixpkgs.nixlore.dev>
+References: <220221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220226/commits/cbbc0750671cf816cbaf1cde38c7eef075f5c45b
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220221
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 17cd09e7ca95..56bafcd6385d 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -32,9 +32,9 @@
-     }
-   },
-   "dev": {
--    "version": "112.0.5615.12",
--    "sha256": "1kkpfaqr3rzxlj7kn2l8gchvq17w03mcf3aajqv193jazcb083ci",
--    "sha256bin64": "1ci3vmr6q665rp8h7b1y7gmkv4zczjw5ryf0yycwfcll087ym6g6",
-+    "version": "112.0.5615.20",
-+    "sha256": "0qxifnc2xk2zkmpzc1pzd95ym3i829qzgzd83qh7ah9p64c76f9y",
-+    "sha256bin64": "0yvgwh8mmm42jp2cgi3kz9mq7gdcna3cf61ripgpqd8bf34fb6rx",
-     "deps": {
-       "gn": {
-         "version": "2023-02-17",
+Merged into release-22.11 as 523b39618444fa921d3230c8f10f1563612d785d.
