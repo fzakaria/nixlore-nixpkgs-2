@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opa: migrate to OCaml 4.14
-Date: Wed, 08 Mar 2023 07:41:16 +0000
-Message-ID: <220079.merged.1678261276@nixpkgs.nixlore.dev>
-In-Reply-To: <220079@nixpkgs.nixlore.dev>
-References: <220079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amass: 3.21.2 -> 3.22.0
+Date: Wed, 08 Mar 2023 07:46:06 +0000
+Message-ID: <220109.c1459674641@nixpkgs.nixlore.dev>
+In-Reply-To: <220109@nixpkgs.nixlore.dev>
+References: <220109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220079
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220109#issuecomment-1459674641
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16f0ece59a1c2dcec5a3424c37c45aaa502a0bc5.
+Result of `nixpkgs-review pr 220109` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- amass
