@@ -1,27 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.dde-control-center: init at 5.6.3
-Date: Wed, 08 Mar 2023 21:43:59 +0000
-Message-ID: <219121.rc1130057646@nixpkgs.nixlore.dev>
-In-Reply-To: <219121.patch.4f9339f6c456@nixpkgs.nixlore.dev>
-References: <219121@nixpkgs.nixlore.dev> <219121.patch.4f9339f6c456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pianotrans: Use torch-bin on darwin
+Date: Wed, 08 Mar 2023 22:00:16 +0000
+Message-ID: <219104.c1460933480@nixpkgs.nixlore.dev>
+In-Reply-To: <219104@nixpkgs.nixlore.dev>
+References: <219104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219121#discussion_r1130057646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219104#issuecomment-1460933480
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/core/dde-control-center/default.nix b/pkgs/desktops/deepin/core/dde-control-center/default.nix
-> @@ -0,0 +1,139 @@
-> [...]
-> +  patches = [
-> +    (fetchpatch {
-> +      name = "fix info for other distributions";
-> +      url = "https://github.com/linuxdeepin/dde-control-center/commit/32394aa84f4b575e0a84a0813ba07b72cb1ba137.patch";
-> +      sha256 = "sha256-r21oczFyhKarMuEkL8Ruzd8jqB/T+MfuUGrLNeQdZB8=";
-> +    })
-> +    ./fix-svg-render-for-themeitem.patch
-> +    ./dont-show-endUserLicenseAgreement-for-deepinos.patch
+> I'm not sure what you're saying here.
 
-This feels a bit sketchy to do
+We should fix this generally for torch.
