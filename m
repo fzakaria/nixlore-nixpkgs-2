@@ -1,79 +1,41 @@
-From: "ruby0b" <106119328+ruby0b@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krabby: init at 0.1.6
-Date: Wed, 08 Mar 2023 11:07:41 +0000
-Message-ID: <220135.patch.008aeed91524@nixpkgs.nixlore.dev>
-In-Reply-To: <220135@nixpkgs.nixlore.dev>
-References: <220135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] treewide: link `$out/share/vim-plugin/${pname}` to `nvim/site`
+Date: Wed, 08 Mar 2023 11:10:25 +0000
+Message-ID: <220136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220135/commits/008aeed915240b6c0a140696b9b440641892bd79
-X-GitHub-Login: ruby0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220136
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix           |  5 +++++
- pkgs/applications/misc/krabby/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 3 files changed, 30 insertions(+)
- create mode 100644 pkgs/applications/misc/krabby/default.nix
+###### Motivation for this change
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index eb640d2474b1..659d7ad3b8f5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13000,6 +13000,11 @@
-     githubId = 61306;
-     name = "Rene Treffer";
-   };
-+  ruby0b = {
-+    github = "ruby0b";
-+    githubId = 106119328;
-+    name = "ruby0b";
-+  };
-   rubyowo = {
-     name = "Rei Star";
-     email = "perhaps-you-know@what-is.ml";
-diff --git a/pkgs/applications/misc/krabby/default.nix b/pkgs/applications/misc/krabby/default.nix
-new file mode 100644
-index 000000000000..9ddb9c0b0652
---- /dev/null
-+++ b/pkgs/applications/misc/krabby/default.nix
-@@ -0,0 +1,23 @@
-+{ lib
-+, rustPlatform
-+, fetchCrate
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "krabby";
-+  version = "0.1.6";
-+
-+  src = fetchCrate {
-+    inherit pname version;
-+    sha256 = "sha256-BUX3D/UXJt9OxajUYaUDxI0u4t4ntSxqI1PMtk5IZNQ=";
-+  };
-+
-+  cargoHash = "sha256-XynD19mlCmhHUCfbr+pmWkpb+D4+vt3bsgV+bpbUoaY=";
-+
-+  meta = with lib; {
-+    description = "Print pokemon sprites in your terminal";
-+    homepage = "https://github.com/yannjor/krabby";
-+    changelog = "https://github.com/yannjor/krabby/releases/tag/v${version}";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ ruby0b ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7d4d7a4ff91b..ad16b595f694 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31030,6 +31030,8 @@ with pkgs;
- 
-   kpt = callPackage ../applications/networking/cluster/kpt { };
- 
-+  krabby = callPackage ../applications/misc/krabby { };
-+
-   krane = callPackage ../applications/networking/cluster/krane { };
- 
-   krita = libsForQt5.callPackage ../applications/graphics/krita { };
+All 5 packages in NixOS that install a Vim plugin into `$out/share/vim-plugins/${pname}`, can also make neovim read those files, if one links that directory to `$out/share/nvim/site`. This PR does that for all of these packages. For `taskwarrior` - this is a fixup to https://github.com/NixOS/nixpkgs/pull/219544 .
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220136
+base-commit: 1bf544bf5e11c0862e4117d0879dc9bc5a6345ec
