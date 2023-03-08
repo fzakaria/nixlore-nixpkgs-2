@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wakapi: 2.6.1 -> 2.6.2
+Subject: [PATCH 1/1] sarasa-gothic: 0.40.1 -> 0.40.2
 Date: Wed, 08 Mar 2023 16:35:42 +0000
-Message-ID: <220170.patch.afeb316dc36c@nixpkgs.nixlore.dev>
-In-Reply-To: <220170@nixpkgs.nixlore.dev>
-References: <220170@nixpkgs.nixlore.dev>
+Message-ID: <220171.patch.64eb9216d9be@nixpkgs.nixlore.dev>
+In-Reply-To: <220171@nixpkgs.nixlore.dev>
+References: <220171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220170/commits/afeb316dc36c7f104ea43045d77745ab0705c873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220171/commits/64eb9216d9be5c4239121619d8828b5249b7947f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/wakapi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/data/fonts/sarasa-gothic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/wakapi/default.nix b/pkgs/tools/misc/wakapi/default.nix
-index c04c98e05315..1300b2df9081 100644
---- a/pkgs/tools/misc/wakapi/default.nix
-+++ b/pkgs/tools/misc/wakapi/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/data/fonts/sarasa-gothic/default.nix b/pkgs/data/fonts/sarasa-gothic/default.nix
+index b0e341cf88f1..f87738a419d9 100644
+--- a/pkgs/data/fonts/sarasa-gothic/default.nix
++++ b/pkgs/data/fonts/sarasa-gothic/default.nix
+@@ -2,13 +2,13 @@
  
- buildGoModule rec {
-   pname = "wakapi";
--  version = "2.6.1";
-+  version = "2.6.2";
+ stdenvNoCC.mkDerivation rec {
+   pname = "sarasa-gothic";
+-  version = "0.40.1";
++  version = "0.40.2";
  
-   src = fetchFromGitHub {
-     owner = "muety";
-     repo = pname;
-     rev = version;
--    sha256 = "1bhd96la2ipwna9lic50pd5klcc3xj9yqd5rd1cgzznbm4ylpjqb";
-+    sha256 = "sha256-yMxcePwBUteqrdfvDjZSRInOXMFmwaFoVBihcMQFTME=";
+   src = fetchurl {
+     # Use the 'ttc' files here for a smaller closure size.
+     # (Using 'ttf' files gives a closure size about 15x larger, as of November 2021.)
+     url = "https://github.com/be5invis/Sarasa-Gothic/releases/download/v${version}/sarasa-gothic-ttc-${version}.7z";
+-    hash = "sha256-cpgFOhmFSyJA2yhGCCud9jF3LEboiRKyfb3NPiRzJdQ=";
++    hash = "sha256-ZarDttwwZzBb0+iBipVHZGLf1K3lQ7xvjMR6jE3hmh8=";
    };
  
--  vendorHash = "sha256-fkSXaP9hHCCyO8mFB5CKPExifuNjTvDnXupjCVllG9I";
-+  vendorHash = "sha256-sfx8qlmJrS0hkD6DSvKqfnBDbxj8eNA3hnprSwA2fSI=";
- 
-   # Not a go module required by the project, contains development utilities
-   excludedPackages = [ "scripts" ];
+   sourceRoot = ".";
