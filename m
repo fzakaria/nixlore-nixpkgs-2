@@ -1,13 +1,13 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] texlive.combine: split static $TEXMFDIST into a separate derivation
-Date: Sun, 05 Mar 2023 21:16:02 +0000
-Message-ID: <119362.rc1125735690@nixpkgs.nixlore.dev>
+Date: Wed, 08 Mar 2023 11:32:34 +0000
+Message-ID: <119362.rc1129293178@nixpkgs.nixlore.dev>
 In-Reply-To: <119362.rc1125703182@nixpkgs.nixlore.dev>
 References: <119362@nixpkgs.nixlore.dev> <119362.rc1125703182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119362#discussion_r1125735690
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119362#discussion_r1129293178
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    '';
 > +  }).overrideAttrs (_: { allowSubstitutes = true; });
 
-That would be great. Right now `buildEnv` only accepts a fixed list of attributes. We could add e.g. `extraArgs` to `buildEnv`?
+or better we accept the standard ones mkDerivation does and that make sense, too. extraArgs is usually only an escape hatch.
