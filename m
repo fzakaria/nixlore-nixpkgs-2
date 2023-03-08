@@ -1,44 +1,40 @@
-From: "paumr" <paum@bdisk.eu>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] archi: fixed gtk errors
-Date: Wed, 08 Mar 2023 01:16:47 +0000
-Message-ID: <220080.patch.aecc3a5fe18b@nixpkgs.nixlore.dev>
-In-Reply-To: <220080@nixpkgs.nixlore.dev>
-References: <220080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go_1_20: 1.20.1 -> 1.20.2
+Date: Wed, 08 Mar 2023 01:25:03 +0000
+Message-ID: <220081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220080/commits/aecc3a5fe18bc791be3e25d9eb4eb0494505464a
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220081
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Errors were triggered when opening:
-Manage Templates->Add Template
+Changelog: https://go.dev/doc/devel/release#go1.20
 
-This fixes the errors:
-GLib-GIO-ERROR**: No GSettings schemas are installed on the system
-GLib-GIO-ERROR **: 21:48:41.547: Settings schema 'org.gtk.Settings.FileChooser' is not installed
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/misc/archi/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/tools/misc/archi/default.nix b/pkgs/tools/misc/archi/default.nix
-index 562faa171c50..c9a647d000a0 100644
---- a/pkgs/tools/misc/archi/default.nix
-+++ b/pkgs/tools/misc/archi/default.nix
-@@ -6,6 +6,7 @@
- , jdk
- , libsecret
- , webkitgtk
-+, wrapGAppsHook
- }:
- 
- stdenv.mkDerivation rec {
-@@ -32,6 +33,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     makeWrapper
-+    wrapGAppsHook
-   ] ++ lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook;
- 
-   installPhase =
+GitHub: https://github.com/NixOS/nixpkgs/pull/220081
+base-commit: 06d351c4c2deed15db04b5783c5407948fde1943
