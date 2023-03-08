@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: remove deprecated functions
-Date: Wed, 08 Mar 2023 02:57:38 +0000
-Message-ID: <218042.merged.1678244258@nixpkgs.nixlore.dev>
-In-Reply-To: <218042@nixpkgs.nixlore.dev>
-References: <218042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc/{11,12}: update buildFlags for `--disable-bootstrap` case
+Date: Wed, 08 Mar 2023 07:36:51 +0000
+Message-ID: <217995.merged.1678261011@nixpkgs.nixlore.dev>
+In-Reply-To: <217995@nixpkgs.nixlore.dev>
+References: <217995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218042
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217995
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61852b7faa8b47aad422adca0fea90fe007e9ead.
+Merged into staging as 042dd5c2718ee01bb3639c3ce742ca06af600d05.
