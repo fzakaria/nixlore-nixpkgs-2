@@ -1,44 +1,79 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rhasspy: init at unstable-2023-03-08
-Date: Wed, 08 Mar 2023 23:49:22 +0000
-Message-ID: <220234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rhasspy: init at unstable-2023-03-29
+Date: Wed, 08 Mar 2023 23:49:23 +0000
+Message-ID: <220234.patch.badf5f36d0a4@nixpkgs.nixlore.dev>
+In-Reply-To: <220234@nixpkgs.nixlore.dev>
+References: <220234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220234/commits/badf5f36d0a42ecdcdecef02c28434eecc240d00
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*Currently just a developer preview*
-
-An open source voice assistant toolkit for many human languages
-
-https://github.com/rhasspy/rhasspy3
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+An open source voice assistant toolkit for many human languages.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220234
-base-commit: 74b703f59df672b350aa5287d1a1619634995326
+ pkgs/servers/rhasspy/default.nix | 39 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/servers/rhasspy/default.nix
+
+diff --git a/pkgs/servers/rhasspy/default.nix b/pkgs/servers/rhasspy/default.nix
+new file mode 100644
+index 000000000000..5031a91ed0a2
+--- /dev/null
++++ b/pkgs/servers/rhasspy/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, python3
++, fetchFromGitHub
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "rhasspy";
++  version = "unstable-2023-03-29";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "rhasspy";
++    repo = "rhasspy3";
++    rev = "f11b15fdfb29fb2f8274dae83db5909558012d1f";
++    hash = "sha256-BQ9efrFyjXEa8yxGaEal4+KnxbQRfwSZbdwogI1RPuw=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [
++    hypercorn
++    quart
++    quart-cors
++  ];
++
++  pythonImportsCheck = [
++    "rhasspy3"
++    "rhasspy3_http_api"
++  ];
++
++  nativeCheckInputs = with python3.pkgs; [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "An open source voice assistant toolkit for many human languages";
++    homepage = "https://github.com/rhasspy/rhasspy3";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 01b088004bbf..c5d7ea252328 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25789,6 +25789,8 @@ with pkgs;
+     libtool = darwin.cctools;
+   };
+ 
++  rhasspy = callPackage ../servers/rhasspy { };
++
+   # Fails to compile with boost <= 1.72
+   rippled = callPackage ../servers/rippled {
+     boost = boost172;
