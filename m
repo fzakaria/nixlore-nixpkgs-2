@@ -1,15 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viceroy: init at 0.3.5
-Date: Wed, 08 Mar 2023 18:13:55 +0000
-Message-ID: <220051.r1331189378@nixpkgs.nixlore.dev>
-In-Reply-To: <220051@nixpkgs.nixlore.dev>
-References: <220051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mpvScripts.uosc: init at 4.6.0
+Date: Wed, 08 Mar 2023 18:20:38 +0000
+Message-ID: <219909.merged.1678299638@nixpkgs.nixlore.dev>
+In-Reply-To: <219909@nixpkgs.nixlore.dev>
+References: <219909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220051#pullrequestreview-1331189378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219909
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as a5bcb6e77a0d579d4792049461b52f74e77f065d.
