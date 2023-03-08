@@ -1,33 +1,24 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Costabo1" <Costabo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] osu-lazer: 2023.301.0 -> 2023.305.0
-Date: Wed, 08 Mar 2023 20:42:32 +0000
-Message-ID: <219954.c1460850713@nixpkgs.nixlore.dev>
-In-Reply-To: <219954@nixpkgs.nixlore.dev>
-References: <219954@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libliftoff Project version: 0.5.0-dev
+Date: Wed, 08 Mar 2023 20:46:44 +0000
+Message-ID: <219571.c1460855033@nixpkgs.nixlore.dev>
+In-Reply-To: <219571@nixpkgs.nixlore.dev>
+References: <219571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219954#issuecomment-1460850713
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219571#issuecomment-1460855033
+X-GitHub-Login: Costabo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the comment!
+@kirillrdy
 
-> nix-prefetch-url --unpack https://github.com/ppy/osu/releases/download/2023.305.0/osu.app.Intel.zip
+Thank you for the effort, I try your git repo and able to build  the nixos+ hyprland. However, when I try starting the Hyprland it failed to start because of this error.
 
-This still outputs the incorrect sha256:
-```
-$ nix hash to-sri --type sha256 $(nix-prefetch-url --unpack https://github.com/ppy/osu/releases/download/2023.305.0/osu.app.Intel.zip)                                                                                                                                                                                                                                                                                                                                                                   
-path is '/nix/store/473x8g03s583w0ai76c5666z799m6g3z-osu.app.Intel.zip'
-sha256-7LV/Vr44ntNuNVBhmhMxdQjdX92+caCBULJ9jp/GJrk
-```
-```
-$ nix-build -E "(import <nixpkgs> {}).fetchzip {url = \"https://github.com/ppy/osu/releases/download/2023.305.0/osu.app.Intel.zip\"; sha256=\"\"; stripRoot = false; }"                                                                                                                                                                                                                                                                                                                                  
-......
-unpacking source archive /private/tmp/nix-build-source.drv-0/osu.app.Intel.zip
-error: hash mismatch in fixed-output derivation '/nix/store/x20jjkjqaxvaqlgralsj2rn3zh8bawxg-source.drv':
-         specified: sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
-            got:    sha256-Er48BIzJlSzDaGb6IfhZoV62kj5GJ/rw9ifUw+ZCJkc=
-error: build of '/nix/store/rf0mkwvlvbqymjdlayfpzwb0kqc32ww1-source.drv' failed
-```
+[libseat] [libseat/backend/seatd.c:64] Could not connect to socket /run/seatd.sock: No such file or directory
+
+I have only able to find this error  occurred in sway.
+https://www.reddit.com/r/voidlinux/comments/mor7n5/getting_libseat_errors_when_starting_sway/
+
+I try to create an env file  under  user/.config/hypr with the variable=hyprland, still unable to start up.  Any luck you are familiar with this error ?
