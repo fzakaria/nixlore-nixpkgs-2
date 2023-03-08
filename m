@@ -1,37 +1,19 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go_1_19: 1.19.6 -> 1.19.7
-Date: Wed, 08 Mar 2023 01:25:08 +0000
-Message-ID: <220082.patch.dfccc488dbbc@nixpkgs.nixlore.dev>
-In-Reply-To: <220082@nixpkgs.nixlore.dev>
-References: <220082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcap-cli: init at v0.0.31
+Date: Wed, 08 Mar 2023 01:26:40 +0000
+Message-ID: <220057.c1459125066@nixpkgs.nixlore.dev>
+In-Reply-To: <220057@nixpkgs.nixlore.dev>
+References: <220057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220082/commits/dfccc488dbbc966a37fc589174daa7323da75e26
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220057#issuecomment-1459125066
+X-GitHub-Login: GabrielDougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://go.dev/doc/devel/release#go1.19
----
- pkgs/development/compilers/go/1.19.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 220057` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/go/1.19.nix b/pkgs/development/compilers/go/1.19.nix
-index dda624c19122..0ed55a7afc92 100644
---- a/pkgs/development/compilers/go/1.19.nix
-+++ b/pkgs/development/compilers/go/1.19.nix
-@@ -47,11 +47,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.19.6";
-+  version = "1.19.7";
- 
-   src = fetchurl {
-     url = "https://go.dev/dl/go${version}.src.tar.gz";
--    hash = "sha256-1/ABP4Lm1/hizGy1yM20ju9fLiObNbqpfi8adGYEN2c=";
-+    hash = "sha256-d1vfKFzqupQNqKL+IBIlAO/XoLZdvO6FJHhUqNdAJjM=";
-   };
- 
-   strictDeps = true;
+  1 package built:
+
+- mcap-cli
