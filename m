@@ -1,42 +1,45 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] herbstluftwm: fix tests with gcc12
-Date: Wed, 08 Mar 2023 10:50:23 +0000
-Message-ID: <220133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] herbstluftwm: fix tests with gcc12
+Date: Wed, 08 Mar 2023 10:50:24 +0000
+Message-ID: <220133.patch.28d86311edbd@nixpkgs.nixlore.dev>
+In-Reply-To: <220133@nixpkgs.nixlore.dev>
+References: <220133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220133/commits/28d86311edbdba8588a8e4d6737179faf85726f7
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The herbstluftwm test suite failed since cb5727323607dd9cc1fa12a8147ce21389df6599. We can avoid this by backporting an upstream fix.
-
-@ThibautMarty please have a look.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The herbstluftwm test suite failed since
+cb5727323607dd9cc1fa12a8147ce21389df6599. We can avoid this by
+backporting an upstream fix.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220133
-base-commit: 1bf544bf5e11c0862e4117d0879dc9bc5a6345ec
+ pkgs/applications/window-managers/herbstluftwm/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/window-managers/herbstluftwm/default.nix b/pkgs/applications/window-managers/herbstluftwm/default.nix
+index f1d7c585c443..7bfe0f992746 100644
+--- a/pkgs/applications/window-managers/herbstluftwm/default.nix
++++ b/pkgs/applications/window-managers/herbstluftwm/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv, fetchurl, cmake, pkg-config, python3, libX11, libXext, libXinerama, libXrandr, libXft, libXrender, libXdmcp, libXfixes, freetype, asciidoc
+ , xdotool, xorgserver, xsetroot, xterm, runtimeShell
++, fetchpatch
+ , nixosTests }:
+ 
+ stdenv.mkDerivation rec {
+@@ -44,6 +45,12 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./test-path-environment.patch
++    # Adjust tests for compatibility with gcc 12 (https://github.com/herbstluftwm/herbstluftwm/issues/1512)
++    # Can be removed with the next release (>0.9.5).
++    (fetchpatch {
++      url = "https://github.com/herbstluftwm/herbstluftwm/commit/8678168c7a3307b1271e94974e062799e745ab40.patch";
++      hash = "sha256-uI6ErfDitT2Tw0txx4lMSBn/jjiiyL4Qw6AJa/CTh1E=";
++    })
+   ];
+ 
+   postPatch = ''
