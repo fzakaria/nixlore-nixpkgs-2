@@ -1,27 +1,25 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Thu, 09 Mar 2023 08:54:38 +0000
-Message-ID: <209870.rc1130670704@nixpkgs.nixlore.dev>
-In-Reply-To: <209870.rc1130632552@nixpkgs.nixlore.dev>
-References: <209870@nixpkgs.nixlore.dev> <209870.rc1130632552@nixpkgs.nixlore.dev>
+Date: Thu, 09 Mar 2023 09:00:56 +0000
+Message-ID: <209870.rc1130678295@nixpkgs.nixlore.dev>
+In-Reply-To: <209870.rc1130628422@nixpkgs.nixlore.dev>
+References: <209870@nixpkgs.nixlore.dev> <209870.rc1130628422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#discussion_r1130670704
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#discussion_r1130678295
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-> @@ -77,9 +77,9 @@ let
-> [...]
->          isEfi = bootLoader == "systemd-boot" || (bootLoader == "grub" && grubUseEfi);
->          bios  = if pkgs.stdenv.isAarch64 then "QEMU_EFI.fd" else "OVMF.fd";
-> -    in if !isEfi && !pkgs.stdenv.hostPlatform.isx86 then
-> -      throw "Non-EFI boot methods are only supported on i686 / x86_64"
-> -    else ''
-> +    in if !isEfi && !pkgs.stdenv.hostPlatform.isx86 then ''
-> +      machine.succeed("true")
-> +    '' else ''
+> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+> @@ -543,11 +619,15 @@ in
+>            )
+>          # More complicated cases
+>          ++ (map (x: getOutput x (getLibc prevStage)) [ "out" "dev" "bin" ] )
+> -        ++  [ /*propagated from .dev*/ linuxHeaders
+> -            binutils gcc gcc.cc gcc.cc.lib gcc.expand-response-params
+> +        ++  [ linuxHeaders # propagated from .dev
+> +            binutils gcc gcc.cc gcc.cc.lib gcc.expand-response-params (gcc.cc.libgcc or null) (glibc.passthru.libgcc or null)
 
-This is actually working as intended on the Hydra side, though I wish we had a cleaner separation between _expected_ eval failures and unexpected ones...
+Ah, thanks for catching that.  This was a leftover from when there were conditionals to enable/disable the Nix-driven bootstrap.  Now that it is unconditional these should never be missing.
