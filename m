@@ -1,15 +1,15 @@
-From: "lboklin" <lboklin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zellij stopped working
-Date: Thu, 09 Mar 2023 12:12:38 +0000
-Message-ID: <216961.c1461927217@nixpkgs.nixlore.dev>
-In-Reply-To: <216961@nixpkgs.nixlore.dev>
-References: <216961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monocraft: 1.4 -> 2.4
+Date: Thu, 09 Mar 2023 15:19:44 +0000
+Message-ID: <216874.merged.1678375184@nixpkgs.nixlore.dev>
+In-Reply-To: <216874@nixpkgs.nixlore.dev>
+References: <216874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216961#issuecomment-1461927217
-X-GitHub-Login: lboklin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216874
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this should be considered resolved until the cause has been established and addressed. Deleting the cache is a workaround and others will continue to be affected and they shouldn't have to troubleshoot like those of us here.
+Merged into master as 8009798849bc1e8d3540b0dd38e3a3260257bd88.
