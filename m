@@ -1,105 +1,99 @@
 From: "Michael Raitza" <michael.raitza@tu-dresden.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] fabs: init at 1.1
-Date: Thu, 09 Mar 2023 18:19:08 +0000
-Message-ID: <220370.patch.2e83fbc30a00@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kstart: init at 4.3
+Date: Thu, 09 Mar 2023 18:19:09 +0000
+Message-ID: <220370.patch.177028285854@nixpkgs.nixlore.dev>
 In-Reply-To: <220370@nixpkgs.nixlore.dev>
 References: <220370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220370/commits/2e83fbc30a00a5b764bc2a1ec11a528a397d0188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220370/commits/177028285854a8dca4b5f46e083b97e23b50e29c
 X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/backup/fabs/default.nix | 66 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 +
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/tools/backup/fabs/default.nix
+ pkgs/tools/security/kstart/default.nix | 60 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 +
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/tools/security/kstart/default.nix
 
-diff --git a/pkgs/tools/backup/fabs/default.nix b/pkgs/tools/backup/fabs/default.nix
+diff --git a/pkgs/tools/security/kstart/default.nix b/pkgs/tools/security/kstart/default.nix
 new file mode 100644
-index 000000000000..9a2a6045c142
+index 000000000000..88ccc960bc9f
 --- /dev/null
-+++ b/pkgs/tools/backup/fabs/default.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/tools/security/kstart/default.nix
+@@ -0,0 +1,60 @@
 +{ lib
++, stdenv
 +, fetchFromGitHub
++, autoreconfHook
++, keyutils
++, libkrb5
++, openafs
 +, perl
-+, python3
-+, sqlite
++, pkg-config
++, enableSetPAG ? false
 +}:
 +
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "fabs";
-+  version = "1.1";
-+  format = "setuptools";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "kstart";
++  version = "4.3";
 +
 +  src = fetchFromGitHub {
-+    owner = "openafs-contrib";
-+    repo = "fabs";
-+    rev = "v${version}";
-+    hash = "sha256-ejAcCwrOWGX0zsMw224f9GTWlozNYC0gU6LdTk0XqH0=";
++    owner = "rra";
++    repo = "kstart";
++    rev = "release/${finalAttrs.version}";
++    hash = "sha256-MGWL4oNc0MZTGWqBEt2wRTkqoagiUTDrS0kz4ewbZZA=";
 +  };
 +
 +  nativeBuildInputs = [
++    autoreconfHook
 +    perl
++    pkg-config
 +  ];
 +
-+  propagatedBuildInputs = with python3.pkgs; [
-+    alembic
-+    dateutil
-+    pyyaml
-+    setuptools
-+    sqlalchemy
++  buildInputs = [
++    keyutils
++    libkrb5
++    openafs
 +  ];
++
++  configureFlags = [
++    "--enable-silent-rules"
++  ]
++  ++ (lib.optional enableSetPAG "--enable-setpag");
++
++  preBuild = ''
++    for f in k5start krenew; do
++      pod2man --release="${finalAttrs.version}" --center="kstart" docs/"$f".pod >docs/"$f".1
++    done
++  '';
++
++  doCheck = true;
++  preCheck = ''
++    patchShebangs tests
++  '';
 +
 +  outputs = [ "out" "man" ];
 +
-+  preBuild = ''
-+    export PREFIX=$out
-+  '';
-+
-+  LOCALSTATEDIR = "/var";
-+  LOCKDIR = "/run/lock/fabs";
-+
-+  preInstall = ''
-+    mkdir -p "$out/etc"
-+    cp -t "$out/etc" -r etc/fabs
-+  '';
-+
-+  # remove once sqlalchemy backend no longer uses deprecated methods
-+  SQLALCHEMY_SILENCE_UBER_WARNING = 1;
-+
-+  nativeCheckInputs = [
-+    python3.pkgs.pytestCheckHook
-+    sqlite
-+  ];
-+
 +  meta = with lib; {
 +    outputsToInstall = [ "out" "man" ];
-+    mainProgram = "fabsys";
-+    description = "Flexible AFS Backup System for the OpenAFS distributed file system";
-+    homepage = "https://github.com/openafs-contrib/fabs";
-+    license = with licenses; [ isc ];
-+    maintainers = with maintainers; [ spacefrogg ];
-+    badPlatforms = [
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+    ];
++    description = "Modified version of kerberos tools that support automatic ticket refresh";
++    license = licenses.mit;
++    platforms = platforms.linux ++ platforms.darwin;
 +  };
-+}
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fa4c2a074850..afa10e535362 100644
+index afa10e535362..7b4d4e60fd06 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1503,6 +1503,8 @@ with pkgs;
+@@ -1527,6 +1527,8 @@ with pkgs;
  
-   guestfs-tools = callPackage ../tools/virtualization/guestfs-tools { };
+   ksnip = libsForQt5.callPackage ../tools/misc/ksnip { };
  
-+  fabs = callPackage ../tools/backup/fabs { };
++  kstart = callPackage ../tools/security/kstart { };
 +
-   fwbuilder = libsForQt5.callPackage ../tools/security/fwbuilder { };
+   kubevirt = callPackage ../tools/virtualization/kubevirt { };
  
-   headsetcontrol = callPackage ../tools/audio/headsetcontrol { };
+   license-generator = callPackage ../tools/misc/license-generator { };
