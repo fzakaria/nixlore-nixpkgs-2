@@ -1,13 +1,13 @@
-From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] nixos-rebuild: follow symlink in --flake option
-Date: Thu, 09 Mar 2023 09:37:23 +0000
-Message-ID: <201493.rc1130721874@nixpkgs.nixlore.dev>
+Date: Thu, 09 Mar 2023 09:44:41 +0000
+Message-ID: <201493.rc1130730876@nixpkgs.nixlore.dev>
 In-Reply-To: <201493.rc1130104622@nixpkgs.nixlore.dev>
 References: <201493@nixpkgs.nixlore.dev> <201493.rc1130104622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493#discussion_r1130721874
-X-GitHub-Login: mdevlamynck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493#discussion_r1130730876
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +        flake="$(readlink -f $flake)"
 > +    fi
 
-I think it should even be `flake="/etc/nixos/flake.nix"` because having `/etc/nixos/flake.nix` be a symlink to `/some/repo/flake.nix` works (thanks to the call to dirname after readlink).
+I do not think having just a `flake.nix` to be symlink is meaningful. Flake is [defined as a filesystem tree](https://nixos.org/manual/nix/stable/command-ref/new-cli/nix3-flake.html?highlight=tree#description) so if you pass it a directory containing just a `flake.nix` symlink that will be all the pure evaluation sees (IMO a sensible behaviour).
