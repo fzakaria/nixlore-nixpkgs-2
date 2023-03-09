@@ -1,44 +1,31 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <connorbaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] torchvision: no need to specify CUDAHOSTCXX
-Date: Thu, 09 Mar 2023 23:24:06 +0000
-Message-ID: <220399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] torchvision: no need to specify CUDAHOSTCXX
+Date: Thu, 09 Mar 2023 23:24:07 +0000
+Message-ID: <220399.patch.0549af80ecf1@nixpkgs.nixlore.dev>
+In-Reply-To: <220399@nixpkgs.nixlore.dev>
+References: <220399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220399/commits/0549af80ecf15c2d75e4163307c9a2de92c4bc83
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`CUDAHOSTCXX` is defined for us in
-
-https://github.com/NixOS/nixpkgs/blob/a59944f1c11a5e1a6bd33cad379dae257d4bf40b/pkgs/development/compilers/cudatoolkit/redist/overrides.nix#L50
-
-so we should not set it here.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+CUDAHOSTCXX is defined for us in https://github.com/NixOS/nixpkgs/blob/a59944f1c11a5e1a6bd33cad379dae257d4bf40b/pkgs/development/compilers/cudatoolkit/redist/overrides.nix#L50
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220399
-base-commit: ca09312f31444bbcea249a7a2230036a39325acb
+ pkgs/development/python-modules/torchvision/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
+index a9c5defbe38e..8201d9c72b73 100644
+--- a/pkgs/development/python-modules/torchvision/default.nix
++++ b/pkgs/development/python-modules/torchvision/default.nix
+@@ -68,7 +68,6 @@ buildPythonPackage {
+   + lib.optionalString cudaSupport ''
+     export CC=${cudatoolkit.cc}/bin/cc
+     export CXX=${cudatoolkit.cc}/bin/c++
+-    export CUDAHOSTCXX=${cudatoolkit.cc}/bin/c++
+     export TORCH_CUDA_ARCH_LIST="${gpuTargetString}"
+     export FORCE_CUDA=1
+   '';
