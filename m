@@ -1,55 +1,40 @@
-From: "0xdeb7ef" <0xdeb7ef@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: musl
-Date: Thu, 09 Mar 2023 02:48:03 +0000
-Message-ID: <220258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.foolscap: 21.7.0 -> 23.3.0
+Date: Thu, 09 Mar 2023 02:51:00 +0000
+Message-ID: <220259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220258
-X-GitHub-Login: 0xdeb7ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220259
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+###### Description of changes
 
-Steps to reproduce the behavior:
-1. Override the `storeDir` and `stateDir` using an overlay, [example](https://yann.hodique.info/blog/nix-in-custom-location).
-2. Install Nix twice:
-2.a `nix-env -i nix nss-cacert` (building Nix that targets new store, but lives in old store)
-2.b `nix-env -i nix nss-cacert` (building Nix that targets and lives in new store)
-3. Wait for error.
+###### Things done
 
-### Build log
-```
-[...]
-error: hash mismatch in fixed-output derivation '/[redacted]/nix/store/dxbjii0l26rymrg02wgnpa7f8zr9zqyg-sys-cdefs.h.drv':
-         specified: sha256-MLttfg4LYfzZXYMMN2yCmmFLzkaDwbl+BsIB7Cxug5o=
-            got:    sha256-FbHdhnEKTF/AZU29hxllsidHTrf1RTHuuv/+jBBh8Q4=
-[...]
-```
-### Additional context
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I'm trying to build Nix with a different store path, so it's trying to build musl, but it fails due to a hash mismatch.
-Current hash `16l3dqnfq0f20rzbkhc38v74nqcsh9n3f343bpczqq8b1rz6vfrh` in https://github.com/NixOS/nixpkgs/blob/c90c4025bb6e0c4eaf438128a3b2640314b1c58d/pkgs/os-specific/linux/musl/default.nix#L6-L9 should actually be `03pic488rzpzpbp32igmnx74f9xjclcqggadcp05yk0af63dvc8m` since that file was recently [updated](https://git.alpinelinux.org/aports/commit/main/libc-dev/sys-cdefs.h?id=30f3fb2b217d711c7343a78b185b035a2418b3b5). However, I was told it would be better to include the commit ref in the URL instead of relying on the main branch.
-
-### Notify maintainers
-
-@thoughtpolice @dtzWill
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.11-76060111-generic, Pop!_OS, 22.04 LTS, nobuild`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(user): `"nixpkgs"`
- - nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`
-
-```
+cc @MostAwesomeDude
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/220258
+GitHub: https://github.com/NixOS/nixpkgs/pull/220259
+base-commit: 78ac44af766f967a2c9dfb88d13688729fba4595
