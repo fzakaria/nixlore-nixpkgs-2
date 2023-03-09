@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: magma
-Date: Thu, 09 Mar 2023 19:45:27 +0000
-Message-ID: <220357.c1462674945@nixpkgs.nixlore.dev>
-In-Reply-To: <220357@nixpkgs.nixlore.dev>
-References: <220357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datree: 1.8.33 -> 1.8.36
+Date: Thu, 09 Mar 2023 19:46:35 +0000
+Message-ID: <220307.merged.1678391195@nixpkgs.nixlore.dev>
+In-Reply-To: <220307@nixpkgs.nixlore.dev>
+References: <220307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220357#issuecomment-1462674945
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220307
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samuela I don't think so -- closest I can remember to this was the linking error AMD HIP had with 2.7.x (which is why its stuck on magma 2.6.x), but that was a different inscrutable error from `ld`.
+Merged into master as b0e4a1d6f0c5baac6b2c246ca3122d8c803be999.
