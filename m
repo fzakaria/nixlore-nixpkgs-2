@@ -1,93 +1,47 @@
-From: "rewine" <lhongxu@outlook.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waybox: unstable-2021-04-07 -> 0.2.0
-Date: Thu, 09 Mar 2023 05:51:11 +0000
-Message-ID: <220277.patch.47d453b770cd@nixpkgs.nixlore.dev>
-In-Reply-To: <220277@nixpkgs.nixlore.dev>
-References: <220277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/binfmt: fix extension for Windows binaries
+Date: Thu, 09 Mar 2023 05:57:23 +0000
+Message-ID: <220278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220277/commits/47d453b770cd91efc11ee95eca59577e502900d8
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220278
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/waybox/default.nix             | 14 +++++++++++---
- pkgs/top-level/all-packages.nix                    |  4 +---
- 2 files changed, 12 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/window-managers/waybox/default.nix b/pkgs/applications/window-managers/waybox/default.nix
-index 4fab49544113..cf85b9ea06a8 100644
---- a/pkgs/applications/window-managers/waybox/default.nix
-+++ b/pkgs/applications/window-managers/waybox/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , pkg-config
- , meson
-+, cmake
- , ninja
- , libxkbcommon
- , wayland
-@@ -12,29 +13,34 @@
- , pixman
- , udev
- , libGL
-+, libxml2
- , mesa
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "waybox";
--  version = "unstable-2021-04-07";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "wizbright";
-     repo = pname;
--    rev = "309ccd2faf08079e698104b19eff32b3a255b947";
--    hash = "sha256-G32cGmOwmnuVlj1hCq9NRti6plJbkAktfzM4aYzQ+k8=";
-+    rev = version;
-+    hash = "sha256-G8dRa4hgev3x58uqp5To5OzF3zcPSuT3NL9MPnWf2M8=";
-   };
- 
-   nativeBuildInputs = [
-     pkg-config
-     meson
-+    cmake
-     ninja
-     wayland-scanner
-   ];
- 
-+  dontUseCmakeConfigure = true;
-+
-   buildInputs = [
-     libxkbcommon
-+    libxml2
-     wayland
-     wayland-protocols
-     wlroots
-@@ -44,6 +50,8 @@ stdenv.mkDerivation rec {
-     mesa # for libEGL
-   ];
- 
-+  passthru.providedSessions = [ "waybox" ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/wizbright/waybox";
-     description = "An openbox clone on Wayland";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 090f5a4123cb..8f4c57ce9e81 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30633,9 +30633,7 @@ with pkgs;
- 
-   i3-wk-switch = callPackage ../applications/window-managers/i3/wk-switch.nix { };
- 
--  waybox = callPackage ../applications/window-managers/waybox {
--    wlroots = wlroots_0_14;
--  };
-+  waybox = callPackage ../applications/window-managers/waybox { };
- 
-   workstyle = callPackage ../applications/window-managers/i3/workstyle.nix { };
- 
+Extension based matching for Windows targets define it '.exe' but kernel
+documentation explicitly states it should be passed "without the .".
+
+From https://docs.kernel.org/admin-guide/binfmt-misc.html
+> * magic:
+>   [...] If you chose filename extension matching, this is the
+>   extension to be recognised (without the ., the \x0a specials are not
+>   allowed).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220278
+base-commit: a71e45961e88c8a6dde6287fa1e061f30f8c2fb7
