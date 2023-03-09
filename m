@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_rssh: init at unstable-2023-01-09
-Date: Thu, 09 Mar 2023 06:19:52 +0000
-Message-ID: <209962.c1461358945@nixpkgs.nixlore.dev>
-In-Reply-To: <209962@nixpkgs.nixlore.dev>
-References: <209962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
+Date: Thu, 09 Mar 2023 07:43:46 +0000
+Message-ID: <209870.rc1130597152@nixpkgs.nixlore.dev>
+In-Reply-To: <209870.rc1093779888@nixpkgs.nixlore.dev>
+References: <209870@nixpkgs.nixlore.dev> <209870.rc1093779888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209962#issuecomment-1461358945
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#discussion_r1130597152
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
+> @@ -60,9 +60,16 @@ assert withPgtk -> withGTK3 && !withX && gtk3 != null;
+> [...]
+>  
+> -let emacs = (if withMacport then llvmPackages_6.stdenv else stdenv).mkDerivation (lib.optionalAttrs nativeComp {
+> +let
+> +  libGccJitLibraryPaths = [
+> +    "${lib.getLib libgccjit}/lib/gcc"
+> +    "${lib.getLib stdenv.cc.libc}/lib"
+> +  ] ++ lib.optionals (stdenv.cc?cc.libgcc) [
+> +    "${lib.getLib stdenv.cc.cc.libgcc}/lib"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1920
+Sounds good. Let's keep it here.
