@@ -1,27 +1,29 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torchvision: fix #217878; migrate to cudaPackages
-Date: Thu, 09 Mar 2023 23:25:52 +0000
-Message-ID: <218035.rc1131746620@nixpkgs.nixlore.dev>
-In-Reply-To: <218035.rc1131729890@nixpkgs.nixlore.dev>
-References: <218035@nixpkgs.nixlore.dev> <218035.rc1131729890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/gitea: add nginx configuration
+Date: Thu, 09 Mar 2023 23:56:57 +0000
+Message-ID: <218020.rc1131773887@nixpkgs.nixlore.dev>
+In-Reply-To: <218020.patch.f39ed76034fc@nixpkgs.nixlore.dev>
+References: <218020@nixpkgs.nixlore.dev> <218020.patch.f39ed76034fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218035#discussion_r1131746620
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#discussion_r1131773887
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
-> @@ -33,25 +53,30 @@ in buildPythonPackage rec {
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -454,6 +471,38 @@ in
 > [...]
-> +    export TORCHVISION_LIBRARY="${libjpeg_turbo}/lib/"
-> +  ''
-> +  # NOTE: We essentially override the compilers provided by stdenv because we don't have a hook
-> +  #   for cudaPackages to swap in compilers supported by NVCC.
-> +  + lib.optionalString cudaSupport ''
-> +    export CC=${cudatoolkit.cc}/bin/cc
-> +    export CXX=${cudatoolkit.cc}/bin/c++
-> +    export CUDAHOSTCXX=${cudatoolkit.cc}/bin/c++
+> +          extraConfig = ''
+> +            default_type "image";
+> +          '' + nginxCommonHeaders;
+> +        };
+> +
+> +        locations."^~ ${cfg.settings.server.STATIC_URL_PREFIX}/assets/" = {
+> +          alias = "${cfg.package.data}/public/";
+> +          tryFiles = "$uri =404";
 
-Fixed in https://github.com/NixOS/nixpkgs/pull/220399, can't believe I forgot to remove it in this PR.
+I thought about it a few days, and I really do not see that much value in letting nginx serve static files directly.
+As mentioned in https://github.com/NixOS/nixpkgs/pull/218020#discussion_r1125776470, even big instances don't seem to enable this feature.
+And in the context of nixpkgs, it just makes this config unnecessarily complex.
