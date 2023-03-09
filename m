@@ -1,40 +1,61 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hydrasect: init at unstable-2022-05-30
-Date: Thu, 09 Mar 2023 20:02:02 +0000
-Message-ID: <220380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hydrasect: init at unstable-2022-05-30
+Date: Thu, 09 Mar 2023 20:02:03 +0000
+Message-ID: <220380.patch.2ecef96bf4d8@nixpkgs.nixlore.dev>
+In-Reply-To: <220380@nixpkgs.nixlore.dev>
+References: <220380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220380/commits/2ecef96bf4d869fd91154d7beba1c3afcbff572e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Just trying it out.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220380
-base-commit: bea389de37abfab60ccb212caaaa6e428be5403b
+ pkgs/by-name/hy/hydrasect/package.nix | 36 +++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/hy/hydrasect/package.nix
+
+diff --git a/pkgs/by-name/hy/hydrasect/package.nix b/pkgs/by-name/hy/hydrasect/package.nix
+new file mode 100644
+index 000000000000..081557ca3af4
+--- /dev/null
++++ b/pkgs/by-name/hy/hydrasect/package.nix
+@@ -0,0 +1,36 @@
++{ stdenv
++, lib
++, fetchgit
++, meson
++, ninja
++, rustc
++, unstableGitUpdater
++}:
++
++stdenv.mkDerivation {
++  pname = "hydrasect";
++  version = "unstable-2022-05-30";
++
++  src = fetchgit {
++    url = "https://git.qyliss.net/hydrasect.git";
++    rev = "e8ac7c351122f1a8fc3dbf0cd4805cf2e83d14da";
++    hash = "sha256-A1FJGaFGm4Dw28gscOa5fY8Zumjg/0lUe0wul7bmpmw=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    rustc
++  ];
++
++  doCheck = true;
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = with lib; {
++    description = "Bisect nix builds";
++    homepage = "https://git.qyliss.net/hydrasect/about/";
++    license = licenses.eupl12;
++    maintainers = with maintainers; [ ];
++  };
++}
