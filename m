@@ -1,31 +1,40 @@
-From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpdf: 11.2.0 -> 11.3.0
-Date: Thu, 09 Mar 2023 05:46:30 +0000
-Message-ID: <220175.c1461324235@nixpkgs.nixlore.dev>
-In-Reply-To: <220175@nixpkgs.nixlore.dev>
-References: <220175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gladtex: init at unstable-2023-01-22
+Date: Thu, 09 Mar 2023 05:47:50 +0000
+Message-ID: <220276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220175#issuecomment-1461324235
-X-GitHub-Login: GabrielDougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220276
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got this compilation error while building the PR:
+###### Description of changes
 
-```
-error: builder for '/nix/store/80hxh6z7s6yrc2ckdhh4i3ryzi8jn7yr-pdfmixtool-1.1.drv' failed with exit code 2;
-       last 10 log lines:
-       >       |                           ^~~~~~~~~~~
-       > /nix/store/aiaq7wyr90hba0fdy6zcm22s6zp37cjg-qpdf-11.3.0/include/qpdf/QPDFWriter.hh:559:30: error: 'std::string_view' has not been declared
-       >   559 |     void writeStringQDF(std::string_view str);
-       >       |                              ^~~~~~~~~~~
-       > /nix/store/aiaq7wyr90hba0fdy6zcm22s6zp37cjg-qpdf-11.3.0/include/qpdf/QPDFWriter.hh:560:32: error: 'std::string_view' has not been declared
-       >   560 |     void writeStringNoQDF(std::string_view str);
-       >       |                                ^~~~~~~~~~~
-       > make[2]: *** [CMakeFiles/pdfmixtool.dir/build.make:319: CMakeFiles/pdfmixtool.dir/src/mainwindow.cpp.o] Error 1
-       > make[1]: *** [CMakeFiles/Makefile2:84: CMakeFiles/pdfmixtool.dir/all] Error 2
-       > make: *** [Makefile:136: all] Error 2
-       For full logs, run 'nix log /nix/store/80hxh6z7s6yrc2ckdhh4i3ryzi8jn7yr-pdfmixtool-1.1.drv'.
-```
+[GladTeX](https://github.com/humenda/GladTeX) is an HTML post-processor used mostly in conjunction with Pandoc to generate static SVG images for LaTeX formulas (see https://pandoc.org/MANUAL.html#math-rendering-in-html).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220276
+base-commit: f94a71f899b26311b439c9efc25f915745b50a8c
