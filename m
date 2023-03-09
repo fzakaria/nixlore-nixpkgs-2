@@ -1,43 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goverview: init at 1.0.1
-Date: Thu, 09 Mar 2023 18:33:57 +0000
-Message-ID: <220371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goverview: init at 1.0.1
+Date: Thu, 09 Mar 2023 18:33:58 +0000
+Message-ID: <220371.patch.840345f0c1f1@nixpkgs.nixlore.dev>
+In-Reply-To: <220371@nixpkgs.nixlore.dev>
+References: <220371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220371/commits/840345f0c1f18836081cb4196be8cda8dbdde0fd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Tool to get an overview of the list of URLs
-
-https://github.com/j3ssie/goverview
-
-Related to #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220371
-base-commit: b4dc5aed645477d22a0e392c3eccd1bce139d15f
+ pkgs/tools/security/goverview/default.nix | 34 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/tools/security/goverview/default.nix
+
+diff --git a/pkgs/tools/security/goverview/default.nix b/pkgs/tools/security/goverview/default.nix
+new file mode 100644
+index 000000000000..77f46526d95d
+--- /dev/null
++++ b/pkgs/tools/security/goverview/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "goverview";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "j3ssie";
++    repo = "goverview";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-IgvpMuDwMK9IdPs1IRbPbpgr7xZuDX3boVT5d7Lb+3w=";
++  };
++
++  vendorHash = "sha256-i/m2s9e8PDfGmguNihynVI3Y7nAXC4weoWFXOwUVDSE=";
++
++  ldflags = [
++    "-w"
++    "-s"
++  ];
++
++  # Tests require network access
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Tool to get an overview of the list of URLs";
++    homepage = "https://github.com/j3ssie/goverview";
++    changelog = "https://github.com/j3ssie/goverview/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7df5f2a10c4c..e532d3bb92e1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26606,6 +26606,8 @@ with pkgs;
+ 
+   govendor = callPackage ../development/tools/govendor { };
+ 
++  goverview = callPackage ../tools/security/goverview { };
++
+   go-tools = callPackage ../development/tools/go-tools { };
+ 
+   gotest = callPackage ../development/tools/gotest { };
