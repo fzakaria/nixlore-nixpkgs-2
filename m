@@ -1,31 +1,27 @@
-From: "Connor Baker" <connorbaker01@gmail.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] torchvision: no need to specify CUDAHOSTCXX
-Date: Thu, 09 Mar 2023 23:24:07 +0000
-Message-ID: <220399.patch.0549af80ecf1@nixpkgs.nixlore.dev>
-In-Reply-To: <220399@nixpkgs.nixlore.dev>
-References: <220399@nixpkgs.nixlore.dev>
+Subject: Re: rootcint not available
+Date: Thu, 09 Mar 2023 23:25:11 +0000
+Message-ID: <220160.c1462969848@nixpkgs.nixlore.dev>
+In-Reply-To: <220160@nixpkgs.nixlore.dev>
+References: <220160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220399/commits/0549af80ecf15c2d75e4163307c9a2de92c4bc83
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220160#issuecomment-1462969848
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CUDAHOSTCXX is defined for us in https://github.com/NixOS/nixpkgs/blob/a59944f1c11a5e1a6bd33cad379dae257d4bf40b/pkgs/development/compilers/cudatoolkit/redist/overrides.nix#L50
----
- pkgs/development/python-modules/torchvision/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Sorry, I'm wrong. It was another commit in the same PR that causes the issue.
 
-diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
-index a9c5defbe38e..8201d9c72b73 100644
---- a/pkgs/development/python-modules/torchvision/default.nix
-+++ b/pkgs/development/python-modules/torchvision/default.nix
-@@ -68,7 +68,6 @@ buildPythonPackage {
-   + lib.optionalString cudaSupport ''
-     export CC=${cudatoolkit.cc}/bin/cc
-     export CXX=${cudatoolkit.cc}/bin/c++
--    export CUDAHOSTCXX=${cudatoolkit.cc}/bin/c++
-     export TORCH_CUDA_ARCH_LIST="${gpuTargetString}"
-     export FORCE_CUDA=1
-   '';
+I deleted
+```
+    "-DCMAKE_INSTALL_BINDIR=bin"
+    "-DCMAKE_INSTALL_LIBDIR=lib"
+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
+```
+from `cmakeFlags`, thinking they had been default, but the default was always `"$out/{bin,lib,include}"`.
+
+Sorry for the trouble.
+
+@veprbl But what's the original purpose for us to set these? Won't they overlap with the flags added by the setup hook of CMake?
