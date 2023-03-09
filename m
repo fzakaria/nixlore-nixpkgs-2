@@ -1,47 +1,48 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "mxkrsv" <mxkrsv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg: fix configure errors on native armv7l-linux
-Date: Thu, 09 Mar 2023 11:21:45 +0000
-Message-ID: <220327.patch.d7867e8b8cc4@nixpkgs.nixlore.dev>
-In-Reply-To: <220327@nixpkgs.nixlore.dev>
-References: <220327@nixpkgs.nixlore.dev>
+Subject: DosBox fails to start
+Date: Thu, 09 Mar 2023 11:42:00 +0000
+Message-ID: <220328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220327/commits/d7867e8b8cc47c40998c6a26871fde1c4226a248
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220328
+X-GitHub-Login: mxkrsv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the following errors:
+### Describe the bug
+DosBox fails to start.
 
-ERROR: cuda requested, but not all dependencies are satisfied: ffnvcodec
-ERROR: cuvid requested, but not all dependencies are satisfied: ffnvcodec
-ERROR: nvenc requested, but not all dependencies are satisfied: ffnvcodec
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Try to start DosBox.
+2. See the error message:
+```
+<...>
+libEGL warning: MESA-LOADER: failed to open radeonsi: /nix/store/b13h86pg7lbf6vpc1vwzw6akmakyw1bs-gcc-11.3.0-lib/lib/libstdc++.so.6: version `GLIBCXX_3.4.30' not found (required by /nix/store/1a31x70as21dm8dbl25h1qqvy5if4qsi-llvm-15.0.7-lib/lib/libLLVM-15.so) (search paths /run/opengl-driver/lib/dri, suffix _dri)
+
+libEGL warning: MESA-LOADER: failed to open swrast: /nix/store/b13h86pg7lbf6vpc1vwzw6akmakyw1bs-gcc-11.3.0-lib/lib/libstdc++.so.6: version `GLIBCXX_3.4.30' not found (required by /nix/store/1a31x70as21dm8dbl25h1qqvy5if4qsi-llvm-15.0.7-lib/lib/libLLVM-15.so) (search paths /run/opengl-driver/lib/dri, suffix _dri)
+
+2023-03-09 14:34:38.586 | SDL: Could not initialize EGL
+<...>
+```
+### Expected behavior
+DosBox starts.
+
+### Notify maintainers
+
+@matthewbauer
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.2, NixOS, 23.05 (Stoat), 23.05.20230308.c90c402`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos-22.11, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/development/libraries/ffmpeg/generic.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 5b08f0379390..c1f9bbaddddd 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -34,7 +34,7 @@
- , withCaca ? withFullDeps # Textual display (ASCII art)
- , withCelt ? withFullDeps # CELT decoder
- , withCrystalhd ? withFullDeps
--, withCuda ? withFullDeps && (with stdenv; (!isDarwin && !isAarch64))
-+, withCuda ? withFullDeps && (with stdenv; (!isDarwin && !hostPlatform.isAarch))
- , withCudaLLVM ? withFullDeps
- , withDav1d ? withHeadlessDeps # AV1 decoder (focused on speed and correctness)
- , withDc1394 ? withFullDeps && !stdenv.isDarwin # IIDC-1394 grabbing (ieee 1394)
-@@ -57,8 +57,8 @@
- , withModplug ? withFullDeps && !stdenv.isDarwin # ModPlug support
- , withMp3lame ? withHeadlessDeps # LAME MP3 encoder
- , withMysofa ? withFullDeps # HRTF support via SOFAlizer
--, withNvdec ? withHeadlessDeps && !stdenv.isDarwin && stdenv.hostPlatform == stdenv.buildPlatform
--, withNvenc ? withHeadlessDeps && !stdenv.isDarwin && stdenv.hostPlatform == stdenv.buildPlatform
-+, withNvdec ? withHeadlessDeps && !stdenv.isDarwin && stdenv.hostPlatform == stdenv.buildPlatform && !stdenv.isAarch32
-+, withNvenc ? withHeadlessDeps && !stdenv.isDarwin && stdenv.hostPlatform == stdenv.buildPlatform && !stdenv.isAarch32
- , withOgg ? withHeadlessDeps # Ogg container used by vorbis & theora
- , withOpenal ? withFullDeps # OpenAL 1.1 capture support
- , withOpencl ? withFullDeps
+GitHub: https://github.com/NixOS/nixpkgs/issues/220328
