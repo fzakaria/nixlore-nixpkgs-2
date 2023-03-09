@@ -1,44 +1,63 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] fishPlugins: init multiple plugins
-Date: Thu, 09 Mar 2023 20:55:44 +0000
-Message-ID: <220384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] fishPlugins.fzf: init at unstable-2021-05-12
+Date: Thu, 09 Mar 2023 20:55:45 +0000
+Message-ID: <220384.patch.196e9745e3b7@nixpkgs.nixlore.dev>
+In-Reply-To: <220384@nixpkgs.nixlore.dev>
+References: <220384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220384/commits/196e9745e3b721fe79b5c4ede67c0c92e7076cba
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package some fish plugins I like to use.
-
-- https://github.com/jethrokuan/fzf
-- https://github.com/jorgebucaran/humantime.fish
-- https://github.com/jethrokuan/z
-- https://github.com/oh-my-fish/theme-bobthefish
-- https://github.com/Scrumplex/bobthefisher
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220384
-base-commit: e513c7a0485692852d0429c39bb733ca6fbc987a
+ pkgs/shells/fish/plugins/default.nix |  2 ++
+ pkgs/shells/fish/plugins/fzf.nix     | 23 +++++++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/shells/fish/plugins/fzf.nix
+
+diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
+index 9197c4907fdf..c9e107a477ed 100644
+--- a/pkgs/shells/fish/plugins/default.nix
++++ b/pkgs/shells/fish/plugins/default.nix
+@@ -22,6 +22,8 @@ lib.makeScope newScope (self: with self; {
+ 
+   forgit = callPackage ./forgit.nix { };
+ 
++  fzf = callPackage ./fzf.nix { };
++
+   fzf-fish = callPackage ./fzf-fish.nix { };
+ 
+   grc = callPackage ./grc.nix { };
+diff --git a/pkgs/shells/fish/plugins/fzf.nix b/pkgs/shells/fish/plugins/fzf.nix
+new file mode 100644
+index 000000000000..fa7e33da6a74
+--- /dev/null
++++ b/pkgs/shells/fish/plugins/fzf.nix
+@@ -0,0 +1,23 @@
++{ lib
++, buildFishPlugin
++, fetchFromGitHub
++,
++}:
++buildFishPlugin rec {
++  pname = "fzf";
++  version = "unstable-2021-05-12";
++
++  src = fetchFromGitHub {
++    owner = "jethrokuan";
++    repo = pname;
++    rev = "479fa67d7439b23095e01b64987ae79a91a4e283";
++    sha256 = "sha256-28QW/WTLckR4lEfHv6dSotwkAKpNJFCShxmKFGQQ1Ew=";
++  };
++
++  meta = with lib; {
++    description = "Ef-fish-ient fish keybindings for fzf";
++    homepage = "https://github.com/jethrokuan/fzf";
++    license = licenses.mit;
++    maintainers = with maintainers; [ Scrumplex ];
++  };
++}
