@@ -1,20 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Duplicate packaging for fish autopair
-Date: Thu, 09 Mar 2023 20:02:16 +0000
-Message-ID: <220381@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: magma
+Date: Thu, 09 Mar 2023 20:03:31 +0000
+Message-ID: <220357.c1462695978@nixpkgs.nixlore.dev>
+In-Reply-To: <220357@nixpkgs.nixlore.dev>
+References: <220357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220381
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220357#issuecomment-1462695978
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, there are two almost identical packages for [autopair.fish](https://github.com/jorgebucaran/autopair.fish) in nixpkgs.
-
-They were merged in #176884 #164762
-
-CC @kidonng @theHedgehog0
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/220381
+magma 2.6.2 I believe works but 2.7.1 fails.  I can try to bisect at some point if needed.
