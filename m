@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Pipewire 0.3.67 + big module cleanup
-Date: Thu, 09 Mar 2023 18:13:59 +0000
-Message-ID: <220332.rc1131420420@nixpkgs.nixlore.dev>
+Date: Thu, 09 Mar 2023 18:15:45 +0000
+Message-ID: <220332.rc1131422657@nixpkgs.nixlore.dev>
 In-Reply-To: <220332.rc1131012509@nixpkgs.nixlore.dev>
 References: <220332@nixpkgs.nixlore.dev> <220332.rc1131012509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220332#discussion_r1131420420
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220332#discussion_r1131422657
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- The `services.pipewire.config` options have been removed, as they have basically never worked correctly. All behavior defined by the default configuration can be overridden with drop-in files as necessary.
 
-You'd probably even want to announce it in the breaking changes thread.
+That entire page will need to be updated. It's on my list. I'll probably write up a post detailing the migration steps and post that in the thread.
