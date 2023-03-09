@@ -1,22 +1,32 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Pipewire 0.3.67 + big module cleanup
-Date: Thu, 09 Mar 2023 13:17:11 +0000
-Message-ID: <220332.rc1131016115@nixpkgs.nixlore.dev>
-In-Reply-To: <220332.rc1131012509@nixpkgs.nixlore.dev>
-References: <220332@nixpkgs.nixlore.dev> <220332.rc1131012509@nixpkgs.nixlore.dev>
+Subject: Re: Neovim plugins missing help docs
+Date: Thu, 09 Mar 2023 13:21:05 +0000
+Message-ID: <220199.c1462060003@nixpkgs.nixlore.dev>
+In-Reply-To: <220199@nixpkgs.nixlore.dev>
+References: <220199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220332#discussion_r1131016115
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220199#issuecomment-1462060003
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -144,6 +144,9 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - conntrack helper autodetection has been removed from kernels 6.0 and up upstream, and an assertion was added to ensure things don't silently stop working. Migrate your configuration to assign helpers explicitly or use an older LTS kernel branch as a temporary workaround.
->  
-> +- The `services.pipewire.config` options have been removed, as they have basically never worked correctly. All behavior defined by the default configuration can be overridden with drop-in files as necessary.
+doc is generated via the `vimGenDocHook` maybe it's missing from the close (should be though) or it doesn't work as expected. 
+Feel free to have a look, else I will have a look when I've time. I've noticed it too.
 
-I'm not sure how verbose we want to be here. The drop-in files go into `/etc/pipewire/<whatever>.conf.d` and there are multiple config files, so it's hard to explain without getting into a lot of detail. Also I kinda just hope no one is using this, because it does not work the way anyone would expect.
+Note to myself:  vim plugins depend on vim and neovim because of 
+ ```
+  toVimPlugin = drv:
+    drv.overrideAttrs(oldAttrs: {
+      # dont move the "doc" folder since vim expects it
+      forceShare = [ "man" "info" ];
+
+      nativeBuildInputs = oldAttrs.nativeBuildInputs or []
+      ++ lib.optionals (stdenv.hostPlatform == stdenv.buildPlatform) [
+        vimCommandCheckHook vimGenDocHook
+        # many neovim plugins keep using buildVimPlugin
+        neovimRequireCheckHook
+      ];
+```
+so maybe we should address that too
