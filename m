@@ -1,27 +1,15 @@
-From: "thomasdesr" <thomasdesr@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mutagen-compose: 0.16.5 -> 0.17.0
-Date: Wed, 08 Mar 2023 22:20:19 +0000
-Message-ID: <219554.rc1130130070@nixpkgs.nixlore.dev>
-In-Reply-To: <219554.rc1130108767@nixpkgs.nixlore.dev>
-References: <219554@nixpkgs.nixlore.dev> <219554.rc1130108767@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.mirage-kv:_3.0.1_=E2=86=92_4.0.1?=
+Date: Thu, 09 Mar 2023 06:22:28 +0000
+Message-ID: <219114.merged.1678342948@nixpkgs.nixlore.dev>
+In-Reply-To: <219114@nixpkgs.nixlore.dev>
+References: <219114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219554#discussion_r1130130070
-X-GitHub-Login: thomasdesr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219114
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/mutagen-compose/default.nix b/pkgs/tools/misc/mutagen-compose/default.nix
-> @@ -1,28 +1,37 @@
-> [...]
-> -  vendorHash = "sha256-EkLeB2zUJkKCWsJxMiYHSDgr0/8X24MT0Jp0nuYebds=";
-> +  vendorHash = "sha256-A4nLRzgkg8xbODlKyNRg04Qpwd8tUyG44M7zYw1p96U=";
->  
->    doCheck = false;
->  
->    subPackages = [ "cmd/mutagen-compose" ];
->  
-> +  tags = [ "mutagencompose" ] ++ lib.optional withSSPL "mutagensspl";
-
-Oh I can't read, I read this as for `mutagen` itself. Please ignore!
+Merged into master as 099dccddc9b02f23a8434e75f7c6480a9e554217.
