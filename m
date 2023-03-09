@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Pipewire 0.3.67 + big module cleanup
-Date: Thu, 09 Mar 2023 19:24:10 +0000
-Message-ID: <220332.c1462646047@nixpkgs.nixlore.dev>
-In-Reply-To: <220332@nixpkgs.nixlore.dev>
-References: <220332@nixpkgs.nixlore.dev>
+Subject: torch: add cudaCapabilities to passthru
+Date: Thu, 09 Mar 2023 19:24:22 +0000
+Message-ID: <220377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220332#issuecomment-1462646047
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220377
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+              From a brief look at the updated cuda section in the manual, it would be logical to take `cudaCapabilities` as an argument, rather than the compiled string. And to expose that in `python3Packages.torch` via `passthru`
 
-https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/19
+...which gets even further beyond the scope, so let's skip it
+
+_Originally posted by @SomeoneSerge in https://github.com/NixOS/nixpkgs/pull/218035#discussion_r1118126938_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/220377
