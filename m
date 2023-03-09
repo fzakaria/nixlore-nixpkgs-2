@@ -1,15 +1,23 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 3.10 closure contains incompatible versions of CUDA and g++, causing build failures
-Date: Thu, 09 Mar 2023 19:36:05 +0000
-Message-ID: <217878.c1462664170@nixpkgs.nixlore.dev>
-In-Reply-To: <217878@nixpkgs.nixlore.dev>
-References: <217878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmbim: support cross
+Date: Thu, 09 Mar 2023 20:13:23 +0000
+Message-ID: <217701.rc1131540700@nixpkgs.nixlore.dev>
+In-Reply-To: <217701.rc1114741837@nixpkgs.nixlore.dev>
+References: <217701@nixpkgs.nixlore.dev> <217701.rc1114741837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217878#issuecomment-1462664170
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217701#discussion_r1131540700
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be fixed when https://github.com/NixOS/nixpkgs/pull/218035 is merged.
+> diff --git a/pkgs/development/libraries/libmbim/default.nix b/pkgs/development/libraries/libmbim/default.nix
+> @@ -29,9 +30,12 @@ stdenv.mkDerivation rec {
+>  
+>    mesonFlags = [
+>      "-Dudevdir=${placeholder "out"}/lib/udev"
+> -    (lib.mesonBool "introspection" withIntrospection)
+> +    (lib.mesonBool "introspection" true)
+
+I removed the line, thanks.
