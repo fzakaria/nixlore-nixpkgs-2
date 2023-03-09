@@ -1,17 +1,26 @@
-From: "nshalman" <nshalman@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metal-cli: 0.13.0 -> 0.14.1
-Date: Thu, 09 Mar 2023 14:30:51 +0000
-Message-ID: <220291.r1332976406@nixpkgs.nixlore.dev>
-In-Reply-To: <220291@nixpkgs.nixlore.dev>
-References: <220291@nixpkgs.nixlore.dev>
+Subject: cudaFlags: should formatCapabilities depend on the order of elements of cudaCapabilities?
+Date: Thu, 09 Mar 2023 14:31:23 +0000
+Message-ID: <220344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220291#pullrequestreview-1332976406
-X-GitHub-Login: nshalman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220344
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the enhancement
 
-Reviewed-by: nshalman <nshalman@users.noreply.github.com>
+Per https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1119472034, a consensus on properties of `cudaFlags.formatCapabilities` should be reached -- namely, whether the output should be invariant with respect to the order of the elements of the `cudaCapabilities` argument. The age-old question: should order matter?
+
+### Additional context
+
+This is a followup from https://github.com/NixOS/nixpkgs/pull/218265.
+
+### Notify maintainers
+
+@NixOS/cuda-maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/220344
