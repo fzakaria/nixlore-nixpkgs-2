@@ -1,22 +1,27 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dooit: init at 1.0.1
-Date: Thu, 09 Mar 2023 13:48:06 +0000
-Message-ID: <219987.rc1131055557@nixpkgs.nixlore.dev>
-In-Reply-To: <219987.patch.9ee646eec758@nixpkgs.nixlore.dev>
-References: <219987@nixpkgs.nixlore.dev> <219987.patch.9ee646eec758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] woodpecker: module init
+Date: Thu, 09 Mar 2023 13:53:46 +0000
+Message-ID: <219906.rc1131062299@nixpkgs.nixlore.dev>
+In-Reply-To: <219906.rc1130329286@nixpkgs.nixlore.dev>
+References: <219906@nixpkgs.nixlore.dev> <219906.rc1130329286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219987#discussion_r1131055557
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219906#discussion_r1131062299
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10253,6 +10253,8 @@ with pkgs;
->  
->    kb = callPackage ../tools/misc/kb { };
->  
-> +  dooit = callPackage ../tools/misc/dooit { };
+> diff --git a/nixos/modules/services/continuous-integration/woodpecker/agent.nix b/nixos/modules/services/continuous-integration/woodpecker/agent.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +  config = lib.mkIf cfg.enable {
+> +    systemd.services = {
+> +      woodpecker-agent = {
+> +        description = "Woodpecker-Agent Service";
+> +        wantedBy = [ "multi-user.target" ];
+> +        after = [ "network-online.target" "podman.service" ];
+> +        wants = [ "network-online.target" "podman.service" ];
+> +        serviceConfig = {
 
-This file should be alphabetically ordered.
+Thats exactly why I deleted DynamicUser. Thanks for the hint with SupplementaryGroups that works with DynamicUser.
