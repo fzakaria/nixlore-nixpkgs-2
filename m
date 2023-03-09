@@ -1,19 +1,19 @@
-From: "nullishamy" <nullishamy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grapejuice can be broken by new wine versions
-Date: Thu, 09 Mar 2023 18:36:00 +0000
-Message-ID: <220062.c1462576702@nixpkgs.nixlore.dev>
-In-Reply-To: <220062@nixpkgs.nixlore.dev>
-References: <220062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goverview: init at 1.0.1
+Date: Thu, 09 Mar 2023 18:46:03 +0000
+Message-ID: <220371.c1462588867@nixpkgs.nixlore.dev>
+In-Reply-To: <220371@nixpkgs.nixlore.dev>
+References: <220371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220062#issuecomment-1462576702
-X-GitHub-Login: nullishamy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220371#issuecomment-1462588867
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> you tagged the wrong helium btw 
+Result of `nixpkgs-review pr 220371` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I figured haha. Couldn't determine who it was supposed to be lol.
+  1 package built:
 
-As for the substitution, I'm not sure why it wouldn't update for newer wine builds? Seems kinda weird..
+- goverview
