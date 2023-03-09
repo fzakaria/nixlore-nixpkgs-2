@@ -1,19 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "x418" <x418@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustc: 1.67.1 -> 1.68.1
-Date: Thu, 09 Mar 2023 19:05:30 +0000
-Message-ID: <220373.r1333563168@nixpkgs.nixlore.dev>
-In-Reply-To: <220373@nixpkgs.nixlore.dev>
-References: <220373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] AusweisApp2: 1.26.2 -> 1.26.3
+Date: Thu, 09 Mar 2023 19:10:40 +0000
+Message-ID: <220368.c1462627904@nixpkgs.nixlore.dev>
+In-Reply-To: <220368@nixpkgs.nixlore.dev>
+References: <220368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220373#pullrequestreview-1333563168
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220368#issuecomment-1462627904
+X-GitHub-Login: x418
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Some hashes would probably need to be updated, see https://github.com/NixOS/nixpkgs/pull/217084
-
-> [Cargo will introduce a change that will break our FODs for packages that use Git dependencies.](https://github.com/rust-lang/cargo/pull/11414)
+`nixpkgs-review pr 220368` was successful & tested the App on x86_64--linux. LGTM
