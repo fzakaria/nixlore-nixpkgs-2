@@ -1,30 +1,19 @@
 From: "software-artificer" <software-artificer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Systemd optional deps
-Date: Thu, 09 Mar 2023 04:47:41 +0000
-Message-ID: <217249.rc1130427002@nixpkgs.nixlore.dev>
-In-Reply-To: <217249.rc1112704640@nixpkgs.nixlore.dev>
-References: <217249@nixpkgs.nixlore.dev> <217249.rc1112704640@nixpkgs.nixlore.dev>
+Date: Thu, 09 Mar 2023 05:51:48 +0000
+Message-ID: <217249.c1461327776@nixpkgs.nixlore.dev>
+In-Reply-To: <217249@nixpkgs.nixlore.dev>
+References: <217249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217249#discussion_r1130427002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217249#issuecomment-1461327776
 X-GitHub-Login: software-artificer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26722,13 +26727,17 @@ with pkgs;
->    };
->    systemdStage1 = systemdMinimal.override {
->      pname = "systemd-stage-1";
-> +    withAcl = true;
->      withCryptsetup = true;
->      withFido2 = true;
-> +    withKmod = true;
-> +    withPam = true;
-
-Thanks @ElvishJerricco!
-
-If we aren't using PAM this early, I am happy to drop it and re-test relevant things.
-
-ACL I think is needed. I am not deeply familiar with NixOS yet (I have just recently started playing around with it), but a lot of modern system use ACL to allow access to `/dev/dri/` device nodes, and that's something Plymouth for example takes advantage of IIRC.
+#### Testing with `withPam = false` in `systemdStage1`
+- [[root@nixos:~/nixpkgs]# nix-build -A nixosTests.installer-systemd-stage-1.simple](https://github.com/filakhtov/test-proof-artifacts/blob/bd2dd505ee2301148289c8d4383e1c661b152a19/gh/nixos/nixpkgs/217249/withoutPam/installer-systemd-stage-1.simple.log)
+- [[root@nixos:~/nixpkgs]# nix-build -A nixosTests.initrdNetwork](https://github.com/filakhtov/test-proof-artifacts/blob/bd2dd505ee2301148289c8d4383e1c661b152a19/gh/nixos/nixpkgs/217249/withoutPam/initrdNetwork.log)
+- [[root@nixos:~/nixpkgs]# nix-build -A nixosTests.initrd-network-ssh](https://github.com/filakhtov/test-proof-artifacts/blob/bd2dd505ee2301148289c8d4383e1c661b152a19/gh/nixos/nixpkgs/217249/withoutPam/initrd-network-ssh.log)
+- [[root@nixos:~/nixpkgs]# nix-build -A nixosTests.installer-systemd-stage-1.simpleSpecialised](https://github.com/filakhtov/test-proof-artifacts/blob/bd2dd505ee2301148289c8d4383e1c661b152a19/gh/nixos/nixpkgs/217249/withoutPam/installer-systemd-stage-1.simpleSpecialised.log)
