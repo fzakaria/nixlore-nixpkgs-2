@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update lunik1's gpg key
-Date: Thu, 09 Mar 2023 13:14:25 +0000
-Message-ID: <218260.merged.1678367665@nixpkgs.nixlore.dev>
-In-Reply-To: <218260@nixpkgs.nixlore.dev>
-References: <218260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
+Date: Thu, 09 Mar 2023 14:33:02 +0000
+Message-ID: <218265.c1462164851@nixpkgs.nixlore.dev>
+In-Reply-To: <218265@nixpkgs.nixlore.dev>
+References: <218265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218260
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#issuecomment-1462164851
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48e4e2a15d74663fa369cd1d2b22de81a4a0b860.
+Thank you @samuela for the summary! I made issues to track those followups:
+
+- #220341
+- #220340
+- #220343
+- #220344
