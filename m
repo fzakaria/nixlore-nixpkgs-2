@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: add defaultMimeTypes option
-Date: Tue, 07 Mar 2023 17:12:18 +0000
-Message-ID: <209184.merged.1678209138@nixpkgs.nixlore.dev>
-In-Reply-To: <209184@nixpkgs.nixlore.dev>
-References: <209184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notesnook: init at 2.5.7
+Date: Thu, 09 Mar 2023 19:20:18 +0000
+Message-ID: <209203.c1462641265@nixpkgs.nixlore.dev>
+In-Reply-To: <209203@nixpkgs.nixlore.dev>
+References: <209203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209184
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209203#issuecomment-1462641265
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03eb9f87d917bd62405baf0f3569bdf02d56a168.
+@thecodrr Have you had a chance to look at and do the same thing for https://github.com/thecodrr/node-html-parser? Thank you again!
