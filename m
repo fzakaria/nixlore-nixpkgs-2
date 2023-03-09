@@ -1,13 +1,13 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] woodpecker: module init
-Date: Thu, 09 Mar 2023 13:57:58 +0000
-Message-ID: <219906.rc1131067458@nixpkgs.nixlore.dev>
+Date: Thu, 09 Mar 2023 14:00:56 +0000
+Message-ID: <219906.rc1131071268@nixpkgs.nixlore.dev>
 In-Reply-To: <219906.rc1130329619@nixpkgs.nixlore.dev>
 References: <219906@nixpkgs.nixlore.dev> <219906.rc1130329619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219906#discussion_r1131067458
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219906#discussion_r1131071268
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        description = lib.mdDoc "woodpecker data directory.";
 > +      };
 
-So %S is allways equal to the StateDirectory location?
+it's equal to the directory systemd creates the `StateDirectory` in, yes. (normally that'll always be `/var/lib`)
