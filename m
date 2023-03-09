@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt5: inherit from __splicedPackages to fix cross
-Date: Thu, 09 Mar 2023 21:26:49 +0000
-Message-ID: <220374.merged.1678397209@nixpkgs.nixlore.dev>
-In-Reply-To: <220374@nixpkgs.nixlore.dev>
-References: <220374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fishPlugins: init multiple plugins
+Date: Thu, 09 Mar 2023 21:40:20 +0000
+Message-ID: <220384.c1462861765@nixpkgs.nixlore.dev>
+In-Reply-To: <220384@nixpkgs.nixlore.dev>
+References: <220384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220374
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220384#issuecomment-1462861765
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eec92afc64c739a2a65955d5f2eebc1bfd65fe44.
+> Do you mind adding `bobthefish` (https://github.com/oh-my-fish/theme-bobthefish) ?
+
+Hmm. While I use my personal fork of bobthefish instead, I guess I could package it and maybe also my fork here?
