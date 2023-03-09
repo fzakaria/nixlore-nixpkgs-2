@@ -1,17 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_signal-desktop:_6.5.1_->_6.6.0,_signal-desktop-?= =?utf-8?q?beta:_6.6.0-beta.1_->_=E2=80=A6?=
-Date: Thu, 09 Mar 2023 21:57:37 +0000
-Message-ID: <217292.c1462880192@nixpkgs.nixlore.dev>
-In-Reply-To: <217292@nixpkgs.nixlore.dev>
-References: <217292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.4.5.62; carla: 2.5.1 -> 2.5.3
+Date: Thu, 09 Mar 2023 23:30:20 +0000
+Message-ID: <217424.r1333967097@nixpkgs.nixlore.dev>
+In-Reply-To: <217424@nixpkgs.nixlore.dev>
+References: <217424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217292#issuecomment-1462880192
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217424#pullrequestreview-1333967097
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like ofborg doesn't ping anyone for signal-desktop? I don't know if this is rare, or always happens for this package, but probably a good idea to ping manually for signal-desktop updates. Based on `meta` that'd be:
+Approved.
 
-@mic92 @equirosa @urandom, please review
+Reviewed-by: fogti <fogti@users.noreply.github.com>
