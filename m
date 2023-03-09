@@ -1,57 +1,41 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.jupyter-book: 0.14.0 -> 0.15.0
-Date: Thu, 09 Mar 2023 02:03:33 +0000
-Message-ID: <220254.patch.f6546a765593@nixpkgs.nixlore.dev>
-In-Reply-To: <220254@nixpkgs.nixlore.dev>
-References: <220254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.fritzconnection: 1.11.0 -> 1.12.0
+Date: Thu, 09 Mar 2023 02:07:30 +0000
+Message-ID: <220255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220254/commits/f6546a76559371bd690c30e4c4db8f898704ac31
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220255
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/executablebooks/jupyter-book/releases/tag/v0.15.0
----
- pkgs/development/python-modules/jupyter-book/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
+Diff: https://github.com/kbr/fritzconnection/compare/refs/tags/1.11.0...1.12.0
 
-diff --git a/pkgs/development/python-modules/jupyter-book/default.nix b/pkgs/development/python-modules/jupyter-book/default.nix
-index 12c4e08c9ae1..6cee08d86713 100644
---- a/pkgs/development/python-modules/jupyter-book/default.nix
-+++ b/pkgs/development/python-modules/jupyter-book/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage rec {
-   pname = "jupyter-book";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   format = "flit";
- 
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-BxrVrOsCqFRmx16l6YdkJplwdnU2XhRFMHd5DGy+dqE=";
-+    sha256 = "sha256-eUw3zC+6kx/OQvMhzkG6R3b2ricX0kvC+fCBD4mkEuo=";
-   };
- 
-   nativeBuildInputs = [
-@@ -65,7 +65,6 @@ buildPythonPackage rec {
- 
-   pythonRelaxDeps = [
-     "docutils"
--    "sphinx-book-theme"
-   ];
- 
-   pythonImportsCheck = [
-@@ -75,6 +74,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Build a book with Jupyter Notebooks and Sphinx";
-     homepage = "https://jupyterbook.org/";
-+    changelog = "https://github.com/executablebooks/jupyter-book/blob/v${version}/CHANGELOG.md";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ marsam ];
-   };
+Changelog: https://fritzconnection.readthedocs.io/en/1.12.0/sources/version_history.html
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220255
+base-commit: 0b8b26abb6a56347fa9d097aaf54f172de899fad
