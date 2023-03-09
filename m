@@ -1,40 +1,51 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/customization.nix: makeScope: add pseudo-type and example
-Date: Thu, 09 Mar 2023 06:01:36 +0000
-Message-ID: <220279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/customization.nix: makeScope: add pseudo-type and example
+Date: Thu, 09 Mar 2023 06:01:37 +0000
+Message-ID: <220279.patch.aed43f8f7a40@nixpkgs.nixlore.dev>
+In-Reply-To: <220279@nixpkgs.nixlore.dev>
+References: <220279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220279/commits/aed43f8f7a40d55cff3bbff5583f4bc6bb71253a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I couldn't find any good examples of creating a totally fresh scope (one that doesn't somehow extend some instance of nixpkgs) and had to puzzle this out on my own.  An example of that, and pseudo-"types" expected by makeScope, would have helped.  So let's add those.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I couldn't find any good examples of creating a totally fresh scope
+(one that doesn't somehow extend some instance of nixpkgs) and had
+to puzzle this out on my own.  An example of that, and
+pseudo-"types" expected by makeScope, would have helped.  So let's
+add those.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220279
-base-commit: a71e45961e88c8a6dde6287fa1e061f30f8c2fb7
+ lib/customisation.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index cb3a4b561151..664a53a92939 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -270,7 +270,22 @@ rec {
+      called with the overridden packages. The package sets may be
+      hierarchical: the packages in the set are called with the scope
+      provided by `newScope` and the set provides a `newScope` attribute
+-     which can form the parent scope for later package sets. */
++     which can form the parent scope for later package sets.
++
++     Type: CallPackageFunction ->                           # newScope
++           (CallPackageFunction -> CallPackageFunction) ->  # f
++           PackageSet                                       # result
++       where
++         CallPackageFunction = PackageDef -> PackageArgs -> Derivation
++         PackageDef = File | Derivation | (PackageArgs -> Derivation)
++         PackageSet = AttrSet of Derivation
++
++     Example of how to create a completely fresh scope:
++
++     lib.makeScope lib.callPackageWith (self: {
++       hello = self.callPackage <nixpkgs/pkgs/applications/misc/hello> { };
++     })
++  */
+   makeScope = newScope: f:
+     let self = f self // {
+           newScope = scope: newScope (self // scope);
