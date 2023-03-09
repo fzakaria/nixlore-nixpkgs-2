@@ -1,36 +1,48 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_6/6]_terraform-providers.tencentcloud:_1.79.13_=E2=86=92?= =?utf-8?q?_1.79.14?=
-Date: Thu, 09 Mar 2023 03:26:57 +0000
-Message-ID: <220262.patch.705b935fc8a3@nixpkgs.nixlore.dev>
-In-Reply-To: <220262@nixpkgs.nixlore.dev>
-References: <220262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/grub: Fixes to allow flicker-free boot, themes and bug fixes
+Date: Thu, 09 Mar 2023 03:33:02 +0000
+Message-ID: <220263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220262/commits/705b935fc8a3a3a4e26656b3b8f531ee9fd83ed0
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220263
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 29fdaf5a8d4a..1e581113fe29 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1099,11 +1099,11 @@
-     "vendorHash": "sha256-tltQNtTsPoT5CTrKM7vLDVkmmW2FTd6MBubfXZveGxI="
-   },
-   "tencentcloud": {
--    "hash": "sha256-91efifPY9ErjqtNPzm3+XSy1Jy+eQs2znxYzez74J/0=",
-+    "hash": "sha256-+VzUyIDQcDyoMVH113cMd6jCUIsAIw/Ir1wM+/YIefM=",
-     "homepage": "https://registry.terraform.io/providers/tencentcloudstack/tencentcloud",
-     "owner": "tencentcloudstack",
-     "repo": "terraform-provider-tencentcloud",
--    "rev": "v1.79.13",
-+    "rev": "v1.79.14",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+I can split in further PRs if the changes are judged to warrant further evaluation. The four changes are independent, but were developed when working on flicker-free boot in my personal config. They are not intrinsically linked, but write out a story.
+
+**Always install with bootloader id** fixes an oversight where choosing not to touch EFI variables, but not installing as removable, wouldn't install to the distro-owned path in the ESP. This is problematic if you're including additional components in your boot chain, as it means the binary for GRUB may be installed at a different location depending on an unrelated option. Registering GRUB to the EFI boot order shouldn't change where we install it.
+
+**Fix extraFiles in subdirectories** ensures that files in subdirectories passed to `extraFiles` gets installed. With this, it's possible to add some other component to the ESP, for example `rEFInd` could be copied for problematic systems, or other fun shenanigans like using [HackBGRT](https://github.com/samueldr/HackBGRT) to change the vendor logo used during boot. This change makes it work just like it does with `systemd-boot`.
+
+**Add support for timeoutStyle** allows configuring a GRUB option, making it possible to hide it during boot. Though it looks like `countdown` would be nice, it is not. It will always show a text-mode countdown. Boooh. `hidden` completely hides it, it can be shown with ESC, F4 or by holding shift (as documented upstream). Hidden [with other patches](https://github.com/NixOS/nixpkgs/pull/220261) allows for flicker-free boot.
+
+Finally, **Insert required image modules for themes** ensures that any modules needed for the theme are copied over. Without this, the example config for the `theme` option (`pkgs.nixos-grub2-theme`) wouldn't work.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220263
+base-commit: d34767b6ee079afe4ce5fa8dd8d16e80dd92bb0b
