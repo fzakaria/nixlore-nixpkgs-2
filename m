@@ -1,27 +1,27 @@
 From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] woodpecker: module init
-Date: Thu, 09 Mar 2023 14:12:48 +0000
-Message-ID: <219906.rc1131085869@nixpkgs.nixlore.dev>
-In-Reply-To: <219906.rc1130329286@nixpkgs.nixlore.dev>
-References: <219906@nixpkgs.nixlore.dev> <219906.rc1130329286@nixpkgs.nixlore.dev>
+Date: Thu, 09 Mar 2023 14:13:34 +0000
+Message-ID: <219906.rc1131086917@nixpkgs.nixlore.dev>
+In-Reply-To: <219906.rc1130329619@nixpkgs.nixlore.dev>
+References: <219906@nixpkgs.nixlore.dev> <219906.rc1130329619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219906#discussion_r1131085869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219906#discussion_r1131086917
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/woodpecker/agent.nix b/nixos/modules/services/continuous-integration/woodpecker/agent.nix
-> @@ -0,0 +1,88 @@
+> diff --git a/nixos/modules/services/continuous-integration/woodpecker/server.nix b/nixos/modules/services/continuous-integration/woodpecker/server.nix
+> @@ -0,0 +1,104 @@
 > [...]
-> +  config = lib.mkIf cfg.enable {
-> +    systemd.services = {
-> +      woodpecker-agent = {
-> +        description = "Woodpecker-Agent Service";
-> +        wantedBy = [ "multi-user.target" ];
-> +        after = [ "network-online.target" "podman.service" ];
-> +        wants = [ "network-online.target" "podman.service" ];
-> +        serviceConfig = {
+> +    services.woodpecker-server = {
+> +      enable = lib.mkEnableOption (lib.mdDoc "the Woodpecker-Server, a CI/CD application for automatic builds, deployments and tests");
+> +      package = lib.mkPackageOptionMD pkgs "woodpecker-server" { };
+> +      stateDir = lib.mkOption {
+> +        default = "/var/lib/woodpecker-server";
+> +        type = lib.types.str;
+> +        description = lib.mdDoc "woodpecker data directory.";
+> +      };
 
-would make sense if there's multiple possible backends. if we interpret your examples correctly woodpecker could also use runtimes on other hosts entirely? in that case we probably shouldn't add dependencies to local container runtime services.
+no, the `stateDir` option declaration. it's no longer used anywhere (that we can see with tired eyes)
