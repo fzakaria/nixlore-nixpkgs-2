@@ -1,31 +1,17 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zen-kernels: remove myself as maintainer
-Date: Thu, 09 Mar 2023 12:06:31 +0000
-Message-ID: <220330.patch.8bc659c5b73d@nixpkgs.nixlore.dev>
-In-Reply-To: <220330@nixpkgs.nixlore.dev>
-References: <220330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: 2.7.18.6 -> 3.10.10
+Date: Thu, 09 Mar 2023 12:13:08 +0000
+Message-ID: <220329.c1461928063@nixpkgs.nixlore.dev>
+In-Reply-To: <220329@nixpkgs.nixlore.dev>
+References: <220329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220330/commits/8bc659c5b73d3f160987ddee5f0db79d6238f354
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220329#issuecomment-1461928063
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> The more I think about it, the more I'm leaning towards removing the alias. Yes, it's a tiny bit more friction for new users, but it also prevents a lot of potential headaches.
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 597b76bb26c3..4a357fc1a09b 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -32,7 +32,7 @@ let
- 
-     extraMeta = {
-       branch = lib.versions.majorMinor version + "/master";
--      maintainers = with lib.maintainers; [ andresilva pedrohlc ];
-+      maintainers = with lib.maintainers; [ pedrohlc ];
-       description = "Built using the best configuration and kernel sources for desktop, multimedia, and gaming workloads." +
-         lib.optionalString isLqx " (Same as linux_zen but less aggressive release schedule)";
-     };
+Not opposed to removing it per se, but can you elaborate on the headaches you see? Maybe the question is whether we can expect users to read release notes if their python pkgs are changed during an upgrade to the next stable release?
