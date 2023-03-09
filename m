@@ -1,26 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cudaPackages.nccl: switch to autoAddOpenGLRunpathHook
-Date: Thu, 09 Mar 2023 14:17:39 +0000
-Message-ID: <220340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redmine: 4.2.9 -> 4.2.10
+Date: Thu, 09 Mar 2023 14:18:07 +0000
+Message-ID: <220326.c1462141882@nixpkgs.nixlore.dev>
+In-Reply-To: <220326@nixpkgs.nixlore.dev>
+References: <220326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220340
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220326#issuecomment-1462141882
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the enhancement
+It builds fine on aarch64-linux and the changelog only mentions minor changes.
 
-As proposed in https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1125238015, `nccl` should switch to `autoAddOpenGLRunpathHook` because invoking `addOpenGLRunpath` is manual and can easily cause breakages if files are missed.
-
-### Additional context
-
-This is a followup from https://github.com/NixOS/nixpkgs/pull/218265.
-
-### Notify maintainers
-
-@NixOS/cuda-maintainers
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/220340
+How can I test this?
