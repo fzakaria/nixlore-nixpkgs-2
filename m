@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] woodpecker: module init
-Date: Thu, 09 Mar 2023 14:11:08 +0000
-Message-ID: <219906.rc1131083729@nixpkgs.nixlore.dev>
+Date: Thu, 09 Mar 2023 14:12:36 +0000
+Message-ID: <219906.rc1131085622@nixpkgs.nixlore.dev>
 In-Reply-To: <219906.rc1130329619@nixpkgs.nixlore.dev>
 References: <219906@nixpkgs.nixlore.dev> <219906.rc1130329619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219906#discussion_r1131083729
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219906#discussion_r1131085622
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        description = lib.mdDoc "woodpecker data directory.";
 > +      };
 
-this option can now go away completely too.
+You mean the StateDirecotry option? So ``` - StateDirectory = "woodpecker-server";```
