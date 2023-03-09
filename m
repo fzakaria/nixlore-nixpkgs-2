@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "benwbooth" <benwbooth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Thu, 09 Mar 2023 11:32:41 +0000
-Message-ID: <209870.rc1130862974@nixpkgs.nixlore.dev>
-In-Reply-To: <209870.rc1130635982@nixpkgs.nixlore.dev>
-References: <209870@nixpkgs.nixlore.dev> <209870.rc1130635982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlens: init at 6.4.5
+Date: Thu, 09 Mar 2023 15:20:12 +0000
+Message-ID: <209778.c1462237415@nixpkgs.nixlore.dev>
+In-Reply-To: <209778@nixpkgs.nixlore.dev>
+References: <209778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#discussion_r1130862974
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209778#issuecomment-1462237415
+X-GitHub-Login: benwbooth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -319,14 +319,19 @@ stdenv.mkDerivation {
-> [...]
->  
->        # Pull in 'cc.out' target to get 'libstdc++fs.a'. It should be in
->        # 'cc.lib'. But it's a gcc package bug.
->        # TODO(trofi): remove once gcc is fixed to move libraries to .lib output.
->        echo "-L${gccForLibs}/${optionalString (targetPlatform != hostPlatform) "/${targetPlatform.config}"}/lib" >> $out/nix-support/cc-ldflags
->      ''
-> +    # this ensures that when clang passes -lgcc_s to lld (as it does
-> +    # when building e.g. firefox), lld is able to find libgcc_s.so
-
-Hrm, dropping the symlinks and using `-L${gccForLibs.libgcc}/lib` doesn't work, but the reasons are not yet clear.  I will investigate this tomorrow.
+@SebTM I squashed the commits. Thanks!
