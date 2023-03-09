@@ -1,28 +1,29 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cudaPackages.backendStdenv: mismatch with stdenv causes libstdc++ errors
-Date: Thu, 09 Mar 2023 14:23:03 +0000
-Message-ID: <220341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redmine: 4.2.9 -> 4.2.10
+Date: Thu, 09 Mar 2023 14:23:58 +0000
+Message-ID: <220326.c1462150588@nixpkgs.nixlore.dev>
+In-Reply-To: <220326@nixpkgs.nixlore.dev>
+References: <220326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220341
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220326#issuecomment-1462150588
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> It builds fine on aarch64-linux and the changelog only mentions minor changes.
 
-Per https://github.com/NixOS/nixpkgs/pull/218265#issuecomment-1456134843, when using CUDA-enabled `scipy` it is possible to run into `libstdc++.so.6: version 'GLIBCXX_3.4.30' not found` errors.
+From the changelog:
 
-Historically the fix for this problem has been to ensure the derivations of CUDA-enabled packages use a compiler compatible with the version of NVCC being used, instead of the default compiler provided by `stdenv`.
+```
+[Security]
+* Defect #38063: Avoid double-render error with ApplicationController#find_optional_project
+* Defect #38070: Role#permission_tracker? and related does not consider whether the base permission is (still) set
+* Defect #38133: Update Nokogiri to fix several security issues
+* Defect #38297: Insufficient permission checks when adding attachments to issues
+```
 
-### Additional context
+> How can I test this?
 
-This is a followup from https://github.com/NixOS/nixpkgs/pull/218265.
-
-### Notify maintainers
-
-@NixOS/cuda-maintainers
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/220341
+`service.redmine.enable = true` and configure database settings. There are also tests which set up a Redmine host and test basic functionality.
