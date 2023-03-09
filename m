@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jenkins-job-builder: 4.1.0 -> 4.3.0
-Date: Thu, 09 Mar 2023 22:41:31 +0000
-Message-ID: <220396.patch.71824bbf9d46@nixpkgs.nixlore.dev>
-In-Reply-To: <220396@nixpkgs.nixlore.dev>
-References: <220396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 110.0.5481.177 -> 111.0.5563.65
+Date: Thu, 09 Mar 2023 22:41:53 +0000
+Message-ID: <220388.c1462926961@nixpkgs.nixlore.dev>
+In-Reply-To: <220388@nixpkgs.nixlore.dev>
+References: <220388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220396/commits/71824bbf9d46cec3d295b812af50255ef15142b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220388#issuecomment-1462926961
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jenkins-job-builder/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/python-modules/jenkins-job-builder/default.nix b/pkgs/development/python-modules/jenkins-job-builder/default.nix
-index 49b7dd44c603..e85ce0359516 100644
---- a/pkgs/development/python-modules/jenkins-job-builder/default.nix
-+++ b/pkgs/development/python-modules/jenkins-job-builder/default.nix
-@@ -9,11 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "jenkins-job-builder";
--  version = "4.1.0";
-+  version = "4.3.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-5jCltdomD4u5LZrYJFUHB/sLORXYuWoeJOalAci0+XQ=";
-+    sha256 = "sha256-pvka8TLMEclzJ2Iw4iLSiR1ioV3frzQStLu21+kSSHI=";
-   };
- 
-   postPatch = ''
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.11
+git worktree add -d .worktree/backport-220388-to-release-22.11 origin/release-22.11
+cd .worktree/backport-220388-to-release-22.11
+git checkout -b backport-220388-to-release-22.11
+ancref=$(git merge-base a01701dd67e85c483cb623ff15b58a7a1abcab68 175a86d3b654afcfb6d98598c3abca5f436f35fb)
+git cherry-pick -x $ancref..175a86d3b654afcfb6d98598c3abca5f436f35fb
+```
