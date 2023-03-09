@@ -1,27 +1,17 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive: fix kpathsea path expansion
-Date: Thu, 09 Mar 2023 22:22:53 +0000
-Message-ID: <220228.rc1131682638@nixpkgs.nixlore.dev>
-In-Reply-To: <220228.rc1131513544@nixpkgs.nixlore.dev>
-References: <220228@nixpkgs.nixlore.dev> <220228.rc1131513544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] magma: fix #220343 and separate CUDA build/run-time dependencies
+Date: Thu, 09 Mar 2023 22:27:23 +0000
+Message-ID: <220366.c1462914487@nixpkgs.nixlore.dev>
+In-Reply-To: <220366@nixpkgs.nixlore.dev>
+References: <220366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220228#discussion_r1131682638
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220366#issuecomment-1462914487
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-> @@ -30,6 +30,8 @@ let
->        for i in texk/kpathsea/mktex*; do
->          sed -i '/^mydir=/d' "$i"
->        done
-> +
-> +      sed -i '/^#define ST_NLINK_TRICK/d' texk/kpathsea/config.h
+@SomeoneSerge I *just* understood what you meant now when you asked whether setting `CUDAHOSTCXX` was still needed. You're right, it's not necessary since you're setting it here: https://github.com/NixOS/nixpkgs/blob/a59944f1c11a5e1a6bd33cad379dae257d4bf40b/pkgs/development/compilers/cudatoolkit/redist/overrides.nix#L50
 
-Added a comment.
-
-One of the main purposes of the luaotfload font database is that it allows finding fonts by font name, which generaly does not match the file name. So ls-R is not really a good match here.
-
-If I understand correctly, “normal” kpathsea path searching isn't affected by this trick. The subdirectory expansion is only performed when kpathsea does filesystem (i.e. not ls-R-database) searches. This doesn't really happen since all the path components containing references to the nix store in texmf.cnf are prefixed with `!!`,  disabling filesystem searching.
+Build fines without it, too: no more errors when trying to detect the CUDA version during CMake's configurePhase.
