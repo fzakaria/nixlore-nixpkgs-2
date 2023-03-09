@@ -1,46 +1,56 @@
-From: "jboynyc" <jboynyc@users.noreply.github.com>
+From: "John D. Boy" <2187261+jboynyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minimacy: 0.6.2 -> 0.6.4
-Date: Thu, 09 Mar 2023 12:51:08 +0000
-Message-ID: <220331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minimacy: 0.6.2 -> 0.6.4
+Date: Thu, 09 Mar 2023 12:51:09 +0000
+Message-ID: <220331.patch.9202661d5b0d@nixpkgs.nixlore.dev>
+In-Reply-To: <220331@nixpkgs.nixlore.dev>
+References: <220331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220331/commits/9202661d5b0dc3f8c42080b12f046314e1af808f
 X-GitHub-Login: jboynyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to latest release. Unfortunately there are only two upstream commits since the 0.6.2 release, and no release notes, making it hard to summarize changes.
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- minimacy
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220331
-base-commit: 031600bf1509cc9b8c87d3f204f4b7f78183c5be
+ pkgs/development/compilers/minimacy/default.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/minimacy/default.nix b/pkgs/development/compilers/minimacy/default.nix
+index e58b8ad498d6..557be6880e78 100644
+--- a/pkgs/development/compilers/minimacy/default.nix
++++ b/pkgs/development/compilers/minimacy/default.nix
+@@ -1,21 +1,28 @@
+-{ lib, stdenv, fetchFromGitHub, makeBinaryWrapper
+-, alsaLib, libX11, libXext, libGL, libGLU
++{ lib
++, stdenv
++, alsa-lib
++, fetchFromGitHub
++, libGL
++, libGLU
++, libX11
++, libXext
++, makeBinaryWrapper
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "minimacy";
+-  version = "0.6.2";
++  version = "0.6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "ambermind";
+     repo = pname;
+     rev =  version;
+-    sha256 = "i0Z1UKApX+elHmFgujwjiF7k6OmtFF37HJim464OMfU=";
++    hash = "sha256-qIK7QnXZ9FmfarMZaHktZCHhvR8cctyKVpFS8PeOpLs=";
+   };
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
+ 
+-  buildInputs = [ libGL libGLU ] ++ lib.optionals stdenv.isLinux [ alsaLib libX11 libXext ];
++  buildInputs = [ libGL libGLU ] ++ lib.optionals stdenv.isLinux [ alsa-lib libX11 libXext ];
+ 
+   enableParallelBuilding = true;
+ 
