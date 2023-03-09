@@ -1,22 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: meta.mainProgram missing
-Date: Thu, 09 Mar 2023 15:05:56 +0000
-Message-ID: <219567.c1462214641@nixpkgs.nixlore.dev>
-In-Reply-To: <219567@nixpkgs.nixlore.dev>
-References: <219567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.unrpa: specify passthru.optional-dependencies
+Date: Thu, 09 Mar 2023 15:18:26 +0000
+Message-ID: <219709.rc1131184019@nixpkgs.nixlore.dev>
+In-Reply-To: <219709.rc1125741718@nixpkgs.nixlore.dev>
+References: <219709@nixpkgs.nixlore.dev> <219709.rc1125741718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219567#issuecomment-1462214641
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219709#discussion_r1131184019
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@IndeedNotJames i don't understand the code :grimacing:
+> diff --git a/pkgs/development/python-modules/unrpa/default.nix b/pkgs/development/python-modules/unrpa/default.nix
+> @@ -1,22 +1,34 @@
+> [...]
+>    src = fetchPypi {
+>      inherit pname version;
+>      sha256 = "0yl4qdwp3in170ks98qnldqz3r2iyzil5g1775ccg98qkh95s724";
+>    };
+>  
+> -  propagatedBuildInputs = [ uncompyle6 ];
+> +  passthru.optional-dependencies = {
+> +    ZiX = [ uncompyle6 ];
 
-does it check if the file `<package>/bin/<meta.mainProgram or pname or name>` exist? or only if `meta.mainProgram` is set?
-it does not need to be set when it matches the package name
-
-https://github.com/NixOS/nixpkgs/blob/1c0eebb1d64f4e07d4bea458b3824b959beb12d4/lib/meta.nix#L136
-
-do you see any chance to automate it? we would at least need to know the actual binary name. then adding it to meta might be possible
+as far as I know we don't use it anywhere other than nix code, so an eval should catch everything in tree
