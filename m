@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monitor: 0.16.1 -> 0.16.1-0
-Date: Thu, 09 Mar 2023 20:54:35 +0000
-Message-ID: <220383.patch.c3eeb92d0ab5@nixpkgs.nixlore.dev>
-In-Reply-To: <220383@nixpkgs.nixlore.dev>
-References: <220383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] fishPlugins: init multiple plugins
+Date: Thu, 09 Mar 2023 20:55:44 +0000
+Message-ID: <220384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220383/commits/c3eeb92d0ab5899b46c377b0855e812824e4bbde
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220384
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/system/monitor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Package some fish plugins I like to use.
 
-diff --git a/pkgs/applications/system/monitor/default.nix b/pkgs/applications/system/monitor/default.nix
-index e3917ce0e014..b4731a0fe884 100644
---- a/pkgs/applications/system/monitor/default.nix
-+++ b/pkgs/applications/system/monitor/default.nix
-@@ -27,13 +27,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "monitor";
--  version = "0.16.1";
-+  version = "0.16.1-0";
- 
-   src = fetchFromGitHub {
-     owner = "stsdc";
-     repo = "monitor";
-     rev = version;
--    sha256 = "sha256-ZTsb1xcJ7eeCEPebZW0anmG1SUPAzZakw4WzJql9VTQ=";
-+    sha256 = "sha256-ArQ011R+XdgFs+TtqC99wPIAD/1J66hSSkmI2WS3vDQ=";
-     fetchSubmodules = true;
-   };
- 
+- https://github.com/jethrokuan/fzf
+- https://github.com/jorgebucaran/humantime.fish
+- https://github.com/jethrokuan/z
+- https://github.com/oh-my-fish/theme-bobthefish
+- https://github.com/Scrumplex/bobthefisher
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220384
+base-commit: e513c7a0485692852d0429c39bb733ca6fbc987a
