@@ -1,27 +1,27 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torchvision: fix #217878; migrate to cudaPackages
-Date: Thu, 09 Mar 2023 21:29:06 +0000
-Message-ID: <218035.rc1131628524@nixpkgs.nixlore.dev>
-In-Reply-To: <218035.rc1131558199@nixpkgs.nixlore.dev>
-References: <218035@nixpkgs.nixlore.dev> <218035.rc1131558199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p7zip: 17.04 -> 17.05
+Date: Thu, 09 Mar 2023 22:06:58 +0000
+Message-ID: <217846.rc1131667455@nixpkgs.nixlore.dev>
+In-Reply-To: <217846.patch.cf7cd6f15156@nixpkgs.nixlore.dev>
+References: <217846@nixpkgs.nixlore.dev> <217846.patch.cf7cd6f15156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218035#discussion_r1131628524
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217846#discussion_r1131667455
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
-> @@ -34,24 +52,29 @@ in buildPythonPackage rec {
+> diff --git a/pkgs/tools/archivers/p7zip/default.nix b/pkgs/tools/archivers/p7zip/default.nix
+> @@ -22,40 +22,33 @@ stdenv.mkDerivation rec {
 > [...]
-> +  # NOTE: We essentially override the compilers provided by stdenv because we don't have a hook
-> +  #   for cudaPackages to swap in compilers supported by NVCC.
-> +  preConfigure = lib.optionalString cudaSupport ''
-> +    export CC=${cudatoolkit.cc}/bin/cc
-> +    export CXX=${cudatoolkit.cc}/bin/c++
-> +    export CUDAHOSTCXX=${cudatoolkit.cc}/bin/c++
-> +    export TORCHVISION_INCLUDE="${libjpeg_turbo.dev}/include/"
-> +    export TORCHVISION_LIBRARY="${libjpeg_turbo}/lib/"
+> +    "DEST_BIN=${placeholder "out"}/bin"
+> +    "DEST_SHARE=${placeholder "lib"}/lib/p7zip"
+> +    "DEST_MAN=${placeholder "man"}/share/man"
+> +    "DEST_SHARE_DOC=${placeholder "doc"}/share/doc/p7zip"
+> +  ];
+>  
+> -  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=c++11-narrowing";
+> +  outputs = [ "out" "lib" "doc" "man" ];
 
-You're right, fixed in the new version
+Outputs typically go between `version` and `src` https://github.com/jtojnar/nixpkgs-hammering/blob/243b81c687aac33d6716957c0cd2235c81631044/explanations/attribute-ordering.md
