@@ -1,44 +1,42 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: magma
-Date: Thu, 09 Mar 2023 17:27:51 +0000
-Message-ID: <220357.c1462465787@nixpkgs.nixlore.dev>
-In-Reply-To: <220357@nixpkgs.nixlore.dev>
-References: <220357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: 3.25.2 -> 3.25.3
+Date: Thu, 09 Mar 2023 17:34:19 +0000
+Message-ID: <220364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220357#issuecomment-1462465787
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220364
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bcdarwin can you tell me more about what hardware you're using, and what your `config.nix` looks like?
+###### Description of changes
+Update CMake to 3.25.3.
 
-For reference, `nix build --impure -L nixpkgs/master#magma` runs without issue for me with
+* https://discourse.cmake.org/t/cmake-3-25-3-available-for-download/7636
+* https://cmake.org/cmake/help/latest/release/3.25.html#id3
 
-```nix
-# ~/.config/nixpkgs/config.nix 
-{
-  allowUnfree = true;
-  cudaSupport = true;
-  cudaCapabilities = [ "8.6" ];
-  cudaForwardCompat = false;
-}
-```
+###### Things done
 
-using a 4090 and an i9 13900k:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```console
-$ nix run nixpkgs#nix-info -- -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.14-200.fc37.x86_64, Fedora Linux, 37 (Workstation Edition), nobuild`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.14.0pre20230208_ec78896`
- - channels(connorbaker): `"nixpkgs"`
- - nixpkgs: `/home/connorbaker/.nix-defexpr/channels/nixpkgs`
-```
-
-EDIT:
-
-Would you also try building with https://github.com/NixOS/nixpkgs/pull/220366? I made some changes there that moved the CUDA runtime stub and NVCC into `nativeBuildInputs`. I'm curious if that helps at all.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220364
+base-commit: f41a4ab75d39ba36be3e8ad1f47851505f484b44
