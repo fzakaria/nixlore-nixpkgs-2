@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xemu: 0.7.84 -> 0.7.85
-Date: Thu, 09 Mar 2023 05:22:13 +0000
-Message-ID: <220275.patch.b6124a628304@nixpkgs.nixlore.dev>
-In-Reply-To: <220275@nixpkgs.nixlore.dev>
-References: <220275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpdf: 11.2.0 -> 11.3.0
+Date: Thu, 09 Mar 2023 05:46:30 +0000
+Message-ID: <220175.c1461324235@nixpkgs.nixlore.dev>
+In-Reply-To: <220175@nixpkgs.nixlore.dev>
+References: <220175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220275/commits/b6124a6283041411fc8454d5800af499ad82fe94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220175#issuecomment-1461324235
+X-GitHub-Login: GabrielDougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/xemu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I got this compilation error while building the PR:
 
-diff --git a/pkgs/applications/emulators/xemu/default.nix b/pkgs/applications/emulators/xemu/default.nix
-index bc3828fc03a1..099fc5acca22 100644
---- a/pkgs/applications/emulators/xemu/default.nix
-+++ b/pkgs/applications/emulators/xemu/default.nix
-@@ -27,13 +27,13 @@
- 
- stdenv.mkDerivation (self: {
-   pname = "xemu";
--  version = "0.7.84";
-+  version = "0.7.85";
- 
-   src = fetchFromGitHub {
-     owner = "xemu-project";
-     repo = "xemu";
-     rev = "v${self.version}";
--    hash = "sha256-pEXjwoQKbMmVNYCnh5nqP7k0acYOAp8SqxYZwPzVwDY=";
-+    hash = "sha256-sVUkB2KegdKlHlqMvSwB1nLdJGun2x2x9HxtNHnpp1s=";
-     fetchSubmodules = true;
-   };
- 
+```
+error: builder for '/nix/store/80hxh6z7s6yrc2ckdhh4i3ryzi8jn7yr-pdfmixtool-1.1.drv' failed with exit code 2;
+       last 10 log lines:
+       >       |                           ^~~~~~~~~~~
+       > /nix/store/aiaq7wyr90hba0fdy6zcm22s6zp37cjg-qpdf-11.3.0/include/qpdf/QPDFWriter.hh:559:30: error: 'std::string_view' has not been declared
+       >   559 |     void writeStringQDF(std::string_view str);
+       >       |                              ^~~~~~~~~~~
+       > /nix/store/aiaq7wyr90hba0fdy6zcm22s6zp37cjg-qpdf-11.3.0/include/qpdf/QPDFWriter.hh:560:32: error: 'std::string_view' has not been declared
+       >   560 |     void writeStringNoQDF(std::string_view str);
+       >       |                                ^~~~~~~~~~~
+       > make[2]: *** [CMakeFiles/pdfmixtool.dir/build.make:319: CMakeFiles/pdfmixtool.dir/src/mainwindow.cpp.o] Error 1
+       > make[1]: *** [CMakeFiles/Makefile2:84: CMakeFiles/pdfmixtool.dir/all] Error 2
+       > make: *** [Makefile:136: all] Error 2
+       For full logs, run 'nix log /nix/store/80hxh6z7s6yrc2ckdhh4i3ryzi8jn7yr-pdfmixtool-1.1.drv'.
+```
