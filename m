@@ -1,27 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p7zip: 17.04 -> 17.05
-Date: Thu, 09 Mar 2023 16:07:29 +0000
-Message-ID: <217846.rc1131256642@nixpkgs.nixlore.dev>
-In-Reply-To: <217846.patch.cf7cd6f15156@nixpkgs.nixlore.dev>
-References: <217846@nixpkgs.nixlore.dev> <217846.patch.cf7cd6f15156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torchvision: fix #217878; migrate to cudaPackages
+Date: Thu, 09 Mar 2023 18:08:03 +0000
+Message-ID: <218035.c1462536987@nixpkgs.nixlore.dev>
+In-Reply-To: <218035@nixpkgs.nixlore.dev>
+References: <218035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217846#discussion_r1131256642
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218035#issuecomment-1462536987
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/p7zip/default.nix b/pkgs/tools/archivers/p7zip/default.nix
-> @@ -22,40 +22,33 @@ stdenv.mkDerivation rec {
->      '';
->    };
->  
-> -  # Default makefile is full of impurities on Darwin. The patch doesn't hurt Linux so I'm leaving it unconditional
-> -  postPatch = ''
+> Actually, I think we should just upgrade the cudatoolkit_12 gcc to gcc12 to match stdenv: https://cs.github.com/NixOS/nixpkgs/blob/4a6cd14f37b22c9d2f90e3774b8ea9601025ad6b/pkgs/development/compilers/cudatoolkit/versions.toml#L79
+> 
+> It was only ever held back to gcc11 because stdenv was stuck on gcc11. now that stdenv is on gcc12 IIUC that should resolve these issues?
 
-> prePatch was not being used due to no patches being present
+I'm in support of that upgrade, though it might be problematic because some packages (**cough** *torch* **cough**) have explicit requirements for CUDA versions:
 
-There is only `postPatch` and the `patchPhase` runs the hooks unless overridden or disabled even when there are no patches:
+https://github.com/NixOS/nixpkgs/blob/6169ccb87d704d5615c6181a24259fb12c8642e6/pkgs/development/python-modules/torch/default.nix#L49-L50
 
-https://github.com/NixOS/nixpkgs/blob/287805fcb77f914fb53add71eabfe274dd6e9f55/pkgs/stdenv/generic/setup.sh#L1200
+On a different note, is it reasonable to have asserts like that in packages? I don't know how one would be able to circumvent that if they wanted to build against HEAD (which mostly supports CUDA 12) by overriding the `src` attribute. (That's excluding the fact the attribute set is recursive, which is perhaps why I've been unsuccessful so far in trying to do exactly that and had to write my own derivation.)
