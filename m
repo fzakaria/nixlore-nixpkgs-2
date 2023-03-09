@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiny-cuda-nn,python3Packages.tiny-cuda-nn: init 1.6
-Date: Thu, 09 Mar 2023 19:29:03 +0000
-Message-ID: <218166.c1462651826@nixpkgs.nixlore.dev>
-In-Reply-To: <218166@nixpkgs.nixlore.dev>
-References: <218166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spandsp: fix cross compilation
+Date: Thu, 09 Mar 2023 20:16:31 +0000
+Message-ID: <218477.merged.1678392991@nixpkgs.nixlore.dev>
+In-Reply-To: <218477@nixpkgs.nixlore.dev>
+References: <218477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218166#issuecomment-1462651826
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218477
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samuela any thoughts/chance you could review this? New package, so nothing to rebuild :)
+Merged into staging as 4241c2d69154ae979e3dd79dc7cd77784f53fdd2.
