@@ -1,41 +1,99 @@
-From: "tanshihaj" <tanshihaj@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vala-language-server: aarch64-darwin build
-Date: Thu, 09 Mar 2023 10:29:59 +0000
-Message-ID: <220324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] msgpack: 3.3.0 -> 6.0.0
+Date: Thu, 09 Mar 2023 10:30:00 +0000
+Message-ID: <220323.patch.18cf5aa782dd@nixpkgs.nixlore.dev>
+In-Reply-To: <220323@nixpkgs.nixlore.dev>
+References: <220323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220324
-X-GitHub-Login: tanshihaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220323/commits/18cf5aa782ddbc4760730822617c70a76437241c
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Make it possible to build `vala-language-server` on darwin. Tested on aarch64-darwin with
-`prince781.vala` vscode plugin.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/msgpack/msgpack-c/releases/tag/cpp-6.0.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220324
-base-commit: cf29f748bd5ca3d0c7938c2c5ca37c57c4a4760d
+ .../development/libraries/msgpack/default.nix | 40 +++++++++++++++----
+ .../development/libraries/msgpack/generic.nix | 23 -----------
+ 2 files changed, 32 insertions(+), 31 deletions(-)
+ delete mode 100644 pkgs/development/libraries/msgpack/generic.nix
+
+diff --git a/pkgs/development/libraries/msgpack/default.nix b/pkgs/development/libraries/msgpack/default.nix
+index d040eff11a32..f409389b5204 100644
+--- a/pkgs/development/libraries/msgpack/default.nix
++++ b/pkgs/development/libraries/msgpack/default.nix
+@@ -1,12 +1,36 @@
+-{ callPackage, fetchFromGitHub, ... } @ args:
++{ lib
++, stdenv
++, boost
++, cmake
++, fetchFromGitHub
++}:
+ 
+-callPackage ./generic.nix (args // rec {
+-  version = "3.3.0";
++stdenv.mkDerivation rec {
++  pname = "msgpack";
++  version = "6.0.0";
+ 
+   src = fetchFromGitHub {
+-    owner  = "msgpack";
+-    repo   = "msgpack-c";
+-    rev    = "cpp-${version}";
+-    sha256 = "02dxgzxlwn8g9ca2j4m0rjvdq1k2iciy6ickj615daz5w8pcjajd";
++    owner = "msgpack";
++    repo = "msgpack-c";
++    rev = "refs/tags/cpp-${version}";
++    hash = "sha256-p0eLd0fHhsgnRomubYadumMNiC2itdePJC9B55m49LI=";
+   };
+-})
++
++  nativeBuildInputs = [
++    boost
++    cmake
++  ];
++
++  cmakeFlags = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) [
++    "-DMSGPACK_BUILD_EXAMPLES=OFF"
++  ];
++
++  meta = with lib; {
++    description = "MessagePack implementation for C and C++";
++    homepage = "https://msgpack.org";
++    changelog = "https://github.com/msgpack/msgpack-c/releases/tag/cpp-${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ redbaron ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/development/libraries/msgpack/generic.nix b/pkgs/development/libraries/msgpack/generic.nix
+deleted file mode 100644
+index a784bc026361..000000000000
+--- a/pkgs/development/libraries/msgpack/generic.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ lib, stdenv, cmake
+-, version, src, patches ? [ ]
+-, ...
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "msgpack";
+-  inherit version;
+-
+-  inherit src patches;
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  cmakeFlags = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "-DMSGPACK_BUILD_EXAMPLES=OFF";
+-
+-  meta = with lib; {
+-    description = "MessagePack implementation for C and C++";
+-    homepage    = "https://msgpack.org";
+-    license     = licenses.asl20;
+-    maintainers = with maintainers; [ redbaron ];
+-    platforms   = platforms.all;
+-  };
+-}
