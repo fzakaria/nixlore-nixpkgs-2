@@ -1,17 +1,28 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttdl: 3.6.3 -> 3.6.5
-Date: Thu, 09 Mar 2023 13:39:43 +0000
-Message-ID: <220290.r1332856998@nixpkgs.nixlore.dev>
-In-Reply-To: <220290@nixpkgs.nixlore.dev>
-References: <220290@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild --use-substitutes and flakes
+Date: Thu, 09 Mar 2023 13:44:04 +0000
+Message-ID: <220335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220290#pullrequestreview-1332856998
-X-GitHub-Login: 3JlOy-PYCCKUi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220335
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`nixos-rebuild` says
 
-Reviewed-by: 3JlOy-PYCCKUi <3JlOy-PYCCKUi@users.noreply.github.com>
+```
+       --use-substitutes
+           When set, nixos-rebuild will add --use-substitutes to each invocation of
+           nix-copy-closure. This will only affect the behavior of nixos-rebuild if
+           --target-host or --build-host is also set. This is useful when the target-host
+           connection to cache.nixos.org is faster than the connection between hosts.
+```
+
+but in flake mode, it uses `nix copy`, not `nix-copy-closure`, and the flag has no effect.
+
+I guess this is technically as documented, but a bit surprising. Should it pass `-s` to `nix copy` as well?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/220335
