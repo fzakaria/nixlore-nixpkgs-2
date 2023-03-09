@@ -1,52 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0xdeb7ef" <0xdeb7ef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoom-us: 5.13.10.1208 -> 5.13.11.1288
-Date: Thu, 09 Mar 2023 02:31:00 +0000
-Message-ID: <220257.patch.9e6a70d060a2@nixpkgs.nixlore.dev>
-In-Reply-To: <220257@nixpkgs.nixlore.dev>
-References: <220257@nixpkgs.nixlore.dev>
+Subject: Build failure: musl
+Date: Thu, 09 Mar 2023 02:48:03 +0000
+Message-ID: <220258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220257/commits/9e6a70d060a2bd7ea328cb7aa29bad10456a3d2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220258
+X-GitHub-Login: 0xdeb7ef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/zoom-us/default.nix           | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index 5bd11cff90ea..8938c05a2473 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -48,23 +48,23 @@ let
-   # and often with different versions.  We write them on three lines
-   # like this (rather than using {}) so that the updater script can
-   # find where to edit them.
--  versions.aarch64-darwin = "5.13.7.15481";
--  versions.x86_64-darwin = "5.13.7.15481";
--  versions.x86_64-linux = "5.13.10.1208";
-+  versions.aarch64-darwin = "5.13.11.16405";
-+  versions.x86_64-darwin = "5.13.11.16405";
-+  versions.x86_64-linux = "5.13.11.1288";
- 
-   srcs = {
-     aarch64-darwin = fetchurl {
-       url = "https://zoom.us/client/${versions.aarch64-darwin}/zoomusInstallerFull.pkg?archType=arm64";
-       name = "zoomusInstallerFull.pkg";
--      hash = "sha256-lCg8xCEuZSWnd4fieug9xjudE9q6pNICRsbvA4ATVK8=";
-+      hash = "sha256-YjERJ6B06/uloHRQVyZDLyf/2Gae0P7xdk4Db9aqROs=";
-     };
-     x86_64-darwin = fetchurl {
-       url = "https://zoom.us/client/${versions.x86_64-darwin}/zoomusInstallerFull.pkg";
--      hash = "sha256-jmMpkqUga/KQJfXFbGURcWQudnCKlIi5NGY6LuekjKw=";
-+      hash = "sha256-g6n4SKdord7gRwBaYUle3+yi1eB0T36ilScTaCcU8us=";
-     };
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${versions.x86_64-linux}/zoom_x86_64.pkg.tar.xz";
--      hash = "sha256-GmDWb7HRpf5khA5DAGOD5lx5zSzOdDfTvmcOU/LwN+A=";
-+      hash = "sha256-BdI3HEQVe9A3D6KJ45wHWsrfb+dhTZAp/xlcr9X92EU=";
-     };
-   };
- 
+Steps to reproduce the behavior:
+1. Override the `storeDir` and `stateDir` using an overlay, [example](https://yann.hodique.info/blog/nix-in-custom-location).
+2. Install Nix twice:
+2.a `nix-env -i nix nss-cacert` (building Nix that targets new store, but lives in old store)
+2.b `nix-env -i nix nss-cacert` (building Nix that targets and lives in new store)
+3. Wait for error.
+
+### Build log
+```
+[...]
+error: hash mismatch in fixed-output derivation '/[redacted]/nix/store/dxbjii0l26rymrg02wgnpa7f8zr9zqyg-sys-cdefs.h.drv':
+         specified: sha256-MLttfg4LYfzZXYMMN2yCmmFLzkaDwbl+BsIB7Cxug5o=
+            got:    sha256-FbHdhnEKTF/AZU29hxllsidHTrf1RTHuuv/+jBBh8Q4=
+[...]
+```
+### Additional context
+
+I'm trying to build Nix with a different store path, so it's trying to build musl, but it fails due to a hash mismatch.
+Current hash `16l3dqnfq0f20rzbkhc38v74nqcsh9n3f343bpczqq8b1rz6vfrh` in https://github.com/NixOS/nixpkgs/blob/c90c4025bb6e0c4eaf438128a3b2640314b1c58d/pkgs/os-specific/linux/musl/default.nix#L6-L9 should actually be `03pic488rzpzpbp32igmnx74f9xjclcqggadcp05yk0af63dvc8m` since that file was recently [updated](https://git.alpinelinux.org/aports/commit/main/libc-dev/sys-cdefs.h?id=30f3fb2b217d711c7343a78b185b035a2418b3b5). However, I was told it would be better to include the commit ref in the URL instead of relying on the main branch.
+
+### Notify maintainers
+
+@thoughtpolice @dtzWill
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.11-76060111-generic, Pop!_OS, 22.04 LTS, nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(user): `"nixpkgs"`
+ - nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/220258
