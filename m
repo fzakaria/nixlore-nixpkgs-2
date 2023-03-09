@@ -1,46 +1,103 @@
-From: "x418" <x418@users.noreply.github.com>
+From: "Santhosh Kannan" <santhoshknn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pasystray: 0.7.1 -> 0.8.2
-Date: Thu, 09 Mar 2023 17:51:55 +0000
-Message-ID: <220365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pasystray: 0.7.1 -> 0.8.2
+Date: Thu, 09 Mar 2023 17:51:56 +0000
+Message-ID: <220365.patch.ad86cb327212@nixpkgs.nixlore.dev>
+In-Reply-To: <220365@nixpkgs.nixlore.dev>
+References: <220365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220365/commits/ad86cb327212828c44236aff5fe0d3ba452a8f56
 X-GitHub-Login: x418
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-pasystray has had new [releases](https://github.com/christophgysin/pasystray/releases) since 2019. I have been using 0.8.2 with the [patches from debian](https://sources.debian.org/data/main/p/pasystray/0.8.1-1/debian/patches/) on my machine (via an overlay) and thought of sending this PR to update the upstream package too.
-
-Followed the [Submitting Changes](https://nixos.org/manual/nixpkgs/stable/#chap-submitting-changes) guidelines.
-
-###### Things done
-
-* Additionally, removed the wayland patch as debian has a newer patch based on [this comment](https://github.com/christophgysin/pasystray/issues/90#issuecomment-636364122). So, cleaned up that too & updated the derivation.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-![image](https://user-images.githubusercontent.com/29794224/224113047-a43f4565-e757-466e-8f01-cb3e61702ac8.png)
-
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220365
-base-commit: 9c82602247a58de900df71fdcc0cfdae2bf29189
+ pkgs/tools/audio/pasystray/default.nix       | 22 +++++++------
+ pkgs/tools/audio/pasystray/fix-wayland.patch | 34 --------------------
+ 2 files changed, 13 insertions(+), 43 deletions(-)
+ delete mode 100644 pkgs/tools/audio/pasystray/fix-wayland.patch
+
+diff --git a/pkgs/tools/audio/pasystray/default.nix b/pkgs/tools/audio/pasystray/default.nix
+index 8df578d03109..c01088466599 100644
+--- a/pkgs/tools/audio/pasystray/default.nix
++++ b/pkgs/tools/audio/pasystray/default.nix
+@@ -5,25 +5,29 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pasystray";
+-  version = "0.7.1";
++  version = "0.8.2";
+ 
+   src = fetchFromGitHub {
+     owner = "christophgysin";
+     repo = "pasystray";
+-    rev = "${pname}-${version}";
+-    sha256 = "0xx1bm9kimgq11a359ikabdndqg5q54pn1d1dyyjnrj0s41168fk";
++    rev = version;
++    sha256 = "sha256-QaTQ8yUviJaFEQaQm2vYAUngqHliKe8TDYqfWt1Nx/0=";
+   };
+ 
+   patches = [
+-    # https://github.com/christophgysin/pasystray/issues/90#issuecomment-306190701
+-    ./fix-wayland.patch
+-
++    # Use ayatana-appindicator instead of appindicator
+     # https://github.com/christophgysin/pasystray/issues/98
+     (fetchpatch {
+-      url = "https://sources.debian.org/data/main/p/pasystray/0.7.1-1/debian/patches/0001-Build-against-ayatana-appindicator.patch";
+-      sha256 = "0hijphrf52n2zfwdnrmxlp3a7iwznnkb79awvpzplz0ia2lqywpw";
++      url = "https://sources.debian.org/data/main/p/pasystray/0.8.1-1/debian/patches/0001-Build-against-ayatana-appindicator.patch";
++      sha256 = "sha256-/HKPqVARfHr/3Vyls6a1n8ejxqW9Ztu4+8KK4jK8MkI=";
+     })
+-  ];
++    # Require X11 backend
++    # https://github.com/christophgysin/pasystray/issues/90#issuecomment-361881076
++    (fetchpatch {
++      url = "https://sources.debian.org/data/main/p/pasystray/0.8.1-1/debian/patches/0002-Require-X11-backend.patch";
++      sha256 = "sha256-6njC3vqBPWFS1xAsa1katQ4C0KJdVkHAP1MCPiZ6ELM=";
++    })
++   ];
+ 
+   nativeBuildInputs = [ pkg-config autoreconfHook wrapGAppsHook ];
+   buildInputs = [
+diff --git a/pkgs/tools/audio/pasystray/fix-wayland.patch b/pkgs/tools/audio/pasystray/fix-wayland.patch
+deleted file mode 100644
+index 17c4e2e6d658..000000000000
+--- a/pkgs/tools/audio/pasystray/fix-wayland.patch
++++ /dev/null
+@@ -1,34 +0,0 @@
+---- a/src/x11-property.c
+-+++ b/src/x11-property.c
+-@@ -43,11 +43,15 @@ static Window window;
+- void x11_property_init()
+- {
+-     display = gdk_x11_get_default_xdisplay();
+-+    if (!GDK_IS_X11_DISPLAY(display)) return;
+-+    Screen* scr = ScreenOfDisplay(display, 0);
+-+
+-     window = RootWindow(display, 0);
+- }
+- 
+- void x11_property_set(const char* key, const char* value)
+- {
+-+    if (!GDK_IS_X11_DISPLAY(display)) return;
+-     g_debug("[x11-property] setting '%s' to '%s'", key, value);
+- 
+-     Atom atom = XInternAtom(display, key, False);
+-@@ -57,6 +61,7 @@ void x11_property_set(const char* key, c
+- 
+- void x11_property_del(const char* key)
+- {
+-+    if (!GDK_IS_X11_DISPLAY(display)) return;
+-     g_debug("[x11-property] deleting '%s'", key);
+- 
+-     Atom atom = XInternAtom(display, key, False);
+-@@ -65,6 +70,7 @@ void x11_property_del(const char* key)
+- 
+- char* x11_property_get(const char* key)
+- {
+-+    if (!GDK_IS_X11_DISPLAY(display)) return NULL;
+-     Atom property = XInternAtom(display, key, False);
+-     Atom actual_type;
+-     int actual_format;
