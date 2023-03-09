@@ -1,19 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fishPlugins: init multiple plugins
-Date: Thu, 09 Mar 2023 22:01:28 +0000
-Message-ID: <220384.c1462885231@nixpkgs.nixlore.dev>
-In-Reply-To: <220384@nixpkgs.nixlore.dev>
-References: <220384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qt-5: add buildPackages.stdenv.cc to nativeBuildInputs
+Date: Thu, 09 Mar 2023 22:07:08 +0000
+Message-ID: <220310.c1462891655@nixpkgs.nixlore.dev>
+In-Reply-To: <220310@nixpkgs.nixlore.dev>
+References: <220310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220384#issuecomment-1462885231
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220310#issuecomment-1462891655
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Just for my own personal information, what is the reason of the fork?
-> 
-> Just refactoring, removal of oh-my-fish stuff and addition of a Catppuccin color scheme.
+qmake/Makefile (which is generated) has the wrong CC and CXX variables (non prefixed binaries)
 
-I might adopt it once this pr is merged !
+also for ref here's the qt5base build file for build root
+https://github.com/buildroot/buildroot/blob/master/package/qt5/qt5base/qt5base.mk
+i recommend cloning that repository
+here's a couple more cross focused repos
+https://github.com/openembedded/openembedded-core
+https://git.yoctoproject.org/poky
