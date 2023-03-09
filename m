@@ -1,15 +1,26 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlangR25: 25.2.3 -> 25.3
-Date: Thu, 09 Mar 2023 12:34:07 +0000
-Message-ID: <220231.merged.1678365247@nixpkgs.nixlore.dev>
-In-Reply-To: <220231@nixpkgs.nixlore.dev>
-References: <220231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qt-5: add buildPackages.stdenv.cc to nativeBuildInputs
+Date: Thu, 09 Mar 2023 12:45:47 +0000
+Message-ID: <220310.rc1130977068@nixpkgs.nixlore.dev>
+In-Reply-To: <220310.patch.cfa4de59bf96@nixpkgs.nixlore.dev>
+References: <220310@nixpkgs.nixlore.dev> <220310.patch.cfa4de59bf96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220231
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220310#discussion_r1130977068
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 031600bf1509cc9b8c87d3f204f4b7f78183c5be.
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+> @@ -77,7 +79,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      ++ lib.optional (postgresql != null) postgresql;
+>  
+>    nativeBuildInputs = [ bison flex gperf lndir perl pkg-config which ]
+> -    ++ lib.optionals stdenv.isDarwin [ xcbuild ];
+> +    ++ lib.optionals stdenv.isDarwin [ xcbuild ]
+> +    ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.stdenv.cc ];
+
+```suggestion
+    ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.stdenv.cc;
+```
