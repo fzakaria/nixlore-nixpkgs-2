@@ -1,23 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python310Packages.roombapy: 1.6.5 -> 1.6.6
-Date: Thu, 09 Mar 2023 23:49:09 +0000
-Message-ID: <220403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] treewide: fix fallout of switching to hash in python3Packages
+Date: Thu, 09 Mar 2023 23:50:06 +0000
+Message-ID: <220404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220403
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220404
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pschmitt/roombapy/compare/1.6.5...1.6.6
-
 ###### Description of changes
+These packages previously failed to instantiate with
+```
+error: multiple hashes passed to fetchurl
+```
+because of https://github.com/NixOS/nixpkgs/pull/219276.
 
 ###### Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -33,8 +36,8 @@ Diff: https://github.com/pschmitt/roombapy/compare/1.6.5...1.6.6
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220403
-base-commit: eabdb446393f1836b4b47c5b549cfe5e426e4922
+GitHub: https://github.com/NixOS/nixpkgs/pull/220404
+base-commit: f751ca1ed401c8528648d637922b0ed1ee824664
