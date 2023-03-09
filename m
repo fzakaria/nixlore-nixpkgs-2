@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wakatime: 1.68.1 -> 1.68.3
-Date: Thu, 09 Mar 2023 06:53:47 +0000
-Message-ID: <220283.patch.cac6d5d8624a@nixpkgs.nixlore.dev>
-In-Reply-To: <220283@nixpkgs.nixlore.dev>
-References: <220283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/binfmt: fix extension for Windows binaries
+Date: Thu, 09 Mar 2023 06:56:12 +0000
+Message-ID: <220278.c1461422896@nixpkgs.nixlore.dev>
+In-Reply-To: <220278@nixpkgs.nixlore.dev>
+References: <220278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220283/commits/cac6d5d8624a190b558eab1fe6029fd216cd289f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220278#issuecomment-1461422896
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/wakatime/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> It might be a better idea to match on PE magic anyway.
 
-diff --git a/pkgs/tools/misc/wakatime/default.nix b/pkgs/tools/misc/wakatime/default.nix
-index ed0a8cba8d2d..45d7e95103b4 100644
---- a/pkgs/tools/misc/wakatime/default.nix
-+++ b/pkgs/tools/misc/wakatime/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "wakatime";
--  version = "1.68.1";
-+  version = "1.68.3";
- 
-   src = fetchFromGitHub {
-     owner = "wakatime";
-     repo = "wakatime-cli";
-     rev = "v${version}";
--    hash = "sha256-Q9LmQEcw3oehGE4DXIzQERNEZgwRzb1o8/qGOC1JGZc=";
-+    hash = "sha256-LifMxov7j2yRDtwh74RjjwfcHfFc/zWrzX96vb2hI9o=";
-   };
- 
--  vendorHash = "sha256-KY4niegPSLOILZgC7H7TFK6r5v3mjN9sUA5c8AuaOys=";
-+  vendorHash = "sha256-SlYYrlRDBvhNm2BxemK9HzzsqM/RGH/sDQXpoGEY8rw=";
- 
-   ldflags = [
-     "-s"
+What ships with Wine seems to simply match 'MZ' from offset 0. I'm not sure if it's any better than matching on extension.
+
+There doesn't seem to be much rigorous PE magic and an accompanying mask documented online. If you'd like to contribute such magic + offset for PE binaries, I'd be happy to update this PR.
