@@ -1,15 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"Merge_pull_request_#217317_from_atorres?= =?utf-8?q?1985-contrib/remove-bq=E2=80=A6?=
-Date: Thu, 09 Mar 2023 10:25:37 +0000
-Message-ID: <220322.c1461747406@nixpkgs.nixlore.dev>
-In-Reply-To: <220322@nixpkgs.nixlore.dev>
-References: <220322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightning: 2.2.0 -> 2.2.1
+Date: Thu, 09 Mar 2023 10:26:56 +0000
+Message-ID: <220091.merged.1678357616@nixpkgs.nixlore.dev>
+In-Reply-To: <220091@nixpkgs.nixlore.dev>
+References: <220091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220322#issuecomment-1461747406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220091
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build emacsPackages.ligo-mode
+Merged into master as d315cae1d9906bce34012162548d6a8d7d6f401b.
