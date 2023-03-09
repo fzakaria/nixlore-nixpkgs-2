@@ -1,19 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goverview: init at 1.0.1
-Date: Thu, 09 Mar 2023 18:46:03 +0000
-Message-ID: <220371.c1462588867@nixpkgs.nixlore.dev>
-In-Reply-To: <220371@nixpkgs.nixlore.dev>
-References: <220371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qt-5: add buildPackages.stdenv.cc to nativeBuildInputs
+Date: Thu, 09 Mar 2023 18:47:51 +0000
+Message-ID: <220310.c1462590816@nixpkgs.nixlore.dev>
+In-Reply-To: <220310@nixpkgs.nixlore.dev>
+References: <220310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220371#issuecomment-1462588867
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220310#issuecomment-1462590816
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220371` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+this isn't related to newScope, instead the issue is that the inherits in all-packages aren't inherited from `__splicedPackages`
 
-  1 package built:
-
-- goverview
+change
+```nix
+qt5 = recurseIntoAttrs (makeOverridable
+  (import ../development/libraries/qt-5/5.15) {
+    inherit newScope;
+    inherit lib fetchurl fetchpatch fetchgit fetchFromGitHub makeSetupHook makeWrapper;
+    inherit bison cups dconf harfbuzz libGL perl gtk3 python3;
+    inherit (gst_all_1) gstreamer gst-plugins-base;
+    inherit darwin;
+    inherit buildPackages;
+    stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
+  });
+```
+to
+```nix
+  qt5 = recurseIntoAttrs (makeOverridable
+    (import ../development/libraries/qt-5/5.15) {
+      inherit (__splicedPackages)
+        newScope lib fetchurl fetchpatch fetchgit fetchFromGitHub makeSetupHook makeWrapper
+        bison cups dconf harfbuzz libGL perl gtk3 python3
+        darwin buildPackages;
+      inherit (__splicedPackages.gst_all_1) gstreamer gst-plugins-base;
+      stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
+    });
+```
