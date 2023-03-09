@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add LTS version of GnuPG and update libgcrypt to latest LTS version
-Date: Thu, 09 Mar 2023 04:31:59 +0000
-Message-ID: <215109.c1461263692@nixpkgs.nixlore.dev>
-In-Reply-To: <215109@nixpkgs.nixlore.dev>
-References: <215109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pre-commit: 2.20.0 -> 3.1.0
+Date: Thu, 09 Mar 2023 15:26:58 +0000
+Message-ID: <215429.merged.1678375618@nixpkgs.nixlore.dev>
+In-Reply-To: <215429@nixpkgs.nixlore.dev>
+References: <215429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215109#issuecomment-1461263692
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215429
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of course! When reverting the common.nix change I seem to have removed pcsclite package from the list of declared dependencies. This has been corrected and I'll look into the patches in the coming days.
+Merged into master as 22fe81ef8674cfadecf76ed492fe1c7013bf7ac1.
