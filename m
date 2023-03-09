@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Pipewire 0.3.67 + big module cleanup
-Date: Thu, 09 Mar 2023 13:15:02 +0000
-Message-ID: <220332.rc1131012509@nixpkgs.nixlore.dev>
-In-Reply-To: <220332.patch.1fab86929f7d@nixpkgs.nixlore.dev>
-References: <220332@nixpkgs.nixlore.dev> <220332.patch.1fab86929f7d@nixpkgs.nixlore.dev>
+Date: Thu, 09 Mar 2023 13:17:11 +0000
+Message-ID: <220332.rc1131016115@nixpkgs.nixlore.dev>
+In-Reply-To: <220332.rc1131012509@nixpkgs.nixlore.dev>
+References: <220332@nixpkgs.nixlore.dev> <220332.rc1131012509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220332#discussion_r1131012509
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220332#discussion_r1131016115
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- The `services.pipewire.config` options have been removed, as they have basically never worked correctly. All behavior defined by the default configuration can be overridden with drop-in files as necessary.
 
-Where to place those drop-in files? That's a bit unclear.
+I'm not sure how verbose we want to be here. The drop-in files go into `/etc/pipewire/<whatever>.conf.d` and there are multiple config files, so it's hard to explain without getting into a lot of detail. Also I kinda just hope no one is using this, because it does not work the way anyone would expect.
