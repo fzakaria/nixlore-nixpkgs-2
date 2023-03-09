@@ -1,19 +1,17 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turbo: 1.7.0 -> 1.8.1
-Date: Thu, 09 Mar 2023 15:46:48 +0000
-Message-ID: <217476.c1462290023@nixpkgs.nixlore.dev>
-In-Reply-To: <217476@nixpkgs.nixlore.dev>
-References: <217476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.4.5.62; carla: 2.5.1 -> 2.5.3
+Date: Thu, 09 Mar 2023 17:10:22 +0000
+Message-ID: <217424.r1333339437@nixpkgs.nixlore.dev>
+In-Reply-To: <217424@nixpkgs.nixlore.dev>
+References: <217424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217476#issuecomment-1462290023
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217424#pullrequestreview-1333339437
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Can you send me a link to that? 
-As far as I can see all checks are currently green except for the Darwin ones.
+Approved.
 
-EDIT: maybe you're talking about these disabled tests (this already has an explanation in the comment)?
-https://github.com/NixOS/nixpkgs/blob/e1cce615a65c21adbc2bac3c4be79d2ae7b057b5/pkgs/tools/misc/turbo/default.nix#L82-L83C19
+Reviewed-by: Lord-Valen <Lord-Valen@users.noreply.github.com>
