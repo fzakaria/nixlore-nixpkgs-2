@@ -1,15 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.debugpy: gate attach support by gdb support
-Date: Thu, 09 Mar 2023 11:09:40 +0000
-Message-ID: <211880.closed.1678360180@nixpkgs.nixlore.dev>
-In-Reply-To: <211880@nixpkgs.nixlore.dev>
-References: <211880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: Allow an "anonymous" module with key in disabledModules
+Date: Thu, 09 Mar 2023 15:16:37 +0000
+Message-ID: <211855.merged.1678374997@nixpkgs.nixlore.dev>
+In-Reply-To: <211855@nixpkgs.nixlore.dev>
+References: <211855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211880
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211855
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 6b79fe8cdc7bc70cc289478a1da0dc07fe8da9b0.
