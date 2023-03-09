@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] nixos-rebuild: follow symlink in --flake option
-Date: Wed, 08 Mar 2023 22:42:29 +0000
-Message-ID: <201493.rc1130156676@nixpkgs.nixlore.dev>
+Date: Thu, 09 Mar 2023 09:37:23 +0000
+Message-ID: <201493.rc1130721874@nixpkgs.nixlore.dev>
 In-Reply-To: <201493.rc1130104622@nixpkgs.nixlore.dev>
 References: <201493@nixpkgs.nixlore.dev> <201493.rc1130104622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493#discussion_r1130156676
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493#discussion_r1130721874
+X-GitHub-Login: mdevlamynck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +        flake="$(readlink -f $flake)"
 > +    fi
 
-We could set `flake="/etc/nixos"` there. Then single `readline` would suffice here. Though ideally, we would fix Nix to support building flakes using symlink paths. Maybe it would deserve a TODO comment linking https://github.com/NixOS/nix/issues/8013 here so that we know we can drop this once it is resolved.
+I think it should even be `flake="/etc/nixos/flake.nix"` because having `/etc/nixos/flake.nix` be a symlink to `/some/repo/flake.nix` works (thanks to the call to dirname after readlink).
