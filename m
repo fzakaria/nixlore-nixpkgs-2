@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shell-genie: specify license
-Date: Thu, 09 Mar 2023 23:34:47 +0000
-Message-ID: <220306.merged.1678404887@nixpkgs.nixlore.dev>
-In-Reply-To: <220306@nixpkgs.nixlore.dev>
-References: <220306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.screenlogicpy: 0.8.0 -> 0.8.1
+Date: Thu, 09 Mar 2023 23:35:00 +0000
+Message-ID: <220303.merged.1678404900@nixpkgs.nixlore.dev>
+In-Reply-To: <220303@nixpkgs.nixlore.dev>
+References: <220303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220303
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff0fa8845303c806bc21a7e82d7d25236b5306ba.
+Merged into master as fec73c6c88485e6119e7bf0fbc34ef9356a09780.
