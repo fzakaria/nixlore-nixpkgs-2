@@ -1,55 +1,25 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sssd: create symlinks in /etc to fix sssctl
-Date: Thu, 09 Mar 2023 19:55:53 +0000
-Message-ID: <220379.patch.da88380ed38e@nixpkgs.nixlore.dev>
-In-Reply-To: <220379@nixpkgs.nixlore.dev>
-References: <220379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: use viceroy from nix
+Date: Thu, 09 Mar 2023 20:01:24 +0000
+Message-ID: <220060.r1333690172@nixpkgs.nixlore.dev>
+In-Reply-To: <220060@nixpkgs.nixlore.dev>
+References: <220060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220379/commits/da88380ed38e800fcc1d65dae7d1fd0f187c1631
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220060#pullrequestreview-1333690172
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this, sssctl fails to read its configuration. Update the NixOS
-test to ensure sssctl doesn't regress.
----
- nixos/modules/services/misc/sssd.nix | 5 +++++
- nixos/tests/sssd.nix                 | 1 +
- 2 files changed, 6 insertions(+)
+Approved.
 
-diff --git a/nixos/modules/services/misc/sssd.nix b/nixos/modules/services/misc/sssd.nix
-index edd5750a4a47..7c7a3b464a83 100644
---- a/nixos/modules/services/misc/sssd.nix
-+++ b/nixos/modules/services/misc/sssd.nix
-@@ -77,6 +77,10 @@ in {
-   };
-   config = mkMerge [
-     (mkIf cfg.enable {
-+      # For `sssctl` to work.
-+      environment.etc."sssd/sssd.conf".source = settingsFile;
-+      environment.etc."sssd/conf.d".source = "${dataDir}/conf.d";
-+
-       systemd.services.sssd = {
-         description = "System Security Services Daemon";
-         wantedBy    = [ "multi-user.target" ];
-@@ -101,6 +105,7 @@ in {
-           EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
-         };
-         preStart = ''
-+          mkdir -p "${dataDir}/conf.d"
-           [ -f ${settingsFile} ] && rm -f ${settingsFile}
-           old_umask=$(umask)
-           umask 0177
-diff --git a/nixos/tests/sssd.nix b/nixos/tests/sssd.nix
-index 25527cb59a59..c8d356e074ad 100644
---- a/nixos/tests/sssd.nix
-+++ b/nixos/tests/sssd.nix
-@@ -13,5 +13,6 @@ import ./make-test-python.nix ({ pkgs, ... }:
-       start_all()
-       machine.wait_for_unit("multi-user.target")
-       machine.wait_for_unit("sssd.service")
-+      machine.succeed("sssctl config-check")
-     '';
- })
+LGTM.
+
+Result of `nixpkgs-review pr 220060` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fastly
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
