@@ -1,15 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustc: 1.67.1 -> 1.68.1
-Date: Thu, 09 Mar 2023 19:27:54 +0000
-Message-ID: <220373.c1462650421@nixpkgs.nixlore.dev>
-In-Reply-To: <220373@nixpkgs.nixlore.dev>
-References: <220373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai-whisper-cpp: 1.2.0 -> 1.2.1
+Date: Thu, 09 Mar 2023 19:31:25 +0000
+Message-ID: <220174.c1462656368@nixpkgs.nixlore.dev>
+In-Reply-To: <220174@nixpkgs.nixlore.dev>
+References: <220174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220373#issuecomment-1462650421
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220174#issuecomment-1462656368
+X-GitHub-Login: GabrielDougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we can somehow extract the Cargo.lock files from each package, we can determine if it needs updating based on if it has any git dependencies
+Result of `nixpkgs-review pr 220174` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- openai-whisper-cpp
