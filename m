@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lcms2: 2.13.1 -> 2.15
-Date: Thu, 09 Mar 2023 04:39:52 +0000
-Message-ID: <220271.patch.aa0d89d55ab2@nixpkgs.nixlore.dev>
-In-Reply-To: <220271@nixpkgs.nixlore.dev>
-References: <220271@nixpkgs.nixlore.dev>
+Subject: Re: electrum wayland foreign distro broken
+Date: Thu, 09 Mar 2023 04:41:13 +0000
+Message-ID: <220260.c1461269799@nixpkgs.nixlore.dev>
+In-Reply-To: <220260@nixpkgs.nixlore.dev>
+References: <220260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220271/commits/aa0d89d55ab2b26974d338c98848db3577bca903
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220260#issuecomment-1461269799
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lcms2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@awb99 
+looking at information you provided
 
-diff --git a/pkgs/development/libraries/lcms2/default.nix b/pkgs/development/libraries/lcms2/default.nix
-index 14579bc59156..e1f6c3d2212c 100644
---- a/pkgs/development/libraries/lcms2/default.nix
-+++ b/pkgs/development/libraries/lcms2/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lcms2";
--  version = "2.13.1";
-+  version = "2.15";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/lcms/${pname}-${version}.tar.gz";
--    sha256 = "sha256-1HPnlueyfFrwG9bRVS1CtFtDRX5xgs6ZA/OLt0ggO4g=";
-+    sha256 = "sha256-sgy8vQ9QNDO+Kk6BRiEG+mEFCjUHTcJKTjVnktlxqzk=";
-   };
- 
-   outputs = [ "bin" "dev" "out" ];
+this works for me
+```
+cd nixpkgs
+git checkout 1eeea1f1922
+nix-build vscodium
+./result/bin/codium --verbose
+```
+
+but looking at your logs there are a lot of errors, maybe first one to focus on, is dbus not running ?
+
+can you also confirm what package of vscodium you are using and from what version of nixpkgs (just in case)
