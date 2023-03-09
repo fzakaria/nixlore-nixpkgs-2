@@ -1,47 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sentry-cli: 2.14.3 -> 2.14.4
-Date: Thu, 09 Mar 2023 06:10:33 +0000
-Message-ID: <220280.patch.6e825d6f5480@nixpkgs.nixlore.dev>
-In-Reply-To: <220280@nixpkgs.nixlore.dev>
-References: <220280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpdf: 11.2.0 -> 11.3.0
+Date: Thu, 09 Mar 2023 06:13:52 +0000
+Message-ID: <220175.c1461351641@nixpkgs.nixlore.dev>
+In-Reply-To: <220175@nixpkgs.nixlore.dev>
+References: <220175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220280/commits/6e825d6f548078e07f585d0002559361b2ebc969
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220175#issuecomment-1461351641
+X-GitHub-Login: GabrielDougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/sentry-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 220175` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/sentry-cli/default.nix b/pkgs/development/tools/sentry-cli/default.nix
-index 7a9f76d19c48..222aa13698f4 100644
---- a/pkgs/development/tools/sentry-cli/default.nix
-+++ b/pkgs/development/tools/sentry-cli/default.nix
-@@ -9,13 +9,13 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "sentry-cli";
--  version = "2.14.3";
-+  version = "2.14.4";
- 
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-cli";
-     rev = version;
--    sha256 = "sha256-l2/gwguNQAcnBGQxVGBUecIFbp8CHrrqDrjRFxaeVe4=";
-+    sha256 = "sha256-7uZPtMu6U6T5TwwnMy/xy7dKVl77Exmj1U3ue6S/rrI=";
-   };
-   doCheck = false;
- 
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
-   nativeBuildInputs = [ pkg-config ];
- 
--  cargoHash = "sha256-h9rkTnGFMclTTyUy39rpKiorcy3953u2nbHiydOAmqI=";
-+  cargoHash = "sha256-tezeakmPtujtdr1nc2anaJAWCJ3lS2L/LsH8qa1O3tI=";
- 
-   meta = with lib; {
-     homepage = "https://docs.sentry.io/cli/";
+  10 packages failed to build:
+
+- cups-filters
+- foomatic-db
+- foomatic-db-ppds
+- foomatic-db-ppds-withNonfreeDb
+- pdfmixtool
+- python311Packages.buildbot-full
+- python311Packages.graphite-web
+- python311Packages.qtile-extras
+- splix
+- system-config-printer
+
+  33 packages built:
+
+- buildbot-full (python310Packages.buildbot-full)
+- glaxnimate
+- img2pdf (python310Packages.img2pdf)
+- manga-cli
+- mirage-im
+- ocrmypdf (python310Packages.ocrmypdf)
+- paperless-ngx
+- pdfarranger
+- pdfslicer
+- python310Packages.Nikola
+- python310Packages.buildbot-plugins.badges
+- python310Packages.cairocffi
+- python310Packages.cairosvg
+- python310Packages.graphite-web
+- python310Packages.pikepdf
+- python310Packages.pygal
+- python310Packages.qtile-extras
+- python310Packages.textnets
+- python310Packages.wavedrom
+- python311Packages.Nikola
+- python311Packages.buildbot-plugins.badges
+- python311Packages.cairocffi
+- python311Packages.cairosvg
+- python311Packages.img2pdf
+- python311Packages.ocrmypdf
+- python311Packages.pikepdf
+- python311Packages.pygal
+- python311Packages.wavedrom
+- qpdf
+- qtile
+- skytemple
+- streamdeck-ui
+- xsser
