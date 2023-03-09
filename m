@@ -1,41 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "larsr" <larsr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.nextcloudmonitor: 1.2.0 -> 1.3.0
-Date: Thu, 09 Mar 2023 16:35:31 +0000
-Message-ID: <220359.patch.61516301fd4f@nixpkgs.nixlore.dev>
-In-Reply-To: <220359@nixpkgs.nixlore.dev>
-References: <220359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.langchain: init at 0.0.105
+Date: Thu, 09 Mar 2023 16:37:24 +0000
+Message-ID: <220360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220359/commits/61516301fd4f96373b02655a912bea0e09c8f70a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220360
+X-GitHub-Login: larsr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/meichthys/nextcloud_monitor/compare/v1.2.0...v1.3.0
----
- .../development/python-modules/nextcloudmonitor/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/nextcloudmonitor/default.nix b/pkgs/development/python-modules/nextcloudmonitor/default.nix
-index d8e05f8459eb..35ac2a4b6ce7 100644
---- a/pkgs/development/python-modules/nextcloudmonitor/default.nix
-+++ b/pkgs/development/python-modules/nextcloudmonitor/default.nix
-@@ -6,13 +6,15 @@
- 
- buildPythonPackage rec {
-   pname = "nextcloudmonitor";
--  version = "1.2.0";
-+  version = "1.3.0";
-+
-+  format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "meichthys";
-     repo = "nextcloud_monitor";
-     rev = "v${version}";
--    sha256 = "0b0c7gzx1d5kgbsfj1lbrqsirc5g5br6v8w2njaj1ys03kj669cx";
-+    hash = "sha256-Ivo5dqKcvE1e+1crZNzKHydprtMXkZdzDl4MsZviLQQ=";
-   };
- 
-   propagatedBuildInputs = [
+New python package `langchain` from pypi
+
+###### Things done
+
+- Built on platform(s)
+  - [x ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220360
+base-commit: 3347206667327f43867c3dabd3376a74ae0d6b6c
