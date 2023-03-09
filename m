@@ -1,31 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.msgpack: update changelog entry
-Date: Thu, 09 Mar 2023 10:23:03 +0000
-Message-ID: <220321.patch.78fff5c9d4f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python311Packages.appthreat-vulnerability-db: 5.1.1 -> 5.1.3
+Date: Thu, 09 Mar 2023 10:23:04 +0000
+Message-ID: <220321.patch.42b666a8377e@nixpkgs.nixlore.dev>
 In-Reply-To: <220321@nixpkgs.nixlore.dev>
 References: <220321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220321/commits/78fff5c9d4f8587dd924c1b674a0d9be161c6c80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220321/commits/42b666a8377e867213979dc793aad9e27cae883e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/msgpack/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/AppThreat/vulnerability-db/compare/refs/tags/v5.1.1...v5.1.3
 
-diff --git a/pkgs/development/python-modules/msgpack/default.nix b/pkgs/development/python-modules/msgpack/default.nix
-index d968c72a1879..6bacec60da98 100644
---- a/pkgs/development/python-modules/msgpack/default.nix
-+++ b/pkgs/development/python-modules/msgpack/default.nix
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-   meta = with lib;  {
-     description = "MessagePack serializer implementation";
-     homepage = "https://github.com/msgpack/msgpack-python";
--    changelog = "https://github.com/msgpack/msgpack-python/blob/master/ChangeLog.rst";
-+    changelog = "https://github.com/msgpack/msgpack-python/blob/v${version}/ChangeLog.rst";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ SuperSandro2000 ];
+Changelog: https://github.com/AppThreat/vulnerability-db/releases/tag/v5.1.3
+---
+ .../python-modules/appthreat-vulnerability-db/default.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix b/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
+index 17626ca23f52..74a1668fdc6d 100644
+--- a/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
++++ b/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
+@@ -16,7 +16,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "appthreat-vulnerability-db";
+-  version = "5.1.1";
++  version = "5.1.3";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "AppThreat";
+     repo = "vulnerability-db";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-lbaDoLEOMzMGwqBx6gBynVpXz/NM/uCJELwd4d1IEwk=";
++    hash = "sha256-oUGcHBN4e3lhOya2t+QLyLra+9b8+BNHlSkah7tqzeI=";
    };
+ 
+   postPatch = ''
