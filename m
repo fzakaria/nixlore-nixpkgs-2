@@ -1,17 +1,22 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustc: 1.67.1 -> 1.68.1
-Date: Thu, 09 Mar 2023 19:19:52 +0000
-Message-ID: <220373.c1462640771@nixpkgs.nixlore.dev>
-In-Reply-To: <220373@nixpkgs.nixlore.dev>
-References: <220373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Pipewire 0.3.67 + big module cleanup
+Date: Thu, 09 Mar 2023 19:21:51 +0000
+Message-ID: <220332.rc1131493344@nixpkgs.nixlore.dev>
+In-Reply-To: <220332.rc1131012509@nixpkgs.nixlore.dev>
+References: <220332@nixpkgs.nixlore.dev> <220332.rc1131012509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220373#issuecomment-1462640771
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220332#discussion_r1131493344
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was a treewide hash change like this and @danieldk had a [script](https://github.com/NixOS/nixpkgs/pull/122016#issuecomment-841804693), maybe this will help speeding up the process
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -144,6 +144,9 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  
+>  - conntrack helper autodetection has been removed from kernels 6.0 and up upstream, and an assertion was added to ensure things don't silently stop working. Migrate your configuration to assign helpers explicitly or use an older LTS kernel branch as a temporary workaround.
+>  
+> +- The `services.pipewire.config` options have been removed, as they have basically never worked correctly. All behavior defined by the default configuration can be overridden with drop-in files as necessary.
 
-We can also merge https://github.com/NixOS/nixpkgs/pull/217084 before this and convert all the hashes to `cargoLock`, but this will require people to come to a consensus, which is not the case right now: https://github.com/NixOS/nixpkgs/pull/217084#issuecomment-1456894554
+Draft migration guide: https://gist.github.com/K900/20fb1651d72411e3419d278bb29343ea
