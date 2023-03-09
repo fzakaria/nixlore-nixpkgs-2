@@ -1,41 +1,28 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh: 2.24.1 -> 2.24.3
-Date: Thu, 09 Mar 2023 21:11:56 +0000
-Message-ID: <220391.patch.c766926d1320@nixpkgs.nixlore.dev>
-In-Reply-To: <220391@nixpkgs.nixlore.dev>
-References: <220391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] magma: fix #220343 and separate CUDA build/run-time dependencies
+Date: Thu, 09 Mar 2023 21:14:06 +0000
+Message-ID: <220366.rc1131612887@nixpkgs.nixlore.dev>
+In-Reply-To: <220366.rc1131564381@nixpkgs.nixlore.dev>
+References: <220366@nixpkgs.nixlore.dev> <220366.rc1131564381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220391/commits/c766926d1320a6da974ba350c3319ef0a8dfc0a5
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220366#discussion_r1131612887
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cli/cli/compare/v2.24.1...v2.24.3
+> diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
+> @@ -80,27 +80,32 @@ let
+>    cudaArchitecturesString = strings.concatStringsSep ";" cudaArchitectures;
+>    minArch =
+>      let
+> -      minArch' = builtins.head (builtins.sort builtins.lessThan cudaArchitectures);
+> +      minArch' = builtins.head (builtins.sort strings.versionOlder cudaArchitectures);
+>      in
+> -    # If this fails some day, something must've changed and we should re-validate our assumptions
+> -    assert builtins.stringLength minArch' == 2;
 
-Changelog: https://github.com/cli/cli/releases/tag/v2.24.3
----
- pkgs/applications/version-management/gh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Because the assumption is incorrect, assuming NVIDIA keeps going with the same conventions they've used for the last decade. Come Blackwell, we should see the arrival of compute capability 10.0, which would translate to a `minArch'` of `"100"`, which is longer than 2.
 
-diff --git a/pkgs/applications/version-management/gh/default.nix b/pkgs/applications/version-management/gh/default.nix
-index 89b793a8adce..8c3e6ea42b3f 100644
---- a/pkgs/applications/version-management/gh/default.nix
-+++ b/pkgs/applications/version-management/gh/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "gh";
--  version = "2.24.1";
-+  version = "2.24.3";
- 
-   src = fetchFromGitHub {
-     owner = "cli";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-W0wl9I5FblbUBi1kZ7X+lhnhDahrggm9ooTaTWqATLg=";
-+    hash = "sha256-Z0Z8mMTk1uAgegL4swJswCJ3D5Zi7DMTai9oQXH+2WM=";
-   };
- 
-   vendorHash = "sha256-nn2DzjcXHiuSaiEuWNZTAZ3+OKrEpRzUPzqmH+gZ9sY=";
+I don't see the check providing much value, though if you'd like I can change the check to `>= 2` instead of `== 2`.
