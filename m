@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "camelpunch" <camelpunch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monocraft: 1.4 -> 2.4
-Date: Thu, 09 Mar 2023 15:19:44 +0000
-Message-ID: <216874.merged.1678375184@nixpkgs.nixlore.dev>
-In-Reply-To: <216874@nixpkgs.nixlore.dev>
-References: <216874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] shuriken: init at 0.5.2
+Date: Thu, 09 Mar 2023 16:51:38 +0000
+Message-ID: <216837.c1462407458@nixpkgs.nixlore.dev>
+In-Reply-To: <216837@nixpkgs.nixlore.dev>
+References: <216837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216874
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216837#issuecomment-1462407458
+X-GitHub-Login: camelpunch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8009798849bc1e8d3540b0dd38e3a3260257bd88.
+Closing as I've noticed that [ninjas2](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/audio/ninjas2/default.nix) offers similar functionality and is less abandoned!
