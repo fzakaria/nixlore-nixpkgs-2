@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dockerTools.buildImage: Handle base images w/ duplicate rootfs diffs
-Date: Wed, 08 Mar 2023 17:56:04 +0000
-Message-ID: <214438.c1460596843@nixpkgs.nixlore.dev>
-In-Reply-To: <214438@nixpkgs.nixlore.dev>
-References: <214438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riscv-gnu-toolchain-*: init at 2023.01.04
+Date: Thu, 09 Mar 2023 15:33:36 +0000
+Message-ID: <214185.rc1131210142@nixpkgs.nixlore.dev>
+In-Reply-To: <214185.rc1094622861@nixpkgs.nixlore.dev>
+References: <214185@nixpkgs.nixlore.dev> <214185.rc1094622861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214438#issuecomment-1460596843
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214185#discussion_r1131210142
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.11 with exitcode 1
+> diff --git a/pkgs/development/compilers/riscv-gnu-toolchain/default.nix b/pkgs/development/compilers/riscv-gnu-toolchain/default.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +  installPhase = "cp -r . $out";
+> +  dontFixup = true;
+> +};
+> +
+> +srcs_fetched = lib.mapAttrs (name: value: if value ? outPath then value else fetchurl value) srcs;
+> +srcs_extracted = lib.mapAttrs (name: value: extract value) srcs_fetched;
+
+Why do we want to use fetchurl for github sources or am I mixing things up?
