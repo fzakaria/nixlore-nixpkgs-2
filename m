@@ -1,22 +1,17 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "henrytill" <henrytill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: 1.23.1 -> 1.23.2
-Date: Thu, 09 Mar 2023 20:27:20 +0000
-Message-ID: <220369.c1462730634@nixpkgs.nixlore.dev>
-In-Reply-To: <220369@nixpkgs.nixlore.dev>
-References: <220369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opam_1_2: drop
+Date: Thu, 09 Mar 2023 20:27:46 +0000
+Message-ID: <220114.c1462731609@nixpkgs.nixlore.dev>
+In-Reply-To: <220114@nixpkgs.nixlore.dev>
+References: <220114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220369#issuecomment-1462730634
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220114#issuecomment-1462731609
+X-GitHub-Login: henrytill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220369` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Ping maintainer (@henrytill).
 
-  4 packages built:
-
-- qsyncthingtray
-- syncthing
-- syncthing-discovery
-- syncthing-relay
+I'm okay with removing it.
