@@ -1,22 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Pipewire 0.3.67 + big module cleanup
-Date: Thu, 09 Mar 2023 18:15:45 +0000
-Message-ID: <220332.rc1131422657@nixpkgs.nixlore.dev>
-In-Reply-To: <220332.rc1131012509@nixpkgs.nixlore.dev>
-References: <220332@nixpkgs.nixlore.dev> <220332.rc1131012509@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"Merge_pull_request_#217317_from_atorres?= =?utf-8?q?1985-contrib/remove-bq=E2=80=A6?=
+Date: Thu, 09 Mar 2023 18:18:20 +0000
+Message-ID: <220322.merged.1678385900@nixpkgs.nixlore.dev>
+In-Reply-To: <220322@nixpkgs.nixlore.dev>
+References: <220322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220332#discussion_r1131422657
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220322
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -144,6 +144,9 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - conntrack helper autodetection has been removed from kernels 6.0 and up upstream, and an assertion was added to ensure things don't silently stop working. Migrate your configuration to assign helpers explicitly or use an older LTS kernel branch as a temporary workaround.
->  
-> +- The `services.pipewire.config` options have been removed, as they have basically never worked correctly. All behavior defined by the default configuration can be overridden with drop-in files as necessary.
-
-That entire page will need to be updated. It's on my list. I'll probably write up a post detailing the migration steps and post that in the thread.
+Merged into master as b4dc5aed645477d22a0e392c3eccd1bce139d15f.
