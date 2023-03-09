@@ -1,13 +1,13 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "software-artificer" <software-artificer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Systemd optional deps
-Date: Thu, 09 Mar 2023 03:19:04 +0000
-Message-ID: <217249.rc1130358483@nixpkgs.nixlore.dev>
+Date: Thu, 09 Mar 2023 04:47:41 +0000
+Message-ID: <217249.rc1130427002@nixpkgs.nixlore.dev>
 In-Reply-To: <217249.rc1112704640@nixpkgs.nixlore.dev>
 References: <217249@nixpkgs.nixlore.dev> <217249.rc1112704640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217249#discussion_r1130358483
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217249#discussion_r1130427002
+X-GitHub-Login: software-artificer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,8 @@ Content-Transfer-Encoding: 8bit
 > +    withKmod = true;
 > +    withPam = true;
 
-To be honest I'm not entirely sure. We shouldn't need PAM, as we don't include anything else related to PAM (for instance, the ssh module in #169116 has `UsePAM no`). I would wager that kmod is needed for `systemd-modules-load`, in which case yes that is a requirement for systemd stage 1. But I'm not sure about `withAcl`.
+Thanks @ElvishJerricco!
+
+If we aren't using PAM this early, I am happy to drop it and re-test relevant things.
+
+ACL I think is needed. I am not deeply familiar with NixOS yet (I have just recently started playing around with it), but a lot of modern system use ACL to allow access to `/dev/dri/` device nodes, and that's something Plymouth for example takes advantage of IIRC.
