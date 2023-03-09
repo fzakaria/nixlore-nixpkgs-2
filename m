@@ -1,15 +1,28 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gitea v1.17.3: "159 bad syscall" when running systemd pre-exec script
-Date: Tue, 21 Feb 2023 12:55:11 +0000
-Message-ID: <199234.c1438433876@nixpkgs.nixlore.dev>
-In-Reply-To: <199234@nixpkgs.nixlore.dev>
-References: <199234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vscjava.vscode-gradle: init at 3.12.2022110200
+Date: Thu, 09 Mar 2023 14:41:15 +0000
+Message-ID: <199157.rc1131125824@nixpkgs.nixlore.dev>
+In-Reply-To: <199157.patch.65041d46953f@nixpkgs.nixlore.dev>
+References: <199157@nixpkgs.nixlore.dev> <199157.patch.65041d46953f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199234#issuecomment-1438433876
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199157#discussion_r1131125824
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damn, I had a "gitea.serviceConfig.SystemCallFilter" override in my config file for some reason which was causing this
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -2703,6 +2703,18 @@ let
+>  
+>        ms-vsliveshare.vsliveshare = callPackage ./ms-vsliveshare-vsliveshare { };
+>  
+> +      vscjava.vscode-gradle = buildVscodeMarketplaceExtension {
+> +        mktplcRef = {
+> +          name = "vscjava";
+> +          publisher = "vscode-gradle";
+> +          version = "3.12.2022110200";
+
+```suggestion
+          version = "3.12.2023030400";
+```
