@@ -1,44 +1,56 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "lelgenio" <lelgenio@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mullvad: add shell completion
-Date: Thu, 09 Mar 2023 02:03:00 +0000
-Message-ID: <220253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mullvad: add shell completion
+Date: Thu, 09 Mar 2023 02:03:01 +0000
+Message-ID: <220253.patch.2628078705eb@nixpkgs.nixlore.dev>
+In-Reply-To: <220253@nixpkgs.nixlore.dev>
+References: <220253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220253/commits/2628078705eb863a60888ceb9da39475617750a6
 X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This adds shell completion to mullvad cli which is a tool for configuring the mullvad VPN daemon.
-
-![image](https://user-images.githubusercontent.com/31388299/223896052-917bc737-489c-46cc-8694-8ae986d8d122.png)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I'm not sure that creating a tempdir is a good idea, however other derivations do it, and it still seemed better than modifying files on the source.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220253
-base-commit: e3a07ea75239a62a26c14ad2672737949af8a50c
+ pkgs/applications/networking/mullvad/mullvad.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/networking/mullvad/mullvad.nix b/pkgs/applications/networking/mullvad/mullvad.nix
+index a9289e0a8a55..c89e0b122b8b 100644
+--- a/pkgs/applications/networking/mullvad/mullvad.nix
++++ b/pkgs/applications/networking/mullvad/mullvad.nix
+@@ -13,6 +13,7 @@
+ , libwg
+ , openvpn-mullvad
+ , shadowsocks-rust
++, installShellFiles
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "mullvad";
+@@ -32,6 +33,7 @@ rustPlatform.buildRustPackage rec {
+     protobuf
+     makeWrapper
+     git
++    installShellFiles
+   ];
+ 
+   buildInputs = [
+@@ -47,6 +49,17 @@ rustPlatform.buildRustPackage rec {
+     ln -s ${libwg}/lib/libwg.a $dest
+   '';
+ 
++  postInstall = ''
++    compdir=$(mktemp -d)
++    for shell in bash zsh fish; do
++      $out/bin/mullvad shell-completions $shell $compdir
++    done
++    installShellCompletion --cmd mullvad \
++      --bash $compdir/mullvad.bash \
++      --zsh $compdir/_mullvad \
++      --fish $compdir/mullvad.fish
++  '';
++
+   postFixup =
+     # Place all binaries in the 'mullvad-' namespace, even though these
+     # specific binaries aren't used in the lifetime of the program.
