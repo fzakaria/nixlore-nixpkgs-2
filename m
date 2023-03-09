@@ -1,27 +1,21 @@
-From: "duxovni" <duxovni@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] decker: init at 1.31
-Date: Thu, 09 Mar 2023 16:41:36 +0000
-Message-ID: <206472.rc1131305842@nixpkgs.nixlore.dev>
-In-Reply-To: <206472.rc1128961997@nixpkgs.nixlore.dev>
-References: <206472@nixpkgs.nixlore.dev> <206472.rc1128961997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-toolbox: init at 1.27.2.13801
+Date: Thu, 09 Mar 2023 22:21:36 +0000
+Message-ID: <206288.c1462908604@nixpkgs.nixlore.dev>
+In-Reply-To: <206288@nixpkgs.nixlore.dev>
+References: <206288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206472#discussion_r1131305842
-X-GitHub-Login: duxovni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206288#issuecomment-1462908604
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/decker/default.nix b/pkgs/applications/misc/decker/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    SDL2
-> +    SDL2_image
-> +    multimarkdown
-> +    unixtools.xxd
-> +  ];
-> +
-> +  doCheck = true;
-> +
+> How about adding `doCheck=false;` ?
 
-Neither do I lol, but the ofborg builds look happy now :tada:
+@drupol asked about this on Matrix, and this is what I said:
+
+> If tests are failing, there's no easy way to fix them, and there is a comment added to that effect, I think that it's fine -- obviously, it would be better if the tests worked / we skipped the problematic tests if there are only a few of them, though.
+
+So, essentially, I think it's fine to disable tests as long as there's a comment accompanying that.
