@@ -1,17 +1,23 @@
-From: "henrytill" <henrytill@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam_1_2: drop
-Date: Thu, 09 Mar 2023 20:29:16 +0000
-Message-ID: <220114.r1333753934@nixpkgs.nixlore.dev>
-In-Reply-To: <220114@nixpkgs.nixlore.dev>
-References: <220114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] magma: fix #220343 and separate CUDA build/run-time dependencies
+Date: Thu, 09 Mar 2023 20:34:23 +0000
+Message-ID: <220366.rc1131561675@nixpkgs.nixlore.dev>
+In-Reply-To: <220366.patch.dcbb5ed9026f@nixpkgs.nixlore.dev>
+References: <220366@nixpkgs.nixlore.dev> <220366.patch.dcbb5ed9026f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220114#pullrequestreview-1333753934
-X-GitHub-Login: henrytill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220366#discussion_r1131561675
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
+> @@ -119,15 +124,14 @@ stdenv.mkDerivation {
+>      cmake
+>      ninja
+>      gfortran
+> -  ];
+> +  ] ++ lists.optional cudaSupport cuda-native-redist;
 
-Reviewed-by: henrytill <henrytill@users.noreply.github.com>
+please prefer optionals. See https://discourse.nixos.org/t/lib-optional-considered-harmful/7081 for more info. The fact that optional exists at all is a bit unfortunate.
