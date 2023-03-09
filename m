@@ -1,27 +1,29 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torchvision: fix #217878; migrate to cudaPackages
-Date: Thu, 09 Mar 2023 15:39:53 +0000
-Message-ID: <218035.rc1131219794@nixpkgs.nixlore.dev>
-In-Reply-To: <218035.rc1118125428@nixpkgs.nixlore.dev>
-References: <218035@nixpkgs.nixlore.dev> <218035.rc1118125428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p7zip: 17.04 -> 17.05
+Date: Thu, 09 Mar 2023 15:52:33 +0000
+Message-ID: <217846.rc1131236578@nixpkgs.nixlore.dev>
+In-Reply-To: <217846.patch.cf7cd6f15156@nixpkgs.nixlore.dev>
+References: <217846@nixpkgs.nixlore.dev> <217846.patch.cf7cd6f15156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218035#discussion_r1131219794
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217846#discussion_r1131236578
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
-> @@ -1,30 +1,41 @@
+> diff --git a/pkgs/tools/archivers/p7zip/default.nix b/pkgs/tools/archivers/p7zip/default.nix
+> @@ -1,16 +1,16 @@
 > [...]
-> +, torch
-> +, which
->  }:
->  
->  let
-> -  inherit (torch) gpuTargetString;
-> -  inherit (torch.cudaPackages) cudatoolkit cudnn;
-> +  inherit (torch) cudaPackages gpuTargetString;
+> -    rev    = "v${version}";
+> +    owner = "p7zip-project";
+> +    repo = "p7zip";
+> +    rev = "v${finalAttrs.version}";
+>      sha256 = {
+> -      free = "sha256-DrBuf2VPdcprHI6pMSmL7psm2ofOrUf0Oj0qwMjXzkk=";
+> -      unfree = "sha256-19F4hPV0nKVuFZNbOcXrcA1uW6Y3HQolaHVIYXGmh18=";
+> +      free = "sha256-4byb9bb3FxV9e3NnKHOwCBd8jumyzGr/SUYy6AoaY1Y=";
 
-@ConnorBaker reminder -- add a ticket for this.
+```suggestion
+      free = "sha256-5r7M9BVcAryZNTkqJ/BfHnSSWov1PwoZhUnLBwEbJoA=";
+```
