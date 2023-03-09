@@ -1,23 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.timeago: 1.0.15 -> 1.0.16
-Date: Thu, 09 Mar 2023 09:43:22 +0000
-Message-ID: <220309.c1461674575@nixpkgs.nixlore.dev>
-In-Reply-To: <220309@nixpkgs.nixlore.dev>
-References: <220309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] qt-5: add buildPackages.stdenv.cc to nativeBuildInputs
+Date: Thu, 09 Mar 2023 09:43:51 +0000
+Message-ID: <220310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220309#issuecomment-1461674575
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220310
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220309` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  5 packages built:
+Because `qt-5` uses `lib.newScope` rather than `lib.newScopeWithSplicing`, the splicing mechanism for cross compilation does not appear to work correctly.
 
-- changedetection-io
-- python310Packages.meshtastic
-- python310Packages.timeago
-- python311Packages.meshtastic
-- python311Packages.timeago
+Rather than risk breakage on native compiles, let's just choose the `buildPackages` version manually for `perl` and the host `cc` (which is needed for `qmake`).  This commit does that by adding them to `nativeBuildInputs` in `qtModule.nix` and `modules/qtbase.nix`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220310
+base-commit: 564e20e62dc9fcf1af8a8eb7ddbcb62592e5a4f4
