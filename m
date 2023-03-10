@@ -1,37 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vikunja-frontend: 0.20.3 -> 0.20.4
-Date: Fri, 10 Mar 2023 15:04:03 +0000
-Message-ID: <220498.patch.b648285f7536@nixpkgs.nixlore.dev>
-In-Reply-To: <220498@nixpkgs.nixlore.dev>
-References: <220498@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_treewide:_withIntrospection_(host_=3D=3D_build)_->_?= =?utf-8?q?(host.emulatorAvailabl=E2=80=A6?=
+Date: Fri, 10 Mar 2023 15:06:42 +0000
+Message-ID: <220499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220498/commits/b648285f75365ba8ae9426cff725a71844ebf1f9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220499
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://kolaente.dev/vikunja/frontend/src/tag/v0.20.4/CHANGELOG.md
----
- pkgs/servers/web-apps/vikunja/frontend.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+…e buildPackages)
 
-diff --git a/pkgs/servers/web-apps/vikunja/frontend.nix b/pkgs/servers/web-apps/vikunja/frontend.nix
-index 14787835f79f..2ccf1b4f3f5a 100644
---- a/pkgs/servers/web-apps/vikunja/frontend.nix
-+++ b/pkgs/servers/web-apps/vikunja/frontend.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vikunja-frontend";
--  version = "0.20.3";
-+  version = "0.20.4";
- 
-   src = fetchurl {
-     url = "https://dl.vikunja.io/frontend/${pname}-${version}.zip";
--    sha256 = "sha256-+VtdgbJaXcPlO70Gqsur6osBb7iAvVnPv2iaHbs2Rmk=";
-+    hash = "sha256-gkeX/2f6T8GW6jQa+qFcGc/k5cu9QoO9b3tL6B4lPOQ=";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220499
+base-commit: 76d58a2faf3d0547d6ab5cf0d5d131361c0f4025
