@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oven-media-engine: 0.15.1 -> 0.15.3
-Date: Fri, 10 Mar 2023 14:06:57 +0000
-Message-ID: <220282.merged.1678457217@nixpkgs.nixlore.dev>
-In-Reply-To: <220282@nixpkgs.nixlore.dev>
-References: <220282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.gcovr: 5.2 -> 6.0
+Date: Fri, 10 Mar 2023 14:08:44 +0000
+Message-ID: <220447.merged.1678457324@nixpkgs.nixlore.dev>
+In-Reply-To: <220447@nixpkgs.nixlore.dev>
+References: <220447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220282
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220447
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66a1699217b23ce94df3f62a08e99a8f7c43f694.
+Merged into master as 2892a0fdc9f6312840ca26611fd28d8974cc826a.
