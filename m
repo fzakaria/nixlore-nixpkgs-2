@@ -1,65 +1,40 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_cmake-language-server:_unstable-2023-01-08_?= =?utf-8?q?=E2=86=92_0.1.7?=
-Date: Fri, 10 Mar 2023 21:41:13 +0000
-Message-ID: <220558.patch.fed7a0cea317@nixpkgs.nixlore.dev>
-In-Reply-To: <220558@nixpkgs.nixlore.dev>
-References: <220558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sage: fix build by downgrading maxima to 5.45
+Date: Fri, 10 Mar 2023 21:42:37 +0000
+Message-ID: <220559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220558/commits/fed7a0cea317a1104b9f0a6c5e46d58fe48f5670
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220559
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/misc/cmake-language-server/default.nix       | 10 +++++-----
- .../cmake-language-server/disable-test-timeouts.patch  |  8 ++++----
- 2 files changed, 9 insertions(+), 9 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/misc/cmake-language-server/default.nix b/pkgs/development/tools/misc/cmake-language-server/default.nix
-index e245128aa28c..9c2641487df4 100644
---- a/pkgs/development/tools/misc/cmake-language-server/default.nix
-+++ b/pkgs/development/tools/misc/cmake-language-server/default.nix
-@@ -11,17 +11,17 @@
- 
- buildPythonApplication rec {
-   pname = "cmake-language-server";
--  version = "unstable-2023-01-08";
-+  version = "0.1.7";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "regen100";
--    repo = pname;
--    rev = "60c376a5fda29835060687569cb212350a292116";
--    hash = "sha256-vNG43sZy2wMetY5mbgxIoei5jCCj1f8vWiovWtwzbPc=";
-+    repo = "cmake-language-server";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-ExEAi47hxxEJeoT3FCwpRwJrf3URnI47/5FDL7fS5sY=";
-   };
- 
--  PDM_PEP517_SCM_VERSION = "2023.1";
-+  PDM_PEP517_SCM_VERSION = version;
- 
-   patches = [
-     # Test timeouts occasionally cause the build to fail
-diff --git a/pkgs/development/tools/misc/cmake-language-server/disable-test-timeouts.patch b/pkgs/development/tools/misc/cmake-language-server/disable-test-timeouts.patch
-index 6b66681056bb..237558bb6603 100644
---- a/pkgs/development/tools/misc/cmake-language-server/disable-test-timeouts.patch
-+++ b/pkgs/development/tools/misc/cmake-language-server/disable-test-timeouts.patch
-@@ -1,10 +1,10 @@
- diff --git a/tests/test_server.py b/tests/test_server.py
--index 2d09bb2..59a122a 100644
-+index f349329..d130a2e 100644
- --- a/tests/test_server.py
- +++ b/tests/test_server.py
--@@ -26,7 +26,7 @@ from pygls.lsp.types import (
-- )
-- from pygls.server import LanguageServer
-+@@ -27,7 +27,7 @@ from pygls.server import LanguageServer
-+ 
-+ from cmake_language_server.server import CMakeLanguageServer
-  
- -CALL_TIMEOUT = 2
- +CALL_TIMEOUT = None
+The upgrade of maxima to 5.46 in #219171 broke the sage doctests, see https://github.com/sagemath/sage/issues/33718 for the upstream ticket. Hence, we downgrade maxima for sage, see #57126 as a precursor.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220559
+base-commit: b83eeb098debec34cb4e0ffe3c57c65a8b1ade6d
