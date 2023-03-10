@@ -1,72 +1,44 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/users-groups: Update password scheme validation
-Date: Fri, 10 Mar 2023 21:33:49 +0000
-Message-ID: <220557.patch.0d7cd6665206@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pam: Make libxcrypt a non-optional dependency
+Date: Fri, 10 Mar 2023 21:33:50 +0000
+Message-ID: <220557.patch.909f394f28c6@nixpkgs.nixlore.dev>
 In-Reply-To: <220557@nixpkgs.nixlore.dev>
 References: <220557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220557/commits/0d7cd666520621ebb3f2fb0e590064e8621e249e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220557/commits/909f394f28c637a6d5a269d893b77e095b2812eb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates the warnings message for statefully set up passwords, now that
-weak algorithms have been removed from our libxcrypt package.
-
-Additionall we now add proper validation for hashing schemes used in
-`hashedPassword`.
-
-Neither will prevent a rebuiild, but instead issue a warning, that this
-requires immediate remediation, or else users will be unable to login.
-
-Reuses the crypt scheme ids as provided by the libxcrypt package.
+Our PAM configuration now defaults to yescrypt, which requires
+libxcrypt.
 ---
- nixos/modules/config/users-groups.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/pam/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index ee4692fc6a6a..5fb38a4e2ff8 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -539,7 +539,9 @@ in {
+diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
+index 22e7057e343f..8b068100f32a 100644
+--- a/pkgs/os-specific/linux/pam/default.nix
++++ b/pkgs/os-specific/linux/pam/default.nix
+@@ -1,6 +1,5 @@
+-{ lib, stdenv, buildPackages, fetchurl, flex, cracklib, db4, gettext, audit
++{ lib, stdenv, buildPackages, fetchurl, flex, cracklib, db4, gettext, audit, libxcrypt
+ , nixosTests
+-, withLibxcrypt ? true, libxcrypt
+ }:
  
-   ###### implementation
+ stdenv.mkDerivation rec {
+@@ -20,9 +19,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ flex ]
+     ++ lib.optional stdenv.buildPlatform.isDarwin gettext;
  
--  config = {
-+  config = let
-+    cryptSchemeIdPatternGroup = "(${lib.concatStringsSep "|" pkgs.libxcrypt.enabledCryptSchemeIds})";
-+  in {
+-  buildInputs = [ cracklib db4 ]
+-    ++ lib.optional stdenv.buildPlatform.isLinux audit
+-    ++ lib.optional withLibxcrypt libxcrypt;
++  buildInputs = [ cracklib db4 libxcrypt ]
++    ++ lib.optional stdenv.buildPlatform.isLinux audit;
  
-     users.users = {
-       root = {
-@@ -601,15 +603,16 @@ in {
-       text = ''
-         users=()
-         while IFS=: read -r user hash tail; do
--          if [[ "$hash" = "$"* && ! "$hash" =~ ^\$(y|gy|7|2b|2y|2a|6)\$ ]]; then
-+          if [[ "$hash" = "$"* && ! "$hash" =~ ^\''$${cryptSchemeIdPatternGroup}\$ ]]; then
-             users+=("$user")
-           fi
-         done </etc/shadow
+   enableParallelBuilding = true;
  
-         if (( "''${#users[@]}" )); then
-           echo "
--        WARNING: The following user accounts rely on password hashes that will
--        be removed in NixOS 23.05. They should be renewed as soon as possible."
-+        WARNING: The following user accounts rely on password hashing algorithms
-+        that have been removed. They need to be renewed as soon as possible, as
-+        they do prevent their users from logging in."
-           printf ' - %s\n' "''${users[@]}"
-         fi
-       '';
-@@ -716,7 +719,7 @@ in {
-         let
-           sep = "\\$";
-           base64 = "[a-zA-Z0-9./]+";
--          id = "[a-z0-9-]+";
-+          id = cryptSchemeIdPatternGroup;
-           value = "[a-zA-Z0-9/+.-]+";
-           options = "${id}(=${value})?(,${id}=${value})*";
-           scheme  = "${id}(${sep}${options})?";
