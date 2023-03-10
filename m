@@ -1,27 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/31] lisp-modules: replace with an implementation based on github:uthar/nix-cl
-Date: Fri, 10 Mar 2023 17:09:23 +0000
-Message-ID: <218870.rc1132635885@nixpkgs.nixlore.dev>
-In-Reply-To: <218870.patch.653ba458347e@nixpkgs.nixlore.dev>
-References: <218870@nixpkgs.nixlore.dev> <218870.patch.653ba458347e@nixpkgs.nixlore.dev>
+Date: Fri, 10 Mar 2023 17:30:10 +0000
+Message-ID: <218870.rc1132654925@nixpkgs.nixlore.dev>
+In-Reply-To: <218870.rc1132625190@nixpkgs.nixlore.dev>
+References: <218870@nixpkgs.nixlore.dev> <218870.rc1132625190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870#discussion_r1132635885
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870#discussion_r1132654925
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lisp-modules/ql.nix b/pkgs/development/lisp-modules/ql.nix
-> @@ -0,0 +1,209 @@
+> diff --git a/pkgs/development/compilers/clasp/default.nix b/pkgs/development/compilers/clasp/default.nix
+> @@ -1,129 +1,116 @@
 > [...]
-> +    cl-libxml2 = super.cl-libxml2.overrideLispAttrs (o: {
-> +      nativeLibs = [ pkgs.libxml2 ];
-> +    });
-> +    cl-readline = super.cl-readline.overrideLispAttrs (o: {
-> +      nativeLibs = [ pkgs.readline ];
-> +    });
-> +    md5 = super.md5.overrideLispAttrs (o: {
-> +      lispLibs = [ super.flexi-streams ];
+> +{ pkgs, lib, fetchFromGitHub, llvmPackages_15
+> +# For packages
+> +, asdf_3_3
+> +, commonLispPackagesFor
+> +, lispWithPackages
+> +, build-asdf-system
+> +, spec ? { faslExt = "fasp"; program = "clasp"; flags = []; asdf = asdf_3_3; }
+> +, packageOverrides ? (self: super: {})
 
-What exactly is happening there that _Lisp_ deps need to be corrected?
+Hmm, I wasn't able to come up with such a solution. I didn't know how to compose multiple function arguments lists into one function.
