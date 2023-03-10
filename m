@@ -1,75 +1,52 @@
-From: "Oliver Wilkes" <oliverwilkes2006@icloud.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] eludris: init at 0.3.3
-Date: Fri, 10 Mar 2023 21:20:42 +0000
-Message-ID: <220556.patch.bb1da66f9d80@nixpkgs.nixlore.dev>
-In-Reply-To: <220556@nixpkgs.nixlore.dev>
-References: <220556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] libxcrypt: Build only with strong hashes
+Date: Fri, 10 Mar 2023 21:33:47 +0000
+Message-ID: <220557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220556/commits/bb1da66f9d802aab670f9df5f5f98460c064b255
-X-GitHub-Login: ooliver1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220557
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/eludris/default.nix | 34 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  4 ++++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/tools/misc/eludris/default.nix
+Effectively removes support for the following hashing algorithms as announced in the NixOS 22.11 release notes:
 
-diff --git a/pkgs/tools/misc/eludris/default.nix b/pkgs/tools/misc/eludris/default.nix
-new file mode 100644
-index 000000000000..ac3ecc2e5a6c
---- /dev/null
-+++ b/pkgs/tools/misc/eludris/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, fetchFromGitHub
-+, rustPlatform
-+, openssl
-+, pkg-config
-+, stdenv
-+, Security
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "eludris";
-+  version = "0.3.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "eludris";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-TVYgimkGUSITB3IaMlMd10PWomqyJRvONvJwiW85U4M=";
-+  };
-+
-+  cargoHash = "sha256-5B9D19jFh5+eNTjiho22CFsn51nmwLry08zSDWvs1OU=";
-+
-+  cargoBuildFlags = [ "-p eludris" ];
-+  cargoTestFlags = [ "-p eludris" ];
-+  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  meta = with lib; {
-+    description = "A simple CLI to help you with setting up and managing your Eludris instance";
-+    homepage = "https://github.com/eludris/eludris/tree/main/cli";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ooliver1 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 192662252060..22e54a6ee03f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -555,6 +555,10 @@ with pkgs;
- 
-   efficient-compression-tool = callPackage ../tools/compression/efficient-compression-tool { };
- 
-+  eludris = callPackage ../tools/misc/eludris {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
-+
-   enumer = callPackage ../tools/misc/enumer { };
- 
-   evans = callPackage ../development/tools/evans { };
+- bcrypt_x ($2x$)
+- sha256crypt ($5$)
+- sha1crypt ($sha1$)
+- sunmd5 ($md5$)
+- md5crypt ($1$)
+- nt ($3$)
+- bdiscrypt (_)
+- bigcrypt (:)
+- descrypt (:)
+
+Passthru tests (login, shadow) built on aarch64-linux and x86_64-linux.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin (fails early during perl build)
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220557
+base-commit: d97017184f4b17dfb5df59a7496660264ee13f9e
