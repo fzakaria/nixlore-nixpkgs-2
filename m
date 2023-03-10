@@ -1,17 +1,15 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pufferpanel: 2.2.0 -> v2.6.6
-Date: Fri, 10 Mar 2023 01:11:10 +0000
-Message-ID: <220407.r1334025488@nixpkgs.nixlore.dev>
-In-Reply-To: <220407@nixpkgs.nixlore.dev>
-References: <220407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python310Packages.roombapy: 1.6.5 -> 1.6.6
+Date: Fri, 10 Mar 2023 01:14:23 +0000
+Message-ID: <220403.merged.1678410863@nixpkgs.nixlore.dev>
+In-Reply-To: <220403@nixpkgs.nixlore.dev>
+References: <220403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220407#pullrequestreview-1334025488
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220403
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Welcome to nixpkgs!
+Merged into home-assistant as .
