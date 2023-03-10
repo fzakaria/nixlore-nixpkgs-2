@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: allow usage of advanced search feature
-Date: Fri, 10 Mar 2023 13:34:55 +0000
-Message-ID: <220325.c1463812422@nixpkgs.nixlore.dev>
-In-Reply-To: <220325@nixpkgs.nixlore.dev>
-References: <220325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openocd: rework configuration flags
+Date: Fri, 10 Mar 2023 13:38:26 +0000
+Message-ID: <220476.merged.1678455506@nixpkgs.nixlore.dev>
+In-Reply-To: <220476@nixpkgs.nixlore.dev>
+References: <220476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220325#issuecomment-1463812422
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220476
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this component bound to a specific gitlab version, can we integrate it into the update script?
+Merged into master as f991762ea1345d850c06cd9947700f3b08a12616.
