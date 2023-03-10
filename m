@@ -1,17 +1,15 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vala-language-server: aarch64-darwin build
-Date: Fri, 10 Mar 2023 12:14:47 +0000
-Message-ID: <220324.r1334750679@nixpkgs.nixlore.dev>
+Date: Fri, 10 Mar 2023 12:14:55 +0000
+Message-ID: <220324.merged.1678450495@nixpkgs.nixlore.dev>
 In-Reply-To: <220324@nixpkgs.nixlore.dev>
 References: <220324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220324#pullrequestreview-1334750679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220324
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Merged into master as b9c3e7d61d1caf00ab773ef3a00f0408a0f11877.
