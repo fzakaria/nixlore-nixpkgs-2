@@ -1,15 +1,15 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-22.11] tailscale 1.32.3 -> 1.36.2
-Date: Fri, 10 Mar 2023 11:04:47 +0000
-Message-ID: <220127.c1463641460@nixpkgs.nixlore.dev>
-In-Reply-To: <220127@nixpkgs.nixlore.dev>
-References: <220127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tarball: generate packages.json with --out-path
+Date: Fri, 10 Mar 2023 11:08:22 +0000
+Message-ID: <220462.c1463646102@nixpkgs.nixlore.dev>
+In-Reply-To: <220462@nixpkgs.nixlore.dev>
+References: <220462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220127#issuecomment-1463641460
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220462#issuecomment-1463646102
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danderson Do you see anything that would be problematic here?
+This seems to increase build time for the tarball, not sure if that is a big issue.
