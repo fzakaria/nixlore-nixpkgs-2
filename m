@@ -1,127 +1,82 @@
 From: "Slin Lee" <slin@slinlee.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vhs: remove chromium requirement on darwin
-Date: Fri, 10 Mar 2023 18:37:32 +0000
-Message-ID: <220528.patch.f34aa543ca3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vhs: add test for vhs
+Date: Fri, 10 Mar 2023 18:37:33 +0000
+Message-ID: <220528.patch.06f7235440f9@nixpkgs.nixlore.dev>
 In-Reply-To: <220528@nixpkgs.nixlore.dev>
 References: <220528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220528/commits/f34aa543ca3d4c0d530df08c1c1c19cfbe459552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220528/commits/06f7235440f9b36c46eff91cb8c2d56dfa71d47f
 X-GitHub-Login: slinlee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/vhs/darwin.nix  | 19 +++++++++++++
- pkgs/applications/misc/vhs/default.nix | 37 ++++++++++----------------
- pkgs/applications/misc/vhs/linux.nix   | 20 ++++++++++++++
- 3 files changed, 53 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/applications/misc/vhs/darwin.nix
- create mode 100644 pkgs/applications/misc/vhs/linux.nix
+ pkgs/applications/misc/vhs/darwin.nix |  6 +++++-
+ pkgs/applications/misc/vhs/linux.nix  |  6 +++++-
+ pkgs/applications/misc/vhs/test.nix   | 17 +++++++++++++++++
+ 3 files changed, 27 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/misc/vhs/test.nix
 
 diff --git a/pkgs/applications/misc/vhs/darwin.nix b/pkgs/applications/misc/vhs/darwin.nix
-new file mode 100644
-index 000000000000..f850d4178140
---- /dev/null
+index f850d4178140..cca82c7de074 100644
+--- a/pkgs/applications/misc/vhs/darwin.nix
 +++ b/pkgs/applications/misc/vhs/darwin.nix
-@@ -0,0 +1,19 @@
-+{ lib, buildGoModule, installShellFiles, fetchFromGitHub, ffmpeg, ttyd, makeWrapper, pname, version, meta, src, vendorHash }:
-+
-+buildGoModule rec {
-+  inherit pname version meta src vendorHash;
-+
-+  nativeBuildInputs = [ installShellFiles makeWrapper ];
-+
-+  ldflags = [ "-s" "-w" "-X=main.Version=${version}" ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/vhs --prefix PATH : ${lib.makeBinPath [ ffmpeg ttyd ]}
-+    $out/bin/vhs man > vhs.1
-+    installManPage vhs.1
-+    installShellCompletion --cmd vhs \
-+      --bash <($out/bin/vhs completion bash) \
-+      --fish <($out/bin/vhs completion fish) \
-+      --zsh <($out/bin/vhs completion zsh)
-+  '';
-+}
-diff --git a/pkgs/applications/misc/vhs/default.nix b/pkgs/applications/misc/vhs/default.nix
-index a86ddda288be..1db8917cadd7 100644
---- a/pkgs/applications/misc/vhs/default.nix
-+++ b/pkgs/applications/misc/vhs/default.nix
-@@ -1,9 +1,17 @@
--{ lib, buildGoModule, installShellFiles, fetchFromGitHub, ffmpeg, ttyd, chromium, makeWrapper }:
-+{ stdenvNoCC, callPackage, lib, fetchFromGitHub }:
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, installShellFiles, fetchFromGitHub, ffmpeg, ttyd, makeWrapper, pname, version, meta, src, vendorHash }:
++{ lib, buildGoModule, installShellFiles, fetchFromGitHub, ffmpeg, ttyd, makeWrapper, pname, version, meta, src, vendorHash, callPackage }:
  
--buildGoModule rec {
-+let
-   pname = "vhs";
-   version = "0.3.0";
+ buildGoModule rec {
+   inherit pname version meta src vendorHash;
+@@ -16,4 +16,8 @@ buildGoModule rec {
+       --fish <($out/bin/vhs completion fish) \
+       --zsh <($out/bin/vhs completion zsh)
+   '';
++
++  passthru.Tests = {
++    simple-execution = callPackage ./test.nix { };
++  };
+ }
+diff --git a/pkgs/applications/misc/vhs/linux.nix b/pkgs/applications/misc/vhs/linux.nix
+index ad03e66130b3..9a3350cbe140 100644
+--- a/pkgs/applications/misc/vhs/linux.nix
++++ b/pkgs/applications/misc/vhs/linux.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, installShellFiles, fetchFromGitHub, ffmpeg, ttyd, chromium, makeWrapper, pname, version, meta, src, vendorHash }:
++{ lib, buildGoModule, installShellFiles, fetchFromGitHub, ffmpeg, ttyd, chromium, makeWrapper, pname, version, meta, src, vendorHash, callPackage }:
  
-+  meta = with lib; {
-+    description = "A tool for generating terminal GIFs with code";
-+    homepage = "https://github.com/charmbracelet/vhs";
-+    changelog = "https://github.com/charmbracelet/vhs/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ maaslalani penguwin ];
+ buildGoModule rec {
+   inherit pname version meta src vendorHash;
+@@ -17,4 +17,8 @@ buildGoModule rec {
+       --zsh <($out/bin/vhs completion zsh)
+   '';
+ 
++  passthru.Tests = {
++    simple-execution = callPackage ./test.nix { };
 +  };
 +
-   src = fetchFromGitHub {
-     owner = "charmbracelet";
-     repo = pname;
-@@ -13,25 +21,8 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-+BLZ+Ni2dqboqlOEjFNF6oB/vNDlNRCb6AiDH1uSsLw";
- 
--  nativeBuildInputs = [ installShellFiles makeWrapper ];
--
--  ldflags = [ "-s" "-w" "-X=main.Version=${version}" ];
-+in
- 
--  postInstall = ''
--    wrapProgram $out/bin/vhs --prefix PATH : ${lib.makeBinPath [ chromium ffmpeg ttyd ]}
--    $out/bin/vhs man > vhs.1
--    installManPage vhs.1
--    installShellCompletion --cmd vhs \
--      --bash <($out/bin/vhs completion bash) \
--      --fish <($out/bin/vhs completion fish) \
--      --zsh <($out/bin/vhs completion zsh)
--  '';
--
--  meta = with lib; {
--    description = "A tool for generating terminal GIFs with code";
--    homepage = "https://github.com/charmbracelet/vhs";
--    changelog = "https://github.com/charmbracelet/vhs/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ maaslalani penguwin ];
--  };
--}
-+if stdenvNoCC.isDarwin
-+then callPackage ./darwin.nix { inherit pname version meta src vendorHash; }
-+else callPackage ./linux.nix { inherit pname version meta src vendorHash; }
-diff --git a/pkgs/applications/misc/vhs/linux.nix b/pkgs/applications/misc/vhs/linux.nix
+ }
+diff --git a/pkgs/applications/misc/vhs/test.nix b/pkgs/applications/misc/vhs/test.nix
 new file mode 100644
-index 000000000000..ad03e66130b3
+index 000000000000..31bdb9c271b9
 --- /dev/null
-+++ b/pkgs/applications/misc/vhs/linux.nix
-@@ -0,0 +1,20 @@
-+{ lib, buildGoModule, installShellFiles, fetchFromGitHub, ffmpeg, ttyd, chromium, makeWrapper, pname, version, meta, src, vendorHash }:
++++ b/pkgs/applications/misc/vhs/test.nix
+@@ -0,0 +1,17 @@
++{ runCommand, vhs }:
 +
-+buildGoModule rec {
-+  inherit pname version meta src vendorHash;
++let
++  inherit (vhs) pname version;
++in
 +
-+  nativeBuildInputs = [ installShellFiles makeWrapper ];
++runCommand "${pname}-tests" { meta.timeout = 60; }
++  ''
++    if [[ `${vhs}/bin/vhs -v` != *"${version}"* ]]; then
++      echo "Error: program version does not match package version"
++      exit 1
++    fi
++    ${vhs}/bin/vhs new demo.tape
++    ${vhs}/bin/vhs < demo.tape | grep "Welcome to VHS!"
++    touch $out
++  ''
 +
-+  ldflags = [ "-s" "-w" "-X=main.Version=${version}" ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/vhs --prefix PATH : ${lib.makeBinPath [ chromium ffmpeg ttyd ]}
-+    $out/bin/vhs man > vhs.1
-+    installManPage vhs.1
-+    installShellCompletion --cmd vhs \
-+      --bash <($out/bin/vhs completion bash) \
-+      --fish <($out/bin/vhs completion fish) \
-+      --zsh <($out/bin/vhs completion zsh)
-+  '';
-+
-+}
