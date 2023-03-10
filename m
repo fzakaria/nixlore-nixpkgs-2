@@ -1,22 +1,19 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Pipewire 0.3.67 + big module cleanup
-Date: Fri, 10 Mar 2023 08:59:56 +0000
-Message-ID: <220332.rc1132110868@nixpkgs.nixlore.dev>
-In-Reply-To: <220332.patch.1fab86929f7d@nixpkgs.nixlore.dev>
-References: <220332@nixpkgs.nixlore.dev> <220332.patch.1fab86929f7d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.59.0 -> 0.59.1
+Date: Fri, 10 Mar 2023 09:04:06 +0000
+Message-ID: <220453.c1463487930@nixpkgs.nixlore.dev>
+In-Reply-To: <220453@nixpkgs.nixlore.dev>
+References: <220453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220332#discussion_r1132110868
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220453#issuecomment-1463487930
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16846,8 +16848,6 @@ with pkgs;
->      ffmpeg = ffmpeg-headless;
->    };
->  
-> -  pipewire-media-session = callPackage ../development/libraries/pipewire/media-session.nix {};
+Result of `nixpkgs-review pr 220453` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This should be a throw I think.
+  1 package built:
+
+- grype
