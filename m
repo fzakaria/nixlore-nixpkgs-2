@@ -1,19 +1,15 @@
-From: "avakhrenev" <avakhrenev@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redpanda: 22.3.13 -> 23.1.1
-Date: Fri, 10 Mar 2023 09:25:16 +0000
-Message-ID: <220193.c1463515084@nixpkgs.nixlore.dev>
-In-Reply-To: <220193@nixpkgs.nixlore.dev>
-References: <220193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-public-api: 0.27.2 -> 0.27.3
+Date: Fri, 10 Mar 2023 09:25:19 +0000
+Message-ID: <220444.r1334445982@nixpkgs.nixlore.dev>
+In-Reply-To: <220444@nixpkgs.nixlore.dev>
+References: <220444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220193#issuecomment-1463515084
-X-GitHub-Login: avakhrenev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220444#pullrequestreview-1334445982
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Received a ping, I see that `redpanda-server` is failed to build.
-
-There are a couple of dependencies missing namely `libxml2` (see redpanda-data/redpanda#8380) and `re2`), plus `seastar` needs to be updated to `v23.1.x` branch.
-
-I hope to fix it over weekend.
+:+1:
