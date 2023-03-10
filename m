@@ -1,15 +1,24 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt515.solid: patch binary search paths
-Date: Thu, 09 Mar 2023 17:32:49 +0000
-Message-ID: <202210.c1462473482@nixpkgs.nixlore.dev>
-In-Reply-To: <202210@nixpkgs.nixlore.dev>
-References: <202210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pydantic: fix build with libxcrypt
+Date: Fri, 10 Mar 2023 18:32:39 +0000
+Message-ID: <202262.rc1132736360@nixpkgs.nixlore.dev>
+In-Reply-To: <202262.patch.dd3185a90e49@nixpkgs.nixlore.dev>
+References: <202262@nixpkgs.nixlore.dev> <202262.patch.dd3185a90e49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202210#issuecomment-1462473482
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202262#discussion_r1132736360
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-shameless bump. Verified that the patch still applies and fixes the issue.
+> diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
+> @@ -48,6 +49,10 @@ buildPythonPackage rec {
+>      sed -i '/flake8/ d' Makefile
+>    '';
+>  
+> +  buildInputs = [ ] ++ lib.optionals (pythonOlder "3.9") [
+
+```suggestion
+  buildInputs = lib.optionals (pythonOlder "3.9") [
+```
