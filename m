@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: don't reimplement pythonImportsCheck
-Date: Fri, 10 Mar 2023 12:59:04 +0000
-Message-ID: <218790.merged.1678453144@nixpkgs.nixlore.dev>
-In-Reply-To: <218790@nixpkgs.nixlore.dev>
-References: <218790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] lisp-modules: replace with an implementation based on github:uthar/nix-cl
+Date: Fri, 10 Mar 2023 16:51:45 +0000
+Message-ID: <218870.rc1132618651@nixpkgs.nixlore.dev>
+In-Reply-To: <218870.rc1123454679@nixpkgs.nixlore.dev>
+References: <218870@nixpkgs.nixlore.dev> <218870.rc1123454679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218790
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870#discussion_r1132618651
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1dea6175784e082ef77bcbf960fe6c43238592e3.
+> diff --git a/pkgs/development/lisp-modules/import/nix.lisp b/pkgs/development/lisp-modules/import/nix.lisp
+> @@ -0,0 +1,81 @@
+> [...]
+> +(defun nix-string (object)
+> +  (format nil "\"~a\"" object))
+> +
+> +(defun nixify-symbol (string)
+> +  (flet ((fix-special-chars (str)
+> +           (replace-regexes '("[+]$" "[+][/]" "[+]" "[.]" "[/]")
+> +                            '("_plus" "_plus/" "_plus_" "_dot_" "_slash_")
+> +                            str)))
+
+Hm, maybe `__` would be not too bad then?
