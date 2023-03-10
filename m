@@ -1,22 +1,17 @@
 From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Pipewire 0.3.67 + big module cleanup
-Date: Fri, 10 Mar 2023 09:06:23 +0000
-Message-ID: <220332.rc1132117384@nixpkgs.nixlore.dev>
-In-Reply-To: <220332.rc1131012509@nixpkgs.nixlore.dev>
-References: <220332@nixpkgs.nixlore.dev> <220332.rc1131012509@nixpkgs.nixlore.dev>
+Date: Fri, 10 Mar 2023 09:09:54 +0000
+Message-ID: <220332.r1334405042@nixpkgs.nixlore.dev>
+In-Reply-To: <220332@nixpkgs.nixlore.dev>
+References: <220332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220332#discussion_r1132117384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220332#pullrequestreview-1334405042
 X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -144,6 +144,9 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - conntrack helper autodetection has been removed from kernels 6.0 and up upstream, and an assertion was added to ensure things don't silently stop working. Migrate your configuration to assign helpers explicitly or use an older LTS kernel branch as a temporary workaround.
->  
-> +- The `services.pipewire.config` options have been removed, as they have basically never worked correctly. All behavior defined by the default configuration can be overridden with drop-in files as necessary.
+Looks good, should make future updates a lot simpler since we won't have to care about default config changes any more. I'd have to check what this implies for my filter-chain and custom node setups. I guess I'd just keep my existing setup for those since it was just writing custom files to /etc to begin with.
 
-The migration guide should preferrably be mentioned in the release notes too, since it's a pretty big chunk of not necessarily obvious manual work.
+But it'll be at least one more week before I can get to that so it's probably not necessary to wait for me if there seems to be a consensus already.
