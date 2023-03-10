@@ -1,39 +1,40 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "Dominik Schrempf" <dominik.schrempf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qutebrowser: 2.5.2 -> 2.5.3
-Date: Fri, 10 Mar 2023 08:27:51 +0000
-Message-ID: <220451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qutebrowser: 2.5.2 -> 2.5.3
+Date: Fri, 10 Mar 2023 08:27:52 +0000
+Message-ID: <220451.patch.5333953d98fd@nixpkgs.nixlore.dev>
+In-Reply-To: <220451@nixpkgs.nixlore.dev>
+References: <220451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220451/commits/5333953d98fd81d9874e5a27b7198fc7216fe9b5
 X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://www.qutebrowser.org/doc/changelog.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220451
-base-commit: 88bdb6d79b0bdf03d3338f6f3d1416a55ec199ab
+ pkgs/applications/networking/browsers/qutebrowser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+index b20cb19bf12e..0c3bf4cd5cdc 100644
+--- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
++++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+@@ -38,7 +38,7 @@
+   buildPythonApplication = if isQt6 then python3Packages.buildPythonApplication else mkDerivationWith python3Packages.buildPythonApplication;
+ 
+   pname = "qutebrowser";
+-  version = if isQt6 then "unstable-2022-09-16" else "2.5.2";
++  version = if isQt6 then "unstable-2022-09-16" else "2.5.3";
+ 
+ in
+ 
+@@ -60,7 +60,7 @@ buildPythonApplication {
+   # the release tarballs are different from the git checkout!
+    else fetchurl {
+     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/${pname}-${version}.tar.gz";
+-    hash = "sha256-qb/OFN3EA94N6y7t+YPCMc4APgdZmV7H706jTkl06Qg=";
++    hash = "sha256-hF7yJDTQIztUcZJae20HVhfGlLprvz6GWrgpSwLJ14E=";
+   };
+ 
+   # Needs tox
