@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptomator: mark as working on intel only
-Date: Fri, 10 Mar 2023 09:29:43 +0000
-Message-ID: <220430.merged.1678440583@nixpkgs.nixlore.dev>
-In-Reply-To: <220430@nixpkgs.nixlore.dev>
-References: <220430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] (python3.pkgs.ray, python3.pkgs.tensorflow): Fix evaluation of nativeBuildInputs in nix dependency graph
+Date: Fri, 10 Mar 2023 09:31:00 +0000
+Message-ID: <220455.c1463522230@nixpkgs.nixlore.dev>
+In-Reply-To: <220455@nixpkgs.nixlore.dev>
+References: <220455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220430
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220455#issuecomment-1463522230
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 147b16e08873653b9eaf5497b7dcac141348117e.
+Result of `nixpkgs-review pr 220455` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
