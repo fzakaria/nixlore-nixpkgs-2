@@ -1,30 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.bytewax: init at 0.15.1
-Date: Thu, 09 Mar 2023 22:05:01 +0000
-Message-ID: <219366.rc1131665617@nixpkgs.nixlore.dev>
-In-Reply-To: <219366.patch.28b1c0c057b8@nixpkgs.nixlore.dev>
-References: <219366@nixpkgs.nixlore.dev> <219366.patch.28b1c0c057b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phosh: 0.23 -> 0.25.1
+Date: Fri, 10 Mar 2023 05:04:58 +0000
+Message-ID: <219355.r1334170391@nixpkgs.nixlore.dev>
+In-Reply-To: <219355@nixpkgs.nixlore.dev>
+References: <219355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219366#discussion_r1131665617
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219355#pullrequestreview-1334170391
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bytewax/default.nix b/pkgs/development/python-modules/bytewax/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  propagatedBuildInputs = [
-> +    dill
-> +    multiprocess
-> +  ];
-> +
-> +  checkInputs = [ pytestCheckHook ];
-> +
-> +
+Approved.
 
-```suggestion
+LGTM! deployed this to my aarch64 Pinephone and it purrs 😸
 
-```
-nit
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>
