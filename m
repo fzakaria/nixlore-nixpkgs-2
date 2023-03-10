@@ -1,17 +1,19 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai-whisper-cpp: 1.2.0 -> 1.2.1
-Date: Fri, 10 Mar 2023 04:37:28 +0000
-Message-ID: <220174.r1334153697@nixpkgs.nixlore.dev>
-In-Reply-To: <220174@nixpkgs.nixlore.dev>
-References: <220174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fishPlugins: init multiple plugins
+Date: Fri, 10 Mar 2023 04:41:24 +0000
+Message-ID: <220384.r1334155935@nixpkgs.nixlore.dev>
+In-Reply-To: <220384@nixpkgs.nixlore.dev>
+References: <220384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220174#pullrequestreview-1334153697
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220384#pullrequestreview-1334155935
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+LGTM.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
