@@ -1,31 +1,17 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "arcz" <arcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Update maintainers/maintainer-list.nix
-Date: Fri, 10 Mar 2023 13:43:37 +0000
-Message-ID: <220486.patch.867cca0ef46e@nixpkgs.nixlore.dev>
-In-Reply-To: <220486@nixpkgs.nixlore.dev>
-References: <220486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make substitution include the aarch path
+Date: Fri, 10 Mar 2023 13:45:38 +0000
+Message-ID: <220337.r1334891584@nixpkgs.nixlore.dev>
+In-Reply-To: <220337@nixpkgs.nixlore.dev>
+References: <220337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220486/commits/867cca0ef46e47d245d0a1402ad6f289a5457e65
-X-GitHub-Login: iquerejeta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220337#pullrequestreview-1334891584
+X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 67516f7c2455..1e1005de42fc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17992,7 +17992,7 @@
-       fingerprint = "9F19 3AE8 AA25 647F FC31  46B5 416F 303B 43C2 0AC3";
-     }];
-   };
--  yvan = {
-+  yvan-sraka = {
-     email = "yvan@sraka.xyz";
-     github = "yvan-sraka";
-     githubId = 705213;
+Reviewed-by: arcz <arcz@users.noreply.github.com>
