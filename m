@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.r2pipe: 1.7.4 -> 1.8.0
-Date: Fri, 10 Mar 2023 10:25:41 +0000
-Message-ID: <220459.patch.5d59944c16cb@nixpkgs.nixlore.dev>
-In-Reply-To: <220459@nixpkgs.nixlore.dev>
-References: <220459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Pipewire 0.3.67 + big module cleanup
+Date: Fri, 10 Mar 2023 10:30:59 +0000
+Message-ID: <220332.rc1132207185@nixpkgs.nixlore.dev>
+In-Reply-To: <220332.rc1131012509@nixpkgs.nixlore.dev>
+References: <220332@nixpkgs.nixlore.dev> <220332.rc1131012509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220459/commits/5d59944c16cb301dad1116989f5ff565c32a2af9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220332#discussion_r1132207185
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/r2pipe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -144,6 +144,9 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  
+>  - conntrack helper autodetection has been removed from kernels 6.0 and up upstream, and an assertion was added to ensure things don't silently stop working. Migrate your configuration to assign helpers explicitly or use an older LTS kernel branch as a temporary workaround.
+>  
+> +- The `services.pipewire.config` options have been removed, as they have basically never worked correctly. All behavior defined by the default configuration can be overridden with drop-in files as necessary.
 
-diff --git a/pkgs/development/python-modules/r2pipe/default.nix b/pkgs/development/python-modules/r2pipe/default.nix
-index a6c2afa7d5ee..b5dfd9eacb32 100644
---- a/pkgs/development/python-modules/r2pipe/default.nix
-+++ b/pkgs/development/python-modules/r2pipe/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "r2pipe";
--  version = "1.7.4";
-+  version = "1.8.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-bmr9/iqlp5GghY6DOpFhBH3k69ErqR3DHx7iAu3m6f0=";
-+    sha256 = "sha256-T1w4QG0KBPBekETd+nMNbvPF2mgBZgQ/jhWcP9694mg=";
-   };
- 
-   # Tiny sanity check to make sure r2pipe finds radare2 (since r2pipe doesn't
+Ended up adding the migration guide to the end of the release notes.
