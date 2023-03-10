@@ -1,10 +1,12 @@
-From: "mar-jac" <mar-jac@users.noreply.github.com>
+From: "mar-jac" <55053226+mar-jac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] tmpreaper: Added lib attribute.
-Date: Fri, 10 Mar 2023 22:06:00 +0000
-Message-ID: <220565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] Add tmpreaper.
+Date: Fri, 10 Mar 2023 22:06:01 +0000
+Message-ID: <220565.patch.494c93a93c66@nixpkgs.nixlore.dev>
+In-Reply-To: <220565@nixpkgs.nixlore.dev>
+References: <220565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220565/commits/494c93a93c662aad659053bb1225fb8edf8d0068
 X-GitHub-Login: mar-jac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,62 @@ Content-Transfer-Encoding: 8bit
 This adds support for tmpreaper for macOS:
 
 https://formulae.brew.sh/formula/tmpreaper
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220565
-base-commit: 1e21dd61028bca1ed1d70a76bc8bd988ae366275
+ pkgs/tools/misc/tmpreaper/default.nix | 34 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/tools/misc/tmpreaper/default.nix
+
+diff --git a/pkgs/tools/misc/tmpreaper/default.nix b/pkgs/tools/misc/tmpreaper/default.nix
+new file mode 100644
+index 000000000000..5431b3ca5495
+--- /dev/null
++++ b/pkgs/tools/misc/tmpreaper/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv, fetchurl, autoreconfHook, e2fsprogs }:
++
++stdenv.mkDerivation rec {
++  name = "tmpreaper-${version}";
++  version = "1.6.17";
++
++  src = fetchurl {
++    url = "https://deb.debian.org/debian/pool/main/t/tmpreaper/tmpreaper_${version}.orig.tar.gz";
++    sha256 = "1ca94d156eb68160ec9b6ed8b97d70fbee996de21437f0cf7d0c3b46709fecbc";
++  };
++
++  homepage = "https://packages.debian.org/sid/tmpreaper";
++  license = "GPL-2.0-only";
++
++  dependsBuild = [ autoreconfHook ];
++  dependsRun = [ e2fsprogs ];
++
++  buildInputs = [ autoreconfHook ];
++
++  preConfigure = ''
++    autoreconf -vfi
++  '';
++
++  configureFlags = [ "--prefix=${prefix}" "--sysconfdir=${etc}" ];
++
++  doCheck = true;
++
++  meta = {
++    description = "Clean up files in directories based on their age";
++    homepage = homepage;
++    license = license;
++    platforms = [ "x86_64-linux" "aarch64-linux" "darwin" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ca2740c734fb..676d03629604 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12761,6 +12761,8 @@ with pkgs;
+ 
+   tmpwatch = callPackage ../tools/misc/tmpwatch  { };
+ 
++  tmpreaper = callPackage ../tools/misc/tmpreaper { };
++
+   tmpmail = callPackage ../applications/networking/tmpmail { };
+ 
+   tmux = callPackage ../tools/misc/tmux { };
