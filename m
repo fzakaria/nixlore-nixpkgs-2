@@ -1,21 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.roombapy: 1.6.5 -> 1.6.6
-Date: Fri, 10 Mar 2023 00:09:10 +0000
-Message-ID: <220403.c1463018817@nixpkgs.nixlore.dev>
-In-Reply-To: <220403@nixpkgs.nixlore.dev>
-References: <220403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fabs: new package
+Date: Fri, 10 Mar 2023 00:09:54 +0000
+Message-ID: <220370.rc1131783693@nixpkgs.nixlore.dev>
+In-Reply-To: <220370.patch.177028285854@nixpkgs.nixlore.dev>
+References: <220370@nixpkgs.nixlore.dev> <220370.patch.177028285854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220403#issuecomment-1463018817
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220370#discussion_r1131783693
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220403` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/security/kstart/default.nix b/pkgs/tools/security/kstart/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +, keyutils
+> +, enableSetPAG ? false
+> +}:
+> +
+> +let
+> +  pname = "kstart";
+> +in stdenv.mkDerivation (finalAttrs: {
+> +  inherit pname;
 
-  3 packages built:
-
-- home-assistant-component-tests.roomba
-- python310Packages.roombapy
-- python311Packages.roombapy
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+  pname = "kstart";
+```
