@@ -1,39 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2023-03-09 -> 2023-03-10
-Date: Fri, 10 Mar 2023 14:09:02 +0000
-Message-ID: <220491.patch.b876f129b4a5@nixpkgs.nixlore.dev>
-In-Reply-To: <220491@nixpkgs.nixlore.dev>
-References: <220491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pufferpanel: 2.2.0 -> v2.6.6
+Date: Fri, 10 Mar 2023 14:09:23 +0000
+Message-ID: <220407.c1463857773@nixpkgs.nixlore.dev>
+In-Reply-To: <220407@nixpkgs.nixlore.dev>
+References: <220407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220491/commits/b876f129b4a57612856195ad252c68c7a2d2a5f4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220407#issuecomment-1463857773
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/refs/tags/2023-03-09...2023-03-10
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This shouldn't be targeting `staging` since it's such a small, isolated rebuild. [Here's some things `staging` is used for](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+base%3Astaging).
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index 20f4cf1c1093..24efc665f453 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2023-03-09";
-+  version = "2023-03-10";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-GOO8IQUWfgqD8pjynfIz4McAqr/F1JF0uN6aeOOqQyA=";
-+    hash = "sha256-H7zPCPOQZgsujdic8o7/+OjLm7iP9PRFlpO0lH6YhwM=";
-   };
- 
-   nativeBuildInputs = [
+(Have a look at the [nixpk.gs](https://nixpk.gs/pr-tracker.html?pr=220407) page for how the branches update. It's not merging directly into what anyone should be using.)
+
+I'll see if I can retarget it myself now to avoid another back-to-back on just this.
