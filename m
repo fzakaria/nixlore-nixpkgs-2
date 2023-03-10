@@ -1,84 +1,40 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] geekbench: 5.4.6 -> 6.0.1
-Date: Fri, 10 Mar 2023 17:59:57 +0000
-Message-ID: <220517.patch.e873607c120d@nixpkgs.nixlore.dev>
-In-Reply-To: <220517@nixpkgs.nixlore.dev>
-References: <220517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qt5.wrapQtAppsHook: move libs to depsTargetTargetPropagated
+Date: Fri, 10 Mar 2023 18:01:57 +0000
+Message-ID: <220518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220517/commits/e873607c120d981b87ce357320ef44a25b250ad0
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220518
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/geekbench/6.nix | 44 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  3 ++-
- 2 files changed, 46 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/misc/geekbench/6.nix
+https://github.com/NixOS/nixpkgs/blob/master/doc/builders/special/makesetuphook.section.md
 
-diff --git a/pkgs/tools/misc/geekbench/6.nix b/pkgs/tools/misc/geekbench/6.nix
-new file mode 100644
-index 000000000000..ab34b52f6bec
---- /dev/null
-+++ b/pkgs/tools/misc/geekbench/6.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, autoPatchelfHook
-+, linuxPackages
-+, ocl-icd
-+, vulkan-loader
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "geekbench";
-+  version = "6.0.1";
-+
-+  src = fetchurl {
-+    url = "https://cdn.geekbench.com/Geekbench-${version}-Linux.tar.gz";
-+    hash = "sha256-RrfyB7RvYWkVCbjblLIPOFcZjUR/fJHk1Em1HP74kmY=";
-+  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [ autoPatchelfHook ];
-+
-+  buildInputs = [
-+    linuxPackages.nvidia_x11
-+    ocl-icd
-+    vulkan-loader
-+  ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp -r geekbench.plar geekbench-workload.plar geekbench6 geekbench_x86_64 geekbench_avx2 $out/bin
-+  '';
-+
-+  meta = with lib; {
-+    description = "Cross-platform benchmark";
-+    homepage = "https://geekbench.com/";
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    license = licenses.unfree;
-+    maintainers = [ maintainers.michalrus ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "geekbench6";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cdd3809fdd40..10563a4b555a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4841,7 +4841,8 @@ with pkgs;
- 
-   geekbench4 = callPackage ../tools/misc/geekbench/4.nix { };
-   geekbench5 = callPackage ../tools/misc/geekbench/5.nix { };
--  geekbench = geekbench5;
-+  geekbench_6 = callPackage ../tools/misc/geekbench/6.nix { };
-+  geekbench = geekbench_6;
- 
-   gencfsm = callPackage ../tools/security/gencfsm { };
- 
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220518
+base-commit: b0cd63ea041313c0e2a20520a6dfa34e844c17db
