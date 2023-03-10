@@ -1,25 +1,15 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "niknetniko" <niknetniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] go-ethereum service: Added option to enable IPC
-Date: Wed, 08 Mar 2023 12:43:26 +0000
-Message-ID: <202679.rc1129373714@nixpkgs.nixlore.dev>
-In-Reply-To: <202679.rc1031585363@nixpkgs.nixlore.dev>
-References: <202679@nixpkgs.nixlore.dev> <202679.rc1031585363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lokalize: init at 22.12.3
+Date: Fri, 10 Mar 2023 19:41:42 +0000
+Message-ID: <202740.c1464322188@nixpkgs.nixlore.dev>
+In-Reply-To: <202740@nixpkgs.nixlore.dev>
+References: <202740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202679#discussion_r1129373714
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202740#issuecomment-1464322188
+X-GitHub-Login: niknetniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/blockchain/ethereum/geth.nix b/nixos/modules/services/blockchain/ethereum/geth.nix
-> @@ -17,6 +17,15 @@ let
->          description = lib.mdDoc "Port number Go Ethereum will be listening on, both TCP and UDP.";
->        };
->  
-> +      ipc = {
-> +        enable = lib.mkEnableOption (lib.mdDoc "Enables the IPC-RCP server");
-> +        path = mkOption {
-> +          type = types.str;
-
-I see, thanks for explaining.
+The OpenDocument parts of Lokalize still use Python 2, so I am not inclined to add support for those.
