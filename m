@@ -1,19 +1,15 @@
-From: "MortenSlingsby" <MortenSlingsby@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.bytewax: init at 0.15.1
-Date: Fri, 10 Mar 2023 09:11:09 +0000
-Message-ID: <219366.c1463497659@nixpkgs.nixlore.dev>
-In-Reply-To: <219366@nixpkgs.nixlore.dev>
-References: <219366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.questionary: increase open files for testing
+Date: Fri, 10 Mar 2023 09:30:59 +0000
+Message-ID: <219163.merged.1678440659@nixpkgs.nixlore.dev>
+In-Reply-To: <219163@nixpkgs.nixlore.dev>
+References: <219163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219366#issuecomment-1463497659
-X-GitHub-Login: MortenSlingsby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219163
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 219366` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- python310Packages.bytewax
+Merged into master as 3a518c1968a324c1274e89539154268270a64f7d.
