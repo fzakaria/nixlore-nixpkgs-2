@@ -1,44 +1,89 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pam: Make libxcrypt a non-optional dependency
-Date: Fri, 10 Mar 2023 21:33:50 +0000
-Message-ID: <220557.patch.909f394f28c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] treewide: Make yescrypt the default algorithm for pam_unix.so
+Date: Fri, 10 Mar 2023 21:33:51 +0000
+Message-ID: <220557.patch.4472cf44eba4@nixpkgs.nixlore.dev>
 In-Reply-To: <220557@nixpkgs.nixlore.dev>
 References: <220557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220557/commits/909f394f28c637a6d5a269d893b77e095b2812eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220557/commits/4472cf44eba4991e46904c588e07dfe8e6fcceb8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our PAM configuration now defaults to yescrypt, which requires
-libxcrypt.
+This ensures `passwd` will default to yescrypt for newly generated
+passwords.
 ---
- pkgs/os-specific/linux/pam/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ nixos/modules/security/pam.nix                          | 2 +-
+ nixos/modules/services/x11/display-managers/gdm.nix     | 2 +-
+ nixos/modules/services/x11/display-managers/lightdm.nix | 2 +-
+ nixos/tests/pam/test_chfn.py                            | 2 +-
+ pkgs/build-support/docker/default.nix                   | 2 +-
+ 5 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
-index 22e7057e343f..8b068100f32a 100644
---- a/pkgs/os-specific/linux/pam/default.nix
-+++ b/pkgs/os-specific/linux/pam/default.nix
-@@ -1,6 +1,5 @@
--{ lib, stdenv, buildPackages, fetchurl, flex, cracklib, db4, gettext, audit
-+{ lib, stdenv, buildPackages, fetchurl, flex, cracklib, db4, gettext, audit, libxcrypt
- , nixosTests
--, withLibxcrypt ? true, libxcrypt
- }:
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index 4224722f8792..d57dec36c328 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -620,7 +620,7 @@ let
+           optionalString config.services.homed.enable ''
+             password sufficient ${config.systemd.package}/lib/security/pam_systemd_home.so
+           '' + ''
+-            password sufficient pam_unix.so nullok sha512
++            password sufficient pam_unix.so nullok yescrypt
+           '' +
+           optionalString config.security.pam.enableEcryptfs ''
+             password optional ${pkgs.ecryptfs}/lib/security/pam_ecryptfs.so
+diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+index 1c3881bef2de..f8f82bda3fa4 100644
+--- a/nixos/modules/services/x11/display-managers/gdm.nix
++++ b/nixos/modules/services/x11/display-managers/gdm.nix
+@@ -323,7 +323,7 @@ in
  
- stdenv.mkDerivation rec {
-@@ -20,9 +19,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ flex ]
-     ++ lib.optional stdenv.buildPlatform.isDarwin gettext;
+         account   sufficient    pam_unix.so
  
--  buildInputs = [ cracklib db4 ]
--    ++ lib.optional stdenv.buildPlatform.isLinux audit
--    ++ lib.optional withLibxcrypt libxcrypt;
-+  buildInputs = [ cracklib db4 libxcrypt ]
-+    ++ lib.optional stdenv.buildPlatform.isLinux audit;
+-        password  requisite     pam_unix.so nullok sha512
++        password  requisite     pam_unix.so nullok yescrypt
  
-   enableParallelBuilding = true;
+         session   optional      pam_keyinit.so revoke
+         session   include       login
+diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
+index 65f414705fc5..548d3c5bc46a 100644
+--- a/nixos/modules/services/x11/display-managers/lightdm.nix
++++ b/nixos/modules/services/x11/display-managers/lightdm.nix
+@@ -302,7 +302,7 @@ in
  
+         account   sufficient    pam_unix.so
+ 
+-        password  requisite     pam_unix.so nullok sha512
++        password  requisite     pam_unix.so nullok yescrypt
+ 
+         session   optional      pam_keyinit.so revoke
+         session   include       login
+diff --git a/nixos/tests/pam/test_chfn.py b/nixos/tests/pam/test_chfn.py
+index b108a9423caf..a48438b8d305 100644
+--- a/nixos/tests/pam/test_chfn.py
++++ b/nixos/tests/pam/test_chfn.py
+@@ -8,7 +8,7 @@ expected_lines = {
+     "auth sufficient pam_rootok.so",
+     "auth sufficient pam_unix.so   likeauth try_first_pass",
+     "password sufficient @@pam_krb5@@/lib/security/pam_krb5.so use_first_pass",
+-    "password sufficient pam_unix.so nullok sha512",
++    "password sufficient pam_unix.so nullok yescrypt",
+     "session optional @@pam_krb5@@/lib/security/pam_krb5.so",
+     "session required pam_env.so conffile=/etc/pam/environment readenv=0",
+     "session required pam_unix.so",
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 7fa5aeafc8e3..5f48fb9f7bdb 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -190,7 +190,7 @@ rec {
+       cat > /etc/pam.d/other <<EOF
+     account sufficient pam_unix.so
+     auth sufficient pam_rootok.so
+-    password requisite pam_unix.so nullok sha512
++    password requisite pam_unix.so nullok yescrypt
+     session required pam_unix.so
+     EOF
+     fi
