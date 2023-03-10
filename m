@@ -1,43 +1,110 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.ipwhois: init at 1.2.0
-Date: Fri, 10 Mar 2023 08:16:20 +0000
-Message-ID: <220448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.ipwhois: init at 1.2.0
+Date: Fri, 10 Mar 2023 08:16:21 +0000
+Message-ID: <220448.patch.da66cb10cec6@nixpkgs.nixlore.dev>
+In-Reply-To: <220448@nixpkgs.nixlore.dev>
+References: <220448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220448/commits/da66cb10cec632789e5e3463dcbd3f31feef58cc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Library to retrieve and parse whois data
-
-https://github.com/secynic/ipwhois
-
-Is a requirement for `findcdn`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220448
-base-commit: 88bdb6d79b0bdf03d3338f6f3d1416a55ec199ab
+ .../python-modules/ipwhois/default.nix        | 71 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ipwhois/default.nix
+
+diff --git a/pkgs/development/python-modules/ipwhois/default.nix b/pkgs/development/python-modules/ipwhois/default.nix
+new file mode 100644
+index 000000000000..676ec23081a6
+--- /dev/null
++++ b/pkgs/development/python-modules/ipwhois/default.nix
+@@ -0,0 +1,71 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, dnspython
++, fetchFromGitHub
++, iana-etc
++, libredirect
++, pytestCheckHook
++, pythonOlder
++, pythonRelaxDepsHook
++}:
++
++buildPythonPackage rec {
++  pname = "ipwhois";
++  version = "1.2.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "secynic";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-2CfRRHlIIaycUtzKeMBKi6pVPeBCb1nW3/1hoxQU1YM=";
++  };
++
++  pythonRelaxDeps = [
++    "dnspython"
++  ];
++
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
++
++  propagatedBuildInputs = [
++    dnspython
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "ipwhois"
++  ];
++
++  preCheck = lib.optionalString stdenv.isLinux ''
++    echo "nameserver 127.0.0.1" > resolv.conf
++    export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/resolv.conf=$(realpath resolv.conf) \
++      LD_PRELOAD=${libredirect}/lib/libredirect.so
++  '';
++
++  disabledTestPaths = [
++    # Tests require network access
++    "ipwhois/tests/online/"
++  ];
++
++  disabledTests = [
++    "test_lookup"
++    "test_unique_addresses"
++    "test_get_http_json"
++  ];
++
++  meta = with lib; {
++    description = "Library to retrieve and parse whois data";
++    homepage = "https://github.com/secynic/ipwhois";
++    changelog = "https://github.com/secynic/ipwhois/blob/v${version}/CHANGES.rst";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0b50b7108aeb..11bb82aa4064 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4784,6 +4784,8 @@ self: super: with self; {
+ 
+   ipwhl = callPackage ../development/python-modules/ipwhl { };
+ 
++  ipwhois = callPackage ../development/python-modules/ipwhois { };
++
+   ipy = callPackage ../development/python-modules/IPy { };
+ 
+   ipydatawidgets = callPackage ../development/python-modules/ipydatawidgets { };
