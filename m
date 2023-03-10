@@ -1,19 +1,21 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qt-5: add buildPackages.stdenv.cc to nativeBuildInputs
-Date: Fri, 10 Mar 2023 06:36:30 +0000
-Message-ID: <220310.c1463342414@nixpkgs.nixlore.dev>
-In-Reply-To: <220310@nixpkgs.nixlore.dev>
-References: <220310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/installer.nix: fix hydra eval
+Date: Fri, 10 Mar 2023 06:44:51 +0000
+Message-ID: <220308.c1463348393@nixpkgs.nixlore.dev>
+In-Reply-To: <220308@nixpkgs.nixlore.dev>
+References: <220308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220310#issuecomment-1463342414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220308#issuecomment-1463348393
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i recommend cloning that repository here's a couple more cross focused repos
+> Was added in [3131daa](https://github.com/NixOS/nixpkgs/commit/3131daace1eed2b642ab56c5843fd2057fbbfde3) /cc @dezgeg
 
-[Void](https://github.com/void-linux/void-packages) is another good one.
+Yes but that's not at fault.  Everything was fine until four months ago.
 
-Unfortunately I'm trying to do this without totally rewriting our qt5 expressions.  I think the recipes from other distros would be more useful in a rewrite-from-scratch (which I am *not* volunteering for).
+The problem is that Hydra shouldn't even be attempting to eval this job on aarch64.
+
+Unfortunately debugging the Hydra-related parts of nixpkgs basically requires setting up your own Hydra instance, since Hydra expects to have access to the Nix evaluator (rather than just the resulting derivations).
