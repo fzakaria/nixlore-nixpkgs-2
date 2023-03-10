@@ -1,15 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/39] Merge staging-next-22.11 into staging-22.11
-Date: Fri, 10 Mar 2023 09:19:15 +0000
-Message-ID: <220456.patch.e4cc388f86b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/39] libopenmpt: 0.6.8 -> 0.6.9
+Date: Fri, 10 Mar 2023 09:19:16 +0000
+Message-ID: <220456.patch.0ae8915d7c1d@nixpkgs.nixlore.dev>
 In-Reply-To: <220456@nixpkgs.nixlore.dev>
 References: <220456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220456/commits/e4cc388f86b9e3056092cc58c501b429e2765170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220456/commits/0ae8915d7c1de651b80497aea5f893e6880a2687
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e4cc388f86b9e3056092cc58c501b429e2765170 is a merge and has no patch of its own.]
+(cherry picked from commit c68f2c937a2aedbc182bab4c9dbbdc8830256f62)
+---
+ pkgs/development/libraries/audio/libopenmpt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/audio/libopenmpt/default.nix b/pkgs/development/libraries/audio/libopenmpt/default.nix
+index 4eaa95384d31..b53fec3f9e63 100644
+--- a/pkgs/development/libraries/audio/libopenmpt/default.nix
++++ b/pkgs/development/libraries/audio/libopenmpt/default.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libopenmpt";
+-  version = "0.6.8";
++  version = "0.6.9";
+ 
+   outputs = [ "out" "dev" "bin" ];
+ 
+   src = fetchurl {
+     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${version}+release.autotools.tar.gz";
+-    sha256 = "HGGLPf8afLaiT0MXVZIPokN1YmgTj/ox09t8YHwsLWk=";
++    sha256 = "R56XWrt9wPqcrUG90x8lXXjUPgcmVGIIBY08P897blo=";
+   };
+ 
+   enableParallelBuilding = true;
