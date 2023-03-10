@@ -1,27 +1,25 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] geekbench: 5.4.6 -> 6.0.1
-Date: Fri, 10 Mar 2023 18:22:49 +0000
-Message-ID: <220517.rc1132728070@nixpkgs.nixlore.dev>
-In-Reply-To: <220517.patch.e873607c120d@nixpkgs.nixlore.dev>
-References: <220517@nixpkgs.nixlore.dev> <220517.patch.e873607c120d@nixpkgs.nixlore.dev>
+Date: Fri, 10 Mar 2023 18:23:27 +0000
+Message-ID: <220517.rc1132728684@nixpkgs.nixlore.dev>
+In-Reply-To: <220517.rc1132701546@nixpkgs.nixlore.dev>
+References: <220517@nixpkgs.nixlore.dev> <220517.rc1132701546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220517#discussion_r1132728070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220517#discussion_r1132728684
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/geekbench/6.nix b/pkgs/tools/misc/geekbench/6.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    ln -s ${ocl-icd}/lib/libOpenCL.so.1 $out/lib/
-> +    ln -s ${vulkan-loader}/lib/libvulkan.so $out/lib/
-> +    ln -s ${vulkan-loader}/lib/libvulkan.so.1 $out/lib/
-> +
-> +    for f in geekbench6 geekbench_x86_64 geekbench_avx2; do
-> +      patchelf --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) $out/bin/$f
-> +      wrapProgram $out/bin/$f --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}:$out/lib/"
-> +    done
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4840,8 +4840,9 @@ with pkgs;
+>    };
+>  
+>    geekbench4 = callPackage ../tools/misc/geekbench/4.nix { };
+> -  geekbench5 = callPackage ../tools/misc/geekbench { };
+> -  geekbench = geekbench5;
+> +  geekbench5 = callPackage ../tools/misc/geekbench/5.nix { };
+> +  geekbench_6 = callPackage ../tools/misc/geekbench/6.nix { };
 
-Doesn't `autoPatchelfHook` works instead? I think you wouldn't even need to `wrapProgram` with `LD_LIBRARY_PATH`.
+In this case, it is better to add aliases for the old names and fix the issue once for all.
