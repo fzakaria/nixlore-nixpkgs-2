@@ -1,39 +1,19 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_signal-desktop:_6.7.0_=E2=86=92_6.9.0,_signal-deskt?= =?utf-8?q?op-beta:_6.8.0-beta.1_=E2=86=92_6.10.0-beta.1?=
-Date: Fri, 10 Mar 2023 03:40:28 +0000
-Message-ID: <220427.patch.e09b49e6715e@nixpkgs.nixlore.dev>
-In-Reply-To: <220427@nixpkgs.nixlore.dev>
-References: <220427@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: magma
+Date: Fri, 10 Mar 2023 03:49:33 +0000
+Message-ID: <220357.c1463211353@nixpkgs.nixlore.dev>
+In-Reply-To: <220357@nixpkgs.nixlore.dev>
+References: <220357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220427/commits/e09b49e6715edadc53aeaec3a3da36ff709d5b03
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220357#issuecomment-1463211353
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/signal-desktop/default.nix         | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> I know it's still a draft @bcdarwin but can you try building again with #220402? I think it should fix your issue.
+> 
+> Unrelated, but if you're building anything from source and you want faster builds I _highly_ recommend specifying the single compute capability you need to build for (like I do here [#220357 (comment)](https://github.com/NixOS/nixpkgs/issues/220357#issuecomment-1462465787)) because it results in massively faster builds. HEAD right now builds for 14 different capabilities and that PR gets it down to 8, but it's much faster to build for just one.
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 22d071838869..9fda9d0ec485 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -1,12 +1,12 @@
- { callPackage }: builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; })) {
-   signal-desktop = {
-     dir = "Signal";
--    version = "6.7.0";
--    hash = "sha256-njiVPTkzYdt7QZcpohXUI3hj/o+fO4/O0ZlQrq2oP6Y=";
-+    version = "6.9.0";
-+    hash = "sha256-VgEGFt8LvVpIWiqFyYiTXUavYY0YmnJ+CxrNhPP0hCg=";
-   };
-   signal-desktop-beta = {
-     dir = "Signal Beta";
--    version = "6.8.0-beta.1";
--    hash = "sha256-akQmGxDW6SBQCRLU6TgfODP8ZjEPsvaBvrkdd+6DqKs=";
-+    version = "6.10.0-beta.1";
-+    hash = "sha256-A8jpYDWiCCBadRDzmNVxzucKPomgXlqdyeGiYp+1Byo=";
-   };
- }
+`magma` is building for me from that branch (without any configuring compute capabilities yet), thanks.
