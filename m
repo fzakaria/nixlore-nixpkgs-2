@@ -1,19 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "avakhrenev" <avakhrenev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] staging-next-22.11 - iteration 6 - 2023-03-10
-Date: Fri, 10 Mar 2023 09:20:57 +0000
-Message-ID: <220456.c1463509689@nixpkgs.nixlore.dev>
-In-Reply-To: <220456@nixpkgs.nixlore.dev>
-References: <220456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redpanda: 22.3.13 -> 23.1.1
+Date: Fri, 10 Mar 2023 09:25:16 +0000
+Message-ID: <220193.c1463515084@nixpkgs.nixlore.dev>
+In-Reply-To: <220193@nixpkgs.nixlore.dev>
+References: <220193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220456#issuecomment-1463509689
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220193#issuecomment-1463515084
+X-GitHub-Login: avakhrenev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nothing urgent here, but Hydra seems to have resources for it and there's not that much to rebuild, roughly
-```
-   7372 x86_64-darwin
-  22087 x86_64-linux
-```
+Received a ping, I see that `redpanda-server` is failed to build.
+
+There are a couple of dependencies missing namely `libxml2` (see redpanda-data/redpanda#8380) and `re2`), plus `seastar` needs to be updated to `v23.1.x` branch.
+
+I hope to fix it over weekend.
