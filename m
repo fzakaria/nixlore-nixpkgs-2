@@ -1,15 +1,19 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-haskell.nix: add aarch64-darwin
-Date: Fri, 10 Mar 2023 15:46:54 +0000
-Message-ID: <220487.merged.1678463214@nixpkgs.nixlore.dev>
-In-Reply-To: <220487@nixpkgs.nixlore.dev>
-References: <220487@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_treewide:_withIntrospection_(host_=3D=3D_build)?= =?utf-8?q?_->_(host.emulatorAvailabl=E2=80=A6?=
+Date: Fri, 10 Mar 2023 15:53:48 +0000
+Message-ID: <220499.r1335122859@nixpkgs.nixlore.dev>
+In-Reply-To: <220499@nixpkgs.nixlore.dev>
+References: <220499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220487
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220499#pullrequestreview-1335122859
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 6fd435bb7947acc01804d291081b09801f0a75ac.
+Approved.
+
+Diff LGTM.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
