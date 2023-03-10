@@ -1,50 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.0-62 -> 7.1.1-0
-Date: Fri, 10 Mar 2023 14:33:05 +0000
-Message-ID: <220495.patch.4c44c825b26c@nixpkgs.nixlore.dev>
-In-Reply-To: <220495@nixpkgs.nixlore.dev>
-References: <220495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: allow usage of advanced search feature
+Date: Fri, 10 Mar 2023 14:39:05 +0000
+Message-ID: <220325.rc1132461790@nixpkgs.nixlore.dev>
+In-Reply-To: <220325.rc1131773619@nixpkgs.nixlore.dev>
+References: <220325@nixpkgs.nixlore.dev> <220325.rc1131773619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220495/commits/4c44c825b26c0df7b03c41c8664a99c78db596eb
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220325#discussion_r1132461790
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.0-62...7.1.1-0
-(cherry picked from commit 6cdbfcb08621d161f33395fc11470f9cd650ebd2)
----
- pkgs/applications/graphics/ImageMagick/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -159,6 +159,7 @@ let
+>          api_url = "http://${config.services.dockerRegistry.listenAddress}:${toString config.services.dockerRegistry.port}/";
+>          issuer = cfg.registry.issuer;
+>        };
+> +      elasticsearch.indexer_path = "${pkgs.gitlab-elasticsearch-indexer}/bin/gitlab-elasticsearch-indexer";
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 0c8a861e9d04..4d16c69d216a 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -45,15 +45,15 @@ let
-     else null;
- in
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.0-62";
-+  version = "7.1.1-0";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
--    rev = version;
--    hash = "sha256-K74BWxGTpkaE+KBrdOCVd+m/2MJP6YUkB2CFh/YEHyI=";
-+    rev = finalAttrs.version;
-+    hash = "sha256-FaoiB8qnzgREaslEXRituToIbU9tK3FnvC5ptFkctjA=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
-@@ -136,4 +136,4 @@ stdenv.mkDerivation rec {
-     license = licenses.asl20;
-     mainProgram = "magick";
-   };
--}
-+})
+I've thought about it a bit, we should only add this if we are running the non open source version (e.i. `pkgs.gitlab-ee`), as this feature requires an enterprise or ultimate license. 
+
+It should be possible to detect if the module is using gitlab-ee with something like `cfg.packages.gitlab.gitlabEnv.FOSS_ONLY == "false"`, but I'm unsure if this is the best way to detect this.
