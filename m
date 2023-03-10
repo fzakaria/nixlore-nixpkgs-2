@@ -1,21 +1,26 @@
-From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bctoolbox: 5.2.16 -> 5.2.30
-Date: Fri, 10 Mar 2023 09:37:54 +0000
-Message-ID: <220424.r1334464994@nixpkgs.nixlore.dev>
-In-Reply-To: <220424@nixpkgs.nixlore.dev>
-References: <220424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: add buildPlatformCanExecuteHostPlatform
+Date: Fri, 10 Mar 2023 09:38:04 +0000
+Message-ID: <220435.rc1132151241@nixpkgs.nixlore.dev>
+In-Reply-To: <220435.rc1132068351@nixpkgs.nixlore.dev>
+References: <220435@nixpkgs.nixlore.dev> <220435.rc1132068351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220424#pullrequestreview-1334464994
-X-GitHub-Login: ThibaultLemaire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220435#discussion_r1132151241
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+> @@ -77,6 +77,8 @@ let
+>  
+>    stdenv = (stdenv-overridable argsStdenv);
+>  
+> +  buildCanExecuteHost = buildPlatform.canExecute hostPlatform;
 
-Following the same procedure as [my comment on your bc-decaf PR](https://github.com/NixOS/nixpkgs/pull/220420#pullrequestreview-1334451748), this version is misaligned. Version 5.2.16 is the one shipped officially with Linphone Desktop 5.0.8.
+> There is certain charm of being able to grep for `hostPlatform` or `buildPlatform`
 
-Chances are 5.2.30 will work as well, but that is not guaranteed. Do you need that specific version for an other package?
+This is an excellent point.  I have pushed another commit which changes the name to `buildPlatformCanExecuteHostPlatform`.  It's more verbose, but greppability matters.
 
-If not, I suggest to leave bctoolbox as it is until Linphone Desktop is upgraded.
+And yes, I think those `inherit (hostPlatform)`s should be deleted too.
