@@ -1,50 +1,62 @@
 From: "Thibault Gagnaux" <tgagnaux@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kcov: update 38 -> 41
-Date: Fri, 10 Mar 2023 11:13:16 +0000
-Message-ID: <220464.patch.0558223250b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kcov: use runCommandCC instead of runCommand
+Date: Fri, 10 Mar 2023 11:13:17 +0000
+Message-ID: <220464.patch.54eaf8262a67@nixpkgs.nixlore.dev>
 In-Reply-To: <220464@nixpkgs.nixlore.dev>
 References: <220464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220464/commits/0558223250b5d952a954ffd89993eed5c442b004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220464/commits/54eaf8262a67adf67544cd982f9287fcaecf8fd2
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/kcov/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/development/tools/analysis/kcov/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/tools/analysis/kcov/default.nix b/pkgs/development/tools/analysis/kcov/default.nix
-index 6a0fb74af51f..ac24c53d2076 100644
+index ac24c53d2076..11f00414f560 100644
 --- a/pkgs/development/tools/analysis/kcov/default.nix
 +++ b/pkgs/development/tools/analysis/kcov/default.nix
-@@ -19,25 +19,15 @@ let
-   self =
-     stdenv.mkDerivation rec {
-       pname = "kcov";
--      version = "38";
-+      version = "41";
+@@ -10,8 +10,7 @@
+ , python3
+ , libiberty
+ , libopcodes
+-, runCommand
+-, gcc
++, runCommandCC
+ , rustc
+ }:
  
-       src = fetchFromGitHub {
-         owner = "SimonKagstrom";
-         repo = "kcov";
-         rev = "v${version}";
--        sha256 = "sha256-6LoIo2/yMUz8qIpwJVcA3qZjjF+8KEM1MyHuyHsQD38=";
-+        sha256 = "sha256-Kit4Yn5Qeg3uAc6+RxwlVEhDKN6at+Uc7V38yhDPrAY=";
-       };
+@@ -36,25 +35,25 @@ let
+       strictDeps = true;
  
--      patches = [
--        # Pull upstream patch for binutils-2/39 support:
--        #   https://github.com/SimonKagstrom/kcov/pull/383
--        (fetchpatch {
--          name = "binutils-2.39.patch";
--          url = "https://github.com/SimonKagstrom/kcov/commit/fd1a4fd2f02cee49afd74e427e38c61b89154582.patch";
--          hash = "sha256-licQkC8qDg2i6No3j0yKEU6i+Owi4lhrnfGvETkzz7w=";
--        })
--      ];
--
-       preConfigure = "patchShebangs src/bin-to-c-source.py";
-       nativeBuildInputs = [ cmake pkg-config python3 ];
+       passthru.tests = {
+-        works-on-c = runCommand "works-on-c" {} ''
++        works-on-c = runCommandCC "works-on-c" { } ''
+           set -ex
+           cat - > a.c <<EOF
+           int main() {}
+           EOF
+-          ${gcc}/bin/gcc a.c -o a.out
++          $CC a.c -o a.out
+           ${self}/bin/kcov /tmp/kcov ./a.out
+           test -e /tmp/kcov/index.html
+           touch $out
+           set +x
+         '';
  
+-        works-on-rust = runCommand "works-on-rust" {} ''
++        works-on-rust = runCommandCC "works-on-rust" { } ''
+           set -ex
+           cat - > a.rs <<EOF
+           fn main() {}
+           EOF
+           # Put gcc in the path so that `cc` is found
+-          PATH=${gcc}/bin:$PATH ${rustc}/bin/rustc a.rs -o a.out
++          ${rustc}/bin/rustc a.rs -o a.out
+           ${self}/bin/kcov /tmp/kcov ./a.out
+           test -e /tmp/kcov/index.html
+           touch $out
