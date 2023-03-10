@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "a12l" <a12l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runelite: 2.1.5 -> 2.5.0
-Date: Thu, 09 Mar 2023 22:18:53 +0000
-Message-ID: <208296.merged.1678400333@nixpkgs.nixlore.dev>
-In-Reply-To: <208296@nixpkgs.nixlore.dev>
-References: <208296@nixpkgs.nixlore.dev>
+Subject: Re: StumpWM is outdated and broken
+Date: Fri, 10 Mar 2023 13:04:55 +0000
+Message-ID: <208198.c1463776793@nixpkgs.nixlore.dev>
+In-Reply-To: <208198@nixpkgs.nixlore.dev>
+References: <208198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208296
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208198#issuecomment-1463776793
+X-GitHub-Login: a12l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a59944f1c11a5e1a6bd33cad379dae257d4bf40b.
+> 
+
+
+
+> I tested stumpwm-21.11 from [here](https://github.com/NixOS/nixpkgs/pull/216051) with Xephyr and it looked OK.
+
+Thanks @Uthar! Guess that when  #218870 get merged this issue should get solved?
