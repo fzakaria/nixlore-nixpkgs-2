@@ -1,41 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.adafruit-platformdetect: 3.40.3 -> 3.41.0
-Date: Fri, 10 Mar 2023 08:23:56 +0000
-Message-ID: <220449.patch.aae53ab9d7a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.adafruit-platformdetect: 3.40.3 -> 3.41.0
+Date: Fri, 10 Mar 2023 08:27:01 +0000
+Message-ID: <220449.c1463444986@nixpkgs.nixlore.dev>
 In-Reply-To: <220449@nixpkgs.nixlore.dev>
 References: <220449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220449/commits/aae53ab9d7a0c51348a6d906622b920d55d68572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220449#issuecomment-1463444986
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/adafruit/Adafruit_Python_PlatformDetect/releases/tag/3.41.0
----
- .../python-modules/adafruit-platformdetect/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 220449` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/adafruit-platformdetect/default.nix b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-index 147e5805b806..20853b133955 100644
---- a/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-+++ b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "adafruit-platformdetect";
--  version = "3.40.3";
-+  version = "3.41.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "Adafruit-PlatformDetect";
-     inherit version;
--    hash = "sha256-phG9DEl4JlrIN3zil0SQRZ+DnktpunK094nxVQ9Cksw=";
-+    hash = "sha256-NWdY1ykuF8mYxXPCwaVq6mEkQXHrUmhEy/BXDFYn2V0=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+  2 packages built:
+
+- python310Packages.adafruit-platformdetect
+- python311Packages.adafruit-platformdetect
