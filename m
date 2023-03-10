@@ -1,12 +1,12 @@
 From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/31] lisp-modules: replace with an implementation based on github:uthar/nix-cl
-Date: Fri, 10 Mar 2023 17:31:47 +0000
-Message-ID: <218870.rc1132656361@nixpkgs.nixlore.dev>
-In-Reply-To: <218870.rc1132635885@nixpkgs.nixlore.dev>
-References: <218870@nixpkgs.nixlore.dev> <218870.rc1132635885@nixpkgs.nixlore.dev>
+Date: Fri, 10 Mar 2023 17:48:59 +0000
+Message-ID: <218870.rc1132680066@nixpkgs.nixlore.dev>
+In-Reply-To: <218870.rc1132634597@nixpkgs.nixlore.dev>
+References: <218870@nixpkgs.nixlore.dev> <218870.rc1132634597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870#discussion_r1132656361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870#discussion_r1132680066
 X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/lisp-modules/ql.nix b/pkgs/development/lisp-modules/ql.nix
 > @@ -0,0 +1,209 @@
 > [...]
-> +    cl-libxml2 = super.cl-libxml2.overrideLispAttrs (o: {
-> +      nativeLibs = [ pkgs.libxml2 ];
-> +    });
-> +    cl-readline = super.cl-readline.overrideLispAttrs (o: {
-> +      nativeLibs = [ pkgs.readline ];
-> +    });
-> +    md5 = super.md5.overrideLispAttrs (o: {
-> +      lispLibs = [ super.flexi-streams ];
+> +
+> +let
+> +
+> +  # FIXME: automatically add nativeLibs based on conditions signalled
+> +
+> +  overrides = (self: super: {
+> +    cl_plus_ssl = super.cl_plus_ssl.overrideLispAttrs (o: {
+> +      nativeLibs = [ pkgs.openssl ];
 
-Fixes build on non-SBCL
+Hmm, I run the test suite, looks OK:
 
-`md5` uses `sb-rotate-byte` on SBCL and uses `flexi-streams` on other implementations. I guess Quicklisp is built using SBCL and that's why the dependency is missing.
+```
+NIX_PATH=nixpkgs=$(pwd) nix-shell -p 'sbcl.withPackages (ps: [ ps.cl_plus_ssl_dot_test ])' --run "sbcl --eval '(load (sb-ext:posix-getenv \"ASDF\"))' --eval '(asdf:load-system :cl+ssl.test)' --eval '(5am:run :cl+ssl)'"
+```
