@@ -1,103 +1,40 @@
-From: "MaxHearnden" <maxoscarhearnden@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pioneer: 20220203 -> 20230203
-Date: Fri, 10 Mar 2023 11:22:26 +0000
-Message-ID: <220467.patch.eb632ec3ce76@nixpkgs.nixlore.dev>
-In-Reply-To: <220467@nixpkgs.nixlore.dev>
-References: <220467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Linux kernel updates 2023-03-10
+Date: Fri, 10 Mar 2023 11:23:21 +0000
+Message-ID: <220468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220467/commits/eb632ec3ce76dcaecb81c262325e760771e36d91
-X-GitHub-Login: MaxHearnden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220468
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/pioneer/5526.patch  | 23 +++++++++++++++++++++++
- pkgs/games/pioneer/default.nix | 12 ++++++++++--
- 2 files changed, 33 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/games/pioneer/5526.patch
+###### Description of changes
 
-diff --git a/pkgs/games/pioneer/5526.patch b/pkgs/games/pioneer/5526.patch
-new file mode 100644
-index 000000000000..b38ad142a5bf
---- /dev/null
-+++ b/pkgs/games/pioneer/5526.patch
-@@ -0,0 +1,23 @@
-+From 058bb753ccddee110ed2fb76908cb25b5a656635 Mon Sep 17 00:00:00 2001
-+From: Dmitry Marakasov <amdmi3@amdmi3.ru>
-+Date: Fri, 3 Feb 2023 16:26:46 +0300
-+Subject: [PATCH] Fix path to lua.h
-+
-+Fixes build with USE_SYSTEM_LIBLUA. Fixes #5525.
-+---
-+ src/lua/LuaShip.cpp | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/src/lua/LuaShip.cpp b/src/lua/LuaShip.cpp
-+index 1cf96d9cc4..102140a327 100644
-+--- a/src/lua/LuaShip.cpp
-++++ b/src/lua/LuaShip.cpp
-+@@ -19,7 +19,7 @@
-+ #include "SpaceStation.h"
-+ #include "ship/PlayerShipController.h"
-+ #include "ship/PrecalcPath.h"
-+-#include "src/lua.h"
-++#include "lua.h"
-+ 
-+ /*
-+  * Class: Ship
-diff --git a/pkgs/games/pioneer/default.nix b/pkgs/games/pioneer/default.nix
-index b70ef8c3dab6..4eb913a87edf 100644
---- a/pkgs/games/pioneer/default.nix
-+++ b/pkgs/games/pioneer/default.nix
-@@ -7,11 +7,14 @@
- , curl
- , freetype
- #, glew
-+, libdeflate
- , libGL
- , libGLU
- , libpng
- , libsigcxx
-+, libtiff
- , libvorbis
-+, libwebp
- , lua5_2
- , mesa
- , SDL2
-@@ -20,15 +23,17 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pioneer";
--  version = "20220203";
-+  version = "20230203";
- 
-   src = fetchFromGitHub{
-     owner = "pioneerspacesim";
-     repo = "pioneer";
-     rev = version;
--    hash = "sha256-HNVg8Lq6k6gQDmgOdpnBwJ57WSEnn5XwtqzmkDU1WGI=";
-+    hash = "sha256-AUz+rcbuxw6RgFbugxhWFCBdHdbYNPgIKsx933STqok=";
-   };
- 
-+  patches = [ ./5526.patch ];
-+
-   postPatch = ''
-     substituteInPlace CMakeLists.txt \
-       --replace 'string(TIMESTAMP PROJECT_VERSION "%Y%m%d")' 'set(PROJECT_VERSION ${version})'
-@@ -40,11 +45,14 @@ stdenv.mkDerivation rec {
-     assimp
-     curl
-     freetype
-+    libdeflate
-     libGL
-     libGLU
-     libpng
-     libsigcxx
-+    libtiff
-     libvorbis
-+    libwebp
-     lua5_2
-     mesa
-     SDL2
+Update all kernels to the latest version available. Still a draft while testing.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220468
+base-commit: c233aa68adf677462ff93775a0fe315f52f38437
