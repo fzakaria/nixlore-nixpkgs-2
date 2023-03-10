@@ -1,21 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qt-5: add buildPackages.stdenv.cc to nativeBuildInputs
-Date: Fri, 10 Mar 2023 06:29:08 +0000
-Message-ID: <220310.c1463337004@nixpkgs.nixlore.dev>
-In-Reply-To: <220310@nixpkgs.nixlore.dev>
-References: <220310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.bandit: 1.7.4 -> 1.7.5
+Date: Fri, 10 Mar 2023 06:34:29 +0000
+Message-ID: <220441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220310#issuecomment-1463337004
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220441
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> qmake/Makefile (which is generated) has the wrong CC and CXX variables (non prefixed binaries)
+###### Description of changes
 
-Is that wrong? `qmake` runs on the `buildPlatform` (counterintuitively).
+###### Things done
 
-In theory in order to fit nixpkgs way of thinking, `qmake` ought to be in its own derivation separate from `qtbase`.  But that would be a pretty huge undertaking for a library that is no longer actively developed upstream...
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Edit: or we could think of `qmake` as being a compiler, and give it a `targetPlatform` (so `qmake`'s `(build==host)!=target`)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220441
+base-commit: 3e09d895a9a54ef65aaf9d74567177d7777713f6
