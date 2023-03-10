@@ -1,17 +1,35 @@
-From: "hcsch" <hcsch@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] nixos/setup-etc.pl: Cleanup setup-etc.pl
-Date: Fri, 10 Mar 2023 03:21:16 +0000
-Message-ID: <167863.r1334098704@nixpkgs.nixlore.dev>
-In-Reply-To: <167863@nixpkgs.nixlore.dev>
-References: <167863@nixpkgs.nixlore.dev>
+Date: Fri, 10 Mar 2023 10:30:26 +0000
+Message-ID: <167863.rc1132206668@nixpkgs.nixlore.dev>
+In-Reply-To: <167863.rc1131899596@nixpkgs.nixlore.dev>
+References: <167863@nixpkgs.nixlore.dev> <167863.rc1131899596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167863#pullrequestreview-1334098704
-X-GitHub-Login: hcsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167863#discussion_r1132206668
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/system/etc/setup-etc.pl b/nixos/modules/system/etc/setup-etc.pl
+> @@ -1,82 +1,111 @@
+> [...]
+> +        if (-l $filename) {
+> +            my $target = readlink($filename);
+> +            if (substr($target, 0, length($static)) eq $static) {
+> +                my $x = $static . substr($File::Find::name, length("/etc/"));
+> +                # Check if symlink is still present in new etc
+> +                if (not (-l $x)) {
+> +                    warn("removing obsolete symlink ‘$File::Find::name’...\n");
+> +                    unlink($_) or die("Failed to remove `$_`: $!");
 
-I've added two change suggestions, but other than those and the conflicts this looks good to me :)
+Good catch!
+
+BTW: You can also avoid the `my $filename = $_;` by using the signature feature when defining the subroutine.
+
+```perl
+sub cleanup ($filename) {
+```
+
+Similarly in `make_symlinks`
