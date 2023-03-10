@@ -1,77 +1,25 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] CLOSED shavee: init at 0.5.1
-Date: Fri, 10 Mar 2023 18:49:54 +0000
-Message-ID: <220515.rc1132760378@nixpkgs.nixlore.dev>
-In-Reply-To: <220515.rc1132704624@nixpkgs.nixlore.dev>
-References: <220515@nixpkgs.nixlore.dev> <220515.rc1132704624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-benedict: 0.28.3 -> 0.29.1
+Date: Fri, 10 Mar 2023 18:51:36 +0000
+Message-ID: <220493.c1464245219@nixpkgs.nixlore.dev>
+In-Reply-To: <220493@nixpkgs.nixlore.dev>
+References: <220493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220515#discussion_r1132760378
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220493#issuecomment-1464245219
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/shavee/default.nix b/pkgs/applications/misc/shavee/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +      libiconv
-> +      linux-pam
-> +      openssl
-> +      openssl.dev
-> +
-> +  ];
-> +
-> +  buildPhase = ''
+Result of `nixpkgs-review pr 220493` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-not sure what you mean.
+  3 packages failed to build:
 
-```nix
-{ lib
-, rustPlatform
-, fetchFromGitHub
-, pkg-config
-, openssl
-, zlib
-, pam
-}:
+- dvc
+- dvc-with-remotes
+- python310Packages.python-benedict
 
-rustPlatform.buildRustPackage rec {
-  pname = "shavee";
-  version = "0.5.1";
+  1 package built:
 
-  src = fetchFromGitHub {
-    owner = "ashuio";
-    repo = "shavee";
-    rev = "v${version}";
-    hash = "sha256-41wJ3QBZdmCl7v/6JetXhzH2zF7tsKYMKZY1cKhByX8=";
-  };
-
-  cargoHash = "sha256-iNGn5KknSNgazFSu6Nur7AkKVb6qKMxuFwTdCz5djWU=";
-
-  nativeBuildInputs = [
-    pkg-config
-  ];
-
-  buildInputs = [
-    openssl
-    zlib
-    pam
-  ];
-
-  # these tests require network access
-  checkFlags = [
-    "--skip=filehash::tests::remote_file_hash"
-    "--skip=filehash::tests::get_filehash_unit_test"
-  ];
-
-  meta = with lib; {
-    description = "shavee is a Program to automatically decrypt and mount ZFS datasets using Yubikey HMAC as 2FA or any File on USB/SFTP/HTTPS drive with support for PAM to auto mount home directories";
-    homepage = "https://github.com/ashuio/shavee";
-    license = licenses.mit;
-    platforms = platforms.linux;
-    maintainers = with maintainers; [ ];
-  };
-}
-```
-appears to build fine for me.
+- python311Packages.python-benedict
