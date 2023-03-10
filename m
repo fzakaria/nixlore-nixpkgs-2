@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 22.3.5 -> 22.3.6
-Date: Fri, 10 Mar 2023 11:13:06 +0000
-Message-ID: <217832.c1463652156@nixpkgs.nixlore.dev>
-In-Reply-To: <217832@nixpkgs.nixlore.dev>
-References: <217832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmbim: support cross
+Date: Fri, 10 Mar 2023 14:43:31 +0000
+Message-ID: <217701.rc1132467156@nixpkgs.nixlore.dev>
+In-Reply-To: <217701.rc1131689637@nixpkgs.nixlore.dev>
+References: <217701@nixpkgs.nixlore.dev> <217701.rc1131689637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217832#issuecomment-1463652156
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217701#discussion_r1132467156
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are no plans.  We've never backported _major_ mesa updates to stable AFAIK.  This might achieve what some people want (like Ubuntu's HWE), but it's more of a long-time change: https://github.com/NixOS/nixpkgs/pull/217883#issuecomment-1445404950
+> diff --git a/pkgs/development/libraries/libmbim/default.nix b/pkgs/development/libraries/libmbim/default.nix
+> @@ -9,15 +9,16 @@
+>  , help2man
+>  , systemd
+>  , bash-completion
+> -, withIntrospection ? stdenv.hostPlatform == stdenv.buildPlatform
+
+See https://github.com/NixOS/nixpkgs/pull/219155 by @alyssais
