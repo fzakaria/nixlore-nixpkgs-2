@@ -1,19 +1,27 @@
 From: "hcsch" <hcsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] nixos/setup-etc.pl: Cleanup setup-etc.pl
-Date: Fri, 10 Mar 2023 02:21:47 +0000
-Message-ID: <167863.c1463124661@nixpkgs.nixlore.dev>
-In-Reply-To: <167863@nixpkgs.nixlore.dev>
-References: <167863@nixpkgs.nixlore.dev>
+Date: Fri, 10 Mar 2023 02:57:20 +0000
+Message-ID: <167863.rc1131899596@nixpkgs.nixlore.dev>
+In-Reply-To: <167863.patch.5559cf76265d@nixpkgs.nixlore.dev>
+References: <167863@nixpkgs.nixlore.dev> <167863.patch.5559cf76265d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167863#issuecomment-1463124661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167863#discussion_r1131899596
 X-GitHub-Login: hcsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we really need `catfile`? This is NixOS only anyway, right? So the slashes should be fine in my opinion. Is there a good reason for using `catfile` here?
+> diff --git a/nixos/modules/system/etc/setup-etc.pl b/nixos/modules/system/etc/setup-etc.pl
+> @@ -1,82 +1,111 @@
+> [...]
+> +        if (-l $filename) {
+> +            my $target = readlink($filename);
+> +            if (substr($target, 0, length($static)) eq $static) {
+> +                my $x = $static . substr($File::Find::name, length("/etc/"));
+> +                # Check if symlink is still present in new etc
+> +                if (not (-l $x)) {
+> +                    warn("removing obsolete symlink ‘$File::Find::name’...\n");
+> +                    unlink($_) or die("Failed to remove `$_`: $!");
 
-As I understand it all string interpolations used in this script can have a path, not just a filename/dirname as the value of their variables (e.g. `/etc/$fn`). The docs on `File::Spec::catfile` don't seem to mention how/if this is dealt with. Taking a peek at the current [`File/Spec/Unix.pm`](https://metacpan.org/release/XSAWYERX/PathTools-3.75/source/lib/File/Spec/Unix.pm), it seems to deal with this as expected though.
-
-What we would gain from using `catfile` is a canonicalization of the paths we use. Other than that, given that this code only runs on unix systems, behavior seems identical to naive string interpolation. While canonicalization results in cleaner final paths, non-canonicalized paths might give more insight as part of a warning string into how an invalid path might have been generated, when an issue occurs. Most paths should also be clean to begin with unless a NixOS module or the user config sets an already non-canonical filename in `environment.etc`. I'd argue that due to this we should probably not canonicalize paths, and hence not use `File::Spec::catfile`.
+These uses of `$_` should be replaced with `$filename`. They probably just slipped through the cracks when `$filename` was introduced (unless I'm reading this Perl wrong and `$_` is changed somewhere closer, in which case that value should get a name too)
