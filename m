@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/39] Merge release-22.11 into staging-next-22.11
-Date: Fri, 10 Mar 2023 09:19:24 +0000
-Message-ID: <220456.patch.ab339659d936@nixpkgs.nixlore.dev>
-In-Reply-To: <220456@nixpkgs.nixlore.dev>
-References: <220456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] (python3.pkgs.ray, python3.pkgs.tensorflow): Fix evaluation of nativeBuildInputs in nix dependency graph
+Date: Fri, 10 Mar 2023 09:20:43 +0000
+Message-ID: <220455.r1334438773@nixpkgs.nixlore.dev>
+In-Reply-To: <220455@nixpkgs.nixlore.dev>
+References: <220455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220456/commits/ab339659d9368b9a3f5d6bc00e8ec283ed698729
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220455#pullrequestreview-1334438773
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ab339659d9368b9a3f5d6bc00e8ec283ed698729 is a merge and has no patch of its own.]
+Approved.
+
+LGTM
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
