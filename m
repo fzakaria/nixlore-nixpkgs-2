@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build-rust-crate: point rustc to the correct linker
-Date: Fri, 10 Mar 2023 03:52:15 +0000
-Message-ID: <220429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-rust-crate: point rustc to the correct linker
+Date: Fri, 10 Mar 2023 03:52:16 +0000
+Message-ID: <220429.patch.6406751e1c5c@nixpkgs.nixlore.dev>
+In-Reply-To: <220429@nixpkgs.nixlore.dev>
+References: <220429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220429/commits/6406751e1c5c774c5389d3bc3de6535bf3356175
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -36,7 +38,19 @@ rust_html2text>           /nix/store/2arn2lz66q49qhiyldkahiphfmzlixdf-binutils-2
 rust_html2text>           /nix/store/2arn2lz66q49qhiyldkahiphfmzlixdf-binutils-2.40/bin/ld: target/bin/html2text.html2text.a6551786-cgu.0.rcgu.o: Relocations in generic ELF (EM: 183)
 rust_html2text>           /nix/store/2arn2lz66q49qhiyldkahiphfmzlixdf-binutils-2.40/bin/ld: target/bin/html2text.html2text.a6551786-cgu.0.rcgu.o: Relocations in generic ELF (EM: 183)
 ```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220429
-base-commit: 92a9b81a531940fb92143e774315365669e66754
+ pkgs/build-support/rust/build-rust-crate/build-crate.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/build-support/rust/build-rust-crate/build-crate.nix b/pkgs/build-support/rust/build-rust-crate/build-crate.nix
+index 37bf3ec26f77..944434472b0b 100644
+--- a/pkgs/build-support/rust/build-rust-crate/build-crate.nix
++++ b/pkgs/build-support/rust/build-rust-crate/build-crate.nix
+@@ -41,6 +41,7 @@
+     );
+ 
+     binRustcOpts = lib.concatStringsSep " " (
++      [ "-C linker=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc" ] ++
+       baseRustcOpts
+     );
+ 
