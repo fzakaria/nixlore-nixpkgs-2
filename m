@@ -1,40 +1,66 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] w3m: 0.5.3+git20220429 -> 0.5.3+git20230121
-Date: Fri, 10 Mar 2023 20:44:47 +0000
-Message-ID: <220548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] w3m: 0.5.3+git20220429 -> 0.5.3+git20230121
+Date: Fri, 10 Mar 2023 20:44:48 +0000
+Message-ID: <220548.patch.925510b397b2@nixpkgs.nixlore.dev>
+In-Reply-To: <220548@nixpkgs.nixlore.dev>
+References: <220548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220548/commits/925510b397b2fa27d44109ac4704a9a354e34e79
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/tats/w3m/blob/v0.5.3+git20230121/ChangeLog
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220548
-base-commit: f29c3dcca0d697161f5172bc8830b61efe77d884
+ .../networking/browsers/w3m/default.nix             | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/w3m/default.nix b/pkgs/applications/networking/browsers/w3m/default.nix
+index 1f53c184b3b0..e4a064e79059 100644
+--- a/pkgs/applications/networking/browsers/w3m/default.nix
++++ b/pkgs/applications/networking/browsers/w3m/default.nix
+@@ -5,6 +5,7 @@
+ , x11Support ? graphicsSupport, libX11
+ , mouseSupport ? !stdenv.isDarwin, gpm-ncurses
+ , perl, man, pkg-config, buildPackages, w3m
++, testers
+ }:
+ 
+ let
+@@ -19,13 +20,13 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   pname = "w3m";
+-  version = "0.5.3+git20220429";
++  version = "0.5.3+git20230121";
+ 
+   src = fetchFromGitHub {
+     owner = "tats";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-aPPLZjjL3A5Tk0hv0NoAwJnjemC7a5RUoubhUr3lQE4=";
++    hash = "sha256-upb5lWqhC1jRegzTncIz5e21v4Pw912FyVn217HucFs=";
+   };
+ 
+   NIX_LDFLAGS = lib.optionalString stdenv.isSunOS "-lsocket -lnsl";
+@@ -84,11 +85,19 @@ in stdenv.mkDerivation rec {
+   # see: https://bbs.archlinux.org/viewtopic.php?id=196093
+   LIBS = lib.optionalString x11Support "-lX11";
+ 
++  passthru.tests.version = testers.testVersion {
++    inherit version;
++    package = w3m;
++    command = "w3m -version";
++  };
++
+   meta = with lib; {
+     homepage = "https://w3m.sourceforge.net/";
++    changelog = "https://github.com/tats/w3m/blob/v${version}/ChangeLog";
+     description = "A text-mode web browser";
+     maintainers = with maintainers; [ cstrahan anthonyroussel ];
+     platforms = platforms.unix;
+     license = licenses.mit;
++    mainProgram = "w3m";
+   };
+ }
