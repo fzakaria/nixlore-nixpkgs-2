@@ -1,42 +1,42 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "mar-jac" <mar-jac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_jetbrains.jdk:_17.0.5-b653.25_=E2=86=92_17.0.6-b829?= =?utf-8?q?.5?=
-Date: Fri, 10 Mar 2023 22:05:44 +0000
-Message-ID: <220564.patch.b484149fa138@nixpkgs.nixlore.dev>
-In-Reply-To: <220564@nixpkgs.nixlore.dev>
-References: <220564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] tmpreaper: Added lib attribute.
+Date: Fri, 10 Mar 2023 22:06:00 +0000
+Message-ID: <220565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220564/commits/b484149fa13886f937b6b023de3977f3d77ed45b
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220565
+X-GitHub-Login: mar-jac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/jetbrains-jdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This adds support for tmpreaper for macOS:
 
-diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-index 143feeb98e16..883b19bb4ed0 100644
---- a/pkgs/development/compilers/jetbrains-jdk/default.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
-@@ -29,8 +29,8 @@
- 
- openjdk17.overrideAttrs (oldAttrs: rec {
-   pname = "jetbrains-jdk-jcef";
--  javaVersion = "17.0.5";
--  build = "653.25";
-+  javaVersion = "17.0.6";
-+  build = "829.5";
-   # To get the new tag:
-   # git clone https://github.com/jetbrains/jetbrainsruntime
-   # cd jetbrainsruntime
-@@ -43,7 +43,7 @@ openjdk17.overrideAttrs (oldAttrs: rec {
-     owner = "JetBrains";
-     repo = "JetBrainsRuntime";
-     rev = "jb${version}";
--    hash = "sha256-/3NzluFpzKC8mFQxrKY9WlgBh9asbEE7lrGJy/ZJXRU=";
-+    hash = "sha256-LTwmuoKKwkuel0a1qcYNnb0d3HBFoABvmqCcrsPyh2I=";
-   };
- 
-   BOOT_JDK = openjdk17-bootstrap.home;
+https://formulae.brew.sh/formula/tmpreaper
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220565
+base-commit: 1e21dd61028bca1ed1d70a76bc8bd988ae366275
