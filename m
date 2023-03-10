@@ -1,17 +1,17 @@
-From: "hx507" <hx507@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p2pool: 2.7 -> 3.1
-Date: Thu, 09 Mar 2023 22:36:46 +0000
-Message-ID: <216816.c1462922933@nixpkgs.nixlore.dev>
-In-Reply-To: <216816@nixpkgs.nixlore.dev>
-References: <216816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add cabal-paths patch for ghc 9.2.x
+Date: Fri, 10 Mar 2023 13:29:21 +0000
+Message-ID: <216857.c1463806003@nixpkgs.nixlore.dev>
+In-Reply-To: <216857@nixpkgs.nixlore.dev>
+References: <216857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216816#issuecomment-1462922933
-X-GitHub-Login: hx507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216857#issuecomment-1463806003
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The manual patch disabling LTO is no longer necessary for p2pool v3.1 and onwards, as the original p2pool have disabled it in flake.nix:
+@ofborg build haskell.compiler.ghc927 haskell.compiler.ghc926
 
-https://github.com/SChernykh/p2pool/commit/14a1918fdadf1766cd1ab0c1301919494ac31734
+For anyone reviewing, viewing the [patch this way](https://github.com/sternenseemann/cabal/compare/982646d67b95b32813b89ab5d2d2f4d4dc03fb2b..e925c8cbe3011a7d83d1184e4cd89afd17a368b6) may be easier.
