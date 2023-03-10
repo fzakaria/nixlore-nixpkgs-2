@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdrant: 1.0.2 -> 1.0.3
-Date: Fri, 10 Mar 2023 04:59:14 +0000
-Message-ID: <220304.merged.1678424354@nixpkgs.nixlore.dev>
-In-Reply-To: <220304@nixpkgs.nixlore.dev>
-References: <220304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] airgeddon: 11.10 -> 11.11
+Date: Fri, 10 Mar 2023 05:03:13 +0000
+Message-ID: <220284.merged.1678424593@nixpkgs.nixlore.dev>
+In-Reply-To: <220284@nixpkgs.nixlore.dev>
+References: <220284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220284
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e44d77c3861c5e0b86519ae9346988ab76f5b37.
+Merged into master as dd9927321d3db1a59e9fe6c91ae058a85d19d109.
