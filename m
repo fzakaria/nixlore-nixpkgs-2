@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: tighten platforms
-Date: Fri, 10 Mar 2023 13:33:29 +0000
-Message-ID: <219356.merged.1678455209@nixpkgs.nixlore.dev>
-In-Reply-To: <219356@nixpkgs.nixlore.dev>
-References: <219356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "logseq: Fix publishing graph"
+Date: Fri, 10 Mar 2023 13:36:50 +0000
+Message-ID: <219281.c1463814829@nixpkgs.nixlore.dev>
+In-Reply-To: <219281@nixpkgs.nixlore.dev>
+References: <219281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219356
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219281#issuecomment-1463814829
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 975e73668fd4da354b84f3b59ef46bc4e75216c0.
+Works for me and https://github.com/logseq/logseq/issues/6880 is broken again (as expected). I can't merge it, but hopefully somebody else can.
