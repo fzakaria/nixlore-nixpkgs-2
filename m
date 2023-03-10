@@ -1,16 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] libxcrypt: Build only with strong hashes
-Date: Fri, 10 Mar 2023 21:33:47 +0000
-Message-ID: <220557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libxcrypt: Build only with strong hashes
+Date: Fri, 10 Mar 2023 21:33:48 +0000
+Message-ID: <220557.patch.4e300e071b97@nixpkgs.nixlore.dev>
+In-Reply-To: <220557@nixpkgs.nixlore.dev>
+References: <220557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220557/commits/4e300e071b97e1e3a6ba4d856cc65e5386366f6f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Effectively removes support for the following hashing algorithms as announced in the NixOS 22.11 release notes:
+Effectively removes support for the following hashing algorithms
+as announced in the NixOS 22.11 release notes:
 
 - bcrypt_x ($2x$)
 - sha256crypt ($5$)
@@ -22,31 +25,60 @@ Effectively removes support for the following hashing algorithms as announced in
 - bigcrypt (:)
 - descrypt (:)
 
-Passthru tests (login, shadow) built on aarch64-linux and x86_64-linux.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin (fails early during perl build)
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+And exposes the crypt scheme ids for enabled algorithms, so they can be
+reused for validation in the users-groups module.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220557
-base-commit: d97017184f4b17dfb5df59a7496660264ee13f9e
+ .../manual/release-notes/rl-2305.section.md   |  2 ++
+ .../libraries/libxcrypt/default.nix           | 19 ++++++++++++++++---
+ 2 files changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index 1bd8906cf64f..affa11f3b9a7 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -18,6 +18,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - `nixos-rebuild` now supports an extra `--specialisation` option that can be used to change specialisation for `switch` and `test` commands.
+ 
++- `libxcrypt`, the library providing the `crypt(3)` password hashing function, is now built without support for algorithms not flagged [`strong`](https://github.com/besser82/libxcrypt/blob/v4.4.33/lib/hashes.conf#L48). This affects the availability of password hashing algorithms used for system login (`login(1)`, `passwd(1)`), but also Apache2 Basic-Auth, Samba, OpenLDAP, and [many other packages](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20libxcrypt&type=code).
++
+ ## New Services {#sec-release-23.05-new-services}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
+index 86bb12ee3d1f..769994a5cdfd 100644
+--- a/pkgs/development/libraries/libxcrypt/default.nix
++++ b/pkgs/development/libraries/libxcrypt/default.nix
+@@ -15,7 +15,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   configureFlags = [
+-    "--enable-hashes=all"
++    # Update the enabled crypt scheme ids in passthru when the enabled hashes change
++    "--enable-hashes=strong"
+     "--enable-obsolete-api=glibc"
+     "--disable-failure-tokens"
+   ] ++ lib.optionals (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.libc == "bionic") [
+@@ -30,8 +31,20 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
+-  passthru.tests = {
+-    inherit (nixosTests) login shadow;
++  passthru = {
++    tests = {
++      inherit (nixosTests) login shadow;
++    };
++    enabledCryptSchemeIds = [
++      # https://github.com/besser82/libxcrypt/blob/v4.4.33/lib/hashes.conf
++      "y"   # yescrypt
++      "gy"  # gost_yescrypt
++      "7"   # scrypt
++      "2b"  # bcrypt
++      "2y"  # bcrypt_y
++      "2a"  # bcrypt_a
++      "6"   # sha512crypt
++    ];
+   };
+ 
+   meta = with lib; {
