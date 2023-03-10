@@ -1,19 +1,31 @@
-From: "max-privatevoid" <max-privatevoid@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hue-plus: init at 1.4.5
-Date: Fri, 10 Mar 2023 14:38:52 +0000
-Message-ID: <219770.c1463897143@nixpkgs.nixlore.dev>
-In-Reply-To: <219770@nixpkgs.nixlore.dev>
-References: <219770@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Module request: emptty
+Date: Fri, 10 Mar 2023 14:52:04 +0000
+Message-ID: <220022.c1463916817@nixpkgs.nixlore.dev>
+In-Reply-To: <220022@nixpkgs.nixlore.dev>
+References: <220022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219770#issuecomment-1463897143
-X-GitHub-Login: max-privatevoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220022#issuecomment-1463916817
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 219770` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+1. If it recommends but not forces the use of logrotate, then you should make it optional and true by default. In the case, logrotate should appear among the imports.
 
-  1 package built:
+2. It depends. How exactly it searches for per-user config files? It uses a command-line option? Or just does something like "hey, I found a ~/.config/emptty/conf.ini file, so I will read and load it!"?
 
-- hue-plus
+   Usually those programs employ some hierarchical approach: 
+- system-wide config files
+- per-user config files
+- env vars
+- cmdline flags
+
+  The lower ones override the higher ones.
+
+  The NixOS modules are appropriate for the system-wide scope, whereas HM is for the per-user.
+
+  So, you can concentrate on NixOS modules part.
+
+3. The best approach is the immitation. Do it.
