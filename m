@@ -1,15 +1,24 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: add buildPlatformCanExecuteHostPlatform
-Date: Fri, 10 Mar 2023 07:56:39 +0000
-Message-ID: <220435.c1463411605@nixpkgs.nixlore.dev>
-In-Reply-To: <220435@nixpkgs.nixlore.dev>
-References: <220435@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_signal-desktop:_6.7.0_=E2=86=92_6.9.0,_signal-d?= =?utf-8?q?esktop-beta:_6.8.0-beta.1_=E2=86=92_6.=E2=80=A6?=
+Date: Fri, 10 Mar 2023 08:06:56 +0000
+Message-ID: <220427.r1334332678@nixpkgs.nixlore.dev>
+In-Reply-To: <220427@nixpkgs.nixlore.dev>
+References: <220427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220435#issuecomment-1463411605
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220427#pullrequestreview-1334332678
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fun fact: there is only one instance of `canExecute` in `nixpkgs` that checks something other: `pkgs/top-level/all-packages.nix:    if (!stdenv.buildPlatform.canExecute stdenv.targetPlatform) then`. And I am not sure it's correct.
+Approved.
+
+Result of `nixpkgs-review pr 220427` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- signal-desktop
+- signal-desktop-beta
+
+Reviewed-by: kilianar <kilianar@users.noreply.github.com>
