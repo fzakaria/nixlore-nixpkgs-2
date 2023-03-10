@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-compute-runtime: 22.49.25018.24 -> 23.05.25593.11
-Date: Fri, 10 Mar 2023 12:59:20 +0000
-Message-ID: <220240.merged.1678453160@nixpkgs.nixlore.dev>
-In-Reply-To: <220240@nixpkgs.nixlore.dev>
-References: <220240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openocd: rework configuration flags
+Date: Fri, 10 Mar 2023 13:00:22 +0000
+Message-ID: <220476.c1463770905@nixpkgs.nixlore.dev>
+In-Reply-To: <220476@nixpkgs.nixlore.dev>
+References: <220476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220240
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220476#issuecomment-1463770905
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64c27498901f104a11df646278c4e5c9f4d642db.
+> Defaults are already added by the upstream configure script (see below).
+
+Make sense, now I understand. Maybe just rename `hardwareSupport` to `extraHardwareSupport` to make it more obvious?
