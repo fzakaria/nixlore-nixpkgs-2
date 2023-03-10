@@ -1,44 +1,73 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] geekbench{4,5}: use autoPatchelfHook and do not hardcode CUDA lib, geekbench6: init at 6.0.1
-Date: Fri, 10 Mar 2023 21:14:23 +0000
-Message-ID: <220554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] geekbench4: use autoPatchelfHook and do not hardcode CUDA lib
+Date: Fri, 10 Mar 2023 21:14:24 +0000
+Message-ID: <220554.patch.04cdb56ec932@nixpkgs.nixlore.dev>
+In-Reply-To: <220554@nixpkgs.nixlore.dev>
+References: <220554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220554/commits/04cdb56ec932c2e6b500fec40d0e5c6c91c19e40
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Substitute PR for https://github.com/NixOS/nixpkgs/pull/220517.
-
-Use `autoPatchelfHook` to avoid patching manually, and also remove NVIDIA drivers and instead add `/run/opengl-driver/lib` to the `LD_LIBRARY_PATH`.
-
-Should make the whole derivation smaller in general, and also means you don't need to build the NVIDIA driver even if you don't have a NVIDIA GPU.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220554
-base-commit: d66c3f7c8604b64eb8535fc25cae54ff0ade5ea6
+ pkgs/tools/misc/geekbench/4.nix | 34 +++++++++++++++++++++------------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/misc/geekbench/4.nix b/pkgs/tools/misc/geekbench/4.nix
+index d7b6152e0785..83ac15a37c70 100644
+--- a/pkgs/tools/misc/geekbench/4.nix
++++ b/pkgs/tools/misc/geekbench/4.nix
+@@ -1,4 +1,12 @@
+-{ lib, stdenv, fetchurl, makeWrapper, ocl-icd, vulkan-loader, linuxPackages }:
++{ lib
++, stdenv
++, fetchurl
++, autoPatchelfHook
++, addOpenGLRunpath
++, makeWrapper
++, ocl-icd
++, vulkan-loader
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "geekbench";
+@@ -12,23 +20,25 @@ stdenv.mkDerivation rec {
+   dontConfigure = true;
+   dontBuild = true;
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
++  buildInputs = [ stdenv.cc.cc ];
+ 
+   installPhase = ''
+-    mkdir -p $out/bin $out/lib
+-    cp -r geekbench.plar geekbench4 geekbench_x86_64 $out/bin
++    runHook preInstall
+ 
+-    # needed for compute benchmark
+-    ln -s ${linuxPackages.nvidia_x11}/lib/libcuda.so $out/lib/
+-    ln -s ${ocl-icd}/lib/libOpenCL.so $out/lib/
+-    ln -s ${ocl-icd}/lib/libOpenCL.so.1 $out/lib/
+-    ln -s ${vulkan-loader}/lib/libvulkan.so $out/lib/
+-    ln -s ${vulkan-loader}/lib/libvulkan.so.1 $out/lib/
++    mkdir -p $out/bin
++    cp -r geekbench.plar geekbench4 geekbench_x86_64 $out/bin
+ 
+     for f in geekbench4 geekbench_x86_64 ; do
+-      patchelf --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) $out/bin/$f
+-      wrapProgram $out/bin/$f --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}:$out/lib/"
++      wrapProgram $out/bin/$f \
++        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [
++          addOpenGLRunpath.driverLink
++          ocl-icd
++          vulkan-loader
++       ]}"
+     done
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
