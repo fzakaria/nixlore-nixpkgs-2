@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Thu, 09 Mar 2023 21:50:53 +0000
-Message-ID: <169116.c1462873504@nixpkgs.nixlore.dev>
-In-Reply-To: <169116@nixpkgs.nixlore.dev>
-References: <169116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geph: init at 4.5.0-beta.1
+Date: Fri, 10 Mar 2023 22:19:54 +0000
+Message-ID: <169326.closed.1678486794@nixpkgs.nixlore.dev>
+In-Reply-To: <169326@nixpkgs.nixlore.dev>
+References: <169326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#issuecomment-1462873504
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169326
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, `dbus` is now disabled by default and enabled when initrd networking is enabled. Also, I added tests to make sure `flushBeforeStage2` actually works.
+Closed without merging.
