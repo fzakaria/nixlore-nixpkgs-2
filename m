@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-22.11] curl: 7.86.0 -> 7.87.0
-Date: Fri, 10 Mar 2023 09:12:12 +0000
-Message-ID: <218847.c1463499161@nixpkgs.nixlore.dev>
-In-Reply-To: <218847@nixpkgs.nixlore.dev>
-References: <218847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.compiler-rt: enable libclang_rt.profile-....a build
+Date: Fri, 10 Mar 2023 09:17:01 +0000
+Message-ID: <218799.c1463504983@nixpkgs.nixlore.dev>
+In-Reply-To: <218799@nixpkgs.nixlore.dev>
+References: <218799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218847#issuecomment-1463499161
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218799#issuecomment-1463504983
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... and consequently it's unclear to me why do the update.
+Try again for Nix bug on Darwin:
+
+@OfBorg build llvmPackages.compiler-rt
