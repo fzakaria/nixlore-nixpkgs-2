@@ -1,40 +1,38 @@
-From: "ooliver1" <ooliver1@users.noreply.github.com>
+From: "Oliver Wilkes" <oliverwilkes2006@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] eludris: init at 0.3.3
-Date: Fri, 10 Mar 2023 21:20:40 +0000
-Message-ID: <220556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ooliver1
+Date: Fri, 10 Mar 2023 21:20:41 +0000
+Message-ID: <220556.patch.30d8b2afa815@nixpkgs.nixlore.dev>
+In-Reply-To: <220556@nixpkgs.nixlore.dev>
+References: <220556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220556/commits/30d8b2afa8158a7e8d8515c530e33e4291e88b17
 X-GitHub-Login: ooliver1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-<https://github.com/eludris/eludris/tree/main/cli>
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220556
-base-commit: 60131a66ff26aa3330a24d3bf8aa3b428ccce166
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2b1f3e1106cd..faed0cb5404e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11971,6 +11971,15 @@
+     github = "ony";
+     githubId = 11265;
+   };
++  ooliver1 = {
++    name = "Oliver Wilkes";
++    email = "oliverwilkes2006@icloud.com";
++    github = "ooliver1";
++    githubId = 34910574;
++    keys = [{
++      fingerprint = "D055 8A23 3947 B7A0 F966  B07F 0B41 0348 9833 7273";
++    }];
++  };
+   opeik = {
+     email = "sandro@stikic.com";
+     github = "opeik";
