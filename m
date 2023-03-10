@@ -1,12 +1,12 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/gitea: add nginx configuration
-Date: Fri, 10 Mar 2023 20:33:56 +0000
-Message-ID: <218020.rc1132849775@nixpkgs.nixlore.dev>
+Date: Fri, 10 Mar 2023 20:50:37 +0000
+Message-ID: <218020.rc1132881532@nixpkgs.nixlore.dev>
 In-Reply-To: <218020.rc1125767465@nixpkgs.nixlore.dev>
 References: <218020@nixpkgs.nixlore.dev> <218020.rc1125767465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#discussion_r1132849775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#discussion_r1132881532
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        locations."/" = {
 > +          proxyPass = (if cfg.enableUnixSocket then "http://unix:/run/gitea/gitea.sock" else "http://127.0.0.1:${toString(cfg.httpPort)}");
 
-Strange, the test works, but the system update causes an error.
+Fixed!
