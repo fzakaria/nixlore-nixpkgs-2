@@ -1,33 +1,28 @@
-From: "Damien Cassou" <damien@cassou.me>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vdirsyncer: remove unneeded substituteInPlace
-Date: Fri, 10 Mar 2023 19:22:09 +0000
-Message-ID: <220533.patch.16a5e2dd58f8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vdirsyncer: 0.19.0->0.19.1
+Date: Fri, 10 Mar 2023 19:27:41 +0000
+Message-ID: <220533.c1464303908@nixpkgs.nixlore.dev>
 In-Reply-To: <220533@nixpkgs.nixlore.dev>
 References: <220533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220533/commits/16a5e2dd58f8d078023013314b23b25c4afb566f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220533#issuecomment-1464303908
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream fixed the issue.
----
- pkgs/development/python-modules/vdirsyncer/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Result of `nixpkgs-review pr 220533` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/vdirsyncer/default.nix b/pkgs/development/python-modules/vdirsyncer/default.nix
-index 143a7576a49d..034998fc904b 100644
---- a/pkgs/development/python-modules/vdirsyncer/default.nix
-+++ b/pkgs/development/python-modules/vdirsyncer/default.nix
-@@ -35,9 +35,6 @@ buildPythonPackage rec {
-   };
- 
-   postPatch = ''
--    substituteInPlace setup.py \
--      --replace "click-log>=0.3.0, <0.4.0" "click-log>=0.3.0, <0.5.0"
--
-     sed -i -e '/--cov/d' -e '/--no-cov/d' pyproject.toml
-   '';
- 
+  1 package marked as broken and skipped:
+
+- vdirsyncerStable
+
+  1 package failed to build:
+
+- khal
+
+  2 packages built:
+
+- vdirsyncer (python310Packages.vdirsyncer)
+- python311Packages.vdirsyncer
