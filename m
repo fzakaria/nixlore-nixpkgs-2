@@ -1,45 +1,27 @@
-From: "Shane Sveller" <shanesveller@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gfold: 4.3.1 -> 4.3.2
-Date: Fri, 10 Mar 2023 19:51:22 +0000
-Message-ID: <220542.patch.56c4316772da@nixpkgs.nixlore.dev>
-In-Reply-To: <220542@nixpkgs.nixlore.dev>
-References: <220542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geekbench: 5.4.6 -> 6.0.1
+Date: Fri, 10 Mar 2023 19:51:27 +0000
+Message-ID: <220517.rc1132816253@nixpkgs.nixlore.dev>
+In-Reply-To: <220517.patch.e873607c120d@nixpkgs.nixlore.dev>
+References: <220517@nixpkgs.nixlore.dev> <220517.patch.e873607c120d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220542/commits/56c4316772da8c93f16c0ce69bc6b6c7ae4e682f
-X-GitHub-Login: shanesveller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220517#discussion_r1132816253
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nickgerace/gfold/blob/4.3.2/CHANGELOG.md#unreleased
----
- pkgs/applications/version-management/gfold/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/misc/geekbench/6.nix b/pkgs/tools/misc/geekbench/6.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +
+> +  nativeBuildInputs = [ autoPatchelfHook ];
+> +
+> +  buildInputs = [
+> +    linuxPackages.nvidia_x11
 
-diff --git a/pkgs/applications/version-management/gfold/default.nix b/pkgs/applications/version-management/gfold/default.nix
-index 0df0669c41da..831315a5778d 100644
---- a/pkgs/applications/version-management/gfold/default.nix
-+++ b/pkgs/applications/version-management/gfold/default.nix
-@@ -12,7 +12,7 @@
- 
- let
-   pname = "gfold";
--  version = "4.3.1";
-+  version = "4.3.2";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage {
-     owner = "nickgerace";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-jlUGtTtoJ3DQbs4VEDUbYyl+s9S+bLTQ+GM6OQg6MNo=";
-+    sha256 = "sha256-wZokY1KhhO3aztLIeZU/saGibzTYB9loGe003arFWEs=";
-   };
- 
--  cargoHash = "sha256-Mrqg0wOG3JHDdGMZMcFsifpazOukZeoMPrQh4vIfQyU=";
-+  cargoHash = "sha256-yII5lm0zbP46gUsLrr3/828Tolwg5meRP5TVvEMy8Dg=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv Security ];
- 
+For support for CUDA, I think it is better to use `addOpenGLRunpath` (it is a misnomer, it also works for non OpenGL drivers). This way, this package doesn't depend directly in a specific `NVIDIA` driver (that may or may not work since this driver is compiled to a specific version of kernel).
