@@ -1,21 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.11] jetbrains-jdk: add JCEF support
-Date: Mon, 06 Mar 2023 19:54:42 +0000
-Message-ID: <211001.c1456869451@nixpkgs.nixlore.dev>
-In-Reply-To: <211001@nixpkgs.nixlore.dev>
-References: <211001@nixpkgs.nixlore.dev>
+Subject: Re: `hardware.i2c.enable` incorrectly uses systemd's "uaccess" udev tag
+Date: Fri, 10 Mar 2023 12:32:52 +0000
+Message-ID: <210856.c1463740855@nixpkgs.nixlore.dev>
+In-Reply-To: <210856@nixpkgs.nixlore.dev>
+References: <210856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211001#issuecomment-1456869451
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210856#issuecomment-1463740855
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not entirely sure why I was pinged here, as I had no part in creating the original patch, and I am not a maintainer for Intellij, just a user.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I pinged you because you were the reviewer of the original PR.
-
-> Perhaps you'll have better luck in finding reviewers/someone who can merge by posting in https://discourse.nixos.org/t/prs-ready-for-review/3032?
-
-Thanks for the tip! Posted there.
+https://discourse.nixos.org/t/how-to-enable-ddc-brightness-control-i2c-permissions/20800/12
