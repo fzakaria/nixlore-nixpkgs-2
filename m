@@ -1,15 +1,3521 @@
-From: "jasonodoom" <jasonodoom@users.noreply.github.com>
+From: "Jason Odoom" <jasonodoom@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] shavee: init at 0.5.1
-Date: Fri, 10 Mar 2023 17:48:29 +0000
-Message-ID: <220515.patch.c35db87dc11a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] shavee: init at 0.5.1
+Date: Fri, 10 Mar 2023 17:48:30 +0000
+Message-ID: <220515.patch.adba0817aa63@nixpkgs.nixlore.dev>
 In-Reply-To: <220515@nixpkgs.nixlore.dev>
 References: <220515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220515/commits/c35db87dc11ab9808a7499389c66a22b98a85b03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220515/commits/adba0817aa63eb52d5b9c839df9f14b5e68f4136
 X-GitHub-Login: jasonodoom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c35db87dc11ab9808a7499389c66a22b98a85b03 is a merge and has no patch of its own.]
+---
+ .gitattributes                                |     1 +
+ .github/CODEOWNERS                            |     3 +-
+ .../special/darwin-builder.section.md         |    86 +
+ doc/languages-frameworks/index.xml            |     1 +
+ doc/languages-frameworks/lisp.section.md      |   304 +
+ doc/languages-frameworks/rust.section.md      |     2 +-
+ lib/modules.nix                               |    12 +-
+ lib/strings.nix                               |    86 +-
+ lib/tests/modules.sh                          |     2 +-
+ maintainers/maintainer-list.nix               |    79 +-
+ .../scripts/haskell/update-stackage.sh        |     1 +
+ maintainers/scripts/update.py                 |     2 +-
+ maintainers/team-list.nix                     |    23 +-
+ nixos/doc/manual/default.nix                  |     2 +-
+ .../manual/release-notes/rl-2305.section.md   |    33 +
+ nixos/modules/config/users-groups.nix         |     3 +-
+ nixos/modules/hardware/video/webcam/ipu6.nix  |    57 +
+ nixos/modules/i18n/input-method/fcitx5.nix    |    38 +-
+ nixos/modules/module-list.nix                 |     5 +
+ .../modules/profiles/installation-device.nix  |    10 +-
+ nixos/modules/profiles/macos-builder.nix      |   306 +-
+ nixos/modules/programs/hyprland.nix           |    84 +
+ nixos/modules/programs/minipro.nix            |    29 +
+ nixos/modules/services/databases/neo4j.nix    |     2 +-
+ .../home-automation/home-assistant.nix        |     6 +-
+ nixos/modules/services/matrix/dendrite.nix    |    11 +-
+ nixos/modules/services/misc/atuin.nix         |     7 +
+ .../monitoring/grafana-image-renderer.nix     |     2 +-
+ nixos/modules/services/networking/bind.nix    |    18 +-
+ .../modules/services/networking/smokeping.nix |    14 +-
+ nixos/modules/services/networking/unifi.nix   |     2 +-
+ .../modules/services/networking/wstunnel.nix  |   429 +
+ nixos/modules/services/video/v4l2-relayd.nix  |   199 +
+ .../web-apps/chatgpt-retrieval-plugin.nix     |   106 +
+ nixos/modules/services/web-apps/mastodon.nix  |   119 +-
+ nixos/modules/services/web-apps/mediawiki.nix |    56 +-
+ nixos/modules/services/web-apps/netbox.nix    |   164 +-
+ nixos/modules/services/web-servers/garage.nix |     4 +-
+ .../services/web-servers/nginx/default.nix    |    40 +-
+ .../services/x11/desktop-managers/budgie.nix  |   201 +
+ .../services/x11/desktop-managers/default.nix |     2 +-
+ .../services/x11/window-managers/stumpwm.nix  |     4 +-
+ nixos/modules/system/boot/resolved.nix        |     4 +-
+ nixos/tests/all-tests.nix                     |     4 +-
+ nixos/tests/budgie.nix                        |    51 +
+ nixos/tests/elk.nix                           |    15 -
+ nixos/tests/graylog.nix                       |     1 -
+ nixos/tests/libreswan.nix                     |     2 +
+ nixos/tests/mediawiki.nix                     |    73 +-
+ nixos/tests/nginx.nix                         |     8 +-
+ nixos/tests/parsedmarc/default.nix            |     4 -
+ nixos/tests/tracee.nix                        |    12 +-
+ nixos/tests/web-apps/mastodon/script.nix      |     2 +-
+ nixos/tests/web-apps/netbox.nix               |   297 +-
+ pkgs/applications/audio/aeolus/default.nix    |    24 +-
+ pkgs/applications/audio/aeolus/stops.nix      |    33 +
+ pkgs/applications/audio/lmms/default.nix      |    10 +-
+ .../audio/mpd-touch-screen-gui/default.nix    |    63 +
+ pkgs/applications/audio/mympd/default.nix     |     4 +-
+ pkgs/applications/audio/ncspot/default.nix    |     6 +-
+ pkgs/applications/audio/proteus/default.nix   |    52 +
+ pkgs/applications/audio/scream/default.nix    |     9 +-
+ pkgs/applications/audio/spotify/default.nix   |    17 +-
+ pkgs/applications/audio/spotify/update.sh     |     1 +
+ .../audio/squeezelite/default.nix             |     8 +-
+ pkgs/applications/audio/squeezelite/update.sh |    19 +
+ .../audio/streamripper/default.nix            |     4 +
+ pkgs/applications/audio/tauon/default.nix     |     4 +-
+ .../blockchains/electrs/default.nix           |     6 +-
+ .../blockchains/erigon/default.nix            |     6 +-
+ .../blockchains/go-ethereum/default.nix       |     9 +-
+ .../blockchains/polkadot/Cargo.lock           |  1310 +-
+ .../blockchains/polkadot/default.nix          |    11 +-
+ .../blockchains/wasabiwallet/default.nix      |     4 +-
+ .../display-managers/greetd/regreet.nix       |    10 +-
+ .../editors/android-studio/common.nix         |     1 +
+ .../emacs/elisp-packages/elpa-generated.nix   |   348 +-
+ .../emacs/elisp-packages/elpa-packages.nix    |    25 +
+ .../emacs/elisp-packages/melpa-packages.nix   |    29 +
+ .../emacs/elisp-packages/nongnu-generated.nix |   105 +-
+ .../elisp-packages/recipes-archive-melpa.json |  5202 +-
+ pkgs/applications/editors/emacs/generic.nix   |     1 +
+ pkgs/applications/editors/helix/Cargo.lock    |  2561 +
+ pkgs/applications/editors/helix/default.nix   |    12 +-
+ .../editors/jetbrains/versions.json           |   216 +-
+ pkgs/applications/editors/neovim/utils.nix    |    67 +-
+ pkgs/applications/editors/neovim/wrapper.nix  |    25 +-
+ .../editors/pulsar/001-patch-wrapper.patch    |    27 +
+ pkgs/applications/editors/pulsar/default.nix  |   163 +
+ .../editors/pulsar/pulsar.nemo_action         |     9 +
+ pkgs/applications/editors/pulsar/update.mjs   |    89 +
+ .../editors/vim/plugins/generated.nix         |   649 +-
+ .../vim/plugins/nvim-treesitter/generated.nix |    64 +-
+ .../editors/vim/plugins/overrides.nix         |    13 +-
+ .../editors/vim/plugins/vim-plugin-names      |     3 +
+ .../editors/vscode/extensions/default.nix     |    51 +
+ pkgs/applications/editors/vscode/vscode.nix   |    12 +-
+ pkgs/applications/editors/vscode/vscodium.nix |    12 +-
+ pkgs/applications/emulators/citra/default.nix |     8 +-
+ pkgs/applications/emulators/citra/generic.nix |     6 +-
+ pkgs/applications/emulators/mgba/default.nix  |     5 +-
+ pkgs/applications/emulators/rpcs3/default.nix |     8 +-
+ .../emulators/ryujinx/default.nix             |     6 +-
+ pkgs/applications/emulators/ryujinx/deps.nix  |    25 +-
+ .../applications/emulators/snes9x/default.nix |     4 +-
+ pkgs/applications/emulators/wine/sources.nix  |     6 +-
+ .../file-managers/mucommander/default.nix     |     6 +-
+ .../file-managers/vifm/default.nix            |    13 +-
+ pkgs/applications/gis/qgis/ltr.nix            |     1 +
+ pkgs/applications/gis/qgis/unwrapped-ltr.nix  |     6 +-
+ pkgs/applications/gis/qgis/unwrapped.nix      |     2 +-
+ .../graphics/ImageMagick/default.nix          |     4 +-
+ pkgs/applications/graphics/brlcad/default.nix |    47 +
+ pkgs/applications/graphics/drawio/default.nix |     4 +-
+ pkgs/applications/graphics/goxel/default.nix  |    15 +-
+ .../graphics/goxel/disable-imgui_ini.patch    |    13 -
+ .../applications/graphics/oculante/Cargo.lock |  5443 ++
+ .../graphics/oculante/default.nix             |     8 +-
+ .../graphics/potreeconverter/default.nix      |    20 +-
+ .../applications/misc/1password-gui/linux.nix |    10 +-
+ pkgs/applications/misc/binocle/default.nix    |     6 +-
+ pkgs/applications/misc/blender/default.nix    |    12 +-
+ pkgs/applications/misc/copyq/default.nix      |     4 +-
+ pkgs/applications/misc/fluidd/default.nix     |     4 +-
+ pkgs/applications/misc/fuzzel/default.nix     |    10 +-
+ pkgs/applications/misc/josm/default.nix       |     8 +-
+ .../misc/klipper-estimator/default.nix        |    39 +
+ pkgs/applications/misc/lutris/default.nix     |     2 -
+ pkgs/applications/misc/lyx/default.nix        |     4 +-
+ pkgs/applications/misc/otpclient/default.nix  |     4 +-
+ .../misc/polar-bookshelf1/default.nix         |   117 +
+ pkgs/applications/misc/slic3r/default.nix     |     4 +-
+ pkgs/applications/misc/slmenu/default.nix     |    19 -
+ .../misc/syncthingtray/default.nix            |     4 +-
+ .../misc/tandoor-recipes/default.nix          |    13 +
+ pkgs/applications/misc/ttdl/default.nix       |     6 +-
+ pkgs/applications/misc/ttyper/default.nix     |     6 +-
+ pkgs/applications/misc/tuba/default.nix       |    16 +-
+ pkgs/applications/misc/usql/default.nix       |     6 +-
+ pkgs/applications/misc/valent/default.nix     |    14 +-
+ .../browsers/chromium/ungoogled-flags.toml    |     1 -
+ .../browsers/chromium/upstream-info.json      |    52 +-
+ .../networking/browsers/firefox/wrapper.nix   |     3 +-
+ .../networking/browsers/lagrange/default.nix  |     4 +-
+ .../networking/browsers/librewolf/default.nix |     6 +-
+ .../networking/browsers/nyxt/default.nix      |    10 +-
+ .../networking/browsers/opera/default.nix     |     4 +-
+ .../tor-browser-bundle-bin/default.nix        |     4 +
+ .../networking/browsers/vieb/default.nix      |     6 +-
+ .../cluster/argocd-autopilot/default.nix      |     6 +-
+ .../networking/cluster/arkade/default.nix     |     4 +-
+ .../networking/cluster/clusterctl/default.nix |     6 +-
+ .../cluster/k3s/1_23/chart-versions.nix       |    10 -
+ .../networking/cluster/k3s/1_23/default.nix   |   331 -
+ .../kubectl-view-allocations/Cargo.lock       |  2172 +
+ .../kubectl-view-allocations/default.nix      |    38 +
+ .../networking/cluster/kubergrunt/default.nix |     4 +-
+ .../networking/cluster/linkerd/edge.nix       |     6 +-
+ .../networking/cluster/nixops/default.nix     |    18 +
+ .../networking/cluster/pluto/default.nix      |     4 +-
+ .../networking/cluster/rke2/default.nix       |    27 +
+ .../cluster/terraform-providers/default.nix   |     1 +
+ .../terraform-providers/providers.json        |   164 +-
+ .../networking/cluster/terraform/default.nix  |    10 +-
+ .../networking/discordo/default.nix           |    39 +
+ .../feedreaders/rssguard/default.nix          |     4 +-
+ .../networking/flexget/default.nix            |    16 +-
+ .../cinny-desktop/default.nix                 |     6 +-
+ .../instant-messengers/discord/default.nix    |     2 +-
+ .../instant-messengers/discord/openasar.nix   |     6 +-
+ .../instant-messengers/fluffychat/default.nix |    11 +-
+ .../instant-messengers/signal-cli/default.nix |     2 +-
+ .../signalbackup-tools/default.nix            |     4 +-
+ .../telegram/tdesktop/default.nix             |   208 -
+ .../telegram/tdesktop/tg_owt.nix              |    61 -
+ .../telegram/tdesktop/update.py               |    73 -
+ .../telegram/telegram-desktop/default.nix     |   215 +
+ .../telegram/telegram-desktop/tg_owt.nix      |    61 +
+ .../telegram/telegram-desktop/update.py       |    73 +
+ .../whatsapp-for-linux/default.nix            |     4 +-
+ .../instant-messengers/zoom-us/default.nix    |    12 +-
+ .../applications/networking/ipget/default.nix |     6 +-
+ pkgs/applications/networking/kubo/default.nix |     4 +-
+ .../networking/mailreaders/alpine/default.nix |    19 +-
+ .../networking/mailreaders/meli/default.nix   |     2 +-
+ .../liferea/bug-1217-segfaults.patch          |    21 -
+ .../newsreaders/liferea/default.nix           |     9 +-
+ .../networking/protonmail-bridge/default.nix  |     8 +-
+ .../networking/remote/rustdesk/Cargo.lock     |  5193 ++
+ .../networking/remote/rustdesk/cargo.patch    |    35 -
+ .../networking/remote/rustdesk/default.nix    |   104 +-
+ .../networking/seaweedfs/default.nix          |     6 +-
+ .../networking/sniffnet/default.nix           |    13 +-
+ .../networking/sync/celeste/default.nix       |     6 +-
+ .../networking/syncplay/default.nix           |     1 +
+ pkgs/applications/office/antiword/default.nix |     6 +-
+ pkgs/applications/office/appflowy/default.nix |     4 +-
+ pkgs/applications/office/fava/default.nix     |     4 +-
+ pkgs/applications/office/ledger/default.nix   |     4 +-
+ .../office/libreoffice/default.nix            |    15 +-
+ .../libreoffice/generate-libreoffice-srcs.py  |     2 +-
+ .../office/libreoffice/src-fresh/download.nix |   261 +-
+ .../office/libreoffice/src-fresh/primary.nix  |    14 +-
+ .../office/libreoffice/src-still/download.nix |   247 +-
+ .../office/libreoffice/src-still/primary.nix  |    14 +-
+ .../applications/office/qownnotes/default.nix |     4 +-
+ .../office/treesheets/default.nix             |     6 +-
+ .../applications/office/wpsoffice/default.nix |     1 +
+ pkgs/applications/radio/freedv/default.nix    |     4 +-
+ pkgs/applications/radio/tqsl/default.nix      |     4 +-
+ pkgs/applications/radio/wsjtx/default.nix     |     6 +-
+ .../science/biology/blast/bin.nix             |    60 +
+ .../science/biology/last/default.nix          |     4 +-
+ .../science/biology/varscan/default.nix       |     4 +-
+ .../science/electronics/kicad/base.nix        |    53 +-
+ .../science/electronics/kicad/default.nix     |     5 +-
+ .../science/electronics/kicad/versions.nix    |    40 +-
+ .../0001-Fix-string-formatting-in-tests.patch |    53 +
+ .../0002-Ignore-warning-on-stderr.patch       |    41 +
+ .../science/electronics/openroad/default.nix  |    36 +-
+ .../science/logic/tamarin-prover/default.nix  |    10 +-
+ .../applications/science/math/clp/default.nix |    18 +-
+ .../science/math/scalp/default.nix            |     2 +-
+ .../terminal-emulators/alacritty/default.nix  |     4 +-
+ .../version-management/forgejo/default.nix    |    11 +-
+ .../version-management/gh/default.nix         |     6 +-
+ .../version-management/git-absorb/default.nix |     6 +-
+ .../git-archive-all/default.nix               |    62 +
+ .../git-cinnabar/default.nix                  |    44 +-
+ .../version-management/git-gone/default.nix   |    12 +-
+ .../version-management/mercurial/default.nix  |    28 +-
+ pkgs/applications/video/bilibili/default.nix  |    48 +
+ pkgs/applications/video/celluloid/default.nix |     4 +-
+ pkgs/applications/video/droidcam/default.nix  |     4 +-
+ .../video/media-downloader/default.nix        |    36 +-
+ .../applications/video/mkvtoolnix/default.nix |     4 +-
+ pkgs/applications/video/vlc/default.nix       |     6 +
+ .../cloud-hypervisor/Cargo.lock               |   133 +-
+ .../cloud-hypervisor/default.nix              |    22 +-
+ .../virtualization/docker-slim/default.nix    |     6 +-
+ .../virtualization/docker/default.nix         |     5 +
+ .../nvidia-container-runtime/default.nix      |    71 -
+ .../nvidia-container-toolkit/default.nix      |    76 +-
+ .../virtualization/podman-tui/default.nix     |     4 +-
+ .../virtualization/youki/default.nix          |     2 +-
+ .../hyprwm/hyprland/default.nix               |     8 +-
+ .../hyprwm/hyprland/wlroots.nix               |     4 +-
+ .../hyprwm/hyprpaper/default.nix              |     8 +-
+ .../hyprwm/hyprpicker/default.nix             |     6 +-
+ .../xdg-desktop-portal-hyprland/source.nix    |     6 +-
+ .../window-managers/labwc/default.nix         |     4 +-
+ .../sway/swayest-workstyle/default.nix        |     6 +-
+ .../window-managers/wayfire/default.nix       |    78 +-
+ .../window-managers/wayfire/wcm.nix           |    54 +-
+ .../window-managers/wayfire/wf-config.nix     |    44 +-
+ .../window-managers/wayfire/wf-shell.nix      |    44 +-
+ .../window-managers/weston/default.nix        |    16 +-
+ .../build-bazel-package/default.nix           |    78 +-
+ pkgs/build-support/docker/nix-prefetch-docker |     2 +-
+ pkgs/build-support/fetchhg/default.nix        |    14 +-
+ .../fetchmavenartifact/default.nix            |    17 +-
+ pkgs/build-support/fetchurl/mirrors.nix       |     5 +
+ pkgs/build-support/go/module.nix              |     6 +-
+ pkgs/build-support/go/package.nix             |     6 +-
+ .../rust/default-crate-overrides.nix          |     5 +
+ pkgs/build-support/trivial-builders.nix       |     9 +-
+ pkgs/data/fonts/linja-sike/default.nix        |    25 +
+ .../fonts/material-design-icons/default.nix   |     4 +-
+ pkgs/data/fonts/smiley-sans/default.nix       |     2 +-
+ .../icons/numix-icon-theme-square/default.nix |     4 +-
+ pkgs/data/misc/clash-geoip/default.nix        |     2 +-
+ pkgs/data/misc/ddccontrol-db/default.nix      |     4 +-
+ pkgs/data/misc/hackage/pin.json               |     8 +-
+ .../v2ray-domain-list-community/default.nix   |     4 +-
+ pkgs/data/misc/v2ray-geoip/default.nix        |     6 +-
+ .../data/themes/colloid-gtk-theme/default.nix |     8 +-
+ pkgs/data/themes/orchis-theme/default.nix     |     4 +-
+ .../budgie/budgie-backgrounds/default.nix     |    40 +
+ .../budgie/budgie-control-center/default.nix  |   175 +
+ .../budgie/budgie-control-center/paths.patch  |   185 +
+ .../budgie/budgie-desktop-view/default.nix    |    53 +
+ .../budgie/budgie-desktop/default.nix         |   101 +
+ .../budgie-gsettings-overrides/default.nix    |    78 +
+ pkgs/desktops/budgie/default.nix              |     5 +
+ .../cinnamon/cinnamon-desktop/default.nix     |     4 +-
+ .../deepin/apps/deepin-album/default.nix      |    15 +-
+ .../deepin/apps/deepin-calculator/default.nix |    12 +-
+ .../deepin/apps/deepin-camera/default.nix     |     9 +-
+ .../deepin/apps/deepin-clone/default.nix      |     6 +-
+ .../deepin/apps/deepin-compressor/default.nix |     6 +-
+ .../deepin/apps/deepin-draw/default.nix       |     6 +-
+ .../deepin/apps/deepin-editor/default.nix     |     6 +-
+ .../apps/deepin-image-viewer/default.nix      |     6 +-
+ .../apps/deepin-movie-reborn/default.nix      |    13 +-
+ .../deepin/apps/deepin-music/default.nix      |    11 +-
+ .../deepin/apps/deepin-reader/default.nix     |     6 +-
+ .../apps/deepin-shortcut-viewer/default.nix   |     6 +-
+ .../deepin/apps/deepin-terminal/default.nix   |     6 +-
+ .../deepin/apps/deepin-voice-note/default.nix |     6 +-
+ .../deepin/core/dde-app-services/default.nix  |    56 +
+ .../deepin/core/dde-clipboard/default.nix     |    73 +
+ .../desktops/deepin/core/dde-dock/default.nix |    89 +
+ .../deepin/core/dde-launcher/default.nix      |    73 +
+ .../deepin/core/dde-network-core/default.nix  |    78 +
+ .../deepin/core/dde-session-shell/default.nix |   112 +
+ .../deepin/core/dde-session-ui/default.nix    |   108 +
+ pkgs/desktops/deepin/default.nix              |    10 +
+ .../0001-fix-wrapped-name-for-verifyExe.patch |    33 +
+ .../dde-daemon/0002-dont-set-PATH.patch       |    40 +
+ .../0003-search-in-XDG-directories.patch      |   257 +
+ .../0004-aviod-use-hardcode-path.patch        |   323 +
+ .../deepin/go-package/dde-daemon/default.nix  |   151 +
+ .../deepin/go-package/dde-daemon/deps.nix     |   290 +
+ .../deepin/library/deepin-pdfium/default.nix  |    42 +
+ .../deepin/library/gio-qt/default.nix         |     4 +-
+ .../deepin/library/util-dfm/default.nix       |    62 +
+ pkgs/desktops/gnome/core/eog/default.nix      |     2 -
+ .../gnome/core/gnome-session/default.nix      |     3 +-
+ .../desktops/gnome/core/gucharmap/default.nix |     5 +-
+ .../misc/gnome-extensions-cli/default.nix     |    52 +
+ .../apps/elementary-files/default.nix         |    14 +-
+ .../apps/elementary-terminal/default.nix      |     6 +-
+ .../pantheon/apps/sideload/default.nix        |     4 +-
+ .../onlineaccounts/default.nix                |    14 +-
+ .../pantheon/desktop/gala/default.nix         |    26 +-
+ pkgs/desktops/plasma-5/fetch.sh               |     2 +-
+ pkgs/desktops/plasma-5/srcs.nix               |   480 +-
+ .../xfce/thunar-plugins/archive/default.nix   |     4 +-
+ pkgs/development/compilers/abcl/default.nix   |    53 +-
+ pkgs/development/compilers/abcl/update.sh     |     5 +
+ pkgs/development/compilers/ccl/default.nix    |     2 +-
+ .../compilers/chicken/5/chicken.nix           |     2 +-
+ .../compilers/chicken/5/default.nix           |    27 +-
+ .../development/compilers/chicken/5/deps.toml |  3879 +
+ pkgs/development/compilers/chicken/5/eggs.nix |   551 -
+ pkgs/development/compilers/chicken/5/eggs.scm |    11 -
+ .../compilers/chicken/5/fetchegg/builder.sh   |     9 -
+ .../compilers/chicken/5/fetchegg/default.nix  |    25 -
+ .../compilers/chicken/5/read-egg.scm          |    40 +
+ .../development/compilers/chicken/5/update.sh |    19 +
+ .../clasp/clasp-pin-repos-commits.patch       |    60 +
+ pkgs/development/compilers/clasp/default.nix  |   200 +-
+ pkgs/development/compilers/cmucl/binary.nix   |     2 +-
+ .../compilers/cudatoolkit/common.nix          |   174 +-
+ .../compilers/cudatoolkit/extension.nix       |    14 +-
+ .../redist/build-cuda-redist-package.nix      |     9 +-
+ .../compilers/cudatoolkit/stdenv.nix          |    17 +
+ .../compilers/dotnet/versions/8.0.nix         |   266 +-
+ pkgs/development/compilers/ecl/16.1.2.nix     |     2 +-
+ pkgs/development/compilers/ecl/default.nix    |     2 +-
+ .../compilers/elm/packages/lamdera.nix        |    33 +-
+ .../development/compilers/gbforth/default.nix |    54 +
+ .../compilers/gcc-arm-embedded/10/default.nix |     2 +-
+ .../compilers/gcc-arm-embedded/11/default.nix |    15 +-
+ .../compilers/gcc-arm-embedded/12/default.nix |    17 +-
+ pkgs/development/compilers/gcl/2.6.13-pre.nix |     2 +-
+ pkgs/development/compilers/gcl/default.nix    |     2 +-
+ pkgs/development/compilers/ghc/head.nix       |     6 +-
+ pkgs/development/compilers/go/1.19.nix        |     4 +-
+ .../hare/000-disable-failing-test-cases.diff  |    37 -
+ .../compilers/hare/hare/default.nix           |    10 +-
+ .../compilers/hare/harec/default.nix          |     6 +-
+ .../compilers/llvm/git/llvm/default.nix       |     1 +
+ pkgs/development/compilers/llvm/rocm/llvm.nix |     6 +-
+ pkgs/development/compilers/mkcl/default.nix   |     2 +-
+ pkgs/development/compilers/mozart/default.nix |    18 -
+ pkgs/development/compilers/nim/default.nix    |     3 +-
+ pkgs/development/compilers/rml/default.nix    |     6 +-
+ pkgs/development/compilers/rust/cargo.nix     |     2 +-
+ pkgs/development/compilers/sbcl/bootstrap.nix |     2 +-
+ pkgs/development/compilers/solc/default.nix   |    25 +-
+ pkgs/development/compilers/solc/tests.patch   |    14 +
+ .../coq-modules/coq-lsp/default.nix           |     4 +-
+ .../coq-modules/serapi/default.nix            |     7 +-
+ pkgs/development/embedded/openocd/default.nix |     2 +
+ .../haskell-modules/configuration-common.nix  |   191 +-
+ .../configuration-ghc-9.2.x.nix               |     3 -
+ .../configuration-ghc-9.4.x.nix               |    18 +-
+ .../configuration-ghc-9.6.x.nix               |    87 +-
+ .../configuration-hackage2nix/broken.yaml     |    20 +-
+ .../configuration-hackage2nix/main.yaml       |     7 +-
+ .../configuration-hackage2nix/stackage.yaml   |   149 +-
+ .../transitive-broken.yaml                    |    26 +-
+ .../haskell-modules/configuration-nix.nix     |   245 +-
+ .../haskell-modules/hackage-packages.nix      |  5142 +-
+ .../interpreters/clisp/default.nix            |     2 +-
+ pkgs/development/interpreters/clisp/hg.nix    |     2 +-
+ .../interpreters/clojure/default.nix          |     4 +-
+ .../development/interpreters/luau/default.nix |     4 +-
+ .../interpreters/maude/default.nix            |    16 +-
+ pkgs/development/interpreters/php/generic.nix |     8 +-
+ .../interpreters/python/default.nix           |     4 +-
+ .../interpreters/quickjs/default.nix          |    10 +-
+ pkgs/development/interpreters/rakudo/zef.nix  |     4 +-
+ pkgs/development/libraries/amtk/default.nix   |     4 +
+ pkgs/development/libraries/cimg/default.nix   |     4 +-
+ pkgs/development/libraries/cista/default.nix  |     2 +-
+ .../libraries/clutter-gst/default.nix         |     5 +-
+ .../libraries/cmark-gfm/default.nix           |     4 +-
+ pkgs/development/libraries/coost/default.nix  |     2 +-
+ .../libraries/cpp-utilities/default.nix       |     4 +-
+ .../libraries/cyclonedds/default.nix          |     4 +-
+ pkgs/development/libraries/enchant/2.x.nix    |     4 +
+ pkgs/development/libraries/faudio/default.nix |     4 +-
+ .../libraries/functionalplus/default.nix      |     2 +-
+ pkgs/development/libraries/gmime/2.nix        |     8 +-
+ pkgs/development/libraries/gmime/3.nix        |    19 +-
+ .../libraries/gmime/iconv-detect.h            |     6 +
+ .../libraries/gmime/musl-iconv-detect.h       |     6 +
+ .../libraries/gstreamer/default.nix           |    22 +-
+ .../gstreamer/icamerasrc/default.nix          |    12 +-
+ .../libraries/gtksourceview/5.x.nix           |     1 +
+ .../libraries/gvm-libs/default.nix            |     4 +-
+ .../libraries/howard-hinnant-date/default.nix |     9 +
+ .../libraries/ipu6-camera-hal/default.nix     |    28 +-
+ pkgs/development/libraries/libHX/default.nix  |     5 +-
+ .../libraries/libamqpcpp/default.nix          |     4 +-
+ .../libraries/libassuan/default.nix           |     2 +-
+ pkgs/development/libraries/libcef/default.nix |     2 +-
+ .../libraries/libchamplain/default.nix        |     6 +-
+ .../libraries/libcloudproviders/default.nix   |    15 +-
+ .../libraries/libdeltachat/Cargo.lock         |    20 +-
+ .../libraries/libdeltachat/default.nix        |     4 +-
+ pkgs/development/libraries/libdovi/Cargo.lock |   704 +
+ .../development/libraries/libdovi/default.nix |    53 +
+ .../libraries/libepoxy/default.nix            |     2 +-
+ pkgs/development/libraries/libiio/default.nix |     8 +-
+ .../development/libraries/libjcat/default.nix |     1 +
+ pkgs/development/libraries/liboqs/default.nix |     2 +-
+ .../libraries/libpg_query/default.nix         |     6 +-
+ .../libraries/libplacebo/default.nix          |    21 +-
+ pkgs/development/libraries/librem/default.nix |     1 +
+ pkgs/development/libraries/librest/1.0.nix    |     8 +
+ .../development/libraries/librest/default.nix |     3 +-
+ pkgs/development/libraries/libsv/default.nix  |     2 +-
+ .../libraries/libviperfx/default.nix          |     1 +
+ .../libraries/libwtk-sdl2/default.nix         |    51 +
+ pkgs/development/libraries/mapnik/default.nix |     2 +-
+ .../libraries/miniaudio/default.nix           |     6 +-
+ pkgs/development/libraries/ndpi/default.nix   |    29 +-
+ pkgs/development/libraries/ngtcp2/gnutls.nix  |     4 +-
+ .../development/libraries/nuspell/default.nix |     2 +-
+ .../libraries/nvidia-thrust/default.nix       |   102 +
+ pkgs/development/libraries/parson/default.nix |    23 +
+ .../libraries/qt-6/modules/qtdeclarative.nix  |     3 +-
+ .../libraries/qtutilities/default.nix         |     4 +-
+ .../libraries/quantlib/default.nix            |     2 +-
+ .../libraries/rapidfuzz-cpp/default.nix       |    12 +-
+ .../libraries/restinio/default.nix            |    26 +-
+ .../science/math/coin-utils/default.nix       |    22 +
+ .../libraries/science/math/cudnn/generic.nix  |     8 +-
+ .../libraries/science/math/faiss/default.nix  |    50 +-
+ .../science/math/mongoose/default.nix         |    57 +-
+ .../libraries/science/math/osi/default.nix    |    18 +-
+ .../science/math/tensorrt/extension.nix       |     4 +-
+ .../libraries/sentry-native/default.nix       |     4 +-
+ .../libraries/telepathy/glib/default.nix      |     3 +-
+ pkgs/development/libraries/tepl/default.nix   |     4 +
+ .../libraries/uhttpmock/default.nix           |     4 +
+ .../libraries/vulkan-headers/default.nix      |     2 +
+ .../libraries/vulkan-headers/update.sh        |    23 +
+ .../libraries/vulkan-loader/default.nix       |    14 +-
+ .../lisp-modules-new-obsolete/.gitattributes  |     1 +
+ .../lisp-modules-new-obsolete/.gitignore      |     3 +
+ .../lisp-modules-new-obsolete/doc/api.md      |   197 +
+ .../lisp-modules-new-obsolete/doc/nix-cl.md   |    98 +
+ .../doc/quicklisp.md                          |    54 +
+ .../lisp-modules-new-obsolete/doc/quirks.md   |     5 +
+ .../examples/abcl-package-set.nix             |    24 +
+ .../examples/abcl-with-packages.nix           |    23 +
+ .../examples/bordeaux-threads.nix             |    43 +
+ .../examples/sbcl-with-bt.nix                 |    31 +
+ .../lisp-modules-new-obsolete/import/api.lisp |    18 +
+ .../import/database/sqlite.lisp               |   162 +
+ .../lisp-modules-new-obsolete/import/init.sql |    41 +
+ .../import/main.lisp                          |    40 +
+ .../lisp-modules-new-obsolete/import/nix.lisp |    81 +
+ .../import/org.lispbuilds.nix.asd             |    24 +
+ .../import/repository/quicklisp.lisp          |   199 +
+ .../import/util.lisp                          |    16 +
+ .../lisp-modules-new-obsolete/imported.nix    | 72088 ++++++++++++++++
+ .../lisp-packages.nix                         |   418 +
+ .../old-make-wrapper.sh                       |   155 +
+ .../lisp-modules-new-obsolete/packages.nix    |   436 +
+ .../patches/cffi-libffi-darwin-ffi-h.patch    |    14 +
+ .../cl-freetype2-fix-grovel-includes.patch    |    16 +
+ .../cl-liballegro-nuklear-missing-dll.patch   |    17 +
+ ....glucose-binary-from-PATH-if-present.patch |    27 +
+ .../magicl-dont-build-fortran-twice.patch     |    21 +
+ .../patches/qt-libs-dont-download.patch       |    36 +
+ .../patches/qtools-use-nix-libs.patch         |    19 +
+ .../patches/swank-pure-paths.patch            |    28 +
+ .../lisp-modules-new-obsolete/ql-import.lisp  |     6 +
+ .../lisp-modules-new-obsolete/ql.nix          |   240 +
+ .../lisp-modules-new-obsolete/readme.md       |    34 +
+ .../lisp-modules-new-obsolete/shell.nix       |     7 +
+ .../test/lispPackagesToTest.txt               |   395 +
+ .../lisp-modules-new-obsolete/test/test.lisp  |    94 +
+ .../lisp-modules-new/.gitattributes           |     1 -
+ pkgs/development/lisp-modules-new/.gitignore  |     3 -
+ pkgs/development/lisp-modules-new/doc/api.md  |   197 -
+ .../lisp-modules-new/doc/nix-cl.md            |    98 -
+ .../lisp-modules-new/doc/quicklisp.md         |    54 -
+ .../lisp-modules-new/doc/quirks.md            |     5 -
+ .../examples/abcl-package-set.nix             |    24 -
+ .../examples/abcl-with-packages.nix           |    23 -
+ .../examples/bordeaux-threads.nix             |    43 -
+ .../examples/sbcl-with-bt.nix                 |    31 -
+ .../lisp-modules-new/import/api.lisp          |    18 -
+ .../import/database/sqlite.lisp               |   162 -
+ .../lisp-modules-new/import/init.sql          |    41 -
+ .../lisp-modules-new/import/main.lisp         |    40 -
+ .../lisp-modules-new/import/nix.lisp          |    81 -
+ .../import/org.lispbuilds.nix.asd             |    24 -
+ .../import/repository/quicklisp.lisp          |   199 -
+ .../lisp-modules-new/import/util.lisp         |    16 -
+ .../development/lisp-modules-new/imported.nix | 72088 ----------------
+ .../lisp-modules-new/lisp-packages.nix        |   417 -
+ .../lisp-modules-new/old-make-wrapper.sh      |   155 -
+ .../development/lisp-modules-new/packages.nix |   436 -
+ .../patches/cffi-libffi-darwin-ffi-h.patch    |    14 -
+ .../cl-freetype2-fix-grovel-includes.patch    |    16 -
+ .../cl-liballegro-nuklear-missing-dll.patch   |    17 -
+ ....glucose-binary-from-PATH-if-present.patch |    27 -
+ .../magicl-dont-build-fortran-twice.patch     |    21 -
+ .../patches/qt-libs-dont-download.patch       |    36 -
+ .../patches/qtools-use-nix-libs.patch         |    19 -
+ .../patches/swank-pure-paths.patch            |    28 -
+ .../lisp-modules-new/ql-import.lisp           |     6 -
+ pkgs/development/lisp-modules-new/ql.nix      |   240 -
+ pkgs/development/lisp-modules-new/readme.md   |    34 -
+ pkgs/development/lisp-modules-new/shell.nix   |     7 -
+ .../test/lispPackagesToTest.txt               |   395 -
+ .../lisp-modules-new/test/test.lisp           |    94 -
+ .../lisp-modules-obsolete/README.txt          |    30 +
+ .../lisp-modules-obsolete/asdf/2.26.nix       |    38 +
+ .../lisp-modules-obsolete/asdf/3.1.nix        |    37 +
+ .../lisp-modules-obsolete/asdf/default.nix    |    37 +
+ .../clwrapper/build-with-lisp.sh              |    67 +
+ .../clwrapper/cl-wrapper.sh                   |   134 +
+ .../clwrapper/common-lisp.sh                  |     3 +
+ .../clwrapper/default.nix                     |    57 +
+ .../clwrapper/setup-hook.sh                   |    39 +
+ .../lisp-modules-obsolete/define-package.nix  |   120 +
+ .../from-quicklisp/asdf-description.sh        |    16 +
+ .../barebones-quicklisp-expression.sh         |   174 +
+ .../from-quicklisp/quicklisp-beta-env.sh      |    16 +
+ .../from-quicklisp/quicklisp-dependencies.sh  |    11 +
+ .../from-quicklisp/urls-from-page.sh          |    14 +
+ .../lisp-modules-obsolete/lisp-packages.nix   |   272 +
+ .../openssl-lib-marked.nix                    |    18 +
+ .../quicklisp-to-nix-output/_1am.nix          |    25 +
+ .../_3bmd-ext-code-blocks.nix                 |    39 +
+ .../quicklisp-to-nix-output/_3bmd.nix         |    34 +
+ .../quicklisp-to-nix-output/access.nix        |    40 +
+ .../quicklisp-to-nix-output/acclimation.nix   |    26 +
+ .../quicklisp-to-nix-output/agutil.nix        |    29 +
+ .../quicklisp-to-nix-output/alexandria.nix    |    27 +
+ .../quicklisp-to-nix-output/anaphora.nix      |    28 +
+ .../quicklisp-to-nix-output/arnesi.nix        |    35 +
+ .../array-operations.nix                      |    32 +
+ .../quicklisp-to-nix-output/array-utils.nix   |    26 +
+ .../quicklisp-to-nix-output/arrows.nix        |    31 +
+ .../asdf-package-system.nix                   |    26 +
+ .../asdf-system-connections.nix               |    27 +
+ .../quicklisp-to-nix-output/babel.nix         |    28 +
+ .../quicklisp-to-nix-output/binomial-heap.nix |    26 +
+ .../quicklisp-to-nix-output/binpack.nix       |    28 +
+ .../quicklisp-to-nix-output/blackbird.nix     |    26 +
+ .../bordeaux-threads.nix                      |    31 +
+ .../buildnode-xhtml.nix                       |    49 +
+ .../quicklisp-to-nix-output/buildnode.nix     |    50 +
+ .../quicklisp-to-nix-output/calispel.nix      |    36 +
+ .../quicklisp-to-nix-output/cffi-grovel.nix   |    31 +
+ .../cffi-toolchain.nix                        |    32 +
+ .../cffi-uffi-compat.nix                      |    32 +
+ .../quicklisp-to-nix-output/cffi.nix          |    35 +
+ .../quicklisp-to-nix-output/chanl.nix         |    32 +
+ .../quicklisp-to-nix-output/check-it.nix      |    32 +
+ .../quicklisp-to-nix-output/chipz.nix         |    26 +
+ .../quicklisp-to-nix-output/chunga.nix        |    26 +
+ .../circular-streams.nix                      |    37 +
+ .../quicklisp-to-nix-output/cl-aa.nix         |    26 +
+ .../quicklisp-to-nix-output/cl-annot.nix      |    26 +
+ .../quicklisp-to-nix-output/cl-anonfun.nix    |    25 +
+ .../quicklisp-to-nix-output/cl-ansi-text.nix  |    30 +
+ .../cl-ascii-table.nix                        |    27 +
+ .../quicklisp-to-nix-output/cl-async-repl.nix |    44 +
+ .../quicklisp-to-nix-output/cl-async-ssl.nix  |    45 +
+ .../quicklisp-to-nix-output/cl-async.nix      |    42 +
+ .../quicklisp-to-nix-output/cl-base64.nix     |    29 +
+ .../cl-cffi-gtk-cairo.nix                     |    40 +
+ .../cl-cffi-gtk-gdk-pixbuf.nix                |    42 +
+ .../cl-cffi-gtk-gdk.nix                       |    48 +
+ .../cl-cffi-gtk-gio.nix                       |    42 +
+ .../cl-cffi-gtk-glib.nix                      |    37 +
+ .../cl-cffi-gtk-gobject.nix                   |    41 +
+ .../cl-cffi-gtk-pango.nix                     |    43 +
+ .../quicklisp-to-nix-output/cl-cffi-gtk.nix   |    49 +
+ .../cl-change-case.nix                        |    34 +
+ .../quicklisp-to-nix-output/cl-cli.nix        |    26 +
+ .../quicklisp-to-nix-output/cl-colors.nix     |    30 +
+ .../quicklisp-to-nix-output/cl-colors2.nix    |    31 +
+ .../quicklisp-to-nix-output/cl-containers.nix |    34 +
+ .../quicklisp-to-nix-output/cl-cookie.nix     |    35 +
+ .../quicklisp-to-nix-output/cl-css.nix        |    25 +
+ .../quicklisp-to-nix-output/cl-csv.nix        |    38 +
+ .../quicklisp-to-nix-output/cl-cuda.nix       |    45 +
+ .../cl-custom-hash-table.nix                  |    26 +
+ .../quicklisp-to-nix-output/cl-dbi.nix        |    31 +
+ .../quicklisp-to-nix-output/cl-difflib.nix    |    27 +
+ .../quicklisp-to-nix-output/cl-digraph.nix    |    26 +
+ .../quicklisp-to-nix-output/cl-dot.nix        |    26 +
+ .../quicklisp-to-nix-output/cl-emb.nix        |    26 +
+ .../cl-environments.nix                       |    42 +
+ .../quicklisp-to-nix-output/cl-fad.nix        |    31 +
+ .../quicklisp-to-nix-output/cl-form-types.nix |    42 +
+ .../cl-fuse-meta-fs.nix                       |    41 +
+ .../quicklisp-to-nix-output/cl-fuse.nix       |    36 +
+ .../quicklisp-to-nix-output/cl-fuzz.nix       |    26 +
+ .../quicklisp-to-nix-output/cl-geometry.nix   |    27 +
+ .../cl-gobject-introspection.nix              |    32 +
+ .../quicklisp-to-nix-output/cl-heap.nix       |    26 +
+ .../quicklisp-to-nix-output/cl-hooks.nix      |    35 +
+ .../quicklisp-to-nix-output/cl-html-diff.nix  |    26 +
+ .../quicklisp-to-nix-output/cl-html-parse.nix |    26 +
+ .../cl-html5-parser.nix                       |    32 +
+ .../quicklisp-to-nix-output/cl-interpol.nix   |    32 +
+ .../quicklisp-to-nix-output/cl-jpeg.nix       |    26 +
+ .../quicklisp-to-nix-output/cl-json.nix       |    29 +
+ .../quicklisp-to-nix-output/cl-l10n-cldr.nix  |    27 +
+ .../quicklisp-to-nix-output/cl-l10n.nix       |    43 +
+ .../quicklisp-to-nix-output/cl-libuv.nix      |    31 +
+ .../quicklisp-to-nix-output/cl-locale.nix     |    38 +
+ .../quicklisp-to-nix-output/cl-markup.nix     |    26 +
+ .../quicklisp-to-nix-output/cl-mustache.nix   |    26 +
+ .../quicklisp-to-nix-output/cl-mysql.nix      |    29 +
+ .../quicklisp-to-nix-output/cl-num-utils.nix  |    34 +
+ .../quicklisp-to-nix-output/cl-paths-ttf.nix  |    28 +
+ .../quicklisp-to-nix-output/cl-paths.nix      |    26 +
+ .../quicklisp-to-nix-output/cl-pattern.nix    |    34 +
+ .../quicklisp-to-nix-output/cl-pdf.nix        |    28 +
+ .../quicklisp-to-nix-output/cl-postgres.nix   |    41 +
+ .../cl-postgres_plus_local-time.nix           |    37 +
+ .../cl-ppcre-template.nix                     |    39 +
+ .../cl-ppcre-unicode.nix                      |    34 +
+ .../quicklisp-to-nix-output/cl-ppcre.nix      |    28 +
+ .../quicklisp-to-nix-output/cl-prevalence.nix |    35 +
+ .../quicklisp-to-nix-output/cl-project.nix    |    35 +
+ .../quicklisp-to-nix-output/cl-protobufs.nix  |    32 +
+ .../quicklisp-to-nix-output/cl-qprint.nix     |    29 +
+ .../quicklisp-to-nix-output/cl-qrencode.nix   |    30 +
+ .../quicklisp-to-nix-output/cl-reexport.nix   |    26 +
+ .../quicklisp-to-nix-output/cl-semver.nix     |    31 +
+ .../quicklisp-to-nix-output/cl-shellwords.nix |    29 +
+ .../quicklisp-to-nix-output/cl-slice.nix      |    30 +
+ .../quicklisp-to-nix-output/cl-smt-lib.nix    |    31 +
+ .../quicklisp-to-nix-output/cl-smtp.nix       |    39 +
+ .../cl-speedy-queue.nix                       |    27 +
+ .../quicklisp-to-nix-output/cl-store.nix      |    28 +
+ .../quicklisp-to-nix-output/cl-svg.nix        |    25 +
+ .../cl-syntax-annot.nix                       |    34 +
+ .../cl-syntax-anonfun.nix                     |    33 +
+ .../cl-syntax-markup.nix                      |    33 +
+ .../quicklisp-to-nix-output/cl-syntax.nix     |    31 +
+ .../quicklisp-to-nix-output/cl-syslog.nix     |    34 +
+ .../quicklisp-to-nix-output/cl-test-more.nix  |    35 +
+ .../cl-typesetting.nix                        |    29 +
+ .../quicklisp-to-nix-output/cl-unicode.nix    |    31 +
+ .../cl-unification.nix                        |    30 +
+ .../quicklisp-to-nix-output/cl-utilities.nix  |    26 +
+ .../quicklisp-to-nix-output/cl-vectors.nix    |    27 +
+ .../quicklisp-to-nix-output/cl-webkit2.nix    |    44 +
+ .../quicklisp-to-nix-output/cl-who.nix        |    28 +
+ .../quicklisp-to-nix-output/cl-xmlspam.nix    |    35 +
+ .../quicklisp-to-nix-output/cl_plus_ssl.nix   |    39 +
+ .../clack-handler-hunchentoot.nix             |    55 +
+ .../quicklisp-to-nix-output/clack-socket.nix  |    29 +
+ .../quicklisp-to-nix-output/clack-test.nix    |    80 +
+ .../quicklisp-to-nix-output/clack.nix         |    40 +
+ .../quicklisp-to-nix-output/classowary.nix    |    30 +
+ .../quicklisp-to-nix-output/clfswm.nix        |    26 +
+ .../quicklisp-to-nix-output/closer-mop.nix    |    26 +
+ .../closure-common.nix                        |    30 +
+ .../quicklisp-to-nix-output/closure-html.nix  |    34 +
+ .../clsql-postgresql-socket.nix               |    32 +
+ .../clsql-postgresql.nix                      |    32 +
+ .../quicklisp-to-nix-output/clsql-sqlite3.nix |    32 +
+ .../quicklisp-to-nix-output/clsql-uffi.nix    |    31 +
+ .../quicklisp-to-nix-output/clsql.nix         |    30 +
+ .../quicklisp-to-nix-output/clss.nix          |    29 +
+ .../clump-2-3-tree.nix                        |    27 +
+ .../clump-binary-tree.nix                     |    27 +
+ .../quicklisp-to-nix-output/clump.nix         |    30 +
+ .../quicklisp-to-nix-output/clunit.nix        |    25 +
+ .../quicklisp-to-nix-output/clunit2.nix       |    25 +
+ .../quicklisp-to-nix-output/clx.nix           |    29 +
+ .../quicklisp-to-nix-output/collectors.nix    |    36 +
+ .../quicklisp-to-nix-output/colorize.nix      |    29 +
+ .../command-line-arguments.nix                |    32 +
+ .../quicklisp-to-nix-output/css-lite.nix      |    25 +
+ .../css-selectors-simple-tree.nix             |    52 +
+ .../css-selectors-stp.nix                     |    52 +
+ .../quicklisp-to-nix-output/css-selectors.nix |    51 +
+ .../quicklisp-to-nix-output/cxml-stp.nix      |    39 +
+ .../quicklisp-to-nix-output/cxml.nix          |    35 +
+ .../quicklisp-to-nix-output/data-frame.nix    |    34 +
+ .../quicklisp-to-nix-output/data-table.nix    |    40 +
+ .../quicklisp-to-nix-output/dbd-mysql.nix     |    35 +
+ .../quicklisp-to-nix-output/dbd-postgres.nix  |    39 +
+ .../quicklisp-to-nix-output/dbd-sqlite3.nix   |    38 +
+ .../quicklisp-to-nix-output/dbi-test.nix      |    36 +
+ .../quicklisp-to-nix-output/dbi.nix           |    42 +
+ .../quicklisp-to-nix-output/dbus.nix          |    51 +
+ .../quicklisp-to-nix-output/defclass-std.nix  |    29 +
+ .../quicklisp-to-nix-output/dexador.nix       |    51 +
+ .../quicklisp-to-nix-output/dfio.nix          |    39 +
+ .../quicklisp-to-nix-output/dissect.nix       |    26 +
+ .../quicklisp-to-nix-output/djula.nix         |    54 +
+ .../quicklisp-to-nix-output/do-urlencode.nix  |    29 +
+ .../documentation-utils.nix                   |    28 +
+ .../quicklisp-to-nix-output/drakma.nix        |    40 +
+ .../quicklisp-to-nix-output/eager-future2.nix |    31 +
+ .../quicklisp-to-nix-output/enchant.nix       |    30 +
+ .../quicklisp-to-nix-output/esrap-peg.nix     |    33 +
+ .../quicklisp-to-nix-output/esrap.nix         |    32 +
+ .../external-program.nix                      |    31 +
+ .../quicklisp-to-nix-output/fare-csv.nix      |    25 +
+ .../quicklisp-to-nix-output/fare-mop.nix      |    29 +
+ .../fare-quasiquote-extras.nix                |    47 +
+ .../fare-quasiquote-optima.nix                |    46 +
+ .../fare-quasiquote-readtable.nix             |    33 +
+ .../fare-quasiquote.nix                       |    29 +
+ .../quicklisp-to-nix-output/fare-utils.nix    |    27 +
+ .../quicklisp-to-nix-output/fast-http.nix     |    36 +
+ .../quicklisp-to-nix-output/fast-io.nix       |    34 +
+ .../quicklisp-to-nix-output/fiasco.nix        |    31 +
+ .../file-attributes.nix                       |    34 +
+ .../quicklisp-to-nix-output/fiveam.nix        |    31 +
+ .../quicklisp-to-nix-output/flexi-streams.nix |    30 +
+ .../float-features.nix                        |    30 +
+ .../quicklisp-to-nix-output/flow.nix          |    29 +
+ .../quicklisp-to-nix-output/fn.nix            |    26 +
+ .../quicklisp-to-nix-output/form-fiddle.nix   |    30 +
+ .../quicklisp-to-nix-output/fset.nix          |    35 +
+ .../quicklisp-to-nix-output/generic-cl.nix    |    76 +
+ .../generic-cl_dot_arithmetic.nix             |    60 +
+ .../generic-cl_dot_collector.nix              |    62 +
+ .../generic-cl_dot_comparison.nix             |    57 +
+ .../generic-cl_dot_container.nix              |    60 +
+ .../generic-cl_dot_internal.nix               |    57 +
+ .../generic-cl_dot_iterator.nix               |    61 +
+ .../generic-cl_dot_lazy-seq.nix               |    68 +
+ .../generic-cl_dot_map.nix                    |    65 +
+ .../generic-cl_dot_math.nix                   |    60 +
+ .../generic-cl_dot_object.nix                 |    60 +
+ .../generic-cl_dot_sequence.nix               |    67 +
+ .../generic-cl_dot_set.nix                    |    69 +
+ .../quicklisp-to-nix-output/gettext.nix       |    31 +
+ .../quicklisp-to-nix-output/global-vars.nix   |    26 +
+ .../quicklisp-to-nix-output/glsl-docs.nix     |    28 +
+ .../quicklisp-to-nix-output/glsl-spec.nix     |    26 +
+ .../quicklisp-to-nix-output/glsl-symbols.nix  |    27 +
+ .../quicklisp-to-nix-output/heap.nix          |    25 +
+ .../quicklisp-to-nix-output/html-encode.nix   |    26 +
+ .../quicklisp-to-nix-output/http-body.nix     |    50 +
+ .../hu_dot_dwim_dot_asdf.nix                  |    29 +
+ .../hu_dot_dwim_dot_common-lisp.nix           |    29 +
+ .../hu_dot_dwim_dot_common.nix                |    37 +
+ .../hu_dot_dwim_dot_def.nix                   |    36 +
+ .../hu_dot_dwim_dot_def_plus_swank.nix        |    37 +
+ .../hu_dot_dwim_dot_defclass-star.nix         |    37 +
+ .../hu_dot_dwim_dot_stefil.nix                |    31 +
+ ...im_dot_stefil_plus_hu_dot_dwim_dot_def.nix |    37 +
+ ...il_plus_hu_dot_dwim_dot_def_plus_swank.nix |    43 +
+ .../hu_dot_dwim_dot_stefil_plus_swank.nix     |    34 +
+ .../quicklisp-to-nix-output/hunchensocket.nix |    48 +
+ .../quicklisp-to-nix-output/hunchentoot.nix   |    54 +
+ .../quicklisp-to-nix-output/idna.nix          |    27 +
+ .../quicklisp-to-nix-output/ieee-floats.nix   |    29 +
+ .../inferior-shell.nix                        |    55 +
+ .../introspect-environment.nix                |    27 +
+ .../quicklisp-to-nix-output/iolib.nix         |    47 +
+ .../iolib_dot_asdf.nix                        |    28 +
+ .../iolib_dot_base.nix                        |    35 +
+ .../iolib_dot_common-lisp.nix                 |    31 +
+ .../iolib_dot_conf.nix                        |    30 +
+ .../iolib_dot_grovel.nix                      |    40 +
+ .../quicklisp-to-nix-output/ironclad.nix      |    62 +
+ .../quicklisp-to-nix-output/iterate.nix       |    29 +
+ .../quicklisp-to-nix-output/jonathan.nix      |    43 +
+ .../quicklisp-to-nix-output/jpl-queues.nix    |    32 +
+ .../quicklisp-to-nix-output/jpl-util.nix      |    25 +
+ .../quicklisp-to-nix-output/jsown.nix         |    26 +
+ .../quicklisp-to-nix-output/kmrcl.nix         |    28 +
+ .../lack-component.nix                        |    35 +
+ .../lack-middleware-backtrace.nix             |    36 +
+ .../quicklisp-to-nix-output/lack-util.nix     |    39 +
+ .../quicklisp-to-nix-output/lack.nix          |    42 +
+ .../quicklisp-to-nix-output/lambda-fiddle.nix |    27 +
+ .../quicklisp-to-nix-output/legit.nix         |    35 +
+ .../quicklisp-to-nix-output/let-plus.nix      |    30 +
+ .../quicklisp-to-nix-output/lev.nix           |    29 +
+ .../quicklisp-to-nix-output/lfarm-client.nix  |    42 +
+ .../quicklisp-to-nix-output/lfarm-common.nix  |    42 +
+ .../quicklisp-to-nix-output/lfarm-server.nix  |    41 +
+ .../quicklisp-to-nix-output/lfarm-ssl.nix     |    43 +
+ .../quicklisp-to-nix-output/lift.nix          |    26 +
+ .../quicklisp-to-nix-output/lisp-binary.nix   |    37 +
+ .../lisp-namespace.nix                        |    28 +
+ .../quicklisp-to-nix-output/lisp-stat.nix     |    49 +
+ .../quicklisp-to-nix-output/lisp-unit.nix     |    26 +
+ .../quicklisp-to-nix-output/lisp-unit2.nix    |    39 +
+ .../quicklisp-to-nix-output/lla.nix           |    37 +
+ .../quicklisp-to-nix-output/local-time.nix    |    32 +
+ .../quicklisp-to-nix-output/log4cl.nix        |    32 +
+ .../quicklisp-to-nix-output/lparallel.nix     |    28 +
+ .../quicklisp-to-nix-output/lquery.nix        |    32 +
+ .../quicklisp-to-nix-output/make-hash.nix     |    26 +
+ .../quicklisp-to-nix-output/map-set.nix       |    25 +
+ .../quicklisp-to-nix-output/marshal.nix       |    27 +
+ .../quicklisp-to-nix-output/md5.nix           |    25 +
+ .../quicklisp-to-nix-output/metabang-bind.nix |    27 +
+ .../metatilities-base.nix                     |    27 +
+ .../quicklisp-to-nix-output/mgl-pax.nix       |    39 +
+ .../quicklisp-to-nix-output/minheap.nix       |    26 +
+ .../misc-extensions.nix                       |    26 +
+ .../mk-string-metrics.nix                     |    27 +
+ .../quicklisp-to-nix-output/mmap.nix          |    33 +
+ .../quicklisp-to-nix-output/moptilities.nix   |    26 +
+ .../more-conditions.nix                       |    35 +
+ .../quicklisp-to-nix-output/mt19937.nix       |    26 +
+ .../quicklisp-to-nix-output/myway.nix         |    33 +
+ .../named-readtables.nix                      |    31 +
+ .../quicklisp-to-nix-output/nbd.nix           |    33 +
+ .../net-telent-date.nix                       |    26 +
+ .../net_dot_didierverna_dot_asdf-flv.nix      |    27 +
+ .../quicklisp-to-nix-output/nibbles.nix       |    29 +
+ .../quicklisp-to-nix-output/num-utils.nix     |    33 +
+ .../quicklisp-to-nix-output/optima.nix        |    28 +
+ .../quicklisp-to-nix-output/osicat.nix        |    33 +
+ .../quicklisp-to-nix-output/parachute.nix     |    31 +
+ .../quicklisp-to-nix-output/parenscript.nix   |    29 +
+ .../parse-declarations-1_dot_0.nix            |    27 +
+ .../quicklisp-to-nix-output/parse-float.nix   |    30 +
+ .../quicklisp-to-nix-output/parse-number.nix  |    28 +
+ .../quicklisp-to-nix-output/parseq.nix        |    28 +
+ .../parser-combinators.nix                    |    31 +
+ .../parser_dot_common-rules.nix               |    39 +
+ .../quicklisp-to-nix-output/pcall-queue.nix   |    28 +
+ .../quicklisp-to-nix-output/pcall.nix         |    31 +
+ .../physical-quantities.nix                   |    30 +
+ .../quicklisp-to-nix-output/plump.nix         |    30 +
+ .../quicklisp-to-nix-output/postmodern.nix    |    50 +
+ .../quicklisp-to-nix-output/proc-parse.nix    |    29 +
+ .../quicklisp-to-nix-output/prove-asdf.nix    |    26 +
+ .../quicklisp-to-nix-output/prove.nix         |    34 +
+ .../quicklisp-to-nix-output/ptester.nix       |    25 +
+ .../quicklisp-to-nix-output/puri.nix          |    28 +
+ .../pythonic-string-reader.nix                |    30 +
+ .../quasiquote-2_dot_0.nix                    |    31 +
+ .../quicklisp-to-nix-output/query-fs.nix      |    44 +
+ .../quicklisp-to-nix-output/quri.nix          |    31 +
+ .../quicklisp-to-nix-output/rfc2388.nix       |    25 +
+ .../quicklisp-to-nix-output/rove.nix          |    31 +
+ .../quicklisp-to-nix-output/rt.nix            |    25 +
+ .../quicklisp-to-nix-output/s-sql.nix         |    43 +
+ .../quicklisp-to-nix-output/s-sysdeps.nix     |    33 +
+ .../quicklisp-to-nix-output/s-xml.nix         |    28 +
+ .../quicklisp-to-nix-output/salza2.nix        |    34 +
+ .../quicklisp-to-nix-output/select.nix        |    30 +
+ .../quicklisp-to-nix-output/serapeum.nix      |    63 +
+ .../simple-date-time.nix                      |    26 +
+ .../quicklisp-to-nix-output/simple-date.nix   |    30 +
+ .../simple-inferiors.nix                      |    33 +
+ .../quicklisp-to-nix-output/simple-tasks.nix  |    31 +
+ .../quicklisp-to-nix-output/slynk.nix         |    30 +
+ .../quicklisp-to-nix-output/smart-buffer.nix  |    30 +
+ .../quicklisp-to-nix-output/smug.nix          |    27 +
+ .../quicklisp-to-nix-output/spinneret.nix     |    67 +
+ .../split-sequence.nix                        |    31 +
+ .../quicklisp-to-nix-output/sqlite.nix        |    30 +
+ .../static-dispatch.nix                       |    43 +
+ .../static-vectors.nix                        |    36 +
+ .../quicklisp-to-nix-output/stefil.nix        |    30 +
+ .../quicklisp-to-nix-output/str.nix           |    33 +
+ .../quicklisp-to-nix-output/string-case.nix   |    26 +
+ .../quicklisp-to-nix-output/stumpwm.nix       |    28 +
+ .../quicklisp-to-nix-output/swank.nix         |    25 +
+ .../quicklisp-to-nix-output/swap-bytes.nix    |    31 +
+ .../quicklisp-to-nix-output/sycamore.nix      |    29 +
+ .../quicklisp-to-nix-output/symbol-munger.nix |    31 +
+ .../quicklisp-to-nix-output/trees.nix         |    28 +
+ .../quicklisp-to-nix-output/trivia.nix        |    45 +
+ .../trivia_dot_balland2006.nix                |    45 +
+ .../trivia_dot_level0.nix                     |    31 +
+ .../trivia_dot_level1.nix                     |    33 +
+ .../trivia_dot_level2.nix                     |    40 +
+ .../trivia_dot_quasiquote.nix                 |    46 +
+ .../trivia_dot_trivial.nix                    |    45 +
+ .../trivial-arguments.nix                     |    27 +
+ .../trivial-backtrace.nix                     |    26 +
+ .../trivial-clipboard.nix                     |    27 +
+ .../quicklisp-to-nix-output/trivial-cltl2.nix |    27 +
+ .../trivial-features.nix                      |    27 +
+ .../trivial-file-size.nix                     |    30 +
+ .../trivial-garbage.nix                       |    29 +
+ .../trivial-gray-streams.nix                  |    27 +
+ .../trivial-indent.nix                        |    27 +
+ .../trivial-macroexpand-all.nix               |    27 +
+ .../trivial-main-thread.nix                   |    35 +
+ .../quicklisp-to-nix-output/trivial-mimes.nix |    27 +
+ .../trivial-package-local-nicknames.nix       |    27 +
+ .../quicklisp-to-nix-output/trivial-shell.nix |    27 +
+ .../quicklisp-to-nix-output/trivial-types.nix |    26 +
+ .../quicklisp-to-nix-output/trivial-utf-8.nix |    30 +
+ .../trivial-with-current-source-form.nix      |    28 +
+ .../quicklisp-to-nix-output/type-i.nix        |    38 +
+ .../quicklisp-to-nix-output/uax-15.nix        |    31 +
+ .../quicklisp-to-nix-output/uffi.nix          |    25 +
+ .../quicklisp-to-nix-output/uiop.nix          |    25 +
+ .../quicklisp-to-nix-output/unit-test.nix     |    25 +
+ .../quicklisp-to-nix-output/unix-options.nix  |    26 +
+ .../quicklisp-to-nix-output/unix-opts.nix     |    28 +
+ .../usocket-server.nix                        |    32 +
+ .../quicklisp-to-nix-output/usocket.nix       |    27 +
+ .../utilities_dot_print-items.nix             |    31 +
+ .../utilities_dot_print-tree.nix              |    32 +
+ .../quicklisp-to-nix-output/uuid.nix          |    30 +
+ .../quicklisp-to-nix-output/varjo.nix         |    39 +
+ .../vas-string-metrics.nix                    |    27 +
+ .../quicklisp-to-nix-output/vecto.nix         |    31 +
+ .../quicklisp-to-nix-output/vom.nix           |    25 +
+ .../wild-package-inferred-system.nix          |    30 +
+ .../quicklisp-to-nix-output/woo.nix           |    47 +
+ .../quicklisp-to-nix-output/wookie.nix        |    52 +
+ .../quicklisp-to-nix-output/xembed.nix        |    27 +
+ .../quicklisp-to-nix-output/xkeyboard.nix     |    29 +
+ .../xml_dot_location.nix                      |    48 +
+ .../quicklisp-to-nix-output/xmls.nix          |    28 +
+ .../quicklisp-to-nix-output/xpath.nix         |    38 +
+ .../quicklisp-to-nix-output/xsubseq.nix       |    25 +
+ .../quicklisp-to-nix-output/yacc.nix          |    25 +
+ .../quicklisp-to-nix-output/yason.nix         |    28 +
+ .../quicklisp-to-nix-output/zpb-ttf.nix       |    26 +
+ .../quicklisp-to-nix-output/zpng.nix          |    28 +
+ .../quicklisp-to-nix-overrides.nix            |   296 +
+ .../quicklisp-to-nix-systems.txt              |   259 +
+ .../quicklisp-to-nix.nix                      |  5247 ++
+ .../quicklisp-to-nix/invocation.emb           |     7 +
+ .../quicklisp-to-nix/nix-package.emb          |    23 +
+ .../quicklisp-to-nix/parasitic-invocation.emb |     1 +
+ .../quicklisp-to-nix/ql-to-nix.lisp           |   327 +
+ .../quicklisp-to-nix/quicklisp-bootstrap.lisp |    76 +
+ .../quicklisp-to-nix/system-info.lisp         |   493 +
+ .../quicklisp-to-nix/top-package.emb          |    13 +
+ .../quicklisp-to-nix/util.lisp                |   178 +
+ .../lisp-modules-obsolete/quicklisp.sh        |    85 +
+ .../lisp-modules-obsolete/shell.nix           |    38 +
+ pkgs/development/lisp-modules/README.txt      |    30 -
+ pkgs/development/lisp-modules/asdf/3.3.nix    |    37 +
+ pkgs/development/lisp-modules/builder.lisp    |    18 +
+ .../lisp-modules/clwrapper/build-with-lisp.sh |    67 -
+ .../lisp-modules/clwrapper/cl-wrapper.sh      |   134 -
+ .../lisp-modules/clwrapper/common-lisp.sh     |     3 -
+ .../lisp-modules/clwrapper/default.nix        |    57 -
+ .../lisp-modules/clwrapper/setup-hook.sh      |    39 -
+ .../lisp-modules/define-package.nix           |   120 -
+ .../from-quicklisp/asdf-description.sh        |    16 -
+ .../barebones-quicklisp-expression.sh         |   174 -
+ .../from-quicklisp/quicklisp-beta-env.sh      |    16 -
+ .../from-quicklisp/quicklisp-dependencies.sh  |    11 -
+ .../from-quicklisp/urls-from-page.sh          |    14 -
+ pkgs/development/lisp-modules/import/api.lisp |    18 +
+ .../lisp-modules/import/database/sqlite.lisp  |   177 +
+ .../lisp-modules/import/hydra.lisp            |   415 +
+ pkgs/development/lisp-modules/import/init.sql |    41 +
+ .../development/lisp-modules/import/main.lisp |    55 +
+ pkgs/development/lisp-modules/import/nix.lisp |    83 +
+ .../import/org.lispbuilds.nix.asd             |    28 +
+ .../import/repository/quicklisp.lisp          |   199 +
+ .../development/lisp-modules/import/util.lisp |    16 +
+ pkgs/development/lisp-modules/imported.nix    | 71683 +++++++++++++++
+ .../lisp-modules/lisp-packages.nix            |   272 -
+ pkgs/development/lisp-modules/nix-cl.nix      |   314 +
+ .../lisp-modules/openssl-lib-marked.nix       |    18 -
+ pkgs/development/lisp-modules/packages.nix    |   555 +
+ .../cl-freetype2-fix-grovel-includes.patch    |    16 +
+ .../cl-liballegro-nuklear-missing-dll.patch   |    17 +
+ .../patches/cl-sat-binary-from-path.patch     |    26 +
+ .../magicl-dont-build-fortran-twice.patch     |    21 +
+ .../math-no-compile-time-directory.patch      |    32 +
+ .../patches/qt-libs-dont-download.patch       |    36 +
+ .../patches/qtools-use-nix-libs.patch         |    19 +
+ .../patches/swank-pure-paths.patch            |    28 +
+ pkgs/development/lisp-modules/ql-import.lisp  |     6 +
+ pkgs/development/lisp-modules/ql.nix          |   213 +
+ .../quicklisp-to-nix-output/_1am.nix          |    25 -
+ .../_3bmd-ext-code-blocks.nix                 |    39 -
+ .../quicklisp-to-nix-output/_3bmd.nix         |    34 -
+ .../quicklisp-to-nix-output/access.nix        |    40 -
+ .../quicklisp-to-nix-output/acclimation.nix   |    26 -
+ .../quicklisp-to-nix-output/agutil.nix        |    29 -
+ .../quicklisp-to-nix-output/alexandria.nix    |    27 -
+ .../quicklisp-to-nix-output/anaphora.nix      |    28 -
+ .../quicklisp-to-nix-output/arnesi.nix        |    35 -
+ .../array-operations.nix                      |    32 -
+ .../quicklisp-to-nix-output/array-utils.nix   |    26 -
+ .../quicklisp-to-nix-output/arrows.nix        |    31 -
+ .../asdf-package-system.nix                   |    26 -
+ .../asdf-system-connections.nix               |    27 -
+ .../quicklisp-to-nix-output/babel.nix         |    28 -
+ .../quicklisp-to-nix-output/binomial-heap.nix |    26 -
+ .../quicklisp-to-nix-output/binpack.nix       |    28 -
+ .../quicklisp-to-nix-output/blackbird.nix     |    26 -
+ .../bordeaux-threads.nix                      |    31 -
+ .../buildnode-xhtml.nix                       |    49 -
+ .../quicklisp-to-nix-output/buildnode.nix     |    50 -
+ .../quicklisp-to-nix-output/calispel.nix      |    36 -
+ .../quicklisp-to-nix-output/cffi-grovel.nix   |    31 -
+ .../cffi-toolchain.nix                        |    32 -
+ .../cffi-uffi-compat.nix                      |    32 -
+ .../quicklisp-to-nix-output/cffi.nix          |    35 -
+ .../quicklisp-to-nix-output/chanl.nix         |    32 -
+ .../quicklisp-to-nix-output/check-it.nix      |    32 -
+ .../quicklisp-to-nix-output/chipz.nix         |    26 -
+ .../quicklisp-to-nix-output/chunga.nix        |    26 -
+ .../circular-streams.nix                      |    37 -
+ .../quicklisp-to-nix-output/cl-aa.nix         |    26 -
+ .../quicklisp-to-nix-output/cl-annot.nix      |    26 -
+ .../quicklisp-to-nix-output/cl-anonfun.nix    |    25 -
+ .../quicklisp-to-nix-output/cl-ansi-text.nix  |    30 -
+ .../cl-ascii-table.nix                        |    27 -
+ .../quicklisp-to-nix-output/cl-async-repl.nix |    44 -
+ .../quicklisp-to-nix-output/cl-async-ssl.nix  |    45 -
+ .../quicklisp-to-nix-output/cl-async.nix      |    42 -
+ .../quicklisp-to-nix-output/cl-base64.nix     |    29 -
+ .../cl-cffi-gtk-cairo.nix                     |    40 -
+ .../cl-cffi-gtk-gdk-pixbuf.nix                |    42 -
+ .../cl-cffi-gtk-gdk.nix                       |    48 -
+ .../cl-cffi-gtk-gio.nix                       |    42 -
+ .../cl-cffi-gtk-glib.nix                      |    37 -
+ .../cl-cffi-gtk-gobject.nix                   |    41 -
+ .../cl-cffi-gtk-pango.nix                     |    43 -
+ .../quicklisp-to-nix-output/cl-cffi-gtk.nix   |    49 -
+ .../cl-change-case.nix                        |    34 -
+ .../quicklisp-to-nix-output/cl-cli.nix        |    26 -
+ .../quicklisp-to-nix-output/cl-colors.nix     |    30 -
+ .../quicklisp-to-nix-output/cl-colors2.nix    |    31 -
+ .../quicklisp-to-nix-output/cl-containers.nix |    34 -
+ .../quicklisp-to-nix-output/cl-cookie.nix     |    35 -
+ .../quicklisp-to-nix-output/cl-css.nix        |    25 -
+ .../quicklisp-to-nix-output/cl-csv.nix        |    38 -
+ .../quicklisp-to-nix-output/cl-cuda.nix       |    45 -
+ .../cl-custom-hash-table.nix                  |    26 -
+ .../quicklisp-to-nix-output/cl-dbi.nix        |    31 -
+ .../quicklisp-to-nix-output/cl-difflib.nix    |    27 -
+ .../quicklisp-to-nix-output/cl-digraph.nix    |    26 -
+ .../quicklisp-to-nix-output/cl-dot.nix        |    26 -
+ .../quicklisp-to-nix-output/cl-emb.nix        |    26 -
+ .../cl-environments.nix                       |    42 -
+ .../quicklisp-to-nix-output/cl-fad.nix        |    31 -
+ .../quicklisp-to-nix-output/cl-form-types.nix |    42 -
+ .../cl-fuse-meta-fs.nix                       |    41 -
+ .../quicklisp-to-nix-output/cl-fuse.nix       |    36 -
+ .../quicklisp-to-nix-output/cl-fuzz.nix       |    26 -
+ .../quicklisp-to-nix-output/cl-geometry.nix   |    27 -
+ .../cl-gobject-introspection.nix              |    32 -
+ .../quicklisp-to-nix-output/cl-heap.nix       |    26 -
+ .../quicklisp-to-nix-output/cl-hooks.nix      |    35 -
+ .../quicklisp-to-nix-output/cl-html-diff.nix  |    26 -
+ .../quicklisp-to-nix-output/cl-html-parse.nix |    26 -
+ .../cl-html5-parser.nix                       |    32 -
+ .../quicklisp-to-nix-output/cl-interpol.nix   |    32 -
+ .../quicklisp-to-nix-output/cl-jpeg.nix       |    26 -
+ .../quicklisp-to-nix-output/cl-json.nix       |    29 -
+ .../quicklisp-to-nix-output/cl-l10n-cldr.nix  |    27 -
+ .../quicklisp-to-nix-output/cl-l10n.nix       |    43 -
+ .../quicklisp-to-nix-output/cl-libuv.nix      |    31 -
+ .../quicklisp-to-nix-output/cl-locale.nix     |    38 -
+ .../quicklisp-to-nix-output/cl-markup.nix     |    26 -
+ .../quicklisp-to-nix-output/cl-mustache.nix   |    26 -
+ .../quicklisp-to-nix-output/cl-mysql.nix      |    29 -
+ .../quicklisp-to-nix-output/cl-num-utils.nix  |    34 -
+ .../quicklisp-to-nix-output/cl-paths-ttf.nix  |    28 -
+ .../quicklisp-to-nix-output/cl-paths.nix      |    26 -
+ .../quicklisp-to-nix-output/cl-pattern.nix    |    34 -
+ .../quicklisp-to-nix-output/cl-pdf.nix        |    28 -
+ .../quicklisp-to-nix-output/cl-postgres.nix   |    41 -
+ .../cl-postgres_plus_local-time.nix           |    37 -
+ .../cl-ppcre-template.nix                     |    39 -
+ .../cl-ppcre-unicode.nix                      |    34 -
+ .../quicklisp-to-nix-output/cl-ppcre.nix      |    28 -
+ .../quicklisp-to-nix-output/cl-prevalence.nix |    35 -
+ .../quicklisp-to-nix-output/cl-project.nix    |    35 -
+ .../quicklisp-to-nix-output/cl-protobufs.nix  |    32 -
+ .../quicklisp-to-nix-output/cl-qprint.nix     |    29 -
+ .../quicklisp-to-nix-output/cl-qrencode.nix   |    30 -
+ .../quicklisp-to-nix-output/cl-reexport.nix   |    26 -
+ .../quicklisp-to-nix-output/cl-semver.nix     |    31 -
+ .../quicklisp-to-nix-output/cl-shellwords.nix |    29 -
+ .../quicklisp-to-nix-output/cl-slice.nix      |    30 -
+ .../quicklisp-to-nix-output/cl-smt-lib.nix    |    31 -
+ .../quicklisp-to-nix-output/cl-smtp.nix       |    39 -
+ .../cl-speedy-queue.nix                       |    27 -
+ .../quicklisp-to-nix-output/cl-store.nix      |    28 -
+ .../quicklisp-to-nix-output/cl-svg.nix        |    25 -
+ .../cl-syntax-annot.nix                       |    34 -
+ .../cl-syntax-anonfun.nix                     |    33 -
+ .../cl-syntax-markup.nix                      |    33 -
+ .../quicklisp-to-nix-output/cl-syntax.nix     |    31 -
+ .../quicklisp-to-nix-output/cl-syslog.nix     |    34 -
+ .../quicklisp-to-nix-output/cl-test-more.nix  |    35 -
+ .../cl-typesetting.nix                        |    29 -
+ .../quicklisp-to-nix-output/cl-unicode.nix    |    31 -
+ .../cl-unification.nix                        |    30 -
+ .../quicklisp-to-nix-output/cl-utilities.nix  |    26 -
+ .../quicklisp-to-nix-output/cl-vectors.nix    |    27 -
+ .../quicklisp-to-nix-output/cl-webkit2.nix    |    44 -
+ .../quicklisp-to-nix-output/cl-who.nix        |    28 -
+ .../quicklisp-to-nix-output/cl-xmlspam.nix    |    35 -
+ .../quicklisp-to-nix-output/cl_plus_ssl.nix   |    39 -
+ .../clack-handler-hunchentoot.nix             |    55 -
+ .../quicklisp-to-nix-output/clack-socket.nix  |    29 -
+ .../quicklisp-to-nix-output/clack-test.nix    |    80 -
+ .../quicklisp-to-nix-output/clack.nix         |    40 -
+ .../quicklisp-to-nix-output/classowary.nix    |    30 -
+ .../quicklisp-to-nix-output/clfswm.nix        |    26 -
+ .../quicklisp-to-nix-output/closer-mop.nix    |    26 -
+ .../closure-common.nix                        |    30 -
+ .../quicklisp-to-nix-output/closure-html.nix  |    34 -
+ .../clsql-postgresql-socket.nix               |    32 -
+ .../clsql-postgresql.nix                      |    32 -
+ .../quicklisp-to-nix-output/clsql-sqlite3.nix |    32 -
+ .../quicklisp-to-nix-output/clsql-uffi.nix    |    31 -
+ .../quicklisp-to-nix-output/clsql.nix         |    30 -
+ .../quicklisp-to-nix-output/clss.nix          |    29 -
+ .../clump-2-3-tree.nix                        |    27 -
+ .../clump-binary-tree.nix                     |    27 -
+ .../quicklisp-to-nix-output/clump.nix         |    30 -
+ .../quicklisp-to-nix-output/clunit.nix        |    25 -
+ .../quicklisp-to-nix-output/clunit2.nix       |    25 -
+ .../quicklisp-to-nix-output/clx.nix           |    29 -
+ .../quicklisp-to-nix-output/collectors.nix    |    36 -
+ .../quicklisp-to-nix-output/colorize.nix      |    29 -
+ .../command-line-arguments.nix                |    32 -
+ .../quicklisp-to-nix-output/css-lite.nix      |    25 -
+ .../css-selectors-simple-tree.nix             |    52 -
+ .../css-selectors-stp.nix                     |    52 -
+ .../quicklisp-to-nix-output/css-selectors.nix |    51 -
+ .../quicklisp-to-nix-output/cxml-stp.nix      |    39 -
+ .../quicklisp-to-nix-output/cxml.nix          |    35 -
+ .../quicklisp-to-nix-output/data-frame.nix    |    34 -
+ .../quicklisp-to-nix-output/data-table.nix    |    40 -
+ .../quicklisp-to-nix-output/dbd-mysql.nix     |    35 -
+ .../quicklisp-to-nix-output/dbd-postgres.nix  |    39 -
+ .../quicklisp-to-nix-output/dbd-sqlite3.nix   |    38 -
+ .../quicklisp-to-nix-output/dbi-test.nix      |    36 -
+ .../quicklisp-to-nix-output/dbi.nix           |    42 -
+ .../quicklisp-to-nix-output/dbus.nix          |    51 -
+ .../quicklisp-to-nix-output/defclass-std.nix  |    29 -
+ .../quicklisp-to-nix-output/dexador.nix       |    51 -
+ .../quicklisp-to-nix-output/dfio.nix          |    39 -
+ .../quicklisp-to-nix-output/dissect.nix       |    26 -
+ .../quicklisp-to-nix-output/djula.nix         |    54 -
+ .../quicklisp-to-nix-output/do-urlencode.nix  |    29 -
+ .../documentation-utils.nix                   |    28 -
+ .../quicklisp-to-nix-output/drakma.nix        |    40 -
+ .../quicklisp-to-nix-output/eager-future2.nix |    31 -
+ .../quicklisp-to-nix-output/enchant.nix       |    30 -
+ .../quicklisp-to-nix-output/esrap-peg.nix     |    33 -
+ .../quicklisp-to-nix-output/esrap.nix         |    32 -
+ .../external-program.nix                      |    31 -
+ .../quicklisp-to-nix-output/fare-csv.nix      |    25 -
+ .../quicklisp-to-nix-output/fare-mop.nix      |    29 -
+ .../fare-quasiquote-extras.nix                |    47 -
+ .../fare-quasiquote-optima.nix                |    46 -
+ .../fare-quasiquote-readtable.nix             |    33 -
+ .../fare-quasiquote.nix                       |    29 -
+ .../quicklisp-to-nix-output/fare-utils.nix    |    27 -
+ .../quicklisp-to-nix-output/fast-http.nix     |    36 -
+ .../quicklisp-to-nix-output/fast-io.nix       |    34 -
+ .../quicklisp-to-nix-output/fiasco.nix        |    31 -
+ .../file-attributes.nix                       |    34 -
+ .../quicklisp-to-nix-output/fiveam.nix        |    31 -
+ .../quicklisp-to-nix-output/flexi-streams.nix |    30 -
+ .../float-features.nix                        |    30 -
+ .../quicklisp-to-nix-output/flow.nix          |    29 -
+ .../quicklisp-to-nix-output/fn.nix            |    26 -
+ .../quicklisp-to-nix-output/form-fiddle.nix   |    30 -
+ .../quicklisp-to-nix-output/fset.nix          |    35 -
+ .../quicklisp-to-nix-output/generic-cl.nix    |    76 -
+ .../generic-cl_dot_arithmetic.nix             |    60 -
+ .../generic-cl_dot_collector.nix              |    62 -
+ .../generic-cl_dot_comparison.nix             |    57 -
+ .../generic-cl_dot_container.nix              |    60 -
+ .../generic-cl_dot_internal.nix               |    57 -
+ .../generic-cl_dot_iterator.nix               |    61 -
+ .../generic-cl_dot_lazy-seq.nix               |    68 -
+ .../generic-cl_dot_map.nix                    |    65 -
+ .../generic-cl_dot_math.nix                   |    60 -
+ .../generic-cl_dot_object.nix                 |    60 -
+ .../generic-cl_dot_sequence.nix               |    67 -
+ .../generic-cl_dot_set.nix                    |    69 -
+ .../quicklisp-to-nix-output/gettext.nix       |    31 -
+ .../quicklisp-to-nix-output/global-vars.nix   |    26 -
+ .../quicklisp-to-nix-output/glsl-docs.nix     |    28 -
+ .../quicklisp-to-nix-output/glsl-spec.nix     |    26 -
+ .../quicklisp-to-nix-output/glsl-symbols.nix  |    27 -
+ .../quicklisp-to-nix-output/heap.nix          |    25 -
+ .../quicklisp-to-nix-output/html-encode.nix   |    26 -
+ .../quicklisp-to-nix-output/http-body.nix     |    50 -
+ .../hu_dot_dwim_dot_asdf.nix                  |    29 -
+ .../hu_dot_dwim_dot_common-lisp.nix           |    29 -
+ .../hu_dot_dwim_dot_common.nix                |    37 -
+ .../hu_dot_dwim_dot_def.nix                   |    36 -
+ .../hu_dot_dwim_dot_def_plus_swank.nix        |    37 -
+ .../hu_dot_dwim_dot_defclass-star.nix         |    37 -
+ .../hu_dot_dwim_dot_stefil.nix                |    31 -
+ ...im_dot_stefil_plus_hu_dot_dwim_dot_def.nix |    37 -
+ ...il_plus_hu_dot_dwim_dot_def_plus_swank.nix |    43 -
+ .../hu_dot_dwim_dot_stefil_plus_swank.nix     |    34 -
+ .../quicklisp-to-nix-output/hunchensocket.nix |    48 -
+ .../quicklisp-to-nix-output/hunchentoot.nix   |    54 -
+ .../quicklisp-to-nix-output/idna.nix          |    27 -
+ .../quicklisp-to-nix-output/ieee-floats.nix   |    29 -
+ .../inferior-shell.nix                        |    55 -
+ .../introspect-environment.nix                |    27 -
+ .../quicklisp-to-nix-output/iolib.nix         |    47 -
+ .../iolib_dot_asdf.nix                        |    28 -
+ .../iolib_dot_base.nix                        |    35 -
+ .../iolib_dot_common-lisp.nix                 |    31 -
+ .../iolib_dot_conf.nix                        |    30 -
+ .../iolib_dot_grovel.nix                      |    40 -
+ .../quicklisp-to-nix-output/ironclad.nix      |    62 -
+ .../quicklisp-to-nix-output/iterate.nix       |    29 -
+ .../quicklisp-to-nix-output/jonathan.nix      |    43 -
+ .../quicklisp-to-nix-output/jpl-queues.nix    |    32 -
+ .../quicklisp-to-nix-output/jpl-util.nix      |    25 -
+ .../quicklisp-to-nix-output/jsown.nix         |    26 -
+ .../quicklisp-to-nix-output/kmrcl.nix         |    28 -
+ .../lack-component.nix                        |    35 -
+ .../lack-middleware-backtrace.nix             |    36 -
+ .../quicklisp-to-nix-output/lack-util.nix     |    39 -
+ .../quicklisp-to-nix-output/lack.nix          |    42 -
+ .../quicklisp-to-nix-output/lambda-fiddle.nix |    27 -
+ .../quicklisp-to-nix-output/legit.nix         |    35 -
+ .../quicklisp-to-nix-output/let-plus.nix      |    30 -
+ .../quicklisp-to-nix-output/lev.nix           |    29 -
+ .../quicklisp-to-nix-output/lfarm-client.nix  |    42 -
+ .../quicklisp-to-nix-output/lfarm-common.nix  |    42 -
+ .../quicklisp-to-nix-output/lfarm-server.nix  |    41 -
+ .../quicklisp-to-nix-output/lfarm-ssl.nix     |    43 -
+ .../quicklisp-to-nix-output/lift.nix          |    26 -
+ .../quicklisp-to-nix-output/lisp-binary.nix   |    37 -
+ .../lisp-namespace.nix                        |    28 -
+ .../quicklisp-to-nix-output/lisp-stat.nix     |    49 -
+ .../quicklisp-to-nix-output/lisp-unit.nix     |    26 -
+ .../quicklisp-to-nix-output/lisp-unit2.nix    |    39 -
+ .../quicklisp-to-nix-output/lla.nix           |    37 -
+ .../quicklisp-to-nix-output/local-time.nix    |    32 -
+ .../quicklisp-to-nix-output/log4cl.nix        |    32 -
+ .../quicklisp-to-nix-output/lparallel.nix     |    28 -
+ .../quicklisp-to-nix-output/lquery.nix        |    32 -
+ .../quicklisp-to-nix-output/make-hash.nix     |    26 -
+ .../quicklisp-to-nix-output/map-set.nix       |    25 -
+ .../quicklisp-to-nix-output/marshal.nix       |    27 -
+ .../quicklisp-to-nix-output/md5.nix           |    25 -
+ .../quicklisp-to-nix-output/metabang-bind.nix |    27 -
+ .../metatilities-base.nix                     |    27 -
+ .../quicklisp-to-nix-output/mgl-pax.nix       |    39 -
+ .../quicklisp-to-nix-output/minheap.nix       |    26 -
+ .../misc-extensions.nix                       |    26 -
+ .../mk-string-metrics.nix                     |    27 -
+ .../quicklisp-to-nix-output/mmap.nix          |    33 -
+ .../quicklisp-to-nix-output/moptilities.nix   |    26 -
+ .../more-conditions.nix                       |    35 -
+ .../quicklisp-to-nix-output/mt19937.nix       |    26 -
+ .../quicklisp-to-nix-output/myway.nix         |    33 -
+ .../named-readtables.nix                      |    31 -
+ .../quicklisp-to-nix-output/nbd.nix           |    33 -
+ .../net-telent-date.nix                       |    26 -
+ .../net_dot_didierverna_dot_asdf-flv.nix      |    27 -
+ .../quicklisp-to-nix-output/nibbles.nix       |    29 -
+ .../quicklisp-to-nix-output/num-utils.nix     |    33 -
+ .../quicklisp-to-nix-output/optima.nix        |    28 -
+ .../quicklisp-to-nix-output/osicat.nix        |    33 -
+ .../quicklisp-to-nix-output/parachute.nix     |    31 -
+ .../quicklisp-to-nix-output/parenscript.nix   |    29 -
+ .../parse-declarations-1_dot_0.nix            |    27 -
+ .../quicklisp-to-nix-output/parse-float.nix   |    30 -
+ .../quicklisp-to-nix-output/parse-number.nix  |    28 -
+ .../quicklisp-to-nix-output/parseq.nix        |    28 -
+ .../parser-combinators.nix                    |    31 -
+ .../parser_dot_common-rules.nix               |    39 -
+ .../quicklisp-to-nix-output/pcall-queue.nix   |    28 -
+ .../quicklisp-to-nix-output/pcall.nix         |    31 -
+ .../physical-quantities.nix                   |    30 -
+ .../quicklisp-to-nix-output/plump.nix         |    30 -
+ .../quicklisp-to-nix-output/postmodern.nix    |    50 -
+ .../quicklisp-to-nix-output/proc-parse.nix    |    29 -
+ .../quicklisp-to-nix-output/prove-asdf.nix    |    26 -
+ .../quicklisp-to-nix-output/prove.nix         |    34 -
+ .../quicklisp-to-nix-output/ptester.nix       |    25 -
+ .../quicklisp-to-nix-output/puri.nix          |    28 -
+ .../pythonic-string-reader.nix                |    30 -
+ .../quasiquote-2_dot_0.nix                    |    31 -
+ .../quicklisp-to-nix-output/query-fs.nix      |    44 -
+ .../quicklisp-to-nix-output/quri.nix          |    31 -
+ .../quicklisp-to-nix-output/rfc2388.nix       |    25 -
+ .../quicklisp-to-nix-output/rove.nix          |    31 -
+ .../quicklisp-to-nix-output/rt.nix            |    25 -
+ .../quicklisp-to-nix-output/s-sql.nix         |    43 -
+ .../quicklisp-to-nix-output/s-sysdeps.nix     |    33 -
+ .../quicklisp-to-nix-output/s-xml.nix         |    28 -
+ .../quicklisp-to-nix-output/salza2.nix        |    34 -
+ .../quicklisp-to-nix-output/select.nix        |    30 -
+ .../quicklisp-to-nix-output/serapeum.nix      |    63 -
+ .../simple-date-time.nix                      |    26 -
+ .../quicklisp-to-nix-output/simple-date.nix   |    30 -
+ .../simple-inferiors.nix                      |    33 -
+ .../quicklisp-to-nix-output/simple-tasks.nix  |    31 -
+ .../quicklisp-to-nix-output/slynk.nix         |    30 -
+ .../quicklisp-to-nix-output/smart-buffer.nix  |    30 -
+ .../quicklisp-to-nix-output/smug.nix          |    27 -
+ .../quicklisp-to-nix-output/spinneret.nix     |    67 -
+ .../split-sequence.nix                        |    31 -
+ .../quicklisp-to-nix-output/sqlite.nix        |    30 -
+ .../static-dispatch.nix                       |    43 -
+ .../static-vectors.nix                        |    36 -
+ .../quicklisp-to-nix-output/stefil.nix        |    30 -
+ .../quicklisp-to-nix-output/str.nix           |    33 -
+ .../quicklisp-to-nix-output/string-case.nix   |    26 -
+ .../quicklisp-to-nix-output/stumpwm.nix       |    28 -
+ .../quicklisp-to-nix-output/swank.nix         |    25 -
+ .../quicklisp-to-nix-output/swap-bytes.nix    |    31 -
+ .../quicklisp-to-nix-output/sycamore.nix      |    29 -
+ .../quicklisp-to-nix-output/symbol-munger.nix |    31 -
+ .../quicklisp-to-nix-output/trees.nix         |    28 -
+ .../quicklisp-to-nix-output/trivia.nix        |    45 -
+ .../trivia_dot_balland2006.nix                |    45 -
+ .../trivia_dot_level0.nix                     |    31 -
+ .../trivia_dot_level1.nix                     |    33 -
+ .../trivia_dot_level2.nix                     |    40 -
+ .../trivia_dot_quasiquote.nix                 |    46 -
+ .../trivia_dot_trivial.nix                    |    45 -
+ .../trivial-arguments.nix                     |    27 -
+ .../trivial-backtrace.nix                     |    26 -
+ .../trivial-clipboard.nix                     |    27 -
+ .../quicklisp-to-nix-output/trivial-cltl2.nix |    27 -
+ .../trivial-features.nix                      |    27 -
+ .../trivial-file-size.nix                     |    30 -
+ .../trivial-garbage.nix                       |    29 -
+ .../trivial-gray-streams.nix                  |    27 -
+ .../trivial-indent.nix                        |    27 -
+ .../trivial-macroexpand-all.nix               |    27 -
+ .../trivial-main-thread.nix                   |    35 -
+ .../quicklisp-to-nix-output/trivial-mimes.nix |    27 -
+ .../trivial-package-local-nicknames.nix       |    27 -
+ .../quicklisp-to-nix-output/trivial-shell.nix |    27 -
+ .../quicklisp-to-nix-output/trivial-types.nix |    26 -
+ .../quicklisp-to-nix-output/trivial-utf-8.nix |    30 -
+ .../trivial-with-current-source-form.nix      |    28 -
+ .../quicklisp-to-nix-output/type-i.nix        |    38 -
+ .../quicklisp-to-nix-output/uax-15.nix        |    31 -
+ .../quicklisp-to-nix-output/uffi.nix          |    25 -
+ .../quicklisp-to-nix-output/uiop.nix          |    25 -
+ .../quicklisp-to-nix-output/unit-test.nix     |    25 -
+ .../quicklisp-to-nix-output/unix-options.nix  |    26 -
+ .../quicklisp-to-nix-output/unix-opts.nix     |    28 -
+ .../usocket-server.nix                        |    32 -
+ .../quicklisp-to-nix-output/usocket.nix       |    27 -
+ .../utilities_dot_print-items.nix             |    31 -
+ .../utilities_dot_print-tree.nix              |    32 -
+ .../quicklisp-to-nix-output/uuid.nix          |    30 -
+ .../quicklisp-to-nix-output/varjo.nix         |    39 -
+ .../vas-string-metrics.nix                    |    27 -
+ .../quicklisp-to-nix-output/vecto.nix         |    31 -
+ .../quicklisp-to-nix-output/vom.nix           |    25 -
+ .../wild-package-inferred-system.nix          |    30 -
+ .../quicklisp-to-nix-output/woo.nix           |    47 -
+ .../quicklisp-to-nix-output/wookie.nix        |    52 -
+ .../quicklisp-to-nix-output/xembed.nix        |    27 -
+ .../quicklisp-to-nix-output/xkeyboard.nix     |    29 -
+ .../xml_dot_location.nix                      |    48 -
+ .../quicklisp-to-nix-output/xmls.nix          |    28 -
+ .../quicklisp-to-nix-output/xpath.nix         |    38 -
+ .../quicklisp-to-nix-output/xsubseq.nix       |    25 -
+ .../quicklisp-to-nix-output/yacc.nix          |    25 -
+ .../quicklisp-to-nix-output/yason.nix         |    28 -
+ .../quicklisp-to-nix-output/zpb-ttf.nix       |    26 -
+ .../quicklisp-to-nix-output/zpng.nix          |    28 -
+ .../quicklisp-to-nix-overrides.nix            |   296 -
+ .../lisp-modules/quicklisp-to-nix-systems.txt |   259 -
+ .../lisp-modules/quicklisp-to-nix.nix         |  5247 --
+ .../quicklisp-to-nix/invocation.emb           |     7 -
+ .../quicklisp-to-nix/nix-package.emb          |    23 -
+ .../quicklisp-to-nix/parasitic-invocation.emb |     1 -
+ .../quicklisp-to-nix/ql-to-nix.lisp           |   327 -
+ .../quicklisp-to-nix/quicklisp-bootstrap.lisp |    76 -
+ .../quicklisp-to-nix/system-info.lisp         |   493 -
+ .../quicklisp-to-nix/top-package.emb          |    13 -
+ .../lisp-modules/quicklisp-to-nix/util.lisp   |   178 -
+ pkgs/development/lisp-modules/quicklisp.sh    |    85 -
+ pkgs/development/lisp-modules/setup-hook.sh   |    56 +
+ pkgs/development/lisp-modules/shell.nix       |    50 +-
+ pkgs/development/misc/brev-cli/default.nix    |     4 +-
+ pkgs/development/misc/newlib/default.nix      |    74 +-
+ .../node-packages/node-packages.nix           |     6 +-
+ .../ocaml-modules/algaeff/default.nix         |    26 +
+ .../ocaml-modules/atdgen/codec-runtime.nix    |     6 +-
+ .../ocaml-modules/atdgen/default.nix          |     2 +
+ .../ocaml-modules/atdgen/runtime.nix          |     1 +
+ .../development/ocaml-modules/bwd/default.nix |     5 +-
+ .../development/ocaml-modules/caqti/async.nix |     2 +
+ .../ocaml-modules/caqti/default.nix           |     1 +
+ .../ocaml-modules/caqti/driver-mariadb.nix    |     2 +
+ .../ocaml-modules/caqti/driver-postgresql.nix |     2 +
+ .../ocaml-modules/caqti/dynload.nix           |     6 +-
+ pkgs/development/ocaml-modules/caqti/lwt.nix  |     2 +
+ .../ocaml-modules/caqti/type-calendar.nix     |     2 +
+ .../ocaml-modules/cooltt/default.nix          |     2 +
+ .../ocaml-modules/ctypes/default.nix          |    12 +-
+ .../ocaml-modules/elpi/default.nix            |     1 +
+ .../ocaml-modules/iter/default.nix            |     2 +
+ .../ocaml-modules/json-data-encoding/bson.nix |     2 +
+ .../json-data-encoding/default.nix            |     5 +-
+ .../ocaml-modules/jsonm/default.nix           |     4 +-
+ .../ocaml-modules/lwt_ssl/default.nix         |    14 +-
+ pkgs/development/ocaml-modules/posix/base.nix |     7 +-
+ .../ocaml-modules/posix/socket.nix            |     4 +-
+ .../development/ocaml-modules/posix/time2.nix |     2 +
+ .../development/ocaml-modules/posix/types.nix |     5 +-
+ .../ocaml-modules/pratter/default.nix         |     1 +
+ .../ocaml-modules/qcheck/alcotest.nix         |     4 +-
+ .../ocaml-modules/qcheck/bytes.patch          |    36 +
+ .../development/ocaml-modules/qcheck/core.nix |     3 +
+ .../ocaml-modules/qcheck/default.nix          |     4 +-
+ .../ocaml-modules/qcheck/ounit.nix            |     4 +-
+ .../ocaml-modules/qtest/default.nix           |     2 +-
+ .../ocaml-modules/rdbg/default.nix            |     8 +-
+ .../development/ocaml-modules/ssl/default.nix |     2 +
+ .../ocaml-modules/stringext/default.nix       |     2 +-
+ .../ocaml-modules/syslog-message/default.nix  |    10 +-
+ .../ocaml-modules/torch/default.nix           |    13 +-
+ .../development/ocaml-modules/uri/default.nix |     4 +-
+ pkgs/development/ocaml-modules/uri/sexp.nix   |     4 +-
+ .../ocaml-modules/yuujinchou/default.nix      |    25 +-
+ .../adafruit-platformdetect/default.nix       |     4 +-
+ .../python-modules/ailment/default.nix        |     4 +-
+ .../python-modules/aiocoap/default.nix        |     4 +-
+ .../python-modules/aiodiscover/default.nix    |     4 +-
+ .../python-modules/aioesphomeapi/default.nix  |     4 +-
+ .../python-modules/aiohomekit/default.nix     |     4 +-
+ .../python-modules/aiounifi/default.nix       |     4 +-
+ .../python-modules/ancp-bids/default.nix      |    41 +
+ .../python-modules/angr/default.nix           |     4 +-
+ .../python-modules/ansible-doctor/default.nix |     4 +-
+ .../python-modules/app-model/default.nix      |     4 +-
+ .../python-modules/approvaltests/default.nix  |     4 +-
+ .../appthreat-vulnerability-db/default.nix    |     4 +-
+ .../python-modules/archinfo/default.nix       |     4 +-
+ .../python-modules/asynctest/default.nix      |     5 +-
+ .../python-modules/asyncwhois/default.nix     |     4 +-
+ .../azure-mgmt-appconfiguration/default.nix   |     4 +-
+ .../bc-detect-secrets/default.nix             |     4 +-
+ .../python-modules/bellows/default.nix        |     4 +-
+ .../bimmer-connected/default.nix              |     5 +-
+ .../bleak-retry-connector/default.nix         |     4 +-
+ .../python-modules/bleak/default.nix          |     4 +-
+ .../python-modules/bottle/default.nix         |     2 +
+ .../python-modules/brother/default.nix        |     4 +-
+ .../python-modules/calysto-scheme/default.nix |    39 +
+ .../python-modules/calysto/default.nix        |    42 +
+ .../chacha20poly1305-reuseable/default.nix    |    10 +-
+ .../python-modules/claripy/default.nix        |     4 +-
+ .../python-modules/cle/default.nix            |     4 +-
+ .../python-modules/clevercsv/default.nix      |    29 +-
+ .../cyclonedx-python-lib/default.nix          |    13 +-
+ .../python-modules/db-dtypes/default.nix      |     4 +-
+ .../python-modules/deepdiff/default.nix       |     2 +
+ .../python-modules/deepl/default.nix          |    41 +
+ .../python-modules/discordpy/default.nix      |     4 +-
+ .../django-auth-ldap/default.nix              |     4 +-
+ .../django-crispy-forms/default.nix           |     3 +
+ .../django-payments/default.nix               |    73 +
+ .../django-phonenumber-field/default.nix      |     9 +-
+ .../python-modules/docformatter/default.nix   |     4 +-
+ .../docstring-to-markdown/default.nix         |     4 +-
+ .../python-modules/dsmr-parser/default.nix    |     4 +-
+ .../python-modules/easyenergy/default.nix     |     4 +-
+ .../python-modules/env-canada/default.nix     |     4 +-
+ .../python-modules/fakeredis/default.nix      |     4 +-
+ .../faraday-plugins/default.nix               |     4 +-
+ .../python-modules/fastai/default.nix         |     4 +-
+ .../python-modules/fastapi-mail/default.nix   |     4 +-
+ .../python-modules/functiontrace/default.nix  |    31 +
+ .../python-modules/furo/default.nix           |     4 +-
+ .../python-modules/gcal-sync/default.nix      |     4 +-
+ .../python-modules/glad2/default.nix          |    28 +
+ .../python-modules/goodwe/default.nix         |     4 +-
+ .../google-api-python-client/default.nix      |     6 +-
+ .../google-cloud-bigquery-logging/default.nix |     4 +-
+ .../google-cloud-resource-manager/default.nix |     4 +-
+ .../python-modules/griffe/default.nix         |    10 +-
+ .../gtfs-realtime-bindings/default.nix        |    11 +-
+ .../python-modules/hass-nabucasa/default.nix  |    17 +-
+ .../python-modules/hg-evolve/default.nix      |     4 +-
+ .../python-modules/holidays/default.nix       |     3 +-
+ .../python-modules/ical/default.nix           |     9 +-
+ .../python-modules/imageio/default.nix        |     4 +-
+ .../python-modules/inflect/default.nix        |     4 +-
+ .../default.nix                               |     4 +-
+ .../internetarchive/default.nix               |     4 +-
+ .../python-modules/iocextract/default.nix     |    46 +
+ .../python-modules/jaxlib/default.nix         |     4 +-
+ .../python-modules/jiwer/default.nix          |    44 +
+ .../json-schema-for-humans/default.nix        |     4 +-
+ .../jupyterhub-systemdspawner/default.nix     |     2 +-
+ .../python-modules/jupyterlab/default.nix     |     4 +-
+ .../python-modules/latex2mathml/default.nix   |    55 +
+ .../python-modules/lsassy/default.nix         |     4 +-
+ .../python-modules/lsprotocol/default.nix     |    12 +-
+ .../python-modules/lupa/default.nix           |    17 +-
+ .../python-modules/meilisearch/default.nix    |    11 +-
+ .../python-modules/meraki/default.nix         |    33 +
+ .../python-modules/mercadopago/default.nix    |    40 +
+ .../python-modules/miniaudio/default.nix      |    16 +-
+ .../mitmproxy-wireguard/default.nix           |     6 +-
+ .../mkdocstrings-python/default.nix           |     4 +-
+ .../python-modules/mlflow/default.nix         |    28 +-
+ .../python-modules/mmh3/default.nix           |     4 +-
+ .../python-modules/msgspec/default.nix        |     4 +-
+ .../python-modules/mwdblib/default.nix        |     5 +-
+ .../python-modules/mypy-boto3-s3/default.nix  |     4 +-
+ .../python-modules/nbclient/default.nix       |     2 +-
+ .../python-modules/neo4j/default.nix          |     4 +-
+ .../python-modules/niaclass/default.nix       |    60 +
+ .../python-modules/nitime/default.nix         |    20 +-
+ .../python-modules/notus-scanner/default.nix  |    32 +-
+ .../python-modules/nvchecker/default.nix      |    10 +-
+ .../onvif-zeep-async/default.nix              |     4 +-
+ .../python-modules/openai-triton/default.nix  |   253 +
+ .../python-modules/openai-triton/llvm15.patch |  4617 +
+ .../python-modules/osmpythontools/default.nix |     2 +-
+ .../python-modules/peaqevcore/default.nix     |     4 +-
+ .../python-modules/phonenumbers/default.nix   |     4 +-
+ .../python-modules/picobox/default.nix        |    26 +-
+ .../python-modules/pipdeptree/default.nix     |     4 +-
+ .../python-modules/pontos/default.nix         |     4 +-
+ .../python-modules/psycopg/default.nix        |     7 +-
+ .../python-modules/pyarrow/default.nix        |    10 +
+ .../python-modules/pyatag/default.nix         |     4 +-
+ .../python-modules/pychromecast/default.nix   |     4 +-
+ .../python-modules/pydevtool/default.nix      |    37 +
+ .../python-modules/pyeconet/default.nix       |     4 +-
+ .../python-modules/pyephember/default.nix     |     6 +-
+ .../python-modules/pygmt/default.nix          |    40 +-
+ .../python-modules/pyinsteon/default.nix      |     4 +-
+ .../python-modules/pykulersky/default.nix     |     4 +-
+ .../python-modules/pyrainbird/default.nix     |     4 +-
+ .../python-modules/pyskyqremote/default.nix   |     4 +-
+ .../python-modules/pyswitchbot/default.nix    |     4 +-
+ .../python-modules/pytapo/default.nix         |     2 +
+ .../pytest-instafail/default.nix              |    34 +-
+ .../python-forecastio/default.nix             |    31 -
+ .../python-modules/python-gvm/default.nix     |     4 +-
+ .../python-modules/python-louvain/default.nix |     2 +-
+ .../python-modules/python-mapnik/default.nix  |     2 +-
+ .../python-matter-server/default.nix          |     8 +-
+ .../python-telegram-bot/default.nix           |     4 +-
+ .../python-modules/pyvex/default.nix          |     4 +-
+ .../python-modules/pyvis/default.nix          |     2 +-
+ .../python-modules/pyzerproc/default.nix      |     4 +-
+ .../python-modules/rapidfuzz/default.nix      |     4 +-
+ .../python-modules/reolink-aio/default.nix    |     4 +-
+ .../python-modules/reportlab/default.nix      |     3 +-
+ .../python-modules/rtp/default.nix            |    40 +
+ .../python-modules/rustworkx/default.nix      |    47 +
+ .../python-modules/sasmodels/default.nix      |     6 +-
+ .../python-modules/schemdraw/default.nix      |    68 +
+ .../python-modules/sentry-sdk/default.nix     |     4 +-
+ .../python-modules/shtab/default.nix          |     4 +-
+ .../simplisafe-python/default.nix             |     4 +-
+ .../python-modules/slowapi/default.nix        |     4 +-
+ .../python-modules/snitun/default.nix         |     8 +-
+ .../spacy-transformers/default.nix            |     9 +
+ .../python-modules/sqlmap/default.nix         |     4 +-
+ .../tensorflow-probability/default.nix        |     2 +-
+ .../python-modules/tensorflow/bin.nix         |    10 +-
+ .../tensorflow/binary-hashes.nix              |    50 +-
+ .../python-modules/tensorflow/default.nix     |    27 +-
+ .../python-modules/tensorflow/prefetcher.sh   |    17 +-
+ .../python-modules/textnets/default.nix       |    18 +-
+ .../python-modules/timm/default.nix           |     4 +-
+ .../python-modules/tlslite-ng/default.nix     |     2 +-
+ .../python-modules/torch/default.nix          |    62 +-
+ .../python-modules/torchaudio/default.nix     |    63 +
+ .../python-modules/torchinfo/default.nix      |    11 +-
+ .../transmission-rpc/default.nix              |     4 +-
+ .../types-python-dateutil/default.nix         |     4 +-
+ .../python-modules/types-requests/default.nix |     4 +-
+ .../python-modules/types-retry/default.nix    |     4 +-
+ .../python-modules/ulid-transform/default.nix |     4 +-
+ .../python-modules/wled/default.nix           |     5 +-
+ .../python-modules/xiaomi-ble/default.nix     |     4 +-
+ .../python-modules/xmldiff/default.nix        |     4 +-
+ .../python-modules/yasi/default.nix           |    42 +
+ .../python-modules/zeroconf/default.nix       |     4 +-
+ .../python-modules/ziafont/default.nix        |    39 +
+ .../python-modules/ziamath/default.nix        |    45 +
+ .../python-modules/zigpy-deconz/default.nix   |     4 +-
+ .../python-modules/zigpy-xbee/default.nix     |     5 +-
+ .../python-modules/zigpy-znp/default.nix      |    28 +-
+ .../python-modules/zigpy/default.nix          |     4 +-
+ .../python-modules/zodbpickle/default.nix     |     4 +-
+ .../zwave-js-server-python/default.nix        |     4 +-
+ pkgs/development/r-modules/bioc-packages.nix  |    96 +-
+ pkgs/development/r-modules/cran-packages.nix  |  7243 +-
+ pkgs/development/r-modules/default.nix        |     7 +-
+ .../r-modules/generate-r-packages.R           |    14 +-
+ pkgs/development/r-modules/generate-shell.nix |     1 -
+ .../ruby-modules/bundix/default.nix           |    13 +-
+ .../skaware-packages/execline/default.nix     |     4 +-
+ .../skaware-packages/mdevd/default.nix        |     4 +-
+ .../skaware-packages/nsss/default.nix         |     4 +-
+ .../s6-linux-init/default.nix                 |     4 +-
+ .../s6-linux-utils/default.nix                |     5 +-
+ .../s6-networking/default.nix                 |     4 +-
+ .../s6-portable-utils/default.nix             |     4 +-
+ .../skaware-packages/s6-rc/default.nix        |     4 +-
+ .../skaware-packages/s6/default.nix           |     4 +-
+ .../skaware-packages/skalibs/default.nix      |     4 +-
+ .../tools/analysis/actionlint/default.nix     |     6 +-
+ .../tools/analysis/checkov/default.nix        |    28 +-
+ .../tools/analysis/flow/default.nix           |    15 +-
+ .../tools/analysis/jacoco/default.nix         |     7 +-
+ pkgs/development/tools/argc/default.nix       |    11 +-
+ .../tools/bazel-watcher/default.nix           |     2 +-
+ .../build-managers/rocm-cmake/default.nix     |     2 +-
+ .../build-managers/scala-cli/sources.json     |    10 +-
+ pkgs/development/tools/butane/default.nix     |     4 +-
+ pkgs/development/tools/cdecrypt/default.nix   |    29 +
+ pkgs/development/tools/chefdk/Gemfile         |    17 -
+ pkgs/development/tools/chefdk/Gemfile.lock    |   770 -
+ pkgs/development/tools/chefdk/default.nix     |    23 -
+ pkgs/development/tools/chefdk/gemset.nix      |  2529 -
+ pkgs/development/tools/cloud-nuke/default.nix |     6 +-
+ pkgs/development/tools/clpm/default.nix       |     8 +-
+ pkgs/development/tools/conftest/default.nix   |     6 +-
+ .../tools/database/dbmate/default.nix         |     4 +-
+ .../tools/database/prisma-engines/default.nix |     2 +-
+ .../tools/database/sqlfluff/default.nix       |     4 +-
+ .../tools/database/trino-cli/default.nix      |     4 +-
+ .../tools/database/vitess/default.nix         |     6 +-
+ pkgs/development/tools/datree/default.nix     |     4 +-
+ pkgs/development/tools/ddosify/default.nix    |     6 +-
+ pkgs/development/tools/esbuild/default.nix    |     4 +-
+ pkgs/development/tools/gir/Cargo.lock         |   152 +-
+ pkgs/development/tools/gir/default.nix        |    13 +-
+ pkgs/development/tools/goda/default.nix       |     4 +-
+ pkgs/development/tools/gptcommit/default.nix  |     9 +-
+ pkgs/development/tools/konstraint/default.nix |     6 +-
+ .../beancount-language-server/default.nix     |     7 +-
+ .../tools/language-servers/millet/Cargo.lock  |   103 +-
+ .../tools/language-servers/millet/default.nix |     6 +-
+ .../tools/language-servers/nil/default.nix    |     6 +-
+ .../language-servers/verible/default.nix      |     2 +-
+ .../tools/license-scanner/default.nix         |    26 +
+ pkgs/development/tools/minizinc/default.nix   |     4 +-
+ .../tools/misc/argbash/default.nix            |    47 +-
+ .../tools/misc/blackfire/default.nix          |    12 +-
+ .../tools/misc/blackfire/php-probe.nix        |    32 +-
+ .../tools/misc/circleci-cli/default.nix       |     4 +-
+ .../tools/misc/devspace/default.nix           |     4 +-
+ .../development/tools/misc/hydra/unstable.nix |     6 +-
+ pkgs/development/tools/misc/jcli/default.nix  |     4 +-
+ .../tools/misc/patchelf/unstable.nix          |     6 +-
+ pkgs/development/tools/nailgun/default.nix    |    73 +-
+ pkgs/development/tools/ocaml/dune/3.nix       |     4 +-
+ pkgs/development/tools/oh-my-posh/default.nix |     4 +-
+ .../tools/open-policy-agent/default.nix       |     4 +-
+ .../development/tools/out-of-tree/default.nix |     8 +-
+ .../tools/parsing/tree-sitter/default.nix     |    10 +-
+ pkgs/development/tools/phpactor/default.nix   |    79 +
+ pkgs/development/tools/pip-audit/default.nix  |    26 +-
+ .../tools/poetry2nix/poetry2nix/default.nix   |     7 +-
+ .../hooks/python-requires-patch-hook.py       |     2 +-
+ .../poetry2nix/overrides/build-systems.json   |    59 +-
+ .../poetry2nix/overrides/default.nix          |    35 +-
+ .../tools/poetry2nix/poetry2nix/pep425.nix    |    15 +-
+ .../poetry2nix/pkgs/poetry/poetry.lock        |   282 +-
+ .../poetry2nix/pkgs/poetry/pyproject.toml     |     2 +-
+ .../poetry2nix/pkgs/poetry/src.json           |     4 +-
+ pkgs/development/tools/pscale/default.nix     |     6 +-
+ pkgs/development/tools/qtcreator/qt6.nix      |   102 +
+ .../tools/quick-lint-js/default.nix           |     4 +-
+ pkgs/development/tools/railway/default.nix    |     6 +-
+ pkgs/development/tools/rbspy/default.nix      |     6 +-
+ pkgs/development/tools/renderdoc/default.nix  |     4 +-
+ pkgs/development/tools/ruff/Cargo.lock        |    31 +-
+ pkgs/development/tools/ruff/default.nix       |     5 +-
+ .../tools/rust/cargo-deny/default.nix         |    28 +-
+ .../rust/cargo-deny/zstd-pkg-config.patch     |    29 -
+ .../tools/rust/cargo-embed/default.nix        |     6 +-
+ .../tools/rust/cargo-expand/default.nix       |     6 +-
+ .../tools/rust/cargo-flash/default.nix        |     6 +-
+ .../tools/rust/cargo-llvm-cov/default.nix     |     6 +-
+ .../tools/rust/cargo-llvm-lines/default.nix   |     6 +-
+ .../tools/rust/cargo-tally/default.nix        |     6 +-
+ .../tools/rust/cargo-zigbuild/default.nix     |     6 +-
+ .../tools/rust/probe-rs-cli/default.nix       |     6 +-
+ .../tools/rust/rust-script/default.nix        |     7 +-
+ pkgs/development/tools/sentry-cli/default.nix |     6 +-
+ pkgs/development/tools/skopeo/default.nix     |     6 +-
+ .../development/tools/spirv-tools/default.nix |    15 +-
+ ...01-remove-unifiedtypeidentifiers-framework |    13 +
+ pkgs/development/tools/tracy/default.nix      |    53 +-
+ pkgs/development/tools/twilio-cli/default.nix |     4 +-
+ pkgs/development/tools/txtpbfmt/default.nix   |     8 +-
+ pkgs/development/tools/viceroy/default.nix    |     6 +-
+ .../vulkan-validation-layers/default.nix      |    14 +-
+ pkgs/development/tools/vultr-cli/default.nix  |     8 +-
+ .../tools/worker-build/default.nix            |     6 +-
+ pkgs/development/tools/yamlfmt/default.nix    |     6 +-
+ pkgs/development/tools/zsv/default.nix        |     4 +-
+ pkgs/development/web/deno/default.nix         |    14 +-
+ pkgs/development/web/flyctl/default.nix       |     6 +-
+ .../web/pnpm-lock-export/default.nix          |    31 +
+ .../web/pnpm-lock-export/package-lock.json    |  9847 +++
+ .../web/pnpm-lock-export/update.sh            |    47 +
+ pkgs/games/aaaaxy/default.nix                 |     6 +-
+ pkgs/games/anki/bin.nix                       |     4 +-
+ pkgs/games/crispy-doom/default.nix            |     4 +-
+ pkgs/games/ddnet/default.nix                  |     6 +-
+ pkgs/games/ferium/default.nix                 |     6 +-
+ pkgs/games/fheroes2/default.nix               |    11 +-
+ pkgs/games/flare/default.nix                  |     2 +-
+ pkgs/games/flare/engine.nix                   |     4 +-
+ pkgs/games/flare/game.nix                     |     4 +-
+ pkgs/games/hyperrogue/default.nix             |     4 +-
+ pkgs/games/openrct2/default.nix               |    57 +-
+ pkgs/games/osu-lazer/bin.nix                  |     8 +-
+ pkgs/games/osu-lazer/default.nix              |     4 +-
+ pkgs/games/osu-lazer/deps.nix                 |    31 +-
+ pkgs/games/principia/default.nix              |    98 +
+ pkgs/games/prismlauncher/default.nix          |    13 +-
+ pkgs/games/unciv/default.nix                  |     4 +-
+ pkgs/misc/base16-shell-preview/default.nix    |    25 +-
+ pkgs/misc/drivers/utsushi/networkscan.nix     |     5 +-
+ pkgs/misc/logging/beats/6.x.nix               |    54 -
+ .../network_cmds/default.nix                  |    10 +-
+ pkgs/os-specific/darwin/utm/default.nix       |    14 +-
+ pkgs/os-specific/linux/amdctl/default.nix     |    32 +
+ pkgs/os-specific/linux/apfs/default.nix       |     4 +-
+ .../firmware/ipu6-camera-bins/default.nix     |    16 +-
+ .../linux/hid-nintendo/default.nix            |    26 +-
+ .../linux/ipu6-drivers/default.nix            |    13 +-
+ ...r-84-unpatched-upstream-compatiblity.patch |   365 +
+ .../linux/kernel/hardened/patches.json        |    30 +-
+ pkgs/os-specific/linux/kernel/linux-4.14.nix  |     4 +-
+ pkgs/os-specific/linux/kernel/linux-4.19.nix  |     4 +-
+ pkgs/os-specific/linux/kernel/linux-5.10.nix  |     4 +-
+ pkgs/os-specific/linux/kernel/linux-5.15.nix  |     4 +-
+ pkgs/os-specific/linux/kernel/linux-5.4.nix   |     4 +-
+ pkgs/os-specific/linux/kernel/linux-6.1.nix   |     4 +-
+ pkgs/os-specific/linux/kernel/linux-6.2.nix   |     4 +-
+ .../linux/kernel/linux-testing.nix            |     8 +-
+ .../linux/kernel/manual-config.nix            |   632 +-
+ .../linux/kernel/xanmod-kernels.nix           |     8 +-
+ pkgs/os-specific/linux/restool/default.nix    |     9 +-
+ pkgs/os-specific/linux/sysdig/default.nix     |    10 +-
+ pkgs/os-specific/linux/systemd/default.nix    |    45 +-
+ pkgs/os-specific/linux/uhk-agent/default.nix  |     6 +-
+ .../os-specific/linux/v4l2-relayd/default.nix |    47 +
+ .../upstream-v4l2loopback-compatibility.patch |    16 +
+ .../linux/v4l2loopback/default.nix            |    11 +-
+ .../linux/v4l2loopback/revert-pr518.patch     |    55 +
+ pkgs/pkgs-lib/formats.nix                     |    35 +
+ pkgs/servers/adguardhome/bins.nix             |    28 +-
+ pkgs/servers/adguardhome/default.nix          |     2 +-
+ .../chatgpt-retrieval-plugin/default.nix      |    12 +-
+ pkgs/servers/dendrite/default.nix             |    13 +-
+ pkgs/servers/dex/default.nix                  |     6 +-
+ pkgs/servers/dns/knot-dns/default.nix         |     4 +-
+ pkgs/servers/dns/pdns-recursor/default.nix    |     4 +-
+ .../home-assistant/component-packages.nix     |    42 +-
+ pkgs/servers/home-assistant/default.nix       |    63 +-
+ pkgs/servers/home-assistant/frontend.nix      |     4 +-
+ pkgs/servers/home-assistant/intents.nix       |     4 +-
+ pkgs/servers/home-assistant/stubs.nix         |     4 +-
+ pkgs/servers/home-assistant/tests.nix         |    13 +-
+ pkgs/servers/home-automation/evcc/default.nix |    14 +-
+ pkgs/servers/http/envoy/default.nix           |     4 +-
+ pkgs/servers/http/nginx/generic.nix           |     4 +-
+ pkgs/servers/http/nginx/mainline.nix          |     4 +-
+ pkgs/servers/http/nginx/quic.nix              |     2 +-
+ pkgs/servers/http/nginx/stable.nix            |     2 +-
+ pkgs/servers/invidious/versions.json          |     8 +-
+ pkgs/servers/klipper/default.nix              |     6 +-
+ pkgs/servers/mail/vsmtp/default.nix           |    12 +-
+ pkgs/servers/mastodon/source.nix              |    13 +-
+ pkgs/servers/mastodon/version.nix             |     2 +-
+ .../matrix-hookshot/package.json              |     2 +-
+ .../matrix-synapse/matrix-hookshot/pin.json   |     6 +-
+ pkgs/servers/misc/gobgpd/default.nix          |     6 +-
+ .../misc/oven-media-engine/default.nix        |     4 +-
+ .../prometheus/exportarr/default.nix          |     6 +-
+ .../monitoring/uptime-kuma/default.nix        |    11 +-
+ pkgs/servers/monitoring/zabbix/agent.nix      |     2 +-
+ pkgs/servers/monitoring/zabbix/agent2.nix     |     4 +-
+ pkgs/servers/monitoring/zabbix/proxy.nix      |     2 +-
+ pkgs/servers/monitoring/zabbix/server.nix     |     2 +-
+ pkgs/servers/monitoring/zabbix/versions.nix   |    15 +-
+ pkgs/servers/monitoring/zabbix/web.nix        |     2 +-
+ .../servers/nosql/victoriametrics/default.nix |    15 +-
+ pkgs/servers/roon-server/default.nix          |     4 +-
+ pkgs/servers/search/elasticsearch/6.x.nix     |    76 -
+ pkgs/servers/search/elasticsearch/plugins.nix |    13 -
+ pkgs/servers/search/meilisearch/Cargo.lock    |   528 +-
+ pkgs/servers/search/meilisearch/default.nix   |    11 +-
+ pkgs/servers/spicedb/default.nix              |     6 +-
+ pkgs/servers/sql/mariadb/galera/default.nix   |     5 +-
+ .../sql/postgresql/ext/plv8/default.nix       |     4 +-
+ pkgs/servers/tailscale/default.nix            |     4 +-
+ pkgs/servers/teleport/11.nix                  |     8 -
+ pkgs/servers/teleport/11/Cargo.lock           |  1685 +
+ pkgs/servers/teleport/11/default.nix          |    13 +
+ pkgs/servers/teleport/12.nix                  |     8 -
+ pkgs/servers/teleport/12/Cargo.lock           |  1861 +
+ pkgs/servers/teleport/12/default.nix          |    13 +
+ pkgs/servers/teleport/generic.nix             |     7 +-
+ pkgs/servers/tidb/default.nix                 |     2 +-
+ pkgs/servers/unifi/default.nix                |     2 +-
+ pkgs/servers/web-apps/mediawiki/default.nix   |     8 +-
+ pkgs/servers/web-apps/netbox/config.patch     |    16 +-
+ pkgs/servers/web-apps/netbox/config_3_3.patch |    50 +
+ pkgs/servers/web-apps/netbox/default.nix      |   124 +-
+ pkgs/servers/web-apps/netbox/generic.nix      |   110 +
+ pkgs/servers/x11/xorg/xwayland.nix            |     4 +-
+ pkgs/servers/zigbee2mqtt/default.nix          |     6 +-
+ pkgs/shells/bash/blesh/default.nix            |     6 +-
+ .../shells/fish/plugins/build-fish-plugin.nix |     6 +-
+ pkgs/shells/fish/plugins/forgit.nix           |    18 +-
+ pkgs/shells/fish/plugins/fzf-fish.nix         |    20 +-
+ pkgs/shells/nushell/default.nix               |     8 +-
+ pkgs/shells/nushell/nu_scripts/default.nix    |    34 +
+ pkgs/shells/nushell/plugins/default.nix       |     5 +
+ pkgs/shells/nushell/plugins/query.nix         |    35 +
+ pkgs/shells/tcsh/default.nix                  |    15 +-
+ pkgs/stdenv/linux/default.nix                 |     2 +-
+ pkgs/tools/admin/bom/default.nix              |     6 +-
+ pkgs/tools/admin/copilot-cli/default.nix      |     6 +-
+ .../admin/docker-credential-gcr/default.nix   |     4 +-
+ pkgs/tools/admin/fits-cloudctl/default.nix    |     6 +-
+ pkgs/tools/admin/meraki-cli/default.nix       |    58 +
+ pkgs/tools/admin/pulumi-bin/data.nix          |   242 +-
+ pkgs/tools/admin/pulumi/default.nix           |     6 +-
+ pkgs/tools/admin/qovery-cli/default.nix       |     4 +-
+ pkgs/tools/admin/scalr-cli/default.nix        |     6 +-
+ pkgs/tools/admin/syft/default.nix             |     8 +-
+ pkgs/tools/audio/abcmidi/default.nix          |     4 +-
+ pkgs/tools/audio/mpd-mpris/default.nix        |     4 +-
+ pkgs/tools/audio/tts/default.nix              |     8 +-
+ pkgs/tools/cd-dvd/ventoy-bin/default.nix      |     4 +-
+ pkgs/tools/compression/bzip3/default.nix      |     4 +-
+ pkgs/tools/filesystems/glusterfs/default.nix  |     4 +-
+ .../filesystems/glusterfs/ssl_cert_path.patch |     2 +-
+ pkgs/tools/filesystems/mtools/default.nix     |     8 +-
+ pkgs/tools/filesystems/mtools/update.sh       |     6 +
+ .../tools/filesystems/stratis-cli/default.nix |     4 +-
+ pkgs/tools/graphics/gmic-qt/default.nix       |    13 +-
+ pkgs/tools/graphics/gmic/default.nix          |     6 +-
+ pkgs/tools/graphics/pfstools/default.nix      |     6 +-
+ .../vulkan-extension-layer/default.nix        |    14 +-
+ .../graphics/vulkan-tools-lunarg/default.nix  |    16 +-
+ pkgs/tools/graphics/vulkan-tools/default.nix  |    17 +-
+ .../tools/inputmethods/fcitx5/fcitx5-mozc.nix |    12 +
+ .../fcitx5-rime-with-nix-env-variable.patch   |    18 -
+ .../tools/inputmethods/fcitx5/fcitx5-rime.nix |    12 +-
+ .../ibus-engines/ibus-rime/default.nix        |    17 +-
+ pkgs/tools/misc/aichat/default.nix            |    37 +
+ pkgs/tools/misc/atuin/default.nix             |     6 +-
+ pkgs/tools/misc/boltbrowser/default.nix       |     6 +-
+ pkgs/tools/misc/cf-terraforming/default.nix   |     4 +-
+ pkgs/tools/misc/chatgpt-cli/default.nix       |     6 +-
+ pkgs/tools/misc/cyberchef/default.nix         |     4 +-
+ pkgs/tools/misc/dooit/default.nix             |    48 +
+ pkgs/tools/misc/dotter/default.nix            |     6 +-
+ pkgs/tools/misc/enumer/default.nix            |     6 +-
+ pkgs/tools/misc/fluentd/Gemfile               |     1 +
+ pkgs/tools/misc/fluentd/Gemfile.lock          |    37 +-
+ pkgs/tools/misc/fluentd/default.nix           |     3 +-
+ pkgs/tools/misc/fluentd/gemset.nix            |    71 +-
+ pkgs/tools/misc/fzf/default.nix               |     6 +-
+ pkgs/tools/misc/halp/default.nix              |     6 +-
+ pkgs/tools/misc/interactsh/default.nix        |     6 +-
+ pkgs/tools/misc/ipxe/default.nix              |     6 +-
+ pkgs/tools/misc/logstash/6.x.nix              |    71 -
+ pkgs/tools/misc/mongodb-compass/default.nix   |     4 +-
+ pkgs/tools/misc/mutagen/default.nix           |     1 -
+ pkgs/tools/misc/ntfy-sh/default.nix           |     7 +-
+ pkgs/tools/misc/ntfy-sh/node-packages.nix     |  1031 +-
+ .../misc/opentelemetry-collector/default.nix  |     6 +-
+ pkgs/tools/misc/partition-manager/default.nix |     7 +
+ pkgs/tools/misc/pipe-rename/default.nix       |     6 +-
+ pkgs/tools/misc/plantuml/default.nix          |     4 +-
+ pkgs/tools/misc/tbls/default.nix              |     4 +-
+ pkgs/tools/misc/vector/default.nix            |     6 +-
+ pkgs/tools/misc/vimv-rs/default.nix           |     6 +-
+ pkgs/tools/misc/wakapi/default.nix            |     6 +-
+ pkgs/tools/misc/wakatime/default.nix          |     4 +-
+ pkgs/tools/networking/chaos/default.nix       |     6 +-
+ pkgs/tools/networking/dae/default.nix         |    47 +
+ pkgs/tools/networking/dnstwist/default.nix    |     4 +-
+ pkgs/tools/networking/driftnet/default.nix    |     4 +-
+ pkgs/tools/networking/gobgp/default.nix       |     6 +-
+ pkgs/tools/networking/libreswan/default.nix   |     5 +
+ pkgs/tools/networking/netbird/default.nix     |     6 +-
+ pkgs/tools/networking/ntopng/default.nix      |    80 +-
+ pkgs/tools/networking/pptp/default.nix        |    26 +-
+ .../networking/pritunl-client/default.nix     |     4 +-
+ pkgs/tools/networking/qrcp/default.nix        |     6 +-
+ pkgs/tools/networking/sing-box/default.nix    |     6 +-
+ pkgs/tools/networking/trurl/default.nix       |    33 +
+ pkgs/tools/networking/udpreplay/default.nix   |     4 +-
+ pkgs/tools/networking/zrok/default.nix        |    31 +
+ .../package-management/harmonia/default.nix   |     8 +-
+ .../home-manager/default.nix                  |     6 +-
+ .../nixpkgs-review/default.nix                |     4 +-
+ .../package-management/poetry/unwrapped.nix   |     4 +-
+ pkgs/tools/security/arti/default.nix          |     6 +-
+ pkgs/tools/security/browserpass/default.nix   |    15 +-
+ pkgs/tools/security/cariddi/default.nix       |     6 +-
+ pkgs/tools/security/cloudfox/default.nix      |     4 +-
+ pkgs/tools/security/cosign/default.nix        |     6 +-
+ pkgs/tools/security/exploitdb/default.nix     |     4 +-
+ pkgs/tools/security/gotestwaf/default.nix     |    21 +-
+ pkgs/tools/security/grype/default.nix         |     6 +-
+ pkgs/tools/security/iaito/default.nix         |     4 +-
+ pkgs/tools/security/nuclei/default.nix        |     6 +-
+ pkgs/tools/security/saml2aws/default.nix      |     4 +-
+ pkgs/tools/security/tpm2-abrmd/default.nix    |     9 +-
+ pkgs/tools/security/tracee/default.nix        |    33 +-
+ .../security/tracee/use-our-libbpf.patch      |    91 +-
+ pkgs/tools/security/trufflehog/default.nix    |     6 +-
+ .../system/automatic-timezoned/default.nix    |     6 +-
+ pkgs/tools/system/gdu/default.nix             |     6 +-
+ pkgs/tools/system/gptfdisk/default.nix        |     1 -
+ pkgs/tools/system/gptfdisk/popt-1-19.patch    |    71 +
+ pkgs/tools/system/kmon/default.nix            |     6 +-
+ pkgs/tools/system/nats-top/default.nix        |     9 +-
+ pkgs/tools/system/socklog/default.nix         |     1 -
+ pkgs/tools/system/zfxtop/default.nix          |     4 +-
+ pkgs/tools/text/ansifilter/default.nix        |     4 +-
+ pkgs/tools/text/autocorrect/default.nix       |     2 +-
+ pkgs/tools/text/chroma/default.nix            |     4 +-
+ pkgs/tools/text/chroma/src.json               |     8 +-
+ pkgs/tools/text/d2/default.nix                |     6 +-
+ pkgs/tools/text/goawk/default.nix             |     4 +-
+ pkgs/tools/text/scraper/default.nix           |    14 +-
+ pkgs/tools/typesetting/hayagriva/default.nix  |    26 +
+ pkgs/tools/typesetting/htmldoc/default.nix    |     2 +-
+ .../tools/typesetting/tex/gladtex/default.nix |    24 +
+ pkgs/tools/typesetting/typst/Cargo.lock       |   235 +-
+ pkgs/tools/typesetting/typst/default.nix      |    12 +-
+ pkgs/tools/video/lux/default.nix              |     8 +-
+ pkgs/top-level/aliases.nix                    |    48 +-
+ pkgs/top-level/all-packages.nix               |   445 +-
+ pkgs/top-level/haxe-packages.nix              |   229 +-
+ pkgs/top-level/linux-kernels.nix              |     2 +-
+ pkgs/top-level/ocaml-packages.nix             |     2 +
+ pkgs/top-level/packages-config.nix            |     1 +
+ pkgs/top-level/python-aliases.nix             |     1 +
+ pkgs/top-level/python-packages.nix            |    53 +-
+ 1975 files changed, 238760 insertions(+), 116254 deletions(-)
+ create mode 100644 doc/languages-frameworks/lisp.section.md
+ create mode 100644 nixos/modules/hardware/video/webcam/ipu6.nix
+ create mode 100644 nixos/modules/programs/hyprland.nix
+ create mode 100644 nixos/modules/programs/minipro.nix
+ create mode 100644 nixos/modules/services/networking/wstunnel.nix
+ create mode 100644 nixos/modules/services/video/v4l2-relayd.nix
+ create mode 100644 nixos/modules/services/web-apps/chatgpt-retrieval-plugin.nix
+ create mode 100644 nixos/modules/services/x11/desktop-managers/budgie.nix
+ create mode 100644 nixos/tests/budgie.nix
+ create mode 100644 pkgs/applications/audio/aeolus/stops.nix
+ create mode 100644 pkgs/applications/audio/mpd-touch-screen-gui/default.nix
+ create mode 100644 pkgs/applications/audio/proteus/default.nix
+ create mode 100755 pkgs/applications/audio/squeezelite/update.sh
+ create mode 100644 pkgs/applications/editors/helix/Cargo.lock
+ create mode 100644 pkgs/applications/editors/pulsar/001-patch-wrapper.patch
+ create mode 100644 pkgs/applications/editors/pulsar/default.nix
+ create mode 100644 pkgs/applications/editors/pulsar/pulsar.nemo_action
+ create mode 100755 pkgs/applications/editors/pulsar/update.mjs
+ create mode 100644 pkgs/applications/graphics/brlcad/default.nix
+ delete mode 100644 pkgs/applications/graphics/goxel/disable-imgui_ini.patch
+ create mode 100644 pkgs/applications/graphics/oculante/Cargo.lock
+ create mode 100644 pkgs/applications/misc/klipper-estimator/default.nix
+ create mode 100644 pkgs/applications/misc/polar-bookshelf1/default.nix
+ delete mode 100644 pkgs/applications/misc/slmenu/default.nix
+ delete mode 100644 pkgs/applications/networking/cluster/k3s/1_23/chart-versions.nix
+ delete mode 100644 pkgs/applications/networking/cluster/k3s/1_23/default.nix
+ create mode 100644 pkgs/applications/networking/cluster/kubectl-view-allocations/Cargo.lock
+ create mode 100644 pkgs/applications/networking/cluster/kubectl-view-allocations/default.nix
+ create mode 100644 pkgs/applications/networking/cluster/rke2/default.nix
+ create mode 100644 pkgs/applications/networking/discordo/default.nix
+ delete mode 100644 pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+ delete mode 100644 pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
+ delete mode 100755 pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py
+ create mode 100644 pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+ create mode 100644 pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
+ create mode 100755 pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/update.py
+ delete mode 100644 pkgs/applications/networking/newsreaders/liferea/bug-1217-segfaults.patch
+ create mode 100644 pkgs/applications/networking/remote/rustdesk/Cargo.lock
+ create mode 100644 pkgs/applications/science/biology/blast/bin.nix
+ create mode 100644 pkgs/applications/science/electronics/openroad/0001-Fix-string-formatting-in-tests.patch
+ create mode 100644 pkgs/applications/science/electronics/openroad/0002-Ignore-warning-on-stderr.patch
+ create mode 100644 pkgs/applications/version-management/git-archive-all/default.nix
+ create mode 100644 pkgs/applications/video/bilibili/default.nix
+ delete mode 100644 pkgs/applications/virtualization/nvidia-container-runtime/default.nix
+ create mode 100644 pkgs/data/fonts/linja-sike/default.nix
+ create mode 100644 pkgs/desktops/budgie/budgie-backgrounds/default.nix
+ create mode 100644 pkgs/desktops/budgie/budgie-control-center/default.nix
+ create mode 100644 pkgs/desktops/budgie/budgie-control-center/paths.patch
+ create mode 100644 pkgs/desktops/budgie/budgie-desktop-view/default.nix
+ create mode 100644 pkgs/desktops/budgie/budgie-desktop/default.nix
+ create mode 100644 pkgs/desktops/budgie/budgie-gsettings-overrides/default.nix
+ create mode 100644 pkgs/desktops/deepin/core/dde-app-services/default.nix
+ create mode 100644 pkgs/desktops/deepin/core/dde-clipboard/default.nix
+ create mode 100644 pkgs/desktops/deepin/core/dde-dock/default.nix
+ create mode 100644 pkgs/desktops/deepin/core/dde-launcher/default.nix
+ create mode 100644 pkgs/desktops/deepin/core/dde-network-core/default.nix
+ create mode 100644 pkgs/desktops/deepin/core/dde-session-shell/default.nix
+ create mode 100644 pkgs/desktops/deepin/core/dde-session-ui/default.nix
+ create mode 100644 pkgs/desktops/deepin/go-package/dde-daemon/0001-fix-wrapped-name-for-verifyExe.patch
+ create mode 100644 pkgs/desktops/deepin/go-package/dde-daemon/0002-dont-set-PATH.patch
+ create mode 100644 pkgs/desktops/deepin/go-package/dde-daemon/0003-search-in-XDG-directories.patch
+ create mode 100644 pkgs/desktops/deepin/go-package/dde-daemon/0004-aviod-use-hardcode-path.patch
+ create mode 100644 pkgs/desktops/deepin/go-package/dde-daemon/default.nix
+ create mode 100644 pkgs/desktops/deepin/go-package/dde-daemon/deps.nix
+ create mode 100644 pkgs/desktops/deepin/library/deepin-pdfium/default.nix
+ create mode 100644 pkgs/desktops/deepin/library/util-dfm/default.nix
+ create mode 100644 pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix
+ create mode 100755 pkgs/development/compilers/abcl/update.sh
+ create mode 100644 pkgs/development/compilers/chicken/5/deps.toml
+ delete mode 100644 pkgs/development/compilers/chicken/5/eggs.nix
+ delete mode 100644 pkgs/development/compilers/chicken/5/eggs.scm
+ delete mode 100644 pkgs/development/compilers/chicken/5/fetchegg/builder.sh
+ delete mode 100644 pkgs/development/compilers/chicken/5/fetchegg/default.nix
+ create mode 100755 pkgs/development/compilers/chicken/5/read-egg.scm
+ create mode 100755 pkgs/development/compilers/chicken/5/update.sh
+ create mode 100644 pkgs/development/compilers/clasp/clasp-pin-repos-commits.patch
+ create mode 100644 pkgs/development/compilers/cudatoolkit/stdenv.nix
+ create mode 100644 pkgs/development/compilers/gbforth/default.nix
+ delete mode 100644 pkgs/development/compilers/hare/hare/000-disable-failing-test-cases.diff
+ create mode 100644 pkgs/development/compilers/solc/tests.patch
+ create mode 100644 pkgs/development/libraries/gmime/iconv-detect.h
+ create mode 100644 pkgs/development/libraries/gmime/musl-iconv-detect.h
+ create mode 100644 pkgs/development/libraries/libdovi/Cargo.lock
+ create mode 100644 pkgs/development/libraries/libdovi/default.nix
+ create mode 100644 pkgs/development/libraries/libwtk-sdl2/default.nix
+ create mode 100644 pkgs/development/libraries/nvidia-thrust/default.nix
+ create mode 100644 pkgs/development/libraries/parson/default.nix
+ create mode 100644 pkgs/development/libraries/science/math/coin-utils/default.nix
+ create mode 100755 pkgs/development/libraries/vulkan-headers/update.sh
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/.gitattributes
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/.gitignore
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/doc/api.md
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/doc/nix-cl.md
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/doc/quicklisp.md
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/doc/quirks.md
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/examples/abcl-package-set.nix
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/examples/abcl-with-packages.nix
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/examples/bordeaux-threads.nix
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/examples/sbcl-with-bt.nix
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/import/api.lisp
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/import/database/sqlite.lisp
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/import/init.sql
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/import/main.lisp
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/import/nix.lisp
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/import/org.lispbuilds.nix.asd
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/import/repository/quicklisp.lisp
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/import/util.lisp
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/imported.nix
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/lisp-packages.nix
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/old-make-wrapper.sh
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/packages.nix
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/patches/cffi-libffi-darwin-ffi-h.patch
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/patches/cl-freetype2-fix-grovel-includes.patch
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/patches/cl-liballegro-nuklear-missing-dll.patch
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/patches/cl-sat.glucose-binary-from-PATH-if-present.patch
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/patches/magicl-dont-build-fortran-twice.patch
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/patches/qt-libs-dont-download.patch
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/patches/qtools-use-nix-libs.patch
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/patches/swank-pure-paths.patch
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/ql-import.lisp
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/ql.nix
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/readme.md
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/shell.nix
+ create mode 100644 pkgs/development/lisp-modules-new-obsolete/test/lispPackagesToTest.txt
+ create mode 100755 pkgs/development/lisp-modules-new-obsolete/test/test.lisp
+ delete mode 100644 pkgs/development/lisp-modules-new/.gitattributes
+ delete mode 100644 pkgs/development/lisp-modules-new/.gitignore
+ delete mode 100644 pkgs/development/lisp-modules-new/doc/api.md
+ delete mode 100644 pkgs/development/lisp-modules-new/doc/nix-cl.md
+ delete mode 100644 pkgs/development/lisp-modules-new/doc/quicklisp.md
+ delete mode 100644 pkgs/development/lisp-modules-new/doc/quirks.md
+ delete mode 100644 pkgs/development/lisp-modules-new/examples/abcl-package-set.nix
+ delete mode 100644 pkgs/development/lisp-modules-new/examples/abcl-with-packages.nix
+ delete mode 100644 pkgs/development/lisp-modules-new/examples/bordeaux-threads.nix
+ delete mode 100644 pkgs/development/lisp-modules-new/examples/sbcl-with-bt.nix
+ delete mode 100644 pkgs/development/lisp-modules-new/import/api.lisp
+ delete mode 100644 pkgs/development/lisp-modules-new/import/database/sqlite.lisp
+ delete mode 100644 pkgs/development/lisp-modules-new/import/init.sql
+ delete mode 100644 pkgs/development/lisp-modules-new/import/main.lisp
+ delete mode 100644 pkgs/development/lisp-modules-new/import/nix.lisp
+ delete mode 100644 pkgs/development/lisp-modules-new/import/org.lispbuilds.nix.asd
+ delete mode 100644 pkgs/development/lisp-modules-new/import/repository/quicklisp.lisp
+ delete mode 100644 pkgs/development/lisp-modules-new/import/util.lisp
+ delete mode 100644 pkgs/development/lisp-modules-new/imported.nix
+ delete mode 100644 pkgs/development/lisp-modules-new/lisp-packages.nix
+ delete mode 100644 pkgs/development/lisp-modules-new/old-make-wrapper.sh
+ delete mode 100644 pkgs/development/lisp-modules-new/packages.nix
+ delete mode 100644 pkgs/development/lisp-modules-new/patches/cffi-libffi-darwin-ffi-h.patch
+ delete mode 100644 pkgs/development/lisp-modules-new/patches/cl-freetype2-fix-grovel-includes.patch
+ delete mode 100644 pkgs/development/lisp-modules-new/patches/cl-liballegro-nuklear-missing-dll.patch
+ delete mode 100644 pkgs/development/lisp-modules-new/patches/cl-sat.glucose-binary-from-PATH-if-present.patch
+ delete mode 100644 pkgs/development/lisp-modules-new/patches/magicl-dont-build-fortran-twice.patch
+ delete mode 100644 pkgs/development/lisp-modules-new/patches/qt-libs-dont-download.patch
+ delete mode 100644 pkgs/development/lisp-modules-new/patches/qtools-use-nix-libs.patch
+ delete mode 100644 pkgs/development/lisp-modules-new/patches/swank-pure-paths.patch
+ delete mode 100644 pkgs/development/lisp-modules-new/ql-import.lisp
+ delete mode 100644 pkgs/development/lisp-modules-new/ql.nix
+ delete mode 100644 pkgs/development/lisp-modules-new/readme.md
+ delete mode 100644 pkgs/development/lisp-modules-new/shell.nix
+ delete mode 100644 pkgs/development/lisp-modules-new/test/lispPackagesToTest.txt
+ delete mode 100755 pkgs/development/lisp-modules-new/test/test.lisp
+ create mode 100644 pkgs/development/lisp-modules-obsolete/README.txt
+ create mode 100644 pkgs/development/lisp-modules-obsolete/asdf/2.26.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/asdf/3.1.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/asdf/default.nix
+ create mode 100755 pkgs/development/lisp-modules-obsolete/clwrapper/build-with-lisp.sh
+ create mode 100755 pkgs/development/lisp-modules-obsolete/clwrapper/cl-wrapper.sh
+ create mode 100755 pkgs/development/lisp-modules-obsolete/clwrapper/common-lisp.sh
+ create mode 100644 pkgs/development/lisp-modules-obsolete/clwrapper/default.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/clwrapper/setup-hook.sh
+ create mode 100644 pkgs/development/lisp-modules-obsolete/define-package.nix
+ create mode 100755 pkgs/development/lisp-modules-obsolete/from-quicklisp/asdf-description.sh
+ create mode 100755 pkgs/development/lisp-modules-obsolete/from-quicklisp/barebones-quicklisp-expression.sh
+ create mode 100755 pkgs/development/lisp-modules-obsolete/from-quicklisp/quicklisp-beta-env.sh
+ create mode 100755 pkgs/development/lisp-modules-obsolete/from-quicklisp/quicklisp-dependencies.sh
+ create mode 100755 pkgs/development/lisp-modules-obsolete/from-quicklisp/urls-from-page.sh
+ create mode 100644 pkgs/development/lisp-modules-obsolete/lisp-packages.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/openssl-lib-marked.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/_1am.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/_3bmd-ext-code-blocks.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/_3bmd.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/access.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/acclimation.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/agutil.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/alexandria.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/anaphora.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/arnesi.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/array-operations.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/array-utils.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/arrows.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/asdf-package-system.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/asdf-system-connections.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/babel.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/binomial-heap.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/binpack.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/blackbird.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/bordeaux-threads.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/buildnode-xhtml.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/buildnode.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/calispel.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cffi-grovel.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cffi-toolchain.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cffi-uffi-compat.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cffi.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/chanl.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/check-it.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/chipz.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/chunga.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/circular-streams.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-aa.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-annot.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-anonfun.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-ansi-text.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-ascii-table.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-async-repl.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-async-ssl.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-async.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-base64.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk-cairo.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk-gdk-pixbuf.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk-gdk.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk-gio.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk-glib.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk-gobject.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk-pango.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-change-case.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cli.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-colors.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-colors2.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-containers.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cookie.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-css.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-csv.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cuda.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-custom-hash-table.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-dbi.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-difflib.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-digraph.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-dot.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-emb.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-environments.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-fad.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-form-types.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-fuse-meta-fs.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-fuse.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-fuzz.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-geometry.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-gobject-introspection.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-heap.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-hooks.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-html-diff.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-html-parse.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-html5-parser.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-interpol.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-jpeg.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-json.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-l10n-cldr.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-l10n.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-libuv.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-locale.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-markup.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-mustache.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-mysql.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-num-utils.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-paths-ttf.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-paths.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-pattern.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-pdf.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-postgres.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-postgres_plus_local-time.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-ppcre-template.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-ppcre-unicode.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-ppcre.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-prevalence.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-project.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-protobufs.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-qprint.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-qrencode.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-reexport.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-semver.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-shellwords.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-slice.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-smt-lib.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-smtp.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-speedy-queue.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-store.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-svg.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-syntax-annot.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-syntax-anonfun.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-syntax-markup.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-syntax.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-syslog.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-test-more.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-typesetting.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-unicode.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-unification.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-utilities.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-vectors.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-webkit2.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-who.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-xmlspam.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl_plus_ssl.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clack-handler-hunchentoot.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clack-socket.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clack-test.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clack.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/classowary.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clfswm.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/closer-mop.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/closure-common.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/closure-html.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clsql-postgresql-socket.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clsql-postgresql.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clsql-sqlite3.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clsql-uffi.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clsql.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clss.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clump-2-3-tree.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clump-binary-tree.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clump.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clunit.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clunit2.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clx.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/collectors.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/colorize.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/command-line-arguments.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/css-lite.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/css-selectors-simple-tree.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/css-selectors-stp.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/css-selectors.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cxml-stp.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cxml.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/data-frame.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/data-table.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dbd-mysql.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dbd-postgres.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dbd-sqlite3.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dbi-test.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dbi.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dbus.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/defclass-std.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dexador.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dfio.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dissect.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/djula.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/do-urlencode.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/documentation-utils.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/drakma.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/eager-future2.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/enchant.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/esrap-peg.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/esrap.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/external-program.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-csv.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-mop.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-quasiquote-extras.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-quasiquote-optima.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-quasiquote-readtable.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-quasiquote.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-utils.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fast-http.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fast-io.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fiasco.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/file-attributes.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fiveam.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/flexi-streams.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/float-features.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/flow.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fn.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/form-fiddle.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fset.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_arithmetic.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_collector.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_comparison.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_container.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_internal.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_iterator.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_lazy-seq.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_map.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_math.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_object.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_sequence.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_set.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/gettext.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/global-vars.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/glsl-docs.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/glsl-spec.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/glsl-symbols.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/heap.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/html-encode.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/http-body.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_asdf.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_common-lisp.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_common.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_def.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_def_plus_swank.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_defclass-star.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_stefil.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_stefil_plus_hu_dot_dwim_dot_def.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_stefil_plus_hu_dot_dwim_dot_def_plus_swank.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_stefil_plus_swank.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hunchensocket.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hunchentoot.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/idna.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/ieee-floats.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/inferior-shell.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/introspect-environment.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/iolib.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/iolib_dot_asdf.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/iolib_dot_base.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/iolib_dot_common-lisp.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/iolib_dot_conf.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/iolib_dot_grovel.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/ironclad.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/iterate.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/jonathan.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/jpl-queues.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/jpl-util.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/jsown.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/kmrcl.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lack-component.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lack-middleware-backtrace.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lack-util.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lack.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lambda-fiddle.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/legit.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/let-plus.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lev.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lfarm-client.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lfarm-common.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lfarm-server.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lfarm-ssl.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lift.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lisp-binary.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lisp-namespace.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lisp-stat.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lisp-unit.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lisp-unit2.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lla.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/local-time.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/log4cl.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lparallel.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lquery.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/make-hash.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/map-set.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/marshal.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/md5.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/metabang-bind.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/metatilities-base.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/mgl-pax.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/minheap.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/misc-extensions.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/mk-string-metrics.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/mmap.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/moptilities.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/more-conditions.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/mt19937.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/myway.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/named-readtables.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/nbd.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/net-telent-date.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/net_dot_didierverna_dot_asdf-flv.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/nibbles.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/num-utils.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/optima.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/osicat.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parachute.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parenscript.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parse-declarations-1_dot_0.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parse-float.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parse-number.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parseq.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parser-combinators.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parser_dot_common-rules.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/pcall-queue.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/pcall.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/physical-quantities.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/plump.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/postmodern.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/proc-parse.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/prove-asdf.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/prove.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/ptester.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/puri.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/pythonic-string-reader.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/quasiquote-2_dot_0.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/query-fs.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/quri.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/rfc2388.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/rove.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/rt.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/s-sql.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/s-sysdeps.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/s-xml.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/salza2.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/select.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/serapeum.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/simple-date-time.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/simple-date.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/simple-inferiors.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/simple-tasks.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/slynk.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/smart-buffer.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/smug.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/spinneret.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/split-sequence.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/sqlite.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/static-dispatch.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/static-vectors.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/stefil.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/str.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/string-case.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/stumpwm.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/swank.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/swap-bytes.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/sycamore.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/symbol-munger.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trees.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivia.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivia_dot_balland2006.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivia_dot_level0.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivia_dot_level1.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivia_dot_level2.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivia_dot_quasiquote.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivia_dot_trivial.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-arguments.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-backtrace.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-clipboard.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-cltl2.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-features.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-file-size.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-garbage.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-gray-streams.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-indent.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-macroexpand-all.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-main-thread.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-mimes.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-package-local-nicknames.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-shell.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-types.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-utf-8.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-with-current-source-form.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/type-i.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/uax-15.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/uffi.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/uiop.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/unit-test.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/unix-options.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/unix-opts.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/usocket-server.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/usocket.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/utilities_dot_print-items.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/utilities_dot_print-tree.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/uuid.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/varjo.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/vas-string-metrics.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/vecto.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/vom.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/wild-package-inferred-system.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/woo.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/wookie.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/xembed.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/xkeyboard.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/xml_dot_location.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/xmls.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/xpath.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/xsubseq.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/yacc.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/yason.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/zpb-ttf.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/zpng.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-overrides.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-systems.txt
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix.nix
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix/invocation.emb
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix/nix-package.emb
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix/parasitic-invocation.emb
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix/ql-to-nix.lisp
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix/quicklisp-bootstrap.lisp
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix/system-info.lisp
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix/top-package.emb
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp-to-nix/util.lisp
+ create mode 100644 pkgs/development/lisp-modules-obsolete/quicklisp.sh
+ create mode 100644 pkgs/development/lisp-modules-obsolete/shell.nix
+ delete mode 100644 pkgs/development/lisp-modules/README.txt
+ create mode 100644 pkgs/development/lisp-modules/asdf/3.3.nix
+ create mode 100644 pkgs/development/lisp-modules/builder.lisp
+ delete mode 100755 pkgs/development/lisp-modules/clwrapper/build-with-lisp.sh
+ delete mode 100755 pkgs/development/lisp-modules/clwrapper/cl-wrapper.sh
+ delete mode 100755 pkgs/development/lisp-modules/clwrapper/common-lisp.sh
+ delete mode 100644 pkgs/development/lisp-modules/clwrapper/default.nix
+ delete mode 100644 pkgs/development/lisp-modules/clwrapper/setup-hook.sh
+ delete mode 100644 pkgs/development/lisp-modules/define-package.nix
+ delete mode 100755 pkgs/development/lisp-modules/from-quicklisp/asdf-description.sh
+ delete mode 100755 pkgs/development/lisp-modules/from-quicklisp/barebones-quicklisp-expression.sh
+ delete mode 100755 pkgs/development/lisp-modules/from-quicklisp/quicklisp-beta-env.sh
+ delete mode 100755 pkgs/development/lisp-modules/from-quicklisp/quicklisp-dependencies.sh
+ delete mode 100755 pkgs/development/lisp-modules/from-quicklisp/urls-from-page.sh
+ create mode 100644 pkgs/development/lisp-modules/import/api.lisp
+ create mode 100644 pkgs/development/lisp-modules/import/database/sqlite.lisp
+ create mode 100644 pkgs/development/lisp-modules/import/hydra.lisp
+ create mode 100644 pkgs/development/lisp-modules/import/init.sql
+ create mode 100644 pkgs/development/lisp-modules/import/main.lisp
+ create mode 100644 pkgs/development/lisp-modules/import/nix.lisp
+ create mode 100644 pkgs/development/lisp-modules/import/org.lispbuilds.nix.asd
+ create mode 100644 pkgs/development/lisp-modules/import/repository/quicklisp.lisp
+ create mode 100644 pkgs/development/lisp-modules/import/util.lisp
+ create mode 100644 pkgs/development/lisp-modules/imported.nix
+ delete mode 100644 pkgs/development/lisp-modules/lisp-packages.nix
+ create mode 100644 pkgs/development/lisp-modules/nix-cl.nix
+ delete mode 100644 pkgs/development/lisp-modules/openssl-lib-marked.nix
+ create mode 100644 pkgs/development/lisp-modules/packages.nix
+ create mode 100644 pkgs/development/lisp-modules/patches/cl-freetype2-fix-grovel-includes.patch
+ create mode 100644 pkgs/development/lisp-modules/patches/cl-liballegro-nuklear-missing-dll.patch
+ create mode 100644 pkgs/development/lisp-modules/patches/cl-sat-binary-from-path.patch
+ create mode 100644 pkgs/development/lisp-modules/patches/magicl-dont-build-fortran-twice.patch
+ create mode 100644 pkgs/development/lisp-modules/patches/math-no-compile-time-directory.patch
+ create mode 100644 pkgs/development/lisp-modules/patches/qt-libs-dont-download.patch
+ create mode 100644 pkgs/development/lisp-modules/patches/qtools-use-nix-libs.patch
+ create mode 100644 pkgs/development/lisp-modules/patches/swank-pure-paths.patch
+ create mode 100644 pkgs/development/lisp-modules/ql-import.lisp
+ create mode 100644 pkgs/development/lisp-modules/ql.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/_1am.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/_3bmd-ext-code-blocks.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/_3bmd.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/access.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/acclimation.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/agutil.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/alexandria.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/anaphora.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/arnesi.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/array-operations.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/array-utils.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/arrows.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/asdf-package-system.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/asdf-system-connections.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/babel.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/binomial-heap.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/binpack.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/blackbird.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/bordeaux-threads.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/buildnode-xhtml.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/buildnode.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/calispel.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cffi-grovel.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cffi-toolchain.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cffi-uffi-compat.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cffi.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/chanl.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/check-it.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/chipz.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/chunga.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/circular-streams.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-aa.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-annot.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-anonfun.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-ansi-text.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-ascii-table.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-async-repl.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-async-ssl.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-async.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-base64.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-cairo.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-gdk-pixbuf.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-gdk.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-gio.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-glib.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-gobject.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk-pango.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cffi-gtk.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-change-case.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cli.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-colors.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-colors2.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-containers.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cookie.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-css.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-csv.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-cuda.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-custom-hash-table.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-dbi.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-difflib.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-digraph.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-dot.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-emb.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-environments.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-fad.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-form-types.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-fuse-meta-fs.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-fuse.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-fuzz.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-geometry.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-gobject-introspection.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-heap.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-hooks.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-html-diff.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-html-parse.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-html5-parser.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-interpol.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-jpeg.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-json.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-l10n-cldr.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-l10n.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-libuv.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-locale.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-markup.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-mustache.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-mysql.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-num-utils.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-paths-ttf.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-paths.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-pattern.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-pdf.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-postgres.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-postgres_plus_local-time.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-ppcre-template.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-ppcre-unicode.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-ppcre.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-prevalence.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-project.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-protobufs.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-qprint.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-qrencode.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-reexport.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-semver.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-shellwords.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-slice.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-smt-lib.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-smtp.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-speedy-queue.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-store.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-svg.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-syntax-annot.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-syntax-anonfun.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-syntax-markup.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-syntax.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-syslog.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-test-more.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-typesetting.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-unicode.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-unification.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-utilities.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-vectors.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-webkit2.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-who.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl-xmlspam.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cl_plus_ssl.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/clack-handler-hunchentoot.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/clack-socket.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/clack-test.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/clack.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/classowary.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/clfswm.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/closer-mop.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/closure-common.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/closure-html.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/clsql-postgresql-socket.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/clsql-postgresql.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/clsql-sqlite3.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/clsql-uffi.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/clsql.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/clss.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/clump-2-3-tree.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/clump-binary-tree.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/clump.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/clunit.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/clunit2.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/clx.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/collectors.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/colorize.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/command-line-arguments.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/css-lite.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/css-selectors-simple-tree.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/css-selectors-stp.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/css-selectors.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cxml-stp.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/cxml.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/data-frame.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/data-table.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/dbd-mysql.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/dbd-postgres.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/dbd-sqlite3.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/dbi-test.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/dbi.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/dbus.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/defclass-std.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/dexador.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/dfio.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/dissect.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/djula.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/do-urlencode.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/documentation-utils.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/drakma.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/eager-future2.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/enchant.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/esrap-peg.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/esrap.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/external-program.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-csv.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-mop.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-quasiquote-extras.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-quasiquote-optima.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-quasiquote-readtable.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-quasiquote.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/fare-utils.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/fast-http.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/fast-io.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/fiasco.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/file-attributes.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/fiveam.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/flexi-streams.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/float-features.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/flow.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/fn.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/form-fiddle.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/fset.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/generic-cl.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/generic-cl_dot_arithmetic.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/generic-cl_dot_collector.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/generic-cl_dot_comparison.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/generic-cl_dot_container.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/generic-cl_dot_internal.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/generic-cl_dot_iterator.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/generic-cl_dot_lazy-seq.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/generic-cl_dot_map.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/generic-cl_dot_math.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/generic-cl_dot_object.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/generic-cl_dot_sequence.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/generic-cl_dot_set.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/gettext.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/global-vars.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/glsl-docs.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/glsl-spec.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/glsl-symbols.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/heap.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/html-encode.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/http-body.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/hu_dot_dwim_dot_asdf.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/hu_dot_dwim_dot_common-lisp.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/hu_dot_dwim_dot_common.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/hu_dot_dwim_dot_def.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/hu_dot_dwim_dot_def_plus_swank.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/hu_dot_dwim_dot_defclass-star.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/hu_dot_dwim_dot_stefil.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/hu_dot_dwim_dot_stefil_plus_hu_dot_dwim_dot_def.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/hu_dot_dwim_dot_stefil_plus_hu_dot_dwim_dot_def_plus_swank.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/hu_dot_dwim_dot_stefil_plus_swank.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/hunchensocket.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/hunchentoot.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/idna.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/ieee-floats.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/inferior-shell.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/introspect-environment.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/iolib.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/iolib_dot_asdf.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/iolib_dot_base.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/iolib_dot_common-lisp.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/iolib_dot_conf.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/iolib_dot_grovel.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/ironclad.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/iterate.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/jonathan.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/jpl-queues.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/jpl-util.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/jsown.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/kmrcl.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/lack-component.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/lack-middleware-backtrace.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/lack-util.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/lack.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/lambda-fiddle.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/legit.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/let-plus.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/lev.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/lfarm-client.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/lfarm-common.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/lfarm-server.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/lfarm-ssl.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/lift.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/lisp-binary.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/lisp-namespace.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/lisp-stat.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/lisp-unit.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/lisp-unit2.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/lla.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/local-time.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/log4cl.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/lparallel.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/lquery.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/make-hash.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/map-set.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/marshal.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/md5.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/metabang-bind.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/metatilities-base.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/mgl-pax.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/minheap.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/misc-extensions.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/mk-string-metrics.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/mmap.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/moptilities.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/more-conditions.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/mt19937.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/myway.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/named-readtables.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/nbd.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/net-telent-date.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/net_dot_didierverna_dot_asdf-flv.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/nibbles.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/num-utils.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/optima.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/osicat.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/parachute.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/parenscript.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/parse-declarations-1_dot_0.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/parse-float.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/parse-number.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/parseq.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/parser-combinators.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/parser_dot_common-rules.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/pcall-queue.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/pcall.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/physical-quantities.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/plump.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/postmodern.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/proc-parse.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/prove-asdf.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/prove.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/ptester.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/puri.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/pythonic-string-reader.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/quasiquote-2_dot_0.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/query-fs.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/quri.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/rfc2388.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/rove.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/rt.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/s-sql.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/s-sysdeps.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/s-xml.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/salza2.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/select.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/serapeum.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/simple-date-time.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/simple-date.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/simple-inferiors.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/simple-tasks.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/slynk.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/smart-buffer.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/smug.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/spinneret.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/split-sequence.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/sqlite.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/static-dispatch.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/static-vectors.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/stefil.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/str.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/string-case.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/stumpwm.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/swank.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/swap-bytes.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/sycamore.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/symbol-munger.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trees.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia_dot_balland2006.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia_dot_level0.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia_dot_level1.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia_dot_level2.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia_dot_quasiquote.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivia_dot_trivial.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-arguments.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-backtrace.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-clipboard.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-cltl2.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-features.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-file-size.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-garbage.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-gray-streams.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-indent.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-macroexpand-all.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-main-thread.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-mimes.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-package-local-nicknames.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-shell.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-types.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-utf-8.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/trivial-with-current-source-form.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/type-i.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/uax-15.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/uffi.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/uiop.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/unit-test.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/unix-options.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/unix-opts.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/usocket-server.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/usocket.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/utilities_dot_print-items.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/utilities_dot_print-tree.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/uuid.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/varjo.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/vas-string-metrics.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/vecto.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/vom.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/wild-package-inferred-system.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/woo.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/wookie.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/xembed.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/xkeyboard.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/xml_dot_location.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/xmls.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/xpath.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/xsubseq.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/yacc.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/yason.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/zpb-ttf.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/zpng.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-overrides.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-systems.txt
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix.nix
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix/invocation.emb
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix/nix-package.emb
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix/parasitic-invocation.emb
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix/ql-to-nix.lisp
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix/quicklisp-bootstrap.lisp
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix/system-info.lisp
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix/top-package.emb
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix/util.lisp
+ delete mode 100644 pkgs/development/lisp-modules/quicklisp.sh
+ create mode 100644 pkgs/development/lisp-modules/setup-hook.sh
+ create mode 100644 pkgs/development/ocaml-modules/algaeff/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/qcheck/bytes.patch
+ create mode 100644 pkgs/development/python-modules/ancp-bids/default.nix
+ create mode 100644 pkgs/development/python-modules/calysto-scheme/default.nix
+ create mode 100644 pkgs/development/python-modules/calysto/default.nix
+ create mode 100644 pkgs/development/python-modules/deepl/default.nix
+ create mode 100644 pkgs/development/python-modules/django-payments/default.nix
+ create mode 100644 pkgs/development/python-modules/functiontrace/default.nix
+ create mode 100644 pkgs/development/python-modules/glad2/default.nix
+ create mode 100644 pkgs/development/python-modules/iocextract/default.nix
+ create mode 100644 pkgs/development/python-modules/jiwer/default.nix
+ create mode 100644 pkgs/development/python-modules/latex2mathml/default.nix
+ create mode 100644 pkgs/development/python-modules/meraki/default.nix
+ create mode 100644 pkgs/development/python-modules/mercadopago/default.nix
+ create mode 100644 pkgs/development/python-modules/niaclass/default.nix
+ create mode 100644 pkgs/development/python-modules/openai-triton/default.nix
+ create mode 100644 pkgs/development/python-modules/openai-triton/llvm15.patch
+ create mode 100644 pkgs/development/python-modules/pydevtool/default.nix
+ delete mode 100644 pkgs/development/python-modules/python-forecastio/default.nix
+ create mode 100644 pkgs/development/python-modules/rtp/default.nix
+ create mode 100644 pkgs/development/python-modules/rustworkx/default.nix
+ create mode 100644 pkgs/development/python-modules/schemdraw/default.nix
+ create mode 100644 pkgs/development/python-modules/torchaudio/default.nix
+ create mode 100644 pkgs/development/python-modules/yasi/default.nix
+ create mode 100644 pkgs/development/python-modules/ziafont/default.nix
+ create mode 100644 pkgs/development/python-modules/ziamath/default.nix
+ create mode 100644 pkgs/development/tools/cdecrypt/default.nix
+ delete mode 100644 pkgs/development/tools/chefdk/Gemfile
+ delete mode 100644 pkgs/development/tools/chefdk/Gemfile.lock
+ delete mode 100644 pkgs/development/tools/chefdk/default.nix
+ delete mode 100644 pkgs/development/tools/chefdk/gemset.nix
+ create mode 100644 pkgs/development/tools/license-scanner/default.nix
+ create mode 100644 pkgs/development/tools/phpactor/default.nix
+ create mode 100644 pkgs/development/tools/qtcreator/qt6.nix
+ delete mode 100644 pkgs/development/tools/rust/cargo-deny/zstd-pkg-config.patch
+ create mode 100644 pkgs/development/tools/tracy/0001-remove-unifiedtypeidentifiers-framework
+ create mode 100644 pkgs/development/web/pnpm-lock-export/default.nix
+ create mode 100644 pkgs/development/web/pnpm-lock-export/package-lock.json
+ create mode 100755 pkgs/development/web/pnpm-lock-export/update.sh
+ create mode 100644 pkgs/games/principia/default.nix
+ delete mode 100644 pkgs/misc/logging/beats/6.x.nix
+ create mode 100644 pkgs/os-specific/linux/amdctl/default.nix
+ create mode 100644 pkgs/os-specific/linux/ipu6-drivers/pr-84-unpatched-upstream-compatiblity.patch
+ create mode 100644 pkgs/os-specific/linux/v4l2-relayd/default.nix
+ create mode 100644 pkgs/os-specific/linux/v4l2-relayd/upstream-v4l2loopback-compatibility.patch
+ create mode 100644 pkgs/os-specific/linux/v4l2loopback/revert-pr518.patch
+ delete mode 100644 pkgs/servers/search/elasticsearch/6.x.nix
+ delete mode 100644 pkgs/servers/teleport/11.nix
+ create mode 100644 pkgs/servers/teleport/11/Cargo.lock
+ create mode 100644 pkgs/servers/teleport/11/default.nix
+ delete mode 100644 pkgs/servers/teleport/12.nix
+ create mode 100644 pkgs/servers/teleport/12/Cargo.lock
+ create mode 100644 pkgs/servers/teleport/12/default.nix
+ create mode 100644 pkgs/servers/web-apps/netbox/config_3_3.patch
+ create mode 100644 pkgs/servers/web-apps/netbox/generic.nix
+ create mode 100644 pkgs/shells/nushell/nu_scripts/default.nix
+ create mode 100644 pkgs/shells/nushell/plugins/default.nix
+ create mode 100644 pkgs/shells/nushell/plugins/query.nix
+ create mode 100644 pkgs/tools/admin/meraki-cli/default.nix
+ create mode 100755 pkgs/tools/filesystems/mtools/update.sh
+ delete mode 100644 pkgs/tools/inputmethods/fcitx5/fcitx5-rime-with-nix-env-variable.patch
+ create mode 100644 pkgs/tools/misc/aichat/default.nix
+ create mode 100644 pkgs/tools/misc/dooit/default.nix
+ delete mode 100644 pkgs/tools/misc/logstash/6.x.nix
+ create mode 100644 pkgs/tools/networking/dae/default.nix
+ create mode 100644 pkgs/tools/networking/trurl/default.nix
+ create mode 100644 pkgs/tools/networking/zrok/default.nix
+ create mode 100644 pkgs/tools/typesetting/hayagriva/default.nix
+ create mode 100644 pkgs/tools/typesetting/tex/gladtex/default.nix
+
+[nixlore: this patch is 18685507 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/.gitattributes b/.gitattributes
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+diff --git a/doc/builders/special/darwin-builder.section.md b/doc/builders/special/darwin-builder.section.md
+diff --git a/doc/languages-frameworks/index.xml b/doc/languages-frameworks/index.xml
+diff --git a/doc/languages-frameworks/lisp.section.md b/doc/languages-frameworks/lisp.section.md
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+diff --git a/lib/modules.nix b/lib/modules.nix
+diff --git a/lib/strings.nix b/lib/strings.nix
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+diff --git a/maintainers/scripts/haskell/update-stackage.sh b/maintainers/scripts/haskell/update-stackage.sh
+diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+diff --git a/nixos/modules/hardware/video/webcam/ipu6.nix b/nixos/modules/hardware/video/webcam/ipu6.nix
+diff --git a/nixos/modules/i18n/input-method/fcitx5.nix b/nixos/modules/i18n/input-method/fcitx5.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
+diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
+diff --git a/nixos/modules/programs/hyprland.nix b/nixos/modules/programs/hyprland.nix
+diff --git a/nixos/modules/programs/minipro.nix b/nixos/modules/programs/minipro.nix
+diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
+diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+diff --git a/nixos/modules/services/matrix/dendrite.nix b/nixos/modules/services/matrix/dendrite.nix
+diff --git a/nixos/modules/services/misc/atuin.nix b/nixos/modules/services/misc/atuin.nix
+diff --git a/nixos/modules/services/monitoring/grafana-image-renderer.nix b/nixos/modules/services/monitoring/grafana-image-renderer.nix
+diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
+diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
+diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+diff --git a/nixos/modules/services/networking/wstunnel.nix b/nixos/modules/services/networking/wstunnel.nix
+diff --git a/nixos/modules/services/video/v4l2-relayd.nix b/nixos/modules/services/video/v4l2-relayd.nix
+diff --git a/nixos/modules/services/web-apps/chatgpt-retrieval-plugin.nix b/nixos/modules/services/web-apps/chatgpt-retrieval-plugin.nix
+diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
+diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
+diff --git a/nixos/modules/services/web-servers/garage.nix b/nixos/modules/services/web-servers/garage.nix
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+diff --git a/nixos/modules/services/x11/desktop-managers/budgie.nix b/nixos/modules/services/x11/desktop-managers/budgie.nix
+diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
+diff --git a/nixos/modules/services/x11/window-managers/stumpwm.nix b/nixos/modules/services/x11/window-managers/stumpwm.nix
+diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+diff --git a/nixos/tests/budgie.nix b/nixos/tests/budgie.nix
+diff --git a/nixos/tests/elk.nix b/nixos/tests/elk.nix
+diff --git a/nixos/tests/graylog.nix b/nixos/tests/graylog.nix
+diff --git a/nixos/tests/libreswan.nix b/nixos/tests/libreswan.nix
+diff --git a/nixos/tests/mediawiki.nix b/nixos/tests/mediawiki.nix
+diff --git a/nixos/tests/nginx.nix b/nixos/tests/nginx.nix
+diff --git a/nixos/tests/parsedmarc/default.nix b/nixos/tests/parsedmarc/default.nix
+diff --git a/nixos/tests/tracee.nix b/nixos/tests/tracee.nix
+diff --git a/nixos/tests/web-apps/mastodon/script.nix b/nixos/tests/web-apps/mastodon/script.nix
+diff --git a/nixos/tests/web-apps/netbox.nix b/nixos/tests/web-apps/netbox.nix
+diff --git a/pkgs/applications/audio/aeolus/default.nix b/pkgs/applications/audio/aeolus/default.nix
+diff --git a/pkgs/applications/audio/aeolus/stops.nix b/pkgs/applications/audio/aeolus/stops.nix
+diff --git a/pkgs/applications/audio/lmms/default.nix b/pkgs/applications/audio/lmms/default.nix
+diff --git a/pkgs/applications/audio/mpd-touch-screen-gui/default.nix b/pkgs/applications/audio/mpd-touch-screen-gui/default.nix
+diff --git a/pkgs/applications/audio/mympd/default.nix b/pkgs/applications/audio/mympd/default.nix
+diff --git a/pkgs/applications/audio/ncspot/default.nix b/pkgs/applications/audio/ncspot/default.nix
+diff --git a/pkgs/applications/audio/proteus/default.nix b/pkgs/applications/audio/proteus/default.nix
+diff --git a/pkgs/applications/audio/scream/default.nix b/pkgs/applications/audio/scream/default.nix
+diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
+diff --git a/pkgs/applications/audio/spotify/update.sh b/pkgs/applications/audio/spotify/update.sh
+diff --git a/pkgs/applications/audio/squeezelite/default.nix b/pkgs/applications/audio/squeezelite/default.nix
+diff --git a/pkgs/applications/audio/squeezelite/update.sh b/pkgs/applications/audio/squeezelite/update.sh
+diff --git a/pkgs/applications/audio/streamripper/default.nix b/pkgs/applications/audio/streamripper/default.nix
+diff --git a/pkgs/applications/audio/tauon/default.nix b/pkgs/applications/audio/tauon/default.nix
+diff --git a/pkgs/applications/blockchains/electrs/default.nix b/pkgs/applications/blockchains/electrs/default.nix
+diff --git a/pkgs/applications/blockchains/erigon/default.nix b/pkgs/applications/blockchains/erigon/default.nix
+diff --git a/pkgs/applications/blockchains/go-ethereum/default.nix b/pkgs/applications/blockchains/go-ethereum/default.nix
+diff --git a/pkgs/applications/blockchains/polkadot/Cargo.lock b/pkgs/applications/blockchains/polkadot/Cargo.lock
+diff --git a/pkgs/applications/blockchains/polkadot/default.nix b/pkgs/applications/blockchains/polkadot/default.nix
+diff --git a/pkgs/applications/blockchains/wasabiwallet/default.nix b/pkgs/applications/blockchains/wasabiwallet/default.nix
+diff --git a/pkgs/applications/display-managers/greetd/regreet.nix b/pkgs/applications/display-managers/greetd/regreet.nix
+diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json b/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
+diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
+diff --git a/pkgs/applications/editors/helix/Cargo.lock b/pkgs/applications/editors/helix/Cargo.lock
+diff --git a/pkgs/applications/editors/helix/default.nix b/pkgs/applications/editors/helix/default.nix
+diff --git a/pkgs/applications/editors/jetbrains/versions.json b/pkgs/applications/editors/jetbrains/versions.json
+diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+diff --git a/pkgs/applications/editors/pulsar/001-patch-wrapper.patch b/pkgs/applications/editors/pulsar/001-patch-wrapper.patch
+diff --git a/pkgs/applications/editors/pulsar/default.nix b/pkgs/applications/editors/pulsar/default.nix
+diff --git a/pkgs/applications/editors/pulsar/pulsar.nemo_action b/pkgs/applications/editors/pulsar/pulsar.nemo_action
+diff --git a/pkgs/applications/editors/pulsar/update.mjs b/pkgs/applications/editors/pulsar/update.mjs
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+diff --git a/pkgs/applications/emulators/citra/default.nix b/pkgs/applications/emulators/citra/default.nix
+diff --git a/pkgs/applications/emulators/citra/generic.nix b/pkgs/applications/emulators/citra/generic.nix
+diff --git a/pkgs/applications/emulators/mgba/default.nix b/pkgs/applications/emulators/mgba/default.nix
+diff --git a/pkgs/applications/emulators/rpcs3/default.nix b/pkgs/applications/emulators/rpcs3/default.nix
+diff --git a/pkgs/applications/emulators/ryujinx/default.nix b/pkgs/applications/emulators/ryujinx/default.nix
+diff --git a/pkgs/applications/emulators/ryujinx/deps.nix b/pkgs/applications/emulators/ryujinx/deps.nix
+diff --git a/pkgs/applications/emulators/snes9x/default.nix b/pkgs/applications/emulators/snes9x/default.nix
+diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
+diff --git a/pkgs/applications/file-managers/mucommander/default.nix b/pkgs/applications/file-managers/mucommander/default.nix
+diff --git a/pkgs/applications/file-managers/vifm/default.nix b/pkgs/applications/file-managers/vifm/default.nix
+diff --git a/pkgs/applications/gis/qgis/ltr.nix b/pkgs/applications/gis/qgis/ltr.nix
+diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+diff --git a/pkgs/applications/graphics/brlcad/default.nix b/pkgs/applications/graphics/brlcad/default.nix
+diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
+diff --git a/pkgs/applications/graphics/goxel/default.nix b/pkgs/applications/graphics/goxel/default.nix
+diff --git a/pkgs/applications/graphics/goxel/disable-imgui_ini.patch b/pkgs/applications/graphics/goxel/disable-imgui_ini.patch
+diff --git a/pkgs/applications/graphics/oculante/Cargo.lock b/pkgs/applications/graphics/oculante/Cargo.lock
+diff --git a/pkgs/applications/graphics/oculante/default.nix b/pkgs/applications/graphics/oculante/default.nix
+diff --git a/pkgs/applications/graphics/potreeconverter/default.nix b/pkgs/applications/graphics/potreeconverter/default.nix
+diff --git a/pkgs/applications/misc/1password-gui/linux.nix b/pkgs/applications/misc/1password-gui/linux.nix
+diff --git a/pkgs/applications/misc/binocle/default.nix b/pkgs/applications/misc/binocle/default.nix
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+diff --git a/pkgs/applications/misc/copyq/default.nix b/pkgs/applications/misc/copyq/default.nix
+diff --git a/pkgs/applications/misc/fluidd/default.nix b/pkgs/applications/misc/fluidd/default.nix
+diff --git a/pkgs/applications/misc/fuzzel/default.nix b/pkgs/applications/misc/fuzzel/default.nix
+diff --git a/pkgs/applications/misc/josm/default.nix b/pkgs/applications/misc/josm/default.nix
+diff --git a/pkgs/applications/misc/klipper-estimator/default.nix b/pkgs/applications/misc/klipper-estimator/default.nix
+diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
+diff --git a/pkgs/applications/misc/lyx/default.nix b/pkgs/applications/misc/lyx/default.nix
+diff --git a/pkgs/applications/misc/otpclient/default.nix b/pkgs/applications/misc/otpclient/default.nix
+diff --git a/pkgs/applications/misc/polar-bookshelf1/default.nix b/pkgs/applications/misc/polar-bookshelf1/default.nix
+diff --git a/pkgs/applications/misc/slic3r/default.nix b/pkgs/applications/misc/slic3r/default.nix
+diff --git a/pkgs/applications/misc/slmenu/default.nix b/pkgs/applications/misc/slmenu/default.nix
+diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
+diff --git a/pkgs/applications/misc/tandoor-recipes/default.nix b/pkgs/applications/misc/tandoor-recipes/default.nix
+diff --git a/pkgs/applications/misc/ttdl/default.nix b/pkgs/applications/misc/ttdl/default.nix
+diff --git a/pkgs/applications/misc/ttyper/default.nix b/pkgs/applications/misc/ttyper/default.nix
+diff --git a/pkgs/applications/misc/tuba/default.nix b/pkgs/applications/misc/tuba/default.nix
+diff --git a/pkgs/applications/misc/usql/default.nix b/pkgs/applications/misc/usql/default.nix
+diff --git a/pkgs/applications/misc/valent/default.nix b/pkgs/applications/misc/valent/default.nix
+diff --git a/pkgs/applications/networking/browsers/chromium/ungoogled-flags.toml b/pkgs/applications/networking/browsers/chromium/ungoogled-flags.toml
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
+diff --git a/pkgs/applications/networking/browsers/librewolf/default.nix b/pkgs/applications/networking/browsers/librewolf/default.nix
+diff --git a/pkgs/applications/networking/browsers/nyxt/default.nix b/pkgs/applications/networking/browsers/nyxt/default.nix
+diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+diff --git a/pkgs/applications/networking/browsers/vieb/default.nix b/pkgs/applications/networking/browsers/vieb/default.nix
+diff --git a/pkgs/applications/networking/cluster/argocd-autopilot/default.nix b/pkgs/applications/networking/cluster/argocd-autopilot/default.nix
+diff --git a/pkgs/applications/networking/cluster/arkade/default.nix b/pkgs/applications/networking/cluster/arkade/default.nix
+diff --git a/pkgs/applications/networking/cluster/clusterctl/default.nix b/pkgs/applications/networking/cluster/clusterctl/default.nix
+diff --git a/pkgs/applications/networking/cluster/k3s/1_23/chart-versions.nix b/pkgs/applications/networking/cluster/k3s/1_23/chart-versions.nix
+diff --git a/pkgs/applications/networking/cluster/k3s/1_23/default.nix b/pkgs/applications/networking/cluster/k3s/1_23/default.nix
+diff --git a/pkgs/applications/networking/cluster/kubectl-view-allocations/Cargo.lock b/pkgs/applications/networking/cluster/kubectl-view-allocations/Cargo.lock
+diff --git a/pkgs/applications/networking/cluster/kubectl-view-allocations/default.nix b/pkgs/applications/networking/cluster/kubectl-view-allocations/default.nix
+diff --git a/pkgs/applications/networking/cluster/kubergrunt/default.nix b/pkgs/applications/networking/cluster/kubergrunt/default.nix
+diff --git a/pkgs/applications/networking/cluster/linkerd/edge.nix b/pkgs/applications/networking/cluster/linkerd/edge.nix
+diff --git a/pkgs/applications/networking/cluster/nixops/default.nix b/pkgs/applications/networking/cluster/nixops/default.nix
+diff --git a/pkgs/applications/networking/cluster/pluto/default.nix b/pkgs/applications/networking/cluster/pluto/default.nix
+diff --git a/pkgs/applications/networking/cluster/rke2/default.nix b/pkgs/applications/networking/cluster/rke2/default.nix
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+diff --git a/pkgs/applications/networking/discordo/default.nix b/pkgs/applications/networking/discordo/default.nix
+diff --git a/pkgs/applications/networking/feedreaders/rssguard/default.nix b/pkgs/applications/networking/feedreaders/rssguard/default.nix
+diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/cinny-desktop/default.nix b/pkgs/applications/networking/instant-messengers/cinny-desktop/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/discord/openasar.nix b/pkgs/applications/networking/instant-messengers/discord/openasar.nix
+diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/signal-cli/default.nix b/pkgs/applications/networking/instant-messengers/signal-cli/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/update.py b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/update.py
+diff --git a/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+diff --git a/pkgs/applications/networking/ipget/default.nix b/pkgs/applications/networking/ipget/default.nix
+diff --git a/pkgs/applications/networking/kubo/default.nix b/pkgs/applications/networking/kubo/default.nix
+diff --git a/pkgs/applications/networking/mailreaders/alpine/default.nix b/pkgs/applications/networking/mailreaders/alpine/default.nix
+diff --git a/pkgs/applications/networking/mailreaders/meli/default.nix b/pkgs/applications/networking/mailreaders/meli/default.nix
+diff --git a/pkgs/applications/networking/newsreaders/liferea/bug-1217-segfaults.patch b/pkgs/applications/networking/newsreaders/liferea/bug-1217-segfaults.patch
+diff --git a/pkgs/applications/networking/newsreaders/liferea/default.nix b/pkgs/applications/networking/newsreaders/liferea/default.nix
+diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
+diff --git a/pkgs/applications/networking/remote/rustdesk/Cargo.lock b/pkgs/applications/networking/remote/rustdesk/Cargo.lock
+diff --git a/pkgs/applications/networking/remote/rustdesk/cargo.patch b/pkgs/applications/networking/remote/rustdesk/cargo.patch
+diff --git a/pkgs/applications/networking/remote/rustdesk/default.nix b/pkgs/applications/networking/remote/rustdesk/default.nix
+diff --git a/pkgs/applications/networking/seaweedfs/default.nix b/pkgs/applications/networking/seaweedfs/default.nix
+diff --git a/pkgs/applications/networking/sniffnet/default.nix b/pkgs/applications/networking/sniffnet/default.nix
+diff --git a/pkgs/applications/networking/sync/celeste/default.nix b/pkgs/applications/networking/sync/celeste/default.nix
+diff --git a/pkgs/applications/networking/syncplay/default.nix b/pkgs/applications/networking/syncplay/default.nix
+diff --git a/pkgs/applications/office/antiword/default.nix b/pkgs/applications/office/antiword/default.nix
+diff --git a/pkgs/applications/office/appflowy/default.nix b/pkgs/applications/office/appflowy/default.nix
+diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
+diff --git a/pkgs/applications/office/ledger/default.nix b/pkgs/applications/office/ledger/default.nix
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+diff --git a/pkgs/applications/office/libreoffice/generate-libreoffice-srcs.py b/pkgs/applications/office/libreoffice/generate-libreoffice-srcs.py
+diff --git a/pkgs/applications/office/libreoffice/src-fresh/download.nix b/pkgs/applications/office/libreoffice/src-fresh/download.nix
+diff --git a/pkgs/applications/office/libreoffice/src-fresh/primary.nix b/pkgs/applications/office/libreoffice/src-fresh/primary.nix
+diff --git a/pkgs/applications/office/libreoffice/src-still/download.nix b/pkgs/applications/office/libreoffice/src-still/download.nix
+diff --git a/pkgs/applications/office/libreoffice/src-still/primary.nix b/pkgs/applications/office/libreoffice/src-still/primary.nix
+diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
+diff --git a/pkgs/applications/office/treesheets/default.nix b/pkgs/applications/office/treesheets/default.nix
+diff --git a/pkgs/applications/office/wpsoffice/default.nix b/pkgs/applications/office/wpsoffice/default.nix
+diff --git a/pkgs/applications/radio/freedv/default.nix b/pkgs/applications/radio/freedv/default.nix
+diff --git a/pkgs/applications/radio/tqsl/default.nix b/pkgs/applications/radio/tqsl/default.nix
+diff --git a/pkgs/applications/radio/wsjtx/default.nix b/pkgs/applications/radio/wsjtx/default.nix
+diff --git a/pkgs/applications/science/biology/blast/bin.nix b/pkgs/applications/science/biology/blast/bin.nix
+diff --git a/pkgs/applications/science/biology/last/default.nix b/pkgs/applications/science/biology/last/default.nix
+diff --git a/pkgs/applications/science/biology/varscan/default.nix b/pkgs/applications/science/biology/varscan/default.nix
+diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
+diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+diff --git a/pkgs/applications/science/electronics/kicad/versions.nix b/pkgs/applications/science/electronics/kicad/versions.nix
+diff --git a/pkgs/applications/science/electronics/openroad/0001-Fix-string-formatting-in-tests.patch b/pkgs/applications/science/electronics/openroad/0001-Fix-string-formatting-in-tests.patch
+diff --git a/pkgs/applications/science/electronics/openroad/0002-Ignore-warning-on-stderr.patch b/pkgs/applications/science/electronics/openroad/0002-Ignore-warning-on-stderr.patch
+diff --git a/pkgs/applications/science/electronics/openroad/default.nix b/pkgs/applications/science/electronics/openroad/default.nix
+diff --git a/pkgs/applications/science/logic/tamarin-prover/default.nix b/pkgs/applications/science/logic/tamarin-prover/default.nix
+diff --git a/pkgs/applications/science/math/clp/default.nix b/pkgs/applications/science/math/clp/default.nix
+diff --git a/pkgs/applications/science/math/scalp/default.nix b/pkgs/applications/science/math/scalp/default.nix
+diff --git a/pkgs/applications/terminal-emulators/alacritty/default.nix b/pkgs/applications/terminal-emulators/alacritty/default.nix
+diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
+diff --git a/pkgs/applications/version-management/gh/default.nix b/pkgs/applications/version-management/gh/default.nix
+diff --git a/pkgs/applications/version-management/git-absorb/default.nix b/pkgs/applications/version-management/git-absorb/default.nix
+diff --git a/pkgs/applications/version-management/git-archive-all/default.nix b/pkgs/applications/version-management/git-archive-all/default.nix
+diff --git a/pkgs/applications/version-management/git-cinnabar/default.nix b/pkgs/applications/version-management/git-cinnabar/default.nix
+diff --git a/pkgs/applications/version-management/git-gone/default.nix b/pkgs/applications/version-management/git-gone/default.nix
+diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
+diff --git a/pkgs/applications/video/bilibili/default.nix b/pkgs/applications/video/bilibili/default.nix
+diff --git a/pkgs/applications/video/celluloid/default.nix b/pkgs/applications/video/celluloid/default.nix
+diff --git a/pkgs/applications/video/droidcam/default.nix b/pkgs/applications/video/droidcam/default.nix
+diff --git a/pkgs/applications/video/media-downloader/default.nix b/pkgs/applications/video/media-downloader/default.nix
+diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
+diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+diff --git a/pkgs/applications/virtualization/cloud-hypervisor/Cargo.lock b/pkgs/applications/virtualization/cloud-hypervisor/Cargo.lock
+diff --git a/pkgs/applications/virtualization/cloud-hypervisor/default.nix b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
+diff --git a/pkgs/applications/virtualization/docker-slim/default.nix b/pkgs/applications/virtualization/docker-slim/default.nix
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+diff --git a/pkgs/applications/virtualization/nvidia-container-runtime/default.nix b/pkgs/applications/virtualization/nvidia-container-runtime/default.nix
+diff --git a/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix b/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
+diff --git a/pkgs/applications/virtualization/podman-tui/default.nix b/pkgs/applications/virtualization/podman-tui/default.nix
+diff --git a/pkgs/applications/virtualization/youki/default.nix b/pkgs/applications/virtualization/youki/default.nix
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/wlroots.nix b/pkgs/applications/window-managers/hyprwm/hyprland/wlroots.nix
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix b/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprpicker/default.nix b/pkgs/applications/window-managers/hyprwm/hyprpicker/default.nix
+diff --git a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/source.nix b/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/source.nix
+diff --git a/pkgs/applications/window-managers/labwc/default.nix b/pkgs/applications/window-managers/labwc/default.nix
+diff --git a/pkgs/applications/window-managers/sway/swayest-workstyle/default.nix b/pkgs/applications/window-managers/sway/swayest-workstyle/default.nix
+diff --git a/pkgs/applications/window-managers/wayfire/default.nix b/pkgs/applications/window-managers/wayfire/default.nix
+diff --git a/pkgs/applications/window-managers/wayfire/wcm.nix b/pkgs/applications/window-managers/wayfire/wcm.nix
+diff --git a/pkgs/applications/window-managers/wayfire/wf-config.nix b/pkgs/applications/window-managers/wayfire/wf-config.nix
+diff --git a/pkgs/applications/window-managers/wayfire/wf-shell.nix b/pkgs/applications/window-managers/wayfire/wf-shell.nix
+diff --git a/pkgs/applications/window-managers/weston/default.nix b/pkgs/applications/window-managers/weston/default.nix
+diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
+diff --git a/pkgs/build-support/docker/nix-prefetch-docker b/pkgs/build-support/docker/nix-prefetch-docker
+diff --git a/pkgs/build-support/fetchhg/default.nix b/pkgs/build-support/fetchhg/default.nix
+diff --git a/pkgs/build-support/fetchmavenartifact/default.nix b/pkgs/build-support/fetchmavenartifact/default.nix
+diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
+diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+diff --git a/pkgs/build-support/go/package.nix b/pkgs/build-support/go/package.nix
+diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
+diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+diff --git a/pkgs/data/fonts/linja-sike/default.nix b/pkgs/data/fonts/linja-sike/default.nix
+diff --git a/pkgs/data/fonts/material-design-icons/default.nix b/pkgs/data/fonts/material-design-icons/default.nix
+diff --git a/pkgs/data/fonts/smiley-sans/default.nix b/pkgs/data/fonts/smiley-sans/default.nix
+diff --git a/pkgs/data/icons/numix-icon-theme-square/default.nix b/pkgs/data/icons/numix-icon-theme-square/default.nix
+diff --git a/pkgs/data/misc/clash-geoip/default.nix b/pkgs/data/misc/clash-geoip/default.nix
+diff --git a/pkgs/data/misc/ddccontrol-db/default.nix b/pkgs/data/misc/ddccontrol-db/default.nix
+diff --git a/pkgs/data/misc/hackage/pin.json b/pkgs/data/misc/hackage/pin.json
+diff --git a/pkgs/data/misc/v2ray-domain-list-community/default.nix b/pkgs/data/misc/v2ray-domain-list-community/default.nix
+diff --git a/pkgs/data/misc/v2ray-geoip/default.nix b/pkgs/data/misc/v2ray-geoip/default.nix
+diff --git a/pkgs/data/themes/colloid-gtk-theme/default.nix b/pkgs/data/themes/colloid-gtk-theme/default.nix
+diff --git a/pkgs/data/themes/orchis-theme/default.nix b/pkgs/data/themes/orchis-theme/default.nix
+diff --git a/pkgs/desktops/budgie/budgie-backgrounds/default.nix b/pkgs/desktops/budgie/budgie-backgrounds/default.nix
+diff --git a/pkgs/desktops/budgie/budgie-control-center/default.nix b/pkgs/desktops/budgie/budgie-control-center/default.nix
+diff --git a/pkgs/desktops/budgie/budgie-control-center/paths.patch b/pkgs/desktops/budgie/budgie-control-center/paths.patch
+diff --git a/pkgs/desktops/budgie/budgie-desktop-view/default.nix b/pkgs/desktops/budgie/budgie-desktop-view/default.nix
+diff --git a/pkgs/desktops/budgie/budgie-desktop/default.nix b/pkgs/desktops/budgie/budgie-desktop/default.nix
+diff --git a/pkgs/desktops/budgie/budgie-gsettings-overrides/default.nix b/pkgs/desktops/budgie/budgie-gsettings-overrides/default.nix
+diff --git a/pkgs/desktops/budgie/default.nix b/pkgs/desktops/budgie/default.nix
+diff --git a/pkgs/desktops/cinnamon/cinnamon-desktop/default.nix b/pkgs/desktops/cinnamon/cinnamon-desktop/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-album/default.nix b/pkgs/desktops/deepin/apps/deepin-album/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-calculator/default.nix b/pkgs/desktops/deepin/apps/deepin-calculator/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-camera/default.nix b/pkgs/desktops/deepin/apps/deepin-camera/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-clone/default.nix b/pkgs/desktops/deepin/apps/deepin-clone/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-compressor/default.nix b/pkgs/desktops/deepin/apps/deepin-compressor/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-draw/default.nix b/pkgs/desktops/deepin/apps/deepin-draw/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-editor/default.nix b/pkgs/desktops/deepin/apps/deepin-editor/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-image-viewer/default.nix b/pkgs/desktops/deepin/apps/deepin-image-viewer/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-movie-reborn/default.nix b/pkgs/desktops/deepin/apps/deepin-movie-reborn/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-music/default.nix b/pkgs/desktops/deepin/apps/deepin-music/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-reader/default.nix b/pkgs/desktops/deepin/apps/deepin-reader/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-shortcut-viewer/default.nix b/pkgs/desktops/deepin/apps/deepin-shortcut-viewer/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-terminal/default.nix b/pkgs/desktops/deepin/apps/deepin-terminal/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-voice-note/default.nix b/pkgs/desktops/deepin/apps/deepin-voice-note/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-app-services/default.nix b/pkgs/desktops/deepin/core/dde-app-services/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-clipboard/default.nix b/pkgs/desktops/deepin/core/dde-clipboard/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-dock/default.nix b/pkgs/desktops/deepin/core/dde-dock/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-launcher/default.nix b/pkgs/desktops/deepin/core/dde-launcher/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-network-core/default.nix b/pkgs/desktops/deepin/core/dde-network-core/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-session-shell/default.nix b/pkgs/desktops/deepin/core/dde-session-shell/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-session-ui/default.nix b/pkgs/desktops/deepin/core/dde-session-ui/default.nix
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+diff --git a/pkgs/desktops/deepin/go-package/dde-daemon/0001-fix-wrapped-name-for-verifyExe.patch b/pkgs/desktops/deepin/go-package/dde-daemon/0001-fix-wrapped-name-for-verifyExe.patch
+diff --git a/pkgs/desktops/deepin/go-package/dde-daemon/0002-dont-set-PATH.patch b/pkgs/desktops/deepin/go-package/dde-daemon/0002-dont-set-PATH.patch
+diff --git a/pkgs/desktops/deepin/go-package/dde-daemon/0003-search-in-XDG-directories.patch b/pkgs/desktops/deepin/go-package/dde-daemon/0003-search-in-XDG-directories.patch
+diff --git a/pkgs/desktops/deepin/go-package/dde-daemon/0004-aviod-use-hardcode-path.patch b/pkgs/desktops/deepin/go-package/dde-daemon/0004-aviod-use-hardcode-path.patch
+diff --git a/pkgs/desktops/deepin/go-package/dde-daemon/default.nix b/pkgs/desktops/deepin/go-package/dde-daemon/default.nix
+diff --git a/pkgs/desktops/deepin/go-package/dde-daemon/deps.nix b/pkgs/desktops/deepin/go-package/dde-daemon/deps.nix
+diff --git a/pkgs/desktops/deepin/library/deepin-pdfium/default.nix b/pkgs/desktops/deepin/library/deepin-pdfium/default.nix
+diff --git a/pkgs/desktops/deepin/library/gio-qt/default.nix b/pkgs/desktops/deepin/library/gio-qt/default.nix
+diff --git a/pkgs/desktops/deepin/library/util-dfm/default.nix b/pkgs/desktops/deepin/library/util-dfm/default.nix
+diff --git a/pkgs/desktops/gnome/core/eog/default.nix b/pkgs/desktops/gnome/core/eog/default.nix
+diff --git a/pkgs/desktops/gnome/core/gnome-session/default.nix b/pkgs/desktops/gnome/core/gnome-session/default.nix
+diff --git a/pkgs/desktops/gnome/core/gucharmap/default.nix b/pkgs/desktops/gnome/core/gucharmap/default.nix
+diff --git a/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix b/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/elementary-files/default.nix b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix b/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/sideload/default.nix b/pkgs/desktops/pantheon/apps/sideload/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
+diff --git a/pkgs/desktops/plasma-5/fetch.sh b/pkgs/desktops/plasma-5/fetch.sh
+diff --git a/pkgs/desktops/plasma-5/srcs.nix b/pkgs/desktops/plasma-5/srcs.nix
+diff --git a/pkgs/desktops/xfce/thunar-plugins/archive/default.nix b/pkgs/desktops/xfce/thunar-plugins/archive/default.nix
+diff --git a/pkgs/development/compilers/abcl/default.nix b/pkgs/development/compilers/abcl/default.nix
+diff --git a/pkgs/development/compilers/abcl/update.sh b/pkgs/development/compilers/abcl/update.sh
+diff --git a/pkgs/development/compilers/ccl/default.nix b/pkgs/development/compilers/ccl/default.nix
+diff --git a/pkgs/development/compilers/chicken/5/chicken.nix b/pkgs/development/compilers/chicken/5/chicken.nix
+diff --git a/pkgs/development/compilers/chicken/5/default.nix b/pkgs/development/compilers/chicken/5/default.nix
+diff --git a/pkgs/development/compilers/chicken/5/deps.toml b/pkgs/development/compilers/chicken/5/deps.toml
+diff --git a/pkgs/development/compilers/chicken/5/eggs.nix b/pkgs/development/compilers/chicken/5/eggs.nix
+diff --git a/pkgs/development/compilers/chicken/5/eggs.scm b/pkgs/development/compilers/chicken/5/eggs.scm
+diff --git a/pkgs/development/compilers/chicken/5/fetchegg/builder.sh b/pkgs/development/compilers/chicken/5/fetchegg/builder.sh
+diff --git a/pkgs/development/compilers/chicken/5/fetchegg/default.nix b/pkgs/development/compilers/chicken/5/fetchegg/default.nix
+diff --git a/pkgs/development/compilers/chicken/5/read-egg.scm b/pkgs/development/compilers/chicken/5/read-egg.scm
+diff --git a/pkgs/development/compilers/chicken/5/update.sh b/pkgs/development/compilers/chicken/5/update.sh
+diff --git a/pkgs/development/compilers/clasp/clasp-pin-repos-commits.patch b/pkgs/development/compilers/clasp/clasp-pin-repos-commits.patch
+diff --git a/pkgs/development/compilers/clasp/default.nix b/pkgs/development/compilers/clasp/default.nix
+diff --git a/pkgs/development/compilers/cmucl/binary.nix b/pkgs/development/compilers/cmucl/binary.nix
+diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
+diff --git a/pkgs/development/compilers/cudatoolkit/extension.nix b/pkgs/development/compilers/cudatoolkit/extension.nix
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix b/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
+diff --git a/pkgs/development/compilers/cudatoolkit/stdenv.nix b/pkgs/development/compilers/cudatoolkit/stdenv.nix
+diff --git a/pkgs/development/compilers/dotnet/versions/8.0.nix b/pkgs/development/compilers/dotnet/versions/8.0.nix
+diff --git a/pkgs/development/compilers/ecl/16.1.2.nix b/pkgs/development/compilers/ecl/16.1.2.nix
+diff --git a/pkgs/development/compilers/ecl/default.nix b/pkgs/development/compilers/ecl/default.nix
+diff --git a/pkgs/development/compilers/elm/packages/lamdera.nix b/pkgs/development/compilers/elm/packages/lamdera.nix
+diff --git a/pkgs/development/compilers/gbforth/default.nix b/pkgs/development/compilers/gbforth/default.nix
+diff --git a/pkgs/development/compilers/gcc-arm-embedded/10/default.nix b/pkgs/development/compilers/gcc-arm-embedded/10/default.nix
+diff --git a/pkgs/development/compilers/gcc-arm-embedded/11/default.nix b/pkgs/development/compilers/gcc-arm-embedded/11/default.nix
+diff --git a/pkgs/development/compilers/gcc-arm-embedded/12/default.nix b/pkgs/development/compilers/gcc-arm-embedded/12/default.nix
+diff --git a/pkgs/development/compilers/gcl/2.6.13-pre.nix b/pkgs/development/compilers/gcl/2.6.13-pre.nix
+diff --git a/pkgs/development/compilers/gcl/default.nix b/pkgs/development/compilers/gcl/default.nix
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+diff --git a/pkgs/development/compilers/go/1.19.nix b/pkgs/development/compilers/go/1.19.nix
+diff --git a/pkgs/development/compilers/hare/hare/000-disable-failing-test-cases.diff b/pkgs/development/compilers/hare/hare/000-disable-failing-test-cases.diff
+diff --git a/pkgs/development/compilers/hare/hare/default.nix b/pkgs/development/compilers/hare/hare/default.nix
+diff --git a/pkgs/development/compilers/hare/harec/default.nix b/pkgs/development/compilers/hare/harec/default.nix
+diff --git a/pkgs/development/compilers/llvm/git/llvm/default.nix b/pkgs/development/compilers/llvm/git/llvm/default.nix
+diff --git a/pkgs/development/compilers/llvm/rocm/llvm.nix b/pkgs/development/compilers/llvm/rocm/llvm.nix
+diff --git a/pkgs/development/compilers/mkcl/default.nix b/pkgs/development/compilers/mkcl/default.nix
+diff --git a/pkgs/development/compilers/mozart/default.nix b/pkgs/development/compilers/mozart/default.nix
+diff --git a/pkgs/development/compilers/nim/default.nix b/pkgs/development/compilers/nim/default.nix
+diff --git a/pkgs/development/compilers/rml/default.nix b/pkgs/development/compilers/rml/default.nix
+diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
+diff --git a/pkgs/development/compilers/sbcl/bootstrap.nix b/pkgs/development/compilers/sbcl/bootstrap.nix
+diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
+diff --git a/pkgs/development/compilers/solc/tests.patch b/pkgs/development/compilers/solc/tests.patch
+diff --git a/pkgs/development/coq-modules/coq-lsp/default.nix b/pkgs/development/coq-modules/coq-lsp/default.nix
+diff --git a/pkgs/development/coq-modules/serapi/default.nix b/pkgs/development/coq-modules/serapi/default.nix
+diff --git a/pkgs/development/embedded/openocd/default.nix b/pkgs/development/embedded/openocd/default.nix
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/stackage.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/stackage.yaml
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+diff --git a/pkgs/development/interpreters/clisp/default.nix b/pkgs/development/interpreters/clisp/default.nix
+diff --git a/pkgs/development/interpreters/clisp/hg.nix b/pkgs/development/interpreters/clisp/hg.nix
+diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
+diff --git a/pkgs/development/interpreters/luau/default.nix b/pkgs/development/interpreters/luau/default.nix
+diff --git a/pkgs/development/interpreters/maude/default.nix b/pkgs/development/interpreters/maude/default.nix
+diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+diff --git a/pkgs/development/interpreters/quickjs/default.nix b/pkgs/development/interpreters/quickjs/default.nix
+diff --git a/pkgs/development/interpreters/rakudo/zef.nix b/pkgs/development/interpreters/rakudo/zef.nix
+diff --git a/pkgs/development/libraries/amtk/default.nix b/pkgs/development/libraries/amtk/default.nix
+diff --git a/pkgs/development/libraries/cimg/default.nix b/pkgs/development/libraries/cimg/default.nix
+diff --git a/pkgs/development/libraries/cista/default.nix b/pkgs/development/libraries/cista/default.nix
+diff --git a/pkgs/development/libraries/clutter-gst/default.nix b/pkgs/development/libraries/clutter-gst/default.nix
+diff --git a/pkgs/development/libraries/cmark-gfm/default.nix b/pkgs/development/libraries/cmark-gfm/default.nix
+diff --git a/pkgs/development/libraries/coost/default.nix b/pkgs/development/libraries/coost/default.nix
+diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
+diff --git a/pkgs/development/libraries/cyclonedds/default.nix b/pkgs/development/libraries/cyclonedds/default.nix
+diff --git a/pkgs/development/libraries/enchant/2.x.nix b/pkgs/development/libraries/enchant/2.x.nix
+diff --git a/pkgs/development/libraries/faudio/default.nix b/pkgs/development/libraries/faudio/default.nix
+diff --git a/pkgs/development/libraries/functionalplus/default.nix b/pkgs/development/libraries/functionalplus/default.nix
+diff --git a/pkgs/development/libraries/gmime/2.nix b/pkgs/development/libraries/gmime/2.nix
+diff --git a/pkgs/development/libraries/gmime/3.nix b/pkgs/development/libraries/gmime/3.nix
+diff --git a/pkgs/development/libraries/gmime/iconv-detect.h b/pkgs/development/libraries/gmime/iconv-detect.h
+diff --git a/pkgs/development/libraries/gmime/musl-iconv-detect.h b/pkgs/development/libraries/gmime/musl-iconv-detect.h
+diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
+diff --git a/pkgs/development/libraries/gstreamer/icamerasrc/default.nix b/pkgs/development/libraries/gstreamer/icamerasrc/default.nix
+diff --git a/pkgs/development/libraries/gtksourceview/5.x.nix b/pkgs/development/libraries/gtksourceview/5.x.nix
+diff --git a/pkgs/development/libraries/gvm-libs/default.nix b/pkgs/development/libraries/gvm-libs/default.nix
+diff --git a/pkgs/development/libraries/howard-hinnant-date/default.nix b/pkgs/development/libraries/howard-hinnant-date/default.nix
+diff --git a/pkgs/development/libraries/ipu6-camera-hal/default.nix b/pkgs/development/libraries/ipu6-camera-hal/default.nix
+diff --git a/pkgs/development/libraries/libHX/default.nix b/pkgs/development/libraries/libHX/default.nix
+diff --git a/pkgs/development/libraries/libamqpcpp/default.nix b/pkgs/development/libraries/libamqpcpp/default.nix
+diff --git a/pkgs/development/libraries/libassuan/default.nix b/pkgs/development/libraries/libassuan/default.nix
+diff --git a/pkgs/development/libraries/libcef/default.nix b/pkgs/development/libraries/libcef/default.nix
+diff --git a/pkgs/development/libraries/libchamplain/default.nix b/pkgs/development/libraries/libchamplain/default.nix
+diff --git a/pkgs/development/libraries/libcloudproviders/default.nix b/pkgs/development/libraries/libcloudproviders/default.nix
+diff --git a/pkgs/development/libraries/libdeltachat/Cargo.lock b/pkgs/development/libraries/libdeltachat/Cargo.lock
+diff --git a/pkgs/development/libraries/libdeltachat/default.nix b/pkgs/development/libraries/libdeltachat/default.nix
+diff --git a/pkgs/development/libraries/libdovi/Cargo.lock b/pkgs/development/libraries/libdovi/Cargo.lock
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/adba0817aa63eb52d5b9c839df9f14b5e68f4136.patch
