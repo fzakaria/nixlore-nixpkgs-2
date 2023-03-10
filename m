@@ -1,84 +1,72 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libxcrypt: Build only with strong hashes
-Date: Fri, 10 Mar 2023 21:33:48 +0000
-Message-ID: <220557.patch.4e300e071b97@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/users-groups: Update password scheme validation
+Date: Fri, 10 Mar 2023 21:33:49 +0000
+Message-ID: <220557.patch.0d7cd6665206@nixpkgs.nixlore.dev>
 In-Reply-To: <220557@nixpkgs.nixlore.dev>
 References: <220557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220557/commits/4e300e071b97e1e3a6ba4d856cc65e5386366f6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220557/commits/0d7cd666520621ebb3f2fb0e590064e8621e249e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Effectively removes support for the following hashing algorithms
-as announced in the NixOS 22.11 release notes:
+Updates the warnings message for statefully set up passwords, now that
+weak algorithms have been removed from our libxcrypt package.
 
-- bcrypt_x ($2x$)
-- sha256crypt ($5$)
-- sha1crypt ($sha1$)
-- sunmd5 ($md5$)
-- md5crypt ($1$)
-- nt ($3$)
-- bdiscrypt (_)
-- bigcrypt (:)
-- descrypt (:)
+Additionall we now add proper validation for hashing schemes used in
+`hashedPassword`.
 
-And exposes the crypt scheme ids for enabled algorithms, so they can be
-reused for validation in the users-groups module.
+Neither will prevent a rebuiild, but instead issue a warning, that this
+requires immediate remediation, or else users will be unable to login.
+
+Reuses the crypt scheme ids as provided by the libxcrypt package.
 ---
- .../manual/release-notes/rl-2305.section.md   |  2 ++
- .../libraries/libxcrypt/default.nix           | 19 ++++++++++++++++---
- 2 files changed, 18 insertions(+), 3 deletions(-)
+ nixos/modules/config/users-groups.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index 1bd8906cf64f..affa11f3b9a7 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -18,6 +18,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+index ee4692fc6a6a..5fb38a4e2ff8 100644
+--- a/nixos/modules/config/users-groups.nix
++++ b/nixos/modules/config/users-groups.nix
+@@ -539,7 +539,9 @@ in {
  
- - `nixos-rebuild` now supports an extra `--specialisation` option that can be used to change specialisation for `switch` and `test` commands.
+   ###### implementation
  
-+- `libxcrypt`, the library providing the `crypt(3)` password hashing function, is now built without support for algorithms not flagged [`strong`](https://github.com/besser82/libxcrypt/blob/v4.4.33/lib/hashes.conf#L48). This affects the availability of password hashing algorithms used for system login (`login(1)`, `passwd(1)`), but also Apache2 Basic-Auth, Samba, OpenLDAP, and [many other packages](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20libxcrypt&type=code).
-+
- ## New Services {#sec-release-23.05-new-services}
+-  config = {
++  config = let
++    cryptSchemeIdPatternGroup = "(${lib.concatStringsSep "|" pkgs.libxcrypt.enabledCryptSchemeIds})";
++  in {
  
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
-index 86bb12ee3d1f..769994a5cdfd 100644
---- a/pkgs/development/libraries/libxcrypt/default.nix
-+++ b/pkgs/development/libraries/libxcrypt/default.nix
-@@ -15,7 +15,8 @@ stdenv.mkDerivation rec {
-   ];
+     users.users = {
+       root = {
+@@ -601,15 +603,16 @@ in {
+       text = ''
+         users=()
+         while IFS=: read -r user hash tail; do
+-          if [[ "$hash" = "$"* && ! "$hash" =~ ^\$(y|gy|7|2b|2y|2a|6)\$ ]]; then
++          if [[ "$hash" = "$"* && ! "$hash" =~ ^\''$${cryptSchemeIdPatternGroup}\$ ]]; then
+             users+=("$user")
+           fi
+         done </etc/shadow
  
-   configureFlags = [
--    "--enable-hashes=all"
-+    # Update the enabled crypt scheme ids in passthru when the enabled hashes change
-+    "--enable-hashes=strong"
-     "--enable-obsolete-api=glibc"
-     "--disable-failure-tokens"
-   ] ++ lib.optionals (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.libc == "bionic") [
-@@ -30,8 +31,20 @@ stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
--  passthru.tests = {
--    inherit (nixosTests) login shadow;
-+  passthru = {
-+    tests = {
-+      inherit (nixosTests) login shadow;
-+    };
-+    enabledCryptSchemeIds = [
-+      # https://github.com/besser82/libxcrypt/blob/v4.4.33/lib/hashes.conf
-+      "y"   # yescrypt
-+      "gy"  # gost_yescrypt
-+      "7"   # scrypt
-+      "2b"  # bcrypt
-+      "2y"  # bcrypt_y
-+      "2a"  # bcrypt_a
-+      "6"   # sha512crypt
-+    ];
-   };
- 
-   meta = with lib; {
+         if (( "''${#users[@]}" )); then
+           echo "
+-        WARNING: The following user accounts rely on password hashes that will
+-        be removed in NixOS 23.05. They should be renewed as soon as possible."
++        WARNING: The following user accounts rely on password hashing algorithms
++        that have been removed. They need to be renewed as soon as possible, as
++        they do prevent their users from logging in."
+           printf ' - %s\n' "''${users[@]}"
+         fi
+       '';
+@@ -716,7 +719,7 @@ in {
+         let
+           sep = "\\$";
+           base64 = "[a-zA-Z0-9./]+";
+-          id = "[a-z0-9-]+";
++          id = cryptSchemeIdPatternGroup;
+           value = "[a-zA-Z0-9/+.-]+";
+           options = "${id}(=${value})?(,${id}=${value})*";
+           scheme  = "${id}(${sep}${options})?";
