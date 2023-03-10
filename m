@@ -1,17 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git.libcxx: use clang from git instead of the stdenv's compiler
-Date: Fri, 10 Mar 2023 18:55:09 +0000
-Message-ID: <220527.r1335453685@nixpkgs.nixlore.dev>
-In-Reply-To: <220527@nixpkgs.nixlore.dev>
-References: <220527@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Helpers to share nix expressions with upstream
+Date: Fri, 10 Mar 2023 18:57:33 +0000
+Message-ID: <220530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220527#pullrequestreview-1335453685
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220530
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+As discussed on https://github.com/NixOS/nixpkgs/pull/218834, a new PR for https://github.com/NixOS/nixpkgs/issues/217679
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+I suggest to keep the conversation on https://github.com/NixOS/nixpkgs/issues/217679
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220530
+base-commit: 80639b5ed8af7244961b20b943e54ed1191d70ae
