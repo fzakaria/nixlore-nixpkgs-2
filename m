@@ -1,19 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.59.0 -> 0.59.1
-Date: Fri, 10 Mar 2023 09:04:06 +0000
-Message-ID: <220453.c1463487930@nixpkgs.nixlore.dev>
-In-Reply-To: <220453@nixpkgs.nixlore.dev>
-References: <220453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Pipewire 0.3.67 + big module cleanup
+Date: Fri, 10 Mar 2023 09:06:23 +0000
+Message-ID: <220332.rc1132117384@nixpkgs.nixlore.dev>
+In-Reply-To: <220332.rc1131012509@nixpkgs.nixlore.dev>
+References: <220332@nixpkgs.nixlore.dev> <220332.rc1131012509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220453#issuecomment-1463487930
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220332#discussion_r1132117384
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220453` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -144,6 +144,9 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  
+>  - conntrack helper autodetection has been removed from kernels 6.0 and up upstream, and an assertion was added to ensure things don't silently stop working. Migrate your configuration to assign helpers explicitly or use an older LTS kernel branch as a temporary workaround.
+>  
+> +- The `services.pipewire.config` options have been removed, as they have basically never worked correctly. All behavior defined by the default configuration can be overridden with drop-in files as necessary.
 
-  1 package built:
-
-- grype
+The migration guide should preferrably be mentioned in the release notes too, since it's a pretty big chunk of not necessarily obvious manual work.
