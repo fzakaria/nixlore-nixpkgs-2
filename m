@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvm: tighten platforms
-Date: Fri, 10 Mar 2023 13:26:30 +0000
-Message-ID: <219356.r1334863095@nixpkgs.nixlore.dev>
+Date: Fri, 10 Mar 2023 13:33:29 +0000
+Message-ID: <219356.merged.1678455209@nixpkgs.nixlore.dev>
 In-Reply-To: <219356@nixpkgs.nixlore.dev>
 References: <219356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219356#pullrequestreview-1334863095
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219356
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Merged into master as 975e73668fd4da354b84f3b59ef46bc4e75216c0.
