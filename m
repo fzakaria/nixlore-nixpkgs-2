@@ -1,64 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "lasers" <lasers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix: dedupe fix-requires-non-existing-output patch
-Date: Fri, 10 Mar 2023 21:09:11 +0000
-Message-ID: <220551.patch.65da8d4f2915@nixpkgs.nixlore.dev>
-In-Reply-To: <220551@nixpkgs.nixlore.dev>
-References: <220551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sm64ex: 0.pre+date=2021-11-30 -> unstable-2022-12-19
+Date: Fri, 10 Mar 2023 21:10:09 +0000
+Message-ID: <220552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220551/commits/65da8d4f29157068df5da784b3d39158bdb6495f
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220552
+X-GitHub-Login: lasers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/default.nix | 21 ++++++++-----------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index b21969f7cab1..bdfe03b9408d 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -53,6 +53,13 @@ let
-     sha256 = "sha256-tI5nKU7SZgsJrxiskJ5nHZyfrWf5aZyKYExM0792N80=";
-   };
- 
-+  patch-non-existing-output = fetchpatch {
-+    # https://github.com/NixOS/nix/pull/7283
-+    name = "fix-requires-non-existing-output.patch";
-+    url = "https://github.com/NixOS/nix/commit/3ade5f5d6026b825a80bdcc221058c4f14e10a27.patch";
-+    sha256 = "sha256-s1ybRFCjQaSGj7LKu0Z5g7UiHqdJGeD+iPoQL0vaiS0=";
-+  };
-+
- in lib.makeExtensible (self: {
-   nix_2_3 = (common rec {
-     version = "2.3.16";
-@@ -82,12 +89,7 @@ in lib.makeExtensible (self: {
-     sha256 = "sha256-B9EyDUz/9tlcWwf24lwxCFmkxuPTVW7HFYvp0C4xGbc=";
-     patches = [
-       ./patches/flaky-tests.patch
--      (fetchpatch {
--        # https://github.com/NixOS/nix/pull/7283
--        name = "fix-requires-non-existing-output.patch";
--        url = "https://github.com/NixOS/nix/commit/3ade5f5d6026b825a80bdcc221058c4f14e10a27.patch";
--        sha256 = "sha256-s1ybRFCjQaSGj7LKu0Z5g7UiHqdJGeD+iPoQL0vaiS0=";
--      })
-+      patch-non-existing-output
-       patch-monitorfdhup
-       patch-sqlite-exception
-     ];
-@@ -98,12 +100,7 @@ in lib.makeExtensible (self: {
-     sha256 = "sha256-qCV65kw09AG+EkdchDPq7RoeBznX0Q6Qa4yzPqobdOk=";
-     patches = [
-       ./patches/flaky-tests.patch
--      (fetchpatch {
--        # https://github.com/NixOS/nix/pull/7283
--        name = "fix-requires-non-existing-output.patch";
--        url = "https://github.com/NixOS/nix/commit/3ade5f5d6026b825a80bdcc221058c4f14e10a27.patch";
--        sha256 = "sha256-s1ybRFCjQaSGj7LKu0Z5g7UiHqdJGeD+iPoQL0vaiS0=";
--      })
-+      patch-non-existing-output
-       patch-monitorfdhup
-       patch-sqlite-exception
-     ];
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220552
+base-commit: 5a273e3b834b011c14309b35ff98aac0d1c1685b
