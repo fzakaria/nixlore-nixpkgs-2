@@ -1,88 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] home-assistant: Unify linter choice for parse-requirements
-Date: Fri, 10 Mar 2023 01:16:22 +0000
-Message-ID: <220413.patch.f63f93c0191f@nixpkgs.nixlore.dev>
-In-Reply-To: <220413@nixpkgs.nixlore.dev>
-References: <220413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mkl: add CMake config files
+Date: Fri, 10 Mar 2023 01:19:38 +0000
+Message-ID: <220414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220413/commits/f63f93c0191f15b414a55b82cf200cb471771078
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220414
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pyright for type checks, ruff for general correctness, isort to sort
-imports in a stable way.
----
- .../home-assistant/parse-requirements.py      | 27 ++++++++++++-------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/home-assistant/parse-requirements.py b/pkgs/servers/home-assistant/parse-requirements.py
-index 162bb4af04b9..7f0cb371769f 100755
---- a/pkgs/servers/home-assistant/parse-requirements.py
-+++ b/pkgs/servers/home-assistant/parse-requirements.py
-@@ -1,5 +1,5 @@
- #! /usr/bin/env nix-shell
--#! nix-shell -i python3 -p "python3.withPackages (ps: with ps; [ mypy attrs packaging rich ])
-+#! nix-shell -i python3 -p "python3.withPackages (ps: with ps; [ attrs packaging rich ])" -p nodePackages.pyright ruff isort"
- #
- # This script downloads Home Assistant's source tarball.
- # Inside the homeassistant/components directory, each integration has an associated manifest.json,
-@@ -25,8 +25,9 @@ import tarfile
- import tempfile
- from functools import reduce
- from io import BytesIO
--from typing import Dict, Optional, Set, Any
-+from typing import Any, Dict, List, Optional, Set
- from urllib.request import urlopen
-+
- from packaging import version as Version
- from rich.console import Console
- from rich.table import Table
-@@ -45,17 +46,21 @@ PKG_PREFERENCES = {
- }
- 
- 
--def run_mypy() -> None:
--    cmd = ["mypy", "--ignore-missing-imports", __file__]
-+
-+def run_sync(cmd: List[str]) -> None:
-     print(f"$ {' '.join(cmd)}")
--    subprocess.run(cmd, check=True)
-+    process = subprocess.run(cmd)
-+
-+    if process.returncode != 0:
-+        sys.exit(1)
- 
- 
--def get_version():
-+def get_version() -> str:
-     with open(os.path.dirname(sys.argv[0]) + "/default.nix") as f:
-         # A version consists of digits, dots, and possibly a "b" (for beta)
--        m = re.search('hassVersion = "([\\d\\.b]+)";', f.read())
--        return m.group(1)
-+        if match := re.search('hassVersion = "([\\d\\.b]+)";', f.read()):
-+            return match.group(1)
-+        raise RuntimeError("hassVersion not in default.nix")
- 
- 
- def parse_components(version: str = "master"):
-@@ -74,7 +79,7 @@ def parse_components(version: str = "master"):
-                 components_with_tests.append(entry.name)
- 
-         sys.path.append(core_path)
--        from script.hassfest.model import Integration
-+        from script.hassfest.model import Integration  # type: ignore
-         integrations = Integration.load_dir(
-             pathlib.Path(
-                 os.path.join(core_path, "homeassistant/components")
-@@ -270,5 +275,7 @@ def main() -> None:
- 
- 
- if __name__ == "__main__":
--    run_mypy()
-+    run_sync(["pyright", __file__])
-+    run_sync(["ruff", "--ignore=E501", __file__])
-+    run_sync(["isort", __file__])
-     main()
+Adds CMake files that are included in the MKL RPMs to the Nix derivation
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220414
+base-commit: fff0a29d9342d4384cdf833bd0b90ec89fccc4fb
