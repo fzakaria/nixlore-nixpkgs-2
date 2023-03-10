@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] node2nix: pull in patch to fix bin scripts with crlf line-endings
-Date: Fri, 10 Mar 2023 05:29:19 +0000
-Message-ID: <220268.merged.1678426159@nixpkgs.nixlore.dev>
-In-Reply-To: <220268@nixpkgs.nixlore.dev>
-References: <220268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brakeman: 5.4.0 -> 5.4.1
+Date: Fri, 10 Mar 2023 05:29:41 +0000
+Message-ID: <220265.merged.1678426181@nixpkgs.nixlore.dev>
+In-Reply-To: <220265@nixpkgs.nixlore.dev>
+References: <220265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220265
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as b0d16b73b87dc5320df4a9563b18ef05b7183392.
+Merged into master as 5bfe5dc853711592dccd0e2dfb3db3257d64c734.
