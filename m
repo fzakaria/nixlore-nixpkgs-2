@@ -1,24 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] terraform-providers: update 2023-03-10
-Date: Fri, 10 Mar 2023 03:37:25 +0000
-Message-ID: <220426@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/7]_terraform-providers.fastly:_3.2.0_=E2=86=92_4.0.0?=
+Date: Fri, 10 Mar 2023 03:37:26 +0000
+Message-ID: <220426.patch.c85a06a363af@nixpkgs.nixlore.dev>
+In-Reply-To: <220426@nixpkgs.nixlore.dev>
+References: <220426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220426/commits/c85a06a363af829512734c364ffd5e9fea07f9e4
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
-
-https://github.com/NixOS/nixpkgs/actions/runs/4380953798
-
-Check that all providers build with:
-```
-@ofborg build terraform.full
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220426
-base-commit: 92a9b81a531940fb92143e774315365669e66754
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 1e581113fe29..e8d39a90d3b4 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -382,11 +382,11 @@
+     "vendorHash": "sha256-E1gzdES/YVxQq2J47E2zosvud2C/ViBeQ8+RfNHMBAg="
+   },
+   "fastly": {
+-    "hash": "sha256-OODPVNHFW8hnpofWLvzn7qukngB8okZADYI5t9muHpQ=",
++    "hash": "sha256-XvDsL2N/S7DE+9ks8Y6ZY3hcogzUsiF7VymNK7NnmaI=",
+     "homepage": "https://registry.terraform.io/providers/fastly/fastly",
+     "owner": "fastly",
+     "repo": "terraform-provider-fastly",
+-    "rev": "v3.2.0",
++    "rev": "v4.0.0",
+     "spdx": "MPL-2.0",
+     "vendorHash": null
+   },
