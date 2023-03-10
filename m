@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] vscode-extensions.streetsidesoftware.code-spell-checker: 2.18.0 -> 2.19.0
-Date: Fri, 10 Mar 2023 05:37:20 +0000
-Message-ID: <219967.merged.1678426640@nixpkgs.nixlore.dev>
-In-Reply-To: <219967@nixpkgs.nixlore.dev>
-References: <219967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: init at 1.7.1
+Date: Fri, 10 Mar 2023 05:37:58 +0000
+Message-ID: <219815.rc1131967192@nixpkgs.nixlore.dev>
+In-Reply-To: <219815.patch.53feaedd8b56@nixpkgs.nixlore.dev>
+References: <219815@nixpkgs.nixlore.dev> <219815.patch.53feaedd8b56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219967
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#discussion_r1131967192
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 824f886682fc893e6dbf27114e5001ebf2770ea1.
+> diff --git a/pkgs/development/python-modules/mmcv/default.nix b/pkgs/development/python-modules/mmcv/default.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +
+> +  MMCV_WITH_OPS = 1;
+> +  FORCE_CUDA = cudaSupport;
+> +  TORCH_CUDA_ARCH_LIST = torch-cuda-arch-list;
+> +  LDFLAGS = lib.optionalString cudaSupport "-L${cudatoolkit.lib}/lib";
+> +
+> +  meta = with lib; {
+> +    description = "MMCV is a foundational library for computer vision research";
+
+as per contribution guidelines, description should not start or contain name of the package
