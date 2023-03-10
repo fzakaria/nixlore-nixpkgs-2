@@ -1,27 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_rssh: init at unstable-2023-01-09
-Date: Thu, 09 Mar 2023 22:14:08 +0000
-Message-ID: <209962.rc1131674200@nixpkgs.nixlore.dev>
-In-Reply-To: <209962.patch.3780f770398e@nixpkgs.nixlore.dev>
-References: <209962@nixpkgs.nixlore.dev> <209962.patch.3780f770398e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
+Date: Fri, 10 Mar 2023 22:16:33 +0000
+Message-ID: <209870.c1464546176@nixpkgs.nixlore.dev>
+In-Reply-To: <209870@nixpkgs.nixlore.dev>
+References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209962#discussion_r1131674200
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1464546176
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/pam_rssh/default.nix b/pkgs/os-specific/linux/pam_rssh/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  pname = "pam_rssh";
-> +  version = "unstable-2023-01-12";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "z4yx";
-> +    repo = pname;
-> +    rev = "773823b9a8605436e5bcfabd1c3ff8deb8503f43";
-> +    hash = "sha512-rAr4ugo+IaxOKXtfEq9stK4edodork2uz10trHDv9MN4Oc296uDQjLh8Sle04Z4mbW56rWlT8eHrW6YpqGHFpw==";
+I also tried to test if built bootstrap tools can rebuild the system. But I was not able to build `bootstrapTools` itself. Needs a bit of reference hygiene:
 
-Not sure why you are using sha512 here
+```
+$ nix build --no-link -f ./pkgs/stdenv/linux/make-bootstrap-tools.nix bootstrapFiles
+error: output '/nix/store/0ac0rc4kiwm9zdmrsrq0rwhwh509h5am-stdenv-bootstrap-tools' is not allowed to refer to the following paths:
+         /nix/store/g61r6ddnljahm77b9gg2rfywdw9kyjw5-gcc-12.2.0-libgcc
+error: 1 dependencies of derivation '/nix/store/xm6v7ijs0b4k2wf6q62zbny6cbdffyk5-bootstrap-tools.tar.xz.drv' failed to build
+```
