@@ -1,17 +1,17 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.4.5.62; carla: 2.5.1 -> 2.5.3
-Date: Thu, 09 Mar 2023 23:30:20 +0000
-Message-ID: <217424.r1333967097@nixpkgs.nixlore.dev>
-In-Reply-To: <217424@nixpkgs.nixlore.dev>
-References: <217424@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_signal-desktop:_6.5.1_->_6.6.0,_signal-desktop-?= =?utf-8?q?beta:_6.6.0-beta.1_->_=E2=80=A6?=
+Date: Fri, 10 Mar 2023 01:40:53 +0000
+Message-ID: <217292.c1463081460@nixpkgs.nixlore.dev>
+In-Reply-To: <217292@nixpkgs.nixlore.dev>
+References: <217292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217424#pullrequestreview-1333967097
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217292#issuecomment-1463081460
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Maybe because the commit messages don't completely fit the contributing guide.
 
-Reviewed-by: fogti <fogti@users.noreply.github.com>
+Edit: works
