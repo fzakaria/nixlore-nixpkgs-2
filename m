@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-toolbox: init at 1.27.3.14493
-Date: Fri, 10 Mar 2023 23:05:37 +0000
-Message-ID: <220541.rc1132957411@nixpkgs.nixlore.dev>
-In-Reply-To: <220541.patch.26bd3c74acdc@nixpkgs.nixlore.dev>
-References: <220541@nixpkgs.nixlore.dev> <220541.patch.26bd3c74acdc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] changedetection-io: 0.39.22.1 -> 0.40.3
+Date: Fri, 10 Mar 2023 23:19:04 +0000
+Message-ID: <220538.rc1132962757@nixpkgs.nixlore.dev>
+In-Reply-To: <220538.rc1132895034@nixpkgs.nixlore.dev>
+References: <220538@nixpkgs.nixlore.dev> <220538.rc1132895034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220541#discussion_r1132957411
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220538#discussion_r1132962757
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/jetbrains-toolbox/default.nix b/pkgs/applications/misc/jetbrains-toolbox/default.nix
-> @@ -0,0 +1,87 @@
+> diff --git a/pkgs/development/python-modules/flask-expects-json/default.nix b/pkgs/development/python-modules/flask-expects-json/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +    mkdir -pv $out/share/icons
-> +    cp -r ${appimageContents}/.DirIcon $out/share/icons/${name}.svg
-> +    cp -r ${desktopItem}/share/applications/*  $out/share/applications/
-> +    makeWrapper ${appimage}/bin/${name} $out/bin/${name} --append-flags "--update-failed"
-> +  '';
+> +    rev = version;
+> +    hash = "sha256-CUxuwqjjAb9Fy6xWtX1WtSANYaYr5//vY8k89KghYoQ=";
+> +  };
 > +
-> +  # Disabling the tests, this seems to be very difficult to test this app.
-> +  doCheck=false;
+> +  propagatedBuildInputs = [ flask jsonschema ];
+> +
+> +  # tests aren't included in sdist and don't pass on current flask
+> +  doCheck = false;
 
-```suggestion
-  doCheck = false;
-```
+@SuperSandro2000 What abou this review comment?
