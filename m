@@ -1,27 +1,19 @@
 From: "hcsch" <hcsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] nixos/setup-etc.pl: Cleanup setup-etc.pl
-Date: Fri, 10 Mar 2023 01:49:02 +0000
-Message-ID: <167863.rc1131859341@nixpkgs.nixlore.dev>
-In-Reply-To: <167863.rc846821012@nixpkgs.nixlore.dev>
-References: <167863@nixpkgs.nixlore.dev> <167863.rc846821012@nixpkgs.nixlore.dev>
+Date: Fri, 10 Mar 2023 02:21:47 +0000
+Message-ID: <167863.c1463124661@nixpkgs.nixlore.dev>
+In-Reply-To: <167863@nixpkgs.nixlore.dev>
+References: <167863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167863#discussion_r1131859341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167863#issuecomment-1463124661
 X-GitHub-Login: hcsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/etc/setup-etc.pl b/nixos/modules/system/etc/setup-etc.pl
-> @@ -1,82 +1,85 @@
-> [...]
-> +use File::Copy qw(copy);
-> +use File::Find qw(find);
-> +use File::Path qw(make_path rmtree);
-> +use File::Slurp qw(read_file write_file);
-> +use File::Spec::Functions qw(catfile);
->  
-> -my $etc = $ARGV[0] or die;
-> +my $etc = $ARGV[0] or die("This script must be called with an argument which expresses the new /etc directory in the nix store");
+> Do we really need `catfile`? This is NixOS only anyway, right? So the slashes should be fine in my opinion. Is there a good reason for using `catfile` here?
 
-I agree with @cheriimoya here. Fiddling with NetworkManager dispatcherScripts I made a mistake causing `setup-etc.pl` to fail copying the temporary symlink to its final target. The file path and line number helped me figuring out the issue (and the warning introduced in this PR will help some more in the future).
+As I understand it all string interpolations used in this script can have a path, not just a filename/dirname as the value of their variables (e.g. `/etc/$fn`). The docs on `File::Spec::catfile` don't seem to mention how/if this is dealt with. Taking a peek at the current [`File/Spec/Unix.pm`](https://metacpan.org/release/XSAWYERX/PathTools-3.75/source/lib/File/Spec/Unix.pm), it seems to deal with this as expected though.
+
+What we would gain from using `catfile` is a canonicalization of the paths we use. Other than that, given that this code only runs on unix systems, behavior seems identical to naive string interpolation. While canonicalization results in cleaner final paths, non-canonicalized paths might give more insight as part of a warning string into how an invalid path might have been generated, when an issue occurs. Most paths should also be clean to begin with unless a NixOS module or the user config sets an already non-canonical filename in `environment.etc`. I'd argue that due to this we should probably not canonicalize paths, and hence not use `File::Spec::catfile`.
