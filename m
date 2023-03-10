@@ -1,27 +1,17 @@
 From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pufferpanel: 2.2.0 -> v2.6.6
-Date: Fri, 10 Mar 2023 01:11:00 +0000
-Message-ID: <220407.rc1131829498@nixpkgs.nixlore.dev>
-In-Reply-To: <220407.patch.a8aaf1d04f0e@nixpkgs.nixlore.dev>
-References: <220407@nixpkgs.nixlore.dev> <220407.patch.a8aaf1d04f0e@nixpkgs.nixlore.dev>
+Date: Fri, 10 Mar 2023 01:11:10 +0000
+Message-ID: <220407.r1334025488@nixpkgs.nixlore.dev>
+In-Reply-To: <220407@nixpkgs.nixlore.dev>
+References: <220407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220407#discussion_r1131829498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220407#pullrequestreview-1334025488
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/pufferpanel/default.nix b/pkgs/servers/pufferpanel/default.nix
-> @@ -2,23 +2,54 @@
-> [...]
-> +  ];
->  
->    src = fetchFromGitHub {
->      owner = "pufferpanel";
->      repo = pname;
-> -    rev = "v${version}";
-> -    sha256 = "1ifig8ckjlg47wj0lfk4q941dan7llb1i5l76akcpjq726b2j8lh";
-> +    rev = "cd0016247711ce7197e0a141decc895119239ed5"; # "v${version}"
+Changes requested.
 
-What happened to this? Did they stop cutting tags?
+Welcome to nixpkgs!
