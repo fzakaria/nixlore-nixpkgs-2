@@ -1,13 +1,13 @@
-From: "necrophcodr" <necrophcodr@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] appimage-run: Create desktop entry
-Date: Fri, 10 Mar 2023 22:59:04 +0000
-Message-ID: <209832.rc1132954805@nixpkgs.nixlore.dev>
-In-Reply-To: <209832.patch.73981dd9c24d@nixpkgs.nixlore.dev>
-References: <209832@nixpkgs.nixlore.dev> <209832.patch.73981dd9c24d@nixpkgs.nixlore.dev>
+Date: Fri, 10 Mar 2023 23:17:26 +0000
+Message-ID: <209832.rc1132962150@nixpkgs.nixlore.dev>
+In-Reply-To: <209832.rc1132954805@nixpkgs.nixlore.dev>
+References: <209832@nixpkgs.nixlore.dev> <209832.rc1132954805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209832#discussion_r1132954805
-X-GitHub-Login: necrophcodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209832#discussion_r1132962150
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    XDG_DATA_DIRS="${appimage-run}/share"
 > +    [[ "$(xdg-mime query default application/vnd.appimage)" == '${appimage-run.name}.desktop' ]]
 
-Would this not be a preference of the user? Or is this strictly required by the application?
+I think the preference only comes in once there are more than one application for a MIME type. Otherwise the user would have the tedious job of assigning defaults to every single file type, even when there's an application already in place to handle it.
