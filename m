@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.302.1 -> 2.303.0
-Date: Fri, 10 Mar 2023 22:39:17 +0000
-Message-ID: <220469.merged.1678487957@nixpkgs.nixlore.dev>
-In-Reply-To: <220469@nixpkgs.nixlore.dev>
-References: <220469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] geekbench{4,5}: use autoPatchelfHook and do not hardcode CUDA lib, geekbench6: init at 6.0.1
+Date: Fri, 10 Mar 2023 22:43:27 +0000
+Message-ID: <220554.c1464585366@nixpkgs.nixlore.dev>
+In-Reply-To: <220554@nixpkgs.nixlore.dev>
+References: <220554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220469
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220554#issuecomment-1464585366
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0af84dc3af38e385fb28ebe16e572087a374e0e7.
+@ofborg eval
