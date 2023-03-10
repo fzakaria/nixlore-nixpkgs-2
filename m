@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtiff: add patches for many related CVEs
-Date: Sat, 04 Mar 2023 01:06:49 +0000
-Message-ID: <217557.merged.1677892009@nixpkgs.nixlore.dev>
-In-Reply-To: <217557@nixpkgs.nixlore.dev>
-References: <217557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] stdenv/generic/setup.sh: enable parallel installs for parallel builds
+Date: Fri, 10 Mar 2023 13:03:51 +0000
+Message-ID: <217568.r1334829109@nixpkgs.nixlore.dev>
+In-Reply-To: <217568@nixpkgs.nixlore.dev>
+References: <217568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217557
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217568#pullrequestreview-1334829109
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ac325029b6584a4cf9b93c6be40e205b11ab57fa.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
