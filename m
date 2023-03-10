@@ -1,38 +1,56 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minizip-ng: 3.0.7 -> 3.0.8
-Date: Fri, 10 Mar 2023 22:06:38 +0000
-Message-ID: <220566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minizip-ng: 3.0.7 -> 3.0.8
+Date: Fri, 10 Mar 2023 22:06:39 +0000
+Message-ID: <220566.patch.930cbecf20e0@nixpkgs.nixlore.dev>
+In-Reply-To: <220566@nixpkgs.nixlore.dev>
+References: <220566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220566/commits/930cbecf20e0837391915ba5f64d0f582a2ea918
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220566
-base-commit: 2f357f268afac07d6cba6b9969f2064d9b8c1f56
+ .../libraries/minizip-ng/default.nix          | 19 ++-----------------
+ 1 file changed, 2 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/libraries/minizip-ng/default.nix b/pkgs/development/libraries/minizip-ng/default.nix
+index 5f7dc56ed7f8..4fc4974b0129 100644
+--- a/pkgs/development/libraries/minizip-ng/default.nix
++++ b/pkgs/development/libraries/minizip-ng/default.nix
+@@ -14,30 +14,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "minizip-ng";
+-  version = "3.0.7";
++  version = "3.0.8";
+ 
+   src = fetchFromGitHub {
+     owner = "zlib-ng";
+     repo = finalAttrs.pname;
+     rev = finalAttrs.version;
+-    sha256 = "sha256-m/zSVx8vYzLA23Cusd1p/ZSGd1mV3gM6UqDnmEXqpq4=";
++    sha256 = "sha256-Vzp+5fQBJoO1pG7j8LwC2/B/cOgM/exhKyb3zHuy89Y=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "find-system-gtest.patch";
+-      url = "https://github.com/zlib-ng/minizip-ng/commit/be23c8d3b7e2cb5ba619e60517cad277ee510fb7.patch";
+-      sha256 = "sha256-azwrGj6kgTyTepGAmOlxDOFOwJKQE5J2bwUIn6sgKUY=";
+-    })
+-
+-    # otherwise signing unit tests fail
+-    (fetchpatch {
+-      name = "disable-mz-signing-by-default.patch";
+-      url = "https://github.com/zlib-ng/minizip-ng/commit/60649ada97581afc0bc2fffc50ce402ff1e6df5d.patch";
+-      sha256 = "sha256-bHGM4H8RPYkfAjxcS1bPohR9IFOFT0Mx4Mg34UnnD+w=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ cmake pkg-config ];
+   buildInputs = [ zlib bzip2 xz zstd openssl ];
+ 
