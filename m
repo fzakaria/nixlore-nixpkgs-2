@@ -1,40 +1,58 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release-haskell.nix: add aarch64-darwin
-Date: Fri, 10 Mar 2023 13:46:44 +0000
-Message-ID: <220487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release-haskell.nix: add aarch64-darwin
+Date: Fri, 10 Mar 2023 13:46:45 +0000
+Message-ID: <220487.patch.100d887968af@nixpkgs.nixlore.dev>
+In-Reply-To: <220487@nixpkgs.nixlore.dev>
+References: <220487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220487/commits/100d887968afd0f6ee555072da645ce3f66cfb6b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs:trunk also builds aarch64-darwin these days, so this forces our hand a little bit. We can still refuse to care about failures _too_ much, but at least we will stop merging as big a rebuilds as we are currently.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+nixpkgs:trunk also builds aarch64-darwin these days, so this forces our
+hand a little bit. We can still refuse to care about failures _too_
+much, but at least we will stop merging as big a rebuilds as we are
+currently.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220487
-base-commit: bf7ad8aa57dbad64a1cb2cb7462c8d364f9f867b
+ maintainers/scripts/haskell/hydra-report.hs | 4 +++-
+ pkgs/top-level/release-haskell.nix          | 2 +-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/maintainers/scripts/haskell/hydra-report.hs b/maintainers/scripts/haskell/hydra-report.hs
+index 27b3d3c43a8a..2cbeedeaf7a5 100755
+--- a/maintainers/scripts/haskell/hydra-report.hs
++++ b/maintainers/scripts/haskell/hydra-report.hs
+@@ -328,6 +328,7 @@ platformIcon (Platform x) = case x of
+    "x86_64-linux" -> ":penguin:"
+    "aarch64-linux" -> ":iphone:"
+    "x86_64-darwin" -> ":apple:"
++   "aarch64-darwin" -> ":green_apple:"
+    _ -> x
+ 
+ data BuildResult = BuildResult {state :: BuildState, id :: Int} deriving (Show, Eq, Ord)
+@@ -488,7 +489,8 @@ printBuildSummary eval@Eval{id} fetchTime summary topBrokenRdeps =
+          if' (isNothing maintainedJob) "No `maintained` job found." <>
+          if' (Unfinished > maybe Success worstState mergeableJob) "`mergeable` jobset failed." <>
+          if' (outstandingJobs (Platform "x86_64-linux") > 100) "Too many outstanding jobs on x86_64-linux." <>
+-         if' (outstandingJobs (Platform "aarch64-linux") > 100) "Too many outstanding jobs on aarch64-linux."
++         if' (outstandingJobs (Platform "aarch64-linux") > 100) "Too many outstanding jobs on aarch64-linux." <>
++         if' (outstandingJobs (Platform "aarch64-darwin") > 100) "Too many outstanding jobs on aarch64-darwin."
+       if' p e = if p then [e] else mempty
+       outstandingJobs platform | Table m <- numSummary = Map.findWithDefault 0 (platform, Unfinished) m
+       maintainedJob = Map.lookup "maintained" summary
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 2267860af220..c9be9cc46006 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -9,7 +9,7 @@
+ 
+   $ hydra-eval-jobs -I . pkgs/top-level/release-haskell.nix
+ */
+-{ supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" ] }:
++{ supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ] }:
+ 
+ let
+ 
