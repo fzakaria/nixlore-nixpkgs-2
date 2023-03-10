@@ -1,27 +1,29 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "natecraddock" <natecraddock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] displaycal: init at 3.9.10
-Date: Sun, 05 Mar 2023 18:10:14 +0000
-Message-ID: <187303.rc1125709979@nixpkgs.nixlore.dev>
-In-Reply-To: <187303.rc1125683617@nixpkgs.nixlore.dev>
-References: <187303@nixpkgs.nixlore.dev> <187303.rc1125683617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zf: init at 0.7.0
+Date: Fri, 10 Mar 2023 03:48:10 +0000
+Message-ID: <187403.rc1131919390@nixpkgs.nixlore.dev>
+In-Reply-To: <187403.rc1002463949@nixpkgs.nixlore.dev>
+References: <187403@nixpkgs.nixlore.dev> <187403.rc1002463949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187303#discussion_r1125709979
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187403#discussion_r1131919390
+X-GitHub-Login: natecraddock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/displaycal/default.nix b/pkgs/applications/graphics/displaycal/default.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/tools/misc/zf/default.nix b/pkgs/tools/misc/zf/default.nix
+> @@ -0,0 +1,36 @@
 > [...]
+> +    sha256 = "sha256-df7fK3aYoMP4x0XWscYb9xrHl0tl8L9GcgCDQ6lTTnc=";
 > +  };
 > +
-> +  nativeBuildInputs = [
-> +    wrapGAppsHook
-> +    gtk3
-> +  ];
+> +  buildInputs = [ zig ];
 > +
-> +  propagatedBuildInputs = with python3.pkgs; [
+> +  buildPhase = ''
+> +    export HOME="$(mktemp -d)"
+> +    zig build -Drelease-fast=true
 
-Alright, narrowed it down to something else. Really looked like this was the cause though oddly. Yay intransparent error messages?
+I was curious and looked into this more: https://github.com/natecraddock/zf/issues/30
+
+It looks like the performance difference between release safe and release fast is negligible. I'll let y'all decide which to use though.
