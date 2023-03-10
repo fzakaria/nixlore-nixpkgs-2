@@ -1,20 +1,27 @@
-From: "software-artificer" <software-artificer@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mdadm is unconditionally installed, even when the boot.initrd.services.swraid.enable is set to false
-Date: Fri, 10 Mar 2023 01:15:54 +0000
-Message-ID: <215642.c1463064114@nixpkgs.nixlore.dev>
-In-Reply-To: <215642@nixpkgs.nixlore.dev>
-References: <215642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geogram: init at 1.8.3
+Date: Fri, 10 Mar 2023 10:30:51 +0000
+Message-ID: <215728.rc1132207073@nixpkgs.nixlore.dev>
+In-Reply-To: <215728.patch.50c361e06484@nixpkgs.nixlore.dev>
+References: <215728@nixpkgs.nixlore.dev> <215728.patch.50c361e06484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215642#issuecomment-1463064114
-X-GitHub-Login: software-artificer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215728#discussion_r1132207073
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been looking into this a bit more and testing a few things and I think there are two things that can be practically done in order to avoid breaking changes:
+> diff --git a/pkgs/development/libraries/geogram/default.nix b/pkgs/development/libraries/geogram/default.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +    hash = "sha256-vJtbDDjt2t/6TH0k3i287yGZRd1+qbw20F8D8CFgb3c=";
+> +  };
+> +in
+> +stdenv.mkDerivation rec {
+> +  pname = "geogram";
+> +  version = "1.8.3";
+> +
+> +  src = fetchurl {
 
-- either we make `boot.initrd.services.swraid.enable` set to true by default and add the `mkIf` as I proposed above;
-- or we create a new flag `boot.initrd.services.swraid.disable` which can conflict with `enable` and get rid of these packages from the system package set.
-
-What do you think @dasJ @Majiir?
+is there a reason you did not use `fetchFromGitHub` here?
