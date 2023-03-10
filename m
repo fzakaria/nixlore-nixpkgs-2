@@ -1,39 +1,72 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fatcat: init at 1.1.1
-Date: Fri, 10 Mar 2023 12:43:03 +0000
-Message-ID: <220480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fatcat: init at 1.1.1
+Date: Fri, 10 Mar 2023 12:43:04 +0000
+Message-ID: <220480.patch.42657b37b8bb@nixpkgs.nixlore.dev>
+In-Reply-To: <220480@nixpkgs.nixlore.dev>
+References: <220480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220480/commits/42657b37b8bb8624f6ff728cd6cb647ebae58912
 X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Adds this handy tool.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220480
-base-commit: f7ba6228388ca29d78e7322ab21ff51368294a9d
+ pkgs/development/tools/fatcat/default.nix | 33 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/tools/fatcat/default.nix
+
+diff --git a/pkgs/development/tools/fatcat/default.nix b/pkgs/development/tools/fatcat/default.nix
+new file mode 100644
+index 000000000000..d5caaea08a4b
+--- /dev/null
++++ b/pkgs/development/tools/fatcat/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, gitUpdater
++}:
++
++stdenv.mkDerivation rec {
++  pname = "fatcat";
++  version = "1.1.1";
++
++  src = fetchFromGitHub {
++    owner = "Gregwar";
++    repo = "fatcat";
++    rev = "v${version}";
++    hash = "sha256-/iGNVP7Bz/UZAR+dFxAKMKM9jm07h0x0F3VGpdxlHdk=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "v";
++  };
++
++  meta = with lib; {
++    description = "FAT filesystems explore, extract, repair, and forensic tool";
++    homepage = "https://github.com/Gregwar/fatcat";
++    license = licenses.mit;
++    maintainers = with maintainers; [ cynerd ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 75f7c262c4da..2bacdd1d2aff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18800,6 +18800,8 @@ with pkgs;
+ 
+   fastgron = callPackage ../development/tools/fastgron { };
+ 
++  fatcat = callPackage ../development/tools/fatcat { };
++
+   findbugs = callPackage ../development/tools/analysis/findbugs { };
+ 
+   findnewest = callPackage ../development/tools/misc/findnewest { };
