@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] geekbench{4,5}: use autoPatchelfHook and do not hardcode CUDA lib, geekbench6: init at 6.0.1
-Date: Sat, 11 Mar 2023 09:34:39 +0000
-Message-ID: <220554.rc1133060048@nixpkgs.nixlore.dev>
+Date: Sat, 11 Mar 2023 09:36:21 +0000
+Message-ID: <220554.rc1133060213@nixpkgs.nixlore.dev>
 In-Reply-To: <220554.rc1133047410@nixpkgs.nixlore.dev>
 References: <220554@nixpkgs.nixlore.dev> <220554.rc1133047410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220554#discussion_r1133060048
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220554#discussion_r1133060213
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      wrapProgram $out/bin/$f \
 > +        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ ocl-icd vulkan-loader ]}:/run/opengl-driver/lib"
 
-I tried it before but it interact badly with `wrapProgram`.
+It should work if invoked before wrapProgram.
