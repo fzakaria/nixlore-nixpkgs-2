@@ -1,37 +1,17 @@
 From: "Trundle" <Trundle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pulumi: 3.56.0 -> 3.57.1
-Date: Sat, 11 Mar 2023 18:00:45 +0000
-Message-ID: <220661.c1464966471@nixpkgs.nixlore.dev>
+Date: Sat, 11 Mar 2023 18:01:12 +0000
+Message-ID: <220661.r1335917213@nixpkgs.nixlore.dev>
 In-Reply-To: <220661@nixpkgs.nixlore.dev>
 References: <220661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220661#issuecomment-1464966471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220661#pullrequestreview-1335917213
 X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220661` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  19 packages built:
-
-- pulumi
-- pulumiPackages.pulumi-language-nodejs
-- pulumiPackages.pulumi-language-python
-- python310Packages.pulumi
-- python310Packages.pulumi-aws
-- python310Packages.pulumi-aws-native
-- python310Packages.pulumi-aws-native.dist
-- python310Packages.pulumi-aws.dist
-- python310Packages.pulumi-azure-native
-- python310Packages.pulumi-azure-native.dist
-- python310Packages.pulumi-command
-- python310Packages.pulumi-command.dist
-- python310Packages.pulumi-random
-- python310Packages.pulumi-random.dist
-- python310Packages.pulumi.dist
-- python311Packages.pulumi
-- python311Packages.pulumi-aws
-- python311Packages.pulumi-aws.dist
-- python311Packages.pulumi.dist
+Reviewed-by: Trundle <Trundle@users.noreply.github.com>
