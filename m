@@ -1,20 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpxsee:_11.12_=E2=86=92_12.2?=
-Date: Sat, 11 Mar 2023 09:34:11 +0000
-Message-ID: <220628.c1464871335@nixpkgs.nixlore.dev>
-In-Reply-To: <220628@nixpkgs.nixlore.dev>
-References: <220628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ffmpeg-avdevice: add missing AVFoundation library on macOS
+Date: Sat, 11 Mar 2023 09:45:40 +0000
+Message-ID: <220603.r1335845508@nixpkgs.nixlore.dev>
+In-Reply-To: <220603@nixpkgs.nixlore.dev>
+References: <220603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220628#issuecomment-1464871335
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220603#pullrequestreview-1335845508
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220628` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- gpxsee
-- gpxsee-qt6
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
