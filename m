@@ -1,13 +1,13 @@
-From: "camillemndn" <camillemndn@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] firefoxpwa: init at 2.7.3
-Date: Sat, 11 Mar 2023 22:19:44 +0000
-Message-ID: <215905.rc1133154737@nixpkgs.nixlore.dev>
+Date: Sat, 11 Mar 2023 22:29:20 +0000
+Message-ID: <215905.rc1133155603@nixpkgs.nixlore.dev>
 In-Reply-To: <215905.rc1130345107@nixpkgs.nixlore.dev>
 References: <215905@nixpkgs.nixlore.dev> <215905.rc1130345107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215905#discussion_r1133154737
-X-GitHub-Login: camillemndn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215905#discussion_r1133155603
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >            ++ lib.optional (cfg.enablePlasmaBrowserIntegration or false) plasma5Packages.plasma-browser-integration
 > +          ++ lib.optional (cfg.enableFirefoxPwa or false) firefoxpwa.unwrapped
 
-Ok, I removed everything and reinstalled (now the runtime installs automatically) and it seemed that it comes from a conflict between 2 profiles about those two config files I mentioned. Can you reproduce those two files being read-only after having launched a PWA for the first time? Thank you!
+yep it seem that sometimes those files are oput read only for some reason.
