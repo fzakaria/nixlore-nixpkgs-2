@@ -1,16 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 6.9.3 -> 6.9.4
-Date: Sat, 11 Mar 2023 11:21:35 +0000
-Message-ID: <217676.c1464889824@nixpkgs.nixlore.dev>
-In-Reply-To: <217676@nixpkgs.nixlore.dev>
-References: <217676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/gitea: add nginx configuration
+Date: Sat, 11 Mar 2023 19:28:02 +0000
+Message-ID: <218020.rc1133137299@nixpkgs.nixlore.dev>
+In-Reply-To: <218020.patch.f39ed76034fc@nixpkgs.nixlore.dev>
+References: <218020@nixpkgs.nixlore.dev> <218020.patch.f39ed76034fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217676#issuecomment-1464889824
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#discussion_r1133137299
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #220646
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -242,7 +250,8 @@ in
+>  
+>        enableUnixSocket = mkOption {
+>          type = types.bool;
+> -        default = false;
+> +        default = if cfg.configureNginx then true else false;
+
+What's wrong with `default = cfg.configureNginx` here?
