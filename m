@@ -1,40 +1,22 @@
-From: "Colin" <colin@uninsane.org>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librsvg: move `vala` to `buildInputs` to fix cross compilation
-Date: Sat, 11 Mar 2023 00:52:41 +0000
-Message-ID: <220583.patch.5c99f564daf3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsvg: move `vala` to `buildInputs` to fix cross compilation
+Date: Sat, 11 Mar 2023 01:20:48 +0000
+Message-ID: <220583.c1464741070@nixpkgs.nixlore.dev>
 In-Reply-To: <220583@nixpkgs.nixlore.dev>
 References: <220583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220583/commits/5c99f564daf375edb6521b1eef3adc001059d7d6
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220583#issuecomment-1464741070
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in #220499 the vala feature was enabled on cross-compiled builds.
-before this, cross-compiled builds didn't use vala, hiding the error.
----
- pkgs/development/libraries/librsvg/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This doesn't fix cross
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index 6dbe9055db98..c746a0052f62 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -60,7 +60,6 @@ stdenv.mkDerivation rec {
-     rustc
-     cargo-auditable-cargo-wrapper
-     python3Packages.docutils
--    vala
-     rustPlatform.cargoSetupHook
-   ] ++ lib.optionals withIntrospection [
-     gobject-introspection
-@@ -72,6 +71,7 @@ stdenv.mkDerivation rec {
-     bzip2
-     pango
-     libintl
-+    vala
-   ] ++ lib.optionals stdenv.isDarwin [
-     ApplicationServices
-     Foundation
+```
+/nix/store/5ynbf6wszmggr0abwifdagrixgnya5vy-bash-5.2-p15/bin/bash: line 1: /nix/store/5r8pw7ib86ykqczan5xcp0g3y07fa1xi-vala-aarch64-unknown-linux-gnu-0.56.3/bin/vapigen-0.56: cannot execute binary file: Exec format error
+```
+
+And seems like I already fixed this issue 3 weeks ago but it isn't in master yet :D https://github.com/NixOS/nixpkgs/pull/215715/files#diff-c58fd8834e060fbd99d858f9aabfc647884ad80a8afba0b99fb5b9f1b0a0aad1
+So please revert my change to this file so there won't be a merge conflict and the cross build won't be broken until staging is merged to master
