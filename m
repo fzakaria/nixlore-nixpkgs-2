@@ -1,35 +1,35 @@
-From: "eriedaberrie" <eriedaberrie@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-utils: allow xdg-open access to mimeopen
-Date: Sat, 11 Mar 2023 21:40:19 +0000
-Message-ID: <220742.patch.30b2770a5405@nixpkgs.nixlore.dev>
-In-Reply-To: <220742@nixpkgs.nixlore.dev>
-References: <220742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libxcrypt: Build only with strong hashes
+Date: Sat, 11 Mar 2023 21:46:42 +0000
+Message-ID: <220557.rc1133151743@nixpkgs.nixlore.dev>
+In-Reply-To: <220557.patch.0d7cd6665206@nixpkgs.nixlore.dev>
+References: <220557@nixpkgs.nixlore.dev> <220557.patch.0d7cd6665206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220742/commits/30b2770a5405477e4142140dc2f4510ebb54c147
-X-GitHub-Login: eriedaberrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220557#discussion_r1133151743
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prevent xdg-open from silently failing to call mimeopen and falling back to
-the browser whenever the mimetype doesn't have an explicitly set default
-application.
----
- pkgs/tools/X11/xdg-utils/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+> @@ -716,7 +716,8 @@ in {
+>          let
+>            sep = "\\$";
+>            base64 = "[a-zA-Z0-9./]+";
+> -          id = "[a-z0-9-]+";
+> +          # must match the labels of hashes enabled in libxcrypt
+> +          id = "(y|gy|7|2b|2y|2a|6)";
 
-diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
-index 53a43dde3030..dd76e7f887b2 100644
---- a/pkgs/tools/X11/xdg-utils/default.nix
-+++ b/pkgs/tools/X11/xdg-utils/default.nix
-@@ -58,7 +58,8 @@ stdenv.mkDerivation rec {
- 
-     substituteInPlace $out/bin/xdg-open \
-       --replace "/usr/bin/printf" "${coreutils}/bin/printf" \
--      --replace "gdbus" "${glib}/bin/gdbus"
-+      --replace "gdbus" "${glib}/bin/gdbus" \
-+      --replace "mimeopen" "${perlPackages.FileMimeInfo}/bin/mimeopen"
- 
-     substituteInPlace $out/bin/xdg-mime \
-       --replace "/usr/bin/file" "${file}/bin/file"
+```
+#name          h_prefix  nrbytes  flags
+yescrypt       $y$       16       STRONG,DEFAULT,ALT,DEBIAN,FEDORA
+gost_yescrypt  $gy$      16       STRONG,ALT
+scrypt         $7$       16       STRONG
+bcrypt         $2b$      16       STRONG,DEFAULT,ALT,FREEBSD,NETBSD,OPENBSD,OWL,SOLARIS,SUSE
+bcrypt_y       $2y$      16       STRONG,ALT,OWL,SUSE
+bcrypt_a       $2a$      16       STRONG,ALT,FREEBSD,NETBSD,OPENBSD,OWL,SOLARIS,SUSE
+sha512crypt    $6$       15       STRONG,DEFAULT,GLIBC,FREEBSD,SOLARIS
+```
+
+https://github.com/besser82/libxcrypt/blob/v4.4.33/lib/hashes.conf#L41
