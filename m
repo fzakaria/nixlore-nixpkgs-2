@@ -1,40 +1,41 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud-client: 3.7.3 -> 3.7.4
-Date: Sat, 11 Mar 2023 00:10:16 +0000
-Message-ID: <220578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud-client: 3.7.3 -> 3.7.4
+Date: Sat, 11 Mar 2023 00:10:17 +0000
+Message-ID: <220578.patch.000b5484bd6b@nixpkgs.nixlore.dev>
+In-Reply-To: <220578@nixpkgs.nixlore.dev>
+References: <220578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220578/commits/000b5484bd6b812cad5a904fe6d1ff86db313f98
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/nextcloud/desktop/compare/v3.7.3...v3.7.4
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220578
-base-commit: 0af84dc3af38e385fb28ebe16e572087a374e0e7
+ pkgs/applications/networking/nextcloud-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
+index 6355f2418b66..f121847e9aab 100644
+--- a/pkgs/applications/networking/nextcloud-client/default.nix
++++ b/pkgs/applications/networking/nextcloud-client/default.nix
+@@ -26,7 +26,7 @@
+ 
+ mkDerivation rec {
+   pname = "nextcloud-client";
+-  version = "3.7.3";
++  version = "3.7.4";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -34,7 +34,7 @@ mkDerivation rec {
+     owner = "nextcloud";
+     repo = "desktop";
+     rev = "v${version}";
+-    sha256 = "sha256-SzQdT2BJ0iIMTScJ7ft47oKd+na5MlOx5xRB1SQ7CBc=";
++    sha256 = "sha256-K9P9avZdW+QR+K+GSp4kqWVZX5J7mHpu4gyuR4smmcU=";
+   };
+ 
+   patches = [
