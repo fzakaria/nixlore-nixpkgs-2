@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dkimpy: 1.1.0 -> 1.1.1
-Date: Sat, 11 Mar 2023 20:41:13 +0000
-Message-ID: <220605.merged.1678567273@nixpkgs.nixlore.dev>
-In-Reply-To: <220605@nixpkgs.nixlore.dev>
-References: <220605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "tree-wide: add git revisions to alpine git urls"
+Date: Sat, 11 Mar 2023 20:42:12 +0000
+Message-ID: <220725.closed.1678567332@nixpkgs.nixlore.dev>
+In-Reply-To: <220725@nixpkgs.nixlore.dev>
+References: <220725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220605
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220725
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d23a200576a4108d72887c02d90c22e37aedc44.
+Closed without merging.
