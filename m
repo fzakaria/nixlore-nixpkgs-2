@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vikunja-api: 0.20.2 -> 0.20.3; vikunja-frontend: 0.20.3 -> 0.20.4
-Date: Sat, 11 Mar 2023 22:04:23 +0000
-Message-ID: <220498.merged.1678572263@nixpkgs.nixlore.dev>
-In-Reply-To: <220498@nixpkgs.nixlore.dev>
-References: <220498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git.libcxx: use clang from git instead of the stdenv's compiler
+Date: Sat, 11 Mar 2023 22:44:31 +0000
+Message-ID: <220527.merged.1678574671@nixpkgs.nixlore.dev>
+In-Reply-To: <220527@nixpkgs.nixlore.dev>
+References: <220527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220498
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220527
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 518496b87f49f6923add1e5c993d34c407aba5ac.
+Merged into staging as 4ffa52ebdf80bb217929ab94148a8021d58cb4fa.
