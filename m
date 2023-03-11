@@ -1,31 +1,24 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-runner: fix hash
-Date: Sat, 11 Mar 2023 19:07:58 +0000
-Message-ID: <220716.patch.d4a0e2f8dcfd@nixpkgs.nixlore.dev>
-In-Reply-To: <220716@nixpkgs.nixlore.dev>
-References: <220716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zxing-cpp: 1.4.0 -> 2.1.0
+Date: Sat, 11 Mar 2023 19:11:06 +0000
+Message-ID: <220579.r1335924135@nixpkgs.nixlore.dev>
+In-Reply-To: <220579@nixpkgs.nixlore.dev>
+References: <220579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220716/commits/d4a0e2f8dcfd40bb8c88305c3514dda36820e257
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220579#pullrequestreview-1335924135
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/github-runner/default.nix      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-index 8c4e52b22bb0..36931247d129 100644
---- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-@@ -21,7 +21,7 @@ buildDotnetModule rec {
-     owner = "actions";
-     repo = "runner";
-     rev = "v${version}";
--    hash = "sha256-bzCa3OI8/pE8K9U38RN0xWbLkjJPA4mUlsrbH1etpG4=";
-+    hash = "sha256-gGIYlYM4Rf7Ils2rThsQHWIkLDt5Htg4NDuJhxvl1rU=";
-     # Required to obtain HEAD's Git commit hash
-     leaveDotGit = true;
-   };
+Can you check if you can build `gst-plugins-bad-1.20.3` with it? For me it fails due to unconditional `c++17` use:
+
+```
+/nix/store/w7y570ccfadwrbpfrpj2mypl6q02bg79-zxing-cpp-2.0.0/include/ZXing/BarcodeFormat.h:59:44: error: 'string_view' is not a member of 'std'
+   59 | BarcodeFormat BarcodeFormatFromString(std::string_view str);
+      |                                            ^~~~~~~~~~~
+/nix/store/w7y570ccfadwrbpfrpj2mypl6q02bg79-zxing-cpp-2.0.0/include/ZXing/BarcodeFormat.h:59:44: note: 'std::string_view' is only available from C++17 onwards
+```
