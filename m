@@ -1,15 +1,18 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polar-bookshelf1: init at 1.100.14
-Date: Sat, 11 Mar 2023 16:38:05 +0000
-Message-ID: <220665.r1335906373@nixpkgs.nixlore.dev>
-In-Reply-To: <220665@nixpkgs.nixlore.dev>
-References: <220665@nixpkgs.nixlore.dev>
+Subject: libreoffice: no longer shows up in Gnome applications drawer
+Date: Sat, 11 Mar 2023 16:43:35 +0000
+Message-ID: <220693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220665#pullrequestreview-1335906373
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220693
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Since https://github.com/NixOS/nixpkgs/pull/219166 , the LibreOffice applications no longer show up in the Gnome application drawer.
+
+The `share/applications/*.desktop` do seem to be part of the derivation output, though they refer to a `libreoffice7.3` executable which AFAICS does not exist. Before https://github.com/NixOS/nixpkgs/pull/219166 these desktop files pointed to a `libreoffice` executable, which used to be a symlink to `soffice`, but which also disappeared.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/220693
