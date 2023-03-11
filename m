@@ -1,17 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dunst: 1.9.0 -> 1.9.1
-Date: Sat, 11 Mar 2023 19:28:34 +0000
-Message-ID: <220575.r1335925675@nixpkgs.nixlore.dev>
-In-Reply-To: <220575@nixpkgs.nixlore.dev>
-References: <220575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kluctl: 2.19.2 -> 2.19.3
+Date: Sat, 11 Mar 2023 19:34:37 +0000
+Message-ID: <220675.c1464994105@nixpkgs.nixlore.dev>
+In-Reply-To: <220675@nixpkgs.nixlore.dev>
+References: <220675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220575#pullrequestreview-1335925675
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220675#issuecomment-1464994105
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 220675` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+  1 package built:
+
+- kluctl
