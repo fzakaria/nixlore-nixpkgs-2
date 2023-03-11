@@ -1,15 +1,17 @@
-From: "9ary" <9ary@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] helvum: 0.3.4 -> 0.4.0
-Date: Fri, 10 Mar 2023 10:28:58 +0000
-Message-ID: <216316.c1463597132@nixpkgs.nixlore.dev>
-In-Reply-To: <216316@nixpkgs.nixlore.dev>
-References: <216316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psql2csv: init at 0.12
+Date: Sat, 11 Mar 2023 10:18:13 +0000
+Message-ID: <216502.c1464878844@nixpkgs.nixlore.dev>
+In-Reply-To: <216502@nixpkgs.nixlore.dev>
+References: <216502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216316#issuecomment-1463597132
-X-GitHub-Login: 9ary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216502#issuecomment-1464878844
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fine by me either way as long as it builds. I've been using qpwgraph in the meantime.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1926
