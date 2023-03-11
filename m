@@ -1,126 +1,82 @@
 From: "Luis Chavarriaga" <luischa123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] address code review
-Date: Sat, 11 Mar 2023 06:50:21 +0000
-Message-ID: <220616.patch.daaec93c08fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] add new build definition
+Date: Sat, 11 Mar 2023 06:50:22 +0000
+Message-ID: <220616.patch.dcce93bcfe4f@nixpkgs.nixlore.dev>
 In-Reply-To: <220616@nixpkgs.nixlore.dev>
 References: <220616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220616/commits/daaec93c08fd98a0dbc5a8cec49ee07f3f69fc60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220616/commits/dcce93bcfe4fef7b626a5fc34cc2d20b29cf3b1a
 X-GitHub-Login: LuisChDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/nordvpn.nix | 21 +++++++------------
- .../networking/nordvpn/default.nix            | 17 ++++++++-------
- 2 files changed, 17 insertions(+), 21 deletions(-)
+ .../applications/networking/nordvpn/build.nix | 44 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/applications/networking/nordvpn/build.nix
 
-diff --git a/nixos/modules/services/networking/nordvpn.nix b/nixos/modules/services/networking/nordvpn.nix
-index 67062086be94..6820ab5d10c5 100644
---- a/nixos/modules/services/networking/nordvpn.nix
-+++ b/nixos/modules/services/networking/nordvpn.nix
-@@ -15,12 +15,19 @@ with lib; {
-   config = mkIf config.services.nordvpn.enable {
-     environment.systemPackages = [ pkgs.nordvpn ];
+diff --git a/pkgs/applications/networking/nordvpn/build.nix b/pkgs/applications/networking/nordvpn/build.nix
+new file mode 100644
+index 000000000000..22a337ab26a2
+--- /dev/null
++++ b/pkgs/applications/networking/nordvpn/build.nix
+@@ -0,0 +1,44 @@
++{ lib, stdenv, fetchFromGitHub, buildGoModule, pkg-config, libxml2, iptables, iproute2 }:
++
++buildGoModule rec {
++  pname = "nordvpn";
++  version = "3.16.8";
++  versionHash = "sha256-6gi9zEW3cfEWqavX5ZtVuAxhZQSEAGPY3WhByrPQ3Bw=";
++
++  proxyVendor = true;
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    libxml2.dev
++    iptables
++    iproute2
++  ];
++
++  ldflags = [
++    "-X main.Version=${version}"
++    "-X main.Salt=${"abc123"}"
++    "-X main.Environment=${"prod"}"
++    "-X main.Hash=${versionHash}"
++  ];
++
++  CGO_CFLAGS = [ "-g" "-O2" "-D_FORTIFY_SOURCE=2" ];
++  CGO_LDFLAGS = [ "-Wl,-z,relro,-z,now" ];
++
++  src = fetchFromGitHub {
++    owner = "NordSecurity";
++    repo = "nordvpn-linux";
++    rev = version;
++    sha256 = versionHash;
++  };
++
++  vendorHash = "sha256-/5n5iQtEqi6Y6enjd63D5MkZucHeXgzuv4Qpj8FWYIo=";
++
++  meta = with lib; {
++    description = "CLI client for NordVPN";
++    homepage = "https://nordvpn.com";
++    license = lib.licenses.gpl3;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 97565b772e6f..7a99eba3e5fe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -544,6 +544,7 @@ with pkgs;
+   expressvpn = callPackage ../applications/networking/expressvpn { };
  
--    users.groups.nordvpn = {};
-+    users.groups.nordvpn = { };
-     systemd = {
-       services.nordvpn = {
-         description = "NordVPN daemon.";
-         serviceConfig = {
-           ExecStart = "${pkgs.nordvpn}/bin/nordvpnd";
-+          ExecStartPre = ''
-+            ${pkgs.bash}/bin/bash -c '\
-+              mkdir -m 700 -p /var/lib/nordvpn; \
-+              if [ -z "$(ls -A /var/lib/nordvpn)" ]; then \
-+                cp -r ${pkgs.nordvpn}/var/lib/nordvpn/* /var/lib/nordvpn; \
-+              fi'
-+          '';
-           NonBlocking = true;
-           KillMode = "process";
-           Restart = "on-failure";
-@@ -33,18 +40,6 @@ with lib; {
-         after = [ "network-online.target" ];
-         wants = [ "network-online.target" ];
-       };
--
--      tmpfiles.rules = [
--        "d /run/nordvpn 0770 root nordvpn"
--      ];
-     };
--
--    system.activationScripts.nordvpn = ''
--      mkdir -p /run/nordvpn
--      mkdir -m 700 -p /var/lib/nordvpn
--      if [ -z "$(ls -A /var/lib/nordvpn)" ]; then
--        cp -r ${pkgs.nordvpn}/var/lib/nordvpn/* /var/lib/nordvpn
--      fi
--    '';
-   };
- }
-diff --git a/pkgs/applications/networking/nordvpn/default.nix b/pkgs/applications/networking/nordvpn/default.nix
-index a59965b92923..5d64e643b328 100644
---- a/pkgs/applications/networking/nordvpn/default.nix
-+++ b/pkgs/applications/networking/nordvpn/default.nix
-@@ -1,9 +1,9 @@
--{ autoPatchelfHook, buildFHSUserEnv, dpkg, fetchurl, lib, stdenv, sysctl
-+{ autoPatchelfHook, buildFHSEnvChroot, dpkg, fetchurl, lib, stdenv, sysctl
- , iptables, iproute2, procps, cacert, libxml2, libidn2, zlib, wireguard-tools }:
+   nordvpn = callPackage ../applications/networking/nordvpn { };
++  nordvpn-build = callPackage ../applications/networking/nordvpn/build.nix { };
  
- let
-   pname = "nordvpn";
--  version = "3.15.5";
-+  version = "3.16.2";
+   figma-agent = callPackage ../applications/graphics/figma-agent { };
  
-   nordVPNBase = stdenv.mkDerivation {
-     inherit pname version;
-@@ -11,7 +11,7 @@ let
-     src = fetchurl {
-       url =
-         "https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/nordvpn_${version}_amd64.deb";
--      hash = "sha256-7IvtpWiwVFaOc9/2NzG9mAGaWAeBZXNPdqCumdslawI=";
-+      hash = "sha256-6aAslJ2xwj+khF6HOMtkF0iclrUzhBV64xrHgs5Nc2s=";
-     };
- 
-     buildInputs = [ libxml2 libidn2 ];
-@@ -22,20 +22,21 @@ let
- 
-     unpackPhase = ''
-       runHook preUnpack
--      dpkg --fsys-tarfile $src | tar --extract
-+      dpkg --extract $src .
-       runHook postUnpack
-     '';
- 
-     installPhase = ''
-       runHook preInstall
--      mv usr/ $out/
-+      mkdir -p $out
-+      mv usr/* $out/
-       mv var/ $out/
-       mv etc/ $out/
-       runHook postInstall
-     '';
-   };
- 
--  nordVPNfhs = buildFHSUserEnv {
-+  nordVPNfhs = buildFHSEnvChroot {
-     name = "nordvpnd";
-     runScript = "nordvpnd";
- 
-@@ -64,10 +65,10 @@ in stdenv.mkDerivation {
- 
-   installPhase = ''
-     runHook preInstall
--    mkdir -p $out/bin $out/share $out/lib/systemd/system
-+    mkdir -p $out/bin $out/share
-     ln -s ${nordVPNBase}/bin/nordvpn $out/bin
-     ln -s ${nordVPNfhs}/bin/nordvpnd $out/bin
--    ln -s ${nordVPNBase}/share/{bash-completion,doc,man} $out/share/
-+    ln -s ${nordVPNBase}/share/* $out/share/
-     ln -s ${nordVPNBase}/var $out/
-     runHook postInstall
-   '';
