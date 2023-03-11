@@ -1,29 +1,23 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hase: init at unstable-2020-10-06
-Date: Sat, 11 Mar 2023 20:40:54 +0000
-Message-ID: <220664.rc1133145217@nixpkgs.nixlore.dev>
-In-Reply-To: <220664.rc1133116686@nixpkgs.nixlore.dev>
-References: <220664@nixpkgs.nixlore.dev> <220664.rc1133116686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: Fix invalid desktop files
+Date: Sat, 11 Mar 2023 20:41:05 +0000
+Message-ID: <220694.c1465012281@nixpkgs.nixlore.dev>
+In-Reply-To: <220694@nixpkgs.nixlore.dev>
+References: <220694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220664#discussion_r1133145217
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220694#issuecomment-1465012281
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/hase/default.nix b/pkgs/games/hase/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Hase is an open source gravity based artillery shooter. It is similar to Worms, Hedgewars or artillery, but the gravity force and direction depends on the mass nearby. It is optimized for mobile game consoles like the GP2X, Open Pandora or GCW Zero";
-> +    homepage = "http://ziz.gp2x.de/hase/";
-> +    license = licenses.gpl3;
-> +    maintainers = with maintainers; [ colinsane ];
-> +    platforms = platforms.linux;
+Aish, thanks for the fix!
 
-for the license (gpl3 -> gpl3Plus): i was going off <https://github.com/theZiz/hase/blob/master/LICENSE>.
+> @doronbehar this should have been moved to the wrapper instead of removed, right?
 
-it doesn't make any mention of gpl3Only v.s. gpl3Plus, and i'm not knowledgeable enough to know which one is appropriate. i'll apply this suggestion though -- i guess when a GPL3 license doesn't explicitly say otherwise, GPL3+ is assumed?
+I'm not sure the wrapper is the right place for this change, as the wrapper currently uses symlinks, and to change these lines in the `.desktop` files you'd have to be a bit more sophisticated in the wrapper and copy the files instead of symlinking.
+
+In general we can rethink how much we want to do in the wrapper and how much in the unwrapped `postInstall`. I think that changes such as this and the rest that is done in the current `postInstall` we can all agree that no matter how you wrap your libreoffice, you will want these fixups to upstream's default `installPhase`. Hence I approve this PR.
+
+Sorry for missing this `substituteInPlace` loop, I think I got the impression that it's not needed anymore, not sure why..
