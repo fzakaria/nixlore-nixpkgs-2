@@ -1,23 +1,17 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/gitea: add nginx configuration
-Date: Sat, 11 Mar 2023 19:46:24 +0000
-Message-ID: <218020.rc1133139181@nixpkgs.nixlore.dev>
-In-Reply-To: <218020.rc1133137299@nixpkgs.nixlore.dev>
-References: <218020@nixpkgs.nixlore.dev> <218020.rc1133137299@nixpkgs.nixlore.dev>
+Date: Sat, 11 Mar 2023 19:47:50 +0000
+Message-ID: <218020.c1464997714@nixpkgs.nixlore.dev>
+In-Reply-To: <218020@nixpkgs.nixlore.dev>
+References: <218020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#discussion_r1133139181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#issuecomment-1464997714
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -242,7 +250,8 @@ in
->  
->        enableUnixSocket = mkOption {
->          type = types.bool;
-> -        default = false;
-> +        default = if cfg.configureNginx then true else false;
+> Just two minor things. I guess it'd be nice to extend the VM test to check if e.g. avatars are served correctly, but other than that it looks good to me, thanks 👍
 
-Fixed!
+Tested on a test virtual machine, no problems with avatars
