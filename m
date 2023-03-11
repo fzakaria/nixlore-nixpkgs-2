@@ -1,37 +1,20 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradle: 7.6 -> 7.6.1
-Date: Sat, 11 Mar 2023 11:37:03 +0000
-Message-ID: <220649.patch.30e9f0b97b21@nixpkgs.nixlore.dev>
-In-Reply-To: <220649@nixpkgs.nixlore.dev>
-References: <220649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] netbird: 0.14.2 -> 0.14.4
+Date: Sat, 11 Mar 2023 11:37:33 +0000
+Message-ID: <220650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220649/commits/30e9f0b97b2147e5478b33787457ee5c22b175da
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220650
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-26053.
+Bot-based backport to `release-22.11`, triggered by a label in #220612.
 
-https://docs.gradle.org/7.6.1/release-notes.html
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- pkgs/development/tools/build-managers/gradle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-index 5f92214d404d..9af80afd1111 100644
---- a/pkgs/development/tools/build-managers/gradle/default.nix
-+++ b/pkgs/development/tools/build-managers/gradle/default.nix
-@@ -127,9 +127,9 @@ rec {
-   # https://docs.gradle.org/current/userguide/compatibility.html
- 
-   gradle_7 = gen {
--    version = "7.6";
-+    version = "7.6.1";
-     nativeVersion = "0.22-milestone-24";
--    sha256 = "0jwycvzv8a5v2bhg5d8zccr2csr3sf9y5mrr9d2ap44p09a8r9kv";
-+    sha256 = "11qz1xjfihnlvsblqqnd49kmvjq86pzqcylj6k1zdvxl4dd60iv1";
-     defaultJava = jdk17;
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/220650
+base-commit: 5eb98948b66de29f899c7fe27ae112a47964baf8
