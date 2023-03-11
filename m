@@ -1,23 +1,21 @@
-From: "lasers" <lasers@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sm64ex-coop: 0.pre+date=2022-08-05 -> unstable-2023-02-22
-Date: Sat, 11 Mar 2023 08:56:37 +0000
-Message-ID: <220553.rc1133056010@nixpkgs.nixlore.dev>
-In-Reply-To: <220553.rc1133047606@nixpkgs.nixlore.dev>
-References: <220553@nixpkgs.nixlore.dev> <220553.rc1133047606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bandit: 1.7.4 -> 1.7.5
+Date: Sat, 11 Mar 2023 09:08:05 +0000
+Message-ID: <220441.c1464867119@nixpkgs.nixlore.dev>
+In-Reply-To: <220441@nixpkgs.nixlore.dev>
+References: <220441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220553#discussion_r1133056010
-X-GitHub-Login: lasers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220441#issuecomment-1464867119
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/sm64ex/coop.nix b/pkgs/games/sm64ex/coop.nix
-> @@ -7,13 +7,13 @@
->  
->  callPackage ./generic.nix {
->    pname = "sm64ex-coop";
-> -  version = "0.pre+date=2022-08-05";
-> +  version = "0.pre+date=2023-02-22";
+Result of `nixpkgs-review pr 220441` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Will change to `unstable-YYYY-MM-DD` for both sm64ex PRs to follow nixpkgs convention.
+  3 packages built:
+
+- prospector
+- python310Packages.bandit
+- python311Packages.bandit
