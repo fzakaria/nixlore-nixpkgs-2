@@ -1,17 +1,27 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDotnetModule: add support for args with spaces in makeWrapperArgs
-Date: Sat, 11 Mar 2023 15:06:41 +0000
-Message-ID: <218991.r1335896152@nixpkgs.nixlore.dev>
-In-Reply-To: <218991@nixpkgs.nixlore.dev>
-References: <218991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] lisp-modules: replace with an implementation based on github:uthar/nix-cl
+Date: Sat, 11 Mar 2023 15:16:30 +0000
+Message-ID: <218870.rc1133101822@nixpkgs.nixlore.dev>
+In-Reply-To: <218870.rc1132625190@nixpkgs.nixlore.dev>
+References: <218870@nixpkgs.nixlore.dev> <218870.rc1132625190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218991#pullrequestreview-1335896152
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870#discussion_r1133101822
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/clasp/default.nix b/pkgs/development/compilers/clasp/default.nix
+> @@ -1,129 +1,116 @@
+> [...]
+> +{ pkgs, lib, fetchFromGitHub, llvmPackages_15
+> +# For packages
+> +, asdf_3_3
+> +, commonLispPackagesFor
+> +, lispWithPackages
+> +, build-asdf-system
+> +, spec ? { faslExt = "fasp"; program = "clasp"; flags = []; asdf = asdf_3_3; }
+> +, packageOverrides ? (self: super: {})
 
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+Hmm, maybe making `packageOverrides` an argument to `wrapLisp` would be even simpler ...
