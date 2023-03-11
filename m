@@ -1,41 +1,57 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] box64: 0.2.0 -> 0.2.2
-Date: Sat, 11 Mar 2023 17:50:53 +0000
-Message-ID: <220707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] box64: 0.2.0 -> 0.2.2
+Date: Sat, 11 Mar 2023 17:50:54 +0000
+Message-ID: <220707.patch.06a1851ded94@nixpkgs.nixlore.dev>
+In-Reply-To: <220707@nixpkgs.nixlore.dev>
+References: <220707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220707/commits/06a1851ded9414e2839832b8bba5333c2a1a3049
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/ptitSeb/box64/releases/tag/v0.2.2
-
-Checked a graphical game on my aarch64-linux laptop.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220707
-base-commit: 709464e56fd8305f7f9bb79aadcdf4fc0ee4a280
+ pkgs/applications/emulators/box64/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/emulators/box64/default.nix b/pkgs/applications/emulators/box64/default.nix
+index 12c13bb9ae87..38ff3db999f6 100644
+--- a/pkgs/applications/emulators/box64/default.nix
++++ b/pkgs/applications/emulators/box64/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , gitUpdater
+ , cmake
+ , python3
+@@ -16,24 +15,15 @@ assert withDynarec -> stdenv.hostPlatform.isAarch64;
+ 
+ stdenv.mkDerivation rec {
+   pname = "box64";
+-  version = "0.2.0";
++  version = "0.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "ptitSeb";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-eMp2eSWMRJQvLRQKUirBua6Kt7ZtyebfUnKIlibkNFU=";
++    hash = "sha256-aIvL0H0k0/lz2lCLxB17RxNm0cxVozYthy0z85/FuUE=";
+   };
+ 
+-  patches = [
+-    # Fix mmx & cppThreads tests on x86_64
+-    # Remove when version > 0.2.0
+-    (fetchpatch {
+-      url = "https://github.com/ptitSeb/box64/commit/3819aecf078fcf47b2bc73713531361406a51895.patch";
+-      hash = "sha256-11hy5Ol5FSE/kNJmXAIwNLbapldhlZGKtOLIoL6pYrg=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     python3
