@@ -1,38 +1,57 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zxing-cpp: 1.4.0 -> 2.1.0
-Date: Sat, 11 Mar 2023 00:12:18 +0000
-Message-ID: <220579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zxing-cpp: 1.4.0 -> 2.1.0
+Date: Sat, 11 Mar 2023 00:12:19 +0000
+Message-ID: <220579.patch.a3d110aea86c@nixpkgs.nixlore.dev>
+In-Reply-To: <220579@nixpkgs.nixlore.dev>
+References: <220579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220579/commits/a3d110aea86cfc14f9fc3d9daea2ca2e956db89f
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220579
-base-commit: c1b476e2984bd49ee4331e380777ce8264f5bbbe
+ pkgs/development/libraries/zxing-cpp/default.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/libraries/zxing-cpp/default.nix b/pkgs/development/libraries/zxing-cpp/default.nix
+index bcddfa96552f..aec796679909 100644
+--- a/pkgs/development/libraries/zxing-cpp/default.nix
++++ b/pkgs/development/libraries/zxing-cpp/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zxing-cpp";
+-  version = "1.4.0";
++  version = "2.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nu-book";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-MTu8tvJXpo6+Z0aSIZ27nmerNtNBOwnL/jDkGedIiM8=";
++    hash = "sha256-B/jGsHImRfj0iEio2b6R6laWBI1LL3OI407O7sren8s=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -27,17 +27,6 @@ stdenv.mkDerivation rec {
+     "-DBUILD_BLACKBOX_TESTS=OFF"
+   ];
+ 
+-  # https://github.com/nu-book/zxing-cpp/issues/335
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace 'configure_file(zxing.pc.in' \
+-                'include(GNUInstallDirs)
+-                 configure_file(zxing.pc.in'
+-    substituteInPlace zxing.pc.in \
+-      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+-      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
+-  '';
+-
+   passthru.tests = {
+     inherit (python3.pkgs) zxing_cpp;
+   };
