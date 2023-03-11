@@ -1,122 +1,48 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] linux: fix `brcmfmac` driver
-Date: Sat, 11 Mar 2023 20:57:10 +0000
-Message-ID: <220732.patch.141317dff926@nixpkgs.nixlore.dev>
-In-Reply-To: <220732@nixpkgs.nixlore.dev>
-References: <220732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] waypipe: 0.8.4 -> 0.8.5
+Date: Sat, 11 Mar 2023 20:57:44 +0000
+Message-ID: <220734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220732/commits/141317dff92656e67ffb726c727766ceffcba52b
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220734
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts a patch that broke WPA auth in offload mode for brcmfmac
-(broadcom driver). See
-https://lore.kernel.org/linux-wireless/ZAx0TWRBlGfv7pNl@kroah.com/T/#m0bbd179b92fbbcae0498fd642c31c1ecab1968c0
-for context.
+Full changelog:
 
-Had to hack around a bit to make sure this doesn't get applied to
-hardened which uses an older patch-level without the problematic patch.
+      Fix dmabuf-feedback event ordering
+      Update issue filing guidelines
+      Avoid acquiring controlling terminal
+      Provide dmabuf main device from opened drm fd
+      Allow --drm-node option in ssh and client modes
+      Fix a crash with ffmpeg 6.0
+      Bump version
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/kernel/patches.nix |  9 +++++++++
- pkgs/top-level/linux-kernels.nix          | 11 ++++++++++-
- 2 files changed, 19 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index 5912abf4181d..68436fbf97a7 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -62,4 +62,13 @@
-     name = "fix-em-ice-bonding";
-     patch = ./fix-em-ice-bonding.patch;
-   };
-+
-+  # https://lore.kernel.org/linux-wireless/ZAx0TWRBlGfv7pNl@kroah.com/T/#m11e6e0915ab8fa19ce8bc9695ab288c0fe018edf
-+  fix-brcmfmac = {
-+    name = "fix-brcmfmac";
-+    patch = fetchpatch {
-+      url = "https://lore.kernel.org/linux-wireless/20230311141914.24444-1-marcan@marcan.st/raw";
-+      sha256 = "sha256-Fjap48Lef8Mi1i0t13/rT2SoYcbO8HJuXhJMn7HK3Ds=";
-+    };
-+  };
- }
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index acb5b3d1740a..dd7279adda0d 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -34,6 +34,8 @@ let
-       major = lib.versions.major version;
-       sha256 = kernelPatches.hardened.${kernel.meta.branch}.sha256;
-       modDirVersion' = builtins.replaceStrings [ kernel.version ] [ version ] kernel.modDirVersion;
-+      # FIXME remove as soon as the revert happened upstream!
-+      basePatches = lib.filter ({ name, ... }: name != "fix-brcmfmac") kernel.kernelPatches;
-     in kernel.override {
-       structuredExtraConfig = import ../os-specific/linux/kernel/hardened/config.nix {
-         inherit stdenv lib version;
-@@ -49,7 +51,7 @@ let
-           broken = kernel.meta.broken || (stdenv.isx86_64 && lib.versions.majorMinor version == "5.4");
-         };
-       };
--      kernelPatches = kernel.kernelPatches ++ [
-+      kernelPatches = basePatches ++ [
-         kernelPatches.hardened.${kernel.meta.branch}
-       ];
-       isHardened = true;
-@@ -104,6 +106,7 @@ in {
-           # when adding a new linux version
-           kernelPatches.cpu-cgroup-v2."4.11"
-           kernelPatches.modinst_arg_list_too_long
-+          kernelPatches.fix-brcmfmac
-         ];
-     };
- 
-@@ -112,6 +115,7 @@ in {
-         [ kernelPatches.bridge_stp_helper
-           kernelPatches.request_key_helper
-           kernelPatches.modinst_arg_list_too_long
-+          kernelPatches.fix-brcmfmac
-         ];
-     };
- 
-@@ -120,6 +124,7 @@ in {
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-         kernelPatches.rtl8761b_support
-+        kernelPatches.fix-brcmfmac
-       ];
-     };
- 
-@@ -134,6 +139,7 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-+        kernelPatches.fix-brcmfmac
-       ];
-     };
- 
-@@ -150,6 +156,7 @@ in {
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-         kernelPatches.fix-em-ice-bonding
-+        kernelPatches.fix-brcmfmac
-       ];
-     };
- 
-@@ -166,6 +173,7 @@ in {
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-         kernelPatches.fix-em-ice-bonding
-+        kernelPatches.fix-brcmfmac
-       ];
-     };
- 
-@@ -174,6 +182,7 @@ in {
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-         kernelPatches.fix-em-ice-bonding
-+        kernelPatches.fix-brcmfmac
-       ];
-     };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/220734
+base-commit: 1d23a200576a4108d72887c02d90c22e37aedc44
