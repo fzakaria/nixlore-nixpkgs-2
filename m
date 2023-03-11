@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marksman: 2023-01-29 -> 2023-03-04
-Date: Sat, 11 Mar 2023 17:46:03 +0000
-Message-ID: <220150.merged.1678556763@nixpkgs.nixlore.dev>
-In-Reply-To: <220150@nixpkgs.nixlore.dev>
-References: <220150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kcov: 38 -> 41
+Date: Sat, 11 Mar 2023 17:46:28 +0000
+Message-ID: <220464.c1464961967@nixpkgs.nixlore.dev>
+In-Reply-To: <220464@nixpkgs.nixlore.dev>
+References: <220464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220150
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220464#issuecomment-1464961967
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10057e6de1fb0df88336e75fe1b6c42ef1061c4f.
+Result of `nixpkgs-review pr 220464` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- cargo-kcov
+- kcov
