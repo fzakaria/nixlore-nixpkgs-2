@@ -1,38 +1,64 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gpxsee:_11.12_=E2=86=92_12.2?=
-Date: Sat, 11 Mar 2023 09:23:02 +0000
-Message-ID: <220628@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gpxsee:_11.12_=E2=86=92_12.2?=
+Date: Sat, 11 Mar 2023 09:23:03 +0000
+Message-ID: <220628.patch.446429370e2b@nixpkgs.nixlore.dev>
+In-Reply-To: <220628@nixpkgs.nixlore.dev>
+References: <220628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220628/commits/446429370e2bed87de9bc41f182842ed6079498f
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-[Changelog](https://build.opensuse.org/package/view_file/home:tumic:GPXSee/gpxsee/gpxsee.changes)
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220628
-base-commit: 5a273e3b834b011c14309b35ff98aac0d1c1685b
+ pkgs/applications/misc/gpxsee/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
+index e71daa754ab6..a5eccb239e3c 100644
+--- a/pkgs/applications/misc/gpxsee/default.nix
++++ b/pkgs/applications/misc/gpxsee/default.nix
+@@ -10,6 +10,7 @@
+ , qtlocation ? null # qt5 only
+ , qtpositioning ? null # qt6 only
+ , qtpbfimageplugin
++, qtserialport
+ , qtsvg
+ , qt5compat ? null # qt6 only
+ , wrapQtAppsHook
+@@ -21,13 +22,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "gpxsee";
+-  version = "11.12";
++  version = "12.2";
+ 
+   src = fetchFromGitHub {
+     owner = "tumic0";
+     repo = "GPXSee";
+     rev = version;
+-    hash = "sha256-W35KBPYvTKrSi7UnzcUz8MsUwoq8rY5g/+hL1/gVpbI=";
++    hash = "sha256-d+hQNI+eCSMRFMzq09wL+GN9TgOIt245Z8GlPe7nY8E=";
+   };
+ 
+   patches = (substituteAll {
+@@ -36,7 +37,7 @@ stdenv.mkDerivation rec {
+     inherit qttranslations;
+   });
+ 
+-  buildInputs = [ qtpbfimageplugin ]
++  buildInputs = [ qtpbfimageplugin qtserialport ]
+     ++ (if isQt6 then [
+     qtbase
+     qtpositioning
+@@ -55,6 +56,8 @@ stdenv.mkDerivation rec {
+   postInstall = lib.optionalString stdenv.isDarwin ''
+     mkdir -p $out/Applications
+     mv GPXSee.app $out/Applications
++    mkdir -p $out/bin
++    ln -s $out/Applications/GPXSee.app/Contents/MacOS/GPXSee $out/bin/gpxsee
+   '';
+ 
+   passthru = {
