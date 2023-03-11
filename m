@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "tree-wide: add git revisions to alpine git urls"
-Date: Sat, 11 Mar 2023 20:42:12 +0000
-Message-ID: <220725.closed.1678567332@nixpkgs.nixlore.dev>
-In-Reply-To: <220725@nixpkgs.nixlore.dev>
-References: <220725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hase: init at unstable-2020-10-06
+Date: Sat, 11 Mar 2023 20:44:31 +0000
+Message-ID: <220664.c1465013093@nixpkgs.nixlore.dev>
+In-Reply-To: <220664@nixpkgs.nixlore.dev>
+References: <220664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220725
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220664#issuecomment-1465013093
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@AndersonTorres feedback applied, except for changing `propagatedBuildInputs` to `buildInputs` as that breaks the Hase build.
