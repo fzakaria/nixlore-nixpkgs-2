@@ -1,27 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-toolbox: init at 1.27.3.14493
-Date: Sat, 11 Mar 2023 09:16:18 +0000
-Message-ID: <220541.rc1133058053@nixpkgs.nixlore.dev>
-In-Reply-To: <220541.patch.26bd3c74acdc@nixpkgs.nixlore.dev>
-References: <220541@nixpkgs.nixlore.dev> <220541.patch.26bd3c74acdc@nixpkgs.nixlore.dev>
+Subject: Re: electrum wayland foreign distro broken
+Date: Sat, 11 Mar 2023 09:19:11 +0000
+Message-ID: <220260.c1464868892@nixpkgs.nixlore.dev>
+In-Reply-To: <220260@nixpkgs.nixlore.dev>
+References: <220260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220541#discussion_r1133058053
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220260#issuecomment-1464868892
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/jetbrains-toolbox/default.nix b/pkgs/applications/misc/jetbrains-toolbox/default.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ makeWrapper copyDesktopItems ];
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -pv $out/share/applications
-> +    mkdir -pv $out/share/icons
-> +    cp -r ${appimageContents}/.DirIcon $out/share/icons/jetbrains-toolbox.svg
+> perhaps it is looking to start on opengl ?
+> 
+> ` ` ` ➜ infra-guix git:(main) neofetch .. `. florian@gram2022 `` --..```.. `` `` ..```..-- `` ---------------- .-:///-:::. `` -:::///:-. OS: Guix System x86_64 ````.::: `` `` :::.```` Host: 17Z90Q-K.AAC7U1 0.1 -//: `` -::- Kernel: 6.1.15 ://: -::- Uptime: 13 hours, 15 mins `///- .:::` Packages: 206 (guix-system), 8 (guix-user), 222 (nix-user), 8 (flatpak) -+++-:::. Shell: zsh 5.8.1 :+/:::- Resolution: 2560x1600 `-....` DE: GNOME 42.4 WM: Mutter Terminal: .kgx-real CPU: 12th Gen Intel i7-1260P (16) @ 4.700GHz GPU: Intel Device 46a6 Memory: 3290MiB / 15726MiB
+> 
+> ` ` `
 
-I'm not sure about those 3 first lines, shouldn't this be handled in `desktopItem` ?
+so i dont have any sold leads to try to investigate this, but maybe this helps
+
+1) try to install same package via nix on a common linux distro in a vm, eg ubuntu, if it works, we can look further and similarities /differences
+2) i assume dbus is pretty vital, try symlinking maybe its expecting dbus in different location to what guix does
+
+otherwise, maybe someone else who knows whats going on will find this issue :-) all the best
