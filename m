@@ -1,15 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] geekbench{4,5}: use autoPatchelfHook and do not hardcode CUDA lib, geekbench6: init at 6.0.1
-Date: Sat, 11 Mar 2023 10:36:05 +0000
-Message-ID: <220554.merged.1678530965@nixpkgs.nixlore.dev>
-In-Reply-To: <220554@nixpkgs.nixlore.dev>
-References: <220554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hotspot: Fix Rust demangling support
+Date: Sat, 11 Mar 2023 10:51:05 +0000
+Message-ID: <220488.rc1133068023@nixpkgs.nixlore.dev>
+In-Reply-To: <220488.patch.80cd61dd415c@nixpkgs.nixlore.dev>
+References: <220488@nixpkgs.nixlore.dev> <220488.patch.80cd61dd415c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220554
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220488#discussion_r1133068023
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fff9f6b1f1766cc4855f51121d853e77a89ee870.
+> diff --git a/pkgs/development/tools/analysis/hotspot/default.nix b/pkgs/development/tools/analysis/hotspot/default.nix
+> @@ -62,6 +62,10 @@ mkDerivation rec {
+>      mkdir -p 3rdparty/{perfparser,PrefixTickLabels}/.git
+>    '';
+>  
+> +  qtWrapperArgs = [
+> +    "--prefix LD_LIBRARY_PATH : ${rustc-demangle}/lib"
+
+Please use `lib.makeLibraryPath`
