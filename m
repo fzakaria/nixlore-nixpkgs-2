@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 107.0.1418.52 -> 111.0.1661.44
-Date: Sat, 11 Mar 2023 08:25:19 +0000
-Message-ID: <218037.c1464859823@nixpkgs.nixlore.dev>
-In-Reply-To: <218037@nixpkgs.nixlore.dev>
-References: <218037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle: 6.9.3 -> 6.9.4
+Date: Sat, 11 Mar 2023 11:20:43 +0000
+Message-ID: <217676.c1464889672@nixpkgs.nixlore.dev>
+In-Reply-To: <217676@nixpkgs.nixlore.dev>
+References: <217676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218037#issuecomment-1464859823
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217676#issuecomment-1464889672
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Flagging as security related, this upgrade includes the fix for CVE-2023-26053.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1925
+https://docs.gradle.org/6.9.4/release-notes.html
