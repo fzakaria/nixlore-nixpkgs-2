@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dia: fix darwin build
-Date: Fri, 10 Mar 2023 16:49:31 +0000
-Message-ID: <214737.merged.1678466971@nixpkgs.nixlore.dev>
-In-Reply-To: <214737@nixpkgs.nixlore.dev>
-References: <214737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sunshine: 0.16.0 -> 0.18.4
+Date: Sat, 11 Mar 2023 12:43:38 +0000
+Message-ID: <214799.r1335861100@nixpkgs.nixlore.dev>
+In-Reply-To: <214799@nixpkgs.nixlore.dev>
+References: <214799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214737
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214799#pullrequestreview-1335861100
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aec607305a135cf667ce377b9333a4fa408f74cf.
+Approved.
+
+Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>
