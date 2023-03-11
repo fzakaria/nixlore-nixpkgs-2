@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "aaschmid" <aaschmid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.11] redis: 7.0.8 -> 7.0.9
-Date: Sat, 11 Mar 2023 10:51:53 +0000
-Message-ID: <220635.closed.1678531913@nixpkgs.nixlore.dev>
-In-Reply-To: <220635@nixpkgs.nixlore.dev>
-References: <220635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colima: 0.5.3 -> 0.5.4
+Date: Sat, 11 Mar 2023 10:53:35 +0000
+Message-ID: <220633.r1335851708@nixpkgs.nixlore.dev>
+In-Reply-To: <220633@nixpkgs.nixlore.dev>
+References: <220633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220635
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220633#pullrequestreview-1335851708
+X-GitHub-Login: aaschmid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: aaschmid <aaschmid@users.noreply.github.com>
