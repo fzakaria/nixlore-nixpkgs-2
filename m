@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tt-rss-theme-feedly: 3.1.0 -> 4.1.0
-Date: Sat, 11 Mar 2023 10:51:09 +0000
-Message-ID: <220637.patch.46796330dc62@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tt-rss-theme-feedly: fix license
+Date: Sat, 11 Mar 2023 10:51:10 +0000
+Message-ID: <220637.patch.6b0de30acc8b@nixpkgs.nixlore.dev>
 In-Reply-To: <220637@nixpkgs.nixlore.dev>
 References: <220637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220637/commits/46796330dc624cfb60d694e4578a84c835ff563a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220637/commits/6b0de30acc8b85caf2389468bc6f4428aedde835
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/tt-rss/theme-feedly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/tt-rss/theme-feedly/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/tt-rss/theme-feedly/default.nix b/pkgs/servers/tt-rss/theme-feedly/default.nix
-index 8d2f4f42afb3..edf1ff388bd2 100644
+index edf1ff388bd2..84ade1ef70ad 100644
 --- a/pkgs/servers/tt-rss/theme-feedly/default.nix
 +++ b/pkgs/servers/tt-rss/theme-feedly/default.nix
-@@ -2,13 +2,13 @@
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "tt-rss-theme-feedly";
--  version = "3.1.0";
-+  version = "4.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "levito";
-     repo = "tt-rss-feedly-theme";
-     rev = "v${version}";
--    sha256 = "sha256-sHKht4EXKIibk+McMR+fKv7eZFJsGgZWhfxlLssA/Sw=";
-+    sha256 = "sha256-3mD1aY7gjdvucRzY7sLmZ1RsHtraAg1RGE/3uDp6/o4=";
-   };
- 
-   dontBuild = true;
+   meta = with lib; {
+     description = "Feedly theme for Tiny Tiny RSS";
+-    license = licenses.wtfpl;
++    license = licenses.mit;
+     homepage = "https://github.com/levito/tt-rss-feedly-theme";
+     maintainers = with maintainers; [ das_j ];
+     platforms = platforms.all;
