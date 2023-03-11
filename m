@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixos/gitea: add cache option
-Date: Mon, 06 Mar 2023 00:46:22 +0000
-Message-ID: <108848.c1455272377@nixpkgs.nixlore.dev>
+Date: Sat, 11 Mar 2023 16:24:22 +0000
+Message-ID: <108848.closed.1678551862@nixpkgs.nixlore.dev>
 In-Reply-To: <108848@nixpkgs.nixlore.dev>
 References: <108848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108848#issuecomment-1455272377
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108848
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you want to construct a generic option which has a option for the cache type instead.
+Closed without merging.
