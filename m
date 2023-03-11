@@ -1,20 +1,30 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Linux kernel updates 2023-03-11 + fix brcmfmac driver
-Date: Sat, 11 Mar 2023 22:01:05 +0000
-Message-ID: <220732.c1465033068@nixpkgs.nixlore.dev>
-In-Reply-To: <220732@nixpkgs.nixlore.dev>
-References: <220732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: clean up the eval-config interface
+Date: Sat, 11 Mar 2023 22:01:28 +0000
+Message-ID: <220743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220732#issuecomment-1465033068
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220743
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and booted into 6.2
+Problem: the NixOS eval-config has been undergoing a long-lasting
+transformation from away from specifying function inputs towards
+having all possible setting self-contained within the module system.
+As a result, the interface of eval-config has confused a many nixos
+users. "Should I set lib here? What's the impact if I do?" - "What
+happens if I set pkgs here? I also can set it self-contained in the
+module system. What's the difference?"
 
-```
-cat /proc/version                                                                          Sat 11 Mar 2023 04:00:29 PM CST
-Linux version 6.2.5 (nixbld@localhost) (gcc (GCC) 12.2.0, GNU ld (GNU Binutils) 2.40) #1-NixOS SMP PREEMPT_DYNAMIC Sat Mar 11 12:50:50 UTC 2023
-```
+Solution: In order to dial back on this confusion, mark the excess
+interfaces as clearly deprecated for another very long time.
+This gives clarity to users how the module system is supposed to be
+configured and in 5-10 years, we'll eventually be able to pay off
+this techincal debt and remove the interface and more closely
+align with lib.evalModules.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220743
+base-commit: 518496b87f49f6923add1e5c993d34c407aba5ac
