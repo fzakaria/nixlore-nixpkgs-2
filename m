@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-toolbox: init at 1.27.3.14493
-Date: Sat, 11 Mar 2023 10:32:25 +0000
-Message-ID: <220541.rc1133066124@nixpkgs.nixlore.dev>
-In-Reply-To: <220541.rc1132956637@nixpkgs.nixlore.dev>
-References: <220541@nixpkgs.nixlore.dev> <220541.rc1132956637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] geekbench{4,5}: use autoPatchelfHook and do not hardcode CUDA lib, geekbench6: init at 6.0.1
+Date: Sat, 11 Mar 2023 10:36:05 +0000
+Message-ID: <220554.merged.1678530965@nixpkgs.nixlore.dev>
+In-Reply-To: <220554@nixpkgs.nixlore.dev>
+References: <220554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220541#discussion_r1133066124
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220554
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/jetbrains-toolbox/default.nix b/pkgs/applications/misc/jetbrains-toolbox/default.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +    url = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${version}.tar.gz";
-> +    sha256 = "sha256-aK5T95Yg8Us8vkznWlDHnPiPAKiUtlU0Eswl9rD01VY=";
-> +    stripRoot = false;
-> +  };
-> +  libPath = lib.makeLibraryPath [ stdenv.cc.cc.lib glibc xorg.xcbutilkeysyms gcc zlib libsecret xorg.libXext ];
-> +  extractApp = { name, src }: runCommand "${name}-extracted"
-> +    {
-> +      buildInputs = [ appimageTools.appimage-exec patchelf gcc libcef ];
-
-Fixed.
+Merged into master as fff9f6b1f1766cc4855f51121d853e77a89ee870.
