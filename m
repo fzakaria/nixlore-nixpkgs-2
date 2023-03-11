@@ -1,15 +1,16 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "posch" <posch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetPackages.Nuget: 5.6.0.6489->6.3.1.1
-Date: Sat, 11 Mar 2023 06:03:40 +0000
-Message-ID: <218598.merged.1678514620@nixpkgs.nixlore.dev>
-In-Reply-To: <218598@nixpkgs.nixlore.dev>
-References: <218598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slimserver: 7.9.2 -> 8.3.1
+Date: Sat, 11 Mar 2023 10:36:43 +0000
+Message-ID: <218674.c1464881911@nixpkgs.nixlore.dev>
+In-Reply-To: <218674@nixpkgs.nixlore.dev>
+References: <218674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218598
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218674#issuecomment-1464881911
+X-GitHub-Login: posch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17ec6a711b115d567677ffc2ff72674cd2a1913f.
+Thanks for this pull request. I've tested it with Squeezebox Boom and Squeezebox Touch, and it seems to work just fine.
+FWIW, I think this should be merged.
