@@ -1,30 +1,30 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] presage: specify patch name
-Date: Sat, 11 Mar 2023 20:51:53 +0000
-Message-ID: <220729.patch.583d222f1265@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rapidjson: specify patch name
+Date: Sat, 11 Mar 2023 20:51:54 +0000
+Message-ID: <220729.patch.ec40806e6754@nixpkgs.nixlore.dev>
 In-Reply-To: <220729@nixpkgs.nixlore.dev>
 References: <220729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220729/commits/583d222f12654e96887b19ee43dc2bd94df435a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220729/commits/ec40806e675464ad6a663a634eeb498d412a0ae7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/presage/default.nix | 1 +
+ pkgs/development/libraries/rapidjson/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/presage/default.nix b/pkgs/development/libraries/presage/default.nix
-index 6b23f9441809..8f7e15867099 100644
---- a/pkgs/development/libraries/presage/default.nix
-+++ b/pkgs/development/libraries/presage/default.nix
-@@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
- 
-   patches = [
+diff --git a/pkgs/development/libraries/rapidjson/default.nix b/pkgs/development/libraries/rapidjson/default.nix
+index e5a207d9b656..f73e01b64764 100644
+--- a/pkgs/development/libraries/rapidjson/default.nix
++++ b/pkgs/development/libraries/rapidjson/default.nix
+@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
+       sha256 = "1qm62iad1xfsixv1li7qy475xc7gc04hmi2q21qdk6l69gk7mf82";
+     })
      (fetchpatch {
-+      name = "gcc6.patch";
-       url = "https://git.alpinelinux.org/aports/plain/community/presage/gcc6.patch?id=40e2044c9ecb36eacb3a1fd043f09548d210dc01";
-       sha256 = "0243nx1ygggmsly7057vndb4pkjxg9rpay5gyqqrq9jjzjzh63dj";
++      name = "do-not-include-gtest-src-dir.patch";
+       url = "https://git.alpinelinux.org/aports/plain/community/rapidjson/do-not-include-gtest-src-dir.patch?id=9e5eefc7a5fcf5938a8dc8a3be8c75e9e6809909";
+       hash = "sha256-BjSZEwfCXA/9V+kxQ/2JPWbc26jQn35CfN8+8NW24s4=";
      })
