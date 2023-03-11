@@ -1,19 +1,23 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.41.0 -> 0.41.1
-Date: Sat, 11 Mar 2023 03:42:14 +0000
-Message-ID: <220519.r1335813537@nixpkgs.nixlore.dev>
-In-Reply-To: <220519@nixpkgs.nixlore.dev>
-References: <220519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: fix #220357; use -Xfatbin=-compress-all; prune default cudaCapabilities
+Date: Sat, 11 Mar 2023 03:53:41 +0000
+Message-ID: <220402.rc1133025413@nixpkgs.nixlore.dev>
+In-Reply-To: <220402.rc1133008764@nixpkgs.nixlore.dev>
+References: <220402@nixpkgs.nixlore.dev> <220402.rc1133008764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220519#pullrequestreview-1335813537
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220402#discussion_r1133025413
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
+> @@ -160,7 +160,7 @@ backendStdenv.mkDerivation rec {
+>      if [ -z "\''${CUDAHOSTCXX-}" ]; then
+>        export CUDAHOSTCXX=${backendStdenv.cc}/bin;
+>      fi
+> -    export NVCC_PREPEND_FLAGS+=' --compiler-bindir=${backendStdenv.cc}/bin'
+> +    export NVCC_PREPEND_FLAGS+=' --compiler-bindir=${backendStdenv.cc}/bin -Xfatbin=-compress-all'
 
-LGTM, thanks!
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+Will do!
