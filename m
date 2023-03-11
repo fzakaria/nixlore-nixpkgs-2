@@ -1,15 +1,23 @@
-From: "berberman" <berberman@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandoc: remove reference to warp
-Date: Sat, 11 Mar 2023 18:24:48 +0000
-Message-ID: <219931.c1464974035@nixpkgs.nixlore.dev>
-In-Reply-To: <219931@nixpkgs.nixlore.dev>
-References: <219931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: do not install sys-include headers for cross-compilers.
+Date: Sat, 11 Mar 2023 18:47:17 +0000
+Message-ID: <219811.c1464980769@nixpkgs.nixlore.dev>
+In-Reply-To: <219811@nixpkgs.nixlore.dev>
+References: <219811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219931#issuecomment-1464974035
-X-GitHub-Login: berberman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219811#issuecomment-1464980769
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's make this land through staging anyway.
+Lightly tested a few targets from `x86_64-linux` host:
+- `pkgsCross.mingw64`
+- `pkgsCross.riscv64`
+- `pkgsCross.mmix`
+- `pkgsMusl`
+- `pkgsi686Linux`
+- `pkgsStatic`
+
+All seem to work.
