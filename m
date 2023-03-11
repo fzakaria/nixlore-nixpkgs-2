@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ansible-lint: 6.14.0 -> 6.14.2
-Date: Sat, 11 Mar 2023 16:13:49 +0000
-Message-ID: <220686.patch.6c573aa3aae7@nixpkgs.nixlore.dev>
-In-Reply-To: <220686@nixpkgs.nixlore.dev>
-References: <220686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hase: init at unstable-2020-10-06
+Date: Sat, 11 Mar 2023 16:14:00 +0000
+Message-ID: <220664.rc1133114670@nixpkgs.nixlore.dev>
+In-Reply-To: <220664.patch.7c64de6fb827@nixpkgs.nixlore.dev>
+References: <220664@nixpkgs.nixlore.dev> <220664.patch.7c64de6fb827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220686/commits/6c573aa3aae71e080c252c079d341fe762282184
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220664#discussion_r1133114670
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansible-lint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/sparrow3d/default.nix b/pkgs/development/libraries/sparrow3d/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  postConfigure = ''
+> +    # sparrow expects the SDL_* libraries to already be on the ld path
+> +    NIX_CFLAGS_COMPILE=$(pkg-config --cflags SDL_image SDL_ttf SDL_mixer SDL_net)
+> +  '';
+> +
+> +  buildPhase = ''
+> +    make dynamic
+> +  '';
 
-diff --git a/pkgs/development/python-modules/ansible-lint/default.nix b/pkgs/development/python-modules/ansible-lint/default.nix
-index ebb30630eed0..c556b8dabe5f 100644
---- a/pkgs/development/python-modules/ansible-lint/default.nix
-+++ b/pkgs/development/python-modules/ansible-lint/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "ansible-lint";
--  version = "6.14.0";
-+  version = "6.14.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-5VFXrBi7Pj3+9CQ4HAKZxnqsYz3lqhH3+A/gpQgEHXo=";
-+    hash = "sha256-3ofvEEMCwsb8tDeYp1xC1PClwH6IfCodB6C1qft3TeA=";
-   };
- 
-   postPatch = ''
+```suggestion
+  buildFlags = [ "dynamic" ];
+```
