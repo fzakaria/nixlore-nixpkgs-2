@@ -1,23 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fetchpatch: add "decoder" argument for gerrit
-Date: Fri, 10 Mar 2023 22:04:55 +0000
-Message-ID: <133604.r1335687184@nixpkgs.nixlore.dev>
+Date: Sat, 11 Mar 2023 21:39:29 +0000
+Message-ID: <133604.merged.1678570769@nixpkgs.nixlore.dev>
 In-Reply-To: <133604@nixpkgs.nixlore.dev>
 References: <133604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133604#pullrequestreview-1335687184
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133604
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Without having ran the changes, reading carefully it looks all okay.
-
-There shouldn't be any nasty surprises with awkward content (e.g. binary).
-
-If the command fails the author should have useful insight.
-
-Reviewed-by: samueldr <samueldr@users.noreply.github.com>
+Merged into master as e636a55c15e09f4582a21cc8e32dafe653e64312.
