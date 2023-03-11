@@ -1,16 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Trundle" <Trundle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.fastapi: don't run databases tests
-Date: Sat, 11 Mar 2023 17:57:42 +0000
-Message-ID: <220703.c1464965387@nixpkgs.nixlore.dev>
-In-Reply-To: <220703@nixpkgs.nixlore.dev>
-References: <220703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi: 3.56.0 -> 3.57.1
+Date: Sat, 11 Mar 2023 18:00:45 +0000
+Message-ID: <220661.c1464966471@nixpkgs.nixlore.dev>
+In-Reply-To: <220661@nixpkgs.nixlore.dev>
+References: <220661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220703#issuecomment-1464965387
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220661#issuecomment-1464966471
+X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I only know of `python3.pkgs.orm`, `python3.pkgs.ormar`, and `python3.pkgs.slack-sdk` (and thus `ntfy`).
-cc @jfrankenau @kamilchm @andreasfelix @fabaff @costrouc
+Result of `nixpkgs-review pr 220661` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  19 packages built:
+
+- pulumi
+- pulumiPackages.pulumi-language-nodejs
+- pulumiPackages.pulumi-language-python
+- python310Packages.pulumi
+- python310Packages.pulumi-aws
+- python310Packages.pulumi-aws-native
+- python310Packages.pulumi-aws-native.dist
+- python310Packages.pulumi-aws.dist
+- python310Packages.pulumi-azure-native
+- python310Packages.pulumi-azure-native.dist
+- python310Packages.pulumi-command
+- python310Packages.pulumi-command.dist
+- python310Packages.pulumi-random
+- python310Packages.pulumi-random.dist
+- python310Packages.pulumi.dist
+- python311Packages.pulumi
+- python311Packages.pulumi-aws
+- python311Packages.pulumi-aws.dist
+- python311Packages.pulumi.dist
