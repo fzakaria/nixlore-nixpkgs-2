@@ -1,17 +1,19 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pufferpanel: 2.2.0 -> 2.6.6
-Date: Sat, 11 Mar 2023 19:29:30 +0000
-Message-ID: <220506.c1464992745@nixpkgs.nixlore.dev>
-In-Reply-To: <220506@nixpkgs.nixlore.dev>
-References: <220506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] avrlibc: build faster, make attiny devices work
+Date: Sat, 11 Mar 2023 19:30:07 +0000
+Message-ID: <220442.rc1133137454@nixpkgs.nixlore.dev>
+In-Reply-To: <220442@nixpkgs.nixlore.dev>
+References: <220442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220506#issuecomment-1464992745
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220442#discussion_r1133137454
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squash-merging to fix commit message: `pufferpanel: 2.2.0 -> 2.6.6` instead of `v2.6.6`. Thank you!
+> diff --git a/pkgs/development/misc/avr/libc/setup-hook.sh b/pkgs/development/misc/avr/libc/setup-hook.sh
+> @@ -0,0 +1 @@
+> +export NIX_CFLAGS_COMPILE_avr=-B@out@/avr/lib
 
-(CONTRIBUTING.md: There are no GPG signatures and it's a single commit, so nothing is lost here)
+Is it safe to *set* the value (as opposed to append/prepend)?
