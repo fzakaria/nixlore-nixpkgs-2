@@ -1,44 +1,68 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "Moritz 'e1mo' Fromm" <git@e1mo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libreoffice: Fix invalid desktop files
-Date: Sat, 11 Mar 2023 16:45:26 +0000
-Message-ID: <220694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libreoffice: Fix invalid desktop files
+Date: Sat, 11 Mar 2023 16:45:27 +0000
+Message-ID: <220694.patch.7d15a3978150@nixpkgs.nixlore.dev>
+In-Reply-To: <220694@nixpkgs.nixlore.dev>
+References: <220694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220694/commits/7d15a3978150e4cdc9b749c1b2efdcf7fd7faae0
 X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Fixes a regression introduced in #219166 by again setting the correct
+binary name in the Exec filed for the .desktop files.
 
-Fixes a regression introduced in #219166 by again setting the correct binary name in the Exec filed for the `.desktop` files. The desktop icons for LibreOfice{,Writer,Calc,Base,...} would not show up when searching for them in gnome. `xdg-open super-important-document.odt` would also not open LibreOffice.
-
-This "fix" is quite simple since it just re-adds the specific for loop removed in #219166.
-
-Also fixes #220693
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes #220693
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220694
-base-commit: 361de52134650a83d4a87d8016e57b0f5a7fec45
+ pkgs/applications/office/libreoffice/default.nix |  1 +
+ pkgs/applications/office/libreoffice/wrapper.nix | 14 +++++++++++++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index c777e5b4b835..d5925fa4d42b 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -154,6 +154,7 @@ let
+   mkDrv = if kdeIntegration then mkDerivation else stdenv.mkDerivation;
+ 
+   srcs = {
++    primary = primary-src;
+     third_party =
+       map (x: ((fetchurl { inherit (x) url sha256 name; }) // { inherit (x) md5name md5; }))
+         (importVariant "download.nix" ++ [
+diff --git a/pkgs/applications/office/libreoffice/wrapper.nix b/pkgs/applications/office/libreoffice/wrapper.nix
+index d97e76617b03..c44ca11c4325 100644
+--- a/pkgs/applications/office/libreoffice/wrapper.nix
++++ b/pkgs/applications/office/libreoffice/wrapper.nix
+@@ -18,6 +18,8 @@
+ }:
+ 
+ let
++  inherit (unwrapped.srcs.primary) major minor;
++
+   makeWrapperArgs = builtins.concatStringsSep " " ([
+     "--set" "GDK_PIXBUF_MODULE_FILE" "${librsvg}/${gdk-pixbuf.moduleDir}.cache"
+     "--prefix" "GIO_EXTRA_MODULES" ":" "${lib.getLib dconf}/lib/gio/modules"
+@@ -86,8 +88,18 @@ in runCommand "${unwrapped.name}-wrapped" {
+   };
+ } (''
+   mkdir -p "$out/bin"
+-  ln -s ${unwrapped}/share $out/share
++  mkdir -p "$out/share"
++
++  ln -s ${unwrapped}/share/icons $out/share/icons
++  ln -s ${unwrapped}/share/templates $out/share/templates
+   ln -s ${unwrapped}/lib $out/lib
++
++  cp -r ${unwrapped}/share/applications/ $out/share/
++  for f in $out/share/applications/*.desktop; do
++    substituteInPlace "$f" \
++      --replace "Exec=libreoffice${major}.${minor}" "Exec=soffice"
++  done
++
+   for i in sbase scalc sdraw smath swriter simpress soffice unopkg; do
+     makeWrapper ${unwrapped}/lib/libreoffice/program/$i $out/bin/$i ${makeWrapperArgs}
+ '' + lib.optionalString dbusVerify ''
