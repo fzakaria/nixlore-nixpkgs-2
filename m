@@ -1,27 +1,57 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "seapat" <seapat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] graylog: init at 4.0.8, 4.3.9, 5.0.2
-Date: Fri, 10 Mar 2023 01:52:43 +0000
-Message-ID: <197524.rc1131862195@nixpkgs.nixlore.dev>
-In-Reply-To: <197524.patch.efbcbc56117c@nixpkgs.nixlore.dev>
-References: <197524@nixpkgs.nixlore.dev> <197524.patch.efbcbc56117c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] brave: stable, beta, and nightly + multi-architecture
+Date: Sat, 11 Mar 2023 09:22:01 +0000
+Message-ID: <197126.c1464869376@nixpkgs.nixlore.dev>
+In-Reply-To: <197126@nixpkgs.nixlore.dev>
+References: <197126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197524#discussion_r1131862195
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197126#issuecomment-1464869376
+X-GitHub-Login: seapat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/graylog/graylog.nix b/pkgs/tools/misc/graylog/graylog.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +  src = fetchurl {
-> +    url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
-> +    inherit sha256;
-> +  };
-> +
-> +  dontBuild = true;
-> +  dontStrip = true;
+Hey, I thought I'd shared my code here for anyone looking to do the same (until this gets merged). You can use this overlay to make install the beta client as `brave-beta`. There is probably some more elegant way to fix the path assumptions but this worked for me.
 
-stripping should not be disabled unless it breaks the program.
+```nix
+{
+  inputs,
+  lib,
+  ...
+}: prev: final: {
+  brave-beta = prev.brave.overrideAttrs (old: rec {
+    pname = "brave-browser-beta";
+    version = "1.50.86";
+    src = final.fetchurl {
+      url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser-beta_${version}_amd64.deb";
+      sha256 = "sha256-YNsjLWQC6IFvHnQ8uPyYTVFPbb677+RGZcJ0EjALw2E=";
+    };
+
+    installPhase =
+      builtins.replaceStrings
+      [
+        "share/applications/brave-browser-stable.desktop" # path to desktop file
+        "/usr/bin/brave-browser-stable" # content of dekstop file
+        "brave.com/brave/brave-browser" # rename binary wrapper
+        "/brave/" # rename various paths
+        "/brave-browser." # rename various paths
+        "bin/brave" # rename the binary
+      ]
+      [
+        "share/applications/brave-browser-beta.desktop"
+        "/usr/bin/brave-browser-beta"
+        "brave.com/brave-beta/brave-browser-beta"
+        "/brave-beta/"
+        "/brave-browser-beta."
+        "bin/brave-beta"
+      ]
+      prev.brave.installPhase;
+    installCheckPhase =
+      builtins.replaceStrings
+      ["brave.com/brave"]
+      ["brave.com/brave-beta"]
+      prev.brave.installCheckPhase;
+  });
+}
+```
