@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mympd: 10.2.4 -> 10.2.5
-Date: Sat, 11 Mar 2023 16:25:59 +0000
-Message-ID: <220689.patch.2a243b0f59a8@nixpkgs.nixlore.dev>
-In-Reply-To: <220689@nixpkgs.nixlore.dev>
-References: <220689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hase: init at unstable-2020-10-06
+Date: Sat, 11 Mar 2023 16:28:46 +0000
+Message-ID: <220664.rc1133116431@nixpkgs.nixlore.dev>
+In-Reply-To: <220664.patch.f12931cc6864@nixpkgs.nixlore.dev>
+References: <220664@nixpkgs.nixlore.dev> <220664.patch.f12931cc6864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220689/commits/2a243b0f59a8aca1a825f7fd353ca201d6ca2694
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220664#discussion_r1133116431
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mympd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/hase/default.nix b/pkgs/games/hase/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +  postFixup = ''
+> +    substituteInPlace "$out/share/applications/hase.desktop" \
+> +      --replace "Exec=hase" "Exec=$out/bin/hase"
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Hase is an open source gravity based artillery shooter. It is similar to Worms, Hedgewars or artillery, but the gravity force and direction depends on the mass nearby. It is optimized for mobile game consoles like the GP2X, Open Pandora or GCW Zero";
 
-diff --git a/pkgs/applications/audio/mympd/default.nix b/pkgs/applications/audio/mympd/default.nix
-index a1a958c3d558..d987c770c983 100644
---- a/pkgs/applications/audio/mympd/default.nix
-+++ b/pkgs/applications/audio/mympd/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mympd";
--  version = "10.2.4";
-+  version = "10.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "jcorporation";
-     repo = "myMPD";
-     rev = "v${version}";
--    sha256 = "sha256-12hCIAwrLQkwiU9t9nNPBdIiHfMidfErSWOA0FPfhBQ=";
-+    sha256 = "sha256-ZxGMvbm9GKhhfCNZdeIYUh2FF4c3vXtvRdu24u3Zrtg=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    description = "An open-source artillery shooter";
+    longDescription = ''
+      Hase is an open source gravity based artillery shooter. It is similar to
+      Worms, Hedgewars or artillery, but the gravity force and direction
+      depends on the mass nearby. It is optimized for mobile game consoles like 
+      the GP2X, Open Pandora or GCW Zero.
+    '';
+```
