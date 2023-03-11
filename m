@@ -1,44 +1,45 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pahole: 1.24-unstable-2022-11-24 -> 1.24-unstable-2023-03-02
-Date: Sat, 11 Mar 2023 21:38:07 +0000
-Message-ID: <220741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pahole: 1.24-unstable-2022-11-24 -> 1.24-unstable-2023-03-02
+Date: Sat, 11 Mar 2023 21:38:08 +0000
+Message-ID: <220741.patch.8bc170b1b4a2@nixpkgs.nixlore.dev>
+In-Reply-To: <220741@nixpkgs.nixlore.dev>
+References: <220741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220741/commits/8bc170b1b4a2469f2a2eb8565389ab037b23d89e
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Required to build Linux 6.3-rc1 on x86_64-linux. See #220544.
-
-Since this is only used to build the kernel, we should merge it along with stable kernel updates to avoid excess rebuilds.
-
-I'm not sure what to do about stable, since we'll want to backport the new kernel there…
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Required to build Linux 6.3-rc1 on x86_64-linux.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220741
-base-commit: d4f33014402bcf61c030070e8c59fc5d0a2c1a8f
+ pkgs/development/tools/misc/pahole/default.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/pahole/default.nix b/pkgs/development/tools/misc/pahole/default.nix
+index 39b6baabc836..4bbd7b7e9c13 100644
+--- a/pkgs/development/tools/misc/pahole/default.nix
++++ b/pkgs/development/tools/misc/pahole/default.nix
+@@ -1,15 +1,12 @@
+-{ lib, stdenv, fetchgit, pkg-config, libbpf, cmake, elfutils, zlib, argp-standalone, musl-obstack }:
++{ lib, stdenv, fetchzip, pkg-config, libbpf, cmake, elfutils, zlib, argp-standalone, musl-obstack }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pahole";
+-  # Need a revision that supports DW_TAG_unspecified_type(0x3b).
+-  # Was added after 1.24 release in a series of changes.
+-  # Can switch back to release tags once 1.25 is cut.
+-  version = "1.24-unstable-2022-11-24";
+-  src = fetchgit {
+-    url = "https://git.kernel.org/pub/scm/devel/pahole/pahole.git";
+-    rev = "02d67c51765dfbd5893087da63744c864c7cc9e0";
+-    hash = "sha256-hKc8UKxPtEM2zlYmolSt1pXJKNRt4wC/Uf+dP/Sb7+s=";
++  # Can switch back to release tags if they can build linux_testing.
++  version = "1.24-unstable-2023-03-02";
++  src = fetchzip {
++    url = "https://git.kernel.org/pub/scm/devel/pahole/pahole.git/snapshot/pahole-a9498899109d3be14f17abbc322a8f55a1067bee.tar.gz";
++    sha256 = "xEKA6Fz6NaxNqSggvgswCU+7LlezGSNrK7cmt2JYv1Y=";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
