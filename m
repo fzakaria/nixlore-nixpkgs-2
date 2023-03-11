@@ -1,30 +1,17 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] SDL2: add superherointj as maintainer
-Date: Sat, 11 Mar 2023 14:57:28 +0000
-Message-ID: <220676.patch.490e77ce0aca@nixpkgs.nixlore.dev>
-In-Reply-To: <220676@nixpkgs.nixlore.dev>
-References: <220676@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_cmake-language-server:_unstable-2023-01-08_?= =?utf-8?q?=E2=86=92_0.1.7?=
+Date: Sat, 11 Mar 2023 15:05:34 +0000
+Message-ID: <220558.r1335896046@nixpkgs.nixlore.dev>
+In-Reply-To: <220558@nixpkgs.nixlore.dev>
+References: <220558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220676/commits/490e77ce0aca322268bd64c3508e26be2fc784f1
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220558#pullrequestreview-1335896046
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/SDL2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
-index 6bf606c5a233..520a3fd8af3f 100644
---- a/pkgs/development/libraries/SDL2/default.nix
-+++ b/pkgs/development/libraries/SDL2/default.nix
-@@ -173,6 +173,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://www.libsdl.org/";
-     license = licenses.zlib;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ cpages ];
-+    maintainers = with maintainers; [ cpages superherointj ];
-   };
- }
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
