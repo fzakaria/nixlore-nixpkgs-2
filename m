@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zsh: set environment variables in zshenv instead of zprofile
-Date: Sat, 11 Mar 2023 09:54:28 +0000
-Message-ID: <217205.rc1133062103@nixpkgs.nixlore.dev>
+Date: Sat, 11 Mar 2023 11:59:58 +0000
+Message-ID: <217205.rc1133074966@nixpkgs.nixlore.dev>
 In-Reply-To: <217205.rc1133059911@nixpkgs.nixlore.dev>
 References: <217205@nixpkgs.nixlore.dev> <217205.rc1133059911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217205#discussion_r1133062103
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217205#discussion_r1133074966
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      alias shopt=false
 >      . /etc/profile
 
-I also think proposal 2 sounds more reasonable.
+I have changed to proposal 2.
