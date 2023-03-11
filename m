@@ -1,41 +1,80 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vimPlugins: unblock updates and update
-Date: Sat, 11 Mar 2023 18:26:41 +0000
-Message-ID: <220712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vimPlugins.Spacegray-vim: move to overrides.nix
+Date: Sat, 11 Mar 2023 18:26:42 +0000
+Message-ID: <220712.patch.559dbaaaa5e1@nixpkgs.nixlore.dev>
+In-Reply-To: <220712@nixpkgs.nixlore.dev>
+References: <220712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220712/commits/559dbaaaa5e18c83a9f26ded374e9c05d253ded8
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`Spacegray-vim` and `VimCompletesMe`'s github repositories were returning 404 and was blocking the update script: #218584
-There were no maintained forks and I couldn't find any public statements, so I moved them to `overrides.nix` for archival
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The GitHub repository returns 404, which breaks the update script
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220712
-base-commit: 06cc66af1712138652408dd43310c62dfde8be4f
+ pkgs/applications/editors/vim/plugins/generated.nix | 12 ------------
+ pkgs/applications/editors/vim/plugins/overrides.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 -
+ 3 files changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index de9e139cc45b..369233025e83 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -363,18 +363,6 @@ final: prev:
+     meta.homepage = "https://github.com/SpaceVim/SpaceVim/";
+   };
+ 
+-  Spacegray-vim = buildVimPluginFrom2Nix {
+-    pname = "Spacegray.vim";
+-    version = "2021-07-06";
+-    src = fetchFromGitHub {
+-      owner = "ackyshake";
+-      repo = "Spacegray.vim";
+-      rev = "c699ca10ed421c462bd1c87a158faaa570dc8e28";
+-      sha256 = "0ma8w6p5jh6llka49x5j5ql8fmhv0bx5hhsn5b2phak79yqg1k61";
+-    };
+-    meta.homepage = "https://github.com/ackyshake/Spacegray.vim/";
+-  };
+-
+   SudoEdit-vim = buildVimPluginFrom2Nix {
+     pname = "SudoEdit.vim";
+     version = "2022-11-03";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 28d0c8193f51..0443733a3f02 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -831,6 +831,19 @@ self: super: {
+       propagatedBuildInputs = [ sniprun-bin ];
+     };
+ 
++  # The GitHub repository returns 404, which breaks the update script
++  Spacegray-vim = buildVimPluginFrom2Nix {
++    pname = "Spacegray.vim";
++    version = "2021-07-06";
++    src = fetchFromGitHub {
++      owner = "ackyshake";
++      repo = "Spacegray.vim";
++      rev = "c699ca10ed421c462bd1c87a158faaa570dc8e28";
++      sha256 = "0ma8w6p5jh6llka49x5j5ql8fmhv0bx5hhsn5b2phak79yqg1k61";
++    };
++    meta.homepage = "https://github.com/ackyshake/Spacegray.vim/";
++  };
++
+   sqlite-lua = super.sqlite-lua.overrideAttrs (old: {
+     postPatch = let
+       libsqlite = "${sqlite.out}/lib/libsqlite3${stdenv.hostPlatform.extensions.sharedLibrary}";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index f65b4e5d68d5..180818a408f0 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -29,7 +29,6 @@ https://github.com/vim-scripts/ShowMultiBase/,,
+ https://github.com/tmhedberg/SimpylFold/,,
+ https://github.com/jaredgorski/SpaceCamp/,,
+ https://github.com/SpaceVim/SpaceVim/,,
+-https://github.com/ackyshake/Spacegray.vim/,,
+ https://github.com/chrisbra/SudoEdit.vim/,,
+ https://github.com/ackyshake/VimCompletesMe/,,
+ https://github.com/hsitz/VimOrganizer/,,
