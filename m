@@ -1,12 +1,12 @@
 From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_00/10]_texlive.combine:_move_dependencies_to_attribu?= =?utf-8?q?te_tlDeps,_resolve_them_=E2=80=A6?=
-Date: Sat, 11 Mar 2023 21:01:50 +0000
-Message-ID: <218331.rc1133147433@nixpkgs.nixlore.dev>
+Date: Sat, 11 Mar 2023 21:02:24 +0000
+Message-ID: <218331.rc1133147476@nixpkgs.nixlore.dev>
 In-Reply-To: <218331.rc1127230305@nixpkgs.nixlore.dev>
 References: <218331@nixpkgs.nixlore.dev> <218331.rc1127230305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218331#discussion_r1133147433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218331#discussion_r1133147476
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      pkgListToSets = lib.concatMap tlPkgToSets; in
 > +    builtins.genericClosure {
 
-Correct, we don't, provided we also add `hasFormats`, `hasHyphens` only to the "run" variant of each package. Incidentally, this is the correct thing to do, otherwise importing the docs without the texmf files (if you ever want to do that!) would make `texlive.combine` think that certain formats must be generated, causing the build to fail.
+(Resolved in additional commit that removes `sortedUniqueStrings` and is more careful with the `has*` attributes.)
