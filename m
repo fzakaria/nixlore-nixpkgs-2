@@ -1,21 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libxcrypt: Build only with strong hashes
-Date: Sat, 11 Mar 2023 21:55:42 +0000
-Message-ID: <220557.c1465031138@nixpkgs.nixlore.dev>
-In-Reply-To: <220557@nixpkgs.nixlore.dev>
-References: <220557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Linux kernel updates 2023-03-11 + fix brcmfmac driver
+Date: Sat, 11 Mar 2023 22:01:05 +0000
+Message-ID: <220732.c1465033068@nixpkgs.nixlore.dev>
+In-Reply-To: <220732@nixpkgs.nixlore.dev>
+References: <220732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220557#issuecomment-1465031138
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220732#issuecomment-1465033068
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with a sha256-crypt hash, and it does complain alright. Migated to yescrypt and the warning was gone.
+Built and booted into 6.2
 
 ```
-trace: warning: The password hash of user "hexa" may be invalid. You must set a
-valid hash or the user will be locked out of their account. Please
-check the value of option `users.users."hexa".hashedPassword`.
+cat /proc/version                                                                          Sat 11 Mar 2023 04:00:29 PM CST
+Linux version 6.2.5 (nixbld@localhost) (gcc (GCC) 12.2.0, GNU ld (GNU Binutils) 2.40) #1-NixOS SMP PREEMPT_DYNAMIC Sat Mar 11 12:50:50 UTC 2023
 ```
