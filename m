@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chaos: 0.4.0 -> 0.5.0
-Date: Sat, 11 Mar 2023 19:57:17 +0000
-Message-ID: <220721.patch.e5f6d1f12109@nixpkgs.nixlore.dev>
-In-Reply-To: <220721@nixpkgs.nixlore.dev>
-References: <220721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: fix build by downgrading maxima to 5.45
+Date: Sat, 11 Mar 2023 19:57:59 +0000
+Message-ID: <220559.c1465000400@nixpkgs.nixlore.dev>
+In-Reply-To: <220559@nixpkgs.nixlore.dev>
+References: <220559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220721/commits/e5f6d1f121091c792f1be9e02ec1aa8272962d68
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220559#issuecomment-1465000400
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/chaos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Does downgrading maxima by overriding the 5.46 derivation (instead of copying) work? If so, that might be a better approach since maxima is not upgraded that often. I will experiment here.
 
-diff --git a/pkgs/tools/networking/chaos/default.nix b/pkgs/tools/networking/chaos/default.nix
-index defcd2da9266..877fde905f02 100644
---- a/pkgs/tools/networking/chaos/default.nix
-+++ b/pkgs/tools/networking/chaos/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "chaos";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "chaos-client";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-NA78zMge9AsfqO1px1FWCDKmWy1a0h8dtTotpgLazh4=";
-+    hash = "sha256-3snVQKmtIhyWNBbSLnBQIvz0bEFs8ur5FhTne3gb/h4=";
-   };
- 
--  vendorHash = "sha256-KkT/mgU1BOwJcjxOBMCMq0hyxZAyoh25bi+s3ka6TOg=";
-+  vendorHash = "sha256-tyH3gqD5HpEvIoki0XnGDKD08iW8tENkCPuLC9GUDQk=";
- 
-   subPackages = [
-     "cmd/chaos/"
+It should work in principle, but since #220560, one would e.g. have to re-add that patch. In general, I am happy to switch to overriding the existing derivation instead of copying the file; I only went ahead with this approach as that is what was done in #57126.
