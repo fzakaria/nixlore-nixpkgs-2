@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kluctl: 2.19.2 -> 2.19.3
-Date: Sat, 11 Mar 2023 14:56:54 +0000
-Message-ID: <220675.patch.b19c2ff48ad3@nixpkgs.nixlore.dev>
-In-Reply-To: <220675@nixpkgs.nixlore.dev>
-References: <220675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] SDL2: 2.26.3 -> 2.26.4
+Date: Sat, 11 Mar 2023 14:57:26 +0000
+Message-ID: <220676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220675/commits/b19c2ff48ad354f1e1657a35662f1e3a92396624
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220676
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kluctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+SDL2: 2.26.3 -> 2.26.4
+* add superherointj as maintainer
 
-diff --git a/pkgs/applications/networking/cluster/kluctl/default.nix b/pkgs/applications/networking/cluster/kluctl/default.nix
-index 6df6b472a428..755209adc94c 100644
---- a/pkgs/applications/networking/cluster/kluctl/default.nix
-+++ b/pkgs/applications/networking/cluster/kluctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kluctl";
--  version = "2.19.2";
-+  version = "2.19.3";
- 
-   src = fetchFromGitHub {
-     owner = "kluctl";
-     repo = "kluctl";
-     rev = "v${version}";
--    hash = "sha256-7+hXjYaCqInhP3O8IS8IwkUTGhnmcIWRR1qqvA6UQoc=";
-+    hash = "sha256-yp471eWrwnJiCAVwqnZzq1rN1Mt4d42ymVvsUtTyOsc=";
-   };
- 
--  vendorHash = "sha256-xBUrY8v4yHtWGaaRXHxQRGdZHzMGoJX2hFLL+0Vb1QY=";
-+  vendorHash = "sha256-Ws0Qaw2hk8alOF/K5Wd0ZcMGr6Q3JiQIo/kHOXiGvmg=";
- 
-   ldflags = [ "-s" "-w" "-X main.version=v${version}" ];
- 
+Release: https://github.com/libsdl-org/SDL/releases/tag/release-2.26.4
+  - Fixes using older game controller mappings on Linux
+
+Tested building: Steam.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220676
+base-commit: d2c528f01fe76f5cc4debaade390c48d1809ac7e
