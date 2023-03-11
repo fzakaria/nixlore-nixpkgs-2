@@ -1,15 +1,15 @@
-From: "slinlee" <slinlee@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vhs: fails to run chromium when running readme demo
-Date: Fri, 10 Mar 2023 01:07:06 +0000
-Message-ID: <208002.c1463056894@nixpkgs.nixlore.dev>
-In-Reply-To: <208002@nixpkgs.nixlore.dev>
-References: <208002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libbacktrace: Add support for NIX_DEBUG_INFO_DIRS
+Date: Sat, 11 Mar 2023 16:04:28 +0000
+Message-ID: <207611.c1464942799@nixpkgs.nixlore.dev>
+In-Reply-To: <207611@nixpkgs.nixlore.dev>
+References: <207611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208002#issuecomment-1463056894
-X-GitHub-Login: slinlee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207611#issuecomment-1464942799
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@duckpuppy Thanks for filing a new issue #220367
+@ofborg eval
