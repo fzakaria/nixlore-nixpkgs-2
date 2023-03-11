@@ -1,15 +1,15 @@
-From: "astatide" <astatide@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_beta: 525.89.02 -> 530.30.02
-Date: Sat, 11 Mar 2023 01:11:35 +0000
-Message-ID: <218876.c1464737756@nixpkgs.nixlore.dev>
-In-Reply-To: <218876@nixpkgs.nixlore.dev>
-References: <218876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] webex: 42.12.0.24485 -> 43.2.0.25211
+Date: Sat, 11 Mar 2023 02:04:31 +0000
+Message-ID: <218966.merged.1678500271@nixpkgs.nixlore.dev>
+In-Reply-To: <218966@nixpkgs.nixlore.dev>
+References: <218966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218876#issuecomment-1464737756
-X-GitHub-Login: astatide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218966
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been running this PR / version for the last day or so; is there anything I could to do help test / report on since I'm using it?
+Merged into release-22.11 as 5eb98948b66de29f899c7fe27ae112a47964baf8.
