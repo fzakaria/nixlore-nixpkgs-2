@@ -1,35 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libxcrypt: Build only with strong hashes
-Date: Sat, 11 Mar 2023 21:46:42 +0000
-Message-ID: <220557.rc1133151743@nixpkgs.nixlore.dev>
-In-Reply-To: <220557.patch.0d7cd6665206@nixpkgs.nixlore.dev>
-References: <220557@nixpkgs.nixlore.dev> <220557.patch.0d7cd6665206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hase: init at unstable-2020-10-06
+Date: Sat, 11 Mar 2023 21:47:03 +0000
+Message-ID: <220664.rc1133151767@nixpkgs.nixlore.dev>
+In-Reply-To: <220664.rc1133114402@nixpkgs.nixlore.dev>
+References: <220664@nixpkgs.nixlore.dev> <220664.rc1133114402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220557#discussion_r1133151743
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220664#discussion_r1133151767
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-> @@ -716,7 +716,8 @@ in {
->          let
->            sep = "\\$";
->            base64 = "[a-zA-Z0-9./]+";
-> -          id = "[a-z0-9-]+";
-> +          # must match the labels of hashes enabled in libxcrypt
-> +          id = "(y|gy|7|2b|2y|2a|6)";
+> diff --git a/pkgs/development/libraries/sparrow3d/default.nix b/pkgs/development/libraries/sparrow3d/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    hash = "sha256-28j5nbTYBrMN8BQ6XrTlO1D8Viw+RiT3MAl99BAbhR4=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +  ];
+> +
+> +  propagatedBuildInputs = [
 
-```
-#name          h_prefix  nrbytes  flags
-yescrypt       $y$       16       STRONG,DEFAULT,ALT,DEBIAN,FEDORA
-gost_yescrypt  $gy$      16       STRONG,ALT
-scrypt         $7$       16       STRONG
-bcrypt         $2b$      16       STRONG,DEFAULT,ALT,FREEBSD,NETBSD,OPENBSD,OWL,SOLARIS,SUSE
-bcrypt_y       $2y$      16       STRONG,ALT,OWL,SUSE
-bcrypt_a       $2a$      16       STRONG,ALT,FREEBSD,NETBSD,OPENBSD,OWL,SOLARIS,SUSE
-sha512crypt    $6$       15       STRONG,DEFAULT,GLIBC,FREEBSD,SOLARIS
-```
-
-https://github.com/besser82/libxcrypt/blob/v4.4.33/lib/hashes.conf#L41
+switched to `makePkgconfigItem` (thanks for letting me know about it!) & kept `propagatedBuildInputs`
