@@ -1,67 +1,69 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ntfy: pin SQLAlchemy at 1.4.46
-Date: Sat, 11 Mar 2023 17:37:33 +0000
-Message-ID: <220703.patch.e8b6c2ff8f56@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.parsedmarc: 8.2.0 -> 8.4.2
+Date: Sat, 11 Mar 2023 17:37:34 +0000
+Message-ID: <220703.patch.233581642008@nixpkgs.nixlore.dev>
 In-Reply-To: <220703@nixpkgs.nixlore.dev>
 References: <220703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220703/commits/e8b6c2ff8f5685d9fc3f7cf09f2614112bc6c69d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220703/commits/2335816420081733fcb7d6fb64e2081d754a8af5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/domainaware/parsedmarc/blob/master/CHANGELOG.md#842
 ---
- pkgs/tools/misc/ntfy/default.nix | 18 ++++++++++++++++--
- pkgs/top-level/all-packages.nix  |  2 +-
- 2 files changed, 17 insertions(+), 3 deletions(-)
+ .../python-modules/parsedmarc/default.nix          | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/ntfy/default.nix b/pkgs/tools/misc/ntfy/default.nix
-index 3e10f1817386..fcf45ae493e6 100644
---- a/pkgs/tools/misc/ntfy/default.nix
-+++ b/pkgs/tools/misc/ntfy/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , stdenv
--, python
-+, python39
- , fetchFromGitHub
- , fetchpatch
- , withXmpp ? !stdenv.isDarwin
-@@ -12,7 +12,21 @@
- }:
+diff --git a/pkgs/development/python-modules/parsedmarc/default.nix b/pkgs/development/python-modules/parsedmarc/default.nix
+index c07a773eee17..5002f564094c 100644
+--- a/pkgs/development/python-modules/parsedmarc/default.nix
++++ b/pkgs/development/python-modules/parsedmarc/default.nix
+@@ -7,6 +7,7 @@
+ , pythonOlder
  
- let
--  ntfy-webpush = python.pkgs.callPackage ./webpush.nix { };
-+  python = python39.override {
-+    packageOverrides = self: super: {
-+      ntfy-webpush = self.callPackage ./webpush.nix { };
+ # pythonPackages
++, hatchling
+ , dnspython
+ , expiringdict
+ , publicsuffix2
+@@ -40,20 +41,26 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "parsedmarc";
+-  version = "8.2.0";
++  version = "8.4.2";
+ 
+   disabled = pythonOlder "3.7";
+ 
++  format = "pyproject";
 +
-+      # databases, on which slack-sdk depends, is incompatible with SQLAlchemy 2.0
-+      sqlalchemy = super.sqlalchemy.overridePythonAttrs (old: rec {
-+        version = "1.4.46";
-+        src = self.fetchPypi {
-+          pname = "SQLAlchemy";
-+          inherit version;
-+          hash = "sha256-aRO4JH2KKS74MVFipRkx4rQM6RaB8bbxj2lwRSAMSjA=";
-+        };
-+      });
-+    };
-+  };
- in python.pkgs.buildPythonApplication rec {
-   pname = "ntfy";
-   version = "2.7.0";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4190117b38a8..3080a48a1ee2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10395,7 +10395,7 @@ with pkgs;
-   # ntfsprogs are merged into ntfs-3g
-   ntfsprogs = pkgs.ntfs3g;
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "eb82328dffb4a62ddaefbcc22efd5a2694350504a56d41ba1e161f2d998dcbff";
++    hash = "sha256-6dP9zQI0jYiE+lUhmFBNp8Sv9povm9Pa4R4TuzAmEQk=";
+   };
  
--  ntfy = callPackage ../tools/misc/ntfy { python = python39; };
-+  ntfy = callPackage ../tools/misc/ntfy { };
+   postPatch = ''
+-    substituteInPlace setup.py \
++    substituteInPlace pyproject.toml \
+       --replace "elasticsearch<7.14.0" "elasticsearch"
+   '';
  
-   ntfy-sh = callPackage ../tools/misc/ntfy-sh { };
++  nativeBuildInputs = [
++    hatchling
++  ];
++
+   propagatedBuildInputs = [
+     dnspython
+     expiringdict
+@@ -91,6 +98,7 @@ buildPythonPackage rec {
+   };
  
+   meta = {
++    changelog = "https://github.com/domainaware/parsedmarc/blob/master/CHANGELOG.md#${lib.replaceStrings [ "." ] [ "" ] version}";
+     description = "Python module and CLI utility for parsing DMARC reports";
+     homepage = "https://domainaware.github.io/parsedmarc/";
+     maintainers = with lib.maintainers; [ talyz ];
