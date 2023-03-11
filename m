@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] karma: 0.112 -> 0.113
-Date: Sat, 11 Mar 2023 16:34:37 +0000
-Message-ID: <220691.patch.610449c9b640@nixpkgs.nixlore.dev>
-In-Reply-To: <220691@nixpkgs.nixlore.dev>
-References: <220691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polar-bookshelf1: init at 1.100.14
+Date: Sat, 11 Mar 2023 16:36:05 +0000
+Message-ID: <220665.rc1133117659@nixpkgs.nixlore.dev>
+In-Reply-To: <220665.patch.e1c9a1995b3a@nixpkgs.nixlore.dev>
+References: <220665@nixpkgs.nixlore.dev> <220665.patch.e1c9a1995b3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220691/commits/610449c9b6404dc2a819f05b84eb9e4951714153
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220665#discussion_r1133117659
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/karma/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/misc/polar-bookshelf1/default.nix b/pkgs/applications/misc/polar-bookshelf1/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +    mv opt/Polar\ Bookshelf/* $out/share/polar-bookshelf
+> +    mv $out/share/polar-bookshelf/*.so $out/lib
+> +    mv usr/share/* $out/share/
+> +    ln -s $out/share/polar-bookshelf/polar-bookshelf $out/bin/polar-bookshelf
+> +    # Correct desktop file `Exec`
+> +    substituteInPlace $out/share/applications/polar-bookshelf.desktop \
+> +      --replace "/opt/Polar Bookshelf/polar-bookshelf" "$out/bin/polar-bookshelf"
+> +  '';
 
-diff --git a/pkgs/servers/monitoring/karma/default.nix b/pkgs/servers/monitoring/karma/default.nix
-index 48044b14daa4..272680dc50d6 100644
---- a/pkgs/servers/monitoring/karma/default.nix
-+++ b/pkgs/servers/monitoring/karma/default.nix
-@@ -19,16 +19,16 @@ in
- 
- buildGoModule rec {
-   pname = "karma";
--  version = "0.112";
-+  version = "0.113";
- 
-   src = fetchFromGitHub {
-     owner = "prymitive";
-     repo = "karma";
-     rev = "v${version}";
--    hash = "sha256-Dzz5BgWrI5f9HlRm7Mna8JgUJlTVJia31v1In2zzcBY=";
-+    hash = "sha256-q0RGdwZQv8ypBcjrf0UjBSp2PlaKzM0wX5q4GzUNX9o=";
-   };
- 
--  vendorHash = "sha256-iYm19oAYPi3OUxp0wQsqgEkBLp3Fw2nCSdDI2vbV37w=";
-+  vendorHash = "sha256-8YyTHPIr5Kk7M0LH662KQw4t2CuHZ/3jD0Rzhl8ps0M=";
- 
-   nativeBuildInputs = [
-     nodejs-18_x
+```suggestion
+  installPhase = ''
+    mkdir -p $out/share/polar-bookshelf $out/bin $out/lib
+    mv opt/Polar\ Bookshelf/* $out/share/polar-bookshelf
+    mv $out/share/polar-bookshelf/*.so $out/lib
+    mv usr/share/* $out/share/
+    ln -s $out/share/polar-bookshelf/polar-bookshelf $out/bin/polar-bookshelf
+  '';
+  
+  postFixup = ''
+    # Correct desktop file `Exec`
+    substituteInPlace $out/share/applications/polar-bookshelf.desktop \
+      --replace "/opt/Polar Bookshelf/polar-bookshelf" "$out/bin/polar-bookshelf"
+  '';
+```
