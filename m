@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xc: 0.0.175 -> 0.1.181
-Date: Sat, 11 Mar 2023 15:51:47 +0000
-Message-ID: <220684.patch.1c52bfa28b82@nixpkgs.nixlore.dev>
-In-Reply-To: <220684@nixpkgs.nixlore.dev>
-References: <220684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slsa-verifier: init at 2.0.1
+Date: Sat, 11 Mar 2023 15:53:37 +0000
+Message-ID: <220670.rc1133112285@nixpkgs.nixlore.dev>
+In-Reply-To: <220670.patch.b8dc60372462@nixpkgs.nixlore.dev>
+References: <220670@nixpkgs.nixlore.dev> <220670.patch.b8dc60372462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220684/commits/1c52bfa28b82881b61dbbb0ed5e9a4053b7fd1f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220670#discussion_r1133112285
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/xc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/slsa-verifier/default.nix b/pkgs/tools/security/slsa-verifier/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "slsa-framework";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-Gef8TQSd6bTWIzFOQ9xjqB49We7IKBu9p/Lb426nNbc=";
+> +  };
+> +  vendorSha256 = "sha256-1syIEjvqYHCiOLf8Fc2vghFKfN6ADM05By11jGNZODs=";
 
-diff --git a/pkgs/development/tools/xc/default.nix b/pkgs/development/tools/xc/default.nix
-index 9b4643435bac..ebdbbc4ac548 100644
---- a/pkgs/development/tools/xc/default.nix
-+++ b/pkgs/development/tools/xc/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "xc";
--  version = "0.0.175";
-+  version = "0.1.181";
- 
-   src = fetchFromGitHub {
-     owner = "joerdav";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Uc9MTxl32xQ7u6N0mocDAoD9tgv/YOPCzhonsavX9Vo=";
-+    sha256 = "sha256-C6qZdO6+n9BWm69y09kvnEBF45sB6bfOfmteNO2x68I=";
-   };
- 
-   vendorHash = "sha256-cySflcTuAzbFZbtXmzZ98nfY8HUq1UedONTtKP4EICs=";
+```suggestion
+
+  vendorSha256 = "sha256-1syIEjvqYHCiOLf8Fc2vghFKfN6ADM05By11jGNZODs=";
+```
