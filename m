@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_3_1,ruby_3_0,ruby_2_7: allow enabling dtrace support on linux
-Date: Sat, 11 Mar 2023 21:49:58 +0000
-Message-ID: <220103.merged.1678571398@nixpkgs.nixlore.dev>
-In-Reply-To: <220103@nixpkgs.nixlore.dev>
-References: <220103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-appservice-irc: 0.37.0 -> 0.37.1
+Date: Sat, 11 Mar 2023 22:03:55 +0000
+Message-ID: <220066.merged.1678572235@nixpkgs.nixlore.dev>
+In-Reply-To: <220066@nixpkgs.nixlore.dev>
+References: <220066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220103
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220066
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4f6f5f4c1c7e6fbad87148a2d8ce0e6ce076a094.
+Merged into master as 15e402889dbb171516d708c3a080cb9d2518b486.
