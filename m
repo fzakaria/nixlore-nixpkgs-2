@@ -1,46 +1,89 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/restic: generalize cache configuration
-Date: Sat, 11 Mar 2023 12:00:38 +0000
-Message-ID: <220656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/restic: generalize cache configuration
+Date: Sat, 11 Mar 2023 12:00:39 +0000
+Message-ID: <220656.patch.adafbeff4ad0@nixpkgs.nixlore.dev>
+In-Reply-To: <220656@nixpkgs.nixlore.dev>
+References: <220656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220656/commits/adafbeff4ad01e21b9d1b39f072298978c08aa6c
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+The restic repository cache location defaults to ~/.cache/restic when
+not overwritten either by the --cache-dir command line parameter or the
+universal RESTIC_CACHE_DIR environment variable.
 
-The restic repository cache location defaults to ~/.cache/restic when not overwritten either by the --cache-dir command line parameter or the universal RESTIC_CACHE_DIR environment variable.
+Currently, the --cache-dir variable is set to only some restic commands,
+but, e.g., not to the unit's preStart command for the module's
+initialize option. This results in two distinct cache locations, one at
+~/.cache/restic for the initialize commands and one at the configured
+--cache-dir location for the restic backup command.
 
-Currently, the --cache-dir variable is set to only some restic commands, but, e.g., not to the unit's preStart command for the module's initialize option. This results in two distinct cache locations, one at ~/.cache/restic for the initialize commands and one at the configured --cache-dir location for the restic backup command.
-
-By explicitly setting RESTIC_CACHE_DIR for the unit, only one cache at the correct location will be used.
+By explicitly setting RESTIC_CACHE_DIR for the unit, only one cache at
+the correct location will be used.
 
 https://restic.readthedocs.io/en/v0.15.1/manual_rest.html#caching
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220656
-base-commit: dae678ad8f381e1593c1beb9145953285b1d1bbc
+ nixos/modules/services/backup/restic.nix | 7 ++++---
+ nixos/tests/restic.nix                   | 6 +++---
+ 2 files changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+index bc24e13aa050..ca796cf7797e 100644
+--- a/nixos/modules/services/backup/restic.nix
++++ b/nixos/modules/services/backup/restic.nix
+@@ -303,8 +303,8 @@ in
+               then if (backup.paths != null) then concatStringsSep " " backup.paths else ""
+               else "--files-from ${filesFromTmpFile}";
+             pruneCmd = optionals (builtins.length backup.pruneOpts > 0) [
+-              (resticCmd + " forget --prune --cache-dir=%C/restic-backups-${name} " + (concatStringsSep " " backup.pruneOpts))
+-              (resticCmd + " check --cache-dir=%C/restic-backups-${name} " + (concatStringsSep " " backup.checkOpts))
++              (resticCmd + " forget --prune " + (concatStringsSep " " backup.pruneOpts))
++              (resticCmd + " check " + (concatStringsSep " " backup.checkOpts))
+             ];
+             # Helper functions for rclone remotes
+             rcloneRemoteName = builtins.elemAt (splitString ":" backup.repository) 1;
+@@ -314,6 +314,7 @@ in
+           in
+           nameValuePair "restic-backups-${name}" ({
+             environment = {
++              RESTIC_CACHE_DIR = "%C/restic-backups-${name}";
+               RESTIC_PASSWORD_FILE = backup.passwordFile;
+               RESTIC_REPOSITORY = backup.repository;
+               RESTIC_REPOSITORY_FILE = backup.repositoryFile;
+@@ -332,7 +333,7 @@ in
+             restartIfChanged = false;
+             serviceConfig = {
+               Type = "oneshot";
+-              ExecStart = (optionals (backupPaths != "") [ "${resticCmd} backup --cache-dir=%C/restic-backups-${name} ${concatStringsSep " " (backup.extraBackupArgs ++ excludeFlags)} ${backupPaths}" ])
++              ExecStart = (optionals (backupPaths != "") [ "${resticCmd} backup ${concatStringsSep " " (backup.extraBackupArgs ++ excludeFlags)} ${backupPaths}" ])
+                 ++ pruneCmd;
+               User = backup.user;
+               RuntimeDirectory = "restic-backups-${name}";
+diff --git a/nixos/tests/restic.nix b/nixos/tests/restic.nix
+index 42af0783863e..1071fbada74f 100644
+--- a/nixos/tests/restic.nix
++++ b/nixos/tests/restic.nix
+@@ -100,7 +100,7 @@ import ./make-test-python.nix (
+           "${pkgs.restic}/bin/restic -r ${remoteRepository} -p ${passwordFile} snapshots",
+           '${pkgs.restic}/bin/restic -r ${remoteFromFileRepository} -p ${passwordFile} snapshots"',
+           "${pkgs.restic}/bin/restic -r ${rcloneRepository} -p ${passwordFile} snapshots",
+-          "grep 'backup .* /opt' /tmp/fake-restic.log",
++          "grep 'backup.* /opt' /tmp/fake-restic.log",
+       )
+       server.succeed(
+           # set up
+@@ -129,8 +129,8 @@ import ./make-test-python.nix (
+ 
+           # test that custompackage runs both `restic backup` and `restic check` with reasonable commandlines
+           "systemctl start restic-backups-custompackage.service",
+-          "grep 'backup .* /opt' /tmp/fake-restic.log",
+-          "grep 'check .* --some-check-option' /tmp/fake-restic.log",
++          "grep 'backup.* /opt' /tmp/fake-restic.log",
++          "grep 'check.* --some-check-option' /tmp/fake-restic.log",
+ 
+           # test that we can create four snapshots in remotebackup and rclonebackup
+           "timedatectl set-time '2017-12-13 13:45'",
