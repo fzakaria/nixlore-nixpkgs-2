@@ -1,75 +1,41 @@
-From: "Marcus Ramberg" <marcus@means.no>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nimdow: Add nixos windowmanager option
-Date: Sat, 11 Mar 2023 17:49:20 +0000
-Message-ID: <220706.patch.494b981b6a5f@nixpkgs.nixlore.dev>
-In-Reply-To: <220706@nixpkgs.nixlore.dev>
-References: <220706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] box64: 0.2.0 -> 0.2.2
+Date: Sat, 11 Mar 2023 17:50:53 +0000
+Message-ID: <220707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220706/commits/494b981b6a5fea2875bb8093fb073b4eb16a324c
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220707
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2305.section.md   |  2 ++
- nixos/modules/module-list.nix                 |  1 +
- .../services/x11/window-managers/nimdow.nix   | 23 +++++++++++++++++++
- 3 files changed, 26 insertions(+)
- create mode 100644 nixos/modules/services/x11/window-managers/nimdow.nix
+###### Description of changes
+https://github.com/ptitSeb/box64/releases/tag/v0.2.2
 
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index 1bd8906cf64f..f8f1708ce894 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -68,6 +68,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - [sharing](https://github.com/parvardegr/sharing), a command-line tool to share directories and files from the CLI to iOS and Android devices without the need of an extra client app. Available as [programs.sharing](#opt-programs.sharing.enable).
- 
-+- [nimdow](https://github.com/avahe-kellenberger/nimdow), a window manager written in Nim, inspired by dwm.
-+
- ## Backward Incompatibilities {#sec-release-23.05-incompatibilities}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index e1e30c99a447..fba20c0c1a1e 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1271,6 +1271,7 @@
-   ./services/x11/window-managers/bspwm.nix
-   ./services/x11/window-managers/katriawm.nix
-   ./services/x11/window-managers/metacity.nix
-+  ./services/x11/window-managers/nimdow.nix
-   ./services/x11/window-managers/none.nix
-   ./services/x11/window-managers/twm.nix
-   ./services/x11/window-managers/windowlab.nix
-diff --git a/nixos/modules/services/x11/window-managers/nimdow.nix b/nixos/modules/services/x11/window-managers/nimdow.nix
-new file mode 100644
-index 000000000000..de3192876024
---- /dev/null
-+++ b/nixos/modules/services/x11/window-managers/nimdow.nix
-@@ -0,0 +1,23 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.xserver.windowManager.nimdow;
-+in
-+{
-+  options = {
-+    services.xserver.windowManager.nimdow.enable = mkEnableOption (lib.mdDoc "nimdow");
-+  };
-+
-+  config = mkIf cfg.enable {
-+    services.xserver.windowManager.session = singleton {
-+      name = "nimdow";
-+      start = ''
-+        ${pkgs.nimdow}/bin/nimdow &
-+        waitPID=$!
-+      '';
-+    };
-+    environment.systemPackages = [ pkgs.nimdow ];
-+  };
-+}
+Checked a graphical game on my aarch64-linux laptop.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220707
+base-commit: 709464e56fd8305f7f9bb79aadcdf4fc0ee4a280
