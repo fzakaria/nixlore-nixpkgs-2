@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpdf: 11.2.0 -> 11.3.0
-Date: Sat, 11 Mar 2023 02:00:36 +0000
-Message-ID: <220175.merged.1678500036@nixpkgs.nixlore.dev>
-In-Reply-To: <220175@nixpkgs.nixlore.dev>
-References: <220175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] berglas: 1.0.1 -> 1.0.2
+Date: Sat, 11 Mar 2023 02:01:33 +0000
+Message-ID: <220281.merged.1678500093@nixpkgs.nixlore.dev>
+In-Reply-To: <220281@nixpkgs.nixlore.dev>
+References: <220281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220281
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5d5def45871b109cd83bf1a72b6c15c4e0f624d.
+Merged into master as 9d6154766761b92292f07d08e8f9ceafcd2435a8.
