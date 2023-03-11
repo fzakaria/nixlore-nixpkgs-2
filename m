@@ -1,50 +1,67 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.fastapi: don't run databases tests
-Date: Sat, 11 Mar 2023 17:37:32 +0000
-Message-ID: <220703.patch.bb76791b650e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ntfy: pin SQLAlchemy at 1.4.46
+Date: Sat, 11 Mar 2023 17:37:33 +0000
+Message-ID: <220703.patch.e8b6c2ff8f56@nixpkgs.nixlore.dev>
 In-Reply-To: <220703@nixpkgs.nixlore.dev>
 References: <220703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220703/commits/bb76791b650eeed0c6d20fcfec38ee97cc4e30b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220703/commits/e8b6c2ff8f5685d9fc3f7cf09f2614112bc6c69d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Databases is incompatible with SQLAlchemy 2.0.
 ---
- pkgs/development/python-modules/fastapi/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/tools/misc/ntfy/default.nix | 18 ++++++++++++++++--
+ pkgs/top-level/all-packages.nix  |  2 +-
+ 2 files changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
-index 05bb745ca1d9..fec7d7b6a6dd 100644
---- a/pkgs/development/python-modules/fastapi/default.nix
-+++ b/pkgs/development/python-modules/fastapi/default.nix
-@@ -39,6 +39,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/tools/misc/ntfy/default.nix b/pkgs/tools/misc/ntfy/default.nix
+index 3e10f1817386..fcf45ae493e6 100644
+--- a/pkgs/tools/misc/ntfy/default.nix
++++ b/pkgs/tools/misc/ntfy/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , stdenv
+-, python
++, python39
+ , fetchFromGitHub
+ , fetchpatch
+ , withXmpp ? !stdenv.isDarwin
+@@ -12,7 +12,21 @@
+ }:
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-+      --replace '"databases[sqlite] >=0.3.2,<0.7.0",' "" \
-       --replace "starlette==" "starlette>="
-   '';
+ let
+-  ntfy-webpush = python.pkgs.callPackage ./webpush.nix { };
++  python = python39.override {
++    packageOverrides = self: super: {
++      ntfy-webpush = self.callPackage ./webpush.nix { };
++
++      # databases, on which slack-sdk depends, is incompatible with SQLAlchemy 2.0
++      sqlalchemy = super.sqlalchemy.overridePythonAttrs (old: rec {
++        version = "1.4.46";
++        src = self.fetchPypi {
++          pname = "SQLAlchemy";
++          inherit version;
++          hash = "sha256-aRO4JH2KKS74MVFipRkx4rQM6RaB8bbxj2lwRSAMSjA=";
++        };
++      });
++    };
++  };
+ in python.pkgs.buildPythonApplication rec {
+   pname = "ntfy";
+   version = "2.7.0";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4190117b38a8..3080a48a1ee2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10395,7 +10395,7 @@ with pkgs;
+   # ntfsprogs are merged into ntfs-3g
+   ntfsprogs = pkgs.ntfs3g;
  
-@@ -49,7 +50,7 @@ buildPythonPackage rec {
+-  ntfy = callPackage ../tools/misc/ntfy { python = python39; };
++  ntfy = callPackage ../tools/misc/ntfy { };
  
-   nativeCheckInputs = [
-     aiosqlite
--    databases
-+    # databases FIXME incompatible with SQLAlchemy 2.0
-     flask
-     httpx
-     orjson
-@@ -73,6 +74,9 @@ buildPythonPackage rec {
-     "tests/test_default_response_class.py"
-     # Don't test docs and examples
-     "docs_src"
-+    # databases is incompatible with SQLAlchemy 2.0
-+    "tests/test_tutorial/test_async_sql_databases"
-+    "tests/test_tutorial/test_sql_databases"
-   ];
+   ntfy-sh = callPackage ../tools/misc/ntfy-sh { };
  
-   disabledTests = [
