@@ -1,46 +1,40 @@
-From: "spacefrogg" <spacefrogg-git@spacefrogg.net>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factor: Fix "resource:work" pointing to store
-Date: Sat, 11 Mar 2023 21:27:04 +0000
-Message-ID: <220739.patch.8d999d48c54c@nixpkgs.nixlore.dev>
-In-Reply-To: <220739@nixpkgs.nixlore.dev>
-References: <220739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions: auto-update
+Date: Sat, 11 Mar 2023 21:32:21 +0000
+Message-ID: <220740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220739/commits/8d999d48c54c03ad96271fccb52710e5f737006b
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220740
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The necessary changes to io.pathnames absolute-path did not end up in
-the final factor image. Build a local boot image and bootstrap factor
-twice to make it contain all build modifications.
+###### Description of changes
 
-Fixes #212254
+[dash-to-dock v79](https://github.com/micheleg/dash-to-dock/releases/tag/extensions.gnome.org-v79)
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/factor-lang/factor98.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/compilers/factor-lang/factor98.nix b/pkgs/development/compilers/factor-lang/factor98.nix
-index f9b593398259..104290684a50 100644
---- a/pkgs/development/compilers/factor-lang/factor98.nix
-+++ b/pkgs/development/compilers/factor-lang/factor98.nix
-@@ -150,6 +150,11 @@ stdenv.mkDerivation {
-       done)> $out/lib/factor/ld.so.cache
- 
-     make -j$NIX_BUILD_CORES linux-x86-64
-+    printf "First build from upstream boot image\n" >&2
-+    ./build.sh bootstrap
-+    printf "Rebuild boot image\n" >&2
-+    ./factor -script -e='"unix-x86.64" USING: system bootstrap.image memory ; make-image save 0 exit'
-+    printf "Second build from local boot image\n" >&2
-     ./build.sh bootstrap
-     runHook postBuild
-   '';
-@@ -214,5 +219,6 @@ stdenv.mkDerivation {
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ vrthra spacefrogg ];
-     platforms = lib.intersectLists platforms.x86_64 platforms.linux;
-+    mainProgram = "factor";
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/220740
+base-commit: 69326363f710ba45d722fa4e1e57d78b01a1513c
