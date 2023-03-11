@@ -1,20 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 13.0.0 -> 13.0.1
-Date: Sat, 11 Mar 2023 11:23:01 +0000
-Message-ID: <220644.c1464890054@nixpkgs.nixlore.dev>
-In-Reply-To: <220644@nixpkgs.nixlore.dev>
-References: <220644@nixpkgs.nixlore.dev>
+Subject: Port patch fixing cabal Paths_* module caused reference cycle on aarch64-darwin to GHC 9.4
+Date: Sat, 11 Mar 2023 11:27:52 +0000
+Message-ID: <220647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220644#issuecomment-1464890054
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220647
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220644` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The problem described in #140774 also affects GHC 9.4 (and will also affect GHC 9.6 etc.), so we need to rebase the relevant `Cabal-3.6-paths-fix-cycle-aarch64-darwin.patch` for Cabal 3.8 (and 3.10). The issue is not pressing, but should be taken care of before we switch to GHC 9.4 as the default compiler.
 
-  2 packages built:
-
-- python310Packages.peaqevcore
-- python311Packages.peaqevcore
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/220647
