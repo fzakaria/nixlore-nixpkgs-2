@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild --use-remote-sudo fails with sudo error
-Date: Fri, 10 Mar 2023 19:22:04 +0000
-Message-ID: <118655.c1464287865@nixpkgs.nixlore.dev>
-In-Reply-To: <118655@nixpkgs.nixlore.dev>
-References: <118655@nixpkgs.nixlore.dev>
+Subject: Re: lualatex cannot find Fira Code
+Date: Sat, 11 Mar 2023 21:46:36 +0000
+Message-ID: <118891.c1465028986@nixpkgs.nixlore.dev>
+In-Reply-To: <118891@nixpkgs.nixlore.dev>
+References: <118891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118655#issuecomment-1464287865
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118891#issuecomment-1465028986
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-build-nixos-system-remotely/26188/5
+I can't reproduce the issue anymore.
+```tex
+\documentclass{article}
+\usepackage{fontspec}\setmonofont{Fira Code}
+\begin{document}
+Let's test the “programming ligatres” \verb|hello <> === ok nein|.
+\end{document}
+```
+builds fine now. Looking at luaotfloads changelog, I suspect that the issue is fixed since the 3.19 release (which is contained in texlive-2022).
