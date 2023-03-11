@@ -1,15 +1,17 @@
-From: "greydot" <greydot@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Latte-dock clicking on items does nothing
-Date: Wed, 08 Mar 2023 01:50:28 +0000
-Message-ID: <212828.c1459142941@nixpkgs.nixlore.dev>
-In-Reply-To: <212828@nixpkgs.nixlore.dev>
-References: <212828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitsign: 0.4.1 -> 0.6.0
+Date: Sat, 11 Mar 2023 10:58:12 +0000
+Message-ID: <213028.c1464885360@nixpkgs.nixlore.dev>
+In-Reply-To: <213028@nixpkgs.nixlore.dev>
+References: <213028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212828#issuecomment-1459142941
-X-GitHub-Login: greydot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213028#issuecomment-1464885360
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Again, this seems like a Plasma bug, possibly due to VirtualBox video drivers or something.
+I rebased this just in case.
+
+@developer-guy Would you mind checking if you are able to reproduce the issue on macOS?
