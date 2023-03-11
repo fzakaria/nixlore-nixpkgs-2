@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] redis: 7.0.8 -> 7.0.9
-Date: Sat, 11 Mar 2023 12:19:51 +0000
-Message-ID: <219445.c1464900156@nixpkgs.nixlore.dev>
-In-Reply-To: <219445@nixpkgs.nixlore.dev>
-References: <219445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: wrapper rewrite
+Date: Sat, 11 Mar 2023 16:44:32 +0000
+Message-ID: <219166.c1464950117@nixpkgs.nixlore.dev>
+In-Reply-To: <219166@nixpkgs.nixlore.dev>
+References: <219166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219445#issuecomment-1464900156
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219166#issuecomment-1464950117
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in #220659
+Since this change there no longer is a `libreoffice` symlink to `soffice`, and the LibreOffice applications no longer appear to show up in the Gnome applications drawer. I opened #220693 to track those
