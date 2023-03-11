@@ -1,13 +1,13 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xivlauncher: include GStreamer in closure
-Date: Sat, 11 Mar 2023 13:20:00 +0000
-Message-ID: <214031.rc1133083517@nixpkgs.nixlore.dev>
-In-Reply-To: <214031.patch.b69554a0d288@nixpkgs.nixlore.dev>
-References: <214031@nixpkgs.nixlore.dev> <214031.patch.b69554a0d288@nixpkgs.nixlore.dev>
+Date: Sat, 11 Mar 2023 15:40:44 +0000
+Message-ID: <214031.rc1133110928@nixpkgs.nixlore.dev>
+In-Reply-To: <214031.rc1133083517@nixpkgs.nixlore.dev>
+References: <214031@nixpkgs.nixlore.dev> <214031.rc1133083517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214031#discussion_r1133083517
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214031#discussion_r1133110928
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >          --replace 'exec' 'exec ${steam-run}/bin/steam-run'
 > +      wrapProgram $out/bin/XIVLauncher.Core --prefix GST_PLUGIN_SYSTEM_PATH_1_0 ":" "$GST_PLUGIN_SYSTEM_PATH_1_0"
 
-Putting this here makes it conditional on `useSteamRun`. Is that correct or should it be unconditionally done? (I don't care either way and don't use this package -- I just wanted to double check before merge)
+ugh, good point – it should probably be unconditional, I'll fix that.
