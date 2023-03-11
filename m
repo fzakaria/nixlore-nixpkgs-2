@@ -1,39 +1,51 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] linux: 4.19.275 -> 4.19.276
+Subject: [PATCH 1/1] flexget: 3.5.27 -> 3.5.31
 Date: Sat, 11 Mar 2023 20:57:03 +0000
-Message-ID: <220732.patch.26c18b8d2779@nixpkgs.nixlore.dev>
-In-Reply-To: <220732@nixpkgs.nixlore.dev>
-References: <220732@nixpkgs.nixlore.dev>
+Message-ID: <220733.patch.236640fca16a@nixpkgs.nixlore.dev>
+In-Reply-To: <220733@nixpkgs.nixlore.dev>
+References: <220733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220732/commits/26c18b8d2779965fa3cea8d21fece2fd4d3ae5d6
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220733/commits/236640fca16aba9c8b37be2d7a806d708d7cd30b
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/flexget/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
-index d07a496046bd..5c083d7d5307 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
-@@ -3,7 +3,7 @@
- with lib;
+diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
+index fbb73dbd968b..a3978f99df4c 100644
+--- a/pkgs/applications/networking/flexget/default.nix
++++ b/pkgs/applications/networking/flexget/default.nix
+@@ -5,7 +5,7 @@
  
- buildLinux (args // rec {
--  version = "4.19.275";
-+  version = "4.19.276";
+ python3Packages.buildPythonApplication rec {
+   pname = "flexget";
+-  version = "3.5.27";
++  version = "3.5.31";
+   format = "pyproject";
  
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = versions.pad 3 version;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "02l6f5y1cbjc9997lmcak5j8dllkzr8q47nqscqsyvz2c2hnzsdg";
-+    sha256 = "1f8lcd47pba4jfycbbrd8vsqpf038x19rf80g3grzpvsgyaq1k1f";
+   # Fetch from GitHub in order to use `requirements.in`
+@@ -13,7 +13,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "flexget";
+     repo = "flexget";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-EeQs7WcNpnz2KrgUel9OF9pwW7WzKJrv5pvsZkV4RVg=";
++    hash = "sha256-v6N1isaTVPwV/LC/a2lzrboLI6V/4W586RE5esfR500=";
    };
- } // (args.argsOverride or {}))
+ 
+   postPatch = ''
+@@ -70,6 +70,10 @@ python3Packages.buildPythonApplication rec {
+     transmission-rpc
+   ];
+ 
++  pythonImportsCheck = [
++    "flexget"
++  ];
++
+   meta = with lib; {
+     homepage = "https://flexget.com/";
+     changelog = "https://github.com/Flexget/Flexget/releases/tag/v${version}";
