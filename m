@@ -1,31 +1,31 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] linux: 6.1.16 -> 6.1.18
-Date: Sat, 11 Mar 2023 20:57:07 +0000
-Message-ID: <220732.patch.543d1cb0ab57@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] linux: 6.2.3 -> 6.2.5
+Date: Sat, 11 Mar 2023 20:57:08 +0000
+Message-ID: <220732.patch.a693dc5ccf42@nixpkgs.nixlore.dev>
 In-Reply-To: <220732@nixpkgs.nixlore.dev>
 References: <220732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220732/commits/543d1cb0ab572de71d9b6fbb7ab61da8c4089f78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220732/commits/a693dc5ccf4274faedf94d959c9271ab08c8d869
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-6.1.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-6.2.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-6.1.nix b/pkgs/os-specific/linux/kernel/linux-6.1.nix
-index 4eb27cb0af96..61b4835849dc 100644
---- a/pkgs/os-specific/linux/kernel/linux-6.1.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-6.1.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-6.2.nix b/pkgs/os-specific/linux/kernel/linux-6.2.nix
+index 1fbdb1ff9e58..e2e9e74a0a67 100644
+--- a/pkgs/os-specific/linux/kernel/linux-6.2.nix
++++ b/pkgs/os-specific/linux/kernel/linux-6.2.nix
 @@ -3,7 +3,7 @@
  with lib;
  
  buildLinux (args // rec {
--  version = "6.1.16";
-+  version = "6.1.18";
+-  version = "6.2.3";
++  version = "6.2.5";
  
    # modDirVersion needs to be x.y.z, will automatically add .0 if needed
    modDirVersion = versions.pad 3 version;
@@ -33,7 +33,7 @@ index 4eb27cb0af96..61b4835849dc 100644
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
--    sha256 = "1id3dn0p724yp3n4wqk6bhs21yjhqihiilkagfh1am8bb1arr156";
-+    sha256 = "07hlmv00wqi7497c3y6w7494qsxgd97kzy7xa30v0vqfzxgc2al4";
+-    sha256 = "091r0rjj5ba50kiq96099w79ayzcdy6qyzgkmw10hxqkzia0nvdk";
++    sha256 = "1fg5rq40fi7xkx3pw54538gydygbizg492aqfnh0hn3fry903av5";
    };
  } // (args.argsOverride or { }))
