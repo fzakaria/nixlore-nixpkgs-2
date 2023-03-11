@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-statsd-exporter: 0.23.0 -> 0.23.1
-Date: Sat, 11 Mar 2023 07:24:54 +0000
-Message-ID: <220571.merged.1678519494@nixpkgs.nixlore.dev>
-In-Reply-To: <220571@nixpkgs.nixlore.dev>
-References: <220571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-filters: fix build with qpdf >= 11.3.0
+Date: Sat, 11 Mar 2023 07:26:39 +0000
+Message-ID: <220619.c1464850373@nixpkgs.nixlore.dev>
+In-Reply-To: <220619@nixpkgs.nixlore.dev>
+References: <220619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220571
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220619#issuecomment-1464850373
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f060f57235a0e27aae55bf5e1467b96c013e4c82.
+Result of `nixpkgs-review pr 220619` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- cups-filters
+- foomatic-db
+- foomatic-db-ppds
+- foomatic-db-ppds-withNonfreeDb
+- splix
+- system-config-printer
