@@ -1,33 +1,39 @@
-From: "Travis Staton" <hello@travisstaton.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raspberrypi-wireless-firmware: fix broken firmware symlink
-Date: Sat, 11 Mar 2023 02:42:41 +0000
-Message-ID: <220590.patch.f15d0ecc3204@nixpkgs.nixlore.dev>
-In-Reply-To: <220590@nixpkgs.nixlore.dev>
-References: <220590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] binaryen: 111 -> 112
+Date: Sat, 11 Mar 2023 02:53:54 +0000
+Message-ID: <220591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220590/commits/f15d0ecc320439626ae7278ce7250d12efe08d4b
-X-GitHub-Login: tstat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220591
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/firmware/raspberrypi-wireless/default.nix           | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Description of changes
+https://github.com/WebAssembly/binaryen/blob/version_112/CHANGELOG.md
 
-diff --git a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
-index d7bfff7fc0ae..126fd3dfc23c 100644
---- a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
-+++ b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
-@@ -37,6 +37,10 @@ stdenvNoCC.mkDerivation {
-     # Bluetooth firmware
-     cp -rv "$NIX_BUILD_TOP/bluez-firmware/broadcom/." "$out/lib/firmware/brcm"
- 
-+    # brcmfmac43455-stdio.bin is a symlink to the non-existent path: ../cypress/cyfmac43455-stdio.bin.
-+    # See https://github.com/RPi-Distro/firmware-nonfree/issues/26
-+    ln -s "./cyfmac43455-sdio-standard.bin" "$out/lib/firmware/cypress/cyfmac43455-sdio.bin"
-+
-     runHook postInstall
-   '';
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220591
+base-commit: 2ce9b9842b5e63884dfc3dea6689769e2a1ea309
