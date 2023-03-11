@@ -1,69 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.parsedmarc: 8.2.0 -> 8.4.2
-Date: Sat, 11 Mar 2023 17:37:34 +0000
-Message-ID: <220703.patch.233581642008@nixpkgs.nixlore.dev>
-In-Reply-To: <220703@nixpkgs.nixlore.dev>
-References: <220703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.ms-vsliveshare.vsliveshare: 1.0.5043 -> 1.0.5834
+Date: Sat, 11 Mar 2023 17:37:39 +0000
+Message-ID: <220704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220703/commits/2335816420081733fcb7d6fb64e2081d754a8af5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220704
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/domainaware/parsedmarc/blob/master/CHANGELOG.md#842
----
- .../python-modules/parsedmarc/default.nix          | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/parsedmarc/default.nix b/pkgs/development/python-modules/parsedmarc/default.nix
-index c07a773eee17..5002f564094c 100644
---- a/pkgs/development/python-modules/parsedmarc/default.nix
-+++ b/pkgs/development/python-modules/parsedmarc/default.nix
-@@ -7,6 +7,7 @@
- , pythonOlder
- 
- # pythonPackages
-+, hatchling
- , dnspython
- , expiringdict
- , publicsuffix2
-@@ -40,20 +41,26 @@ let
- in
- buildPythonPackage rec {
-   pname = "parsedmarc";
--  version = "8.2.0";
-+  version = "8.4.2";
- 
-   disabled = pythonOlder "3.7";
- 
-+  format = "pyproject";
-+
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "eb82328dffb4a62ddaefbcc22efd5a2694350504a56d41ba1e161f2d998dcbff";
-+    hash = "sha256-6dP9zQI0jYiE+lUhmFBNp8Sv9povm9Pa4R4TuzAmEQk=";
-   };
- 
-   postPatch = ''
--    substituteInPlace setup.py \
-+    substituteInPlace pyproject.toml \
-       --replace "elasticsearch<7.14.0" "elasticsearch"
-   '';
- 
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-   propagatedBuildInputs = [
-     dnspython
-     expiringdict
-@@ -91,6 +98,7 @@ buildPythonPackage rec {
-   };
- 
-   meta = {
-+    changelog = "https://github.com/domainaware/parsedmarc/blob/master/CHANGELOG.md#${lib.replaceStrings [ "." ] [ "" ] version}";
-     description = "Python module and CLI utility for parsing DMARC reports";
-     homepage = "https://domainaware.github.io/parsedmarc/";
-     maintainers = with lib.maintainers; [ talyz ];
+Update to the latest version.
+
+Since the underlying extension logic changed significantly, a lot of the previous patches no longer apply and were removed. From what I tested, the extension works fine.
+
+Since this removes the extensions' dependency on native agents (https://github.com/MicrosoftDocs/live-share/issues/1272#issuecomment-1312570760), it removes the dependency on .NET Core 3.1 - and helps with https://github.com/NixOS/nixpkgs/issues/202572
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220704
+base-commit: 10057e6de1fb0df88336e75fe1b6c42ef1061c4f
