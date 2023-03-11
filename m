@@ -1,15 +1,28 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] tmpreaper: Added lib attribute.
-Date: Sat, 11 Mar 2023 16:10:29 +0000
-Message-ID: <220565.c1464943921@nixpkgs.nixlore.dev>
-In-Reply-To: <220565@nixpkgs.nixlore.dev>
-References: <220565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hase: init at unstable-2020-10-06
+Date: Sat, 11 Mar 2023 16:10:55 +0000
+Message-ID: <220664.rc1133114319@nixpkgs.nixlore.dev>
+In-Reply-To: <220664.patch.7c64de6fb827@nixpkgs.nixlore.dev>
+References: <220664@nixpkgs.nixlore.dev> <220664.patch.7c64de6fb827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220565#issuecomment-1464943921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220664#discussion_r1133114319
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Close this and rewrite from scratch, this time reading the [CONTRIBUTING](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) before checking it.
+> diff --git a/pkgs/development/libraries/sparrow3d/default.nix b/pkgs/development/libraries/sparrow3d/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +, fetchFromGitHub
+> +, pkg-config
+> +, SDL
+> +, SDL_image
+> +, SDL_mixer
+> +, SDL_net
+> +, SDL_ttf
+> +, stdenv
+
+```suggestion
+```
