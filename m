@@ -1,19 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] marksman: 2023-01-29 -> 2023-03-04
-Date: Sat, 11 Mar 2023 17:45:49 +0000
-Message-ID: <220150.c1464961804@nixpkgs.nixlore.dev>
+Date: Sat, 11 Mar 2023 17:46:03 +0000
+Message-ID: <220150.merged.1678556763@nixpkgs.nixlore.dev>
 In-Reply-To: <220150@nixpkgs.nixlore.dev>
 References: <220150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220150#issuecomment-1464961804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220150
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220150` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- marksman
+Merged into master as 10057e6de1fb0df88336e75fe1b6c42ef1061c4f.
