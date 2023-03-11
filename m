@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polar-bookshelf1: init at 1.100.14
-Date: Sat, 11 Mar 2023 21:01:19 +0000
-Message-ID: <220665.r1335934647@nixpkgs.nixlore.dev>
-In-Reply-To: <220665@nixpkgs.nixlore.dev>
-References: <220665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 15.9.0 -> 15.9.1
+Date: Sat, 11 Mar 2023 21:02:22 +0000
+Message-ID: <220682.merged.1678568542@nixpkgs.nixlore.dev>
+In-Reply-To: <220682@nixpkgs.nixlore.dev>
+References: <220682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220665#pullrequestreview-1335934647
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220682
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Besides LGTM
+Merged into master as 677c32f5c6f1c02c1292995a9725d459d27f2785.
