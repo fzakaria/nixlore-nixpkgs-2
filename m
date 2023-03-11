@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Linux kernel updates 2023-03-11 + fix brcmfmac driver
-Date: Sat, 11 Mar 2023 22:56:43 +0000
-Message-ID: <220732.c1465044477@nixpkgs.nixlore.dev>
-In-Reply-To: <220732@nixpkgs.nixlore.dev>
-References: <220732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] torch: passthru cudaCapabilities only when cudaSupport is true
+Date: Sat, 11 Mar 2023 23:07:27 +0000
+Message-ID: <220609.c1465046136@nixpkgs.nixlore.dev>
+In-Reply-To: <220609@nixpkgs.nixlore.dev>
+References: <220609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220732#issuecomment-1465044477
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220609#issuecomment-1465046136
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To whoever merges this, I'd appreciate it if you could merge https://github.com/NixOS/nixpkgs/pull/220741 at the same time so we can group the rebuilds together.
+Can't run nixpkgs-review rn, but we need to in order to check other potential users of gpuTargetString. Otherwise lgtm
