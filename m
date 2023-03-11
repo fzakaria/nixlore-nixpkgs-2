@@ -1,37 +1,30 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] SDL2: 2.26.3 -> 2.26.4
-Date: Sat, 11 Mar 2023 14:57:27 +0000
-Message-ID: <220676.patch.8e8be88067fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] SDL2: add superherointj as maintainer
+Date: Sat, 11 Mar 2023 14:57:28 +0000
+Message-ID: <220676.patch.490e77ce0aca@nixpkgs.nixlore.dev>
 In-Reply-To: <220676@nixpkgs.nixlore.dev>
 References: <220676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220676/commits/8e8be88067fc568d81f88ad6a93fd03218d9ca60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220676/commits/490e77ce0aca322268bd64c3508e26be2fc784f1
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/libsdl-org/SDL/releases/tag/release-2.26.4
 ---
- pkgs/development/libraries/SDL2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/SDL2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
-index 91f0af4e7ea1..6bf606c5a233 100644
+index 6bf606c5a233..520a3fd8af3f 100644
 --- a/pkgs/development/libraries/SDL2/default.nix
 +++ b/pkgs/development/libraries/SDL2/default.nix
-@@ -57,11 +57,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "SDL2";
--  version = "2.26.3";
-+  version = "2.26.4";
- 
-   src = fetchurl {
-     url = "https://www.libsdl.org/release/${pname}-${version}.tar.gz";
--    sha256 = "sha256-xmEgWlU7fSUkJfS3Uf8TIJ5eAguHa7+hWYSUr2F5AFc=";
-+    sha256 = "sha256-Gg9oZJj7dorZ8/gLOQN6fQBurAk6rTnLTrzIMqiIcjE=";
+@@ -173,6 +173,6 @@ stdenv.mkDerivation rec {
+     homepage = "http://www.libsdl.org/";
+     license = licenses.zlib;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ cpages ];
++    maintainers = with maintainers; [ cpages superherointj ];
    };
-   dontDisableStatic = if withStatic then 1 else 0;
-   outputs = [ "out" "dev" ];
+ }
