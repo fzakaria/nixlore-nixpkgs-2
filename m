@@ -1,17 +1,19 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "elzorrorebelde" <elzorrorebelde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] lua5_3_compat, lua5_4_compat: set LUA_COMPAT_5_x as LUA_COMPAT_ALL was removed
-Date: Sat, 11 Mar 2023 20:00:34 +0000
-Message-ID: <218720.r1335928844@nixpkgs.nixlore.dev>
-In-Reply-To: <218720@nixpkgs.nixlore.dev>
-References: <218720@nixpkgs.nixlore.dev>
+Subject: Re: Notion app use incorrect font to display text
+Date: Sat, 11 Mar 2023 22:08:58 +0000
+Message-ID: <218733.c1465034866@nixpkgs.nixlore.dev>
+In-Reply-To: <218733@nixpkgs.nixlore.dev>
+References: <218733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218720#pullrequestreview-1335928844
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218733#issuecomment-1465034866
+X-GitHub-Login: elzorrorebelde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+If I remove the Octicons font from my system, things don't get better:
 
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+![notion-app-enhanced showing glyphs](https://user-images.githubusercontent.com/1055216/224513473-2f84adaf-f77e-4613-86b4-3090f610fdf3.png)
+
+Running the app again with `LC_ALL=C` does nothing either (see attached file [notion-app-enhanced.log](https://github.com/NixOS/nixpkgs/files/10949549/notion-app-enhanced.log) for more).
