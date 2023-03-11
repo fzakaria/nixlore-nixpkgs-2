@@ -1,42 +1,162 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hase: init at unstable-2020-10-06
-Date: Sat, 11 Mar 2023 13:20:53 +0000
-Message-ID: <220664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sparrow3d: init at unstable-2020-10-06
+Date: Sat, 11 Mar 2023 13:20:54 +0000
+Message-ID: <220664.patch.7c64de6fb827@nixpkgs.nixlore.dev>
+In-Reply-To: <220664@nixpkgs.nixlore.dev>
+References: <220664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220664/commits/7c64de6fb8270868810fad2db20b7a2a61744c4d
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-project page: <http://ziz.gp2x.de/hase/index.htm>
-
-"Hase is an open source (GPL) gravity based artillery shooter. It is similar to Worms, Hedgewars or artillery, but the gravity force and direction depends on the mass nearby."
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220664
-base-commit: 81c751e68076ede65f1fe66a8bff5e437d964650
+ .../libraries/sparrow3d/default.nix           | 98 +++++++++++++++++++
+ .../libraries/sparrow3d/sparrow3d.pc.in       | 16 +++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 116 insertions(+)
+ create mode 100644 pkgs/development/libraries/sparrow3d/default.nix
+ create mode 100644 pkgs/development/libraries/sparrow3d/sparrow3d.pc.in
+
+diff --git a/pkgs/development/libraries/sparrow3d/default.nix b/pkgs/development/libraries/sparrow3d/default.nix
+new file mode 100644
+index 000000000000..a502b6249a16
+--- /dev/null
++++ b/pkgs/development/libraries/sparrow3d/default.nix
+@@ -0,0 +1,98 @@
++{ lib
++, stdenv
++, copyPkgconfigItems
++, fetchFromGitHub
++, makePkgconfigItem
++, pkg-config
++, SDL
++, SDL_image
++, SDL_mixer
++, SDL_net
++, SDL_ttf
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sparrow3d";
++  version = "unstable-2020-10-06";
++
++  outputs = [ "out" "dev" ];
++
++  src = fetchFromGitHub {
++    owner = "theZiz";
++    repo = "sparrow3d";
++    rev = "2033349d7adeba34bda2c442e1fec22377471134";
++    hash = "sha256-28j5nbTYBrMN8BQ6XrTlO1D8Viw+RiT3MAl99BAbhR4=";
++  };
++
++  pkgconfigItems = [
++    (makePkgconfigItem rec {
++      name = "sparrow3d";
++      inherit (finalAttrs) version;
++      inherit (finalAttrs.meta) description;
++
++      cflags = [ "-isystem${variables.includedir}" ];
++      libs = [
++        "-L${variables.libdir}"
++        "-lsparrow3d"
++        "-lsparrowNet"
++        "-lsparrowSound"
++      ];
++      variables = rec {
++        prefix = "@dev@";
++        exec_prefix = "@out@";
++        includedir = "${prefix}/include";
++        libdir = "${exec_prefix}/lib";
++      };
++    })
++  ];
++
++  nativeBuildInputs = [
++    copyPkgconfigItems
++    pkg-config
++  ];
++
++  propagatedBuildInputs = [
++    SDL.dev
++    SDL_image
++    SDL_ttf
++    SDL_mixer
++    SDL_net
++  ];
++
++  postConfigure = ''
++    NIX_CFLAGS_COMPILE=$(pkg-config --cflags SDL_image SDL_ttf SDL_mixer SDL_net)
++  '';
++
++  buildFlags = [ "dynamic" ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib
++    cp libsparrow{3d,Net,Sound}.so $out/lib
++
++    mkdir -p $dev/include
++    cp sparrow*.h $dev/include
++
++    runHook postInstall
++  '';
++
++  doCheck = true;
++
++  checkPhase = ''
++    runHook preCheck
++
++    make all_no_static
++    ./testfile.sh
++
++    runHook postCheck
++  '';
++
++  meta = {
++    homepage = "https://github.com/theZiz/sparrow3d";
++    description = "A software renderer for different open handhelds like the gp2x, wiz, caanoo and pandora";
++    license = lib.licenses.lgpl21;
++    maintainers = with lib.maintainers; [ colinsane ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/development/libraries/sparrow3d/sparrow3d.pc.in b/pkgs/development/libraries/sparrow3d/sparrow3d.pc.in
+new file mode 100644
+index 000000000000..ac87c4ff278b
+--- /dev/null
++++ b/pkgs/development/libraries/sparrow3d/sparrow3d.pc.in
+@@ -0,0 +1,16 @@
++prefix=@out@
++includedir=${prefix}/include
++libdir=${prefix}/lib
++
++Name: sparrow3d
++Description: a software renderer for different open handhelds like the gp2x, wiz, caanoo and pandora
++URL: https://github.com/theZiz/sparrow3d
++Version: @version@
++Requires: \
++  sdl \
++  SDL_image \
++  SDL_ttf \
++  SDL_mixer \
++  SDL_net
++Cflags: -isystem${includedir}
++Libs: -L${libdir} -lsparrow3d -lsparrowNet -lsparrowSound
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c6fd775006e6..ee2b86c5cc23 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23663,6 +23663,8 @@ with pkgs;
+ 
+   spaceship-prompt = callPackage ../shells/zsh/spaceship-prompt { };
+ 
++  sparrow3d = callPackage ../development/libraries/sparrow3d {};
++
+   spdk = callPackage ../development/libraries/spdk { };
+ 
+   speechd = callPackage ../development/libraries/speechd { };
