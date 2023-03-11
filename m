@@ -1,129 +1,44 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_lqx: 6.1.16-lqx1 -> 6.1.18-lqx1
-Date: Sat, 11 Mar 2023 16:45:10 +0000
-Message-ID: <220685.c1464950247@nixpkgs.nixlore.dev>
-In-Reply-To: <220685@nixpkgs.nixlore.dev>
-References: <220685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libreoffice: Fix invalid desktop files
+Date: Sat, 11 Mar 2023 16:45:26 +0000
+Message-ID: <220694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220685#issuecomment-1464950247
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220694
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220685` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  19 packages marked as broken and skipped:
+Fixes a regression introduced in #219166 by again setting the correct binary name in the Exec filed for the `.desktop` files. The desktop icons for LibreOfice{,Writer,Calc,Base,...} would not show up when searching for them in gnome. `xdg-open super-important-document.odt` would also not open LibreOffice.
 
-- linuxKernel.packages.linux_lqx.akvcam
-- linuxKernel.packages.linux_lqx.can-isotp
-- linuxKernel.packages.linux_lqx.intel-speed-select
-- linuxKernel.packages.linux_lqx.ixgbevf
-- linuxKernel.packages.linux_lqx.kvdo
-- linuxKernel.packages.linux_lqx.lkrg
-- linuxKernel.packages.linux_lqx.mwprocapture
-- linuxKernel.packages.linux_lqx.mxu11x0
-- linuxKernel.packages.linux_lqx.ndiswrapper
-- linuxKernel.packages.linux_lqx.nvidia_x11_legacy340
-- linuxKernel.packages.linux_lqx.nvidiabl
-- linuxKernel.packages.linux_lqx.phc-intel
-- linuxKernel.packages.linux_lqx.r8125
-- linuxKernel.packages.linux_lqx.r8168
-- linuxKernel.packages.linux_lqx.rtl8188eus-aircrack
-- linuxKernel.packages.linux_lqx.rtl8192eu
-- linuxKernel.packages.linux_lqx.rtl8723bs
-- linuxKernel.packages.linux_lqx.sch_cake
-- linuxKernel.packages.linux_lqx.tbs
+This "fix" is quite simple since it just re-adds the specific for loop removed in #219166.
 
-  1 package failed to build:
+Also fixes #220693
 
-- linuxKernel.packages.linux_lqx.mba6x_bl
+###### Things done
 
-  85 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- linuxKernel.kernels.linux_lqx
-- linuxKernel.packages.linux_lqx.acpi_call
-- linuxKernel.packages.linux_lqx.apfs
-- linuxKernel.packages.linux_lqx.asus-ec-sensors
-- linuxKernel.packages.linux_lqx.asus-wmi-sensors
-- linuxKernel.packages.linux_lqx.ax99100
-- linuxKernel.packages.linux_lqx.batman_adv
-- linuxKernel.packages.linux_lqx.bbswitch
-- linuxKernel.packages.linux_lqx.broadcom_sta
-- linuxKernel.packages.linux_lqx.chipsec
-- linuxKernel.packages.linux_lqx.cpupower
-- linuxKernel.packages.linux_lqx.cryptodev
-- linuxKernel.packages.linux_lqx.ddcci-driver
-- linuxKernel.packages.linux_lqx.dddvb
-- linuxKernel.packages.linux_lqx.digimend
-- linuxKernel.packages.linux_lqx.dpdk
-- linuxKernel.packages.linux_lqx.dpdk-kmods
-- linuxKernel.packages.linux_lqx.ena
-- linuxKernel.packages.linux_lqx.evdi
-- linuxKernel.packages.linux_lqx.facetimehd
-- linuxKernel.packages.linux_lqx.fwts-efi-runtime
-- linuxKernel.packages.linux_lqx.gcadapter-oc-kmod
-- linuxKernel.packages.linux_lqx.hid-ite8291r3
-- linuxKernel.packages.linux_lqx.hid-nintendo
-- linuxKernel.packages.linux_lqx.hyperv-daemons
-- linuxKernel.packages.linux_lqx.isgx
-- linuxKernel.packages.linux_lqx.it87
-- linuxKernel.packages.linux_lqx.ithc
-- linuxKernel.packages.linux_lqx.jool
-- linuxKernel.packages.linux_lqx.kvmfr
-- linuxKernel.packages.linux_lqx.liquidtux
-- linuxKernel.packages.linux_lqx.lttng-modules
-- linuxKernel.packages.linux_lqx.mbp2018-bridge-drv
-- linuxKernel.packages.linux_lqx.netatop
-- linuxKernel.packages.linux_lqx.new-lg4ff
-- linuxKernel.packages.linux_lqx.nvidia_x11
-- linuxKernel.packages.linux_lqx.nvidia_x11_beta_open
-- linuxKernel.packages.linux_lqx.nvidia_x11_legacy390
-- linuxKernel.packages.linux_lqx.nvidia_x11_legacy470
-- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_lqx.openafs
-- linuxKernel.packages.linux_lqx.openrazer
-- linuxKernel.packages.linux_lqx.perf
-- linuxKernel.packages.linux_lqx.ply
-- linuxKernel.packages.linux_lqx.prl-tools
-- linuxKernel.packages.linux_lqx.qc71_laptop
-- linuxKernel.packages.linux_lqx.rr-zen_workaround
-- linuxKernel.packages.linux_lqx.rtl8189es
-- linuxKernel.packages.linux_lqx.rtl8189fs
-- linuxKernel.packages.linux_lqx.rtl8723ds
-- linuxKernel.packages.linux_lqx.rtl8812au
-- linuxKernel.packages.linux_lqx.rtl8814au
-- linuxKernel.packages.linux_lqx.rtl8821au
-- linuxKernel.packages.linux_lqx.rtl8821ce
-- linuxKernel.packages.linux_lqx.rtl8821cu
-- linuxKernel.packages.linux_lqx.rtl88x2bu
-- linuxKernel.packages.linux_lqx.rtl88xxau-aircrack
-- linuxKernel.packages.linux_lqx.rtlwifi_new
-- linuxKernel.packages.linux_lqx.sysdig
-- linuxKernel.packages.linux_lqx.system76
-- linuxKernel.packages.linux_lqx.system76-acpi
-- linuxKernel.packages.linux_lqx.system76-io
-- linuxKernel.packages.linux_lqx.systemtap
-- linuxKernel.packages.linux_lqx.tmon
-- linuxKernel.packages.linux_lqx.tp_smapi
-- linuxKernel.packages.linux_lqx.turbostat
-- linuxKernel.packages.linux_lqx.tuxedo-keyboard
-- linuxKernel.packages.linux_lqx.usbip
-- linuxKernel.packages.linux_lqx.v4l2loopback
-- linuxKernel.packages.linux_lqx.v86d
-- linuxKernel.packages.linux_lqx.veikk-linux-driver
-- linuxKernel.packages.linux_lqx.vendor-reset
-- linuxKernel.packages.linux_lqx.vhba
-- linuxKernel.packages.linux_lqx.virtio_vmmci
-- linuxKernel.packages.linux_lqx.virtualbox
-- linuxKernel.packages.linux_lqx.virtualboxGuestAdditions
-- linuxKernel.packages.linux_lqx.vmm_clock
-- linuxKernel.packages.linux_lqx.vmware
-- linuxKernel.packages.linux_lqx.x86_energy_perf_policy
-- linuxKernel.packages.linux_lqx.xone
-- linuxKernel.packages.linux_lqx.xpadneo
-- linuxKernel.packages.linux_lqx.zenpower
-- linuxKernel.packages.linux_lqx.zfs
-- linuxKernel.packages.linux_lqx.zfsUnstable
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220694
+base-commit: 361de52134650a83d4a87d8016e57b0f5a7fec45
