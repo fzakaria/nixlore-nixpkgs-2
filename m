@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psql2csv: init at 0.12
-Date: Sat, 11 Mar 2023 10:18:13 +0000
-Message-ID: <216502.c1464878844@nixpkgs.nixlore.dev>
-In-Reply-To: <216502@nixpkgs.nixlore.dev>
-References: <216502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtwirediff: init at unstable-2022-01-15
+Date: Sat, 11 Mar 2023 15:48:29 +0000
+Message-ID: <216364.c1464939774@nixpkgs.nixlore.dev>
+In-Reply-To: <216364@nixpkgs.nixlore.dev>
+References: <216364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216502#issuecomment-1464878844
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216364#issuecomment-1464939774
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1926
+@0x4A6F noticed while reviewing that the program only properly functions when having Wireshark installed. I couldn't just add it as buildInput because qtwirediff needs wireshark in its path. I used the same implemantation that ```pkgs/tools/security/credslayer/default.nix```
