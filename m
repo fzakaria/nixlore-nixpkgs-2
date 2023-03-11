@@ -1,19 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "I-Want-ToBelieve" <I-Want-ToBelieve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] html-xml-utils: 8.4 -> 8.5
-Date: Sat, 11 Mar 2023 17:37:27 +0000
-Message-ID: <220131.c1464960299@nixpkgs.nixlore.dev>
-In-Reply-To: <220131@nixpkgs.nixlore.dev>
-References: <220131@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: microsoft-edge-dev
+Date: Sat, 11 Mar 2023 17:37:58 +0000
+Message-ID: <220274.c1464960393@nixpkgs.nixlore.dev>
+In-Reply-To: <220274@nixpkgs.nixlore.dev>
+References: <220274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220131#issuecomment-1464960299
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220274#issuecomment-1464960393
+X-GitHub-Login: I-Want-ToBelieve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220131` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- html-xml-utils
+https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-dev/microsoft-edge-dev_109.0.1495.2-1_amd64.deb 
+**404: Not Found**
