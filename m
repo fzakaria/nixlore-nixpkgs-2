@@ -1,20 +1,18 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: plausible
-Date: Sat, 11 Mar 2023 20:37:41 +0000
-Message-ID: <220178.c1465011412@nixpkgs.nixlore.dev>
-In-Reply-To: <220178@nixpkgs.nixlore.dev>
-References: <220178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fabs: new package
+Date: Sat, 11 Mar 2023 20:37:55 +0000
+Message-ID: <220370.c1465011463@nixpkgs.nixlore.dev>
+In-Reply-To: <220370@nixpkgs.nixlore.dev>
+References: <220370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220178#issuecomment-1465011412
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220370#issuecomment-1465011463
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there is a typo
-```
-sudo nixos-rebuild test -I nixkpgs=/home/jonaslanglotz/projects/kirillrdy/nixpkgs --fast
-```
+Yes, you should - at least in this particular case.
+Without it, Ofborg and Hydra will try to evaluate and fail, generating a spurious entry for the future Zero Hydra Failures event :)
 
-should be `-I nixpkgs`
+I believe setting `meta.badPlatforms` is sufficient.
