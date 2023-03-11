@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "x418" <x418@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zen-kernels: {6.2.2-zen2,6.1.15-lqx2} -> {6.2.5-zen1,6.1.16-lqx1}
-Date: Sat, 11 Mar 2023 15:20:17 +0000
-Message-ID: <220539.merged.1678548017@nixpkgs.nixlore.dev>
-In-Reply-To: <220539@nixpkgs.nixlore.dev>
-References: <220539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: 2022.3.2 -> 2022.3.3
+Date: Sat, 11 Mar 2023 15:44:08 +0000
+Message-ID: <220285.c1464939023@nixpkgs.nixlore.dev>
+In-Reply-To: <220285@nixpkgs.nixlore.dev>
+References: <220285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220539
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220285#issuecomment-1464939023
+X-GitHub-Login: x418
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a1c12792864bcdfb514c7edce0106c426be08bc.
+Looks like new builds were released. Also, the rest of the IDEs were updated. Updated my PR and also edited the title to reflect
