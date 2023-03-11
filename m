@@ -1,86 +1,136 @@
 From: "rewine" <lhongxu@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] wf-config: update
-Date: Sat, 11 Mar 2023 18:56:48 +0000
-Message-ID: <220714.patch.b53a03a13236@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] wayfire: 0.7.2 -> 0.7.5
+Date: Sat, 11 Mar 2023 18:56:49 +0000
+Message-ID: <220714.patch.790f3ca188e5@nixpkgs.nixlore.dev>
 In-Reply-To: <220714@nixpkgs.nixlore.dev>
 References: <220714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220714/commits/b53a03a13236c391bfba6c653bd6df5cabc26810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220714/commits/790f3ca188e51b60c89a8eac96e5e06e1c0062f3
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/wayfire/wf-config.nix     | 44 +++++++++++++++----
- 1 file changed, 35 insertions(+), 9 deletions(-)
+ .../window-managers/wayfire/default.nix       | 78 ++++++++++++++++---
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 67 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/wayfire/wf-config.nix b/pkgs/applications/window-managers/wayfire/wf-config.nix
-index d1e653cc9e04..0a8e5c0bcd71 100644
---- a/pkgs/applications/window-managers/wayfire/wf-config.nix
-+++ b/pkgs/applications/window-managers/wayfire/wf-config.nix
-@@ -1,20 +1,46 @@
--{ stdenv, lib, fetchurl, cmake, meson, ninja, pkg-config
--, doctest, glm, libevdev, libxml2
-+{ stdenv
-+, lib
+diff --git a/pkgs/applications/window-managers/wayfire/default.nix b/pkgs/applications/window-managers/wayfire/default.nix
+index 120ff6cf6973..f5238180f593 100644
+--- a/pkgs/applications/window-managers/wayfire/default.nix
++++ b/pkgs/applications/window-managers/wayfire/default.nix
+@@ -1,33 +1,87 @@
+-{ lib, stdenv, fetchurl, cmake, meson, ninja, pkg-config
+-, cairo, doctest, libdrm, libexecinfo, libinput, libjpeg, libxkbcommon, wayland
+-, wayland-protocols, wf-config, wlroots, mesa
++{ lib
++, stdenv
 +, fetchFromGitHub
 +, cmake
 +, meson
 +, ninja
 +, pkg-config
++, wf-config
++, cairo
 +, doctest
-+, glm
-+, libevdev
-+, libxml2
++, libdrm
++, libexecinfo
++, libinput
++, libjpeg
++, libxkbcommon
++, wayland
++, wayland-protocols
++, wayland-scanner
++, wlroots
++, pango
++, xorg
  }:
  
  stdenv.mkDerivation rec {
-   pname = "wf-config";
-   version = "0.7.1";
+   pname = "wayfire";
+-  version = "0.7.2";
++  version = "0.7.5";
  
 -  src = fetchurl {
--    url = "https://github.com/WayfireWM/wf-config/releases/download/v${version}/wf-config-${version}.tar.xz";
--    sha256 = "1w75yxhz0nvw4mlv38sxp8k8wb5h99b51x3fdvizc3yaxanqa8kx";
+-    url = "https://github.com/WayfireWM/wayfire/releases/download/v${version}/wayfire-${version}.tar.xz";
+-    sha256 = "1gasijjyfl00zpy6j9hh6qpwv0sw42h9irycbnm693j3vw9mcy66";
 +  src = fetchFromGitHub {
 +    owner = "WayfireWM";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "sha256-ADUBvDJcPYEB9ZvaFIgTfemo1WYwiWgCWX/z2yrEPtA=";
++    fetchSubmodules = true;
++    sha256 = "sha256-Z+rR9pY244I3i/++XZ4ROIkq3vtzMgcxxHvJNxFD9is=";
    };
  
--  nativeBuildInputs = [ cmake meson ninja pkg-config ];
--  buildInputs = [ doctest libevdev libxml2 ];
--  propagatedBuildInputs = [ glm ];
+-  nativeBuildInputs = [ cmake meson ninja pkg-config wayland ];
 +  nativeBuildInputs = [
 +    meson
 +    ninja
 +    pkg-config
++    wayland-scanner
 +  ];
- 
-+  buildInputs = [
-+    libevdev
-+    libxml2
++
++
+   buildInputs = [
+-    cairo doctest libdrm libexecinfo libinput libjpeg libxkbcommon wayland
+-    wayland-protocols wf-config wlroots mesa
++    wf-config
++    libdrm
++    libexecinfo
++    libinput
++    libjpeg
++    libxkbcommon
++    wayland-protocols
++    xorg.xcbutilwm
++    wayland
++    cairo
++    pango
 +  ];
 +
 +  propagatedBuildInputs = [
-+    glm
++    wlroots
 +  ];
 +
 +  nativeCheckInputs = [
 +    cmake
 +    doctest
-+  ];
+   ];
+ 
    # CMake is just used for finding doctest.
    dontUseCmakeConfigure = true;
  
-@@ -24,7 +50,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/WayfireWM/wf-config";
-     description = "Library for managing configuration files, written for Wayfire";
+-  mesonFlags = [ "--sysconfdir" "/etc" ];
++  doCheck = true;
++
++  mesonFlags = [
++    "--sysconfdir /etc"
++    "-Duse_system_wlroots=enabled"
++    "-Duse_system_wfconfig=enabled"
++  ];
++
++  passthru.providedSessions = [ "wayfire" ];
+ 
+   meta = with lib; {
+     homepage = "https://wayfire.org/";
+     description = "3D Wayland compositor";
      license = licenses.mit;
 -    maintainers = with maintainers; [ qyliss wucke13 ];
 +    maintainers = with maintainers; [ qyliss wucke13 rewine ];
      platforms = platforms.unix;
    };
  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b3181f644ef6..d56fa2de6518 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34440,7 +34440,7 @@ with pkgs;
+   inherit (wayfireApplications) wayfire wcm;
+   wayfireApplications-unwrapped = recurseIntoAttrs (
+     (callPackage ../applications/window-managers/wayfire/applications.nix { }).
+-    extend (_: _: { wlroots = wlroots_0_14; })
++    extend (_: _: { wlroots = wlroots_0_16; })
+   );
+   wayfirePlugins = recurseIntoAttrs (
+     callPackage ../applications/window-managers/wayfire/plugins.nix {
