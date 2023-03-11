@@ -1,27 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] geekbench{4,5}: use autoPatchelfHook and do not hardcode CUDA lib, geekbench6: init at 6.0.1
-Date: Sat, 11 Mar 2023 09:44:36 +0000
-Message-ID: <220554.rc1133061074@nixpkgs.nixlore.dev>
-In-Reply-To: <220554.rc1133047410@nixpkgs.nixlore.dev>
-References: <220554@nixpkgs.nixlore.dev> <220554.rc1133047410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-toolbox: init at 1.27.3.14493
+Date: Sat, 11 Mar 2023 09:50:14 +0000
+Message-ID: <220541.rc1133061702@nixpkgs.nixlore.dev>
+In-Reply-To: <220541.rc1132956843@nixpkgs.nixlore.dev>
+References: <220541@nixpkgs.nixlore.dev> <220541.rc1132956843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220554#discussion_r1133061074
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220541#discussion_r1133061702
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/geekbench/4.nix b/pkgs/tools/misc/geekbench/4.nix
-> @@ -12,23 +19,21 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/misc/jetbrains-toolbox/default.nix b/pkgs/applications/misc/jetbrains-toolbox/default.nix
+> @@ -0,0 +1,87 @@
 > [...]
-> +    mkdir -p $out/bin
-> +    cp -r geekbench.plar geekbench4 geekbench_x86_64 $out/bin
->  
->      for f in geekbench4 geekbench_x86_64 ; do
-> -      patchelf --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) $out/bin/$f
-> -      wrapProgram $out/bin/$f --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}:$out/lib/"
-> +      wrapProgram $out/bin/$f \
-> +        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ ocl-icd vulkan-loader ]}:/run/opengl-driver/lib"
+> +      buildInputs = [ appimageTools.appimage-exec patchelf gcc libcef ];
+> +    } ''
+> +    appimage-exec.sh -x $out ${src}/${name}-${version}/${name}
+> +    patchelf \
+> +      --set-rpath "${libPath}:$out/jre/lib:/usr/lib64" \
+> +      --set-interpreter ${glibc}/lib64/ld-linux-x86-64.so.2 \
+> +      $out/jetbrains-toolbox
+> +    patchelf --set-interpreter ${glibc}/lib64/ld-linux-x86-64.so.2 $out/glibcversion
 
-Then at least we can use `addOpenGLRunpath.driverLink` instead of hardcoding `/run/opengl-driver`? The path is subject to change due to https://github.com/NixOS/rfcs/pull/121
+Fixed.
