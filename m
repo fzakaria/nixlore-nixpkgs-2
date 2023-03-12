@@ -1,29 +1,40 @@
-From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-ng.ocamlPackages_5_0: add to Hydra
-Date: Sun, 12 Mar 2023 21:35:45 +0000
-Message-ID: <220894.c1465305895@nixpkgs.nixlore.dev>
-In-Reply-To: <220894@nixpkgs.nixlore.dev>
-References: <220894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg: regenerate headers with ./generate-expr-from-tarballs.pl
+Date: Sun, 12 Mar 2023 21:37:39 +0000
+Message-ID: <220899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220894#issuecomment-1465305895
-X-GitHub-Login: GabrielDougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220899
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, good - I built locally with `nix-build $NIXPKGS -A ocaml_5` and it succeeded:
+Otherwise unrelated bumps produce the diffs.
 
-```
-gabriel@Gabriels-MacBook-Air> ls -ld result
-lrwxr-xr-x  1 gabriel  wheel  55 Mar 12 17:30 result -> /nix/store/w1fajhvfkhma5g5d1m62iqjnag46n78h-ocaml-5.0.0
-gabriel@Gabriels-MacBook-Air> result/bin/ocaml
-OCaml version 5.0.0
-Enter #help;; for help.
+###### Description of changes
 
-# ^D
-```
+###### Things done
 
-> I'm a bit hesitant to refer to OCaml 5.0 as 5, since backward compatibility of 4.x is a joke to me. I'm not well-informed of the actual situation, though.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-How about `ocaml_50`, meaning OCaml 5.0, instead? That is how the Nix Python ecosystem does it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220899
+base-commit: a65bb07a66247114d20fb457bb18e732f9717b2e
