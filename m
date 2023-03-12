@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goverview: init at 1.0.1
-Date: Sat, 11 Mar 2023 23:45:56 +0000
-Message-ID: <220371.merged.1678578356@nixpkgs.nixlore.dev>
-In-Reply-To: <220371@nixpkgs.nixlore.dev>
-References: <220371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hotspot: Fix Rust demangling support
+Date: Sun, 12 Mar 2023 00:42:52 +0000
+Message-ID: <220488.r1335949440@nixpkgs.nixlore.dev>
+In-Reply-To: <220488@nixpkgs.nixlore.dev>
+References: <220488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220371
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220488#pullrequestreview-1335949440
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a9d0df6314abd8ae28739e1a501b7e0ae5dbab1.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
