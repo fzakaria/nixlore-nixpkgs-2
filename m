@@ -1,40 +1,57 @@
-From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
+From: "Gabriel Dougherty" <contact@gabrieldougherty.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocaml-ng.ocamlPackages_5_0: add to Hydra
-Date: Sun, 12 Mar 2023 20:55:17 +0000
-Message-ID: <220894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocaml-ng.ocamlPackages_5_0: add aliases and add package set to Hydra
+Date: Sun, 12 Mar 2023 20:55:18 +0000
+Message-ID: <220894.patch.4ce92795035c@nixpkgs.nixlore.dev>
+In-Reply-To: <220894@nixpkgs.nixlore.dev>
+References: <220894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220894/commits/4ce92795035c55bbd86205e781adb43f69912640
 X-GitHub-Login: GabrielDougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds the OCaml 5 package set to the Hydra build.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220894
-base-commit: 5a05160f7671434e1c833b1b01284b876e04eca4
+ pkgs/top-level/all-packages.nix   | 12 ++++++++++--
+ pkgs/top-level/ocaml-packages.nix |  3 +++
+ 2 files changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ecd3ce9900a8..88bb1893eae2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15614,9 +15614,17 @@ with pkgs;
+   };
+ 
+   ocaml-ng = callPackage ./ocaml-packages.nix { };
+-  ocaml = ocamlPackages.ocaml;
+ 
+-  ocamlPackages = recurseIntoAttrs ocaml-ng.ocamlPackages;
++  # Ocaml package sets
++  ocamlPackages_4_14 = recurseIntoAttrs ocaml-ng.ocamlPackages_4_14;
++  ocamlPackages_5_0 = recurseIntoAttrs ocaml-ng.ocamlPackages_5_0;
++  ocamlPackages_4 = ocamlPackages_4_14;
++  ocamlPackages_5 = ocamlPackages_5_0;
++  ocamlPackages = ocamlPackages_4_14;
++
++  ocaml = ocamlPackages.ocaml;
++  ocaml_4 = ocamlPackages_4.ocaml;
++  ocaml_5 = ocamlPackages_5.ocaml;
+ 
+   ocaml-crunch = ocamlPackages.crunch.bin;
+ 
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 4015e0013201..b87bc7f4e96d 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1700,6 +1700,9 @@ in let inherit (pkgs) callPackage; in rec
+   ocamlPackages_5_0 = mkOcamlPackages (callPackage ../development/compilers/ocaml/5.0.nix { });
+ 
+   ocamlPackages_latest = ocamlPackages_5_0;
++  ocamlPackages_4 = ocamlPackages_4_14;
++  ocamlPackages_5 = ocamlPackages_5_0;
++
+ 
+   ocamlPackages = ocamlPackages_4_14;
+ 
