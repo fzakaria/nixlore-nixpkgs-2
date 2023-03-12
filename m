@@ -1,76 +1,43 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] got: 0.83 -> 0.85
-Date: Sun, 12 Mar 2023 20:29:10 +0000
-Message-ID: <220891.patch.11630fe58d48@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] got: add workarounds for Linux platform
+Date: Sun, 12 Mar 2023 20:29:11 +0000
+Message-ID: <220891.patch.7e9c475b9c7c@nixpkgs.nixlore.dev>
 In-Reply-To: <220891@nixpkgs.nixlore.dev>
 References: <220891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220891/commits/11630fe58d4827a45b67edcd6f6160db67c6e58b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220891/commits/7e9c475b9c7c101e59999647328a5584fe14e4be
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/version-management/got/darwin.patch | 12 ++++++++++++
- pkgs/applications/version-management/got/default.nix | 12 +++++++++---
- 2 files changed, 21 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/applications/version-management/got/darwin.patch
+> /nix/store/f8f55yg3p69hzywnb4nk3c4b2i0x0h0d-got-0.85/bin/got: error while loading shared libraries: libmd.so.0: cannot open shared object file: No such file or directory
 
-diff --git a/pkgs/applications/version-management/got/darwin.patch b/pkgs/applications/version-management/got/darwin.patch
-new file mode 100644
-index 000000000000..3d1c321a8cca
---- /dev/null
-+++ b/pkgs/applications/version-management/got/darwin.patch
-@@ -0,0 +1,12 @@
-+diff --git a/template/template.c b/template/template.c
-+index e62c9e0d..a18fc983 100644
-+--- a/template/template.c
-++++ b/template/template.c
-+@@ -15,6 +15,7 @@
-+  */
-+ 
-+ #include <stdio.h>
-++#include <getopt.h>
-+ #include <stdlib.h>
-+ #include <unistd.h>
-+ 
+fmt_scaled.c:226:17: warning: implicit declaration of function 'strlcpy'; did you mean 'strncpy'? [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Wimplicit-function-declaration8;;]
+  226 |                 strlcpy(result, "0B", FMT_SCALED_STRSIZE);
+      |                 ^~~~~~~
+      |                 strncpy
+---
+ pkgs/applications/version-management/got/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
 diff --git a/pkgs/applications/version-management/got/default.nix b/pkgs/applications/version-management/got/default.nix
-index e601b1165f5d..f39d1f5b1240 100644
+index f39d1f5b1240..9f37d5fe13a7 100644
 --- a/pkgs/applications/version-management/got/default.nix
 +++ b/pkgs/applications/version-management/got/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "got";
--  version = "0.83";
-+  version = "0.85";
- 
-   src = fetchurl {
-     url = "https://gameoftrees.org/releases/portable/got-portable-${version}.tar.gz";
--    sha256 = "sha256-kNhU6OR9IUNPL72D90nhq2X5vmVW7YUmpnq/EOUvG/8=";
-+    hash = "sha256-K9D7hn0WVUrJrJbRph0fJh5hAyKfxF9vNJcRlD8srqY=";
-   };
- 
-   nativeBuildInputs = [ pkg-config bison ];
-@@ -17,12 +17,18 @@ stdenv.mkDerivation rec {
-   ++ lib.optionals stdenv.isDarwin [ libossp_uuid ];
- 
-   preConfigure = lib.optionals stdenv.isDarwin ''
--    # The configure script assumes dependencies on Darwin are install via
-+    # The configure script assumes dependencies on Darwin are installed via
+@@ -21,11 +21,13 @@ stdenv.mkDerivation rec {
      # Homebrew or MacPorts and hardcodes assumptions about the paths of
      # dependencies which fails the nixpkgs configurePhase.
      substituteInPlace configure --replace 'xdarwin' 'xhomebrew'
++  '' ++ lib.optional stdenv.isLinux ''
++    fgrep -Rl @HOST_FREEBSD_TRUE@ . | xargs sed -e 's,@HOST_FREEBSD_TRUE@,,' -i
    '';
  
-+  patches = [ ./darwin.patch ];
-+
-+  preBuild = ''
-+    buildFlagsArray+=(CFLAGS="-DHAVE_STRLCPY=1 -DHAVE_STRLCAT=1 -DHAVE_STRNSTR=1 -DHAVE_STRMODE=1")
-+  '';
-+
-   doInstallCheck = true;
+   patches = [ ./darwin.patch ];
  
-   installCheckPhase = ''
+-  preBuild = ''
++  preBuild = lib.optionals stdenv.isDarwin ''
+     buildFlagsArray+=(CFLAGS="-DHAVE_STRLCPY=1 -DHAVE_STRLCAT=1 -DHAVE_STRNSTR=1 -DHAVE_STRMODE=1")
+   '';
+ 
