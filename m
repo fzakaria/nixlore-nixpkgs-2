@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ostrolucky" <ostrolucky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] picosnitch: init at 0.12.0
-Date: Sun, 12 Mar 2023 19:19:38 +0000
-Message-ID: <220761.c1465278153@nixpkgs.nixlore.dev>
-In-Reply-To: <220761@nixpkgs.nixlore.dev>
-References: <220761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add phpExtensions{ssh2,msgpack}
+Date: Sun, 12 Mar 2023 19:20:53 +0000
+Message-ID: <220814.rc1133309487@nixpkgs.nixlore.dev>
+In-Reply-To: <220814.rc1133308195@nixpkgs.nixlore.dev>
+References: <220814@nixpkgs.nixlore.dev> <220814.rc1133308195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220761#issuecomment-1465278153
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220814#discussion_r1133309487
+X-GitHub-Login: ostrolucky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -11243,6 +11243,15 @@
+>      githubId = 101514;
+>      name = "Orivej Desh";
+>    };
+> +  ostrolucky = {
 
-https://discourse.nixos.org/t/creating-a-nix-package-for-picosnitch/26062/7
+Yeah  I tried, but apparently sorting changed after rebase. Fixed.
