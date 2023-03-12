@@ -1,59 +1,27 @@
-From: "figsoda" <figsoda@pm.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-binstall: 0.20.1 -> 0.21.0
-Date: Sun, 12 Mar 2023 23:55:58 +0000
-Message-ID: <220915.patch.6521b295b13c@nixpkgs.nixlore.dev>
-In-Reply-To: <220915@nixpkgs.nixlore.dev>
-References: <220915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fcitx: remove version 4
+Date: Sun, 12 Mar 2023 23:56:05 +0000
+Message-ID: <220776.rc1133345775@nixpkgs.nixlore.dev>
+In-Reply-To: <220776.patch.051b74fe7d73@nixpkgs.nixlore.dev>
+References: <220776@nixpkgs.nixlore.dev> <220776.patch.051b74fe7d73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220915/commits/6521b295b13c425d90d89cdb55c40063483ff40c
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220776#discussion_r1133345775
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cargo-bins/cargo-binstall/compare/v0.20.1...v0.21.0
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -292,3 +292,5 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  - The option `services.prometheus.exporters.pihole.interval` does not exist anymore and has been removed.
+>  
+>  - `k3s` can now be configured with an EnvironmentFile for its systemd service, allowing secrets to be provided without ending up in the Nix Store.
+> +
+> +- The `i18n.inputMethod.fcitx` option has been removed. Please use `i18n.inputMethod.fcitx5` instead. `pkgs.fcitx` has also been removed.
 
-Changelog: https://github.com/cargo-bins/cargo-binstall/releases/tag/v0.21.0
----
- .../tools/rust/cargo-binstall/default.nix           | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+Please see the comment under the headline.
 
-diff --git a/pkgs/development/tools/rust/cargo-binstall/default.nix b/pkgs/development/tools/rust/cargo-binstall/default.nix
-index 5705b9039b7d..6bf0b54a3328 100644
---- a/pkgs/development/tools/rust/cargo-binstall/default.nix
-+++ b/pkgs/development/tools/rust/cargo-binstall/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-binstall";
--  version = "0.20.1";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     rev = "v${version}";
--    hash = "sha256-wM8DawrniyJxj8Omgj+hiePa521p4hIAngfzEHFNO58=";
-+    hash = "sha256-btpXmtnsnZy7ai+WlWtgLjwbHqQvIphNM7aqMmA5Wjs=";
-   };
- 
--  cargoHash = "sha256-ZanPmdFMDGZhRHVVGt03OJWz8HnSYFdm42W6rpytu5Y=";
-+  cargoHash = "sha256-bfdyLXfasPeUAxiA7tFV1vc4tVnTO84GFOdBWjTx/4s=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -43,6 +43,13 @@ rustPlatform.buildRustPackage rec {
-     "zstd-thin"
-   ];
- 
-+  checkFlags = [
-+    # requires internet access
-+    "--skip=download::test::test_and_extract"
-+    "--skip=gh_api_client::test::test_gh_api_client_cargo_binstall_no_such_release"
-+    "--skip=gh_api_client::test::test_gh_api_client_cargo_binstall_v0_20_1"
-+  ];
-+
-   # remove cargo config so it can find the linker on aarch64-unknown-linux-gnu
-   postPatch = ''
-     rm .cargo/config
+```suggestion
+- The `i18n.inputMethod.fcitx` option has been replaced with `i18n.inputMethod.fcitx5` because fcitx 4 `pkgs.fcitx` has been removed.
+```
