@@ -1,36 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] babashka: 1.2.174 -> 1.3.176
-Date: Sun, 12 Mar 2023 01:54:12 +0000
-Message-ID: <220759.patch.3756776f1d16@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] theme-jade1: 1.14 -> 1.15
+Date: Sun, 12 Mar 2023 01:54:13 +0000
+Message-ID: <220759.patch.2874535c7341@nixpkgs.nixlore.dev>
 In-Reply-To: <220759@nixpkgs.nixlore.dev>
 References: <220759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/3756776f1d167451343da095025df0d167721be6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/2874535c73417e5f1ae6f457b68ab844ae018ff8
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/clojure/babashka.nix | 4 ++--
+ pkgs/data/themes/jade1/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/clojure/babashka.nix b/pkgs/development/interpreters/clojure/babashka.nix
-index 04c605f29236..e8ed1a25224f 100644
---- a/pkgs/development/interpreters/clojure/babashka.nix
-+++ b/pkgs/development/interpreters/clojure/babashka.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/data/themes/jade1/default.nix b/pkgs/data/themes/jade1/default.nix
+index 42979c8c81b3..30857639dd76 100644
+--- a/pkgs/data/themes/jade1/default.nix
++++ b/pkgs/data/themes/jade1/default.nix
+@@ -2,11 +2,11 @@
  
- buildGraalvmNativeImage rec {
-   pname = "babashka";
--  version = "1.2.174";
-+  version = "1.3.176";
+ stdenv.mkDerivation rec {
+   pname = "theme-jade1";
+-  version = "1.14";
++  version = "1.15";
  
    src = fetchurl {
-     url = "https://github.com/babashka/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
--    sha256 = "sha256-5ZvqbOU69ZZNIT5Mh7+Cg5s+gLhOnFMSIO4ZI9t6D/8=";
-+    sha256 = "sha256-Kf7Yb7IrXiX5MGbpxvXSKqx3LEdHFV8+hgq43SAoe00=";
+     url = "https://github.com/madmaxms/theme-jade-1/releases/download/v${version}/jade-1-theme.tar.xz";
+-    sha256 = "01p1g0gy6d1c8aa9y7inhn6zhm0qy0fzmwlniiv07h15g32appvd";
++    sha256 = "sha256-VfV3dVpA3P0ChRjpxuh6C9loxr5t3s1xK0BP3DOCeQ4=";
    };
  
-   graalvmDrv = graalvmCEPackages.graalvm19-ce;
+   sourceRoot = ".";
