@@ -1,17 +1,24 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_coqPackages.ITree:_4.0.0_=E2=86=92_5.1.0?=
-Date: Sun, 12 Mar 2023 20:49:14 +0000
-Message-ID: <220042.r1336082701@nixpkgs.nixlore.dev>
-In-Reply-To: <220042@nixpkgs.nixlore.dev>
-References: <220042@nixpkgs.nixlore.dev>
+Subject: Re: meta.mainProgram missing
+Date: Sun, 12 Mar 2023 22:08:34 +0000
+Message-ID: <219567.c1465312824@nixpkgs.nixlore.dev>
+In-Reply-To: <219567@nixpkgs.nixlore.dev>
+References: <219567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220042#pullrequestreview-1336082701
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219567#issuecomment-1465312824
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+cc @7c6f434c, @Uthar, @alyssais
 
-Reviewed-by: Alizter <Alizter@users.noreply.github.com>
+As said above, I am not familiar with lisp, but would setting `meta.mainProgram` to `*-lisp-launcher.sh` make sense?
+Would anyone ever run `lispPackages.*` with `nix run` or maybe benefit from it differently?
+
+And what about `lispPackages_new.*`?
+```
+❯ jq 'map(select(.package | startswith("lispPackages_"))) | length' result
+38
+```
