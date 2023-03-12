@@ -1,31 +1,56 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python310Packages.aws-lambda-builders: disable network tests
-Date: Sun, 12 Mar 2023 01:54:00 +0000
-Message-ID: <220759.patch.7291ce0804e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] jumpy: 0.5.1 -> 0.6.0 (#221921)
+Date: Sun, 12 Mar 2023 01:54:01 +0000
+Message-ID: <220759.patch.880a65ddebf7@nixpkgs.nixlore.dev>
 In-Reply-To: <220759@nixpkgs.nixlore.dev>
 References: <220759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/7291ce0804e783a418d9adac5c6839da71c6c5bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/880a65ddebf751aea633a9cad5f2de48c1c73313
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rust/cargo integration tests require available network.
----
- pkgs/development/python-modules/aws-lambda-builders/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Diff: https://github.com/fishfolk/jumpy/compare/v0.5.1...v0.6.0
 
-diff --git a/pkgs/development/python-modules/aws-lambda-builders/default.nix b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-index 28c1c2c7fef8..f33dae1b1b7f 100644
---- a/pkgs/development/python-modules/aws-lambda-builders/default.nix
-+++ b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-@@ -50,6 +50,7 @@ buildPythonPackage rec {
-     "TestPipRunner"
-     "TestPythonPipWorkflow"
-     "TestRubyWorkflow"
-+    "TestRustCargo"
-     # Tests which are passing locally but not on Hydra
-     "test_copy_dependencies_action_1_multiple_files"
-     "test_move_dependencies_action_1_multiple_files"
+Changelog: https://github.com/fishfolk/jumpy/releases/tag/v0.6.0
+---
+ pkgs/games/jumpy/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/games/jumpy/default.nix b/pkgs/games/jumpy/default.nix
+index e41e33b4003c..730587f7de03 100644
+--- a/pkgs/games/jumpy/default.nix
++++ b/pkgs/games/jumpy/default.nix
+@@ -15,16 +15,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "jumpy";
+-  version = "0.5.1";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "fishfolk";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-5hgd4t9ZKHmv8wzED7Tn+ykzUM0EbQqRX15HBHzXtJY=";
++    sha256 = "sha256-vBnHNc/kCyZ8gTWhQShn4lBQECguFBzBd7xIfLBgm7A=";
+   };
+ 
+-  cargoSha256 = "sha256-cK5n75T+Kkd6F4q4MFZNn0R6W6Nk2/H23AGhIe2FCig=";
++  cargoSha256 = "sha256-ZnDerzDdCLjslszSn0z0BevP5qpkuYDCDLyv66+psdo=";
+ 
+   auditable = true; # TODO: remove when this is the default
+ 
+@@ -49,9 +49,7 @@ rustPlatform.buildRustPackage rec {
+     rustPlatform.bindgenHook
+   ];
+ 
+-  postPatch = ''
+-    touch ../$(stripHash $cargoDeps)/taffy/README.md
+-  '';
++  cargoBuildFlags = [ "--bin" "jumpy" ];
+ 
+   postInstall = ''
+     mkdir $out/share
