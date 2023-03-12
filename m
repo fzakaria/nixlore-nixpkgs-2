@@ -1,17 +1,15 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gotrue-supabase: 2.47.1 -> 2.67.1
-Date: Sat, 11 Mar 2023 21:06:24 +0000
-Message-ID: <217138.r1335935111@nixpkgs.nixlore.dev>
-In-Reply-To: <217138@nixpkgs.nixlore.dev>
-References: <217138@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_fragments_2.0.2_=E2=86=92_2.1?=
+Date: Sun, 12 Mar 2023 00:52:38 +0000
+Message-ID: <217170.closed.1678582358@nixpkgs.nixlore.dev>
+In-Reply-To: <217170@nixpkgs.nixlore.dev>
+References: <217170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217138#pullrequestreview-1335935111
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217170
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
+Closed.
