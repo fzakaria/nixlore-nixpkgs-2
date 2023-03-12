@@ -1,38 +1,56 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glucose: 4.1 -> 4.2.1
-Date: Sun, 12 Mar 2023 13:39:01 +0000
-Message-ID: <220832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glucose: 4.1 -> 4.2.1
+Date: Sun, 12 Mar 2023 13:39:02 +0000
+Message-ID: <220832.patch.8da8071e37a3@nixpkgs.nixlore.dev>
+In-Reply-To: <220832@nixpkgs.nixlore.dev>
+References: <220832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220832/commits/8da8071e37a392a1548f3ad503f3ca8092b855dd
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220832
-base-commit: 2956bcc414737db2cde39868f41ec04052d110df
+ pkgs/applications/science/logic/glucose/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/glucose/default.nix b/pkgs/applications/science/logic/glucose/default.nix
+index 5a0873b53f04..512f0414f1c6 100644
+--- a/pkgs/applications/science/logic/glucose/default.nix
++++ b/pkgs/applications/science/logic/glucose/default.nix
+@@ -1,26 +1,29 @@
+ { lib
+ , stdenv
+ , fetchurl
++, unzip
+ , zlib
+ , enableUnfree ? false
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "glucose" + lib.optionalString enableUnfree "-syrup";
+-  version = "4.1";
++  version = "4.2.1";
+ 
+   src = fetchurl {
+-    url = "http://www.labri.fr/perso/lsimon/downloads/softwares/glucose-syrup-${version}.tgz";
+-    hash = "sha256-Uaoc8b7SsU8VQ7CZ6FpW3RqSvjfm4+sMSh/Yg9XMUCk=";
++    url = "https://www.labri.fr/perso/lsimon/downloads/softwares/glucose-${version}.zip";
++    hash = "sha256-J0J9EKC/4cCiZr/y4lz+Hm7OcmJmMIIWzQ+4c+KhqXg=";
+   };
+ 
+-  sourceRoot = "glucose-syrup-${version}/${if enableUnfree then "parallel" else "simp"}";
++  sourceRoot = "glucose-${version}/sources/${if enableUnfree then "parallel" else "simp"}";
+ 
+   postPatch = ''
+     substituteInPlace Main.cc \
+       --replace "defined(__linux__)" "defined(__linux__) && defined(__x86_64__)"
+   '';
+ 
++  nativeBuildInputs = [ unzip ];
++
+   buildInputs = [ zlib ];
+ 
+   makeFlags = [ "r" ];
