@@ -1,68 +1,17 @@
-From: "K900" <me@0upti.me>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] photoqt: 1.7.1 -> 3.1
-Date: Sun, 12 Mar 2023 09:07:06 +0000
-Message-ID: <220798.patch.61c8a0f6bc86@nixpkgs.nixlore.dev>
-In-Reply-To: <220798@nixpkgs.nixlore.dev>
-References: <220798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: resolve hash mismatch in fixed-output derivation
+Date: Sun, 12 Mar 2023 09:07:59 +0000
+Message-ID: <220793.r1335987861@nixpkgs.nixlore.dev>
+In-Reply-To: <220793@nixpkgs.nixlore.dev>
+References: <220793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220798/commits/61c8a0f6bc86788e4d1ccbbcc82a245f4c78d307
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220793#pullrequestreview-1335987861
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix build
----
- .../applications/graphics/photoqt/default.nix | 25 +++++++------------
- 1 file changed, 9 insertions(+), 16 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/graphics/photoqt/default.nix b/pkgs/applications/graphics/photoqt/default.nix
-index 767b749ef736..3b17ce8fd4f8 100644
---- a/pkgs/applications/graphics/photoqt/default.nix
-+++ b/pkgs/applications/graphics/photoqt/default.nix
-@@ -1,35 +1,28 @@
--{ mkDerivation, lib, fetchurl, cmake, exiv2, graphicsmagick, libraw, fetchpatch
--, qtbase, qtdeclarative, qtmultimedia, qtquickcontrols, qttools, qtgraphicaleffects
--, extra-cmake-modules, poppler, kimageformats, libarchive}:
-+{ mkDerivation, lib, fetchurl, cmake, exiv2, graphicsmagick, libraw
-+, qtbase, qtdeclarative, qtmultimedia, qtquickcontrols2, qttools, qtgraphicaleffects
-+, extra-cmake-modules, poppler, kimageformats, libarchive, pugixml, wrapQtAppsHook}:
- 
- mkDerivation rec {
-   pname = "photoqt";
--  version = "1.7.1";
-+  version = "3.1";
- 
-   src = fetchurl {
-     url = "https://${pname}.org/pkgs/${pname}-${version}.tar.gz";
--    sha256 = "1qvxdh3cbjcywqx0da2qp8z092660qyzv5yknqbps2zr12qqb103";
-+    hash = "sha256-hihfqE7XIlSAxPg3Kzld3LrYS97wDH//GGqpBpBwFm0=";
-   };
- 
--  patches = [
--    # Fixes build with exiv2 0.27.1
--    (fetchpatch {
--      url = "https://gitlab.com/luspi/photoqt/commit/c6fd41478e818f3a651d40f96cab3d790e1c09a4.patch";
--      sha256 = "1j2pdr7hm3js7lswhb4qkf9sj9viclhjqz50qxpyd7pqrl1gf2va";
--    })
--  ];
--
--  nativeBuildInputs = [ cmake extra-cmake-modules qttools ];
-+  nativeBuildInputs = [ cmake extra-cmake-modules qttools wrapQtAppsHook ];
- 
-   buildInputs = [
--    qtbase qtquickcontrols exiv2 graphicsmagick poppler
-+    qtbase qtquickcontrols2 exiv2 graphicsmagick poppler
-     qtmultimedia qtdeclarative libraw qtgraphicaleffects
--    kimageformats libarchive
-+    kimageformats libarchive pugixml
-   ];
- 
-   cmakeFlags = [
-     "-DFREEIMAGE=OFF"
-     "-DDEVIL=OFF"
-+    "-DCHROMECAST=OFF"
-   ];
- 
-   preConfigure = ''
+Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
