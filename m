@@ -1,19 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "hostops" <hostops@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: update configuration
-Date: Sat, 11 Mar 2023 19:48:50 +0000
-Message-ID: <208605.c1464997961@nixpkgs.nixlore.dev>
-In-Reply-To: <208605@nixpkgs.nixlore.dev>
-References: <208605@nixpkgs.nixlore.dev>
+Subject: Re: Boot freezes at Starting WPA supplicant
+Date: Sun, 12 Mar 2023 18:40:35 +0000
+Message-ID: <208881.c1465270190@nixpkgs.nixlore.dev>
+In-Reply-To: <208881@nixpkgs.nixlore.dev>
+References: <208881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208605#issuecomment-1464997961
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208881#issuecomment-1465270190
+X-GitHub-Login: hostops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gitea appears to have an upstream unit definition: https://github.com/go-gitea/gitea/blob/main/contrib/systemd/gitea.service
-
-I'd suggest to try to contribute these changes back. Generally upstream devs know their software better than we do and if we try to do that on our own, I'm a bit afraid that we'll end up with people wondering why e.g. gpg doesn't work (problem was that `memlock`-syscalls were prohibited).
-
-Anyways, cc @techknowlogick for a review, they seem to be involved with the development as well.
+Yeah, I'm having the same issue with my Lenovo Yoga 9000s. It keeps freezing up and showing different "Starting <service>" messages in the last log whenever I try different configurations. Unfortunately, I can't seem to find anything helpful in the logs. It happened to me earlier today when I was just rebuilding my configuration, and I didn't even change anything significant. My configuration from yesterday was working just fine, so it's probably due to some updated packages. Right now, I'm on the 22.11 branch with the same version for home-manager.
