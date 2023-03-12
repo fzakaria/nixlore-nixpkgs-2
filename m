@@ -1,40 +1,37 @@
-From: "bertof" <bertof@users.noreply.github.com>
+From: "Filippo Berto" <berto.f@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xp-pen-deco-01-v2-driver: 3.2.3 -> 3.3.9
-Date: Sun, 12 Mar 2023 23:34:37 +0000
-Message-ID: <220911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xp-pen-deco-01-v2-driver: 3.2.3 -> 3.3.9
+Date: Sun, 12 Mar 2023 23:34:38 +0000
+Message-ID: <220911.patch.138983c60019@nixpkgs.nixlore.dev>
+In-Reply-To: <220911@nixpkgs.nixlore.dev>
+References: <220911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220911/commits/138983c60019183a6f0cb96623f44032f8b51b37
 X-GitHub-Login: bertof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updated package to latest version. Tested with Deco 01 v2.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220911
-base-commit: e400f93529cb4ad6e095e42b17b303f5003f6f26
+ pkgs/os-specific/linux/xp-pen-drivers/deco-01-v2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/xp-pen-drivers/deco-01-v2/default.nix b/pkgs/os-specific/linux/xp-pen-drivers/deco-01-v2/default.nix
+index 32804afa9ff2..46a5bca79031 100644
+--- a/pkgs/os-specific/linux/xp-pen-drivers/deco-01-v2/default.nix
++++ b/pkgs/os-specific/linux/xp-pen-drivers/deco-01-v2/default.nix
+@@ -20,12 +20,12 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "xp-pen-deco-01-v2-driver";
+-  version = "3.2.3.220323-1";
++  version = "3.3.9.230222-1";
+ 
+   src = fetchzip {
+     url = "https://www.xp-pen.com/download/file/id/1936/pid/440/ext/gz.html#.tar.gz";
+     name = "xp-pen-deco-01-v2-driver-${version}.tar.gz";
+-    sha256 = "sha256-n/yutkRsjcIRRhB4q1yqEmaa03/1SO8RigJi/ZkfLbk=";
++    sha256 = "sha256-xrRDxH7e00dISXb+lTtrnui+fNFpX7bLke2o+aTjJNk=";
+   };
+ 
+   nativeBuildInputs = [
