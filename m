@@ -1,38 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.dbus-python-client-gen: disable on unsupported Python releases
-Date: Sun, 12 Mar 2023 01:46:15 +0000
-Message-ID: <220756.patch.3f90d05499d6@nixpkgs.nixlore.dev>
-In-Reply-To: <220756@nixpkgs.nixlore.dev>
-References: <220756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.mautrix: 0.19.4 -> 0.19.6
+Date: Sun, 12 Mar 2023 01:48:41 +0000
+Message-ID: <220757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220756/commits/3f90d05499d6549b00a8b32d82778661606a2573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220757
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dbus-python-client-gen/default.nix         | 4 ++++
- 1 file changed, 4 insertions(+)
+Diff: https://github.com/mautrix/python/compare/v0.19.4...v0.19.5
 
-diff --git a/pkgs/development/python-modules/dbus-python-client-gen/default.nix b/pkgs/development/python-modules/dbus-python-client-gen/default.nix
-index d1646a4cef49..3c7d91ebed5e 100644
---- a/pkgs/development/python-modules/dbus-python-client-gen/default.nix
-+++ b/pkgs/development/python-modules/dbus-python-client-gen/default.nix
-@@ -4,11 +4,15 @@
- , into-dbus-python
- , dbus-python
- , pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "dbus-python-client-gen";
-   version = "0.8.2";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "stratis-storage";
+Changelog: https://github.com/mautrix/python/releases/tag/v0.19.5
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220757
+base-commit: 9a4f4b92f7ce854905aabfb54c191cdcee9601b4
