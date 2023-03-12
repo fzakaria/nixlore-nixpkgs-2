@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipcalc: 1.0.1 -> 1.0.2
-Date: Sun, 12 Mar 2023 19:54:48 +0000
-Message-ID: <220753.merged.1678650888@nixpkgs.nixlore.dev>
-In-Reply-To: <220753@nixpkgs.nixlore.dev>
-References: <220753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slsa-verifier: init at 2.0.1
+Date: Sun, 12 Mar 2023 19:55:28 +0000
+Message-ID: <220670.r1336076394@nixpkgs.nixlore.dev>
+In-Reply-To: <220670@nixpkgs.nixlore.dev>
+References: <220670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220753
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220670#pullrequestreview-1336076394
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05c115948f508459cfd4c28751cccfa184416b61.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
