@@ -1,15 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openmw: darwin support
-Date: Sun, 12 Mar 2023 22:31:18 +0000
-Message-ID: <220750.c1465317461@nixpkgs.nixlore.dev>
-In-Reply-To: <220750@nixpkgs.nixlore.dev>
-References: <220750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.goodwe: 0.2.27 -> 0.2.28
+Date: Sun, 12 Mar 2023 22:38:40 +0000
+Message-ID: <220900.c1465318801@nixpkgs.nixlore.dev>
+In-Reply-To: <220900@nixpkgs.nixlore.dev>
+References: <220900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220750#issuecomment-1465317461
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220900#issuecomment-1465318801
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-reivew` happy, macos 10.15.
+Result of `nixpkgs-review pr 220900` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant-component-tests.goodwe
+- python310Packages.goodwe
+- python311Packages.goodwe
