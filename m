@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.swift: 2.31.0 -> 2.31.1
-Date: Sun, 12 Mar 2023 00:59:45 +0000
-Message-ID: <220730.merged.1678582785@nixpkgs.nixlore.dev>
-In-Reply-To: <220730@nixpkgs.nixlore.dev>
-References: <220730@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nixpkgs.python39Packages.cartopy
+Date: Sun, 12 Mar 2023 01:03:28 +0000
+Message-ID: <220607.c1465062320@nixpkgs.nixlore.dev>
+In-Reply-To: <220607@nixpkgs.nixlore.dev>
+References: <220607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220730
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220607#issuecomment-1465062320
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 613f53a17a2ffeb4b2f248db9d59ecd777131f89.
+@rodrum I've also noticed I get rather frequent crashes from inside docker, not sure what thats about, but it builds outside of docker
