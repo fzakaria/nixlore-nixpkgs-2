@@ -1,26 +1,17 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "jonaslanglotz" <jonaslanglotz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: 2022.3.2 -> 2022.3.3
-Date: Sun, 12 Mar 2023 13:09:40 +0000
-Message-ID: <220285.c1465195211@nixpkgs.nixlore.dev>
-In-Reply-To: <220285@nixpkgs.nixlore.dev>
-References: <220285@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: plausible
+Date: Sun, 12 Mar 2023 13:10:39 +0000
+Message-ID: <220178.c1465195500@nixpkgs.nixlore.dev>
+In-Reply-To: <220178@nixpkgs.nixlore.dev>
+References: <220178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220285#issuecomment-1465195211
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220178#issuecomment-1465195500
+X-GitHub-Login: jonaslanglotz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220285` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Ahh, sorry. With the correct command the build works now. Thank you.
 
-  8 packages built:
-
-- jetbrains.clion
-- jetbrains.goland
-- jetbrains.idea-community
-- jetbrains.idea-ultimate
-- jetbrains.pycharm-community
-- jetbrains.pycharm-professional
-- jetbrains.ruby-mine
-- jetbrains.webstorm
+I'm still getting another error when the unit is actually started, but it seems unrelated and probably has something to do with my config.
