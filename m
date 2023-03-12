@@ -1,36 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] kodiPackages.youtube: 7.0.0 -> 7.0.1
-Date: Sun, 12 Mar 2023 01:54:48 +0000
-Message-ID: <220759.patch.506984c87413@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] patchelfUnstable: unstable-2023-03-07 -> unstable-2023-03-18
+Date: Sun, 12 Mar 2023 01:54:49 +0000
+Message-ID: <220759.patch.c2afc92cc259@nixpkgs.nixlore.dev>
 In-Reply-To: <220759@nixpkgs.nixlore.dev>
 References: <220759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/506984c87413b620596ebf7c037fe1628fcc6a51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/c2afc92cc2599afc6edd1e38971d2be1ae4c56ba
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/kodi/addons/youtube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/misc/patchelf/unstable.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/kodi/addons/youtube/default.nix b/pkgs/applications/video/kodi/addons/youtube/default.nix
-index 5957d8a2208d..8a9ccc5554f9 100644
---- a/pkgs/applications/video/kodi/addons/youtube/default.nix
-+++ b/pkgs/applications/video/kodi/addons/youtube/default.nix
-@@ -3,11 +3,11 @@
- buildKodiAddon rec {
-   pname = "youtube";
-   namespace = "plugin.video.youtube";
--  version = "7.0.0";
-+  version = "7.0.1";
+diff --git a/pkgs/development/tools/misc/patchelf/unstable.nix b/pkgs/development/tools/misc/patchelf/unstable.nix
+index 66c14bd07e0e..3f20cb7834f5 100644
+--- a/pkgs/development/tools/misc/patchelf/unstable.nix
++++ b/pkgs/development/tools/misc/patchelf/unstable.nix
+@@ -2,13 +2,13 @@
  
-   src = fetchzip {
-     url = "https://mirrors.kodi.tv/addons/nexus/${namespace}/${namespace}-${version}.zip";
--    sha256 = "sha256-azluf+CATsgjotTqBUAbqB3PvWuHpsS6weakKAbk9F8=";
-+    sha256 = "sha256-Wdju7d2kFX0V1J1TB75qEVq0UWN2xYYFNlD8UTt1New=";
+ stdenv.mkDerivation rec {
+   pname = "patchelf";
+-  version = "unstable-2023-03-07";
++  version = "unstable-2023-03-18";
+ 
+   src = fetchFromGitHub {
+     owner = "NixOS";
+     repo = "patchelf";
+-    rev = "ea2fca765c440fff1ff74e1463444dea7b819db2";
+-    sha256 = "sha256-IH80NcLhwjGpIXEjHuV+NgaSC+Y/PXquxZ/C8Bl+CLk=";
++    rev = "265b31ae22c6e1d20b01295aaa7bcf28fd31a5cf";
++    sha256 = "sha256-+iGvdjXvhk5mN8jp3u+M9fICKFqbtyZCx+WjQszaB1o=";
    };
  
-   propagatedBuildInputs = [
+   # Drop test that fails on musl (?)
