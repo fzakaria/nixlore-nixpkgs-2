@@ -1,15 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.goodwe: 0.2.27 -> 0.2.28
-Date: Sun, 12 Mar 2023 22:54:43 +0000
-Message-ID: <220900.merged.1678661683@nixpkgs.nixlore.dev>
-In-Reply-To: <220900@nixpkgs.nixlore.dev>
-References: <220900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.dash: 2.7.0 -> 2.8.1
+Date: Sun, 12 Mar 2023 22:56:47 +0000
+Message-ID: <220905.c1465322129@nixpkgs.nixlore.dev>
+In-Reply-To: <220905@nixpkgs.nixlore.dev>
+References: <220905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220905#issuecomment-1465322129
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c3475c6730ff52dd5f79a8237f2acb1edc9220a.
+Result of `nixpkgs-review pr 220905` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.dash
+- python311Packages.dash
