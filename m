@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] staging-next-22.11 - iteration 6 - 2023-03-10
-Date: Sun, 12 Mar 2023 09:50:10 +0000
-Message-ID: <220456.c1465142938@nixpkgs.nixlore.dev>
-In-Reply-To: <220456@nixpkgs.nixlore.dev>
-References: <220456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] avrlibc: build faster, make attiny devices work
+Date: Sun, 12 Mar 2023 10:25:18 +0000
+Message-ID: <220442.c1465152177@nixpkgs.nixlore.dev>
+In-Reply-To: <220442@nixpkgs.nixlore.dev>
+References: <220442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220456#issuecomment-1465142938
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220442#issuecomment-1465152177
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Comparison looks good to me:
-https://hydra.nixos.org/eval/1791861?compare=1791751
+@emilytrau's comment about wrappers made us look deeper into the wrapper infra, and it seems that just setting `libdir` on avrlibc makes the wrappers do the right thing without further config or need for avr-specific cases in the wrappers. gcc will fill in all necessary -L arguments with just the one correct -B given too, so neither bintools-wrapper nor cc-wrapper need avr-specific handling.
