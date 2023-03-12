@@ -1,17 +1,17 @@
-From: "jonaslanglotz" <jonaslanglotz@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: plausible
-Date: Sun, 12 Mar 2023 13:10:39 +0000
-Message-ID: <220178.c1465195500@nixpkgs.nixlore.dev>
-In-Reply-To: <220178@nixpkgs.nixlore.dev>
-References: <220178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: 2022.3.2 -> 2022.3.3
+Date: Sun, 12 Mar 2023 13:14:47 +0000
+Message-ID: <220285.r1336022839@nixpkgs.nixlore.dev>
+In-Reply-To: <220285@nixpkgs.nixlore.dev>
+References: <220285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220178#issuecomment-1465195500
-X-GitHub-Login: jonaslanglotz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220285#pullrequestreview-1336022839
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahh, sorry. With the correct command the build works now. Thank you.
+Approved.
 
-I'm still getting another error when the unit is actually started, but it seems unrelated and probably has something to do with my config.
+Reviewed-by: qbit <qbit@users.noreply.github.com>
