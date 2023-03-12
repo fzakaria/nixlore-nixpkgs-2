@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libbacktrace: Add support for NIX_DEBUG_INFO_DIRS
-Date: Sat, 11 Mar 2023 16:04:28 +0000
-Message-ID: <207611.c1464942799@nixpkgs.nixlore.dev>
-In-Reply-To: <207611@nixpkgs.nixlore.dev>
-References: <207611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Build Electron from source
+Date: Sun, 12 Mar 2023 19:34:51 +0000
+Message-ID: <207766.c1465281270@nixpkgs.nixlore.dev>
+In-Reply-To: <207766@nixpkgs.nixlore.dev>
+References: <207766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207611#issuecomment-1464942799
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207766#issuecomment-1465281270
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+The source-built electron binaries will also need gtk/gsettings wrapping, though I'm not sure if that should be done using wrapGAppsHook or manually (as chromium does), and how it fits in with the binary electron wrapping (can they share one wrapper?).
+
+Otherwise I would like to wrap up this PR, because any further improvements introduce big changes to how chromium is built.
