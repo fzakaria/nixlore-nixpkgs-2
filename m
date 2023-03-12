@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] komga: 0.163.0 -> 0.164.0
-Date: Sun, 12 Mar 2023 01:54:25 +0000
-Message-ID: <220759.patch.b5825c044af4@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] flyctl: 0.0.484 -> 0.0.492
+Date: Sun, 12 Mar 2023 01:54:26 +0000
+Message-ID: <220759.patch.83f7d26104ca@nixpkgs.nixlore.dev>
 In-Reply-To: <220759@nixpkgs.nixlore.dev>
 References: <220759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/b5825c044af4912d8a0860bee83cce6076969a58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/83f7d26104caf5417c501b1b7afc323e583d1e7b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/komga/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/web/flyctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/komga/default.nix b/pkgs/servers/komga/default.nix
-index 1f651a5f46e5..7e0aeb3b2303 100644
---- a/pkgs/servers/komga/default.nix
-+++ b/pkgs/servers/komga/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
+index 32736d0ffa96..9f0e15c05128 100644
+--- a/pkgs/development/web/flyctl/default.nix
++++ b/pkgs/development/web/flyctl/default.nix
+@@ -2,16 +2,16 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "komga";
--  version = "0.163.0";
-+  version = "0.164.0";
+ buildGoModule rec {
+   pname = "flyctl";
+-  version = "0.0.484";
++  version = "0.0.492";
  
-   src = fetchurl {
-     url = "https://github.com/gotson/${pname}/releases/download/v${version}/${pname}-${version}.jar";
--    sha256 = "sha256-dKbdzfjb+brY++uflVvuF1LaOIaYn1UqIGIjCsyLMv8=";
-+    sha256 = "sha256-p0pBnRn++XblmOS1WdHm5VVYvg0fPz/B3QCepOvBfYk=";
+   src = fetchFromGitHub {
+     owner = "superfly";
+     repo = "flyctl";
+     rev = "v${version}";
+-    hash = "sha256-2//mxYTF6lAolj5aQOXF12NOwEa/VPoen9LNxD7gYDo=";
++    hash = "sha256-15OzhjiN5pk+V72vTm/lItrQLtBleHC+V5NX3yWePXU=";
    };
  
-   nativeBuildInputs = [
+-  vendorHash = "sha256-2y671bvOmkKEqbcttcCG1L1by/J8gkGZxts7kFyTIxk=";
++  vendorHash = "sha256-w5S1LDttRHvJ4MJ+wXHREOU2/j0JVjoaoFcsfVhXaTU=";
+ 
+   subPackages = [ "." ];
+ 
