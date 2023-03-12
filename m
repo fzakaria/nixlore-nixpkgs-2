@@ -1,38 +1,64 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "Romanos Skiadas" <rom.skiad@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnucash: Fix compilation w/ newer glib/gcc
-Date: Sun, 12 Mar 2023 00:45:43 +0000
-Message-ID: <220751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnucash: Apply patches that compilation w/ newer glib/gcc
+Date: Sun, 12 Mar 2023 00:45:44 +0000
+Message-ID: <220751.patch.bd8b42504713@nixpkgs.nixlore.dev>
+In-Reply-To: <220751@nixpkgs.nixlore.dev>
+References: <220751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220751/commits/bd8b425047137be06017c9cbd30e9d3b2e0a38e7
 X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220751
-base-commit: dbf5322e93bcc6cfc52268367a8ad21c09d76fea
+ pkgs/applications/office/gnucash/default.nix | 29 ++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
+diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
+index 65a2d579d3f7..e22cd17cefa3 100644
+--- a/pkgs/applications/office/gnucash/default.nix
++++ b/pkgs/applications/office/gnucash/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , stdenv
++, fetchpatch2
+ , fetchurl
+ , aqbanking
+ , boost
+@@ -74,6 +75,34 @@ stdenv.mkDerivation rec {
+     ./0003-remove-valgrind.patch
+     # this patch makes gnucash exec the Finance::Quote helpers directly
+     ./0004-exec-fq-helpers.patch
++    # the following patches fix compilation with gcc 13 and glib > 2.76
++    # "Build fails with gcc 13 and glib > 2.76"
++    (fetchpatch2 {
++      url = "https://github.com/Gnucash/gnucash/commit/184669f517744ac7be6e420e5e1f359384f676d5.patch";
++      sha256 = "sha256-X5HCK//n+V5k/pEUNL6xwZY5NTeGnBt+7GhooqOXQ2I=";
++    })
++    # "Build fails with gcc 13 and glib > 2.76, bis"
++    (fetchpatch2 {
++      url = "https://github.com/Gnucash/gnucash/commit/abcce5000ca72bf943ca8951867729942388848e.patch";
++      sha256 = "sha256-WiMkozqMAYl5wrRhAQMNVDY77aRBa3E5/a0gvYyc9Zk=";
++    })
++    # "Build fails with gcc 13 and glib > 2.76, ter"
++    (fetchpatch2 {
++      url = "https://github.com/Gnucash/gnucash/commit/89e63ef67235d231d242f018894295a6cb38cfc3.patch";
++      sha256 = "sha256-xCkY8RlZPVDaRLbVn+QT28s4qIUgtMgjmuB0axSrNpw=";
++    })
++    # "Build fails with gcc 13"
++    # "Protect against passing an lseek failure rv to read()."
++    (fetchpatch2 {
++      url = "https://github.com/Gnucash/gnucash/commit/ce3447e6ea8b2f734b24a2502e865ebbbc21aaaa.patch";
++      sha256 = "sha256-mfPs/5rkCamihE0z1SRoX0tV4FNPkKUGd1T6iaCwy7E=";
++    })
++    # "Fix crashes in test-engine on Arch Linux."
++    # Also fixes the same crashes in nixpkgs.
++    (fetchpatch2 {
++      url = "https://github.com/Gnucash/gnucash/commit/1020bde89c77f70cee6cc8181ead96e8fade47aa.patch";
++      sha256 = "sha256-JCWm3M8hdgAwjuhLbFRN4Vk3BQqpn0FUwHk6Kg5Qa7Q=";
++    })
+   ];
+ 
+   # this needs to be an environment variable and not a cmake flag to suppress
