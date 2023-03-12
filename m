@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libedit: 20210910-3.1 -> 20221030-3.1
-Date: Sun, 12 Mar 2023 11:14:13 +0000
-Message-ID: <220811.patch.011c454a6d55@nixpkgs.nixlore.dev>
-In-Reply-To: <220811@nixpkgs.nixlore.dev>
-References: <220811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDunePackage: fix doc installation
+Date: Sun, 12 Mar 2023 11:15:45 +0000
+Message-ID: <220592.r1336005878@nixpkgs.nixlore.dev>
+In-Reply-To: <220592@nixpkgs.nixlore.dev>
+References: <220592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220811/commits/011c454a6d55e729b59532fa93109596d3fe9721
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220592#pullrequestreview-1336005878
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libedit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/libraries/libedit/default.nix b/pkgs/development/libraries/libedit/default.nix
-index 0e65ca8a6ff4..c36d882c0aeb 100644
---- a/pkgs/development/libraries/libedit/default.nix
-+++ b/pkgs/development/libraries/libedit/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libedit";
--  version = "20210910-3.1";
-+  version = "20221030-3.1";
- 
-   src = fetchurl {
-     url = "https://thrysoee.dk/editline/${pname}-${version}.tar.gz";
--    sha256 = "sha256-Z5KmqZIFB2LtzKKP8zGM233jfcz3vDDbWfzXAX7tE8U=";
-+    sha256 = "sha256-8JJaWt9LG/EW7hl2a32qdmkXrsGYdHlDscTt9npL4rs=";
-   };
- 
-   outputs = [ "out" "dev" ];
+This does not work for all versions of dune:
+
+> dune: unknown option `--docdir'.
+
+> Usage: dune install [OPTION]... [PACKAGE]...
+
+> Try `dune install --help' or `dune --help' for more information.
