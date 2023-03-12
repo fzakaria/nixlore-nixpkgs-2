@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] gradle: 7.6 -> 7.6.1
-Date: Sun, 12 Mar 2023 14:13:57 +0000
-Message-ID: <220830.merged.1678630437@nixpkgs.nixlore.dev>
-In-Reply-To: <220830@nixpkgs.nixlore.dev>
-References: <220830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] fftw: enable optimizations unconditionally and build with mtune=generic
+Date: Sun, 12 Mar 2023 14:14:55 +0000
+Message-ID: <220813.c1465211051@nixpkgs.nixlore.dev>
+In-Reply-To: <220813@nixpkgs.nixlore.dev>
+References: <220813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220830
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220813#issuecomment-1465211051
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as d7ab1932806b971ffbc6b778eea6c95127b6bf96.
+Hello @Tungsten842 , thank you for your contribution, it seems like this PR should target staging, we have a contributing guide explaining how to rebase to target staging without mass pinging everyone (adding foreign commits), in the meantime, I will switch this PR to draft (to avoid massping in case of mistakes).
