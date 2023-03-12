@@ -1,19 +1,15 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet-sdk_7: 7.0.102 -> 7.0.201
-Date: Sun, 12 Mar 2023 13:02:28 +0000
-Message-ID: <219205.c1465193027@nixpkgs.nixlore.dev>
-In-Reply-To: <219205@nixpkgs.nixlore.dev>
-References: <219205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] redis: 7.0.8 -> 7.0.9
+Date: Sun, 12 Mar 2023 13:29:46 +0000
+Message-ID: <219445.c1465200517@nixpkgs.nixlore.dev>
+In-Reply-To: <219445@nixpkgs.nixlore.dev>
+References: <219445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219205#issuecomment-1465193027
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219445#issuecomment-1465200517
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for bumping BSMM deps btw. I happened to see this PR merged and made a TODO to check BSMM but you already took care of that :)
-> 
-> Feel free to ping me next time.
-
-Do you know why this package requires manual dependency updates after dotnet update? The depedencies updated should be included implicitly by `buildDotnetModule`.
+Merged #220659. Can you backport the commit from master instead of duplicating it here?
