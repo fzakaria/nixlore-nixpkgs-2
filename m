@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] redis: 7.0.8 -> 7.0.9
-Date: Sun, 12 Mar 2023 13:40:35 +0000
-Message-ID: <219445.merged.1678628435@nixpkgs.nixlore.dev>
-In-Reply-To: <219445@nixpkgs.nixlore.dev>
-References: <219445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet-sdk_7: 7.0.102 -> 7.0.201
+Date: Sun, 12 Mar 2023 13:58:43 +0000
+Message-ID: <219205.c1465207074@nixpkgs.nixlore.dev>
+In-Reply-To: <219205@nixpkgs.nixlore.dev>
+References: <219205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219445
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219205#issuecomment-1465207074
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 1f6cd35a854f26bd0fff0f27f4e1d6870312390a.
+No idea whatsoever. I don't have any DotNet experience. I just want to play Beat Saber with mods ;)
