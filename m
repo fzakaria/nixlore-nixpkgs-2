@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.spur: 0.3.22 -> 0.3.23
-Date: Sun, 12 Mar 2023 21:55:01 +0000
-Message-ID: <220864.merged.1678658101@nixpkgs.nixlore.dev>
-In-Reply-To: <220864@nixpkgs.nixlore.dev>
-References: <220864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.slack-sdk: 3.20.1 -> 3.20.2
+Date: Sun, 12 Mar 2023 21:55:12 +0000
+Message-ID: <220863.merged.1678658112@nixpkgs.nixlore.dev>
+In-Reply-To: <220863@nixpkgs.nixlore.dev>
+References: <220863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220863
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5641a026c9a297f176736d2242a1ba3dc52e081.
+Merged into master as 9dfcfbd70533f1fe7721238816f7bb59cfedc5a3.
