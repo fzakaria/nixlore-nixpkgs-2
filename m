@@ -1,38 +1,47 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <lhongxu@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deepin.deepin-desktop-base: 2022.03.07 -> 2022.11.15-deepin
-Date: Sun, 12 Mar 2023 14:46:19 +0000
-Message-ID: <220841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deepin.deepin-desktop-base: 2022.03.07 -> 2022.11.15-deepin
+Date: Sun, 12 Mar 2023 14:46:20 +0000
+Message-ID: <220841.patch.9cd3e5cccdd8@nixpkgs.nixlore.dev>
+In-Reply-To: <220841@nixpkgs.nixlore.dev>
+References: <220841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220841/commits/9cd3e5cccdd818825395aaf56faa0316312e05c2
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220841
-base-commit: b38db2c901b30a37d345751f4f6418d416e7e46e
+ pkgs/desktops/deepin/misc/deepin-desktop-base/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/deepin/misc/deepin-desktop-base/default.nix b/pkgs/desktops/deepin/misc/deepin-desktop-base/default.nix
+index 8aaf7929c5ab..d82d758adf3b 100644
+--- a/pkgs/desktops/deepin/misc/deepin-desktop-base/default.nix
++++ b/pkgs/desktops/deepin/misc/deepin-desktop-base/default.nix
+@@ -4,13 +4,13 @@
+ }:
+ stdenvNoCC.mkDerivation rec {
+   pname = "deepin-desktop-base";
+-  version = "2022.03.07";
++  version = "2022.11.15-deepin";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxdeepin";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-joAduRI9jUtPA4lNsEhgOZlci8j/cvD8rJThqvj6a8A=";
++    sha256 = "sha256-GTgIHWz+x1Pl3F4zKA9V8o2oq6c53OK94q95WoMG+Qo=";
+   };
+ 
+   makeFlags = [ "DESTDIR=${placeholder "out"}" ];
+@@ -29,7 +29,7 @@ stdenvNoCC.mkDerivation rec {
+   meta = with lib; {
+     description = "Base assets and definitions for Deepin Desktop Environment";
+     homepage = "https://github.com/linuxdeepin/deepin-desktop-base";
+-    license = licenses.gpl3Plus;
++    license = with licenses; [ gpl3Plus cc-by-40 ];
+     platforms = platforms.linux;
+     maintainers = teams.deepin.members;
+   };
