@@ -1,21 +1,21 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libliftoff Project version: 0.5.0-dev
-Date: Sun, 12 Mar 2023 07:00:47 +0000
-Message-ID: <219571.c1465107685@nixpkgs.nixlore.dev>
-In-Reply-To: <219571@nixpkgs.nixlore.dev>
-References: <219571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.lsp-bridge: init at 20230309.554
+Date: Sun, 12 Mar 2023 09:42:23 +0000
+Message-ID: <219993.r1335923299@nixpkgs.nixlore.dev>
+In-Reply-To: <219993@nixpkgs.nixlore.dev>
+References: <219993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219571#issuecomment-1465107685
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219993#pullrequestreview-1335923299
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [root@Nixos:~]# ls -lah /dev/dri/by-path/* ls: /dev/dri/by-path/*: No such file or directory
-> 
-> this is my output. Any ideas how to install a wlroots version works on pi4 hardwares?
+Approved.
 
-I think this means its not the issue with wlroots, but indeed something wrong with drivers or udev Have you tried non nixos distro ?
+LGTM.
 
-I dont have experience with raspberrypi, but if you have a working versions with non nixos, then we can try to figure out the difference
+Building succeeds and the result looks good. I do not test its usage in Emacs though.
+
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
