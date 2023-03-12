@@ -1,38 +1,60 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] openjdk: port to gnumake-4.4.1
-Date: Sun, 12 Mar 2023 12:27:49 +0000
-Message-ID: <220821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] openjdk: port to gnumake-4.4.1
+Date: Sun, 12 Mar 2023 12:27:50 +0000
+Message-ID: <220821.patch.6ab299b3a36c@nixpkgs.nixlore.dev>
+In-Reply-To: <220821@nixpkgs.nixlore.dev>
+References: <220821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220821/commits/6ab299b3a36c656065d92cab3385a29e43404879
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Revert 41a6b03b89552c "revert back to gnumake-4.4 as gnumake-4.4.1
+breaks the build" and aply the fix from
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/openjdk/jdk/pull/12992
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220821
-base-commit: 681b1c28a471df0d3fdef27a7b9ffa32aecdbc0f
+ pkgs/development/compilers/openjdk/19.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/19.nix b/pkgs/development/compilers/openjdk/19.nix
+index 1ac3796cf9bb..903155cfcc58 100644
+--- a/pkgs/development/compilers/openjdk/19.nix
++++ b/pkgs/development/compilers/openjdk/19.nix
+@@ -9,9 +9,6 @@
+ , headless ? stdenv.targetPlatform.isGhcjs
+ , enableJavaFX ? false, openjfx
+ , enableGnome2 ? true, gtk3, gnome_vfs, glib, GConf
+-# Hold back make-4.4 as 4.4.1 breaks the build:
+-#   https://github.com/NixOS/nixpkgs/issues/219513
+-, gnumake44
+ }:
+ 
+ let
+@@ -32,7 +29,7 @@ let
+       hash = "sha256-pBEHmBtIgG4Czou4C/zpBBYZEDImvXiLoA5CjOzpeyI=";
+     };
+ 
+-    nativeBuildInputs = [ gnumake44 pkg-config autoconf unzip ensureNewerSourcesForZipFilesHook ];
++    nativeBuildInputs = [ pkg-config autoconf unzip ensureNewerSourcesForZipFilesHook ];
+     buildInputs = [
+       cpio file which zip perl zlib cups freetype alsa-lib libjpeg giflib
+       libpng zlib lcms2 libX11 libICE libXrender libXext libXtst libXt libXtst
+@@ -63,6 +60,14 @@ let
+         url = "https://git.alpinelinux.org/aports/plain/testing/openjdk19/FixNullPtrCast.patch?id=93dc07f97ff716b647c5f57c6224901ea06da560";
+         hash = "sha256-H4X3Yip5bCpXMH7MSu9BgXIOYRVUBMZPZW8EvZSWI5k=";
+       })
++
++      # Fix build for gnumake-4.4.1:
++      #   https://github.com/openjdk/jdk/pull/12992
++      (fetchpatch {
++        name = "gnumake-4.4.1";
++        url = "https://github.com/openjdk/jdk/commit/9341d135b855cc208d48e47d30cd90aafa354c36.patch";
++        hash = "sha256-Qcm3ZmGCOYLZcskNjj7DYR85R4v07vYvvavrVOYL8vg=";
++      })
+     ] ++ lib.optionals (!headless && enableGnome2) [
+       ./swing-use-gtk-jdk13.patch
+     ];
