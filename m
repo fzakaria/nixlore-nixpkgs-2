@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport release-22.11] Linux kernel updates 2023-03-11 + fix brcmfmac driver
-Date: Sun, 12 Mar 2023 14:17:17 +0000
-Message-ID: <220818.c1465211554@nixpkgs.nixlore.dev>
-In-Reply-To: <220818@nixpkgs.nixlore.dev>
-References: <220818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] llvmPackages_git.llvm: run the tests on macOS
+Date: Sun, 12 Mar 2023 14:20:00 +0000
+Message-ID: <220759.c1465212188@nixpkgs.nixlore.dev>
+In-Reply-To: <220759@nixpkgs.nixlore.dev>
+References: <220759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220818#issuecomment-1465211554
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759#issuecomment-1465212188
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+I don't understand why is there ofborg-eval errors.
