@@ -1,23 +1,27 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fcitx: remove version 4
-Date: Sun, 12 Mar 2023 14:39:39 +0000
-Message-ID: <220776.rc1133267213@nixpkgs.nixlore.dev>
-In-Reply-To: <220776.rc1133246539@nixpkgs.nixlore.dev>
-References: <220776@nixpkgs.nixlore.dev> <220776.rc1133246539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fftw: enable optimizations unconditionally and build with mtune=generic
+Date: Sun, 12 Mar 2023 14:44:10 +0000
+Message-ID: <220838.rc1133267946@nixpkgs.nixlore.dev>
+In-Reply-To: <220838.patch.23f23a89b325@nixpkgs.nixlore.dev>
+References: <220838@nixpkgs.nixlore.dev> <220838.patch.23f23a89b325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220776#discussion_r1133267213
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220838#discussion_r1133267946
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -292,3 +292,5 @@ In addition to numerous new and upgraded packages, this release has the followin
->  - The option `services.prometheus.exporters.pihole.interval` does not exist anymore and has been removed.
->  
->  - `k3s` can now be configured with an EnvironmentFile for its systemd service, allowing secrets to be provided without ending up in the Nix Store.
+> diff --git a/pkgs/development/libraries/fftw/default.nix b/pkgs/development/libraries/fftw/default.nix
+> @@ -40,22 +37,24 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    "--enable-openmp"
+> +  ]
 > +
-> +- `i18n.inputMethod.fcitx` is removed, and now only fcitx5 is supported. `pkgs.fcitx` is also removed from nixpkgs.
+> +  ++ lib.optional (precision != "double") "--enable-${precision}"
+> +  # all x86_64 have sse2
+> +  # however, not all float sizes fit
+> +  ++ lib.optional (stdenv.isx86_64 && (precision == "single"))
+> +    "--enable-sse"
 
-Thanks!
+Ale you sure this is even beneficial?  IIRC `isx86_64` assumes SSE2 already.  EDIT: there's actually a comment about that just above 😆
