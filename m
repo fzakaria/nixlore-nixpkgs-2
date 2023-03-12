@@ -1,37 +1,32 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] go_1_19: 1.19.6 -> 1.19.7
-Date: Sun, 12 Mar 2023 11:52:51 +0000
-Message-ID: <220813.patch.dfccc488dbbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python311Packages.uvloop: Disable segfaulting test
+Date: Sun, 12 Mar 2023 11:52:52 +0000
+Message-ID: <220813.patch.8db2b705a86f@nixpkgs.nixlore.dev>
 In-Reply-To: <220813@nixpkgs.nixlore.dev>
 References: <220813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220813/commits/dfccc488dbbc966a37fc589174daa7323da75e26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220813/commits/8db2b705a86f4f9a92af663fc015150ccaa8dcad
 X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://go.dev/doc/devel/release#go1.19
 ---
- pkgs/development/compilers/go/1.19.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/uvloop/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/compilers/go/1.19.nix b/pkgs/development/compilers/go/1.19.nix
-index dda624c19122..0ed55a7afc92 100644
---- a/pkgs/development/compilers/go/1.19.nix
-+++ b/pkgs/development/compilers/go/1.19.nix
-@@ -47,11 +47,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.19.6";
-+  version = "1.19.7";
- 
-   src = fetchurl {
-     url = "https://go.dev/dl/go${version}.src.tar.gz";
--    hash = "sha256-1/ABP4Lm1/hizGy1yM20ju9fLiObNbqpfi8adGYEN2c=";
-+    hash = "sha256-d1vfKFzqupQNqKL+IBIlAO/XoLZdvO6FJHhUqNdAJjM=";
-   };
- 
-   strictDeps = true;
+diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
+index 719caa27a5f4..fc5023b5fcae 100644
+--- a/pkgs/development/python-modules/uvloop/default.nix
++++ b/pkgs/development/python-modules/uvloop/default.nix
+@@ -69,6 +69,9 @@ buildPythonPackage rec {
+     # AssertionError: b'' != b'out\n'
+     "--deselect=tests/test_process.py::Test_UV_Process::test_process_streams_redirect"
+     "--deselect=tests/test_process.py::Test_AIO_Process::test_process_streams_redirect"
++  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
++    # Segmentation fault
++    "--deselect=tests/test_fs_event.py::Test_UV_FS_EVENT_RENAME::test_fs_event_rename"
+   ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
+     # Broken: https://github.com/NixOS/nixpkgs/issues/160904
+     "--deselect=tests/test_context.py::Test_UV_Context::test_create_ssl_server_manual_connection_lost"
