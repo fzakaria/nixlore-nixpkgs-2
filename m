@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmoji: mark broken
-Date: Sun, 12 Mar 2023 13:50:41 +0000
-Message-ID: <220489.closed.1678629041@nixpkgs.nixlore.dev>
-In-Reply-To: <220489@nixpkgs.nixlore.dev>
-References: <220489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.11] kody: apply patch for CVE-2023-23082
+Date: Sun, 12 Mar 2023 13:57:15 +0000
+Message-ID: <220223.merged.1678629435@nixpkgs.nixlore.dev>
+In-Reply-To: <220223@nixpkgs.nixlore.dev>
+References: <220223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220489
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220223
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-22.11 as f2d574c925d784f255b1f7b0055c7ad3bfe8c34f.
