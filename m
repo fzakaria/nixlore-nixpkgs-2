@@ -1,58 +1,15 @@
-From: "Janik H" <janik@aq0.de>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] engelsystem: 3.1.0 -> 3.3.0
-Date: Sun, 12 Mar 2023 16:11:36 +0000
-Message-ID: <220847.patch.4ddd6f65363a@nixpkgs.nixlore.dev>
-In-Reply-To: <220847@nixpkgs.nixlore.dev>
-References: <220847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: Fix invalid desktop files
+Date: Sun, 12 Mar 2023 16:18:21 +0000
+Message-ID: <220694.merged.1678637901@nixpkgs.nixlore.dev>
+In-Reply-To: <220694@nixpkgs.nixlore.dev>
+References: <220694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220847/commits/4ddd6f65363a338c20f2a820f8b747317a1b18ca
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220694
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/engelsystem/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/servers/web-apps/engelsystem/default.nix b/pkgs/servers/web-apps/engelsystem/default.nix
-index eee76b1bf594..ed67fc57e956 100644
---- a/pkgs/servers/web-apps/engelsystem/default.nix
-+++ b/pkgs/servers/web-apps/engelsystem/default.nix
-@@ -3,14 +3,15 @@
- let
-   phpExt = php.withExtensions
-     ({ enabled, all }: with all; [ filter mysqlnd mysqli pdo pdo_mysql ]);
--in stdenv.mkDerivation rec {
-+in
-+stdenv.mkDerivation rec {
-   pname = "engelsystem";
--  version = "3.1.0";
-+  version = "3.3.0";
- 
-   src = fetchzip {
-     url =
--      "https://github.com/engelsystem/engelsystem/releases/download/v3.1.0/engelsystem-v3.1.0.zip";
--    sha256 = "01wra7li7n5kn1l6xkrmw4vlvvyqh089zs43qzn98hj0mw8gw7ai";
-+      "https://github.com/engelsystem/engelsystem/releases/download/v3.3.0/engelsystem-v3.3.0.zip";
-+    hash = "sha256-DS0klm26udXsiiFToeOJooA1WUR8gk0qf/UJL8E77ps=";
-   };
- 
-   buildInputs = [ phpExt ];
-@@ -20,7 +21,6 @@ in stdenv.mkDerivation rec {
- 
-     # prepare
-     rm -r ./storage/
--    rm -r ./docker/
- 
-     ln -sf /etc/engelsystem/config.php ./config/config.php
-     ln -sf /var/lib/engelsystem/storage/ ./storage
-@@ -43,6 +43,7 @@ in stdenv.mkDerivation rec {
-     description =
-       "Coordinate your volunteers in teams, assign them to work shifts or let them decide for themselves when and where they want to help with what";
-     homepage = "https://engelsystem.de";
-+    changelog = "https://github.com/engelsystem/engelsystem/releases/tag/v${version}";
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ kloenk ];
-     mainProgram = "migrate";
+Merged into master as cbdad02351a1c383781ab0aa0be9af337b4fbcb1.
