@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] appimage-run: Create desktop entry
-Date: Sun, 12 Mar 2023 13:44:26 +0000
-Message-ID: <209832.merged.1678628666@nixpkgs.nixlore.dev>
-In-Reply-To: <209832@nixpkgs.nixlore.dev>
-References: <209832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
+Date: Sun, 12 Mar 2023 14:25:36 +0000
+Message-ID: <209870.c1465213398@nixpkgs.nixlore.dev>
+In-Reply-To: <209870@nixpkgs.nixlore.dev>
+References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209832
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1465213398
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddc56938e63388d9fec9646cc2cd6e8a5d85d75f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/emacs-overlay-gives-architecture-compiler-version-and-macos-mismatch-warnings/26197/2
