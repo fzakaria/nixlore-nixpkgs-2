@@ -1,15 +1,15 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mlxtend: fix tests
-Date: Sun, 12 Mar 2023 21:06:59 +0000
-Message-ID: <217278.c1465299981@nixpkgs.nixlore.dev>
-In-Reply-To: <217278@nixpkgs.nixlore.dev>
-References: <217278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] `__cleanAttrs`: Clean packages that don't expose all internals
+Date: Sun, 12 Mar 2023 23:08:54 +0000
+Message-ID: <217243.r1336100561@nixpkgs.nixlore.dev>
+In-Reply-To: <217243@nixpkgs.nixlore.dev>
+References: <217243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217278#issuecomment-1465299981
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243#pullrequestreview-1336100561
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, fixed.
+Docs LGTM
