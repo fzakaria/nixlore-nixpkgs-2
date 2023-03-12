@@ -1,24 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libxcrypt: Build only with strong hashes
-Date: Sun, 12 Mar 2023 20:34:04 +0000
-Message-ID: <220557.rc1133318470@nixpkgs.nixlore.dev>
-In-Reply-To: <220557.patch.4e300e071b97@nixpkgs.nixlore.dev>
-References: <220557@nixpkgs.nixlore.dev> <220557.patch.4e300e071b97@nixpkgs.nixlore.dev>
+Subject: Re: cardinal: Communication error with the JACK server
+Date: Sun, 12 Mar 2023 20:35:04 +0000
+Message-ID: <220890.c1465293507@nixpkgs.nixlore.dev>
+In-Reply-To: <220890@nixpkgs.nixlore.dev>
+References: <220890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220557#discussion_r1133318470
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220890#issuecomment-1465293507
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -18,6 +18,8 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - `nixos-rebuild` now supports an extra `--specialisation` option that can be used to change specialisation for `switch` and `test` commands.
->  
-> +- `libxcrypt`, the library providing the `crypt(3)` password hashing function, will be built without support for algorithms not flagged [`strong`](https://github.com/besser82/libxcrypt/blob/v4.4.33/lib/hashes.conf#L48). This affects the availability of password hashing algorithms used for the system login (`login(1)`, `passwd(1)`), but also Apache2 Basic-Auth, Samba, OpenLDAP, and [many other packages](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20libxcrypt&type=code).
+If I remember correctly, it used to work with pipewire-jack, but not with real jack.
+I thought these lines fixed it: https://github.com/NixOS/nixpkgs/commit/1d9a8291340ae36491886927a1c79f6c0c1bd1d7#diff-d8a890eac9100028bbe21721a101847f80eec687010e3b662b67c3e6a9e0f18bR73
+But it turns out they also broke pipewire-jack. (I get the same output as you on my system when I'm running pipewire-jack)
 
-```suggestion
-- `libxcrypt`, the library providing the `crypt(3)` password hashing function, is now built without support for algorithms not flagged [`strong`](https://github.com/besser82/libxcrypt/blob/v4.4.33/lib/hashes.conf#L48). This affects the availability of password hashing algorithms used for the system login (`login(1)`, `passwd(1)`), but also Apache2 Basic-Auth, Samba, OpenLDAP, and [many other packages](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20libxcrypt&type=code).
-```
+
+Not sure how to make both work.
