@@ -1,22 +1,22 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "camillemndn" <camillemndn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] firefoxpwa: init at 2.7.3
-Date: Sat, 11 Mar 2023 22:29:58 +0000
-Message-ID: <215905.rc1133155685@nixpkgs.nixlore.dev>
-In-Reply-To: <215905.rc1130345107@nixpkgs.nixlore.dev>
-References: <215905@nixpkgs.nixlore.dev> <215905.rc1130345107@nixpkgs.nixlore.dev>
+Date: Sun, 12 Mar 2023 11:45:43 +0000
+Message-ID: <215905.c1465172495@nixpkgs.nixlore.dev>
+In-Reply-To: <215905@nixpkgs.nixlore.dev>
+References: <215905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215905#discussion_r1133155685
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215905#issuecomment-1465172495
+X-GitHub-Login: camillemndn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -68,6 +68,7 @@ let
->            ++ lib.optional (cfg.enableGnomeExtensions or false) gnome-browser-connector
->            ++ lib.optional (cfg.enableUgetIntegrator or false) uget-integrator
->            ++ lib.optional (cfg.enablePlasmaBrowserIntegration or false) plasma5Packages.plasma-browser-integration
-> +          ++ lib.optional (cfg.enableFirefoxPwa or false) firefoxpwa.unwrapped
+Hi, so I managed to make the runtime-patched files writable via an upstream PR, I hope it will be accepted!
 
-I think this is a upstream problem
+Now, it seems that the updater is broken, I guess the binary should be patched-elf to work with NixOS, but don't you think it could be interesting to wrap ```firefoxpwa``` with a script that softlinks the ```${pkgs.firefox}/lib/firefox/*``` folder and disable auto-updates, to increase reproducibility and update via NixOS?
+
+Also, the sound and notifications seem to be broken. Can you reproduce? Do you think ```firefoxpwa``` should be built with ```libpulseaudio``` and ```libnotify``` ?
+I found a fix, inspired by the ```firefox``` derivation: https://github.com/camillemndn/nixpkgs/commit/9072e7fe76e27829d72899c12cb54d92e3cdc203 but I guess it could be improved.
+
+Thanks!
