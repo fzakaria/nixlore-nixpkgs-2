@@ -1,41 +1,44 @@
-From: "figsoda" <figsoda@pm.me>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] the-way: 0.19.1 -> 0.19.2
-Date: Sun, 12 Mar 2023 16:56:02 +0000
-Message-ID: <220852.patch.57cc17cd46fe@nixpkgs.nixlore.dev>
-In-Reply-To: <220852@nixpkgs.nixlore.dev>
-References: <220852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wine-nine-standalone: init at 0.9
+Date: Sun, 12 Mar 2023 17:03:17 +0000
+Message-ID: <220853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220852/commits/57cc17cd46fef2ded8a02c85d7193bb75affdef9
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220853
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/out-of-cheese-error/the-way/blob/v0.19.2/CHANGELOG.md
----
- pkgs/development/tools/the-way/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/the-way/default.nix b/pkgs/development/tools/the-way/default.nix
-index 428bb2f417b6..0a9524b0b02e 100644
---- a/pkgs/development/tools/the-way/default.nix
-+++ b/pkgs/development/tools/the-way/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "the-way";
--  version = "0.19.1";
-+  version = "0.19.2";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-d4ws5EsYVaxjfDbzoMO3kcJsrk/Htw3Ath3z3UGW7rk=";
-+    sha256 = "sha256-jTyKz9ZvA9xJlDQXv2LHrSMeSDbh4AJBxi1WtqUhjgE=";
-   };
- 
--  cargoSha256 = "sha256-6zphQRhh32iophXSuzbQC5BOuKM92sLS5vXndwF+spg=";
-+  cargoSha256 = "sha256-D0H8vChCzBCRjC/S/ceJbuNNAXISiFMZtgu8TMfic+0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+wine-nine-standalone provides the plumbing for Wine to use Gallium Nine, the D3D9 implementation in Mesa that is already shipped by NixOS. Upstream provides binary releases that are unlikely to work in a regular NixOS environment, so here it is nicely packaged.
+
+Wine interfaces should be stable enough for a single build to be usable with all Wine variants and versions shipped by nixpkgs: upstream binary releases claim to work on a wide range of Wine versions.
+
+Fixes #58701.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220853
+base-commit: 618ba94934f72932b0a4067d25ccaf5a71a583a1
