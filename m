@@ -1,20 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] nss_latest: 3.88.1 -> 3.89
-Date: Sun, 12 Mar 2023 09:01:28 +0000
-Message-ID: <220796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nss_latest: 3.88.1 -> 3.89
+Date: Sun, 12 Mar 2023 09:01:29 +0000
+Message-ID: <220796.patch.8a1bebf78e21@nixpkgs.nixlore.dev>
+In-Reply-To: <220796@nixpkgs.nixlore.dev>
+References: <220796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220796/commits/8a1bebf78e216739bcecd040d68509bfe0ad4c2e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #220531.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_89.rst
+(cherry picked from commit 40a752167aa3d8af85de000a33fef0a0bc45d294)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220796
-base-commit: c34fc09c77172c4189df4594a0749e25a23cdd9b
+ pkgs/development/libraries/nss/latest.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index 0a74f9a38657..58b5ce6e3f73 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -5,6 +5,6 @@
+ #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+ 
+ import ./generic.nix {
+-  version = "3.88.1";
+-  hash = "sha256-J9JD7fh9HPG7nIYfA9OH4OkjDOUBf0MIyUH1WLVLNJY=";
++  version = "3.89";
++  hash = "sha256-VcN6P02gENBXT7izkmTLHntM6ebClUwcfs+fQe4AvtU=";
+ }
