@@ -1,19 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add phpExtensions{ssh2,msgpack}
-Date: Sun, 12 Mar 2023 20:29:49 +0000
-Message-ID: <220814.r1336080495@nixpkgs.nixlore.dev>
-In-Reply-To: <220814@nixpkgs.nixlore.dev>
-References: <220814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teip: 2.0.0 -> 2.3.0
+Date: Sun, 12 Mar 2023 20:30:07 +0000
+Message-ID: <220875.c1465292586@nixpkgs.nixlore.dev>
+In-Reply-To: <220875@nixpkgs.nixlore.dev>
+References: <220875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220814#pullrequestreview-1336080495
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220875#issuecomment-1465292586
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 220875` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-:+1:
+  1 package failed to build:
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+- teip
