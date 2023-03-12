@@ -1,15 +1,44 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] Merge staging-next into staging
-Date: Sun, 12 Mar 2023 11:51:19 +0000
-Message-ID: <220813.patch.e70131ba2465@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] tracker: enable strictDeps
+Date: Sun, 12 Mar 2023 11:51:20 +0000
+Message-ID: <220813.patch.92b9dce61b89@nixpkgs.nixlore.dev>
 In-Reply-To: <220813@nixpkgs.nixlore.dev>
 References: <220813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220813/commits/e70131ba2465f6fea9a62abac637c3881e48a5a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220813/commits/92b9dce61b89475164f82f5fa070afd409a9294d
 X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e70131ba2465f6fea9a62abac637c3881e48a5a3 is a merge and has no patch of its own.]
+Enable strictDeps and fix "dbus-run-session: command not found" error
+during test phase.
+---
+ pkgs/development/libraries/tracker/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
+index f66c08684d10..2cf6cdf7ddbd 100644
+--- a/pkgs/development/libraries/tracker/default.nix
++++ b/pkgs/development/libraries/tracker/default.nix
+@@ -44,6 +44,8 @@ stdenv.mkDerivation rec {
+     patchShebangs utils/data-generators/cc/generate
+   '';
+ 
++  strictDeps = true;
++
+   depsBuildBuild = [
+     pkg-config
+   ];
+@@ -79,6 +81,10 @@ stdenv.mkDerivation rec {
+     systemd
+   ];
+ 
++  nativeCheckInputs = [
++    dbus
++  ];
++
+   mesonFlags = [
+     "-Ddocs=true"
+     (lib.mesonEnable "introspection" withIntrospection)
