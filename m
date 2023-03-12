@@ -1,15 +1,33 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] Merge remote-tracking branch 'origin/master' into staging-next
-Date: Sun, 12 Mar 2023 11:52:14 +0000
-Message-ID: <220813.patch.b04848e5fe50@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] bundler: 2.4.6 -> 2.4.7
+Date: Sun, 12 Mar 2023 11:52:15 +0000
+Message-ID: <220813.patch.18b4f46cb6f8@nixpkgs.nixlore.dev>
 In-Reply-To: <220813@nixpkgs.nixlore.dev>
 References: <220813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220813/commits/b04848e5fe506a8ed8beeaec6075f867ee7443ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220813/commits/18b4f46cb6f84092e0a19264e30b0f83c7c73129
 X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b04848e5fe506a8ed8beeaec6075f867ee7443ac is a merge and has no patch of its own.]
+---
+ pkgs/development/ruby-modules/bundler/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
+index 0483feccb6ef..675dd498ef33 100644
+--- a/pkgs/development/ruby-modules/bundler/default.nix
++++ b/pkgs/development/ruby-modules/bundler/default.nix
+@@ -4,8 +4,8 @@ buildRubyGem rec {
+   inherit ruby;
+   name = "${gemName}-${version}";
+   gemName = "bundler";
+-  version = "2.4.6";
+-  source.sha256 = "sha256-MI/g13w5NMoHQ78AJ11BlKhulroUI6xNPqQ19iH51P8=";
++  version = "2.4.7";
++  source.sha256 = "sha256-sZQdZAWJD7PaH8qs+NDWTu5Cd3YBnOGIVs+GOxP9H7k=";
+   dontPatchShebangs = true;
+ 
+   postFixup = ''
