@@ -1,20 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotop: fix build on Darwin
-Date: Sun, 12 Mar 2023 05:47:32 +0000
-Message-ID: <220765.c1465098754@nixpkgs.nixlore.dev>
-In-Reply-To: <220765@nixpkgs.nixlore.dev>
-References: <220765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fcitx: remove version 4
+Date: Sun, 12 Mar 2023 05:49:51 +0000
+Message-ID: <220776.c1465099028@nixpkgs.nixlore.dev>
+In-Reply-To: <220776@nixpkgs.nixlore.dev>
+References: <220776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220765#issuecomment-1465098754
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220776#issuecomment-1465099028
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The fix has been already accepted upstream. [xxxserxxx/gotop#234](https://github.com/xxxserxxx/gotop/pull/234)
-> > Have you tried compiling a later version first?
-> 
-> We ship gotop 4.2.0 which supposedly contains the change. But [xxxserxxx/gotop@3e3243f](https://github.com/xxxserxxx/gotop/commit/3e3243fa1f046c126bf9cb34d55a12963b3ac116) doesn't show up in https://github.com/xxxserxxx/gotop/commits/v4.2.0/go.mod. I'm confused.
-
-Looks like changes were lost when that PR was merged  8f2739c12bdc0e5bc5179c13d98afe9f2c078b5d doesn't have the change.
+There is no `fcitx5` test. Maybe change the existing tests to `fcitx5` instead of removing them?
