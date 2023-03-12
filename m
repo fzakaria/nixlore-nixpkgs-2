@@ -1,35 +1,44 @@
-From: "Kylie McClain" <kylie@somas.is>
+From: "MathiasSven" <MathiasSven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncplay: fix xcb plugin issue
-Date: Sun, 12 Mar 2023 02:59:36 +0000
-Message-ID: <220767.patch.40a091cdd682@nixpkgs.nixlore.dev>
-In-Reply-To: <220767@nixpkgs.nixlore.dev>
-References: <220767@nixpkgs.nixlore.dev>
+Subject: Discord Unread notification badge
+Date: Sun, 12 Mar 2023 03:00:24 +0000
+Message-ID: <220768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220767/commits/40a091cdd682940767cc09624de85c9b3f25164a
-X-GitHub-Login: somasis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220768
+X-GitHub-Login: MathiasSven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this, syncplay fails to start:
-> qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-> This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
->
-> Aborted (core dumped)
----
- pkgs/applications/networking/syncplay/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+### Describe the bug
+I never really noticed this until today, but apparently the discord task bar icon (if you have one, I am on KDE) is supposed to have a notification badge, I have included a screenshot.
 
-diff --git a/pkgs/applications/networking/syncplay/default.nix b/pkgs/applications/networking/syncplay/default.nix
-index 1e88b12c74f9..6fb58df061fc 100644
---- a/pkgs/applications/networking/syncplay/default.nix
-+++ b/pkgs/applications/networking/syncplay/default.nix
-@@ -13,6 +13,7 @@ buildPythonApplication rec {
-     sha256 = "0qm3qn4a1nahhs7q81liz514n9blsi107g9s9xfw2i8pzi7v9v0v";
-   };
- 
-+  buildInputs = lib.optionals enableGUI [ qt5.qtbase ];
-   propagatedBuildInputs = [ twisted certifi ]
-     ++ twisted.optional-dependencies.tls
-     ++ lib.optional enableGUI pyside2;
+### Expected behavior
+The discord task bar icon should include a badge for the number of unread notifications
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/24759037/224520366-98a6f5bb-824c-4184-a4a0-3cd6b0776b46.png)
+
+### Additional context
+Today I was setting up a `Kubuntu` system for someone else who was new to Linux, I installed Discord via flatpak, and then they asked me about the badge (since it is present on Windows but not on the [flatpak installed version](https://github.com/flathub/com.discordapp.Discord/issues/228)). From a little searching, it seems that Discord needs `libunity` to ba available in the system, so on Kubuntu this was fixed by doing `sudo apt-get install libunity-dev`.
+
+Since `libunity` is already in `nixpkgs`, it might just be a matter of adding it to the `libPath`?
+
+### Notify maintainers
+@MP2E @devins2518 @Artturin @Infinidoge
+
+### Metadata
+```console
+~ ✦❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.2-zen1, NixOS, 23.05 (Stoat), 23.05pre461539.c90c4025bb6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos"`
+ - channels(mathiassven): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/220768
