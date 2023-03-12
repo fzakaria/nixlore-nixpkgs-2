@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] zef: 0.18.0 -> 0.18.1
-Date: Sun, 12 Mar 2023 01:54:17 +0000
-Message-ID: <220759.patch.5772f8e64a54@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python310Packages.schema-salad: disable network test
+Date: Sun, 12 Mar 2023 01:54:18 +0000
+Message-ID: <220759.patch.f788cbcd1bb1@nixpkgs.nixlore.dev>
 In-Reply-To: <220759@nixpkgs.nixlore.dev>
 References: <220759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/5772f8e64a544264ceda2727495ad55a22c56864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/f788cbcd1bb1c3854b9b1bf3189462ea87b285e9
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/rakudo/zef.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/schema-salad/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/interpreters/rakudo/zef.nix b/pkgs/development/interpreters/rakudo/zef.nix
-index db3c6f92a8ed..b9388663ca36 100644
---- a/pkgs/development/interpreters/rakudo/zef.nix
-+++ b/pkgs/development/interpreters/rakudo/zef.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/schema-salad/default.nix b/pkgs/development/python-modules/schema-salad/default.nix
+index 323406e15283..7e0e7bdbd8bc 100644
+--- a/pkgs/development/python-modules/schema-salad/default.nix
++++ b/pkgs/development/python-modules/schema-salad/default.nix
+@@ -50,6 +50,7 @@ buildPythonPackage rec {
+     "test_outputBinding"
+     # Test requires network
+     "test_yaml_tab_error"
++    "test_bad_schemas"
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "zef";
--  version = "0.18.0";
-+  version = "0.18.1";
- 
-   src = fetchFromGitHub {
-     owner = "ugexe";
-     repo = "zef";
-     rev = "v${version}";
--    sha256 = "sha256-u/K1R0ILoDvHvHb0QzGB4YHlIf70jVeVEmrquv2U0S8=";
-+    sha256 = "sha256-F4q8cHM1CLp9FLZTo6WmxEiK2sqmAx3LOHevNXn2kOw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+   pythonImportsCheck = [
