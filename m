@@ -1,23 +1,38 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pahole: 1.24-unstable-2022-11-24 -> 1.24-unstable-2023-03-02
-Date: Sun, 12 Mar 2023 01:39:51 +0000
-Message-ID: <220741.c1465067389@nixpkgs.nixlore.dev>
-In-Reply-To: <220741@nixpkgs.nixlore.dev>
-References: <220741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-musicfox: 3.7.2 -> 3.7.3
+Date: Sun, 12 Mar 2023 01:42:11 +0000
+Message-ID: <220755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220741#issuecomment-1465067389
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220755
+X-GitHub-Login: Ruixi-rebirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Since this is only used to build the kernel, we should merge it along with stable kernel updates to avoid excess rebuilds.
-> 
-> Should this go to staging then? I never understand how this all works, happy with the upgrade itself if whoever merges this is ok on the process.
+###### Description of changes
 
-Not if we can lump it in with the kernel updates.  Kernel updates are exempt from staging by policy, and since all this change would cause to be rebuilt are kernels, if we merge both at once, we can get this in with no extra rebuilds without forcing it through staging.
+###### Things done
 
-> Not much choice other than backporting this as well
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Well, the alternative is trying to apply just the required pahole patch, rather than doing a whole update.  That's what we try to do for other things on stable, like security updates.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220755
+base-commit: 613f53a17a2ffeb4b2f248db9d59ecd777131f89
