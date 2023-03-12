@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kde/frameworks: 5.103 -> 5.104
-Date: Sun, 12 Mar 2023 13:27:39 +0000
-Message-ID: <220798.merged.1678627659@nixpkgs.nixlore.dev>
-In-Reply-To: <220798@nixpkgs.nixlore.dev>
-References: <220798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] gradle: 6.9.3 -> 6.9.4
+Date: Sun, 12 Mar 2023 13:28:21 +0000
+Message-ID: <220646.merged.1678627701@nixpkgs.nixlore.dev>
+In-Reply-To: <220646@nixpkgs.nixlore.dev>
+References: <220646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220798
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220646
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b26f8da72874e492ff16cfc4464d30633d7aabd4.
+Merged into release-22.11 as 5f79537e18ca47bb87e3f471171c9310757550d8.
