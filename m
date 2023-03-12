@@ -1,24 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nimdow: init at 0.7.36
-Date: Sun, 12 Mar 2023 13:50:58 +0000
-Message-ID: <220706.rc1133259453@nixpkgs.nixlore.dev>
-In-Reply-To: <220706.rc1133257673@nixpkgs.nixlore.dev>
-References: <220706@nixpkgs.nixlore.dev> <220706.rc1133257673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: fix build by downgrading maxima to 5.45
+Date: Sun, 12 Mar 2023 13:51:45 +0000
+Message-ID: <220559.c1465205585@nixpkgs.nixlore.dev>
+In-Reply-To: <220559@nixpkgs.nixlore.dev>
+References: <220559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220706#discussion_r1133259453
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220559#issuecomment-1465205585
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/nim-packages.nix b/pkgs/top-level/nim-packages.nix
-> @@ -2,7 +2,8 @@
->  
->  lib.makeScope newScope (self:
->    let callPackage = self.callPackage;
-> -  in {
-> +  in
-> +  {
-
-pushed fix.
+Given @timokau's comment and the fact that Maxima does not change that much, I think both solutions are roughly equivalent (the other version's [here](https://github.com/NixOS/nixpkgs/compare/master...collares:nixpkgs:sage-maxima-downgrade), for reference). Therefore, I think it's best to value contributors and go with the current version. Thanks everyone!
