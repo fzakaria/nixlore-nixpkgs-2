@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpm-cmake: remove myself as maintainer
-Date: Sun, 12 Mar 2023 11:42:59 +0000
-Message-ID: <220808.merged.1678621379@nixpkgs.nixlore.dev>
-In-Reply-To: <220808@nixpkgs.nixlore.dev>
-References: <220808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-draw: 5.11.4 -> 5.11.7
+Date: Sun, 12 Mar 2023 11:43:21 +0000
+Message-ID: <220806.r1336009593@nixpkgs.nixlore.dev>
+In-Reply-To: <220806@nixpkgs.nixlore.dev>
+References: <220806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220806#pullrequestreview-1336009593
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6657f3120e930e7838f731c0c3688182d0521f1f.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
