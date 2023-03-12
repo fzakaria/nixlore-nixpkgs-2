@@ -1,40 +1,55 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] openpgp-card-tools: 0.9.1 -> 0.9.2
-Date: Sun, 12 Mar 2023 01:55:01 +0000
-Message-ID: <220759.patch.06d4e7da21ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] nixos/sssd: create symlinks in /etc to fix sssctl
+Date: Sun, 12 Mar 2023 01:55:02 +0000
+Message-ID: <220759.patch.48b0aa71646b@nixpkgs.nixlore.dev>
 In-Reply-To: <220759@nixpkgs.nixlore.dev>
 References: <220759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/06d4e7da21ec170fc4fab16a228365f2aa802e5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/48b0aa71646b3600f37dfa258c9fe16d7bb6747f
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Without this, sssctl fails to read its configuration. Update the NixOS
+test to ensure sssctl doesn't regress.
 ---
- pkgs/tools/security/openpgp-card-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/misc/sssd.nix | 5 +++++
+ nixos/tests/sssd.nix                 | 1 +
+ 2 files changed, 6 insertions(+)
 
-diff --git a/pkgs/tools/security/openpgp-card-tools/default.nix b/pkgs/tools/security/openpgp-card-tools/default.nix
-index 3b0b5ee14d1c..a308a58aa286 100644
---- a/pkgs/tools/security/openpgp-card-tools/default.nix
-+++ b/pkgs/tools/security/openpgp-card-tools/default.nix
-@@ -12,14 +12,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "openpgp-card-tools";
--  version = "0.9.1";
-+  version = "0.9.2";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-Wgj6YZSQj8+BcyPboUTadUOg6Gq6VxV4GRW8TWbnRfc=";
-+    sha256 = "sha256-dpXoUJaTrBr4QMehE03BD+704lTNBvfGoAIv9d17A6Q=";
+diff --git a/nixos/modules/services/misc/sssd.nix b/nixos/modules/services/misc/sssd.nix
+index edd5750a4a47..7c7a3b464a83 100644
+--- a/nixos/modules/services/misc/sssd.nix
++++ b/nixos/modules/services/misc/sssd.nix
+@@ -77,6 +77,10 @@ in {
    };
- 
--  cargoHash = "sha256-u6xzKDCtv5FzaYgn5wab6ZPICJ/DaqUxiRS80xaEa1A=";
-+  cargoHash = "sha256-qxKLpxYQTb+8NxOeimnR2SlyfPiZPl0gX8JCSqjZyM0=";
- 
-   nativeBuildInputs = [ pkg-config rustPlatform.bindgenHook ];
-   buildInputs = [ pcsclite nettle ] ++ lib.optionals stdenv.isDarwin [ PCSC ];
+   config = mkMerge [
+     (mkIf cfg.enable {
++      # For `sssctl` to work.
++      environment.etc."sssd/sssd.conf".source = settingsFile;
++      environment.etc."sssd/conf.d".source = "${dataDir}/conf.d";
++
+       systemd.services.sssd = {
+         description = "System Security Services Daemon";
+         wantedBy    = [ "multi-user.target" ];
+@@ -101,6 +105,7 @@ in {
+           EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
+         };
+         preStart = ''
++          mkdir -p "${dataDir}/conf.d"
+           [ -f ${settingsFile} ] && rm -f ${settingsFile}
+           old_umask=$(umask)
+           umask 0177
+diff --git a/nixos/tests/sssd.nix b/nixos/tests/sssd.nix
+index 25527cb59a59..c8d356e074ad 100644
+--- a/nixos/tests/sssd.nix
++++ b/nixos/tests/sssd.nix
+@@ -13,5 +13,6 @@ import ./make-test-python.nix ({ pkgs, ... }:
+       start_all()
+       machine.wait_for_unit("multi-user.target")
+       machine.wait_for_unit("sssd.service")
++      machine.succeed("sssctl config-check")
+     '';
+ })
