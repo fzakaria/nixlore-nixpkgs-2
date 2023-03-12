@@ -1,43 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python311Packages.faraday-agent-parameters-types: disable failing test
-Date: Sun, 12 Mar 2023 01:55:16 +0000
-Message-ID: <220759.patch.5a019593dd7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] goa: 3.11.0 -> 3.11.2
+Date: Sun, 12 Mar 2023 01:55:17 +0000
+Message-ID: <220759.patch.ff7a2c8a0aab@nixpkgs.nixlore.dev>
 In-Reply-To: <220759@nixpkgs.nixlore.dev>
 References: <220759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/5a019593dd7ccee991dee49c6204629e36bc92f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/ff7a2c8a0aab1bfa0465c06a7e27ad18d07ff0ac
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../faraday-agent-parameters-types/default.nix             | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/tools/goa/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix b/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
-index 77533844171c..299e34d6db14 100644
---- a/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
-+++ b/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "faraday_agent_parameters_types";
-     inherit version;
--    sha256 = "sha256-jQgE/eR8Gd9nMGijH9unhHCrLUn7DbWFkTauoz3O/sM=";
-+    hash = "sha256-jQgE/eR8Gd9nMGijH9unhHCrLUn7DbWFkTauoz3O/sM=";
+diff --git a/pkgs/development/tools/goa/default.nix b/pkgs/development/tools/goa/default.nix
+index eac91732be11..10d9e275b3a3 100644
+--- a/pkgs/development/tools/goa/default.nix
++++ b/pkgs/development/tools/goa/default.nix
+@@ -5,15 +5,15 @@
+ 
+ buildGoModule rec {
+   pname = "goa";
+-  version = "3.11.0";
++  version = "3.11.2";
+ 
+   src = fetchFromGitHub {
+     owner = "goadesign";
+     repo = "goa";
+     rev = "v${version}";
+-    sha256 = "sha256-KgCF44kpr8dAHzLgoRKXfd9warQUiFggGZ/Dy/49j1Q=";
++    sha256 = "sha256-zKiGPXkVAeWj9RXuFWvlSz1SYO+uGNBM65+ypIPZpmc=";
    };
+-  vendorHash = "sha256-d76aeiSkW0sZeFylWIkCoquWzX78s2iaDeX3VE8cYfI=";
++  vendorHash = "sha256-vND29xb5bG+MnBiOCP9PWC+VGqIwdUO0uVOcP5Wc4zA=";
  
-   propagatedBuildInputs = [
-@@ -39,6 +39,11 @@ buildPythonPackage rec {
-     "faraday_agent_parameters_types.utils"
-   ];
+   subPackages = [ "cmd/goa" ];
  
-+  disabledTests = [
-+    # assert 'Version requested not valid' in "Invalid version: 'hola'"
-+    "test_incorrect_version_requested"
-+  ];
-+
-   meta = with lib; {
-     description = "Collection of Faraday agent parameters types";
-     homepage = "https://github.com/infobyte/faraday_agent_parameters_types";
