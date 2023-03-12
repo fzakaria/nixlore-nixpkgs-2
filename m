@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xanmod-kernels: update
-Date: Sun, 12 Mar 2023 21:10:57 +0000
-Message-ID: <220738.c1465300728@nixpkgs.nixlore.dev>
+Date: Sun, 12 Mar 2023 21:11:03 +0000
+Message-ID: <220738.c1465300752@nixpkgs.nixlore.dev>
 In-Reply-To: <220738@nixpkgs.nixlore.dev>
 References: <220738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220738#issuecomment-1465300728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220738#issuecomment-1465300752
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
