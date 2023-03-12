@@ -1,38 +1,35 @@
-From: "elesiuta" <elesiuta@users.noreply.github.com>
+From: "Eric Lesiuta" <elesiuta@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] picosnitch: init at 0.12.0
-Date: Sun, 12 Mar 2023 02:29:39 +0000
-Message-ID: <220761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add elesiuta
+Date: Sun, 12 Mar 2023 02:29:40 +0000
+Message-ID: <220761.patch.75925de96941@nixpkgs.nixlore.dev>
+In-Reply-To: <220761@nixpkgs.nixlore.dev>
+References: <220761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220761/commits/75925de96941686e8b41a526c926152be4678694
 X-GitHub-Login: elesiuta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220761
-base-commit: 9ef0f90c7f7077d1338234c8c912d0881a5a6d98
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3fb9d7e304f7..9ebee7cbf140 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4407,6 +4407,12 @@
+     githubId = 103082;
+     name = "Ed Brindley";
+   };
++  elesiuta = {
++    email = "elesiuta@gmail.com";
++    github = "elesiuta";
++    githubId = 8146662;
++    name = "Eric Lesiuta";
++  };
+   eliandoran = {
+     email = "contact@eliandoran.me";
+     name = "Elian Doran";
