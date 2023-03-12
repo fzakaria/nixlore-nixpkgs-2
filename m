@@ -1,2144 +1,274 @@
 From: "mdarocha" <git@mdarocha.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] openra: move old openra packages to the openra_2019 namespace
-Date: Sun, 12 Mar 2023 20:15:29 +0000
-Message-ID: <220888.patch.f315e8f66812@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] openra: init at release-20230225 Even though this is technically an update, the build is completely changed.
+Date: Sun, 12 Mar 2023 20:15:30 +0000
+Message-ID: <220888.patch.abc67a6e99c9@nixpkgs.nixlore.dev>
 In-Reply-To: <220888@nixpkgs.nixlore.dev>
 References: <220888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220888/commits/f315e8f668124c892e506bfaaee3eade6c0d018e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220888/commits/abc67a6e99c9b43614e7df118f2864e6fd41df6c
 X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/openra/common.nix              |  86 ------
- pkgs/games/openra/default.nix             |  71 -----
- pkgs/games/openra/engine.nix              |  59 ----
- pkgs/games/openra/engines.nix             |  41 ---
- pkgs/games/openra/mkdirp.sh               |   4 -
- pkgs/games/openra/mod-launch-game.sh      |  25 --
- pkgs/games/openra/mod-update.sh           | 160 ----------
- pkgs/games/openra/mod.nix                 | 105 -------
- pkgs/games/openra/mods.nix                | 345 ----------------------
- pkgs/games/openra/openra-mod.desktop      |  11 -
- pkgs/games/openra/packages.nix            |  60 ----
- pkgs/games/openra_2019/common.nix         |  86 ++++++
- pkgs/games/openra_2019/default.nix        |  71 +++++
- pkgs/games/openra_2019/engine.nix         |  59 ++++
- pkgs/games/openra_2019/engines.nix        |  41 +++
- pkgs/games/openra_2019/mkdirp.sh          |   4 +
- pkgs/games/openra_2019/mod-launch-game.sh |  25 ++
- pkgs/games/openra_2019/mod-update.sh      | 160 ++++++++++
- pkgs/games/openra_2019/mod.nix            | 105 +++++++
- pkgs/games/openra_2019/mods.nix           | 345 ++++++++++++++++++++++
- pkgs/games/openra_2019/openra-mod.desktop |  11 +
- pkgs/games/openra_2019/packages.nix       |  60 ++++
- pkgs/top-level/all-packages.nix           |   4 +-
- 23 files changed, 969 insertions(+), 969 deletions(-)
- delete mode 100644 pkgs/games/openra/common.nix
- delete mode 100644 pkgs/games/openra/default.nix
- delete mode 100644 pkgs/games/openra/engine.nix
- delete mode 100644 pkgs/games/openra/engines.nix
- delete mode 100644 pkgs/games/openra/mkdirp.sh
- delete mode 100644 pkgs/games/openra/mod-launch-game.sh
- delete mode 100755 pkgs/games/openra/mod-update.sh
- delete mode 100644 pkgs/games/openra/mod.nix
- delete mode 100644 pkgs/games/openra/mods.nix
- delete mode 100644 pkgs/games/openra/openra-mod.desktop
- delete mode 100644 pkgs/games/openra/packages.nix
- create mode 100644 pkgs/games/openra_2019/common.nix
- create mode 100644 pkgs/games/openra_2019/default.nix
- create mode 100644 pkgs/games/openra_2019/engine.nix
- create mode 100644 pkgs/games/openra_2019/engines.nix
- create mode 100644 pkgs/games/openra_2019/mkdirp.sh
- create mode 100644 pkgs/games/openra_2019/mod-launch-game.sh
- create mode 100755 pkgs/games/openra_2019/mod-update.sh
- create mode 100644 pkgs/games/openra_2019/mod.nix
- create mode 100644 pkgs/games/openra_2019/mods.nix
- create mode 100644 pkgs/games/openra_2019/openra-mod.desktop
- create mode 100644 pkgs/games/openra_2019/packages.nix
+ pkgs/games/openra/build-engine.nix            |  69 +++++++++++
+ pkgs/games/openra/default.nix                 |  12 ++
+ pkgs/games/openra/engines/release/default.nix |  14 +++
+ pkgs/games/openra/engines/release/deps.nix    | 114 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   4 +
+ 5 files changed, 213 insertions(+)
+ create mode 100644 pkgs/games/openra/build-engine.nix
+ create mode 100644 pkgs/games/openra/default.nix
+ create mode 100644 pkgs/games/openra/engines/release/default.nix
+ create mode 100644 pkgs/games/openra/engines/release/deps.nix
 
-diff --git a/pkgs/games/openra/common.nix b/pkgs/games/openra/common.nix
-deleted file mode 100644
-index d9cc93e82348..000000000000
---- a/pkgs/games/openra/common.nix
-+++ /dev/null
-@@ -1,86 +0,0 @@
--/*  The reusable code, and package attributes, between OpenRA engine packages (engine.nix)
--    and out-of-tree mod packages (mod.nix).
--*/
--{ lib, makeSetupHook, curl, unzip, dos2unix, pkg-config, makeWrapper
--, lua, mono, dotnetPackages, python3
--, libGL, freetype, openal, SDL2
--, zenity
--}:
--
--with lib;
--
--let
--  path = makeBinPath ([ mono python3 ] ++ optional (zenity != null) zenity);
--  rpath = makeLibraryPath [ lua freetype openal SDL2 ];
--  mkdirp = makeSetupHook {
--    name = "openra-mkdirp-hook";
--  } ./mkdirp.sh;
--
--in {
--  patchEngine = dir: version: ''
--    sed -i \
--      -e 's/^VERSION.*/VERSION = ${version}/g' \
--      -e '/fetch-geoip-db/d' \
--      -e '/GeoLite2-Country.mmdb.gz/d' \
--      ${dir}/Makefile
--
--    sed -i 's|locations=.*|locations=${lua}/lib|' ${dir}/thirdparty/configure-native-deps.sh
--  '';
--
--  wrapLaunchGame = openraSuffix: ''
--    # Setting TERM=xterm fixes an issue with terminfo in mono: System.Exception: Magic number is wrong: 542
--    # https://github.com/mono/mono/issues/6752#issuecomment-365212655
--    wrapProgram $out/lib/openra${openraSuffix}/launch-game.sh \
--      --prefix PATH : "${path}" \
--      --prefix LD_LIBRARY_PATH : "${rpath}" \
--      --set TERM xterm
--
--    makeWrapper $out/lib/openra${openraSuffix}/launch-game.sh $(mkdirp $out/bin)/openra${openraSuffix} \
--      --chdir "$out/lib/openra${openraSuffix}"
--  '';
--
--  packageAttrs = {
--    buildInputs = with dotnetPackages; [
--      FuzzyLogicLibrary
--      MaxMindDb
--      MaxMindGeoIP2
--      MonoNat
--      NewtonsoftJson
--      NUnit3
--      NUnitConsole
--      OpenNAT
--      RestSharp
--      SharpFont
--      SharpZipLib
--      SmartIrc4net
--      StyleCopMSBuild
--      StyleCopPlusMSBuild
--    ] ++ [
--      libGL
--    ];
--
--    # TODO: Test if this is correct.
--    nativeBuildInputs = [
--      curl
--      unzip
--      dos2unix
--      pkg-config
--      makeWrapper
--      mkdirp
--      mono
--      python3
--    ];
--
--    makeFlags = [ "prefix=$(out)" ];
--
--    doCheck = true;
--
--    dontStrip = true;
--
--    meta = {
--      maintainers = with maintainers; [ fusion809 msteen rardiol ];
--      license = licenses.gpl3;
--      platforms = platforms.linux;
--    };
--  };
--}
-diff --git a/pkgs/games/openra/default.nix b/pkgs/games/openra/default.nix
-deleted file mode 100644
-index 76454f69e4b3..000000000000
---- a/pkgs/games/openra/default.nix
-+++ /dev/null
-@@ -1,71 +0,0 @@
--/*  This file defines all OpenRA packages under `openraPackages`,
--    e.g. the OpenRA release engine can be found at `openraPackages.engines.release` (see `engines.nix`),
--    or the out-of-tree mod "Combined Arms" can be found at `openraPackages.mods.ca` (see `mods.nix`).
--    The `openra` package is just an alias to `openraPackages.engines.release`,
--    and just provides the mods included in the source code of the engine.
--    Additional engines or mods can be added with `openraPackages.buildOpenRAEngine` (function around `engine.nix`)
--    and `openraPackages.buildOpenRAMod` (function around `mod.nix`), respectively.
--*/
--pkgs:
--
--with pkgs.lib;
--
--let
--  /*  Building an engine or out-of-tree mod is very similar,
--      but different enough not to be able to build them with the same package definition,
--      so instaed we define what is common between them in a separate file.
--
--      Although `callPackage` could be used, it would require undoing `makeOverridable`,
--      because `common.nix` does not define a package, but just an attribute set,
--      which is directly passed as part of the argument to the engines and mods `callPackage`,
--      so either the attributes added by `makeOverridable` have to be removed
--      or the engine and mod package definitions will need to add `...` to the argument list.
--  */
--  common = let f = import ./common.nix; in f (builtins.intersectAttrs (functionArgs f) pkgs // {
--    lua = pkgs.lua5_1;
--    # It is not necessary to run the game, but it is nicer to be given an error dialog in the case of failure,
--    # rather than having to look to the logs why it is not starting.
--    inherit (pkgs.gnome) zenity;
--  });
--
--  /*  Building a set of engines or mods requires some dependencies as well,
--      so the sets will actually be defined as a function instead,
--      requiring the dependencies and returning the actual set.
--
--      Not all dependencies for defining a engine or mod set are shared,
--      so additional arguments can be passed as well.
--
--      The builders for engines and mods allow to delay specifying the name,
--      by returning a function that expects a name, which we use, in this case,
--      to base the name on the attribute name instead, preventing the need to specify the name twice
--      if the attribute name and engine/mod name are equal.
--  */
--  callWithName = name: value: if isFunction value then value name else value;
--  buildOpenRASet = f: args: pkgs.recurseIntoAttrs (mapAttrs callWithName (f ({
--    inherit (pkgs) fetchFromGitHub;
--    postFetch = ''
--      sed -i 's/curl/curl --insecure/g' $out/thirdparty/{fetch-thirdparty-deps,noget}.sh
--      $out/thirdparty/fetch-thirdparty-deps.sh
--    '';
--  } // args)));
--
--in pkgs.recurseIntoAttrs rec {
--  # The whole attribute set is destructered to ensure those (and only those) attributes are given
--  # and to provide defaults for those that are optional.
--  buildOpenRAEngine = { name ? null, version, description, homepage, mods, src }@engine:
--    # Allow specifying the name at a later point if no name has been given.
--    let builder = name: pkgs.callPackage ./engine.nix (common // {
--      engine = engine // { inherit name; };
--    }); in if name == null then builder else builder name;
--
--  # See `buildOpenRAEngine`.
--  buildOpenRAMod = { name ? null, version, title, description, homepage, src, engine, assetsError ? "" }@mod: ({ version, mods ? [], src }@engine:
--    let builder = name: pkgs.callPackage ./mod.nix (common // {
--      mod = mod // { inherit name assetsError; };
--      engine = engine // { inherit mods; };
--    }); in if name == null then builder else builder name) engine;
--
--  # See `buildOpenRASet`.
--  engines = buildOpenRASet (import ./engines.nix) { inherit buildOpenRAEngine; };
--  mods = buildOpenRASet (import ./mods.nix) { inherit buildOpenRAMod; };
--}
-diff --git a/pkgs/games/openra/engine.nix b/pkgs/games/openra/engine.nix
-deleted file mode 100644
-index adc1bf76e005..000000000000
---- a/pkgs/games/openra/engine.nix
-+++ /dev/null
-@@ -1,59 +0,0 @@
--/*  The package defintion for an OpenRA engine.
--    It shares code with `mod.nix` by what is defined in `common.nix`.
--    Similar to `mod.nix` it is a generic package definition,
--    in order to make it easy to define multiple variants of the OpenRA engine.
--    For each mod provided by the engine, a wrapper script is created,
--    matching the naming convention used by `mod.nix`.
--    This package could be seen as providing a set of in-tree mods,
--    while the `mod.nix` pacakges provide a single out-of-tree mod.
--*/
--{ lib, stdenv
--, packageAttrs
--, patchEngine
--, wrapLaunchGame
--, engine
--}:
--
--with lib;
--
--stdenv.mkDerivation (recursiveUpdate packageAttrs rec {
--  pname = "openra";
--  version = "${engine.name}-${engine.version}";
--
--  src = engine.src;
--
--  postPatch = patchEngine "." version;
--
--  configurePhase = ''
--    runHook preConfigure
--
--    make version VERSION=${escapeShellArg version}
--
--    runHook postConfigure
--  '';
--
--  buildFlags = [ "DEBUG=false" "default" "man-page" ];
--
--  checkTarget = "nunit test";
--
--  installTargets = [
--    "install"
--    "install-linux-icons"
--    "install-linux-desktop"
--    "install-linux-appdata"
--    "install-linux-mime"
--    "install-man-page"
--  ];
--
--  postInstall = ''
--    ${wrapLaunchGame ""}
--
--    ${concatStrings (map (mod: ''
--      makeWrapper $out/bin/openra $out/bin/openra-${mod} --add-flags Game.Mod=${mod}
--    '') engine.mods)}
--  '';
--
--  meta = {
--    inherit (engine) description homepage;
--  };
--})
-diff --git a/pkgs/games/openra/engines.nix b/pkgs/games/openra/engines.nix
-deleted file mode 100644
-index bbb4947acd23..000000000000
---- a/pkgs/games/openra/engines.nix
-+++ /dev/null
-@@ -1,41 +0,0 @@
--{ buildOpenRAEngine, fetchFromGitHub, postFetch }:
--
--let
--  buildUpstreamOpenRAEngine = { version, rev, sha256 }: name: (buildOpenRAEngine {
--    inherit version;
--    description = "Open-source re-implementation of Westwood Studios' 2D Command and Conquer games";
--    homepage = "https://www.openra.net/";
--    mods = [ "cnc" "d2k" "ra" "ts" ];
--    src = fetchFromGitHub {
--      owner = "OpenRA";
--      repo = "OpenRA" ;
--      inherit rev sha256 postFetch;
--    };
--  } name).overrideAttrs (origAttrs: {
--    postInstall = ''
--      ${origAttrs.postInstall}
--      cp -r mods/ts $out/lib/openra/mods/
--      cp mods/ts/icon.png $(mkdirp $out/share/pixmaps)/openra-ts.png
--      ( cd $out/share/applications; sed -e 's/Dawn/Sun/g' -e 's/cnc/ts/g' openra-cnc.desktop > openra-ts.desktop )
--    '';
--  });
--
--in {
--  release = name: (buildUpstreamOpenRAEngine rec {
--    version = "20190314";
--    rev = "${name}-${version}";
--    sha256 = "15pvn5cx3g0nzbrgpsfz8dngad5wkzp5dz25ydzn8bmxafiijvcr";
--  } name);
--
--  playtest = name: (buildUpstreamOpenRAEngine rec {
--    version = "20190302";
--    rev = "${name}-${version}";
--    sha256 = "1vqvfk2p2lpk3m0d3rpvj34i8cmk3mfc7w4cn4llqd9zp4kk9pya";
--  } name);
--
--  bleed = buildUpstreamOpenRAEngine {
--    version = "8ee1102";
--    rev = "8ee11028d72cde7556b31d45f556b40be65b4b70";
--    sha256 = "0f1fpf37ms8d7fhlh3rjzsxsk9w23iyi3phs2i7g561292d5rk3l";
--  };
--}
-diff --git a/pkgs/games/openra/mkdirp.sh b/pkgs/games/openra/mkdirp.sh
-deleted file mode 100644
-index 7b2cf0b89c0e..000000000000
---- a/pkgs/games/openra/mkdirp.sh
-+++ /dev/null
-@@ -1,4 +0,0 @@
--mkdirp() {
--  mkdir -p "$@"
--  echo "$@"
--}
-diff --git a/pkgs/games/openra/mod-launch-game.sh b/pkgs/games/openra/mod-launch-game.sh
-deleted file mode 100644
-index 88b53e71e1bc..000000000000
---- a/pkgs/games/openra/mod-launch-game.sh
-+++ /dev/null
-@@ -1,25 +0,0 @@
--#!/usr/bin/env bash
--show_error() {
--  if command -v zenity > /dev/null; then
--    zenity --no-wrap --no-markup --error --title "OpenRA - @title@" --text "$1" 2>/dev/null
--  else
--    printf "$1\n" >&2
--  fi
--  exit 1
--}
--
--cd "@out@/lib/openra-@name@"
--
--# Check for missing assets
--assetsError='@assetsError@'
--if [[ -n "$assetsError" && ! -d "$HOME/.openra/Content/@name@" ]]; then
--  show_error "$assetsError"
--fi
--
--# Run the game
--mono --debug OpenRA.Game.exe Game.Mod=@name@ Engine.LaunchPath="@out@/bin/openra-@name@" Engine.ModSearchPaths="@out@/lib/openra-@name@/mods" "$@"
--
--# Show a crash dialog if something went wrong
--if (( $? != 0 && $? != 1 )); then
--  show_error $'OpenRA - @title@ has encountered a fatal error.\nPlease refer to the crash logs for more information.\n\nLog files are located in ~/.openra/Logs'
--fi
-diff --git a/pkgs/games/openra/mod-update.sh b/pkgs/games/openra/mod-update.sh
-deleted file mode 100755
-index 8489d5a97a7c..000000000000
---- a/pkgs/games/openra/mod-update.sh
-+++ /dev/null
-@@ -1,160 +0,0 @@
--#!/usr/bin/env bash
--# shellcheck disable=SC2034
--
--# for mod in $(nix eval --raw '(
--#   with import <nixpkgs> { };
--#   with lib;
--#   let mods = attrNames (removeAttrs openraPackages.mods [ "recurseForDerivations" ]);
--#   in concatStringsSep " " mods
--# )'); do
--#   ./mod-update.sh "$mod"
--# done
--
--# Uses: https://github.com/msteen/nix-upfetch
--
--mod=$1
--commit_count=$2
--token=
--nixpkgs='<nixpkgs>'
--
--die() {
--  local ret=$?
--  echo "$*" >&2
--  exit $ret
--}
--
--curl() {
--  command curl --silent --show-error "$@"
--}
--
--get_sha1() {
--  local owner=$1 repo=$2 ref=$3
--  # https://developer.github.com/v3/#authentication
--  curl -H "Authorization: token $token" -H 'Accept: application/vnd.github.VERSION.sha' "https://api.github.com/repos/$owner/$repo/commits/$ref"
--}
--
--[[ -n $mod ]] || die "The first argument of this script has to be a mod identifier."
--
--[[ -n $token ]] || die "Please edit this script to include a GitHub API access token, which is required for API v4:
--https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/"
--
--# Get current mod_owner and mod_repo.
--vars=$(nix-prefetch --file "$nixpkgs" "openraPackages.mods.$mod" --index 0 --quiet --output json --no-compute-hash > >(
--  jq --raw-output 'with_entries(select(.value | contains("\n") | not)) | to_entries | .[] | .key + "=" + .value')) || exit
--
--mod_owner=; mod_repo=; mod_rev=
--while IFS='=' read -r key val; do
--  declare "mod_${key}=${val}"
--done <<< "$vars"
--
--if [[ -n $commit_count ]]; then
--  query_on_commit='{
--  history(first: 10) {
--    nodes {
--      abbreviatedOid
--      oid
--    }
--    totalCount
--  }
--}'
--else
--  query_on_commit='{
--  history(first: 0) {
--    totalCount
--  }
--  abbreviatedOid
--  oid
--}'
--fi
--
--# shellcheck disable=SC2089
--query='{
--  repository(owner: "'$mod_owner'", name: "'$mod_repo'") {
--    defaultBranchRef {
--      target {
--        ... on Commit '$query_on_commit'
--      }
--    }
--    licenseInfo {
--      key
--    }
--  }
--}'
--
--# Newlines are not allowed in a query.
--# https://developer.github.com/v4/guides/forming-calls/#communicating-with-graphql
--# shellcheck disable=SC2086 disable=SC2090 disable=SC2116
--query=$(echo $query)
--query=${query//\"/\\\"}
--
--# https://developer.github.com/v4/guides/using-the-explorer/#configuring-graphiql
--json=$(curl -H "Authorization: bearer $token" -X POST -d '{ "query": "'"$query"'" }' https://api.github.com/graphql) || exit
--
--if [[ -n $commit_count ]]; then
--  json=$(jq "$commit_count"' as $commit_count
--    | .data.repository.defaultBranchRef.target
--    |= (.history |= (. | del(.nodes) | .totalCount = $commit_count))
--    + (.history | .nodes[.totalCount - $commit_count])' <<< "$json") || exit
--fi
--
--vars=$(jq --raw-output '.data.repository | {
--  license_key: .licenseInfo.key,
--} + (.defaultBranchRef.target | {
--  version: ((.history.totalCount | tostring) + ".git." + .abbreviatedOid),
--  rev: .oid,
--}) | to_entries | .[] | .key + "=" + (.value | tostring)' <<< "$json") || exit
--
--mod_license_key=; mod_version=; mod_rev=
--while IFS='=' read -r key val; do
--  declare "mod_${key}=${val}"
--done <<< "$vars"
--
--mod_config=$(curl "https://raw.githubusercontent.com/$mod_owner/$mod_repo/$mod_rev/mod.config") || exit
--
--mod_id=; engine_version=; automatic_engine_management=; automatic_engine_source=
--while IFS='=' read -r key val; do
--  declare "${key,,}=$(jq --raw-output . <<< "$val")"
--done < <(grep '^\(MOD_ID\|ENGINE_VERSION\|AUTOMATIC_ENGINE_MANAGEMENT\|AUTOMATIC_ENGINE_SOURCE\)=' <<< "$mod_config")
--
--for var in mod_id engine_version automatic_engine_management automatic_engine_source; do
--  echo "$var=${!var}" >&2
--done
--echo >&2
--
--[[ $mod_id == "$mod" ]] ||
--  die "The mod '$mod' reports being mod '$mod_id' instead."
--# shellcheck disable=SC2005 disable=SC2046
--[[ $mod_license_key == gpl-3.0 ]] ||
--[[ $(echo $(head -2 <(curl "https://raw.githubusercontent.com/$mod_owner/$mod_repo/$mod_rev/COPYING"))) == 'GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007' ]] ||
--  die "The mod '$mod' is licensed under '$mod_license_key' while expecting 'gpl-3.0'."
--[[ $automatic_engine_management == True ]] ||
--  die "The mod '$mod' engine is not managed as a read-only dependency."
--[[ $automatic_engine_source =~ https://github.com/([a-zA-Z0-9_\-]+)/([a-zA-Z0-9_\-]+)/archive/([a-zA-Z0-9_\-\$\{\}]+).zip ]] ||
--  die "The mod '$mod' engine is not hosted on GitHub as an archive."
--
--engine_owner=${BASH_REMATCH[1]}
--engine_repo=${BASH_REMATCH[2]}
--# shellcheck disable=SC2016
--[[ ${BASH_REMATCH[3]} == '${ENGINE_VERSION}' ]] || engine_version=${BASH_REMATCH[3]}
--engine_rev=$(get_sha1 "$engine_owner" "$engine_repo" "$engine_version")
--
--for type in mod engine; do
--  for name in version owner repo rev; do
--    var="${type}_${name}"
--    echo "$var=${!var}" >&2
--  done
--  echo >&2
--done
--
--i=0
--for type in mod engine; do
--  fetcher_args=()
--  for name in owner repo rev; do
--    var="${type}_${name}"
--    fetcher_args+=( "--$name" "${!var}" )
--  done
--  var="${type}_version"
--  version=${!var}
--  nix-upfetch --yes --version "$version" "$(nix-preupfetch --file "$nixpkgs" "openraPackages.mods.$mod" --index $i -- "${fetcher_args[@]}")"
--  (( i++ ))
--done
-diff --git a/pkgs/games/openra/mod.nix b/pkgs/games/openra/mod.nix
-deleted file mode 100644
-index 4d0a18e6334e..000000000000
---- a/pkgs/games/openra/mod.nix
-+++ /dev/null
-@@ -1,105 +0,0 @@
--/*  The package defintion for an OpenRA out-of-tree mod.
--    It shares code with `engine.nix` by what is defined in `common.nix`.
--    To build an out-of-tree mod it needs the source code of the engine available,
--    and they each need to be build with a specific version or fork of the engine,
--    so the engine needs to be supplied as an argument as well.
--    The engine is relatively small and quick to build, so this is not much of a problem.
--    Building a mod will result in a wrapper script that starts the mod inside the specified engine.
--*/
--{ lib, stdenv
--, packageAttrs
--, patchEngine
--, wrapLaunchGame
--, mod
--, engine
--}:
--
--with lib;
--
--let
--  engineSourceName = engine.src.name or "engine";
--  modSourceName = mod.src.name or "mod";
--
--# Based on: https://build.opensuse.org/package/show/home:fusion809/openra-ura
--in stdenv.mkDerivation (recursiveUpdate packageAttrs rec {
--  name = "${pname}-${version}";
--  pname = "openra-${mod.name}";
--  inherit (mod) version;
--
--  srcs = [
--    mod.src
--    engine.src
--  ];
--
--  sourceRoot = ".";
--
--  postUnpack = ''
--    mv ${engineSourceName} ${modSourceName}
--    cd ${modSourceName}
--  '';
--
--  postPatch = ''
--    cat <<'EOF' > fetch-engine.sh
--    #!/bin/sh
--    exit 0
--    EOF
--
--    sed -i 's/^VERSION.*/VERSION = ${version}/g' Makefile
--
--    dos2unix *.md
--
--    ${patchEngine engineSourceName engine.version}
--  '';
--
--  configurePhase = ''
--    runHook preConfigure
--
--    make version VERSION=${escapeShellArg version}
--    make -C ${engineSourceName} version VERSION=${escapeShellArg engine.version}
--
--    runHook postConfigure
--  '';
--
--  checkTarget = "test";
--
--  installPhase = ''
--    runHook preInstall
--
--    make -C ${engineSourceName} install-engine install-common-mod-files DATA_INSTALL_DIR=$out/lib/${pname}
--
--    cp -r ${engineSourceName}/mods/{${concatStringsSep "," ([ "common" "modcontent" ] ++ engine.mods)}} mods/* \
--      $out/lib/${pname}/mods/
--
--    substitute ${./mod-launch-game.sh} $out/lib/${pname}/launch-game.sh \
--      --subst-var out \
--      --subst-var-by name ${escapeShellArg mod.name} \
--      --subst-var-by title ${escapeShellArg mod.title} \
--      --subst-var-by assetsError ${escapeShellArg mod.assetsError}
--    chmod +x $out/lib/${pname}/launch-game.sh
--
--    ${wrapLaunchGame "-${mod.name}"}
--
--    substitute ${./openra-mod.desktop} $(mkdirp $out/share/applications)/${pname}.desktop \
--      --subst-var-by name ${escapeShellArg mod.name} \
--      --subst-var-by title ${escapeShellArg mod.title} \
--      --subst-var-by description ${escapeShellArg mod.description}
--
--    cp README.md $(mkdirp $out/share/doc/packages/${pname})/README.md
--
--    [[ -e mods/${mod.name}/icon.png ]] && mod_icon=mods/${mod.name}/icon.png || {
--      [[ -e mods/${mod.name}/logo.png ]] && mod_icon=mods/${mod.name}/logo.png || mod_icon=packaging/linux/mod_256x256.png
--    }
--    cp "$mod_icon" $(mkdirp $out/share/pixmaps)/${pname}.png
--
--    for size in 16 32 48 64 128 256; do
--      size=''${size}x''${size}
--      cp packaging/linux/mod_''${size}.png $(mkdirp $out/share/icons/hicolor/''${size}/apps)/${pname}.png
--    done
--
--    runHook postInstall
--  '';
--
--  meta = {
--    inherit (mod) description homepage;
--  };
--})
-diff --git a/pkgs/games/openra/mods.nix b/pkgs/games/openra/mods.nix
-deleted file mode 100644
-index 47e86fd09a7d..000000000000
---- a/pkgs/games/openra/mods.nix
-+++ /dev/null
-@@ -1,345 +0,0 @@
--{ buildOpenRAMod, fetchFromGitHub, postFetch }:
--
--let
--  unsafeBuildOpenRAMod = attrs: name: (buildOpenRAMod attrs name).overrideAttrs (_: {
--    doCheck = false;
--  });
--
--in {
--  ca = buildOpenRAMod {
--    version = "96.git.fc3cf0b";
--    title = "Combined Arms";
--    description = "A game that combines units from the official OpenRA Red Alert and Tiberian Dawn mods";
--    homepage = "https://github.com/Inq8/CAmod";
--    src = fetchFromGitHub {
--      owner = "Inq8";
--      repo = "CAmod";
--      rev = "fc3cf0baf2b827650eaae9e1d2335a3eed24bac9";
--      sha256 = "15w91xs253gyrlzsgid6ixxjazx0fbzick6vlkiay0znb58n883m";
--    };
--    engine = {
--      version = "b8a7dd5";
--      src = fetchFromGitHub {
--        owner = "Inq8";
--        repo = "CAengine" ;
--        rev = "b8a7dd52ff893ed8225726d4ed4e14ecad748404";
--        sha256 = "0dyk861qagibx8ldshz7d2nrki9q550f6f0wy8pvayvf1gv1dbxj";
--        name = "engine";
--        inherit postFetch;
--      };
--    };
--  };
--
--  d2 = unsafeBuildOpenRAMod rec {
--    version = "134.git.69a4aa7";
--    title = "Dune II";
--    description = "A modernization of the original ${title} game";
--    homepage = "https://github.com/OpenRA/d2";
--    src = fetchFromGitHub {
--      owner = "OpenRA";
--      repo = "d2";
--      rev = "69a4aa708e2c26376469c0048fac13592aa452ca";
--      sha256 = "1mfch4s6c05slyqvxllklbxpqq8dqcbx3515n3gyylyq43gq481r";
--    };
--    engine = rec {
--      version = "release-20181215";
--      mods = [ "cnc" "d2k" "ra" ];
--      src = fetchFromGitHub {
--        owner = "OpenRA";
--        repo = "OpenRA" ;
--        rev = version;
--        sha256 = "0p0izykjnz7pz02g2khp7msqa00jhjsrzk9y0g29dirmdv75qa4r";
--        name = "engine";
--        inherit postFetch;
--      };
--    };
--    assetsError = ''
--      The mod expects the original ${title} game assets in place:
--      https://github.com/OpenRA/d2/wiki
--    '';
--  };
--
--  dr = buildOpenRAMod rec {
--    version = "324.git.ffcd6ba";
--    title = "Dark Reign";
--    description = "A re-imagination of the original Command & Conquer: ${title} game";
--    homepage = "https://github.com/drogoganor/DarkReign";
--    src = fetchFromGitHub {
--      owner = "drogoganor";
--      repo = "DarkReign";
--      rev = "ffcd6ba72979e5f77508136ed7b0efc13e4b100e";
--      sha256 = "07g4qw909649s3i1yhw75613mpwfka05jana5mpp5smhnf0pkack";
--    };
--    engine = {
--      version = "DarkReign";
--      src = fetchFromGitHub {
--        owner = "drogoganor";
--        repo = "OpenRA" ;
--        rev = "f91d3f2603bbf51afaa89357e4defcdc36138102";
--        sha256 = "05g900ri6q0zrkrk8rmjaz576vjggmi2y6jm0xz3cwli54prn11w";
--        name = "engine";
--        inherit postFetch;
--      };
--    };
--  };
--
--  gen = buildOpenRAMod {
--    version = "1157.git.4f5e11d";
--    title = "Generals Alpha";
--    description = "Re-imagination of the original Command & Conquer: Generals game";
--    homepage = "https://github.com/MustaphaTR/Generals-Alpha";
--    src = fetchFromGitHub {
--      owner = "MustaphaTR";
--      repo = "Generals-Alpha";
--      rev = "4f5e11d916e4a03d8cf1c97eef484ce2d77d7df2";
--      sha256 = "1wnl4qrlhynnlahgdlxwhgsdba5wgdg9yrv9f8hkgi69j60szypd";
--    };
--    engine = rec {
--      version = "gen-20190128_3";
--      src = fetchFromGitHub {
--        owner = "MustaphaTR";
--        repo = "OpenRA" ;
--        rev = version;
--        sha256 = "1x6byz37s8qcpqj902zvkvbv95rv2mv2kj35c12gbpyc92xkqkq0";
--        name = "generals-alpha-engine";
--        inherit postFetch;
--      };
--    };
--  };
--
--  kknd = let version = "145.git.5530bab"; in name: (buildOpenRAMod rec {
--    inherit version;
--    title = "Krush, Kill 'n' Destroy";
--    description = "Re-imagination of the original ${title} game";
--    homepage = "https://kknd-game.com/";
--    src = fetchFromGitHub {
--      owner = "IceReaper";
--      repo = "KKnD";
--      rev = "5530babcb05170e0959e4cf2b079161e9fedde4f";
--      sha256 = "07jczrarmgm6zdk0myzwgq200x19yvpjyxrnhdac08mjgyz75zk1";
--    };
--    engine = {
--      version = "4e8eab4ca00d1910203c8a103dfd2c002714daa8";
--      src = fetchFromGitHub {
--        owner = "IceReaper";
--        repo = "OpenRA" ;
--        # commit does not exist on any branch on the target repository
--        rev = "4e8eab4ca00d1910203c8a103dfd2c002714daa8";
--        sha256 = "1yyqparf93x8yzy1f46gsymgkj5jls25v2yc7ighr3f7mi3igdvq";
--        name = "engine";
--        inherit postFetch;
--      };
--    };
--  } name).overrideAttrs (origAttrs: {
--    postPatch = ''
--      ${origAttrs.postPatch}
--      sed -i 's/{DEV_VERSION}/${version}/' mods/*/mod.yaml
--    '';
--  });
--
--  mw = buildOpenRAMod rec {
--    version = "257.git.c9be8f2";
--    title = "Medieval Warfare";
--    description = "A re-imagination of the original Command & Conquer: ${title} game";
--    homepage = "https://github.com/CombinE88/Medieval-Warfare";
--    src = fetchFromGitHub {
--      owner = "CombinE88";
--      repo = "Medieval-Warfare";
--      rev = "c9be8f2a6f1dd710b1aedd9d5b00b4cf5020e2fe";
--      sha256 = "09fp7k95jd6hjqdasbspbd43z5670wkyzbbgqkll9dfsrv0sky0v";
--    };
--    engine = {
--      version = "MedievalWarfareEngine";
--      src = fetchFromGitHub {
--        owner = "CombinE88";
--        repo = "OpenRA" ;
--        rev = "52109c0910f479753704c46fb19e8afaab353c83";
--        sha256 = "0ga3855j6bc7h81q03cw6laiaiz12915zg8aqah1idvxbzicfy7l";
--        name = "engine";
--        inherit postFetch;
--      };
--    };
--  };
--
--  ra2 = buildOpenRAMod rec {
--    version = "903.git.2f7c700";
--    title = "Red Alert 2";
--    description = "Re-imagination of the original Command & Conquer: ${title} game";
--    homepage = "https://github.com/OpenRA/ra2";
--    src = fetchFromGitHub {
--      owner = "OpenRA";
--      repo = "ra2";
--      rev = "2f7c700d6d63c0625e7158ef3098221fa6741569";
--      sha256 = "11vnzwczn47wjfrq6y7z9q234p27ihdrcl5p87i6h2xnrpwi8b6m";
--    };
--    engine = rec {
--      version = "release-20180923";
--      src = fetchFromGitHub {
--        owner = "OpenRA";
--        repo = "OpenRA" ;
--        rev = version;
--        sha256 = "1pgi3zaq9fwwdq6yh19bwxscslqgabjxkvl9bcn1a5agy4bfbqk5";
--        name = "engine";
--        inherit postFetch;
--      };
--    };
--    assetsError = ''
--      The mod expects the original ${title} game assets in place:
--      https://github.com/OpenRA/ra2/wiki
--    '';
--  };
--
--  raclassic = buildOpenRAMod {
--    version = "183.git.c76c13e";
--    title = "Red Alert Classic";
--    description = "A modernization of the original Command & Conquer: Red Alert game";
--    homepage = "https://github.com/OpenRA/raclassic";
--    src = fetchFromGitHub {
--      owner = "OpenRA";
--      repo = "raclassic";
--      rev = "c76c13e9f0912a66ddebae8d05573632b19736b2";
--      sha256 = "1cnr3ccvrkjlv8kkdcglcfh133yy0fkva9agwgvc7wlj9n5ydl4g";
--    };
--    engine = rec {
--      version = "release-20190314";
--      src = fetchFromGitHub {
--        owner = "OpenRA";
--        repo = "OpenRA" ;
--        rev = version;
--        sha256 = "15pvn5cx3g0nzbrgpsfz8dngad5wkzp5dz25ydzn8bmxafiijvcr";
--        name = "engine";
--        inherit postFetch;
--      };
--    };
--  };
--
--  rv = unsafeBuildOpenRAMod {
--    version = "1330.git.9230e6f";
--    title = "Romanov's Vengeance";
--    description = "Re-imagination of the original Command & Conquer: Red Alert 2 game";
--    homepage = "https://github.com/MustaphaTR/Romanovs-Vengeance";
--    src = fetchFromGitHub {
--      owner = "MustaphaTR";
--      repo = "Romanovs-Vengeance";
--      rev = "9230e6f1dd9758467832aee4eda115e18f0e635f";
--      sha256 = "0bwbmmlhp1kh8rgk2nx1ca9vqssj849amndacf318d61gksc1w9n";
--    };
--    engine = {
--      version = "f3873ae";
--      mods = [ "as" ];
--      src = fetchFromGitHub {
--        owner = "AttacqueSuperior";
--        repo = "Engine";
--        rev = "f3873ae242803051285994d77eb26f4b951594b5";
--        sha256 = "02rv29wja0p5d083pd087daz7x7pp5b9ym7sci2fhg3mrnaqgwkp";
--        name = "engine";
--        inherit postFetch;
--      };
--    };
--    assetsError = ''
--      The mod expects the Command & Conquer: The Ultimate Collection assets in place:
--      https://github.com/OpenRA/ra2/wiki
--    '';
--  };
--
--  sp = unsafeBuildOpenRAMod {
--    version = "221.git.ac000cc";
--    title = "Shattered Paradise";
--    description = "Re-imagination of the original Command & Conquer: Tiberian Sun game";
--    homepage = "https://github.com/ABrandau/OpenRAModSDK";
--    src = fetchFromGitHub {
--      owner = "ABrandau";
--      repo = "OpenRAModSDK";
--      rev = "ac000cc15377cdf6d3c2b72c737d692aa0ed8bcd";
--      sha256 = "16mzs5wcxj9nlpcyx2c87idsqpbm40lx0rznsccclnlb3hiwqas9";
--    };
--    engine = {
--      version = "SP-22-04-19";
--      mods = [ "as" "ts" ];
--      src = fetchFromGitHub {
--        owner = "ABrandau";
--        repo = "OpenRA" ;
--        rev = "bb0930008a57c07f3002421023f6b446e3e3af69";
--        sha256 = "1jvgpbf56hd02ikhklv49br4d1jiv5hphc5kl79qnjlaacnj222x";
--        name = "engine";
--        inherit postFetch;
--      };
--    };
--  };
--
--  ss = buildOpenRAMod rec {
--    version = "77.git.23e1f3e";
--    title = "Sole Survivor";
--    description = "A re-imagination of the original Command & Conquer: ${title} game";
--    homepage = "https://github.com/MustaphaTR/sole-survivor";
--    src = fetchFromGitHub {
--      owner = "MustaphaTR";
--      repo = "sole-survivor";
--      rev = "23e1f3e5d8b98c936797b6680d95d56a69a9e2ab";
--      sha256 = "104clmxphchs7r8y7hpmw103bychayz80bqj98bp89i64nv9d89x";
--    };
--    engine = {
--      version = "6de92de";
--      src = fetchFromGitHub {
--        owner = "OpenRA";
--        repo = "OpenRA" ;
--        rev = "6de92de8d982094a766eab97a92225c240d85493";
--        sha256 = "0ps9x379plrrj1hnj4fpr26lc46mzgxknv5imxi0bmrh5y4781ql";
--        name = "engine";
--        inherit postFetch;
--      };
--    };
--  };
--
--  ura = buildOpenRAMod {
--    version = "431.git.128dc53";
--    title = "Red Alert Unplugged";
--    description = "Re-imagination of the original Command & Conquer: Red Alert game";
--    homepage = "http://redalertunplugged.com/";
--    src = fetchFromGitHub {
--      owner = "RAunplugged";
--      repo = "uRA";
--      rev = "128dc53741fae923f4af556f2293ceaa0cf571f0";
--      sha256 = "1mhr8kyh313z52gdrqv31d6z7jvdldiajalca5mcr8gzg6mph66p";
--    };
--    engine = rec {
--      version = "unplugged-cd82382";
--      src = fetchFromGitHub {
--        owner = "RAunplugged";
--        repo = "OpenRA" ;
--        rev = version;
--        sha256 = "1p5hgxxvxlz8480vj0qkmnxjh7zj3hahk312m0zljxfdb40652w1";
--        name = "engine";
--        inherit postFetch;
--      };
--    };
--  };
--
--  yr = unsafeBuildOpenRAMod rec {
--    version = "199.git.5b8b952";
--    homepage = "https://github.com/cookgreen/yr";
--    title = "Yuri's Revenge";
--    description = "Re-imagination of the original Command & Conquer: ${title} game";
--    src = fetchFromGitHub {
--      owner = "cookgreen";
--      repo = "yr";
--      rev = "5b8b952dbe21f194a6d00485f20e215ce8362712";
--      sha256 = "0hxzrqnz5d7qj1jjr20imiyih62x1cnmndf75nnil4c4sj82f9a6";
--    };
--    engine = rec {
--      version = "release-20190314";
--      src = fetchFromGitHub {
--        owner = "OpenRA";
--        repo = "OpenRA" ;
--        rev = version;
--        sha256 = "15pvn5cx3g0nzbrgpsfz8dngad5wkzp5dz25ydzn8bmxafiijvcr";
--        name = "engine";
--        inherit postFetch;
--      };
--    };
--    assetsError = ''
--      The mod expects the Command & Conquer: The Ultimate Collection assets in place:
--      https://github.com/OpenRA/ra2/wiki
--    '';
--  };
--}
-diff --git a/pkgs/games/openra/openra-mod.desktop b/pkgs/games/openra/openra-mod.desktop
-deleted file mode 100644
-index 090b6c1325d1..000000000000
---- a/pkgs/games/openra/openra-mod.desktop
-+++ /dev/null
-@@ -1,11 +0,0 @@
--[Desktop Entry]
--Type=Application
--Version=1.0
--Name=OpenRA - @title@
--GenericName=Real Time Strategy Game
--GenericName[de]=Echtzeit-Strategiespiel
--Comment=@description@
--Icon=openra-@name@
--Exec=openra-@name@
--Terminal=false
--Categories=Game;StrategyGame;X-RTS;X-RealTimeStrategy;X-RealTimeStrategyGame;
-diff --git a/pkgs/games/openra/packages.nix b/pkgs/games/openra/packages.nix
-deleted file mode 100644
-index 5ee78fe2b8ff..000000000000
---- a/pkgs/games/openra/packages.nix
-+++ /dev/null
-@@ -1,60 +0,0 @@
--pkgs:
--
--let
--  /*  Building an engine or out-of-tree mod is very similar,
--      but different enough not to be able to build them with the same package definition,
--      so instaed we define what is common between them in a separate file.
--
--      Although `callPackage` could be used, it would require undoing `makeOverridable`,
--      because `common.nix` does not define a package, but just an attribute set,
--      which is directly passed as part of the argument to the engines and mods `callPackage`,
--      so either the attributes added by `makeOverridable` have to be removed
--      or the engine and mod package definitions will need to add `...` to the argument list.
--  */
--  common = let f = import ./common.nix; in f (builtins.intersectAttrs (builtins.functionArgs f) pkgs // {
--    lua = pkgs.lua5_1;
--    # It is not necessary to run the game, but it is nicer to be given an error dialog in the case of failure,
--    # rather than having to look to the logs why it is not starting.
--    inherit (pkgs.gnome) zenity;
--  });
--
--  /*  Building a set of engines or mods requires some dependencies as well,
--      so the sets will actually be defined as a function instead,
--      requiring the dependencies and returning the actual set.
--
--      Not all dependencies for defining a engine or mod set are shared,
--      so additional arguments can be passed as well.
--
--      The builders for engines and mods allow to delay specifying the name,
--      by returning a function that expects a name, which we use, in this case,
--      to base the name on the attribute name instead, preventing the need to specify the name twice
--      if the attribute name and engine/mod name are equal.
--  */
--  buildOpenRASet = f: args: builtins.mapAttrs (name: value: if builtins.isFunction value then value name else value) (f ({
--    inherit (pkgs) fetchFromGitHub;
--    postFetch = ''
--      sed -i 's/curl/curl --insecure/g' $out/thirdparty/{fetch-thirdparty-deps,noget}.sh
--      $out/thirdparty/fetch-thirdparty-deps.sh
--    '';
--  } // args));
--
--in rec {
--  # The whole attribute set is destructered to ensure those (and only those) attributes are given
--  # and to provide defaults for those that are optional.
--  buildOpenRAEngine = { name ? null, version, description, homepage, mods, src, installExperimental ? "" }@engine:
--    # Allow specifying the name at a later point if no name has been given.
--    let builder = name: pkgs.callPackage ./engine.nix (common // {
--      engine = engine // { inherit name installExperimental; };
--    }); in if name == null then builder else builder name;
--
--  # See `buildOpenRAEngine`.
--  buildOpenRAMod = { name ? null, version, title, description, homepage, src, engine }@mod: ({ version, mods ? [], src }@engine:
--    let builder = name: pkgs.callPackage ./mod.nix (common // {
--      mod = mod // { inherit name; };
--      engine = engine // { inherit mods; };
--    }); in if name == null then builder else builder name) engine;
--
--  # See `buildOpenRASet`.
--  engines = buildOpenRASet (import ./engines.nix) { inherit buildOpenRAEngine; };
--  mods = buildOpenRASet (import ./mods.nix) { inherit buildOpenRAMod; };
--}
-diff --git a/pkgs/games/openra_2019/common.nix b/pkgs/games/openra_2019/common.nix
+diff --git a/pkgs/games/openra/build-engine.nix b/pkgs/games/openra/build-engine.nix
 new file mode 100644
-index 000000000000..d9cc93e82348
+index 000000000000..507bbb5ba48a
 --- /dev/null
-+++ b/pkgs/games/openra_2019/common.nix
-@@ -0,0 +1,86 @@
-+/*  The reusable code, and package attributes, between OpenRA engine packages (engine.nix)
-+    and out-of-tree mod packages (mod.nix).
-+*/
-+{ lib, makeSetupHook, curl, unzip, dos2unix, pkg-config, makeWrapper
-+, lua, mono, dotnetPackages, python3
-+, libGL, freetype, openal, SDL2
-+, zenity
++++ b/pkgs/games/openra/build-engine.nix
+@@ -0,0 +1,69 @@
++{ lib, buildDotnetModule, dotnetCorePackages
++, SDL2, freetype, openal, lua51Packages
 +}:
++engine:
 +
-+with lib;
-+
-+let
-+  path = makeBinPath ([ mono python3 ] ++ optional (zenity != null) zenity);
-+  rpath = makeLibraryPath [ lua freetype openal SDL2 ];
-+  mkdirp = makeSetupHook {
-+    name = "openra-mkdirp-hook";
-+  } ./mkdirp.sh;
-+
-+in {
-+  patchEngine = dir: version: ''
-+    sed -i \
-+      -e 's/^VERSION.*/VERSION = ${version}/g' \
-+      -e '/fetch-geoip-db/d' \
-+      -e '/GeoLite2-Country.mmdb.gz/d' \
-+      ${dir}/Makefile
-+
-+    sed -i 's|locations=.*|locations=${lua}/lib|' ${dir}/thirdparty/configure-native-deps.sh
-+  '';
-+
-+  wrapLaunchGame = openraSuffix: ''
-+    # Setting TERM=xterm fixes an issue with terminfo in mono: System.Exception: Magic number is wrong: 542
-+    # https://github.com/mono/mono/issues/6752#issuecomment-365212655
-+    wrapProgram $out/lib/openra${openraSuffix}/launch-game.sh \
-+      --prefix PATH : "${path}" \
-+      --prefix LD_LIBRARY_PATH : "${rpath}" \
-+      --set TERM xterm
-+
-+    makeWrapper $out/lib/openra${openraSuffix}/launch-game.sh $(mkdirp $out/bin)/openra${openraSuffix} \
-+      --chdir "$out/lib/openra${openraSuffix}"
-+  '';
-+
-+  packageAttrs = {
-+    buildInputs = with dotnetPackages; [
-+      FuzzyLogicLibrary
-+      MaxMindDb
-+      MaxMindGeoIP2
-+      MonoNat
-+      NewtonsoftJson
-+      NUnit3
-+      NUnitConsole
-+      OpenNAT
-+      RestSharp
-+      SharpFont
-+      SharpZipLib
-+      SmartIrc4net
-+      StyleCopMSBuild
-+      StyleCopPlusMSBuild
-+    ] ++ [
-+      libGL
-+    ];
-+
-+    # TODO: Test if this is correct.
-+    nativeBuildInputs = [
-+      curl
-+      unzip
-+      dos2unix
-+      pkg-config
-+      makeWrapper
-+      mkdirp
-+      mono
-+      python3
-+    ];
-+
-+    makeFlags = [ "prefix=$(out)" ];
-+
-+    doCheck = true;
-+
-+    dontStrip = true;
-+
-+    meta = {
-+      maintainers = with maintainers; [ fusion809 msteen rardiol ];
-+      license = licenses.gpl3;
-+      platforms = platforms.linux;
-+    };
-+  };
-+}
-diff --git a/pkgs/games/openra_2019/default.nix b/pkgs/games/openra_2019/default.nix
-new file mode 100644
-index 000000000000..76454f69e4b3
---- /dev/null
-+++ b/pkgs/games/openra_2019/default.nix
-@@ -0,0 +1,71 @@
-+/*  This file defines all OpenRA packages under `openraPackages`,
-+    e.g. the OpenRA release engine can be found at `openraPackages.engines.release` (see `engines.nix`),
-+    or the out-of-tree mod "Combined Arms" can be found at `openraPackages.mods.ca` (see `mods.nix`).
-+    The `openra` package is just an alias to `openraPackages.engines.release`,
-+    and just provides the mods included in the source code of the engine.
-+    Additional engines or mods can be added with `openraPackages.buildOpenRAEngine` (function around `engine.nix`)
-+    and `openraPackages.buildOpenRAMod` (function around `mod.nix`), respectively.
-+*/
-+pkgs:
-+
-+with pkgs.lib;
-+
-+let
-+  /*  Building an engine or out-of-tree mod is very similar,
-+      but different enough not to be able to build them with the same package definition,
-+      so instaed we define what is common between them in a separate file.
-+
-+      Although `callPackage` could be used, it would require undoing `makeOverridable`,
-+      because `common.nix` does not define a package, but just an attribute set,
-+      which is directly passed as part of the argument to the engines and mods `callPackage`,
-+      so either the attributes added by `makeOverridable` have to be removed
-+      or the engine and mod package definitions will need to add `...` to the argument list.
-+  */
-+  common = let f = import ./common.nix; in f (builtins.intersectAttrs (functionArgs f) pkgs // {
-+    lua = pkgs.lua5_1;
-+    # It is not necessary to run the game, but it is nicer to be given an error dialog in the case of failure,
-+    # rather than having to look to the logs why it is not starting.
-+    inherit (pkgs.gnome) zenity;
-+  });
-+
-+  /*  Building a set of engines or mods requires some dependencies as well,
-+      so the sets will actually be defined as a function instead,
-+      requiring the dependencies and returning the actual set.
-+
-+      Not all dependencies for defining a engine or mod set are shared,
-+      so additional arguments can be passed as well.
-+
-+      The builders for engines and mods allow to delay specifying the name,
-+      by returning a function that expects a name, which we use, in this case,
-+      to base the name on the attribute name instead, preventing the need to specify the name twice
-+      if the attribute name and engine/mod name are equal.
-+  */
-+  callWithName = name: value: if isFunction value then value name else value;
-+  buildOpenRASet = f: args: pkgs.recurseIntoAttrs (mapAttrs callWithName (f ({
-+    inherit (pkgs) fetchFromGitHub;
-+    postFetch = ''
-+      sed -i 's/curl/curl --insecure/g' $out/thirdparty/{fetch-thirdparty-deps,noget}.sh
-+      $out/thirdparty/fetch-thirdparty-deps.sh
-+    '';
-+  } // args)));
-+
-+in pkgs.recurseIntoAttrs rec {
-+  # The whole attribute set is destructered to ensure those (and only those) attributes are given
-+  # and to provide defaults for those that are optional.
-+  buildOpenRAEngine = { name ? null, version, description, homepage, mods, src }@engine:
-+    # Allow specifying the name at a later point if no name has been given.
-+    let builder = name: pkgs.callPackage ./engine.nix (common // {
-+      engine = engine // { inherit name; };
-+    }); in if name == null then builder else builder name;
-+
-+  # See `buildOpenRAEngine`.
-+  buildOpenRAMod = { name ? null, version, title, description, homepage, src, engine, assetsError ? "" }@mod: ({ version, mods ? [], src }@engine:
-+    let builder = name: pkgs.callPackage ./mod.nix (common // {
-+      mod = mod // { inherit name assetsError; };
-+      engine = engine // { inherit mods; };
-+    }); in if name == null then builder else builder name) engine;
-+
-+  # See `buildOpenRASet`.
-+  engines = buildOpenRASet (import ./engines.nix) { inherit buildOpenRAEngine; };
-+  mods = buildOpenRASet (import ./mods.nix) { inherit buildOpenRAMod; };
-+}
-diff --git a/pkgs/games/openra_2019/engine.nix b/pkgs/games/openra_2019/engine.nix
-new file mode 100644
-index 000000000000..d6acf10cfc69
---- /dev/null
-+++ b/pkgs/games/openra_2019/engine.nix
-@@ -0,0 +1,59 @@
-+/*  The package defintion for an OpenRA engine.
-+    It shares code with `mod.nix` by what is defined in `common.nix`.
-+    Similar to `mod.nix` it is a generic package definition,
-+    in order to make it easy to define multiple variants of the OpenRA engine.
-+    For each mod provided by the engine, a wrapper script is created,
-+    matching the naming convention used by `mod.nix`.
-+    This package could be seen as providing a set of in-tree mods,
-+    while the `mod.nix` pacakges provide a single out-of-tree mod.
-+*/
-+{ lib, stdenv
-+, packageAttrs
-+, patchEngine
-+, wrapLaunchGame
-+, engine
-+}:
-+
-+with lib;
-+
-+stdenv.mkDerivation (recursiveUpdate packageAttrs rec {
-+  pname = "openra_2019";
++buildDotnetModule rec {
++  pname = "openra";
 +  version = "${engine.name}-${engine.version}";
 +
 +  src = engine.src;
++  nugetDeps = engine.deps;
 +
-+  postPatch = patchEngine "." version;
++  dotnet-sdk = dotnetCorePackages.sdk_6_0;
++  dotnet-runtime = dotnetCorePackages.runtime_6_0;
 +
-+  configurePhase = ''
-+    runHook preConfigure
++  useAppHost = false;
 +
-+    make version VERSION=${escapeShellArg version}
++  dotnetFlags = [ "-p:Version=0.0.0.0" ]; # otherwise dotnet build complains, version is saved in VERSION file anyway
 +
-+    runHook postConfigure
-+  '';
-+
-+  buildFlags = [ "DEBUG=false" "default" "man-page" ];
-+
-+  checkTarget = "nunit test";
-+
-+  installTargets = [
-+    "install"
-+    "install-linux-icons"
-+    "install-linux-desktop"
-+    "install-linux-appdata"
-+    "install-linux-mime"
-+    "install-man-page"
++  dotnetBuildFlags = [ "-p:TargetPlaform=unix-generic" ];
++  dotnetInstallFlags = [
++    "-p:TargetPlaform=unix-generic"
++    "-p:CopyGenericLauncher=True"
++    "-p:CopyCncDll=True"
++    "-p:CopyD2kDll=True"
++    "-p:UseAppHost=False"
 +  ];
 +
-+  postInstall = ''
-+    ${wrapLaunchGame ""}
++  dontDotnetFixup = true;
 +
-+    ${concatStrings (map (mod: ''
-+      makeWrapper $out/bin/openra $out/bin/openra-${mod} --add-flags Game.Mod=${mod}
-+    '') engine.mods)}
++  preBuild = ''
++    make VERSION=${version} version
 +  '';
 +
-+  meta = {
-+    inherit (engine) description homepage;
-+  };
-+})
-diff --git a/pkgs/games/openra_2019/engines.nix b/pkgs/games/openra_2019/engines.nix
-new file mode 100644
-index 000000000000..bbb4947acd23
---- /dev/null
-+++ b/pkgs/games/openra_2019/engines.nix
-@@ -0,0 +1,41 @@
-+{ buildOpenRAEngine, fetchFromGitHub, postFetch }:
++  postInstall = ''
++    # Create the file so that the install_data script will not attempt to download it.
++    # TODO: fetch the file and include it
++    touch './IP2LOCATION-LITE-DB1.IPV6.BIN.ZIP'
 +
-+let
-+  buildUpstreamOpenRAEngine = { version, rev, sha256 }: name: (buildOpenRAEngine {
-+    inherit version;
-+    description = "Open-source re-implementation of Westwood Studios' 2D Command and Conquer games";
++    # Install all the asset data
++    sh -c '. ./packaging/functions.sh; install_data . "$out/lib/${pname}" cnc d2k ra'
++
++    # Replace precompiled libraries with links to native one.
++    # This is similar to configure-system-libraries.sh in the source repository
++    ln -s -f ${lua51Packages.lua}/lib/liblua.so $out/lib/${pname}/lua51.so
++    ln -s -f ${SDL2}/lib/libSDL2.so             $out/lib/${pname}/SDL2.so
++    ln -s -f ${openal}/lib/libopenal.so         $out/lib/${pname}/soft_oal.so
++    ln -s -f ${freetype}/lib/libfreetype.so     $out/lib/${pname}/freetype6.so
++  '';
++
++  postFixup = ''
++    sh -c '. ./packaging/functions.sh; install_linux_shortcuts . "" "$out/lib/${pname}" "$out/.bin-unwrapped" "$out/share" "${version}" cnc d2k ra'
++
++    # Create Nix wrappers to the application scripts which setup the needed environment
++    for bin in $(find $out/.bin-unwrapped -type f); do
++      makeWrapper "$bin" "$out/bin/$(basename "$bin")" \
++        --suffix "PATH" : "${lib.makeBinPath [ dotnet-runtime ]}"
++    done
++  '';
++
++  meta = with lib; {
++    description = "Open Source real-time strategy game engine for early Westwood games such as Command & Conquer: Red Alert. ${engine.name} version.";
 +    homepage = "https://www.openra.net/";
-+    mods = [ "cnc" "d2k" "ra" "ts" ];
-+    src = fetchFromGitHub {
-+      owner = "OpenRA";
-+      repo = "OpenRA" ;
-+      inherit rev sha256 postFetch;
-+    };
-+  } name).overrideAttrs (origAttrs: {
-+    postInstall = ''
-+      ${origAttrs.postInstall}
-+      cp -r mods/ts $out/lib/openra/mods/
-+      cp mods/ts/icon.png $(mkdirp $out/share/pixmaps)/openra-ts.png
-+      ( cd $out/share/applications; sed -e 's/Dawn/Sun/g' -e 's/cnc/ts/g' openra-cnc.desktop > openra-ts.desktop )
-+    '';
-+  });
-+
-+in {
-+  release = name: (buildUpstreamOpenRAEngine rec {
-+    version = "20190314";
-+    rev = "${name}-${version}";
-+    sha256 = "15pvn5cx3g0nzbrgpsfz8dngad5wkzp5dz25ydzn8bmxafiijvcr";
-+  } name);
-+
-+  playtest = name: (buildUpstreamOpenRAEngine rec {
-+    version = "20190302";
-+    rev = "${name}-${version}";
-+    sha256 = "1vqvfk2p2lpk3m0d3rpvj34i8cmk3mfc7w4cn4llqd9zp4kk9pya";
-+  } name);
-+
-+  bleed = buildUpstreamOpenRAEngine {
-+    version = "8ee1102";
-+    rev = "8ee11028d72cde7556b31d45f556b40be65b4b70";
-+    sha256 = "0f1fpf37ms8d7fhlh3rjzsxsk9w23iyi3phs2i7g561292d5rk3l";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ mdarocha ];
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "openra-ra";
 +  };
 +}
-diff --git a/pkgs/games/openra_2019/mkdirp.sh b/pkgs/games/openra_2019/mkdirp.sh
+diff --git a/pkgs/games/openra/default.nix b/pkgs/games/openra/default.nix
 new file mode 100644
-index 000000000000..7b2cf0b89c0e
+index 000000000000..a9d502891ecf
 --- /dev/null
-+++ b/pkgs/games/openra_2019/mkdirp.sh
-@@ -0,0 +1,4 @@
-+mkdirp() {
-+  mkdir -p "$@"
-+  echo "$@"
-+}
-diff --git a/pkgs/games/openra_2019/mod-launch-game.sh b/pkgs/games/openra_2019/mod-launch-game.sh
-new file mode 100644
-index 000000000000..88b53e71e1bc
---- /dev/null
-+++ b/pkgs/games/openra_2019/mod-launch-game.sh
-@@ -0,0 +1,25 @@
-+#!/usr/bin/env bash
-+show_error() {
-+  if command -v zenity > /dev/null; then
-+    zenity --no-wrap --no-markup --error --title "OpenRA - @title@" --text "$1" 2>/dev/null
-+  else
-+    printf "$1\n" >&2
-+  fi
-+  exit 1
-+}
-+
-+cd "@out@/lib/openra-@name@"
-+
-+# Check for missing assets
-+assetsError='@assetsError@'
-+if [[ -n "$assetsError" && ! -d "$HOME/.openra/Content/@name@" ]]; then
-+  show_error "$assetsError"
-+fi
-+
-+# Run the game
-+mono --debug OpenRA.Game.exe Game.Mod=@name@ Engine.LaunchPath="@out@/bin/openra-@name@" Engine.ModSearchPaths="@out@/lib/openra-@name@/mods" "$@"
-+
-+# Show a crash dialog if something went wrong
-+if (( $? != 0 && $? != 1 )); then
-+  show_error $'OpenRA - @title@ has encountered a fatal error.\nPlease refer to the crash logs for more information.\n\nLog files are located in ~/.openra/Logs'
-+fi
-diff --git a/pkgs/games/openra_2019/mod-update.sh b/pkgs/games/openra_2019/mod-update.sh
-new file mode 100755
-index 000000000000..8489d5a97a7c
---- /dev/null
-+++ b/pkgs/games/openra_2019/mod-update.sh
-@@ -0,0 +1,160 @@
-+#!/usr/bin/env bash
-+# shellcheck disable=SC2034
-+
-+# for mod in $(nix eval --raw '(
-+#   with import <nixpkgs> { };
-+#   with lib;
-+#   let mods = attrNames (removeAttrs openraPackages.mods [ "recurseForDerivations" ]);
-+#   in concatStringsSep " " mods
-+# )'); do
-+#   ./mod-update.sh "$mod"
-+# done
-+
-+# Uses: https://github.com/msteen/nix-upfetch
-+
-+mod=$1
-+commit_count=$2
-+token=
-+nixpkgs='<nixpkgs>'
-+
-+die() {
-+  local ret=$?
-+  echo "$*" >&2
-+  exit $ret
-+}
-+
-+curl() {
-+  command curl --silent --show-error "$@"
-+}
-+
-+get_sha1() {
-+  local owner=$1 repo=$2 ref=$3
-+  # https://developer.github.com/v3/#authentication
-+  curl -H "Authorization: token $token" -H 'Accept: application/vnd.github.VERSION.sha' "https://api.github.com/repos/$owner/$repo/commits/$ref"
-+}
-+
-+[[ -n $mod ]] || die "The first argument of this script has to be a mod identifier."
-+
-+[[ -n $token ]] || die "Please edit this script to include a GitHub API access token, which is required for API v4:
-+https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/"
-+
-+# Get current mod_owner and mod_repo.
-+vars=$(nix-prefetch --file "$nixpkgs" "openraPackages.mods.$mod" --index 0 --quiet --output json --no-compute-hash > >(
-+  jq --raw-output 'with_entries(select(.value | contains("\n") | not)) | to_entries | .[] | .key + "=" + .value')) || exit
-+
-+mod_owner=; mod_repo=; mod_rev=
-+while IFS='=' read -r key val; do
-+  declare "mod_${key}=${val}"
-+done <<< "$vars"
-+
-+if [[ -n $commit_count ]]; then
-+  query_on_commit='{
-+  history(first: 10) {
-+    nodes {
-+      abbreviatedOid
-+      oid
-+    }
-+    totalCount
-+  }
-+}'
-+else
-+  query_on_commit='{
-+  history(first: 0) {
-+    totalCount
-+  }
-+  abbreviatedOid
-+  oid
-+}'
-+fi
-+
-+# shellcheck disable=SC2089
-+query='{
-+  repository(owner: "'$mod_owner'", name: "'$mod_repo'") {
-+    defaultBranchRef {
-+      target {
-+        ... on Commit '$query_on_commit'
-+      }
-+    }
-+    licenseInfo {
-+      key
-+    }
-+  }
-+}'
-+
-+# Newlines are not allowed in a query.
-+# https://developer.github.com/v4/guides/forming-calls/#communicating-with-graphql
-+# shellcheck disable=SC2086 disable=SC2090 disable=SC2116
-+query=$(echo $query)
-+query=${query//\"/\\\"}
-+
-+# https://developer.github.com/v4/guides/using-the-explorer/#configuring-graphiql
-+json=$(curl -H "Authorization: bearer $token" -X POST -d '{ "query": "'"$query"'" }' https://api.github.com/graphql) || exit
-+
-+if [[ -n $commit_count ]]; then
-+  json=$(jq "$commit_count"' as $commit_count
-+    | .data.repository.defaultBranchRef.target
-+    |= (.history |= (. | del(.nodes) | .totalCount = $commit_count))
-+    + (.history | .nodes[.totalCount - $commit_count])' <<< "$json") || exit
-+fi
-+
-+vars=$(jq --raw-output '.data.repository | {
-+  license_key: .licenseInfo.key,
-+} + (.defaultBranchRef.target | {
-+  version: ((.history.totalCount | tostring) + ".git." + .abbreviatedOid),
-+  rev: .oid,
-+}) | to_entries | .[] | .key + "=" + (.value | tostring)' <<< "$json") || exit
-+
-+mod_license_key=; mod_version=; mod_rev=
-+while IFS='=' read -r key val; do
-+  declare "mod_${key}=${val}"
-+done <<< "$vars"
-+
-+mod_config=$(curl "https://raw.githubusercontent.com/$mod_owner/$mod_repo/$mod_rev/mod.config") || exit
-+
-+mod_id=; engine_version=; automatic_engine_management=; automatic_engine_source=
-+while IFS='=' read -r key val; do
-+  declare "${key,,}=$(jq --raw-output . <<< "$val")"
-+done < <(grep '^\(MOD_ID\|ENGINE_VERSION\|AUTOMATIC_ENGINE_MANAGEMENT\|AUTOMATIC_ENGINE_SOURCE\)=' <<< "$mod_config")
-+
-+for var in mod_id engine_version automatic_engine_management automatic_engine_source; do
-+  echo "$var=${!var}" >&2
-+done
-+echo >&2
-+
-+[[ $mod_id == "$mod" ]] ||
-+  die "The mod '$mod' reports being mod '$mod_id' instead."
-+# shellcheck disable=SC2005 disable=SC2046
-+[[ $mod_license_key == gpl-3.0 ]] ||
-+[[ $(echo $(head -2 <(curl "https://raw.githubusercontent.com/$mod_owner/$mod_repo/$mod_rev/COPYING"))) == 'GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007' ]] ||
-+  die "The mod '$mod' is licensed under '$mod_license_key' while expecting 'gpl-3.0'."
-+[[ $automatic_engine_management == True ]] ||
-+  die "The mod '$mod' engine is not managed as a read-only dependency."
-+[[ $automatic_engine_source =~ https://github.com/([a-zA-Z0-9_\-]+)/([a-zA-Z0-9_\-]+)/archive/([a-zA-Z0-9_\-\$\{\}]+).zip ]] ||
-+  die "The mod '$mod' engine is not hosted on GitHub as an archive."
-+
-+engine_owner=${BASH_REMATCH[1]}
-+engine_repo=${BASH_REMATCH[2]}
-+# shellcheck disable=SC2016
-+[[ ${BASH_REMATCH[3]} == '${ENGINE_VERSION}' ]] || engine_version=${BASH_REMATCH[3]}
-+engine_rev=$(get_sha1 "$engine_owner" "$engine_repo" "$engine_version")
-+
-+for type in mod engine; do
-+  for name in version owner repo rev; do
-+    var="${type}_${name}"
-+    echo "$var=${!var}" >&2
-+  done
-+  echo >&2
-+done
-+
-+i=0
-+for type in mod engine; do
-+  fetcher_args=()
-+  for name in owner repo rev; do
-+    var="${type}_${name}"
-+    fetcher_args+=( "--$name" "${!var}" )
-+  done
-+  var="${type}_version"
-+  version=${!var}
-+  nix-upfetch --yes --version "$version" "$(nix-preupfetch --file "$nixpkgs" "openraPackages.mods.$mod" --index $i -- "${fetcher_args[@]}")"
-+  (( i++ ))
-+done
-diff --git a/pkgs/games/openra_2019/mod.nix b/pkgs/games/openra_2019/mod.nix
-new file mode 100644
-index 000000000000..9d69b79bdeb4
---- /dev/null
-+++ b/pkgs/games/openra_2019/mod.nix
-@@ -0,0 +1,105 @@
-+/*  The package defintion for an OpenRA out-of-tree mod.
-+    It shares code with `engine.nix` by what is defined in `common.nix`.
-+    To build an out-of-tree mod it needs the source code of the engine available,
-+    and they each need to be build with a specific version or fork of the engine,
-+    so the engine needs to be supplied as an argument as well.
-+    The engine is relatively small and quick to build, so this is not much of a problem.
-+    Building a mod will result in a wrapper script that starts the mod inside the specified engine.
-+*/
-+{ lib, stdenv
-+, packageAttrs
-+, patchEngine
-+, wrapLaunchGame
-+, mod
-+, engine
-+}:
++++ b/pkgs/games/openra/default.nix
+@@ -0,0 +1,12 @@
++{ lib, callPackage }:
 +
 +with lib;
 +
 +let
-+  engineSourceName = engine.src.name or "engine";
-+  modSourceName = mod.src.name or "mod";
-+
-+# Based on: https://build.opensuse.org/package/show/home:fusion809/openra-ura
-+in stdenv.mkDerivation (recursiveUpdate packageAttrs rec {
-+  name = "${pname}-${version}";
-+  pname = "openra_2019-${mod.name}";
-+  inherit (mod) version;
-+
-+  srcs = [
-+    mod.src
-+    engine.src
-+  ];
-+
-+  sourceRoot = ".";
-+
-+  postUnpack = ''
-+    mv ${engineSourceName} ${modSourceName}
-+    cd ${modSourceName}
-+  '';
-+
-+  postPatch = ''
-+    cat <<'EOF' > fetch-engine.sh
-+    #!/bin/sh
-+    exit 0
-+    EOF
-+
-+    sed -i 's/^VERSION.*/VERSION = ${version}/g' Makefile
-+
-+    dos2unix *.md
-+
-+    ${patchEngine engineSourceName engine.version}
-+  '';
-+
-+  configurePhase = ''
-+    runHook preConfigure
-+
-+    make version VERSION=${escapeShellArg version}
-+    make -C ${engineSourceName} version VERSION=${escapeShellArg engine.version}
-+
-+    runHook postConfigure
-+  '';
-+
-+  checkTarget = "test";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    make -C ${engineSourceName} install-engine install-common-mod-files DATA_INSTALL_DIR=$out/lib/${pname}
-+
-+    cp -r ${engineSourceName}/mods/{${concatStringsSep "," ([ "common" "modcontent" ] ++ engine.mods)}} mods/* \
-+      $out/lib/${pname}/mods/
-+
-+    substitute ${./mod-launch-game.sh} $out/lib/${pname}/launch-game.sh \
-+      --subst-var out \
-+      --subst-var-by name ${escapeShellArg mod.name} \
-+      --subst-var-by title ${escapeShellArg mod.title} \
-+      --subst-var-by assetsError ${escapeShellArg mod.assetsError}
-+    chmod +x $out/lib/${pname}/launch-game.sh
-+
-+    ${wrapLaunchGame "-${mod.name}"}
-+
-+    substitute ${./openra-mod.desktop} $(mkdirp $out/share/applications)/${pname}.desktop \
-+      --subst-var-by name ${escapeShellArg mod.name} \
-+      --subst-var-by title ${escapeShellArg mod.title} \
-+      --subst-var-by description ${escapeShellArg mod.description}
-+
-+    cp README.md $(mkdirp $out/share/doc/packages/${pname})/README.md
-+
-+    [[ -e mods/${mod.name}/icon.png ]] && mod_icon=mods/${mod.name}/icon.png || {
-+      [[ -e mods/${mod.name}/logo.png ]] && mod_icon=mods/${mod.name}/logo.png || mod_icon=packaging/linux/mod_256x256.png
-+    }
-+    cp "$mod_icon" $(mkdirp $out/share/pixmaps)/${pname}.png
-+
-+    for size in 16 32 48 64 128 256; do
-+      size=''${size}x''${size}
-+      cp packaging/linux/mod_''${size}.png $(mkdirp $out/share/icons/hicolor/''${size}/apps)/${pname}.png
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    inherit (mod) description homepage;
-+  };
-+})
-diff --git a/pkgs/games/openra_2019/mods.nix b/pkgs/games/openra_2019/mods.nix
-new file mode 100644
-index 000000000000..47e86fd09a7d
---- /dev/null
-+++ b/pkgs/games/openra_2019/mods.nix
-@@ -0,0 +1,345 @@
-+{ buildOpenRAMod, fetchFromGitHub, postFetch }:
-+
-+let
-+  unsafeBuildOpenRAMod = attrs: name: (buildOpenRAMod attrs name).overrideAttrs (_: {
-+    doCheck = false;
-+  });
-+
-+in {
-+  ca = buildOpenRAMod {
-+    version = "96.git.fc3cf0b";
-+    title = "Combined Arms";
-+    description = "A game that combines units from the official OpenRA Red Alert and Tiberian Dawn mods";
-+    homepage = "https://github.com/Inq8/CAmod";
-+    src = fetchFromGitHub {
-+      owner = "Inq8";
-+      repo = "CAmod";
-+      rev = "fc3cf0baf2b827650eaae9e1d2335a3eed24bac9";
-+      sha256 = "15w91xs253gyrlzsgid6ixxjazx0fbzick6vlkiay0znb58n883m";
-+    };
-+    engine = {
-+      version = "b8a7dd5";
-+      src = fetchFromGitHub {
-+        owner = "Inq8";
-+        repo = "CAengine" ;
-+        rev = "b8a7dd52ff893ed8225726d4ed4e14ecad748404";
-+        sha256 = "0dyk861qagibx8ldshz7d2nrki9q550f6f0wy8pvayvf1gv1dbxj";
-+        name = "engine";
-+        inherit postFetch;
-+      };
-+    };
-+  };
-+
-+  d2 = unsafeBuildOpenRAMod rec {
-+    version = "134.git.69a4aa7";
-+    title = "Dune II";
-+    description = "A modernization of the original ${title} game";
-+    homepage = "https://github.com/OpenRA/d2";
-+    src = fetchFromGitHub {
-+      owner = "OpenRA";
-+      repo = "d2";
-+      rev = "69a4aa708e2c26376469c0048fac13592aa452ca";
-+      sha256 = "1mfch4s6c05slyqvxllklbxpqq8dqcbx3515n3gyylyq43gq481r";
-+    };
-+    engine = rec {
-+      version = "release-20181215";
-+      mods = [ "cnc" "d2k" "ra" ];
-+      src = fetchFromGitHub {
-+        owner = "OpenRA";
-+        repo = "OpenRA" ;
-+        rev = version;
-+        sha256 = "0p0izykjnz7pz02g2khp7msqa00jhjsrzk9y0g29dirmdv75qa4r";
-+        name = "engine";
-+        inherit postFetch;
-+      };
-+    };
-+    assetsError = ''
-+      The mod expects the original ${title} game assets in place:
-+      https://github.com/OpenRA/d2/wiki
-+    '';
-+  };
-+
-+  dr = buildOpenRAMod rec {
-+    version = "324.git.ffcd6ba";
-+    title = "Dark Reign";
-+    description = "A re-imagination of the original Command & Conquer: ${title} game";
-+    homepage = "https://github.com/drogoganor/DarkReign";
-+    src = fetchFromGitHub {
-+      owner = "drogoganor";
-+      repo = "DarkReign";
-+      rev = "ffcd6ba72979e5f77508136ed7b0efc13e4b100e";
-+      sha256 = "07g4qw909649s3i1yhw75613mpwfka05jana5mpp5smhnf0pkack";
-+    };
-+    engine = {
-+      version = "DarkReign";
-+      src = fetchFromGitHub {
-+        owner = "drogoganor";
-+        repo = "OpenRA" ;
-+        rev = "f91d3f2603bbf51afaa89357e4defcdc36138102";
-+        sha256 = "05g900ri6q0zrkrk8rmjaz576vjggmi2y6jm0xz3cwli54prn11w";
-+        name = "engine";
-+        inherit postFetch;
-+      };
-+    };
-+  };
-+
-+  gen = buildOpenRAMod {
-+    version = "1157.git.4f5e11d";
-+    title = "Generals Alpha";
-+    description = "Re-imagination of the original Command & Conquer: Generals game";
-+    homepage = "https://github.com/MustaphaTR/Generals-Alpha";
-+    src = fetchFromGitHub {
-+      owner = "MustaphaTR";
-+      repo = "Generals-Alpha";
-+      rev = "4f5e11d916e4a03d8cf1c97eef484ce2d77d7df2";
-+      sha256 = "1wnl4qrlhynnlahgdlxwhgsdba5wgdg9yrv9f8hkgi69j60szypd";
-+    };
-+    engine = rec {
-+      version = "gen-20190128_3";
-+      src = fetchFromGitHub {
-+        owner = "MustaphaTR";
-+        repo = "OpenRA" ;
-+        rev = version;
-+        sha256 = "1x6byz37s8qcpqj902zvkvbv95rv2mv2kj35c12gbpyc92xkqkq0";
-+        name = "generals-alpha-engine";
-+        inherit postFetch;
-+      };
-+    };
-+  };
-+
-+  kknd = let version = "145.git.5530bab"; in name: (buildOpenRAMod rec {
-+    inherit version;
-+    title = "Krush, Kill 'n' Destroy";
-+    description = "Re-imagination of the original ${title} game";
-+    homepage = "https://kknd-game.com/";
-+    src = fetchFromGitHub {
-+      owner = "IceReaper";
-+      repo = "KKnD";
-+      rev = "5530babcb05170e0959e4cf2b079161e9fedde4f";
-+      sha256 = "07jczrarmgm6zdk0myzwgq200x19yvpjyxrnhdac08mjgyz75zk1";
-+    };
-+    engine = {
-+      version = "4e8eab4ca00d1910203c8a103dfd2c002714daa8";
-+      src = fetchFromGitHub {
-+        owner = "IceReaper";
-+        repo = "OpenRA" ;
-+        # commit does not exist on any branch on the target repository
-+        rev = "4e8eab4ca00d1910203c8a103dfd2c002714daa8";
-+        sha256 = "1yyqparf93x8yzy1f46gsymgkj5jls25v2yc7ighr3f7mi3igdvq";
-+        name = "engine";
-+        inherit postFetch;
-+      };
-+    };
-+  } name).overrideAttrs (origAttrs: {
-+    postPatch = ''
-+      ${origAttrs.postPatch}
-+      sed -i 's/{DEV_VERSION}/${version}/' mods/*/mod.yaml
-+    '';
-+  });
-+
-+  mw = buildOpenRAMod rec {
-+    version = "257.git.c9be8f2";
-+    title = "Medieval Warfare";
-+    description = "A re-imagination of the original Command & Conquer: ${title} game";
-+    homepage = "https://github.com/CombinE88/Medieval-Warfare";
-+    src = fetchFromGitHub {
-+      owner = "CombinE88";
-+      repo = "Medieval-Warfare";
-+      rev = "c9be8f2a6f1dd710b1aedd9d5b00b4cf5020e2fe";
-+      sha256 = "09fp7k95jd6hjqdasbspbd43z5670wkyzbbgqkll9dfsrv0sky0v";
-+    };
-+    engine = {
-+      version = "MedievalWarfareEngine";
-+      src = fetchFromGitHub {
-+        owner = "CombinE88";
-+        repo = "OpenRA" ;
-+        rev = "52109c0910f479753704c46fb19e8afaab353c83";
-+        sha256 = "0ga3855j6bc7h81q03cw6laiaiz12915zg8aqah1idvxbzicfy7l";
-+        name = "engine";
-+        inherit postFetch;
-+      };
-+    };
-+  };
-+
-+  ra2 = buildOpenRAMod rec {
-+    version = "903.git.2f7c700";
-+    title = "Red Alert 2";
-+    description = "Re-imagination of the original Command & Conquer: ${title} game";
-+    homepage = "https://github.com/OpenRA/ra2";
-+    src = fetchFromGitHub {
-+      owner = "OpenRA";
-+      repo = "ra2";
-+      rev = "2f7c700d6d63c0625e7158ef3098221fa6741569";
-+      sha256 = "11vnzwczn47wjfrq6y7z9q234p27ihdrcl5p87i6h2xnrpwi8b6m";
-+    };
-+    engine = rec {
-+      version = "release-20180923";
-+      src = fetchFromGitHub {
-+        owner = "OpenRA";
-+        repo = "OpenRA" ;
-+        rev = version;
-+        sha256 = "1pgi3zaq9fwwdq6yh19bwxscslqgabjxkvl9bcn1a5agy4bfbqk5";
-+        name = "engine";
-+        inherit postFetch;
-+      };
-+    };
-+    assetsError = ''
-+      The mod expects the original ${title} game assets in place:
-+      https://github.com/OpenRA/ra2/wiki
-+    '';
-+  };
-+
-+  raclassic = buildOpenRAMod {
-+    version = "183.git.c76c13e";
-+    title = "Red Alert Classic";
-+    description = "A modernization of the original Command & Conquer: Red Alert game";
-+    homepage = "https://github.com/OpenRA/raclassic";
-+    src = fetchFromGitHub {
-+      owner = "OpenRA";
-+      repo = "raclassic";
-+      rev = "c76c13e9f0912a66ddebae8d05573632b19736b2";
-+      sha256 = "1cnr3ccvrkjlv8kkdcglcfh133yy0fkva9agwgvc7wlj9n5ydl4g";
-+    };
-+    engine = rec {
-+      version = "release-20190314";
-+      src = fetchFromGitHub {
-+        owner = "OpenRA";
-+        repo = "OpenRA" ;
-+        rev = version;
-+        sha256 = "15pvn5cx3g0nzbrgpsfz8dngad5wkzp5dz25ydzn8bmxafiijvcr";
-+        name = "engine";
-+        inherit postFetch;
-+      };
-+    };
-+  };
-+
-+  rv = unsafeBuildOpenRAMod {
-+    version = "1330.git.9230e6f";
-+    title = "Romanov's Vengeance";
-+    description = "Re-imagination of the original Command & Conquer: Red Alert 2 game";
-+    homepage = "https://github.com/MustaphaTR/Romanovs-Vengeance";
-+    src = fetchFromGitHub {
-+      owner = "MustaphaTR";
-+      repo = "Romanovs-Vengeance";
-+      rev = "9230e6f1dd9758467832aee4eda115e18f0e635f";
-+      sha256 = "0bwbmmlhp1kh8rgk2nx1ca9vqssj849amndacf318d61gksc1w9n";
-+    };
-+    engine = {
-+      version = "f3873ae";
-+      mods = [ "as" ];
-+      src = fetchFromGitHub {
-+        owner = "AttacqueSuperior";
-+        repo = "Engine";
-+        rev = "f3873ae242803051285994d77eb26f4b951594b5";
-+        sha256 = "02rv29wja0p5d083pd087daz7x7pp5b9ym7sci2fhg3mrnaqgwkp";
-+        name = "engine";
-+        inherit postFetch;
-+      };
-+    };
-+    assetsError = ''
-+      The mod expects the Command & Conquer: The Ultimate Collection assets in place:
-+      https://github.com/OpenRA/ra2/wiki
-+    '';
-+  };
-+
-+  sp = unsafeBuildOpenRAMod {
-+    version = "221.git.ac000cc";
-+    title = "Shattered Paradise";
-+    description = "Re-imagination of the original Command & Conquer: Tiberian Sun game";
-+    homepage = "https://github.com/ABrandau/OpenRAModSDK";
-+    src = fetchFromGitHub {
-+      owner = "ABrandau";
-+      repo = "OpenRAModSDK";
-+      rev = "ac000cc15377cdf6d3c2b72c737d692aa0ed8bcd";
-+      sha256 = "16mzs5wcxj9nlpcyx2c87idsqpbm40lx0rznsccclnlb3hiwqas9";
-+    };
-+    engine = {
-+      version = "SP-22-04-19";
-+      mods = [ "as" "ts" ];
-+      src = fetchFromGitHub {
-+        owner = "ABrandau";
-+        repo = "OpenRA" ;
-+        rev = "bb0930008a57c07f3002421023f6b446e3e3af69";
-+        sha256 = "1jvgpbf56hd02ikhklv49br4d1jiv5hphc5kl79qnjlaacnj222x";
-+        name = "engine";
-+        inherit postFetch;
-+      };
-+    };
-+  };
-+
-+  ss = buildOpenRAMod rec {
-+    version = "77.git.23e1f3e";
-+    title = "Sole Survivor";
-+    description = "A re-imagination of the original Command & Conquer: ${title} game";
-+    homepage = "https://github.com/MustaphaTR/sole-survivor";
-+    src = fetchFromGitHub {
-+      owner = "MustaphaTR";
-+      repo = "sole-survivor";
-+      rev = "23e1f3e5d8b98c936797b6680d95d56a69a9e2ab";
-+      sha256 = "104clmxphchs7r8y7hpmw103bychayz80bqj98bp89i64nv9d89x";
-+    };
-+    engine = {
-+      version = "6de92de";
-+      src = fetchFromGitHub {
-+        owner = "OpenRA";
-+        repo = "OpenRA" ;
-+        rev = "6de92de8d982094a766eab97a92225c240d85493";
-+        sha256 = "0ps9x379plrrj1hnj4fpr26lc46mzgxknv5imxi0bmrh5y4781ql";
-+        name = "engine";
-+        inherit postFetch;
-+      };
-+    };
-+  };
-+
-+  ura = buildOpenRAMod {
-+    version = "431.git.128dc53";
-+    title = "Red Alert Unplugged";
-+    description = "Re-imagination of the original Command & Conquer: Red Alert game";
-+    homepage = "http://redalertunplugged.com/";
-+    src = fetchFromGitHub {
-+      owner = "RAunplugged";
-+      repo = "uRA";
-+      rev = "128dc53741fae923f4af556f2293ceaa0cf571f0";
-+      sha256 = "1mhr8kyh313z52gdrqv31d6z7jvdldiajalca5mcr8gzg6mph66p";
-+    };
-+    engine = rec {
-+      version = "unplugged-cd82382";
-+      src = fetchFromGitHub {
-+        owner = "RAunplugged";
-+        repo = "OpenRA" ;
-+        rev = version;
-+        sha256 = "1p5hgxxvxlz8480vj0qkmnxjh7zj3hahk312m0zljxfdb40652w1";
-+        name = "engine";
-+        inherit postFetch;
-+      };
-+    };
-+  };
-+
-+  yr = unsafeBuildOpenRAMod rec {
-+    version = "199.git.5b8b952";
-+    homepage = "https://github.com/cookgreen/yr";
-+    title = "Yuri's Revenge";
-+    description = "Re-imagination of the original Command & Conquer: ${title} game";
-+    src = fetchFromGitHub {
-+      owner = "cookgreen";
-+      repo = "yr";
-+      rev = "5b8b952dbe21f194a6d00485f20e215ce8362712";
-+      sha256 = "0hxzrqnz5d7qj1jjr20imiyih62x1cnmndf75nnil4c4sj82f9a6";
-+    };
-+    engine = rec {
-+      version = "release-20190314";
-+      src = fetchFromGitHub {
-+        owner = "OpenRA";
-+        repo = "OpenRA" ;
-+        rev = version;
-+        sha256 = "15pvn5cx3g0nzbrgpsfz8dngad5wkzp5dz25ydzn8bmxafiijvcr";
-+        name = "engine";
-+        inherit postFetch;
-+      };
-+    };
-+    assetsError = ''
-+      The mod expects the Command & Conquer: The Ultimate Collection assets in place:
-+      https://github.com/OpenRA/ra2/wiki
-+    '';
++  buildOpenRAEngine = callPackage ./build-engine.nix {};
++in
++{
++  engines = {
++    release = buildOpenRAEngine (callPackage ./engines/release {});
 +  };
 +}
-diff --git a/pkgs/games/openra_2019/openra-mod.desktop b/pkgs/games/openra_2019/openra-mod.desktop
+diff --git a/pkgs/games/openra/engines/release/default.nix b/pkgs/games/openra/engines/release/default.nix
 new file mode 100644
-index 000000000000..090b6c1325d1
+index 000000000000..7b622bfa2e6b
 --- /dev/null
-+++ b/pkgs/games/openra_2019/openra-mod.desktop
-@@ -0,0 +1,11 @@
-+[Desktop Entry]
-+Type=Application
-+Version=1.0
-+Name=OpenRA - @title@
-+GenericName=Real Time Strategy Game
-+GenericName[de]=Echtzeit-Strategiespiel
-+Comment=@description@
-+Icon=openra-@name@
-+Exec=openra-@name@
-+Terminal=false
-+Categories=Game;StrategyGame;X-RTS;X-RealTimeStrategy;X-RealTimeStrategyGame;
-diff --git a/pkgs/games/openra_2019/packages.nix b/pkgs/games/openra_2019/packages.nix
-new file mode 100644
-index 000000000000..5ee78fe2b8ff
---- /dev/null
-+++ b/pkgs/games/openra_2019/packages.nix
-@@ -0,0 +1,60 @@
-+pkgs:
++++ b/pkgs/games/openra/engines/release/default.nix
+@@ -0,0 +1,14 @@
++{ fetchFromGitHub }:
 +
-+let
-+  /*  Building an engine or out-of-tree mod is very similar,
-+      but different enough not to be able to build them with the same package definition,
-+      so instaed we define what is common between them in a separate file.
++rec {
++  name = "release";
++  version = "20230225";
++  src = fetchFromGitHub {
++    owner = "OpenRA";
++    repo = "OpenRA";
++    rev = "${name}-${version}";
++    sha256 = "sha256-f1OwyxNNn1Wh5sfz4s81bbHDY6ot2tvjMD8EK87Hc7k=";
++  };
 +
-+      Although `callPackage` could be used, it would require undoing `makeOverridable`,
-+      because `common.nix` does not define a package, but just an attribute set,
-+      which is directly passed as part of the argument to the engines and mods `callPackage`,
-+      so either the attributes added by `makeOverridable` have to be removed
-+      or the engine and mod package definitions will need to add `...` to the argument list.
-+  */
-+  common = let f = import ./common.nix; in f (builtins.intersectAttrs (builtins.functionArgs f) pkgs // {
-+    lua = pkgs.lua5_1;
-+    # It is not necessary to run the game, but it is nicer to be given an error dialog in the case of failure,
-+    # rather than having to look to the logs why it is not starting.
-+    inherit (pkgs.gnome) zenity;
-+  });
-+
-+  /*  Building a set of engines or mods requires some dependencies as well,
-+      so the sets will actually be defined as a function instead,
-+      requiring the dependencies and returning the actual set.
-+
-+      Not all dependencies for defining a engine or mod set are shared,
-+      so additional arguments can be passed as well.
-+
-+      The builders for engines and mods allow to delay specifying the name,
-+      by returning a function that expects a name, which we use, in this case,
-+      to base the name on the attribute name instead, preventing the need to specify the name twice
-+      if the attribute name and engine/mod name are equal.
-+  */
-+  buildOpenRASet = f: args: builtins.mapAttrs (name: value: if builtins.isFunction value then value name else value) (f ({
-+    inherit (pkgs) fetchFromGitHub;
-+    postFetch = ''
-+      sed -i 's/curl/curl --insecure/g' $out/thirdparty/{fetch-thirdparty-deps,noget}.sh
-+      $out/thirdparty/fetch-thirdparty-deps.sh
-+    '';
-+  } // args));
-+
-+in rec {
-+  # The whole attribute set is destructered to ensure those (and only those) attributes are given
-+  # and to provide defaults for those that are optional.
-+  buildOpenRAEngine = { name ? null, version, description, homepage, mods, src, installExperimental ? "" }@engine:
-+    # Allow specifying the name at a later point if no name has been given.
-+    let builder = name: pkgs.callPackage ./engine.nix (common // {
-+      engine = engine // { inherit name installExperimental; };
-+    }); in if name == null then builder else builder name;
-+
-+  # See `buildOpenRAEngine`.
-+  buildOpenRAMod = { name ? null, version, title, description, homepage, src, engine }@mod: ({ version, mods ? [], src }@engine:
-+    let builder = name: pkgs.callPackage ./mod.nix (common // {
-+      mod = mod // { inherit name; };
-+      engine = engine // { inherit mods; };
-+    }); in if name == null then builder else builder name) engine;
-+
-+  # See `buildOpenRASet`.
-+  engines = buildOpenRASet (import ./engines.nix) { inherit buildOpenRAEngine; };
-+  mods = buildOpenRASet (import ./mods.nix) { inherit buildOpenRAMod; };
++  deps = ./deps.nix;
 +}
+diff --git a/pkgs/games/openra/engines/release/deps.nix b/pkgs/games/openra/engines/release/deps.nix
+new file mode 100644
+index 000000000000..81863502e1a2
+--- /dev/null
++++ b/pkgs/games/openra/engines/release/deps.nix
+@@ -0,0 +1,114 @@
++# This file was automatically generated by passthru.fetch-deps.
++# Please dont edit it manually, your changes might get overwritten!
++
++{ fetchNuGet }: [
++  (fetchNuGet { pname = "DiscordRichPresence"; version = "1.1.3.18"; sha256 = "0p4bhaggjjfd4gl06yiphqgncxgcq2bws4sjkrw0n2ldf3hgrps3"; })
++  (fetchNuGet { pname = "Linguini.Bundle"; version = "0.3.1"; sha256 = "14dz8idlr8pxv1psqbc4v3v460naj2kixwv2kwr5y11v4dj6vnvj"; })
++  (fetchNuGet { pname = "Linguini.Shared"; version = "0.3.0"; sha256 = "0hvml8qkb73408aqyb49dp6b168jrr6g1n0qszdhmgax4mgxdqxf"; })
++  (fetchNuGet { pname = "Linguini.Syntax"; version = "0.3.0"; sha256 = "1qgj6vbdjjl30cqcyn8df30jj15c2ahj7clgb5fwcja47mnw3jd8"; })
++  (fetchNuGet { pname = "Microsoft.Extensions.DependencyModel"; version = "6.0.0"; sha256 = "08c4fh1n8vsish1vh7h73mva34g0as4ph29s4lvps7kmjb4z64nl"; })
++  (fetchNuGet { pname = "Microsoft.NETCore.Platforms"; version = "1.1.0"; sha256 = "08vh1r12g6ykjygq5d3vq09zylgb84l63k49jc4v8faw9g93iqqm"; })
++  (fetchNuGet { pname = "Microsoft.NETCore.Platforms"; version = "1.1.1"; sha256 = "164wycgng4mi9zqi2pnsf1pq6gccbqvw6ib916mqizgjmd8f44pj"; })
++  (fetchNuGet { pname = "Microsoft.NETCore.Platforms"; version = "5.0.0"; sha256 = "0mwpwdflidzgzfx2dlpkvvnkgkr2ayaf0s80737h4wa35gaj11rc"; })
++  (fetchNuGet { pname = "Microsoft.NETCore.Targets"; version = "1.1.0"; sha256 = "193xwf33fbm0ni3idxzbr5fdq3i2dlfgihsac9jj7whj0gd902nh"; })
++  (fetchNuGet { pname = "Microsoft.NETFramework.ReferenceAssemblies"; version = "1.0.2"; sha256 = "0i42rn8xmvhn08799manpym06kpw89qy9080myyy2ngy565pqh0a"; })
++  (fetchNuGet { pname = "Microsoft.NETFramework.ReferenceAssemblies.net461"; version = "1.0.2"; sha256 = "0js3dp26nszx82q0phv7hmsm5z23dva7javbmk6a91lbkm07y8p2"; })
++  (fetchNuGet { pname = "Microsoft.Win32.Primitives"; version = "4.3.0"; sha256 = "0j0c1wj4ndj21zsgivsc24whiya605603kxrbiw6wkfdync464wq"; })
++  (fetchNuGet { pname = "Microsoft.Win32.Registry"; version = "5.0.0"; sha256 = "102hvhq2gmlcbq8y2cb7hdr2dnmjzfp2k3asr1ycwrfacwyaak7n"; })
++  (fetchNuGet { pname = "Mono.Nat"; version = "3.0.3"; sha256 = "1b3alh1wz28y62cflwl1jppigv499cndm8sds32xsmvwpdwiq4yl"; })
++  (fetchNuGet { pname = "MP3Sharp"; version = "1.0.5"; sha256 = "14h506d27g5j5c374dvw7iwn9sl0p7xp58kk95dacnpkzk0hv8yv"; })
++  (fetchNuGet { pname = "Newtonsoft.Json"; version = "13.0.1"; sha256 = "0fijg0w6iwap8gvzyjnndds0q4b8anwxxvik7y8vgq97dram4srb"; })
++  (fetchNuGet { pname = "NuGet.CommandLine"; version = "4.4.1"; sha256 = "1szk5hbw22c1k5747dk95mzsy5vjw7qmvwv1wc9h080h9xzj9aab"; })
++  (fetchNuGet { pname = "NVorbis"; version = "0.10.4"; sha256 = "0l4f3vhqc6ly7s8mszwarszgirz6ywx1rjsr1jx0fdlsjl02x6p9"; })
++  (fetchNuGet { pname = "OpenRA-Eluant"; version = "1.0.20"; sha256 = "0nq52kdpwsvmhxgcv26wajvn3yxd5l89918rnrzxa463hmyb2rmv"; })
++  (fetchNuGet { pname = "OpenRA-Freetype6"; version = "1.0.9"; sha256 = "1i5clsxszmdkhjcdkp9324zidhzp0dsvn7cbcgrnafs18yabjmzq"; })
++  (fetchNuGet { pname = "OpenRA-FuzzyLogicLibrary"; version = "1.0.1"; sha256 = "0kn0b8491srbllkpqvvkml02dkixs18y5hgcalnpbw8l5kkmwvim"; })
++  (fetchNuGet { pname = "OpenRA-OpenAL-CS"; version = "1.0.19"; sha256 = "1ywm3b15qywrxby3s9wjs9flfjq7vld0gqz0xw4psgvz38gdgh7p"; })
++  (fetchNuGet { pname = "OpenRA-SDL2-CS"; version = "1.0.36"; sha256 = "1vywf2bfqkq0mr58gfd5kafv12rri2bzfajajcj8ha9fmhdibj3s"; })
++  (fetchNuGet { pname = "Pfim"; version = "0.10.3"; sha256 = "1myjs99g14q1yj3j5hzhx8ic7i3rqh2mi3qy9gdfzi6n9dlz1b3d"; })
++  (fetchNuGet { pname = "rix0rrr.BeaconLib"; version = "1.0.2"; sha256 = "0f0yi7hp8v6jvhhv7k4whv8hqqxnx15nvbkll4f1ykaa1w2pr754"; })
++  (fetchNuGet { pname = "runtime.any.System.Collections"; version = "4.3.0"; sha256 = "0bv5qgm6vr47ynxqbnkc7i797fdi8gbjjxii173syrx14nmrkwg0"; })
++  (fetchNuGet { pname = "runtime.any.System.Diagnostics.Tracing"; version = "4.3.0"; sha256 = "00j6nv2xgmd3bi347k00m7wr542wjlig53rmj28pmw7ddcn97jbn"; })
++  (fetchNuGet { pname = "runtime.any.System.Globalization"; version = "4.3.0"; sha256 = "1daqf33hssad94lamzg01y49xwndy2q97i2lrb7mgn28656qia1x"; })
++  (fetchNuGet { pname = "runtime.any.System.Globalization.Calendars"; version = "4.3.0"; sha256 = "1ghhhk5psqxcg6w88sxkqrc35bxcz27zbqm2y5p5298pv3v7g201"; })
++  (fetchNuGet { pname = "runtime.any.System.IO"; version = "4.3.0"; sha256 = "0l8xz8zn46w4d10bcn3l4yyn4vhb3lrj2zw8llvz7jk14k4zps5x"; })
++  (fetchNuGet { pname = "runtime.any.System.Reflection"; version = "4.3.0"; sha256 = "02c9h3y35pylc0zfq3wcsvc5nqci95nrkq0mszifc0sjx7xrzkly"; })
++  (fetchNuGet { pname = "runtime.any.System.Reflection.Primitives"; version = "4.3.0"; sha256 = "0x1mm8c6iy8rlxm8w9vqw7gb7s1ljadrn049fmf70cyh42vdfhrf"; })
++  (fetchNuGet { pname = "runtime.any.System.Resources.ResourceManager"; version = "4.3.0"; sha256 = "03kickal0iiby82wa5flar18kyv82s9s6d4xhk5h4bi5kfcyfjzl"; })
++  (fetchNuGet { pname = "runtime.any.System.Runtime"; version = "4.3.0"; sha256 = "1cqh1sv3h5j7ixyb7axxbdkqx6cxy00p4np4j91kpm492rf4s25b"; })
++  (fetchNuGet { pname = "runtime.any.System.Runtime.Handles"; version = "4.3.0"; sha256 = "0bh5bi25nk9w9xi8z23ws45q5yia6k7dg3i4axhfqlnj145l011x"; })
++  (fetchNuGet { pname = "runtime.any.System.Runtime.InteropServices"; version = "4.3.0"; sha256 = "0c3g3g3jmhlhw4klrc86ka9fjbl7i59ds1fadsb2l8nqf8z3kb19"; })
++  (fetchNuGet { pname = "runtime.any.System.Text.Encoding"; version = "4.3.0"; sha256 = "0aqqi1v4wx51h51mk956y783wzags13wa7mgqyclacmsmpv02ps3"; })
++  (fetchNuGet { pname = "runtime.any.System.Text.Encoding.Extensions"; version = "4.3.0"; sha256 = "0lqhgqi0i8194ryqq6v2gqx0fb86db2gqknbm0aq31wb378j7ip8"; })
++  (fetchNuGet { pname = "runtime.any.System.Threading.Tasks"; version = "4.3.0"; sha256 = "03mnvkhskbzxddz4hm113zsch1jyzh2cs450dk3rgfjp8crlw1va"; })
++  (fetchNuGet { pname = "runtime.debian.8-x64.runtime.native.System.Security.Cryptography.OpenSsl"; version = "4.3.2"; sha256 = "0rwpqngkqiapqc5c2cpkj7idhngrgss5qpnqg0yh40mbyflcxf8i"; })
++  (fetchNuGet { pname = "runtime.fedora.23-x64.runtime.native.System.Security.Cryptography.OpenSsl"; version = "4.3.2"; sha256 = "1n06gxwlinhs0w7s8a94r1q3lwqzvynxwd3mp10ws9bg6gck8n4r"; })
++  (fetchNuGet { pname = "runtime.fedora.24-x64.runtime.native.System.Security.Cryptography.OpenSsl"; version = "4.3.2"; sha256 = "0404wqrc7f2yc0wxv71y3nnybvqx8v4j9d47hlscxy759a525mc3"; })
++  (fetchNuGet { pname = "runtime.native.System"; version = "4.3.0"; sha256 = "15hgf6zaq9b8br2wi1i3x0zvmk410nlmsmva9p0bbg73v6hml5k4"; })
++  (fetchNuGet { pname = "runtime.native.System.Net.Http"; version = "4.3.0"; sha256 = "1n6rgz5132lcibbch1qlf0g9jk60r0kqv087hxc0lisy50zpm7kk"; })
++  (fetchNuGet { pname = "runtime.native.System.Security.Cryptography.Apple"; version = "4.3.0"; sha256 = "1b61p6gw1m02cc1ry996fl49liiwky6181dzr873g9ds92zl326q"; })
++  (fetchNuGet { pname = "runtime.native.System.Security.Cryptography.OpenSsl"; version = "4.3.2"; sha256 = "0zy5r25jppz48i2bkg8b9lfig24xixg6nm3xyr1379zdnqnpm8f6"; })
++  (fetchNuGet { pname = "runtime.opensuse.13.2-x64.runtime.native.System.Security.Cryptography.OpenSsl"; version = "4.3.2"; sha256 = "096ch4n4s8k82xga80lfmpimpzahd2ip1mgwdqgar0ywbbl6x438"; })
++  (fetchNuGet { pname = "runtime.opensuse.42.1-x64.runtime.native.System.Security.Cryptography.OpenSsl"; version = "4.3.2"; sha256 = "1dm8fifl7rf1gy7lnwln78ch4rw54g0pl5g1c189vawavll7p6rj"; })
++  (fetchNuGet { pname = "runtime.osx.10.10-x64.runtime.native.System.Security.Cryptography.Apple"; version = "4.3.0"; sha256 = "10yc8jdrwgcl44b4g93f1ds76b176bajd3zqi2faf5rvh1vy9smi"; })
++  (fetchNuGet { pname = "runtime.osx.10.10-x64.runtime.native.System.Security.Cryptography.OpenSsl"; version = "4.3.2"; sha256 = "1m9z1k9kzva9n9kwinqxl97x2vgl79qhqjlv17k9s2ymcyv2bwr6"; })
++  (fetchNuGet { pname = "runtime.rhel.7-x64.runtime.native.System.Security.Cryptography.OpenSsl"; version = "4.3.2"; sha256 = "1cpx56mcfxz7cpn57wvj18sjisvzq8b5vd9rw16ihd2i6mcp3wa1"; })
++  (fetchNuGet { pname = "runtime.ubuntu.14.04-x64.runtime.native.System.Security.Cryptography.OpenSsl"; version = "4.3.2"; sha256 = "15gsm1a8jdmgmf8j5v1slfz8ks124nfdhk2vxs2rw3asrxalg8hi"; })
++  (fetchNuGet { pname = "runtime.ubuntu.16.04-x64.runtime.native.System.Security.Cryptography.OpenSsl"; version = "4.3.2"; sha256 = "0q0n5q1r1wnqmr5i5idsrd9ywl33k0js4pngkwq9p368mbxp8x1w"; })
++  (fetchNuGet { pname = "runtime.ubuntu.16.10-x64.runtime.native.System.Security.Cryptography.OpenSsl"; version = "4.3.2"; sha256 = "1x0g58pbpjrmj2x2qw17rdwwnrcl0wvim2hdwz48lixvwvp22n9c"; })
++  (fetchNuGet { pname = "runtime.unix.Microsoft.Win32.Primitives"; version = "4.3.0"; sha256 = "0y61k9zbxhdi0glg154v30kkq7f8646nif8lnnxbvkjpakggd5id"; })
++  (fetchNuGet { pname = "runtime.unix.System.Diagnostics.Debug"; version = "4.3.0"; sha256 = "1lps7fbnw34bnh3lm31gs5c0g0dh7548wfmb8zz62v0zqz71msj5"; })
++  (fetchNuGet { pname = "runtime.unix.System.IO.FileSystem"; version = "4.3.0"; sha256 = "14nbkhvs7sji5r1saj2x8daz82rnf9kx28d3v2qss34qbr32dzix"; })
++  (fetchNuGet { pname = "runtime.unix.System.Net.Primitives"; version = "4.3.0"; sha256 = "0bdnglg59pzx9394sy4ic66kmxhqp8q8bvmykdxcbs5mm0ipwwm4"; })
++  (fetchNuGet { pname = "runtime.unix.System.Private.Uri"; version = "4.3.0"; sha256 = "1jx02q6kiwlvfksq1q9qr17fj78y5v6mwsszav4qcz9z25d5g6vk"; })
++  (fetchNuGet { pname = "runtime.unix.System.Runtime.Extensions"; version = "4.3.0"; sha256 = "0pnxxmm8whx38dp6yvwgmh22smknxmqs5n513fc7m4wxvs1bvi4p"; })
++  (fetchNuGet { pname = "SharpZipLib"; version = "1.3.3"; sha256 = "1gij11wfj1mqm10631cjpnhzw882bnzx699jzwhdqakxm1610q8x"; })
++  (fetchNuGet { pname = "StyleCop.Analyzers"; version = "1.1.118"; sha256 = "0hj4ax64cay2lvrh9693m0g4pmis0fi5wpm12xwzvc7lkizvac0a"; })
++  (fetchNuGet { pname = "System.Buffers"; version = "4.3.0"; sha256 = "0fgns20ispwrfqll4q1zc1waqcmylb3zc50ys9x8zlwxh9pmd9jy"; })
++  (fetchNuGet { pname = "System.Buffers"; version = "4.5.1"; sha256 = "04kb1mdrlcixj9zh1xdi5as0k0qi8byr5mi3p3jcxx72qz93s2y3"; })
++  (fetchNuGet { pname = "System.Collections"; version = "4.3.0"; sha256 = "19r4y64dqyrq6k4706dnyhhw7fs24kpp3awak7whzss39dakpxk9"; })
++  (fetchNuGet { pname = "System.Collections.Concurrent"; version = "4.3.0"; sha256 = "0wi10md9aq33jrkh2c24wr2n9hrpyamsdhsxdcnf43b7y86kkii8"; })
++  (fetchNuGet { pname = "System.Diagnostics.Debug"; version = "4.3.0"; sha256 = "00yjlf19wjydyr6cfviaph3vsjzg3d5nvnya26i2fvfg53sknh3y"; })
++  (fetchNuGet { pname = "System.Diagnostics.DiagnosticSource"; version = "4.3.0"; sha256 = "0z6m3pbiy0qw6rn3n209rrzf9x1k4002zh90vwcrsym09ipm2liq"; })
++  (fetchNuGet { pname = "System.Diagnostics.Tracing"; version = "4.3.0"; sha256 = "1m3bx6c2s958qligl67q7grkwfz3w53hpy7nc97mh6f7j5k168c4"; })
++  (fetchNuGet { pname = "System.Globalization"; version = "4.3.0"; sha256 = "1cp68vv683n6ic2zqh2s1fn4c2sd87g5hpp6l4d4nj4536jz98ki"; })
++  (fetchNuGet { pname = "System.Globalization.Calendars"; version = "4.3.0"; sha256 = "1xwl230bkakzzkrggy1l1lxmm3xlhk4bq2pkv790j5lm8g887lxq"; })
++  (fetchNuGet { pname = "System.Globalization.Extensions"; version = "4.3.0"; sha256 = "02a5zfxavhv3jd437bsncbhd2fp1zv4gxzakp1an9l6kdq1mcqls"; })
++  (fetchNuGet { pname = "System.IO"; version = "4.3.0"; sha256 = "05l9qdrzhm4s5dixmx68kxwif4l99ll5gqmh7rqgw554fx0agv5f"; })
++  (fetchNuGet { pname = "System.IO.FileSystem"; version = "4.3.0"; sha256 = "0z2dfrbra9i6y16mm9v1v6k47f0fm617vlb7s5iybjjsz6g1ilmw"; })
++  (fetchNuGet { pname = "System.IO.FileSystem.Primitives"; version = "4.3.0"; sha256 = "0j6ndgglcf4brg2lz4wzsh1av1gh8xrzdsn9f0yznskhqn1xzj9c"; })
++  (fetchNuGet { pname = "System.Linq"; version = "4.3.0"; sha256 = "1w0gmba695rbr80l1k2h4mrwzbzsyfl2z4klmpbsvsg5pm4a56s7"; })
++  (fetchNuGet { pname = "System.Memory"; version = "4.5.3"; sha256 = "0naqahm3wljxb5a911d37mwjqjdxv9l0b49p5dmfyijvni2ppy8a"; })
++  (fetchNuGet { pname = "System.Memory"; version = "4.5.4"; sha256 = "14gbbs22mcxwggn0fcfs1b062521azb9fbb7c113x0mq6dzq9h6y"; })
++  (fetchNuGet { pname = "System.Net.Http"; version = "4.3.4"; sha256 = "0kdp31b8819v88l719j6my0yas6myv9d1viql3qz5577mv819jhl"; })
++  (fetchNuGet { pname = "System.Net.Primitives"; version = "4.3.0"; sha256 = "0c87k50rmdgmxx7df2khd9qj7q35j9rzdmm2572cc55dygmdk3ii"; })
++  (fetchNuGet { pname = "System.Private.Uri"; version = "4.3.0"; sha256 = "04r1lkdnsznin0fj4ya1zikxiqr0h6r6a1ww2dsm60gqhdrf0mvx"; })
++  (fetchNuGet { pname = "System.Reflection"; version = "4.3.0"; sha256 = "0xl55k0mw8cd8ra6dxzh974nxif58s3k1rjv1vbd7gjbjr39j11m"; })
++  (fetchNuGet { pname = "System.Reflection.Primitives"; version = "4.3.0"; sha256 = "04xqa33bld78yv5r93a8n76shvc8wwcdgr1qvvjh959g3rc31276"; })
++  (fetchNuGet { pname = "System.Resources.ResourceManager"; version = "4.3.0"; sha256 = "0sjqlzsryb0mg4y4xzf35xi523s4is4hz9q4qgdvlvgivl7qxn49"; })
++  (fetchNuGet { pname = "System.Runtime"; version = "4.3.0"; sha256 = "066ixvgbf2c929kgknshcxqj6539ax7b9m570cp8n179cpfkapz7"; })
++  (fetchNuGet { pname = "System.Runtime.CompilerServices.Unsafe"; version = "6.0.0"; sha256 = "0qm741kh4rh57wky16sq4m0v05fxmkjjr87krycf5vp9f0zbahbc"; })
++  (fetchNuGet { pname = "System.Runtime.Extensions"; version = "4.3.0"; sha256 = "1ykp3dnhwvm48nap8q23893hagf665k0kn3cbgsqpwzbijdcgc60"; })
++  (fetchNuGet { pname = "System.Runtime.Handles"; version = "4.3.0"; sha256 = "0sw2gfj2xr7sw9qjn0j3l9yw07x73lcs97p8xfc9w1x9h5g5m7i8"; })
++  (fetchNuGet { pname = "System.Runtime.InteropServices"; version = "4.3.0"; sha256 = "00hywrn4g7hva1b2qri2s6rabzwgxnbpw9zfxmz28z09cpwwgh7j"; })
++  (fetchNuGet { pname = "System.Runtime.Loader"; version = "4.3.0"; sha256 = "07fgipa93g1xxgf7193a6vw677mpzgr0z0cfswbvqqb364cva8dk"; })
++  (fetchNuGet { pname = "System.Runtime.Numerics"; version = "4.3.0"; sha256 = "19rav39sr5dky7afygh309qamqqmi9kcwvz3i0c5700v0c5cg61z"; })
++  (fetchNuGet { pname = "System.Security.AccessControl"; version = "5.0.0"; sha256 = "17n3lrrl6vahkqmhlpn3w20afgz09n7i6rv0r3qypngwi7wqdr5r"; })
++  (fetchNuGet { pname = "System.Security.Cryptography.Algorithms"; version = "4.3.0"; sha256 = "03sq183pfl5kp7gkvq77myv7kbpdnq3y0xj7vi4q1kaw54sny0ml"; })
++  (fetchNuGet { pname = "System.Security.Cryptography.Cng"; version = "4.3.0"; sha256 = "1k468aswafdgf56ab6yrn7649kfqx2wm9aslywjam1hdmk5yypmv"; })
++  (fetchNuGet { pname = "System.Security.Cryptography.Csp"; version = "4.3.0"; sha256 = "1x5wcrddf2s3hb8j78cry7yalca4lb5vfnkrysagbn6r9x6xvrx1"; })
++  (fetchNuGet { pname = "System.Security.Cryptography.Encoding"; version = "4.3.0"; sha256 = "1jr6w70igqn07k5zs1ph6xja97hxnb3mqbspdrff6cvssgrixs32"; })
++  (fetchNuGet { pname = "System.Security.Cryptography.OpenSsl"; version = "4.3.0"; sha256 = "0givpvvj8yc7gv4lhb6s1prq6p2c4147204a0wib89inqzd87gqc"; })
++  (fetchNuGet { pname = "System.Security.Cryptography.Primitives"; version = "4.3.0"; sha256 = "0pyzncsv48zwly3lw4f2dayqswcfvdwq2nz0dgwmi7fj3pn64wby"; })
++  (fetchNuGet { pname = "System.Security.Cryptography.X509Certificates"; version = "4.3.0"; sha256 = "0valjcz5wksbvijylxijjxb1mp38mdhv03r533vnx1q3ikzdav9h"; })
++  (fetchNuGet { pname = "System.Security.Principal.Windows"; version = "5.0.0"; sha256 = "1mpk7xj76lxgz97a5yg93wi8lj0l8p157a5d50mmjy3gbz1904q8"; })
++  (fetchNuGet { pname = "System.Text.Encoding"; version = "4.3.0"; sha256 = "1f04lkir4iladpp51sdgmis9dj4y8v08cka0mbmsy0frc9a4gjqr"; })
++  (fetchNuGet { pname = "System.Text.Encoding.Extensions"; version = "4.3.0"; sha256 = "11q1y8hh5hrp5a3kw25cb6l00v5l5dvirkz8jr3sq00h1xgcgrxy"; })
++  (fetchNuGet { pname = "System.Text.Encodings.Web"; version = "6.0.0"; sha256 = "06n9ql3fmhpjl32g3492sj181zjml5dlcc5l76xq2h38c4f87sai"; })
++  (fetchNuGet { pname = "System.Text.Json"; version = "6.0.0"; sha256 = "1si2my1g0q0qv1hiqnji4xh9wd05qavxnzj9dwgs23iqvgjky0gl"; })
++  (fetchNuGet { pname = "System.Threading"; version = "4.3.0"; sha256 = "0rw9wfamvhayp5zh3j7p1yfmx9b5khbf4q50d8k5rk993rskfd34"; })
++  (fetchNuGet { pname = "System.Threading.Channels"; version = "6.0.0"; sha256 = "1qbyi7yymqc56frqy7awvcqc1m7x3xrpx87a37dgb3mbrjg9hlcj"; })
++  (fetchNuGet { pname = "System.Threading.Tasks"; version = "4.3.0"; sha256 = "134z3v9abw3a6jsw17xl3f6hqjpak5l682k2vz39spj4kmydg6k7"; })
++  (fetchNuGet { pname = "System.ValueTuple"; version = "4.5.0"; sha256 = "00k8ja51d0f9wrq4vv5z2jhq8hy31kac2rg0rv06prylcybzl8cy"; })
++  (fetchNuGet { pname = "TagLibSharp"; version = "2.2.0"; sha256 = "0jb0f84p4jd59ha36spyk9q08g6fjap3xywq32rcs2xwzhhqiq0y"; })
++]
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9ae88afbebba..303ebe73deda 100644
+index 303ebe73deda..8b936e974e3b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -36816,9 +36816,9 @@ with pkgs;
+@@ -36820,6 +36820,10 @@ with pkgs;
  
-   otto-matic = callPackage ../games/otto-matic { };
+   openra_2019 = openraPackages_2019.engines.release;
  
--  openraPackages = import ../games/openra pkgs.__splicedPackages;
-+  openraPackages_2019 = import ../games/openra_2019 pkgs.__splicedPackages;
- 
--  openra = openraPackages.engines.release;
-+  openra_2019 = openraPackages_2019.engines.release;
- 
++  openraPackages = recurseIntoAttrs (callPackage ../games/openra {});
++
++  openra = openraPackages.engines.release;
++
    openrw = callPackage ../games/openrw {
      inherit (darwin.apple_sdk.frameworks) Cocoa OpenAL;
+   };
