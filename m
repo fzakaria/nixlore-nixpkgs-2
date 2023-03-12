@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.identify: 2.5.19 -> 2.5.20
-Date: Sun, 12 Mar 2023 17:14:56 +0000
-Message-ID: <220858.c1465251345@nixpkgs.nixlore.dev>
-In-Reply-To: <220858@nixpkgs.nixlore.dev>
-References: <220858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.11.1 -> 2.11.2
+Date: Sun, 12 Mar 2023 17:14:59 +0000
+Message-ID: <220620.merged.1678641299@nixpkgs.nixlore.dev>
+In-Reply-To: <220620@nixpkgs.nixlore.dev>
+References: <220620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220858#issuecomment-1465251345
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220620
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220858` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- commitizen
-- pre-commit
-- python310Packages.identify
-- python311Packages.identify
+Merged into master as 9082b4fd2adbc04a32cd5136fc94d2862507d677.
