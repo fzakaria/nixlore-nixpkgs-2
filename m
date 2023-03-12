@@ -1,32 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python311Packages.uvloop: Disable segfaulting test
-Date: Sun, 12 Mar 2023 11:52:52 +0000
-Message-ID: <220813.patch.8db2b705a86f@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] Revert "python3Packages.pygame: 2.1.2 -> 2.1.3"
+Date: Sun, 12 Mar 2023 11:52:53 +0000
+Message-ID: <220813.patch.227cbe0056cd@nixpkgs.nixlore.dev>
 In-Reply-To: <220813@nixpkgs.nixlore.dev>
 References: <220813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220813/commits/8db2b705a86f4f9a92af663fc015150ccaa8dcad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220813/commits/227cbe0056cd930bcce0aa6a3235c483a2a2c81d
 X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uvloop/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+This reverts commit 9926e12de6e110eb09cfce2138b9b3126f7c7131.
 
-diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
-index 719caa27a5f4..fc5023b5fcae 100644
---- a/pkgs/development/python-modules/uvloop/default.nix
-+++ b/pkgs/development/python-modules/uvloop/default.nix
-@@ -69,6 +69,9 @@ buildPythonPackage rec {
-     # AssertionError: b'' != b'out\n'
-     "--deselect=tests/test_process.py::Test_UV_Process::test_process_streams_redirect"
-     "--deselect=tests/test_process.py::Test_AIO_Process::test_process_streams_redirect"
-+  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
-+    # Segmentation fault
-+    "--deselect=tests/test_fs_event.py::Test_UV_FS_EVENT_RENAME::test_fs_event_rename"
-   ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
-     # Broken: https://github.com/NixOS/nixpkgs/issues/160904
-     "--deselect=tests/test_context.py::Test_UV_Context::test_create_ssl_server_manual_connection_lost"
+The patches don't apply, leave this to the maintainers to update.
+---
+ pkgs/development/python-modules/pygame/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pygame/default.nix b/pkgs/development/python-modules/pygame/default.nix
+index c73be8d05c32..982f73e3f49f 100644
+--- a/pkgs/development/python-modules/pygame/default.nix
++++ b/pkgs/development/python-modules/pygame/default.nix
+@@ -6,16 +6,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "pygame";
+-  version = "2.1.3";
++  version = "2.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+-    rev = "refs/tags/${version}";
++    rev = version;
+     # Unicode file names lead to different checksums on HFS+ vs. other
+     # filesystems because of unicode normalisation. The documentation
+     # has such files and will be removed.
+-    hash = "sha256-CST51mTFytCAubx69nie6Vu99DRIVUEW6uTPa4APcTE=";
++    hash = "sha256-v1z6caEMJNXqbcbTmFXoy3KQewHiz6qK4vhNU6Qbukk=";
+     postFetch = "rm -rf $out/docs/reST";
+   };
+ 
