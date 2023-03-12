@@ -1,15 +1,17 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] avrlibc: build faster, make attiny devices work
-Date: Sun, 12 Mar 2023 05:34:10 +0000
-Message-ID: <220442.c1465097287@nixpkgs.nixlore.dev>
-In-Reply-To: <220442@nixpkgs.nixlore.dev>
-References: <220442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sm64ex-coop: 0.pre+date=2022-08-05 -> unstable-2023-02-22
+Date: Sun, 12 Mar 2023 07:02:44 +0000
+Message-ID: <220553.r1335972889@nixpkgs.nixlore.dev>
+In-Reply-To: <220553@nixpkgs.nixlore.dev>
+References: <220553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220442#issuecomment-1465097287
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220553#pullrequestreview-1335972889
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-could this be related to why attiny is broken? https://github.com/NixOS/nixpkgs/blob/0c4800d579af4ed98ecc47d464a5e7b0870c4b1f/pkgs/build-support/bintools-wrapper/default.nix#L299
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
