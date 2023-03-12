@@ -1,43 +1,23 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ko: 0.12.0 -> 0.13.0
-Date: Sun, 12 Mar 2023 01:39:49 +0000
-Message-ID: <220754.patch.dee1af2124ea@nixpkgs.nixlore.dev>
-In-Reply-To: <220754@nixpkgs.nixlore.dev>
-References: <220754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pahole: 1.24-unstable-2022-11-24 -> 1.24-unstable-2023-03-02
+Date: Sun, 12 Mar 2023 01:39:51 +0000
+Message-ID: <220741.c1465067389@nixpkgs.nixlore.dev>
+In-Reply-To: <220741@nixpkgs.nixlore.dev>
+References: <220741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220754/commits/dee1af2124ead821f96595a868c782f0db549913
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220741#issuecomment-1465067389
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ko-build/ko/compare/v0.12.0...v0.13.0
+> > Since this is only used to build the kernel, we should merge it along with stable kernel updates to avoid excess rebuilds.
+> 
+> Should this go to staging then? I never understand how this all works, happy with the upgrade itself if whoever merges this is ok on the process.
 
-Changelog: https://github.com/ko-build/ko/releases/tag/v0.13.0
----
- pkgs/development/tools/ko/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Not if we can lump it in with the kernel updates.  Kernel updates are exempt from staging by policy, and since all this change would cause to be rebuilt are kernels, if we merge both at once, we can get this in with no extra rebuilds without forcing it through staging.
 
-diff --git a/pkgs/development/tools/ko/default.nix b/pkgs/development/tools/ko/default.nix
-index 447b7ba6987a..eb916e3318a6 100644
---- a/pkgs/development/tools/ko/default.nix
-+++ b/pkgs/development/tools/ko/default.nix
-@@ -7,14 +7,15 @@
- 
- buildGoModule rec {
-   pname = "ko";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "ko-build";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-hhPV40e5wB2/VcdigqgjffDW4X1ZDddXTZiCUBijtHQ=";
-+    sha256 = "sha256-KVJqqvp46BAUscG5Xj/g4ThUXKFsuJdzEB++uBskFiw=";
-   };
-+
-   vendorSha256 = null;
- 
-   nativeBuildInputs = [ installShellFiles ];
+> Not much choice other than backporting this as well
+
+Well, the alternative is trying to apply just the required pahole patch, rather than doing a whole update.  That's what we try to do for other things on stable, like security updates.
