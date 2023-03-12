@@ -1,15 +1,38 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] Merge pull request #219837 from K900/drop-kwin-stdenv-hack
-Date: Sun, 12 Mar 2023 11:52:21 +0000
-Message-ID: <220813.patch.4ccac6fd237e@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] libopenmpt: 0.6.8 -> 0.6.9
+Date: Sun, 12 Mar 2023 11:52:22 +0000
+Message-ID: <220813.patch.c68f2c937a2a@nixpkgs.nixlore.dev>
 In-Reply-To: <220813@nixpkgs.nixlore.dev>
 References: <220813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220813/commits/4ccac6fd237eceb85e3f03ff78128198796b7e90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220813/commits/c68f2c937a2aedbc182bab4c9dbbdc8830256f62
 X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4ccac6fd237eceb85e3f03ff78128198796b7e90 is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/audio/libopenmpt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/audio/libopenmpt/default.nix b/pkgs/development/libraries/audio/libopenmpt/default.nix
+index 4eaa95384d31..b53fec3f9e63 100644
+--- a/pkgs/development/libraries/audio/libopenmpt/default.nix
++++ b/pkgs/development/libraries/audio/libopenmpt/default.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libopenmpt";
+-  version = "0.6.8";
++  version = "0.6.9";
+ 
+   outputs = [ "out" "dev" "bin" ];
+ 
+   src = fetchurl {
+     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${version}+release.autotools.tar.gz";
+-    sha256 = "HGGLPf8afLaiT0MXVZIPokN1YmgTj/ox09t8YHwsLWk=";
++    sha256 = "R56XWrt9wPqcrUG90x8lXXjUPgcmVGIIBY08P897blo=";
+   };
+ 
+   enableParallelBuilding = true;
