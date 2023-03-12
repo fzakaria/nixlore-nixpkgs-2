@@ -1,17 +1,15 @@
-From: "clhodapp" <clhodapp@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacs: Add basic tree-sitter support
-Date: Sun, 12 Mar 2023 16:48:24 +0000
-Message-ID: <219559.c1465245652@nixpkgs.nixlore.dev>
-In-Reply-To: <219559@nixpkgs.nixlore.dev>
-References: <219559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] separate-debug-info.sh: succeed when output only contains static libs
+Date: Sun, 12 Mar 2023 17:02:03 +0000
+Message-ID: <219683.merged.1678640523@nixpkgs.nixlore.dev>
+In-Reply-To: <219683@nixpkgs.nixlore.dev>
+References: <219683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219559#issuecomment-1465245652
-X-GitHub-Login: clhodapp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219683
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adisbladis Do you think you could review this?
-
-It seems like some others are eager to see this go in ( :heart:'s on the PR) plus, selfishly, it would let me stop having to update my nixpkgs fork :wink:.
+Merged into staging as 22b935ace84b742a712ac340a8589042a5ca5193.
