@@ -1,166 +1,163 @@
 From: "mdarocha" <git@mdarocha.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] openra: init at release-20230225 Even though this is technically an update, the build is completely changed.
-Date: Sun, 12 Mar 2023 20:15:30 +0000
-Message-ID: <220888.patch.abc67a6e99c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] openraPackages.engines.devtest: init at 20230414
+Date: Sun, 12 Mar 2023 20:15:31 +0000
+Message-ID: <220888.patch.af314cf59af8@nixpkgs.nixlore.dev>
 In-Reply-To: <220888@nixpkgs.nixlore.dev>
 References: <220888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220888/commits/abc67a6e99c9b43614e7df118f2864e6fd41df6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220888/commits/af314cf59af8380da0f38584a953be9c624f7b91
 X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/openra/build-engine.nix            |  69 +++++++++++
- pkgs/games/openra/default.nix                 |  12 ++
- pkgs/games/openra/engines/release/default.nix |  14 +++
- pkgs/games/openra/engines/release/deps.nix    | 114 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   4 +
- 5 files changed, 213 insertions(+)
- create mode 100644 pkgs/games/openra/build-engine.nix
- create mode 100644 pkgs/games/openra/default.nix
- create mode 100644 pkgs/games/openra/engines/release/default.nix
- create mode 100644 pkgs/games/openra/engines/release/deps.nix
+ .../manual/release-notes/rl-2305.section.md   |   3 +
+ pkgs/games/openra/build-engine.nix            |  27 +++--
+ pkgs/games/openra/default.nix                 |   8 +-
+ pkgs/games/openra/engines/devtest/default.nix |   8 ++
+ pkgs/games/openra/engines/devtest/deps.nix    | 113 ++++++++++++++++++
+ pkgs/games/openra/engines/release/default.nix |  14 +--
+ 6 files changed, 152 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/games/openra/engines/devtest/default.nix
+ create mode 100644 pkgs/games/openra/engines/devtest/deps.nix
 
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index 6bf560c6017a..e2c88ccdd280 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -32,6 +32,9 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - `boot.bootspec.enable` (internal option) is now enabled by default because [RFC-0125](https://github.com/NixOS/rfcs/pull/125) was merged. This means you will have a bootspec document called `boot.json` generated for each system and specialisation in the top-level. This is useful to enable advanced boot usecases in NixOS such as SecureBoot.
+ 
++- `openra` was updated to `20230225`. Due to large scope of the update, currently only `openraPackages.engines.release` and `openraPackages.engines.latest` packages are available.
++  If you want to use the old engine versions or mods, they were moved to the `openraPackages_2019` namespace.
++
+ ## New Services {#sec-release-23.05-new-services}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
 diff --git a/pkgs/games/openra/build-engine.nix b/pkgs/games/openra/build-engine.nix
-new file mode 100644
-index 000000000000..507bbb5ba48a
---- /dev/null
+index 507bbb5ba48a..664a4c0735b3 100644
+--- a/pkgs/games/openra/build-engine.nix
 +++ b/pkgs/games/openra/build-engine.nix
-@@ -0,0 +1,69 @@
-+{ lib, buildDotnetModule, dotnetCorePackages
-+, SDL2, freetype, openal, lua51Packages
-+}:
-+engine:
+@@ -1,13 +1,20 @@
+ { lib, buildDotnetModule, dotnetCorePackages
++, fetchFromGitHub
+ , SDL2, freetype, openal, lua51Packages
+ }:
+ engine:
+ 
+ buildDotnetModule rec {
+-  pname = "openra";
+-  version = "${engine.name}-${engine.version}";
++  pname = "openra-${engine.build}";
++  inherit (engine) version;
 +
-+buildDotnetModule rec {
-+  pname = "openra";
-+  version = "${engine.name}-${engine.version}";
-+
-+  src = engine.src;
-+  nugetDeps = engine.deps;
-+
-+  dotnet-sdk = dotnetCorePackages.sdk_6_0;
-+  dotnet-runtime = dotnetCorePackages.runtime_6_0;
-+
-+  useAppHost = false;
-+
-+  dotnetFlags = [ "-p:Version=0.0.0.0" ]; # otherwise dotnet build complains, version is saved in VERSION file anyway
-+
-+  dotnetBuildFlags = [ "-p:TargetPlaform=unix-generic" ];
-+  dotnetInstallFlags = [
-+    "-p:TargetPlaform=unix-generic"
-+    "-p:CopyGenericLauncher=True"
-+    "-p:CopyCncDll=True"
-+    "-p:CopyD2kDll=True"
-+    "-p:UseAppHost=False"
-+  ];
-+
-+  dontDotnetFixup = true;
-+
-+  preBuild = ''
-+    make VERSION=${version} version
-+  '';
-+
-+  postInstall = ''
-+    # Create the file so that the install_data script will not attempt to download it.
-+    # TODO: fetch the file and include it
-+    touch './IP2LOCATION-LITE-DB1.IPV6.BIN.ZIP'
-+
-+    # Install all the asset data
-+    sh -c '. ./packaging/functions.sh; install_data . "$out/lib/${pname}" cnc d2k ra'
-+
-+    # Replace precompiled libraries with links to native one.
-+    # This is similar to configure-system-libraries.sh in the source repository
-+    ln -s -f ${lua51Packages.lua}/lib/liblua.so $out/lib/${pname}/lua51.so
-+    ln -s -f ${SDL2}/lib/libSDL2.so             $out/lib/${pname}/SDL2.so
-+    ln -s -f ${openal}/lib/libopenal.so         $out/lib/${pname}/soft_oal.so
-+    ln -s -f ${freetype}/lib/libfreetype.so     $out/lib/${pname}/freetype6.so
-+  '';
-+
-+  postFixup = ''
-+    sh -c '. ./packaging/functions.sh; install_linux_shortcuts . "" "$out/lib/${pname}" "$out/.bin-unwrapped" "$out/share" "${version}" cnc d2k ra'
-+
-+    # Create Nix wrappers to the application scripts which setup the needed environment
-+    for bin in $(find $out/.bin-unwrapped -type f); do
-+      makeWrapper "$bin" "$out/bin/$(basename "$bin")" \
-+        --suffix "PATH" : "${lib.makeBinPath [ dotnet-runtime ]}"
-+    done
-+  '';
-+
-+  meta = with lib; {
-+    description = "Open Source real-time strategy game engine for early Westwood games such as Command & Conquer: Red Alert. ${engine.name} version.";
-+    homepage = "https://www.openra.net/";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ mdarocha ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "openra-ra";
-+  };
-+}
-diff --git a/pkgs/games/openra/default.nix b/pkgs/games/openra/default.nix
-new file mode 100644
-index 000000000000..a9d502891ecf
---- /dev/null
-+++ b/pkgs/games/openra/default.nix
-@@ -0,0 +1,12 @@
-+{ lib, callPackage }:
-+
-+with lib;
-+
-+let
-+  buildOpenRAEngine = callPackage ./build-engine.nix {};
-+in
-+{
-+  engines = {
-+    release = buildOpenRAEngine (callPackage ./engines/release {});
-+  };
-+}
-diff --git a/pkgs/games/openra/engines/release/default.nix b/pkgs/games/openra/engines/release/default.nix
-new file mode 100644
-index 000000000000..7b622bfa2e6b
---- /dev/null
-+++ b/pkgs/games/openra/engines/release/default.nix
-@@ -0,0 +1,14 @@
-+{ fetchFromGitHub }:
-+
-+rec {
-+  name = "release";
-+  version = "20230225";
-+  src = fetchFromGitHub {
++  src = if engine ? src then engine.src else fetchFromGitHub {
 +    owner = "OpenRA";
 +    repo = "OpenRA";
-+    rev = "${name}-${version}";
-+    sha256 = "sha256-f1OwyxNNn1Wh5sfz4s81bbHDY6ot2tvjMD8EK87Hc7k=";
++    rev = "${engine.build}-${engine.version}";
++    sha256 = engine.sha256;
 +  };
+ 
+-  src = engine.src;
+   nugetDeps = engine.deps;
+ 
+   dotnet-sdk = dotnetCorePackages.sdk_6_0;
+@@ -38,7 +45,10 @@ buildDotnetModule rec {
+     touch './IP2LOCATION-LITE-DB1.IPV6.BIN.ZIP'
+ 
+     # Install all the asset data
+-    sh -c '. ./packaging/functions.sh; install_data . "$out/lib/${pname}" cnc d2k ra'
++    (
++      . ./packaging/functions.sh
++      install_data . "$out/lib/${pname}" cnc d2k ra
++    )
+ 
+     # Replace precompiled libraries with links to native one.
+     # This is similar to configure-system-libraries.sh in the source repository
+@@ -49,17 +59,20 @@ buildDotnetModule rec {
+   '';
+ 
+   postFixup = ''
+-    sh -c '. ./packaging/functions.sh; install_linux_shortcuts . "" "$out/lib/${pname}" "$out/.bin-unwrapped" "$out/share" "${version}" cnc d2k ra'
++    (
++      . ./packaging/functions.sh
++      install_linux_shortcuts . "" "$out/lib/${pname}" "$out/.bin-unwrapped" "$out/share" "${version}" cnc d2k ra
++    )
+ 
+     # Create Nix wrappers to the application scripts which setup the needed environment
+     for bin in $(find $out/.bin-unwrapped -type f); do
+       makeWrapper "$bin" "$out/bin/$(basename "$bin")" \
+-        --suffix "PATH" : "${lib.makeBinPath [ dotnet-runtime ]}"
++        --prefix "PATH" : "${lib.makeBinPath [ dotnet-runtime ]}"
+     done
+   '';
+ 
+   meta = with lib; {
+-    description = "Open Source real-time strategy game engine for early Westwood games such as Command & Conquer: Red Alert. ${engine.name} version.";
++    description = "Open Source real-time strategy game engine for early Westwood games such as Command & Conquer: Red Alert. ${engine.build} version.";
+     homepage = "https://www.openra.net/";
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ mdarocha ];
+diff --git a/pkgs/games/openra/default.nix b/pkgs/games/openra/default.nix
+index a9d502891ecf..19913a224f46 100644
+--- a/pkgs/games/openra/default.nix
++++ b/pkgs/games/openra/default.nix
+@@ -1,12 +1,12 @@
+-{ lib, callPackage }:
+-
+-with lib;
++{ callPackage }:
+ 
+ let
+   buildOpenRAEngine = callPackage ./build-engine.nix {};
++  callPackage' = path: callPackage path { inherit buildOpenRAEngine; };
+ in
+ {
+   engines = {
+-    release = buildOpenRAEngine (callPackage ./engines/release {});
++    release = callPackage' ./engines/release;
++    devtest = callPackage' ./engines/devtest;
+   };
+ }
+diff --git a/pkgs/games/openra/engines/devtest/default.nix b/pkgs/games/openra/engines/devtest/default.nix
+new file mode 100644
+index 000000000000..7c10b6341b2d
+--- /dev/null
++++ b/pkgs/games/openra/engines/devtest/default.nix
+@@ -0,0 +1,8 @@
++{ buildOpenRAEngine }:
 +
++buildOpenRAEngine {
++  build = "devtest";
++  version = "20230414";
++  sha256 = "sha256-NU7NEINyrXSkEI5f3q0FLDve1NkNtr0Gww8E8WF9f5A=";
 +  deps = ./deps.nix;
 +}
-diff --git a/pkgs/games/openra/engines/release/deps.nix b/pkgs/games/openra/engines/release/deps.nix
+diff --git a/pkgs/games/openra/engines/devtest/deps.nix b/pkgs/games/openra/engines/devtest/deps.nix
 new file mode 100644
-index 000000000000..81863502e1a2
+index 000000000000..81e72b23038c
 --- /dev/null
-+++ b/pkgs/games/openra/engines/release/deps.nix
-@@ -0,0 +1,114 @@
++++ b/pkgs/games/openra/engines/devtest/deps.nix
+@@ -0,0 +1,113 @@
 +# This file was automatically generated by passthru.fetch-deps.
 +# Please dont edit it manually, your changes might get overwritten!
 +
 +{ fetchNuGet }: [
 +  (fetchNuGet { pname = "DiscordRichPresence"; version = "1.1.3.18"; sha256 = "0p4bhaggjjfd4gl06yiphqgncxgcq2bws4sjkrw0n2ldf3hgrps3"; })
-+  (fetchNuGet { pname = "Linguini.Bundle"; version = "0.3.1"; sha256 = "14dz8idlr8pxv1psqbc4v3v460naj2kixwv2kwr5y11v4dj6vnvj"; })
-+  (fetchNuGet { pname = "Linguini.Shared"; version = "0.3.0"; sha256 = "0hvml8qkb73408aqyb49dp6b168jrr6g1n0qszdhmgax4mgxdqxf"; })
++  (fetchNuGet { pname = "Linguini.Bundle"; version = "0.4.0"; sha256 = "0zf46vfhkhpirw6zls9y7v5zwgckscy7dk8ns77qvxxw7ir6r6v5"; })
++  (fetchNuGet { pname = "Linguini.Shared"; version = "0.4.0"; sha256 = "1cxjz4rv1jvxqhlyc1ighy16c5vsah3n0mpx7988cf77kqzm3pzs"; })
 +  (fetchNuGet { pname = "Linguini.Syntax"; version = "0.3.0"; sha256 = "1qgj6vbdjjl30cqcyn8df30jj15c2ahj7clgb5fwcja47mnw3jd8"; })
 +  (fetchNuGet { pname = "Microsoft.Extensions.DependencyModel"; version = "6.0.0"; sha256 = "08c4fh1n8vsish1vh7h73mva34g0as4ph29s4lvps7kmjb4z64nl"; })
 +  (fetchNuGet { pname = "Microsoft.NETCore.Platforms"; version = "1.1.0"; sha256 = "08vh1r12g6ykjygq5d3vq09zylgb84l63k49jc4v8faw9g93iqqm"; })
 +  (fetchNuGet { pname = "Microsoft.NETCore.Platforms"; version = "1.1.1"; sha256 = "164wycgng4mi9zqi2pnsf1pq6gccbqvw6ib916mqizgjmd8f44pj"; })
 +  (fetchNuGet { pname = "Microsoft.NETCore.Platforms"; version = "5.0.0"; sha256 = "0mwpwdflidzgzfx2dlpkvvnkgkr2ayaf0s80737h4wa35gaj11rc"; })
 +  (fetchNuGet { pname = "Microsoft.NETCore.Targets"; version = "1.1.0"; sha256 = "193xwf33fbm0ni3idxzbr5fdq3i2dlfgihsac9jj7whj0gd902nh"; })
-+  (fetchNuGet { pname = "Microsoft.NETFramework.ReferenceAssemblies"; version = "1.0.2"; sha256 = "0i42rn8xmvhn08799manpym06kpw89qy9080myyy2ngy565pqh0a"; })
-+  (fetchNuGet { pname = "Microsoft.NETFramework.ReferenceAssemblies.net461"; version = "1.0.2"; sha256 = "0js3dp26nszx82q0phv7hmsm5z23dva7javbmk6a91lbkm07y8p2"; })
 +  (fetchNuGet { pname = "Microsoft.Win32.Primitives"; version = "4.3.0"; sha256 = "0j0c1wj4ndj21zsgivsc24whiya605603kxrbiw6wkfdync464wq"; })
 +  (fetchNuGet { pname = "Microsoft.Win32.Registry"; version = "5.0.0"; sha256 = "102hvhq2gmlcbq8y2cb7hdr2dnmjzfp2k3asr1ycwrfacwyaak7n"; })
-+  (fetchNuGet { pname = "Mono.Nat"; version = "3.0.3"; sha256 = "1b3alh1wz28y62cflwl1jppigv499cndm8sds32xsmvwpdwiq4yl"; })
++  (fetchNuGet { pname = "Mono.Nat"; version = "3.0.4"; sha256 = "10zvyq60wy02q21dszrk1h3ww23b7bkgjxaapx1ans4d9nwsmlrm"; })
 +  (fetchNuGet { pname = "MP3Sharp"; version = "1.0.5"; sha256 = "14h506d27g5j5c374dvw7iwn9sl0p7xp58kk95dacnpkzk0hv8yv"; })
 +  (fetchNuGet { pname = "Newtonsoft.Json"; version = "13.0.1"; sha256 = "0fijg0w6iwap8gvzyjnndds0q4b8anwxxvik7y8vgq97dram4srb"; })
 +  (fetchNuGet { pname = "NuGet.CommandLine"; version = "4.4.1"; sha256 = "1szk5hbw22c1k5747dk95mzsy5vjw7qmvwv1wc9h080h9xzj9aab"; })
@@ -207,8 +204,9 @@ index 000000000000..81863502e1a2
 +  (fetchNuGet { pname = "runtime.unix.System.Net.Primitives"; version = "4.3.0"; sha256 = "0bdnglg59pzx9394sy4ic66kmxhqp8q8bvmykdxcbs5mm0ipwwm4"; })
 +  (fetchNuGet { pname = "runtime.unix.System.Private.Uri"; version = "4.3.0"; sha256 = "1jx02q6kiwlvfksq1q9qr17fj78y5v6mwsszav4qcz9z25d5g6vk"; })
 +  (fetchNuGet { pname = "runtime.unix.System.Runtime.Extensions"; version = "4.3.0"; sha256 = "0pnxxmm8whx38dp6yvwgmh22smknxmqs5n513fc7m4wxvs1bvi4p"; })
-+  (fetchNuGet { pname = "SharpZipLib"; version = "1.3.3"; sha256 = "1gij11wfj1mqm10631cjpnhzw882bnzx699jzwhdqakxm1610q8x"; })
-+  (fetchNuGet { pname = "StyleCop.Analyzers"; version = "1.1.118"; sha256 = "0hj4ax64cay2lvrh9693m0g4pmis0fi5wpm12xwzvc7lkizvac0a"; })
++  (fetchNuGet { pname = "SharpZipLib"; version = "1.4.2"; sha256 = "0ijrzz2szxjmv2cipk7rpmg14dfaigdkg7xabjvb38ih56m9a27y"; })
++  (fetchNuGet { pname = "StyleCop.Analyzers"; version = "1.2.0-beta.435"; sha256 = "0dirz0av24ds2k7hgpss15y4wlhwlzz22qdjvkq0n3g3sxcckrsy"; })
++  (fetchNuGet { pname = "StyleCop.Analyzers.Unstable"; version = "1.2.0.435"; sha256 = "1jv4ha4y2c9922n21yf2dvfkmi8qfa8z28gk5zsqdyck08izp9mh"; })
 +  (fetchNuGet { pname = "System.Buffers"; version = "4.3.0"; sha256 = "0fgns20ispwrfqll4q1zc1waqcmylb3zc50ys9x8zlwxh9pmd9jy"; })
 +  (fetchNuGet { pname = "System.Buffers"; version = "4.5.1"; sha256 = "04kb1mdrlcixj9zh1xdi5as0k0qi8byr5mi3p3jcxx72qz93s2y3"; })
 +  (fetchNuGet { pname = "System.Collections"; version = "4.3.0"; sha256 = "19r4y64dqyrq6k4706dnyhhw7fs24kpp3awak7whzss39dakpxk9"; })
@@ -257,18 +255,26 @@ index 000000000000..81863502e1a2
 +  (fetchNuGet { pname = "System.ValueTuple"; version = "4.5.0"; sha256 = "00k8ja51d0f9wrq4vv5z2jhq8hy31kac2rg0rv06prylcybzl8cy"; })
 +  (fetchNuGet { pname = "TagLibSharp"; version = "2.2.0"; sha256 = "0jb0f84p4jd59ha36spyk9q08g6fjap3xywq32rcs2xwzhhqiq0y"; })
 +]
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 303ebe73deda..8b936e974e3b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36820,6 +36820,10 @@ with pkgs;
+diff --git a/pkgs/games/openra/engines/release/default.nix b/pkgs/games/openra/engines/release/default.nix
+index 7b622bfa2e6b..7c778679f30a 100644
+--- a/pkgs/games/openra/engines/release/default.nix
++++ b/pkgs/games/openra/engines/release/default.nix
+@@ -1,14 +1,8 @@
+-{ fetchFromGitHub }:
++{ buildOpenRAEngine }:
  
-   openra_2019 = openraPackages_2019.engines.release;
- 
-+  openraPackages = recurseIntoAttrs (callPackage ../games/openra {});
-+
-+  openra = openraPackages.engines.release;
-+
-   openrw = callPackage ../games/openrw {
-     inherit (darwin.apple_sdk.frameworks) Cocoa OpenAL;
-   };
+-rec {
+-  name = "release";
++buildOpenRAEngine {
++  build = "release";
+   version = "20230225";
+-  src = fetchFromGitHub {
+-    owner = "OpenRA";
+-    repo = "OpenRA";
+-    rev = "${name}-${version}";
+-    sha256 = "sha256-f1OwyxNNn1Wh5sfz4s81bbHDY6ot2tvjMD8EK87Hc7k=";
+-  };
+-
++  sha256 = "sha256-f1OwyxNNn1Wh5sfz4s81bbHDY6ot2tvjMD8EK87Hc7k=";
+   deps = ./deps.nix;
+ }
