@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "numkem" <numkem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.11.1 -> 2.11.2
-Date: Sun, 12 Mar 2023 17:14:59 +0000
-Message-ID: <220620.merged.1678641299@nixpkgs.nixlore.dev>
-In-Reply-To: <220620@nixpkgs.nixlore.dev>
-References: <220620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] the-way: 0.19.1 -> 0.19.2
+Date: Sun, 12 Mar 2023 17:15:27 +0000
+Message-ID: <220852.r1336057740@nixpkgs.nixlore.dev>
+In-Reply-To: <220852@nixpkgs.nixlore.dev>
+References: <220852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220620
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220852#pullrequestreview-1336057740
+X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9082b4fd2adbc04a32cd5136fc94d2862507d677.
+Approved.
+
+Reviewed-by: numkem <numkem@users.noreply.github.com>
