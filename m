@@ -1,22 +1,21 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add phpExtensions{ssh2,msgpack}
-Date: Sun, 12 Mar 2023 19:11:38 +0000
-Message-ID: <220814.rc1133308303@nixpkgs.nixlore.dev>
-In-Reply-To: <220814.patch.7953ef015a02@nixpkgs.nixlore.dev>
-References: <220814@nixpkgs.nixlore.dev> <220814.patch.7953ef015a02@nixpkgs.nixlore.dev>
+Date: Sun, 12 Mar 2023 19:13:30 +0000
+Message-ID: <220814.r1336071440@nixpkgs.nixlore.dev>
+In-Reply-To: <220814@nixpkgs.nixlore.dev>
+References: <220814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220814#discussion_r1133308303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220814#pullrequestreview-1336071440
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/ssh2/default.nix b/pkgs/development/php-packages/ssh2/default.nix
-> @@ -0,0 +1,21 @@
-> +{ buildPecl, lib, pkgs }:
-> +
-> +let
-> +  version = "1.3.1";
+Changes requested.
 
-Same here
+Hi Gabriel!
+
+Glad to see a contribution from you :)
+
+I made very minor comments, as soon as it's done, I'll give my thumb up!
