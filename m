@@ -1,66 +1,37 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] cargo-auditable: 0.6.0 -> 0.6.1
-Date: Sun, 12 Mar 2023 11:52:33 +0000
-Message-ID: <220813.patch.4a3699c08b51@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] nodejs-18_x: 18.14.2 -> 18.15.0
+Date: Sun, 12 Mar 2023 11:52:34 +0000
+Message-ID: <220813.patch.708dcbce926f@nixpkgs.nixlore.dev>
 In-Reply-To: <220813@nixpkgs.nixlore.dev>
 References: <220813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220813/commits/4a3699c08b5184eaf6576e3de105e66d68fcd252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220813/commits/708dcbce926fdfb40a08ff625148fe11b6fe601d
 X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rust-secure-code/cargo-auditable/compare/v0.6.0...v0.6.1
-
-Changelog: https://github.com/rust-secure-code/cargo-auditable/blob/v0.6.1/cargo-auditable/CHANGELOG.md
+https://github.com/nodejs/node/releases/tag/v18.15.0
 ---
- .../compilers/rust/cargo-auditable.nix        | 21 +++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+ pkgs/development/web/nodejs/v18.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/cargo-auditable.nix b/pkgs/development/compilers/rust/cargo-auditable.nix
-index 1c621276021a..1745ae266c28 100644
---- a/pkgs/development/compilers/rust/cargo-auditable.nix
-+++ b/pkgs/development/compilers/rust/cargo-auditable.nix
-@@ -1,18 +1,23 @@
--{ lib, fetchFromGitHub, makeRustPlatform, rustc, cargo }:
-+{ lib, fetchFromGitHub, makeRustPlatform, rustc, cargo, installShellFiles }:
- 
- let
-   args = rec {
-     pname = "cargo-auditable";
--    version = "0.6.0";
-+    version = "0.6.1";
- 
-     src = fetchFromGitHub {
-       owner = "rust-secure-code";
-       repo = pname;
-       rev = "v${version}";
--      sha256 = "sha256-mSiEC+9QtRjWmywJnGgUqp+q8fhY0qUYrgjrAVaY114=";
-+      sha256 = "sha256-MKMPLv8jeST0l4tq+MMPC18qfZMmBixdj6Ng19YKepU=";
-     };
- 
--    cargoSha256 = "sha256-Wz5My/QxPpZVsPBUe3KHT3ttD6CTU8NCY8rhFEC+UlA=";
-+    cargoSha256 = "sha256-6/f7pNaTL+U6bI6jMakU/lfwYYxN/EM3WkKZcydsyLk=";
-+
-+    # Cargo.lock is outdated
-+    preConfigure = ''
-+      cargo update --offline
-+    '';
- 
-     meta = with lib; {
-       description = "A tool to make production Rust binaries auditable";
-@@ -37,4 +42,12 @@ in
- 
- rustPlatform.buildRustPackage.override { cargo-auditable = bootstrap; } (args // {
-   auditable = true; # TODO: remove when this is the default
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  postInstall = ''
-+    installManPage cargo-auditable/cargo-auditable.1
-+  '';
- })
+diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
+index 766fabc3c9e1..988a4ea5263c 100644
+--- a/pkgs/development/web/nodejs/v18.nix
++++ b/pkgs/development/web/nodejs/v18.nix
+@@ -9,10 +9,11 @@ let
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "18.14.2";
+-  sha256 = "sha256-+8Nk3SX+4srMDyAz2y2GEV/AdXUxDqDmRAi4Fw0JxoU=";
++  version = "18.15.0";
++  sha256 = "sha256-jkTWUBj/lzKEGVwjGGRpoOpAgul+xCAOX1cG1VhNqjc=";
+   patches = [
+     ./disable-darwin-v8-system-instrumentation.patch
+     ./bypass-darwin-xcrun-node16.patch
++    ./revert-arm64-pointer-auth.patch
+   ];
+ }
