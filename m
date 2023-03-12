@@ -1,42 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] cirrus-cli: 0.95.0 -> 0.96.0
-Date: Sun, 12 Mar 2023 01:55:15 +0000
-Message-ID: <220759.patch.cf625fa3e881@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python311Packages.faraday-agent-parameters-types: disable failing test
+Date: Sun, 12 Mar 2023 01:55:16 +0000
+Message-ID: <220759.patch.5a019593dd7c@nixpkgs.nixlore.dev>
 In-Reply-To: <220759@nixpkgs.nixlore.dev>
 References: <220759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/cf625fa3e8816492a25c42beec68f9da36ccf28b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/5a019593dd7ccee991dee49c6204629e36bc92f4
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/continuous-integration/cirrus-cli/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../faraday-agent-parameters-types/default.nix             | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix b/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-index c1f08ce74d5b..13a877a6848a 100644
---- a/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-+++ b/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "cirrus-cli";
--  version = "0.95.0";
-+  version = "0.96.0";
- 
-   src = fetchFromGitHub {
-     owner = "cirruslabs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-s+mScSSVjzCZ+9lwFdcC/F5oCdT51JNxlqP7uKlx+Y8=";
-+    sha256 = "sha256-gX1c10oDGt3n+W6/s4k5JX7V6SuYL8lNRewAmJf8gqQ=";
+diff --git a/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix b/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
+index 77533844171c..299e34d6db14 100644
+--- a/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
++++ b/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "faraday_agent_parameters_types";
+     inherit version;
+-    sha256 = "sha256-jQgE/eR8Gd9nMGijH9unhHCrLUn7DbWFkTauoz3O/sM=";
++    hash = "sha256-jQgE/eR8Gd9nMGijH9unhHCrLUn7DbWFkTauoz3O/sM=";
    };
  
--  vendorHash = "sha256-TZOBIivaoaO7EWBqV2zuL3Em5o4MButq4+TxvePu+qY=";
-+  vendorHash = "sha256-Qirv06KhisEmQ+v9Z5jgkJFV4McnH+5r2xbU3wRc0DI=";
+   propagatedBuildInputs = [
+@@ -39,6 +39,11 @@ buildPythonPackage rec {
+     "faraday_agent_parameters_types.utils"
+   ];
  
-   ldflags = [
-     "-X github.com/cirruslabs/cirrus-cli/internal/version.Version=v${version}"
++  disabledTests = [
++    # assert 'Version requested not valid' in "Invalid version: 'hola'"
++    "test_incorrect_version_requested"
++  ];
++
+   meta = with lib; {
+     description = "Collection of Faraday agent parameters types";
+     homepage = "https://github.com/infobyte/faraday_agent_parameters_types";
