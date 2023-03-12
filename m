@@ -1,27 +1,33 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vdirsyncer: 0.19.0->0.19.1
-Date: Sun, 12 Mar 2023 17:06:25 +0000
-Message-ID: <220533.rc1133290617@nixpkgs.nixlore.dev>
-In-Reply-To: <220533.rc1133048210@nixpkgs.nixlore.dev>
-References: <220533@nixpkgs.nixlore.dev> <220533.rc1133048210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc_multi: fix invalid 32bit glibc when cross compiling
+Date: Sun, 12 Mar 2023 17:08:39 +0000
+Message-ID: <220192.c1465250084@nixpkgs.nixlore.dev>
+In-Reply-To: <220192@nixpkgs.nixlore.dev>
+References: <220192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220533#discussion_r1133290617
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220192#issuecomment-1465250084
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vdirsyncer/default.nix b/pkgs/development/python-modules/vdirsyncer/default.nix
-> @@ -24,21 +24,21 @@
-> [...]
->      inherit pname version;
-> -    hash = "sha256:0995bavlv8s9j0127ncq3yzy5p72lam9qgpswyjfanc6l01q87lf";
-> +    hash = "sha256-qnbHclqlpxH2N0vFzYO+eKrmjHSCljWp7Qc81MCfA64=";
->    };
-> 
->    postPatch = ''
->      substituteInPlace setup.py \
->        --replace "click-log>=0.3.0, <0.4.0" "click-log>=0.3.0, <0.5.0"
+> that does not look correct. If I build the normal glibc_multi then I'm mixing a build glibc32 with a host glibc64.
 
-thank you! Fixed.
+Doesn't but it is all right. That is because `pkgsi686Linux` is not cross set but native one. That means that `buildPackages` is set itself. The proof from `nix repl`:
+
+```
+nix-repl> :lf nixpkgs
+Added 15 variables.
+
+nix-repl> legacyPackages.x86_64-linux.pkgsi686Linux.buildPackages.buildPlatform.system
+"i686-linux"
+
+nix-repl> legacyPackages.x86_64-linux.pkgsi686Linux.buildPackages.hostPlatform.system
+"i686-linux"
+
+nix-repl> legacyPackages.x86_64-linux.pkgsi686Linux.buildPackages.targetPlatform.system
+"i686-linux"
+```
+
+Edit: I think that this is especially counter-intuitive but it is the current state. Another counter-intuitive thing I described here https://github.com/NixOS/nixpkgs/issues/212494#issuecomment-1404833636. This only tries to fix stuff in the state they are.
