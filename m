@@ -1,31 +1,15 @@
-From: "Ali Caglayan" <alizter@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add Alizter to Coq team
-Date: Sun, 12 Mar 2023 22:54:20 +0000
-Message-ID: <220906.patch.b89c6b0eb20b@nixpkgs.nixlore.dev>
-In-Reply-To: <220906@nixpkgs.nixlore.dev>
-References: <220906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.goodwe: 0.2.27 -> 0.2.28
+Date: Sun, 12 Mar 2023 22:54:43 +0000
+Message-ID: <220900.merged.1678661683@nixpkgs.nixlore.dev>
+In-Reply-To: <220900@nixpkgs.nixlore.dev>
+References: <220900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220906/commits/b89c6b0eb20b63482131c905185b07c04a53b835
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220900
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ali Caglayan <alizter@gmail.com>
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 4b3c0176910f..2201fc7f76bc 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -142,6 +142,7 @@ with lib.maintainers; {
-       # gares has no entry in the maintainers list
-       siraben
-       vbgl
-+      alizter
-     ];
-     scope = "Maintain the Coq theorem prover and related packages.";
-     shortName = "Coq";
+Merged into master as 3c3475c6730ff52dd5f79a8237f2acb1edc9220a.
