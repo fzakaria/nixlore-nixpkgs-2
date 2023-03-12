@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] nkeys: 0.3.0 -> 0.4.4
-Date: Sun, 12 Mar 2023 01:54:58 +0000
-Message-ID: <220759.patch.899318a6a8cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] croc: 9.6.3 -> 9.6.4
+Date: Sun, 12 Mar 2023 01:54:59 +0000
+Message-ID: <220759.patch.fe21fe6bf277@nixpkgs.nixlore.dev>
 In-Reply-To: <220759@nixpkgs.nixlore.dev>
 References: <220759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/899318a6a8cbc04653060ee58dcc66940983b0fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/fe21fe6bf27704db98d3315fd50bd2629976724d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/nkeys/default.nix | 6 +++---
+ pkgs/tools/networking/croc/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/system/nkeys/default.nix b/pkgs/tools/system/nkeys/default.nix
-index 4693763a89c6..9e2091347665 100644
---- a/pkgs/tools/system/nkeys/default.nix
-+++ b/pkgs/tools/system/nkeys/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/tools/networking/croc/default.nix b/pkgs/tools/networking/croc/default.nix
+index 1ff3a511f692..03faa44d1a27 100644
+--- a/pkgs/tools/networking/croc/default.nix
++++ b/pkgs/tools/networking/croc/default.nix
+@@ -2,16 +2,16 @@
  
  buildGoModule rec {
-   pname = "nkeys";
--  version = "0.3.0";
-+  version = "0.4.4";
+   pname = "croc";
+-  version = "9.6.3";
++  version = "9.6.4";
  
    src = fetchFromGitHub {
-     owner = "nats-io";
+     owner = "schollz";
      repo = pname;
      rev = "v${version}";
--    sha256 = "06wbmb3cxjrcfvgfbn6rdfzb4pfaaw11bnvl1r4kig4ag22qcz7b";
-+    sha256 = "sha256-ePpFzwjFKcm/xgt9TBl1CVnJYxO389rV9uLONeUeX0c=";
+-    sha256 = "sha256-nAziLnuLkkPl1/RskKEehvQBMG4sYTEv+uPOQemum9w=";
++    sha256 = "sha256-ksTKB/UInMHxZT7/B13jVK+w78gUF4KINv2HU1qRPgo=";
    };
  
--  vendorSha256 = "0kiqlw2411x5c1pamq3mn5wcm8mdn91avwg8xh2a7sy3kqw5d26d";
-+  vendorHash = "sha256-ozK0vimYs7wGplw1QhSu+q8R+YsIYHU4m08a7K6i78I=";
+-  vendorSha256 = "sha256-yZ7S/6I5xdrfmyPkZsUUavXum8RqEVrlgrkJMQZc6IQ=";
++  vendorHash = "sha256-d6fsy0ROKX91YkFW2aC2A+pO7dmcmMkoz076z1XcZtE=";
  
-   meta = with lib; {
-     description = "Public-key signature system for NATS";
+   subPackages = [ "." ];
+ 
