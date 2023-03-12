@@ -1,92 +1,98 @@
 From: "Pavel Anpin" <pavel@anpin.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] promscale: 0.10.0 -> 0.17.0
-Date: Sun, 12 Mar 2023 11:32:15 +0000
-Message-ID: <220812.patch.4e6ddd0c15d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixosTests.promscale: add tests for promscale_extension
+Date: Sun, 12 Mar 2023 11:32:16 +0000
+Message-ID: <220812.patch.08ddf6f0e3ce@nixpkgs.nixlore.dev>
 In-Reply-To: <220812@nixpkgs.nixlore.dev>
 References: <220812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220812/commits/4e6ddd0c15d65bcd5bdc36bac7a6e51b64b39061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220812/commits/08ddf6f0e3ce657dcd1d579796297af2b32b578d
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../0001-remove-jaeger-test-dep.patch          | 17 -----------------
- .../prometheus/promscale/default.nix           | 18 +++++++++---------
- 2 files changed, 9 insertions(+), 26 deletions(-)
- delete mode 100644 pkgs/servers/monitoring/prometheus/promscale/0001-remove-jaeger-test-dep.patch
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/promscale.nix | 60 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 61 insertions(+)
+ create mode 100644 nixos/tests/promscale.nix
 
-diff --git a/pkgs/servers/monitoring/prometheus/promscale/0001-remove-jaeger-test-dep.patch b/pkgs/servers/monitoring/prometheus/promscale/0001-remove-jaeger-test-dep.patch
-deleted file mode 100644
-index 9266a9aca53c..000000000000
---- a/pkgs/servers/monitoring/prometheus/promscale/0001-remove-jaeger-test-dep.patch
-+++ /dev/null
-@@ -1,17 +0,0 @@
--
--A Promscale test has a dependency on a package which was not intended to be
--vendored, so `go mod vendor` breaks. The dependency is not required to build
--Promscale, so it can be removed.
--
--diff --git a/pkg/tests/end_to_end_tests/trace_query_integration_test.go b/pkg/tests/end_to_end_tests/trace_query_integration_test.go
--index 84a0d08..efbe5e1 100644
----- a/pkg/tests/end_to_end_tests/trace_query_integration_test.go
--+++ b/pkg/tests/end_to_end_tests/trace_query_integration_test.go
--@@ -24,7 +24,6 @@ import (
-- 	ingstr "github.com/timescale/promscale/pkg/pgmodel/ingestor"
-- 	"github.com/timescale/promscale/pkg/pgxconn"
-- 
---	jaegerQueryApp "github.com/jaegertracing/jaeger/cmd/query/app"
-- 	jaegerQueryService "github.com/jaegertracing/jaeger/cmd/query/app/querysvc"
-- 	jaegerJSONModel "github.com/jaegertracing/jaeger/model/json"
-- )
-diff --git a/pkgs/servers/monitoring/prometheus/promscale/default.nix b/pkgs/servers/monitoring/prometheus/promscale/default.nix
-index fbd1661c5f8b..7dcc5f01e47c 100644
---- a/pkgs/servers/monitoring/prometheus/promscale/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/promscale/default.nix
-@@ -7,20 +7,16 @@
- 
- buildGoModule rec {
-   pname = "promscale";
--  version = "0.10.0";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "timescale";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-KF+aD9vJYqNJkJftx27ZsxmOIXZ/2ciKwjwcTw0GBvY=";
-+    sha256 = "sha256-JizUI9XRzOEHF1kAblYQRYB11z9KWX7od3lPiRN+JNI=";
-   };
- 
--  patches = [
--    ./0001-remove-jaeger-test-dep.patch
--  ];
--
--  vendorSha256 = "sha256-/cjRM8CrOKnx0BcRu2+MLV28MYLOrG5x1DN24mRUJzQ=";
-+  vendorSha256 = "sha256-lnyKsipr/f9W9LWLb2lizKGLvIbS3XnSlOH1u1B87OY=";
- 
-   ldflags = [
-     "-s"
-@@ -28,7 +24,11 @@ buildGoModule rec {
-     "-X github.com/timescale/promscale/pkg/version.Version=${version}"
-     "-X github.com/timescale/promscale/pkg/version.CommitHash=${src.rev}"
-   ];
--
-+  preBuild = ''
-+    # Without this build fails with
-+    # main module (github.com/timescale/promscale) does not contain package github.com/timescale/promscale/migration-tool/cmd/prom-migrator
-+    rm -r migration-tool
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 715fe7e51e0f..4926286a4ece 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -712,6 +712,7 @@ in {
+   tiddlywiki = handleTest ./tiddlywiki.nix {};
+   tigervnc = handleTest ./tigervnc.nix {};
+   timescaledb = handleTest ./timescaledb.nix {};
++  promscale = handleTest ./promscale.nix {};
+   timezone = handleTest ./timezone.nix {};
+   tinc = handleTest ./tinc {};
+   tinydns = handleTest ./tinydns.nix {};
+diff --git a/nixos/tests/promscale.nix b/nixos/tests/promscale.nix
+new file mode 100644
+index 000000000000..d4825b6d7f55
+--- /dev/null
++++ b/nixos/tests/promscale.nix
+@@ -0,0 +1,60 @@
++# mostly copied from ./timescaledb.nix which was copied from ./postgresql.nix
++# as it seemed unapproriate to test additional extensions for postgresql there.
++
++{ system ? builtins.currentSystem
++, config ? { }
++, pkgs ? import ../.. { inherit system config; }
++}:
++
++with import ../lib/testing-python.nix { inherit system pkgs; };
++with pkgs.lib;
++
++let
++  postgresql-versions = import ../../pkgs/servers/sql/postgresql pkgs;
++  test-sql = pkgs.writeText "postgresql-test" ''
++    CREATE USER promscale SUPERUSER PASSWORD 'promscale';
++    CREATE DATABASE promscale OWNER promscale;
 +  '';
-   checkPhase = ''
-     runHook preCheck
- 
-@@ -51,6 +51,6 @@ buildGoModule rec {
-     changelog = "https://github.com/timescale/promscale/blob/${version}/CHANGELOG.md";
-     license = licenses.asl20;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ _0x4A6F ];
-+    maintainers = with maintainers; [ _0x4A6F anpin ];
-   };
- }
++
++  make-postgresql-test = postgresql-name: postgresql-package: makeTest {
++    name = postgresql-name;
++    meta = with pkgs.lib.maintainers; {
++      maintainers = [ anpin ];
++    };
++
++    nodes.machine = { config, pkgs, ... }:
++      {
++        services.postgresql = {
++          enable = true;
++          package = postgresql-package;
++          extraPlugins = with postgresql-package.pkgs; [
++            timescaledb
++            promscale_extension
++          ];
++          settings = { shared_preload_libraries = "timescaledb, promscale"; };
++        };
++        environment.systemPackages = with pkgs; [ promscale ];
++      };
++
++    testScript = ''
++      machine.start()
++      machine.wait_for_unit("postgresql")
++      with subtest("Postgresql with extensions timescaledb and promscale is available just after unit start"):
++          print(machine.succeed("sudo -u postgres psql -f ${test-sql}"))
++          machine.succeed("sudo -u postgres psql promscale -c 'SHOW shared_preload_libraries;' | grep promscale")
++          machine.succeed(
++            "promscale --db.name promscale --db.password promscale --db.user promscale --db.ssl-mode allow --startup.install-extensions --startup.only"
++          )
++      machine.succeed("sudo -u postgres psql promscale -c 'SELECT ps_trace.get_trace_retention_period();' | grep '(1 row)'")
++      machine.shutdown()
++    '';
++  };
++  #version 15 is not supported yet
++  applicablePostgresqlVersions = filterAttrs (_: value: versionAtLeast value.version "12" && !(versionAtLeast value.version "15")) postgresql-versions;
++in
++mapAttrs'
++  (name: package: {
++    inherit name;
++    value = make-postgresql-test name package;
++  })
++  applicablePostgresqlVersions
