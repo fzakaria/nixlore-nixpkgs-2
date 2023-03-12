@@ -1,17 +1,19 @@
 From: "sgraf812" <sgraf812@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alttab: 1.6.1 -> 1.7.0
-Date: Sun, 12 Mar 2023 17:52:34 +0000
-Message-ID: <220850.c1465258978@nixpkgs.nixlore.dev>
-In-Reply-To: <220850@nixpkgs.nixlore.dev>
-References: <220850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alttab: Remove sgraf as maintainer
+Date: Sun, 12 Mar 2023 17:57:54 +0000
+Message-ID: <220873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220850#issuecomment-1465258978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220873
 X-GitHub-Login: sgraf812
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, I don't use this package anymore and have no way to test it. I'll open a PR unassigning myself as maintainer.
+###### Description of changes
 
-That said, it's likely this package keeps working.
+I'm no longer using `alttab` and have no way to test it, thus I removed myself as maintainer. That said, maintenance overhead is quite manageable, for anyone interested in picking up.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220873
+base-commit: bee1e79b38e34fd474c7e3d5411f2d0e6f573f83
