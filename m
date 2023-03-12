@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.psutil` is causing segfaults on darwin
-Date: Tue, 17 Jan 2023 23:22:28 +0000
-Message-ID: <146760.closed.1673997748@nixpkgs.nixlore.dev>
-In-Reply-To: <146760@nixpkgs.nixlore.dev>
-References: <146760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-fhs-user-env: add compatibility for pipewire alsa emulation
+Date: Sun, 12 Mar 2023 23:49:43 +0000
+Message-ID: <146925.c1465333721@nixpkgs.nixlore.dev>
+In-Reply-To: <146925@nixpkgs.nixlore.dev>
+References: <146925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146760
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146925#issuecomment-1465333721
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This seems to solve `davinci-resolve`'s audio w/ Pipewire (mentioned by several people in https://github.com/NixOS/nixpkgs/pull/152113). Could we merge?
