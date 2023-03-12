@@ -1,40 +1,38 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "Ali Caglayan" <alizter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maintainers: add Alizter
-Date: Sun, 12 Mar 2023 22:54:18 +0000
-Message-ID: <220906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Alizter
+Date: Sun, 12 Mar 2023 22:54:19 +0000
+Message-ID: <220906.patch.9e278649c01a@nixpkgs.nixlore.dev>
+In-Reply-To: <220906@nixpkgs.nixlore.dev>
+References: <220906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220906/commits/9e278649c01a4f102f81bdf5f9c32f7790d2efb8
 X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+<!-- ps-id: 2f46745a-f72e-48ca-94bd-c79805722172 -->
 
-I hope this is the correct way to do things. I would also like to be added to an OCaml team if there is one, but I couldn't find it.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ali Caglayan <alizter@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220906
-base-commit: 26d9471ea90627ea1adb69f47be751da9dd49d24
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 969f17ffabc0..e3032074295a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -678,6 +678,12 @@
+     githubId = 36147;
+     name = "Alireza Meskin";
+   };
++  alizter = {
++    email = "alizter@gmail.com";
++    github = "Alizter";
++    githubId = 8614547;
++    name = "Ali Caglayan";
++  };
+   alkasm = {
+     email = "alexreynolds00@gmail.com";
+     github = "alkasm";
