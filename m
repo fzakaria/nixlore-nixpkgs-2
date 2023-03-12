@@ -1,21 +1,46 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jboynyc" <jboynyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aiosomecomfort: 0.0.11 -> 0.0.14
+Subject: nixos/restic: rcloneConfig not applied if there is no rcloneConfigFile
 Date: Sun, 12 Mar 2023 17:39:11 +0000
-Message-ID: <220866.c1465256242@nixpkgs.nixlore.dev>
-In-Reply-To: <220866@nixpkgs.nixlore.dev>
-References: <220866@nixpkgs.nixlore.dev>
+Message-ID: <220869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220866#issuecomment-1465256242
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220869
+X-GitHub-Login: jboynyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220866` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  3 packages built:
+When using rclone with the restic service and providing the rclone configuration via `rcloneConfig`, it is not applied. See this [forum post](https://discourse.nixos.org/t/trying-to-get-backups-working-with-a-webdav-remote-using-restic-rclone/26246) providing an example of the issue.
 
-- home-assistant-component-tests.honeywell
-- python310Packages.aiosomecomfort
-- python311Packages.aiosomecomfort
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. enable the restic service, set an rclone repository, and configure rclone via `rcloneConfig`
+2. enable the configuration
+3. try to run the restic backup
+
+### Expected behavior
+
+The backup should run, using the rclone repository.
+
+Instead, the backup fails after the service emits this message:
+
+`NOTICE: Config file "/root/.config/rclone/rclone.conf" not found - using defaults
+`
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.99, NixOS, 22.11 (Raccoon), 22.11.3042.5eb98948b66`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"nixos-22.11-small"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/220869
