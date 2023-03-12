@@ -1,36 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] theme-jade1: 1.14 -> 1.15
-Date: Sun, 12 Mar 2023 01:54:13 +0000
-Message-ID: <220759.patch.2874535c7341@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] cargo-vet: 0.3.0 -> 0.5.1
+Date: Sun, 12 Mar 2023 01:54:14 +0000
+Message-ID: <220759.patch.0939bbb487b8@nixpkgs.nixlore.dev>
 In-Reply-To: <220759@nixpkgs.nixlore.dev>
 References: <220759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/2874535c73417e5f1ae6f457b68ab844ae018ff8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/0939bbb487b8f705fb85eb7a11e43648a9eed37b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/mozilla/cargo-vet/compare/0.3.0...0.5.1
 ---
- pkgs/data/themes/jade1/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/rust/cargo-vet/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/data/themes/jade1/default.nix b/pkgs/data/themes/jade1/default.nix
-index 42979c8c81b3..30857639dd76 100644
---- a/pkgs/data/themes/jade1/default.nix
-+++ b/pkgs/data/themes/jade1/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/tools/rust/cargo-vet/default.nix b/pkgs/development/tools/rust/cargo-vet/default.nix
+index 638bc0bdea22..93aa13a4f6ba 100644
+--- a/pkgs/development/tools/rust/cargo-vet/default.nix
++++ b/pkgs/development/tools/rust/cargo-vet/default.nix
+@@ -2,16 +2,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "theme-jade1";
--  version = "1.14";
-+  version = "1.15";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-vet";
+-  version = "0.3.0";
++  version = "0.5.1";
  
-   src = fetchurl {
-     url = "https://github.com/madmaxms/theme-jade-1/releases/download/v${version}/jade-1-theme.tar.xz";
--    sha256 = "01p1g0gy6d1c8aa9y7inhn6zhm0qy0fzmwlniiv07h15g32appvd";
-+    sha256 = "sha256-VfV3dVpA3P0ChRjpxuh6C9loxr5t3s1xK0BP3DOCeQ4=";
+   src = fetchFromGitHub {
+     owner = "mozilla";
+     repo = pname;
+-    rev = "0.3";
+-    sha256 = "sha256-m+2Rbaa7wtzdUyl8VzrGsxtZPhQMwlrx6okhc4zZNsI=";
++    rev = version;
++    sha256 = "sha256-nBhm6EDs99oKdUxT+N+IC7fY/U0yyeJyr6vbaZaiGSI=";
    };
  
-   sourceRoot = ".";
+-  cargoSha256 = "sha256-2Ri/CvTZ/RQqxHSgl05kaCbg0ATJapaFEF6y8fWGSwM=";
++  cargoSha256 = "sha256-M6CdYL8CDfFH0RaYGel6dC3LxQZzq9YbU8ecH9CWEr8=";
+ 
+   buildInputs = lib.optional stdenv.isDarwin Security;
+ 
