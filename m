@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "elesiuta" <elesiuta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] function-runner: 3.2.2 -> 3.2.3
-Date: Sun, 12 Mar 2023 04:31:03 +0000
-Message-ID: <220778.patch.5718645f57e6@nixpkgs.nixlore.dev>
-In-Reply-To: <220778@nixpkgs.nixlore.dev>
-References: <220778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] picosnitch: init at 0.12.0
+Date: Sun, 12 Mar 2023 04:36:41 +0000
+Message-ID: <220761.c1465090647@nixpkgs.nixlore.dev>
+In-Reply-To: <220761@nixpkgs.nixlore.dev>
+References: <220761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220778/commits/5718645f57e6361d05bc8784afd308113c2eca56
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220761#issuecomment-1465090647
+X-GitHub-Login: elesiuta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/function-runner/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/web/function-runner/default.nix b/pkgs/development/web/function-runner/default.nix
-index 71e01aca947e..60b8b2986e20 100644
---- a/pkgs/development/web/function-runner/default.nix
-+++ b/pkgs/development/web/function-runner/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "function-runner";
--  version = "3.2.2";
-+  version = "3.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "Shopify";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-4uW7gjvQjv10evBeYdRiQFsnA67VAzL74YBNUbVciHg=";
-+    sha256 = "sha256-3HhtRzeOgn2fhC7qf95Wy04hI2/d9oReX9r/BTvW5nQ=";
-   };
- 
--  cargoSha256 = "sha256-EZubfW4PNdBurLk3YJ/BLtDq3zxkQ3YxfWMMBa2TpWU=";
-+  cargoHash = "sha256-27QY+QQHR+bK7Sf8I6wWyYMwBZYJbEBe5ZK+zYEansQ=";
- 
-   meta = with lib; {
-     description = "A CLI tool which allows you to run Wasm Functions intended for the Shopify Functions infrastructure";
+The dependency python3Packages.dash is currently failing to build (https://github.com/NixOS/nixpkgs/issues/220784), but picosnitch is able to build without dash and have everything else work. I also tested picosnitch on 22.11 and everything builds and works, including dash.
