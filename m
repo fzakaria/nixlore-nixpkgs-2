@@ -1,27 +1,15 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nwaku: init at 0.16.0
-Date: Mon, 06 Mar 2023 23:02:50 +0000
-Message-ID: <193679.rc1127139899@nixpkgs.nixlore.dev>
-In-Reply-To: <193679.rc1126878266@nixpkgs.nixlore.dev>
-References: <193679@nixpkgs.nixlore.dev> <193679.rc1126878266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: nixos/frr: refactor, test bgp
+Date: Sun, 12 Mar 2023 17:44:21 +0000
+Message-ID: <193981.c1465257280@nixpkgs.nixlore.dev>
+In-Reply-To: <193981@nixpkgs.nixlore.dev>
+References: <193981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193679#discussion_r1127139899
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193981#issuecomment-1465257280
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/nwaku/default.nix b/pkgs/tools/security/nwaku/default.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +  nativeBuild ? false
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "nwaku";
-> +  version = "v0.15.0";
-> +  commit = "e12b7cb4";
-> +  name = "${pname}-${version}-${commit}";
-
-I removed the `v` prefix from `version` tho.
+@woffs Are you possibly interested in finishing this up? It would be nice to have this as both validation and example.
