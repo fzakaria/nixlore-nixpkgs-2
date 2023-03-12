@@ -1,49 +1,20 @@
-From: "cx405" <cx405@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: alsa-tools (missing dependency)
-Date: Sun, 12 Mar 2023 05:46:39 +0000
-Message-ID: <220782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotop: fix build on Darwin
+Date: Sun, 12 Mar 2023 05:47:32 +0000
+Message-ID: <220765.c1465098754@nixpkgs.nixlore.dev>
+In-Reply-To: <220765@nixpkgs.nixlore.dev>
+References: <220765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220782
-X-GitHub-Login: cx405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220765#issuecomment-1465098754
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The package builds without errors, however the **hwmixvolume**  requires python dependency and fails to start.
+> > The fix has been already accepted upstream. [xxxserxxx/gotop#234](https://github.com/xxxserxxx/gotop/pull/234)
+> > Have you tried compiling a later version first?
+> 
+> We ship gotop 4.2.0 which supposedly contains the change. But [xxxserxxx/gotop@3e3243f](https://github.com/xxxserxxx/gotop/commit/3e3243fa1f046c126bf9cb34d55a12963b3ac116) doesn't show up in https://github.com/xxxserxxx/gotop/commits/v4.2.0/go.mod. I'm confused.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. nix-shell -p alsa-tools
-2. hwmixvolume
-3. /usr/bin/env: ‘python’: No such file or directory
-
-### Expected behavior
-hwmixvolume starts
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-This is great package, however its partially broken.
-
-### Notify maintainers
-@AndersonTorres 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.0.10-lqx1, NixOS, 22.11 (Raccoon), 22.11.3042.5eb98948b66`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-This is stock 22.11 install with stock lqx (liquorix) linux kernel, nothing unusual. Using pipewire + alsa + plasma.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/220782
+Looks like changes were lost when that PR was merged  8f2739c12bdc0e5bc5179c13d98afe9f2c078b5d doesn't have the change.
