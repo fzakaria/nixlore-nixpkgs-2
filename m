@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.11] dotnet-sdk_7: 7.0.102 -> 7.0.201
-Date: Sun, 12 Mar 2023 13:00:59 +0000
-Message-ID: <220021.merged.1678626059@nixpkgs.nixlore.dev>
-In-Reply-To: <220021@nixpkgs.nixlore.dev>
-References: <220021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.lsp-bridge: init at 20230309.554
+Date: Sun, 12 Mar 2023 13:55:35 +0000
+Message-ID: <219993.rc1133260269@nixpkgs.nixlore.dev>
+In-Reply-To: <219993.patch.215555997938@nixpkgs.nixlore.dev>
+References: <219993@nixpkgs.nixlore.dev> <219993.patch.215555997938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220021
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219993#discussion_r1133260269
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 48363755248f0ba77d68b1521bea10499f2b180c.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -5224,6 +5224,12 @@
+> [...]
+>      name = "Edgar Aroutiounian";
+>    };
+> +  fxttr = {
+> +    name = "Florian Büstgens";
+> +    email = "fb@fx-ttr.de";
+> +    github = "fxttr";
+> +    githubId = 16306293;
+> +  };
+
+@fxttr I gathered this from your commit logs, but let me know if I should update anything here!
