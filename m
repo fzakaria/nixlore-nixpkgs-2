@@ -1,15 +1,15 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_openra_release-20190314_=E2=86=92_release-2?= =?utf-8?q?0230225?=
-Date: Sun, 12 Mar 2023 20:11:27 +0000
-Message-ID: <219422.closed.1678651887@nixpkgs.nixlore.dev>
-In-Reply-To: <219422@nixpkgs.nixlore.dev>
-References: <219422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vokoscreen-ng: 3.0.8 -> 3.5.0
+Date: Sun, 12 Mar 2023 20:34:10 +0000
+Message-ID: <219070.c1465293363@nixpkgs.nixlore.dev>
+In-Reply-To: <219070@nixpkgs.nixlore.dev>
+References: <219070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219422
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219070#issuecomment-1465293363
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Do I need to change something else?
