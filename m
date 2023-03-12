@@ -1,27 +1,17 @@
-From: "brprice" <brprice@users.noreply.github.com>
+From: "softinio" <softinio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/qemu-vm: load nix db if boot via bootloader
-Date: Sat, 14 Jan 2023 17:29:32 +0000
-Message-ID: <130383.rc1070353352@nixpkgs.nixlore.dev>
-In-Reply-To: <130383.rc1070345666@nixpkgs.nixlore.dev>
-References: <130383@nixpkgs.nixlore.dev> <130383.rc1070345666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plausible, nixos/plausible: Default to listen on localhost.
+Date: Sun, 12 Mar 2023 23:17:12 +0000
+Message-ID: <130297.c1465326889@nixpkgs.nixlore.dev>
+In-Reply-To: <130297@nixpkgs.nixlore.dev>
+References: <130297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130383#discussion_r1070353352
-X-GitHub-Login: brprice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130297#issuecomment-1465326889
+X-GitHub-Login: softinio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml b/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
-> @@ -137,11 +137,10 @@ nixos-lib.runTest {
-> [...]
-> -            enable this option, a writable union file system is mounted
-> -            on top of the Nix store to make it appear writable. This is
-> -            necessary for tests that run Nix operations that modify the
-> -            store.
-> +            By default, the Nix store in the VM is writable - a writable
-> +            union file system is mounted on top of the shared host Nix
-> +            store to make it appear writable. This is necessary for tests
-> +            that run Nix operations that modify the store.
+@nh2 Are you still actively working on this PR?
 
-Ah, CI made it clear -- I should edit `nixos/doc/manual/development` and then run the `md-to-db.sh` script
+I wonder if the scope of this PR will change if we upgrade plausable to a new version?
