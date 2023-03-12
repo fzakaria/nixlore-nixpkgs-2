@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ElnuDev" <ElnuDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ghrepo-stats: 0.5.2 -> 0.5.3
-Date: Sun, 12 Mar 2023 17:24:00 +0000
-Message-ID: <220855.c1465253229@nixpkgs.nixlore.dev>
-In-Reply-To: <220855@nixpkgs.nixlore.dev>
-References: <220855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] fcitx5: 5.0.21 -> 5.0.22
+Date: Sun, 12 Mar 2023 17:26:44 +0000
+Message-ID: <220780.r1336059344@nixpkgs.nixlore.dev>
+In-Reply-To: <220780@nixpkgs.nixlore.dev>
+References: <220780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220855#issuecomment-1465253229
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220780#pullrequestreview-1336059344
+X-GitHub-Login: ElnuDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220855` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+LGTM for fcitx5-anthy
 
-- ghrepo-stats (python310Packages.ghrepo-stats)
-- python311Packages.ghrepo-stats
+Reviewed-by: ElnuDev <ElnuDev@users.noreply.github.com>
