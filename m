@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] WIP: Add starting bits for OpenBSD cross compile
-Date: Sun, 12 Mar 2023 22:41:59 +0000
-Message-ID: <217707.rc1133335362@nixpkgs.nixlore.dev>
+Date: Sun, 12 Mar 2023 22:42:20 +0000
+Message-ID: <217707.rc1133335404@nixpkgs.nixlore.dev>
 In-Reply-To: <217707.patch.023212ced577@nixpkgs.nixlore.dev>
 References: <217707@nixpkgs.nixlore.dev> <217707.patch.023212ced577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217707#discussion_r1133335362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217707#discussion_r1133335404
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/os-specific/bsd/openbsd/default.nix b/pkgs/os-specific/bsd/openbsd/default.nix
 > @@ -0,0 +1,894 @@
 > [...]
-> +    sha256 = "18nqwlndfc34qbbgqx5nffil37jfq9aw663ippasfxd2hlyc106x";
-> +    nativeBuildInputs = with buildPackages.openbsd; [
-> +      bsdSetupHook openbsdSetupHook
-> +      mandoc groff rsync bmake
-> +    ];
-> +    buildPhase = ''
-> +      ${bmake}/bin/bmake
-> +      '';
+> +      "$CC" -c -Iinclude -Ilib/libc/include lib/libc/gen/fts.c \
+> +          -o lib/libc/gen/fts.o
+> +      "$AR" -rsc libfts.a lib/libc/gen/fts.o
+> +    '';
+> +    installPhase = ''
+> +      runHook preInstall
+> +
+> +      install -D lib/libc/gen/fts.3 $out/share/man/man3/fts.3
 
-```suggestion
-    '';
-```
+Do we have access to installManPage at this stage?
