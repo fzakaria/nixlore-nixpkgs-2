@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yosys: 0.26 -> 0.27
-Date: Sun, 12 Mar 2023 12:31:17 +0000
-Message-ID: <220141.c1465184482@nixpkgs.nixlore.dev>
-In-Reply-To: <220141@nixpkgs.nixlore.dev>
-References: <220141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gladtex: init at unstable-2023-01-22
+Date: Sun, 12 Mar 2023 12:48:35 +0000
+Message-ID: <220276.r1336018872@nixpkgs.nixlore.dev>
+In-Reply-To: <220276@nixpkgs.nixlore.dev>
+References: <220276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220141#issuecomment-1465184482
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220276#pullrequestreview-1336018872
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/859
+Reviewed-by: xworld21 <xworld21@users.noreply.github.com>
