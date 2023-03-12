@@ -1,71 +1,58 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] alsa-project: refactor
-Date: Sun, 12 Mar 2023 01:54:44 +0000
-Message-ID: <220759.patch.5a05160f7671@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] flexget: fix build
+Date: Sun, 12 Mar 2023 01:54:45 +0000
+Message-ID: <220759.patch.44adc0918b56@nixpkgs.nixlore.dev>
 In-Reply-To: <220759@nixpkgs.nixlore.dev>
 References: <220759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/5a05160f7671434e1c833b1b01284b876e04eca4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759/commits/44adc0918b5626da24acf7403b9f4d79c60e916f
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Closes #222029
 ---
- .../linux/alsa-project/default.nix            | 13 ++++++++++++
- pkgs/top-level/all-packages.nix               | 21 +++++++++----------
- 2 files changed, 23 insertions(+), 11 deletions(-)
- create mode 100644 pkgs/os-specific/linux/alsa-project/default.nix
+ .../networking/flexget/default.nix            | 20 ++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/alsa-project/default.nix b/pkgs/os-specific/linux/alsa-project/default.nix
-new file mode 100644
-index 000000000000..15077cc8d77a
---- /dev/null
-+++ b/pkgs/os-specific/linux/alsa-project/default.nix
-@@ -0,0 +1,13 @@
-+{ lib, pkgs }:
-+
-+lib.makeScope pkgs.newScope (self: {
-+  alsa-firmware = self.callPackage ./alsa-firmware { };
-+  alsa-lib = self.callPackage ./alsa-lib { };
-+  alsa-oss = self.callPackage ./alsa-oss { };
-+  alsa-plugins = self.callPackage ./alsa-plugins { };
-+  alsa-plugins-wrapper = self.callPackage ./alsa-plugins/wrapper.nix { };
-+  alsa-tools = self.callPackage ./alsa-tools { };
-+  alsa-topology-conf = self.callPackage ./alsa-topology-conf { };
-+  alsa-ucm-conf = self.callPackage ./alsa-ucm-conf { };
-+  alsa-utils = self.callPackage ./alsa-utils { fftw = pkgs.fftwFloat; };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ecfdef4b5675..ecd3ce9900a8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25918,17 +25918,16 @@ with pkgs;
+diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
+index 2612aef79d1d..722cd4871c02 100644
+--- a/pkgs/applications/networking/flexget/default.nix
++++ b/pkgs/applications/networking/flexget/default.nix
+@@ -1,9 +1,23 @@
+ { lib
+-, python3Packages
++, python3
+ , fetchFromGitHub
+ }:
  
-   tinyalsa = callPackage ../os-specific/linux/tinyalsa { };
+-python3Packages.buildPythonApplication rec {
++let
++  python = python3.override {
++    packageOverrides = self: super: {
++      sqlalchemy = super.sqlalchemy.overridePythonAttrs (old: rec {
++        version = "1.4.47";
++        src = self.fetchPypi {
++          pname = "SQLAlchemy";
++          inherit version;
++          hash = "sha256-lfwC9/wfMZmqpHqKdXQ3E0z2GOnZlMhO/9U/Uww4WG8=";
++        };
++      });
++    };
++  };
++in
++python.pkgs.buildPythonApplication rec {
+   pname = "flexget";
+   version = "3.5.31";
+   format = "pyproject";
+@@ -28,7 +42,7 @@ python3Packages.buildPythonApplication rec {
+   # ~400 failures
+   doCheck = false;
  
--  alsa-firmware = callPackage ../os-specific/linux/alsa-project/alsa-firmware { };
--  alsa-lib = callPackage ../os-specific/linux/alsa-project/alsa-lib { };
--  alsa-oss = callPackage ../os-specific/linux/alsa-project/alsa-oss { };
--  alsa-plugins = callPackage ../os-specific/linux/alsa-project/alsa-plugins { };
--  alsa-plugins-wrapper = callPackage ../os-specific/linux/alsa-project/alsa-plugins/wrapper.nix { };
--  alsa-tools = callPackage ../os-specific/linux/alsa-project/alsa-tools { };
--  alsa-topology-conf = callPackage ../os-specific/linux/alsa-project/alsa-topology-conf { };
--  alsa-ucm-conf = callPackage ../os-specific/linux/alsa-project/alsa-ucm-conf { };
--  alsa-utils = callPackage ../os-specific/linux/alsa-project/alsa-utils {
--    fftw = fftwFloat;
--  };
-+  inherit (callPackage ../os-specific/linux/alsa-project { })
-+    alsa-firmware
-+    alsa-lib
-+    alsa-oss
-+    alsa-plugins
-+    alsa-plugins-wrapper
-+    alsa-tools
-+    alsa-topology-conf
-+    alsa-ucm-conf
-+    alsa-utils;
- 
-   inherit (callPackage ../misc/arm-trusted-firmware {})
-     buildArmTrustedFirmware
+-  propagatedBuildInputs = with python3Packages; [
++  propagatedBuildInputs = with python.pkgs; [
+     # See https://github.com/Flexget/Flexget/blob/master/requirements.txt
+     apscheduler
+     beautifulsoup4
