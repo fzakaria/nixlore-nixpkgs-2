@@ -1,19 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add phpExtensions{ssh2,msgpack}
-Date: Sun, 12 Mar 2023 19:18:48 +0000
-Message-ID: <220814.rc1133309203@nixpkgs.nixlore.dev>
-In-Reply-To: <220814.patch.7953ef015a02@nixpkgs.nixlore.dev>
-References: <220814@nixpkgs.nixlore.dev> <220814.patch.7953ef015a02@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] picosnitch: init at 0.12.0
+Date: Sun, 12 Mar 2023 19:19:38 +0000
+Message-ID: <220761.c1465278153@nixpkgs.nixlore.dev>
+In-Reply-To: <220761@nixpkgs.nixlore.dev>
+References: <220761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220814#discussion_r1133309203
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220761#issuecomment-1465278153
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/ssh2/default.nix b/pkgs/development/php-packages/ssh2/default.nix
-> @@ -0,0 +1,21 @@
-> +{ buildPecl, lib, pkgs }:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I'm wondering if it wouldn't possible to pass `libssh2` instead of passing `pkgs`.
+https://discourse.nixos.org/t/creating-a-nix-package-for-picosnitch/26062/7
