@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbt-core: init at 1.4.4
-Date: Sun, 12 Mar 2023 22:06:34 +0000
-Message-ID: <220305.c1465312351@nixpkgs.nixlore.dev>
-In-Reply-To: <220305@nixpkgs.nixlore.dev>
-References: <220305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allegro5: support darwin platform
+Date: Sun, 12 Mar 2023 22:27:25 +0000
+Message-ID: <220545.rc1133333468@nixpkgs.nixlore.dev>
+In-Reply-To: <220545.patch.4587e3164bdd@nixpkgs.nixlore.dev>
+References: <220545@nixpkgs.nixlore.dev> <220545.patch.4587e3164bdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220305#issuecomment-1465312351
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220545#discussion_r1133333468
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/allegro/5.nix b/pkgs/development/libraries/allegro/5.nix
+> @@ -20,17 +20,19 @@ stdenv.mkDerivation rec {
+> [...]
+> -    libpulseaudio libpthreadstubs
+> +    texinfo zlib libpng libvorbis openal libGLU libGL
+> +    libjpeg flac enet libtheora freetype physfs libopus
+> +    gtk3 pcre
+> +  ] ++ lib.optionals stdenv.isLinux [
+> +    libXext xorgproto libX11 libXpm libXt libXcursor alsa-lib
+> +    libXxf86dga libXxf86misc libXxf86vm libXi libXfixes
+> +    libXdmcp libpulseaudio libpthreadstubs
 
-https://discourse.nixos.org/t/could-use-some-help-with-python-packaging/26214/2
+We should probably make these alphabetized one-line-per-package lists, works much better with diffs..
