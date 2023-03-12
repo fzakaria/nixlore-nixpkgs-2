@@ -1,27 +1,19 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] got: 0.83 -> 0.86
-Date: Sun, 12 Mar 2023 20:29:48 +0000
-Message-ID: <220891.rc1133317878@nixpkgs.nixlore.dev>
-In-Reply-To: <220891.patch.c1fa5340ef6f@nixpkgs.nixlore.dev>
-References: <220891@nixpkgs.nixlore.dev> <220891.patch.c1fa5340ef6f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add phpExtensions{ssh2,msgpack}
+Date: Sun, 12 Mar 2023 20:29:49 +0000
+Message-ID: <220814.r1336080495@nixpkgs.nixlore.dev>
+In-Reply-To: <220814@nixpkgs.nixlore.dev>
+References: <220814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220891#discussion_r1133317878
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220814#pullrequestreview-1336080495
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/got/default.nix b/pkgs/applications/version-management/got/default.nix
-> @@ -17,12 +17,18 @@ stdenv.mkDerivation rec {
-> [...]
-> -    # The configure script assumes dependencies on Darwin are install via
-> +    # The configure script assumes dependencies on Darwin are installed via
->      # Homebrew or MacPorts and hardcodes assumptions about the paths of
->      # dependencies which fails the nixpkgs configurePhase.
->      substituteInPlace configure --replace 'xdarwin' 'xhomebrew'
->    '';
->  
-> +  patches = [ ./darwin.patch ];
+Approved.
 
-Without this patch the buildPhase (linking) fails on macOS with missing symbol bsd_getopt
+:+1:
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
