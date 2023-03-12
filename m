@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [Reverted] Module-builtin assertions, disabling assertions and submodule assertions
-Date: Fri, 23 Dec 2022 21:16:01 +0000
-Message-ID: <97023.c1364341303@nixpkgs.nixlore.dev>
-In-Reply-To: <97023@nixpkgs.nixlore.dev>
-References: <97023@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: update OpenRA
+Date: Sun, 12 Mar 2023 20:16:56 +0000
+Message-ID: <96600.c1465290061@nixpkgs.nixlore.dev>
+In-Reply-To: <96600@nixpkgs.nixlore.dev>
+References: <96600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97023#issuecomment-1364341303
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96600#issuecomment-1465290061
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A discussion relating to this PR is happening here: https://github.com/NixOS/nixpkgs/pull/207187?notification_referrer_id=NT_kwDOATkxOrM1MTUyMTE2MDUyOjIwNTI1Mzcw#discussion_r1055695038
+Hey! I started work on that in https://github.com/NixOS/nixpkgs/pull/220888
+
+Unfortunately due to amount of changes, I had to completely redo how the packaging is done. So the out-of-tree mods will need another PR in the future.
