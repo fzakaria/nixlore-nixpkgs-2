@@ -1,29 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_darktile_0.0.10_=E2=86=92_0.0.11?=
-Date: Sun, 12 Mar 2023 18:47:07 +0000
-Message-ID: <220883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.scikit-rf: init at 0.25.0
+Date: Sun, 12 Mar 2023 18:55:49 +0000
+Message-ID: <220594.c1465273280@nixpkgs.nixlore.dev>
+In-Reply-To: <220594@nixpkgs.nixlore.dev>
+References: <220594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220883
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220594#issuecomment-1465273280
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: darktile
-- Latest released version: 0.0.11
-
-- Current version on the unstable channel: 0.0.10
-- Current version on the stable/release channel: 0.0.10
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@flexagoon
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/220883
+@ofborg build python3Packages.scikit-rf
