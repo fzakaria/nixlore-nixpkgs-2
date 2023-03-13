@@ -1,41 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.crownstone-cloud: remove asynctest
-Date: Mon, 13 Mar 2023 14:30:54 +0000
-Message-ID: <220998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.crownstone-cloud: remove asynctest
+Date: Mon, 13 Mar 2023 14:30:55 +0000
+Message-ID: <220998.patch.4d11aa4b0f02@nixpkgs.nixlore.dev>
+In-Reply-To: <220998@nixpkgs.nixlore.dev>
+References: <220998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220998/commits/4d11aa4b0f029c4dd885be92a35023c50411fc58
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/210956650)
-
-Related to #216168
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220998
-base-commit: d29e58296ad7e1f4da14efac2bf768abd00f28fe
+ .../python-modules/crownstone-cloud/default.nix    | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/crownstone-cloud/default.nix b/pkgs/development/python-modules/crownstone-cloud/default.nix
+index 632f0812f00e..86b77b994ea7 100644
+--- a/pkgs/development/python-modules/crownstone-cloud/default.nix
++++ b/pkgs/development/python-modules/crownstone-cloud/default.nix
+@@ -3,6 +3,7 @@
+ , asynctest
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , certifi
+ , pythonOlder
+ , pytestCheckHook
+@@ -18,10 +19,19 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "crownstone";
+     repo = "crownstone-lib-python-cloud";
+-    rev = version;
+-    sha256 = "sha256-CS1zeQiWPnsGCWixCsN9sz08mPORW5sVqIpSFPh0Qt0=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-CS1zeQiWPnsGCWixCsN9sz08mPORW5sVqIpSFPh0Qt0=";
+   };
+ 
++  patches = [
++    # Remove asynctest, https://github.com/crownstone/crownstone-lib-python-cloud/pull/4
++    (fetchpatch {
++      name = "remove-asynctest.patch";
++      url = "https://github.com/crownstone/crownstone-lib-python-cloud/commit/7f22c9b284bf8d7f6f43e205816787dd3bb37e78.patch";
++      hash = "sha256-LS1O9LVB14WyBXfuHf/bs1juJ59zWhJ8pL4aGtVrTG8=";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     aiohttp
+     asynctest
