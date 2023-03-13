@@ -1,26 +1,38 @@
-From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
+From: "evil5519" <evil5519@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-ng.ocamlPackages_5_0: add to Hydra
-Date: Mon, 13 Mar 2023 15:56:17 +0000
-Message-ID: <220894.c1466417138@nixpkgs.nixlore.dev>
-In-Reply-To: <220894@nixpkgs.nixlore.dev>
-References: <220894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] whatsapp-for-linux 1.3.1 -> 1.6.1
+Date: Mon, 13 Mar 2023 15:58:08 +0000
+Message-ID: <221009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220894#issuecomment-1466417138
-X-GitHub-Login: GabrielDougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221009
+X-GitHub-Login: evil5519
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main problem I am trying to solve with this PR is for Ocaml 5.0 to show up in this search https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=ocaml
+###### Description of changes
 
-> Could we instead just drop the ocaml-ng prefix so that we have ocamlPackages_5_0 etc? seems like the ng part is what's confusing
+###### Things done
 
-are you suggesting:
+- Built on platform(s)
+  - [X ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-in [pkgs/top-level/all-packages.nix](https://github.com/NixOS/nixpkgs/pull/220894/files/7c933b61db67c8c8f7b9416abfefc09b27a6a66c#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22)
-```
-ocamlPackages_5_0 = ocaml-ng.ocamlPackages_5_0;
-```
-
-edited to correct typo
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221009
+base-commit: 8533ec60312ab2f80a925345faa3aee34c149346
