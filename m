@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vokoscreen-ng: 3.0.8 -> 3.5.0
-Date: Mon, 13 Mar 2023 21:39:48 +0000
-Message-ID: <219070.c1467001642@nixpkgs.nixlore.dev>
-In-Reply-To: <219070@nixpkgs.nixlore.dev>
-References: <219070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gamescope: 3.11.49 -> 3.11.52-beta6
+Date: Mon, 13 Mar 2023 21:51:46 +0000
+Message-ID: <219548.r1338006677@nixpkgs.nixlore.dev>
+In-Reply-To: <219548@nixpkgs.nixlore.dev>
+References: <219548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219070#issuecomment-1467001642
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219548#pullrequestreview-1338006677
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
