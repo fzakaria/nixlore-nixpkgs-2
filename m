@@ -1,15 +1,30 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbsd: Apply Darwin specific patch only on Darwin
-Date: Mon, 13 Mar 2023 11:28:52 +0000
-Message-ID: <220962.c1465973100@nixpkgs.nixlore.dev>
-In-Reply-To: <220962@nixpkgs.nixlore.dev>
-References: <220962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: Add support for aarch64-linux
+Date: Mon, 13 Mar 2023 11:41:32 +0000
+Message-ID: <220829.rc1133803912@nixpkgs.nixlore.dev>
+In-Reply-To: <220829.patch.5378cbc23de3@nixpkgs.nixlore.dev>
+References: <220829@nixpkgs.nixlore.dev> <220829.patch.5378cbc23de3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220962#issuecomment-1465973100
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220829#discussion_r1133803912
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see @wegank. Unless other precautions are taken (see https://github.com/NixOS/nixpkgs/pull/220891#pullrequestreview-1336235713) applying the patch can break libbsd on other platforms. Open to bounce around other ideas how to approach this best.
+> diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+> @@ -106,6 +114,6 @@ in stdenv.mkDerivation rec {
+> [...]
+>      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+>      maintainers = with maintainers; [ otwieracz badmutex ];
+> -    platforms   = [ "x86_64-linux" ];
+> -  };
+> -}
+> +    platforms   = [ "x86_64-linux" "aarch64-linux" ];
+> +    };
+> +  }
+
+```suggestion
+  };
+}
+```
