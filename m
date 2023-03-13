@@ -1,25 +1,20 @@
-From: "evil5519" <evil5519@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatsapp-for-linux 1.3.1 -> 1.6.1
-Date: Mon, 13 Mar 2023 17:30:49 +0000
-Message-ID: <221009.rc1134373898@nixpkgs.nixlore.dev>
-In-Reply-To: <221009.rc1134248589@nixpkgs.nixlore.dev>
-References: <221009@nixpkgs.nixlore.dev> <221009.rc1134248589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] git-workspace: 1.1.0 -> 1.2.1
+Date: Mon, 13 Mar 2023 17:33:07 +0000
+Message-ID: <221025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221009#discussion_r1134373898
-X-GitHub-Login: evil5519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221025
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
-> @@ -14,7 +14,7 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "whatsapp-for-linux";
-> -  version = "1.3.1";
-> +  version = "1.6.1";
->  
->    src = fetchFromGitHub {
+Bot-based backport to `release-22.11`, triggered by a label in #219861.
 
-Thank you so much, this is my first commit, so let me know if i need to do anything else from my side to see the pull request solved
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221025
+base-commit: b6a09ad01fb31218f01aa18f563a3d9e6d054961
