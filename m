@@ -1,16 +1,16 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/top-level/config: add alwaysAllowSubstitutes
-Date: Mon, 13 Mar 2023 19:18:43 +0000
-Message-ID: <221048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/top-level/config: add alwaysAllowSubstitutes
+Date: Mon, 13 Mar 2023 19:18:44 +0000
+Message-ID: <221048.patch.d5fdf4841b39@nixpkgs.nixlore.dev>
+In-Reply-To: <221048@nixpkgs.nixlore.dev>
+References: <221048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221048/commits/d5fdf4841b39b3437fe6493bce3f17ab278ed309
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 This introduces a new nixpkgs config option, `alwaysAllowSubstitutes`
 which causes `allowSubstitutes` to always be `true`.
@@ -18,28 +18,47 @@ which causes `allowSubstitutes` to always be `true`.
 This is extremely useful for users with fast connections to their cache,
 and who prefer to _always_ fetch something from cache. In particular,
 those using `nix-build-uncached` could benefit from this.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221048
-base-commit: 0315a2a2b40ff9c72214566231427c2a3d3f7f45
+ pkgs/stdenv/generic/make-derivation.nix | 6 +++++-
+ pkgs/top-level/config.nix               | 4 ++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 6bf319d07308..dc2ee27cb9ba 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -288,7 +288,8 @@ else let
+        "nativeCheckInputs" "nativeInstallCheckInputs"
+        "__darwinAllowLocalNetworking"
+        "__impureHostDeps" "__propagatedImpureHostDeps"
+-       "sandboxProfile" "propagatedSandboxProfile"]
++       "sandboxProfile" "propagatedSandboxProfile"
++       "allowSubstitutes"]
+        ++ lib.optional (__structuredAttrs || envIsExportable) "env"))
+     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+       name =
+@@ -486,6 +487,9 @@ else let
+     lib.optionalAttrs (attrs ? allowedRequisites) {
+       allowedRequisites =
+         lib.mapNullable unsafeDerivationToUntrackedOutpath attrs.allowedRequisites;
++    } //
++    lib.optionalAttrs (attrs ? allowSubstitutes) {
++      allowSubstitutes = if config.alwaysAllowSubstitutes then true else attrs.allowSubstitutes;
+     };
+ 
+   validity = checkMeta { inherit meta attrs; };
+diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+index 1de93a9f3fde..180d9a42771c 100644
+--- a/pkgs/top-level/config.nix
++++ b/pkgs/top-level/config.nix
+@@ -63,6 +63,10 @@ let
+       feature = "set `__contentAddressed` to true by default";
+     };
+ 
++    alwaysAllowSubstitutes = mkMassRebuild {
++      feature = "set `allowSubstitutes` to true always";
++    };
++
+     allowAliases = mkOption {
+       type = types.bool;
+       default = true;
