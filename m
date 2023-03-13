@@ -1,40 +1,93 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vivaldi: add updateScript
-Date: Mon, 13 Mar 2023 00:11:15 +0000
-Message-ID: <220917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vivaldi: add updateScript
+Date: Mon, 13 Mar 2023 00:11:16 +0000
+Message-ID: <220917.patch.eeb6008cdc7d@nixpkgs.nixlore.dev>
+In-Reply-To: <220917@nixpkgs.nixlore.dev>
+References: <220917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220917/commits/eeb6008cdc7d73a9685bc27fcbaceb6e8d78ceb8
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#220829
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220917
-base-commit: ac8dfd61a39394cb5c643d4679e1b6b355cb1993
+ .../networking/browsers/vivaldi/default.nix      |  2 ++
+ .../browsers/vivaldi/update-vivaldi.sh           | 16 ++++++++++++++++
+ .../networking/browsers/vivaldi/update.sh        | 15 ++++++---------
+ 3 files changed, 24 insertions(+), 9 deletions(-)
+ create mode 100755 pkgs/applications/networking/browsers/vivaldi/update-vivaldi.sh
+
+diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+index ec9ba8dddb9a..4a39858a02a5 100644
+--- a/pkgs/applications/networking/browsers/vivaldi/default.nix
++++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
+@@ -100,6 +100,8 @@ in stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = ./update-vivaldi.sh;
++
+   meta = with lib; {
+     description = "A Browser for our Friends, powerful and personal";
+     homepage    = "https://vivaldi.com";
+diff --git a/pkgs/applications/networking/browsers/vivaldi/update-vivaldi.sh b/pkgs/applications/networking/browsers/vivaldi/update-vivaldi.sh
+new file mode 100755
+index 000000000000..6e1d68f13994
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/vivaldi/update-vivaldi.sh
+@@ -0,0 +1,16 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl common-updater-scripts
++
++set -eu -o pipefail
++
++version=$(curl -sS https://vivaldi.com/download/ | sed -rne 's/.*vivaldi-stable_([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)-1_amd64\.deb.*/\1/p')
++
++update_hash() {
++    url="https://downloads.vivaldi.com/stable/vivaldi-stable_$version-1_$2.deb"
++    hash=$(nix hash to-sri --type sha256 $(nix-prefetch-url --type sha256 "$url"))
++    update-source-version vivaldi 0 sha256-BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB= --system=$1
++    update-source-version vivaldi "$version" "$hash" --system=$1
++}
++
++update_hash aarch64-linux arm64
++update_hash x86_64-linux amd64
+diff --git a/pkgs/applications/networking/browsers/vivaldi/update.sh b/pkgs/applications/networking/browsers/vivaldi/update.sh
+index ec8a9d7d6624..56b0e10352bf 100755
+--- a/pkgs/applications/networking/browsers/vivaldi/update.sh
++++ b/pkgs/applications/networking/browsers/vivaldi/update.sh
+@@ -14,26 +14,23 @@ version() {
+ vivaldi_version_old=$(version vivaldi)
+ vivaldi_version=$(curl -sS https://vivaldi.com/download/ | sed -rne 's/.*vivaldi-stable_([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)-1_amd64\.deb.*/\1/p')
+ 
+-if [[ "$vivaldi_version" = "$vivaldi_version_old" ]]; then
+-  echo "vivaldi is already up-to-date"
++if [[ ! "$vivaldi_version" = "$vivaldi_version_old" ]]; then
++  echo "vivaldi is not up-to-date, not updating codecs"
++  (cd "$root" && nix-shell maintainers/scripts/update.nix --argstr package vivaldi)
+   exit
+ fi
+ 
+-# Download vivaldi and save hash and file path.
++echo "vivaldi is up-to-date, updating codecs"
++
++# Download vivaldi and save file path.
+ url="https://downloads.vivaldi.com/stable/vivaldi-stable_${vivaldi_version}-1_amd64.deb"
+ mapfile -t prefetch < <(nix-prefetch-url --print-path "$url")
+-hash=${prefetch[0]}
+ path=${prefetch[1]}
+ 
+ nixpkgs="$(git rev-parse --show-toplevel)"
+ default_nix="$nixpkgs/pkgs/applications/networking/browsers/vivaldi/default.nix"
+ ffmpeg_nix="$nixpkgs/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix"
+ 
+-(cd "$root" && update-source-version vivaldi "$vivaldi_version" "$hash")
+-
+-git add "${default_nix}"
+-git commit -m "vivaldi: ${vivaldi_version_old} -> ${vivaldi_version}"
+-
+ # Check vivaldi-ffmpeg-codecs version.
+ chromium_version_old=$(version vivaldi-ffmpeg-codecs)
+ ffmpeg_update_script=$(bsdtar xOf "$path" data.tar.xz | bsdtar xOf - ./opt/vivaldi/update-ffmpeg)
