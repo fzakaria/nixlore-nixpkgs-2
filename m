@@ -1,145 +1,49 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixosTests.castopod: init
-Date: Mon, 13 Mar 2023 18:57:32 +0000
-Message-ID: <221040.patch.b5038d7f4450@nixpkgs.nixlore.dev>
-In-Reply-To: <221040@nixpkgs.nixlore.dev>
-References: <221040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: remove allowSubstitutes = false from core modules
+Date: Mon, 13 Mar 2023 18:57:40 +0000
+Message-ID: <221041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221040/commits/b5038d7f4450b3978979356f32517cebd9e98338
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221041
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                    |  1 +
- nixos/tests/castopod.nix                     | 86 ++++++++++++++++++++
- pkgs/applications/audio/castopod/default.nix |  2 +
- 3 files changed, 89 insertions(+)
- create mode 100644 nixos/tests/castopod.nix
+###### Description of changes
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 5e846fc83d1a..c130319765f7 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -150,6 +150,7 @@ in {
-   cage = handleTest ./cage.nix {};
-   cagebreak = handleTest ./cagebreak.nix {};
-   calibre-web = handleTest ./calibre-web.nix {};
-+  castopod = runTest ./castopod.nix;
-   cassandra_3_0 = handleTest ./cassandra.nix { testPackage = pkgs.cassandra_3_0; };
-   cassandra_3_11 = handleTest ./cassandra.nix { testPackage = pkgs.cassandra_3_11; };
-   cassandra_4 = handleTest ./cassandra.nix { testPackage = pkgs.cassandra_4; };
-diff --git a/nixos/tests/castopod.nix b/nixos/tests/castopod.nix
-new file mode 100644
-index 000000000000..b0a7c18f722a
---- /dev/null
-+++ b/nixos/tests/castopod.nix
-@@ -0,0 +1,86 @@
-+{ pkgs, lib, ... }:
-+{
-+  name = "castopod";
-+  meta = with lib.maintainers; {
-+    maintainers = [ misuzu ];
-+  };
-+  nodes.castopod = { nodes, ... }: {
-+    networking.firewall.allowedTCPPorts = [ 80 ];
-+    services.castopod = {
-+      enable = true;
-+      database.createLocally = true;
-+      nginx.virtualHost = {
-+        serverName = "localhost";
-+      };
-+    };
-+    environment.systemPackages =
-+      let
-+        username = "admin";
-+        email = "admin@example.com";
-+        password = "v82HmEp5";
-+        testRunner = pkgs.writers.writePython3Bin "test-runner"
-+          {
-+            libraries = [ pkgs.python3Packages.selenium ];
-+            flakeIgnore = [
-+              "E501"
-+            ];
-+          } ''
-+          from selenium.webdriver.common.by import By
-+          from selenium.webdriver import Firefox
-+          from selenium.webdriver.firefox.options import Options
-+          from selenium.webdriver.support.ui import WebDriverWait
-+          from selenium.webdriver.support import expected_conditions as EC
-+
-+          options = Options()
-+          options.add_argument('--headless')
-+          driver = Firefox(options=options)
-+          try:
-+              driver.implicitly_wait(20)
-+              driver.get('http://localhost/cp-install')
-+
-+              wait = WebDriverWait(driver, 10)
-+
-+              wait.until(EC.title_contains("installer"))
-+
-+              driver.find_element(By.CSS_SELECTOR, '#username').send_keys(
-+                  '${username}'
-+              )
-+              driver.find_element(By.CSS_SELECTOR, '#email').send_keys(
-+                  '${email}'
-+              )
-+              driver.find_element(By.CSS_SELECTOR, '#password').send_keys(
-+                  '${password}'
-+              )
-+              driver.find_element(By.XPATH, "//button[contains(., 'Finish install')]").click()
-+
-+              wait.until(EC.title_contains("Auth"))
-+
-+              driver.find_element(By.CSS_SELECTOR, '#email').send_keys(
-+                  '${email}'
-+              )
-+              driver.find_element(By.CSS_SELECTOR, '#password').send_keys(
-+                  '${password}'
-+              )
-+              driver.find_element(By.XPATH, "//button[contains(., 'Login')]").click()
-+
-+              wait.until(EC.title_contains("Admin dashboard"))
-+          finally:
-+              driver.close()
-+              driver.quit()
-+        '';
-+      in
-+      [ pkgs.firefox-unwrapped pkgs.geckodriver testRunner ];
-+  };
-+  testScript = ''
-+    start_all()
-+    castopod.wait_for_unit("castopod-setup.service")
-+    castopod.wait_for_file("/run/phpfpm/castopod.sock")
-+    castopod.wait_for_unit("nginx.service")
-+    castopod.wait_for_open_port(80)
-+    castopod.wait_until_succeeds("curl -sS -f http://localhost")
-+    castopod.succeed("curl -s http://localhost/cp-install | grep 'Create your Super Admin account' > /dev/null")
-+
-+    with subtest("Create superadmin and log in"):
-+        castopod.succeed("PYTHONUNBUFFERED=1 test-runner | systemd-cat -t test-runner")
-+  '';
-+}
-diff --git a/pkgs/applications/audio/castopod/default.nix b/pkgs/applications/audio/castopod/default.nix
-index a14f4d0bac95..efadeb493926 100644
---- a/pkgs/applications/audio/castopod/default.nix
-+++ b/pkgs/applications/audio/castopod/default.nix
-@@ -3,6 +3,7 @@
- , fetchurl
- , ffmpeg-headless
- , stateDirectory ? "/var/lib/castopod"
-+, nixosTests
- }:
- stdenv.mkDerivation {
-   pname = "castopod";
-@@ -39,6 +40,7 @@ stdenv.mkDerivation {
-     cp -r . $out/share/castopod
-   '';
- 
-+  passthru.tests.castopod = nixosTests.castopod;
-   passthru.updateScript = ./update.sh;
- 
-   meta = with lib; {
+These are used almost anywhere, and make building only uncached parts of
+a NixOS system extremely annoying. They all already have `preferLocal =
+true` set, which should be enough to prevent them from being built
+remotely, where the largest perf hit would be seen.
+
+Alternatively, we could introduce a top-level config option to NixOS like
+`substituteTrivialDerivations` to let users toggle this behavior.
+
+IMO, these derivations produce tiny files, and fetching them from a substituter
+is probably not significantly worse than building them locally.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221041
+base-commit: 7f7205b832a7a4fc7c8fbba0df142681b07408df
