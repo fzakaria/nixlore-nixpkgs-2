@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Eken-beep" <Eken-beep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wmenu: init at 0.1.2
-Date: Mon, 13 Mar 2023 19:44:32 +0000
-Message-ID: <218300.rc1134541588@nixpkgs.nixlore.dev>
+Date: Mon, 13 Mar 2023 19:59:12 +0000
+Message-ID: <218300.rc1134554795@nixpkgs.nixlore.dev>
 In-Reply-To: <218300.rc1134513259@nixpkgs.nixlore.dev>
 References: <218300@nixpkgs.nixlore.dev> <218300.rc1134513259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218300#discussion_r1134541588
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218300#discussion_r1134554795
+X-GitHub-Login: Eken-beep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ pkg-config meson ninja wayland-protocols scdoc ];
 
-i think intention for strictDeps to be on by default https://github.com/NixOS/nixpkgs/issues/178468
+Breaks for me too with strictDeps on... Should this be reverted, I mean it worked fine with everything in buildInputs.
