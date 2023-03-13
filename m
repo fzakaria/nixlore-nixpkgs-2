@@ -1,34 +1,38 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "Mathias Sven" <mathiassven2@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] linuxPackages.systemtap: 4.5 -> 4.8
-Date: Mon, 13 Mar 2023 14:48:16 +0000
-Message-ID: <221002.patch.0627868e942a@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] discord: add taskbar notification badge
+Date: Mon, 13 Mar 2023 14:48:17 +0000
+Message-ID: <221002.patch.f1513554dad0@nixpkgs.nixlore.dev>
 In-Reply-To: <221002@nixpkgs.nixlore.dev>
 References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/0627868e942ac2966c36faca1d9594df9b47c6aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/f1513554dad0eaa5d4500a4f810ead9686db94f1
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes the build with debuginfod-enabled elfutils
 ---
- pkgs/development/tools/profiling/systemtap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/discord/linux.nix             | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/tools/profiling/systemtap/default.nix b/pkgs/development/tools/profiling/systemtap/default.nix
-index e7c3ee8c5787..8b186b9be439 100644
---- a/pkgs/development/tools/profiling/systemtap/default.nix
-+++ b/pkgs/development/tools/profiling/systemtap/default.nix
-@@ -6,8 +6,8 @@ let
-   ## fetchgit info
-   url = "git://sourceware.org/git/systemtap.git";
-   rev = "release-${version}";
--  sha256 = "sha256-3LgqMBCnUG2UmsekaIvV43lBpSPEocEXmFV9WpE7wE0=";
--  version = "4.5";
-+  sha256 = "sha256-UiUMoqdfkk6mzaPGctpQW3dvOWKhNBNuScJ5BpCykVg=";
-+  version = "4.8";
- 
-   inherit (kernel) stdenv;
- 
+diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+index 72a9d2d3eba4..10fb303fdd67 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+@@ -5,6 +5,7 @@
+ , libXScrnSaver, libXcomposite, libXcursor, libXdamage, libXext, libXfixes
+ , libXi, libXrandr, libXrender, libXtst, libxcb, libxshmfence, mesa, nspr, nss
+ , pango, systemd, libappindicator-gtk3, libdbusmenu, writeScript, python3, runCommand
++, libunity
+ , wayland
+ , branch
+ , common-updater-scripts, withOpenASAR ? false }:
+@@ -69,6 +70,7 @@ stdenv.mkDerivation rec {
+     libnotify
+     libX11
+     libXcomposite
++    libunity
+     libuuid
+     libXcursor
+     libXdamage
