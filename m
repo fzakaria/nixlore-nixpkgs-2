@@ -1,40 +1,42 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] signal-desktop: 6.5.1 -> 6.7.0, signal-desktop-beta: 6.6.0-beta.1 -> 6.8.0-beta.1
-Date: Mon, 13 Mar 2023 05:46:36 +0000
-Message-ID: <220945.patch.5b79e022238b@nixpkgs.nixlore.dev>
-In-Reply-To: <220945@nixpkgs.nixlore.dev>
-References: <220945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] promscale: 0.10.0 -> 0.17.0
+Date: Mon, 13 Mar 2023 05:49:23 +0000
+Message-ID: <220812.rc1133466158@nixpkgs.nixlore.dev>
+In-Reply-To: <220812.rc1133265727@nixpkgs.nixlore.dev>
+References: <220812@nixpkgs.nixlore.dev> <220812.rc1133265727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220945/commits/5b79e022238bc158b36bba0502f643aeb43064a0
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220812#discussion_r1133466158
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4d547243a283353e7cb1c39fe76efa66f18ecf3c)
----
- .../instant-messengers/signal-desktop/default.nix         | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/servers/monitoring/prometheus/promscale/default.nix b/pkgs/servers/monitoring/prometheus/promscale/default.nix
+> @@ -7,28 +7,27 @@
+> [...]
+>      "-s"
+>      "-w"
+>      "-X github.com/timescale/promscale/pkg/version.Version=${version}"
+>      "-X github.com/timescale/promscale/pkg/version.CommitHash=${src.rev}"
+>    ];
+> -
+> +  preBuild = ''
+> +    # main module (github.com/timescale/promscale) does not contain package github.com/timescale/promscale/migration-tool/cmd/prom-migrator
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index d8f3fcb17939..22d071838869 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -1,12 +1,12 @@
- { callPackage }: builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; })) {
-   signal-desktop = {
-     dir = "Signal";
--    version = "6.5.1";
--    hash = "sha256-At4ILl6nHltP1TMI5cjK7gE4NENAccS4MPMHXJoGveM=";
-+    version = "6.7.0";
-+    hash = "sha256-njiVPTkzYdt7QZcpohXUI3hj/o+fO4/O0ZlQrq2oP6Y=";
-   };
-   signal-desktop-beta = {
-     dir = "Signal Beta";
--    version = "6.6.0-beta.1";
--    hash = "sha256-txSvMg7Q+r9UWJMC9Rj2XQ8y1WN3xphMruvOZok/VPk=";
-+    version = "6.8.0-beta.1";
-+    hash = "sha256-akQmGxDW6SBQCRLU6TgfODP8ZjEPsvaBvrkdd+6DqKs=";
-   };
- }
+Actually that was simply copied from the error log. When the `preBuild` action is commented out the build fails with 
+```
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/c0w86l77j9jhxqdqiwwidya4nr57ayv2-source
+source root is source
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+@nix { "action": "setPhase", "phase": "configurePhase" }
+configuring
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+Building subPackage ./cmd/promscale
+Building subPackage ./migration-tool/cmd/prom-migrator
+main module (github.com/timescale/promscale) does not contain package github.com/timescale/promscale/migration-tool/cmd/prom-migrator
+```
