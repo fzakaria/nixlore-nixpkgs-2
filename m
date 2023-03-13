@@ -1,45 +1,45 @@
-From: "figsoda" <figsoda@pm.me>
+From: "ionutnechita" <ionutnechita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-release: 0.24.5 -> 0.24.6
-Date: Mon, 13 Mar 2023 19:13:10 +0000
-Message-ID: <221046.patch.ee5c0714a747@nixpkgs.nixlore.dev>
-In-Reply-To: <221046@nixpkgs.nixlore.dev>
-References: <221046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] yandex-browser: 22.9.1.1110-1 -> 23.3.1.906-1
+Date: Mon, 13 Mar 2023 19:16:03 +0000
+Message-ID: <221047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221046/commits/ee5c0714a747f5645c14aca3f1515aeec8fcac1f
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221047
+X-GitHub-Login: ionutnechita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/crate-ci/cargo-release/compare/refs/tags/v0.24.5...v0.24.6
+Description:
+ - yandex-browser-beta is updated to: 23.3.1.906-1
 
-Changelog: https://github.com/crate-ci/cargo-release/blob/v0.24.6/CHANGELOG.md
+Signed-off-by: Ionut Nechita <ionut_n2001@yahoo.com>
+
+###### Description of changes
+
+yandex-browser: 22.9.1.1110-1 -> 23.3.1.906-1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/rust/cargo-release/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-release/default.nix b/pkgs/development/tools/rust/cargo-release/default.nix
-index fc4fd46caa18..e0fd373fab99 100644
---- a/pkgs/development/tools/rust/cargo-release/default.nix
-+++ b/pkgs/development/tools/rust/cargo-release/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-release";
--  version = "0.24.5";
-+  version = "0.24.6";
- 
-   src = fetchFromGitHub {
-     owner = "crate-ci";
-     repo = "cargo-release";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-6+Ej5hpwnoeE8WlrYeaddDZP/j8a5cn+2qqMQmFjIBU=";
-+    hash = "sha256-IB+p2pxS+ycPlHgURujBDPppkgF8SjTBa+j1qvzFbjc=";
-   };
- 
--  cargoHash = "sha256-mYrnATxRHYqWr0EgU7U3t2WUm72Lj8roX4WvGEMqZx8=";
-+  cargoHash = "sha256-L2UnwFc5h/txMRIDCYCnsE+y2PQdt95XRsz2LupsXho=";
- 
-   nativeBuildInputs = [
-     pkg-config
+GitHub: https://github.com/NixOS/nixpkgs/pull/221047
+base-commit: 15e8ee51d47ff4a57ee7ceb92d7b7924e7f550b3
