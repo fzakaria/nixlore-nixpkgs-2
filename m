@@ -1,23 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update request: various libreoffice packages
-Date: Mon, 13 Mar 2023 15:44:41 +0000
-Message-ID: <221008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] evhz: init at unstable-2021-09-20
+Date: Mon, 13 Mar 2023 15:51:33 +0000
+Message-ID: <220638.merged.1678722693@nixpkgs.nixlore.dev>
+In-Reply-To: <220638@nixpkgs.nixlore.dev>
+References: <220638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221008
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220638
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not using the regular form as libreoffice-(fresh|still|qt) are all affected.
-
- - fresh is v7.4.2.3 in unstable but should be 7.5.2.1
- - still is v7.3.7.2 but should be 7.4.6.2
-
-I will not have time to look at this in the next 2 weeks or so, so just putting out there for others.
-
-Cc: @doronbehar @7c6f434c
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/221008
+Merged into master as 8533ec60312ab2f80a925345faa3aee34c149346.
