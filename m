@@ -1,31 +1,40 @@
-From: "Sebastian Graf" <sgraf1337@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] alttab: Remove sgraf as maintainer
-Date: Mon, 13 Mar 2023 14:49:12 +0000
-Message-ID: <221002.patch.8f1ab7ba8e36@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] alttab: 1.6.1 -> 1.7.0
+Date: Mon, 13 Mar 2023 14:49:13 +0000
+Message-ID: <221002.patch.86a26e733d5d@nixpkgs.nixlore.dev>
 In-Reply-To: <221002@nixpkgs.nixlore.dev>
 References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/8f1ab7ba8e361aa6882e9eddf04dd3b757983311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/86a26e733d5d1ed8603abc98a7f92435833630af
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm no longer using `alttab` and have no way to test it. That said, maintenance overhead is quite manageable, for anyone interested in picking up.
 ---
- pkgs/tools/X11/alttab/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/X11/alttab/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/X11/alttab/default.nix b/pkgs/tools/X11/alttab/default.nix
-index 9f71ba2fc8dd..c41e56d8d780 100644
+index c41e56d8d780..ab4a8156f96f 100644
 --- a/pkgs/tools/X11/alttab/default.nix
 +++ b/pkgs/tools/X11/alttab/default.nix
-@@ -52,6 +52,6 @@ stdenv.mkDerivation rec {
-     description = "X11 window switcher designed for minimalistic window managers or standalone X11 session";
-     license = licenses.gpl3Plus;
-     platforms = platforms.all;
--    maintainers = [ maintainers.sgraf ];
-+    maintainers = [ ];
+@@ -2,7 +2,7 @@
+ libpng, uthash , which, xnee, xorg, python3Packages }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.6.1";
++  version = "1.7.0";
+ 
+   pname = "alttab";
+ 
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     owner = "sagb";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-g56207IGNDnBIqZmbpcgOLcfAGKwBE0DYu2Dq0bLS8o=";
++    sha256 = "sha256-AxHagyGbU3bWJ+sP2S7YjHBHsIbd/doONPgd2tsBtKY=";
    };
- }
+ 
+   nativeBuildInputs = [
