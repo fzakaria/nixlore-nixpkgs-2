@@ -1,19 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.idasen: 0.9.4 -> 0.9.5
-Date: Mon, 13 Mar 2023 19:07:17 +0000
-Message-ID: <221029.r1337770275@nixpkgs.nixlore.dev>
-In-Reply-To: <221029@nixpkgs.nixlore.dev>
-References: <221029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 5.7.2921.53 -> 5.7.2921.63
+Date: Mon, 13 Mar 2023 19:08:12 +0000
+Message-ID: <221033.merged.1678734492@nixpkgs.nixlore.dev>
+In-Reply-To: <221033@nixpkgs.nixlore.dev>
+References: <221033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221029#pullrequestreview-1337770275
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221033
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds & runs on x86_64-linux
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+Merged into master as cf76717a10be423858e8c26cecb99ecf2a8bf8f3.
