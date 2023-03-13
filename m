@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edencommon: 2023.02.13.00 -> 2023.03.06.00
-Date: Mon, 13 Mar 2023 03:33:16 +0000
-Message-ID: <220936.patch.b725f5de2ba8@nixpkgs.nixlore.dev>
-In-Reply-To: <220936@nixpkgs.nixlore.dev>
-References: <220936@nixpkgs.nixlore.dev>
+Subject: Package request: SGDBoop
+Date: Mon, 13 Mar 2023 03:35:09 +0000
+Message-ID: <220937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220936/commits/b725f5de2ba8242b6a4f622f2771dc96326cbd12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220937
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/edencommon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/libraries/edencommon/default.nix b/pkgs/development/libraries/edencommon/default.nix
-index c30f7392bb52..022cecc27a61 100644
---- a/pkgs/development/libraries/edencommon/default.nix
-+++ b/pkgs/development/libraries/edencommon/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "edencommon";
--  version = "2023.02.13.00";
-+  version = "2023.03.06.00";
- 
-   src = fetchFromGitHub {
-     owner = "facebookexperimental";
-     repo = "edencommon";
-     rev = "v${version}";
--    sha256 = "sha256-WxxE7ePZuNkSKRQG5Vni51xrrZT6BsKwwvhzykQf9X4=";
-+    sha256 = "sha256-m54TaxThWe6bUa6Q1t+e99CLFOvut9vq9RSmimTNuaU=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+This project makes it easy to add third party games and software to Steam, with Artwork. Designed for the SteamDeck, it should work fine on Desktop Steam as well.
+
+**Metadata**
+
+* homepage URL: https://www.steamgriddb.com/boop
+* source URL: https://github.com/SteamGridDB/SGDBoop
+* license: [CC-BY-NC-SA-4.0](https://github.com/SteamGridDB/SGDBoop/blob/main/LICENSE)
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/220937
