@@ -1,41 +1,85 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] firefox-{,bin-}unwrapped: 110.0.1 -> 111.0; firefox-esr-unwrapped: 102.8.0esr -> 102.9.0esr
-Date: Mon, 13 Mar 2023 16:18:43 +0000
-Message-ID: <221015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] firefox-unwrapped: 110.0.1 -> 111.0
+Date: Mon, 13 Mar 2023 16:18:44 +0000
+Message-ID: <221015.patch.ec8a9cddc814@nixpkgs.nixlore.dev>
+In-Reply-To: <221015@nixpkgs.nixlore.dev>
+References: <221015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221015/commits/ec8a9cddc814ea3ee60ae3984ccd17d70bf26d0a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://www.mozilla.org/en-US/firefox/111.0/releasenotes/
-https://www.mozilla.org/en-US/firefox/102.9.0/releasenotes/
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: CVE-2023-28159, CVE-2023-25748, CVE-2023-25749, CVE-2023-25750,
+       CVE-2023-25751, CVE-2023-28160, CVE-2023-28164, CVE-2023-28161,
+       CVE-2023-28162, CVE-2023-25752, CVE-2023-28176, CVE-2023-28177
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221015
-base-commit: 5b7af1a4176cf0810069ac034a8f18ba685d1aa0
+ .../networking/browsers/firefox/common.nix    |  3 ++-
+ .../env_var_for_system_dir-ff111.patch        | 22 +++++++++++++++++++
+ .../networking/browsers/firefox/packages.nix  |  4 ++--
+ 3 files changed, 26 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff111.patch
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 948b32172489..b0c727f8c5a4 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -228,7 +228,8 @@ buildStdenv.mkDerivation ({
+       hash = "sha256-+wNZhkDB3HSknPRD4N6cQXY7zMT/DzNXx29jQH0Gb1o=";
+     })
+   ]
+-  ++ lib.optional (lib.versionAtLeast version "86") ./env_var_for_system_dir-ff86.patch
++  ++ lib.optional (lib.versionOlder version "111") ./env_var_for_system_dir-ff86.patch
++  ++ lib.optional (lib.versionAtLeast version "111") ./env_var_for_system_dir-ff111.patch
+   ++ lib.optional (lib.versionAtLeast version "96") ./no-buildconfig-ffx96.patch
+   ++ extraPatches;
+ 
+diff --git a/pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff111.patch b/pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff111.patch
+new file mode 100644
+index 000000000000..71f5272a18e5
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff111.patch
+@@ -0,0 +1,22 @@
++diff --git a/toolkit/xre/nsXREDirProvider.cpp b/toolkit/xre/nsXREDirProvider.cpp
++index 6db876975187..5882c5d7f1d6 100644
++--- a/toolkit/xre/nsXREDirProvider.cpp
+++++ b/toolkit/xre/nsXREDirProvider.cpp
++@@ -11,6 +11,7 @@
++ 
++ #include "jsapi.h"
++ #include "xpcpublic.h"
+++#include "prenv.h"
++ #include "prprf.h"
++ 
++ #include "nsIAppStartup.h"
++@@ -309,7 +310,8 @@ static nsresult GetSystemParentDirectory(nsIFile** aFile) {
++       "/usr/lib/mozilla"_ns
++ #    endif
++       ;
++-  rv = NS_NewNativeLocalFile(dirname, false, getter_AddRefs(localDir));
+++  const char* pathVar = PR_GetEnv("MOZ_SYSTEM_DIR");
+++  rv = NS_NewNativeLocalFile((pathVar && *pathVar) ? nsDependentCString(pathVar) : reinterpret_cast<const nsCString&>(dirname), false, getter_AddRefs(localDir));
++ #  endif
++ 
++   if (NS_SUCCEEDED(rv)) {
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 2d821a6d1325..2eb61f2ff347 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -3,10 +3,10 @@
+ rec {
+   firefox = buildMozillaMach rec {
+     pname = "firefox";
+-    version = "110.0.1";
++    version = "111.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "42c6a99a3874a0f60121188c43788fb35577734d9366c3f89ad41b8328cc542ce172ec81ca35b9ea551eaa698197ccdb43922ec3215d311e0770aaaa59625d21";
++      sha512 = "cdb300fdbb2b60068b0fc10a18df587b417e484901d36f52dd174d320d3440a42b02ea000f325c5781fd8853a5171b1a5184562fb535ece90619e4c64d46bb82";
+     };
+ 
+     meta = {
