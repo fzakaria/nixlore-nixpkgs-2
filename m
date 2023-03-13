@@ -1,13 +1,13 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add phpExtensions{ssh2,msgpack}
-Date: Mon, 13 Mar 2023 05:58:24 +0000
-Message-ID: <220814.rc1133470484@nixpkgs.nixlore.dev>
+Date: Mon, 13 Mar 2023 06:19:36 +0000
+Message-ID: <220814.rc1133480974@nixpkgs.nixlore.dev>
 In-Reply-To: <220814.patch.7953ef015a02@nixpkgs.nixlore.dev>
 References: <220814@nixpkgs.nixlore.dev> <220814.patch.7953ef015a02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220814#discussion_r1133470484
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220814#discussion_r1133480974
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,19 @@
 > [...]
 > +
-> +  meta = with lib; {
-> +      changelog = "https://pecl.php.net/package-info.php?package=ssh2&version=${version}";
-> +      description = "PHP bindings for the libssh2 library";
-> +      license = licenses.php301;
-> +      homepage = "https://github.com/php/pecl-networking-ssh2";
-> +      maintainers = teams.php.members ++ [ maintainers.ostrolucky ];
-> +    };
+> +buildPecl rec {
+> +  version = "1.3.1";
+> +  pname = "ssh2";
+> +
+> +  sha256 = "sha256-kJOh+NJNxlg2AnsOI5xQ3o1err+DlrwzMf3TjF1pr9k=";
+> +
+> +  buildInputs = [ libssh2 ];
 
-```suggestion
-    changelog = "https://pecl.php.net/package-info.php?package=ssh2&version=${version}";
-    description = "PHP bindings for the libssh2 library"
-    license = licenses.php301;
-    homepage = "https://github.com/php/pecl-networking-ssh2";
-    maintainers = teams.php.members ++ [ maintainers.ostrolucky ];
-  };
-```
+I think this should be `nativeBuildInputs`, to be tested.
+
+`libssh2` is only required at build time, not at runtime.
