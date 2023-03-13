@@ -1,32 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rewine" <lhongxu@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mermerd: init at 0.6.1.
+Subject: [PATCH 001/100] deepin.deepin-compressor: 5.12.9 -> 5.12.14
 Date: Mon, 13 Mar 2023 14:47:34 +0000
-Message-ID: <220969.rc1134086642@nixpkgs.nixlore.dev>
-In-Reply-To: <220969.patch.0f695a44a5f9@nixpkgs.nixlore.dev>
-References: <220969@nixpkgs.nixlore.dev> <220969.patch.0f695a44a5f9@nixpkgs.nixlore.dev>
+Message-ID: <221002.patch.fa8b3d771e5a@nixpkgs.nixlore.dev>
+In-Reply-To: <221002@nixpkgs.nixlore.dev>
+References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220969#discussion_r1134086642
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/fa8b3d771e5afac9f817e96a86423fb210aeed05
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/database/mermerd/default.nix b/pkgs/development/tools/database/mermerd/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  vendorHash = "sha256-h1jSPJYFJKkP8kNfD8bn8cmaqVZ20K+S6czau8DnauQ=";
-> +
-> +  # the tests expect a database to be running
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "Create Mermaid-Js ERD diagrams from existing tables";
-> +    homepage = "https://github.com/KarnerTh/mermerd";
+---
+ pkgs/desktops/deepin/apps/deepin-compressor/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Tools (e.g., `nix-update`) could add a link to the changelog in the commit messages and/or the PR description if `changelog = ....` is part of meta.
-
-```suggestion
-    homepage = "https://github.com/KarnerTh/mermerd";
-    changelog = "https://github.com/KarnerTh/mermerd/releases/tag/v${version}";
-```
+diff --git a/pkgs/desktops/deepin/apps/deepin-compressor/default.nix b/pkgs/desktops/deepin/apps/deepin-compressor/default.nix
+index d62c72ca0b11..0a7c2e82d621 100644
+--- a/pkgs/desktops/deepin/apps/deepin-compressor/default.nix
++++ b/pkgs/desktops/deepin/apps/deepin-compressor/default.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "deepin-compressor";
+-  version = "5.12.9";
++  version = "5.12.14";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxdeepin";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-HJDtUvXUT94G4WqrK92UMmijnuC4ApkKHU3yE3rOKHQ=";
++    sha256 = "sha256-0F1LdoeGtIKOVepifwdNMohbEb9fakpQLiNHg5H9Nlw=";
+   };
+ 
+   postPatch = ''
+@@ -58,6 +58,8 @@ stdenv.mkDerivation rec {
+     "-DUSE_TEST=OFF"
+   ];
+ 
++  strictDeps = true;
++
+   # qt5integration must be placed before qtsvg in QT_PLUGIN_PATH
+   qtWrapperArgs = [
+     "--prefix QT_PLUGIN_PATH : ${qt5integration}/${qtbase.qtPluginPrefix}"
