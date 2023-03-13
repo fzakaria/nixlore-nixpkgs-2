@@ -1,40 +1,35 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Mika Tammi" <mika.tammi@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] vikunja-api: 0.20.3 -> 0.20.4
-Date: Mon, 13 Mar 2023 14:48:23 +0000
-Message-ID: <221002.patch.43b5af23744d@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] libglibutil: fix cross-compilation
+Date: Mon, 13 Mar 2023 14:48:24 +0000
+Message-ID: <221002.patch.2e796e929f2b@nixpkgs.nixlore.dev>
 In-Reply-To: <221002@nixpkgs.nixlore.dev>
 References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/43b5af23744daebc727690f5f96c58dc0e127c43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/2e796e929f2bec16a5570dcd83daed23aa494f8d
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://kolaente.dev/vikunja/api/src/tag/v0.20.4/CHANGELOG.md
+Signed-off-by: Mika Tammi <mika.tammi@unikie.com>
 ---
- pkgs/servers/web-apps/vikunja/api.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libglibutil/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/servers/web-apps/vikunja/api.nix b/pkgs/servers/web-apps/vikunja/api.nix
-index ea91cb2505a8..76947cdddf34 100644
---- a/pkgs/servers/web-apps/vikunja/api.nix
-+++ b/pkgs/servers/web-apps/vikunja/api.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/development/libraries/libglibutil/default.nix b/pkgs/development/libraries/libglibutil/default.nix
+index 730ebf270446..50ee2d289fcd 100644
+--- a/pkgs/development/libraries/libglibutil/default.nix
++++ b/pkgs/development/libraries/libglibutil/default.nix
+@@ -21,6 +21,11 @@ stdenv.mkDerivation rec {
+     glib
+   ];
  
- buildGoModule rec {
-   pname = "vikunja-api";
--  version = "0.20.3";
-+  version = "0.20.4";
- 
-   src = fetchFromGitea {
-     domain = "kolaente.dev";
-     owner = "vikunja";
-     repo = "api";
-     rev = "v${version}";
--    hash = "sha256-krmshpv7X8Ua61NUSZGTT1+avoBBNSFuxPa93go3qBY=";
-+    hash = "sha256-SkZf8LFU4/HFEWVEEj7Gl2jVwIL834GRwyua4cw9nh4=";
-   };
- 
-   nativeBuildInputs =
++  postPatch = ''
++    # Fix pkg-config name for cross-compilation
++    substituteInPlace Makefile --replace "pkg-config" "$PKG_CONFIG"
++  '';
++
+   makeFlags = [
+     "LIBDIR=$(out)/lib"
+     "INSTALL_INCLUDE_DIR=$(dev)/include/gutil"
