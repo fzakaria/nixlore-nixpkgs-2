@@ -1,38 +1,38 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] kodi.packages.pvr-hts: 19.0.6 -> 20.6.0
-Date: Mon, 13 Mar 2023 14:48:05 +0000
-Message-ID: <221002.patch.3bcbbf3c5876@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] kodi.packages.pvr-iptvsimple: 19.2.2 -> 20.6.1
+Date: Mon, 13 Mar 2023 14:48:06 +0000
+Message-ID: <221002.patch.047c5515f145@nixpkgs.nixlore.dev>
 In-Reply-To: <221002@nixpkgs.nixlore.dev>
 References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/3bcbbf3c5876523739eff9175b2a17a0c11df94a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/047c5515f14507dece371c0ab47677c6245a4f35
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/kodi/addons/pvr-hts/default.nix | 4 ++--
+ .../applications/video/kodi/addons/pvr-iptvsimple/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/kodi/addons/pvr-hts/default.nix b/pkgs/applications/video/kodi/addons/pvr-hts/default.nix
-index 4b13e4a617ec..fbace20ac6ea 100644
---- a/pkgs/applications/video/kodi/addons/pvr-hts/default.nix
-+++ b/pkgs/applications/video/kodi/addons/pvr-hts/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/video/kodi/addons/pvr-iptvsimple/default.nix b/pkgs/applications/video/kodi/addons/pvr-iptvsimple/default.nix
+index 736ea03843bb..1758818b4116 100644
+--- a/pkgs/applications/video/kodi/addons/pvr-iptvsimple/default.nix
++++ b/pkgs/applications/video/kodi/addons/pvr-iptvsimple/default.nix
+@@ -6,13 +6,13 @@
  buildKodiBinaryAddon rec {
-   pname = "pvr-hts";
-   namespace = "pvr.hts";
--  version = "19.0.6";
-+  version = "20.6.0";
+   pname = "pvr-iptvsimple";
+   namespace = "pvr.iptvsimple";
+-  version = "19.2.2";
++  version = "20.6.1";
  
    src = fetchFromGitHub {
      owner = "kodi-pvr";
-     repo = "pvr.hts";
+     repo = "pvr.iptvsimple";
      rev = "${version}-${rel}";
--    sha256 = "sha256-Lc3B1TdQ4oQIEIyKuQju+5cpInF5i2u4WFe3okFhe+I=";
-+    sha256 = "sha256-D6t61/KUEQBMw5WrCfiWyFHnGbnpHWVKzzdgiRpviig=";
+-    sha256 = "sha256-snW6sgbdyGqdZtd7HU5FTf4Kx5/Zjk2fLLi0MS+9tTU=";
++    sha256 = "sha256-fJDMxNDXDijPL0sg86LB6nYQwjTdInf3dyOr8Lkydmg=";
    };
  
-   meta = with lib; {
+   extraBuildInputs = [
