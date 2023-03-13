@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] confy: init at 0.6.4
-Date: Mon, 13 Mar 2023 15:48:27 +0000
-Message-ID: <215701.rc1134198540@nixpkgs.nixlore.dev>
-In-Reply-To: <215701.patch.cb24745b7f02@nixpkgs.nixlore.dev>
-References: <215701@nixpkgs.nixlore.dev> <215701.patch.cb24745b7f02@nixpkgs.nixlore.dev>
+Date: Mon, 13 Mar 2023 18:26:01 +0000
+Message-ID: <215701.rc1134458623@nixpkgs.nixlore.dev>
+In-Reply-To: <215701.rc1134198540@nixpkgs.nixlore.dev>
+References: <215701@nixpkgs.nixlore.dev> <215701.rc1134198540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215701#discussion_r1134198540
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215701#discussion_r1134458623
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [
 > +    appstream-glib.dev
 
-You need appstream-builder or so? Why? We don't need to build that.
+Meson looks for the `appstream-util` program, but I removed this dependency and it still builds. Thanks
