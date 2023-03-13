@@ -1,19 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "flexagoon" <flexagoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unzrip: init at unstable-2023-03-13
-Date: Mon, 13 Mar 2023 14:59:45 +0000
-Message-ID: <220933.c1466313514@nixpkgs.nixlore.dev>
-In-Reply-To: <220933@nixpkgs.nixlore.dev>
-References: <220933@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_darktile_0.0.10_=E2=86=92_0.0.11?=
+Date: Mon, 13 Mar 2023 15:00:40 +0000
+Message-ID: <220883.c1466315237@nixpkgs.nixlore.dev>
+In-Reply-To: <220883@nixpkgs.nixlore.dev>
+References: <220883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220933#issuecomment-1466313514
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220883#issuecomment-1466315237
+X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220933` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- unzrip
+@sogreatandpowerfull ok, well, foremost, it seems like the hash of the package can't get obtained on systems without Nix. Could you please run `nix-prefetch-git --rev v0.0.11 https://github.com/liamg/darktile` and post the output here?
