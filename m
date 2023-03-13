@@ -1,122 +1,45 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] linux: fix `brcmfmac` driver
-Date: Mon, 13 Mar 2023 14:47:46 +0000
-Message-ID: <221002.patch.a1e2e0727d99@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] pahole: 1.24-unstable-2022-11-24 -> 1.24-unstable-2023-03-02
+Date: Mon, 13 Mar 2023 14:47:47 +0000
+Message-ID: <221002.patch.2d73bd3c26ee@nixpkgs.nixlore.dev>
 In-Reply-To: <221002@nixpkgs.nixlore.dev>
 References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/a1e2e0727d994f5f786cfa1e44a9cea2fd09b6b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/2d73bd3c26ee5a97b80b44d4e4e5b8d57365c06e
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts a patch that broke WPA auth in offload mode for brcmfmac
-(broadcom driver). See
-https://lore.kernel.org/linux-wireless/ZAx0TWRBlGfv7pNl@kroah.com/T/#m0bbd179b92fbbcae0498fd642c31c1ecab1968c0
-for context.
-
-Had to hack around a bit to make sure this doesn't get applied to
-hardened which uses an older patch-level without the problematic patch.
+Required to build Linux 6.3-rc1 on x86_64-linux.
 ---
- pkgs/os-specific/linux/kernel/patches.nix |  9 +++++++++
- pkgs/top-level/linux-kernels.nix          | 11 ++++++++++-
- 2 files changed, 19 insertions(+), 1 deletion(-)
+ pkgs/development/tools/misc/pahole/default.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index 5912abf4181d..68436fbf97a7 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -62,4 +62,13 @@
-     name = "fix-em-ice-bonding";
-     patch = ./fix-em-ice-bonding.patch;
+diff --git a/pkgs/development/tools/misc/pahole/default.nix b/pkgs/development/tools/misc/pahole/default.nix
+index 39b6baabc836..4bbd7b7e9c13 100644
+--- a/pkgs/development/tools/misc/pahole/default.nix
++++ b/pkgs/development/tools/misc/pahole/default.nix
+@@ -1,15 +1,12 @@
+-{ lib, stdenv, fetchgit, pkg-config, libbpf, cmake, elfutils, zlib, argp-standalone, musl-obstack }:
++{ lib, stdenv, fetchzip, pkg-config, libbpf, cmake, elfutils, zlib, argp-standalone, musl-obstack }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pahole";
+-  # Need a revision that supports DW_TAG_unspecified_type(0x3b).
+-  # Was added after 1.24 release in a series of changes.
+-  # Can switch back to release tags once 1.25 is cut.
+-  version = "1.24-unstable-2022-11-24";
+-  src = fetchgit {
+-    url = "https://git.kernel.org/pub/scm/devel/pahole/pahole.git";
+-    rev = "02d67c51765dfbd5893087da63744c864c7cc9e0";
+-    hash = "sha256-hKc8UKxPtEM2zlYmolSt1pXJKNRt4wC/Uf+dP/Sb7+s=";
++  # Can switch back to release tags if they can build linux_testing.
++  version = "1.24-unstable-2023-03-02";
++  src = fetchzip {
++    url = "https://git.kernel.org/pub/scm/devel/pahole/pahole.git/snapshot/pahole-a9498899109d3be14f17abbc322a8f55a1067bee.tar.gz";
++    sha256 = "xEKA6Fz6NaxNqSggvgswCU+7LlezGSNrK7cmt2JYv1Y=";
    };
-+
-+  # https://lore.kernel.org/linux-wireless/ZAx0TWRBlGfv7pNl@kroah.com/T/#m11e6e0915ab8fa19ce8bc9695ab288c0fe018edf
-+  fix-brcmfmac = {
-+    name = "fix-brcmfmac";
-+    patch = fetchpatch {
-+      url = "https://lore.kernel.org/linux-wireless/20230311141914.24444-1-marcan@marcan.st/raw";
-+      sha256 = "sha256-Fjap48Lef8Mi1i0t13/rT2SoYcbO8HJuXhJMn7HK3Ds=";
-+    };
-+  };
- }
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index acb5b3d1740a..dd7279adda0d 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -34,6 +34,8 @@ let
-       major = lib.versions.major version;
-       sha256 = kernelPatches.hardened.${kernel.meta.branch}.sha256;
-       modDirVersion' = builtins.replaceStrings [ kernel.version ] [ version ] kernel.modDirVersion;
-+      # FIXME remove as soon as the revert happened upstream!
-+      basePatches = lib.filter ({ name, ... }: name != "fix-brcmfmac") kernel.kernelPatches;
-     in kernel.override {
-       structuredExtraConfig = import ../os-specific/linux/kernel/hardened/config.nix {
-         inherit stdenv lib version;
-@@ -49,7 +51,7 @@ let
-           broken = kernel.meta.broken || (stdenv.isx86_64 && lib.versions.majorMinor version == "5.4");
-         };
-       };
--      kernelPatches = kernel.kernelPatches ++ [
-+      kernelPatches = basePatches ++ [
-         kernelPatches.hardened.${kernel.meta.branch}
-       ];
-       isHardened = true;
-@@ -104,6 +106,7 @@ in {
-           # when adding a new linux version
-           kernelPatches.cpu-cgroup-v2."4.11"
-           kernelPatches.modinst_arg_list_too_long
-+          kernelPatches.fix-brcmfmac
-         ];
-     };
  
-@@ -112,6 +115,7 @@ in {
-         [ kernelPatches.bridge_stp_helper
-           kernelPatches.request_key_helper
-           kernelPatches.modinst_arg_list_too_long
-+          kernelPatches.fix-brcmfmac
-         ];
-     };
- 
-@@ -120,6 +124,7 @@ in {
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-         kernelPatches.rtl8761b_support
-+        kernelPatches.fix-brcmfmac
-       ];
-     };
- 
-@@ -134,6 +139,7 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-+        kernelPatches.fix-brcmfmac
-       ];
-     };
- 
-@@ -150,6 +156,7 @@ in {
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-         kernelPatches.fix-em-ice-bonding
-+        kernelPatches.fix-brcmfmac
-       ];
-     };
- 
-@@ -166,6 +173,7 @@ in {
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-         kernelPatches.fix-em-ice-bonding
-+        kernelPatches.fix-brcmfmac
-       ];
-     };
- 
-@@ -174,6 +182,7 @@ in {
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-         kernelPatches.fix-em-ice-bonding
-+        kernelPatches.fix-brcmfmac
-       ];
-     };
- 
+   nativeBuildInputs = [ cmake pkg-config ];
