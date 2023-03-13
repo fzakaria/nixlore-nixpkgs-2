@@ -1,26 +1,40 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/restic: rcloneConfig not applied if there is no rcloneConfigFile
-Date: Mon, 13 Mar 2023 02:42:29 +0000
-Message-ID: <220869.c1465425977@nixpkgs.nixlore.dev>
-In-Reply-To: <220869@nixpkgs.nixlore.dev>
-References: <220869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unzrip: init at unstable-2023-03-13
+Date: Mon, 13 Mar 2023 02:43:42 +0000
+Message-ID: <220933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220869#issuecomment-1465425977
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220933
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`services.restic.backups.<name>.rcloneConfig` uses environment variables, not `.config/rclone/rclone.conf`.
-So that notice (not error) you shared shouldn't matter -- like at all.
+###### Description of changes
 
-You can either read the implementation or look at `systemctl cat restic-backups-varlib.service` (assuming your backup is called `varlib`, just like you posted in your forum post) to see those environment vars.
+https://github.com/quininer/unzrip
 
-If I had to guess, I would say you didn't [`rclone obscure`](https://rclone.org/commands/rclone_obscure/)-ed your password before.
-`rclone` then de-`obscure`-ed your password wrong, which lead to http/401.
+###### Things done
 
-You also probably don't want to set your secrets in `rcloneConfig` anyway, because those end up world-readable in `/nix/store/`.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Excerpt from the `rcloneConfig` option description:
-> [...] Warning: Secrets set in here will be world-readable in the Nix store! Consider using the `rcloneConfigFile` option instead to specify secret values separately. Note that options set here will override those set in the config file.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220933
+base-commit: b453fb34c23ccf8b8f366990d7357a9ae065988c
