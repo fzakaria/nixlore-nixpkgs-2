@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readarr: init at 0.1.4.1596
-Date: Mon, 13 Mar 2023 05:56:35 +0000
-Message-ID: <203487.merged.1678686995@nixpkgs.nixlore.dev>
-In-Reply-To: <203487@nixpkgs.nixlore.dev>
-References: <203487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] faustPhhysicalModeling 2.20.2 -> faustPhysicalModeling 2.50.6
+Date: Mon, 13 Mar 2023 07:38:28 +0000
+Message-ID: <203264.closed.1678693108@nixpkgs.nixlore.dev>
+In-Reply-To: <203264@nixpkgs.nixlore.dev>
+References: <203264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203487
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203264
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce76a6838cd16d4702420dca3669ee0219cdf222.
+Closed without merging.
