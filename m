@@ -1,41 +1,43 @@
-From: "figsoda" <figsoda@pm.me>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] the-way: 0.19.1 -> 0.19.2
-Date: Mon, 13 Mar 2023 14:48:48 +0000
-Message-ID: <221002.patch.2ee91dc1c8c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] hugo: 0.111.2 -> 0.111.3
+Date: Mon, 13 Mar 2023 14:48:49 +0000
+Message-ID: <221002.patch.c8732653ca40@nixpkgs.nixlore.dev>
 In-Reply-To: <221002@nixpkgs.nixlore.dev>
 References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/2ee91dc1c8c895993fc0735160c140d048deb3de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/c8732653ca40b187718fc3f50bf306978b1b29ba
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/out-of-cheese-error/the-way/blob/v0.19.2/CHANGELOG.md
+https://github.com/gohugoio/hugo/releases/tag/v0.111.3
 ---
- pkgs/development/tools/the-way/default.nix | 6 +++---
+ pkgs/applications/misc/hugo/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/the-way/default.nix b/pkgs/development/tools/the-way/default.nix
-index 428bb2f417b6..0a9524b0b02e 100644
---- a/pkgs/development/tools/the-way/default.nix
-+++ b/pkgs/development/tools/the-way/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
+index 559fa75e45d4..3603bc13669d 100644
+--- a/pkgs/applications/misc/hugo/default.nix
++++ b/pkgs/applications/misc/hugo/default.nix
+@@ -2,16 +2,16 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "the-way";
--  version = "0.19.1";
-+  version = "0.19.2";
+ buildGoModule rec {
+   pname = "hugo";
+-  version = "0.111.2";
++  version = "0.111.3";
  
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-d4ws5EsYVaxjfDbzoMO3kcJsrk/Htw3Ath3z3UGW7rk=";
-+    sha256 = "sha256-jTyKz9ZvA9xJlDQXv2LHrSMeSDbh4AJBxi1WtqUhjgE=";
+   src = fetchFromGitHub {
+     owner = "gohugoio";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-UVxE5f+WLIoCEhFh1lbOE8LoXVN/+BzHCpJ61Gqknzc=";
++    hash = "sha256-PgconAixlSgRHqmfRdOtcpVJyThZIKAB9Pm4AUvYVGQ=";
    };
  
--  cargoSha256 = "sha256-6zphQRhh32iophXSuzbQC5BOuKM92sLS5vXndwF+spg=";
-+  cargoSha256 = "sha256-D0H8vChCzBCRjC/S/ceJbuNNAXISiFMZtgu8TMfic+0=";
+-  vendorHash = "sha256-xiysjJi3bL0xIoEEo7xXQbznFzwKJrCT6l/bxEbDRUI=";
++  vendorHash = "sha256-2a6+s0xLlj3VzXp9zbZgIi7WJShbUQH48tUG9Slm770=";
  
-   nativeBuildInputs = [ installShellFiles ];
+   doCheck = false;
  
