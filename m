@@ -1,15 +1,31 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "stffffn" <stffffn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grub: Name initrd-secrets by system, not by initrd
-Date: Sun, 12 Mar 2023 18:50:34 +0000
-Message-ID: <209156.merged.1678647034@nixpkgs.nixlore.dev>
-In-Reply-To: <209156@nixpkgs.nixlore.dev>
-References: <209156@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 22.11 does not support AMD Raphael 7000 series integrated graphics
+Date: Mon, 13 Mar 2023 20:20:15 +0000
+Message-ID: <209327.c1466901489@nixpkgs.nixlore.dev>
+In-Reply-To: <209327@nixpkgs.nixlore.dev>
+References: <209327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209156
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209327#issuecomment-1466901489
+X-GitHub-Login: stffffn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db901673ea512cce8a05ee6a7b79938bf4c02a12.
+I have encountered the same issue using the IGPU of my 7950x.  
+Did you add/change anything else besides switching to the latest kernel?
+
+With the latest kernel I'm able to boot into the display manager (LightDM), but I still have issues with desktop environments. They are either completely white and I can only see the cursor (KDE Plasma and GNOME) or I have a white flashing screen (XFCE).
+
+---
+
+**EDIT:**
+I found the solution for my problem.  
+You also have to add a kernel parameter to `configuration.nix` besides the latest kernel:
+```
+boot.kernelPackages = pkgs.linuxPackages_latest;
+boot.kernelParams = ["amdgpu.sg_display=0"];
+```
+
+I have written a short blog post about it:  
+[NixOS + AMD Raphael iGPU: Fix for white/flashing screens and a guide for graphical installation](https://blabli.blog/post/2023/03/14/nixos-amd-raphael-igpu-screen-issues/)
