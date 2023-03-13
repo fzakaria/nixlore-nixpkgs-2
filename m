@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add phpExtensions{ssh2,msgpack}
-Date: Mon, 13 Mar 2023 20:55:20 +0000
-Message-ID: <220814.merged.1678740920@nixpkgs.nixlore.dev>
-In-Reply-To: <220814@nixpkgs.nixlore.dev>
-References: <220814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-generate-config: update microcode only on bare metal
+Date: Mon, 13 Mar 2023 20:56:28 +0000
+Message-ID: <221050.merged.1678740988@nixpkgs.nixlore.dev>
+In-Reply-To: <221050@nixpkgs.nixlore.dev>
+References: <221050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220814
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221050
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cb9f8c001f9b5522adc07bf58c0f8dd2eff36a4.
+Merged into master as 9d18216aa3638f2f403cfeb2b45fc21ef822dc3c.
