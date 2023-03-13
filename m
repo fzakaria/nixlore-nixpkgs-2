@@ -1,66 +1,51 @@
 From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/82] haskellPackages: small refactoring and comments to versionedCompilerJobs in release-haskell.nix
-Date: Mon, 13 Mar 2023 10:47:58 +0000
-Message-ID: <220972.patch.4a736e5ede53@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/82] haskellPackages: make sure versionedCompilerJobs doesn't try running on platforms ghc does not support
+Date: Mon, 13 Mar 2023 10:47:59 +0000
+Message-ID: <220972.patch.105e326f5fb9@nixpkgs.nixlore.dev>
 In-Reply-To: <220972@nixpkgs.nixlore.dev>
 References: <220972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220972/commits/4a736e5ede53881ed86078e8a31301ba0a62057f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220972/commits/105e326f5fb9d8220c88775561053796e991b86a
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/release-haskell.nix | 35 +++++++++++++++++++++++++-----
- 1 file changed, 30 insertions(+), 5 deletions(-)
+ pkgs/top-level/release-haskell.nix | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 10673a02ad1d..c745615f20d9 100644
+index c745615f20d9..4e86000093b4 100644
 --- a/pkgs/top-level/release-haskell.nix
 +++ b/pkgs/top-level/release-haskell.nix
-@@ -128,13 +128,38 @@ let
-   # ```
-   versionedCompilerJobs = config: mapTestOn {
-     haskell.packages =
--      lib.mapAttrs
--        (ghc: jobs:
-+      let
-+        # Mapping function that takes an attrset of jobs, and
-+        # removes all jobs that are not specified in config.
+@@ -154,10 +154,25 @@ let
+         #
+         # If config is `{ lens = [ "ghc8107" ]; }`, then the above example call
+         # to onlyConfigJobs returns `{}`.
 +        #
-+        # For example, imagine a call to onlyConfigJobs like:
-+        #
-+        # ```
-+        # onlyConfigJobs
-+        #   "ghc902"
-+        #   {
-+        #     conduit = [ ... ];
-+        #     lens = [ "i686-cygwin" "x86_64-cygwin" ... "x86_64-windows" "i686-windows" ];
-+        #   }
-+        # ```
-+        #
-+        # onlyConfigJobs pulls out only those jobs that are specified in config.
-+        #
-+        # For instance, if config is `{ lens = [ "ghc902" ]; }`, then the above
-+        # example call to onlyConfigJobs will return:
-+        #
-+        # ```
-+        # { lens = [ "i686-cygwin" "x86_64-cygwin" ... "x86_64-windows" "i686-windows" ]; }
-+        # ```
-+        #
-+        # If config is `{ lens = [ "ghc8107" ]; }`, then the above example call
-+        # to onlyConfigJobs returns `{}`.
-+        onlyConfigJobs = ghc: jobs:
-           lib.filterAttrs
-             (jobName: platforms: lib.elem ghc (config."${jobName}" or []))
--            jobs
--        )
--        compilerPlatforms;
-+            jobs;
-+      in
-+      lib.mapAttrs onlyConfigJobs compilerPlatforms;
++        # onlyConfigJobs will also remove all platforms from a job that are not
++        # supported by the GHC it is compiled with.
+         onlyConfigJobs = ghc: jobs:
+-          lib.filterAttrs
+-            (jobName: platforms: lib.elem ghc (config."${jobName}" or []))
+-            jobs;
++          let
++            configFilteredJobset =
++              lib.filterAttrs
++                (jobName: platforms: lib.elem ghc (config."${jobName}" or []))
++                jobs;
++
++            # Remove platforms from each job that are not supported by GHC.
++            # This is important so that we don't build jobs for platforms
++            # where GHC can't be compiled.
++            jobsetWithGHCPlatforms =
++              lib.mapAttrs
++                (_: platforms: lib.intersectLists jobs.ghc platforms)
++                configFilteredJobset;
++          in
++          jobsetWithGHCPlatforms;
+       in
+       lib.mapAttrs onlyConfigJobs compilerPlatforms;
    };
- 
-   # hydra jobs for `pkgs` of which we import a subset of
