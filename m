@@ -1,15 +1,26 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux 5.15.99 freezes at i915 module loading, breaks boot
-Date: Mon, 13 Mar 2023 20:31:44 +0000
-Message-ID: <220914.c1466914807@nixpkgs.nixlore.dev>
-In-Reply-To: <220914@nixpkgs.nixlore.dev>
-References: <220914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] init at 2.0.0 Fuchsia Pop
+Date: Mon, 13 Mar 2023 20:34:39 +0000
+Message-ID: <221034.rc1134585596@nixpkgs.nixlore.dev>
+In-Reply-To: <221034.rc1134472954@nixpkgs.nixlore.dev>
+References: <221034@nixpkgs.nixlore.dev> <221034.rc1134472954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220914#issuecomment-1466914807
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221034#discussion_r1134585596
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good to know, I am still busy building 5.15.102 as this is the latest release from that branch.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -39559,4 +39559,5 @@ with pkgs;
+>    udict = callPackage ../applications/misc/udict { };
+>  
+>    duden = callPackage ../applications/misc/duden { };
+> +  fuchsia-pop = callPackage ../cursor/fuchsia-pop
+
+```suggestion
+  fuchsia-pop = callPackage ../cursor/fuchsia-pop { };
+```
+
+doesnt it also need the `{ };`?
