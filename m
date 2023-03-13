@@ -1,15 +1,20 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ko: 0.12.0 -> 0.13.0
-Date: Mon, 13 Mar 2023 17:44:42 +0000
-Message-ID: <220754.merged.1678729482@nixpkgs.nixlore.dev>
-In-Reply-To: <220754@nixpkgs.nixlore.dev>
-References: <220754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] kubernetes-metrics-server: init at version 0.6.2
+Date: Mon, 13 Mar 2023 17:44:59 +0000
+Message-ID: <221027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220754
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221027
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0c9a536331227ab883b4f6964be638fa436d81f.
+Bot-based backport to `release-22.11`, triggered by a label in #220745.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221027
+base-commit: b6a09ad01fb31218f01aa18f563a3d9e6d054961
