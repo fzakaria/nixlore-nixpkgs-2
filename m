@@ -1,15 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] signal-desktop: 6.3.0 -> 6.4.1, signal-desktop-beta: 6.4.0-beta.1 -> 6.5.0-beta.2
-Date: Mon, 13 Mar 2023 01:47:49 +0000
-Message-ID: <220898.merged.1678672069@nixpkgs.nixlore.dev>
-In-Reply-To: <220898@nixpkgs.nixlore.dev>
-References: <220898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libxcrypt: Build only with strong hashes
+Date: Mon, 13 Mar 2023 01:49:12 +0000
+Message-ID: <220557.rc1133371712@nixpkgs.nixlore.dev>
+In-Reply-To: <220557.rc1133318470@nixpkgs.nixlore.dev>
+References: <220557@nixpkgs.nixlore.dev> <220557.rc1133318470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220898
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220557#discussion_r1133371712
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 7aaad6d6a0c2ece6a7595873a7bf30dacb393574.
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -18,6 +18,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  
+>  - `nixos-rebuild` now supports an extra `--specialisation` option that can be used to change specialisation for `switch` and `test` commands.
+>  
+> +- `libxcrypt`, the library providing the `crypt(3)` password hashing function, will be built without support for algorithms not flagged [`strong`](https://github.com/besser82/libxcrypt/blob/v4.4.33/lib/hashes.conf#L48). This affects the availability of password hashing algorithms used for the system login (`login(1)`, `passwd(1)`), but also Apache2 Basic-Auth, Samba, OpenLDAP, and [many other packages](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20libxcrypt&type=code).
+
+Agreed, but also:
+```suggestion
+- `libxcrypt`, the library providing the `crypt(3)` password hashing function, will be built without support for algorithms not flagged [`strong`](https://github.com/besser82/libxcrypt/blob/v4.4.33/lib/hashes.conf#L48). This affects the availability of password hashing algorithms used for system login (`login(1)`, `passwd(1)`), but also Apache2 Basic-Auth, Samba, OpenLDAP, and [many other packages](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20libxcrypt&type=code).
+```
