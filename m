@@ -1,15 +1,22 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keystone: make sure dylib's install name is correct on darwin
-Date: Mon, 13 Mar 2023 01:34:38 +0000
-Message-ID: <217201.c1465375818@nixpkgs.nixlore.dev>
-In-Reply-To: <217201@nixpkgs.nixlore.dev>
-References: <217201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gotrue-supabase: 2.47.1 -> 2.67.1
+Date: Mon, 13 Mar 2023 03:35:39 +0000
+Message-ID: <217138.c1465460595@nixpkgs.nixlore.dev>
+In-Reply-To: <217138@nixpkgs.nixlore.dev>
+References: <217138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217201#issuecomment-1465375818
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217138#issuecomment-1465460595
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build haskellPackage.bytepatch
+At least the ldflags needs to be fixed I guess, passthru.tests is failing right now
+
+```diff
+-    "-X=github.com/netlify/gotrue/internal/utilities.Version=${version}"
++    "-X=github.com/supabase/gotrue/internal/utilities.Version=${version}"
+```
+
+https://github.com/supabase/gotrue/commit/4f5c2f6801c4fddd37cf6abbbd67eaa6897eb5cc
