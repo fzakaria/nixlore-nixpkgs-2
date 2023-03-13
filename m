@@ -1,40 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-translate: 3.10.1 -> 3.11.0
-Date: Mon, 13 Mar 2023 07:51:35 +0000
-Message-ID: <220954.patch.e3cc4c657f49@nixpkgs.nixlore.dev>
-In-Reply-To: <220954@nixpkgs.nixlore.dev>
-References: <220954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-tasks: 2.12.1 -> 2.13.0
+Date: Mon, 13 Mar 2023 07:52:07 +0000
+Message-ID: <220951.c1465659945@nixpkgs.nixlore.dev>
+In-Reply-To: <220951@nixpkgs.nixlore.dev>
+References: <220951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220954/commits/e3cc4c657f497805979c447d201350cac9bbe86a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220951#issuecomment-1465659945
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-translate/blob/v3.11.0/CHANGELOG.md
----
- .../python-modules/google-cloud-translate/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 220951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-translate/default.nix b/pkgs/development/python-modules/google-cloud-translate/default.nix
-index 6ae9ff0ea946..e6744bd66f52 100644
---- a/pkgs/development/python-modules/google-cloud-translate/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-translate/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-translate";
--  version = "3.10.1";
-+  version = "3.11.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-++1k8lhJfJ7e/oK//IyYx9W/RacQa/1RwdrhyvCYWEM=";
-+    hash = "sha256-phwMOu6YEndLOOvXDnoYvShXGMMR+O/CfUyp5+gMdKM=";
-   };
- 
-   propagatedBuildInputs = [
+  2 packages built:
+
+- python310Packages.google-cloud-tasks
+- python311Packages.google-cloud-tasks
