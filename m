@@ -1,17 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cve-bin-tool: 3.1.2 -> 3.2
-Date: Mon, 13 Mar 2023 12:10:22 +0000
-Message-ID: <210230.c1466028825@nixpkgs.nixlore.dev>
-In-Reply-To: <210230@nixpkgs.nixlore.dev>
-References: <210230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Build the large Terminus font into the kernel
+Date: Mon, 13 Mar 2023 12:41:20 +0000
+Message-ID: <210205.c1466073379@nixpkgs.nixlore.dev>
+In-Reply-To: <210205@nixpkgs.nixlore.dev>
+References: <210205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210230#issuecomment-1466028825
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210205#issuecomment-1466073379
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is the `postPatch` section still needed?
+> It's been a few weeks, gentle bump?
 
-Nope, removed. Well-spotted, thanks!
+I will give a try of this PR and if it's fine, I think we can merge.
