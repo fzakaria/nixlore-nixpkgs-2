@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flexagoon" <flexagoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-datastore: 2.14.0 -> 2.15.0
-Date: Mon, 13 Mar 2023 06:47:17 +0000
-Message-ID: <220947.patch.5c403aa4dada@nixpkgs.nixlore.dev>
-In-Reply-To: <220947@nixpkgs.nixlore.dev>
-References: <220947@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_darktile_0.0.10_=E2=86=92_0.0.11?=
+Date: Mon, 13 Mar 2023 06:53:38 +0000
+Message-ID: <220883.c1465601442@nixpkgs.nixlore.dev>
+In-Reply-To: <220883@nixpkgs.nixlore.dev>
+References: <220883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220947/commits/5c403aa4dada3ce83280747f918bcc62d892438a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220883#issuecomment-1465601442
+X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-datastore/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi! Unfortunately, I'm no longer using NixOS. It should still be pretty trivial to create a PR, but I won't be able to test it. If I create a draft PR for this, will you be willing to download it and test whether it works?
 
-diff --git a/pkgs/development/python-modules/google-cloud-datastore/default.nix b/pkgs/development/python-modules/google-cloud-datastore/default.nix
-index ad4931e56086..a6441e16b971 100644
---- a/pkgs/development/python-modules/google-cloud-datastore/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-datastore/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-datastore";
--  version = "2.14.0";
-+  version = "2.15.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-00SlS6iL65Z2N6tgNEaIcQ09WB8Jy8emOwlaZoKjNgA=";
-+    hash = "sha256-HbIUo7JpYajnaESs7sZPuEpqyGiaYeB8ooYXgH/kqoE=";
-   };
- 
-   propagatedBuildInputs = [
+@sogreatandpowerfull
