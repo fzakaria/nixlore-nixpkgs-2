@@ -1,19 +1,18 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ostrolucky" <ostrolucky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-ng.ocamlPackages_5_0: add to Hydra
-Date: Mon, 13 Mar 2023 11:45:32 +0000
-Message-ID: <220894.c1465993373@nixpkgs.nixlore.dev>
-In-Reply-To: <220894@nixpkgs.nixlore.dev>
-References: <220894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add phpExtensions{ssh2,msgpack}
+Date: Mon, 13 Mar 2023 11:46:42 +0000
+Message-ID: <220814.c1465994871@nixpkgs.nixlore.dev>
+In-Reply-To: <220814@nixpkgs.nixlore.dev>
+References: <220814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220894#issuecomment-1465993373
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220814#issuecomment-1465994871
+X-GitHub-Login: ostrolucky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd prefer `ocaml_5` pointing to `ocaml_5_x` => `ocaml-ng.ocamlPackages_5.ocaml`
+From here
+https://user-images.githubusercontent.com/496233/224692866-258f0328-1f2f-4994-b7da-7e4cb827706c.png
 
-~~Then, `ocamlPackages_latest` points to `ocamlPackages_5`.~~
-
-Update:  `ocamlPackages_latest` is not needed, because default is latest, default actually needs a bump.
+But locally it's working for me, although I can't check `x86_64-darwin` specifically.
