@@ -1,42 +1,44 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_040/100]_python3Packages.pygls:_1.0.0_=E2=86=92_1.0.1?=
-Date: Mon, 13 Mar 2023 14:48:13 +0000
-Message-ID: <221002.patch.a6cc2179ead1@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] pythonPackages.mdutils: 1.4.0 -> 1.5.1
+Date: Mon, 13 Mar 2023 14:48:14 +0000
+Message-ID: <221002.patch.067ea6016b83@nixpkgs.nixlore.dev>
 In-Reply-To: <221002@nixpkgs.nixlore.dev>
 References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/a6cc2179ead10d1d2f8bd5808c836fded5e3f919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/067ea6016b83f2d55c7c1fd054822bbb949ed5d4
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/mdutils/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygls/default.nix b/pkgs/development/python-modules/pygls/default.nix
-index 199082cae15e..5560e855d87f 100644
---- a/pkgs/development/python-modules/pygls/default.nix
-+++ b/pkgs/development/python-modules/pygls/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/mdutils/default.nix b/pkgs/development/python-modules/mdutils/default.nix
+index b24f24ab912c..6eb0fff73373 100644
+--- a/pkgs/development/python-modules/mdutils/default.nix
++++ b/pkgs/development/python-modules/mdutils/default.nix
+@@ -6,17 +6,19 @@
  
  buildPythonPackage rec {
-   pname = "pygls";
--  version = "1.0.0";
-+  version = "1.0.1";
-   format = "setuptools";
+   pname = "mdutils";
+-  version = "1.4.0";
++  version = "1.5.1";
  
-   disabled = pythonOlder "3.7";
-@@ -21,8 +21,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "openlawlibrary";
-     repo = "pygls";
--    rev = "v${version}";
--    hash = "sha256-31J4+giK1RDBS52Q/Ia3Y/Zak7fp7gRVTQ7US/eFjtM=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-ovm897Vu6HRziGee3NioM1BA65mLe3F5Z2k0E+A35Gs=";
+     owner = "didix21";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-regIrMWbGmW574dfojxZFJoivpaqOpN1I6YsqLEp8BM=";
++    hash = "sha256-/J5c0ndpm+Zy8QV6MqlMGkoh6fX5gBgfc0NvYowsdEo=";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+   nativeCheckInputs = [ unittestCheckHook ];
+ 
++  pythonImportsCheck = [ "mdutils" ];
++
+   meta = with lib; {
+     description = "Set of basic tools that can help to create Markdown files";
+     longDescription = ''
