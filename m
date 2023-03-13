@@ -1,47 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "paulperegud" <paulperegud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dump_syms: 2.2.0 -> 2.2.1
-Date: Mon, 13 Mar 2023 15:25:25 +0000
-Message-ID: <221005.patch.05e81f88b2f8@nixpkgs.nixlore.dev>
-In-Reply-To: <221005@nixpkgs.nixlore.dev>
-References: <221005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] framesh: 0.5.0 -> 0.6.2
+Date: Mon, 13 Mar 2023 15:27:21 +0000
+Message-ID: <221006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221005/commits/05e81f88b2f8c09856939429a7244c888245d5f4
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221006
+X-GitHub-Login: paulperegud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mozilla/dump_syms/compare/v2.2.0...v2.2.1
+###### Description of changes
 
-Changelog: https://github.com/mozilla/dump_syms/releases/tag/v2.2.1
+Updated frame.sh (OS native Ethereum wallet) from 0.5.0 to 0.6.2.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/dump_syms/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/dump_syms/default.nix b/pkgs/development/tools/dump_syms/default.nix
-index 7dea51ef567e..6929150c8ec5 100644
---- a/pkgs/development/tools/dump_syms/default.nix
-+++ b/pkgs/development/tools/dump_syms/default.nix
-@@ -16,7 +16,7 @@
- 
- let
-   pname = "dump_syms";
--  version = "2.2.0";
-+  version = "2.2.1";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -25,10 +25,10 @@ rustPlatform.buildRustPackage {
-     owner = "mozilla";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-rbpZXLtBPD77jZ+P6ljtrSfKYfhMUdsP/Eoi0cYxsqo=";
-+    hash = "sha256-YzGFzmAGHev3gM6+l0sC+nCdyEYZI2G30U1JBrZ2uSU=";
-   };
- 
--  cargoSha256 = "sha256-UUyoiyA9ykUnFavsAqo7gNMSYpQ9Lu29t4fn1oLj6gs=";
-+  cargoSha256 = "sha256-gWLd1MUpCeVRUgzqkA5USmlYDq8BmmB/EQfiFl9JsjA=";
- 
-   nativeBuildInputs = [
-     pkg-config
+GitHub: https://github.com/NixOS/nixpkgs/pull/221006
+base-commit: 0266dd07d5b6b8c63a05c9e0944350e988ea6055
