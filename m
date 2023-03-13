@@ -1,26 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pygls:_1.0.0_=E2=86=92_1.0.1?=
-Date: Mon, 13 Mar 2023 10:50:05 +0000
-Message-ID: <220563.c1465910890@nixpkgs.nixlore.dev>
-In-Reply-To: <220563@nixpkgs.nixlore.dev>
-References: <220563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fcitx: remove version 4
+Date: Mon, 13 Mar 2023 10:53:19 +0000
+Message-ID: <220776.c1465915051@nixpkgs.nixlore.dev>
+In-Reply-To: <220776@nixpkgs.nixlore.dev>
+References: <220776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220563#issuecomment-1465910890
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220776#issuecomment-1465915051
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220563` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Update:
 
-  8 packages built:
-
-- cmake-language-server
-- python310Packages.jedi-language-server
-- python310Packages.pygls
-- python311Packages.jedi-language-server
-- python311Packages.pygls
-- vimPlugins.YouCompleteMe
-- vscode-extensions.ms-python.python
-- ycmd
+1. rebasing to master for a SDL2 pr
+2. move the added release notice to a random place in the section to
+avoid merge confliction 
+3. some coding style fix
