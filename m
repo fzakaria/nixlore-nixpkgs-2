@@ -1,38 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] stress-ng: 0.15.03 -> 0.15.05
-Date: Mon, 13 Mar 2023 14:48:56 +0000
-Message-ID: <221002.patch.7ba57b4f18f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] lighthouse: 3.5.0 -> 3.5.1
+Date: Mon, 13 Mar 2023 14:48:57 +0000
+Message-ID: <221002.patch.5136d315e01b@nixpkgs.nixlore.dev>
 In-Reply-To: <221002@nixpkgs.nixlore.dev>
 References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/7ba57b4f18f02e801c78730589f67d3c6b5ebc24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/5136d315e01b16e0ffd58d106804d48b08578a6d
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/stress-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/blockchains/lighthouse/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/system/stress-ng/default.nix b/pkgs/tools/system/stress-ng/default.nix
-index 7c94c9c89e5d..5062fabbd9ff 100644
---- a/pkgs/tools/system/stress-ng/default.nix
-+++ b/pkgs/tools/system/stress-ng/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/applications/blockchains/lighthouse/default.nix b/pkgs/applications/blockchains/lighthouse/default.nix
+index 78c503e7ee5c..2e78049b66ad 100644
+--- a/pkgs/applications/blockchains/lighthouse/default.nix
++++ b/pkgs/applications/blockchains/lighthouse/default.nix
+@@ -20,7 +20,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "stress-ng";
--  version = "0.15.03";
-+  version = "0.15.05";
+ rustPlatform.buildRustPackage rec {
+   pname = "lighthouse";
+-  version = "3.5.0";
++  version = "3.5.1";
  
-   src = fetchFromGitHub {
-     owner = "ColinIanKing";
-     repo = pname;
-     rev = "V${version}";
--    hash = "sha256-ryZoW2N93f1jDNF+qZ8y9brPGrTLiOFi2ciIEh1Lt1c=";
-+    hash = "sha256-MyV2GocnmZ9BqHq5ibjHenks5aSJkKdpqUXIDPxjfms=";
+   # lighthouse/common/deposit_contract/build.rs
+   depositContractSpecVersion = "0.12.1";
+@@ -30,10 +30,10 @@ rustPlatform.buildRustPackage rec {
+     owner = "sigp";
+     repo = "lighthouse";
+     rev = "v${version}";
+-    hash = "sha256-09EQr/ghgdcnek0dih0+TXyIh5qwGWmg+nhI8d9n3Jc=";
++    hash = "sha256-oF32s1nfzEZbaNUi5sQSrotcyOSinULj/qrRQWdMXHg=";
    };
  
-   postPatch = ''
+-  cargoHash = "sha256-NWG3yIgxfD1GkiQ6TyZF4lNPy9s/i/9TaTujlOtx2NI=";
++  cargoHash = "sha256-T404OxWBDy8ghQDdhqt0jac+Tff8ph6D3gGnKrToXHY=";
+ 
+   buildFeatures = [ "modern" "gnosis" ];
+ 
