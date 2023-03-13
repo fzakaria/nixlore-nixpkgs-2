@@ -1,36 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] bvi: 1.4.1 -> 1.4.2
-Date: Mon, 13 Mar 2023 14:49:10 +0000
-Message-ID: <221002.patch.96180632f3cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] halide: 14.0.0 -> 15.0.0
+Date: Mon, 13 Mar 2023 14:49:11 +0000
+Message-ID: <221002.patch.7abb3e3031ff@nixpkgs.nixlore.dev>
 In-Reply-To: <221002@nixpkgs.nixlore.dev>
 References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/96180632f3cc6b632b33c8fc847260a788ecf31d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/7abb3e3031ffb7bacf795861e924b9cdca36f746
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/bvi/default.nix | 4 ++--
+ pkgs/development/compilers/halide/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/bvi/default.nix b/pkgs/applications/editors/bvi/default.nix
-index e4e41ec732b2..d032435a6fb7 100644
---- a/pkgs/applications/editors/bvi/default.nix
-+++ b/pkgs/applications/editors/bvi/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
+index 78eca7e84db2..2dff5b8bf7dd 100644
+--- a/pkgs/development/compilers/halide/default.nix
++++ b/pkgs/development/compilers/halide/default.nix
+@@ -15,13 +15,13 @@ assert blas.implementation == "openblas" && lapack.implementation == "openblas";
  
- stdenv.mkDerivation rec {
-   pname = "bvi";
--  version = "1.4.1";
-+  version = "1.4.2";
+ llvmPackages.stdenv.mkDerivation rec {
+   pname = "halide";
+-  version = "14.0.0";
++  version = "15.0.0";
  
-   src = fetchurl {
-     url = "mirror://sourceforge/bvi/${pname}-${version}.src.tar.gz";
--    sha256 = "0a0yl0dcyff31k3dr4dpgqmlwygp8iaslnr5gmb6814ylxf2ad9h";
-+    sha256 = "sha256-S7oWwrSWljqbk5M2wKvMjUiGZEkggK5DqG2hjPTOlPI=";
+   src = fetchFromGitHub {
+     owner = "halide";
+     repo = "Halide";
+     rev = "v${version}";
+-    sha256 = "sha256-/7U2TBcpSAKeEyWncAbtW6Vk/cP+rp1CXtbIjvQMmZA=";
++    sha256 = "sha256-te9Yn/rmA0YSulnxXL/y5d8PFphjQPgZUDWHNn7oqMg=";
    };
  
-   buildInputs = [ ncurses ];
+   cmakeFlags = [ "-DWARNINGS_AS_ERRORS=OFF" "-DWITH_PYTHON_BINDINGS=OFF" "-DTARGET_WEBASSEMBLY=OFF" ];
