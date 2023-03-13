@@ -1,17 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Skallwar" <Skallwar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Build Electron from source
-Date: Sun, 12 Mar 2023 19:34:51 +0000
-Message-ID: <207766.c1465281270@nixpkgs.nixlore.dev>
-In-Reply-To: <207766@nixpkgs.nixlore.dev>
-References: <207766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dt-schema: 2022.1 -> 2022.12
+Date: Mon, 13 Mar 2023 11:47:16 +0000
+Message-ID: <207866.rc1133809627@nixpkgs.nixlore.dev>
+In-Reply-To: <207866.rc1131203790@nixpkgs.nixlore.dev>
+References: <207866@nixpkgs.nixlore.dev> <207866.rc1131203790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207766#issuecomment-1465281270
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207866#discussion_r1133809627
+X-GitHub-Login: Skallwar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The source-built electron binaries will also need gtk/gsettings wrapping, though I'm not sure if that should be done using wrapGAppsHook or manually (as chromium does), and how it fits in with the binary electron wrapping (can they share one wrapper?).
+> diff --git a/pkgs/development/tools/dt-schema/default.nix b/pkgs/development/tools/dt-schema/default.nix
+> @@ -1,31 +1,49 @@
+> [...]
+> -  version = "2022.1";
+> +  version = "2022.12";
+>  
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    sha256 = "sha256-G5KzuaMbbkuLK+cNvzBld1UwvExS6ZGVW2e+GXQRFMU=";
+> +  src = fetchFromGitHub {
+> +    # inherit pname version;
 
-Otherwise I would like to wrap up this PR, because any further improvements introduce big changes to how chromium is built.
+Fixed
