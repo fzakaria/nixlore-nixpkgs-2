@@ -1,62 +1,81 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "Charles Duffy" <charles@dyfis.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] osslsigncode: 2.3 -> 2.5
-Date: Mon, 13 Mar 2023 17:59:08 +0000
-Message-ID: <221030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] osslsigncode: 2.3 -> 2.5
+Date: Mon, 13 Mar 2023 17:59:09 +0000
+Message-ID: <221030.patch.77f3fa8c58fd@nixpkgs.nixlore.dev>
+In-Reply-To: <221030@nixpkgs.nixlore.dev>
+References: <221030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221030/commits/77f3fa8c58fda2038c94322f28629c4f22c0b827
 X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Per https://github.com/mtrojnar/osslsigncode/releases/tag/2.5 --
-
-> ###### 2.5 (2022.08.12)
-> - fixed the Unix executable install path
-> - fixed the hardcoded "pkcs11" engine id
-> - fixed building with MinGW
-> - fixed testing with the python3 distributed with Ubuntu 18.04
->
-> ###### 2.4 (2022.08.02)
-> - migrated the build system from GNU Autoconf to CMake
-> - added the "-h" option to set the cryptographic hash function for the "attach -signature" and "add" commands
-> - set the default hash function to "sha256"
-> - added the "attach-signature" option to compute and compare the leaf certificate hash for the "add" command
-> - renamed the "-st" option "-time" (the old name is accepted for compatibility)
-> - updated the "-time" option to also set explicit verification time
-> - added the "-ignore-timestamp" option to disable timestamp server signature verification
-> - removed the "-timestamp-expiration" option
-> - fixed several bugs
-> - updated the included documentation
-> - enabled additional compiler/linker hardening options
-> - added CI based on GitHub Actions
-
-Patch incorporated to fix build on darwin submitted upstream as mtrojnar/osslsigncode#246.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221030
-base-commit: d0c9a536331227ab883b4f6964be638fa436d81f
+ .../tools/osslsigncode/darwin-cmake.patch     | 20 +++++++++++++++++++
+ .../tools/osslsigncode/default.nix            | 10 ++++++----
+ 2 files changed, 26 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/tools/osslsigncode/darwin-cmake.patch
+
+diff --git a/pkgs/development/tools/osslsigncode/darwin-cmake.patch b/pkgs/development/tools/osslsigncode/darwin-cmake.patch
+new file mode 100644
+index 000000000000..477a81c9c399
+--- /dev/null
++++ b/pkgs/development/tools/osslsigncode/darwin-cmake.patch
+@@ -0,0 +1,20 @@
++diff --git a/cmake/SetCompilerFlags.cmake b/cmake/SetCompilerFlags.cmake
++index 8e83390..bd734f0 100644
++--- a/cmake/SetCompilerFlags.cmake
+++++ b/cmake/SetCompilerFlags.cmake
++@@ -98,13 +98,13 @@ function(add_compile_flags target)
++       endif()
++     endif()
++     # Support address space layout randomization (ASLR)
++-    if(NOT (MINGW OR CMAKE_C_COMPILER_ID STREQUAL "AppleClang"))
+++    if(NOT (MINGW OR CMAKE_C_COMPILER_ID STREQUAL "AppleClang" OR ((CMAKE_SYSTEM_NAME MATCHES Darwin) AND (CMAKE_C_COMPILER_ID MATCHES Clang))))
++       target_compile_options(${target} PRIVATE -fPIE)
++       target_link_options(${target} PRIVATE -fPIE -pie)
++       target_link_options(${target} PRIVATE -Wl,-z,relro)
++       target_link_options(${target} PRIVATE -Wl,-z,now)
++       target_link_options(${target} PRIVATE -Wl,-z,noexecstack)
++-    endif(NOT (MINGW OR CMAKE_C_COMPILER_ID STREQUAL "AppleClang"))
+++    endif(NOT (MINGW OR CMAKE_C_COMPILER_ID STREQUAL "AppleClang" OR ((CMAKE_SYSTEM_NAME MATCHES Darwin) AND (CMAKE_C_COMPILER_ID MATCHES Clang))))
++     target_link_options(${target} PRIVATE -fstack-check)
++     add_compile_flag_to_targets(${target})
++   endif(MSVC)
+diff --git a/pkgs/development/tools/osslsigncode/default.nix b/pkgs/development/tools/osslsigncode/default.nix
+index 212a710de6e2..b0407c96eec1 100644
+--- a/pkgs/development/tools/osslsigncode/default.nix
++++ b/pkgs/development/tools/osslsigncode/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, autoreconfHook
++, cmake
+ , pkg-config
+ , curl
+ , openssl
+@@ -9,16 +9,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "osslsigncode";
+-  version = "2.3";
++  version = "2.5";
+ 
+   src = fetchFromGitHub {
+     owner = "mtrojnar";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-KJyGDrT3dr8DfjfRrWIENoBFuiWrgQx4qz1V+mT8/yI=";
++    sha256 = "sha256-33uT9PFD1YEIMzifZkpbl2EAoC98IsM72K4rRjDfh8g=";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
++  patches = [ ./darwin-cmake.patch ];
++
++  nativeBuildInputs = [ cmake pkg-config ];
+ 
+   buildInputs = [ curl openssl ];
+ 
