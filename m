@@ -1,68 +1,43 @@
-From: "K900" <me@0upti.me>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] photoqt: 1.7.1 -> 3.1
-Date: Mon, 13 Mar 2023 14:47:50 +0000
-Message-ID: <221002.patch.3fd50993c1e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] redis: fix flaky test tests/unit/memefficiency.tcl
+Date: Mon, 13 Mar 2023 14:47:51 +0000
+Message-ID: <221002.patch.134323e72885@nixpkgs.nixlore.dev>
 In-Reply-To: <221002@nixpkgs.nixlore.dev>
 References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/3fd50993c1e7b96bef11313a87d67cad613f0c17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/134323e728857abbfad40d6898dac677b427d6ca
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix build
 ---
- .../applications/graphics/photoqt/default.nix | 25 +++++++------------
- 1 file changed, 9 insertions(+), 16 deletions(-)
+ pkgs/servers/nosql/redis/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/photoqt/default.nix b/pkgs/applications/graphics/photoqt/default.nix
-index 767b749ef736..3b17ce8fd4f8 100644
---- a/pkgs/applications/graphics/photoqt/default.nix
-+++ b/pkgs/applications/graphics/photoqt/default.nix
-@@ -1,35 +1,28 @@
--{ mkDerivation, lib, fetchurl, cmake, exiv2, graphicsmagick, libraw, fetchpatch
--, qtbase, qtdeclarative, qtmultimedia, qtquickcontrols, qttools, qtgraphicaleffects
--, extra-cmake-modules, poppler, kimageformats, libarchive}:
-+{ mkDerivation, lib, fetchurl, cmake, exiv2, graphicsmagick, libraw
-+, qtbase, qtdeclarative, qtmultimedia, qtquickcontrols2, qttools, qtgraphicaleffects
-+, extra-cmake-modules, poppler, kimageformats, libarchive, pugixml, wrapQtAppsHook}:
- 
- mkDerivation rec {
-   pname = "photoqt";
--  version = "1.7.1";
-+  version = "3.1";
- 
-   src = fetchurl {
-     url = "https://${pname}.org/pkgs/${pname}-${version}.tar.gz";
--    sha256 = "1qvxdh3cbjcywqx0da2qp8z092660qyzv5yknqbps2zr12qqb103";
-+    hash = "sha256-hihfqE7XIlSAxPg3Kzld3LrYS97wDH//GGqpBpBwFm0=";
+diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
+index 85e9fe5022e5..2f43e2c402ba 100644
+--- a/pkgs/servers/nosql/redis/default.nix
++++ b/pkgs/servers/nosql/redis/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, lua, pkg-config, nixosTests
++{ lib, stdenv, fetchurl, fetchpatch, lua, pkg-config, nixosTests
+ , tcl, which, ps, getconf
+ , withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd, systemd
+ # dependency ordering is broken at the moment when building with openssl
+@@ -14,6 +14,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-93E1wqR8kVHUAov+o7NEcKtNMk0UhPeahMbzKjz7n2U=";
    };
  
--  patches = [
--    # Fixes build with exiv2 0.27.1
--    (fetchpatch {
--      url = "https://gitlab.com/luspi/photoqt/commit/c6fd41478e818f3a651d40f96cab3d790e1c09a4.patch";
--      sha256 = "1j2pdr7hm3js7lswhb4qkf9sj9viclhjqz50qxpyd7pqrl1gf2va";
--    })
--  ];
--
--  nativeBuildInputs = [ cmake extra-cmake-modules qttools ];
-+  nativeBuildInputs = [ cmake extra-cmake-modules qttools wrapQtAppsHook ];
++  patches = [
++    # Fix flaky test tests/unit/memefficiency.tcl
++    (fetchpatch {
++      url = "https://github.com/redis/redis/commit/bfe50a30edff6837897964ac3374c082b0d9e5da.patch";
++      sha256 = "sha256-0GMiygbO7LbL1rnuOByOJYE2BKUSI+yy6YH781E2zBw=";
++    })
++  ];
++
+   nativeBuildInputs = [ pkg-config ];
  
-   buildInputs = [
--    qtbase qtquickcontrols exiv2 graphicsmagick poppler
-+    qtbase qtquickcontrols2 exiv2 graphicsmagick poppler
-     qtmultimedia qtdeclarative libraw qtgraphicaleffects
--    kimageformats libarchive
-+    kimageformats libarchive pugixml
-   ];
- 
-   cmakeFlags = [
-     "-DFREEIMAGE=OFF"
-     "-DDEVIL=OFF"
-+    "-DCHROMECAST=OFF"
-   ];
- 
-   preConfigure = ''
+   buildInputs = [ lua ]
