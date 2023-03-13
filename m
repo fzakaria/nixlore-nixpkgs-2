@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ACME renew fails if there is a local DNS server configured as the system resolver
-Date: Sat, 18 Feb 2023 17:07:36 +0000
-Message-ID: <106862.c1435718818@nixpkgs.nixlore.dev>
-In-Reply-To: <106862@nixpkgs.nixlore.dev>
-References: <106862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] PHP: Added SSH2 and msgpack extensions.
+Date: Mon, 13 Mar 2023 20:56:06 +0000
+Message-ID: <106867.c1466944138@nixpkgs.nixlore.dev>
+In-Reply-To: <106867@nixpkgs.nixlore.dev>
+References: <106867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106862#issuecomment-1435718818
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106867#issuecomment-1466944138
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/acme-fails-to-get-certificate-temporary-failure-in-name-resolution/25573/1
+This was superseeded by #220814
