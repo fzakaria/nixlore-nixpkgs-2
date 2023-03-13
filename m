@@ -1,38 +1,64 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_python3Packages.owslib:_0.28.0_=E2=86=92_0.28.1?=
-Date: Mon, 13 Mar 2023 17:37:55 +0000
-Message-ID: <221026@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_python3Packages.owslib:_0.28.0_=E2=86=92_0.28.1?=
+Date: Mon, 13 Mar 2023 17:37:56 +0000
+Message-ID: <221026.patch.19b81b957905@nixpkgs.nixlore.dev>
+In-Reply-To: <221026@nixpkgs.nixlore.dev>
+References: <221026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221026/commits/19b81b957905fd67f1ce10c4196ee506f06b1532
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-[Changelog](https://github.com/geopython/OWSLib/releases/tag/0.28.1)
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221026
-base-commit: e6a1f5f4d7d69c261622f6c8deaca543f51f6043
+ pkgs/development/python-modules/owslib/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/owslib/default.nix b/pkgs/development/python-modules/owslib/default.nix
+index 5369d7b08b8d..6fa944af55f3 100644
+--- a/pkgs/development/python-modules/owslib/default.nix
++++ b/pkgs/development/python-modules/owslib/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, lxml
+ , pyproj
+ , pytestCheckHook
+ , python-dateutil
+@@ -13,7 +14,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "owslib";
+-  version = "0.28.0";
++  version = "0.28.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -22,7 +23,7 @@ buildPythonPackage rec {
+     owner = "geopython";
+     repo = "OWSLib";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-o/sNhnEZ9e0BsftN9AhJKuUjKHAHNRPe0grxdAWRVao=";
++    hash = "sha256-qiH6teCJ/4oftSRyBTtiJdlmJn02VwacU72dWi6OXdc=";
+   };
+ 
+   postPatch = ''
+@@ -31,6 +32,7 @@ buildPythonPackage rec {
+   '';
+ 
+   propagatedBuildInputs = [
++    lxml
+     pyproj
+     python-dateutil
+     pytz
+@@ -57,6 +59,7 @@ buildPythonPackage rec {
+     "test_wfs_110_remotemd"
+     "test_wfs_200_remotemd"
+     "test_wms_130_remotemd"
++    "test_wms_getfeatureinfo_130"
+     "test_wmts_example_informatievlaanderen"
+   ];
+ 
