@@ -1,25 +1,24 @@
-From: "Krutonium" <Krutonium@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: SGDBoop
-Date: Mon, 13 Mar 2023 03:35:09 +0000
-Message-ID: <220937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] please: 0.5.3 -> 0.5.4
+Date: Mon, 13 Mar 2023 03:47:42 +0000
+Message-ID: <220802.rc1133418514@nixpkgs.nixlore.dev>
+In-Reply-To: <220802.patch.c78a121316ab@nixpkgs.nixlore.dev>
+References: <220802@nixpkgs.nixlore.dev> <220802.patch.c78a121316ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220937
-X-GitHub-Login: Krutonium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220802#discussion_r1133418514
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/tools/security/please/default.nix b/pkgs/tools/security/please/default.nix
+> @@ -8,16 +8,16 @@
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "please";
 
-This project makes it easy to add third party games and software to Steam, with Artwork. Designed for the SteamDeck, it should work fine on Desktop Steam as well.
-
-**Metadata**
-
-* homepage URL: https://www.steamgriddb.com/boop
-* source URL: https://github.com/SteamGridDB/SGDBoop
-* license: [CC-BY-NC-SA-4.0](https://github.com/SteamGridDB/SGDBoop/blob/main/LICENSE)
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/220937
+I believe Repology uses the pname
+```suggestion
+  pname = "pleaser";
+```
