@@ -1,20 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] liferea: 1.14.0 -> 1.14.1
-Date: Mon, 13 Mar 2023 14:47:59 +0000
-Message-ID: <221003@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] kodi.packages.inputstream-ffmpegdirect: 19.0.3 -> 20.5.0
+Date: Mon, 13 Mar 2023 14:48:00 +0000
+Message-ID: <221002.patch.770eabe36007@nixpkgs.nixlore.dev>
+In-Reply-To: <221002@nixpkgs.nixlore.dev>
+References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221003
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/770eabe360075b876305b29164dd1572f3523fd1
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #220944.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221003
-base-commit: b6a09ad01fb31218f01aa18f563a3d9e6d054961
+ .../video/kodi/addons/inputstream-ffmpegdirect/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/kodi/addons/inputstream-ffmpegdirect/default.nix b/pkgs/applications/video/kodi/addons/inputstream-ffmpegdirect/default.nix
+index 520dafff0b74..92fc9dc55399 100644
+--- a/pkgs/applications/video/kodi/addons/inputstream-ffmpegdirect/default.nix
++++ b/pkgs/applications/video/kodi/addons/inputstream-ffmpegdirect/default.nix
+@@ -3,13 +3,13 @@
+ buildKodiBinaryAddon rec {
+   pname = "inputstream-ffmpegdirect";
+   namespace = "inputstream.ffmpegdirect";
+-  version = "19.0.3";
++  version = "20.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "xbmc";
+     repo = "inputstream.ffmpegdirect";
+     rev = "${version}-${rel}";
+-    sha256 = "sha256-G1+WhF0iEOhgQPXPv0LjpLSvDk3JpkryaGJYuG+5P40=";
++    sha256 = "sha256-2Xa5q+o/AYDwG+JYeXTUfMTJk/kln16J8KRcXILNE6c=";
+   };
+ 
+   extraBuildInputs = [ bzip2 zlib kodi.ffmpeg ];
