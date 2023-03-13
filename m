@@ -1,39 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] ansible-lint: 6.14.0 -> 6.14.2
-Date: Mon, 13 Mar 2023 14:48:58 +0000
-Message-ID: <221002.patch.450d538a5ac5@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] checkstyle: 10.8.0 -> 10.8.1
+Date: Mon, 13 Mar 2023 14:48:59 +0000
+Message-ID: <221002.patch.cca7a6f851c4@nixpkgs.nixlore.dev>
 In-Reply-To: <221002@nixpkgs.nixlore.dev>
 References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/450d538a5ac5d05098810b0d9135592ad783f582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/cca7a6f851c4a45ce0b321475d9aadce4322a5d1
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ansible-lint/default.nix | 4 ++--
+ pkgs/development/tools/analysis/checkstyle/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible-lint/default.nix b/pkgs/development/python-modules/ansible-lint/default.nix
-index ebb30630eed0..c556b8dabe5f 100644
---- a/pkgs/development/python-modules/ansible-lint/default.nix
-+++ b/pkgs/development/python-modules/ansible-lint/default.nix
-@@ -22,14 +22,14 @@
+diff --git a/pkgs/development/tools/analysis/checkstyle/default.nix b/pkgs/development/tools/analysis/checkstyle/default.nix
+index fb6372e491b4..60824f2601e7 100644
+--- a/pkgs/development/tools/analysis/checkstyle/default.nix
++++ b/pkgs/development/tools/analysis/checkstyle/default.nix
+@@ -1,12 +1,12 @@
+ { lib, stdenv, fetchurl, makeWrapper, jre }:
  
- buildPythonPackage rec {
-   pname = "ansible-lint";
--  version = "6.14.0";
-+  version = "6.14.2";
-   format = "pyproject";
+ stdenv.mkDerivation rec {
+-  version = "10.8.0";
++  version = "10.8.1";
+   pname = "checkstyle";
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-5VFXrBi7Pj3+9CQ4HAKZxnqsYz3lqhH3+A/gpQgEHXo=";
-+    hash = "sha256-3ofvEEMCwsb8tDeYp1xC1PClwH6IfCodB6C1qft3TeA=";
+   src = fetchurl {
+     url = "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-${version}/checkstyle-${version}-all.jar";
+-    sha256 = "sha256-gWcenFKcqTDg1Ld3D40+dbw+cD4QO2JG/3Bcol2Aj6c=";
++    sha256 = "sha256-xVtouHBS5zR62WsPSn2mPlxce4Hn6JZLDwg2saCOrL0=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [ makeWrapper ];
