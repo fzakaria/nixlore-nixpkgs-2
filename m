@@ -1,35 +1,25 @@
 From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rtx: init at 1.30.5
-Date: Mon, 13 Mar 2023 19:05:43 +0000
-Message-ID: <218450.rc1134498069@nixpkgs.nixlore.dev>
-In-Reply-To: <218450.patch.66cbf0144b06@nixpkgs.nixlore.dev>
-References: <218450@nixpkgs.nixlore.dev> <218450.patch.66cbf0144b06@nixpkgs.nixlore.dev>
+Date: Mon, 13 Mar 2023 19:19:31 +0000
+Message-ID: <218450.r1337750361@nixpkgs.nixlore.dev>
+In-Reply-To: <218450@nixpkgs.nixlore.dev>
+References: <218450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218450#discussion_r1134498069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218450#pullrequestreview-1337750361
 X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/rtx/default.nix b/pkgs/tools/misc/rtx/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +
-> +  meta = rec {
-> +    description = "Runtime Executor (asdf rust clone)";
-> +    homepage = "https://github.com/jdxcode/rtx";
-> +    changelog = "${homepage}/releases/tag/v${version}";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ konradmalik ];
-> +    mainProgram = "rtx";
+Thank you for the update @konradmalik, I had a quick look at the tests, in addition to the required patching, it seems `cli::prune::tests::test_prune` uses `git` and needs to be skipped too:
 
-The explicit `mainProgram` is not necessary anymore since it matches the package name, and according to the review guidelines:
-
-> Platforms should be set (or the package will not get binary substitutes). 
-
-https://nixos.org/manual/nixpkgs/stable/#reviewing-contributions-new-packages
-
-```suggestion
-    platforms = platforms.linux ++ platforms.darwin;
+```nix
+  checkFeatures = [ "clap_mangen" ];
+  checkFlags = [
+    "--skip=cli::plugins::ls::tests::test_plugin_list_urls"
+    "--skip=cli::prune::tests::test_prune"
+  ];
 ```
+
+Some tests are still failing, but I have not had to time to look for the cause.
