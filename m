@@ -1,187 +1,82 @@
 From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] emacsPackages.lsp-bridge: init at 20230309.554
-Date: Mon, 13 Mar 2023 14:48:19 +0000
-Message-ID: <221002.patch.89f59239598a@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] emacsPackages.acm-terminal: init at 20230215.414
+Date: Mon, 13 Mar 2023 14:48:20 +0000
+Message-ID: <221002.patch.74ae3ad6f5e0@nixpkgs.nixlore.dev>
 In-Reply-To: <221002@nixpkgs.nixlore.dev>
 References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/89f59239598a61c675f76ca36dd7b3d36315dbc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/74ae3ad6f5e0f0dae7773d86bc0a21c6fcccea96
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emacs/elisp-packages/manual-packages.nix  |  6 ++
- .../manual-packages/acm/default.nix           | 32 ++++++
- .../manual-packages/lsp-bridge/default.nix    | 97 +++++++++++++++++++
- 3 files changed, 135 insertions(+)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm/default.nix
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
+ .../emacs/elisp-packages/manual-packages.nix  |  2 +
+ .../manual-packages/acm-terminal/default.nix  | 43 +++++++++++++++++++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm-terminal/default.nix
 
 diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index 950160593a63..f2ec5999d7c0 100644
+index f2ec5999d7c0..b58465e20ec3 100644
 --- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
 +++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -5,6 +5,8 @@ let
-   inherit (self) callPackage;
- in
+@@ -7,6 +7,8 @@ in
  {
-+  acm = callPackage ./manual-packages/acm { };
+   acm = callPackage ./manual-packages/acm { };
+ 
++  acm-terminal = callPackage ./manual-packages/acm-terminal { };
 +
    agda-input = callPackage ./manual-packages/agda-input { };
  
    agda2-mode = callPackage ./manual-packages/agda2-mode { };
-@@ -49,6 +51,10 @@ in
- 
-   llvm-mode = callPackage ./manual-packages/llvm-mode { };
- 
-+  lsp-bridge = callPackage ./manual-packages/lsp-bridge {
-+    inherit (pkgs) python3 git go gopls pyright;
-+  };
-+
-   matrix-client = callPackage ./manual-packages/matrix-client {
-     _map = self.map;
-   };
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm-terminal/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm-terminal/default.nix
 new file mode 100644
-index 000000000000..5879865c901e
+index 000000000000..8aadb0867c32
 --- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm-terminal/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
-+, melpaBuild
-+, lsp-bridge
-+, yasnippet
-+, writeText
-+}:
-+
-+melpaBuild {
-+  pname = "acm";
-+  version = lsp-bridge.version;
-+
-+  src = lsp-bridge.src;
-+  commit = lsp-bridge.src.rev;
-+
-+  packageRequires = [
-+    yasnippet
-+  ];
-+
-+  recipe = writeText "recipe" ''
-+    (acm
-+      :repo "manateelazycat/lsp-bridge"
-+      :fetcher github
-+      :files ("acm/*.el" "acm/icons"))
-+  '';
-+
-+  meta = with lib; {
-+    description = "Asynchronous Completion Menu";
-+    homepage = "https://github.com/manateelazycat/lsp-bridge";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ fxttr kira-bruneau ];
-+  };
-+}
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-new file mode 100644
-index 000000000000..bdfe1ed2c809
---- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-@@ -0,0 +1,97 @@
-+{ lib
-+, python3
 +, melpaBuild
 +, fetchFromGitHub
-+, substituteAll
 +, acm
-+, markdown-mode
-+, posframe
-+, git
-+, go
-+, gopls
-+, pyright
-+, tempel
++, popon
 +, writeText
 +, unstableGitUpdater
 +}:
 +
 +let
-+  rev = "c5dc02f6bd47039c320083b3befac0e569c0efa4";
-+  python = python3.withPackages (ps: with ps; [
-+    epc
-+    orjson
-+    sexpdata
-+    six
-+  ]);
++  rev = "321e05fc0398a6159925b858f46608ea07ef269e";
 +in
 +melpaBuild {
-+  pname = "lsp-bridge";
-+  version = "20230311.1648"; # 16:48 UTC
++  pname = "acm-terminal";
++  version = "20230215.414"; # 4:14 UTC
 +
 +  src = fetchFromGitHub {
-+    owner = "manateelazycat";
-+    repo = "lsp-bridge";
++    owner = "twlz0ne";
++    repo = "acm-terminal";
 +    inherit rev;
-+    sha256 = "sha256-vbSVGPFBjAp4VRbJc6a2W0d2IqOusNa+rk4X6jRcjRI=";
++    sha256 = "sha256-Flw07EwH9z0E3tqXs4mStICJmoHfp60ALrP1GmUmeuU=";
 +  };
 +
 +  commit = rev;
 +
-+  # Hardcode the python dependencies needed for lsp-bridge, so users
-+  # don't have to modify their global environment
-+  postPatch = ''
-+    substituteInPlace lsp-bridge.el --replace \
-+     '(defcustom lsp-bridge-python-command (if (memq system-type '"'"'(cygwin windows-nt ms-dos)) "python.exe" "python3")' \
-+     '(defcustom lsp-bridge-python-command "${python.interpreter}"'
-+  '';
-+
 +  packageRequires = [
 +    acm
-+    markdown-mode
-+    posframe
-+  ];
-+
-+  buildInputs = [ python ];
-+
-+  checkInputs = [
-+    git
-+    go
-+    gopls
-+    pyright
-+    tempel
++    popon
 +  ];
 +
 +  recipe = writeText "recipe" ''
-+    (lsp-bridge
-+      :repo "manateelazycat/lsp-bridge"
-+      :fetcher github
-+      :files
-+      ("*.el"
-+       "lsp_bridge.py"
-+       "core"
-+       "langserver"
-+       "multiserver"
-+       "resources"))
-+  '';
-+
-+  doCheck = true;
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    cd "$sourceRoot"
-+    mkfifo test.log
-+    cat < test.log &
-+    HOME=$(mktemp -d) python -m test.test
-+
-+    runHook postCheck
++    (acm-terminal :repo "twlz0ne/acm-terminal" :fetcher github)
 +  '';
 +
 +  passthru.updateScript = unstableGitUpdater { };
 +
 +  meta = with lib; {
-+    description = "A blazingly fast LSP client for Emacs";
-+    homepage = "https://github.com/manateelazycat/lsp-bridge";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ fxttr kira-bruneau ];
++    description = "Patch for LSP bridge acm on Terminal";
++    homepage = "https://github.com/twlz0ne/acm-terminal";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ kira-bruneau ];
 +  };
 +}
