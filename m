@@ -1,15 +1,19 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDunePackage: fix doc installation
-Date: Mon, 13 Mar 2023 16:53:44 +0000
-Message-ID: <220592.c1466521766@nixpkgs.nixlore.dev>
-In-Reply-To: <220592@nixpkgs.nixlore.dev>
-References: <220592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libxcrypt: Build only with strong hashes
+Date: Mon, 13 Mar 2023 16:56:11 +0000
+Message-ID: <220557.r1337536173@nixpkgs.nixlore.dev>
+In-Reply-To: <220557@nixpkgs.nixlore.dev>
+References: <220557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220592#issuecomment-1466521766
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220557#pullrequestreview-1337536173
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just adding that this is an actual problem and I've tested the repro on `ocaml/dune` repo. So as soon as we can get the version check in i intend on merging it unless you're strongly opposed @vbgl
+Approved.
+
+Not tested yet but the diff looks fine! :+1:
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
