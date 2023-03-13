@@ -1,31 +1,25 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim-gtk: init at 1.0.4
-Date: Mon, 13 Mar 2023 09:34:41 +0000
-Message-ID: <220964.rc1133656276@nixpkgs.nixlore.dev>
-In-Reply-To: <220964.patch.f7986da98e75@nixpkgs.nixlore.dev>
-References: <220964@nixpkgs.nixlore.dev> <220964.patch.f7986da98e75@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xanmod-kernels: update
+Date: Mon, 13 Mar 2023 09:36:28 +0000
+Message-ID: <220738.c1465801890@nixpkgs.nixlore.dev>
+In-Reply-To: <220738@nixpkgs.nixlore.dev>
+References: <220738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220964#discussion_r1133656276
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220738#issuecomment-1465801890
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/neovim-gtk.nix b/pkgs/applications/editors/neovim/neovim-gtk.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  postInstall = ''
-> +    cd $src
-> +    make DESTDIR=/ PREFIX=$out install-resources
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Gtk ui for neovim. ";
-> +    homepage = "https://github.com/Lyude/${pname}";
+Backport failed for `staging-22.11`, because it was unable to cherry-pick the commit(s).
 
-We want the link clickable.
-
-```suggestion
-    homepage = "https://github.com/Lyude/neovim-gtk";
+Please cherry-pick the changes locally.
+```bash
+git fetch origin staging-22.11
+git worktree add -d .worktree/backport-220738-to-staging-22.11 origin/staging-22.11
+cd .worktree/backport-220738-to-staging-22.11
+git checkout -b backport-220738-to-staging-22.11
+ancref=$(git merge-base 9f6bee2880a745a3a6e96ece0d783cf3659e917e 1fbde5d93d2ae1d0b4aed2d98beb8c3a9e66cacc)
+git cherry-pick -x $ancref..1fbde5d93d2ae1d0b4aed2d98beb8c3a9e66cacc
 ```
