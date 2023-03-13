@@ -1,38 +1,79 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {cachix,hercules-ci}: remove no longer needed override and update passthru.nixPackage
-Date: Mon, 13 Mar 2023 18:37:38 +0000
-Message-ID: <221036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cachix: remove no longer needed src override & patch
+Date: Mon, 13 Mar 2023 18:37:39 +0000
+Message-ID: <221036.patch.6e99f2eecc2d@nixpkgs.nixlore.dev>
+In-Reply-To: <221036@nixpkgs.nixlore.dev>
+References: <221036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221036/commits/6e99f2eecc2d272292dc2aa28f376a13ddb3f29d
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The patch and overrides removed in this change were only needed
+temporarly to avoid waiting for a haskell-updates cycle.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221036
-base-commit: df547d23fb5424d3513c4bfbfd64626a4a006095
+ .../haskell-modules/configuration-common.nix  |  6 -----
+ .../haskell-modules/configuration-nix.nix     | 27 ++-----------------
+ 2 files changed, 2 insertions(+), 31 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index f598758f4a0c..6cfa654f8c57 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1565,12 +1565,6 @@ self: super: {
+   servant-swagger-ui-core = doJailbreak super.servant-swagger-ui-core;
+ 
+   hercules-ci-agent = lib.pipe super.hercules-ci-agent [
+-    (appendPatch (fetchpatch {
+-      name = "hercules-ci-agent-support-cachix-1.3.patch";
+-      url = "https://github.com/hercules-ci/hercules-ci-agent/pull/500.diff";
+-      sha256 = "sha256-ErrFvzB1NiIJLpsP2wfx5CX8DnH1x5i/ijQZEeuOzeI=";
+-      relative = "hercules-ci-agent";
+-    }))
+     (self.generateOptparseApplicativeCompletions [ "hercules-ci-agent" ])
+   ];
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 0642f04e36a4..9d633d7a5297 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -878,34 +878,11 @@ self: super: builtins.intersectAttrs super {
+   # won't work (or would need to patch test suite).
+   domaindriven-core = dontCheck super.domaindriven-core;
+ 
+-  cachix = overrideCabal (drv: {
+-    version = "1.3.1";
+-    src = pkgs.fetchFromGitHub {
+-      owner = "cachix";
+-      repo = "cachix";
+-      rev = "v1.3.1";
+-      sha256 = "sha256-fYQrAgxEMdtMAYadff9Hg4MAh0PSfGPiYw5Z4BrvgFU=";
+-    };
+-    buildDepends = [ self.conduit-concurrent-map ];
+-    postUnpack = "sourceRoot=$sourceRoot/cachix";
+-    postPatch = ''
+-      sed -i 's/1.3/1.3.1/' cachix.cabal
+-    '';
+-  }) (super.cachix.override {
++  cachix = super.cachix.override {
+     nix = self.hercules-ci-cnix-store.passthru.nixPackage;
+     fsnotify = dontCheck super.fsnotify_0_4_1_0;
+     hnix-store-core = super.hnix-store-core_0_6_1_0;
+-  });
+-  cachix-api = overrideCabal (drv: {
+-    version = "1.3.1";
+-    src = pkgs.fetchFromGitHub {
+-      owner = "cachix";
+-      repo = "cachix";
+-      rev = "v1.3.1";
+-      sha256 = "sha256-fYQrAgxEMdtMAYadff9Hg4MAh0PSfGPiYw5Z4BrvgFU=";
+-    };
+-    postUnpack = "sourceRoot=$sourceRoot/cachix-api";
+-  }) super.cachix-api;
++  };
+ 
+   hercules-ci-agent = super.hercules-ci-agent.override { nix = self.hercules-ci-cnix-store.passthru.nixPackage; };
+   hercules-ci-cnix-expr = addTestToolDepend pkgs.git (super.hercules-ci-cnix-expr.override { nix = self.hercules-ci-cnix-store.passthru.nixPackage; });
