@@ -1,17 +1,17 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osslsigncode: 2.3 -> 2.5
-Date: Mon, 13 Mar 2023 18:22:16 +0000
-Message-ID: <221030.c1466680759@nixpkgs.nixlore.dev>
-In-Reply-To: <221030@nixpkgs.nixlore.dev>
-References: <221030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-ng.ocamlPackages_5_0: add to Hydra
+Date: Mon, 13 Mar 2023 18:25:01 +0000
+Message-ID: <220894.c1466687511@nixpkgs.nixlore.dev>
+In-Reply-To: <220894@nixpkgs.nixlore.dev>
+References: <220894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221030#issuecomment-1466680759
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220894#issuecomment-1466687511
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...I suppose I could fork the upstream repo and create my own 2.5-maint branch; would that be better?
+@GabrielDougherty exactly, you can't even search for `ocaml-ng` now I think?
 
-Or I could apply mtrojnar/osslsigncode@1c678bf926b78c947b14c46c3ce88e06268c738e first, and then the PR diff after. In hindsight, that makes much more sense.
+But I guess this PR only tries to expose the actual compiler?
