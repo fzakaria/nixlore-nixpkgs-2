@@ -1,15 +1,19 @@
-From: "ostrolucky" <ostrolucky@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add phpExtensions{ssh2,msgpack}
-Date: Mon, 13 Mar 2023 11:03:45 +0000
-Message-ID: <220814.c1465931586@nixpkgs.nixlore.dev>
-In-Reply-To: <220814@nixpkgs.nixlore.dev>
-References: <220814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writers: make codesign_allocate available in PATH on aarch64-darwin
+Date: Mon, 13 Mar 2023 11:06:06 +0000
+Message-ID: <220966.r1336764931@nixpkgs.nixlore.dev>
+In-Reply-To: <220966@nixpkgs.nixlore.dev>
+References: <220966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220814#issuecomment-1465931586
-X-GitHub-Login: ostrolucky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220966#pullrequestreview-1336764931
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's up with this? https://logs.nix.ci/?key=nixos/nixpkgs.220814&attempt_id=c2389a3e-d269-4314-afbf-bbada6ec9898
+Approved.
+
+I have no idea about darwin, this seems needed so I guess we could just merge it? although it feels like this should me solved somewhere else
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
