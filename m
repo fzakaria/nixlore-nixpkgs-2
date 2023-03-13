@@ -1,25 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.json-stream: 1.5.1 -> 2.1.1
-Date: Mon, 13 Mar 2023 10:35:47 +0000
-Message-ID: <210141.rc1133732491@nixpkgs.nixlore.dev>
-In-Reply-To: <210141.patch.1dfdb568a9ef@nixpkgs.nixlore.dev>
-References: <210141@nixpkgs.nixlore.dev> <210141.patch.1dfdb568a9ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cve-bin-tool: 3.1.2 -> 3.2
+Date: Mon, 13 Mar 2023 10:50:15 +0000
+Message-ID: <210230.c1465911080@nixpkgs.nixlore.dev>
+In-Reply-To: <210230@nixpkgs.nixlore.dev>
+References: <210230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210141#discussion_r1133732491
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210230#issuecomment-1465911080
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/json-stream/default.nix b/pkgs/development/python-modules/json-stream/default.nix
-> @@ -25,6 +26,7 @@ buildPythonPackage rec {
+Result of `nixpkgs-review pr 210230` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
+  1 package built:
 
-  buildInputs = [
-    iconv
-  ];
-
-```
-starts to fix the darwin build failure
+- cve-bin-tool
