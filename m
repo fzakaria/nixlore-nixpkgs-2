@@ -1,40 +1,62 @@
-From: "transgirllucy" <transgirllucy@users.noreply.github.com>
+From: "nklsfrt" <nklsfrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] init at 2.0.0 Fuchsia Pop
-Date: Mon, 13 Mar 2023 18:31:28 +0000
-Message-ID: <221034@nixpkgs.nixlore.dev>
+Subject: Build failure: nvidia drivers with linuxPackages_latest
+Date: Mon, 13 Mar 2023 18:31:52 +0000
+Message-ID: <221035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221034
-X-GitHub-Login: transgirllucy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221035
+X-GitHub-Login: nklsfrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+### Steps To Reproduce
 
-added Fuchsia Pop cursor theme
+- `services.xserver.videoDrivers = ["nvidia"];`
+- `boot.kernelPackages = pkgs.linuxPackages_latest;`
+- rebuild the system
 
-###### Things done
+### Build log
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+```
+error: builder for '/nix/store/l7ivlpnjrn0rwancq8ax9nsdyyqys5j2-nvidia-x11-520.56.06-6.2.3.drv' failed with exit code 2;
+       last 10 log lines:
+       >       |                                ^~~~~~~~~~~~~~~~~~
+       > /build/NVIDIA-Linux-x86_64-520.56.06/kernel/nvidia-drm/nvidia-drm-crtc.c: In function 'nv_drm_enumerate_crtcs_and_planes':
+       > /build/NVIDIA-Linux-x86_64-520.56.06/kernel/nvidia-drm/nvidia-drm-crtc.c:1148:13: warning: ISO C90 forbids mixed declarations and code [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeclaration-after-statement-Wdeclaration-after-statement8;;]
+       >  1148 |             struct drm_plane *overlay_plane =
+       >       |             ^~~~~~
+       > make[2]: *** [/nix/store/5h14y0aza51bpdgd1nffy4xhzcgaa3vx-linux-6.2.3-dev/lib/modules/6.2.3/source/Makefile:2021: /build/NVIDIA-Linux-x86_64-520.56.06/kernel] Error 2
+       > make[2]: Leaving directory '/nix/store/5h14y0aza51bpdgd1nffy4xhzcgaa3vx-linux-6.2.3-dev/lib/modules/6.2.3/build'
+       > make[1]: *** [Makefile:242: __sub-make] Error 2
+       > make[1]: Leaving directory '/nix/store/5h14y0aza51bpdgd1nffy4xhzcgaa3vx-linux-6.2.3-dev/lib/modules/6.2.3/source'
+       > make: *** [Makefile:82: modules] Error 2
+       For full logs, run 'nix log /nix/store/l7ivlpnjrn0rwancq8ax9nsdyyqys5j2-nvidia-x11-520.56.06-6.2.3.drv'.
+```
+[Full log here.](https://gist.github.com/nklsfrt/c1cfbe428472234e39ab62343b68a8f2)
+
+### Additional context
+
+It built fine when `linuxPackages_latest` pointed to `6.1.13`.
+There seems to be a regression somewhere between that and `6.2.3`.
+I tried the stable and beta nvidia packages, both fail to build.
+It does build with `boot.kernelPackages = pkgs.linuxPackages;`
+
+This is with a flake configuration locked to:
+`nixpkgs: github:NixOS/nixpkgs/5eb98948b66de29f899c7fe27ae112a47964baf8`
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.13, NixOS, 22.11 (Raccoon), 22.11.20230311.5eb9894`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221034
-base-commit: 6ca1fd3038b2f6613e489ada1afeeefa96688495
+GitHub: https://github.com/NixOS/nixpkgs/issues/221035
