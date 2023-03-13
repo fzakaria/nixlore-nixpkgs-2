@@ -1,43 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codevis: 0.6.1 -> 0.7.1
-Date: Mon, 13 Mar 2023 14:08:06 +0000
-Message-ID: <220989.patch.e4186f5896d8@nixpkgs.nixlore.dev>
-In-Reply-To: <220989@nixpkgs.nixlore.dev>
-References: <220989@nixpkgs.nixlore.dev>
+Subject: Build failure: "error: opening directory '/nix/store/.../: Too many open files"
+Date: Mon, 13 Mar 2023 14:08:23 +0000
+Message-ID: <220990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220989/commits/e4186f5896d8f529a17ac4ff1e57c8facb8dca8b
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220990
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sloganking/codevis/compare/v0.6.1...v0.7.1
----
- pkgs/tools/misc/codevis/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'm encountering this error when trying to `sudo nixos-rebuild -I /path/to/nixpkgs_staging switch`.
 
-diff --git a/pkgs/tools/misc/codevis/default.nix b/pkgs/tools/misc/codevis/default.nix
-index d160c214454d..851ec717f824 100644
---- a/pkgs/tools/misc/codevis/default.nix
-+++ b/pkgs/tools/misc/codevis/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "codevis";
--  version = "0.6.1";
-+  version = "0.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "sloganking";
-     repo = "codevis";
-     rev = "v${version}";
--    hash = "sha256-iw5ULK67AHLoffveZghk57lPQwE2oX+iwlO0dmdpE4E=";
-+    hash = "sha256-fnIZ3Ux9a47ix5EC/sqkAZMdMu9B3BB2Enzw094Z1pM=";
-   };
- 
--  cargoHash = "sha256-IxQ8rnB+2xTBiFvxy2yo27HtBu0zLvbQzyoxH/4waxQ=";
-+  cargoHash = "sha256-+3ihh663k6Ay16fxCbO7CW343zxwUHusqBQpH8CDEoc=";
- 
-   nativeBuildInputs = [
-     pkg-config
+I am able to do `sudo nixos-rebuild switch` on latest unstable, but when I try to rebuild from my nixpkgs working tree that is tracking staging, I get this error every time.
+
+I have checked and `LimitNOFILE=1048576` appears in my `/etc/systemd/system/nix-daemon.service.d/overrides.conf` file.
+
+I am on a nixos system.
+
+I asked on matrix, but we weren't able to find an explanation. I'd appreciate any help!
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$  nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.0, NixOS, 23.05 (Stoat), 23.05pre462304.1e3bac17a6c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(user): `""`
+ - channels(root): `"home-manager, nixos, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/220990
