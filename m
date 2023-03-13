@@ -1,17 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 2.5.2 -> 2.5.3
-Date: Mon, 13 Mar 2023 15:50:34 +0000
-Message-ID: <220451.c1466407202@nixpkgs.nixlore.dev>
-In-Reply-To: <220451@nixpkgs.nixlore.dev>
-References: <220451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qtile: add more options to NixOS module and expose unwrapped package
+Date: Mon, 13 Mar 2023 16:39:54 +0000
+Message-ID: <220450.rc1134283432@nixpkgs.nixlore.dev>
+In-Reply-To: <220450.rc1133016346@nixpkgs.nixlore.dev>
+References: <220450@nixpkgs.nixlore.dev> <220450.rc1133016346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220451#issuecomment-1466407202
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220450#discussion_r1134283432
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On the side: Shoud we also uptdate the revision of the `qutebrowser-qt6` derivation?
+> diff --git a/nixos/modules/services/x11/window-managers/qtile.nix b/nixos/modules/services/x11/window-managers/qtile.nix
+> @@ -1,23 +1,63 @@
+> -{ config, lib, pkgs, ... }:
+> +{ config, pkgs, lib, ... }:
+>  
+>  with lib;
+>  
+>  let
+>    cfg = config.services.xserver.windowManager.qtile;
+> +  pyEnv = pkgs.python3.withPackages (p: [ cfg.package ] ++ (cfg.extraPackages p));
 
-already done
+Thanks! I decided to do both the `cfg.package` and `(cfg.package.unwrapped or cfg.package)` change, as they both made sense to me.
