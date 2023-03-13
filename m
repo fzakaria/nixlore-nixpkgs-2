@@ -1,12 +1,12 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wasm-tools: init at 1.0.27
-Date: Mon, 13 Mar 2023 13:37:52 +0000
-Message-ID: <220724.rc1133956918@nixpkgs.nixlore.dev>
+Date: Mon, 13 Mar 2023 13:38:33 +0000
+Message-ID: <220724.rc1133957989@nixpkgs.nixlore.dev>
 In-Reply-To: <220724.patch.f9337c309545@nixpkgs.nixlore.dev>
 References: <220724@nixpkgs.nixlore.dev> <220724.patch.f9337c309545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220724#discussion_r1133956918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220724#discussion_r1133957989
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,9 +18,10 @@ Content-Transfer-Encoding: 8bit
 > +, fetchFromGitHub
 > +, lib
 > +, stdenv
-> +, Security }:
 
 ```suggestion
-, Security
-}:
+{ lib
+, rustPlatform
+, fetchFromGitHub
+, stdenv
 ```
