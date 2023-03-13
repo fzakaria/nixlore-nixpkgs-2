@@ -1,29 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] microsoft-edge: Rewrite update script to use latest version
-Date: Mon, 13 Mar 2023 15:45:53 +0000
-Message-ID: <219395.rc1134194991@nixpkgs.nixlore.dev>
-In-Reply-To: <219395.rc1133345613@nixpkgs.nixlore.dev>
-References: <219395@nixpkgs.nixlore.dev> <219395.rc1133345613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gamescope: 3.11.49 -> 3.11.52-beta6
+Date: Mon, 13 Mar 2023 15:53:14 +0000
+Message-ID: <219548.rc1134207914@nixpkgs.nixlore.dev>
+In-Reply-To: <219548.patch.00398e923cef@nixpkgs.nixlore.dev>
+References: <219548@nixpkgs.nixlore.dev> <219548.patch.00398e923cef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219395#discussion_r1134194991
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219548#discussion_r1134207914
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/microsoft-edge/update.py b/pkgs/applications/networking/browsers/microsoft-edge/update.py
-> @@ -0,0 +1,81 @@
+> diff --git a/pkgs/applications/window-managers/gamescope/default.nix b/pkgs/applications/window-managers/gamescope/default.nix
+> @@ -73,8 +86,20 @@ stdenv.mkDerivation {
 > [...]
-> +
-> +    print(textwrap.dedent(
-> +        '''
-> +        This script will update the default.nix file with the following contents:
-> +        {}\n
-> +        Are you sure you want to continue [y/N]?
-> +        '''
-> +    ).format(nix_expr))
+>    ];
+>  
+> +  postUnpack = ''
+> +    rm -rf source/subprojects/vkroots
+> +    mkdir source/subprojects/vkroots
+> +    ln -s ${vkroots}/* source/subprojects/vkroots
+> +    chmod -R +r+w source/subprojects/vkroots
+> +    chown -R $USER: source/subprojects/vkroots
 
-> By the way, is it possible to make the update automatically using metadata like `passthru.updateScript`?
-
-Ofcourse, that is the intended way to use update scripts and why prompts are normally not done.
+```suggestion
+    ln -s ${vkroots}/* source/subprojects/vkroots
+    chmod -R +r+w source/subprojects/vkroots
+    chown -R $USER: source/subprojects/vkroots
+```
+Why not copy? Copy seems more straight forward.
