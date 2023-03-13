@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coldsnap: 0.4.3 -> 0.5.0
-Date: Mon, 13 Mar 2023 17:10:17 +0000
-Message-ID: <220804.merged.1678727417@nixpkgs.nixlore.dev>
-In-Reply-To: <220804@nixpkgs.nixlore.dev>
-References: <220804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add phpExtensions{ssh2,msgpack}
+Date: Mon, 13 Mar 2023 17:11:29 +0000
+Message-ID: <220814.c1466562413@nixpkgs.nixlore.dev>
+In-Reply-To: <220814@nixpkgs.nixlore.dev>
+References: <220814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220804
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220814#issuecomment-1466562413
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c79b98dd409766c342cb4917ed23f2c56b80f38d.
+@GrahamcOfBorg build php81.extensions.ssh2 php81.extensions.msgpack php82.extensions.ssh2 php82.extensions.msgpack
