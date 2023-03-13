@@ -1,24 +1,98 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prometheus: 2.41.0 -> 2.42.0, split outputs, other cleanups
-Date: Mon, 13 Mar 2023 20:40:05 +0000
-Message-ID: <220461.rc1134590654@nixpkgs.nixlore.dev>
-In-Reply-To: <220461.rc1134300014@nixpkgs.nixlore.dev>
-References: <220461@nixpkgs.nixlore.dev> <220461.rc1134300014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: fix #220357; use -Xfatbin=-compress-all; prune default cudaCapabilities
+Date: Mon, 13 Mar 2023 21:00:31 +0000
+Message-ID: <220402.c1466949500@nixpkgs.nixlore.dev>
+In-Reply-To: <220402@nixpkgs.nixlore.dev>
+References: <220402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220461#discussion_r1134590654
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220402#issuecomment-1466949500
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-> @@ -140,7 +126,6 @@ buildGoModule rec {
->      description = "Service monitoring system and time series database";
->      homepage = "https://prometheus.io";
->      license = licenses.asl20;
-> -    maintainers = with maintainers; [ benley fpletz globin willibutz Frostman ];
-> -    platforms = platforms.unix;
-> +    maintainers = with maintainers; [ fpletz willibutz Frostman ];
+Result of `nixpkgs-review pr 220402` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I looked at the commit history and looked who roughly did not commit something in ~1 year. Since the update is out for 6 weeks and no one started the rather trivial update, I thought I remove some inactive maintainers so that we are honest to ourselves.
+  7 packages marked as broken and skipped:
+
+- python310Packages.caffeWithCuda
+- python310Packages.distrax
+- python310Packages.mask-rcnn
+- python310Packages.optuna
+- python310Packages.rl-coach
+- python310Packages.rlax
+- truecrack-cuda
+
+  31 packages failed to build:
+
+- cudaPackages.tensorrt (cudaPackages.tensorrt_8_4_0)
+- gpt2tc
+- haskellPackages.tensorflow
+- haskellPackages.tensorflow-core-ops
+- haskellPackages.tensorflow-logging
+- haskellPackages.tensorflow-ops
+- libtensorflow
+- mathematica-cuda
+- python310Packages.baselines
+- python310Packages.dalle-mini
+- python310Packages.dm-sonnet
+- python310Packages.edward
+- python310Packages.elegy
+- python310Packages.flax
+- python310Packages.gpt-2-simple
+- python310Packages.n3fit
+- python310Packages.pot
+- python310Packages.pymanopt
+- python310Packages.scikit-tda
+- python310Packages.tensorflow (python310Packages.tensorflow-build ,python310Packages.tensorflowWithoutCuda)
+- python310Packages.tensorflow-datasets
+- python310Packages.tensorflow-probability
+- python310Packages.tensorrt
+- python310Packages.tflearn
+- python310Packages.treex
+- python310Packages.trfl
+- python310Packages.umap-learn
+- python310Packages.vqgan-jax
+- python311Packages.tensorrt
+- tests.pkg-config.defaultPkgConfigPackages.tensorflow
+- tts
+
+  36 packages built:
+
+- caffeWithCuda
+- colmapWithCuda
+- cudaPackages.cuda_nvcc
+- cudatoolkit (cudaPackages.cudatoolkit ,cudatoolkit_11)
+- cudaPackages.cutensor
+- cudaPackages.nccl
+- forge
+- gpu-burn
+- gpu-screen-recorder
+- gpu-screen-recorder-gtk
+- gromacsCudaMpi
+- gwe
+- hip-nvidia
+- katagoWithCuda
+- librealsenseWithCuda
+- magma (magma-cuda ,magma_2_7_1)
+- magma_2_6_2
+- nvtop
+- nvtop-nvidia
+- python310Packages.TheanoWithCuda
+- python310Packages.cupy
+- python310Packages.jaxlibWithCuda
+- python310Packages.numbaWithCuda
+- python310Packages.pycuda
+- python310Packages.pynvml
+- python310Packages.pyrealsense2WithCuda
+- python310Packages.tensorflowWithCuda
+- python310Packages.torchWithCuda
+- python311Packages.TheanoWithCuda
+- python311Packages.cupy
+- python311Packages.jaxlibWithCuda
+- python311Packages.pycuda
+- python311Packages.pynvml
+- python311Packages.pyrealsense2WithCuda
+- xgboostWithCuda
+- xpraWithNvenc
