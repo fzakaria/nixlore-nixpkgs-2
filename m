@@ -1,19 +1,26 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nixpkgs-manual
-Date: Mon, 13 Mar 2023 21:17:13 +0000
-Message-ID: <220848.c1466975032@nixpkgs.nixlore.dev>
-In-Reply-To: <220848@nixpkgs.nixlore.dev>
-References: <220848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Fix some src hashes found while reviewing #220237
+Date: Mon, 13 Mar 2023 21:19:49 +0000
+Message-ID: <221014.r1337972155@nixpkgs.nixlore.dev>
+In-Reply-To: <221014@nixpkgs.nixlore.dev>
+References: <221014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220848#issuecomment-1466975032
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221014#pullrequestreview-1337972155
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The manual should be available for offline use.
+Approved.
 
-Isn't that already the case? I have a nixos-manual.desktop file in my (GNOME) NixOS closure, which opens the manual in a browser from `/nix/store/...` (offline).
+Oh thanks!! It looks like for debugpy, they force pushed a change to 1.6.6:
+```diff
+diff -r /nix/store/8llkkbzbmidqrm3fx5jq2fsk22s4pcln-source/src/debugpy/_version.py /nix/store/39mf1s92cfy8zczn12nd5596as7dbfi9-source/src/debugpy/_version.py
+28c28
+<     git_refnames = " (HEAD -> main, tag: v1.6.6)"
+---
+>     git_refnames = " (tag: v1.6.6)"
+```
 
-Edit: And just after pressing submit I notice you said *nixpkgs*, not *nixos*.
+Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
