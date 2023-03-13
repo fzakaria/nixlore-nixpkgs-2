@@ -1,22 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gotrue-supabase: 2.47.1 -> 2.67.1
-Date: Mon, 13 Mar 2023 03:35:39 +0000
-Message-ID: <217138.c1465460595@nixpkgs.nixlore.dev>
-In-Reply-To: <217138@nixpkgs.nixlore.dev>
-References: <217138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: set environment variables in zshenv instead of zprofile
+Date: Mon, 13 Mar 2023 09:18:24 +0000
+Message-ID: <217205.rc1133637323@nixpkgs.nixlore.dev>
+In-Reply-To: <217205.patch.8e2e741ab5bd@nixpkgs.nixlore.dev>
+References: <217205@nixpkgs.nixlore.dev> <217205.patch.8e2e741ab5bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217138#issuecomment-1465460595
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217205#discussion_r1133637323
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least the ldflags needs to be fixed I guess, passthru.tests is failing right now
+> diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
+> @@ -64,34 +64,34 @@ stdenv.mkDerivation {
+> [...]
+> -    . /etc/zprofile
+> +  if test -r /etc/zshenv; then
+> +    . /etc/zshenv
+>    else
+>      emulate bash
+>      alias shopt=false
+> -    . /etc/profile
+> +    . /etc/set-environment
 
-```diff
--    "-X=github.com/netlify/gotrue/internal/utilities.Version=${version}"
-+    "-X=github.com/supabase/gotrue/internal/utilities.Version=${version}"
-```
-
-https://github.com/supabase/gotrue/commit/4f5c2f6801c4fddd37cf6abbbd67eaa6897eb5cc
+Should this not be wrapped in an `if` to check whether this has already happened? Opening a login shell as a subshell now overwrites e.g. EDITOR again, because home-manager has a check like it but this doesn't.
