@@ -1,35 +1,15 @@
-From: "Daniel Hancock" <dhancock@camelot.network>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux_xanmod: remove LRU option
-Date: Mon, 13 Mar 2023 08:31:33 +0000
-Message-ID: <220961.patch.be58642bbf0d@nixpkgs.nixlore.dev>
-In-Reply-To: <220961@nixpkgs.nixlore.dev>
-References: <220961@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_darktile_0.0.10_=E2=86=92_0.0.11?=
+Date: Mon, 13 Mar 2023 08:31:42 +0000
+Message-ID: <220883.c1465710233@nixpkgs.nixlore.dev>
+In-Reply-To: <220883@nixpkgs.nixlore.dev>
+References: <220883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220961/commits/be58642bbf0d8585ddd33a62e3d4c0aa4e8e64a6
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220883#issuecomment-1465710233
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b23a5794db78b057cf65cfcd4934a9c2a77aff8d)
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 5 -----
- 1 file changed, 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index b2334fb185a2..40b92c1e1931 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -33,11 +33,6 @@ let
-       TCP_CONG_BBR2 = yes;
-       DEFAULT_BBR2 = yes;
- 
--      # Multigenerational LRU framework
--      # This can be removed when the LTS variant reaches version >= 6.1 (since it's on by default then)
--      LRU_GEN = yes;
--      LRU_GEN_ENABLED = yes;
--
-       # FQ-PIE Packet Scheduling
-       NET_SCH_DEFAULT = yes;
-       DEFAULT_FQ_PIE = yes;
+@flexagoon Sure, I would be happy to test the draft PR and become the maintainer of the package. Please let me know if there's anything else you need from me to proceed.
