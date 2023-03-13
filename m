@@ -1,37 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] vikunja-frontend: 0.20.4 -> 0.20.5
-Date: Mon, 13 Mar 2023 14:48:22 +0000
-Message-ID: <221002.patch.01b1827ab65b@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] vikunja-api: 0.20.3 -> 0.20.4
+Date: Mon, 13 Mar 2023 14:48:23 +0000
+Message-ID: <221002.patch.43b5af23744d@nixpkgs.nixlore.dev>
 In-Reply-To: <221002@nixpkgs.nixlore.dev>
 References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/01b1827ab65bf488d3cd2ce058f64010257411ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/43b5af23744daebc727690f5f96c58dc0e127c43
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://kolaente.dev/vikunja/frontend/src/tag/v0.20.5/CHANGELOG.md
+Changelog: https://kolaente.dev/vikunja/api/src/tag/v0.20.4/CHANGELOG.md
 ---
- pkgs/servers/web-apps/vikunja/frontend.nix | 4 ++--
+ pkgs/servers/web-apps/vikunja/api.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/vikunja/frontend.nix b/pkgs/servers/web-apps/vikunja/frontend.nix
-index 2ccf1b4f3f5a..40dbca76cc18 100644
---- a/pkgs/servers/web-apps/vikunja/frontend.nix
-+++ b/pkgs/servers/web-apps/vikunja/frontend.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/servers/web-apps/vikunja/api.nix b/pkgs/servers/web-apps/vikunja/api.nix
+index ea91cb2505a8..76947cdddf34 100644
+--- a/pkgs/servers/web-apps/vikunja/api.nix
++++ b/pkgs/servers/web-apps/vikunja/api.nix
+@@ -2,14 +2,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "vikunja-frontend";
--  version = "0.20.4";
-+  version = "0.20.5";
+ buildGoModule rec {
+   pname = "vikunja-api";
+-  version = "0.20.3";
++  version = "0.20.4";
  
-   src = fetchurl {
-     url = "https://dl.vikunja.io/frontend/${pname}-${version}.zip";
--    hash = "sha256-gkeX/2f6T8GW6jQa+qFcGc/k5cu9QoO9b3tL6B4lPOQ=";
-+    hash = "sha256-fUWMlayE8pxVBGloLrywVAFCXF/3vlrz/CHjHNBa7U8=";
+   src = fetchFromGitea {
+     domain = "kolaente.dev";
+     owner = "vikunja";
+     repo = "api";
+     rev = "v${version}";
+-    hash = "sha256-krmshpv7X8Ua61NUSZGTT1+avoBBNSFuxPa93go3qBY=";
++    hash = "sha256-SkZf8LFU4/HFEWVEEj7Gl2jVwIL834GRwyua4cw9nh4=";
    };
  
-   nativeBuildInputs = [ unzip ];
+   nativeBuildInputs =
