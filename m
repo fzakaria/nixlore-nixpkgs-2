@@ -1,8 +1,8 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] got: 0.83 -> 0.86
-Date: Mon, 13 Mar 2023 05:37:27 +0000
-Message-ID: <220891.closed.1678685847@nixpkgs.nixlore.dev>
+Date: Mon, 13 Mar 2023 05:37:32 +0000
+Message-ID: <220891.reopened.1678685852@nixpkgs.nixlore.dev>
 In-Reply-To: <220891@nixpkgs.nixlore.dev>
 References: <220891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
