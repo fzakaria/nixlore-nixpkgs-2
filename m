@@ -1,41 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] kubesec: 2.12.0 -> 2.13.0
-Date: Mon, 13 Mar 2023 14:48:43 +0000
-Message-ID: <221002.patch.cfc5745416a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] checkSSLCert: 2.60.0 -> 2.61.0
+Date: Mon, 13 Mar 2023 14:48:44 +0000
+Message-ID: <221002.patch.d4d3215c6e57@nixpkgs.nixlore.dev>
 In-Reply-To: <221002@nixpkgs.nixlore.dev>
 References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/cfc5745416a829f216b14c16490c1a7f66afa404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/d4d3215c6e57201e0c704c65caf2676bb027f0fc
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/kubesec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/kubesec/default.nix b/pkgs/tools/security/kubesec/default.nix
-index 27c1b7fd063c..a2b7078896ac 100644
---- a/pkgs/tools/security/kubesec/default.nix
-+++ b/pkgs/tools/security/kubesec/default.nix
-@@ -6,15 +6,15 @@
+diff --git a/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix b/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
+index 1708ff4cb518..202f1ce13fe8 100644
+--- a/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
++++ b/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
+@@ -17,13 +17,13 @@
  
- buildGoModule rec {
-   pname = "kubesec";
--  version = "2.12.0";
-+  version = "2.13.0";
+ stdenv.mkDerivation rec {
+   pname = "check_ssl_cert";
+-  version = "2.60.0";
++  version = "2.61.0";
  
    src = fetchFromGitHub {
-     owner = "controlplaneio";
-     repo = pname;
+     owner = "matteocorti";
+     repo = "check_ssl_cert";
      rev = "v${version}";
--    sha256 = "sha256-0irZ3mCpXDWc/RovTK9d7AT/Gfbyt1R4WjCJFZ5RFdg=";
-+    sha256 = "sha256-9WhY1mJawMkSgqM50DO0y9bxGYW89N14gLirO5zVuzc=";
+-    hash = "sha256-BWzhsIiEjRb4Yq8vf3N1lnwT3uU1Unr/ThxfhEiMBtw=";
++    hash = "sha256-BePgfyVtEhm81kDtjRt0P6O9zgWA4f+5pH//w9PxD8w=";
    };
--  vendorSha256 = "sha256-sRIGehDuAjtpOAYYtqANua8LSzl/+WolZimMxlkG5X8=";
-+  vendorHash = "sha256-xcIFveR0MwpYGYhHKXwQPHF08620yilEtb+BdKZWrdw=";
  
-   nativeBuildInputs = [ installShellFiles ];
- 
+   nativeBuildInputs = [
