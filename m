@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-22.11] linux_xanmod: 5.15.89 -> 6.1.15, linux_xanmod_latest: 6.1.13 -> 6.2.2
-Date: Mon, 13 Mar 2023 09:03:10 +0000
-Message-ID: <220961.merged.1678698190@nixpkgs.nixlore.dev>
-In-Reply-To: <220961@nixpkgs.nixlore.dev>
-References: <220961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiopvpc: 4.0.1 -> 4.1.0
+Date: Mon, 13 Mar 2023 09:03:45 +0000
+Message-ID: <220948.merged.1678698225@nixpkgs.nixlore.dev>
+In-Reply-To: <220948@nixpkgs.nixlore.dev>
+References: <220948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220961
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220948
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 9392d61d7d14663eecc107b3c39d508584a04249.
+Merged into master as 895cf3f9224f30b4b320904cd4e2b948620de6e6.
