@@ -1,71 +1,42 @@
-From: "aleksana" <me@aleksana.moe>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] speedtest-go: init at 1.5.2
-Date: Mon, 13 Mar 2023 21:42:16 +0000
-Message-ID: <221073.patch.8d32fec9ccac@nixpkgs.nixlore.dev>
-In-Reply-To: <221073@nixpkgs.nixlore.dev>
-References: <221073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.rstcheck: 6.1.1 -> 6.1.2
+Date: Mon, 13 Mar 2023 21:42:48 +0000
+Message-ID: <221074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221073/commits/8d32fec9ccac96013dcd58d3bed08eb6fa98fe74
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221074
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/networking/speedtest-go/default.nix | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/networking/speedtest-go/default.nix
+Diff: https://github.com/rstcheck/rstcheck/compare/refs/tags/v6.1.1...v6.1.2
 
-diff --git a/pkgs/tools/networking/speedtest-go/default.nix b/pkgs/tools/networking/speedtest-go/default.nix
-new file mode 100644
-index 000000000000..c2ebe7077562
---- /dev/null
-+++ b/pkgs/tools/networking/speedtest-go/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "speedtest-go";
-+  version = "1.5.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "showwin";
-+    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-9jLreb3tEw5bCVka6/BzGbsd5V3+9OHNzENe/IxL1YM=";
-+  };
-+
-+  vendorHash = "sha256-A54G3fvs1bXSwPHVUNFC9VJqydqYR5t4I2fIBvrVoRE=";
-+
-+  subPackages = [ "speedtest.go" ];
-+
-+  # test suite requires network
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "CLI and Go API to Test Internet Speed using speedtest.net";
-+    homepage = "https://github.com/showwin/speedtest-go";
-+    changelog = "https://github.com/showwin/speedtest-go/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ aleksana ];
-+    mainProgram = "speedtest";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a8be984dab74..07c9f929672c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1593,6 +1593,8 @@ with pkgs;
- 
-   spectre-cli = callPackage ../tools/security/spectre-cli { };
- 
-+  speedtest-go = callPackage ../tools/networking/speedtest-go { };
-+
-   speedtest-rs = callPackage ../tools/networking/speedtest-rs { };
- 
-   steamtinkerlaunch = callPackage ../tools/games/steamtinkerlaunch { };
+Changelog: https://github.com/rstcheck/rstcheck/blob/v6.1.2/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221074
+base-commit: 5b67d5b92f75e94284151cd19b4cb78460c022f4
