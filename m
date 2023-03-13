@@ -1,19 +1,17 @@
-From: "mrene" <mrene@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtx: init at 1.30.5
-Date: Mon, 13 Mar 2023 21:08:28 +0000
-Message-ID: <218450.c1466959405@nixpkgs.nixlore.dev>
-In-Reply-To: <218450@nixpkgs.nixlore.dev>
-References: <218450@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_[staging]_ffmpeg:_ffmpeg=5F4_=E2=86=92_ffmpeg?= =?utf-8?q?=5F5?=
+Date: Mon, 13 Mar 2023 22:00:02 +0000
+Message-ID: <218309.r1338014838@nixpkgs.nixlore.dev>
+In-Reply-To: <218309@nixpkgs.nixlore.dev>
+References: <218309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218450#issuecomment-1466959405
-X-GitHub-Login: mrene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218309#pullrequestreview-1338014838
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 218450` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- rtx
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
