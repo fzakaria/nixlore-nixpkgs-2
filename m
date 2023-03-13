@@ -1,29 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add phpExtensions{ssh2,msgpack}
-Date: Mon, 13 Mar 2023 06:19:36 +0000
-Message-ID: <220814.rc1133480974@nixpkgs.nixlore.dev>
-In-Reply-To: <220814.patch.7953ef015a02@nixpkgs.nixlore.dev>
-References: <220814@nixpkgs.nixlore.dev> <220814.patch.7953ef015a02@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] got: 0.83 -> 0.86
+Date: Mon, 13 Mar 2023 06:23:53 +0000
+Message-ID: <220891.c1465579453@nixpkgs.nixlore.dev>
+In-Reply-To: <220891@nixpkgs.nixlore.dev>
+References: <220891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220814#discussion_r1133480974
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220891#issuecomment-1465579453
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/ssh2/default.nix b/pkgs/development/php-packages/ssh2/default.nix
-> @@ -0,0 +1,19 @@
-> [...]
-> +
-> +buildPecl rec {
-> +  version = "1.3.1";
-> +  pname = "ssh2";
-> +
-> +  sha256 = "sha256-kJOh+NJNxlg2AnsOI5xQ3o1err+DlrwzMf3TjF1pr9k=";
-> +
-> +  buildInputs = [ libssh2 ];
+Result of `nixpkgs-review pr 220891` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think this should be `nativeBuildInputs`, to be tested.
+  1 package built:
 
-`libssh2` is only required at build time, not at runtime.
+- got
