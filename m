@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfsUnstable: increase compatiblity range (to linux 6.2)
-Date: Mon, 13 Mar 2023 14:58:35 +0000
-Message-ID: <220882.merged.1678719515@nixpkgs.nixlore.dev>
-In-Reply-To: <220882@nixpkgs.nixlore.dev>
-References: <220882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unzrip: init at unstable-2023-03-13
+Date: Mon, 13 Mar 2023 14:59:45 +0000
+Message-ID: <220933.c1466313514@nixpkgs.nixlore.dev>
+In-Reply-To: <220933@nixpkgs.nixlore.dev>
+References: <220933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220882
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220933#issuecomment-1466313514
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05d5c3772865f9f3b6db696b2e81c63944e24675.
+Result of `nixpkgs-review pr 220933` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- unzrip
