@@ -1,20 +1,43 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/regreet: init
-Date: Mon, 13 Mar 2023 22:43:16 +0000
-Message-ID: <221075.c1467076666@nixpkgs.nixlore.dev>
-In-Reply-To: <221075@nixpkgs.nixlore.dev>
-References: <221075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python310Packages.bc-detect-secrets: init at 1.4.14, python310Packages.bc-jsonpath-ng: init at 1.5.9
+Date: Mon, 13 Mar 2023 22:45:36 +0000
+Message-ID: <221082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221075#issuecomment-1467076666
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221082
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm in favour of that, but then what do we set as the user of the tmpfiles?
-> 
-> If the user sets a different `user` for a specific session, then `greeter` will not match anymore and ReGreet will fail to write its files there.
-> I think it's safe to use `config.services.greetd.settings.default_session.user` though.
+###### Description of changes
+Requirements to fix/update `checkov`.
 
-I would agree. Check that the `services.greetd.settings ["default_session" "user"]` attribute path exists, if it does not, use a default. I need to see the greetd module in a moment to determine how they handle the user for the daemon though, before I'm certain about this approach.
+Both are forks.
+
+For Python < 3.11 `checkov` would require `pyston` which we don't have.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221082
+base-commit: e19b18a60f917820686f7c107dec0aec39ea3fa1
