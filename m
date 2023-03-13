@@ -1,12 +1,12 @@
 From: "Zaechus" <Zaechus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rbdoom-3-bfg: init at 1.4.0
-Date: Mon, 13 Mar 2023 02:24:46 +0000
-Message-ID: <215937.rc1133383493@nixpkgs.nixlore.dev>
-In-Reply-To: <215937.rc1133321466@nixpkgs.nixlore.dev>
-References: <215937@nixpkgs.nixlore.dev> <215937.rc1133321466@nixpkgs.nixlore.dev>
+Date: Mon, 13 Mar 2023 02:25:16 +0000
+Message-ID: <215937.rc1133383678@nixpkgs.nixlore.dev>
+In-Reply-To: <215937.rc1133322306@nixpkgs.nixlore.dev>
+References: <215937@nixpkgs.nixlore.dev> <215937.rc1133322306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215937#discussion_r1133383493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215937#discussion_r1133383678
 X-GitHub-Login: Zaechus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/games/rbdoom-3-bfg/default.nix b/pkgs/games/rbdoom-3-bfg/default.nix
 > @@ -0,0 +1,51 @@
 > [...]
+> +    vulkan-headers
+> +  ];
+> +
+> +  configurePhase = ''
+> +    mkdir build
+> +    cd build
 > +    cmake -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DFFMPEG=OFF -DBINKDEC=ON ../neo
 > +  '';
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    install RBDoom3BFG $out/bin/RBDoom3BFG
 
-thanks, fixed.
+thank you, that does look better. both fixed.
