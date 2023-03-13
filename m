@@ -1,15 +1,17 @@
-From: "flexagoon" <flexagoon@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_darktile_0.0.10_=E2=86=92_0.0.11?=
-Date: Mon, 13 Mar 2023 15:00:40 +0000
-Message-ID: <220883.c1466315237@nixpkgs.nixlore.dev>
-In-Reply-To: <220883@nixpkgs.nixlore.dev>
-References: <220883@nixpkgs.nixlore.dev>
+Subject: Re: buildDotnetModule: solution-level --output option no longer valid for build-related commands
+Date: Mon, 13 Mar 2023 15:00:49 +0000
+Message-ID: <220985.c1466315564@nixpkgs.nixlore.dev>
+In-Reply-To: <220985@nixpkgs.nixlore.dev>
+References: <220985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220883#issuecomment-1466315237
-X-GitHub-Login: flexagoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220985#issuecomment-1466315564
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sogreatandpowerfull ok, well, foremost, it seems like the hash of the package can't get obtained on systems without Nix. Could you please run `nix-prefetch-git --rev v0.0.11 https://github.com/liamg/darktile` and post the output here?
+A minimal reproducer would be useful.
+
+`--output` was broken in SDK 7.0.200, but that change was quickly reverted in 7.0.201, so everything should still work.
