@@ -1,47 +1,31 @@
-From: "rewine" <lhongxu@outlook.com>
+From: "Ken Matsui" <26405363+ken-matsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] deepin.deepin-compressor: 5.12.9 -> 5.12.14
-Date: Mon, 13 Mar 2023 14:47:34 +0000
-Message-ID: <221002.patch.fa8b3d771e5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] cpm-cmake: remove myself as maintainer
+Date: Mon, 13 Mar 2023 14:47:35 +0000
+Message-ID: <221002.patch.3b98a78df7e5@nixpkgs.nixlore.dev>
 In-Reply-To: <221002@nixpkgs.nixlore.dev>
 References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/fa8b3d771e5afac9f817e96a86423fb210aeed05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/3b98a78df7e5cfde2bfe16ac0e987072961e873c
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/apps/deepin-compressor/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/tools/cpm-cmake/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/deepin/apps/deepin-compressor/default.nix b/pkgs/desktops/deepin/apps/deepin-compressor/default.nix
-index d62c72ca0b11..0a7c2e82d621 100644
---- a/pkgs/desktops/deepin/apps/deepin-compressor/default.nix
-+++ b/pkgs/desktops/deepin/apps/deepin-compressor/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "deepin-compressor";
--  version = "5.12.9";
-+  version = "5.12.14";
- 
-   src = fetchFromGitHub {
-     owner = "linuxdeepin";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-HJDtUvXUT94G4WqrK92UMmijnuC4ApkKHU3yE3rOKHQ=";
-+    sha256 = "sha256-0F1LdoeGtIKOVepifwdNMohbEb9fakpQLiNHg5H9Nlw=";
+diff --git a/pkgs/development/tools/cpm-cmake/default.nix b/pkgs/development/tools/cpm-cmake/default.nix
+index bbfe942d856c..b09bbe7e5db3 100644
+--- a/pkgs/development/tools/cpm-cmake/default.nix
++++ b/pkgs/development/tools/cpm-cmake/default.nix
+@@ -37,7 +37,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       simple API and more.
+     '';
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ken-matsui ];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.all;
    };
- 
-   postPatch = ''
-@@ -58,6 +58,8 @@ stdenv.mkDerivation rec {
-     "-DUSE_TEST=OFF"
-   ];
- 
-+  strictDeps = true;
-+
-   # qt5integration must be placed before qtsvg in QT_PLUGIN_PATH
-   qtWrapperArgs = [
-     "--prefix QT_PLUGIN_PATH : ${qt5integration}/${qtbase.qtPluginPrefix}"
+ })
