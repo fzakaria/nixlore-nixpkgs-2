@@ -1,38 +1,58 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] antlr4_12: init at 4.12.0
-Date: Mon, 13 Mar 2023 02:11:24 +0000
-Message-ID: <220932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] antlr4_12: init at 4.12.0
+Date: Mon, 13 Mar 2023 02:11:25 +0000
+Message-ID: <220932.patch.069d4196eb9a@nixpkgs.nixlore.dev>
+In-Reply-To: <220932@nixpkgs.nixlore.dev>
+References: <220932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220932/commits/069d4196eb9aa2fa15d6bd104d683fe418dcb90e
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220932
-base-commit: 6bfb3ffb7067f298dc612a190f7e07cf97b3f312
+ pkgs/development/tools/parsing/antlr/4.nix | 14 ++++++++++++++
+ pkgs/top-level/all-packages.nix            |  3 ++-
+ 2 files changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/parsing/antlr/4.nix b/pkgs/development/tools/parsing/antlr/4.nix
+index 8753bb834de5..b032e3f9e102 100644
+--- a/pkgs/development/tools/parsing/antlr/4.nix
++++ b/pkgs/development/tools/parsing/antlr/4.nix
+@@ -99,6 +99,20 @@ let
+   };
+ 
+ in {
++  antlr4_12 = (mkAntlr {
++    version = "4.12.0";
++    sourceSha256 = "sha256-0JMG8UYFT+IAWvARY2KnuXSr5X6LlVZN4LJHy5d4x08=";
++    jarSha256 = "sha256-iPGKK/rA3eEAntpcfc41ilKHf673ho9WIjpbzBUynkM=";
++    extraCppCmakeFlags = [
++      # Generate CMake config files, which are not installed by default.
++      "-DANTLR4_INSTALL=ON"
++
++      # Disable tests, since they require downloading googletest, which is
++      # not available in a sandboxed build.
++      "-DANTLR_BUILD_CPP_TESTS=OFF"
++    ];
++  }).antlr;
++
+   antlr4_11 = (mkAntlr {
+     version = "4.11.1";
+     sourceSha256 = "sha256-SUeDgfqLjYQorC8r/CKlwbYooTThMOILkizwQV8pocc=";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4c55163552a8..b0c15270890d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17260,7 +17260,8 @@ with pkgs;
+     antlr4_8
+     antlr4_9
+     antlr4_10
+-    antlr4_11;
++    antlr4_11
++    antlr4_12;
+ 
+   antlr4 = antlr4_11;
+ 
