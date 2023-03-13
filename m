@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wmenu: init at 0.1.2
-Date: Mon, 13 Mar 2023 06:10:17 +0000
-Message-ID: <218300.c1465569764@nixpkgs.nixlore.dev>
-In-Reply-To: <218300@nixpkgs.nixlore.dev>
-References: <218300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ec2: don't populate nonexistent metadata files
+Date: Mon, 13 Mar 2023 06:53:44 +0000
+Message-ID: <218482.c1465601498@nixpkgs.nixlore.dev>
+In-Reply-To: <218482@nixpkgs.nixlore.dev>
+References: <218482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218300#issuecomment-1465569764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218482#issuecomment-1465601498
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/861
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1932
