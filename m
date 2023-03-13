@@ -1,48 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscodium: 1.76.0.23062 -> 1.76.1.23069
-Date: Mon, 13 Mar 2023 14:16:41 +0000
-Message-ID: <220992.patch.5a581ef36611@nixpkgs.nixlore.dev>
-In-Reply-To: <220992@nixpkgs.nixlore.dev>
-References: <220992@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ccache:_4.7.4_=E2=86=92_4.8?=
+Date: Mon, 13 Mar 2023 14:17:53 +0000
+Message-ID: <220993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220992/commits/5a581ef36611841605810a4073f9f0dcdf2c234b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220993
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscodium.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 3b70d7d8ec83..5944625f68a4 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -15,11 +15,11 @@ let
-   archive_fmt = if stdenv.isDarwin then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "11w2gzhp0vlpygk93cksxhkimc9y8w862gn9450xkzi1jsps5lj4";
--    x86_64-darwin = "0ya17adx2vbi800ws5sfqq03lrjjk6kbclrfrc2zfij2ha05xl8z";
--    aarch64-linux = "15kzjs1ha5x2hcq28nkbb0rim1v694jj6p9sz226rai3bmq9airg";
--    aarch64-darwin = "1cggppblr42jzpcz3g8052w5y1b9392iizpvg6y7001kw66ndp3n";
--    armv7l-linux = "01qqhhl5ffvba1pk4jj3q7sbahq7cvy81wvmgng1cmaj5b8m8dgp";
-+    x86_64-linux = "0q3wp1n67f8w0j35saf4mlnsfd2481f9yl28428vycq32m10q96k";
-+    x86_64-darwin = "1820a01a97vvv1d2553czv1g2z7mg3f6l8i8168g63zvvnad0f1c";
-+    aarch64-linux = "03gzfp5n6z6dzinsnwpvmmlj0lqa53152a4mylaj1rg540jv2xh7";
-+    aarch64-darwin = "0mbwavi3palh353i19an94hr6xs0i5bxqcvkmr5qv3xvpwlaandl";
-+    armv7l-linux = "0wpnjd9fqlnv360q6061kmi1z699kd4q9igdczp8gwqyz2x4d3yz";
-   }.${system} or throwSystem;
- 
-   sourceRoot = if stdenv.isDarwin then "" else ".";
-@@ -29,7 +29,7 @@ in
- 
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.76.0.23062";
-+    version = "1.76.1.23069";
-     pname = "vscodium";
- 
-     executableName = "codium";
+Update to the latest version: https://ccache.dev/releasenotes.html#_ccache_4_8
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/220993
+base-commit: 07f14e42c41820b056fd8cb48dccc7e0b8f76cbe
