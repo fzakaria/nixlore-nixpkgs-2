@@ -1,27 +1,25 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/regreet: init
-Date: Mon, 13 Mar 2023 22:21:37 +0000
-Message-ID: <221075.rc1134675412@nixpkgs.nixlore.dev>
-In-Reply-To: <221075.rc1134668598@nixpkgs.nixlore.dev>
-References: <221075@nixpkgs.nixlore.dev> <221075.rc1134668598@nixpkgs.nixlore.dev>
+Date: Mon, 13 Mar 2023 22:23:34 +0000
+Message-ID: <221075.c1467053159@nixpkgs.nixlore.dev>
+In-Reply-To: <221075@nixpkgs.nixlore.dev>
+References: <221075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221075#discussion_r1134675412
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221075#issuecomment-1467053159
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/regreet.nix b/nixos/modules/programs/regreet.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +    environment.etc = {
-> +      "greetd/regreet.toml".source = settingsType.generate "regreet.toml" cfg.settings;
-> +      "greetd/regreet.css".source = pkgs.writeText "regreet.css" cfg.extraCss;
-> +    };
-> +
-> +    systemd.tmpfiles.rules = [
-> +      "d /var/log/regreet 0755 greeter greeter - -"
+> That would work if it was a standalone program capable of displaying itself
 
-Indeed, I haven't thought of this. Good point.
+Ah, yes, I missed that. I mistakenly referenced my own config using `tuigreet` when writing that example.
+
+With this in mind, I would like to move the discussion to an adjacent issue:
+
+The purpose of `services.greetd.enable` when this module otherwise affects the behavior of `greetd` in no way. As you say yourself, ReGreet is standalone, and theoretically someone in the world may want to reset `greetd.enable = false` for some reason.
+
+Since getting this module to work in tandem with `greetd` requires much more explicit configuration, I would vote to remove the configuration line, as it serves no purpose (?) without more elaboration.
+
+The user of this module must opt-in to usage of `greetd`, regardless of `services.greetd.enable` being set. We may as well make this requirement explicit.
