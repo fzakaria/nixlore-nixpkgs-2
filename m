@@ -1,29 +1,20 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fftw: enable optimizations unconditionally and build with mtune=generic
-Date: Mon, 13 Mar 2023 08:06:16 +0000
-Message-ID: <220838.rc1133559806@nixpkgs.nixlore.dev>
-In-Reply-To: <220838.rc1133267946@nixpkgs.nixlore.dev>
-References: <220838@nixpkgs.nixlore.dev> <220838.rc1133267946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-translate: 3.10.1 -> 3.11.0
+Date: Mon, 13 Mar 2023 08:07:58 +0000
+Message-ID: <220954.c1465680731@nixpkgs.nixlore.dev>
+In-Reply-To: <220954@nixpkgs.nixlore.dev>
+References: <220954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220838#discussion_r1133559806
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220954#issuecomment-1465680731
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/fftw/default.nix b/pkgs/development/libraries/fftw/default.nix
-> @@ -40,22 +37,24 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    "--enable-openmp"
-> +  ]
-> +
-> +  ++ lib.optional (precision != "double") "--enable-${precision}"
-> +  # all x86_64 have sse2
-> +  # however, not all float sizes fit
-> +  ++ lib.optional (stdenv.isx86_64 && (precision == "single"))
-> +    "--enable-sse"
+Result of `nixpkgs-review pr 220954` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> I meant the `--enable-sse` part conditioned on `isx86_64`.
+  2 packages built:
 
-I have removed it
+- python310Packages.google-cloud-translate
+- python311Packages.google-cloud-translate
