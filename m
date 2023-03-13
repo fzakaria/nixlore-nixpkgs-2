@@ -1,31 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim-gtk: init at 1.0.4
-Date: Mon, 13 Mar 2023 09:32:09 +0000
-Message-ID: <220964.rc1133653386@nixpkgs.nixlore.dev>
-In-Reply-To: <220964.patch.f7986da98e75@nixpkgs.nixlore.dev>
-References: <220964@nixpkgs.nixlore.dev> <220964.patch.f7986da98e75@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripdrag: 0.2.1 -> 0.3.0
+Date: Mon, 13 Mar 2023 09:33:59 +0000
+Message-ID: <220878.c1465797949@nixpkgs.nixlore.dev>
+In-Reply-To: <220878@nixpkgs.nixlore.dev>
+References: <220878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220964#discussion_r1133653386
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220878#issuecomment-1465797949
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/neovim-gtk.nix b/pkgs/applications/editors/neovim/neovim-gtk.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    repo = "${pname}";
-> +    rev = "v${version}";
-> +    hash = "sha256-inva7pYwOw3bXvFeKZ4aKSQ65iCat5HxM+NME8jN4/I=";
-> +  };
-> +
-> +  cargoHash = "sha256-9eZwCOP4xQtFOieqVRBAdXZrXmzdnae6PexGJ/eCyYc=";
-> +
-> +  nativeBuildInputs = [ wrapGAppsHook pkg-config glib gdk-pixbuf ];
+Result of `nixpkgs-review pr 220878` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-For GTK4 programs:
+  1 package built:
 
-```suggestion
-  nativeBuildInputs = [ wrapGAppsHook4 pkg-config glib gdk-pixbuf ];
-```
+- ripdrag
