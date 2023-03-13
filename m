@@ -1,33 +1,88 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] fish: disable flaky pexpect test on darwin
-Date: Mon, 13 Mar 2023 19:10:15 +0000
-Message-ID: <221044.patch.78a4dcfc3889@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] cargo-release: 0.24.6 -> 0.24.8
+Date: Mon, 13 Mar 2023 19:10:16 +0000
+Message-ID: <221044.patch.fad4b93a6591@nixpkgs.nixlore.dev>
 In-Reply-To: <221044@nixpkgs.nixlore.dev>
 References: <221044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221044/commits/78a4dcfc388994cb8455982dda3c6cad525b1c09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221044/commits/fad4b93a659187af205eeefde66f265f4f9f22c5
 X-GitHub-Login: stepech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Diff: https://github.com/crate-ci/cargo-release/compare/refs/tags/v0.24.6...v0.24.8
 
-diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-index 2e631fecb288..cd8fe4d0ca26 100644
---- a/pkgs/shells/fish/default.nix
-+++ b/pkgs/shells/fish/default.nix
-@@ -181,6 +181,10 @@ let
-       rm tests/pexpects/exit.py
-       rm tests/pexpects/job_summary.py
-       rm tests/pexpects/signals.py
+Changelog: https://github.com/crate-ci/cargo-release/blob/v0.24.8/CHANGELOG.md
+---
+ pkgs/development/tools/rust/cargo-release/Cargo.lock | 12 +++++++++++-
+ .../development/tools/rust/cargo-release/default.nix |  6 ++++--
+ 2 files changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-release/Cargo.lock b/pkgs/development/tools/rust/cargo-release/Cargo.lock
+index 9a1d942bd07e..42bd5aeaa87c 100644
+--- a/pkgs/development/tools/rust/cargo-release/Cargo.lock
++++ b/pkgs/development/tools/rust/cargo-release/Cargo.lock
+@@ -125,7 +125,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "cargo-release"
+-version = "0.24.6"
++version = "0.24.8"
+ dependencies = [
+  "anyhow",
+  "assert_fs",
+@@ -1256,6 +1256,15 @@ version = "0.1.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ff011a302c396a5197692431fc1948019154afc178baf7d8e37367442a4601cf"
+ 
++[[package]]
++name = "openssl-src"
++version = "111.25.2+1.1.1t"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "320708a054ad9b3bf314688b5db87cf4d6683d64cfc835e2337924ae62bf4431"
++dependencies = [
++ "cc",
++]
 +
-+      # pexpect tests are flaky in general
-+      # See https://github.com/fish-shell/fish-shell/issues/8789
-+      rm tests/pexpects/bind.py
-     '' + lib.optionalString stdenv.isLinux ''
-       # pexpect tests are flaky on aarch64-linux (also x86_64-linux)
-       # See https://github.com/fish-shell/fish-shell/issues/8789
+ [[package]]
+ name = "openssl-sys"
+ version = "0.9.80"
+@@ -1265,6 +1274,7 @@ dependencies = [
+  "autocfg",
+  "cc",
+  "libc",
++ "openssl-src",
+  "pkg-config",
+  "vcpkg",
+ ]
+diff --git a/pkgs/development/tools/rust/cargo-release/default.nix b/pkgs/development/tools/rust/cargo-release/default.nix
+index 39213809070d..43b3317f0174 100644
+--- a/pkgs/development/tools/rust/cargo-release/default.nix
++++ b/pkgs/development/tools/rust/cargo-release/default.nix
+@@ -11,13 +11,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-release";
+-  version = "0.24.6";
++  version = "0.24.8";
+ 
+   src = fetchFromGitHub {
+     owner = "crate-ci";
+     repo = "cargo-release";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-IB+p2pxS+ycPlHgURujBDPppkgF8SjTBa+j1qvzFbjc=";
++    hash = "sha256-cnewZXIgNUtzJk7GQZKdqUZCbp46xYULZKh0A7/La4k=";
+   };
+ 
+   cargoLock = {
+@@ -42,6 +42,8 @@ rustPlatform.buildRustPackage rec {
+     git
+   ];
+ 
++  OPENSSL_NO_VENDOR = true;
++
+   meta = with lib; {
+     description = ''Cargo subcommand "release": everything about releasing a rust crate'';
+     homepage = "https://github.com/crate-ci/cargo-release";
