@@ -1,38 +1,63 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rure: update locked dependencies
-Date: Mon, 13 Mar 2023 00:46:11 +0000
-Message-ID: <220923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rure: fix darwin dylib names
+Date: Mon, 13 Mar 2023 00:46:12 +0000
+Message-ID: <220923.patch.80d1d3e97aa9@nixpkgs.nixlore.dev>
+In-Reply-To: <220923@nixpkgs.nixlore.dev>
+References: <220923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220923/commits/80d1d3e97aa98c0e528e2fbfd2f119b367f4391e
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This hasn't been an issue on x86_64, but running it anyways shouldn't
+hurt. aarch64-darwin's trouble could be due to codesigning? Besides that
+there don't seem to be many differences between the actual derivations.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This also unbreaks the test suite of regex-rure.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220923
-base-commit: e7e30a81f5646010e51f7b0c77d2c98cb6fbf71c
+ pkgs/development/haskell-modules/configuration-darwin.nix | 5 -----
+ pkgs/development/libraries/rure/default.nix               | 5 +++++
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index 1dbb3172b02e..c54e2dd03d30 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -318,11 +318,6 @@ self: super: ({
+   # https://github.com/NixOS/nixpkgs/issues/149692
+   Agda = removeConfigureFlag "-foptimise-heavily" super.Agda;
+ 
+-  # regex-rure's test suite fails with a dylib not loaded error due to some
+-  # rpath issue.
+-  regex-rure = dontDistribute (markBroken super.regex-rure);
+-  jacinda = dontDistribute super.jacinda;
+-
+ } // lib.optionalAttrs pkgs.stdenv.isx86_64 {  # x86_64-darwin
+ 
+   # tests appear to be failing to link or something:
+diff --git a/pkgs/development/libraries/rure/default.nix b/pkgs/development/libraries/rure/default.nix
+index aef8b9c8f3e2..1771abd3367a 100644
+--- a/pkgs/development/libraries/rure/default.nix
++++ b/pkgs/development/libraries/rure/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , rustPlatform
+ , fetchCrate
++, fixDarwinDylibNames
+ }:
+ 
+ let
+@@ -27,6 +28,10 @@ rustPlatform.buildRustPackage {
+     install -Dm644 include/rure.h -t "$dev/include"
+   '';
+ 
++  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++    fixDarwinDylibNames
++  ];
++
+   passthru.updateScript = ./update.sh;
+ 
+   meta = {
