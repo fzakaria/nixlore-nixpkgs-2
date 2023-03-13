@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Mon, 13 Mar 2023 14:39:03 +0000
-Message-ID: <209870.c1466265842@nixpkgs.nixlore.dev>
-In-Reply-To: <209870@nixpkgs.nixlore.dev>
-References: <209870@nixpkgs.nixlore.dev>
+Subject: Re: cardinal: Cannot save or export patch
+Date: Mon, 13 Mar 2023 17:53:06 +0000
+Message-ID: <209754.c1466629529@nixpkgs.nixlore.dev>
+In-Reply-To: <209754@nixpkgs.nixlore.dev>
+References: <209754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1466265842
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209754#issuecomment-1466629529
+X-GitHub-Login: ThibaultLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `babel` issues shown on Hydra should be addressed by a9b7d738fc143 (in `staging` branch currently ).
+Still no luck for me, but I'm running the bin with
+
+```sh
+/nix/store/yz9dvajwhkx508p86903zdxsn005p305-cardinal-22.11/bin/Cardinal
+```
+
+since I can't run the latest version (#220890)
