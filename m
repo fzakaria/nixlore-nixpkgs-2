@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] pantheon.elementary-mail: Backport a crash fix
-Date: Mon, 13 Mar 2023 03:53:52 +0000
-Message-ID: <220938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.elementary-mail: Backport a crash fix
+Date: Mon, 13 Mar 2023 03:53:53 +0000
+Message-ID: <220916.c1465469695@nixpkgs.nixlore.dev>
+In-Reply-To: <220916@nixpkgs.nixlore.dev>
+References: <220916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220916#issuecomment-1465469695
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #220916.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/220938
-base-commit: 7aaad6d6a0c2ece6a7595873a7bf30dacb393574
+Successfully created backport PR for `release-22.11`:
+- #220938
