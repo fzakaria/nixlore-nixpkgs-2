@@ -1,63 +1,57 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rure: fix darwin dylib names
-Date: Mon, 13 Mar 2023 00:46:12 +0000
-Message-ID: <220923.patch.80d1d3e97aa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rure: update locked dependencies
+Date: Mon, 13 Mar 2023 00:46:13 +0000
+Message-ID: <220923.patch.66ea8b45594b@nixpkgs.nixlore.dev>
 In-Reply-To: <220923@nixpkgs.nixlore.dev>
 References: <220923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220923/commits/80d1d3e97aa98c0e528e2fbfd2f119b367f4391e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220923/commits/66ea8b45594b65b5484e801091ada38c9d87fb81
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This hasn't been an issue on x86_64, but running it anyways shouldn't
-hurt. aarch64-darwin's trouble could be due to codesigning? Besides that
-there don't seem to be many differences between the actual derivations.
-
-This also unbreaks the test suite of regex-rure.
 ---
- pkgs/development/haskell-modules/configuration-darwin.nix | 5 -----
- pkgs/development/libraries/rure/default.nix               | 5 +++++
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/rure/Cargo.lock | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-index 1dbb3172b02e..c54e2dd03d30 100644
---- a/pkgs/development/haskell-modules/configuration-darwin.nix
-+++ b/pkgs/development/haskell-modules/configuration-darwin.nix
-@@ -318,11 +318,6 @@ self: super: ({
-   # https://github.com/NixOS/nixpkgs/issues/149692
-   Agda = removeConfigureFlag "-foptimise-heavily" super.Agda;
+diff --git a/pkgs/development/libraries/rure/Cargo.lock b/pkgs/development/libraries/rure/Cargo.lock
+index 9aa6e7d04641..89fefcd9072e 100644
+--- a/pkgs/development/libraries/rure/Cargo.lock
++++ b/pkgs/development/libraries/rure/Cargo.lock
+@@ -4,18 +4,18 @@ version = 3
  
--  # regex-rure's test suite fails with a dylib not loaded error due to some
--  # rpath issue.
--  regex-rure = dontDistribute (markBroken super.regex-rure);
--  jacinda = dontDistribute super.jacinda;
--
- } // lib.optionalAttrs pkgs.stdenv.isx86_64 {  # x86_64-darwin
+ [[package]]
+ name = "aho-corasick"
+-version = "0.7.19"
++version = "0.7.20"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b4f55bd91a0978cbfd91c457a164bab8b4001c833b7f323132c0a4e1922dd44e"
++checksum = "cc936419f96fa211c1b9166887b38e5e40b19958e5b895be7c1f93adec7071ac"
+ dependencies = [
+  "memchr",
+ ]
  
-   # tests appear to be failing to link or something:
-diff --git a/pkgs/development/libraries/rure/default.nix b/pkgs/development/libraries/rure/default.nix
-index aef8b9c8f3e2..1771abd3367a 100644
---- a/pkgs/development/libraries/rure/default.nix
-+++ b/pkgs/development/libraries/rure/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , rustPlatform
- , fetchCrate
-+, fixDarwinDylibNames
- }:
+ [[package]]
+ name = "libc"
+-version = "0.2.137"
++version = "0.2.140"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fc7fcc620a3bff7cdd7a365be3376c97191aeaccc2a603e600951e452615bf89"
++checksum = "99227334921fae1a979cf0bfdfcc6b3e5ce376ef57e16fb6fb3ea2ed6095f80c"
  
- let
-@@ -27,6 +28,10 @@ rustPlatform.buildRustPackage {
-     install -Dm644 include/rure.h -t "$dev/include"
-   '';
+ [[package]]
+ name = "memchr"
+@@ -25,9 +25,9 @@ checksum = "2dffe52ecf27772e601905b7522cb4ef790d2cc203488bbd0e2fe85fcb74566d"
  
-+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-+    fixDarwinDylibNames
-+  ];
-+
-   passthru.updateScript = ./update.sh;
- 
-   meta = {
+ [[package]]
+ name = "regex"
+-version = "1.7.0"
++version = "1.7.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e076559ef8e241f2ae3479e36f97bd5741c0330689e217ad51ce2c76808b868a"
++checksum = "48aaa5748ba571fb95cd2c85c09f629215d3a6ece942baa100950af03a34f733"
+ dependencies = [
+  "aho-corasick",
+  "memchr",
