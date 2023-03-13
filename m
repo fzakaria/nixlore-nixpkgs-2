@@ -1,30 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: Add support for aarch64-linux
-Date: Mon, 13 Mar 2023 11:41:32 +0000
-Message-ID: <220829.rc1133803912@nixpkgs.nixlore.dev>
-In-Reply-To: <220829.patch.5378cbc23de3@nixpkgs.nixlore.dev>
-References: <220829@nixpkgs.nixlore.dev> <220829.patch.5378cbc23de3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sdrangel: fix darwin build
+Date: Mon, 13 Mar 2023 11:42:54 +0000
+Message-ID: <220893.r1336850119@nixpkgs.nixlore.dev>
+In-Reply-To: <220893@nixpkgs.nixlore.dev>
+References: <220893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220829#discussion_r1133803912
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220893#pullrequestreview-1336850119
+X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
-> @@ -106,6 +114,6 @@ in stdenv.mkDerivation rec {
-> [...]
->      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
->      maintainers = with maintainers; [ otwieracz badmutex ];
-> -    platforms   = [ "x86_64-linux" ];
-> -  };
-> -}
-> +    platforms   = [ "x86_64-linux" "aarch64-linux" ];
-> +    };
-> +  }
+Approved.
 
-```suggestion
-  };
-}
-```
+haven't tested it but code looks good !
+
+Reviewed-by: alkeryn <alkeryn@users.noreply.github.com>
