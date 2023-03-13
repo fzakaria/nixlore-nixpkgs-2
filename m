@@ -1,43 +1,38 @@
-From: "kilianar" <mail@kilianar.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] hugo: 0.111.2 -> 0.111.3
-Date: Mon, 13 Mar 2023 14:48:49 +0000
-Message-ID: <221002.patch.c8732653ca40@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] opustags: 1.7.0 -> 1.8.0
+Date: Mon, 13 Mar 2023 14:48:50 +0000
+Message-ID: <221002.patch.e6fc8a95dfff@nixpkgs.nixlore.dev>
 In-Reply-To: <221002@nixpkgs.nixlore.dev>
 References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/c8732653ca40b187718fc3f50bf306978b1b29ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/e6fc8a95dfffa88dc89b53f7e1679d4675fa4145
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gohugoio/hugo/releases/tag/v0.111.3
 ---
- pkgs/applications/misc/hugo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/opustags/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index 559fa75e45d4..3603bc13669d 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/audio/opustags/default.nix b/pkgs/applications/audio/opustags/default.nix
+index 20fd355fa0bd..895691fde9ef 100644
+--- a/pkgs/applications/audio/opustags/default.nix
++++ b/pkgs/applications/audio/opustags/default.nix
+@@ -3,13 +3,13 @@
  
- buildGoModule rec {
-   pname = "hugo";
--  version = "0.111.2";
-+  version = "0.111.3";
+ stdenv.mkDerivation rec {
+   pname = "opustags";
+-  version = "1.7.0";
++  version = "1.8.0";
  
    src = fetchFromGitHub {
-     owner = "gohugoio";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-UVxE5f+WLIoCEhFh1lbOE8LoXVN/+BzHCpJ61Gqknzc=";
-+    hash = "sha256-PgconAixlSgRHqmfRdOtcpVJyThZIKAB9Pm4AUvYVGQ=";
+     owner = "fmang";
+     repo = "opustags";
+     rev = version;
+-    sha256 = "sha256-vGMRzw46X3DNRIvlI9XEKoDwiJsVL0v9Nfn8pbszRbw=";
++    sha256 = "sha256-qxtTJ4Hl2ccL+rhONeoOfV6ZyJaWaVDPMsXYJkXCWkY=";
    };
  
--  vendorHash = "sha256-xiysjJi3bL0xIoEEo7xXQbznFzwKJrCT6l/bxEbDRUI=";
-+  vendorHash = "sha256-2a6+s0xLlj3VzXp9zbZgIi7WJShbUQH48tUG9Slm770=";
- 
-   doCheck = false;
- 
+   buildInputs = [ libogg ];
