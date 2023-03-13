@@ -1,27 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add phpExtensions{ssh2,msgpack}
-Date: Mon, 13 Mar 2023 11:12:16 +0000
-Message-ID: <220814.rc1133773151@nixpkgs.nixlore.dev>
-In-Reply-To: <220814.rc1133480974@nixpkgs.nixlore.dev>
-References: <220814@nixpkgs.nixlore.dev> <220814.rc1133480974@nixpkgs.nixlore.dev>
+Subject: Re: linux 5.15.99 freezes at i915 module loading, breaks boot
+Date: Mon, 13 Mar 2023 11:12:42 +0000
+Message-ID: <220914.c1465945992@nixpkgs.nixlore.dev>
+In-Reply-To: <220914@nixpkgs.nixlore.dev>
+References: <220914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220814#discussion_r1133773151
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220914#issuecomment-1465945992
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/ssh2/default.nix b/pkgs/development/php-packages/ssh2/default.nix
-> @@ -0,0 +1,19 @@
-> [...]
-> +
-> +buildPecl rec {
-> +  version = "1.3.1";
-> +  pname = "ssh2";
-> +
-> +  sha256 = "sha256-kJOh+NJNxlg2AnsOI5xQ3o1err+DlrwzMf3TjF1pr9k=";
-> +
-> +  buildInputs = [ libssh2 ];
+@paulwalker-dev I can confirm that giving the `nomodeset` cmdline indeed fixes the boot. So this appears to be more related to the i915 module not loading correctly and freezing, thus blocking the loading of later modules.
 
-That does not sound right. If this is bindings for the library, it must necessarily be used at runtime.
+My affected graphics chip: Intel HD 4400 on a core i7-4600U
+
+Kernel 6.2.3 is booting just fine. I'll try earlier and later releases of the 5.15.x branch next.
