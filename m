@@ -1,29 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim-gtk: init at 1.0.4
-Date: Mon, 13 Mar 2023 13:55:54 +0000
-Message-ID: <220964.rc1133989005@nixpkgs.nixlore.dev>
-In-Reply-To: <220964.patch.f7986da98e75@nixpkgs.nixlore.dev>
-References: <220964@nixpkgs.nixlore.dev> <220964.patch.f7986da98e75@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lucky-cli: 0.30.0 -> 1.0.0
+Date: Mon, 13 Mar 2023 13:57:43 +0000
+Message-ID: <220935.merged.1678715863@nixpkgs.nixlore.dev>
+In-Reply-To: <220935@nixpkgs.nixlore.dev>
+References: <220935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220964#discussion_r1133989005
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220935
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/neovim-gtk.nix b/pkgs/applications/editors/neovim/neovim-gtk.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ wrapGAppsHook4 pkg-config glib gdk-pixbuf ];
-> +
-> +  buildInputs = [ gtk4 pango vte-gtk4 ];
-> +
-> +  postInstall = ''
-> +    cd $src
-> +    make DESTDIR=/ PREFIX=$out install-resources
-
-```suggestion
-    make PREFIX=$out install-resources
-```
+Merged into master as 919549def7247a3281f7b12a7e1c7402d01e4f75.
