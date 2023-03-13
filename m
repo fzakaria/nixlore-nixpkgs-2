@@ -1,15 +1,22 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.76.0.23062 -> 1.76.1.23069
-Date: Mon, 13 Mar 2023 19:35:53 +0000
-Message-ID: <220992.merged.1678736153@nixpkgs.nixlore.dev>
-In-Reply-To: <220992@nixpkgs.nixlore.dev>
-References: <220992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dc3dd: init at 7.3.0
+Date: Mon, 13 Mar 2023 19:41:57 +0000
+Message-ID: <220975.rc1134539330@nixpkgs.nixlore.dev>
+In-Reply-To: <220975.patch.6e51ea5ed988@nixpkgs.nixlore.dev>
+References: <220975@nixpkgs.nixlore.dev> <220975.patch.6e51ea5ed988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220992
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220975#discussion_r1134539330
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53ac4afe310142f2ba005ace35429488a8b90339.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -16353,6 +16353,12 @@
+>      githubId = 529003;
+>      name = "Christine Dodrill";
+>    };
+> +  xEgoist = {
+
+Changes to `maintainers/maintainer-list.nix` should be a separate commit which is part of this PR.
