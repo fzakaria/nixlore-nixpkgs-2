@@ -1,15 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] cups-kyodialog: 8.1601 -> 9.2-20220928
-Date: Sun, 05 Mar 2023 14:17:35 +0000
-Message-ID: <204679.closed.1678025855@nixpkgs.nixlore.dev>
-In-Reply-To: <204679@nixpkgs.nixlore.dev>
-References: <204679@nixpkgs.nixlore.dev>
+Subject: Re: IPMITool 1.8.19 update breaks IANA registry loading
+Date: Mon, 13 Mar 2023 01:52:03 +0000
+Message-ID: <204926.c1465387109@nixpkgs.nixlore.dev>
+In-Reply-To: <204926@nixpkgs.nixlore.dev>
+References: <204926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204679
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204926#issuecomment-1465387109
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed in https://github.com/NixOS/nixpkgs/pull/220508, and the internet archive was used instead of mirroring it ourselves.
