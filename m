@@ -1,27 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh: set environment variables in zshenv instead of zprofile
-Date: Mon, 13 Mar 2023 09:25:47 +0000
-Message-ID: <217205.rc1133645776@nixpkgs.nixlore.dev>
-In-Reply-To: <217205.rc1133637323@nixpkgs.nixlore.dev>
-References: <217205@nixpkgs.nixlore.dev> <217205.rc1133637323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] RFC: Migrate all Rust packages to `importCargoLock`
+Date: Mon, 13 Mar 2023 17:22:27 +0000
+Message-ID: <217084.c1466580754@nixpkgs.nixlore.dev>
+In-Reply-To: <217084@nixpkgs.nixlore.dev>
+References: <217084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217205#discussion_r1133645776
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217084#issuecomment-1466580754
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
-> @@ -64,34 +64,34 @@ stdenv.mkDerivation {
-> [...]
-> -    . /etc/zprofile
-> +  if test -r /etc/zshenv; then
-> +    . /etc/zshenv
->    else
->      emulate bash
->      alias shopt=false
-> -    . /etc/profile
-> +    . /etc/set-environment
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Guarded by `__NIXOS_SET_ENVIRONMENT_DONE` now.
+https://discourse.nixos.org/t/2023-03-13-nixpkgs-architecture-team-meeting-32/26287/1
