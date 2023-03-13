@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.json-stream: 1.5.1 -> 2.1.1
-Date: Mon, 13 Mar 2023 11:27:57 +0000
-Message-ID: <210141.c1465971828@nixpkgs.nixlore.dev>
-In-Reply-To: <210141@nixpkgs.nixlore.dev>
-References: <210141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cve-bin-tool: 3.1.2 -> 3.2
+Date: Mon, 13 Mar 2023 12:10:22 +0000
+Message-ID: <210230.c1466028825@nixpkgs.nixlore.dev>
+In-Reply-To: <210230@nixpkgs.nixlore.dev>
+References: <210230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210141#issuecomment-1465971828
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210230#issuecomment-1466028825
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.json-stream python311Packages.json-stream python310Packages.json-stream-rs-tokenizer.tests
+> Is the `postPatch` section still needed?
+
+Nope, removed. Well-spotted, thanks!
