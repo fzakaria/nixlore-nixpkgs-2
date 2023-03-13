@@ -1,17 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writers: make codesign_allocate available in PATH on aarch64-darwin
-Date: Mon, 13 Mar 2023 11:09:17 +0000
-Message-ID: <220966.c1465940683@nixpkgs.nixlore.dev>
-In-Reply-To: <220966@nixpkgs.nixlore.dev>
-References: <220966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add phpExtensions{ssh2,msgpack}
+Date: Mon, 13 Mar 2023 11:12:16 +0000
+Message-ID: <220814.rc1133773151@nixpkgs.nixlore.dev>
+In-Reply-To: <220814.rc1133480974@nixpkgs.nixlore.dev>
+References: <220814@nixpkgs.nixlore.dev> <220814.rc1133480974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220966#issuecomment-1465940683
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220814#discussion_r1133773151
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> although it feels like this should me solved somewhere else
+> diff --git a/pkgs/development/php-packages/ssh2/default.nix b/pkgs/development/php-packages/ssh2/default.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +
+> +buildPecl rec {
+> +  version = "1.3.1";
+> +  pname = "ssh2";
+> +
+> +  sha256 = "sha256-kJOh+NJNxlg2AnsOI5xQ3o1err+DlrwzMf3TjF1pr9k=";
+> +
+> +  buildInputs = [ libssh2 ];
 
-Agreed, but I have pointed out this problem in 2021 in the context of `pkgs.writers` especially and nothing has happened since then. Furthermore, the “obvious” solution of using an absolute path in `post-link-sign-hook` causes illegal references during aarch64-darwin bootstrapping — that is something I have resolved not to debug, as I only have the stake in aarch64-darwin that I want to be left alone by it…
+That does not sound right. If this is bindings for the library, it must necessarily be used at runtime.
