@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: add buildPlatformCanExecuteHostPlatform
-Date: Mon, 13 Mar 2023 00:11:55 +0000
-Message-ID: <220435.c1465340582@nixpkgs.nixlore.dev>
-In-Reply-To: <220435@nixpkgs.nixlore.dev>
-References: <220435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.argcomplete: 2.0.0 -> 2.1.1
+Date: Mon, 13 Mar 2023 00:38:03 +0000
+Message-ID: <220237.c1465348966@nixpkgs.nixlore.dev>
+In-Reply-To: <220237@nixpkgs.nixlore.dev>
+References: <220237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220435#issuecomment-1465340582
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220237#issuecomment-1465348966
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like this is basically the same as having a `stdenv.isCross` which we decided against, so at least the argument of consistency applies.
+@ofborg build commitizen
+
+Breaks for me, nixos x86_64 & macos 10.15
