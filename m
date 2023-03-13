@@ -1,19 +1,17 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux 5.15.99 freezes at i915 module loading, breaks boot
-Date: Mon, 13 Mar 2023 11:12:42 +0000
-Message-ID: <220914.c1465945992@nixpkgs.nixlore.dev>
-In-Reply-To: <220914@nixpkgs.nixlore.dev>
-References: <220914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] evhz: init at unstable-2021-09-20
+Date: Mon, 13 Mar 2023 11:13:12 +0000
+Message-ID: <220638.c1465946708@nixpkgs.nixlore.dev>
+In-Reply-To: <220638@nixpkgs.nixlore.dev>
+References: <220638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220914#issuecomment-1465945992
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220638#issuecomment-1465946708
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paulwalker-dev I can confirm that giving the `nomodeset` cmdline indeed fixes the boot. So this appears to be more related to the i915 module not loading correctly and freezing, thus blocking the loading of later modules.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-My affected graphics chip: Intel HD 4400 on a core i7-4600U
-
-Kernel 6.2.3 is booting just fine. I'll try earlier and later releases of the 5.15.x branch next.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1935
