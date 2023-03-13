@@ -1,57 +1,241 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] nifi: 1.16.3 -> 1.20.0
-Date: Mon, 13 Mar 2023 14:48:11 +0000
-Message-ID: <221002.patch.7f3ab19f2163@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_039/100]_yabridge,_yabridgectl:_5.0.3_=E2=86=92_5.0.4?=
+Date: Mon, 13 Mar 2023 14:48:12 +0000
+Message-ID: <221002.patch.2c347f44807b@nixpkgs.nixlore.dev>
 In-Reply-To: <221002@nixpkgs.nixlore.dev>
 References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/7f3ab19f2163c4d2e4b422aad984c10d06b38602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/2c347f44807b370465f993ab3016eb46691912e4
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-22832.
-
-https://cwiki.apache.org/confluence/display/NIFI/Release+Notes#ReleaseNotes-Version1.20.0
 ---
- pkgs/servers/web-apps/nifi/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/tools/audio/yabridge/default.nix         | 42 ++++++++-----------
+ .../yabridge/hardcode-dependencies.patch      |  6 +--
+ .../libyabridge-from-nix-profiles.patch       |  2 +-
+ .../chainloader-from-nix-profiles.patch       |  4 +-
+ pkgs/tools/audio/yabridgectl/default.nix      |  6 +--
+ .../remove-dependency-verification.patch      |  2 +-
+ 6 files changed, 27 insertions(+), 35 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/nifi/default.nix b/pkgs/servers/web-apps/nifi/default.nix
-index fafff0201060..a3f6ce5fe0d0 100644
---- a/pkgs/servers/web-apps/nifi/default.nix
-+++ b/pkgs/servers/web-apps/nifi/default.nix
-@@ -1,16 +1,16 @@
--{ lib, stdenv, fetchurl, makeWrapper, jre8, nixosTests }:
-+{ lib, stdenv, fetchzip, makeWrapper, jdk11, nixosTests }:
- 
- stdenv.mkDerivation rec {
-   pname = "nifi";
--  version = "1.16.3";
-+  version = "1.20.0";
- 
--  src = fetchurl {
--    url = "https://archive.apache.org/dist/nifi/${version}/nifi-${version}-bin.tar.gz";
--    sha256 = "sha256-57ZtgK1Z8G/nX2rtf7osmymvE4RukGi7CIvCvRQNKuE=";
-+  src = fetchzip {
-+    url = "mirror://apache/nifi/${version}/nifi-${version}-bin.zip";
-+    sha256 = "sha256-xeBu20AeG035nB/jUsOsAvqDtwklM+9ZsZlJoAZ4iu4=";
+diff --git a/pkgs/tools/audio/yabridge/default.nix b/pkgs/tools/audio/yabridge/default.nix
+index 9de97fe52f48..753934672f41 100644
+--- a/pkgs/tools/audio/yabridge/default.nix
++++ b/pkgs/tools/audio/yabridge/default.nix
+@@ -3,7 +3,6 @@
+ , fetchFromGitHub
+ , substituteAll
+ , pkgsi686Linux
+-, fetchpatch
+ , dbus
+ , meson
+ , ninja
+@@ -18,7 +17,7 @@ let
+   asio = fetchFromGitHub {
+     owner = "chriskohlhoff";
+     repo = "asio";
+-    rev = "asio-1-22-1";
++    rev = "refs/tags/asio-1-22-1";
+     sha256 = "sha256-UDLhx2yI6Txg0wP5H4oNIhgKIB2eMxUGCyT2x/7GgVg=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ jre8 ];
-+  buildInputs = [ jdk11 ];
+@@ -26,7 +25,7 @@ let
+   bitsery = fetchFromGitHub {
+     owner = "fraillt";
+     repo = "bitsery";
+-    rev = "v5.2.2";
++    rev = "refs/tags/v5.2.2";
+     sha256 = "sha256-VwzVtxt+E/SVcxqIJw8BKPO2q7bu/hkhY+nB7FHrZpY=";
+   };
  
-   installPhase = ''
-     mv ../$sourceRoot $out
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     substituteInPlace $out/bin/nifi.sh \
-       --replace "/bin/sh" "${stdenv.shell}"
-     substituteInPlace $out/bin/nifi-env.sh \
--      --replace "#export JAVA_HOME=/usr/java/jdk1.8.0/" "export JAVA_HOME=${jre8}"
-+      --replace "#export JAVA_HOME=/usr/java/jdk1.8.0/" "export JAVA_HOME=${jdk11}"
-   '';
+@@ -34,15 +33,15 @@ let
+   clap = fetchFromGitHub {
+     owner = "free-audio";
+     repo = "clap";
+-    rev = "1.1.4";
+-    sha256 = "sha256-3zDvzC3Hs4OmT2qvaDa69rmBkHoQ8qY9TZlsPxsJA40=";
++    rev = "refs/tags/1.1.7";
++    sha256 = "sha256-WcMTxE+QCzlp4lhFdghZI8UI/5mdVeRvrl24Xynd0qk=";
+   };
  
-   passthru = {
+   # Derived from subprojects/function2.wrap
+   function2 = fetchFromGitHub {
+     owner = "Naios";
+     repo = "function2";
+-    rev = "4.2.0";
++    rev = "refs/tags/4.2.0";
+     sha256 = "sha256-wrt+fCcM6YD4ZRZYvqqB+fNakCNmltdPZKlNkPLtgMs=";
+   };
+ 
+@@ -50,7 +49,7 @@ let
+   ghc_filesystem = fetchFromGitHub {
+     owner = "gulrak";
+     repo = "filesystem";
+-    rev = "v1.5.12";
++    rev = "refs/tags/v1.5.12";
+     sha256 = "sha256-j4RE5Ach7C7Kef4+H9AHSXa2L8OVyJljDwBduKcC4eE=";
+   };
+ 
+@@ -58,28 +57,29 @@ let
+   tomlplusplus = fetchFromGitHub {
+     owner = "marzer";
+     repo = "tomlplusplus";
+-    rev = "v3.0.1";
+-    sha256 = "sha256-l8ckbCqjz3GUfwStcl3H2C+un5dZfT2uLtayvdu93D4=";
++    rev = "refs/tags/v3.3.0";
++    sha256 = "sha256-INX8TOEumz4B5coSxhiV7opc3rYJuQXT2k1BJ3Aje1M=";
+   };
+ 
+   # Derived from vst3.wrap
+   vst3 = fetchFromGitHub {
+     owner = "robbert-vdh";
+     repo = "vst3sdk";
+-    rev = "v3.7.7_build_19-patched";
++    rev = "refs/tags/v3.7.7_build_19-patched";
+     fetchSubmodules = true;
+     sha256 = "sha256-LsPHPoAL21XOKmF1Wl/tvLJGzjaCLjaDAcUtDvXdXSU=";
+   };
+-in multiStdenv.mkDerivation rec {
++in
++multiStdenv.mkDerivation (finalAttrs: {
+   pname = "yabridge";
+-  version = "5.0.3";
++  version = "5.0.4";
+ 
+   # NOTE: Also update yabridgectl's cargoHash when this is updated
+   src = fetchFromGitHub {
+     owner = "robbert-vdh";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-T3BU77BbVr6vlVoijUQy86eF0lCgM4S4d5VSnLE4pas=";
++    repo = "yabridge";
++    rev = "refs/tags/${finalAttrs.version}";
++    sha256 = "sha256-15WTCXMvghoU5TkE8yuQJrxj9cwVjczDKGKWjoUS6SI=";
+   };
+ 
+   # Unpack subproject sources
+@@ -104,14 +104,6 @@ in multiStdenv.mkDerivation rec {
+ 
+     # Patch the chainloader to search for libyabridge through NIX_PROFILES
+     ./libyabridge-from-nix-profiles.patch
+-
+-    # Remove with next yabridge update
+-   (fetchpatch {
+-      name = "fix-for-wine-8.0.patch";
+-      url = "https://github.com/robbert-vdh/yabridge/commit/29acd40a9add635e2cb40ecc54c88d65604a7a2a.patch";
+-      sha256 = "sha256-hVxa/FqH7d938Z/VjHdhmYLCLPZoa9C4xKSKRKiVPSU=";
+-      includes = [ "meson.build" ];
+-    })
+   ];
+ 
+   postPatch = ''
+@@ -166,9 +158,9 @@ in multiStdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "A modern and transparent way to use Windows VST2 and VST3 plugins on Linux";
+-    homepage = src.meta.homepage;
++    homepage = "https://github.com/robbert-vdh/yabridge";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ kira-bruneau ];
+     platforms = [ "x86_64-linux" ];
+   };
+-}
++})
+diff --git a/pkgs/tools/audio/yabridge/hardcode-dependencies.patch b/pkgs/tools/audio/yabridge/hardcode-dependencies.patch
+index 54c4460967d9..6dd23d7f370d 100644
+--- a/pkgs/tools/audio/yabridge/hardcode-dependencies.patch
++++ b/pkgs/tools/audio/yabridge/hardcode-dependencies.patch
+@@ -1,8 +1,8 @@
+ diff --git a/meson.build b/meson.build
+-index bfab6361..9085db0f 100644
++index f76f5acf..045e9d40 100644
+ --- a/meson.build
+ +++ b/meson.build
+-@@ -187,7 +187,7 @@ if is_64bit_system
++@@ -221,7 +221,7 @@ if is_64bit_system
+    xcb_64bit_dep = dependency('xcb')
+  endif
+  if with_32bit_libraries or with_bitbridge
+@@ -12,7 +12,7 @@ index bfab6361..9085db0f 100644
+  
+  # These are all headers-only libraries, and thus won't require separate 32-bit
+ diff --git a/src/plugin/utils.cpp b/src/plugin/utils.cpp
+-index acd431bc..8566281c 100644
++index 8d6236ad..ea5c1396 100644
+ --- a/src/plugin/utils.cpp
+ +++ b/src/plugin/utils.cpp
+ @@ -93,7 +93,7 @@ std::string PluginInfo::wine_version() const {
+diff --git a/pkgs/tools/audio/yabridge/libyabridge-from-nix-profiles.patch b/pkgs/tools/audio/yabridge/libyabridge-from-nix-profiles.patch
+index 4d714d38fa20..54125551e315 100644
+--- a/pkgs/tools/audio/yabridge/libyabridge-from-nix-profiles.patch
++++ b/pkgs/tools/audio/yabridge/libyabridge-from-nix-profiles.patch
+@@ -1,5 +1,5 @@
+ diff --git a/src/chainloader/utils.cpp b/src/chainloader/utils.cpp
+-index ccd65d33..c7136b37 100644
++index c43e5693..b8352adf 100644
+ --- a/src/chainloader/utils.cpp
+ +++ b/src/chainloader/utils.cpp
+ @@ -29,8 +29,10 @@
+diff --git a/pkgs/tools/audio/yabridgectl/chainloader-from-nix-profiles.patch b/pkgs/tools/audio/yabridgectl/chainloader-from-nix-profiles.patch
+index 12db2ccc05ad..066b854cac9e 100644
+--- a/pkgs/tools/audio/yabridgectl/chainloader-from-nix-profiles.patch
++++ b/pkgs/tools/audio/yabridgectl/chainloader-from-nix-profiles.patch
+@@ -1,5 +1,5 @@
+ diff --git a/tools/yabridgectl/src/config.rs b/tools/yabridgectl/src/config.rs
+-index 76075938..4f69642f 100644
++index 53200bd5..ef8a781d 100644
+ --- a/tools/yabridgectl/src/config.rs
+ +++ b/tools/yabridgectl/src/config.rs
+ @@ -22,6 +22,7 @@ use serde_derive::{Deserialize, Serialize};
+@@ -58,7 +58,7 @@ index 76075938..4f69642f 100644
+                          ));
+                      }
+ diff --git a/tools/yabridgectl/src/main.rs b/tools/yabridgectl/src/main.rs
+-index e5618575..72b730f1 100644
++index 8dcd7dc8..bddca534 100644
+ --- a/tools/yabridgectl/src/main.rs
+ +++ b/tools/yabridgectl/src/main.rs
+ @@ -135,7 +135,7 @@ fn main() -> Result<()> {
+diff --git a/pkgs/tools/audio/yabridgectl/default.nix b/pkgs/tools/audio/yabridgectl/default.nix
+index 5977274a4cda..b1daba948257 100644
+--- a/pkgs/tools/audio/yabridgectl/default.nix
++++ b/pkgs/tools/audio/yabridgectl/default.nix
+@@ -5,13 +5,13 @@
+ , wine
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage {
+   pname = "yabridgectl";
+   version = yabridge.version;
+ 
+   src = yabridge.src;
+   sourceRoot = "source/tools/yabridgectl";
+-  cargoSha256 = "sha256-X7YcIjKLzuts7d9VD6hLFCiEBrY4opi8nInjPs9jAh0=";
++  cargoSha256 = "sha256-qr6obmabcO3n+DxMxkj3mbpzR/Wn6eOg2J99/FarMVs=";
+ 
+   patches = [
+     # Patch yabridgectl to search for the chainloader through NIX_PROFILES
+@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   meta = with lib; {
+     description = "A small, optional utility to help set up and update yabridge for several directories at once";
+-    homepage = "${src.meta.homepage}/tree/${version}/tools/yabridgectl";
++    homepage = "${yabridge.src.meta.homepage}/tree/${yabridge.version}/tools/yabridgectl";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ kira-bruneau ];
+     platforms = yabridge.meta.platforms;
+diff --git a/pkgs/tools/audio/yabridgectl/remove-dependency-verification.patch b/pkgs/tools/audio/yabridgectl/remove-dependency-verification.patch
+index 2fad3db87cda..b39aaeaa8117 100644
+--- a/pkgs/tools/audio/yabridgectl/remove-dependency-verification.patch
++++ b/pkgs/tools/audio/yabridgectl/remove-dependency-verification.patch
+@@ -1,5 +1,5 @@
+ diff --git a/tools/yabridgectl/src/actions.rs b/tools/yabridgectl/src/actions.rs
+-index 03617c4d..19ade93e 100644
++index 25857753..59590e38 100644
+ --- a/tools/yabridgectl/src/actions.rs
+ +++ b/tools/yabridgectl/src/actions.rs
+ @@ -835,14 +835,6 @@ pub fn do_sync(config: &mut Config, options: &SyncOptions) -> Result<()> {
