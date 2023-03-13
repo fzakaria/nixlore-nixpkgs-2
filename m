@@ -1,17 +1,17 @@
-From: "mt-caret" <mt-caret@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia GPU support broken in LXC/LXD
-Date: Thu, 09 Mar 2023 14:51:12 +0000
-Message-ID: <161431.c1462192296@nixpkgs.nixlore.dev>
-In-Reply-To: <161431@nixpkgs.nixlore.dev>
-References: <161431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-prefetch-vscode-marketplace, nix-prefetch-openvsx: init at 0.1.0
+Date: Mon, 13 Mar 2023 17:01:26 +0000
+Message-ID: <161369.c1466535942@nixpkgs.nixlore.dev>
+In-Reply-To: <161369@nixpkgs.nixlore.dev>
+References: <161369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161431#issuecomment-1462192296
-X-GitHub-Login: mt-caret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161369#issuecomment-1466535942
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @mt-caret How are you accessing nvidia-smi? Was your snippet enough to expose nvidia-smi into the container? Or are you installing the nix package in the container?
-
-Hey, sorry for the late response. I've set it up so that the host (NixOS) can run `nvidia-smi` fine, then I believe this snippet is enough to let the container (LXD ubuntu) run `nvidia-smi` fine. I'm not sure if it'll work with a NixOS-based LXD container, I haven't tried.
+1.  Mild refactor and prepare for the upcoming hash-query feature of OpenVSX. See https://github.com/eclipse/openvsx/pull/678.
+2.  Bump to the top of the master branch.
+3.  Suppress the false-positive ShellCheck information (SC2028). See https://github.com/koalaman/shellcheck/issues/2486.
