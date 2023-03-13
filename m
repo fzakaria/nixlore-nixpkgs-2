@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lv2: 1.18.2 -> 1.18.10
-Date: Mon, 13 Mar 2023 22:22:19 +0000
-Message-ID: <220902.rc1134675878@nixpkgs.nixlore.dev>
-In-Reply-To: <220902.patch.6d96f0b9b948@nixpkgs.nixlore.dev>
-References: <220902@nixpkgs.nixlore.dev> <220902.patch.6d96f0b9b948@nixpkgs.nixlore.dev>
+Date: Mon, 13 Mar 2023 22:44:36 +0000
+Message-ID: <220902.rc1134690567@nixpkgs.nixlore.dev>
+In-Reply-To: <220902.rc1134675878@nixpkgs.nixlore.dev>
+References: <220902@nixpkgs.nixlore.dev> <220902.rc1134675878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220902#discussion_r1134675878
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220902#discussion_r1134690567
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    asciidoc
 > +    codespell
 
-This does not really make sense to have in package. It will check spelling issues in the code. Having it in upstream project’s CI is better place.
+AFAIU it's pulled in by default when tests are ran: https://gitlab.com/lv2/lv2/-/blob/master/test/meson.build#L9. What would be the better option? Patch the test out, disable tests? At a glance the dependency does not look large.
