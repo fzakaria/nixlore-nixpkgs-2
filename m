@@ -1,36 +1,15 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erlang-ls: fix build
-Date: Mon, 13 Mar 2023 11:26:23 +0000
-Message-ID: <220978.patch.06e575573c9f@nixpkgs.nixlore.dev>
-In-Reply-To: <220978@nixpkgs.nixlore.dev>
-References: <220978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbsd: Apply Darwin specific patch only on Darwin
+Date: Mon, 13 Mar 2023 11:28:52 +0000
+Message-ID: <220962.c1465973100@nixpkgs.nixlore.dev>
+In-Reply-To: <220962@nixpkgs.nixlore.dev>
+References: <220962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220978/commits/06e575573c9f31bb2d84885afbc8f9273dd380c4
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220962#issuecomment-1465973100
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/erlang-ls/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/beam-modules/erlang-ls/default.nix b/pkgs/development/beam-modules/erlang-ls/default.nix
-index fdd4548c663f..f5390e186c08 100644
---- a/pkgs/development/beam-modules/erlang-ls/default.nix
-+++ b/pkgs/development/beam-modules/erlang-ls/default.nix
-@@ -30,10 +30,9 @@ rebar3Relx {
-   releaseType = "escript";
-   beamDeps = builtins.attrValues deps;
- 
--  # Skip "els_hover_SUITE" test for Erlang/OTP 25+ while upstream hasn't fixed it
--  # https://github.com/erlang-ls/erlang_ls/pull/1402
--  postPatch = lib.optionalString (lib.versionOlder "25" erlang.version) ''
--    rm apps/els_lsp/test/els_hover_SUITE.erl
-+  # https://github.com/erlang-ls/erlang_ls/issues/1429
-+  postPatch =  ''
-+    rm apps/els_lsp/test/els_diagnostics_SUITE.erl
-   '';
- 
-   buildPlugins = [ rebar3-proper ];
+I see @wegank. Unless other precautions are taken (see https://github.com/NixOS/nixpkgs/pull/220891#pullrequestreview-1336235713) applying the patch can break libbsd on other platforms. Open to bounce around other ideas how to approach this best.
