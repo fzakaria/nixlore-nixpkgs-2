@@ -1,70 +1,78 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.exrex: unstable-2021-04-22 -> 0.11.0
-Date: Mon, 13 Mar 2023 16:57:00 +0000
-Message-ID: <221021.patch.0c70e0f0229d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.myjwt: 1.6.0 -> 1.6.1
+Date: Mon, 13 Mar 2023 16:57:01 +0000
+Message-ID: <221021.patch.d3b0f1d1d6aa@nixpkgs.nixlore.dev>
 In-Reply-To: <221021@nixpkgs.nixlore.dev>
 References: <221021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221021/commits/0c70e0f0229dd8e319fb2b91eb281807ae4b11d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221021/commits/d3b0f1d1d6aa5472590b298b08c6d74375757b39
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/exrex/default.nix          | 28 +++++++++++--------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+Diff: tyki6/MyJWT@refs/tags/1.6.0...1.6.1
 
-diff --git a/pkgs/development/python-modules/exrex/default.nix b/pkgs/development/python-modules/exrex/default.nix
-index 0d51a9862ee7..2ef58acc9093 100644
---- a/pkgs/development/python-modules/exrex/default.nix
-+++ b/pkgs/development/python-modules/exrex/default.nix
-@@ -1,31 +1,35 @@
- { lib
- , buildPythonPackage
+Changelog: https://github.com/tyki6/MyJWT/releases/tag/1.6.1
+---
+ .../python-modules/myjwt/default.nix          | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/myjwt/default.nix b/pkgs/development/python-modules/myjwt/default.nix
+index 7d726b437c2a..a54ab560a235 100644
+--- a/pkgs/development/python-modules/myjwt/default.nix
++++ b/pkgs/development/python-modules/myjwt/default.nix
+@@ -6,6 +6,7 @@
+ , cryptography
+ , exrex
  , fetchFromGitHub
--, fetchpatch
-+, pythonOlder
- }:
++, poetry-core
+ , pyopenssl
+ , pyperclip
+ , pytest-mock
+@@ -18,18 +19,28 @@
  
  buildPythonPackage rec {
-   pname = "exrex";
--  version = "unstable-2021-04-22";
-+  version = "0.11.0";
-+  format = "setuptools";
-+
+   pname = "myjwt";
+-  version = "1.6.0";
+-  format = "setuptools";
++  version = "1.6.1";
++  format = "pyproject";
+ 
+-  disabled = pythonOlder "3.7";
 +  disabled = pythonOlder "3.8";
  
    src = fetchFromGitHub {
-     owner = "asciimoo";
-     repo = "exrex";
--    rev = "9a66706e7582a9cf31c4121629c9035e329bbe21";
--    sha256 = "sha256-g31tHY+LzGxwBmUpSa0DV7ruLfYwmuDg+XyBxMZRa9U=";
-+    # https://github.com/asciimoo/exrex/issues/68
-+    rev = "239e4da37ff3a66d8b4b398d189299ae295594c3";
-+    hash = "sha256-Tn/XIIy2wnob+1FmP9bdD9+gHLQZDofF2c1FqOijKWA=";
+     owner = "mBouamama";
+     repo = "MyJWT";
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-A9tsQ6L+y3doL5pJbau3yKnmQtX2IPXWyW/YCLhS7nc=";
++    hash = "sha256-qdDA8DpJ9kAPTvCkQcPBHNlUqxwsS0vAESglvUygXhg=";
    };
  
--  patches = [
--    (fetchpatch {
--      # https://github.com/asciimoo/exrex/pull/65
--      url = "https://github.com/asciimoo/exrex/commit/44712bfb1350a509581a5834d9fa8aebcd9434db.patch";
--      hash = "sha256-thKotSvdVdVjXaG/AhsXmW51FHLOYUeYTYw8SA/k2t4=";
--    })
--  ];
 +  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "version=about['__version__']," "version='${version}',"
++    substituteInPlace pyproject.toml \
++      --replace "1.6.0" "${version}" \
++      --replace 'cryptography = "^39.0.2"' 'cryptography = "^39.0.0"'
 +  '';
- 
-   # Projec thas no released tests
-   doCheck = false;
--  pythonImportsCheck = [ "exrex" ];
 +
-+  pythonImportsCheck = [
-+    "exrex"
++  nativeBuildInputs = [
++    poetry-core
 +  ];
++
+   propagatedBuildInputs = [
+     click
+     colorama
+@@ -47,11 +58,6 @@ buildPythonPackage rec {
+     requests-mock
+   ];
  
-   meta = with lib; {
-     description = "Irregular methods on regular expressions";
+-  postPatch = ''
+-    # Remove all version pinning (E.g., tornado==5.1.1 -> tornado)
+-    sed -i -e "s/==[0-9.]*//" requirements.txt
+-  '';
+-
+   pythonImportsCheck = [
+     "myjwt"
+   ];
