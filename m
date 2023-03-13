@@ -1,17 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zfsUnstable: increase compatiblity range (to linux 6.2)
-Date: Mon, 13 Mar 2023 14:58:28 +0000
-Message-ID: <220882.r1337280489@nixpkgs.nixlore.dev>
+Date: Mon, 13 Mar 2023 14:58:35 +0000
+Message-ID: <220882.merged.1678719515@nixpkgs.nixlore.dev>
 In-Reply-To: <220882@nixpkgs.nixlore.dev>
 References: <220882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220882#pullrequestreview-1337280489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220882
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as 05d5c3772865f9f3b6db696b2e81c63944e24675.
