@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] stdenv/generic/setup.sh: enable parallel installs for parallel builds
-Date: Fri, 10 Mar 2023 13:03:51 +0000
-Message-ID: <217568.r1334829109@nixpkgs.nixlore.dev>
+Date: Mon, 13 Mar 2023 16:56:03 +0000
+Message-ID: <217568.r1337535930@nixpkgs.nixlore.dev>
 In-Reply-To: <217568@nixpkgs.nixlore.dev>
 References: <217568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217568#pullrequestreview-1334829109
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217568#pullrequestreview-1337535930
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
