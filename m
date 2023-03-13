@@ -1,20 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polar-bookshelf1: init at 1.100.14
-Date: Mon, 13 Mar 2023 01:30:56 +0000
-Message-ID: <220665.c1465373606@nixpkgs.nixlore.dev>
-In-Reply-To: <220665@nixpkgs.nixlore.dev>
-References: <220665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.elementary-mail: Backport a crash fix
+Date: Mon, 13 Mar 2023 01:43:37 +0000
+Message-ID: <220916.merged.1678671817@nixpkgs.nixlore.dev>
+In-Reply-To: <220916@nixpkgs.nixlore.dev>
+References: <220916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220665#issuecomment-1465373606
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220916
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now you need to reduce all that commits to only two, one for maintainer and other for the package itself.
-
-You have two options:
-
-1. interactive rebase magic
-2. nuclear option - restart everything from scratch (it is easier than it appears)
+Merged into master as a3d1e2a87a1c944331f404a92db472d2e5936da4.
