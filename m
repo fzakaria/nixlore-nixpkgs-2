@@ -1,31 +1,31 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "Zaechus" <Zaechus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskellPackages.tomland: unbreak
-Date: Mon, 13 Mar 2023 18:37:41 +0000
-Message-ID: <221036.patch.690740bd3b74@nixpkgs.nixlore.dev>
-In-Reply-To: <221036@nixpkgs.nixlore.dev>
-References: <221036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] init at 2.0.0 Fuchsia Pop
+Date: Mon, 13 Mar 2023 18:38:31 +0000
+Message-ID: <221034.rc1134471550@nixpkgs.nixlore.dev>
+In-Reply-To: <221034.r1337726209@nixpkgs.nixlore.dev>
+References: <221034@nixpkgs.nixlore.dev> <221034.r1337726209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221036/commits/690740bd3b74919512fb964a28083af4a27471da
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221034#discussion_r1134471550
+X-GitHub-Login: Zaechus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/desktops/cursor/fuchsia-pop/default.nix b/pkgs/desktops/cursor/fuchsia-pop/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Fuchsia cursor Theme";
+> +    homepage = "https://github.com/ful1e5/fuchsia-cursor";
+> +    license = licenses.gpl3;
+> +    platforms = platforms.all;
+> +    maintainers = [ mataintainers.mrtuxa ];
+> +  };
+> +}
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 6cfa654f8c57..07c8a65ed5a6 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2488,4 +2488,8 @@ self: super: {
- 
-   # 2023-03-05: restrictive bounds on base https://github.com/diagrams/diagrams-gtk/issues/11
-   diagrams-gtk = doJailbreak super.diagrams-gtk;
-+
-+  # 2023-03-13: restrictive bounds on validation-selective (>=0.1.0 && <0.2).
-+  # Get rid of this in the next release: https://github.com/kowainik/tomland/commit/37f16460a6dfe4606d48b8b86c13635d409442cd
-+  tomland = doJailbreak super.tomland;
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+```suggestion
+}
+
+```
+No newline at end of file
