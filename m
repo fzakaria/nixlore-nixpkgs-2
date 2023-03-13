@@ -1,27 +1,29 @@
-From: "Gunar Gessner" <gunar@gunargessner.com>
+From: "gunar" <gunar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-copilot-cli: init at version 0.1.21
-Date: Mon, 13 Mar 2023 23:54:09 +0000
-Message-ID: <221090.patch.0d04028e661f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: init at version 0.1.21
+Date: Mon, 13 Mar 2023 23:54:33 +0000
+Message-ID: <221090.c1467133478@nixpkgs.nixlore.dev>
 In-Reply-To: <221090@nixpkgs.nixlore.dev>
 References: <221090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221090/commits/0d04028e661f1b62f6321d6aef5bda442e8bfeaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221090#issuecomment-1467133478
 X-GitHub-Login: gunar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../node-packages/main-programs.nix           |    1 +
- .../node-packages/node-packages.json          |    1 +
- .../node-packages/node-packages.nix           | 4237 +++++++++++------
- 3 files changed, 2705 insertions(+), 1534 deletions(-)
+[The instructions](doc/languages-frameworks/javascript.section.md) tell me that, after calling `generate.sh`, I should execute `nix-build -A nodePackages.<new-or-updated-package>` but that's not working. I'm getting this error:
+```
+error: cannot evaluate a function that has an argument without a value ('pkgs')
 
-[nixlore: this patch is 396576 bytes, so its hunks are left out. The file headers below are complete.]
+       Nix attempted to evaluate a function as a top level expression; in
+       this case it must have its arguments supplied either by default
+       values, or passed explicitly with '--arg' or '--argstr'. See
+       https://nixos.org/manual/nix/stable/expressions/language-constructs.html#functions.
 
-diff --git a/pkgs/development/node-packages/main-programs.nix b/pkgs/development/node-packages/main-programs.nix
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+       at /home/g/code/nixpkgs/pkgs/development/node-packages/default.nix:1:3:
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/0d04028e661f1b62f6321d6aef5bda442e8bfeaa.patch
+            1| { pkgs, lib, nodejs, stdenv}:
+             |   ^
+            2|
+```
