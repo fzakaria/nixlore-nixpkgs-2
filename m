@@ -1,24 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.owslib:_0.28.0_=E2=86=92_0.28.1?=
-Date: Mon, 13 Mar 2023 18:02:57 +0000
-Message-ID: <221026.c1466648241@nixpkgs.nixlore.dev>
-In-Reply-To: <221026@nixpkgs.nixlore.dev>
-References: <221026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osslsigncode: 2.3 -> 2.5
+Date: Mon, 13 Mar 2023 18:03:33 +0000
+Message-ID: <221030.c1466649156@nixpkgs.nixlore.dev>
+In-Reply-To: <221030@nixpkgs.nixlore.dev>
+References: <221030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221026#issuecomment-1466648241
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221030#issuecomment-1466649156
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 221026` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Please open a pull request with the fix in the osslsigncode repo and use link to the patch instead of adding patch file to the nixpkgs tree.
 
-  4 packages built:
+See this as an example:
 
-- python310Packages.cartopy
-- python310Packages.owslib
-- python311Packages.cartopy
-- python311Packages.owslib
-
-(qgis skipped)
+https://github.com/NixOS/nixpkgs/blob/d0c9a536331227ab883b4f6964be638fa436d81f/pkgs/applications/audio/whipper/default.nix#L29-L36
