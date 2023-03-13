@@ -1,25 +1,29 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtx: init at 1.30.5
-Date: Mon, 13 Mar 2023 19:19:31 +0000
-Message-ID: <218450.r1337750361@nixpkgs.nixlore.dev>
-In-Reply-To: <218450@nixpkgs.nixlore.dev>
-References: <218450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wmenu: init at 0.1.2
+Date: Mon, 13 Mar 2023 19:21:29 +0000
+Message-ID: <218300.rc1134511855@nixpkgs.nixlore.dev>
+In-Reply-To: <218300.rc1134190233@nixpkgs.nixlore.dev>
+References: <218300@nixpkgs.nixlore.dev> <218300.rc1134190233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218450#pullrequestreview-1337750361
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218300#discussion_r1134511855
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the update @konradmalik, I had a quick look at the tests, in addition to the required patching, it seems `cli::prune::tests::test_prune` uses `git` and needs to be skipped too:
+> diff --git a/pkgs/applications/misc/wmenu/default.nix b/pkgs/applications/misc/wmenu/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    (fetchpatch {
+> +      url = "https://git.sr.ht/~adnano/wmenu/commit/ba10072cdec9b0d4b51bcf305ff27dcf3003ae42.patch";
+> +      hash = "sha256-XF7xmEnsKlExMJQ5iS7wQG9Ja6ocrR0YvQuWFfByKVA=";
+> +    })
+> +  ];
+> +
+> +  nativeBuildInputs = [ pkg-config meson ninja ];
+> +  buildInputs = [ cairo pango wayland wayland-protocols libxkbcommon scdoc ];
 
-```nix
-  checkFeatures = [ "clap_mangen" ];
-  checkFlags = [
-    "--skip=cli::plugins::ls::tests::test_plugin_list_urls"
-    "--skip=cli::prune::tests::test_prune"
-  ];
-```
+with `strictDeps = true` and `wayland-protocols scdoc` in `nativeBuildInputs` this derivation no longer builds
 
-Some tests are still failing, but I have not had to time to look for the cause.
+should we undo ?
