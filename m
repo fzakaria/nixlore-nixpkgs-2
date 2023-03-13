@@ -1,15 +1,27 @@
-From: "dansbandit" <dansbandit@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polar-bookshelf1: init at 1.100.14
-Date: Mon, 13 Mar 2023 16:44:08 +0000
-Message-ID: <220665.closed.1678725848@nixpkgs.nixlore.dev>
-In-Reply-To: <220665@nixpkgs.nixlore.dev>
-References: <220665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add phpExtensions{ssh2,msgpack}
+Date: Mon, 13 Mar 2023 16:45:10 +0000
+Message-ID: <220814.rc1134291560@nixpkgs.nixlore.dev>
+In-Reply-To: <220814.rc1133480974@nixpkgs.nixlore.dev>
+References: <220814@nixpkgs.nixlore.dev> <220814.rc1133480974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220665
-X-GitHub-Login: dansbandit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220814#discussion_r1134291560
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/php-packages/ssh2/default.nix b/pkgs/development/php-packages/ssh2/default.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +
+> +buildPecl rec {
+> +  version = "1.3.1";
+> +  pname = "ssh2";
+> +
+> +  sha256 = "sha256-kJOh+NJNxlg2AnsOI5xQ3o1err+DlrwzMf3TjF1pr9k=";
+> +
+> +  buildInputs = [ libssh2 ];
+
+Yes, we should revert and use `buildInputs` then.
