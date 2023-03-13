@@ -1,31 +1,41 @@
 From: "Tristan Cacqueray" <tdecacqu@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 73/82] haskell.packages.ghc96.parallel: bump version
-Date: Mon, 13 Mar 2023 10:48:18 +0000
-Message-ID: <220972.patch.bbc633e5fe15@nixpkgs.nixlore.dev>
+Subject: [PATCH 74/82] haskell.packages.ghc96.foundation: add build patch
+Date: Mon, 13 Mar 2023 10:48:19 +0000
+Message-ID: <220972.patch.b9afffd107bb@nixpkgs.nixlore.dev>
 In-Reply-To: <220972@nixpkgs.nixlore.dev>
 References: <220972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220972/commits/bbc633e5fe1566e98315ae664e95083aaa64d17d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220972/commits/b9afffd107bb47fefde3ecccd10501de19b3441b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../haskell-modules/configuration-ghc-9.6.x.nix      | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index 59b52871bbc3..73e9c81ae55b 100644
+index 73e9c81ae55b..a7f19e119d4b 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -134,6 +134,8 @@ self: super: {
-   generically = jailbreakWhileRevision 0 super.generically;
-   # Revision 3 lifts offending template-haskell bound
-   hackage-security = jailbreakWhileRevision 2 super.hackage-security;
-+  # Revision 6 lifts offending base bound
-+  parallel = jailbreakWhileRevision 5 super.parallel;
- 
-   #
+@@ -141,6 +141,18 @@ self: super: {
    # Compilation failure workarounds
+   #
+ 
++  # Add missing Functor instance for Tuple2
++  # https://github.com/haskell-foundation/foundation/pull/572
++  foundation = appendPatches [
++      (pkgs.fetchpatch {
++        name = "foundation-pr-572.patch";
++        url =
++          "https://github.com/haskell-foundation/foundation/commit/d3136f4bb8b69e273535352620e53f2196941b35.patch";
++        sha256 = "sha256-oPadhQdCPJHICdCPxn+GsSQUARIYODG8Ed6g2sK+eC4=";
++        stripLen = 1;
++      })
++    ] (super.foundation);
++
+   # Test suite doesn't compile with base-4.18 / GHC 9.6
+   # https://github.com/dreixel/syb/issues/40
+   syb = dontCheck super.syb;
