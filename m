@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] payload-dumper-go: init at 1.2.2
-Date: Mon, 13 Mar 2023 23:26:25 +0000
-Message-ID: <221064.merged.1678749985@nixpkgs.nixlore.dev>
-In-Reply-To: <221064@nixpkgs.nixlore.dev>
-References: <221064@nixpkgs.nixlore.dev>
+Subject: Re: Rootless podman service fails to start
+Date: Mon, 13 Mar 2023 23:26:51 +0000
+Message-ID: <221084.c1467116164@nixpkgs.nixlore.dev>
+In-Reply-To: <221084@nixpkgs.nixlore.dev>
+References: <221084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221064
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221084#issuecomment-1467116164
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e19b18a60f917820686f7c107dec0aec39ea3fa1.
+> 545c7a31e5d
+
+There have been a few changes to podman since this commit, please update your nixpkgs.
