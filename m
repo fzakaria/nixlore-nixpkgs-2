@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] liferea: 1.14-RC3 -> 1.14.0
-Date: Mon, 13 Mar 2023 14:46:41 +0000
-Message-ID: <220995.merged.1678718801@nixpkgs.nixlore.dev>
-In-Reply-To: <220995@nixpkgs.nixlore.dev>
-References: <220995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.floating-input-nvim: init at 2023-03-09
+Date: Mon, 13 Mar 2023 14:46:55 +0000
+Message-ID: <221001.merged.1678718815@nixpkgs.nixlore.dev>
+In-Reply-To: <221001@nixpkgs.nixlore.dev>
+References: <221001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220995
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221001
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as b6a09ad01fb31218f01aa18f563a3d9e6d054961.
+Merged into master as 080210a90055b974e7c06f736f6a3b58eabda146.
