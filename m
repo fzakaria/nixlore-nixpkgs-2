@@ -1,40 +1,35 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] neovim-gtk: init at 1.0.4
-Date: Mon, 13 Mar 2023 09:14:00 +0000
-Message-ID: <220964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Aleksana
+Date: Mon, 13 Mar 2023 09:14:01 +0000
+Message-ID: <220964.patch.50865cc9a4cc@nixpkgs.nixlore.dev>
+In-Reply-To: <220964@nixpkgs.nixlore.dev>
+References: <220964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220964/commits/50865cc9a4cc76eaaa6a0c05d572a94b1d5c49be
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/Lyude/neovim-gtk. This is a new branch of neovim-gtk with gtk4 supported. I've used it for a while and eveything works.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/220964
-base-commit: b8afc8489dc96f29f69bec50fdc51e27883f89c1
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5de888ff52ff..ffbc8afc867c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -578,6 +578,12 @@
+     githubId = 43479487;
+     name = "Titouan Biteau";
+   };
++  aleksana = {
++    email = "me@aleksana.moe";
++    github = "Aleksanaa";
++    githubId = 42209822;
++    name = "Aleksana QwQ";
++  };
+   alekseysidorov = {
+     email = "sauron1987@gmail.com";
+     github = "alekseysidorov";
