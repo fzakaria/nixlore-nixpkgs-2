@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gbforth: init at unstable-2023-03-02
-Date: Mon, 13 Mar 2023 16:43:06 +0000
-Message-ID: <219858.c1466500827@nixpkgs.nixlore.dev>
-In-Reply-To: <219858@nixpkgs.nixlore.dev>
-References: <219858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.advanced-scene-switcher: init at 1.20.5
+Date: Mon, 13 Mar 2023 17:24:52 +0000
+Message-ID: <219872.merged.1678728292@nixpkgs.nixlore.dev>
+In-Reply-To: <219872@nixpkgs.nixlore.dev>
+References: <219872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219858#issuecomment-1466500827
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219872
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1936
+Merged into master as d8e2dbe9ae0f8da39c571e8a8e7512ad0352559d.
