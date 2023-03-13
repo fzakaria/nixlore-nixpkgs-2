@@ -1,45 +1,112 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-workspace: 1.1.0 -> 1.2.1
-Date: Mon, 13 Mar 2023 17:33:08 +0000
-Message-ID: <221025.patch.01a263d19149@nixpkgs.nixlore.dev>
-In-Reply-To: <221025@nixpkgs.nixlore.dev>
-References: <221025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] retroarch: 1.14.0 -> 1.15.0; libretro-core-info: 1.14.0 -> 1.15.0; libretro: 2022-12-20 -> 2023-03-13
+Date: Mon, 13 Mar 2023 17:34:35 +0000
+Message-ID: <220982.c1466599566@nixpkgs.nixlore.dev>
+In-Reply-To: <220982@nixpkgs.nixlore.dev>
+References: <220982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221025/commits/01a263d1914994c5dc6c5b83937839724ab38510
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220982#issuecomment-1466599566
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/orf/git-workspace/releases/tag/v1.2.1
-https://github.com/orf/git-workspace/compare/v1.1.0...v1.2.1
-(cherry picked from commit df70514c973227bf1be0b758ecec7a743e0cd0c8)
----
- .../git-and-tools/git-workspace/default.nix                 | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-workspace/default.nix b/pkgs/applications/version-management/git-and-tools/git-workspace/default.nix
-index 6ccfafeb70ee..e225d5b55ceb 100644
---- a/pkgs/applications/version-management/git-and-tools/git-workspace/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-workspace/default.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "git-workspace";
--  version = "1.1.0";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "orf";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-rCy6+cjjFgcMqYn48Gfw+tTIMmsTD9lz8h14EfXWatI=";
-+    sha256 = "sha256-Ppb42u31/iJd743vKX+5RdI7aITsWg9Jg0Aheguep5s=";
-   };
- 
--  cargoSha256 = "sha256-aO9DYD20KQL2cLWy3uIQLJ1oR4PHNbgZLYi/Y8O6UHk=";
-+  cargoSha256 = "sha256-O0wyNdgY1meEBJh/tEHxwzjNQdzxbKn5Ji+gdd146vQ=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+  94 packages built:
+
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-snes9x
+- libretro-core-info
+- libretro.atari800
+- libretro.beetle-gba
+- libretro.beetle-lynx
+- libretro.beetle-ngp
+- libretro.beetle-pce-fast
+- libretro.beetle-pcfx
+- libretro.beetle-psx
+- libretro.beetle-psx-hw
+- libretro.beetle-saturn
+- libretro.beetle-snes
+- libretro.beetle-supafaust
+- libretro.beetle-supergrafx
+- libretro.beetle-vb
+- libretro.beetle-wswan
+- libretro.blastem
+- libretro.bluemsx
+- libretro.bsnes
+- libretro.bsnes-hd
+- libretro.bsnes-mercury
+- libretro.bsnes-mercury-balanced
+- libretro.bsnes-mercury-performance
+- libretro.citra
+- libretro.desmume
+- libretro.desmume2015
+- libretro.dolphin
+- libretro.dosbox
+- libretro.eightyone
+- libretro.fbalpha2012
+- libretro.fbneo
+- libretro.fceumm
+- libretro.flycast
+- libretro.fmsx
+- libretro.freeintv
+- libretro.gambatte
+- libretro.genesis-plus-gx
+- libretro.gpsp
+- libretro.gw
+- libretro.handy
+- libretro.hatari
+- libretro.mame
+- libretro.mame2000
+- libretro.mame2003
+- libretro.mame2003-plus
+- libretro.mame2010
+- libretro.mame2015
+- libretro.mame2016
+- libretro.melonds
+- libretro.mesen
+- libretro.mesen-s
+- libretro.meteor
+- libretro.mgba
+- libretro.mupen64plus
+- libretro.neocd
+- libretro.nestopia
+- libretro.np2kai
+- libretro.nxengine
+- libretro.o2em
+- libretro.opera
+- libretro.parallel-n64
+- libretro.pcsx-rearmed
+- libretro.pcsx2
+- libretro.picodrive
+- libretro.play
+- libretro.ppsspp
+- libretro.prboom
+- libretro.prosystem
+- libretro.puae
+- libretro.quicknes
+- libretro.sameboy
+- libretro.scummvm
+- libretro.smsplus-gx
+- libretro.snes9x
+- libretro.snes9x2002
+- libretro.snes9x2005
+- libretro.snes9x2005-plus
+- libretro.snes9x2010
+- libretro.stella
+- libretro.stella2014
+- libretro.swanstation
+- libretro.tgbdual
+- libretro.thepowdertoy
+- libretro.tic80
+- libretro.vba-m
+- libretro.vba-next
+- libretro.vecx
+- libretro.virtualjaguar
+- libretro.yabause
+- retroarch
+- retroarchBare
+- retroarchFull
