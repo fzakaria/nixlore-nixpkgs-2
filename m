@@ -1,19 +1,15 @@
-From: "jacg" <jacg@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytest-order: 1.0.1 -> 1.1.0
-Date: Mon, 13 Mar 2023 10:32:37 +0000
-Message-ID: <220943.r1336684853@nixpkgs.nixlore.dev>
-In-Reply-To: <220943@nixpkgs.nixlore.dev>
-References: <220943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.dbus-python-client-gen: 0.8 -> 0.8.2
+Date: Mon, 13 Mar 2023 10:33:48 +0000
+Message-ID: <220756.merged.1678703628@nixpkgs.nixlore.dev>
+In-Reply-To: <220756@nixpkgs.nixlore.dev>
+References: <220756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220943#pullrequestreview-1336684853
-X-GitHub-Login: jacg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220756
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Locally the change seems trivially correct. The upstream change seems sensible. It removes support for old python versions which we weren't supporting anyway. Doesn't seem to break anything in my use cases. LGTM.
-
-Reviewed-by: jacg <jacg@users.noreply.github.com>
+Merged into master as 96fb326fa0a5e6932652a7e7c1bb938e0177536e.
