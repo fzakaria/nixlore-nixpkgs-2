@@ -1,37 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] checkstyle: 10.8.0 -> 10.8.1
-Date: Mon, 13 Mar 2023 14:48:59 +0000
-Message-ID: <221002.patch.cca7a6f851c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] all-packages.nix: change `{}` to `{ }`
+Date: Mon, 13 Mar 2023 14:49:00 +0000
+Message-ID: <221002.patch.e138fcf5e657@nixpkgs.nixlore.dev>
 In-Reply-To: <221002@nixpkgs.nixlore.dev>
 References: <221002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/cca7a6f851c4a45ce0b321475d9aadce4322a5d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221002/commits/e138fcf5e6579075770c0c03f5a9e0f001091828
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/checkstyle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2178 +++++++++++++++----------------
+ 1 file changed, 1089 insertions(+), 1089 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/checkstyle/default.nix b/pkgs/development/tools/analysis/checkstyle/default.nix
-index fb6372e491b4..60824f2601e7 100644
---- a/pkgs/development/tools/analysis/checkstyle/default.nix
-+++ b/pkgs/development/tools/analysis/checkstyle/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, makeWrapper, jre }:
- 
- stdenv.mkDerivation rec {
--  version = "10.8.0";
-+  version = "10.8.1";
-   pname = "checkstyle";
- 
-   src = fetchurl {
-     url = "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-${version}/checkstyle-${version}-all.jar";
--    sha256 = "sha256-gWcenFKcqTDg1Ld3D40+dbw+cD4QO2JG/3Bcol2Aj6c=";
-+    sha256 = "sha256-xVtouHBS5zR62WsPSn2mPlxce4Hn6JZLDwg2saCOrL0=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+[nixlore: this patch is 270571 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/e138fcf5e6579075770c0c03f5a9e0f001091828.patch
