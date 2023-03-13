@@ -1,48 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] antlr4_12: init at 4.12.0
-Date: Mon, 13 Mar 2023 02:35:28 +0000
-Message-ID: <220932.c1465422392@nixpkgs.nixlore.dev>
-In-Reply-To: <220932@nixpkgs.nixlore.dev>
-References: <220932@nixpkgs.nixlore.dev>
+Subject: Re: nixos/restic: rcloneConfig not applied if there is no rcloneConfigFile
+Date: Mon, 13 Mar 2023 02:42:29 +0000
+Message-ID: <220869.c1465425977@nixpkgs.nixlore.dev>
+In-Reply-To: <220869@nixpkgs.nixlore.dev>
+References: <220869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220932#issuecomment-1465422392
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220869#issuecomment-1465425977
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220932` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+`services.restic.backups.<name>.rcloneConfig` uses environment variables, not `.config/rclone/rclone.conf`.
+So that notice (not error) you shared shouldn't matter -- like at all.
 
-  3 packages failed to build:
+You can either read the implementation or look at `systemctl cat restic-backups-varlib.service` (assuming your backup is called `varlib`, just like you posted in your forum post) to see those environment vars.
 
-- python311Packages.hydra-core
-- python311Packages.nocturne
-- python311Packages.omegaconf
+If I had to guess, I would say you didn't [`rclone obscure`](https://rclone.org/commands/rclone_obscure/)-ed your password before.
+`rclone` then de-`obscure`-ed your password wrong, which lead to http/401.
 
-  24 packages built:
+You also probably don't want to set your secrets in `rcloneConfig` anyway, because those end up world-readable in `/nix/store/`.
 
-- antlr
-- antlr4_10
-- antlr4_11
-- antlr4_8
-- antlr4_9
-- mysql-workbench
-- python310Packages.antlr4-python3-runtime
-- python310Packages.explorerscript
-- python310Packages.hydra-core
-- python310Packages.nocturne
-- python310Packages.omegaconf
-- python310Packages.python-fx
-- python310Packages.qiling
-- python310Packages.skytemple-dtef
-- python310Packages.skytemple-files
-- python310Packages.skytemple-ssb-debugger
-- python311Packages.antlr4-python3-runtime
-- python311Packages.explorerscript
-- python311Packages.python-fx
-- python311Packages.qiling
-- python311Packages.skytemple-dtef
-- python311Packages.skytemple-files
-- python311Packages.skytemple-ssb-debugger
-- skytemple
+Excerpt from the `rcloneConfig` option description:
+> [...] Warning: Secrets set in here will be world-readable in the Nix store! Consider using the `rcloneConfigFile` option instead to specify secret values separately. Note that options set here will override those set in the config file.
