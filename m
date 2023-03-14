@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.rflink: 0.0.63 -> 0.0.65
-Date: Tue, 14 Mar 2023 08:16:27 +0000
-Message-ID: <221130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.rflink: 0.0.63 -> 0.0.65
+Date: Tue, 14 Mar 2023 08:16:28 +0000
+Message-ID: <221130.patch.5c50f54db8f9@nixpkgs.nixlore.dev>
+In-Reply-To: <221130@nixpkgs.nixlore.dev>
+References: <221130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221130/commits/5c50f54db8f94b766d18c2e10c7a19df56d618d1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,74 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/aequitas/python-rflink/compare/0.0.63...0.0.65
 
 Changelog: https://github.com/aequitas/python-rflink/releases/tag/0.0.65
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221130
-base-commit: 1474943fd91fbe5567f7582acf568e0f999f4af1
+ .../python-modules/rflink/default.nix         | 24 +++++--------------
+ 1 file changed, 6 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rflink/default.nix b/pkgs/development/python-modules/rflink/default.nix
+index 8c02dd5393ed..fc829a40e5c8 100644
+--- a/pkgs/development/python-modules/rflink/default.nix
++++ b/pkgs/development/python-modules/rflink/default.nix
+@@ -1,37 +1,29 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, fetchpatch
+ , async-timeout
+ , docopt
+ , pyserial
+ , pyserial-asyncio
+ , setuptools
+ , pytestCheckHook
+-, pythonAtLeast
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "rflink";
+-  version = "0.0.63";
++  version = "0.0.65";
+   format = "setuptools";
+ 
++  disabled = pythonOlder "3.7";
++
+   src = fetchFromGitHub {
+     owner = "aequitas";
+     repo = "python-rflink";
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-BNKcXtsBB90KQe4HXmfJ7H3yepk1dEkozSEy5v8KSAA=";
++    hash = "sha256-DUnhuA84nkmYkREa7vUiyLg7JUdEEeLewg3vFFlcar8=";
+   };
+ 
+-  patches = [
+-    # https://github.com/aequitas/python-rflink/pull/70
+-    (fetchpatch {
+-      name = "python311-compat.patch";
+-      url = "https://github.com/aequitas/python-rflink/commit/ba807ddd2fde823b8d50bc50bb500a691d9e331f.patch";
+-      hash = "sha256-4Wh7b7j8qsvzYKdFwaY+B5Jd8EkyjAe1awlY0BDu2YA=";
+-    })
+-  ];
+-
+   propagatedBuildInputs = [
+     async-timeout
+     docopt
+@@ -44,11 +36,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  disabledTestPaths = lib.optionals (pythonAtLeast "3.10") [
+-    # https://github.com/aequitas/python-rflink/issues/65
+-    "tests/test_proxy.py"
+-  ];
+-
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace "version=version_from_git()" "version='${version}'"
+@@ -61,6 +48,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Library and CLI tools for interacting with RFlink 433MHz transceiver";
+     homepage = "https://github.com/aequitas/python-rflink";
++    changelog = "https://github.com/aequitas/python-rflink/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ dotlambda ];
+   };
