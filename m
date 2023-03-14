@@ -1,37 +1,27 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_Krusader_2.7.2_=E2=86=92_2.8.0?=
-Date: Tue, 14 Mar 2023 21:04:51 +0000
-Message-ID: <221217@nixpkgs.nixlore.dev>
+Subject: Package request: subtitlecomposer
+Date: Tue, 14 Mar 2023 21:06:23 +0000
+Message-ID: <221218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221217
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221218
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: [Krusader](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/file-managers/krusader/default.nix)
-- Latest released version: 2.8.0
-- Current version on the unstable channel: 2.7.2
-- Current version on the stable/release channel: 2.7.2
+**Project description**
 
-- [✅] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+krusader)
+Subtitle Composer is an open source text-based subtitle editor that supports basic and advanced editing operations. (KDE Apps)
 
-**Notify maintainers**
+**Metadata**
 
-@sander @turion
+* homepage URL: https://apps.kde.org/subtitlecomposer/
+* source URL: https://download.kde.org/stable/subtitlecomposer/
+* license: [GPL-2.0+](https://spdx.org/licenses/GPL-2.0+.html)
+* platforms: Linux
 
------
-
-Notes for maintainers:
-
-1. Please tag this issue in your PR.
-
-2. I tried to override the version but the build failed over not finding karchive. Might be a stable thing but since I don't use kde...
-
-3. Double clicking archives / context menu "Browse Archive" never worked for me (zips... 7z... rar...). Adding insult to injury, disabling "Browse Archive as Folders" under Settings -> Archives doesn't help it's necessary to use context menu -> open with to handle archives with Krusader. Again, it might be fine under kde...
-
-4. [Changelog](https://invent.kde.org/utilities/krusader/-/blob/master/ChangeLog)
+![image](https://user-images.githubusercontent.com/45872139/225136102-28180783-051b-4315-8f84-87a58fb8195a.png)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/221217
+GitHub: https://github.com/NixOS/nixpkgs/issues/221218
