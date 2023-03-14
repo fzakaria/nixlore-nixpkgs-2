@@ -1,123 +1,116 @@
-From: "Bouke van der Bijl" <i@bou.ke>
+From: "Tyler Langlois" <tjl@byu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixiso/opentelemetry-collector: init
-Date: Tue, 14 Mar 2023 13:16:02 +0000
-Message-ID: <221169.patch.cf90db8b708b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/opentelemetry-collector: add nixosTest
+Date: Tue, 14 Mar 2023 13:16:03 +0000
+Message-ID: <221169.patch.80dcb8f6bbe3@nixpkgs.nixlore.dev>
 In-Reply-To: <221169@nixpkgs.nixlore.dev>
 References: <221169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221169/commits/cf90db8b708b01909ecdc1ca1f579db1f49005ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221169/commits/80dcb8f6bbe300ae6a4bd208eec2f487f20504d1
 X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit a45a1a51e57eff974922b19d80b77ff0c23771f0)
+Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- nixos/modules/module-list.nix                 |  1 +
- .../monitoring/opentelemetry-collector.nix    | 73 +++++++++++++++++++
- .../misc/opentelemetry-collector/default.nix  |  1 +
- 3 files changed, 75 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/opentelemetry-collector.nix
+ nixos/tests/all-tests.nix               |  1 +
+ nixos/tests/opentelemetry-collector.nix | 76 +++++++++++++++++++++++++
+ 2 files changed, 77 insertions(+)
+ create mode 100644 nixos/tests/opentelemetry-collector.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 314d67419b7f..9457ac15ab57 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -733,6 +733,7 @@
-   ./services/monitoring/munin.nix
-   ./services/monitoring/nagios.nix
-   ./services/monitoring/netdata.nix
-+  ./services/monitoring/opentelemetry-collector.nix
-   ./services/monitoring/parsedmarc.nix
-   ./services/monitoring/prometheus/alertmanager.nix
-   ./services/monitoring/prometheus/default.nix
-diff --git a/nixos/modules/services/monitoring/opentelemetry-collector.nix b/nixos/modules/services/monitoring/opentelemetry-collector.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index ee1f6bb8059f..f5211e191b04 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -506,6 +506,7 @@ in {
+   openstack-image-metadata = (handleTestOn ["x86_64-linux"] ./openstack-image.nix {}).metadata or {};
+   openstack-image-userdata = (handleTestOn ["x86_64-linux"] ./openstack-image.nix {}).userdata or {};
+   opentabletdriver = handleTest ./opentabletdriver.nix {};
++  opentelemetry-collector = handleTest ./opentelemetry-collector.nix {};
+   owncast = handleTest ./owncast.nix {};
+   image-contents = handleTest ./image-contents.nix {};
+   orangefs = handleTest ./orangefs.nix {};
+diff --git a/nixos/tests/opentelemetry-collector.nix b/nixos/tests/opentelemetry-collector.nix
 new file mode 100644
-index 000000000000..1d211b689777
+index 000000000000..9a56a22ca47e
 --- /dev/null
-+++ b/nixos/modules/services/monitoring/opentelemetry-collector.nix
-@@ -0,0 +1,73 @@
-+{ config, lib, pkgs, ... }:
-+
-+let
-+  inherit (lib) mkEnableOption mkIf mkOption types getExe;
-+
-+  cfg = config.services.opentelemetry-collector;
-+  opentelemetry-collector = cfg.package;
-+
-+  settingsFormat = pkgs.formats.yaml {};
++++ b/nixos/tests/opentelemetry-collector.nix
+@@ -0,0 +1,76 @@
++import ./make-test-python.nix ({ pkgs, ...} : let
++  port = 4318;
 +in {
-+  options.services.opentelemetry-collector = {
-+    enable = mkEnableOption (lib.mdDoc "Opentelemetry Collector");
-+
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.opentelemetry-collector;
-+      defaultText = lib.literalExpression "pkgs.opentelemetry-collector";
-+      description = lib.mdDoc "The opentelemetry-collector package to use.";
-+    };
-+
-+    settings = mkOption {
-+      type = settingsFormat.type;
-+      default = {};
-+      description = lib.mdDoc ''
-+        Specify the configuration for Opentelemetry Collector in Nix.
-+
-+        See https://opentelemetry.io/docs/collector/configuration/ for available options.
-+      '';
-+    };
-+
-+    configFile = mkOption {
-+      type = types.nullOr types.path;
-+      default = null;
-+      description = lib.mdDoc ''
-+        Specify a path to a configuration file that Opentelemetry Collector should use.
-+      '';
-+    };
++  name = "opentelemetry-collector";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ tylerjl ];
 +  };
 +
-+  config = mkIf cfg.enable {
-+    assertions = [{
-+      assertion = (
-+        (cfg.settings == {}) != (cfg.configFile == null)
-+      );
-+      message  = ''
-+        Please specify a configuration for Opentelemetry Collector with either
-+        'services.opentelemetry-collector.settings' or
-+        'services.opentelemetry-collector.configFile'.
-+      '';
-+    }];
-+
-+    systemd.services.opentelemetry-collector = {
-+      description = "Opentelemetry Collector Service Daemon";
-+      wantedBy = [ "multi-user.target" ];
-+
-+      serviceConfig = let
-+        conf = if cfg.configFile == null
-+               then settingsFormat.generate "config.yaml" cfg.settings
-+               else cfg.configFile;
-+      in
-+      {
-+        ExecStart = "${getExe opentelemetry-collector} --config=file:${conf}";
-+        DynamicUser = true;
-+        Restart = "always";
-+        ProtectSystem = "full";
-+        DevicePolicy = "closed";
-+        NoNewPrivileges = true;
-+        WorkingDirectory = "/var/lib/opentelemetry-collector";
-+        StateDirectory = "opentelemetry-collector";
++  nodes.machine = { ... }: {
++    networking.firewall.allowedTCPPorts = [ port ];
++    services.opentelemetry-collector = {
++      enable = true;
++      settings = {
++        exporters.logging.verbosity = "detailed";
++        receivers.otlp.protocols.http = {};
++        service = {
++          pipelines.logs = {
++            receivers = [ "otlp" ];
++            exporters = [ "logging" ];
++          };
++        };
 +      };
 +    };
++    virtualisation.forwardPorts = [{
++      host.port = port;
++      guest.port = port;
++    }];
 +  };
-+}
-diff --git a/pkgs/tools/misc/opentelemetry-collector/default.nix b/pkgs/tools/misc/opentelemetry-collector/default.nix
-index e9448f84fd24..ce412ec844f1 100644
---- a/pkgs/tools/misc/opentelemetry-collector/default.nix
-+++ b/pkgs/tools/misc/opentelemetry-collector/default.nix
-@@ -48,5 +48,6 @@ buildGoModule rec {
-     '';
-     license = licenses.asl20;
-     maintainers = with maintainers; [ uri-canva jk ];
-+    mainProgram = "otelcorecol";
-   };
- }
++
++  extraPythonPackages = p: [
++    p.requests
++    p.types-requests
++  ];
++
++  # Send a log event through the OTLP pipeline and check for its
++  # presence in the collector logs.
++  testScript = /* python */ ''
++    import requests
++    import time
++
++    from uuid import uuid4
++
++    flag = str(uuid4())
++
++    machine.wait_for_unit("opentelemetry-collector.service")
++    machine.wait_for_open_port(${toString port})
++
++    event = {
++        "resourceLogs": [
++            {
++                "resource": {"attributes": []},
++                "scopeLogs": [
++                    {
++                        "logRecords": [
++                            {
++                                "timeUnixNano": str(time.time_ns()),
++                                "severityNumber": 9,
++                                "severityText": "Info",
++                                "name": "logTest",
++                                "body": {
++                                    "stringValue": flag
++                                },
++                                "attributes": []
++                            },
++                        ]
++                    }
++                ]
++            }
++        ]
++    }
++
++    response = requests.post("http://localhost:${toString port}/v1/logs", json=event)
++    assert response.status_code == 200
++    assert flag in machine.execute("journalctl -u opentelemetry-collector")[-1]
++  '';
++})
