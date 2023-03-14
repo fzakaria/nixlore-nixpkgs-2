@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] go-task: 3.21.0 -> 3.22.0
-Date: Tue, 14 Mar 2023 04:51:11 +0000
-Message-ID: <221115.patch.ee9bccda674c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] go-task: add changelog to meta
+Date: Tue, 14 Mar 2023 04:51:12 +0000
+Message-ID: <221115.patch.32cb1a48b68e@nixpkgs.nixlore.dev>
 In-Reply-To: <221115@nixpkgs.nixlore.dev>
 References: <221115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221115/commits/ee9bccda674c5d02ea3dc1baba611eae095e35b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221115/commits/32cb1a48b68e5b28aa32217cdad2646aacd9735e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/go-task/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/go-task/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/go-task/default.nix b/pkgs/development/tools/go-task/default.nix
-index e52c36cf3976..4635f1618d15 100644
+index 4635f1618d15..719743c076d1 100644
 --- a/pkgs/development/tools/go-task/default.nix
 +++ b/pkgs/development/tools/go-task/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "go-task";
--  version = "3.21.0";
-+  version = "3.22.0";
- 
+@@ -7,8 +7,8 @@ buildGoModule rec {
    src = fetchFromGitHub {
      owner = pname;
      repo = "task";
-     rev = "v${version}";
--    sha256 = "sha256-w46fCcUKMtmiFVSMSzgsegWBZUcTaMgOkhu9HnfYHf4=";
-+    sha256 = "sha256-SmO59VXuQZISDNJy2d6qhQv1QCxm0WodqPx2qHhCs80=";
+-    rev = "v${version}";
+-    sha256 = "sha256-SmO59VXuQZISDNJy2d6qhQv1QCxm0WodqPx2qHhCs80=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-SmO59VXuQZISDNJy2d6qhQv1QCxm0WodqPx2qHhCs80=";
    };
  
--  vendorHash = "sha256-YC2C0/ayl0Rp8brzLLcdLB98BmhH7sP7EzLVdOIGAvQ=";
-+  vendorHash = "sha256-TsFPpN/X5pO4KALbqsHCa6YxYtaXMVqB5ENaIEfTWRo=";
- 
-   doCheck = false;
- 
+   vendorHash = "sha256-TsFPpN/X5pO4KALbqsHCa6YxYtaXMVqB5ENaIEfTWRo=";
+@@ -32,6 +32,7 @@ buildGoModule rec {
+   meta = with lib; {
+     homepage = "https://taskfile.dev/";
+     description = "A task runner / simpler Make alternative written in Go";
++    changelog = "https://github.com/go-task/task/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ parasrah ];
+   };
