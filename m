@@ -1,91 +1,145 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] libreoffice-fresh: 7.4.2.3 -> 7.5.2.1
-Date: Tue, 14 Mar 2023 17:37:58 +0000
-Message-ID: <221192.patch.272f3d391441@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] libreoffice-still: 7.3.7.2 -> 7.4.6.2
+Date: Tue, 14 Mar 2023 17:37:59 +0000
+Message-ID: <221192.patch.c613b68e4ce0@nixpkgs.nixlore.dev>
 In-Reply-To: <221192@nixpkgs.nixlore.dev>
 References: <221192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221192/commits/272f3d39144149a7adc62873ed21f09da9c8f2e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221192/commits/c613b68e4ce0ce94393e0b1886123348665d8961
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../office/libreoffice/src-fresh/download.nix | 261 ++++++++----------
- .../office/libreoffice/src-fresh/primary.nix  |  14 +-
- 2 files changed, 120 insertions(+), 155 deletions(-)
+ .../office/libreoffice/default.nix            |   5 +-
+ .../office/libreoffice/src-still/download.nix | 247 ++++++++----------
+ .../office/libreoffice/src-still/primary.nix  |  14 +-
+ 3 files changed, 122 insertions(+), 144 deletions(-)
 
-diff --git a/pkgs/applications/office/libreoffice/src-fresh/download.nix b/pkgs/applications/office/libreoffice/src-fresh/download.nix
-index c3393424f05a..c46367428ef1 100644
---- a/pkgs/applications/office/libreoffice/src-fresh/download.nix
-+++ b/pkgs/applications/office/libreoffice/src-fresh/download.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index a8a6fb8bf963..67cbbdbce2f8 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -216,9 +216,6 @@ in
+     tar -xf ${srcs.translations}
+   '';
+ 
+-  patches = optionals (variant == "still") [ ./skip-failed-test-with-icu70.patch ./gpgme-1.18.patch ]
+-  ;
+-
+   ### QT/KDE
+   #
+   # configure.ac assumes that the first directory that contains headers and
+@@ -449,6 +446,8 @@ in
+     "--without-system-libstaroffice"
+     "--without-system-libepubgen"
+     "--without-system-libqxp"
++    "--without-system-dragonbox"
++    "--without-system-libfixmath"
+     "--with-system-mdds"
+     # https://github.com/NixOS/nixpkgs/commit/5c5362427a3fa9aefccfca9e531492a8735d4e6f
+     "--without-system-orcus"
+diff --git a/pkgs/applications/office/libreoffice/src-still/download.nix b/pkgs/applications/office/libreoffice/src-still/download.nix
+index 940a64854923..45c3d3494989 100644
+--- a/pkgs/applications/office/libreoffice/src-still/download.nix
++++ b/pkgs/applications/office/libreoffice/src-still/download.nix
+@@ -7,32 +7,18 @@
      md5name = "e763a9dc21c3d2667402d66e202e3f8ef4db51b34b79ef41f56cacb86dcd6eed-libabw-0.1.3.tar.xz";
    }
    {
--    name = "boost_1_79_0.tar.xz";
--    url = "https://dev-www.libreoffice.org/src/boost_1_79_0.tar.xz";
--    sha256 = "2058aa88758a0e1aaac1759b3c4bad2526f899c6ecc6eeea79aa5e8fd3ea95dc";
-+    name = "boost_1_80_0.tar.xz";
-+    url = "https://dev-www.libreoffice.org/src/boost_1_80_0.tar.xz";
-+    sha256 = "322e567e98c466c0aa0e380ed8c647552fe4af48998648428f1b5f0c8eff4666";
+-    name = "apr-1.5.2.tar.gz";
+-    url = "https://dev-www.libreoffice.org/src/apr-1.5.2.tar.gz";
+-    sha256 = "1af06e1720a58851d90694a984af18355b65bb0d047be03ec7d659c746d6dbdb";
++    name = "boost_1_79_0.tar.xz";
++    url = "https://dev-www.libreoffice.org/src/boost_1_79_0.tar.xz";
++    sha256 = "2058aa88758a0e1aaac1759b3c4bad2526f899c6ecc6eeea79aa5e8fd3ea95dc";
      md5 = "";
--    md5name = "2058aa88758a0e1aaac1759b3c4bad2526f899c6ecc6eeea79aa5e8fd3ea95dc-boost_1_79_0.tar.xz";
-+    md5name = "322e567e98c466c0aa0e380ed8c647552fe4af48998648428f1b5f0c8eff4666-boost_1_80_0.tar.xz";
+-    md5name = "1af06e1720a58851d90694a984af18355b65bb0d047be03ec7d659c746d6dbdb-apr-1.5.2.tar.gz";
++    md5name = "2058aa88758a0e1aaac1759b3c4bad2526f899c6ecc6eeea79aa5e8fd3ea95dc-boost_1_79_0.tar.xz";
    }
    {
-     name = "box2d-2.4.1.tar.gz";
-@@ -63,11 +63,11 @@
+-    name = "apr-util-1.5.4.tar.gz";
+-    url = "https://dev-www.libreoffice.org/src/apr-util-1.5.4.tar.gz";
+-    sha256 = "976a12a59bc286d634a21d7be0841cc74289ea9077aa1af46be19d1a6e844c19";
++    name = "box2d-2.4.1.tar.gz";
++    url = "https://dev-www.libreoffice.org/src/box2d-2.4.1.tar.gz";
++    sha256 = "d6b4650ff897ee1ead27cf77a5933ea197cbeef6705638dd181adc2e816b23c2";
+     md5 = "";
+-    md5name = "976a12a59bc286d634a21d7be0841cc74289ea9077aa1af46be19d1a6e844c19-apr-util-1.5.4.tar.gz";
+-  }
+-  {
+-    name = "boost_1_77_0.tar.xz";
+-    url = "https://dev-www.libreoffice.org/src/boost_1_77_0.tar.xz";
+-    sha256 = "9b334d6c6d7af5a0687280788cd84444398b8e0b472cd88e52bbc3c3ef11d98e";
+-    md5 = "";
+-    md5name = "9b334d6c6d7af5a0687280788cd84444398b8e0b472cd88e52bbc3c3ef11d98e-boost_1_77_0.tar.xz";
+-  }
+-  {
+-    name = "box2d-2.3.1.tar.gz";
+-    url = "https://dev-www.libreoffice.org/src/box2d-2.3.1.tar.gz";
+-    sha256 = "58ffc8475a8650aadc351345aef696937747b40501ab78d72c197c5ff5b3035c";
+-    md5 = "";
+-    md5name = "58ffc8475a8650aadc351345aef696937747b40501ab78d72c197c5ff5b3035c-box2d-2.3.1.tar.gz";
++    md5name = "d6b4650ff897ee1ead27cf77a5933ea197cbeef6705638dd181adc2e816b23c2-box2d-2.4.1.tar.gz";
+   }
+   {
+     name = "breakpad-b324760c7f53667af128a6b77b790323da04fcb9.tar.xz";
+@@ -56,11 +42,11 @@
+     md5name = "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269-bzip2-1.0.8.tar.gz";
+   }
+   {
+-    name = "cairo-1.17.4.tar.xz";
+-    url = "https://dev-www.libreoffice.org/src/cairo-1.17.4.tar.xz";
+-    sha256 = "74b24c1ed436bbe87499179a3b27c43f4143b8676d8ad237a6fa787401959705";
++    name = "cairo-1.17.6.tar.xz";
++    url = "https://dev-www.libreoffice.org/src/cairo-1.17.6.tar.xz";
++    sha256 = "4eebc4c2bad0402bc3f501db184417094657d111fb6c06f076a82ea191fe1faf";
+     md5 = "";
+-    md5name = "74b24c1ed436bbe87499179a3b27c43f4143b8676d8ad237a6fa787401959705-cairo-1.17.4.tar.xz";
++    md5name = "4eebc4c2bad0402bc3f501db184417094657d111fb6c06f076a82ea191fe1faf-cairo-1.17.6.tar.xz";
+   }
+   {
+     name = "libcdr-0.1.7.tar.xz";
+@@ -76,6 +62,13 @@
+     md5 = "48d647fbd8ef8889e5a7f422c1bfda94";
      md5name = "48d647fbd8ef8889e5a7f422c1bfda94-clucene-core-2.3.3.4.tar.gz";
    }
-   {
--    name = "dragonbox-1.1.0.tar.gz";
--    url = "https://dev-www.libreoffice.org/src/dragonbox-1.1.0.tar.gz";
--    sha256 = "293247ccba995ec47ae3abb52c3e83904a7d71efb7093d4c0d2c6367c1cc1e20";
++  {
 +    name = "dragonbox-1.1.3.tar.gz";
 +    url = "https://dev-www.libreoffice.org/src/dragonbox-1.1.3.tar.gz";
 +    sha256 = "09d63b05e9c594ec423778ab59b7a5aa1d76fdd71d25c7048b0258c4ec9c3384";
-     md5 = "";
--    md5name = "293247ccba995ec47ae3abb52c3e83904a7d71efb7093d4c0d2c6367c1cc1e20-dragonbox-1.1.0.tar.gz";
++    md5 = "";
 +    md5name = "09d63b05e9c594ec423778ab59b7a5aa1d76fdd71d25c7048b0258c4ec9c3384-dragonbox-1.1.3.tar.gz";
-   }
++  }
    {
      name = "dtoa-20180411.tgz";
-@@ -98,11 +98,11 @@
+     url = "https://dev-www.libreoffice.org/src/dtoa-20180411.tgz";
+@@ -105,18 +98,11 @@
      md5name = "89c5c6665337f56fd2db36bc3805a5619709d51fb136e51937072f63fcc717a7-cppunit-1.15.1.tar.gz";
    }
    {
--    name = "curl-7.85.0.tar.xz";
--    url = "https://dev-www.libreoffice.org/src/curl-7.85.0.tar.xz";
--    sha256 = "88b54a6d4b9a48cb4d873c7056dcba997ddd5b7be5a2d537a4acb55c20b04be6";
+-    name = "converttexttonumber-1-5-0.oxt";
+-    url = "https://dev-www.libreoffice.org/src/1f467e5bb703f12cbbb09d5cf67ecf4a-converttexttonumber-1-5-0.oxt";
+-    sha256 = "71b238efd2734be9800af07566daea8d6685aeed28db5eb5fa0e6453f4d85de3";
+-    md5 = "1f467e5bb703f12cbbb09d5cf67ecf4a";
+-    md5name = "1f467e5bb703f12cbbb09d5cf67ecf4a-converttexttonumber-1-5-0.oxt";
+-  }
+-  {
+-    name = "curl-7.86.0.tar.xz";
+-    url = "https://dev-www.libreoffice.org/src/curl-7.86.0.tar.xz";
+-    sha256 = "2d61116e5f485581f6d59865377df4463f2e788677ac43222b496d4e49fb627b";
 +    name = "curl-7.88.1.tar.xz";
 +    url = "https://dev-www.libreoffice.org/src/curl-7.88.1.tar.xz";
 +    sha256 = "1dae31b2a7c1fe269de99c0c31bb488346aab3459b5ffca909d6938249ae415f";
      md5 = "";
--    md5name = "88b54a6d4b9a48cb4d873c7056dcba997ddd5b7be5a2d537a4acb55c20b04be6-curl-7.85.0.tar.xz";
+-    md5name = "2d61116e5f485581f6d59865377df4463f2e788677ac43222b496d4e49fb627b-curl-7.86.0.tar.xz";
 +    md5name = "1dae31b2a7c1fe269de99c0c31bb488346aab3459b5ffca909d6938249ae415f-curl-7.88.1.tar.xz";
    }
    {
      name = "libe-book-0.1.3.tar.xz";
-@@ -112,11 +112,11 @@
-     md5name = "7e8d8ff34f27831aca3bc6f9cc532c2f90d2057c778963b884ff3d1e34dfe1f9-libe-book-0.1.3.tar.xz";
-   }
-   {
--    name = "libepoxy-1.5.9.tar.xz";
--    url = "https://dev-www.libreoffice.org/src/libepoxy-1.5.9.tar.xz";
--    sha256 = "d168a19a6edfdd9977fef1308ccf516079856a4275cf876de688fb7927e365e4";
-+    name = "libepoxy-1.5.10.tar.gz";
-+    url = "https://dev-www.libreoffice.org/src/libepoxy-1.5.10.tar.gz";
-+    sha256 = "a7ced37f4102b745ac86d6a70a9da399cc139ff168ba6b8002b4d8d43c900c15";
-     md5 = "";
--    md5name = "d168a19a6edfdd9977fef1308ccf516079856a4275cf876de688fb7927e365e4-libepoxy-1.5.9.tar.xz";
-+    md5name = "a7ced37f4102b745ac86d6a70a9da399cc139ff168ba6b8002b4d8d43c900c15-libepoxy-1.5.10.tar.gz";
-   }
-   {
-     name = "epm-3.7.tar.gz";
-@@ -140,11 +140,11 @@
+@@ -154,11 +140,11 @@
      md5name = "b430435a6e8487888b761dc848b7981626eb814884963ffe25eb26a139301e9a-libetonyek-0.1.10.tar.xz";
    }
    {
@@ -101,81 +155,23 @@ index c3393424f05a..c46367428ef1 100644
    }
    {
      name = "Firebird-3.0.7.33374-0.tar.bz2";
-@@ -209,13 +209,6 @@
-     md5 = "e7a384790b13c29113e22e596ade9687";
-     md5name = "e7a384790b13c29113e22e596ade9687-LinLibertineG-20120116.zip";
-   }
--  {
--    name = "source-code-pro-2.030R-ro-1.050R-it.tar.gz";
--    url = "https://dev-www.libreoffice.org/src/907d6e99f241876695c19ff3db0b8923-source-code-pro-2.030R-ro-1.050R-it.tar.gz";
--    sha256 = "09466dce87653333f189acd8358c60c6736dcd95f042dee0b644bdcf65b6ae2f";
--    md5 = "907d6e99f241876695c19ff3db0b8923";
--    md5name = "907d6e99f241876695c19ff3db0b8923-source-code-pro-2.030R-ro-1.050R-it.tar.gz";
--  }
-   {
-     name = "source-sans-pro-2.010R-ro-1.065R-it.tar.gz";
-     url = "https://dev-www.libreoffice.org/src/edc4d741888bc0d38e32dbaa17149596-source-sans-pro-2.010R-ro-1.065R-it.tar.gz";
-@@ -223,20 +216,6 @@
-     md5 = "edc4d741888bc0d38e32dbaa17149596";
-     md5name = "edc4d741888bc0d38e32dbaa17149596-source-sans-pro-2.010R-ro-1.065R-it.tar.gz";
-   }
--  {
--    name = "source-serif-pro-3.000R.tar.gz";
--    url = "https://dev-www.libreoffice.org/src/source-serif-pro-3.000R.tar.gz";
--    sha256 = "826a2b784d5cdb4c2bbc7830eb62871528360a61a52689c102a101623f1928e3";
--    md5 = "";
--    md5name = "826a2b784d5cdb4c2bbc7830eb62871528360a61a52689c102a101623f1928e3-source-serif-pro-3.000R.tar.gz";
--  }
--  {
--    name = "EmojiOneColor-SVGinOT-1.3.tar.gz";
--    url = "https://dev-www.libreoffice.org/src/EmojiOneColor-SVGinOT-1.3.tar.gz";
--    sha256 = "d1a08f7c10589f22740231017694af0a7a270760c8dec33d8d1c038e2be0a0c7";
--    md5 = "";
--    md5name = "d1a08f7c10589f22740231017694af0a7a270760c8dec33d8d1c038e2be0a0c7-EmojiOneColor-SVGinOT-1.3.tar.gz";
--  }
-   {
-     name = "noto-fonts-20171024.tar.gz";
-     url = "https://dev-www.libreoffice.org/src/noto-fonts-20171024.tar.gz";
-@@ -266,18 +245,11 @@
-     md5name = "b98b67602a2c8880a1770f0b9e37c190f29a7e2ade5616784f0b89fbdb75bf52-alef-1.001.tar.gz";
-   }
-   {
--    name = "Amiri-0.117.zip";
--    url = "https://dev-www.libreoffice.org/src/Amiri-0.117.zip";
--    sha256 = "9c4e768893e0023a0ad6f488d5c84bd5add6565d3dcadb838ba5b20e75fcc9a7";
--    md5 = "";
--    md5name = "9c4e768893e0023a0ad6f488d5c84bd5add6565d3dcadb838ba5b20e75fcc9a7-Amiri-0.117.zip";
--  }
--  {
--    name = "ttf-kacst_2.01+mry.tar.gz";
--    url = "https://dev-www.libreoffice.org/src/ttf-kacst_2.01+mry.tar.gz";
--    sha256 = "dca00f5e655f2f217a766faa73a81f542c5c204aa3a47017c3c2be0b31d00a56";
-+    name = "Amiri-1.000.zip";
-+    url = "https://dev-www.libreoffice.org/src/Amiri-1.000.zip";
-+    sha256 = "926fe1bd7dfde8e55178281f645258bfced6420c951c6f2fd532fd21691bca30";
-     md5 = "";
--    md5name = "dca00f5e655f2f217a766faa73a81f542c5c204aa3a47017c3c2be0b31d00a56-ttf-kacst_2.01+mry.tar.gz";
-+    md5name = "926fe1bd7dfde8e55178281f645258bfced6420c951c6f2fd532fd21691bca30-Amiri-1.000.zip";
-   }
-   {
-     name = "ReemKufi-1.2.zip";
-@@ -301,11 +273,11 @@
+@@ -315,11 +301,11 @@
      md5name = "0e422d1564a6dbf22a9af598535425271e583514c0f7ba7d9091676420de34ac-libfreehand-0.1.2.tar.xz";
    }
    {
--    name = "freetype-2.11.1.tar.xz";
--    url = "https://dev-www.libreoffice.org/src/freetype-2.11.1.tar.xz";
--    sha256 = "3333ae7cfda88429c97a7ae63b7d01ab398076c3b67182e960e5684050f2c5c8";
+-    name = "freetype-2.11.0.tar.xz";
+-    url = "https://dev-www.libreoffice.org/src/freetype-2.11.0.tar.xz";
+-    sha256 = "8bee39bd3968c4804b70614a0a3ad597299ad0e824bc8aad5ce8aaf48067bde7";
 +    name = "freetype-2.12.0.tar.xz";
 +    url = "https://dev-www.libreoffice.org/src/freetype-2.12.0.tar.xz";
 +    sha256 = "ef5c336aacc1a079ff9262d6308d6c2a066dd4d2a905301c4adda9b354399033";
      md5 = "";
--    md5name = "3333ae7cfda88429c97a7ae63b7d01ab398076c3b67182e960e5684050f2c5c8-freetype-2.11.1.tar.xz";
+-    md5name = "8bee39bd3968c4804b70614a0a3ad597299ad0e824bc8aad5ce8aaf48067bde7-freetype-2.11.0.tar.xz";
 +    md5name = "ef5c336aacc1a079ff9262d6308d6c2a066dd4d2a905301c4adda9b354399033-freetype-2.12.0.tar.xz";
    }
    {
      name = "glm-0.9.9.8.zip";
-@@ -315,11 +287,11 @@
+@@ -329,11 +315,11 @@
      md5name = "6bba5f032bed47c73ad9397f2313b9acbfb56253d0d0576b5873d3dcb25e99ad-glm-0.9.9.8.zip";
    }
    {
@@ -191,82 +187,84 @@ index c3393424f05a..c46367428ef1 100644
    }
    {
      name = "graphite2-minimal-1.3.14.tgz";
-@@ -329,11 +301,11 @@
+@@ -343,11 +329,11 @@
      md5name = "b8e892d8627c41888ff121e921455b9e2d26836978f2359173d19825da62b8fc-graphite2-minimal-1.3.14.tgz";
    }
    {
--    name = "harfbuzz-4.3.0.tar.xz";
--    url = "https://dev-www.libreoffice.org/src/harfbuzz-4.3.0.tar.xz";
--    sha256 = "a49628f4c4c8e6d8df95ef44935a93446cf2e46366915b0e3ca30df21fffb530";
-+    name = "harfbuzz-5.2.0.tar.xz";
-+    url = "https://dev-www.libreoffice.org/src/harfbuzz-5.2.0.tar.xz";
-+    sha256 = "735a94917b47936575acb4d4fa7e7986522f8a89527e4635721474dee2bc942c";
+-    name = "harfbuzz-2.8.2.tar.xz";
+-    url = "https://dev-www.libreoffice.org/src/harfbuzz-2.8.2.tar.xz";
+-    sha256 = "d58461395ce28b9dc03903254374dd70c38c8c28c5046db123c08f7ab9417be7";
++    name = "harfbuzz-4.3.0.tar.xz";
++    url = "https://dev-www.libreoffice.org/src/harfbuzz-4.3.0.tar.xz";
++    sha256 = "a49628f4c4c8e6d8df95ef44935a93446cf2e46366915b0e3ca30df21fffb530";
      md5 = "";
--    md5name = "a49628f4c4c8e6d8df95ef44935a93446cf2e46366915b0e3ca30df21fffb530-harfbuzz-4.3.0.tar.xz";
-+    md5name = "735a94917b47936575acb4d4fa7e7986522f8a89527e4635721474dee2bc942c-harfbuzz-5.2.0.tar.xz";
+-    md5name = "d58461395ce28b9dc03903254374dd70c38c8c28c5046db123c08f7ab9417be7-harfbuzz-2.8.2.tar.xz";
++    md5name = "a49628f4c4c8e6d8df95ef44935a93446cf2e46366915b0e3ca30df21fffb530-harfbuzz-4.3.0.tar.xz";
    }
    {
      name = "hsqldb_1_8_0.zip";
-@@ -343,11 +315,11 @@
-     md5name = "17410483b5b5f267aa18b7e00b65e6e0-hsqldb_1_8_0.zip";
-   }
-   {
--    name = "hunspell-1.7.0.tar.gz";
--    url = "https://dev-www.libreoffice.org/src/hunspell-1.7.0.tar.gz";
--    sha256 = "57be4e03ae9dd62c3471f667a0d81a14513e314d4d92081292b90435944ff951";
-+    name = "hunspell-1.7.2.tar.gz";
-+    url = "https://dev-www.libreoffice.org/src/hunspell-1.7.2.tar.gz";
-+    sha256 = "11ddfa39afe28c28539fe65fc4f1592d410c1e9b6dd7d8a91ca25d85e9ec65b8";
-     md5 = "";
--    md5name = "57be4e03ae9dd62c3471f667a0d81a14513e314d4d92081292b90435944ff951-hunspell-1.7.0.tar.gz";
-+    md5name = "11ddfa39afe28c28539fe65fc4f1592d410c1e9b6dd7d8a91ca25d85e9ec65b8-hunspell-1.7.2.tar.gz";
-   }
-   {
-     name = "hyphen-2.8.8.tar.gz";
-@@ -357,18 +329,18 @@
+@@ -371,18 +357,18 @@
      md5name = "5ade6ae2a99bc1e9e57031ca88d36dad-hyphen-2.8.8.tar.gz";
    }
    {
--    name = "icu4c-71_1-src.tgz";
--    url = "https://dev-www.libreoffice.org/src/icu4c-71_1-src.tgz";
--    sha256 = "67a7e6e51f61faf1306b6935333e13b2c48abd8da6d2f46ce6adca24b1e21ebf";
-+    name = "icu4c-72_1-src.tgz";
-+    url = "https://dev-www.libreoffice.org/src/icu4c-72_1-src.tgz";
-+    sha256 = "a2d2d38217092a7ed56635e34467f92f976b370e20182ad325edea6681a71d68";
+-    name = "icu4c-70_1-src.tgz";
+-    url = "https://dev-www.libreoffice.org/src/icu4c-70_1-src.tgz";
+-    sha256 = "8d205428c17bf13bb535300669ed28b338a157b1c01ae66d31d0d3e2d47c3fd5";
++    name = "icu4c-71_1-src.tgz";
++    url = "https://dev-www.libreoffice.org/src/icu4c-71_1-src.tgz";
++    sha256 = "67a7e6e51f61faf1306b6935333e13b2c48abd8da6d2f46ce6adca24b1e21ebf";
      md5 = "";
--    md5name = "67a7e6e51f61faf1306b6935333e13b2c48abd8da6d2f46ce6adca24b1e21ebf-icu4c-71_1-src.tgz";
-+    md5name = "a2d2d38217092a7ed56635e34467f92f976b370e20182ad325edea6681a71d68-icu4c-72_1-src.tgz";
+-    md5name = "8d205428c17bf13bb535300669ed28b338a157b1c01ae66d31d0d3e2d47c3fd5-icu4c-70_1-src.tgz";
++    md5name = "67a7e6e51f61faf1306b6935333e13b2c48abd8da6d2f46ce6adca24b1e21ebf-icu4c-71_1-src.tgz";
    }
    {
--    name = "icu4c-71_1-data.zip";
--    url = "https://dev-www.libreoffice.org/src/icu4c-71_1-data.zip";
--    sha256 = "e3882b4fece6e5e039f22c3189b7ba224180fd26fdbfa9db284617455b93e804";
-+    name = "icu4c-72_1-data.zip";
-+    url = "https://dev-www.libreoffice.org/src/icu4c-72_1-data.zip";
-+    sha256 = "ee19f876507d6c23d9e0a2b631096f6b0eaa6fa61728c33a89efdb55e3385dea";
+-    name = "icu4c-70_1-data.zip";
+-    url = "https://dev-www.libreoffice.org/src/icu4c-70_1-data.zip";
+-    sha256 = "c72723ddba3300ffb231d6b09e2a728ea6e89de10ed5927f74bacbd77042336e";
++    name = "icu4c-71_1-data.zip";
++    url = "https://dev-www.libreoffice.org/src/icu4c-71_1-data.zip";
++    sha256 = "e3882b4fece6e5e039f22c3189b7ba224180fd26fdbfa9db284617455b93e804";
      md5 = "";
--    md5name = "e3882b4fece6e5e039f22c3189b7ba224180fd26fdbfa9db284617455b93e804-icu4c-71_1-data.zip";
-+    md5name = "ee19f876507d6c23d9e0a2b631096f6b0eaa6fa61728c33a89efdb55e3385dea-icu4c-72_1-data.zip";
+-    md5name = "c72723ddba3300ffb231d6b09e2a728ea6e89de10ed5927f74bacbd77042336e-icu4c-70_1-data.zip";
++    md5name = "e3882b4fece6e5e039f22c3189b7ba224180fd26fdbfa9db284617455b93e804-icu4c-71_1-data.zip";
    }
    {
      name = "flow-engine-0.9.4.zip";
-@@ -448,11 +420,11 @@
+@@ -462,25 +448,18 @@
      md5name = "39bb3fcea1514f1369fcfc87542390fd-sacjava-1.3.zip";
    }
    {
--    name = "libjpeg-turbo-2.1.2.tar.gz";
--    url = "https://dev-www.libreoffice.org/src/libjpeg-turbo-2.1.2.tar.gz";
--    sha256 = "09b96cb8cbff9ea556a9c2d173485fd19488844d55276ed4f42240e1e2073ce5";
-+    name = "libjpeg-turbo-2.1.5.tar.gz";
-+    url = "https://dev-www.libreoffice.org/src/libjpeg-turbo-2.1.5.tar.gz";
-+    sha256 = "bc12bc9dce55300c6bf4342bc233bcc26bd38bf289eedf147360d731c668ddaf";
+-    name = "libjpeg-turbo-2.1.1.tar.gz";
+-    url = "https://dev-www.libreoffice.org/src/libjpeg-turbo-2.1.1.tar.gz";
+-    sha256 = "20e9cd3e5f517950dfb7a300ad344543d88719c254407ffb5ad88d891bf701c4";
++    name = "libjpeg-turbo-2.1.2.tar.gz";
++    url = "https://dev-www.libreoffice.org/src/libjpeg-turbo-2.1.2.tar.gz";
++    sha256 = "09b96cb8cbff9ea556a9c2d173485fd19488844d55276ed4f42240e1e2073ce5";
      md5 = "";
--    md5name = "09b96cb8cbff9ea556a9c2d173485fd19488844d55276ed4f42240e1e2073ce5-libjpeg-turbo-2.1.2.tar.gz";
-+    md5name = "bc12bc9dce55300c6bf4342bc233bcc26bd38bf289eedf147360d731c668ddaf-libjpeg-turbo-2.1.5.tar.gz";
+-    md5name = "20e9cd3e5f517950dfb7a300ad344543d88719c254407ffb5ad88d891bf701c4-libjpeg-turbo-2.1.1.tar.gz";
++    md5name = "09b96cb8cbff9ea556a9c2d173485fd19488844d55276ed4f42240e1e2073ce5-libjpeg-turbo-2.1.2.tar.gz";
    }
    {
-     name = "language-subtag-registry-2022-08-08.tar.bz2";
-@@ -518,11 +490,11 @@
+-    name = "language-subtag-registry-2021-12-29.tar.bz2";
+-    url = "https://dev-www.libreoffice.org/src/language-subtag-registry-2021-12-29.tar.bz2";
+-    sha256 = "d9dcf20be5ad4856daef023087421bedc1477f9b4247fc8ea53bb32e07c97837";
++    name = "language-subtag-registry-2022-08-08.tar.bz2";
++    url = "https://dev-www.libreoffice.org/src/language-subtag-registry-2022-08-08.tar.bz2";
++    sha256 = "e2d9224e0e50fc8ad12a3cf47396bbcadf45b2515839d4770432653a88972c00";
+     md5 = "";
+-    md5name = "d9dcf20be5ad4856daef023087421bedc1477f9b4247fc8ea53bb32e07c97837-language-subtag-registry-2021-12-29.tar.bz2";
+-  }
+-  {
+-    name = "JLanguageTool-1.7.0.tar.bz2";
+-    url = "https://dev-www.libreoffice.org/src/b63e6340a02ff1cacfeadb2c42286161-JLanguageTool-1.7.0.tar.bz2";
+-    sha256 = "48c87e41636783bba438b65fd895821e369ed139e1465fac654323ad93c5a82d";
+-    md5 = "b63e6340a02ff1cacfeadb2c42286161";
+-    md5name = "b63e6340a02ff1cacfeadb2c42286161-JLanguageTool-1.7.0.tar.bz2";
++    md5name = "e2d9224e0e50fc8ad12a3cf47396bbcadf45b2515839d4770432653a88972c00-language-subtag-registry-2022-08-08.tar.bz2";
+   }
+   {
+     name = "lcms2-2.12.tar.gz";
+@@ -539,11 +518,11 @@
      md5name = "1f12a20a02ec3a8d22e54dedb8b683a43c9c160bda1ba337bf1060607ae733bd-liblangtag-0.6.3.tar.bz2";
    }
    {
@@ -282,49 +280,40 @@ index c3393424f05a..c46367428ef1 100644
    }
    {
      name = "ltm-1.0.zip";
-@@ -539,18 +511,18 @@
-     md5name = "7bf5a8a28cc69bcfa8cb214f2c3095703c6b73ac5fba4d5480c205331d9494df-libwebp-1.2.4.tar.gz";
+@@ -553,11 +532,18 @@
+     md5name = "083daa92d8ee6f4af96a6143b12d7fc8fe1a547e14f862304f7281f8f7347483-ltm-1.0.zip";
    }
    {
--    name = "xmlsec1-1.2.34.tar.gz";
--    url = "https://dev-www.libreoffice.org/src/xmlsec1-1.2.34.tar.gz";
--    sha256 = "52ced4943f35bd7d0818a38298c1528ca4ac8a54440fd71134a07d2d1370a262";
-+    name = "xmlsec1-1.2.37.tar.gz";
-+    url = "https://dev-www.libreoffice.org/src/xmlsec1-1.2.37.tar.gz";
-+    sha256 = "5f8dfbcb6d1e56bddd0b5ec2e00a3d0ca5342a9f57c24dffde5c796b2be2871c";
+-    name = "xmlsec1-1.2.33.tar.gz";
+-    url = "https://dev-www.libreoffice.org/src/xmlsec1-1.2.33.tar.gz";
+-    sha256 = "26041d35a20a245ed5a2fb9ee075f10825664d274220cb5190340fa87a4d0931";
++    name = "libwebp-1.2.4.tar.gz";
++    url = "https://dev-www.libreoffice.org/src/libwebp-1.2.4.tar.gz";
++    sha256 = "7bf5a8a28cc69bcfa8cb214f2c3095703c6b73ac5fba4d5480c205331d9494df";
      md5 = "";
--    md5name = "52ced4943f35bd7d0818a38298c1528ca4ac8a54440fd71134a07d2d1370a262-xmlsec1-1.2.34.tar.gz";
-+    md5name = "5f8dfbcb6d1e56bddd0b5ec2e00a3d0ca5342a9f57c24dffde5c796b2be2871c-xmlsec1-1.2.37.tar.gz";
-   }
-   {
--    name = "libxml2-2.10.2.tar.xz";
--    url = "https://dev-www.libreoffice.org/src/libxml2-2.10.2.tar.xz";
--    sha256 = "d240abe6da9c65cb1900dd9bf3a3501ccf88b3c2a1cb98317d03f272dda5b265";
-+    name = "libxml2-2.10.3.tar.xz";
-+    url = "https://dev-www.libreoffice.org/src/libxml2-2.10.3.tar.xz";
-+    sha256 = "5d2cc3d78bec3dbe212a9d7fa629ada25a7da928af432c93060ff5c17ee28a9c";
-     md5 = "";
--    md5name = "d240abe6da9c65cb1900dd9bf3a3501ccf88b3c2a1cb98317d03f272dda5b265-libxml2-2.10.2.tar.xz";
-+    md5name = "5d2cc3d78bec3dbe212a9d7fa629ada25a7da928af432c93060ff5c17ee28a9c-libxml2-2.10.3.tar.xz";
-   }
-   {
-     name = "libxslt-1.1.35.tar.xz";
-@@ -609,18 +581,18 @@
-     md5name = "e8750123a78d61b943cef78b7736c8a7f20bb0a649aa112402124fba794fc21c-libmwaw-0.3.21.tar.xz";
-   }
-   {
--    name = "mythes-1.2.4.tar.gz";
--    url = "https://dev-www.libreoffice.org/src/a8c2c5b8f09e7ede322d5c602ff6a4b6-mythes-1.2.4.tar.gz";
--    sha256 = "1e81f395d8c851c3e4e75b568e20fa2fa549354e75ab397f9de4b0e0790a305f";
--    md5 = "a8c2c5b8f09e7ede322d5c602ff6a4b6";
--    md5name = "a8c2c5b8f09e7ede322d5c602ff6a4b6-mythes-1.2.4.tar.gz";
-+    name = "mythes-1.2.5.tar.xz";
-+    url = "https://dev-www.libreoffice.org/src/mythes-1.2.5.tar.xz";
-+    sha256 = "19279f70707bbe5ffa619f2dc319f888cec0c4a8d339dc0a21330517bd6f521d";
+-    md5name = "26041d35a20a245ed5a2fb9ee075f10825664d274220cb5190340fa87a4d0931-xmlsec1-1.2.33.tar.gz";
++    md5name = "7bf5a8a28cc69bcfa8cb214f2c3095703c6b73ac5fba4d5480c205331d9494df-libwebp-1.2.4.tar.gz";
++  }
++  {
++    name = "xmlsec1-1.2.34.tar.gz";
++    url = "https://dev-www.libreoffice.org/src/xmlsec1-1.2.34.tar.gz";
++    sha256 = "52ced4943f35bd7d0818a38298c1528ca4ac8a54440fd71134a07d2d1370a262";
 +    md5 = "";
-+    md5name = "19279f70707bbe5ffa619f2dc319f888cec0c4a8d339dc0a21330517bd6f521d-mythes-1.2.5.tar.xz";
++    md5name = "52ced4943f35bd7d0818a38298c1528ca4ac8a54440fd71134a07d2d1370a262-xmlsec1-1.2.34.tar.gz";
    }
    {
+     name = "libxml2-2.10.3.tar.xz";
+@@ -630,18 +616,11 @@
+     md5name = "a8c2c5b8f09e7ede322d5c602ff6a4b6-mythes-1.2.4.tar.gz";
+   }
+   {
+-    name = "neon-0.31.2.tar.gz";
+-    url = "https://dev-www.libreoffice.org/src/neon-0.31.2.tar.gz";
+-    sha256 = "cf1ee3ac27a215814a9c80803fcee4f0ede8466ebead40267a9bd115e16a8678";
+-    md5 = "";
+-    md5name = "cf1ee3ac27a215814a9c80803fcee4f0ede8466ebead40267a9bd115e16a8678-neon-0.31.2.tar.gz";
+-  }
+-  {
 -    name = "nss-3.83-with-nspr-4.34.1.tar.gz";
 -    url = "https://dev-www.libreoffice.org/src/nss-3.83-with-nspr-4.34.1.tar.gz";
 -    sha256 = "b1e1198fa7ee4e0fe4fa6937245c94820fd3c3c6897779493858af1bf6310b30";
@@ -337,35 +326,35 @@ index c3393424f05a..c46367428ef1 100644
    }
    {
      name = "libodfgen-0.1.8.tar.xz";
-@@ -651,11 +623,11 @@
+@@ -672,11 +651,11 @@
      md5name = "99f37d6747d88206c470067eda624d5e48c1011e943ec0ab217bae8712e22f34-openldap-2.4.59.tgz";
    }
    {
 -    name = "openssl-1.1.1q.tar.gz";
 -    url = "https://dev-www.libreoffice.org/src/openssl-1.1.1q.tar.gz";
 -    sha256 = "d7939ce614029cdff0b6c20f0e2e5703158a489a72b2507b8bd51bf8c8fd10ca";
-+    name = "openssl-3.0.8.tar.gz";
-+    url = "https://dev-www.libreoffice.org/src/openssl-3.0.8.tar.gz";
-+    sha256 = "6c13d2bf38fdf31eac3ce2a347073673f5d63263398f1f69d0df4a41253e4b3e";
++    name = "openssl-1.1.1t.tar.gz";
++    url = "https://dev-www.libreoffice.org/src/openssl-1.1.1t.tar.gz";
++    sha256 = "8dee9b24bdb1dcbf0c3d1e9b02fb8f6bf22165e807f45adeb7c9677536859d3b";
      md5 = "";
 -    md5name = "d7939ce614029cdff0b6c20f0e2e5703158a489a72b2507b8bd51bf8c8fd10ca-openssl-1.1.1q.tar.gz";
-+    md5name = "6c13d2bf38fdf31eac3ce2a347073673f5d63263398f1f69d0df4a41253e4b3e-openssl-3.0.8.tar.gz";
++    md5name = "8dee9b24bdb1dcbf0c3d1e9b02fb8f6bf22165e807f45adeb7c9677536859d3b-openssl-1.1.1t.tar.gz";
    }
    {
      name = "liborcus-0.17.2.tar.bz2";
-@@ -672,39 +644,39 @@
+@@ -693,32 +672,39 @@
      md5name = "66adacd705a7d19895e08eac46d1e851332adf2e736c566bef1164e7a442519d-libpagemaker-0.0.4.tar.xz";
    }
    {
--    name = "pdfium-5058.tar.bz2";
--    url = "https://dev-www.libreoffice.org/src/pdfium-5058.tar.bz2";
--    sha256 = "eaf4ce9fad32b5d951c524139df23119b66c67720057defb97acab2dfb2582ac";
-+    name = "pdfium-5408.tar.bz2";
-+    url = "https://dev-www.libreoffice.org/src/pdfium-5408.tar.bz2";
-+    sha256 = "7db59b1e91f2bc0ab4c5e19d1a4f881e6a47dbb0d3b7e980a7358225b12a0f35";
+-    name = "pdfium-4699.tar.bz2";
+-    url = "https://dev-www.libreoffice.org/src/pdfium-4699.tar.bz2";
+-    sha256 = "ee80fe0a3b20ef5c5babc494cd655d1b1a0bdec710acb04524789df500c563bf";
++    name = "pdfium-5058.tar.bz2";
++    url = "https://dev-www.libreoffice.org/src/pdfium-5058.tar.bz2";
++    sha256 = "eaf4ce9fad32b5d951c524139df23119b66c67720057defb97acab2dfb2582ac";
      md5 = "";
--    md5name = "eaf4ce9fad32b5d951c524139df23119b66c67720057defb97acab2dfb2582ac-pdfium-5058.tar.bz2";
-+    md5name = "7db59b1e91f2bc0ab4c5e19d1a4f881e6a47dbb0d3b7e980a7358225b12a0f35-pdfium-5408.tar.bz2";
+-    md5name = "ee80fe0a3b20ef5c5babc494cd655d1b1a0bdec710acb04524789df500c563bf-pdfium-4699.tar.bz2";
++    md5name = "eaf4ce9fad32b5d951c524139df23119b66c67720057defb97acab2dfb2582ac-pdfium-5058.tar.bz2";
    }
    {
 -    name = "pixman-0.40.0.tar.gz";
@@ -379,117 +368,91 @@ index c3393424f05a..c46367428ef1 100644
 +    md5name = "ea1480efada2fd948bc75366f7c349e1c96d3297d09a3fe62626e38e234a625e-pixman-0.42.2.tar.gz";
    }
    {
--    name = "libpng-1.6.37.tar.xz";
--    url = "https://dev-www.libreoffice.org/src/libpng-1.6.37.tar.xz";
--    sha256 = "505e70834d35383537b6491e7ae8641f1a4bed1876dbfe361201fc80868d88ca";
+-    name = "libpng-1.6.38.tar.xz";
+-    url = "https://dev-www.libreoffice.org/src/libpng-1.6.38.tar.xz";
+-    sha256 = "b3683e8b8111ebf6f1ac004ebb6b0c975cd310ec469d98364388e9cedbfa68be";
 +    name = "libpng-1.6.39.tar.xz";
 +    url = "https://dev-www.libreoffice.org/src/libpng-1.6.39.tar.xz";
 +    sha256 = "1f4696ce70b4ee5f85f1e1623dc1229b210029fa4b7aee573df3e2ba7b036937";
      md5 = "";
--    md5name = "505e70834d35383537b6491e7ae8641f1a4bed1876dbfe361201fc80868d88ca-libpng-1.6.37.tar.xz";
+-    md5name = "b3683e8b8111ebf6f1ac004ebb6b0c975cd310ec469d98364388e9cedbfa68be-libpng-1.6.38.tar.xz";
 +    md5name = "1f4696ce70b4ee5f85f1e1623dc1229b210029fa4b7aee573df3e2ba7b036937-libpng-1.6.39.tar.xz";
-   }
-   {
--    name = "tiff-4.4.0.tar.xz";
--    url = "https://dev-www.libreoffice.org/src/tiff-4.4.0.tar.xz";
--    sha256 = "49307b510048ccc7bc40f2cba6e8439182fe6e654057c1a1683139bf2ecb1dc1";
-+    name = "tiff-4.5.0rc3.tar.xz";
-+    url = "https://dev-www.libreoffice.org/src/tiff-4.5.0rc3.tar.xz";
-+    sha256 = "dafac979c5e7b6c650025569c5a4e720995ba5f17bc17e6276d1f12427be267c";
-     md5 = "";
--    md5name = "49307b510048ccc7bc40f2cba6e8439182fe6e654057c1a1683139bf2ecb1dc1-tiff-4.4.0.tar.xz";
-+    md5name = "dafac979c5e7b6c650025569c5a4e720995ba5f17bc17e6276d1f12427be267c-tiff-4.5.0rc3.tar.xz";
    }
    {
 -    name = "poppler-22.09.0.tar.xz";
 -    url = "https://dev-www.libreoffice.org/src/poppler-22.09.0.tar.xz";
 -    sha256 = "d7a8f748211359cadb774ba3e18ecda6464b34027045c0648eb30d5852a41e2e";
++    name = "tiff-4.5.0rc3.tar.xz";
++    url = "https://dev-www.libreoffice.org/src/tiff-4.5.0rc3.tar.xz";
++    sha256 = "dafac979c5e7b6c650025569c5a4e720995ba5f17bc17e6276d1f12427be267c";
+     md5 = "";
+-    md5name = "d7a8f748211359cadb774ba3e18ecda6464b34027045c0648eb30d5852a41e2e-poppler-22.09.0.tar.xz";
++    md5name = "dafac979c5e7b6c650025569c5a4e720995ba5f17bc17e6276d1f12427be267c-tiff-4.5.0rc3.tar.xz";
++  }
++  {
 +    name = "poppler-22.12.0.tar.xz";
 +    url = "https://dev-www.libreoffice.org/src/poppler-22.12.0.tar.xz";
 +    sha256 = "d9aa9cacdfbd0f8e98fc2b3bb008e645597ed480685757c3e7bc74b4278d15c0";
-     md5 = "";
--    md5name = "d7a8f748211359cadb774ba3e18ecda6464b34027045c0648eb30d5852a41e2e-poppler-22.09.0.tar.xz";
++    md5 = "";
 +    md5name = "d9aa9cacdfbd0f8e98fc2b3bb008e645597ed480685757c3e7bc74b4278d15c0-poppler-22.12.0.tar.xz";
    }
    {
      name = "poppler-data-0.4.11.tar.gz";
-@@ -714,18 +686,18 @@
+@@ -728,18 +714,18 @@
      md5name = "2cec05cd1bb03af98a8b06a1e22f6e6e1a65b1e2f3816cb3069bb0874825f08c-poppler-data-0.4.11.tar.gz";
    }
    {
--    name = "postgresql-13.5.tar.bz2";
--    url = "https://dev-www.libreoffice.org/src/postgresql-13.5.tar.bz2";
--    sha256 = "9b81067a55edbaabc418aacef457dd8477642827499560b00615a6ea6c13f6b3";
+-    name = "postgresql-13.8.tar.bz2";
+-    url = "https://dev-www.libreoffice.org/src/postgresql-13.8.tar.bz2";
+-    sha256 = "73876fdd3a517087340458dca4ce15b8d2a4dbceb334c0441424551ae6c4cded";
 +    name = "postgresql-13.10.tar.bz2";
 +    url = "https://dev-www.libreoffice.org/src/postgresql-13.10.tar.bz2";
 +    sha256 = "5bbcf5a56d85c44f3a8b058fb46862ff49cbc91834d07e295d02e6de3c216df2";
      md5 = "";
--    md5name = "9b81067a55edbaabc418aacef457dd8477642827499560b00615a6ea6c13f6b3-postgresql-13.5.tar.bz2";
+-    md5name = "73876fdd3a517087340458dca4ce15b8d2a4dbceb334c0441424551ae6c4cded-postgresql-13.8.tar.bz2";
 +    md5name = "5bbcf5a56d85c44f3a8b058fb46862ff49cbc91834d07e295d02e6de3c216df2-postgresql-13.10.tar.bz2";
    }
    {
--    name = "Python-3.8.14.tar.xz";
--    url = "https://dev-www.libreoffice.org/src/Python-3.8.14.tar.xz";
--    sha256 = "5d77e278271ba803e9909a41a4f3baca006181c93ada682a5e5fe8dc4a24c5f3";
+-    name = "Python-3.8.15.tar.xz";
+-    url = "https://dev-www.libreoffice.org/src/Python-3.8.15.tar.xz";
+-    sha256 = "5114fc7918a2a5e20eb5aac696b30c36f412c6ef24b13f5c9eb9e056982d9550";
 +    name = "Python-3.8.16.tar.xz";
 +    url = "https://dev-www.libreoffice.org/src/Python-3.8.16.tar.xz";
 +    sha256 = "d85dbb3774132473d8081dcb158f34a10ccad7a90b96c7e50ea4bb61f5ce4562";
      md5 = "";
--    md5name = "5d77e278271ba803e9909a41a4f3baca006181c93ada682a5e5fe8dc4a24c5f3-Python-3.8.14.tar.xz";
+-    md5name = "5114fc7918a2a5e20eb5aac696b30c36f412c6ef24b13f5c9eb9e056982d9550-Python-3.8.15.tar.xz";
 +    md5name = "d85dbb3774132473d8081dcb158f34a10ccad7a90b96c7e50ea4bb61f5ce4562-Python-3.8.16.tar.xz";
    }
    {
      name = "libqxp-0.0.2.tar.xz";
-@@ -797,13 +769,6 @@
-     md5 = "";
-     md5name = "82c818be771f242388457aa8c807e4b52aa84dc22b21c6c56184a6b4cbb085e6-twaindsm_2.4.1.orig.tar.gz";
+@@ -784,18 +770,11 @@
+     md5name = "798b2ffdc8bcfe7bca2cf92b62caf685-rhino1_5R5.zip";
    }
--  {
--    name = "ucpp-1.3.2.tar.gz";
--    url = "https://dev-www.libreoffice.org/src/0168229624cfac409e766913506961a8-ucpp-1.3.2.tar.gz";
--    sha256 = "983941d31ee8d366085cadf28db75eb1f5cb03ba1e5853b98f12f7f51c63b776";
--    md5 = "0168229624cfac409e766913506961a8";
--    md5name = "0168229624cfac409e766913506961a8-ucpp-1.3.2.tar.gz";
+   {
+-    name = "serf-1.3.9.tar.bz2";
+-    url = "https://dev-www.libreoffice.org/src/serf-1.3.9.tar.bz2";
+-    sha256 = "549c2d21c577a8a9c0450facb5cca809f26591f048e466552240947bdf7a87cc";
+-    md5 = "";
+-    md5name = "549c2d21c577a8a9c0450facb5cca809f26591f048e466552240947bdf7a87cc-serf-1.3.9.tar.bz2";
 -  }
-   {
-     name = "libvisio-0.1.7.tar.xz";
-     url = "https://dev-www.libreoffice.org/src/libvisio-0.1.7.tar.xz";
-@@ -840,11 +805,11 @@
-     md5name = "a7983f859eafb2677d7ff386a023bc40-xsltml_2.1.2.zip";
-   }
-   {
--    name = "zlib-1.2.12.tar.xz";
--    url = "https://dev-www.libreoffice.org/src/zlib-1.2.12.tar.xz";
--    sha256 = "7db46b8d7726232a621befaab4a1c870f00a90805511c0e0090441dac57def18";
-+    name = "zlib-1.2.13.tar.xz";
-+    url = "https://dev-www.libreoffice.org/src/zlib-1.2.13.tar.xz";
-+    sha256 = "d14c38e313afc35a9a8760dadf26042f51ea0f5d154b0630a31da0540107fb98";
+-  {
+-    name = "skia-m97-a7230803d64ae9d44f4e1282444801119a3ae967.tar.xz";
+-    url = "https://dev-www.libreoffice.org/src/skia-m97-a7230803d64ae9d44f4e1282444801119a3ae967.tar.xz";
+-    sha256 = "97e859e8467eca9d2441cd23079b61c2c3863b5687620f18cc31a9f966740177";
++    name = "skia-m103-b301ff025004c9cd82816c86c547588e6c24b466.tar.xz";
++    url = "https://dev-www.libreoffice.org/src/skia-m103-b301ff025004c9cd82816c86c547588e6c24b466.tar.xz";
++    sha256 = "c094a6247e44104beaaa0d00c825beb6baf1a8e532dc22214747495317a65bd9";
      md5 = "";
--    md5name = "7db46b8d7726232a621befaab4a1c870f00a90805511c0e0090441dac57def18-zlib-1.2.12.tar.xz";
-+    md5name = "d14c38e313afc35a9a8760dadf26042f51ea0f5d154b0630a31da0540107fb98-zlib-1.2.13.tar.xz";
+-    md5name = "97e859e8467eca9d2441cd23079b61c2c3863b5687620f18cc31a9f966740177-skia-m97-a7230803d64ae9d44f4e1282444801119a3ae967.tar.xz";
++    md5name = "c094a6247e44104beaaa0d00c825beb6baf1a8e532dc22214747495317a65bd9-skia-m103-b301ff025004c9cd82816c86c547588e6c24b466.tar.xz";
    }
    {
-     name = "libzmf-0.0.2.tar.xz";
-@@ -854,10 +819,10 @@
-     md5name = "27051a30cb057fdb5d5de65a1f165c7153dc76e27fe62251cbb86639eb2caf22-libzmf-0.0.2.tar.xz";
-   }
-   {
--    name = "zxing-cpp-1.2.0.tar.gz";
--    url = "https://dev-www.libreoffice.org/src/zxing-cpp-1.2.0.tar.gz";
--    sha256 = "653d9e44195d86cf64a36af9ff3a1978ec5599df3882439fefa56e7064f55e8a";
-+    name = "zxing-cpp-1.4.0.tar.gz";
-+    url = "https://dev-www.libreoffice.org/src/zxing-cpp-1.4.0.tar.gz";
-+    sha256 = "126767bb56f8a1f25ae84d233db2e9b9be50d71f5776092d0e170ca0f0ed1862";
-     md5 = "";
--    md5name = "653d9e44195d86cf64a36af9ff3a1978ec5599df3882439fefa56e7064f55e8a-zxing-cpp-1.2.0.tar.gz";
-+    md5name = "126767bb56f8a1f25ae84d233db2e9b9be50d71f5776092d0e170ca0f0ed1862-zxing-cpp-1.4.0.tar.gz";
-   }
- ]
-diff --git a/pkgs/applications/office/libreoffice/src-fresh/primary.nix b/pkgs/applications/office/libreoffice/src-fresh/primary.nix
-index 72f1abefca91..efa2a9d0e779 100644
---- a/pkgs/applications/office/libreoffice/src-fresh/primary.nix
-+++ b/pkgs/applications/office/libreoffice/src-fresh/primary.nix
-@@ -1,15 +1,15 @@
+     name = "libstaroffice-0.0.7.tar.xz";
+diff --git a/pkgs/applications/office/libreoffice/src-still/primary.nix b/pkgs/applications/office/libreoffice/src-still/primary.nix
+index dd5186603397..184fb6b65195 100644
+--- a/pkgs/applications/office/libreoffice/src-still/primary.nix
++++ b/pkgs/applications/office/libreoffice/src-still/primary.nix
+@@ -1,14 +1,14 @@
  { fetchurl }:
  
  rec {
@@ -497,31 +460,30 @@ index 72f1abefca91..efa2a9d0e779 100644
 +  fetchSrc = {name, hash}: fetchurl {
      url = "https://download.documentfoundation.org/libreoffice/src/${subdir}/libreoffice-${name}-${version}.tar.xz";
 -    inherit sha256;
-+    sha256 = hash;
++    inherit hash;
    };
  
    major = "7";
--  minor = "4";
-+  minor = "5";
-   patch = "2";
--  tweak = "3";
-+  tweak = "1";
+-  minor = "3";
+-  patch = "7";
++  minor = "4";
++  patch = "6";
+   tweak = "2";
  
    subdir = "${major}.${minor}.${patch}";
- 
 @@ -17,13 +17,13 @@ rec {
  
    src = fetchurl {
      url = "https://download.documentfoundation.org/libreoffice/src/${subdir}/libreoffice-${version}.tar.xz";
--    hash = "sha256-gsH/4C8u2O4UUan2fDUzWyemONtZH5vFOe/4arFN2Vo=";
-+    hash = "sha256-m1aeazMUBffTCuWnrYwDpuiiojW7FVnQPTQ1XBVdR0w=";
+-    hash = "sha256-UphmAklfbZdWGlTgmBGsXv53vYPY+oyRpFKfBhBX9Ls=";
++    hash = "sha256-GHOuiYbww/DSK/DpSqAaB/jgppKacjGSYIOPqGnmIJM=";
    };
  
    # FIXME rename
    translations = fetchSrc {
      name = "translations";
--    sha256 = "sha256-yAU/hjyVwxqDoHm7Lu/Ztmb/1Z5AxDRAmMBKkkpU9uE=";
-+    hash = "sha256-5/+iI/RKlYSCb+Xlz13yOeQEivmYm+RlScUWK6x5Cjw=";
+-    sha256 = "sha256-WRgPzLGywfQI6uFRBNhPZ2G1nhhiWa8WbaCYp2XRALk=";
++    hash = "sha256-ES4r9Pk7DYeFTPg8iPXQP84SpGn6x8G10Pfs1WQVixM=";
    };
  
    # the "dictionaries" archive is not used for LO build because we already build hunspellDicts packages from
@@ -529,7 +491,7 @@ index 72f1abefca91..efa2a9d0e779 100644
  
    help = fetchSrc {
      name = "help";
--    sha256 = "sha256-T57V3Z2LOUvkQt24b1fLeHRigtiG4Nw1rdNuizQXD1w=";
-+    hash = "sha256-Bqid2zn+lp1ROvn8v5W9tHWA2s3s4Lb1nWSmqufLusc=";
+-    sha256 = "sha256-yBnnR0mTexkyWnJnSf2zC6w+DsdBTHU8frOTmPfEedA=";
++    hash = "sha256-o0JnybhmMFZhcbTrWRllJ+J9+tcUbFLcbftymgECT9E=";
    };
  }
