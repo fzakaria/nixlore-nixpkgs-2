@@ -1,88 +1,67 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python310Packages.mock-ssh-server: init at 0.9.1
-Date: Tue, 14 Mar 2023 09:21:56 +0000
-Message-ID: <221138.patch.aec078fb432d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python310Packages.sshfs: enable tests
+Date: Tue, 14 Mar 2023 09:21:57 +0000
+Message-ID: <221138.patch.a33b89aacb8d@nixpkgs.nixlore.dev>
 In-Reply-To: <221138@nixpkgs.nixlore.dev>
 References: <221138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221138/commits/aec078fb432db9a37c9a6603516e605cc0b6ce66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221138/commits/a33b89aacb8d596feac73ecf33a5ae78c295e93c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mock-ssh-server/default.nix               | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/mock-ssh-server/default.nix
+ .../python-modules/sshfs/default.nix          | 21 +++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mock-ssh-server/default.nix b/pkgs/development/python-modules/mock-ssh-server/default.nix
-new file mode 100644
-index 000000000000..870a54b2485e
---- /dev/null
-+++ b/pkgs/development/python-modules/mock-ssh-server/default.nix
-@@ -0,0 +1,49 @@
-+{ lib
-+, buildPythonPackage
+diff --git a/pkgs/development/python-modules/sshfs/default.nix b/pkgs/development/python-modules/sshfs/default.nix
+index b34033d0c1ea..1931c3e76109 100644
+--- a/pkgs/development/python-modules/sshfs/default.nix
++++ b/pkgs/development/python-modules/sshfs/default.nix
+@@ -2,8 +2,11 @@
+ , asyncssh
+ , bcrypt
+ , buildPythonPackage
+-, fetchPypi
 +, fetchFromGitHub
-+, paramiko
-+, pkgs
+ , fsspec
++, mock-ssh-server
++, pytest-asyncio
 +, pytestCheckHook
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "mock-ssh-server";
-+  version = "0.9.1";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
+ , setuptools-scm
+ }:
+ 
+@@ -11,11 +14,15 @@ buildPythonPackage rec {
+   pname = "sshfs";
+   version = "2023.1.0";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-syIVtAi7aPeVPJSKHdDJIArsYj0mtIAP104vR3Vb1UQ=";
 +  src = fetchFromGitHub {
-+    owner = "carletes";
++    owner = "fsspec";
 +    repo = pname;
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-yJd+WDidW5ouofytAKTlSiZhIQg2cLs8BvEp15qwtjo=";
-+  };
++    hash = "sha256-TETxjBI4T8dgmtCtx/lq2LIIwyFsAMWY6xdm7+Qsjb0=";
+   };
+ 
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
 +
-+  propagatedBuildInputs = [
-+    paramiko
-+  ];
-+
+   nativeBuildInputs = [
+     setuptools-scm
+   ];
+@@ -26,6 +33,12 @@ buildPythonPackage rec {
+     fsspec
+   ];
+ 
 +  nativeCheckInputs = [
++    mock-ssh-server
++    pytest-asyncio
 +    pytestCheckHook
-+    pkgs.openssh
 +  ];
 +
-+  pythonImportsCheck = [
-+    "mockssh"
-+  ];
-+
-+  disabledTests = [
-+    # ValueError: Invalid file descriptor: -1
-+    "test_ssh_session"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python mock SSH server for testing purposes";
-+    homepage = "https://github.com/carletes/mock-ssh-server";
-+    changelog = "https://github.com/carletes/mock-ssh-server/releases/tag/${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cd5e8a293f59..520b4110ac58 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6081,6 +6081,8 @@ self: super: with self; {
- 
-   mock-services = callPackage ../development/python-modules/mock-services { };
- 
-+  mock-ssh-server = callPackage ../development/python-modules/mock-ssh-server { };
-+
-   mockupdb = callPackage ../development/python-modules/mockupdb { };
- 
-   modeled = callPackage ../development/python-modules/modeled { };
+   pythonImportsCheck = [
+     "sshfs"
+   ];
