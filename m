@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No longer able to download Nvidia Video Codec SDK
-Date: Sun, 12 Mar 2023 17:22:14 +0000
-Message-ID: <150830.c1465252865@nixpkgs.nixlore.dev>
-In-Reply-To: <150830@nixpkgs.nixlore.dev>
-References: <150830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresql: support JIT
+Date: Tue, 14 Mar 2023 10:43:24 +0000
+Message-ID: <150801.c1467850277@nixpkgs.nixlore.dev>
+In-Reply-To: <150801@nixpkgs.nixlore.dev>
+References: <150801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150830#issuecomment-1465252865
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150801#issuecomment-1467850277
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@RaitoBezarius First of all, I'm also interested in this (in fact I'm using something similar as overlay for my personal infrastructure). Since it doesn't seem that @abbradar is that active these days I'd suggest the following approach:
+* rebase to resolve all conflcits
+* ensure that it builds fine on darwin (see https://github.com/NixOS/nixpkgs/pull/124804#issuecomment-851026202)
+* Reuse the testcases of https://github.com/NixOS/nixpkgs/pull/124804/files#diff-3a42b48b7f16bcd385b7dd58ce1ee44bfa2826cf7218faef19bb034945eda68b
+* get some feedback from @marsam if that's OK after that.
 
-https://discourse.nixos.org/t/obs-failed-to-open-nvenc-codec/26251/1
+I think the increase in closure size is OK since it's just an opt-in feature. However @dasJ do you still use the code from https://github.com/NixOS/nixpkgs/pull/124804#issuecomment-864616931? Perhaps we could use that in here as well to get a bit of closure size reduction.
+
+Do you want to take care of that? Otherwise I can try to do that soonish (though I'm kinda involved with exams these days).
