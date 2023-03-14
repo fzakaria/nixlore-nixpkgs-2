@@ -1,48 +1,66 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python310Packages.rapidfuzz: Disable failing test on x86_64-darwin
-Date: Tue, 14 Mar 2023 18:38:28 +0000
-Message-ID: <221200.patch.2275b7165358@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] cargo-auditable: 0.6.0 -> 0.6.1
+Date: Tue, 14 Mar 2023 18:38:29 +0000
+Message-ID: <221200.patch.4a3699c08b51@nixpkgs.nixlore.dev>
 In-Reply-To: <221200@nixpkgs.nixlore.dev>
 References: <221200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/2275b71653589a77f7a3dec40a87e31f212e1d01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/4a3699c08b5184eaf6576e3de105e66d68fcd252
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one crashes with SIGILL.
----
- pkgs/development/python-modules/rapidfuzz/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Diff: https://github.com/rust-secure-code/cargo-auditable/compare/v0.6.0...v0.6.1
 
-diff --git a/pkgs/development/python-modules/rapidfuzz/default.nix b/pkgs/development/python-modules/rapidfuzz/default.nix
-index 40a27eed934f..00abec7fda31 100644
---- a/pkgs/development/python-modules/rapidfuzz/default.nix
-+++ b/pkgs/development/python-modules/rapidfuzz/default.nix
-@@ -19,11 +19,10 @@
- buildPythonPackage rec {
-   pname = "rapidfuzz";
-   version = "2.13.7";
-+  format = "pyproject";
+Changelog: https://github.com/rust-secure-code/cargo-auditable/blob/v0.6.1/cargo-auditable/CHANGELOG.md
+---
+ .../compilers/rust/cargo-auditable.nix        | 21 +++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/rust/cargo-auditable.nix b/pkgs/development/compilers/rust/cargo-auditable.nix
+index 1c621276021a..1745ae266c28 100644
+--- a/pkgs/development/compilers/rust/cargo-auditable.nix
++++ b/pkgs/development/compilers/rust/cargo-auditable.nix
+@@ -1,18 +1,23 @@
+-{ lib, fetchFromGitHub, makeRustPlatform, rustc, cargo }:
++{ lib, fetchFromGitHub, makeRustPlatform, rustc, cargo, installShellFiles }:
  
-   disabled = pythonOlder "3.7";
+ let
+   args = rec {
+     pname = "cargo-auditable";
+-    version = "0.6.0";
++    version = "0.6.1";
  
--  format = "pyproject";
--
-   src = fetchFromGitHub {
-     owner = "maxbachmann";
-     repo = "RapidFuzz";
-@@ -70,6 +69,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
+     src = fetchFromGitHub {
+       owner = "rust-secure-code";
+       repo = pname;
+       rev = "v${version}";
+-      sha256 = "sha256-mSiEC+9QtRjWmywJnGgUqp+q8fhY0qUYrgjrAVaY114=";
++      sha256 = "sha256-MKMPLv8jeST0l4tq+MMPC18qfZMmBixdj6Ng19YKepU=";
+     };
  
-+  disabledTests = lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
-+    # segfaults
-+    "test_cdist"
+-    cargoSha256 = "sha256-Wz5My/QxPpZVsPBUe3KHT3ttD6CTU8NCY8rhFEC+UlA=";
++    cargoSha256 = "sha256-6/f7pNaTL+U6bI6jMakU/lfwYYxN/EM3WkKZcydsyLk=";
++
++    # Cargo.lock is outdated
++    preConfigure = ''
++      cargo update --offline
++    '';
+ 
+     meta = with lib; {
+       description = "A tool to make production Rust binaries auditable";
+@@ -37,4 +42,12 @@ in
+ 
+ rustPlatform.buildRustPackage.override { cargo-auditable = bootstrap; } (args // {
+   auditable = true; # TODO: remove when this is the default
++
++  nativeBuildInputs = [
++    installShellFiles
 +  ];
 +
-   pythonImportsCheck = [
-     "rapidfuzz.fuzz"
-     "rapidfuzz.string_metric"
++  postInstall = ''
++    installManPage cargo-auditable/cargo-auditable.1
++  '';
+ })
