@@ -1,15 +1,27 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "Zaechus" <Zaechus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geogram: init at 1.8.3
-Date: Tue, 14 Mar 2023 15:54:46 +0000
-Message-ID: <215728.c1468369329@nixpkgs.nixlore.dev>
-In-Reply-To: <215728@nixpkgs.nixlore.dev>
-References: <215728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rbdoom-3-bfg: init at 1.4.0
+Date: Tue, 14 Mar 2023 16:18:43 +0000
+Message-ID: <215937.rc1135821292@nixpkgs.nixlore.dev>
+In-Reply-To: <215937.rc1134749869@nixpkgs.nixlore.dev>
+References: <215937@nixpkgs.nixlore.dev> <215937.rc1134749869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215728#issuecomment-1468369329
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215937#discussion_r1135821292
+X-GitHub-Login: Zaechus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've enabled the tests again, although I had to disable a few failing tests. I've also improved the checkPhase a bit (previously it would not actually abort the build if some tests failed)
+> diff --git a/pkgs/games/rbdoom-3-bfg/default.nix b/pkgs/games/rbdoom-3-bfg/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    zlib
+> +  ];
+> +
+> +  cmakeDir = "../neo";
+> +  cmakeFlags = [
+> +    "-DFFMPEG=OFF"
+> +    "-DBINKDEC=ON"
+> +    "-DUSE_SYSTEM_ZLIB=ON"
+
+Thanks, that works
