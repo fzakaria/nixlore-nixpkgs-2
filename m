@@ -1,27 +1,23 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] freeipa: init at 4.10.1
-Date: Mon, 13 Mar 2023 21:04:53 +0000
-Message-ID: <207115.rc1134614967@nixpkgs.nixlore.dev>
-In-Reply-To: <207115.patch.6d299334b0ca@nixpkgs.nixlore.dev>
-References: <207115@nixpkgs.nixlore.dev> <207115.patch.6d299334b0ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferdium: add support of wayland
+Date: Tue, 14 Mar 2023 00:27:47 +0000
+Message-ID: <207076.rc1134746350@nixpkgs.nixlore.dev>
+In-Reply-To: <207076.rc1056696158@nixpkgs.nixlore.dev>
+References: <207076@nixpkgs.nixlore.dev> <207076.rc1056696158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115#discussion_r1134614967
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207076#discussion_r1134746350
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/ipa.nix b/nixos/modules/security/ipa.nix
-> @@ -0,0 +1,258 @@
-> [...]
-> +
-> +        [dbmodules]
-> +          ${cfg.realm} = {
-> +            db_library = ${pkgs.freeipa}/lib/krb5/plugins/kdb/ipadb.so
-> +          }
-> +      '';
-> +
-> +      "opanldap/ldap.conf".source = ldapConf;
+> diff --git a/pkgs/applications/networking/instant-messengers/franz/generic.nix b/pkgs/applications/networking/instant-messengers/franz/generic.nix
+> @@ -66,12 +76,31 @@ stdenv.mkDerivation rec {
+>      cups
+>      expat
+>      stdenv.cc.cc
+> -  ];
+> +  ] ++ lib.optionals enableWayland [ wayland pipewire ];
 
-Likely typo: opanldap -> openldap.
+If support for x11 and wayland can be build at the same time, yes.
