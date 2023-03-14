@@ -1,21 +1,21 @@
-From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cardinal: Cannot save or export patch
-Date: Mon, 13 Mar 2023 17:53:06 +0000
-Message-ID: <209754.c1466629529@nixpkgs.nixlore.dev>
-In-Reply-To: <209754@nixpkgs.nixlore.dev>
-References: <209754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Kdenlive/mlt: enable glaxnimate to add vectorial animations
+Date: Tue, 14 Mar 2023 00:08:32 +0000
+Message-ID: <209941.c1467149203@nixpkgs.nixlore.dev>
+In-Reply-To: <209941@nixpkgs.nixlore.dev>
+References: <209941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209754#issuecomment-1466629529
-X-GitHub-Login: ThibaultLemaire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#issuecomment-1467149203
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still no luck for me, but I'm running the bin with
+> Do I need to write one commit per program?
 
-```sh
-/nix/store/yz9dvajwhkx508p86903zdxsn005p305-cardinal-22.11/bin/Cardinal
-```
+Yes
 
-since I can't run the latest version (#220890)
+> So I guess for now it's better to use submodules rather than spending time on writing patches that would eventually be unnecessary.
+
+If the required work is just installing the so, even if it is done via a cp command and linking against that, then that is preferred. Package collections, like nixpkgs, want to avoid vendoring as much as possible because it makes having a single source for a package with all patches impossible.
