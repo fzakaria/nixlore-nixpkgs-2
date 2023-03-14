@@ -1,55 +1,27 @@
-From: "Thomas Dy" <thatsmydoing@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kubernetes: update coredns 1.7.1 -> 1.10.1
-Date: Tue, 14 Mar 2023 07:53:11 +0000
-Message-ID: <221127.patch.bd59b534c8ef@nixpkgs.nixlore.dev>
-In-Reply-To: <221127@nixpkgs.nixlore.dev>
-References: <221127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] payload-dumper-go: init at 1.2.2
+Date: Tue, 14 Mar 2023 07:54:33 +0000
+Message-ID: <221064.rc1135122909@nixpkgs.nixlore.dev>
+In-Reply-To: <221064.rc1135094878@nixpkgs.nixlore.dev>
+References: <221064@nixpkgs.nixlore.dev> <221064.rc1135094878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221127/commits/bd59b534c8ef896ce52ea8da41a92677031311ce
-X-GitHub-Login: thatsmydoing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221064#discussion_r1135122909
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/cluster/kubernetes/addons/dns.nix        | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/archivers/payload-dumper-go/default.nix b/pkgs/tools/archivers/payload-dumper-go/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "An android OTA payload dumper written in Go";
+> +    homepage = "https://github.com/ssut/payload-dumper-go";
+> +    changelog = "https://github.com/ssut/payload-dumper-go/releases/tag/${version}";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ aleksana ];
+> +    mainProgram = "payload-dumper-go";
 
-diff --git a/nixos/modules/services/cluster/kubernetes/addons/dns.nix b/nixos/modules/services/cluster/kubernetes/addons/dns.nix
-index 3d41b5f00853..1c00329e6ccf 100644
---- a/nixos/modules/services/cluster/kubernetes/addons/dns.nix
-+++ b/nixos/modules/services/cluster/kubernetes/addons/dns.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- let
--  version = "1.7.1";
-+  version = "1.10.1";
-   cfg = config.services.kubernetes.addons.dns;
-   ports = {
-     dns = 10053;
-@@ -59,9 +59,9 @@ in {
-       type = types.attrs;
-       default = {
-         imageName = "coredns/coredns";
--        imageDigest = "sha256:4a6e0769130686518325b21b0c1d0688b54e7c79244d48e1b15634e98e40c6ef";
-+        imageDigest = "sha256:a0ead06651cf580044aeb0a0feba63591858fb2e43ade8c9dea45a6a89ae7e5e";
-         finalImageTag = version;
--        sha256 = "02r440xcdsgi137k5lmmvp0z5w5fmk8g9mysq5pnysq1wl8sj6mw";
-+        sha256 = "0wg696920smmal7552a2zdhfncndn5kfammfa8bk8l7dz9bhk0y1";
-       };
-     };
- 
-@@ -136,6 +136,11 @@ in {
-             resources = [ "nodes" ];
-             verbs = [ "get" ];
-           }
-+          {
-+            apiGroups = [ "discovery.k8s.io" ];
-+            resources = [ "endpointslices" ];
-+            verbs = [ "list" "watch" ];
-+          }
-         ];
-       };
- 
+Yes, it is. But there is no harm as far as I can tell.
