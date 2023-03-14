@@ -1,15 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] confy: init at 0.6.4
-Date: Mon, 13 Mar 2023 19:46:19 +0000
-Message-ID: <215701.merged.1678736779@nixpkgs.nixlore.dev>
-In-Reply-To: <215701@nixpkgs.nixlore.dev>
-References: <215701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rbdoom-3-bfg: init at 1.4.0
+Date: Tue, 14 Mar 2023 00:32:20 +0000
+Message-ID: <215937.rc1134748760@nixpkgs.nixlore.dev>
+In-Reply-To: <215937.patch.c9bef7694e84@nixpkgs.nixlore.dev>
+References: <215937@nixpkgs.nixlore.dev> <215937.patch.c9bef7694e84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215701
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215937#discussion_r1134748760
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as adb03acc9b902e833473efba5ad77dc95039f500.
+> diff --git a/pkgs/games/rbdoom-3-bfg/default.nix b/pkgs/games/rbdoom-3-bfg/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  cmakeDir = "../neo";
+> +  cmakeFlags = [
+> +    "-DFFMPEG=OFF"
+> +    "-DBINKDEC=ON"
+> +    "-DUSE_SYSTEM_ZLIB=ON"
+> +  ];
+> +
+> +  enableParallelBuilding = true;
+
+```suggestion
+```
+
+The CMake hooks add this by default
