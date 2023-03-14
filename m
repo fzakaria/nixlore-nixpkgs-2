@@ -1,19 +1,17 @@
 From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fheroes2: 1.0.1 -> 1.0.2
-Date: Tue, 14 Mar 2023 09:53:55 +0000
-Message-ID: <221134.c1467765144@nixpkgs.nixlore.dev>
+Date: Tue, 14 Mar 2023 09:54:33 +0000
+Message-ID: <221134.r1338876979@nixpkgs.nixlore.dev>
 In-Reply-To: <221134@nixpkgs.nixlore.dev>
 References: <221134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221134#issuecomment-1467765144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221134#pullrequestreview-1338876979
 X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 221134` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- fheroes2
+Reviewed-by: karolchmist <karolchmist@users.noreply.github.com>
