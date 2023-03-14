@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calc: 2.14.1.3 -> 2.14.1.5
-Date: Tue, 14 Mar 2023 06:23:20 +0000
-Message-ID: <221042.merged.1678775000@nixpkgs.nixlore.dev>
-In-Reply-To: <221042@nixpkgs.nixlore.dev>
-References: <221042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] torch: passthru cudaCapabilities only when cudaSupport is true
+Date: Tue, 14 Mar 2023 06:38:51 +0000
+Message-ID: <220609.c1467450614@nixpkgs.nixlore.dev>
+In-Reply-To: <220609@nixpkgs.nixlore.dev>
+References: <220609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221042
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220609#issuecomment-1467450614
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a0dde3bf1038b7a266f5b0615379e78d5837c74.
+Result of `nixpkgs-review pr 220609 --extra-nixpkgs-config '{ cudaCapabilities = [ "8.6" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
