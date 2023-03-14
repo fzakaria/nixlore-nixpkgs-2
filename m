@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argc: 0.12.0 -> 0.13.0
-Date: Tue, 14 Mar 2023 16:05:42 +0000
-Message-ID: <220991.merged.1678809942@nixpkgs.nixlore.dev>
-In-Reply-To: <220991@nixpkgs.nixlore.dev>
-References: <220991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slsa-verifier: init at 2.0.1
+Date: Tue, 14 Mar 2023 16:07:13 +0000
+Message-ID: <220670.rc1135801318@nixpkgs.nixlore.dev>
+In-Reply-To: <220670.rc1135215446@nixpkgs.nixlore.dev>
+References: <220670@nixpkgs.nixlore.dev> <220670.rc1135215446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220991
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220670#discussion_r1135801318
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 435e4d9793b4d34eb79d2de540f56d630501fe91.
+> diff --git a/pkgs/tools/security/slsa-verifier/default.nix b/pkgs/tools/security/slsa-verifier/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  tags = [ "netgo" ];
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-buildid="
+> +    "-X sigs.k8s.io/release-utils/version.gitVersion=${version}"
+> +];
+
+Not really...?
