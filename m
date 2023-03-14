@@ -1,15 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL2_mixer: fix path to timidity.cfg
-Date: Tue, 14 Mar 2023 23:36:25 +0000
-Message-ID: <221230.c1469007408@nixpkgs.nixlore.dev>
-In-Reply-To: <221230@nixpkgs.nixlore.dev>
-References: <221230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pontos: 23.3.3 -> 23.3.5
+Date: Tue, 14 Mar 2023 23:38:25 +0000
+Message-ID: <221236.c1469008735@nixpkgs.nixlore.dev>
+In-Reply-To: <221236@nixpkgs.nixlore.dev>
+References: <221236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221230#issuecomment-1469007408
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221236#issuecomment-1469008735
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the regression. Do you think it's possible to add a test for this?
+Result of `nixpkgs-review pr 221236` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.pontos
+- python311Packages.pontos
