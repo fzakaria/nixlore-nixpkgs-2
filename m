@@ -1,40 +1,38 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tamarin-prover: only use glibcLocales on linux
-Date: Tue, 14 Mar 2023 13:53:36 +0000
-Message-ID: <221175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tamarin-prover: only use glibcLocales on linux
+Date: Tue, 14 Mar 2023 13:53:37 +0000
+Message-ID: <221175.patch.6bade5f7df44@nixpkgs.nixlore.dev>
+In-Reply-To: <221175@nixpkgs.nixlore.dev>
+References: <221175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221175/commits/6bade5f7df44ce455f568e5d06b4177a614e3b35
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The only reason of this PR is to fix nixpkgs-review evaluation on Darwin.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221175
-base-commit: 7ca65eeecf7918c4842109723809ad0e069fcc89
+ pkgs/applications/science/logic/tamarin-prover/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/logic/tamarin-prover/default.nix b/pkgs/applications/science/logic/tamarin-prover/default.nix
+index b34fd3ef8ba8..50824ab3c0c2 100644
+--- a/pkgs/applications/science/logic/tamarin-prover/default.nix
++++ b/pkgs/applications/science/logic/tamarin-prover/default.nix
+@@ -1,4 +1,4 @@
+-{ haskellPackages, mkDerivation, fetchFromGitHub, lib
++{ haskellPackages, mkDerivation, fetchFromGitHub, lib, stdenv
+ # the following are non-haskell dependencies
+ , makeWrapper, which, maude, graphviz, glibcLocales
+ }:
+@@ -76,7 +76,9 @@ mkDerivation (common "tamarin-prover" src // {
+   executableToolDepends = [ makeWrapper which maude graphviz ];
+   postInstall = ''
+     wrapProgram $out/bin/tamarin-prover \
++  '' + lib.optionalString stdenv.isLinux ''
+       --set LOCALE_ARCHIVE "${glibcLocales}/lib/locale/locale-archive" \
++  '' + ''
+       --prefix PATH : ${lib.makeBinPath [ which maude graphviz ]}
+     # so that the package can be used as a vim plugin to install syntax coloration
+     install -Dt $out/share/vim-plugins/tamarin-prover/syntax/ etc/syntax/spthy.vim
