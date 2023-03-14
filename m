@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.sshfs: init at 2023.1.0
-Date: Tue, 14 Mar 2023 18:16:38 +0000
-Message-ID: <221138.c1468603634@nixpkgs.nixlore.dev>
-In-Reply-To: <221138@nixpkgs.nixlore.dev>
-References: <221138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig_0_10: fix macOS build
+Date: Tue, 14 Mar 2023 18:18:34 +0000
+Message-ID: <221153.c1468607352@nixpkgs.nixlore.dev>
+In-Reply-To: <221153@nixpkgs.nixlore.dev>
+References: <221153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221138#issuecomment-1468603634
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221153#issuecomment-1468607352
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.sshfs python311Packages.sshfs python310Packages.mock-ssh-server python311Packages.mock-ssh-server
+@ofborg eval
