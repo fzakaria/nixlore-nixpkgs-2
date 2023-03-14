@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix installer updates shell profiles for the wrong user
-Date: Tue, 07 Mar 2023 18:12:04 +0000
-Message-ID: <189043.closed.1678212724@nixpkgs.nixlore.dev>
-In-Reply-To: <189043@nixpkgs.nixlore.dev>
-References: <189043@nixpkgs.nixlore.dev>
+Subject: Re: libedgetpu: package and provide nixos module
+Date: Tue, 14 Mar 2023 12:24:08 +0000
+Message-ID: <188719.c1468010309@nixpkgs.nixlore.dev>
+In-Reply-To: <188719@nixpkgs.nixlore.dev>
+References: <188719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189043
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188719#issuecomment-1468010309
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Looks like we dropped this package internally because edgetpu's are out of stock anyways, and it depends on an out of date flatbuffers.
+
+cc @Lucus16
