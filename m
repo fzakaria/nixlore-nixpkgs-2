@@ -1,33 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig_0_10: fix macOS build
-Date: Tue, 14 Mar 2023 12:08:02 +0000
-Message-ID: <221153.c1467981933@nixpkgs.nixlore.dev>
-In-Reply-To: <221153@nixpkgs.nixlore.dev>
-References: <221153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubernetes: update coredns 1.7.1 -> 1.10.1
+Date: Tue, 14 Mar 2023 12:08:36 +0000
+Message-ID: <221127.c1467982767@nixpkgs.nixlore.dev>
+In-Reply-To: <221127@nixpkgs.nixlore.dev>
+References: <221127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221153#issuecomment-1467981933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221127#issuecomment-1467982767
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can make 0.10 the default on darwin as well.
-
-```diff
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a0d1e76e1c3..62a5de4e4df 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24198,8 +24198,7 @@ with pkgs;
-   zig_0_10 = darwin.apple_sdk_11_0.callPackage ../development/compilers/zig/0.10.nix {
-     llvmPackages = llvmPackages_15;
-   };
--  # Zig 0.10.1 is broken on Darwin, so use 0.9.1 on Darwin instead.
--  zig = if stdenv.isDarwin then zig_0_9 else zig_0_10;
-+  zig = zig_0_10;
- 
-   zimlib = callPackage ../development/libraries/zimlib { };
- 
-
-```
+@ofborg test kubernetes
