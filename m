@@ -1,29 +1,41 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "markbeep" <markbeep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.strings: Prevent paths as inputs in some functions
-Date: Tue, 14 Mar 2023 22:52:02 +0000
-Message-ID: <221204.rc1136319610@nixpkgs.nixlore.dev>
-In-Reply-To: <221204.rc1136273949@nixpkgs.nixlore.dev>
-References: <221204@nixpkgs.nixlore.dev> <221204.rc1136273949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ramfetch: init at v1.1.0
+Date: Tue, 14 Mar 2023 22:53:02 +0000
+Message-ID: <221231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221204#discussion_r1136319610
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221231
+X-GitHub-Login: markbeep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -238,7 +243,12 @@ rec {
-> [...]
->      pref:
->      # Input string
-> -    str: substring 0 (stringLength pref) str == pref;
-> +    str:
-> +    # pref must be a string
-> +    # str must be a string-like
-> +    if isPath pref then throw ''
-> +      lib.strings.hasPrefix: The first argument (${toString pref}) is a path, which is not supported''
+###### Description of changes
 
-Haha nicely done :laughing:
+A fetch which displays memory info using /proc/meminfo.
+https://codeberg.org/o69mar/ramfetch
 
-I agree, let's keep it simple, I applied this suggestion to all the error messages (also the normalizePath one).
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221231
+base-commit: 5fad2a8c7b97b7508ee4410229f2f448de67beea
