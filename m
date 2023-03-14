@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] listenbrainz-mpd: 2.0.2 -> 2.1.0
-Date: Tue, 14 Mar 2023 12:47:57 +0000
-Message-ID: <220983.c1468043210@nixpkgs.nixlore.dev>
-In-Reply-To: <220983@nixpkgs.nixlore.dev>
-References: <220983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Backport signal desktop to release 22.11
+Date: Tue, 14 Mar 2023 12:59:25 +0000
+Message-ID: <220945.c1468059898@nixpkgs.nixlore.dev>
+In-Reply-To: <220945@nixpkgs.nixlore.dev>
+References: <220945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220983#issuecomment-1468043210
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220945#issuecomment-1468059898
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/865
+New versions are already on the horizon
+https://github.com/NixOS/nixpkgs/pull/220427
