@@ -1,43 +1,78 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.bellows: 0.34.9 -> 0.34.10
-Date: Tue, 14 Mar 2023 07:06:15 +0000
-Message-ID: <221122.patch.8ee557085bd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] home-assistant: 2023.3.3 -> 2023.3.4
+Date: Tue, 14 Mar 2023 07:06:16 +0000
+Message-ID: <221122.patch.dbda7cc58cc1@nixpkgs.nixlore.dev>
 In-Reply-To: <221122@nixpkgs.nixlore.dev>
 References: <221122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221122/commits/8ee557085bd8c74f14c82b29e74c5dfa84680f14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221122/commits/dbda7cc58cc140fc70c973dc3d7068de94e79233
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zigpy/bellows/compare/refs/tags/0.34.9...0.34.10
-
-Changelog: https://github.com/zigpy/bellows/releases/tag/0.34.10
+https://github.com/home-assistant/core/releases/tag/2023.3.4
 ---
- pkgs/development/python-modules/bellows/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix |  2 +-
+ pkgs/servers/home-assistant/default.nix            | 10 +++++-----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
-index 437bf9cf6bdb..e82df588323b 100644
---- a/pkgs/development/python-modules/bellows/default.nix
-+++ b/pkgs/development/python-modules/bellows/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 26c2a1f9c8d3..97b988a6edc9 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "bellows";
--  version = "0.34.9";
-+  version = "0.34.10";
-   format = "setuptools";
+ {
+-  version = "2023.3.3";
++  version = "2023.3.4";
+   components = {
+     "3_day_blinds" = ps: with ps; [
+     ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 51f6b41d0329..74e48c08f0f1 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -181,11 +181,11 @@ let
+       });
  
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "bellows";
-     rev = "refs/tags/${version}";
--    hash = "sha256-2QTY6mZkhaXHeZcLKxW7BkzOj2jYJx1v4TKG5YBcSC0=";
-+    hash = "sha256-eD9E/NbM3t1kWhPwY2SmjuCk+XVwklm4rwzISlQHtq0=";
+       sqlalchemy = super.sqlalchemy.overridePythonAttrs (oldAttrs: rec {
+-        version = "2.0.5.post1";
++        version = "2.0.6";
+         src = super.fetchPypi {
+           pname = "SQLAlchemy";
+           inherit version;
+-          hash = "sha256-E+sqWILP2fTu2q7BSlYDoJbwEl98PLSGEbO/o8JT8l0=";
++          hash = "sha256-w0PwtUZJX116I5xwv1CpmkjXMhwWW4Kvr6hIO56+v24=";
+         };
+         nativeCheckInputs = oldAttrs.nativeCheckInputs ++ (with super; [
+           pytest-xdist
+@@ -263,7 +263,7 @@ let
+   extraBuildInputs = extraPackages python.pkgs;
+ 
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2023.3.3";
++  hassVersion = "2023.3.4";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -279,7 +279,7 @@ in python.pkgs.buildPythonApplication rec {
+   # Primary source is the pypi sdist, because it contains translations
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-AJJ0w66a8D3kiLHhnoFmnGRWyDJ4OCebwwKTGdprGa0=";
++    hash = "sha256-BJCik8TxNzOsehD1fBNQO8Kvmb6ZaqEy4oEVmtIhwp0=";
    };
  
-   propagatedBuildInputs = [
+   # Secondary source is git for tests
+@@ -287,7 +287,7 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-KTmMA8P0MhYAiwp073Q3s60budFKHrsBnAJSqYC7zis=";
++    hash = "sha256-iwRjyOgQNTs54mnL3mlL9O3wVD5SWZIl+Hhxir6F+3o=";
+   };
+ 
+   nativeBuildInputs = with python3.pkgs; [
