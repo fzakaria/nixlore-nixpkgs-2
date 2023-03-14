@@ -1,27 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: init at 1.7.1
-Date: Tue, 14 Mar 2023 00:12:49 +0000
-Message-ID: <219815.rc1134739369@nixpkgs.nixlore.dev>
-In-Reply-To: <219815.patch.53feaedd8b56@nixpkgs.nixlore.dev>
-References: <219815@nixpkgs.nixlore.dev> <219815.patch.53feaedd8b56@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paging-calculator: 0.1.2 -> 0.2.0
+Date: Tue, 14 Mar 2023 00:37:43 +0000
+Message-ID: <219752.c1467171042@nixpkgs.nixlore.dev>
+In-Reply-To: <219752@nixpkgs.nixlore.dev>
+References: <219752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#discussion_r1134739369
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219752#issuecomment-1467171042
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mmcv/default.nix b/pkgs/development/python-modules/mmcv/default.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +, buildPythonPackage
-> +, fetchFromGitHub
-> +, python3
-> +, pythonOlder
-> +, requests
-> +, cudaSupport ? false
-> +, cudatoolkit
-> +, torch-cuda-arch-list ? "Kepler"
-
-prefer camelCase https://nixos.org/manual/nixpkgs/stable/#sec-syntax
+Only a week, thats short :)
