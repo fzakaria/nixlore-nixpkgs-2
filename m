@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.imageio: 2.25.0 -> 2.26.0
-Date: Tue, 14 Mar 2023 22:34:42 +0000
-Message-ID: <220225.merged.1678833282@nixpkgs.nixlore.dev>
-In-Reply-To: <220225@nixpkgs.nixlore.dev>
-References: <220225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aaaaxy: init at 1.3.372
+Date: Tue, 14 Mar 2023 23:01:53 +0000
+Message-ID: <220361.c1468980693@nixpkgs.nixlore.dev>
+In-Reply-To: <220361@nixpkgs.nixlore.dev>
+References: <220361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220225
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220361#issuecomment-1468980693
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 082e0111a4097d0c90f635ad7bcc43474dfe3bcb.
+I added `strictDeps = true;`.
