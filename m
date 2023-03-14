@@ -1,61 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python310Packages.plum-py: Fix build and refactor
-Date: Tue, 14 Mar 2023 18:39:56 +0000
-Message-ID: <221200.patch.c98a8d85e298@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python310Packages.jaraco-net: Add missing test dependency
+Date: Tue, 14 Mar 2023 18:39:57 +0000
+Message-ID: <221200.patch.cd5d83212a38@nixpkgs.nixlore.dev>
 In-Reply-To: <221200@nixpkgs.nixlore.dev>
 References: <221200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/c98a8d85e298029741a0cb6aa88b955c4f7dfb50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/cd5d83212a38531636e2b557a6394e74347c9ed0
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Follow the one argument per line approach to formatting.
-- Drop broken version specifier in python_requires
-- Use pytestCheckHook
 ---
- .../python-modules/plum-py/default.nix        | 23 ++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/jaraco-net/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/plum-py/default.nix b/pkgs/development/python-modules/plum-py/default.nix
-index 701a36a36853..d6020cabc99f 100644
---- a/pkgs/development/python-modules/plum-py/default.nix
-+++ b/pkgs/development/python-modules/plum-py/default.nix
-@@ -1,4 +1,10 @@
--{ lib, buildPythonPackage, fetchFromGitLab, isPy3k, pytest, baseline }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitLab
-+, isPy3k
-+, pytestCheckHook
-+, baseline
-+}:
+diff --git a/pkgs/development/python-modules/jaraco-net/default.nix b/pkgs/development/python-modules/jaraco-net/default.nix
+index 468720780c88..164b46dd4f7f 100644
+--- a/pkgs/development/python-modules/jaraco-net/default.nix
++++ b/pkgs/development/python-modules/jaraco-net/default.nix
+@@ -24,6 +24,7 @@
+ , pytestCheckHook
+ , cherrypy
+ , importlib-resources
++, pyparsing
+ , requests-mock
+ }:
  
- buildPythonPackage rec {
-   pname = "plum-py";
-@@ -12,10 +18,21 @@ buildPythonPackage rec {
-     hash = "sha256-jCZUNT1HpSr0khHsjnxEzN2LCzcDV6W27PjVkwFJHUg=";
-   };
+@@ -75,6 +76,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+     cherrypy
+     importlib-resources
++    pyparsing
+     requests-mock
+   ];
  
-+  postPatch = ''
-+    # Drop broken version specifier
-+    sed -i "/python_requires =/d" setup.cfg
-+  '';
-+
-   pythonImportsCheck = [ "plum" ];
- 
--  nativeCheckInputs = [ pytest baseline ];
--  checkPhase = "pytest tests";
-+  nativeCheckInputs = [
-+    baseline
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlagsArray = [
-+    "tests"
-+  ];
- 
-   meta = with lib; {
-     description = "Classes and utilities for packing/unpacking bytes";
