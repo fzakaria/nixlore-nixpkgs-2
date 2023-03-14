@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma: 5.27.2 -> 5.27.3
-Date: Tue, 14 Mar 2023 18:51:34 +0000
-Message-ID: <221191.merged.1678819894@nixpkgs.nixlore.dev>
-In-Reply-To: <221191@nixpkgs.nixlore.dev>
-References: <221191@nixpkgs.nixlore.dev>
+Subject: Re: noto-fonts-emoji: promises inexistent black-and-white version
+Date: Tue, 14 Mar 2023 18:53:23 +0000
+Message-ID: <221181.c1468653881@nixpkgs.nixlore.dev>
+In-Reply-To: <221181@nixpkgs.nixlore.dev>
+References: <221181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221191
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221181#issuecomment-1468653881
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7067edc68c035e21780259ed2d26e1f164addaa2.
+Impressive analysis, thanks!
