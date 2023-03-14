@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kubkon" <kubkon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinygltf: 2.8.3 -> 2.8.8
-Date: Tue, 14 Mar 2023 12:59:28 +0000
-Message-ID: <221168.patch.05f95bf972a7@nixpkgs.nixlore.dev>
-In-Reply-To: <221168@nixpkgs.nixlore.dev>
-References: <221168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig_0_10: fix macOS build
+Date: Tue, 14 Mar 2023 13:03:18 +0000
+Message-ID: <221153.c1468066805@nixpkgs.nixlore.dev>
+In-Reply-To: <221153@nixpkgs.nixlore.dev>
+References: <221153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221168/commits/05f95bf972a7ec2446c86f10dc49668832c9e6b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221153#issuecomment-1468066805
+X-GitHub-Login: kubkon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tinygltf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Can make 0.10 the default on darwin as well.
+> 
+> ```diff
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> index a0d1e76e1c3..62a5de4e4df 100644
+> --- a/pkgs/top-level/all-packages.nix
+> +++ b/pkgs/top-level/all-packages.nix
+> @@ -24198,8 +24198,7 @@ with pkgs;
+>    zig_0_10 = darwin.apple_sdk_11_0.callPackage ../development/compilers/zig/0.10.nix {
+>      llvmPackages = llvmPackages_15;
+>    };
+> -  # Zig 0.10.1 is broken on Darwin, so use 0.9.1 on Darwin instead.
+> -  zig = if stdenv.isDarwin then zig_0_9 else zig_0_10;
+> +  zig = zig_0_10;
+>  
+>    zimlib = callPackage ../development/libraries/zimlib { };
+>  
+> ```
 
-diff --git a/pkgs/development/libraries/tinygltf/default.nix b/pkgs/development/libraries/tinygltf/default.nix
-index fa9d79aed1a7..422d43d25e94 100644
---- a/pkgs/development/libraries/tinygltf/default.nix
-+++ b/pkgs/development/libraries/tinygltf/default.nix
-@@ -6,14 +6,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "2.8.3";
-+  version = "2.8.8";
-   pname = "tinygltf";
- 
-   src = fetchFromGitHub {
-     owner = "syoyo";
-     repo = "tinygltf";
-     rev = "v${version}";
--    sha256 = "sha256-6rfC5nXGseXtqh2IonZto+DM8ZV/t5U1ulZ3GFHwoeg=";
-+    sha256 = "sha256-pWb1ZIleHyWE304kHQpm0dpfas8yMOvtP4lQNDelZa8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Done!
