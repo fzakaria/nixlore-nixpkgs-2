@@ -1,27 +1,45 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.strings: Prevent paths as inputs in some functions
-Date: Tue, 14 Mar 2023 22:27:04 +0000
-Message-ID: <221204.rc1136289815@nixpkgs.nixlore.dev>
-In-Reply-To: <221204.rc1136265279@nixpkgs.nixlore.dev>
-References: <221204@nixpkgs.nixlore.dev> <221204.rc1136265279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] SDL2_mixer: fix path to timidity.cfg
+Date: Tue, 14 Mar 2023 22:34:51 +0000
+Message-ID: <221230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221204#discussion_r1136289815
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221230
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -205,7 +205,12 @@ rec {
-> [...]
->         => "/a/b/c/"
->    */
-> -  normalizePath = s: (builtins.foldl' (x: y: if y == "/" && hasSuffix "/" x then x else x+y) "" (stringToCharacters s));
-> +  normalizePath = s:
-> +    if isPath s then throw ''
-> +      lib.strings.normalizePath: The argument (${toString s}) is not a string but a path, which is not supported.
-> +          Values of the path data type are always normalised in Nix, there's no need to do that manually.
-> +          To normalise subpaths when working with path data types, please use `lib.path.subpath.normalise`.''
+Without the change client programs like `fheroes2` fail to load `MIDI` files:
 
-Now changed this to "Path values are always normalised in Nix", which is what you also used in your other suggestions, I think that sounds good.
+    $ nix run -f '<nixpkgs>' fheroes2
+    $ 14.03.2023 22:22:21: [ERROR]    createMusic:  Failed to create a music track from memory. The error: Couldn't open timidity.cfg
+
+After the change music plays as expected. It's a forward-port of the same fix that `SDL2_mixer` had in f11d1d9 ("SDl2_mixer: fix MIDI playback by adding timidity paths")
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221230
+base-commit: 082e0111a4097d0c90f635ad7bcc43474dfe3bcb
