@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.26.1+k3s1 -> 1.26.2+k3s1
-Date: Tue, 14 Mar 2023 10:32:49 +0000
-Message-ID: <221131.merged.1678789969@nixpkgs.nixlore.dev>
-In-Reply-To: <221131@nixpkgs.nixlore.dev>
-References: <221131@nixpkgs.nixlore.dev>
+Subject: Re: qFlipper can't connect to the device
+Date: Tue, 14 Mar 2023 10:38:39 +0000
+Message-ID: <221144.c1467841908@nixpkgs.nixlore.dev>
+In-Reply-To: <221144@nixpkgs.nixlore.dev>
+References: <221144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221131
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221144#issuecomment-1467841908
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fc66436656d58b64458a1b33b350b325ebaddf6.
+> Ugh, I haven't. But I just did and still have this error.
+
+Did you restart udev and re-plug the device after adding rules?
