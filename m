@@ -1,79 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python310Packages.measurement: Fix build
-Date: Tue, 14 Mar 2023 18:39:58 +0000
-Message-ID: <221200.patch.864941a5a807@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python310Packages.flask_migrate: 4.0.2 -> 4.0.4
+Date: Tue, 14 Mar 2023 18:39:59 +0000
+Message-ID: <221200.patch.3cef96126488@nixpkgs.nixlore.dev>
 In-Reply-To: <221200@nixpkgs.nixlore.dev>
 References: <221200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/864941a5a80725bd81e1701c331e72be23f1c0e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/3cef96126488c2707ae001356697205bdd6a1616
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/miguelgrinberg/Flask-Migrate/compare/v4.0.2...v4.0.4
 ---
- .../python-modules/measurement/default.nix    | 35 +++++++++++++++----
- 1 file changed, 29 insertions(+), 6 deletions(-)
+ .../python-modules/flask-migrate/default.nix         | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/measurement/default.nix b/pkgs/development/python-modules/measurement/default.nix
-index 5650170c31f4..3323e8c198ff 100644
---- a/pkgs/development/python-modules/measurement/default.nix
-+++ b/pkgs/development/python-modules/measurement/default.nix
-@@ -1,9 +1,18 @@
--{ lib, fetchFromGitHub, buildPythonPackage, isPy3k
--, sympy, pytest, pytest-runner, sphinx, setuptools-scm }:
-+{ lib
-+, fetchFromGitHub
-+, buildPythonPackage
-+, isPy3k
-+, flit-core
-+, flit-scm
-+, sympy
-+, pytestCheckHook
-+, sphinx
-+}:
+diff --git a/pkgs/development/python-modules/flask-migrate/default.nix b/pkgs/development/python-modules/flask-migrate/default.nix
+index 470639835a3b..b6bdd4e8f373 100644
+--- a/pkgs/development/python-modules/flask-migrate/default.nix
++++ b/pkgs/development/python-modules/flask-migrate/default.nix
+@@ -7,21 +7,27 @@
+ , flask_script
+ , flask-sqlalchemy
+ , pytestCheckHook
++, setuptools
+ }:
  
  buildPythonPackage rec {
-   pname = "measurement";
-   version = "3.2.2";
+   pname = "Flask-Migrate";
+-  version = "4.0.2";
+-  format = "setuptools";
++  version = "4.0.4";
 +  format = "pyproject";
++
+   disabled = pythonOlder "3.7";
  
-   disabled = !isPy3k;
- 
-@@ -14,17 +23,31 @@ buildPythonPackage rec {
-     hash = "sha256-ULId0W10FaAtSgVY5ctQL3FPETVr+oq6TKWd/W53viM=";
+   src = fetchFromGitHub {
+     owner = "miguelgrinberg";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-6P5oIH/mVuMy4J71VIRD1p+qbvPUlq3COpytEgKz1qo=";
++    hash = "sha256-x52LGYvXuTUCP9dR3FP7a/xNRWyCAV1sReDAYJbYDvE=";
    };
  
 +  nativeBuildInputs = [
-+    flit-core
-+    flit-scm
-+    sphinx
++    setuptools
 +  ];
 +
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-   postPatch = ''
--    sed -i 's|use_scm_version=True|version="${version}"|' setup.py
-+    substituteInPlace pyproject.toml \
-+      --replace "--cov=measurement" ""
-   '';
- 
--  nativeCheckInputs = [ pytest pytest-runner ];
--  nativeBuildInputs = [ sphinx setuptools-scm ];
--  propagatedBuildInputs = [ sympy ];
-+  propagatedBuildInputs = [
-+    sympy
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   meta = with lib; {
-     description = "Use and manipulate unit-aware measurement objects in Python";
-     homepage = "https://github.com/coddingtonbear/python-measurement";
-+    changelog = "https://github.com/coddingtonbear/python-measurement/releases/tag/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ bhipple ];
-   };
+   propagatedBuildInputs = [
+     alembic
+     flask
