@@ -1,15 +1,15 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Douane Application Firewall
-Date: Tue, 14 Mar 2023 21:13:41 +0000
-Message-ID: <220029.c1468853735@nixpkgs.nixlore.dev>
-In-Reply-To: <220029@nixpkgs.nixlore.dev>
-References: <220029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_6_2.nvidia_x11_legacy470: add patch
+Date: Tue, 14 Mar 2023 21:14:22 +0000
+Message-ID: <220003.c1468854449@nixpkgs.nixlore.dev>
+In-Reply-To: <220003@nixpkgs.nixlore.dev>
+References: <220003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220029#issuecomment-1468853735
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220003#issuecomment-1468854449
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Douane doesn't seem to be actively developed. Have you gave OpenSnitch a try? It's a little buggy so I haven't used it in a while but it worked for the most part.
+Thanks everyone! :heart:
