@@ -1,36 +1,26 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fwupd: add passthru.fwupd-efi
-Date: Tue, 14 Mar 2023 10:51:46 +0000
-Message-ID: <221155.patch.30b287fbad05@nixpkgs.nixlore.dev>
-In-Reply-To: <221155@nixpkgs.nixlore.dev>
-References: <221155@nixpkgs.nixlore.dev>
+Subject: Re: qFlipper can't connect to the device
+Date: Tue, 14 Mar 2023 10:51:57 +0000
+Message-ID: <221144.c1467862665@nixpkgs.nixlore.dev>
+In-Reply-To: <221144@nixpkgs.nixlore.dev>
+References: <221144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221155/commits/30b287fbad05a5a3a0cb25e11d08a5644aa2ced4
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221144#issuecomment-1467862665
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some downstream consumers (e.g. ones that facilitate Secure Boot like
-Lanzaboote), might need to get the `fwupd-efi` derivation that `fwupd`
-was built with. Lanzaboote specifically plans to use this to be able to
-sign the EFI PE to allow fwupd to be used with Secure Boot enforcing.
----
- pkgs/os-specific/linux/firmware/fwupd/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-index 331492b2d30f..615df19c70ce 100644
---- a/pkgs/os-specific/linux/firmware/fwupd/default.nix
-+++ b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-@@ -382,6 +382,9 @@ stdenv.mkDerivation (finalAttrs: {
-     # For updating.
-     inherit test-firmware;
- 
-+    # For downstream consumers that need the fwupd-efi this was built with.
-+    inherit fwupd-efi;
-+
-     tests =
-       let
-         listToPy = list: "[${lib.concatMapStringsSep ", " (f: "'${f}'") list}]";
+Still the same. lsusb:
+```
+Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 003 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 002 Device 004: ID 06cb:00bd Synaptics, Inc. Prometheus MIS Touch Fingerprint Reader
+Bus 002 Device 003: ID 04f2:b724 Chicony Electronics Co., Ltd Integrated Camera
+Bus 002 Device 006: ID 0483:5740 STMicroelectronics Virtual COM Port
+Bus 002 Device 005: ID 8087:0026 Intel Corp. AX201 Bluetooth
+Bus 002 Device 002: ID 058f:9540 Alcor Micro Corp. AU9540 Smartcard Reader
+Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+```
