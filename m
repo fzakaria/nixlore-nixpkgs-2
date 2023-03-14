@@ -1,23 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] darktile: 0.0.10 -> 0.0.11
-Date: Tue, 14 Mar 2023 08:43:35 +0000
-Message-ID: <221013.rc1135188001@nixpkgs.nixlore.dev>
-In-Reply-To: <221013.rc1135179348@nixpkgs.nixlore.dev>
-References: <221013@nixpkgs.nixlore.dev> <221013.rc1135179348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lv2: 1.18.2 -> 1.18.10
+Date: Tue, 14 Mar 2023 08:52:49 +0000
+Message-ID: <220902.c1467661521@nixpkgs.nixlore.dev>
+In-Reply-To: <220902@nixpkgs.nixlore.dev>
+References: <220902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221013#discussion_r1135188001
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220902#issuecomment-1467661521
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/darktile/default.nix b/pkgs/applications/terminal-emulators/darktile/default.nix
-> @@ -60,6 +60,6 @@ stdenv.mkDerivation rec {
->      downloadPage = "https://github.com/liamg/darktile/releases";
->      changelog = "https://github.com/liamg/darktile/releases/tag/v${version}";
->      license = licenses.mit;
-> -    maintainers = with maintainers; [ flexagoon ];
-> +    maintainers = with maintainers; [ sogreatandpowerfull ];
-
-Thank you!
+Converting to draft. Will try to get rid of `gtk2` depend and will check on how to avoid most of test depends.
