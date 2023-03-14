@@ -1,41 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL2_mixer: fix path to timidity.cfg
-Date: Tue, 14 Mar 2023 22:34:52 +0000
-Message-ID: <221230.patch.85cccb63e6f5@nixpkgs.nixlore.dev>
-In-Reply-To: <221230@nixpkgs.nixlore.dev>
-References: <221230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.strings: Prevent paths as inputs in some functions
+Date: Tue, 14 Mar 2023 22:38:29 +0000
+Message-ID: <221204.rc1136307937@nixpkgs.nixlore.dev>
+In-Reply-To: <221204.rc1136265279@nixpkgs.nixlore.dev>
+References: <221204@nixpkgs.nixlore.dev> <221204.rc1136265279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221230/commits/85cccb63e6f59d8afaad78b926d2d92c68ca477e
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221204#discussion_r1136307937
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change client programs like `fheroes2` fail to load `MIDI`
-files:
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -205,7 +205,12 @@ rec {
+> [...]
+>         => "/a/b/c/"
+>    */
+> -  normalizePath = s: (builtins.foldl' (x: y: if y == "/" && hasSuffix "/" x then x else x+y) "" (stringToCharacters s));
+> +  normalizePath = s:
+> +    if isPath s then throw ''
+> +      lib.strings.normalizePath: The argument (${toString s}) is not a string but a path, which is not supported.
+> +          Values of the path data type are always normalised in Nix, there's no need to do that manually.
+> +          To normalise subpaths when working with path data types, please use `lib.path.subpath.normalise`.''
 
-    $ nix run -f '<nixpkgs>' fheroes2
-    $ 14.03.2023 22:22:21: [ERROR]    createMusic:  Failed to create a music track from memory. The error: Couldn't open timidity.cfg
-
-After the change music plays as expected. It's a forward-port of the
-same fix that `SDL2_mixer` had in f11d1d9 ("SDl2_mixer: fix MIDI
-playback by adding timidity paths")
----
- pkgs/development/libraries/SDL2_mixer/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/libraries/SDL2_mixer/default.nix b/pkgs/development/libraries/SDL2_mixer/default.nix
-index dab76bdab70b..b412e22b8f0c 100644
---- a/pkgs/development/libraries/SDL2_mixer/default.nix
-+++ b/pkgs/development/libraries/SDL2_mixer/default.nix
-@@ -32,6 +32,9 @@ stdenv.mkDerivation rec {
-     "--disable-music-mp3-mpg123-shared"
-     "--disable-music-opus-shared"
-     "--disable-music-midi-fluidsynth-shared"
-+
-+    # override default path to allow MIDI files to be played
-+    "--with-timidity-cfg=${timidity}/share/timidity/timidity.cfg"
-   ] ++ lib.optionals stdenv.isDarwin [
-     "--disable-sdltest"
-     "--disable-smpegtest"
+Sounds good. I had an inkling but my mind did a 180 at "data type" which is a bit outside the usual lingo.
