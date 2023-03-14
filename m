@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] texlive: generate "tlpdb.nix" from Nixpkgs attribute
-Date: Tue, 14 Mar 2023 04:39:44 +0000
-Message-ID: <220896.merged.1678768784@nixpkgs.nixlore.dev>
-In-Reply-To: <220896@nixpkgs.nixlore.dev>
-References: <220896@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: "error: opening directory '/nix/store/.../: Too many open files"
+Date: Tue, 14 Mar 2023 05:20:23 +0000
+Message-ID: <220990.c1467377619@nixpkgs.nixlore.dev>
+In-Reply-To: <220990@nixpkgs.nixlore.dev>
+References: <220990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220896
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220990#issuecomment-1467377619
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5e539fae746356f863afc901417c8b7d2b1600a.
+@Artturin any ideas?
