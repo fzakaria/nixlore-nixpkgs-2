@@ -1,15 +1,15 @@
 From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] Merge pull request #219473 from r-ryantm/auto-update/maturin
-Date: Tue, 14 Mar 2023 18:39:16 +0000
-Message-ID: <221200.patch.6a96bd05fbcd@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_057/100]_Merge_pull_request_#217995_from_amjoseph-nixpkg?= =?utf-8?q?s/pr/gcc/disable-boots=E2=80=A6?=
+Date: Tue, 14 Mar 2023 18:39:17 +0000
+Message-ID: <221200.patch.042dd5c2718e@nixpkgs.nixlore.dev>
 In-Reply-To: <221200@nixpkgs.nixlore.dev>
 References: <221200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/6a96bd05fbcdfab65bbb94221dcd40c107ed5c97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/042dd5c2718ee01bb3639c3ce742ca06af600d05
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6a96bd05fbcdfab65bbb94221dcd40c107ed5c97 is a merge and has no patch of its own.]
+[nixlore: commit 042dd5c2718ee01bb3639c3ce742ca06af600d05 is a merge and has no patch of its own.]
