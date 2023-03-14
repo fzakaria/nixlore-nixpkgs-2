@@ -1,27 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "developer-guy" <developer-guy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slsa-verifier: init at 2.0.1
-Date: Tue, 14 Mar 2023 16:07:13 +0000
-Message-ID: <220670.rc1135801318@nixpkgs.nixlore.dev>
-In-Reply-To: <220670.rc1135215446@nixpkgs.nixlore.dev>
-References: <220670@nixpkgs.nixlore.dev> <220670.rc1135215446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] docker-buildx: add developer-guy to maintainers list, upgrade docker-buildx to 0.10.4
+Date: Tue, 14 Mar 2023 16:10:51 +0000
+Message-ID: <221023.rc1135806147@nixpkgs.nixlore.dev>
+In-Reply-To: <221023.rc1134601194@nixpkgs.nixlore.dev>
+References: <221023@nixpkgs.nixlore.dev> <221023.rc1134601194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220670#discussion_r1135801318
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221023#discussion_r1135806147
+X-GitHub-Login: developer-guy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/slsa-verifier/default.nix b/pkgs/tools/security/slsa-verifier/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/applications/virtualization/docker/buildx.nix b/pkgs/applications/virtualization/docker/buildx.nix
+> @@ -2,13 +2,13 @@
 > [...]
-> +  tags = [ "netgo" ];
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-buildid="
-> +    "-X sigs.k8s.io/release-utils/version.gitVersion=${version}"
-> +];
+>  
+>    src = fetchFromGitHub {
+>      owner = "docker";
+>      repo = "buildx";
+>      rev = "v${version}";
+> -    sha256 = "sha256-nJR+wpWa7y8Mq6WWj1ZH/FRCtar40XP2fwyl1hMgELI=";
+> +    sha256 = "sha256-hYEFboZa6RGiy0wr7NEWaf5KCz/O7KGXTc6c9hMmoXk=";
+>    };
 
-Not really...?
+once this one above is done, will you release a new version `0.10.5` maybe @jedevc ?
