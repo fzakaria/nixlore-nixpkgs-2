@@ -1,45 +1,184 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] factorio: Add Wayland support; format drv
-Date: Tue, 14 Mar 2023 15:19:08 +0000
-Message-ID: <221180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] factorio: Formatting
+Date: Tue, 14 Mar 2023 15:19:09 +0000
+Message-ID: <221180.patch.773230fad94e@nixpkgs.nixlore.dev>
+In-Reply-To: <221180@nixpkgs.nixlore.dev>
+References: <221180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221180/commits/773230fad94e2bad36be727b26d3049c8332ce14
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Factorio 1.1.77 adds Wayland support, so make the necessary libs
-available.
-
-https://forums.factorio.com/viewtopic.php?p=582261
-
-###### Things done
-
-Tested on Sway, verified game indeed runs with Wayland (with `SDL_VIDEODRIVER=wayland`) and loads to menu and can start a game.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Format with nixpkgs-fmt and alphabetize.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221180
-base-commit: 4b4301bf9afe6f176c0cfda9a64f61666aee631f
+ pkgs/games/factorio/default.nix | 110 +++++++++++++++++++-------------
+ 1 file changed, 67 insertions(+), 43 deletions(-)
+
+diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
+index 41dd9625adb8..5706c2228435 100644
+--- a/pkgs/games/factorio/default.nix
++++ b/pkgs/games/factorio/default.nix
+@@ -1,17 +1,33 @@
+-{ lib, stdenv, fetchurl, makeWrapper, makeDesktopItem
+-, alsa-lib, libpulseaudio, libX11, libXcursor, libXinerama, libXrandr, libXi, libGL
+-, libSM, libICE, libXext, factorio-utils
++{ lib
++, alsa-lib
++, factorio-utils
++, fetchurl
++, libGL
++, libICE
++, libSM
++, libX11
++, libXcursor
++, libXext
++, libXi
++, libXinerama
++, libXrandr
++, libpulseaudio
++, makeDesktopItem
++, makeWrapper
+ , releaseType
+-, mods ? []
++, stdenv
++
++, mods ? [ ]
+ , mods-dat ? null
+ , versionsJson ? ./versions.json
+-, username ? "", token ? "" # get/reset token at https://factorio.com/profile
++, username ? ""
++, token ? "" # get/reset token at https://factorio.com/profile
+ , experimental ? false # true means to always use the latest branch
+ }:
+ 
+ assert releaseType == "alpha"
+-    || releaseType == "headless"
+-    || releaseType == "demo";
++  || releaseType == "headless"
++  || releaseType == "demo";
+ 
+ let
+ 
+@@ -68,16 +84,17 @@ let
+   actual = binDists.${stdenv.hostPlatform.system}.${releaseType}.${branch} or (throw "Factorio ${releaseType}-${branch} binaries for ${stdenv.hostPlatform.system} are not available for download.");
+ 
+   makeBinDists = versions:
+-    let f = path: name: value:
+-      if builtins.isAttrs value then
+-        if value ? "name" then
+-          makeBinDist value
++    let
++      f = path: name: value:
++        if builtins.isAttrs value then
++          if value ? "name" then
++            makeBinDist value
++          else
++            builtins.mapAttrs (f (path ++ [ name ])) value
+         else
+-          builtins.mapAttrs (f (path ++ [ name ])) value
+-      else
+-        throw "expected attrset at ${toString path} - got ${toString value}";
++          throw "expected attrset at ${toString path} - got ${toString value}";
+     in
+-      builtins.mapAttrs (f []) versions;
++    builtins.mapAttrs (f [ ]) versions;
+   makeBinDist = { name, version, tarDirectory, url, sha256, needsAuth }: {
+     inherit version tarDirectory;
+     src =
+@@ -89,26 +106,29 @@ let
+             inherit name url sha256;
+             curlOptsList = [
+               "--get"
+-              "--data-urlencode" "username@username"
+-              "--data-urlencode" "token@token"
++              "--data-urlencode"
++              "username@username"
++              "--data-urlencode"
++              "token@token"
+             ];
+           })
+-          (_: { # This preHook hides the credentials from /proc
+-                preHook =
+-                  if username != "" && token != "" then ''
+-                    echo -n "${username}" >username
+-                    echo -n "${token}"    >token
+-                  '' else ''
+-                    # Deliberately failing since username/token was not provided, so we can't fetch.
+-                    # We can't use builtins.throw since we want the result to be used if the tar is in the store already.
+-                    exit 1
+-                  '';
+-                failureHook = ''
+-                  cat <<EOF
+-                  ${helpMsg}
+-                  EOF
+-                '';
+-              }));
++          (_: {
++            # This preHook hides the credentials from /proc
++            preHook =
++              if username != "" && token != "" then ''
++                echo -n "${username}" >username
++                echo -n "${token}"    >token
++              '' else ''
++                # Deliberately failing since username/token was not provided, so we can't fetch.
++                # We can't use builtins.throw since we want the result to be used if the tar is in the store already.
++                exit 1
++              '';
++            failureHook = ''
++              cat <<EOF
++              ${helpMsg}
++              EOF
++            '';
++          }));
+   };
+ 
+   configBaseCfg = ''
+@@ -149,9 +169,12 @@ let
+         $out/bin/factorio
+     '';
+ 
+-    passthru.updateScript = if (username != "" && token != "") then [
+-      ./update.py "--username=${username}" "--token=${token}"
+-    ] else null;
++    passthru.updateScript =
++      if (username != "" && token != "") then [
++        ./update.py
++        "--username=${username}"
++        "--token=${token}"
++      ] else null;
+ 
+     meta = {
+       description = "A game in which you build and maintain factories";
+@@ -184,16 +207,16 @@ let
+ 
+       libPath = lib.makeLibraryPath [
+         alsa-lib
+-        libpulseaudio
++        libGL
++        libICE
++        libSM
+         libX11
+         libXcursor
++        libXext
++        libXi
+         libXinerama
+         libXrandr
+-        libXi
+-        libGL
+-        libSM
+-        libICE
+-        libXext
++        libpulseaudio
+       ];
+ 
+       installPhase = base.installPhase + ''
+@@ -244,4 +267,5 @@ let
+     };
+   };
+ 
+-in stdenv.mkDerivation (releases.${releaseType})
++in
++stdenv.mkDerivation (releases.${releaseType})
