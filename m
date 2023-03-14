@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] {ibus,fcitx5}-rime: support user provided RIME data packages
-Date: Tue, 14 Mar 2023 07:44:52 +0000
-Message-ID: <219315.c1467561954@nixpkgs.nixlore.dev>
+Date: Tue, 14 Mar 2023 08:54:49 +0000
+Message-ID: <219315.c1467664436@nixpkgs.nixlore.dev>
 In-Reply-To: <219315@nixpkgs.nixlore.dev>
 References: <219315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219315#issuecomment-1467561954
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219315#issuecomment-1467664436
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1941
+Tested all works as expected, lgtm.
