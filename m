@@ -1,15 +1,15 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: qFlipper can't connect to the device
-Date: Tue, 14 Mar 2023 10:40:07 +0000
-Message-ID: <221144.c1467844256@nixpkgs.nixlore.dev>
+Date: Tue, 14 Mar 2023 10:41:46 +0000
+Message-ID: <221144.c1467846749@nixpkgs.nixlore.dev>
 In-Reply-To: <221144@nixpkgs.nixlore.dev>
 References: <221144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221144#issuecomment-1467844256
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221144#issuecomment-1467846749
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, and even rebooted the pc :)
+Are you in dialout group?
