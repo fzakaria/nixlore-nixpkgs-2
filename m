@@ -1,19 +1,29 @@
-From: "ianmjones" <ianmjones@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wails: 2.3.1 -> 2.4.0
-Date: Tue, 14 Mar 2023 22:49:45 +0000
-Message-ID: <221227.c1468970732@nixpkgs.nixlore.dev>
-In-Reply-To: <221227@nixpkgs.nixlore.dev>
-References: <221227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.strings: Prevent paths as inputs in some functions
+Date: Tue, 14 Mar 2023 22:52:02 +0000
+Message-ID: <221204.rc1136319610@nixpkgs.nixlore.dev>
+In-Reply-To: <221204.rc1136273949@nixpkgs.nixlore.dev>
+References: <221204@nixpkgs.nixlore.dev> <221204.rc1136273949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221227#issuecomment-1468970732
-X-GitHub-Login: ianmjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221204#discussion_r1136319610
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 221227` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -238,7 +243,12 @@ rec {
+> [...]
+>      pref:
+>      # Input string
+> -    str: substring 0 (stringLength pref) str == pref;
+> +    str:
+> +    # pref must be a string
+> +    # str must be a string-like
+> +    if isPath pref then throw ''
+> +      lib.strings.hasPrefix: The first argument (${toString pref}) is a path, which is not supported''
 
-  1 package built:
+Haha nicely done :laughing:
 
-- wails
+I agree, let's keep it simple, I applied this suggestion to all the error messages (also the normalizePath one).
