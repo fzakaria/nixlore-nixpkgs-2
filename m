@@ -1,46 +1,76 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lib.strings.normalizePath: Deprecate for path values
-Date: Tue, 14 Mar 2023 19:18:56 +0000
-Message-ID: <221204.patch.5e8b9de72854@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lib.strings.remove{Prefix,Suffix}: Deprecate for path prefix/suffix arguments
+Date: Tue, 14 Mar 2023 19:18:57 +0000
+Message-ID: <221204.patch.61012f6daf61@nixpkgs.nixlore.dev>
 In-Reply-To: <221204@nixpkgs.nixlore.dev>
 References: <221204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221204/commits/5e8b9de7285497e4ef749eb9c55916dd26fecb88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221204/commits/61012f6daf61e2cca664c333453a8b868908dc97
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no need to call this function on path data types, and it's
-confusing with the new lib.path library functions
+See also parent commits
 ---
- lib/strings.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ lib/strings.nix | 28 +++++++++++++++++++++++-----
+ 1 file changed, 23 insertions(+), 5 deletions(-)
 
 diff --git a/lib/strings.nix b/lib/strings.nix
-index 963d937947f2..be4e8ece5936 100644
+index be4e8ece5936..46a62522e1f4 100644
 --- a/lib/strings.nix
 +++ b/lib/strings.nix
-@@ -207,7 +207,20 @@ rec {
-        normalizePath "/a//b///c/"
-        => "/a/b/c/"
-   */
--  normalizePath = s: (builtins.foldl' (x: y: if y == "/" && hasSuffix "/" x then x else x+y) "" (stringToCharacters s));
-+  normalizePath = s:
+@@ -601,14 +601,23 @@ rec {
+     prefix:
+     # Input string
+     str:
+-    let
++    # Before 23.05, paths would be copied to the store before converting them
++    # to strings and comparing. This was surprising and confusing.
 +    warnIf
-+      (isPath s)
++      (isPath prefix)
 +      ''
-+        lib.strings.normalizePath: The argument (${toString s}) is a path value, but only strings are supported.
-+            Path values are always normalised in Nix, so there's no need to call this function on them.
-+            This function also copies the path to the Nix store and returns the store path, the same as "''${path}" will, which may not be what you want.
++        lib.strings.removePrefix: The first argument (${toString prefix}) is a path value, but only strings are supported.
++            There is almost certainly a bug in the calling code, since this function never removes any prefix in such a case.
++            This function also copies the path to the Nix store, which may not be what you want.
 +            This behavior is deprecated and will throw an error in the future.''
-+      (
-+        builtins.foldl'
-+          (x: y: if y == "/" && hasSuffix "/" x then x else x+y)
-+          ""
-+          (stringToCharacters s)
-+      );
++    (let
+       preLen = stringLength prefix;
+       sLen = stringLength str;
+     in
+-      if hasPrefix prefix str then
++      if substring 0 preLen str == prefix then
+         substring preLen (sLen - preLen) str
+       else
+-        str;
++        str);
  
-   /* Depending on the boolean `cond', return either the given string
-      or the empty string. Useful to concatenate against a bigger string.
+   /* Return a string without the specified suffix, if the suffix matches.
+ 
+@@ -625,14 +634,23 @@ rec {
+     suffix:
+     # Input string
+     str:
+-    let
++    # Before 23.05, paths would be copied to the store before converting them
++    # to strings and comparing. This was surprising and confusing.
++    warnIf
++      (isPath suffix)
++      ''
++        lib.strings.removeSuffix: The first argument (${toString suffix}) is a path value, but only strings are supported.
++            There is almost certainly a bug in the calling code, since this function never removes any suffix in such a case.
++            This function also copies the path to the Nix store, which may not be what you want.
++            This behavior is deprecated and will throw an error in the future.''
++    (let
+       sufLen = stringLength suffix;
+       sLen = stringLength str;
+     in
+       if sufLen <= sLen && suffix == substring (sLen - sufLen) sufLen str then
+         substring 0 (sLen - sufLen) str
+       else
+-        str;
++        str);
+ 
+   /* Return true if string v1 denotes a version older than v2.
+ 
