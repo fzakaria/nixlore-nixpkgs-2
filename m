@@ -1,40 +1,32 @@
-From: "developer-guy" <developer-guy@users.noreply.github.com>
+From: =?utf-8?q?Batuhan_Apayd=C4=B1n?= <batuhan.apaydin@trendyol.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nerdctl: add developer-guy to maintainers list
-Date: Tue, 14 Mar 2023 20:03:34 +0000
-Message-ID: <221208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nerdctl: add developer-guy to maintainers list
+Date: Tue, 14 Mar 2023 20:03:35 +0000
+Message-ID: <221208.patch.23cb27d7bc18@nixpkgs.nixlore.dev>
+In-Reply-To: <221208@nixpkgs.nixlore.dev>
+References: <221208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221208/commits/23cb27d7bc18d264382c8ae0d7eb277d57aad6d4
 X-GitHub-Login: developer-guy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-PTAL @06kellyjac it's me again :)
-
+Signed-off-by: Batuhan Apaydın <batuhan.apaydin@trendyol.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221208
-base-commit: b611afeb7432ef244a55f67e73084e0e84149264
+ pkgs/applications/networking/cluster/nerdctl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/cluster/nerdctl/default.nix b/pkgs/applications/networking/cluster/nerdctl/default.nix
+index 2896c9e7b117..e9d948f61b19 100644
+--- a/pkgs/applications/networking/cluster/nerdctl/default.nix
++++ b/pkgs/applications/networking/cluster/nerdctl/default.nix
+@@ -53,7 +53,7 @@ buildGoModule rec {
+     changelog = "https://github.com/containerd/nerdctl/releases/tag/v${version}";
+     description = "A Docker-compatible CLI for containerd";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ jk ];
++    maintainers = with maintainers; [ jk developer-guy ];
+     platforms = platforms.linux;
+   };
+ }
