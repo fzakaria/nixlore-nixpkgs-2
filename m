@@ -1,16 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Backport signal desktop to release 22.11
-Date: Tue, 14 Mar 2023 12:59:25 +0000
-Message-ID: <220945.c1468059898@nixpkgs.nixlore.dev>
-In-Reply-To: <220945@nixpkgs.nixlore.dev>
-References: <220945@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_texlab:_5.3.0_=E2=86=92_5.4.0?=
+Date: Tue, 14 Mar 2023 13:08:03 +0000
+Message-ID: <221000.merged.1678799283@nixpkgs.nixlore.dev>
+In-Reply-To: <221000@nixpkgs.nixlore.dev>
+References: <221000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220945#issuecomment-1468059898
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221000
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New versions are already on the horizon
-https://github.com/NixOS/nixpkgs/pull/220427
+Merged into master as 63dc06077e0062ed02304794eb561ba882ac585f.
