@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix lints
-Date: Tue, 14 Mar 2023 00:15:55 +0000
-Message-ID: <220570.merged.1678752955@nixpkgs.nixlore.dev>
-In-Reply-To: <220570@nixpkgs.nixlore.dev>
-References: <220570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] llvmPackages_git.llvm: run the tests on macOS
+Date: Tue, 14 Mar 2023 00:24:40 +0000
+Message-ID: <220759.c1467161775@nixpkgs.nixlore.dev>
+In-Reply-To: <220759@nixpkgs.nixlore.dev>
+References: <220759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220570
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220759#issuecomment-1467161775
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b978bf0f0f21466875bc48b95b3058299583b3cd.
+Would somebody mind checking this build on Darwin, since OfBorg can't?
