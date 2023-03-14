@@ -1,40 +1,39 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qubes-core-vchan-xen: xen_4_10 -> xen
-Date: Tue, 14 Mar 2023 21:13:06 +0000
-Message-ID: <221219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qubes-core-vchan-xen: xen_4_10 -> xen
+Date: Tue, 14 Mar 2023 21:13:07 +0000
+Message-ID: <221219.patch.ba9292408a18@nixpkgs.nixlore.dev>
+In-Reply-To: <221219@nixpkgs.nixlore.dev>
+References: <221219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221219/commits/ba9292408a18e8361930597c89aef7ad83aeb508
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Trivial renaming, without fixing the package.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221219
-base-commit: ac92634308727ab89d3543d7530267715e1af03c
+ pkgs/applications/qubes/qubes-core-vchan-xen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/qubes/qubes-core-vchan-xen/default.nix b/pkgs/applications/qubes/qubes-core-vchan-xen/default.nix
+index 3a1359ca573d..6ce255675b14 100644
+--- a/pkgs/applications/qubes/qubes-core-vchan-xen/default.nix
++++ b/pkgs/applications/qubes/qubes-core-vchan-xen/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv
+ , fetchFromGitHub
+-, xen_4_10
++, xen
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256:02l1vs5c2jfw22gxvl2fb66m0d99n8ya1i7rphsb5cxsljvxary0";
+   };
+ 
+-  buildInputs = [ xen_4_10 ];
++  buildInputs = [ xen ];
+ 
+   buildPhase = ''
+     make all PREFIX=/ LIBDIR="$out/lib" INCLUDEDIR="$out/include"
