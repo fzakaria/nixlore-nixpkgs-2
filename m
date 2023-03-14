@@ -1,62 +1,41 @@
-From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: mwprocapture
-Date: Tue, 14 Mar 2023 16:50:46 +0000
-Message-ID: <221187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cockpit: 284 -> 287 + update script
+Date: Tue, 14 Mar 2023 16:51:51 +0000
+Message-ID: <221188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221187
-X-GitHub-Login: flexiondotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221188
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+###### Description of changes
+- Bump cockpit to 287
+- Changes to the patch logic, so it will work in a more generic way, hopefully avoiding that line shifts break the build
+- Update script so r-ryantm can submit the next update PR
 
-Version V1.3.0.4236 of mwprocapture (the Linux driver for the Magewell Pro Capture family) FTBFS when building against Linux 6.1 or newer.
+###### Things done
 
-Steps to reproduce the behavior:
-1. Add `mwProCapture.enable = true;` to `hardware-configuration.nix`
-2. Add `boot.kernelPackages = pkgs.linuxPackages_latest;` to `hardware-configuration.nix`
-3. `sudo nixos-rebuild switch`
-
-### Build log
-```
-error: builder for '/nix/store/hc35022db8fd3wg8hyd9y31lmwnal1ph-mwprocapture-1.3.0.4236-6.2.3.drv' failed with exit code 2;
-       last 10 log lines:
-       >   276 |             if (wChannelValid & 0x02) {
-       >       |                ^
-       > /build/ProCaptureForLinux_4236/src/sources/avstream/alsa.c:282:9: note: here
-       >   282 |         case 1:
-       >       |         ^~~~
-       > cc1: some warnings being treated as errors
-       > make[2]: *** [/nix/store/ma356rq8bjkl6y3dbx12qhnflv1f485k-linux-6.2.3-dev/lib/modules/6.2.3/source/scripts/Makefile.build:252: /build/ProCaptureForLinux_4236/src/sources/avstream/alsa.o] Error 1
-       > make[1]: *** [/nix/store/ma356rq8bjkl6y3dbx12qhnflv1f485k-linux-6.2.3-dev/lib/modules/6.2.3/source/Makefile:2021: /build/ProCaptureForLinux_4236/src] Error 2
-       > make[1]: Leaving directory '/nix/store/ma356rq8bjkl6y3dbx12qhnflv1f485k-linux-6.2.3-dev/lib/modules/6.2.3/build'
-       > make: *** [Makefile:33: all] Error 2
-       For full logs, run 'nix log /nix/store/hc35022db8fd3wg8hyd9y31lmwnal1ph-mwprocapture-1.3.0.4236-6.2.3.drv'.
-error: 1 dependencies of derivation '/nix/store/k9jfg5rc1znalqyf9gmf73qnq4fda91r-etc-nixos.conf.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/fqd3ri0i95snvqmzwrrg6wad6f2giq1a-kernel-modules.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/8pap2plygkdhgcg8lsdzaf3fx0jwh0yv-linux-6.2.3-modules.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/lnqb6ymr9m17rpz8l5w4l7lhh0kmz32b-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/npjlnky14m5p6y2vn63q9xvhbp3g8ma9-nixos-system-designare-23.05.20230310.0c4800d.drv' failed to build
-```
-### Additional context
-
-Magewell have released V1.3.0.4328 of the driver to address this issue. I am working on a pull request for nixpkgs.
-
-### Notify maintainers
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.3, NixOS, 23.05 (Stoat), 23.05.20230310.0c4800d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/221187
+GitHub: https://github.com/NixOS/nixpkgs/pull/221188
+base-commit: f070bbe0e2a65695a4fcd3b168c5a191372f1e8a
