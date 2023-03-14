@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "firefly-cpp" <firefly-cpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gitea: new options and settings refactor
-Date: Mon, 13 Mar 2023 22:18:09 +0000
-Message-ID: <206179.rc1134672878@nixpkgs.nixlore.dev>
-In-Reply-To: <206179.rc1051490397@nixpkgs.nixlore.dev>
-References: <206179@nixpkgs.nixlore.dev> <206179.rc1051490397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.nianet: init at 1.1.4
+Date: Tue, 14 Mar 2023 15:15:23 +0000
+Message-ID: <206400.c1468297962@nixpkgs.nixlore.dev>
+In-Reply-To: <206400@nixpkgs.nixlore.dev>
+References: <206400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206179#discussion_r1134672878
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206400#issuecomment-1468297962
+X-GitHub-Login: firefly-cpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -303,6 +289,46 @@ in
-> [...]
-> +                type = types.str;
-> +                default = "localhost";
-> +                description = lib.mdDoc "Domain name of your server.";
-> +              };
-> +
-> +              ROOT_URL = mkOption {
-> +                type = types.str;
-> +                default = "http://${cfg.settings.server.DOMAIN}:${toString cfg.settings.server.HTTP_PORT}/";
-
-I think I meant omitting that the port is not shown in the web ui.
+@SuperSandro2000
