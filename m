@@ -1,27 +1,27 @@
 From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: init at 1.7.1
-Date: Tue, 14 Mar 2023 05:53:46 +0000
-Message-ID: <219815.rc1135008411@nixpkgs.nixlore.dev>
-In-Reply-To: <219815.rc1134739369@nixpkgs.nixlore.dev>
-References: <219815@nixpkgs.nixlore.dev> <219815.rc1134739369@nixpkgs.nixlore.dev>
+Date: Tue, 14 Mar 2023 06:00:10 +0000
+Message-ID: <219815.rc1135014283@nixpkgs.nixlore.dev>
+In-Reply-To: <219815.rc1130702785@nixpkgs.nixlore.dev>
+References: <219815@nixpkgs.nixlore.dev> <219815.rc1130702785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#discussion_r1135008411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#discussion_r1135014283
 X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/mmcv/default.nix b/pkgs/development/python-modules/mmcv/default.nix
-> @@ -0,0 +1,93 @@
+> @@ -0,0 +1,67 @@
 > [...]
-> +, buildPythonPackage
-> +, fetchFromGitHub
-> +, python3
-> +, pythonOlder
-> +, requests
-> +, cudaSupport ? false
-> +, cudatoolkit
-> +, torch-cuda-arch-list ? "Kepler"
+> +    opencv4
+> +    yapf
+> +    packaging
+> +    pillow
+> +    addict
+> +  ] ++ torch-deps;
+> +
+> +  doCheck = false;
 
-ok, will fix
+have some of the tests running in the `checkPhase`.
