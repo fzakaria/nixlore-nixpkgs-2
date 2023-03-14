@@ -1,15 +1,31 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Garry Filakhtov" <filakhtov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] Merge pull request #219847 from r-ryantm/auto-update/libopenmpt
-Date: Tue, 14 Mar 2023 18:39:41 +0000
-Message-ID: <221200.patch.239326b216c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] systemdStage1: disable PAM
+Date: Tue, 14 Mar 2023 18:39:42 +0000
+Message-ID: <221200.patch.68cd5bdc83d0@nixpkgs.nixlore.dev>
 In-Reply-To: <221200@nixpkgs.nixlore.dev>
 References: <221200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/239326b216c86f3aa066be09c73d4401dcab9d0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/68cd5bdc83d0e2c77895a1e6747e0db6cc291019
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 239326b216c86f3aa066be09c73d4401dcab9d0d is a merge and has no patch of its own.]
+When PAM was made optional initially, we decided to keep it enabled for stage 1, but as was later pointed out during the code review it is unnecessary, because we never use PAM in stage 1, even in network-enabled stage 1 with OpenSSH we have `UsePAM` set to `no`, so disabling it now.
+---
+ pkgs/top-level/all-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5064548b20c5..a03562b58965 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26921,7 +26921,6 @@ with pkgs;
+     withCryptsetup = true;
+     withFido2 = true;
+     withKmod = true;
+-    withPam = true;
+     withTpm2Tss = true;
+   };
+   systemdStage1Network = systemdStage1.override {
