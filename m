@@ -1,12 +1,12 @@
 From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] geogram: init at 1.8.3
-Date: Tue, 14 Mar 2023 14:40:04 +0000
-Message-ID: <215728.rc1135661983@nixpkgs.nixlore.dev>
-In-Reply-To: <215728.rc1132217605@nixpkgs.nixlore.dev>
-References: <215728@nixpkgs.nixlore.dev> <215728.rc1132217605@nixpkgs.nixlore.dev>
+Date: Tue, 14 Mar 2023 14:40:14 +0000
+Message-ID: <215728.rc1135662221@nixpkgs.nixlore.dev>
+In-Reply-To: <215728.rc1132211654@nixpkgs.nixlore.dev>
+References: <215728@nixpkgs.nixlore.dev> <215728.rc1132211654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215728#discussion_r1135661983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215728#discussion_r1135662221
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/geogram/default.nix b/pkgs/development/libraries/geogram/default.nix
 > @@ -0,0 +1,110 @@
 > [...]
-> +      Geogram contains the main results in Geometry Processing from the former ALICE Inria project,
-> +      that is, more than 30 research articles published in ACM SIGGRAPH, ACM Transactions on Graphics,
-> +      Symposium on Geometry Processing and Eurographics.
-> +    '';
-> +    homepage = "https://github.com/BrunoLevy/geogram";
-> +    license = lib.licenses.bsd3;
-> +    # Broken on aarch64-linux as of version 1.8.3
-> +    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
+> +
+> +    build/tests/runpybot.sh --include=smoke tests
+> +    cd build
+> +
+> +    runHook postCheck
+> +  '';
+> +
+> +  meta = {
 
 done
