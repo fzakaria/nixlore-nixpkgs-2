@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop-beta: reinit at 6.1.0-beta.1
-Date: Sun, 12 Mar 2023 21:06:40 +0000
-Message-ID: <199592.c1465299912@nixpkgs.nixlore.dev>
-In-Reply-To: <199592@nixpkgs.nixlore.dev>
-References: <199592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zoneminder, nixos/zoneminder: 1.36.28 -> 1.36.31, fix issues relating to upgrade
+Date: Tue, 14 Mar 2023 00:05:01 +0000
+Message-ID: <199729.rc1134735459@nixpkgs.nixlore.dev>
+In-Reply-To: <199729.rc1014670582@nixpkgs.nixlore.dev>
+References: <199729@nixpkgs.nixlore.dev> <199729.rc1014670582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199592#issuecomment-1465299912
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199729#discussion_r1134735459
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/services/misc/zoneminder.nix b/nixos/modules/services/misc/zoneminder.nix
+> @@ -326,6 +327,15 @@ in {
+> [...]
+> +
+> +          # Update ZM's Nix store path in the configuration table. Do nothing if the config doesn't
+> +          # contain ZM's Nix store path.
+> +          ${config.services.mysql.package}/bin/mysql -u zoneminder zm << EOF
+> +            UPDATE Config
+> +              SET Value = REGEXP_REPLACE(Value, "^/nix/store/[^-/]+-zoneminder-[^/]+", "${pkgs.zoneminder}")
+> +              WHERE Name = "ZM_FONT_FILE_LOCATION";
+> +          EOF
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-199592-to-release-22.11 origin/release-22.11
-cd .worktree/backport-199592-to-release-22.11
-git checkout -b backport-199592-to-release-22.11
-ancref=$(git merge-base ffca9ffaaafb38c8979068cee98b2644bd3f14cb bd35bc1f873a09f0b8c7fbf1a3860a9debe45a05)
-git cherry-pick -x $ancref..bd35bc1f873a09f0b8c7fbf1a3860a9debe45a05
-```
+If that is changed, you need to recompile everything and it is hardcoded in a lot of places.
