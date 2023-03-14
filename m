@@ -1,29 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "sengaya" <sengaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] magma: fix #220343 and separate CUDA build/run-time dependencies
-Date: Tue, 14 Mar 2023 09:37:16 +0000
-Message-ID: <220366.c1467739486@nixpkgs.nixlore.dev>
-In-Reply-To: <220366@nixpkgs.nixlore.dev>
-References: <220366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-lint: 6.14.0 -> 6.14.1
+Date: Tue, 14 Mar 2023 09:49:28 +0000
+Message-ID: <220203.c1467758288@nixpkgs.nixlore.dev>
+In-Reply-To: <220203@nixpkgs.nixlore.dev>
+References: <220203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220366#issuecomment-1467739486
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220203#issuecomment-1467758288
+X-GitHub-Login: sengaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220366 --extra-nixpkgs-config '{ cudaCapabilities = [ "8.6" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  11 packages built:
-
-- magma (magma-cuda ,magma_2_7_1)
-- magma-hip
-- magma_2_6_2
-- python310Packages.torchWithCuda
-- python310Packages.torchWithCuda.dev
-- python310Packages.torchWithCuda.dist
-- python310Packages.torchWithCuda.lib
-- python310Packages.torchWithRocm
-- python310Packages.torchWithRocm.dev
-- python310Packages.torchWithRocm.dist
-- python310Packages.torchWithRocm.lib
+Superseded by #220686
