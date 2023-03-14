@@ -1,53 +1,79 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "Euan Kemp" <euank@euank.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
-Date: Tue, 14 Mar 2023 22:02:42 +0000
-Message-ID: <221229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ankisyncd: use bundled anki version
+Date: Tue, 14 Mar 2023 22:02:43 +0000
+Message-ID: <221229.patch.5451b89b28b7@nixpkgs.nixlore.dev>
+In-Reply-To: <221229@nixpkgs.nixlore.dev>
+References: <221229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229/commits/5451b89b28b707ea8970d8a303512e624c36628e
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This updates the native packaging of anki for their new ninja-based build-system.
-
-It's somewhat fragile feeling since their build-system isn't exactly designed for nix, but it does appear to work!
-The high-level approach is that we do stuff like create node_modules, download stuff, create a python environment with nix, then we mock out a couple of things they run with our own stub bash scripts.
-The upstream build system is responsible for building rust code and python wheels, and the nix derivation is responsible for getting node_modules in place, vendoring cargo deps, and all the other usual stuff like setting buildinputs.
-
-After getting the wheel, we do normal python application packaging stuff.
-
-I'm also happy to report that ibus based IME works on this one, unlike `anki-bin`, which was my main motivation for tackling this in the first place, so that's awesome!
-
-I haven't tested this on macOS at all since I don't have macOS hardware, so someone else will have to see what's broken there!
-
-Fixes #78449, Fixes #112921
-
-Helps with #147989 
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Updating anki in the next commit will break it otherwise.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221229
-base-commit: 19502db2c3c2864a6a5b8bca0f41c0be092a00c5
+ pkgs/servers/ankisyncd/default.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/servers/ankisyncd/default.nix b/pkgs/servers/ankisyncd/default.nix
+index 45a43669502b..b5e91bc1bb63 100644
+--- a/pkgs/servers/ankisyncd/default.nix
++++ b/pkgs/servers/ankisyncd/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , fetchFromGitHub
+ , python3
+-, anki
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+@@ -11,7 +10,8 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "ankicommunity";
+     repo = "anki-sync-server";
+     rev = version;
+-    sha256 = "196xhd6vzp1ncr3ahz0bv0gp1ap2s37j8v48dwmvaywzayakqdab";
++    hash = "sha256-RXrdJGJ+HMSpDGQBuVPPqsh3+uwAgE6f7ZJ0yFRMI8I=";
++    fetchSubmodules = true;
+   };
+   format = "other";
+ 
+@@ -21,6 +21,7 @@ python3.pkgs.buildPythonApplication rec {
+     mkdir -p $out/${python3.sitePackages}
+ 
+     cp -r ankisyncd utils ankisyncd.conf $out/${python3.sitePackages}
++    cp -r anki-bundled/anki $out/${python3.sitePackages}
+     mkdir $out/share
+     cp ankisyncctl.py $out/share/
+ 
+@@ -28,7 +29,7 @@ python3.pkgs.buildPythonApplication rec {
+   '';
+ 
+   fixupPhase = ''
+-    PYTHONPATH="$PYTHONPATH:$out/${python3.sitePackages}:${anki}"
++    PYTHONPATH="$PYTHONPATH:$out/${python3.sitePackages}"
+ 
+     makeWrapper "${python3.interpreter}" "$out/bin/ankisyncd" \
+           --set PYTHONPATH $PYTHONPATH \
+@@ -46,14 +47,14 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   buildInputs = [ ];
+ 
+-  propagatedBuildInputs = [ anki ];
++  propagatedBuildInputs = with python3.pkgs; [
++    decorator
++    requests
++  ];
+ 
+   checkPhase = ''
+-    # Exclude tests that require sqlite's sqldiff command, since
+-    # it isn't yet packaged for NixOS, although 2 PRs exist:
+-    # - https://github.com/NixOS/nixpkgs/pull/69112
+-    # - https://github.com/NixOS/nixpkgs/pull/75784
+-    # Once this is merged, these tests can be run as well.
++    # skip these tests, our files are too young:
++    # tests/test_web_media.py::SyncAppFunctionalMediaTest::test_sync_mediaChanges ValueError: ZIP does not support timestamps before 1980
+     pytest --ignore tests/test_web_media.py tests/
+   '';
+ 
