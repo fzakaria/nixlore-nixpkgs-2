@@ -1,15 +1,27 @@
-From: "hostops" <hostops@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Boot freezes at Starting WPA supplicant
-Date: Sun, 12 Mar 2023 18:40:35 +0000
-Message-ID: <208881.c1465270190@nixpkgs.nixlore.dev>
-In-Reply-To: <208881@nixpkgs.nixlore.dev>
-References: <208881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clickup: init at 3.1.2
+Date: Tue, 14 Mar 2023 00:31:56 +0000
+Message-ID: <208733.rc1134748300@nixpkgs.nixlore.dev>
+In-Reply-To: <208733.patch.6675fcd5ec8f@nixpkgs.nixlore.dev>
+References: <208733@nixpkgs.nixlore.dev> <208733.patch.6675fcd5ec8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208881#issuecomment-1465270190
-X-GitHub-Login: hostops
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208733#discussion_r1134748300
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I'm having the same issue with my Lenovo Yoga 9000s. It keeps freezing up and showing different "Starting <service>" messages in the last log whenever I try different configurations. Unfortunately, I can't seem to find anything helpful in the logs. It happened to me earlier today when I was just rebuilding my configuration, and I didn't even change anything significant. My configuration from yesterday was working just fine, so it's probably due to some updated packages. Right now, I'm on the 22.11 branch with the same version for home-manager.
+> diff --git a/pkgs/applications/office/clickup/default.nix b/pkgs/applications/office/clickup/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +        --replace 'Exec=AppRun' 'Exec=${name}'
+> +      cp -r ${appimageContents}/usr/share/icons $out/share
+> +    '';
+> +  };
+> +
+> +  darwin = stdenv.mkDerivation {
+> +    inherit pname version src;
+> +    meta = meta // { platforms = [ "x86_64-darwin" "aarch64-darwin" ]; };
+
+meta should be last in mkDerivation
