@@ -1,39 +1,30 @@
-From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] sphinx-rtd-theme: fix missing docutils for cross compilation
-Date: Tue, 14 Mar 2023 18:39:18 +0000
-Message-ID: <221200.patch.2d29fbd4b6ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] xorg.xorgserver: fix build on darwin
+Date: Tue, 14 Mar 2023 18:39:19 +0000
+Message-ID: <221200.patch.a99778adf62f@nixpkgs.nixlore.dev>
 In-Reply-To: <221200@nixpkgs.nixlore.dev>
 References: <221200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/2d29fbd4b6ec03b53d63dc126ce27f7e45e083bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/a99778adf62f3ac009ec71650531e408eb4d15f7
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests are disabled when cross compiling. The effect of adding
-pythonRelaxDepsHook to check inputs is that it is skipped when cross
-compiling or when checks are disabled.
 ---
- pkgs/development/python-modules/sphinx-rtd-theme/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/servers/x11/xorg/overrides.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/sphinx-rtd-theme/default.nix b/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
-index 3ec142f14035..613f19981216 100644
---- a/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
-+++ b/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
-@@ -31,9 +31,12 @@ buildPythonPackage rec {
-     sphinxcontrib-jquery
-   ];
- 
-+  nativeBuildInputs = [
-+    pythonRelaxDepsHook
-+  ];
-+
-   nativeCheckInputs = [
-     pytestCheckHook
--    pythonRelaxDepsHook
-     readthedocs-sphinx-ext
-   ];
- 
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index eade1460b0d6..7438f35e74b3 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -773,6 +773,7 @@ self: super:
+           "--with-apple-applications-dir=\${out}/Applications"
+           "--with-bundle-id-prefix=org.nixos.xquartz"
+           "--with-sha1=CommonCrypto"
++          "--without-dtrace" # requires Command Line Tools for Xcode
+         ];
+         preConfigure = ''
+           mkdir -p $out/Applications
