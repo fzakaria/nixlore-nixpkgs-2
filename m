@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nordvpn: init at 3.15.5
-Date: Tue, 14 Mar 2023 01:14:55 +0000
-Message-ID: <220616.c1467196251@nixpkgs.nixlore.dev>
-In-Reply-To: <220616@nixpkgs.nixlore.dev>
-References: <220616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-pagetoc: 0.1.6 -> 0.1.7
+Date: Tue, 14 Mar 2023 01:34:03 +0000
+Message-ID: <221016.r1338283162@nixpkgs.nixlore.dev>
+In-Reply-To: <221016@nixpkgs.nixlore.dev>
+References: <221016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220616#issuecomment-1467196251
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221016#pullrequestreview-1338283162
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1938
+Reviewed-by: blaggacao <blaggacao@users.noreply.github.com>
