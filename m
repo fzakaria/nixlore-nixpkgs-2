@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.stanza: 1.4.2 -> 1.5.0
-Date: Tue, 14 Mar 2023 20:37:38 +0000
-Message-ID: <221212.patch.75712522495d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.stanza: add changelog to meta
+Date: Tue, 14 Mar 2023 20:37:39 +0000
+Message-ID: <221212.patch.3e0ebe423829@nixpkgs.nixlore.dev>
 In-Reply-To: <221212@nixpkgs.nixlore.dev>
 References: <221212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221212/commits/75712522495d9e326154a1ddb4fff2fb03d37571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221212/commits/3e0ebe4238298de64b874934c1bbb1d19425b125
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/stanza/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/stanza/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/stanza/default.nix b/pkgs/development/python-modules/stanza/default.nix
-index c26f68eae22f..5b2b0d3bcb8d 100644
+index 5b2b0d3bcb8d..495dc2260809 100644
 --- a/pkgs/development/python-modules/stanza/default.nix
 +++ b/pkgs/development/python-modules/stanza/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "stanza";
--  version = "1.4.2";
-+  version = "1.5.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "stanfordnlp";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-v4/wYfXqOwSXxx864LNxviRtsqu5DXqs9diswA1oZXc=";
-+    hash = "sha256-sFGAVavY16UQNJmW467+Ekojws59UMcAoCc1t9wWHM4=";
+@@ -47,6 +47,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Official Stanford NLP Python Library for Many Human Languages";
+     homepage = "https://github.com/stanfordnlp/stanza/";
++    changelog = "https://github.com/stanfordnlp/stanza/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ riotbib ];
    };
- 
-   propagatedBuildInputs = [
