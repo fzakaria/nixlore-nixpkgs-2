@@ -1,57 +1,48 @@
-From: "ajs124" <git@ajs124.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openssl: sha256 -> hash
-Date: Tue, 14 Mar 2023 19:28:34 +0000
-Message-ID: <221206.patch.6105d95b7f59@nixpkgs.nixlore.dev>
-In-Reply-To: <221206@nixpkgs.nixlore.dev>
-References: <221206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.ntlm-auth: drop
+Date: Tue, 14 Mar 2023 19:50:20 +0000
+Message-ID: <221207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221206/commits/6105d95b7f5948b00d311efe16c0890dfd6ce656
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221207
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openssl/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+The package relies on python providing support for md4 implementation.
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 63f99622854a..be39a202583d 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -21,14 +21,14 @@
- # files.
- 
- let
--  common = { version, sha256, patches ? [], withDocs ? false, extraMeta ? {} }:
-+  common = { version, hash, patches ? [], withDocs ? false, extraMeta ? {} }:
-    stdenv.mkDerivation (finalAttrs: {
-     pname = "openssl";
-     inherit version;
- 
-     src = fetchurl {
-       url = "https://www.openssl.org/source/${finalAttrs.pname}-${version}.tar.gz";
--      inherit sha256;
-+      inherit hash;
-     };
- 
-     inherit patches;
-@@ -229,7 +229,7 @@ in {
- 
-   openssl_1_1 = common {
-     version = "1.1.1t";
--    sha256 = "sha256-je6bJL2x3L8MPR6bAvuPa/IhZegH9Fret8lndTaFnTs=";
-+    hash = "sha256-je6bJL2x3L8MPR6bAvuPa/IhZegH9Fret8lndTaFnTs=";
-     patches = [
-       ./1.1/nix-ssl-cert-file.patch
- 
-@@ -242,7 +242,7 @@ in {
- 
-   openssl_3 = common {
-     version = "3.1.0";
--    sha256 = "sha256-qqklrZgodFxMrZ2e/rJz3sqCDyzc8sOsfXwSErfEl7Q=";
-+    hash = "sha256-qqklrZgodFxMrZ2e/rJz3sqCDyzc8sOsfXwSErfEl7Q=";
-     patches = [
-       ./3/nix-ssl-cert-file.patch
- 
+But that support requires building python with a non-default openssl package, which reenables these legacy ciphers.
+
+This stops now.
+
+The package is also unmaintained, and the upstream recommends using pyspnego instead, which provides their own md4 implementation.
+
+Targeting staging-next, because of a dependency on the updates `requests-ntlm` package.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221207
+base-commit: 2df6c043e676265575994f1d0a0ff072b8374dba
