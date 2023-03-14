@@ -1,33 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python310Packages.questionary: Disable failing test
-Date: Tue, 14 Mar 2023 18:39:05 +0000
-Message-ID: <221200.patch.e48fcd21908b@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] libmbim: 1.28.2 -> 1.28.4
+Date: Tue, 14 Mar 2023 18:39:06 +0000
+Message-ID: <221200.patch.9eb7621cbb8d@nixpkgs.nixlore.dev>
 In-Reply-To: <221200@nixpkgs.nixlore.dev>
 References: <221200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/e48fcd21908b85b878caf211d8baa9786695060d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/9eb7621cbb8d0ae7a140c9516f99c6cbdc844095
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/questionary/default.nix | 4 ++--
+ pkgs/development/libraries/libmbim/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/questionary/default.nix b/pkgs/development/python-modules/questionary/default.nix
-index b7b03c3b441a..359a599b2d4a 100644
---- a/pkgs/development/python-modules/questionary/default.nix
-+++ b/pkgs/development/python-modules/questionary/default.nix
-@@ -35,8 +35,8 @@ buildPythonPackage rec {
-   ];
+diff --git a/pkgs/development/libraries/libmbim/default.nix b/pkgs/development/libraries/libmbim/default.nix
+index f9f15b683946..2a26b4dfad9f 100644
+--- a/pkgs/development/libraries/libmbim/default.nix
++++ b/pkgs/development/libraries/libmbim/default.nix
+@@ -15,7 +15,7 @@
  
-   disabledTests = [
--    # TypeError: <lambda>() missing 1 required...
--    "test_print_with_style"
-+    # RuntimeError: no running event loop
-+    "test_blank_line_fix"
-   ];
+ stdenv.mkDerivation rec {
+   pname = "libmbim";
+-  version = "1.28.2";
++  version = "1.28.4";
  
-   pythonImportsCheck = [
+   outputs = [ "out" "dev" "man" ];
+ 
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     owner = "mobile-broadband";
+     repo = "libmbim";
+     rev = version;
+-    hash = "sha256-EtjUaSNBT1e/eeTX4oHzQolGrisbsGKBK8Cfl3rRQTQ=";
++    hash = "sha256-aaYjvJ2OMTzkUyqWCyHdmsKJ3VGqBmKQzb1DWK/1cPU=";
+   };
+ 
+   mesonFlags = [
