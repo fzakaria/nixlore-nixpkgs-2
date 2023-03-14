@@ -1,33 +1,73 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python310Packages.agate-sql: Mark broken with sqlachemy 2.0
-Date: Tue, 14 Mar 2023 18:39:49 +0000
-Message-ID: <221200.patch.ff47dc334555@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] csvkit: Downgrade sqlalchemy to 1.4.46
+Date: Tue, 14 Mar 2023 18:39:50 +0000
+Message-ID: <221200.patch.a765d4b2991f@nixpkgs.nixlore.dev>
 In-Reply-To: <221200@nixpkgs.nixlore.dev>
 References: <221200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/ff47dc334555620099a8266bcf3f17c248556b77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/a765d4b2991f6aa8d101fbe41deb827a20662ee6
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream explicitly pins sqlalchemy<2, so supporting it is not
-possible right now. Application can downgrade sqlalchemy instead.
+Required for compatibility with agate-sql for now.
 ---
- pkgs/development/python-modules/agate-sql/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/text/csvkit/default.nix | 29 +++++++++++++++++++++++++----
+ 1 file changed, 25 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/agate-sql/default.nix b/pkgs/development/python-modules/agate-sql/default.nix
-index 2470506a009f..2b5863d19837 100644
---- a/pkgs/development/python-modules/agate-sql/default.nix
-+++ b/pkgs/development/python-modules/agate-sql/default.nix
-@@ -27,6 +27,8 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "agatesql" ];
+diff --git a/pkgs/tools/text/csvkit/default.nix b/pkgs/tools/text/csvkit/default.nix
+index fdd3539b08e0..96383fa87f9e 100644
+--- a/pkgs/tools/text/csvkit/default.nix
++++ b/pkgs/tools/text/csvkit/default.nix
+@@ -2,24 +2,45 @@
+ , python3
+ }:
  
-   meta = with lib; {
-+    # https://github.com/wireservice/agate-sql/commit/74af1badd85408909ea72cb6ca8c0b223d178c6f
-+    broken = lib.versionAtLeast sqlalchemy.version "2.0";
-     description = "Adds SQL read/write support to agate.";
-     homepage = "https://github.com/wireservice/agate-sql";
-     license = with licenses; [ mit ];
+-python3.pkgs.buildPythonApplication rec {
++let
++  python = python3.override {
++    packageOverrides = self: super: {
++      sqlalchemy = super.sqlalchemy.overridePythonAttrs (oldAttrs: rec {
++        version = "1.4.46";
++        src = super.fetchPypi {
++          pname = "SQLAlchemy";
++          inherit version;
++          hash = "sha256-aRO4JH2KKS74MVFipRkx4rQM6RaB8bbxj2lwRSAMSjA=";
++        };
++        nativeCheckInputs = oldAttrs.nativeCheckInputs ++ (with super; [
++          pytest-xdist
++        ]);
++        disabledTestPaths = (oldAttrs.disabledTestPaths or []) ++ [
++          "test/aaa_profiling"
++          "test/ext/mypy"
++        ];
++      });
++    };
++  };
++in
++python.pkgs.buildPythonApplication rec {
+   pname = "csvkit";
+   version = "1.1.1";
+   format = "setuptools";
+ 
+-  src = python3.pkgs.fetchPypi {
++  src = python.pkgs.fetchPypi {
+     inherit pname version;
+     hash = "sha256-vt23t49rIq2+1urVrV3kv7Md0sVfMhGyorO2VSkEkiM=";
+   };
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  propagatedBuildInputs = with python.pkgs; [
+     agate
+     agate-excel
+     agate-dbf
+     agate-sql
+   ];
+ 
+-  nativeCheckInputs = with python3.pkgs; [
++  nativeCheckInputs = with python.pkgs; [
+     pytestCheckHook
+   ];
+ 
