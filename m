@@ -1,41 +1,60 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] python310Packages.fsspec: 2022.10.0 -> 2023.1.0, python310Packages.gcsfs: 2022.10.0 -> 2023.1.0
-Date: Tue, 14 Mar 2023 08:50:16 +0000
-Message-ID: <221132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] python310Packages.fsspec: 2022.10.0 -> 2023.1.0
+Date: Tue, 14 Mar 2023 08:50:17 +0000
+Message-ID: <221132.patch.39bcf885917b@nixpkgs.nixlore.dev>
+In-Reply-To: <221132@nixpkgs.nixlore.dev>
+References: <221132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221132/commits/39bcf885917b131f08cc385b91e9f52e6b46db8a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- https://github.com/fsspec/filesystem_spec/raw/2023.1.0/docs/source/changelog.rst
-- https://github.com/fsspec/gcsfs/raw/2023.1.0/docs/source/changelog.rst
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/fsspec/filesystem_spec/raw/2023.1.0/docs/source/changelog.rst
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221132
-base-commit: 9b3e4ea4fd5e0202b2f81b23bdd28081c6607e81
+ pkgs/development/python-modules/fsspec/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fsspec/default.nix b/pkgs/development/python-modules/fsspec/default.nix
+index 37adb4c8b533..68e342c21949 100644
+--- a/pkgs/development/python-modules/fsspec/default.nix
++++ b/pkgs/development/python-modules/fsspec/default.nix
+@@ -13,8 +13,6 @@
+ , requests
+ , smbprotocol
+ , tqdm
+-
+-# optionals
+ , adlfs
+ , dask
+ , distributed
+@@ -31,7 +29,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "fsspec";
+-  version = "2022.10.0";
++  version = "2023.1.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -40,7 +38,7 @@ buildPythonPackage rec {
+     owner = "fsspec";
+     repo = "filesystem_spec";
+     rev = version;
+-    hash = "sha256-+lPt/zqI3Mkt+QRNXq+Dxm3h/ryZJsfrmayVi/BTtbg=";
++    hash = "sha256-SvqIgHFka/xTgFCoBnDPiL4tvwzA8LbvDvXPxW3IGvI=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -137,6 +135,9 @@ buildPythonPackage rec {
+     # test accesses this remote ftp server:
+     # https://ftp.fau.de/debian-cd/current/amd64/log/success
+     "test_find"
++    # Tests want to access S3
++    "test_urlpath_inference_errors"
++    "test_mismatch"
+   ] ++ lib.optionals (stdenv.isDarwin) [
+     # works locally on APFS, fails on hydra with AssertionError comparing timestamps
+     # darwin hydra builder uses HFS+ and has only one second timestamp resolution
