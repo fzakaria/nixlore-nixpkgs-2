@@ -1,15 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cockpit: 284 -> 287 + update script
-Date: Tue, 14 Mar 2023 19:02:30 +0000
-Message-ID: <221188.c1468670846@nixpkgs.nixlore.dev>
-In-Reply-To: <221188@nixpkgs.nixlore.dev>
-References: <221188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] booster: 0.9 -> 0.10
+Date: Tue, 14 Mar 2023 19:02:46 +0000
+Message-ID: <221202.closed.1678820566@nixpkgs.nixlore.dev>
+In-Reply-To: <221202@nixpkgs.nixlore.dev>
+References: <221202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221188#issuecomment-1468670846
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221202
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cockpit itself is building successfully, but Firefox that is a dependency for the integration test cache missed.
+Closed without merging.
