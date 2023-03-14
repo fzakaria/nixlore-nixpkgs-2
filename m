@@ -1,59 +1,45 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3Packages.appnope: Make available on non-Darwin, styling, update homepage
-Date: Tue, 14 Mar 2023 18:38:44 +0000
-Message-ID: <221200.patch.38daa6bb44d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python310Packages.faust-cchardet: Fake cchardet dist-info
+Date: Tue, 14 Mar 2023 18:38:45 +0000
+Message-ID: <221200.patch.2d5301979dc8@nixpkgs.nixlore.dev>
 In-Reply-To: <221200@nixpkgs.nixlore.dev>
 References: <221200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/38daa6bb44d8f9a3d1442c9f334ae5a38c6c86d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/2d5301979dc8b0f797c47f515ec2fe03e1d220e5
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+To allow using faust-cchardet as a drop-in replacement, when cchardet
+is pinned. Fixes e.g. appdaemon.
 ---
- .../python-modules/appnope/default.nix        | 22 +++++++++++++------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/faust-cchardet/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/appnope/default.nix b/pkgs/development/python-modules/appnope/default.nix
-index ea358f96e479..68ada3b4b4cd 100644
---- a/pkgs/development/python-modules/appnope/default.nix
-+++ b/pkgs/development/python-modules/appnope/default.nix
-@@ -1,21 +1,29 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
-+, pytestCheckHook
+diff --git a/pkgs/development/python-modules/faust-cchardet/default.nix b/pkgs/development/python-modules/faust-cchardet/default.nix
+index ca2cdc02162e..ad979dbaf6ab 100644
+--- a/pkgs/development/python-modules/faust-cchardet/default.nix
++++ b/pkgs/development/python-modules/faust-cchardet/default.nix
+@@ -7,6 +7,7 @@
+ , setuptools
+ , wheel
+ , pytestCheckHook
++, python
  }:
  
  buildPythonPackage rec {
-   pname = "appnope";
-   version = "0.1.3";
+@@ -29,6 +30,12 @@ buildPythonPackage rec {
+     wheel
+   ];
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-Ar2RxN6Gn7seHFCq/ECYgnp6VKsvOdncumyVR+2SDiQ=";
-+  src = fetchFromGitHub {
-+    owner = "minrk";
-+    repo = "appnope";
-+    rev = version;
-+    hash = "sha256-JYzNOPD1ofOrtZK5TTKxbF1ausmczsltR7F1Vwss8Sw=";
-   };
- 
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
++  postFixup = ''
++    # fake cchardet distinfo, so packages that depend on cchardet
++    # accept it as a drop-in replacement
++    ln -s $out/${python.sitePackages}/{faust_,}cchardet-${version}.dist-info
++  '';
 +
-   meta = {
-     description = "Disable App Nap on macOS";
--    homepage    = "https://pypi.python.org/pypi/appnope";
--    platforms   = lib.platforms.darwin;
--    license     = lib.licenses.bsd3;
-+    homepage = "https://github.com/minrk/appnope";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ OPNA2608 ];
-+    # Not Darwin-specific because dummy fallback may be used cross-platform
-   };
- }
+   pythonImportsCheck = [
+     "cchardet"
+   ];
