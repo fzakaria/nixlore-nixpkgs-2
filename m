@@ -1,23 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_ocamlPackages.duration:_0.2.0_=E2=86=92_0.2.1?=
-Date: Tue, 14 Mar 2023 10:50:25 +0000
-Message-ID: <220543.c1467860575@nixpkgs.nixlore.dev>
-In-Reply-To: <220543@nixpkgs.nixlore.dev>
-References: <220543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qtile: add more options to NixOS module and expose unwrapped package
+Date: Tue, 14 Mar 2023 10:54:25 +0000
+Message-ID: <220450.r1338994034@nixpkgs.nixlore.dev>
+In-Reply-To: <220450@nixpkgs.nixlore.dev>
+References: <220450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220543#issuecomment-1467860575
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220450#pullrequestreview-1338994034
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220543` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
+I'll give @kamilchm a few days to provide input and test, but this looks good to me now
 
-- comby
-- dune-release
-- jackline
-- ligo
-- liquidsoap
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
