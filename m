@@ -1,15 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_6_2.nvidia_x11_legacy470: add patch
-Date: Tue, 14 Mar 2023 19:24:36 +0000
-Message-ID: <220003.c1468699369@nixpkgs.nixlore.dev>
-In-Reply-To: <220003@nixpkgs.nixlore.dev>
-References: <220003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] woodpecker: module init
+Date: Tue, 14 Mar 2023 19:31:39 +0000
+Message-ID: <219906.merged.1678822299@nixpkgs.nixlore.dev>
+In-Reply-To: <219906@nixpkgs.nixlore.dev>
+References: <219906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220003#issuecomment-1468699369
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219906
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added source comments
+Merged into master as a8e4f58d903295920c5a3cdb3d4882d0675b0480.
