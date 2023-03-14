@@ -1,26 +1,19 @@
-From: "Jairo Llopis" <yajo.sk8@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] @prettier/plugin-xml: init at 2.2.0
-Date: Tue, 14 Mar 2023 12:33:16 +0000
-Message-ID: <221164.patch.f2e4b6f59dd0@nixpkgs.nixlore.dev>
-In-Reply-To: <221164@nixpkgs.nixlore.dev>
-References: <221164@nixpkgs.nixlore.dev>
+Subject: Re: epiphany: cant play videos
+Date: Tue, 14 Mar 2023 12:34:40 +0000
+Message-ID: <221102.c1468024309@nixpkgs.nixlore.dev>
+In-Reply-To: <221102@nixpkgs.nixlore.dev>
+References: <221102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221164/commits/f2e4b6f59dd03ed0c61b5e4048adbe4b61889e28
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221102#issuecomment-1468024309
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package prettier XML plugin.
----
- .../node-packages/node-packages.json          |    1 +
- .../node-packages/node-packages.nix           | 7442 +++++++++--------
- 2 files changed, 4017 insertions(+), 3426 deletions(-)
+What environment variable did you set?
 
-[nixlore: this patch is 706584 bytes, so its hunks are left out. The file headers below are complete.]
+Epiphany should already have GStreamer set up by default:
 
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/f2e4b6f59dd03ed0c61b5e4048adbe4b61889e28.patch
+https://github.com/NixOS/nixpkgs/blob/7943ea66b6c1c671d44066c5e17df766836e9b13/pkgs/desktops/gnome/core/epiphany/default.nix#L79-L84
