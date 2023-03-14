@@ -1,17 +1,19 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isabelle: add aarch64-linux support
-Date: Tue, 14 Mar 2023 01:25:53 +0000
-Message-ID: <220001.r1338278332@nixpkgs.nixlore.dev>
-In-Reply-To: <220001@nixpkgs.nixlore.dev>
-References: <220001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dart: 2.18.4 -> 2.19.3, refactor, and add tests
+Date: Tue, 14 Mar 2023 05:37:02 +0000
+Message-ID: <219875.rc1134995087@nixpkgs.nixlore.dev>
+In-Reply-To: <219875.rc1134704470@nixpkgs.nixlore.dev>
+References: <219875@nixpkgs.nixlore.dev> <219875.rc1134704470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220001#pullrequestreview-1338278332
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219875#discussion_r1134995087
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/dart/default.nix b/pkgs/development/compilers/dart/default.nix
+> @@ -72,4 +91,4 @@ stdenv.mkDerivation {
+>      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
 
-Reviewed-by: jwiegley <jwiegley@users.noreply.github.com>
+ah okay. I think it is because it tries to codesign the test package. will fix
