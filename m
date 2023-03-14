@@ -1,23 +1,22 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-ng.ocamlPackages_5_0: add to Hydra
-Date: Tue, 14 Mar 2023 22:08:22 +0000
-Message-ID: <220894.c1468905753@nixpkgs.nixlore.dev>
-In-Reply-To: <220894@nixpkgs.nixlore.dev>
-References: <220894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrangel: add missing dependencies and fix DAB demodulator
+Date: Tue, 14 Mar 2023 22:14:25 +0000
+Message-ID: <220746.rc1136278316@nixpkgs.nixlore.dev>
+In-Reply-To: <220746.rc1136224148@nixpkgs.nixlore.dev>
+References: <220746@nixpkgs.nixlore.dev> <220746.rc1136224148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220894#issuecomment-1468905753
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220746#discussion_r1136278316
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This thread sounds like adding lots of packages built on Hydra just to "ease search". 
+> diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
+> @@ -75,24 +82,31 @@ mkDerivation rec {
+>      libusb1
+>      limesuite
+>      mbelib
+> +    ninja
 
-Today OCaml packages aren't built simultaneously for OCaml 4 and OCaml 5.
-OCaml 5 packages are only manually built locally by maintainers.
-OCaml 4 and 5 have significant differences.
-
-> It's four ocaml package sets now if I look right?
-
-It should be only two package sets. Latest of 4.x and 5.x.
+Done
