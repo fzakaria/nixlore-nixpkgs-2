@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl: 3.0.8 -> 3.1.0
-Date: Tue, 14 Mar 2023 21:03:00 +0000
-Message-ID: <221206.c1468841425@nixpkgs.nixlore.dev>
-In-Reply-To: <221206@nixpkgs.nixlore.dev>
-References: <221206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen_4_15: fix build
+Date: Tue, 14 Mar 2023 21:03:49 +0000
+Message-ID: <221216.merged.1678827829@nixpkgs.nixlore.dev>
+In-Reply-To: <221216@nixpkgs.nixlore.dev>
+References: <221216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221206#issuecomment-1468841425
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221216
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we should stick with it.
-
-Maybe we should keep it around, but I'm not sure yet who its consumers might be. 
-
-Let's wait until someone complains? A version we track is something we have to clean up at some point, so the fewer things we track the better.
+Merged into master as 45f1de673eee48834de90245e5e1e905f3ec733b.
