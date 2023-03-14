@@ -1,31 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python310Packages.sshfs: update homepage
-Date: Tue, 14 Mar 2023 09:21:58 +0000
-Message-ID: <221138.patch.a309e2c845a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python310Packages.mock-ssh-server: disable tests
+Date: Tue, 14 Mar 2023 09:21:59 +0000
+Message-ID: <221138.patch.d84e010821c6@nixpkgs.nixlore.dev>
 In-Reply-To: <221138@nixpkgs.nixlore.dev>
 References: <221138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221138/commits/a309e2c845a6460c426c7216e2cb1fe1e5ca8373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221138/commits/d84e010821c601ba1f1c333522d3b8631cb1ccb3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Tests are terminated as they reach the max. timeout. They work
+locally but not on Hydra.
 ---
- pkgs/development/python-modules/sshfs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../python-modules/mock-ssh-server/default.nix      | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sshfs/default.nix b/pkgs/development/python-modules/sshfs/default.nix
-index 1931c3e76109..763541221d0a 100644
---- a/pkgs/development/python-modules/sshfs/default.nix
-+++ b/pkgs/development/python-modules/sshfs/default.nix
-@@ -45,7 +45,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/mock-ssh-server/default.nix b/pkgs/development/python-modules/mock-ssh-server/default.nix
+index 870a54b2485e..46608965c1c1 100644
+--- a/pkgs/development/python-modules/mock-ssh-server/default.nix
++++ b/pkgs/development/python-modules/mock-ssh-server/default.nix
+@@ -2,8 +2,6 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , paramiko
+-, pkgs
+-, pytestCheckHook
+ , pythonOlder
+ }:
  
+@@ -25,20 +23,13 @@ buildPythonPackage rec {
+     paramiko
+   ];
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-    pkgs.openssh
+-  ];
++  # Tests are running into a timeout on Hydra, they work locally
++  doCheck = false;
+ 
+   pythonImportsCheck = [
+     "mockssh"
+   ];
+ 
+-  disabledTests = [
+-    # ValueError: Invalid file descriptor: -1
+-    "test_ssh_session"
+-  ];
+-
    meta = with lib; {
-     description = "SSH/SFTP implementation for fsspec";
--    homepage = "https://pypi.org/project/sshfs/${version}";
-+    homepage = "https://github.com/fsspec/sshfs/";
-     changelog = "https://github.com/fsspec/sshfs/releases/tag/${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ melling ];
+     description = "Python mock SSH server for testing purposes";
+     homepage = "https://github.com/carletes/mock-ssh-server";
