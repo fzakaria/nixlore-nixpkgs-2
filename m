@@ -1,45 +1,89 @@
-From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
+From: "Kyle Sferrazza" <git@kylesferrazza.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cerebro: init at 0.11.0
-Date: Tue, 14 Mar 2023 23:43:29 +0000
-Message-ID: <221238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cerebro: init at 0.11.0
+Date: Tue, 14 Mar 2023 23:43:30 +0000
+Message-ID: <221238.patch.1948eafaa314@nixpkgs.nixlore.dev>
+In-Reply-To: <221238@nixpkgs.nixlore.dev>
+References: <221238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221238/commits/1948eafaa3142ab8a560bd7d5f0d7262cfa222d1
 X-GitHub-Login: kylesferrazza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Created the cerebro derivation.
-Based on [`todoist-electron`](https://github.com/NixOS/nixpkgs/blob/5c90ea3fa6841484fffde6c04d04461a69ae7582/pkgs/applications/misc/todoist-electron/default.nix).
-
-Closes #214977
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Made sure it runs and is able to locate and run installed apps, and search the internet.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221238
-base-commit: 8da188f8e754473cb2f5a922bef75a734bfa0fd6
+ pkgs/by-name/ce/cerebro/package.nix | 64 +++++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/ce/cerebro/package.nix
+
+diff --git a/pkgs/by-name/ce/cerebro/package.nix b/pkgs/by-name/ce/cerebro/package.nix
+new file mode 100644
+index 000000000000..039cc1de47a3
+--- /dev/null
++++ b/pkgs/by-name/ce/cerebro/package.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  appimageTools,
++  makeWrapper,
++  electron,
++  libsecret,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "cerebro";
++  version = "0.11.0";
++
++  src = fetchurl {
++    url = "https://github.com/cerebroapp/cerebro/releases/download/v${version}/Cerebro-${version}.AppImage";
++    hash = "sha256-+rjAMoQI3KTmHGFnyFoe20qIrAEi0DL3ksInFy677P8=";
++  };
++
++  appimageContents = appimageTools.extractType2 { inherit pname src version; };
++
++  dontUnpack = true;
++  dontConfigure = true;
++  dontBuild = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share/cerebro $out/share/applications $out/share/icons/hicolor/512x512
++
++    cp -a ${appimageContents}/{locales,resources} $out/share/cerebro
++    cp -a ${appimageContents}/cerebro.desktop $out/share/applications/cerebro.desktop
++    cp -a ${appimageContents}/usr/share/icons/hicolor/512x512/apps $out/share/icons/hicolor/512x512
++
++    substituteInPlace $out/share/applications/cerebro.desktop \
++      --replace 'Exec=AppRun' 'Exec=cerebro'
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    makeWrapper ${electron}/bin/electron $out/bin/cerebro \
++      --add-flags $out/share/cerebro/resources/app.asar \
++      --prefix LD_LIBRARY_PATH : "${
++        lib.makeLibraryPath [
++          stdenv.cc.cc
++          libsecret
++        ]
++      }" \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
++  '';
++
++  meta = {
++    homepage = "https://www.cerebroapp.com/";
++    description = "Open-source launcher to improve your productivity and efficiency";
++    platforms = [ "x86_64-linux" ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kylesferrazza ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    mainProgram = "cerebro";
++  };
++}
