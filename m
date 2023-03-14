@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos-render-docs: use packageOverrides to construct python packages
-Date: Tue, 14 Mar 2023 15:47:49 +0000
-Message-ID: <218673.merged.1678808869@nixpkgs.nixlore.dev>
-In-Reply-To: <218673@nixpkgs.nixlore.dev>
-References: <218673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] lisp-modules: replace with an implementation based on github:uthar/nix-cl
+Date: Tue, 14 Mar 2023 16:09:16 +0000
+Message-ID: <218870.c1468394059@nixpkgs.nixlore.dev>
+In-Reply-To: <218870@nixpkgs.nixlore.dev>
+References: <218870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218673
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870#issuecomment-1468394059
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f17f17af85d64602202b78e731136f13b9a0cbad.
+I should add self-links in lisp.section.md
+
+done [fdabf61](https://github.com/NixOS/nixpkgs/pull/218870/commits/fdabf61974bbcc9c3763ed5ccef9e641fe983114)
