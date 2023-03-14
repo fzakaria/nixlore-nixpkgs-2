@@ -1,25 +1,37 @@
-From: "cyntheticfox" <cyntheticfox@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openssl_1_1 mark as insecure/remove before 23.05 branchoff
-Date: Tue, 14 Mar 2023 21:39:45 +0000
-Message-ID: <210452.c1468879309@nixpkgs.nixlore.dev>
-In-Reply-To: <210452@nixpkgs.nixlore.dev>
-References: <210452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.path.hasPrefix, lib.path.removePrefix: init
+Date: Tue, 14 Mar 2023 22:14:04 +0000
+Message-ID: <210423.rc1136277953@nixpkgs.nixlore.dev>
+In-Reply-To: <210423.rc1069319503@nixpkgs.nixlore.dev>
+References: <210423@nixpkgs.nixlore.dev> <210423.rc1069319503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210452#issuecomment-1468879309
-X-GitHub-Login: cyntheticfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210423#discussion_r1136277953
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This should work with an overlay, I think.
+> diff --git a/lib/path/default.nix b/lib/path/default.nix
+> @@ -92,8 +95,114 @@ let
+> [...]
+> +        if path == dirOf path then { root = path; inherit components; }
+> +        else go ([ (baseNameOf path) ] ++ components) (dirOf path);
+> +    in go [];
+> +
+>  in /* No rec! Add dependencies on this file at the top. */ {
+>  
+> +  /*
+> +  Whether the second path is a descendant of the first path, or equal to it.
 
-An overlay should work, yes, but I'd think so should `packageOverrides`... else why have the option and not requiring only overlays?
+Weak typing was particularly bad for `hasPrefix`:
 
-> Are you sure you want to enable the legacy provider for _everything_ that you're building though?
+```
+nix-repl> lib.hasPrefix ~/. ~/h/nixpkgs
+^C^C^C^C^C^C^C^C^C^C^Z
+[1]+  Stopped                 nix repl
 
-I mean, I think so? The only time I've run into this is due to SSL Decryption via MitM certificates, such as those used in corporate firewalls to inspect all encrypted traffic.
+$ kill -9 %%
+```
 
-I'm assuming "Legacy renegotiation" probably covers more use cases than that, but AFAIK, there isn't a more granular way to configure this in OpenSSL for how these MitM proxies are implemented...
-
-Do I want to do this? No. Do I need to? Probably...
+Friends don't let friends add their home directory to the store ;)
