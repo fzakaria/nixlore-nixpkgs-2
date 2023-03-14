@@ -1,19 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calc: 2.14.1.3 -> 2.14.1.5
-Date: Tue, 14 Mar 2023 06:19:28 +0000
-Message-ID: <221042.c1467431982@nixpkgs.nixlore.dev>
-In-Reply-To: <221042@nixpkgs.nixlore.dev>
-References: <221042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
+Date: Tue, 14 Mar 2023 06:20:25 +0000
+Message-ID: <220740.merged.1678774825@nixpkgs.nixlore.dev>
+In-Reply-To: <220740@nixpkgs.nixlore.dev>
+References: <220740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221042#issuecomment-1467431982
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220740
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 221042` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- calc
+Merged into master as ac5c65473f004e660dcdd605cdc5c64abae983d6.
