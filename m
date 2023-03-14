@@ -1,19 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] xen: add 4.15 version
-Date: Tue, 14 Mar 2023 21:16:13 +0000
-Message-ID: <121513.c1468856481@nixpkgs.nixlore.dev>
+Date: Tue, 14 Mar 2023 21:20:51 +0000
+Message-ID: <121513.c1468861343@nixpkgs.nixlore.dev>
 In-Reply-To: <121513@nixpkgs.nixlore.dev>
 References: <121513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121513#issuecomment-1468856481
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121513#issuecomment-1468861343
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank 4.15 is unsupported and only receives security updates. We would still need an actual update to 4.17 and radhus indicated they didn't have time to maintain it.
+Yes. My point is that 4.10 is completely broken on both release-22.11 (compile errors) and unstable (python2Packages.markdown is removed), and merging this PR results in at least an insecure but usable version.
 
-https://xenbits.xen.org/docs/unstable/support-matrix.html
-
-Also what happened in [`a9926eb` (#121513)](https://github.com/NixOS/nixpkgs/pull/121513/commits/a9926eb5ec9c4df3913b306ff0ca3b9d0ba319b6)?
+Also, sorry for that merge commit, which is created without rebasing.
