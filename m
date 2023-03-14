@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegraf: 1.25.1 -> 1.26.0
-Date: Tue, 14 Mar 2023 19:12:24 +0000
-Message-ID: <221203.c1468686239@nixpkgs.nixlore.dev>
-In-Reply-To: <221203@nixpkgs.nixlore.dev>
-References: <221203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] directx-headers: 1.608.2 -> 1.608.2b
+Date: Tue, 14 Mar 2023 19:14:46 +0000
+Message-ID: <221189.merged.1678821286@nixpkgs.nixlore.dev>
+In-Reply-To: <221189@nixpkgs.nixlore.dev>
+References: <221189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221203#issuecomment-1468686239
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221189
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test telegraf
+Merged into staging as dd837fc03bf5a17971bda3bca4d5b45f1b4fd092.
