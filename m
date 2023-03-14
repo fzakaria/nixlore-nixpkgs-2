@@ -1,31 +1,23 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos: public evalSystemConfiguration interface
-Date: Tue, 14 Mar 2023 10:17:01 +0000
-Message-ID: <221109.rc1135312412@nixpkgs.nixlore.dev>
-In-Reply-To: <221109.r1338921475@nixpkgs.nixlore.dev>
-References: <221109@nixpkgs.nixlore.dev> <221109.r1338921475@nixpkgs.nixlore.dev>
+Date: Tue, 14 Mar 2023 10:17:47 +0000
+Message-ID: <221109.rc1135313751@nixpkgs.nixlore.dev>
+In-Reply-To: <221109.patch.6549d8213f68@nixpkgs.nixlore.dev>
+References: <221109@nixpkgs.nixlore.dev> <221109.patch.6549d8213f68@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221109#discussion_r1135312412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221109#discussion_r1135313751
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/eval-config-standard.nix b/nixos/lib/eval-config-standard.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +let
-> +
-> +  # Base: Use the miminal module evaluation
-> +  evalModulesMinimal = (import ./default.nix {
-> +    inherit lib;
-> +    # Implicit use of feature is noted in implementation.
-> +    featureFlags.minimalModules = { };
-> +  }).evalModules;
+> diff --git a/nixos/lib/default.nix b/nixos/lib/default.nix
+> @@ -1,6 +1,8 @@
+>  let
+> -  # The warning is in a top-level let binding so it is only printed once.
+> +  # The warnings are in a top-level let binding so it is only printed once.
+>    minimalModulesWarning = warn "lib.nixos.evalModules is experimental and subject to change. See nixos/lib/default.nix" null;
+> +  standardModulesWarning = warn "lib.nixos.evalSystem is experimental and subject to change. See nixos/lib/default.nix" null;
 
-We should have something like this:
-
-```suggestion
-  evalModulesMinimal = (lib.withFeatureFlags { minimalModules = { }; }).evalModules;
-```
+Unlike minimal, this one should be possible to stabilize soon-ish.
