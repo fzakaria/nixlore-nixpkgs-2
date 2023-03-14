@@ -1,15 +1,39 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] Merge remote-tracking branch 'origin/master' into staging-next
-Date: Tue, 14 Mar 2023 18:39:28 +0000
-Message-ID: <221200.patch.4729f61158d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python310Packages.owslib: Propagate lxml
+Date: Tue, 14 Mar 2023 18:39:29 +0000
+Message-ID: <221200.patch.fe2aa695b5e0@nixpkgs.nixlore.dev>
 In-Reply-To: <221200@nixpkgs.nixlore.dev>
 References: <221200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/4729f61158d4a063b31db2af9f2c4486a88d9ab2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/fe2aa695b5e0be6246b227bee75f0736d3e9a523
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4729f61158d4a063b31db2af9f2c4486a88d9ab2 is a merge and has no patch of its own.]
+Missing dependency made the build fail.
+---
+ pkgs/development/python-modules/owslib/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/owslib/default.nix b/pkgs/development/python-modules/owslib/default.nix
+index c945f667bed7..e79f24478689 100644
+--- a/pkgs/development/python-modules/owslib/default.nix
++++ b/pkgs/development/python-modules/owslib/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, lxml
+ , pyproj
+ , pytestCheckHook
+ , python-dateutil
+@@ -31,6 +32,7 @@ buildPythonPackage rec {
+   '';
+ 
+   propagatedBuildInputs = [
++    lxml
+     pyproj
+     python-dateutil
+     pytz
