@@ -1,15 +1,39 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_057/100]_Merge_pull_request_#217995_from_amjoseph-nixpkg?= =?utf-8?q?s/pr/gcc/disable-boots=E2=80=A6?=
-Date: Tue, 14 Mar 2023 18:39:17 +0000
-Message-ID: <221200.patch.042dd5c2718e@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] sphinx-rtd-theme: fix missing docutils for cross compilation
+Date: Tue, 14 Mar 2023 18:39:18 +0000
+Message-ID: <221200.patch.2d29fbd4b6ec@nixpkgs.nixlore.dev>
 In-Reply-To: <221200@nixpkgs.nixlore.dev>
 References: <221200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/042dd5c2718ee01bb3639c3ce742ca06af600d05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/2d29fbd4b6ec03b53d63dc126ce27f7e45e083bf
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 042dd5c2718ee01bb3639c3ce742ca06af600d05 is a merge and has no patch of its own.]
+The tests are disabled when cross compiling. The effect of adding
+pythonRelaxDepsHook to check inputs is that it is skipped when cross
+compiling or when checks are disabled.
+---
+ pkgs/development/python-modules/sphinx-rtd-theme/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/sphinx-rtd-theme/default.nix b/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
+index 3ec142f14035..613f19981216 100644
+--- a/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
++++ b/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
+@@ -31,9 +31,12 @@ buildPythonPackage rec {
+     sphinxcontrib-jquery
+   ];
+ 
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
++
+   nativeCheckInputs = [
+     pytestCheckHook
+-    pythonRelaxDepsHook
+     readthedocs-sphinx-ext
+   ];
+ 
