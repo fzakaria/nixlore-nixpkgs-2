@@ -1,69 +1,38 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cachix: 1.1 -> 1.3.1
-Date: Tue, 14 Mar 2023 12:56:05 +0000
-Message-ID: <221167.patch.e24652df8754@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hercules-ci-agent: patch for cachix 1.3
+Date: Tue, 14 Mar 2023 12:56:06 +0000
+Message-ID: <221167.patch.76261cd6beea@nixpkgs.nixlore.dev>
 In-Reply-To: <221167@nixpkgs.nixlore.dev>
 References: <221167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221167/commits/e24652df8754da7fccfba709a07e3ba6ee404250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221167/commits/76261cd6beead4df892cbb0a37ca2e03f4927526
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-nix.nix     | 28 +++++++++++++------
- 1 file changed, 19 insertions(+), 9 deletions(-)
+ pkgs/development/haskell-modules/configuration-nix.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 3815c91edf2c..045be54b4b41 100644
+index 045be54b4b41..f0d6c5842140 100644
 --- a/pkgs/development/haskell-modules/configuration-nix.nix
 +++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -907,27 +907,37 @@ self: super: builtins.intersectAttrs super {
-     (overrideCabal { doCheck = pkgs.postgresql.doCheck; })
-   ];
+@@ -944,7 +944,14 @@ self: super: builtins.intersectAttrs super {
+   }) super.cachix-api;
  
--  cachix = overrideCabal (drv: {
--    version = "1.1";
-+  cachix = let 
-+      hnix-store-core_0_6_1_0 = overrideCabal (drv: {
-+        version = "0.6.1.0";
-+        src = "${pkgs.fetchFromGitHub {
-+          owner = "haskell-nix";
-+          repo = "hnix-store";
-+          rev = "core-0.6.1.0";
-+          sha256 = "sha256-UOe+dY1dhCvdEKjPF1gNpfc4cNhZSKSbvu4yG+XVqbg=";
-+        }}/hnix-store-core";
-+      }) super.hnix-store-core;
-+    in overrideCabal (drv: {
-+    version = "1.3.1";
-     src = pkgs.fetchFromGitHub {
-       owner = "cachix";
-       repo = "cachix";
--      rev = "v1.1";
--      sha256 = "sha256-lML+E5RR5Pk2Do85+8Qs7mMVqp7ImlCIqEYjUAS08W4=";
-+      rev = "v1.3.1";
-+      sha256 = "sha256-fYQrAgxEMdtMAYadff9Hg4MAh0PSfGPiYw5Z4BrvgFU=";
-     };
--    buildDepends = [ self.conduit-zstd ];
-+    buildDepends = [ self.conduit-zstd self.conduit-concurrent-map self.fsnotify_0_4_1_0 hnix-store-core_0_6_1_0 ];
-     postUnpack = "sourceRoot=$sourceRoot/cachix";
-     postPatch = ''
--      sed -i 's/1.0.1/1.1/' cachix.cabal
-+      sed -i 's/1.3/1.3.1/' cachix.cabal
-     '';
-   }) (super.cachix.override { nix = pkgs.nixVersions.nix_2_9; });
-   cachix-api = overrideCabal (drv: {
--    version = "1.1";
-+    version = "1.3.1";
-     src = pkgs.fetchFromGitHub {
-       owner = "cachix";
-       repo = "cachix";
--      rev = "v1.1";
--      sha256 = "sha256-lML+E5RR5Pk2Do85+8Qs7mMVqp7ImlCIqEYjUAS08W4=";
-+      rev = "v1.3.1";
-+      sha256 = "sha256-fYQrAgxEMdtMAYadff9Hg4MAh0PSfGPiYw5Z4BrvgFU=";
-     };
-     buildDepends = [ self.stm-chans ];
-     postUnpack = "sourceRoot=$sourceRoot/cachix-api";
+ 
+-  hercules-ci-agent = super.hercules-ci-agent.override { nix = pkgs.nixVersions.nix_2_9; };
++  hercules-ci-agent = 
++    appendPatch (pkgs.fetchpatch {
++      name = "hercules-ci-agent-support-cachix-1.3.patch";
++      url = "https://github.com/hercules-ci/hercules-ci-agent/pull/500.diff";
++      sha256 = "sha256-ErrFvzB1NiIJLpsP2wfx5CX8DnH1x5i/ijQZEeuOzeI=";
++      relative = "hercules-ci-agent";
++    })
++    (super.hercules-ci-agent.override { nix = pkgs.nixVersions.nix_2_9; });
+   hercules-ci-cnix-expr =
+     addTestToolDepend pkgs.git (
+       super.hercules-ci-cnix-expr.override { nix = pkgs.nixVersions.nix_2_9; }
