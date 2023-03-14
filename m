@@ -1,59 +1,38 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] libgit2: 1.6.1 -> 1.6.2, add passthru.tests (#219996)
-Date: Tue, 14 Mar 2023 18:38:54 +0000
-Message-ID: <221200.patch.9db9800c5f13@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python310Packages.oslo-i18n: disable failing test
+Date: Tue, 14 Mar 2023 18:38:55 +0000
+Message-ID: <221200.patch.53cd4459c729@nixpkgs.nixlore.dev>
 In-Reply-To: <221200@nixpkgs.nixlore.dev>
 References: <221200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/9db9800c5f13b2c1d242643c1c5301ed18f124f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221200/commits/53cd4459c7297595bc86890ddc0033c5ff7a1d64
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libgit2/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/oslo-i18n/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
-index a35ca1cdb84e..c560b55a15f8 100644
---- a/pkgs/development/libraries/libgit2/default.nix
-+++ b/pkgs/development/libraries/libgit2/default.nix
-@@ -12,18 +12,21 @@
- , libiconv
- , Security
- , staticBuild ? stdenv.hostPlatform.isStatic
-+# for passthru.tests
-+, libgit2-glib
-+, python3Packages
- }:
+diff --git a/pkgs/development/python-modules/oslo-i18n/default.nix b/pkgs/development/python-modules/oslo-i18n/default.nix
+index 9736e7ce0db0..bfa608448146 100644
+--- a/pkgs/development/python-modules/oslo-i18n/default.nix
++++ b/pkgs/development/python-modules/oslo-i18n/default.nix
+@@ -32,7 +32,14 @@ buildPythonPackage rec {
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "libgit2";
--  version = "1.6.1";
--  # also check the following packages for updates: python3.pkgs.pygit2 and libgit2-glib
-+  version = "1.6.2";
-+  # also check the following packages for updates: python3Packages.pygit2 and libgit2-glib
- 
-   src = fetchFromGitHub {
-     owner = "libgit2";
-     repo = "libgit2";
-     rev = "v${version}";
--    sha256 = "sha256-W1MawEhkOOSoAEGdi2Ay+4wRo/bBPoh1HnwUxx9wHzA=";
-+    hash = "sha256-XmGlh0iehQIufAPpndSkYy4EQ8vG0I6MGB+jQQpCe9k=";
-   };
- 
-   cmakeFlags = [
-@@ -41,6 +44,11 @@ stdenv.mkDerivation rec {
- 
-   doCheck = false; # hangs. or very expensive?
- 
-+  passthru.tests = {
-+    inherit libgit2-glib;
-+    inherit (python3Packages) pygit2;
-+  };
+   checkPhase = ''
+-    stestr run
++    runHook preCheck
 +
-   meta = with lib; {
-     description = "Linkable library implementation of Git that you can use in your application";
-     homepage = "https://libgit2.org/";
++    stestr run -e <(echo "
++    # test counts warnings which no longer matches in python 3.11
++    oslo_i18n.tests.test_message.MessageTestCase.test_translate_message_bad_translation
++    ")
++
++    runHook postCheck
+   '';
+ 
+   pythonImportsCheck = [ "oslo_i18n" ];
