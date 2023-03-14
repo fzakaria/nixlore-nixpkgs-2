@@ -1,19 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mhwombat" <mhwombat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: epiphany: cant play videos
-Date: Tue, 14 Mar 2023 12:34:40 +0000
-Message-ID: <221102.c1468024309@nixpkgs.nixlore.dev>
-In-Reply-To: <221102@nixpkgs.nixlore.dev>
-References: <221102@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_pandoc_2.19.2_=E2=86=92_3.1.1?=
+Date: Tue, 14 Mar 2023 12:39:07 +0000
+Message-ID: <221165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221102#issuecomment-1468024309
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221165
+X-GitHub-Login: mhwombat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What environment variable did you set?
+- Package name: pandoc
+- Latest released version: 3.1.1
 
-Epiphany should already have GStreamer set up by default:
+- Current version on the unstable channel: 2.19.2
+- Current version on the stable/release channel: 2.17.1.1
 
-https://github.com/NixOS/nixpkgs/blob/7943ea66b6c1c671d44066c5e17df766836e9b13/pkgs/desktops/gnome/core/epiphany/default.nix#L79-L84
+- [x ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@peti
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/221165
