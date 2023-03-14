@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.imageio: 2.25.0 -> 2.26.0
-Date: Tue, 14 Mar 2023 15:40:08 +0000
-Message-ID: <220225.c1468341405@nixpkgs.nixlore.dev>
-In-Reply-To: <220225@nixpkgs.nixlore.dev>
-References: <220225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-22.11] tailscale 1.32.3 -> 1.36.2
+Date: Tue, 14 Mar 2023 17:01:47 +0000
+Message-ID: <220127.r1339810794@nixpkgs.nixlore.dev>
+In-Reply-To: <220127@nixpkgs.nixlore.dev>
+References: <220127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220225#issuecomment-1468341405
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220127#pullrequestreview-1339810794
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1942
+LGTM @RaitoBezarius 's queries withstanding
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
