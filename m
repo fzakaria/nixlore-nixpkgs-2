@@ -1,38 +1,33 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] libreoffice-fresh: 7.4.2.3 -> 7.5.2.2
-Date: Tue, 14 Mar 2023 17:37:56 +0000
-Message-ID: <221192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] libreoffice: generate-*-srcs.py Remove export prefix
+Date: Tue, 14 Mar 2023 17:37:57 +0000
+Message-ID: <221192.patch.8218e8b45716@nixpkgs.nixlore.dev>
+In-Reply-To: <221192@nixpkgs.nixlore.dev>
+References: <221192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221192/commits/8218e8b45716c86790ea4aabf3545e4bef7a82b2
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Needed for both fresh and still variants upcoming updates, in order to
+parse the download.lst file correctly.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221192
-base-commit: 6af815e798c48e11008f003adf4f65b93a7cc81f
+ .../office/libreoffice/generate-libreoffice-srcs.py             | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/office/libreoffice/generate-libreoffice-srcs.py b/pkgs/applications/office/libreoffice/generate-libreoffice-srcs.py
+index c4d15927f380..3126d0b48251 100755
+--- a/pkgs/applications/office/libreoffice/generate-libreoffice-srcs.py
++++ b/pkgs/applications/office/libreoffice/generate-libreoffice-srcs.py
+@@ -201,7 +201,7 @@ def parse_line(line):
+     if re.match('\s*(#.*)?$', line):
+         return 'nothing'
+ 
+-    match = re.match('\s*export\s+([^:\s]+)\s*:=\s*(.*)$', line)
++    match = re.match('([^:\s]+)\s*:=\s*(.*)$', line)
+ 
+     if match:
+         return {
