@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig_0_10: fix macOS build
-Date: Tue, 14 Mar 2023 11:20:10 +0000
-Message-ID: <221153.r1339040696@nixpkgs.nixlore.dev>
-In-Reply-To: <221153@nixpkgs.nixlore.dev>
-References: <221153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: add passthru.fwupd-efi
+Date: Tue, 14 Mar 2023 11:24:11 +0000
+Message-ID: <221155.merged.1678793051@nixpkgs.nixlore.dev>
+In-Reply-To: <221155@nixpkgs.nixlore.dev>
+References: <221155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221153#pullrequestreview-1339040696
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221155
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Merged into master as 514826ddf2b14eb20c4fac2a19f5f8e4b5858577.
