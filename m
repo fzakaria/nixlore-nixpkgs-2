@@ -1,27 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.strings: Prevent paths as inputs in some functions
-Date: Tue, 14 Mar 2023 22:23:05 +0000
-Message-ID: <221204.rc1136286264@nixpkgs.nixlore.dev>
-In-Reply-To: <221204.rc1136273949@nixpkgs.nixlore.dev>
-References: <221204@nixpkgs.nixlore.dev> <221204.rc1136273949@nixpkgs.nixlore.dev>
+Date: Tue, 14 Mar 2023 22:27:04 +0000
+Message-ID: <221204.rc1136289815@nixpkgs.nixlore.dev>
+In-Reply-To: <221204.rc1136265279@nixpkgs.nixlore.dev>
+References: <221204@nixpkgs.nixlore.dev> <221204.rc1136265279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221204#discussion_r1136286264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221204#discussion_r1136289815
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -238,7 +243,12 @@ rec {
+> @@ -205,7 +205,12 @@ rec {
 > [...]
->      pref:
->      # Input string
-> -    str: substring 0 (stringLength pref) str == pref;
-> +    str:
-> +    # pref must be a string
-> +    # str must be a string-like
-> +    if isPath pref then throw ''
-> +      lib.strings.hasPrefix: The first argument (${toString pref}) is a path, which is not supported''
+>         => "/a/b/c/"
+>    */
+> -  normalizePath = s: (builtins.foldl' (x: y: if y == "/" && hasSuffix "/" x then x else x+y) "" (stringToCharacters s));
+> +  normalizePath = s:
+> +    if isPath s then throw ''
+> +      lib.strings.normalizePath: The argument (${toString s}) is not a string but a path, which is not supported.
+> +          Values of the path data type are always normalised in Nix, there's no need to do that manually.
+> +          To normalise subpaths when working with path data types, please use `lib.path.subpath.normalise`.''
 
-Sounds good, but "only strings are supported" isn't entirely correct, all `stringLike` values (including `outPath`, `__toString`) are supported, except paths. Maybe that's good enough though
+Now changed this to "Path values are always normalised in Nix", which is what you also used in your other suggestions, I think that sounds good.
