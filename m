@@ -1,17 +1,17 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_6_2.nvidia_x11_legacy470: add patch
-Date: Tue, 14 Mar 2023 20:45:40 +0000
-Message-ID: <220003.r1340252385@nixpkgs.nixlore.dev>
-In-Reply-To: <220003@nixpkgs.nixlore.dev>
-References: <220003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update JAX and fix aarch64-darwin build
+Date: Tue, 14 Mar 2023 20:47:47 +0000
+Message-ID: <219778.c1468821007@nixpkgs.nixlore.dev>
+In-Reply-To: <219778@nixpkgs.nixlore.dev>
+References: <219778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220003#pullrequestreview-1340252385
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219778#issuecomment-1468821007
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Spun off the snappy change into https://github.com/NixOS/nixpkgs/pull/221215. @uri-canva could you ptal?
 
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+We should be able to rebase and merge this once that chance lands on master.
