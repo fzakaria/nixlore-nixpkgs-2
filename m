@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pipx: 1.1.0 -> 1.2.0
-Date: Wed, 15 Mar 2023 01:16:12 +0000
-Message-ID: <221249.patch.f3613abf455e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pipx: add changelog to meta
+Date: Wed, 15 Mar 2023 01:16:13 +0000
+Message-ID: <221249.patch.8624b3d25518@nixpkgs.nixlore.dev>
 In-Reply-To: <221249@nixpkgs.nixlore.dev>
 References: <221249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221249/commits/f3613abf455e6892124ab66580d3f95091559c91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221249/commits/8624b3d255182ceae5881dc992b8fad64f814501
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pipx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pipx/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pipx/default.nix b/pkgs/development/python-modules/pipx/default.nix
-index cf0af0d1decf..b6ab84e1b418 100644
+index b6ab84e1b418..d5dd85194868 100644
 --- a/pkgs/development/python-modules/pipx/default.nix
 +++ b/pkgs/development/python-modules/pipx/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "pipx";
--  version = "1.1.0";
-+  version = "1.2.0";
-   format = "pyproject";
+@@ -18,12 +18,11 @@ buildPythonPackage rec {
  
    disabled = pythonOlder "3.6";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+ 
+-  # no tests in the pypi tarball, so we directly fetch from github
+   src = fetchFromGitHub {
      owner = "pipxproject";
      repo = pname;
      rev = "refs/tags/${version}";
--    sha256 = "sha256-6cKKVOgHIoKNfGqvDWK5cwBGBDkgfyRuBRDV6fruBoA=";
-+    sha256 = "sha256-lm/Q+8nNubhaUR1pUbSIoD4DEUEkK+pQvvUdWNquW4Q=";
+-    sha256 = "sha256-lm/Q+8nNubhaUR1pUbSIoD4DEUEkK+pQvvUdWNquW4Q=";
++    hash = "sha256-lm/Q+8nNubhaUR1pUbSIoD4DEUEkK+pQvvUdWNquW4Q=";
    };
  
    nativeBuildInputs = [
+@@ -51,6 +50,7 @@ buildPythonPackage rec {
+     # start local pypi server and use in tests
+     "--net-pypiserver"
+   ];
++
+   disabledTests = [
+     # disable tests which are difficult to emulate due to shell manipulations
+     "path_warning"
+@@ -74,9 +74,9 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    description =
+-      "Install and Run Python Applications in Isolated Environments";
++    description = "Install and run Python applications in isolated environments";
+     homepage = "https://github.com/pipxproject/pipx";
++    changelog = "https://github.com/pypa/pipx/blob/${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ yshym ];
+   };
