@@ -1,15 +1,28 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "catcherxuefeng" <catcherxuefeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-tools: 1.26.0 -> 1.26.1
-Date: Wed, 15 Mar 2023 14:42:07 +0000
-Message-ID: <221326.merged.1678891327@nixpkgs.nixlore.dev>
-In-Reply-To: <221326@nixpkgs.nixlore.dev>
-References: <221326@nixpkgs.nixlore.dev>
+Subject: mussh
+Date: Wed, 15 Mar 2023 14:42:41 +0000
+Message-ID: <221331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221326
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221331
+X-GitHub-Login: catcherxuefeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1544ef240132d4357d9a39a40c8e6afd1678b052.
+**MUltihost SSH Wrapper**
+
+ Mussh is a shell script that allows you to execute a command
+ or script over ssh on multiple hosts with one command.  When
+ possible mussh will use ssh-agent and RSA/DSA keys to minimize
+ the need to enter your password more than once.
+
+**Metadata**
+
+* homepage URL: https://sourceforge.net/projects/mussh/
+* source URL:
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/221331
