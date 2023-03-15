@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Wed, 15 Mar 2023 19:28:37 +0000
-Message-ID: <209870.c1470695642@nixpkgs.nixlore.dev>
+Date: Wed, 15 Mar 2023 21:34:18 +0000
+Message-ID: <209870.c1470875981@nixpkgs.nixlore.dev>
 In-Reply-To: <209870@nixpkgs.nixlore.dev>
 References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1470695642
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1470875981
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably not yet
-```
-$ nix build -f nixos/release-small.nix nixpkgs.tests.stdenv-gcc-stageCompare
-error: attribute 'tests' in selection path 'nixpkgs.tests.stdenv-gcc-stageCompare' not found
-```
+(moved to top comment so github won't keep hiding it)
