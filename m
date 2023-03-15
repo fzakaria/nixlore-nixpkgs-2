@@ -1,27 +1,40 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "icewind1991" <icewind1991@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [WIP] lib.sources.predicateFilter: init
-Date: Wed, 15 Mar 2023 19:09:36 +0000
-Message-ID: <221361.rc1137621796@nixpkgs.nixlore.dev>
-In-Reply-To: <221361.patch.f7d267b476bc@nixpkgs.nixlore.dev>
-References: <221361@nixpkgs.nixlore.dev> <221361.patch.f7d267b476bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] to-html: init at 0.1.4
+Date: Wed, 15 Mar 2023 19:11:18 +0000
+Message-ID: <221364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221361#discussion_r1137621796
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221364
+X-GitHub-Login: icewind1991
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/sources.nix b/lib/sources.nix
-> @@ -270,6 +270,19 @@ let
-> [...]
-> +      origSrc = if isFiltered then src.origSrc else src;
-> +      removeBase = lib.path.subpath.removePrefix (lib.path.deconstructPath origSrc).subpath;
-> +    in lib.cleanSourceWith {
-> +      inherit name src;
-> +      filter = absolutePath: type:
-> +        assert lib.isString absolutePath;
-> +        let subpath = removeBase (lib.substring 1 (-1) absolutePath);
-> +        in predicate { inherit type subpath; };
+###### Description of changes
 
-This alternate implementation of the filter function blocks composability with the other functions. Both styles of filter function can be supported across the api, by extending the normalized representation that is returned by `toSourceAttributes`. Instead of the current `filter` attribute, it could have three attributes: `absFilter`, `relFilter` and `preferRelFilter`.
+Add [to-html](https://github.com/Aloso/to-html) 0.1.3, a "Terminal wrapper for rendering a terminal on a website by converting ANSI escape sequences to HTML".
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221364
+base-commit: 3acb5c4264c490e7714d503c7166a3fde0c51324
