@@ -1,31 +1,43 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.torch: Fix performance problem on darwin
-Date: Wed, 15 Mar 2023 11:40:47 +0000
-Message-ID: <220017.c1469850376@nixpkgs.nixlore.dev>
-In-Reply-To: <220017@nixpkgs.nixlore.dev>
-References: <220017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update JAX and fix aarch64-darwin build
+Date: Wed, 15 Mar 2023 13:37:26 +0000
+Message-ID: <219778.c1470026453@nixpkgs.nixlore.dev>
+In-Reply-To: <219778@nixpkgs.nixlore.dev>
+References: <219778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220017#issuecomment-1469850376
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219778#issuecomment-1470026453
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Torch with mkl by using LD_LIBRARY_PATH
-
-I would assume torch links bits of MKL statically, and there are probably more differences
-
-> I wonder if nixpkgs can also redistribute mkl and make using torch a better experience
-
-~~Wouldn't that be just awesome~~ This has been a recurring subject. What's available right now is community-run binary caches (cf. cachix instructions):
-- https://github.com/numtide/nixpkgs-unfree
-- https://github.com/Nix-QChem/NixOS-QChem
-- https://nixos.wiki/wiki/CUDA
-
-> Yes, mkl is unfree, but redistribution is allowed
-
-Yes... One (but not sole) nit pick issue with redistribution is that we use patchelf which, technically, modifies the binaries.
-What that means is that someone has to do the lawyer's work and the foundation has to take a risk before we get an official unfree binary cache. For that, in turn, to happen we have to overcome a certain inertia. I do agree that an unfree cache is worth investment, and that lack of one is a hindrance to the project's wider acceptance
-
-For what people say about this cf. e.g. https://discourse.nixos.org/t/petition-to-build-and-cache-unfree-packages-on-cache-nixos-org/17440
+Fwiw, quickly checked a diff in `fetchAttr` between `{linux,darwin}-x86_64` (`/nix/store/b7f4k0i0pl95fxdlxh2q6a4plr6rn4k3-bazel-build-jaxlib-0.3.22-deps.tar.gz` and `/nix/store/9yl3a0nn2wk9ps8l0wps314msy0z8vja-bazel-build-jaxlib-0.3.22-deps.tar.gz`)
+There's some diff
+```diff
+diff -r a/external/nsync/WORKSPACE b/external/nsync/WORKSPACE
+1,2d0
+< # DO NOT EDIT: automatically generated WORKSPACE file for _tf_http_archive rule
+< workspace(name = "nsync")
+...
+Only in b/external/nsync: bazel
+Only in b/external/nsync: BUILD
+Only in a/external/nsync: BUILD.bazel
+Only in b/external/nsync: builds
+Only in b/external/nsync: CMakeLists.txt
+Only in b/external/nsync: CONTRIBUTING
+Only in b/external/nsync: .gitignore
+Only in b/external/nsync: internal
+Only in b/external/nsync: LICENSE
+Only in b/external/nsync: platform
+Only in b/external/nsync: public
+Only in b/external/nsync: README
+Only in b/external/nsync: testing
+Only in b/external/nsync: tools
+```
+there are also bunch of broken links in archives, not sure if they get unbroken during real build
+```console
+$ ls -la a/external/nsync
+... BUILD.bazel -> NIX_BUILD_TOP/output/external/org_tensorflow/third_party/systemlibs/nsync.BUILD
+... WORKSPACE
+```
