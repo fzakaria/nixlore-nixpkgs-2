@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/testing: allow overriding `virtualisation.test.nodeNumber`
-Date: Wed, 15 Mar 2023 20:20:14 +0000
-Message-ID: <221173.closed.1678911614@nixpkgs.nixlore.dev>
-In-Reply-To: <221173@nixpkgs.nixlore.dev>
-References: <221173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.6.3 -> 2.6.5
+Date: Wed, 15 Mar 2023 20:20:39 +0000
+Message-ID: <221194.c1470785562@nixpkgs.nixlore.dev>
+In-Reply-To: <221194@nixpkgs.nixlore.dev>
+References: <221194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221173
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221194#issuecomment-1470785562
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 221194` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- argocd
