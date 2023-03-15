@@ -1,56 +1,52 @@
-From: "LeixB" <abone9999@gmail.com>
+From: "eliasnaur" <eliasnaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liblinear: 2.43 -> 2.46
-Date: Wed, 15 Mar 2023 17:08:32 +0000
-Message-ID: <221349.patch.bc6e8aba91c5@nixpkgs.nixlore.dev>
-In-Reply-To: <221349@nixpkgs.nixlore.dev>
-References: <221349@nixpkgs.nixlore.dev>
+Subject: NIX_LIB64_IN_SELF_RPATH leaks through to cross-builds
+Date: Wed, 15 Mar 2023 17:08:40 +0000
+Message-ID: <221350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221349/commits/bc6e8aba91c55ad20dabf732974d63b2168e3361
-X-GitHub-Login: Leixb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221350
+X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/liblinear/default.nix | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
+### Describe the bug
+`lib64` directories are added to linker rpath flags for cross-compilation to platforms that don't need them.
 
-diff --git a/pkgs/development/libraries/liblinear/default.nix b/pkgs/development/libraries/liblinear/default.nix
-index f30d4a2d73bd..56d81e0481d0 100644
---- a/pkgs/development/libraries/liblinear/default.nix
-+++ b/pkgs/development/libraries/liblinear/default.nix
-@@ -1,28 +1,22 @@
--{ lib, stdenv, fetchFromGitHub, fixDarwinDylibNames }:
-+{ lib, stdenv, fetchFromGitHub }:
- 
- let
--  soVersion = "4";
-+  soVersion = "5";
- in stdenv.mkDerivation rec {
-   pname = "liblinear";
--  version = "2.43";
-+  version = "2.46";
- 
-   src = fetchFromGitHub {
-     owner = "cjlin1";
-     repo = "liblinear";
-     rev = "v${builtins.replaceStrings ["."] [""] version}";
--    sha256 = "sha256-qcSMuWHJgsapWs1xgxv3fKSXcx18q8cwyIn3E4RCGKA=";
-+    sha256 = "sha256-mKd6idfr6mIIDEie8DCS+drtfpgKoS/5UXI0JenTxlA=";
-   };
- 
--  postPatch = ''
--    substituteInPlace blas/Makefile \
--      --replace "ar rcv" "${stdenv.cc.targetPrefix}ar rcv" \
--      --replace "ranlib" "${stdenv.cc.targetPrefix}ranlib"
--  '';
-+  makeFlags = [ "AR=${stdenv.cc.targetPrefix}ar" "RANLIB=${stdenv.cc.targetPrefix}ranlib" ];
- 
-   outputs = [ "bin" "dev" "out" ];
- 
--  nativeBuildInputs = lib.optionals stdenv.isDarwin [ fixDarwinDylibNames ];
--
-   buildFlags = [ "lib" "predict" "train" ];
- 
-   installPhase = ''
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix build -L github:eliasnaur/nix-lib64-rpath` on a x86_64-linux system
+
+output:
+
+```
+...
+demonstrate-lib64-rpath-armv6l-unknown-linux-gnueabihf> CC armv6l-unknown-linux-gnueabihf-gcc
+demonstrate-lib64-rpath-armv6l-unknown-linux-gnueabihf> NIX_LDFLAGS: -rpath /nix/store/lskdn4fvvjlz53dxkbkgb1x2dy4zkf7k-demonstrate-lib64-rpath-armv6l-unknown-linux-gnueabihf/lib64 -rpath /nix/store/lskdn4fvvjlz53dxkbkgb1x2dy4zkf7k-demonstrate-lib64-rpath-armv6l-unknown-linux-gnueabihf/lib
+...
+```
+
+Note the `lib64` directory added to `NIX_LDFLAGS`.
+
+See full build log at https://github.com/eliasnaur/nix-lib64-rpath/actions/runs/4428890865/jobs/7768605092.
+
+Running the same command on a aarch64-darwin configuration (with a aarch64-linux builder configured):
+
+```
+% nix build -L
+...
+demonstrate-lib64-rpath-armv6l-unknown-linux-gnueabihf> CC armv6l-unknown-linux-gnueabihf-gcc
+demonstrate-lib64-rpath-armv6l-unknown-linux-gnueabihf> NIX_LDFLAGS: -rpath /nix/store/sw8ymyqpavw0v4hl01q0xb9c9wr50v9z-demonstrate-lib64-rpath-armv6l-unknown-linux-gnueabihf/lib
+...
+```
+
+Note that `NIX_LDFLAGS` doesn't contain a `lib64` directory.
+
+### Expected behavior
+`NIX_LDFLAGS` should not contain `lib64` directories when cross-compiling for non-x86_64-linux platforms.
+
+### Additional context
+Adding `lib64` to NIX_LDFLAGS is generally benign, except that I'm trying to achieve [bit-for-bit reproducible](https://discourse.nixos.org/t/bit-for-bit-reproducible-images-for-raspberry-pi/26333) builds. The extra `lib64` entries end up in slightly larger ELF sections that can't be saved by careful use of `patchelf`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/221350
