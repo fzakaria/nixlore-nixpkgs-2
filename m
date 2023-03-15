@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "whentze" <whentze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.strings: Prevent paths as inputs in some functions
-Date: Wed, 15 Mar 2023 18:43:26 +0000
-Message-ID: <221204.rc1137594441@nixpkgs.nixlore.dev>
-In-Reply-To: <221204.rc1136390425@nixpkgs.nixlore.dev>
-References: <221204@nixpkgs.nixlore.dev> <221204.rc1136390425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyrsa: use OpenSSL 1.1.x instead of 3.x
+Date: Wed, 15 Mar 2023 18:46:23 +0000
+Message-ID: <221333.c1470587387@nixpkgs.nixlore.dev>
+In-Reply-To: <221333@nixpkgs.nixlore.dev>
+References: <221333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221204#discussion_r1137594441
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221333#issuecomment-1470587387
+X-GitHub-Login: whentze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -205,7 +207,20 @@ rec {
-> [...]
-> -  normalizePath = s: (builtins.foldl' (x: y: if y == "/" && hasSuffix "/" x then x else x+y) "" (stringToCharacters s));
-> +  normalizePath = s:
-> +    warnIf
-> +      (isPath s)
-> +      ''
-> +        lib.strings.normalizePath: The argument (${toString s}) is a path value, but only strings are supported.
-> +            Path values are always normalised in Nix, so there's no need to call this function on them.
-> +            This function also imports the path into the Nix store and returns the store path, the same as "''${path}" will, which may not be desired.
-
-Applied :+1:
+I tried upgrading to 3.0.9 naively, but our patches no longer apply to that. Even though it's a patch-level update, the diff is actually huge (and so are the release notes).
