@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.spacy: 3.5.0 -> 3.5.1
-Date: Wed, 15 Mar 2023 08:55:26 +0000
-Message-ID: <221233.r1340928421@nixpkgs.nixlore.dev>
-In-Reply-To: <221233@nixpkgs.nixlore.dev>
-References: <221233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-ps-rs: init at 6.5.0
+Date: Wed, 15 Mar 2023 08:57:59 +0000
+Message-ID: <221183.c1469603623@nixpkgs.nixlore.dev>
+In-Reply-To: <221183@nixpkgs.nixlore.dev>
+References: <221183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221233#pullrequestreview-1340928421
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221183#issuecomment-1469603623
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1949
