@@ -1,46 +1,42 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radiotray-ng: migrate to wxGTK32
-Date: Wed, 15 Mar 2023 15:27:14 +0000
-Message-ID: <221335.patch.bc26a2789dac@nixpkgs.nixlore.dev>
-In-Reply-To: <221335@nixpkgs.nixlore.dev>
-References: <221335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-tools: 2023.1.2 -> 2023.1.3
+Date: Wed, 15 Mar 2023 15:32:58 +0000
+Message-ID: <221336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221335/commits/bc26a2789daccf1863679f91dc60496a2d5142d9
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221336
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/radiotray-ng/default.nix | 3 +++
- pkgs/top-level/all-packages.nix                  | 2 +-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/radiotray-ng/default.nix b/pkgs/applications/audio/radiotray-ng/default.nix
-index 1d638c01f205..3196d492fb50 100644
---- a/pkgs/applications/audio/radiotray-ng/default.nix
-+++ b/pkgs/applications/audio/radiotray-ng/default.nix
-@@ -80,6 +80,9 @@ stdenv.mkDerivation rec {
-     "-DBUILD_TESTS=${if doCheck then "ON" else "OFF"}"
-   ];
- 
-+  # 'wxFont::wxFont(int, int, int, int, bool, const wxString&, wxFontEncoding)' is deprecated
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
-+
-   nativeCheckInputs = [ gtest ];
-   doCheck = !stdenv.isAarch64; # single failure that I can't explain
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee5053358d9b..bc35cb280d53 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32992,7 +32992,7 @@ with pkgs;
-   radioboat = callPackage ../applications/audio/radioboat { };
- 
-   radiotray-ng = callPackage ../applications/audio/radiotray-ng {
--    wxGTK = wxGTK30;
-+    wxGTK = wxGTK32;
-   };
- 
-   raiseorlaunch = callPackage ../applications/misc/raiseorlaunch { };
+https://github.com/dominikh/go-tools/releases/tag/2023.1.3
+
+v0.4.2 -> v0.4.3
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221336
+base-commit: c817b58614f31bfeeaaeaab0754f3cd878497d25
