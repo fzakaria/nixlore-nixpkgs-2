@@ -1,52 +1,71 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/test-driver: fix allow_reboot
-Date: Wed, 15 Mar 2023 01:37:17 +0000
-Message-ID: <221251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/test-driver: fix allow_reboot
+Date: Wed, 15 Mar 2023 01:37:18 +0000
+Message-ID: <221251.patch.95d121e7983c@nixpkgs.nixlore.dev>
+In-Reply-To: <221251@nixpkgs.nixlore.dev>
+References: <221251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221251/commits/95d121e7983cabe9977779af948ccd46cb4845a6
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Do no longer remove the wrong qemu arguments on `allow_reboot = True`
-- Pass the flag from `Machine` to `StartCommand` like it seems it was intended to. With the change, NixOS tests will be able to do that:
-
-  ```python
-  # machine.allow_reboot = True
-  machine.start(allow_reboot = True)
-
-  machine.wait_for_unit("default.target")
-
-  machine.reboot()
-  machine.wait_for_console_text("reboot: machine restart")
-
-  machine.wait_for_unit("default.target")
-  ```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221251
-base-commit: 03965a3d45862a4a16344bdc59ad2ca64542e9f6
+ nixos/lib/test-driver/test_driver/machine.py | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
+index 0db7930f496b..a4f7a555f818 100644
+--- a/nixos/lib/test-driver/test_driver/machine.py
++++ b/nixos/lib/test-driver/test_driver/machine.py
+@@ -144,7 +144,7 @@ class StartCommand:
+         self,
+         monitor_socket_path: Path,
+         shell_socket_path: Path,
+-        allow_reboot: bool = False,  # TODO: unused, legacy?
++        allow_reboot: bool = False,
+     ) -> str:
+         display_opts = ""
+         display_available = any(x in os.environ for x in ["DISPLAY", "WAYLAND_DISPLAY"])
+@@ -152,16 +152,14 @@ class StartCommand:
+             display_opts += " -nographic"
+ 
+         # qemu options
+-        qemu_opts = ""
+-        qemu_opts += (
+-            ""
+-            if allow_reboot
+-            else " -no-reboot"
++        qemu_opts = (
+             " -device virtio-serial"
+             " -device virtconsole,chardev=shell"
+             " -device virtio-rng-pci"
+             " -serial stdio"
+         )
++        if not allow_reboot:
++            qemu_opts += " -no-reboot"
+         # TODO: qemu script already catpures this env variable, legacy?
+         qemu_opts += " " + os.environ.get("QEMU_OPTS", "")
+ 
+@@ -195,9 +193,10 @@ class StartCommand:
+         shared_dir: Path,
+         monitor_socket_path: Path,
+         shell_socket_path: Path,
++        allow_reboot: bool,
+     ) -> subprocess.Popen:
+         return subprocess.Popen(
+-            self.cmd(monitor_socket_path, shell_socket_path),
++            self.cmd(monitor_socket_path, shell_socket_path, allow_reboot),
+             stdin=subprocess.PIPE,
+             stdout=subprocess.PIPE,
+             stderr=subprocess.STDOUT,
+@@ -898,6 +897,7 @@ class Machine:
+             self.shared_dir,
+             self.monitor_path,
+             self.shell_path,
++            self.allow_reboot,
+         )
+         self.monitor, _ = monitor_socket.accept()
+         self.shell, _ = shell_socket.accept()
