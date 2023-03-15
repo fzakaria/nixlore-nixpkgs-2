@@ -1,16 +1,15 @@
-From: "szaffarano" <szaffarano@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow overriding features
-Date: Wed, 15 Mar 2023 16:28:51 +0000
-Message-ID: <217667.c1470357652@nixpkgs.nixlore.dev>
-In-Reply-To: <217667@nixpkgs.nixlore.dev>
-References: <217667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmbim: support cross
+Date: Wed, 15 Mar 2023 17:49:17 +0000
+Message-ID: <217701.c1470488402@nixpkgs.nixlore.dev>
+In-Reply-To: <217701@nixpkgs.nixlore.dev>
+References: <217701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217667#issuecomment-1470357652
-X-GitHub-Login: szaffarano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217701#issuecomment-1470488402
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fgaz any news about it?
-Thanks
+Rebased on tip of staging-next, but probably should go to staging now?
