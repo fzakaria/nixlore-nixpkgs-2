@@ -1,17 +1,17 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/test-driver: fix allow_reboot
-Date: Wed, 15 Mar 2023 09:43:06 +0000
-Message-ID: <221251.c1469675421@nixpkgs.nixlore.dev>
-In-Reply-To: <221251@nixpkgs.nixlore.dev>
-References: <221251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-viewer: init at 2.26
+Date: Wed, 15 Mar 2023 09:43:44 +0000
+Message-ID: <221178.c1469676830@nixpkgs.nixlore.dev>
+In-Reply-To: <221178@nixpkgs.nixlore.dev>
+References: <221178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221251#issuecomment-1469675421
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221178#issuecomment-1469676830
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> With this PR I see now timeouts like this. [...]
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-The diff removes all the parameters, so these serial devices don't show up.
+https://discourse.nixos.org/t/prs-ready-for-review/1016/42
