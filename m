@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.39.4 -> 1.39.6
-Date: Wed, 15 Mar 2023 21:20:03 +0000
-Message-ID: <220683.c1470861649@nixpkgs.nixlore.dev>
-In-Reply-To: <220683@nixpkgs.nixlore.dev>
-References: <220683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-vsliveshare.vsliveshare: 1.0.5043 -> 1.0.5834
+Date: Wed, 15 Mar 2023 21:20:04 +0000
+Message-ID: <220704.c1470861667@nixpkgs.nixlore.dev>
+In-Reply-To: <220704@nixpkgs.nixlore.dev>
+References: <220704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220683#issuecomment-1470861649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220704#issuecomment-1470861667
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
