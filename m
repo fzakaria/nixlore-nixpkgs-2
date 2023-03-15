@@ -1,24 +1,29 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadowsocks-v2ray-plugin: no auto update
-Date: Wed, 15 Mar 2023 07:34:11 +0000
-Message-ID: <221276.rc1136636021@nixpkgs.nixlore.dev>
-In-Reply-To: <221276.patch.efcc5e13f053@nixpkgs.nixlore.dev>
-References: <221276@nixpkgs.nixlore.dev> <221276.patch.efcc5e13f053@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_wpgtk_6.5.5_=E2=86=92_6.5.7?=
+Date: Wed, 15 Mar 2023 07:35:58 +0000
+Message-ID: <221277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221276#discussion_r1136636021
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221277
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/shadowsocks-v2ray-plugin/default.nix b/pkgs/tools/networking/shadowsocks-v2ray-plugin/default.nix
-> @@ -3,6 +3,7 @@
->  buildGoModule rec {
->    pname = "shadowsocks-v2ray-plugin";
->    version = "1.3.1";
-> +  # nixpkgs-update: no auto update
+- Package name: wpgtk
+- Latest released version: 6.5.7
 
-I think we can add a comment with links to
-https://github.com/NixOS/nixpkgs/issues/219343
-https://github.com/shadowsocks/v2ray-plugin/issues/292
+- Current version on the unstable channel: 6.5.5
+- Current version on the stable/release channel: 6.5.5
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@Melkor333 @cafkafk
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/221277
