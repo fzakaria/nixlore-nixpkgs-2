@@ -1,32 +1,27 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] nixos/matrix-synapse: fix option description of `extras` option
-Date: Wed, 15 Mar 2023 12:52:22 +0000
-Message-ID: <221318.patch.d2facca5c0c7@nixpkgs.nixlore.dev>
-In-Reply-To: <221318@nixpkgs.nixlore.dev>
-References: <221318@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.routes:_1.0.0_=E2=86=92_2.0.0?=
+Date: Wed, 15 Mar 2023 12:53:35 +0000
+Message-ID: <221268.rc1137016466@nixpkgs.nixlore.dev>
+In-Reply-To: <221268.rc1136617618@nixpkgs.nixlore.dev>
+References: <221268@nixpkgs.nixlore.dev> <221268.rc1136617618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318/commits/d2facca5c0c776bef2e142e129df90355ec80a27
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221268#discussion_r1137016466
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Benjamin Saunders <ben.e.saunders@gmail.com>
----
- nixos/modules/services/matrix/synapse.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/ocaml-modules/routes/default.nix b/pkgs/development/ocaml-modules/routes/default.nix
+> @@ -2,14 +2,14 @@
+> [...]
+>  buildDunePackage rec {
+>    pname = "routes";
+> -  version = "1.0.0";
+> +  version = "2.0.0";
+>  
+> -  useDune2 = true;
+> +  duneVersion = "3";
+>    minimalOCamlVersion = "4.05";
 
-diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
-index 75c28d13a018..ef69a8adebb0 100644
---- a/nixos/modules/services/matrix/synapse.nix
-+++ b/nixos/modules/services/matrix/synapse.nix
-@@ -208,7 +208,7 @@ in {
-         '';
-         description = lib.mdDoc ''
-           Explicitly install extras provided by matrix-synapse. Most
--          will reconfigure some additional configuration.
-+          will require some additional configuration.
- 
-           Extras will automatically be enabled, when the relevant
-           configuration sections are present.
+This is correct too.
