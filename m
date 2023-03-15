@@ -1,33 +1,34 @@
-From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@telecom-paris.fr>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.eamodio.gitlens: 2023.2.2804 -> 2023.3.1505
-Date: Wed, 15 Mar 2023 10:15:15 +0000
-Message-ID: <221293.patch.8fe8446b2f8f@nixpkgs.nixlore.dev>
-In-Reply-To: <221293@nixpkgs.nixlore.dev>
-References: <221293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
+Date: Wed, 15 Mar 2023 10:15:35 +0000
+Message-ID: <221229.rc1136823115@nixpkgs.nixlore.dev>
+In-Reply-To: <221229.rc1136774865@nixpkgs.nixlore.dev>
+References: <221229@nixpkgs.nixlore.dev> <221229.rc1136774865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221293/commits/8fe8446b2f8f8e673477f41823cb5fa99aa060ce
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#discussion_r1136823115
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -35300,8 +35300,8 @@ with pkgs;
+>  
+>    angband = callPackage ../games/angband { };
+>  
+> -  anki = python39Packages.callPackage ../games/anki {
+> -    inherit (darwin.apple_sdk.frameworks) CoreAudio;
+> +  anki = callPackage ../games/anki {
+> +    # inherit (darwin.apple_sdk.frameworks) CoreAudio;
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index f62ab8e77cf7..bacad2865a77 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -927,8 +927,8 @@ let
-         mktplcRef = {
-           name = "gitlens";
-           publisher = "eamodio";
--          version = "2023.2.2804";
--          sha256 = "sha256-3jQ0CpAGrPLQPpwZx2u3ylfOwy6cBu7WLr0w3h8IM2Y=";
-+          version = "2023.3.1505";
-+          sha256 = "sha256-USAbI2x6UftNfIEJy2Pbqa/BTYJnUBCNjsdm0Pfrz0o=";
-         };
-         meta = with lib; {
-           changelog = "https://marketplace.visualstudio.com/items/eamodio.gitlens/changelog";
+The use of `callPackage` is for two reasons:
+
+1. The nixpkgs docs encourage it, i.e. here: https://github.com/NixOS/nixpkgs/blob/c39b1ec7c07feb5fd9fad0bacbe8f4b74b23ab06/doc/languages-frameworks/python.section.md?plain=1#L1158-L1160
+2. Doing it naively results in `protobuf`, at the top, being the python protobuf package instead of the top-level `pkgs.protobuf`, so it seemed easier to follow the guide in that regard too
+
+----
+
+python39 is because upstream is bundling 3.9, not 3.10 or some other python: https://github.com/ankitects/anki/blob/76d8807315fcc2675e7fa44d9ddf3d4608efc487/build/ninja_gen/src/python.rs#L21-L26
+
+My experience has been that python minor versions like 3.9 vs 3.10 often have enough differences that it's worth sticking to a known-to-work version.
