@@ -1,24 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aioshutil: 1.2 -> 1.3
-Date: Wed, 15 Mar 2023 08:36:17 +0000
-Message-ID: <221285.c1469572963@nixpkgs.nixlore.dev>
-In-Reply-To: <221285@nixpkgs.nixlore.dev>
-References: <221285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.flask-security-too: 5.1.1 -> 5.1.2
+Date: Wed, 15 Mar 2023 08:38:20 +0000
+Message-ID: <221160.r1340897388@nixpkgs.nixlore.dev>
+In-Reply-To: <221160@nixpkgs.nixlore.dev>
+References: <221160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221285#issuecomment-1469572963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221160#pullrequestreview-1340897388
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 221285` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
+Change looks good to me.
 
-- home-assistant-component-tests.unifiprotect
-- python310Packages.aioshutil
-- python310Packages.pyunifiprotect
-- python311Packages.aioshutil
-- python311Packages.pyunifiprotect
-- unifi-protect-backup
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
