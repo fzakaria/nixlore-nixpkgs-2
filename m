@@ -1,35 +1,42 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/release-small.nix: add instructions for running individual jobs
-Date: Wed, 15 Mar 2023 19:44:07 +0000
-Message-ID: <221365.patch.1b0af1090271@nixpkgs.nixlore.dev>
-In-Reply-To: <221365@nixpkgs.nixlore.dev>
-References: <221365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-dist: 0.0.4 -> 0.0.5
+Date: Wed, 15 Mar 2023 19:46:21 +0000
+Message-ID: <221366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221365/commits/1b0af1090271aeb268d719880ce558b17ce39ef6
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221366
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/release-small.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Diff: https://github.com/axodotdev/cargo-dist/compare/v0.0.4...v0.0.5
 
-diff --git a/nixos/release-small.nix b/nixos/release-small.nix
-index 7be300bbcf3b..2b553adf2bd6 100644
---- a/nixos/release-small.nix
-+++ b/nixos/release-small.nix
-@@ -1,7 +1,11 @@
- # This jobset is used to generate a NixOS channel that contains a
- # small subset of Nixpkgs, mostly useful for servers that need fast
- # security updates.
--
-+#
-+# Individual jobs can be tested by running:
-+#
-+#   nix-build nixos/release-small.nix -A <jobname>
-+#
- { nixpkgs ? { outPath = (import ../lib).cleanSource ./..; revCount = 56789; shortRev = "gfedcba"; }
- , stableBranch ? false
- , supportedSystems ? [ "aarch64-linux" "x86_64-linux" ] # no i686-linux
+Changelog: https://github.com/axodotdev/cargo-dist/blob/v0.0.5/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221366
+base-commit: 45bcaeb9f2eceec2c76972e790268c83b4790dfb
