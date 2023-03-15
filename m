@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Backport signal desktop to release 22.11
-Date: Wed, 15 Mar 2023 08:20:41 +0000
-Message-ID: <220945.merged.1678868441@nixpkgs.nixlore.dev>
-In-Reply-To: <220945@nixpkgs.nixlore.dev>
-References: <220945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyvista: 0.38.3 -> 0.38.4
+Date: Wed, 15 Mar 2023 08:30:43 +0000
+Message-ID: <220786.c1469565756@nixpkgs.nixlore.dev>
+In-Reply-To: <220786@nixpkgs.nixlore.dev>
+References: <220786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220945
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220786#issuecomment-1469565756
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 24130a65d489e24b4589a1891d843edd868a16a2.
+@ofborg build python310Packages.pyvista python310Packages.pyvista.passthru.tests
