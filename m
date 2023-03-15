@@ -1,15 +1,19 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jaxlib-build: share fetch derivation between different build derivations
-Date: Wed, 15 Mar 2023 23:45:34 +0000
-Message-ID: <221390.c1470989674@nixpkgs.nixlore.dev>
-In-Reply-To: <221390@nixpkgs.nixlore.dev>
-References: <221390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: document i3status-rust 0.30.x breaking changes
+Date: Wed, 15 Mar 2023 23:46:22 +0000
+Message-ID: <221389.r1342594252@nixpkgs.nixlore.dev>
+In-Reply-To: <221389@nixpkgs.nixlore.dev>
+References: <221389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221390#issuecomment-1470989674
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221389#pullrequestreview-1342594252
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.jaxlib-build
+Approved.
+
+LGTM
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
