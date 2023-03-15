@@ -1,171 +1,67 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] nixos/matrix-synapse: Allow passing extras, discover extras from config
-Date: Wed, 15 Mar 2023 12:52:14 +0000
-Message-ID: <221318.patch.1076c3ada612@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] nixos/tests/matrix-synapse: Test redis on postgres instance
+Date: Wed, 15 Mar 2023 12:52:15 +0000
+Message-ID: <221318.patch.549bc4bc664e@nixpkgs.nixlore.dev>
 In-Reply-To: <221318@nixpkgs.nixlore.dev>
 References: <221318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318/commits/1076c3ada61204581af579474791fc67451a7b39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318/commits/549bc4bc664e52019a3ce001a205d55a3a3d40ce
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this change we allow the user to configure extras, exposed as
-optional-dependencies on the matrix-synapse package.
-
-The vertical integration between package, user configuration and
-deployment is a huge boon which then allows us to dynamically adapt the
-python environment the service runs in, by inspecting the configuration
-and autodiscovering certain used extras from config paths.
+This requires the module to pick up on the redis configuration, and add
+the required extra packages for redis into the wrapper.
 ---
- .../manual/release-notes/rl-2311.section.md   |  2 +
- nixos/modules/services/matrix/synapse.nix     | 74 ++++++++++++++++---
- 2 files changed, 64 insertions(+), 12 deletions(-)
+ nixos/tests/matrix/synapse.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index 5ccaa92914e1..76542e338e34 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -50,6 +50,8 @@
+diff --git a/nixos/tests/matrix/synapse.nix b/nixos/tests/matrix/synapse.nix
+index 698d67c793e3..98b077469192 100644
+--- a/nixos/tests/matrix/synapse.nix
++++ b/nixos/tests/matrix/synapse.nix
+@@ -65,7 +65,7 @@ in {
  
- - The `services.ananicy.extraRules` option now has the type of `listOf attrs` instead of `string`.
+   nodes = {
+     # Since 0.33.0, matrix-synapse doesn't allow underscores in server names
+-    serverpostgres = { pkgs, nodes, ... }: let
++    serverpostgres = { pkgs, nodes, config, ... }: let
+       mailserverIP = nodes.mailserver.config.networking.primaryIPAddress;
+     in
+     {
+@@ -77,6 +77,11 @@ in {
+             name = "psycopg2";
+             args.password = "synapse";
+           };
++          redis = {
++            enabled = true;
++            host = "localhost";
++            port = config.services.redis.servers.matrix-synapse.port;
++          };
+           tls_certificate_path = "${cert}";
+           tls_private_key_path = "${key}";
+           registration_shared_secret = registrationSharedSecret;
+@@ -107,6 +112,11 @@ in {
+         '';
+       };
  
-+-  `matrix-synapse` now refers to a wrapper, encapsulating the original package, which has been renamed to `matrix-synapse-unwrapped`. The arguments `enableSystemd` and `enableRedis` have been removed. All extras can now be configured from [services.matrix-synapse.extras](#opt-services.matrix-synapse.extras), which configures the `extras` argument on the wrapper package. In most cases the required extras will automatically be discovered and installed, when relevant configuration sections are present.
-+
- - `etcd` has been updated to 3.5, you will want to read the [3.3 to 3.4](https://etcd.io/docs/v3.5/upgrades/upgrade_3_4/) and [3.4 to 3.5](https://etcd.io/docs/v3.5/upgrades/upgrade_3_5/) upgrade guides
- 
- - `consul` has been updated to `1.16.0`. See the [release note](https://github.com/hashicorp/consul/releases/tag/v1.16.0) for more details. Once a new Consul version has started and upgraded its data directory, it generally cannot be downgraded to the previous version.
-diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
-index 3dca3ff94f21..5185e2ed8d39 100644
---- a/nixos/modules/services/matrix/synapse.nix
-+++ b/nixos/modules/services/matrix/synapse.nix
-@@ -9,11 +9,6 @@ let
-   # remove null values from the final configuration
-   finalSettings = lib.filterAttrsRecursive (_: v: v != null) cfg.settings;
-   configFile = format.generate "homeserver.yaml" finalSettings;
--  logConfigFile = format.generate "log_config.yaml" cfg.logConfig;
--
--  pluginsEnv = cfg.package.python.buildEnv.override {
--    extraLibs = cfg.plugins;
--  };
- 
-   usePostgresql = cfg.settings.database.name == "psycopg2";
-   hasLocalPostgresDB = let args = cfg.settings.database.args; in
-@@ -50,6 +45,30 @@ let
-             "${bindAddress}"
-         }:${builtins.toString listener.port}/"
-     '';
-+
-+  defaultExtras = [
-+    "systemd"
-+    "postgres"
-+    "url-preview"
-+    "user-search"
-+  ];
-+
-+  wantedExtras = cfg.extras
-+    ++ lib.optional (cfg.settings ? oidc_providers) "oidc"
-+    ++ lib.optional (cfg.settings ? jwt_config) "jwt"
-+    ++ lib.optional (cfg.settings ? saml2_config) "saml2"
-+    ++ lib.optional (cfg.settings ? opentracing) "opentracing"
-+    ++ lib.optional (cfg.settings ? redis) "redis"
-+    ++ lib.optional (cfg.settings ? sentry) "sentry"
-+    ++ lib.optional (cfg.settings ? user_directory) "user-search"
-+    ++ lib.optional (cfg.settings.url_preview_enabled) "url-preview"
-+    ++ lib.optional (cfg.settings.database.name == "psycopg2") "postgres";
-+
-+  wrapped = pkgs.matrix-synapse.override {
-+    matrix-synapse-unwrapped = cfg.package.unwrapped;
-+    extras = wantedExtras;
-+    inherit (cfg) plugins;
-+  };
- in {
- 
-   imports = [
-@@ -153,8 +172,38 @@ in {
-         type = types.package;
-         default = pkgs.matrix-synapse;
-         defaultText = literalExpression "pkgs.matrix-synapse";
-+        readOnly = true;
-+        description = lib.mdDoc ''
-+          Wrapper package that gets configured through the module.
-+
-+          If you want to override the unwrapped package use an overlay.
-+        '';
++      services.redis.servers.matrix-synapse = {
++        enable = true;
++        port = 6380;
 +      };
 +
-+      extras = mkOption {
-+        type = types.listOf (types.enum (lib.attrNames cfg.package.unwrapped.optional-dependencies));
-+        default = defaultExtras;
-+        example = literalExpression ''
-+          [
-+            "cache-memory" # Provide statistics about caching memory consumption
-+            "jwt"          # JSON Web Token authentication
-+            "opentracing"  # End-to-end tracing support using Jaeger
-+            "oidc"         # OpenID Connect authentication
-+            "postgres"     # PostgreSQL database backend
-+            "redis"        # Redis support for the replication stream between worker processes
-+            "saml2"        # SAML2 authentication
-+            "sentry"       # Error tracking and performance metrics
-+            "systemd"      # Provide the JournalHandler used in the default log_config
-+            "url-preview"  # Support for oEmbed URL previews
-+            "user-search"  # Support internationalized domain names in user-search
-+          ]
-+        '';
-         description = lib.mdDoc ''
--          Overridable attribute of the matrix synapse server package to use.
-+          Explicitly install extras provided by matrix-synapse. Most
-+          will reconfigure some additional configuration.
-+
-+          Extras will automatically be enabled, when the relevant
-+          configuration sections are present.
-         '';
-       };
- 
-@@ -193,7 +242,7 @@ in {
-         default = {};
-         description = mdDoc ''
-           The primary synapse configuration. See the
--          [sample configuration](https://github.com/matrix-org/synapse/blob/v${cfg.package.version}/docs/sample_config.yaml)
-+          [sample configuration](https://github.com/matrix-org/synapse/blob/v${cfg.package.unwrapped.version}/docs/sample_config.yaml)
-           for possible values.
- 
-           Secrets should be passed in by using the `extraConfigFiles` option.
-@@ -707,6 +756,9 @@ in {
- 
-     services.matrix-synapse.configFile = configFile;
- 
-+    # default them, so they are additive
-+    services.matrix-synapse.settings.extras = defaultExtras;
-+
-     users.users.matrix-synapse = {
-       group = "matrix-synapse";
-       home = cfg.dataDir;
-@@ -724,14 +776,12 @@ in {
-       after = [ "network.target" ] ++ optional hasLocalPostgresDB "postgresql.service";
-       wantedBy = [ "multi-user.target" ];
-       preStart = ''
--        ${cfg.package}/bin/synapse_homeserver \
-+        ${wrapped}/bin/synapse_homeserver \
-           --config-path ${configFile} \
-           --keys-directory ${cfg.dataDir} \
-           --generate-keys
+       networking.extraHosts = ''
+         ${mailserverIP} ${mailerDomain}
        '';
--      environment = {
--        PYTHONPATH = makeSearchPathOutput "lib" cfg.package.python.sitePackages [ pluginsEnv ];
--      } // optionalAttrs (cfg.withJemalloc) {
-+      environment = optionalAttrs (cfg.withJemalloc) {
-         LD_PRELOAD = "${pkgs.jemalloc}/lib/libjemalloc.so";
-       };
-       serviceConfig = {
-@@ -744,7 +794,7 @@ in {
-           chmod 0600 ${cfg.settings.signing_key_path}
-         '')) ];
-         ExecStart = ''
--          ${cfg.package}/bin/synapse_homeserver \
-+          ${wrapped}/bin/synapse_homeserver \
-             ${ concatMapStringsSep "\n  " (x: "--config-path ${x} \\") ([ configFile ] ++ cfg.extraConfigFiles) }
-             --keys-directory ${cfg.dataDir}
-         '';
+@@ -208,6 +218,9 @@ in {
+     serverpostgres.wait_until_succeeds(
+         "curl --fail -L --cacert ${ca_pem} https://localhost:8448/"
+     )
++    serverpostgres.wait_until_succeeds(
++        "journalctl -u matrix-synapse.service | grep -q 'Connected to redis'"
++    )
+     serverpostgres.require_unit_state("postgresql.service")
+     serverpostgres.succeed("register_new_matrix_user -u ${testUser} -p ${testPassword} -a -k ${registrationSharedSecret} https://localhost:8448/")
+     serverpostgres.succeed("obtain-token-and-register-email")
