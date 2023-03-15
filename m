@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sparrow: 1.7.1 -> 1.7.3
-Date: Wed, 15 Mar 2023 11:58:31 +0000
-Message-ID: <221010.c1469873458@nixpkgs.nixlore.dev>
-In-Reply-To: <221010@nixpkgs.nixlore.dev>
-References: <221010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] retroarch: 1.14.0 -> 1.15.0; libretro-core-info: 1.14.0 -> 1.15.0; libretro: 2022-12-20 -> 2023-03-13
+Date: Wed, 15 Mar 2023 12:32:51 +0000
+Message-ID: <220982.c1469921895@nixpkgs.nixlore.dev>
+In-Reply-To: <220982@nixpkgs.nixlore.dev>
+References: <220982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221010#issuecomment-1469873458
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220982#issuecomment-1469921895
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/1016/43
+CC @superherointj.
