@@ -1,15 +1,31 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jonrouleau" <jonrouleau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox: segmentation fault (core dumped)
-Date: Wed, 15 Mar 2023 17:02:57 +0000
-Message-ID: <221346.c1470415847@nixpkgs.nixlore.dev>
-In-Reply-To: <221346@nixpkgs.nixlore.dev>
-References: <221346@nixpkgs.nixlore.dev>
+Subject: systemd-networkd config rejects special option "none" for netdev MACAddress
+Date: Wed, 15 Mar 2023 17:03:13 +0000
+Message-ID: <221348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221346#issuecomment-1470415847
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221348
+X-GitHub-Login: jonrouleau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am definitely not the maintainer for this, but please just use QEMU/KVM. Third party hypervisors on Linux are basically never a good idea.
+Netdev MACAddress field should accept special value of "none" but is rejected with error:
+```
+Systemd Netdev field `MACAddress' must be a valid mac address.
+```
+
+
+[systemd.netdev(5)](https://www.freedesktop.org/software/systemd/man/systemd.netdev.html):
+```
+[NETDEV] SECTION OPTIONS
+[...]
+       MACAddress=
+           Specifies the MAC address to use for the device, or takes the special value "none". When "none", systemd-networkd does
+           not request the MAC address for the device, and the kernel will assign a random MAC address. [...]
+```
+
+https://github.com/NixOS/nixpkgs/blob/ac718d02867a84b42522a0ece52d841188208f2c/nixos/modules/system/boot/networkd.nix#L167
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/221348
