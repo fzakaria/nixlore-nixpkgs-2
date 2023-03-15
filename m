@@ -1,19 +1,19 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocaml-ng.ocamlPackages_5_0: add to Hydra
-Date: Wed, 15 Mar 2023 13:42:25 +0000
-Message-ID: <220894.c1470033817@nixpkgs.nixlore.dev>
+Date: Wed, 15 Mar 2023 13:46:24 +0000
+Message-ID: <220894.c1470039810@nixpkgs.nixlore.dev>
 In-Reply-To: <220894@nixpkgs.nixlore.dev>
 References: <220894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220894#issuecomment-1470033817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220894#issuecomment-1470039810
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @vcunat It's just a single extra package set for OCaml 5.
+> IMHO, if there are issues with the search facility, then these issues should be addressed at the level of search/indexing (i.e., not what is proposed in this PR).
 
-Wrong premise, `ocamlPackages` is intentionally not built by Hydra: https://github.com/NixOS/nixpkgs/commit/ccd1029f58a3, so all binary cache for ocaml is “accidental”, i.e. due to other stuff depending on it. Requests to change this have so far not really garnered a lot of support the few times I have brought it up.
+Search issues can be fixed by making `pkgs/top-level/packages-config.nix` recurse into `ocaml-ng` which will then be used by the NixOS search indexer. You can take inspiration from what we are doing for Haskell:
 
-Changing this is something we could do, but I'd start with just the normal package set for starters – luckily building the ocamlPackages set is not very expensive.
+https://github.com/NixOS/nixpkgs/blob/3d02414b60f33bfeb1a0087ed502bc458c886478/pkgs/top-level/packages-config.nix#L42-L47
