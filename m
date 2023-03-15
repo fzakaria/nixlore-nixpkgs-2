@@ -1,42 +1,69 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.elementary-mail: 7.0.0 -> 7.0.1
-Date: Wed, 15 Mar 2023 02:23:46 +0000
-Message-ID: <221256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.elementary-mail: 7.0.0 -> 7.0.1
+Date: Wed, 15 Mar 2023 02:23:47 +0000
+Message-ID: <221256.patch.609312c32c27@nixpkgs.nixlore.dev>
+In-Reply-To: <221256@nixpkgs.nixlore.dev>
+References: <221256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221256/commits/609312c32c270978bc53acf3e64eb5004172d210
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/elementary/mail/releases/tag/7.0.1
-
-- The crash fix is already done in stable: https://github.com/NixOS/nixpkgs/pull/220938
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221256
-base-commit: abb2ade261c33516716aa21068d8c10c48d03367
+ .../pantheon/apps/elementary-mail/default.nix | 26 ++-----------------
+ 1 file changed, 2 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
+index c373ef496f47..ddbfdbef5be1 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , nix-update-script
+ , pkg-config
+ , meson
+@@ -22,36 +21,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-mail";
+-  version = "7.0.0";
++  version = "7.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "mail";
+     rev = version;
+-    sha256 = "sha256-DO3nybH7tb/ISrSQ3+Oj612m64Ov6X0GAWePMbKjCc4=";
++    sha256 = "sha256-IY+ml/ftLSk0A3Emi0ZL2wxIDIngNU6QKbHErRAaaMA=";
+   };
+ 
+-  patches = [
+-    # build: fix documentation build
+-    # https://github.com/elementary/mail/pull/795
+-    (fetchpatch {
+-      url = "https://github.com/elementary/mail/commit/52a422cb1c5f061d8a683005e44da0a1c2195096.patch";
+-      sha256 = "sha256-ndcIZXvmQbM/31Wtm6OSCnXdMYx+OlJrqV+baq6m+KY=";
+-    })
+-    # build: support webkit2gtk-4.1
+-    # https://github.com/elementary/mail/pull/794
+-    (fetchpatch {
+-      url = "https://github.com/elementary/mail/commit/9e6eb73a8420c9bf327e59c25e7e6d8fa87d480a.patch";
+-      sha256 = "sha256-idkVymePLa7vgfuou0HIrbWRCaWAgZliDcp4HyZBArs=";
+-    })
+-    # Fix crash on setting message flag
+-    # https://github.com/elementary/mail/pull/825
+-    (fetchpatch {
+-      url = "https://github.com/elementary/mail/commit/c630f926196e44e086ddda6086cb8b9bdd3efc83.patch";
+-      sha256 = "sha256-4vEETSHA1Gd8GpBZuko4X+9AjG7SFwUlK2MxrWq+iOE=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     libxml2
+     meson
