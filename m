@@ -1,44 +1,38 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_open-stage-control:_1.22.0_=E2=86=92_1.23.0?=
-Date: Wed, 15 Mar 2023 12:19:30 +0000
-Message-ID: <221312@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_open-stage-control:_1.22.0_=E2=86=92_1.23.0?=
+Date: Wed, 15 Mar 2023 12:19:31 +0000
+Message-ID: <221312.patch.db3c5a72270a@nixpkgs.nixlore.dev>
+In-Reply-To: <221312@nixpkgs.nixlore.dev>
+References: <221312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221312/commits/db3c5a72270ad25f129528d1bf35016e4fc85c9c
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Mostly bug fixes in this update plus a few minor features and graphical interface adjustments
-
-Changelog: https://github.com/jean-emmanuel/open-stage-control/blob/v1.23.0/CHANGELOG.md#1230
-
-The package-lock.json as not actually been updated so the `npmDepsHash` stayed the same
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221312
-base-commit: c9b87bdbdd0941fa141df3694f695cef9f5a1255
+ pkgs/applications/audio/open-stage-control/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/open-stage-control/default.nix b/pkgs/applications/audio/open-stage-control/default.nix
+index 71fc1f103b9b..4100d166a25e 100644
+--- a/pkgs/applications/audio/open-stage-control/default.nix
++++ b/pkgs/applications/audio/open-stage-control/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildNpmPackage rec {
+   pname = "open-stage-control";
+-  version = "1.22.0";
++  version = "1.23.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jean-emmanuel";
+     repo = "open-stage-control";
+     rev = "v${version}";
+-    hash = "sha256-tfWimJ9eEFBUxPRVNjgbu8tQNokPbXOxOXO64mFuMfM=";
++    hash = "sha256-P3aTGt/T59JE2oy8uRhD8h2NXX/ZXno6qY0frpcir7A=";
+   };
+ 
+   # Remove some Electron stuff from package.json
