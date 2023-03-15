@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ec2: don't populate nonexistent metadata files
-Date: Wed, 15 Mar 2023 15:53:40 +0000
-Message-ID: <218482.merged.1678895620@nixpkgs.nixlore.dev>
-In-Reply-To: <218482@nixpkgs.nixlore.dev>
-References: <218482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corectrl: 1.3.1 -> 1.3.3
+Date: Wed, 15 Mar 2023 21:41:58 +0000
+Message-ID: <218202.merged.1678916518@nixpkgs.nixlore.dev>
+In-Reply-To: <218202@nixpkgs.nixlore.dev>
+References: <218202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218482
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218202
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83dcadaf61040a5885fcc5fe31e2ef60d678aa7b.
+Merged into master as 6be1664927c3fd5d9b2a7d6c3c541cd41743de02.
