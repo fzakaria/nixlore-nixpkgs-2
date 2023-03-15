@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.youtube: 6.8.24+matrix.1 -> 7.0.0
-Date: Wed, 15 Mar 2023 22:41:36 +0000
-Message-ID: <218804.merged.1678920096@nixpkgs.nixlore.dev>
-In-Reply-To: <218804@nixpkgs.nixlore.dev>
-References: <218804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.wagtail: init at 4.2
+Date: Wed, 15 Mar 2023 23:37:59 +0000
+Message-ID: <218587.c1470983236@nixpkgs.nixlore.dev>
+In-Reply-To: <218587@nixpkgs.nixlore.dev>
+References: <218587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218804
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218587#issuecomment-1470983236
+X-GitHub-Login: GabrielDougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 735627c5c797d38754e57109f91a4a60581e7f2c.
+I got this error when trying `nix run nixpkgs#nixpkgs-review pr 218587`
+```
+error: Function called without required argument "django_modelcluster" at /home/gabriel/.cache/nixpkgs-review/pr-218587/nixpkgs/pkgs/development/python-modules/wagtail/default.nix:7, did you mean "django-modelcluster"?
+
+```
