@@ -1,40 +1,63 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pycm: 3.7 -> 3.8; unbreak
-Date: Wed, 15 Mar 2023 15:34:59 +0000
-Message-ID: <221337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pycm: 3.7 -> 3.8; unbreak
+Date: Wed, 15 Mar 2023 15:35:00 +0000
+Message-ID: <221337.patch.e95150893841@nixpkgs.nixlore.dev>
+In-Reply-To: <221337@nixpkgs.nixlore.dev>
+References: <221337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221337/commits/e95150893841ff33687a7ad55b6dc4df2527a15b
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Routine update + unbreak tests.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221337
-base-commit: c817b58614f31bfeeaaeaab0754f3cd878497d25
+ pkgs/development/python-modules/pycm/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pycm/default.nix b/pkgs/development/python-modules/pycm/default.nix
+index ecba98c85e73..4decab5c3931 100644
+--- a/pkgs/development/python-modules/pycm/default.nix
++++ b/pkgs/development/python-modules/pycm/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pycm";
+-  version = "3.7";
++  version = "3.8";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.5";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "sepandhaghighi";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-Yow5MVbaBgKA7U6RNpS/Yh1mG3XSLKPSDsUeBRSln1U=";
++    hash = "sha256-L0WPZomOU/I/x8QrdAerG0S2wnHyP661XTaDzzWeruk=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -41,11 +41,8 @@ buildPythonPackage rec {
+       --replace '=get_requires()' '=[]'
+   '';
+ 
+-  disabledTests = [
+-    # Output formatting error
+-    "pycm.pycm_compare.Compare"
+-    "plot_test"
+-  ];
++  # https://github.com/sepandhaghighi/pycm/issues/488
++  pytestFlagsArray = [ "Test" ];
+ 
+   pythonImportsCheck = [
+     "pycm"
+@@ -53,7 +50,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Multiclass confusion matrix library";
+-    homepage = "https://pycm.ir";
++    homepage = "https://pycm.io";
+     license = licenses.mit;
+     maintainers = with maintainers; [ bcdarwin ];
+   };
