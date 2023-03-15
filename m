@@ -1,55 +1,40 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs: remove http-parser from dependencies
-Date: Wed, 15 Mar 2023 13:47:40 +0000
-Message-ID: <221323.patch.3a9e857236a1@nixpkgs.nixlore.dev>
-In-Reply-To: <221323@nixpkgs.nixlore.dev>
-References: <221323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyperfine: 1.15.0 -> 1.16.0
+Date: Wed, 15 Mar 2023 13:49:32 +0000
+Message-ID: <221324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221323/commits/3a9e857236a1b495d6dcb6d5d7a0164c70f71ae8
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221324
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http-parser was deprecated and removed[1] in favor of llhttp.
+Changelog: https://github.com/sharkdp/hyperfine/blob/v1.16.0/CHANGELOG.md
 
-[1] https://github.com/nodejs/node/commit/ac59dc42edb721ede2e5ddc6d1e4945ee2bf1e9c
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/web/nodejs/nodejs.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index 18edea1ab65b..169a09ff485e 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, openssl, python, zlib, libuv, util-linux, http-parser
-+{ lib, stdenv, fetchurl, openssl, python, zlib, libuv, util-linux
- , pkg-config, which, buildPackages
- # for `.pkgs` attribute
- , callPackage
-@@ -15,13 +15,10 @@ let
-   inherit (darwin.apple_sdk.frameworks) CoreServices ApplicationServices;
- 
-   majorVersion = lib.versions.major version;
--  minorVersion = lib.versions.minor version;
- 
-   pname = if enableNpm then "nodejs" else "nodejs-slim";
- 
--  useSharedHttpParser = !stdenv.isDarwin && lib.versionOlder "${majorVersion}.${minorVersion}" "11.4";
--
--  sharedLibDeps = { inherit openssl zlib libuv; } // (lib.optionalAttrs useSharedHttpParser { inherit http-parser; });
-+  sharedLibDeps = { inherit openssl zlib libuv; };
- 
-   sharedConfigureFlags = lib.concatMap (name: [
-     "--shared-${name}"
-@@ -53,7 +50,7 @@ let
-     depsBuildBuild = [ buildPackages.stdenv.cc openssl libuv zlib ];
- 
-     buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ApplicationServices ]
--      ++ [ zlib libuv openssl http-parser icu ];
-+      ++ [ zlib libuv openssl icu ];
- 
-     nativeBuildInputs = [ which pkg-config python ]
-       ++ lib.optionals stdenv.isDarwin [ xcbuild ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/221324
+base-commit: 3d02414b60f33bfeb1a0087ed502bc458c886478
