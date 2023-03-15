@@ -1,17 +1,15 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openra: 20190314 -> 20230225
-Date: Wed, 15 Mar 2023 21:24:47 +0000
-Message-ID: <220888.c1470866403@nixpkgs.nixlore.dev>
-In-Reply-To: <220888@nixpkgs.nixlore.dev>
-References: <220888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apt: 2.5.6 -> 2.6.0
+Date: Wed, 15 Mar 2023 21:37:49 +0000
+Message-ID: <220624.merged.1678916269@nixpkgs.nixlore.dev>
+In-Reply-To: <220624@nixpkgs.nixlore.dev>
+References: <220624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220888#issuecomment-1470866403
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220624
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't comment on the code itself, but can confirm that this builds and (the default ra mod) runs on my Linux machine.
-
-Super cool!
+Merged into master as e690012577a3bc9e19cbc036043dad911a1f7350.
