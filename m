@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsign2: init at 0.6.2
-Date: Wed, 15 Mar 2023 09:33:49 +0000
-Message-ID: <221247.merged.1678872829@nixpkgs.nixlore.dev>
-In-Reply-To: <221247@nixpkgs.nixlore.dev>
-References: <221247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
+Date: Wed, 15 Mar 2023 09:37:31 +0000
+Message-ID: <221229.rc1136774865@nixpkgs.nixlore.dev>
+In-Reply-To: <221229.patch.903f78ebde59@nixpkgs.nixlore.dev>
+References: <221229@nixpkgs.nixlore.dev> <221229.patch.903f78ebde59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221247
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#discussion_r1136774865
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 488290fb5da62f186b72f1bff8860b9c79d31473.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -35300,8 +35300,8 @@ with pkgs;
+>  
+>    angband = callPackage ../games/angband { };
+>  
+> -  anki = python39Packages.callPackage ../games/anki {
+> -    inherit (darwin.apple_sdk.frameworks) CoreAudio;
+> +  anki = callPackage ../games/anki {
+> +    # inherit (darwin.apple_sdk.frameworks) CoreAudio;
+
+Why not python39Packages.callPackage?
+
+Also, why not regular python3?
