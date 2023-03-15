@@ -1,67 +1,107 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] nixos/tests/matrix-synapse: Test redis on postgres instance
-Date: Wed, 15 Mar 2023 12:52:15 +0000
-Message-ID: <221318.patch.549bc4bc664e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] nixos/matrix-synapse: expose final matrix-synapse package via `package`-option
+Date: Wed, 15 Mar 2023 12:52:16 +0000
+Message-ID: <221318.patch.5a3870c212a0@nixpkgs.nixlore.dev>
 In-Reply-To: <221318@nixpkgs.nixlore.dev>
 References: <221318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318/commits/549bc4bc664e52019a3ce001a205d55a3a3d40ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318/commits/5a3870c212a0d3f65c26ff599a261b02fe8fac6a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This requires the module to pick up on the redis configuration, and add
-the required extra packages for redis into the wrapper.
----
- nixos/tests/matrix/synapse.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+When extending this module, it might be necessary to run something
+from the package that's used in `matrix-synapse.service` (e.g. for
+workers).
 
-diff --git a/nixos/tests/matrix/synapse.nix b/nixos/tests/matrix/synapse.nix
-index 698d67c793e3..98b077469192 100644
---- a/nixos/tests/matrix/synapse.nix
-+++ b/nixos/tests/matrix/synapse.nix
-@@ -65,7 +65,7 @@ in {
+Now this can be trivially done by using
+`config.services.matrix-synapse.package`. Previously it was necessary to
+reuse the `PYTHONPATH` from the environment of `matrix-synapse.service`,
+but that one doesn't exist anymore.
+---
+ nixos/modules/services/matrix/synapse.nix | 29 +++++++++++++++--------
+ 1 file changed, 19 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+index 5185e2ed8d39..f516c39d382b 100644
+--- a/nixos/modules/services/matrix/synapse.nix
++++ b/nixos/modules/services/matrix/synapse.nix
+@@ -65,7 +65,6 @@ let
+     ++ lib.optional (cfg.settings.database.name == "psycopg2") "postgres";
  
-   nodes = {
-     # Since 0.33.0, matrix-synapse doesn't allow underscores in server names
--    serverpostgres = { pkgs, nodes, ... }: let
-+    serverpostgres = { pkgs, nodes, config, ... }: let
-       mailserverIP = nodes.mailserver.config.networking.primaryIPAddress;
-     in
-     {
-@@ -77,6 +77,11 @@ in {
-             name = "psycopg2";
-             args.password = "synapse";
-           };
-+          redis = {
-+            enabled = true;
-+            host = "localhost";
-+            port = config.services.redis.servers.matrix-synapse.port;
-+          };
-           tls_certificate_path = "${cert}";
-           tls_private_key_path = "${key}";
-           registration_shared_secret = registrationSharedSecret;
-@@ -107,6 +112,11 @@ in {
+   wrapped = pkgs.matrix-synapse.override {
+-    matrix-synapse-unwrapped = cfg.package.unwrapped;
+     extras = wantedExtras;
+     inherit (cfg) plugins;
+   };
+@@ -170,18 +169,27 @@ in {
+ 
+       package = mkOption {
+         type = types.package;
+-        default = pkgs.matrix-synapse;
+-        defaultText = literalExpression "pkgs.matrix-synapse";
+         readOnly = true;
+         description = lib.mdDoc ''
+-          Wrapper package that gets configured through the module.
+-
+-          If you want to override the unwrapped package use an overlay.
++          Reference to the `matrix-synapse` wrapper with all extras
++          (e.g. for `oidc` or `saml2`) added to the `PYTHONPATH` of all executables.
++
++          This option is useful to reference the "final" `matrix-synapse` package that's
++          actually used by `matrix-synapse.service`. For instance, when using
++          workers, it's possible to run
++          `''${config.services.matrix-synapse.package}/bin/synapse_worker` and
++          no additional PYTHONPATH needs to be specified for extras or plugins configured
++          via `services.matrix-synapse`.
++
++          However, this means that this option is supposed to be only declared
++          by the `services.matrix-synapse` module itself and is thus read-only.
++          In order to modify `matrix-synapse` itself, use an overlay to override
++          `pkgs.matrix-synapse-unwrapped`.
          '';
        };
  
-+      services.redis.servers.matrix-synapse = {
-+        enable = true;
-+        port = 6380;
-+      };
-+
-       networking.extraHosts = ''
-         ${mailserverIP} ${mailerDomain}
-       '';
-@@ -208,6 +218,9 @@ in {
-     serverpostgres.wait_until_succeeds(
-         "curl --fail -L --cacert ${ca_pem} https://localhost:8448/"
-     )
-+    serverpostgres.wait_until_succeeds(
-+        "journalctl -u matrix-synapse.service | grep -q 'Connected to redis'"
-+    )
-     serverpostgres.require_unit_state("postgresql.service")
-     serverpostgres.succeed("register_new_matrix_user -u ${testUser} -p ${testPassword} -a -k ${registrationSharedSecret} https://localhost:8448/")
-     serverpostgres.succeed("obtain-token-and-register-email")
+       extras = mkOption {
+-        type = types.listOf (types.enum (lib.attrNames cfg.package.unwrapped.optional-dependencies));
++        type = types.listOf (types.enum (lib.attrNames pkgs.matrix-synapse-unwrapped.optional-dependencies));
+         default = defaultExtras;
+         example = literalExpression ''
+           [
+@@ -242,7 +250,7 @@ in {
+         default = {};
+         description = mdDoc ''
+           The primary synapse configuration. See the
+-          [sample configuration](https://github.com/matrix-org/synapse/blob/v${cfg.package.unwrapped.version}/docs/sample_config.yaml)
++          [sample configuration](https://github.com/matrix-org/synapse/blob/v${pkgs.matrix-synapse-unwrapped.version}/docs/sample_config.yaml)
+           for possible values.
+ 
+           Secrets should be passed in by using the `extraConfigFiles` option.
+@@ -755,6 +763,7 @@ in {
+     ];
+ 
+     services.matrix-synapse.configFile = configFile;
++    services.matrix-synapse.package = wrapped;
+ 
+     # default them, so they are additive
+     services.matrix-synapse.settings.extras = defaultExtras;
+@@ -776,7 +785,7 @@ in {
+       after = [ "network.target" ] ++ optional hasLocalPostgresDB "postgresql.service";
+       wantedBy = [ "multi-user.target" ];
+       preStart = ''
+-        ${wrapped}/bin/synapse_homeserver \
++        ${cfg.package}/bin/synapse_homeserver \
+           --config-path ${configFile} \
+           --keys-directory ${cfg.dataDir} \
+           --generate-keys
+@@ -794,7 +803,7 @@ in {
+           chmod 0600 ${cfg.settings.signing_key_path}
+         '')) ];
+         ExecStart = ''
+-          ${wrapped}/bin/synapse_homeserver \
++          ${cfg.package}/bin/synapse_homeserver \
+             ${ concatMapStringsSep "\n  " (x: "--config-path ${x} \\") ([ configFile ] ++ cfg.extraConfigFiles) }
+             --keys-directory ${cfg.dataDir}
+         '';
