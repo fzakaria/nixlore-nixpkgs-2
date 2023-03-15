@@ -1,43 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyquil: 3.3.3 -> 3.3.4
-Date: Wed, 15 Mar 2023 08:23:46 +0000
-Message-ID: <221282.patch.d23bb83ecb1e@nixpkgs.nixlore.dev>
-In-Reply-To: <221282@nixpkgs.nixlore.dev>
-References: <221282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] radare2: 5.8.2 -> 5.8.4
+Date: Wed, 15 Mar 2023 08:23:48 +0000
+Message-ID: <221283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221282/commits/d23bb83ecb1e6ed3697118170b39b2b2cd78bff5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221283
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rigetti/pyquil/compare/refs/tags/v3.3.3...v3.3.4
+Diff: https://github.com/radare/radare2/compare/5.8.2...5.8.4
 
-Changelog: https://github.com/rigetti/pyquil/blob/v3.3.4/CHANGELOG.md
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/pyquil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyquil/default.nix b/pkgs/development/python-modules/pyquil/default.nix
-index 72ba19f8a2e8..02a659e88c19 100644
---- a/pkgs/development/python-modules/pyquil/default.nix
-+++ b/pkgs/development/python-modules/pyquil/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyquil";
--  version = "3.3.3";
-+  version = "3.3.4";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "rigetti";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-jA6nYQSfdxd9FCTMQlYTe/EbV39vV0h9F9Fgf1M0+SY=";
-+    hash = "sha256-iHyYX9e3O611OzBMafqn4V+yR1y8y4twiJehYDYlvdg=";
-   };
- 
-   pythonRelaxDeps = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/221283
+base-commit: 9d8a066fd49dbd026e9b6c02c71a7d221e47e84e
