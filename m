@@ -1,13 +1,13 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.routes:_1.0.0_=E2=86=92_2.0.0?=
-Date: Wed, 15 Mar 2023 13:00:45 +0000
-Message-ID: <221268.rc1137026820@nixpkgs.nixlore.dev>
+Date: Wed, 15 Mar 2023 13:04:26 +0000
+Message-ID: <221268.rc1137031845@nixpkgs.nixlore.dev>
 In-Reply-To: <221268.rc1136617618@nixpkgs.nixlore.dev>
 References: <221268@nixpkgs.nixlore.dev> <221268.rc1136617618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221268#discussion_r1137026820
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221268#discussion_r1137031845
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  duneVersion = "3";
 >    minimalOCamlVersion = "4.05";
 
-Then I don't understand what's wrong with my suggestion?
+What’s wrong with claiming that 4.05 is the “minimally supported version” of OCaml by the `routes` library in `nixpkgs`?
