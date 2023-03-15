@@ -1,42 +1,226 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtsp-simple-server: 0.21.5 -> 0.21.6
-Date: Wed, 15 Mar 2023 00:14:45 +0000
-Message-ID: <221243.patch.5b3a81e07b95@nixpkgs.nixlore.dev>
-In-Reply-To: <221243@nixpkgs.nixlore.dev>
-References: <221243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2_mixer: fix path to timidity.cfg
+Date: Wed, 15 Mar 2023 00:15:29 +0000
+Message-ID: <221230.c1469039366@nixpkgs.nixlore.dev>
+In-Reply-To: <221230@nixpkgs.nixlore.dev>
+References: <221230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221243/commits/5b3a81e07b95cce7cf2c5d92e8bc923b83e18639
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221230#issuecomment-1469039366
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/rtsp-simple-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 221230` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/rtsp-simple-server/default.nix b/pkgs/servers/rtsp-simple-server/default.nix
-index 526dcde57f19..985f9bff5f55 100644
---- a/pkgs/servers/rtsp-simple-server/default.nix
-+++ b/pkgs/servers/rtsp-simple-server/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "rtsp-simple-server";
--  version = "0.21.5";
-+  version = "0.21.6";
- 
-   src = fetchFromGitHub {
-     owner = "aler9";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-BwifUZxTM5/7UdSCN7glPU1MWLu7yBxfVAHInGLf4yA=";
-+    hash = "sha256-b9sb5XU+wE14N4N7NELE26gSntu7wJgpneIF+T2w6WY=";
-   };
- 
--  vendorHash = "sha256-OO4Ak+dmf6yOCZmV/lVhrHnseWoi2MysUh+NKpwrZxI=";
-+  vendorHash = "sha256-rKmaxsDQ6+cLp6eaw8TRjpPsNcQlPauqmX6hcslc2Wo=";
- 
-   # Tests need docker
-   doCheck = false;
+  10 packages marked as broken and skipped:
+
+- davinci-resolve
+- itch
+- python310Packages.rl-coach
+- python311Packages.pyautogui
+- python311Packages.pygame
+- python311Packages.pygame-gui
+- python311Packages.pygetwindow
+- python311Packages.pyrect
+- python311Packages.pytmx
+- retrofe
+
+  1 package blacklisted:
+
+- appimage-run-tests
+
+  2 packages failed to build:
+
+- pureref => requireFile
+- worldofgoo => requireFile
+
+  186 packages built:
+
+- SDL2_mixer
+- SDL2_mixer_2_0
+- Sylk
+- _1oom
+- _20kly
+- abbaye-des-morts
+- altair
+- anki-bin
+- anytype
+- appimage-run
+- augustus
+- beekeeper-studio
+- betterdiscord-installer
+- blobwars
+- blockattack
+- bloomrpc
+- bootstrap-studio
+- brutalmaze
+- buttercup-desktop
+- caprine-bin
+- cataclysm-dda
+- cataclysm-dda-git
+- cdogs-sdl
+- chocolateDoom
+- chromium-bsu
+- chrysalis
+- cider
+- commandergenius
+- cozy-drive
+- craftos-pc
+- crawlTiles
+- crispyDoom
+- crypto-org-wallet
+- devdocs-desktop
+- dxx-rebirth
+- ecwolf
+- eduke32
+- electron-mail
+- electronplayer
+- endgame-singularity
+- enigma
+- eternity
+- fheroes2
+- firefly-desktop
+- flare
+- flexoptix-app
+- fluent-reader
+- framesh
+- freeciv (freeciv_gtk)
+- freeciv_qt
+- freeciv_sdl2
+- frescobaldi
+- frogatto
+- fspy
+- gemrb
+- guile-sdl2
+- haskellPackages.Raincat
+- haskellPackages.grid-proto
+- haskellPackages.piyo
+- haskellPackages.sdl2-mixer
+- haskellPackages.spade
+- hedgewars
+- infra-arcana
+- instead
+- instead-launcher
+- irccloud
+- ivan
+- jetbrains-toolbox
+- joplin-desktop
+- julius
+- jumpnbump
+- keet
+- kodiPackages.steam-launcher
+- lbreakouthd
+- lbry
+- ldtk
+- ledger-live-desktop
+- lens
+- liberal-crime-squad
+- lightspark
+- lincity_ng
+- localsend
+- logseq
+- losslesscut-bin
+- lpairs2
+- lunar-client
+- lutris
+- lzwolf
+- manaplus
+- mar1d
+- marktext
+- mathpix-snipping-tool
+- mendeley
+- methane
+- minigalaxy
+- mobilecoin-wallet
+- molotov
+- motrix
+- museeks
+- mycrypto
+- neo4j-desktop
+- notable
+- notion-app-enhanced
+- np2kai
+- nsz (python310Packages.nsz)
+- nuclear
+- nxengine-evo
+- octant-desktop
+- opendune
+- openlens
+- opensupaplex
+- osu-lazer-bin
+- p3x-onenote
+- passky-desktop
+- pingus
+- playonlinux
+- plexamp
+- polypane
+- prboom-plus
+- protontricks
+- protonup-qt
+- pysolfc
+- python310Packages.kivy
+- python310Packages.pyautogui
+- python310Packages.pygame
+- python310Packages.pygame-gui
+- python310Packages.pygame_sdl2
+- python310Packages.pygetwindow
+- python310Packages.pyrect
+- python310Packages.pysdl2
+- python310Packages.pytmx
+- python311Packages.kivy
+- python311Packages.nsz
+- python311Packages.pygame_sdl2
+- python311Packages.pysdl2
+- radicle-upstream
+- rambox
+- raven-reader
+- remnote
+- renpy
+- rocksndiamonds
+- ryujinx
+- saleae-logic-2
+- session-desktop
+- sfrotz
+- sonixd
+- space-cadet-pinball
+- srb2
+- srb2kart
+- ssb-patchwork
+- standardnotes
+- station
+- steam
+- steam-rom-manager
+- steam-run
+- steam-small
+- steam-tui
+- steamcmd
+- steamos-devkit
+- taisei
+- tauon
+- the-legend-of-edgar
+- timeular
+- toppler
+- trackballs
+- trezor-suite
+- tusk
+- uhk-agent
+- uhk-udev-rules
+- ultrastardx
+- unityhub
+- vcmi
+- vengi-tools
+- via
+- vial
+- video2midi
+- vvvvvv
+- wargus
+- wesnoth (wesnoth-dev)
+- wootility
+- xivlauncher
+- youtube-music
+- ytmdesktop
+- zecwallet-lite
+- zettlr
+- zulip
