@@ -1,72 +1,52 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tutanota: unexpected error
-Date: Wed, 15 Mar 2023 21:56:08 +0000
-Message-ID: <221379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ddclient: fix permissions warning
+Date: Wed, 15 Mar 2023 21:57:33 +0000
+Message-ID: <221380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221379
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221380
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Each time I open a Tutanota window, there is an error dialog:
+###### Description of changes
+
+Fixes https://github.com/NixOS/nixpkgs/issues/48433. When `services.ddclient` is enabled, `ddclient` logs a warning:
 ```
-An unexpected error occurred. Please try again later.
+WARNING:  file /run/ddclient/ddclient.conf: file /run/ddclient/ddclient.conf must be accessible only by its owner.
 ```
+We set the mode to `600` when installing this file (and the `nsupdate` keyfile, if any) and set the owner to the dynamic `ddclient` user.
+
+###### Testing
+
+Output from my router:
 ```
-Feedback v3.110.0 - Error - UNKNOWN - linux
-
-
-
- Client: linux
- Type: UNKNOWN
- Tutanota version: 3.110.0
- User agent:
-Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) tutanota-desktop/3.110.0 Chrome/110.0.5481.104 Electron/23.1.1 Safari/537.36
-Error
- Error message: Module did not self-register: '/nix/store/68njn99b2axvxhlbaj3xvbdrxvi54ndb-tutanota-desktop-3.110.0/share/tutanota-desktop/resources/app.asar.unpacked/desktop/better_sqlite3.node'.
-Stacktrace: 
-Error: Module did not self-register: '/nix/store/68njn99b2axvxhlbaj3xvbdrxvi54ndb-tutanota-desktop-3.110.0/share/tutanota-desktop/resources/app.asar.unpacked/desktop/better_sqlite3.node'.
-    at process.func [as dlopen] (node:electron/js2c/asar_bundle:2:1822)
-    at Module._extensions..node (node:internal/modules/cjs/loader:1259:18)
-    at Object.func [as .node] (node:electron/js2c/asar_bundle:2:2049)
-    at Module.load (node:internal/modules/cjs/loader:1044:32)
-    at Module._load (node:internal/modules/cjs/loader:885:12)
-    at f._load (node:electron/js2c/asar_bundle:2:13330)
-    at Module.require (node:internal/modules/cjs/loader:1068:19)
-    at require (node:internal/modules/cjs/helpers:103:18)
-    at new Au (/nix/store/68njn99b2axvxhlbaj3xvbdrxvi54ndb-tutanota-desktop-3.110.0/share/tutanota-desktop/resources/app.asar/desktop/DesktopMain.js:13:131802)
-    at Nu.openDb (/nix/store/68njn99b2axvxhlbaj3xvbdrxvi54ndb-tutanota-desktop-3.110.0/share/tutanota-desktop/resources/app.asar/desktop/DesktopMain.js:13:137406)
+Mar 15 17:45:37 router systemd[1]: Starting Dynamic DNS Client...
+Mar 15 17:45:38 router systemd[1]: ddclient.service: Deactivated successfully.
+Mar 15 17:45:38 router systemd[1]: Finished Dynamic DNS Client.
 ```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Open Tutanota
+###### Things done
 
-### Expected behavior
-No error dialog
-
-### Screenshots
-![image](https://user-images.githubusercontent.com/10415894/225452867-c5fcacbd-83bf-41f2-aa53-cfccbdb9ba7b.png)
-
-### Notify maintainers
-
-@WolfangAukang
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.102, NixOS, 22.11 (Raccoon), 22.11.3160.c4aec3c0216`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(aroun): `""`
- - channels(root): `"nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/221379
+GitHub: https://github.com/NixOS/nixpkgs/pull/221380
+base-commit: acb453737aecca4549458b292e99d50e8f9b8a98
