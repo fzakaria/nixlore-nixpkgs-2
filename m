@@ -1,41 +1,72 @@
-From: "markbeep" <markbeep@users.noreply.github.com>
+From: "Mark" <mrkswrn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ramfetch: init at 1.1.0
-Date: Wed, 15 Mar 2023 09:26:03 +0000
-Message-ID: <221289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ramfetch: init at 1.1.0
+Date: Wed, 15 Mar 2023 09:26:04 +0000
+Message-ID: <221289.patch.00b01da53bd9@nixpkgs.nixlore.dev>
+In-Reply-To: <221289@nixpkgs.nixlore.dev>
+References: <221289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221289/commits/00b01da53bd96a19fc01266fe1a7f3600a087d60
 X-GitHub-Login: markbeep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-A fetch which displays memory info using /proc/meminfo.
-https://codeberg.org/o69mar/ramfetch
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221289
-base-commit: 72b4a4f8cb157c3d0091a459812e836ddbce40a6
+ pkgs/tools/misc/ramfetch/default.nix | 33 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/tools/misc/ramfetch/default.nix
+
+diff --git a/pkgs/tools/misc/ramfetch/default.nix b/pkgs/tools/misc/ramfetch/default.nix
+new file mode 100644
+index 000000000000..a5708866d9fa
+--- /dev/null
++++ b/pkgs/tools/misc/ramfetch/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, stdenv
++, fetchgit
++}:
++
++stdenv.mkDerivation rec {
++  name = "ramfetch";
++  version = "1.1.0";
++
++  src = fetchgit {
++    url = "https://codeberg.org/o69mar/ramfetch.git";
++    rev = "v${version}";
++    hash = "sha256-XUph+rTbw5LXWRq+OSKl0EjFac+MQAx3NBu4rWdWR3w=";
++  };
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D ramfetch $out/bin/ramfetch
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "A tool which displays memory information";
++    homepage = "https://codeberg.org/o69mar/ramfetch";
++    platforms = lib.platforms.linux;
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.markbeep ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 41eb746d1752..9444c1841f2b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11543,6 +11543,8 @@ with pkgs;
+ 
+   rambox = callPackage ../applications/networking/instant-messengers/rambox { };
+ 
++  ramfetch = callPackage ../tools/misc/ramfetch { };
++
+   rar = callPackage ../tools/archivers/rar { };
+ 
+   rarcrack = callPackage ../tools/security/rarcrack { };
