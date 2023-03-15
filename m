@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpf-linker: 0.9.4 -> 0.9.5
-Date: Wed, 15 Mar 2023 05:14:38 +0000
-Message-ID: <216034.c1469350970@nixpkgs.nixlore.dev>
-In-Reply-To: <216034@nixpkgs.nixlore.dev>
-References: <216034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hbase: add thrift and rest servers
+Date: Wed, 15 Mar 2023 12:50:21 +0000
+Message-ID: <215835.c1469949244@nixpkgs.nixlore.dev>
+In-Reply-To: <215835@nixpkgs.nixlore.dev>
+References: <215835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216034#issuecomment-1469350970
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215835#issuecomment-1469949244
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #221266
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/868
