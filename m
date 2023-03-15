@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_sunlight: init at 6.1.21
-Date: Wed, 15 Mar 2023 09:01:20 +0000
-Message-ID: <221129.r1340934471@nixpkgs.nixlore.dev>
-In-Reply-To: <221129@nixpkgs.nixlore.dev>
-References: <221129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/test-driver: fix allow_reboot
+Date: Wed, 15 Mar 2023 09:02:24 +0000
+Message-ID: <221251.c1469610449@nixpkgs.nixlore.dev>
+In-Reply-To: <221251@nixpkgs.nixlore.dev>
+References: <221251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221129#pullrequestreview-1340934471
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221251#issuecomment-1469610449
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`sunlight-kernel: 6.1.15 lts` -> `sunlight-kernel: init at 6.1.15`
-
-I can't really review this. I don't know the kernel nor what it's useful for.
+I am surely missing something, but there are several integration tests that already do reboot. Have these been broken for the whole time?
