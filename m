@@ -1,19 +1,15 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/matrix-synapse: Allow passing extras, discover extras from config
-Date: Wed, 15 Mar 2023 19:00:41 +0000
-Message-ID: <221318.rc1137613655@nixpkgs.nixlore.dev>
-In-Reply-To: <221318.rc1137536313@nixpkgs.nixlore.dev>
-References: <221318@nixpkgs.nixlore.dev> <221318.rc1137536313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] matrix-synapse: 1.78.0 -> 1.79.0
+Date: Wed, 15 Mar 2023 19:03:10 +0000
+Message-ID: <221329.merged.1678906990@nixpkgs.nixlore.dev>
+In-Reply-To: <221329@nixpkgs.nixlore.dev>
+References: <221329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318#discussion_r1137613655
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221329
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-
-Is that the number for a minimal but reasonable synapse instance, or just the core package?
-
-In the latter case you're comparing apples and oranges. 577MB for a package that does something is a lot better than 381MB for a paper weight
+Merged into release-22.11 as 3c19671df941c34e435c3f60f23f77ef96d5d3de.
