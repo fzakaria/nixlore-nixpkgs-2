@@ -1,24 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/caddy: change `acmeCA` default to `null`, omit empty `bind` directive
-Date: Wed, 15 Mar 2023 09:34:00 +0000
-Message-ID: <219791.rc1136770656@nixpkgs.nixlore.dev>
-In-Reply-To: <219791.patch.93b9fc8ac0ec@nixpkgs.nixlore.dev>
-References: <219791@nixpkgs.nixlore.dev> <219791.patch.93b9fc8ac0ec@nixpkgs.nixlore.dev>
+Date: Wed, 15 Mar 2023 09:34:11 +0000
+Message-ID: <219791.c1469662263@nixpkgs.nixlore.dev>
+In-Reply-To: <219791@nixpkgs.nixlore.dev>
+References: <219791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219791#discussion_r1136770656
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219791#issuecomment-1469662263
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
-> @@ -245,15 +245,22 @@ in
->      };
->  
->      acmeCA = mkOption {
-> -      default = "https://acme-v02.api.letsencrypt.org/directory";
-> +      default = null;
->        example = "https://acme-staging-v02.api.letsencrypt.org/directory";
-
-We should adapt the example
+I'm thinking there could be consequences for people already using caddy via the module changing their CA
+Is it worth having a nixos state check and existing deployments use the old value?
