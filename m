@@ -1,15 +1,28 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.stanza: 1.4.2 -> 1.5.0
-Date: Wed, 15 Mar 2023 09:49:45 +0000
-Message-ID: <221212.merged.1678873785@nixpkgs.nixlore.dev>
-In-Reply-To: <221212@nixpkgs.nixlore.dev>
-References: <221212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ramfetch: init at 1.1.0
+Date: Wed, 15 Mar 2023 09:58:00 +0000
+Message-ID: <221289.rc1136800548@nixpkgs.nixlore.dev>
+In-Reply-To: <221289.patch.00b01da53bd9@nixpkgs.nixlore.dev>
+References: <221289@nixpkgs.nixlore.dev> <221289.patch.00b01da53bd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221212
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221289#discussion_r1136800548
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be915f836e65d23aa543797fb989e7589690bd21.
+> diff --git a/pkgs/tools/misc/ramfetch/default.nix b/pkgs/tools/misc/ramfetch/default.nix
+> @@ -0,0 +1,36 @@
+> +{ lib
+> +, stdenv
+> +, fetchgit
+> +}:
+> +
+> +stdenv.mkDerivation {
+> +  name = "ramfetch";
+> +  version = "v1.1.0";
+
+```suggestion
+  version = "1.1.0";
+```
