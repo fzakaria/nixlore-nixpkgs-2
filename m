@@ -1,40 +1,43 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kanidm: 1.1.0-alpha.10 -> 1.1.0-alpha.11
-Date: Wed, 15 Mar 2023 14:49:42 +0000
-Message-ID: <221332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kanidm: 1.1.0-alpha.10 -> 1.1.0-alpha.11
+Date: Wed, 15 Mar 2023 14:49:43 +0000
+Message-ID: <221332.patch.4d0e7f46f21a@nixpkgs.nixlore.dev>
+In-Reply-To: <221332@nixpkgs.nixlore.dev>
+References: <221332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221332/commits/4d0e7f46f21a164cd60e66ee0c282de50c9fc3cd
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/kanidm/kanidm/releases/tag/v1.1.0-alpha.11
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221332
-base-commit: a42ab298f2038d7d34f6babf9030d39aaa6b4377
+ pkgs/servers/kanidm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/kanidm/default.nix b/pkgs/servers/kanidm/default.nix
+index 8941a5c7c6cd..d5c1e83ab822 100644
+--- a/pkgs/servers/kanidm/default.nix
++++ b/pkgs/servers/kanidm/default.nix
+@@ -17,16 +17,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "kanidm";
+-  version = "1.1.0-alpha.10";
++  version = "1.1.0-alpha.11";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+-    rev = "fb76326234bffd9c9f3f24808d113f2c335c86fe";
+-    hash = "sha256-nE3zyigorAbDp5mgXzoyXWGOG+GaFC//SS/7Z9zj1Ps=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-TVGLL1Ir/Nld0kdhWmcYYmChrW42ctJPY/U7wtuEwCo=";
+   };
+ 
+-  cargoSha256 = "sha256-/CcmKYPtBHNdhJnO0OmZtW/39HH58qmCE9hFbIiNsaE=";
++  cargoSha256 = "sha256-xYnZlPpnNPzk4IWuEcPQHudYR9IVsr4/JMHV7H1HAXw=";
+ 
+   KANIDM_BUILD_PROFILE = "release_nixos_${arch}";
+ 
