@@ -1,40 +1,56 @@
-From: "Leixb" <Leixb@users.noreply.github.com>
+From: "LeixB" <abone9999@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liblinear: 2.43 -> 2.46
-Date: Wed, 15 Mar 2023 17:08:31 +0000
-Message-ID: <221349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liblinear: 2.43 -> 2.46
+Date: Wed, 15 Mar 2023 17:08:32 +0000
+Message-ID: <221349.patch.bc6e8aba91c5@nixpkgs.nixlore.dev>
+In-Reply-To: <221349@nixpkgs.nixlore.dev>
+References: <221349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221349/commits/bc6e8aba91c55ad20dabf732974d63b2168e3361
 X-GitHub-Login: Leixb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updated to latest version
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221349
-base-commit: 7dcc6710181ab8a46174fdf4171456c4b24d5ec2
+ pkgs/development/libraries/liblinear/default.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/liblinear/default.nix b/pkgs/development/libraries/liblinear/default.nix
+index f30d4a2d73bd..56d81e0481d0 100644
+--- a/pkgs/development/libraries/liblinear/default.nix
++++ b/pkgs/development/libraries/liblinear/default.nix
+@@ -1,28 +1,22 @@
+-{ lib, stdenv, fetchFromGitHub, fixDarwinDylibNames }:
++{ lib, stdenv, fetchFromGitHub }:
+ 
+ let
+-  soVersion = "4";
++  soVersion = "5";
+ in stdenv.mkDerivation rec {
+   pname = "liblinear";
+-  version = "2.43";
++  version = "2.46";
+ 
+   src = fetchFromGitHub {
+     owner = "cjlin1";
+     repo = "liblinear";
+     rev = "v${builtins.replaceStrings ["."] [""] version}";
+-    sha256 = "sha256-qcSMuWHJgsapWs1xgxv3fKSXcx18q8cwyIn3E4RCGKA=";
++    sha256 = "sha256-mKd6idfr6mIIDEie8DCS+drtfpgKoS/5UXI0JenTxlA=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace blas/Makefile \
+-      --replace "ar rcv" "${stdenv.cc.targetPrefix}ar rcv" \
+-      --replace "ranlib" "${stdenv.cc.targetPrefix}ranlib"
+-  '';
++  makeFlags = [ "AR=${stdenv.cc.targetPrefix}ar" "RANLIB=${stdenv.cc.targetPrefix}ranlib" ];
+ 
+   outputs = [ "bin" "dev" "out" ];
+ 
+-  nativeBuildInputs = lib.optionals stdenv.isDarwin [ fixDarwinDylibNames ];
+-
+   buildFlags = [ "lib" "predict" "train" ];
+ 
+   installPhase = ''
