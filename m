@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vsliveshare.vsliveshare: 1.0.5043 -> 1.0.5834
-Date: Wed, 15 Mar 2023 21:20:04 +0000
-Message-ID: <220704.c1470861667@nixpkgs.nixlore.dev>
-In-Reply-To: <220704@nixpkgs.nixlore.dev>
-References: <220704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openra: 20190314 -> 20230225
+Date: Wed, 15 Mar 2023 21:24:47 +0000
+Message-ID: <220888.c1470866403@nixpkgs.nixlore.dev>
+In-Reply-To: <220888@nixpkgs.nixlore.dev>
+References: <220888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220704#issuecomment-1470861667
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220888#issuecomment-1470866403
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I can't comment on the code itself, but can confirm that this builds and (the default ra mod) runs on my Linux machine.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1952
+Super cool!
