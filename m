@@ -1,21 +1,25 @@
 From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.dbaeumer.vscode-eslint: 2.2.6 -> 2.4.0
-Date: Wed, 15 Mar 2023 13:44:07 +0000
-Message-ID: <221316.c1470036321@nixpkgs.nixlore.dev>
-In-Reply-To: <221316@nixpkgs.nixlore.dev>
-References: <221316@nixpkgs.nixlore.dev>
+Date: Wed, 15 Mar 2023 13:45:44 +0000
+Message-ID: <221316.rc1137099034@nixpkgs.nixlore.dev>
+In-Reply-To: <221316.patch.b0092a99620f@nixpkgs.nixlore.dev>
+References: <221316@nixpkgs.nixlore.dev> <221316.patch.b0092a99620f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221316#issuecomment-1470036321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221316#discussion_r1137099034
 X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -753,8 +753,8 @@ let
+>          mktplcRef = {
+>            name = "vscode-eslint";
+>            publisher = "dbaeumer";
+> -          version = "2.2.6";
+> -          sha256 = "sha256-1yZeyLrXuubhKzobWcd00F/CdU824uJDTkB6qlHkJlQ=";
+> +          version = "2.4.0";
+> +          sha256 = "02q5g5p2vy7yxm2l89zvlkfx4rkdyzrrjaa97gl5sf6g88k11igc";
 
-
-
-
-> According to that logic, 2.4.0 should be a regular release, no?
-
-Yes, you are right. My mistake sorry.
+How did you generate the hash? they should start by "sha256-" now.
