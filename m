@@ -1,15 +1,15 @@
-From: "aquifolly" <aquifolly@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findex: 0.7.1 -> 0.7.2
-Date: Wed, 15 Mar 2023 18:27:54 +0000
-Message-ID: <219032.c1470551224@nixpkgs.nixlore.dev>
-In-Reply-To: <219032@nixpkgs.nixlore.dev>
-References: <219032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-22.11] curl: 7.86.0 -> 7.87.0
+Date: Wed, 15 Mar 2023 20:48:56 +0000
+Message-ID: <218847.closed.1678913336@nixpkgs.nixlore.dev>
+In-Reply-To: <218847@nixpkgs.nixlore.dev>
+References: <218847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219032#issuecomment-1470551224
-X-GitHub-Login: aquifolly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218847
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-decided to make a pr to update it myself
+Closed without merging.
