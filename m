@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.path.hasPrefix, lib.path.removePrefix: init
-Date: Wed, 15 Mar 2023 21:06:20 +0000
-Message-ID: <210423.rc1137773322@nixpkgs.nixlore.dev>
-In-Reply-To: <210423.patch.e797a07a75e2@nixpkgs.nixlore.dev>
-References: <210423@nixpkgs.nixlore.dev> <210423.patch.e797a07a75e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercury: 22.01.3 -> 22.01.5
+Date: Wed, 15 Mar 2023 21:44:39 +0000
+Message-ID: <210242.merged.1678916679@nixpkgs.nixlore.dev>
+In-Reply-To: <210242@nixpkgs.nixlore.dev>
+References: <210242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210423#discussion_r1137773322
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210242
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path/default.nix b/lib/path/default.nix
-> @@ -149,6 +209,100 @@ in /* No rec! Add dependencies on this file at the top. */ {
-> [...]
-> +    removePrefix /foo /foo
-> +    => "./."
-> +    removePrefix /foo/bar /foo
-> +    => <error>
-> +    removePrefix /. /foo
-> +    => "./foo"
-> +  */
-> +  removePrefix = withTwoDeconstructedPaths "lib.path.removePrefix" (prefix: deconPrefix: path: deconPath:
-
-I now added a third function to this PR, `removePrefix` because it's very related to the other two and can share a lot of the code. Previously in https://github.com/NixOS/nixpkgs/pull/200718 I called it `relativeTo`
+Merged into master as 349e694c2502351984c15d364d97a7d4fb961c4e.
