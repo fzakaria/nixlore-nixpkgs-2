@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercury: 22.01.3 -> 22.01.5
-Date: Wed, 15 Mar 2023 21:44:39 +0000
-Message-ID: <210242.merged.1678916679@nixpkgs.nixlore.dev>
-In-Reply-To: <210242@nixpkgs.nixlore.dev>
-References: <210242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jucipp: 1.2.3 -> 1.4.4
+Date: Wed, 15 Mar 2023 21:44:55 +0000
+Message-ID: <210160.closed.1678916695@nixpkgs.nixlore.dev>
+In-Reply-To: <210160@nixpkgs.nixlore.dev>
+References: <210160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210160
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 349e694c2502351984c15d364d97a7d4fb961c4e.
+Closed without merging.
