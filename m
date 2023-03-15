@@ -1,19 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchexec: 1.20.6 -> 1.21.1
-Date: Wed, 15 Mar 2023 19:56:57 +0000
-Message-ID: <221367.c1470752651@nixpkgs.nixlore.dev>
-In-Reply-To: <221367@nixpkgs.nixlore.dev>
-References: <221367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remote-touchpad: 1.2.3 -> 1.3.0
+Date: Wed, 15 Mar 2023 19:57:01 +0000
+Message-ID: <221094.merged.1678910221@nixpkgs.nixlore.dev>
+In-Reply-To: <221094@nixpkgs.nixlore.dev>
+References: <221094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221367#issuecomment-1470752651
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221094
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 221367` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- watchexec
+Merged into master as 57c31f14a1bff2351e173029c6ae27ec305020db.
