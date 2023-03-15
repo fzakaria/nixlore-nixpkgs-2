@@ -1,44 +1,109 @@
-From: "developer-guy" <developer-guy@users.noreply.github.com>
+From: =?utf-8?q?Batuhan_Apayd=C4=B1n?= <batuhan.apaydin@trendyol.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bom: init at 0.4.1
-Date: Wed, 15 Mar 2023 16:52:26 +0000
-Message-ID: <221344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bom: init at 0.4.1
+Date: Wed, 15 Mar 2023 16:52:27 +0000
+Message-ID: <221344.patch.7dfa373eaad0@nixpkgs.nixlore.dev>
+In-Reply-To: <221344@nixpkgs.nixlore.dev>
+References: <221344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221344/commits/7dfa373eaad0d90e7cf72eee08598080ccc5ecfb
 X-GitHub-Login: developer-guy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I got an error while building this package on my macOS amd64 environment but I couldn't find any relative documentation about the error, can you please help?
-```shell
-error: unexpected EOF reading a line
-```
-PTAL @puerco
-
+Signed-off-by: Batuhan Apaydın <batuhan.apaydin@trendyol.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221344
-base-commit: 3f96a3fbe1400aea19e8f0729714c9fc9cd4bce8
+ pkgs/tools/admin/bom/default.nix | 69 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 +
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/tools/admin/bom/default.nix
+
+diff --git a/pkgs/tools/admin/bom/default.nix b/pkgs/tools/admin/bom/default.nix
+new file mode 100644
+index 000000000000..f80c153fb447
+--- /dev/null
++++ b/pkgs/tools/admin/bom/default.nix
+@@ -0,0 +1,69 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++}:
++
++buildGoModule rec {
++  pname = "bom";
++  version = "0.4.1";
++
++  src = fetchFromGitHub {
++    owner = "kubernetes-sigs";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-HgBpEIUaeVCMkbu1KtBh0LGZQGFLyj3rF0cYDt8vDRk=";
++    # populate values that require us to use git. By doing this in postFetch we
++    # can delete .git afterwards and maintain better reproducibility of the src.
++    leaveDotGit = true;
++    postFetch = ''
++      cd "$out"
++      git rev-parse HEAD > $out/COMMIT
++      # '0000-00-00T00:00:00Z'
++      date -u -d "@$(git log -1 --pretty=%ct)" "+'%Y-%m-%dT%H:%M:%SZ'" > $out/SOURCE_DATE_EPOCH
++      find "$out" -name .git -print0 | xargs -0 rm -rf
++    '';
++  };
++
++  vendorSha256 = "sha256-m5IK/+mbwGSX8tQUMED8+H52o89QOJk8mhUXumZm+wo=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X sigs.k8s.io/release-utils/version.gitVersion=v${version}"
++    "-X sigs.k8s.io/release-utils/version.gitTreeState=clean"
++  ];
++
++  # ldflags based on metadata from git and source
++  preBuild = ''
++    ldflags+=" -X sigs.k8s.io/release-utils/version.gitCommit=$(cat COMMIT)"
++    ldflags+=" -X sigs.k8s.io/release-utils/version.buildDate=$(cat SOURCE_DATE_EPOCH)"
++  '';
++
++  postInstall = ''
++    installShellCompletion --cmd bom \
++      --bash <($out/bin/bom completion bash) \
++      --fish <($out/bin/bom completion fish) \
++      --zsh <($out/bin/bom completion zsh)
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    $out/bin/bom --help
++    $out/bin/bom version 2>&1 | grep "v${version}"
++    runHook postInstallCheck
++  '';
++
++  doCheck = false;
++
++  meta = with lib; {
++    homepage = "https://github.com/kubernetes-sigs/bom";
++    changelog = "https://github.com/kubernetes-sigs/bom/releases/tag/v${version}";
++    description = "A utility to generate SPDX-compliant Bill of Materials manifests";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ developer-guy ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ee5053358d9b..cf5e4716e67c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5897,6 +5897,8 @@ with pkgs;
+ 
+   bogofilter = callPackage ../tools/misc/bogofilter { };
+ 
++  bom = callPackage ../tools/admin/bom { };
++
+   bomber-go = callPackage ../development/tools/bomber-go { };
+ 
+   bomutils = callPackage ../tools/archivers/bomutils { };
