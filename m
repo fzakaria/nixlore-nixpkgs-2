@@ -1,27 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bom: init at 0.4.1
-Date: Wed, 15 Mar 2023 21:48:59 +0000
-Message-ID: <221344.rc1137809048@nixpkgs.nixlore.dev>
-In-Reply-To: <221344.patch.7dfa373eaad0@nixpkgs.nixlore.dev>
-References: <221344@nixpkgs.nixlore.dev> <221344.patch.7dfa373eaad0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2: migrate to wxGTK32
+Date: Wed, 15 Mar 2023 21:51:12 +0000
+Message-ID: <221339.merged.1678917072@nixpkgs.nixlore.dev>
+In-Reply-To: <221339@nixpkgs.nixlore.dev>
+References: <221339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221344#discussion_r1137809048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221339
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/bom/default.nix b/pkgs/tools/admin/bom/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +      cd "$out"
-> +      git rev-parse HEAD > $out/COMMIT
-> +      # '0000-00-00T00:00:00Z'
-> +      date -u -d "@$(git log -1 --pretty=%ct)" "+'%Y-%m-%dT%H:%M:%SZ'" > $out/SOURCE_DATE_EPOCH
-> +      find "$out" -name .git -print0 | xargs -0 rm -rf
-> +    '';
-> +  };
-> +  vendorSha256 = lib.fakeSha256;
-
-Why? O.o
+Merged into master as 5310f0997615745c25831510d91870902055fe79.
