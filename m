@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-ps-rs: init at 6.5.0
-Date: Wed, 15 Mar 2023 08:57:59 +0000
-Message-ID: <221183.c1469603623@nixpkgs.nixlore.dev>
-In-Reply-To: <221183@nixpkgs.nixlore.dev>
-References: <221183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_sunlight: init at 6.1.21
+Date: Wed, 15 Mar 2023 08:58:44 +0000
+Message-ID: <221129.rc1136725545@nixpkgs.nixlore.dev>
+In-Reply-To: <221129.patch.7380f2c3ce14@nixpkgs.nixlore.dev>
+References: <221129@nixpkgs.nixlore.dev> <221129.patch.7380f2c3ce14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221183#issuecomment-1469603623
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221129#discussion_r1136725545
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/os-specific/linux/kernel/sunlight-kernels.nix b/pkgs/os-specific/linux/kernel/sunlight-kernels.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +      maintainers = with lib.maintainers; [ fortuneteller2k lovesegfault atemu ];
+> +      description = "Sunlight Kernel. Built with custom settings and new features built to provide a stable, responsive and smooth desktop experience";
+> +      broken = stdenv.isAarch64;
+> +    };
+> +  } // (args.argsOverride or { }));
+> +in
+> +{
+> +  lts = sunlightKernelFor ltsVariant;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1949
+Is there more than one variant?
