@@ -1,27 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-ps-rs: init at 6.5.0
-Date: Wed, 15 Mar 2023 09:30:53 +0000
-Message-ID: <221183.rc1136766958@nixpkgs.nixlore.dev>
-In-Reply-To: <221183.patch.ff68cad0728e@nixpkgs.nixlore.dev>
-References: <221183@nixpkgs.nixlore.dev> <221183.patch.ff68cad0728e@nixpkgs.nixlore.dev>
+Date: Wed, 15 Mar 2023 09:31:53 +0000
+Message-ID: <221183.c1469659043@nixpkgs.nixlore.dev>
+In-Reply-To: <221183@nixpkgs.nixlore.dev>
+References: <221183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221183#discussion_r1136766958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221183#issuecomment-1469659043
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/git-ps-rs/default.nix b/pkgs/development/tools/git-ps-rs/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  version = "6.5.0";
-> +
-> +  nativeBuildInputs = [ pkg-config libgpg-error gpgme dbus ];
-> +
-> +  buildInputs = [ openssl.dev ];
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "uptech";
+> This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> 
+> https://discourse.nixos.org/t/prs-ready-for-review/3032/1949
 
-Normally we put src and the vendor hash before and inputs.
+Regarding your post on the forum: rust maintainers are not responsible for consuming programs unless they are core to the ecosystem. Also please wait a few days before posting on the forums.
