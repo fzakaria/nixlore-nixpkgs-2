@@ -1,12 +1,12 @@
 From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.routes:_1.0.0_=E2=86=92_2.0.0?=
-Date: Wed, 15 Mar 2023 07:11:42 +0000
-Message-ID: <221268.rc1136617618@nixpkgs.nixlore.dev>
-In-Reply-To: <221268.patch.6e0a772558cb@nixpkgs.nixlore.dev>
-References: <221268@nixpkgs.nixlore.dev> <221268.patch.6e0a772558cb@nixpkgs.nixlore.dev>
+Date: Wed, 15 Mar 2023 07:16:05 +0000
+Message-ID: <221268.rc1136620874@nixpkgs.nixlore.dev>
+In-Reply-To: <221268.rc1136617618@nixpkgs.nixlore.dev>
+References: <221268@nixpkgs.nixlore.dev> <221268.rc1136617618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221268#discussion_r1136617618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221268#discussion_r1136620874
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  duneVersion = "3";
 >    minimalOCamlVersion = "4.05";
 
-```suggestion
-  minimalOCamlVersion = "4.08";
-```
+> Drop support for OCaml 4.05-4.07
