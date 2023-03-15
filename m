@@ -1,12 +1,12 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/31] lisp-modules: replace with an implementation based on github:uthar/nix-cl
-Date: Wed, 15 Mar 2023 08:07:03 +0000
-Message-ID: <218870.rc1136668315@nixpkgs.nixlore.dev>
+Date: Wed, 15 Mar 2023 08:08:03 +0000
+Message-ID: <218870.rc1136669126@nixpkgs.nixlore.dev>
 In-Reply-To: <218870.patch.819d1d78e3ef@nixpkgs.nixlore.dev>
 References: <218870@nixpkgs.nixlore.dev> <218870.patch.819d1d78e3ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870#discussion_r1136668315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870#discussion_r1136669126
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/lisp-modules/nix-cl.nix b/pkgs/development/lisp-modules/nix-cl.nix
 > @@ -0,0 +1,311 @@
 > [...]
-> +      # TODO(kasper): use propagatedBuildInputs
-> +      lispLibs ? [],
+> +          --prefix PATH : "${makeBinPath (o.propagatedBuildInputs or [])}"
+> +      '';
+> +    });
 > +
-> +      # Derivation containing the CL implementation package
-> +      pkg,
-> +
-> +      # Name of the Lisp exectable
-> +      program ? pkg.pname,
+> +  wrapLisp = {
+> +    pkg
+> +    , faslExt
+> +    , program ? pkg.pname
 
 ```suggestion
-      program ? pkg.meta.mainProgram or pkg.pname,
+    , program ? pkg.meta.mainProgram or pkg.pname
 ```
