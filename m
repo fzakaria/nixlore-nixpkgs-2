@@ -1,15 +1,32 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] ruby_3_1: 3.1.2 -> 3.1.3, ruby_3_2: init at 3.2.1
-Date: Tue, 14 Mar 2023 23:48:01 +0000
-Message-ID: <218114.merged.1678837681@nixpkgs.nixlore.dev>
-In-Reply-To: <218114@nixpkgs.nixlore.dev>
-References: <218114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: keep sorted
+Date: Wed, 15 Mar 2023 08:13:36 +0000
+Message-ID: <218308.rc1136674291@nixpkgs.nixlore.dev>
+In-Reply-To: <218308.rc1120661956@nixpkgs.nixlore.dev>
+References: <218308@nixpkgs.nixlore.dev> <218308.rc1120661956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218114
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218308#discussion_r1136674291
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a239c7d2eeaad81602f83ece87dc7bfa5593ceab.
+> diff --git a/.github/workflows/check-maintainers-sorted.yaml b/.github/workflows/check-maintainers-sorted.yaml
+> @@ -0,0 +1,31 @@
+> [...]
+> +      - 'maintainers/maintainer-list.nix'
+> +permissions:
+> +  contents: read
+> +
+> +jobs:
+> +  nixos:
+> +    runs-on: ubuntu-latest
+> +    if: github.repository_owner == 'NixOS'
+
+Both single and double quotes should work in yaml:
+
+```console
+$ echo "a: 'foo'" | yq  -P
+a: foo
+```
