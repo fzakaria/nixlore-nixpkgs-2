@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.stanza: 1.4.2 -> 1.5.0
-Date: Wed, 15 Mar 2023 09:06:44 +0000
-Message-ID: <221212.r1340950039@nixpkgs.nixlore.dev>
-In-Reply-To: <221212@nixpkgs.nixlore.dev>
-References: <221212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amule: migrate to wxGTK32
+Date: Wed, 15 Mar 2023 09:09:44 +0000
+Message-ID: <221146.merged.1678871384@nixpkgs.nixlore.dev>
+In-Reply-To: <221146@nixpkgs.nixlore.dev>
+References: <221146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221212#pullrequestreview-1340950039
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221146
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 02faccfd3ff41054c74547932e3a9d1ba9803f7b.
