@@ -1,42 +1,44 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_kodelife:_1.0.6.163_=E2=86=92_1.0.8.170?=
-Date: Wed, 15 Mar 2023 12:23:23 +0000
-Message-ID: <221313@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_kodelife:_1.0.6.163_=E2=86=92_1.0.8.170?=
+Date: Wed, 15 Mar 2023 12:23:24 +0000
+Message-ID: <221313.patch.9f09dacbfdad@nixpkgs.nixlore.dev>
+In-Reply-To: <221313@nixpkgs.nixlore.dev>
+References: <221313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221313/commits/9f09dacbfdad39a82b67c987f7be95fda6f703d2
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Mostly bug fixes and a few new example shaders
-
-Changelog: https://hexler.net/kodelife/releases#1.0.8
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221313
-base-commit: c9b87bdbdd0941fa141df3694f695cef9f5a1255
+ pkgs/applications/graphics/kodelife/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/graphics/kodelife/default.nix b/pkgs/applications/graphics/kodelife/default.nix
+index 45688725c2af..a165d0d3e096 100644
+--- a/pkgs/applications/graphics/kodelife/default.nix
++++ b/pkgs/applications/graphics/kodelife/default.nix
+@@ -45,7 +45,7 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "kodelife";
+-  version = "1.0.6.163";
++  version = "1.0.8.170";
+ 
+   suffix = {
+     aarch64-linux = "linux-arm64";
+@@ -56,9 +56,9 @@ stdenv.mkDerivation rec {
+   src = fetchurl {
+     url = "https://hexler.net/pub/${pname}/${pname}-${version}-${suffix}.deb";
+     hash = {
+-      aarch64-linux = "sha256-BbNk/YfTx/J8ApgdiY/thnD2MFUUCSQt/CMjkewLcL0=";
+-      armv7l-linux  = "sha256-fp4YM2BgyTr4vvxw5FaqKyGm608q8fOpB3gAgPA9UQ4=";
+-      x86_64-linux  = "sha256-sLRdU/UW2JORAUOPzmr+VUkcLoesrshjdLvDCizX0iM=";
++      aarch64-linux = "sha256-FHE87B34QSc7rcKHE3wkZq1VzcZeKWh68rlIIMDRmm8=";
++      armv7l-linux  = "sha256-OqomlL7IFHyQQULbdbf5I0dRXdy3lDHY4ej2P1OZgzo=";
++      x86_64-linux  = "sha256-QNcWMVZ4bTXPLFEtD35hP2LbuNntvF2e9Wk2knt4TBY=";
+     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   };
+ 
