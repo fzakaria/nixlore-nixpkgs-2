@@ -1,175 +1,155 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] matrix-synapse: Prune deps, add missing deps, expose extras
-Date: Wed, 15 Mar 2023 12:52:12 +0000
-Message-ID: <221318.patch.fd429f5bac9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] matrix-synapse: Add wrapper to configure extras
+Date: Wed, 15 Mar 2023 12:52:13 +0000
+Message-ID: <221318.patch.345312851004@nixpkgs.nixlore.dev>
 In-Reply-To: <221318@nixpkgs.nixlore.dev>
 References: <221318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318/commits/fd429f5bac9a254f98b86bd8dab301272627ba63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318/commits/3453128510040c6ad343b98cd44eab5397c63c2e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drops extra arguments on the package, as they will be moved over into
-the module in a more discoverable way next.
-
-Also reduces overly broad `with`-scoping.
+The original matrix-synapse packages is now available with the
+-unwrapped prefix.
 ---
- pkgs/servers/matrix-synapse/default.nix | 90 +++++++++++++++++++------
- 1 file changed, 69 insertions(+), 21 deletions(-)
+ pkgs/servers/matrix-synapse/plugins/ldap3.nix |  4 +-
+ .../plugins/mjolnir-antispam.nix              |  4 +-
+ .../plugins/shared-secret-auth.nix            |  4 +-
+ pkgs/servers/matrix-synapse/wrapper.nix       | 44 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  9 ++--
+ 5 files changed, 54 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/servers/matrix-synapse/wrapper.nix
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 37629d90e04f..5d774e80ec02 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -1,7 +1,12 @@
--{ lib, stdenv, fetchFromGitHub, python3, openssl, cargo, rustPlatform, rustc
--, enableSystemd ? lib.meta.availableOn stdenv.hostPlatform python3.pkgs.systemd
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, python3
-+, openssl
-+, cargo
-+, rustPlatform
-+, rustc
- , nixosTests
--, enableRedis ? true
- , callPackage
- }:
+diff --git a/pkgs/servers/matrix-synapse/plugins/ldap3.nix b/pkgs/servers/matrix-synapse/plugins/ldap3.nix
+index b29dc21422e9..feac6f084726 100644
+--- a/pkgs/servers/matrix-synapse/plugins/ldap3.nix
++++ b/pkgs/servers/matrix-synapse/plugins/ldap3.nix
+@@ -4,7 +4,7 @@
+ , fetchPypi
+ , ldap3
+ , ldaptor
+-, matrix-synapse
++, matrix-synapse-unwrapped
+ , pytestCheckHook
+ , service-identity
+ , setuptools
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
  
-@@ -9,8 +14,7 @@ let
-   plugins = python3.pkgs.callPackage ./plugins { };
-   tools = callPackage ./tools { };
- in
--with python3.pkgs;
--buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "matrix-synapse";
-   version = "1.87.0";
-   format = "pyproject";
-@@ -34,7 +38,7 @@ buildPythonApplication rec {
-     sed -i '/^setuptools_rust =/d' pyproject.toml
-   '';
+   propagatedBuildInputs = [ service-identity ldap3 twisted ];
  
--  nativeBuildInputs = [
-+  nativeBuildInputs = with python3.pkgs; [
-     poetry-core
-     rustPlatform.cargoSetupHook
-     setuptools-rust
-@@ -42,47 +46,90 @@ buildPythonApplication rec {
-     rustc
-   ];
+-  nativeCheckInputs = [ ldaptor matrix-synapse pytestCheckHook ];
++  nativeCheckInputs = [ ldaptor matrix-synapse-unwrapped pytestCheckHook ];
  
--  buildInputs = [ openssl ];
-+  buildInputs = [
-+    openssl
-+  ];
+   pythonImportsCheck = [ "ldap_auth_provider" ];
  
--  propagatedBuildInputs = [
--    authlib
-+  propagatedBuildInputs = with python3.pkgs; [
-+    attrs
-     bcrypt
-     bleach
-     canonicaljson
--    daemonize
-+    cryptography
-     ijson
-     immutabledict
-     jinja2
-     jsonschema
--    lxml
-     matrix-common
-     msgpack
-     netaddr
-+    packaging
-     phonenumbers
-     pillow
-     prometheus-client
--    psutil
--    psycopg2
-     pyasn1
-+    pyasn1-modules
-     pydantic
--    pyicu
-     pymacaroons
--    pynacl
-     pyopenssl
--    pysaml2
-     pyyaml
--    requests
--    setuptools
-+    service-identity
-     signedjson
-     sortedcontainers
-     treq
-     twisted
-     typing-extensions
-     unpaddedbase64
--  ] ++ lib.optional enableSystemd systemd
--    ++ lib.optionals enableRedis [ hiredis txredisapi ];
-+  ]
-+  ++ twisted.optional-dependencies.tls;
-+
-+  passthru.optional-dependencies = with python3.pkgs; {
-+    postgres = if isPyPy then [
-+      psycopg2cffi
-+    ] else [
-+      psycopg2
-+    ];
-+    saml2 = [
-+      pysaml2
-+    ];
-+    oidc = [
-+      authlib
-+    ];
-+    systemd = [
-+      systemd
-+    ];
-+    url-preview = [
-+      lxml
-+    ];
-+    sentry = [
-+      sentry-sdk
-+    ];
-+    opentracing = [
-+      jaeger-client
-+      opentracing
-+    ];
-+    jwt = [
-+      authlib
-+    ];
-+    redis = [
-+      hiredis
-+      txredisapi
-+    ];
-+    cache-memory = [
-+      pympler
-+    ];
-+    user-search = [
-+      pyicu
-+    ];
-+  };
+diff --git a/pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix b/pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix
+index 2cf0f50901bf..77e3a69d626a 100644
+--- a/pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix
++++ b/pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, buildPythonPackage, fetchFromGitHub, matrix-synapse }:
++{ lib, stdenv, buildPythonPackage, fetchFromGitHub, matrix-synapse-unwrapped }:
  
--  nativeCheckInputs = [ mock parameterized openssl ];
-+  nativeCheckInputs = [
-+    openssl
-+  ] ++ (with python3.pkgs; [
-+    mock
-+    parameterized
-+  ])
-+  ++ lib.flatten (lib.attrValues passthru.optional-dependencies);
+ buildPythonPackage rec {
+   pname = "matrix-synapse-mjolnir-antispam";
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
  
-   doCheck = !stdenv.isDarwin;
+   sourceRoot = "./source/synapse_antispam";
  
-@@ -112,6 +159,7 @@ buildPythonApplication rec {
+-  buildInputs = [ matrix-synapse ];
++  buildInputs = [ matrix-synapse-unwrapped ];
+ 
+   doCheck = false; # no tests
+   pythonImportsCheck = [ "mjolnir" ];
+diff --git a/pkgs/servers/matrix-synapse/plugins/shared-secret-auth.nix b/pkgs/servers/matrix-synapse/plugins/shared-secret-auth.nix
+index a6e22db34fe5..b5be02a4b21a 100644
+--- a/pkgs/servers/matrix-synapse/plugins/shared-secret-auth.nix
++++ b/pkgs/servers/matrix-synapse/plugins/shared-secret-auth.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, matrix-synapse, twisted }:
++{ lib, buildPythonPackage, fetchFromGitHub, matrix-synapse-unwrapped, twisted }:
+ 
+ buildPythonPackage rec {
+   pname = "matrix-synapse-shared-secret-auth";
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
+   doCheck = false;
+   pythonImportsCheck = [ "shared_secret_authenticator" ];
+ 
+-  buildInputs = [ matrix-synapse ];
++  buildInputs = [ matrix-synapse-unwrapped ];
+   propagatedBuildInputs = [ twisted ];
  
    meta = with lib; {
-     homepage = "https://matrix.org";
-+    changelog = "https://github.com/matrix-org/synapse/releases/tag/v${version}";
-     description = "Matrix reference homeserver";
-     license = licenses.asl20;
-     maintainers = teams.matrix.members;
+diff --git a/pkgs/servers/matrix-synapse/wrapper.nix b/pkgs/servers/matrix-synapse/wrapper.nix
+new file mode 100644
+index 000000000000..65f06e808a79
+--- /dev/null
++++ b/pkgs/servers/matrix-synapse/wrapper.nix
+@@ -0,0 +1,44 @@
++{ lib
++, stdenv
++, makeWrapper
++, matrix-synapse-unwrapped
++, extras ? [
++    "postgres"
++    "url-preview"
++    "user-search"
++  ] ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform matrix-synapse-unwrapped.python.pkgs.systemd) "systemd"
++, plugins ? [ ]
++, ...
++}:
++
++let
++  extraPackages = lib.concatMap (extra: matrix-synapse-unwrapped.optional-dependencies.${extra}) extras;
++
++  pluginsEnv = matrix-synapse-unwrapped.python.buildEnv.override {
++    extraLibs = plugins;
++  };
++
++  searchPath = lib.makeSearchPathOutput "lib" matrix-synapse-unwrapped.python.sitePackages (extraPackages ++ [ pluginsEnv ]);
++in
++stdenv.mkDerivation {
++  name = (lib.appendToName "wrapped" matrix-synapse-unwrapped).name;
++
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
++  buildCommand = ''
++    for bin in ${matrix-synapse-unwrapped}/bin/*; do
++      echo $bin
++      makeWrapper "$bin" "$out/bin/$(basename $bin)" \
++        --set PYTHONPATH=${searchPath}
++    done;
++  '';
++
++  passthru = {
++    unwrapped = matrix-synapse-unwrapped;
++
++    # for backward compatibility
++    inherit (matrix-synapse-unwrapped) plugins tools;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 39f4d3a3aa04..fc0c92c2ac26 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9624,11 +9624,10 @@ with pkgs;
+ 
+   matrix-sliding-sync = callPackage ../servers/matrix-synapse/sliding-sync { };
+ 
+-  matrix-synapse = callPackage ../servers/matrix-synapse { };
+-
+-  matrix-synapse-plugins = recurseIntoAttrs matrix-synapse.plugins;
+-
+-  matrix-synapse-tools = recurseIntoAttrs matrix-synapse.tools;
++  matrix-synapse = callPackage ../servers/matrix-synapse/wrapper.nix { };
++  matrix-synapse-unwrapped = callPackage ../servers/matrix-synapse/default.nix { };
++  matrix-synapse-plugins = recurseIntoAttrs matrix-synapse-unwrapped.plugins;
++  matrix-synapse-tools = recurseIntoAttrs matrix-synapse-unwrapped.tools;
+ 
+   matrix-appservice-irc = callPackage ../servers/matrix-synapse/matrix-appservice-irc { };
+ 
