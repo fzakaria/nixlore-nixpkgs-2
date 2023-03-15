@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: 110.0.1-1 -> 111.0-2
-Date: Wed, 15 Mar 2023 21:48:25 +0000
-Message-ID: <221352.c1470889890@nixpkgs.nixlore.dev>
-In-Reply-To: <221352@nixpkgs.nixlore.dev>
-References: <221352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bom: init at 0.4.1
+Date: Wed, 15 Mar 2023 21:48:59 +0000
+Message-ID: <221344.rc1137809048@nixpkgs.nixlore.dev>
+In-Reply-To: <221344.patch.7dfa373eaad0@nixpkgs.nixlore.dev>
+References: <221344@nixpkgs.nixlore.dev> <221344.patch.7dfa373eaad0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221352#issuecomment-1470889890
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221344#discussion_r1137809048
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #221377
+> diff --git a/pkgs/tools/admin/bom/default.nix b/pkgs/tools/admin/bom/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +      cd "$out"
+> +      git rev-parse HEAD > $out/COMMIT
+> +      # '0000-00-00T00:00:00Z'
+> +      date -u -d "@$(git log -1 --pretty=%ct)" "+'%Y-%m-%dT%H:%M:%SZ'" > $out/SOURCE_DATE_EPOCH
+> +      find "$out" -name .git -print0 | xargs -0 rm -rf
+> +    '';
+> +  };
+> +  vendorSha256 = lib.fakeSha256;
+
+Why? O.o
