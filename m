@@ -1,107 +1,36 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] nixos/matrix-synapse: expose final matrix-synapse package via `package`-option
-Date: Wed, 15 Mar 2023 12:52:16 +0000
-Message-ID: <221318.patch.5a3870c212a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] nixos/release-notes: reword section for synapse wrapper changes
+Date: Wed, 15 Mar 2023 12:52:17 +0000
+Message-ID: <221318.patch.638460ab9f9f@nixpkgs.nixlore.dev>
 In-Reply-To: <221318@nixpkgs.nixlore.dev>
 References: <221318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318/commits/5a3870c212a0d3f65c26ff599a261b02fe8fac6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318/commits/638460ab9f9ff4db8d3946a946bd5f5f429a2d88
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When extending this module, it might be necessary to run something
-from the package that's used in `matrix-synapse.service` (e.g. for
-workers).
-
-Now this can be trivially done by using
-`config.services.matrix-synapse.package`. Previously it was necessary to
-reuse the `PYTHONPATH` from the environment of `matrix-synapse.service`,
-but that one doesn't exist anymore.
 ---
- nixos/modules/services/matrix/synapse.nix | 29 +++++++++++++++--------
- 1 file changed, 19 insertions(+), 10 deletions(-)
+ nixos/doc/manual/release-notes/rl-2311.section.md | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
-index 5185e2ed8d39..f516c39d382b 100644
---- a/nixos/modules/services/matrix/synapse.nix
-+++ b/nixos/modules/services/matrix/synapse.nix
-@@ -65,7 +65,6 @@ let
-     ++ lib.optional (cfg.settings.database.name == "psycopg2") "postgres";
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 76542e338e34..e9da669a93fa 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -50,7 +50,12 @@
  
-   wrapped = pkgs.matrix-synapse.override {
--    matrix-synapse-unwrapped = cfg.package.unwrapped;
-     extras = wantedExtras;
-     inherit (cfg) plugins;
-   };
-@@ -170,18 +169,27 @@ in {
+ - The `services.ananicy.extraRules` option now has the type of `listOf attrs` instead of `string`.
  
-       package = mkOption {
-         type = types.package;
--        default = pkgs.matrix-synapse;
--        defaultText = literalExpression "pkgs.matrix-synapse";
-         readOnly = true;
-         description = lib.mdDoc ''
--          Wrapper package that gets configured through the module.
--
--          If you want to override the unwrapped package use an overlay.
-+          Reference to the `matrix-synapse` wrapper with all extras
-+          (e.g. for `oidc` or `saml2`) added to the `PYTHONPATH` of all executables.
-+
-+          This option is useful to reference the "final" `matrix-synapse` package that's
-+          actually used by `matrix-synapse.service`. For instance, when using
-+          workers, it's possible to run
-+          `''${config.services.matrix-synapse.package}/bin/synapse_worker` and
-+          no additional PYTHONPATH needs to be specified for extras or plugins configured
-+          via `services.matrix-synapse`.
-+
-+          However, this means that this option is supposed to be only declared
-+          by the `services.matrix-synapse` module itself and is thus read-only.
-+          In order to modify `matrix-synapse` itself, use an overlay to override
-+          `pkgs.matrix-synapse-unwrapped`.
-         '';
-       };
+--  `matrix-synapse` now refers to a wrapper, encapsulating the original package, which has been renamed to `matrix-synapse-unwrapped`. The arguments `enableSystemd` and `enableRedis` have been removed. All extras can now be configured from [services.matrix-synapse.extras](#opt-services.matrix-synapse.extras), which configures the `extras` argument on the wrapper package. In most cases the required extras will automatically be discovered and installed, when relevant configuration sections are present.
++- The `matrix-synapse` package & module have undergone some significant internal changes, for most setups no intervention is needed, though:
++  - The option [`services.matrix-synapse.package`](#opt-services.matrix-synapse.package) is now read-only. For modifying the package, use an overlay which modifies `matrix-synapse-unwrapped` instead. More on that below.
++  - The `enableSystemd` & `enableRedis` arguments have been removed and `matrix-synapse` has been renamed to `matrix-synapse-unwrapped`. Also, several optional dependencies (such as `psycopg2` or `authlib`) have been removed.
++  - These optional dependencies are automatically added via a wrapper (`pkgs.matrix-synapse.override { extras = ["postgres"]; }` for `psycopg2` for instance) if the relevant config section is declared in `services.matrix-synapse.settings`. For instance, if [`services.matrix-synapse.settings.database.name`](#opt-services.matrix-synapse.settings.database.name) is `psycopg2`, `"postgres"` will be automatically added to the `extras` list of `pkgs.matrix-synapse`.
++  - A list of all extras (and the extras enabled by default) can be found at the [option's reference for `services.matrix-synapse.extras`](#opt-services.matrix-synapse.extras).
++  - In some cases (e.g. for running synapse workers) it was necessary to re-use the `PYTHONPATH` of `matrix-synapse.service`'s environment to have all plugins available. This isn't necessary anymore, instead `config.services.matrix-synapse.package` can be used as it points to the wrapper with properly configured `extras` and also all plugins defined via [`services.matrix-synapse.plugins`](#opt-services.matrix-synapse.plugins) available. This is also the reason for why the option is read-only now, it's supposed to be set by the module only.
  
-       extras = mkOption {
--        type = types.listOf (types.enum (lib.attrNames cfg.package.unwrapped.optional-dependencies));
-+        type = types.listOf (types.enum (lib.attrNames pkgs.matrix-synapse-unwrapped.optional-dependencies));
-         default = defaultExtras;
-         example = literalExpression ''
-           [
-@@ -242,7 +250,7 @@ in {
-         default = {};
-         description = mdDoc ''
-           The primary synapse configuration. See the
--          [sample configuration](https://github.com/matrix-org/synapse/blob/v${cfg.package.unwrapped.version}/docs/sample_config.yaml)
-+          [sample configuration](https://github.com/matrix-org/synapse/blob/v${pkgs.matrix-synapse-unwrapped.version}/docs/sample_config.yaml)
-           for possible values.
+ - `etcd` has been updated to 3.5, you will want to read the [3.3 to 3.4](https://etcd.io/docs/v3.5/upgrades/upgrade_3_4/) and [3.4 to 3.5](https://etcd.io/docs/v3.5/upgrades/upgrade_3_5/) upgrade guides
  
-           Secrets should be passed in by using the `extraConfigFiles` option.
-@@ -755,6 +763,7 @@ in {
-     ];
- 
-     services.matrix-synapse.configFile = configFile;
-+    services.matrix-synapse.package = wrapped;
- 
-     # default them, so they are additive
-     services.matrix-synapse.settings.extras = defaultExtras;
-@@ -776,7 +785,7 @@ in {
-       after = [ "network.target" ] ++ optional hasLocalPostgresDB "postgresql.service";
-       wantedBy = [ "multi-user.target" ];
-       preStart = ''
--        ${wrapped}/bin/synapse_homeserver \
-+        ${cfg.package}/bin/synapse_homeserver \
-           --config-path ${configFile} \
-           --keys-directory ${cfg.dataDir} \
-           --generate-keys
-@@ -794,7 +803,7 @@ in {
-           chmod 0600 ${cfg.settings.signing_key_path}
-         '')) ];
-         ExecStart = ''
--          ${wrapped}/bin/synapse_homeserver \
-+          ${cfg.package}/bin/synapse_homeserver \
-             ${ concatMapStringsSep "\n  " (x: "--config-path ${x} \\") ([ configFile ] ++ cfg.extraConfigFiles) }
-             --keys-directory ${cfg.dataDir}
-         '';
