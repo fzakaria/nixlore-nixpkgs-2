@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/hbase: add thrift and rest servers
-Date: Wed, 15 Mar 2023 12:50:21 +0000
-Message-ID: <215835.c1469949244@nixpkgs.nixlore.dev>
+Date: Wed, 15 Mar 2023 15:55:36 +0000
+Message-ID: <215835.merged.1678895736@nixpkgs.nixlore.dev>
 In-Reply-To: <215835@nixpkgs.nixlore.dev>
 References: <215835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215835#issuecomment-1469949244
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215835
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/868
+Merged into master as fbeb9b9a96c34d484862b00f401e72cc25d5285d.
