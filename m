@@ -1,32 +1,32 @@
-From: "Ulrik Strid" <ulrik.strid@outlook.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] CODEOWNERS: add OCaml team
-Date: Wed, 15 Mar 2023 11:33:23 +0000
-Message-ID: <221307.patch.b157975e0f29@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] CODEOWNERS: add romildo to OCaml
+Date: Wed, 15 Mar 2023 11:33:24 +0000
+Message-ID: <221307.patch.92773fb8893f@nixpkgs.nixlore.dev>
 In-Reply-To: <221307@nixpkgs.nixlore.dev>
 References: <221307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221307/commits/b157975e0f294ec49b27988e55cd125e77fd5dfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221307/commits/92773fb8893fb9ab9d95ac37879d16c3bb440291
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: superherointj <5861043+superherointj@users.noreply.github.com>
 ---
- .github/CODEOWNERS | 5 +++++
- 1 file changed, 5 insertions(+)
+ .github/CODEOWNERS | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index b202fcd13ec1..eb20b95a9d2d 100644
+index eb20b95a9d2d..3cb09faf4390 100644
 --- a/.github/CODEOWNERS
 +++ b/.github/CODEOWNERS
-@@ -310,3 +310,8 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- /pkgs/build-support/node/build-npm-package      @winterqt
- /pkgs/build-support/node/fetch-npm-deps         @winterqt
+@@ -312,6 +312,6 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
  /doc/languages-frameworks/javascript.section.md @winterqt
-+
-+# OCaml
-+/pkgs/build-support/ocaml           @ulrikstrid @superherointj
-+/pkgs/development/compilers/ocaml   @ulrikstrid @superherointj
-+/pkgs/development/ocaml-modules     @ulrikstrid @superherointj
+ 
+ # OCaml
+-/pkgs/build-support/ocaml           @ulrikstrid @superherointj
+-/pkgs/development/compilers/ocaml   @ulrikstrid @superherointj
+-/pkgs/development/ocaml-modules     @ulrikstrid @superherointj
++/pkgs/build-support/ocaml           @romildo @superherointj @ulrikstrid
++/pkgs/development/compilers/ocaml   @romildo @superherointj @ulrikstrid
++/pkgs/development/ocaml-modules     @romildo @superherointj @ulrikstrid
