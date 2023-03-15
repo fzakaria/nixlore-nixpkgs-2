@@ -1,17 +1,17 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] lisp-modules: replace with an implementation based on github:uthar/nix-cl
-Date: Tue, 14 Mar 2023 16:09:16 +0000
-Message-ID: <218870.c1468394059@nixpkgs.nixlore.dev>
-In-Reply-To: <218870@nixpkgs.nixlore.dev>
-References: <218870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.wagtail: init at 4.2
+Date: Wed, 15 Mar 2023 06:04:45 +0000
+Message-ID: <218587.c1469394717@nixpkgs.nixlore.dev>
+In-Reply-To: <218587@nixpkgs.nixlore.dev>
+References: <218587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870#issuecomment-1468394059
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218587#issuecomment-1469394717
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should add self-links in lisp.section.md
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-done [fdabf61](https://github.com/NixOS/nixpkgs/pull/218870/commits/fdabf61974bbcc9c3763ed5ccef9e641fe983114)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1946
