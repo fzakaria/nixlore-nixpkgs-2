@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "binarin" <binarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make it easier to integrate external derivations in nixpkgs
-Date: Wed, 15 Mar 2023 08:44:32 +0000
-Message-ID: <217679.c1469584690@nixpkgs.nixlore.dev>
-In-Reply-To: <217679@nixpkgs.nixlore.dev>
-References: <217679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protonmail-bridge: 2.3.0 -> 3.0.18
+Date: Wed, 15 Mar 2023 10:10:00 +0000
+Message-ID: <218025.c1469719407@nixpkgs.nixlore.dev>
+In-Reply-To: <218025@nixpkgs.nixlore.dev>
+References: <218025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217679#issuecomment-1469584690
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218025#issuecomment-1469719407
+X-GitHub-Login: binarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How is that any easier than using overrideAttrs?
+`bridge` executable is also a part of `iproute2` package, which (I think) is always installed on any modern linux system. So probably keeping it under `protonmail-bridge` name would've been better.
