@@ -1,76 +1,79 @@
 From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] json-fortran: init at 8.3.0
-Date: Wed, 15 Mar 2023 10:08:22 +0000
-Message-ID: <221291.patch.da4d161cf964@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] mctc-lib: init at 0.3.1
+Date: Wed, 15 Mar 2023 10:08:23 +0000
+Message-ID: <221291.patch.4dba477ba688@nixpkgs.nixlore.dev>
 In-Reply-To: <221291@nixpkgs.nixlore.dev>
 References: <221291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221291/commits/da4d161cf9641170e46dba2df49c80d0f0b348e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221291/commits/4dba477ba6887719f5892bc74e786d130287944f
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+mctc-lib: add default.nix
 ---
- .../libraries/json-fortran/default.nix        | 37 +++++++++++++++++++
+ .../science/chemistry/mctc-lib/default.nix    | 39 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/libraries/json-fortran/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/libraries/science/chemistry/mctc-lib/default.nix
 
-diff --git a/pkgs/development/libraries/json-fortran/default.nix b/pkgs/development/libraries/json-fortran/default.nix
+diff --git a/pkgs/development/libraries/science/chemistry/mctc-lib/default.nix b/pkgs/development/libraries/science/chemistry/mctc-lib/default.nix
 new file mode 100644
-index 000000000000..422248520fc4
+index 000000000000..e9be83970fbf
 --- /dev/null
-+++ b/pkgs/development/libraries/json-fortran/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, lib, fetchFromGitHub, gfortran, cmake }:
++++ b/pkgs/development/libraries/science/chemistry/mctc-lib/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, gfortran
++, pkg-config
++, json-fortran
++, cmake
++}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "json-fortran";
-+  version = "8.3.0";
++  pname = "mctc-lib";
++  version = "0.3.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "jacobwilliams";
++    owner = "grimme-lab";
 +    repo = pname;
-+    rev = version;
-+    hash = "sha256-96W9bzWEZ3EN4wtnDT3G3pvLdcI4SIhGJWBVPU3rNZ4=";
++    rev = "v${version}";
++    hash = "sha256-AXjg/ZsitdDf9fNoGVmVal1iZ4/sxjJb7A9W4yye/rg=";
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    gfortran
-+  ];
++  nativeBuildInputs = [ gfortran pkg-config cmake ];
 +
-+  cmakeFlags = [
-+    "-DUSE_GNU_INSTALL_CONVENTION=ON"
-+  ];
++  buildInputs = [ json-fortran ];
 +
-+  # Due to some misconfiguration in CMake the Fortran modules end up in $out/$out.
-+  # Move them back to the desired location.
 +  postInstall = ''
-+    mv $out/$out/include $out/.
-+    rm -r $out/nix
++    substituteInPlace $out/lib/pkgconfig/${pname}.pc \
++      --replace "''${prefix}" ""
 +  '';
 +
++  doCheck = true;
++
 +  meta = with lib; {
-+    description = "Modern Fortran JSON API";
-+    homepage = "https://github.com/jacobwilliams/json-fortran";
-+    license = licenses.mit;
++    description = "Modular computation tool chain library";
++    homepage = "https://github.com/grimme-lab/mctc-lib";
++    license = licenses.asl20;
 +    platforms = platforms.linux;
 +    maintainers = [ maintainers.sheepforce ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6b3b9f9e41e2..b6872bd27df5 100644
+index b6872bd27df5..ea90d2f497bc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20827,6 +20827,8 @@ with pkgs;
+@@ -22419,6 +22419,8 @@ with pkgs;
  
-   jsoncpp = callPackage ../development/libraries/jsoncpp { };
+   mergerfs-tools = callPackage ../tools/filesystems/mergerfs/tools.nix { };
  
-+  json-fortran = callPackage ../development/libraries/json-fortran { };
++  mctc-lib = callPackage ../development/libraries/science/chemistry/mctc-lib { };
 +
-   jsonnet = callPackage ../development/compilers/jsonnet { };
+   ## libGL/libGLU/Mesa stuff
  
-   jsonnet-bundler = callPackage ../development/tools/jsonnet-bundler { };
+   # Default libGL implementation, should provide headers and
