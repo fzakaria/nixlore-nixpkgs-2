@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "FrnkPsycho" <FrnkPsycho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] antlr4_12: init at 4.12.0
-Date: Wed, 15 Mar 2023 05:04:12 +0000
-Message-ID: <220932.merged.1678856652@nixpkgs.nixlore.dev>
-In-Reply-To: <220932@nixpkgs.nixlore.dev>
-References: <220932@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: "error: opening directory '/nix/store/.../: Too many open files"
+Date: Wed, 15 Mar 2023 07:08:54 +0000
+Message-ID: <220990.c1469461013@nixpkgs.nixlore.dev>
+In-Reply-To: <220990@nixpkgs.nixlore.dev>
+References: <220990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220932
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220990#issuecomment-1469461013
+X-GitHub-Login: FrnkPsycho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e6c88c4291290066648d9a80ff1d592125d1ac6.
+try `ulimit -n 65535`
+I have the same issue when building too much package at the same time, this worked for me.
