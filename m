@@ -1,155 +1,78 @@
 From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] tblite: init at 0.3.0
-Date: Wed, 15 Mar 2023 10:08:29 +0000
-Message-ID: <221291.patch.6e16f9d82535@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] toml-f: init at 0.3.1
+Date: Wed, 15 Mar 2023 10:08:30 +0000
+Message-ID: <221291.patch.6b89d3c5694a@nixpkgs.nixlore.dev>
 In-Reply-To: <221291@nixpkgs.nixlore.dev>
 References: <221291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221291/commits/6e16f9d8253504bda2f9c912ff0b735796b89ee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221291/commits/6b89d3c5694a4ce7197cbe1da0acb3dae70a7dbe
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tblite: inherit attributes of python derivation from parent
-
-
-tblite: pass meson and tblite explicitly from pkgs to callPackage
+toml-f: restrict evaluation to x86_64-linux
 ---
- .../science/chemistry/tblite/default.nix      | 59 +++++++++++++++++++
- .../science/chemistry/tblite/python.nix       | 28 +++++++++
+ pkgs/development/libraries/toml-f/default.nix | 38 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  5 ++
- 4 files changed, 94 insertions(+)
- create mode 100644 pkgs/development/libraries/science/chemistry/tblite/default.nix
- create mode 100644 pkgs/development/libraries/science/chemistry/tblite/python.nix
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/libraries/toml-f/default.nix
 
-diff --git a/pkgs/development/libraries/science/chemistry/tblite/default.nix b/pkgs/development/libraries/science/chemistry/tblite/default.nix
+diff --git a/pkgs/development/libraries/toml-f/default.nix b/pkgs/development/libraries/toml-f/default.nix
 new file mode 100644
-index 000000000000..0f05315b9d88
+index 000000000000..d28447c40046
 --- /dev/null
-+++ b/pkgs/development/libraries/science/chemistry/tblite/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/development/libraries/toml-f/default.nix
+@@ -0,0 +1,38 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
-+, cmake
 +, gfortran
-+, blas
-+, lapack
-+, mctc-lib
-+, mstore
-+, toml-f
-+, multicharge
-+, dftd4
-+, simple-dftd3
++, cmake
++, test-drive
 +}:
 +
-+assert !blas.isILP64 && !lapack.isILP64;
-+
 +stdenv.mkDerivation rec {
-+  pname = "tblite";
-+  version = "0.3.0";
++  pname = "toml-f";
++  version = "0.3.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "tblite";
++    owner = pname;
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-R7CAFG/x55k5Ieslxeq+DWq1wPip4cI+Yvn1cBbeVNs=";
++    hash = "sha256-8FbnUkeJUP4fiuJCroAVDo6U2M7ZkFLpG2OYrapMYtU=";
 +  };
 +
-+  nativeBuildInputs = [ cmake gfortran ];
++  nativeBuildInputs = [ gfortran cmake ];
 +
-+  buildInputs = [
-+    blas
-+    lapack
-+    mctc-lib
-+    mstore
-+    toml-f
-+    multicharge
-+    dftd4
-+    simple-dftd3
-+  ];
-+
-+  doCheck = true;
-+  preCheck = ''
-+    export OMP_NUM_THREADS=2
-+  '';
++  buildInputs = [ test-drive ];
 +
 +  postInstall = ''
 +    substituteInPlace $out/lib/pkgconfig/${pname}.pc \
-+      --replace "''${prefix}" ""
++      --replace "''${prefix}/" ""
 +  '';
 +
++  doCheck = true;
++
 +  meta = with lib; {
-+    description = "Light-weight tight-binding framework";
-+    license = with licenses; [ gpl3Plus lgpl3Plus ];
-+    homepage = "https://github.com/tblite/tblite";
-+    platforms = platforms.linux;
++    description = "TOML parser implementation for data serialization and deserialization in Fortran";
++    license = with licenses; [ asl20 mit ];
++    homepage = "https://github.com/toml-f/toml-f";
++    platforms = [ "x86_64-linux" ];
 +    maintainers = [ maintainers.sheepforce ];
 +  };
 +}
-diff --git a/pkgs/development/libraries/science/chemistry/tblite/python.nix b/pkgs/development/libraries/science/chemistry/tblite/python.nix
-new file mode 100644
-index 000000000000..00301d957662
---- /dev/null
-+++ b/pkgs/development/libraries/science/chemistry/tblite/python.nix
-@@ -0,0 +1,28 @@
-+{ buildPythonPackage
-+, meson
-+, ninja
-+, pkg-config
-+, tblite
-+, cffi
-+}:
-+
-+buildPythonPackage rec {
-+  inherit (tblite) pname version src meta;
-+
-+  nativeBuildInputs = [ meson ninja pkg-config ];
-+
-+  buildInputs = [ tblite ];
-+
-+  propagatedBuildInputs = [ cffi ];
-+
-+  format = "other";
-+
-+  configurePhase = ''
-+    runHook preConfigure
-+
-+    meson setup build python --prefix=$out
-+    cd build
-+
-+    runHook postConfigure
-+  '';
-+}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b287acce2df9..c0cd0c0ffb33 100644
+index c0cd0c0ffb33..72de3e2b9294 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22431,6 +22431,8 @@ with pkgs;
+@@ -22433,6 +22433,8 @@ with pkgs;
  
-   simple-dftd3 = callPackage ../development/libraries/science/chemistry/simple-dftd3 { };
+   tblite = callPackage ../development/libraries/science/chemistry/tblite { };
  
-+  tblite = callPackage ../development/libraries/science/chemistry/tblite { };
++  toml-f = callPackage ../development/libraries/toml-f { };
 +
    ## libGL/libGLU/Mesa stuff
  
    # Default libGL implementation, should provide headers and
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index de3f2ba61f0f..5e6665b552aa 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11443,6 +11443,11 @@ self: super: with self; {
- 
-   tblib = callPackage ../development/python-modules/tblib { };
- 
-+  tblite = callPackage ../development/libraries/science/chemistry/tblite/python.nix {
-+    tblite = pkgs.tblite;
-+    meson = pkgs.meson;
-+  };
-+
-   tbm-utils = callPackage ../development/python-modules/tbm-utils { };
- 
-   tcolorpy = callPackage ../development/python-modules/tcolorpy { };
