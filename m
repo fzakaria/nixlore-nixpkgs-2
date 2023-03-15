@@ -1,77 +1,38 @@
-From: "bergkvist" <bergkvist@users.noreply.github.com>
+From: "laalsaas" <laalsaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildGoModule doesn't correctly parse CFLAGS from dependencies
-Date: Wed, 15 Mar 2023 21:16:06 +0000
-Message-ID: <221375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plasma5: move excludePackages option for consistency
+Date: Wed, 15 Mar 2023 21:18:47 +0000
+Message-ID: <221376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221375
-X-GitHub-Login: bergkvist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221376
+X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The following builds fine with `nix-shell -p go --run "go build"` after generating `go.mod` and `go.sum`.
-```go
-package main
+###### Description of changes
 
-import (
-	"fmt"
+###### Things done
 
-	blst "github.com/supranational/blst/bindings/go"
-)
-
-func main() {
-	agg := new(blst.P1Aggregate)
-	fmt.Println(agg)
-}
-```
-
-
-However, using [`buildGoModule`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/go/module.nix), we get an include error:
-```
-vendor/github.com/supranational/blst/bindings/go/blst.go:16:11: fatal error: 'blst.h' file not found
- #include "blst.h"
-          ^~~~~~~~
-1 error generated.
-```
-
-To see where this is coming from, see:
-https://github.com/supranational/blst/blob/a7fd1f584d26b0ae6cdc427976ea1d8980f7e15d/bindings/go/blst.go#L13-L16
-```
-// #cgo CFLAGS: -I${SRCDIR}/.. -I${SRCDIR}/../../build -I${SRCDIR}/../../src -D__BLST_CGO__ -fno-builtin-memcpy -fno-builtin-memset
-// #cgo amd64 CFLAGS: -D__ADX__ -mno-avx
-// #cgo mips64 mips64le ppc64 ppc64le riscv64 s390x CFLAGS: -D__BLST_NO_ASM__
-// #include "blst.h"
-```
-
-Here, `blst.h` is found in `${SRCDIR}/..` when doing a normal `go build` from the terminal. For some reason this doesn't work when using `buildGoModule`.
-
-### Steps To Reproduce
-I made an example repo where I pinned nixpkgs here: https://github.com/bergkvist/cflags-buildgomodule
-
-The example is reproducible on both macOS (aarch64) and Linux (x86_64)
-
-```nix
-{ pkgs ? import (builtins.fetchTarball {
-    url = "https://github.com/NixOS/nixpkgs/archive/a7cc81913bb3cd1ef05ed0ece048b773e1839e51.tar.gz";
-    sha256 = "0mzqw20rj0i0wi8zbdszcm81zadmyk1mspi70bf7qkfdv201fl28";
-  }) {}
-}:
-pkgs.buildGoModule {
-  name = "cflags-buildgomodule";
-  src = builtins.path {
-    name = "cflags-buildgomodule";
-    path = ./.;
-    filter = path: type: builtins.elem (baseNameOf path) [
-      "main.go"
-      "go.mod"
-      "go.sum"
-    ];
-  };
-  vendorSha256 = "sha256-VJj1itAxFDBzGBWVW69FKWireAiR2G1kvdEpfHqBRiQ=";
-}
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/221375
+GitHub: https://github.com/NixOS/nixpkgs/pull/221376
+base-commit: 704fe52ed28f934671dbc76c633658b36989121b
