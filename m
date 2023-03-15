@@ -1,28 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-viewer: init at 2.26
-Date: Wed, 15 Mar 2023 15:48:12 +0000
-Message-ID: <221178.c1470287947@nixpkgs.nixlore.dev>
-In-Reply-To: <221178@nixpkgs.nixlore.dev>
-References: <221178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CODEOWNERS: Add OCaml maintainers
+Date: Wed, 15 Mar 2023 16:00:30 +0000
+Message-ID: <221307.rc1137359370@nixpkgs.nixlore.dev>
+In-Reply-To: <221307.patch.92773fb8893f@nixpkgs.nixlore.dev>
+References: <221307@nixpkgs.nixlore.dev> <221307.patch.92773fb8893f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221178#issuecomment-1470287947
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221307#discussion_r1137359370
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I tried combining all of your suggestions:
-```nix
-  postFixup = ''
-    rm $out/bin/gpu-viewer
-    chmod +x "$out/share/gpu-viewer/Files/GPUViewer.py"
-    makeWrapper "$out/share/gpu-viewer/Files/GPUViewer.py" $out/bin/gpu-viewer \
-      --prefix PATH : "${lib.makeBinPath [ clinfo glxinfo lsb-release vdpauinfo vulkan-tools ]}" \
-      --chdir "$out/share/gpu-viewer/Files" \
-      ''${makeWrapperArgs[@]} \
-      ''${gappsWrapperArgs[@]}
-  '';
-```
+> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+> @@ -310,3 +310,8 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+>  /pkgs/build-support/node/build-npm-package      @winterqt
+>  /pkgs/build-support/node/fetch-npm-deps         @winterqt
+>  /doc/languages-frameworks/javascript.section.md @winterqt
+> +
+> +# OCaml
+> +/pkgs/build-support/ocaml           @ulrikstrid
+> +/pkgs/development/compilers/ocaml   @ulrikstrid
+> +/pkgs/development/ocaml-modules     @ulrikstrid
 
-However, it doesn't work: the process exits with 255.
+```suggestion
+/pkgs/build-support/ocaml           @NixOS/ocaml
+/pkgs/development/compilers/ocaml   @NixOS/ocaml
+/pkgs/development/ocaml-modules     @NixOS/ocaml
+```
