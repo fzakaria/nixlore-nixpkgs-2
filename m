@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libreoffice-fresh: 7.4.2.3 -> 7.5.2.2
-Date: Wed, 15 Mar 2023 14:32:53 +0000
-Message-ID: <221192.c1470117643@nixpkgs.nixlore.dev>
-In-Reply-To: <221192@nixpkgs.nixlore.dev>
-References: <221192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_sunlight: init at 6.1.21
+Date: Wed, 15 Mar 2023 14:33:07 +0000
+Message-ID: <221129.rc1137183760@nixpkgs.nixlore.dev>
+In-Reply-To: <221129.rc1136725545@nixpkgs.nixlore.dev>
+References: <221129@nixpkgs.nixlore.dev> <221129.rc1136725545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221192#issuecomment-1470117643
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221129#discussion_r1137183760
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, can't find a matching post in the mailing list. I guess it is fine to add it to our long (but pretty negligible as a fraction of the total test suite) list of excluded tests…
+> diff --git a/pkgs/os-specific/linux/kernel/sunlight-kernels.nix b/pkgs/os-specific/linux/kernel/sunlight-kernels.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +      maintainers = with lib.maintainers; [ fortuneteller2k lovesegfault atemu ];
+> +      description = "Sunlight Kernel. Built with custom settings and new features built to provide a stable, responsive and smooth desktop experience";
+> +      broken = stdenv.isAarch64;
+> +    };
+> +  } // (args.argsOverride or { }));
+> +in
+> +{
+> +  lts = sunlightKernelFor ltsVariant;
+
+What's the point over using xanmod or zen/liqourix?
