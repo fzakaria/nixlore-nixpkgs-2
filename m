@@ -1,36 +1,35 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] xfce.ristretto: 0.12.4 -> 0.13.0
-Date: Wed, 15 Mar 2023 07:41:07 +0000
-Message-ID: <221278.patch.2a3a0d46d4c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] xfce.thunar: 4.18.3 -> 4.18.4
+Date: Wed, 15 Mar 2023 07:41:08 +0000
+Message-ID: <221278.patch.406e7ad9fb57@nixpkgs.nixlore.dev>
 In-Reply-To: <221278@nixpkgs.nixlore.dev>
 References: <221278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221278/commits/2a3a0d46d4c6cdc60b1be956963325662b80d660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221278/commits/406e7ad9fb57872667616f5d463c476af73b4482
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/apps/ristretto/-/compare/ristretto-0.12.4...ristretto-0.13.0
+https://gitlab.xfce.org/xfce/thunar/-/compare/thunar-4.18.3...thunar-4.18.4
 ---
- pkgs/desktops/xfce/applications/ristretto/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/desktops/xfce/core/thunar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/applications/ristretto/default.nix b/pkgs/desktops/xfce/applications/ristretto/default.nix
-index 10a75af99a3f..11add14332de 100644
---- a/pkgs/desktops/xfce/applications/ristretto/default.nix
-+++ b/pkgs/desktops/xfce/applications/ristretto/default.nix
-@@ -11,9 +11,10 @@
- mkXfceDerivation {
-   category = "apps";
-   pname = "ristretto";
--  version = "0.12.4";
-+  version = "0.13.0";
-+  odd-unstable = false;
+diff --git a/pkgs/desktops/xfce/core/thunar/default.nix b/pkgs/desktops/xfce/core/thunar/default.nix
+index f4dfebb422f7..d5ff7b99f4d6 100644
+--- a/pkgs/desktops/xfce/core/thunar/default.nix
++++ b/pkgs/desktops/xfce/core/thunar/default.nix
+@@ -21,9 +21,9 @@
+ let unwrapped = mkXfceDerivation {
+   category = "xfce";
+   pname = "thunar";
+-  version = "4.18.3";
++  version = "4.18.4";
  
--  sha256 = "sha256-pspS9zRvDOMz4+Ud43uT4gsDQhB51bwmaXPXcGlOhsY=";
-+  sha256 = "sha256-K1cC5NnRv/C5ZiwMAmaQ8qxvlxHRsJ4F1TgR9CN8Qgc=";
+-  sha256 = "sha256-sYn1gBzqEFcB3jHWxmoqqv0Cxa3mui/j0kgBqJMgJrc=";
++  sha256 = "sha256-tdk0sWUzTmYXk+dOPVOpjmODpqmhzQc9jAOCk2+yNKM=";
  
-   buildInputs = [
-     glib
+   nativeBuildInputs = [
+     docbook_xsl
