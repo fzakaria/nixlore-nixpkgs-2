@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatsapp-for-linux 1.3.1 -> 1.6.1
-Date: Wed, 15 Mar 2023 14:07:32 +0000
-Message-ID: <221009.closed.1678889252@nixpkgs.nixlore.dev>
-In-Reply-To: <221009@nixpkgs.nixlore.dev>
-References: <221009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] retroarch: 1.14.0 -> 1.15.0; libretro-core-info: 1.14.0 -> 1.15.0; libretro: 2022-12-20 -> 2023-03-13
+Date: Wed, 15 Mar 2023 14:16:49 +0000
+Message-ID: <220982.r1341607192@nixpkgs.nixlore.dev>
+In-Reply-To: <220982@nixpkgs.nixlore.dev>
+References: <220982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221009
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220982#pullrequestreview-1341607192
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
