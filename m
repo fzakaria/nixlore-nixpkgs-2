@@ -1,17 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "skykanin" <skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libreoffice-fresh: 7.4.2.3 -> 7.5.2.2
-Date: Wed, 15 Mar 2023 14:16:46 +0000
-Message-ID: <221192.c1470090407@nixpkgs.nixlore.dev>
-In-Reply-To: <221192@nixpkgs.nixlore.dev>
-References: <221192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ani-cli: 4.1 -> 4.2
+Date: Wed, 15 Mar 2023 14:18:40 +0000
+Message-ID: <221299.r1341611230@nixpkgs.nixlore.dev>
+In-Reply-To: <221299@nixpkgs.nixlore.dev>
+References: <221299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221192#issuecomment-1470090407
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221299#pullrequestreview-1341611230
+X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh It's `sdext_pdfimport` cppunit test failling. I only found this link to a bug report which was not attended:
+Approved.
 
-https://bugs.documentfoundation.org/show_bug.cgi?id=117014
+Builds and runs as expected on `x86_64-linux`. :+1:
+
+Reviewed-by: skykanin <skykanin@users.noreply.github.com>
