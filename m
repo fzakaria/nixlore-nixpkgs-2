@@ -1,38 +1,48 @@
 From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/test-driver: implement Machine.reboot()
-Date: Wed, 15 Mar 2023 01:37:19 +0000
-Message-ID: <221251.patch.9fc85a85d579@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tests/login: use machine.reboot() for a proper reboot
+Date: Wed, 15 Mar 2023 01:37:20 +0000
+Message-ID: <221251.patch.f4331c498367@nixpkgs.nixlore.dev>
 In-Reply-To: <221251@nixpkgs.nixlore.dev>
 References: <221251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221251/commits/9fc85a85d579014b0caddb2b33f3cb19a02c6883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221251/commits/f4331c498367fb94d198250fb4ef285fd340bb94
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/test-driver/test_driver/machine.py | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ nixos/tests/login.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
-index a4f7a555f818..aa8e1a83b8a0 100644
---- a/nixos/lib/test-driver/test_driver/machine.py
-+++ b/nixos/lib/test-driver/test_driver/machine.py
-@@ -946,6 +946,15 @@ class Machine:
-         self.send_monitor_command("quit")
-         self.wait_for_shutdown()
+diff --git a/nixos/tests/login.nix b/nixos/tests/login.nix
+index 2cff38d20059..97d7c7b9b535 100644
+--- a/nixos/tests/login.nix
++++ b/nixos/tests/login.nix
+@@ -13,6 +13,8 @@ import ./make-test-python.nix ({ pkgs, latestKernel ? false, ... }:
+     };
  
-+    def reboot(self) -> None:
-+        """Press Ctrl+Alt+Delete in the guest.
+   testScript = ''
++      machine.allow_reboot = True
 +
-+        Prepares the machine to be reconnected which is useful if the
-+        machine was started after setting `machine.allow_reboot = True`
-+        """
-+        self.send_key(f"ctrl-alt-delete")
-+        self.connected = False
+       machine.wait_for_unit("multi-user.target")
+       machine.wait_until_succeeds("pgrep -f 'agetty.*tty1'")
+       machine.screenshot("postboot")
+@@ -53,7 +55,14 @@ import ./make-test-python.nix ({ pkgs, latestKernel ? false, ... }:
+           machine.screenshot("getty")
+ 
+       with subtest("Check whether ctrl-alt-delete works"):
+-          machine.send_key("ctrl-alt-delete")
+-          machine.wait_for_shutdown()
++          boot_id1 = machine.succeed("cat /proc/sys/kernel/random/boot_id").strip()
++          assert boot_id1 != ""
 +
-     def wait_for_x(self) -> None:
-         """Wait until it is possible to connect to the X server.  Note that
-         testing the existence of /tmp/.X11-unix/X0 is insufficient.
++          machine.reboot()
++
++          boot_id2 = machine.succeed("cat /proc/sys/kernel/random/boot_id").strip()
++          assert boot_id2 != ""
++
++          assert boot_id1 != boot_id2
+   '';
+ })
