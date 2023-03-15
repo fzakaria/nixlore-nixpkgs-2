@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_coqPackages.ITree:_4.0.0_=E2=86=92_5.1.0?=
-Date: Wed, 15 Mar 2023 08:14:01 +0000
-Message-ID: <220042.merged.1678868041@nixpkgs.nixlore.dev>
-In-Reply-To: <220042@nixpkgs.nixlore.dev>
-References: <220042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.klein: 2022-06-26 -> 2022-12-05 (also fix build)
+Date: Wed, 15 Mar 2023 08:26:53 +0000
+Message-ID: <219696.c1469560705@nixpkgs.nixlore.dev>
+In-Reply-To: <219696@nixpkgs.nixlore.dev>
+References: <219696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220042
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219696#issuecomment-1469560705
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d8a066fd49dbd026e9b6c02c71a7d221e47e84e.
+no longer needed as master has been fixed elsewhere.
