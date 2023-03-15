@@ -1,38 +1,17 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_open-stage-control:_1.22.0_=E2=86=92_1.23.0?=
-Date: Wed, 15 Mar 2023 12:19:31 +0000
-Message-ID: <221312.patch.db3c5a72270a@nixpkgs.nixlore.dev>
-In-Reply-To: <221312@nixpkgs.nixlore.dev>
-References: <221312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
+Date: Wed, 15 Mar 2023 12:20:24 +0000
+Message-ID: <221229.c1469906293@nixpkgs.nixlore.dev>
+In-Reply-To: <221229@nixpkgs.nixlore.dev>
+References: <221229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221312/commits/db3c5a72270ad25f129528d1bf35016e4fc85c9c
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#issuecomment-1469906293
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/open-stage-control/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I figured out what was wrong with syncing - I forgot to add `buildFeatures = [ "rusttls" ]` to the rust bridge, which is where http requests happen... so it just couldn't do tls and gave a kinda bad error.
 
-diff --git a/pkgs/applications/audio/open-stage-control/default.nix b/pkgs/applications/audio/open-stage-control/default.nix
-index 71fc1f103b9b..4100d166a25e 100644
---- a/pkgs/applications/audio/open-stage-control/default.nix
-+++ b/pkgs/applications/audio/open-stage-control/default.nix
-@@ -2,13 +2,13 @@
- 
- buildNpmPackage rec {
-   pname = "open-stage-control";
--  version = "1.22.0";
-+  version = "1.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "jean-emmanuel";
-     repo = "open-stage-control";
-     rev = "v${version}";
--    hash = "sha256-tfWimJ9eEFBUxPRVNjgbu8tQNokPbXOxOXO64mFuMfM=";
-+    hash = "sha256-P3aTGt/T59JE2oy8uRhD8h2NXX/ZXno6qY0frpcir7A=";
-   };
- 
-   # Remove some Electron stuff from package.json
+Easy enough to fix, and syncing seems happy now :grinning:
