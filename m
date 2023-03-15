@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] matrix-synapse: 1.78.0 -> 1.79.0
-Date: Wed, 15 Mar 2023 14:25:24 +0000
-Message-ID: <221329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.78.0 -> 1.79.0
+Date: Wed, 15 Mar 2023 14:25:25 +0000
+Message-ID: <221314.c1470103911@nixpkgs.nixlore.dev>
+In-Reply-To: <221314@nixpkgs.nixlore.dev>
+References: <221314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221314#issuecomment-1470103911
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #221314.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/221329
-base-commit: 9b8e5abb18324c7fe9f07cb100c3cd4a29cda8b8
+Successfully created backport PR for `release-22.11`:
+- #221329
