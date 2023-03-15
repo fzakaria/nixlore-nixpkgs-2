@@ -1,20 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyrsa: use OpenSSL 1.1.x instead of 3.x
-Date: Wed, 15 Mar 2023 15:09:55 +0000
-Message-ID: <221333.rc1137250560@nixpkgs.nixlore.dev>
-In-Reply-To: <221333.patch.8ef95aab402d@nixpkgs.nixlore.dev>
-References: <221333@nixpkgs.nixlore.dev> <221333.patch.8ef95aab402d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-binstall: 0.21.2 -> 0.21.3
+Date: Wed, 15 Mar 2023 15:12:36 +0000
+Message-ID: <221185.merged.1678893156@nixpkgs.nixlore.dev>
+In-Reply-To: <221185@nixpkgs.nixlore.dev>
+References: <221185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221333#discussion_r1137250560
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221185
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/easyrsa/default.nix b/pkgs/tools/networking/easyrsa/default.nix
-> @@ -1,4 +1,4 @@
-> -{ lib, stdenv, fetchFromGitHub, openssl, runtimeShell }:
-> +{ lib, stdenv, fetchFromGitHub, openssl_1_1, runtimeShell }:
-
-all uses will have to be changed too, changing just this one only breaks eval
+Merged into master as 3164c3792c8543d9ff075ec60ee3400e3a147cb7.
