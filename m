@@ -1,27 +1,29 @@
-From: "developer-guy" <developer-guy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bom: init at 0.4.1
-Date: Wed, 15 Mar 2023 21:54:53 +0000
-Message-ID: <221344.rc1137813784@nixpkgs.nixlore.dev>
-In-Reply-To: <221344.rc1137809048@nixpkgs.nixlore.dev>
-References: <221344@nixpkgs.nixlore.dev> <221344.rc1137809048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma5: move excludePackages option for consistency
+Date: Wed, 15 Mar 2023 21:54:58 +0000
+Message-ID: <221376.rc1137813853@nixpkgs.nixlore.dev>
+In-Reply-To: <221376.patch.62b3fd5fd2f2@nixpkgs.nixlore.dev>
+References: <221376@nixpkgs.nixlore.dev> <221376.patch.62b3fd5fd2f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221344#discussion_r1137813784
-X-GitHub-Login: developer-guy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221376#discussion_r1137813853
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/bom/default.nix b/pkgs/tools/admin/bom/default.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+> @@ -81,99 +81,101 @@ let
 > [...]
-> +      cd "$out"
-> +      git rev-parse HEAD > $out/COMMIT
-> +      # '0000-00-00T00:00:00Z'
-> +      date -u -d "@$(git log -1 --pretty=%ct)" "+'%Y-%m-%dT%H:%M:%SZ'" > $out/SOURCE_DATE_EPOCH
-> +      find "$out" -name .git -print0 | xargs -0 rm -rf
-> +    '';
-> +  };
-> +  vendorSha256 = lib.fakeSha256;
+> +        example = literalExpression "[ pkgs.plasma5Packages.oxygen ]";
+> +      };
+>    };
+>  
+>    imports = [
+>      (mkRemovedOptionModule [ "services" "xserver" "desktopManager" "plasma5" "enableQt4Support" ] "Phonon no longer supports Qt 4.")
+>      (mkRenamedOptionModule [ "services" "xserver" "desktopManager" "kde5" ] [ "services" "xserver" "desktopManager" "plasma5" ])
+> +    (mkRemovedOptionModule [ "services" "xserver" "desktopManager" "plasma5" "excludePackages" ] [ "environment" "plasma5" "excludePackages" ])
 
-It didn't worked on my machine so I don't know how to find that value? Can you tell me how can I calculate this sha256 without building a package? 😇
+```suggestion
+    (mkRenamedOptionModule [ "services" "xserver" "desktopManager" "plasma5" "excludePackages" ] [ "environment" "plasma5" "excludePackages" ])
+```
