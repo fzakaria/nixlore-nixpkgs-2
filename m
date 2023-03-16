@@ -1,27 +1,27 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos: public evalSystemConfiguration interface
-Date: Thu, 16 Mar 2023 06:39:52 +0000
-Message-ID: <221109.rc1138187943@nixpkgs.nixlore.dev>
-In-Reply-To: <221109.patch.187d67244037@nixpkgs.nixlore.dev>
-References: <221109@nixpkgs.nixlore.dev> <221109.patch.187d67244037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_tile: Update and use cmake to build mod_tile.so and renderd
+Date: Thu, 16 Mar 2023 06:42:10 +0000
+Message-ID: <221357.rc1138189496@nixpkgs.nixlore.dev>
+In-Reply-To: <221357.rc1137801306@nixpkgs.nixlore.dev>
+References: <221357@nixpkgs.nixlore.dev> <221357.rc1137801306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221109#discussion_r1138187943
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221357#discussion_r1138189496
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/release.nix b/nixos/release.nix
-> @@ -265,27 +264,17 @@ in rec {
+> diff --git a/pkgs/servers/http/apache-modules/mod_tile/default.nix b/pkgs/servers/http/apache-modules/mod_tile/default.nix
+> @@ -1,77 +1,66 @@
 > [...]
-> -      inherit system;
-> -      modules =
-> -        [ configuration
-> -          versionModule
-> -          ./maintainers/scripts/ec2/amazon-image.nix
-> -        ];
-> +    hydraJob ((evalSystemConfiguration {
-> +      modules = makeModules system ./maintainers/scripts/ec2/amazon-image.nix {};
+> -    mv $out${apacheHttpd}/* $out
+> -    rm -rf $out/nix
+> +  # the install script wants to install mod_tile.so into apache's modules dir
+> +  postPatch = ''
+> +    sed -i "s|\''${HTTPD_MODULES_DIR}|$out/modules|" CMakeLists.txt
+>    '';
+>  
+> +  NIX_CFLAGS_COMPILE = "-I${glib}/include/glib-2.0 -I${glib.out}/lib/glib-2.0/include";
 
-These and the following where actually hidden `makeModules` incantations, so I made that explicit. Sry for the extra diff... Semantics are semantics.
+The problem is that glib has a few header files that are in its `out` output and not `dev` output. So cmake *does* detect glib in the configure phase, but then the headers from the `out` output are missing.
