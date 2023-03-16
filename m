@@ -1,19 +1,15 @@
-From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.mwprocapture: 1.3.0.4236 -> 1.3.0.4328
-Date: Thu, 16 Mar 2023 15:30:12 +0000
-Message-ID: <221209.c1472202883@nixpkgs.nixlore.dev>
-In-Reply-To: <221209@nixpkgs.nixlore.dev>
-References: <221209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] tblite: init at 0.3.0
+Date: Thu, 16 Mar 2023 15:30:31 +0000
+Message-ID: <221291.c1472203349@nixpkgs.nixlore.dev>
+In-Reply-To: <221291@nixpkgs.nixlore.dev>
+References: <221291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221209#issuecomment-1472202883
-X-GitHub-Login: flexiondotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221291#issuecomment-1472203349
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We can also remove
-> 
-> https://github.com/NixOS/nixpkgs/blob/3da93fd5821fa0c2b76fd636c5f77f8280dbfb76/pkgs/os-specific/linux/mwprocapture/default.nix#L62
-
-Done :+1:
+Integer mismatch errors in Fortran ... meh. Could very well be a faulty kind signature of variable definitions. They may very well depend on the architecture and compiler. While this is most likely an upstream bug (and maybe should be fixed?), I consider simply removing the aarch64 support in meta for now?
