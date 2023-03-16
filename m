@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.canonicaljson: 1.6.5 -> 2.0.0
-Date: Thu, 16 Mar 2023 16:55:14 +0000
-Message-ID: <221512.patch.b67d1d7b5766@nixpkgs.nixlore.dev>
-In-Reply-To: <221512@nixpkgs.nixlore.dev>
-References: <221512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucx: 1.13.1 -> 1.14.0 and optional ROCm support
+Date: Thu, 16 Mar 2023 16:59:49 +0000
+Message-ID: <221347.rc1139065161@nixpkgs.nixlore.dev>
+In-Reply-To: <221347.patch.8f1c68db169b@nixpkgs.nixlore.dev>
+References: <221347@nixpkgs.nixlore.dev> <221347.patch.8f1c68db169b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221512/commits/b67d1d7b576682c35b674981383b1bec39cdbcc7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221347#discussion_r1139065161
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/canonicaljson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/ucx/default.nix b/pkgs/development/libraries/ucx/default.nix
+> @@ -1,7 +1,10 @@
+> [...]
+> -, numactl, rdma-core, libbfd, libiberty, perl, zlib, symlinkJoin
+> +{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, doxygen, numactl
+> +, rdma-core, libbfd, libiberty, perl, zlib, symlinkJoin, pkgconfig
+>  , enableCuda ? false
+>  , cudatoolkit
+> +, enableRocm ? false
+> +, rocm-core, rocm-runtime, rocm-device-libs, hip
+> +, enableRocm ? false
 
-diff --git a/pkgs/development/python-modules/canonicaljson/default.nix b/pkgs/development/python-modules/canonicaljson/default.nix
-index 0787d4d09718..cb59d6fd2f9a 100644
---- a/pkgs/development/python-modules/canonicaljson/default.nix
-+++ b/pkgs/development/python-modules/canonicaljson/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "canonicaljson";
--  version = "1.6.5";
-+  version = "2.0.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-aN/BV7AR4H2Uv3S11MzAGVhYTtlC2d/V/dcGYJ6BzUs=";
-+    hash = "sha256-4v2u8df63F2ctZvT0NQbBk3dppeAmsQyXc7XIdEvET8=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+```
