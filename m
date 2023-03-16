@@ -1,36 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbus: 1.14.4 -> 1.14.6
-Date: Thu, 16 Mar 2023 03:02:41 +0000
-Message-ID: <221422.patch.32c7999a1050@nixpkgs.nixlore.dev>
-In-Reply-To: <221422@nixpkgs.nixlore.dev>
-References: <221422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsvm: 3.25 -> 3.31
+Date: Thu, 16 Mar 2023 03:03:13 +0000
+Message-ID: <221325.c1471215001@nixpkgs.nixlore.dev>
+In-Reply-To: <221325@nixpkgs.nixlore.dev>
+References: <221325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221422/commits/32c7999a105014af5f73188338a6f9cc0c59f344
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221325#issuecomment-1471215001
+X-GitHub-Login: GabrielDougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/dbus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 221325` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
-index 20856f2ad9b8..f984f3310300 100644
---- a/pkgs/development/libraries/dbus/default.nix
-+++ b/pkgs/development/libraries/dbus/default.nix
-@@ -19,11 +19,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dbus";
--  version = "1.14.4";
-+  version = "1.14.6";
- 
-   src = fetchurl {
-     url = "https://dbus.freedesktop.org/releases/dbus/dbus-${version}.tar.xz";
--    sha256 = "sha256-fA+bjl7A/yR5OD5iwAhKOimvme3xUU6fZZuBsw1ONT4=";
-+    sha256 = "sha256-/SvfG7idw2WkZTG/9jFTbyKw0cbVzixcXlm1UmWz1ms=";
-   };
- 
-   patches = lib.optional stdenv.isSunOS ./implement-getgrouplist.patch;
+  2 packages failed to build:
+
+- libsvm
+- saga
+
+Build failed on darwin aarch64 due to missing OpenMP header file:
+```
+error: builder for '/nix/store/04vv0fm24gyas8s7yali3f3srrksmdrh-libsvm-3.31.drv' failed with exit code 2;
+       last 10 log lines:
+       > configuring
+       > no configure script, doing nothing
+       > building
+       > build flags: SHELL=/nix/store/ncw57j62jmhsi8l019anl1k8a13g0ykw-bash-5.2-p15/bin/bash lib all
+       > clang++ -Wall -Wconversion -O3 -fPIC -fopenmp -c svm.cpp
+       > svm.cpp:12:10: fatal error: 'omp.h' file not found
+       > #include <omp.h>
+       >          ^~~~~~~
+       > 1 error generated.
+       > make: *** [Makefile:26: svm.o] Error 1
+       For full logs, run 'nix log /nix/store/04vv0fm24gyas8s7yali3f3srrksmdrh-libsvm-3.31.drv'.
+```
