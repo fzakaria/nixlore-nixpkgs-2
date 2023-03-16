@@ -2,14 +2,14 @@ From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] esphome: 2023.2.4 -> 2023.3.0
 Date: Thu, 16 Mar 2023 07:06:32 +0000
-Message-ID: <221435.c1471424834@nixpkgs.nixlore.dev>
+Message-ID: <221435.closed.1678950392@nixpkgs.nixlore.dev>
 In-Reply-To: <221435@nixpkgs.nixlore.dev>
 References: <221435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221435#issuecomment-1471424834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221435
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate #221382
+Closed without merging.
