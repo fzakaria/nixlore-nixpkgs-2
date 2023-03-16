@@ -1,15 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.31.1.6782-77dfff442 -> 1.31.2.6810-a607d384f
-Date: Thu, 16 Mar 2023 10:58:28 +0000
-Message-ID: <221362.merged.1678964308@nixpkgs.nixlore.dev>
-In-Reply-To: <221362@nixpkgs.nixlore.dev>
-References: <221362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
+Date: Thu, 16 Mar 2023 10:58:36 +0000
+Message-ID: <221229.c1471732328@nixpkgs.nixlore.dev>
+In-Reply-To: <221229@nixpkgs.nixlore.dev>
+References: <221229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221362
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#issuecomment-1471732328
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd4f7832961053e6095af8de8d6a57b5ad402f19.
+I've updated the top-level comment with a bit more detail. I think this is ready for review now!
+
+I'd also appreciate if someone with a mac could see if it works there
