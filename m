@@ -1,35 +1,40 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Change default nixpkgs' cudaCapabilities
-Date: Thu, 16 Mar 2023 23:27:31 +0000
-Message-ID: <221564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.tplink-omada-client: 1.1.3 -> 1.1.5
+Date: Thu, 16 Mar 2023 23:32:03 +0000
+Message-ID: <221565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221564
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221565
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Subgoals:
+Changelog: https://github.com/MarkGodwin/tplink-omada-api/releases/tag/release%2Fv1.1.5
 
-1. cuda-maintainers.cachix.org caches nixpkgs imported without custom `config.cudaCapabilities`
-2. cuda-maintainers.cachix.org caches master at a higher frequency, but with a shortest `cudaCapabilities` list possible
-3. Builds are "reasonably cheap"
-4. CUDA maintainers use the same short `cudaCapabilities` list when working on master?
-5. Users are unlikely to accidentally use packages built with wrong capabilities. E.g. A100 users don't end up using a `7.5+PTX` build
-6. Users that after the change would need to override `cudaCapabilities` do not fail to discover `config.cudaCapabilities`
+###### Description of changes
 
-Steps:
+###### Things done
 
-1. [ ] Who uses CUDA in nixpkgs and how? A NixOS Discourse post with a multiple choice poll, listing possible combinations of `cudaCapabilities`.
-    1. [ ] Ask about MKL and alternative MPI implementations
-    2. [ ] Link to from https://matrix.to/#/#datascience:nixos.org
-    3. [ ] Reference https://github.com/Nix-QChem/NixOS-QChem users
-    4. [ ] Reference https://github.com/numtide/nixpkgs-unfree
-    5. [ ] If there's a new nixpkgs-unfree instance from Domen Kozar, reference that
-    6. [ ] Link https://discourse.nixos.org/t/improving-nixos-data-science-infrastructure-ci-for-mkl-cuda/5074/11
-    7. [ ] Link https://discourse.nixos.org/t/why-is-the-nix-compiled-python-slower/18717/20?u=sergek
-    8. [ ] Link https://discourse.nixos.org/t/petition-to-build-and-cache-unfree-packages-on-cache-nixos-org/17440
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/221564
+GitHub: https://github.com/NixOS/nixpkgs/pull/221565
+base-commit: c915fe39ad816d363e407a1e9aa5773ea0eb888f
