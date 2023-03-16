@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: shotwell 0.31.5
-Date: Thu, 16 Mar 2023 14:34:54 +0000
-Message-ID: <221489.closed.1678977294@nixpkgs.nixlore.dev>
-In-Reply-To: <221489@nixpkgs.nixlore.dev>
-References: <221489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: 1.9.13 -> 1.9.13p3
+Date: Thu, 16 Mar 2023 14:37:53 +0000
+Message-ID: <221400.merged.1678977473@nixpkgs.nixlore.dev>
+In-Reply-To: <221400@nixpkgs.nixlore.dev>
+References: <221400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221489
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221400
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 8224821c91667539d80bb040836322e42294f411.
