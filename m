@@ -1,15 +1,22 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libreoffice-fresh: 7.4.2.3 -> 7.5.2.2
-Date: Thu, 16 Mar 2023 16:48:57 +0000
-Message-ID: <221192.c1472337903@nixpkgs.nixlore.dev>
-In-Reply-To: <221192@nixpkgs.nixlore.dev>
-References: <221192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucx: 1.13.1 -> 1.14.0 and optional ROCm support
+Date: Thu, 16 Mar 2023 16:51:22 +0000
+Message-ID: <221347.rc1139050778@nixpkgs.nixlore.dev>
+In-Reply-To: <221347.rc1137999172@nixpkgs.nixlore.dev>
+References: <221347@nixpkgs.nixlore.dev> <221347.rc1137999172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221192#issuecomment-1472337903
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221347#discussion_r1139050778
+X-GitHub-Login: GabrielDougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disabled yet another test (lucky me for not building this locally :sweat_smile: ).
+> diff --git a/pkgs/development/libraries/ucx/default.nix b/pkgs/development/libraries/ucx/default.nix
+> @@ -1,7 +1,8 @@
+> -{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, doxygen
+> -, numactl, rdma-core, libbfd, libiberty, perl, zlib, symlinkJoin
+> +{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, doxygen, numactl
+> +, rdma-core, libbfd, libiberty, perl, zlib, symlinkJoin, pkgconfig
+
+this still needs to be fixed
