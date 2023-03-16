@@ -1,655 +1,174 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] llvm: add in a missing check dep
-Date: Thu, 16 Mar 2023 10:29:27 +0000
-Message-ID: <221461.patch.3816765e472a@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] llvmPackages.compiler-rt: enable libclang_rt.profile-....a build
+Date: Thu, 16 Mar 2023 10:29:28 +0000
+Message-ID: <221461.patch.0fd04a591802@nixpkgs.nixlore.dev>
 In-Reply-To: <221461@nixpkgs.nixlore.dev>
 References: <221461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221461/commits/3816765e472a98482e26d0831a84d3b27cb56db8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221461/commits/0fd04a591802cb92a244528eb1c65d68417df55d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Port of 6d0c87602fe ("llvmPackages_15.llvm: add in a missing check
-dep").
-
-I did not include the sysctl nativeCheckInputs change from that
-commit, as it looks like it was included by mistake and was supposed
-to be in c7231c0b6d8 ("llvmPackages_15.llvm: run the tests on macOS").
-I've also included the doCheck default from that commit (without the
-change to run on non-Linux), as 6d0c87602fe just set it to true.
+Port of 94cad6ec1ad ("llvm 14 compiler-rt: enable
+libclang_rt.profile-....a build").
 ---
- .../compilers/llvm/10/llvm/default.nix        | 30 +++++++++++++++++--
- .../compilers/llvm/11/llvm/default.nix        | 30 +++++++++++++++++--
- .../compilers/llvm/12/llvm/default.nix        | 30 +++++++++++++++++--
- .../compilers/llvm/13/llvm/default.nix        | 30 +++++++++++++++++--
- .../compilers/llvm/14/llvm/default.nix        | 30 +++++++++++++++++--
- .../compilers/llvm/6/llvm/default.nix         | 30 +++++++++++++++++--
- .../compilers/llvm/7/llvm/default.nix         | 30 +++++++++++++++++--
- .../compilers/llvm/8/llvm/default.nix         | 30 +++++++++++++++++--
- .../compilers/llvm/9/llvm/default.nix         | 30 +++++++++++++++++--
- .../compilers/llvm/git/llvm/default.nix       | 30 +++++++++++++++++--
- 10 files changed, 270 insertions(+), 30 deletions(-)
+ pkgs/development/compilers/llvm/10/compiler-rt/default.nix  | 1 +
+ pkgs/development/compilers/llvm/11/compiler-rt/default.nix  | 1 +
+ pkgs/development/compilers/llvm/12/compiler-rt/default.nix  | 3 ++-
+ pkgs/development/compilers/llvm/13/compiler-rt/default.nix  | 3 ++-
+ pkgs/development/compilers/llvm/15/compiler-rt/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/5/compiler-rt/default.nix   | 1 +
+ pkgs/development/compilers/llvm/6/compiler-rt/default.nix   | 1 +
+ pkgs/development/compilers/llvm/7/compiler-rt/default.nix   | 1 +
+ pkgs/development/compilers/llvm/8/compiler-rt/default.nix   | 1 +
+ pkgs/development/compilers/llvm/9/compiler-rt/default.nix   | 1 +
+ pkgs/development/compilers/llvm/git/compiler-rt/default.nix | 3 ++-
+ 11 files changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/10/llvm/default.nix b/pkgs/development/compilers/llvm/10/llvm/default.nix
-index 41c20ac47ebf..fba387adf867 100644
---- a/pkgs/development/compilers/llvm/10/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/10/llvm/default.nix
-@@ -15,6 +15,8 @@
- , zlib
- , buildLlvmTools
- , debugVersion ? false
-+, doCheck ? stdenv.isLinux && (!stdenv.isx86_32)
-+  && (stdenv.hostPlatform == stdenv.buildPlatform)
- , enableManpages ? false
- , enableSharedLibraries ? !stdenv.hostPlatform.isStatic
- # broken for Ampere eMAG 8180 (c2.large.arm on Packet) #56245
-@@ -30,6 +32,29 @@ let
-   shortVersion = with lib;
-     concatStringsSep "." (take 1 (splitString "." release_version));
- 
-+  # Ordinarily we would just the `doCheck` and `checkDeps` functionality
-+  # `mkDerivation` gives us to manage our test dependencies (instead of breaking
-+  # out `doCheck` as a package level attribute).
-+  #
-+  # Unfortunately `lit` does not forward `$PYTHONPATH` to children processes, in
-+  # particular the children it uses to do feature detection.
-+  #
-+  # This means that python deps we add to `checkDeps` (which the python
-+  # interpreter is made aware of via `$PYTHONPATH` – populated by the python
-+  # setup hook) are not picked up by `lit` which causes it to skip tests.
-+  #
-+  # Adding `python3.withPackages (ps: [ ... ])` to `checkDeps` also doesn't work
-+  # because this package is shadowed in `$PATH` by the regular `python3`
-+  # package.
-+  #
-+  # So, we "manually" assemble one python derivation for the package to depend
-+  # on, taking into account whether checks are enabled or not:
-+  python = if doCheck then
-+    let
-+      checkDeps = ps: with ps; [ psutil ];
-+    in python3.withPackages checkDeps
-+  else python3;
-+
- in stdenv.mkDerivation (rec {
-   pname = "llvm";
-   inherit version;
-@@ -48,7 +73,7 @@ in stdenv.mkDerivation (rec {
- 
-   outputs = [ "out" "lib" "dev" "python" ];
- 
--  nativeBuildInputs = [ cmake python3 ]
-+  nativeBuildInputs = [ cmake python ]
-     ++ optionals enableManpages [ python3.pkgs.sphinx python3.pkgs.recommonmark ];
- 
-   buildInputs = [ libxml2 libffi ]
-@@ -255,8 +280,7 @@ in stdenv.mkDerivation (rec {
-     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
-   '';
- 
--  doCheck = stdenv.isLinux && (!stdenv.isx86_32)
--    && (stdenv.hostPlatform == stdenv.buildPlatform);
-+  inherit doCheck;
- 
-   checkTarget = "check-all";
- 
-diff --git a/pkgs/development/compilers/llvm/11/llvm/default.nix b/pkgs/development/compilers/llvm/11/llvm/default.nix
-index 93cf2757c652..df9749fe1c27 100644
---- a/pkgs/development/compilers/llvm/11/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/11/llvm/default.nix
-@@ -15,6 +15,8 @@
- , zlib
- , buildLlvmTools
- , debugVersion ? false
-+, doCheck ? stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isMusl) && (!stdenv.hostPlatform.isRiscV)
-+  && (stdenv.hostPlatform == stdenv.buildPlatform)
- , enableManpages ? false
- , enableSharedLibraries ? !stdenv.hostPlatform.isStatic
- # broken for Ampere eMAG 8180 (c2.large.arm on Packet) #56245
-@@ -30,6 +32,29 @@ let
-   shortVersion = with lib;
-     concatStringsSep "." (take 1 (splitString "." release_version));
- 
-+  # Ordinarily we would just the `doCheck` and `checkDeps` functionality
-+  # `mkDerivation` gives us to manage our test dependencies (instead of breaking
-+  # out `doCheck` as a package level attribute).
-+  #
-+  # Unfortunately `lit` does not forward `$PYTHONPATH` to children processes, in
-+  # particular the children it uses to do feature detection.
-+  #
-+  # This means that python deps we add to `checkDeps` (which the python
-+  # interpreter is made aware of via `$PYTHONPATH` – populated by the python
-+  # setup hook) are not picked up by `lit` which causes it to skip tests.
-+  #
-+  # Adding `python3.withPackages (ps: [ ... ])` to `checkDeps` also doesn't work
-+  # because this package is shadowed in `$PATH` by the regular `python3`
-+  # package.
-+  #
-+  # So, we "manually" assemble one python derivation for the package to depend
-+  # on, taking into account whether checks are enabled or not:
-+  python = if doCheck then
-+    let
-+      checkDeps = ps: with ps; [ psutil ];
-+    in python3.withPackages checkDeps
-+  else python3;
-+
- in stdenv.mkDerivation (rec {
-   pname = "llvm";
-   inherit version;
-@@ -48,7 +73,7 @@ in stdenv.mkDerivation (rec {
- 
-   outputs = [ "out" "lib" "dev" "python" ];
- 
--  nativeBuildInputs = [ cmake python3 ]
-+  nativeBuildInputs = [ cmake python ]
-     ++ optionals enableManpages [ python3.pkgs.sphinx python3.pkgs.recommonmark ];
- 
-   buildInputs = [ libxml2 libffi ]
-@@ -267,8 +292,7 @@ in stdenv.mkDerivation (rec {
-     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
-   '';
- 
--  doCheck = stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isMusl) && (!stdenv.hostPlatform.isRiscV)
--    && (stdenv.hostPlatform == stdenv.buildPlatform);
-+  inherit doCheck;
- 
-   checkTarget = "check-all";
- 
-diff --git a/pkgs/development/compilers/llvm/12/llvm/default.nix b/pkgs/development/compilers/llvm/12/llvm/default.nix
-index 3d5592e19ee5..2d7f70540dd8 100644
---- a/pkgs/development/compilers/llvm/12/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/12/llvm/default.nix
-@@ -15,6 +15,8 @@
- , zlib
- , buildLlvmTools
- , debugVersion ? false
-+, doCheck ? stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isMusl)
-+  && (stdenv.hostPlatform == stdenv.buildPlatform)
- , enableManpages ? false
- , enableSharedLibraries ? !stdenv.hostPlatform.isStatic
- # broken for Ampere eMAG 8180 (c2.large.arm on Packet) #56245
-@@ -30,6 +32,29 @@ let
-   shortVersion = with lib;
-     concatStringsSep "." (take 1 (splitString "." release_version));
- 
-+  # Ordinarily we would just the `doCheck` and `checkDeps` functionality
-+  # `mkDerivation` gives us to manage our test dependencies (instead of breaking
-+  # out `doCheck` as a package level attribute).
-+  #
-+  # Unfortunately `lit` does not forward `$PYTHONPATH` to children processes, in
-+  # particular the children it uses to do feature detection.
-+  #
-+  # This means that python deps we add to `checkDeps` (which the python
-+  # interpreter is made aware of via `$PYTHONPATH` – populated by the python
-+  # setup hook) are not picked up by `lit` which causes it to skip tests.
-+  #
-+  # Adding `python3.withPackages (ps: [ ... ])` to `checkDeps` also doesn't work
-+  # because this package is shadowed in `$PATH` by the regular `python3`
-+  # package.
-+  #
-+  # So, we "manually" assemble one python derivation for the package to depend
-+  # on, taking into account whether checks are enabled or not:
-+  python = if doCheck then
-+    let
-+      checkDeps = ps: with ps; [ psutil ];
-+    in python3.withPackages checkDeps
-+  else python3;
-+
- in stdenv.mkDerivation (rec {
-   pname = "llvm";
-   inherit version;
-@@ -48,7 +73,7 @@ in stdenv.mkDerivation (rec {
- 
-   outputs = [ "out" "lib" "dev" "python" ];
- 
--  nativeBuildInputs = [ cmake python3 ]
-+  nativeBuildInputs = [ cmake python ]
-     ++ optionals enableManpages [ python3.pkgs.sphinx python3.pkgs.recommonmark ];
- 
-   buildInputs = [ libxml2 libffi ]
-@@ -255,8 +280,7 @@ in stdenv.mkDerivation (rec {
-     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
-   '';
- 
--  doCheck = stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isMusl)
--    && (stdenv.hostPlatform == stdenv.buildPlatform);
-+  inherit doCheck;
- 
-   checkTarget = "check-all";
- 
-diff --git a/pkgs/development/compilers/llvm/13/llvm/default.nix b/pkgs/development/compilers/llvm/13/llvm/default.nix
-index e2d6da816f32..f3a9ced70e19 100644
---- a/pkgs/development/compilers/llvm/13/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/13/llvm/default.nix
-@@ -16,6 +16,8 @@
- , which
- , buildLlvmTools
- , debugVersion ? false
-+, doCheck ? stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isMusl)
-+  && (stdenv.hostPlatform == stdenv.buildPlatform)
- , enableManpages ? false
- , enableSharedLibraries ? !stdenv.hostPlatform.isStatic
- # broken for Ampere eMAG 8180 (c2.large.arm on Packet) #56245
-@@ -31,6 +33,29 @@ let
-   shortVersion = with lib;
-     concatStringsSep "." (take 1 (splitString "." release_version));
- 
-+  # Ordinarily we would just the `doCheck` and `checkDeps` functionality
-+  # `mkDerivation` gives us to manage our test dependencies (instead of breaking
-+  # out `doCheck` as a package level attribute).
-+  #
-+  # Unfortunately `lit` does not forward `$PYTHONPATH` to children processes, in
-+  # particular the children it uses to do feature detection.
-+  #
-+  # This means that python deps we add to `checkDeps` (which the python
-+  # interpreter is made aware of via `$PYTHONPATH` – populated by the python
-+  # setup hook) are not picked up by `lit` which causes it to skip tests.
-+  #
-+  # Adding `python3.withPackages (ps: [ ... ])` to `checkDeps` also doesn't work
-+  # because this package is shadowed in `$PATH` by the regular `python3`
-+  # package.
-+  #
-+  # So, we "manually" assemble one python derivation for the package to depend
-+  # on, taking into account whether checks are enabled or not:
-+  python = if doCheck then
-+    let
-+      checkDeps = ps: with ps; [ psutil ];
-+    in python3.withPackages checkDeps
-+  else python3;
-+
- in stdenv.mkDerivation (rec {
-   pname = "llvm";
-   inherit version;
-@@ -40,7 +65,7 @@ in stdenv.mkDerivation (rec {
- 
-   outputs = [ "out" "lib" "dev" "python" ];
- 
--  nativeBuildInputs = [ cmake python3 ]
-+  nativeBuildInputs = [ cmake python ]
-     ++ optionals enableManpages [ python3.pkgs.sphinx python3.pkgs.recommonmark ];
- 
-   buildInputs = [ libxml2 libffi ]
-@@ -217,8 +242,7 @@ in stdenv.mkDerivation (rec {
-     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
-   '';
- 
--  doCheck = stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isMusl)
--    && (stdenv.hostPlatform == stdenv.buildPlatform);
-+  inherit doCheck;
- 
-   checkTarget = "check-all";
- 
-diff --git a/pkgs/development/compilers/llvm/14/llvm/default.nix b/pkgs/development/compilers/llvm/14/llvm/default.nix
-index 9bd24b9ac068..e4c004d24ac3 100644
---- a/pkgs/development/compilers/llvm/14/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/14/llvm/default.nix
-@@ -17,6 +17,8 @@
- , which
- , buildLlvmTools
- , debugVersion ? false
-+, doCheck ? stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isMusl)
-+  && (stdenv.hostPlatform == stdenv.buildPlatform)
- , enableManpages ? false
- , enableSharedLibraries ? !stdenv.hostPlatform.isStatic
- # broken for Ampere eMAG 8180 (c2.large.arm on Packet) #56245
-@@ -32,6 +34,29 @@ let
-   shortVersion = with lib;
-     concatStringsSep "." (take 1 (splitString "." release_version));
- 
-+  # Ordinarily we would just the `doCheck` and `checkDeps` functionality
-+  # `mkDerivation` gives us to manage our test dependencies (instead of breaking
-+  # out `doCheck` as a package level attribute).
-+  #
-+  # Unfortunately `lit` does not forward `$PYTHONPATH` to children processes, in
-+  # particular the children it uses to do feature detection.
-+  #
-+  # This means that python deps we add to `checkDeps` (which the python
-+  # interpreter is made aware of via `$PYTHONPATH` – populated by the python
-+  # setup hook) are not picked up by `lit` which causes it to skip tests.
-+  #
-+  # Adding `python3.withPackages (ps: [ ... ])` to `checkDeps` also doesn't work
-+  # because this package is shadowed in `$PATH` by the regular `python3`
-+  # package.
-+  #
-+  # So, we "manually" assemble one python derivation for the package to depend
-+  # on, taking into account whether checks are enabled or not:
-+  python = if doCheck then
-+    let
-+      checkDeps = ps: with ps; [ psutil ];
-+    in python3.withPackages checkDeps
-+  else python3;
-+
- in stdenv.mkDerivation (rec {
-   pname = "llvm";
-   inherit version;
-@@ -50,7 +75,7 @@ in stdenv.mkDerivation (rec {
- 
-   outputs = [ "out" "lib" "dev" "python" ];
- 
--  nativeBuildInputs = [ cmake python3 ]
-+  nativeBuildInputs = [ cmake python ]
-     ++ optionals enableManpages [ python3.pkgs.sphinx python3.pkgs.recommonmark ];
- 
-   buildInputs = [ libxml2 libffi ]
-@@ -230,8 +255,7 @@ in stdenv.mkDerivation (rec {
-     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
-   '';
- 
--  doCheck = stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isMusl)
--    && (stdenv.hostPlatform == stdenv.buildPlatform);
-+  inherit doCheck;
- 
-   checkTarget = "check-all";
- 
-diff --git a/pkgs/development/compilers/llvm/6/llvm/default.nix b/pkgs/development/compilers/llvm/6/llvm/default.nix
-index 954887cd2368..22a3970f76ce 100644
---- a/pkgs/development/compilers/llvm/6/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/6/llvm/default.nix
-@@ -13,6 +13,8 @@
- , zlib
- , buildLlvmTools
- , fetchpatch
-+, doCheck ? stdenv.isLinux && (!stdenv.isi686)
-+  && (stdenv.hostPlatform == stdenv.buildPlatform)
- , debugVersion ? false
- , enableManpages ? false
- , enableSharedLibraries ? !stdenv.hostPlatform.isStatic
-@@ -26,6 +28,29 @@ let
-   versionSuffixes = with lib;
-     let parts = splitVersion release_version; in
-     imap (i: _: concatStringsSep "." (take i parts)) parts;
-+
-+  # Ordinarily we would just the `doCheck` and `checkDeps` functionality
-+  # `mkDerivation` gives us to manage our test dependencies (instead of breaking
-+  # out `doCheck` as a package level attribute).
-+  #
-+  # Unfortunately `lit` does not forward `$PYTHONPATH` to children processes, in
-+  # particular the children it uses to do feature detection.
-+  #
-+  # This means that python deps we add to `checkDeps` (which the python
-+  # interpreter is made aware of via `$PYTHONPATH` – populated by the python
-+  # setup hook) are not picked up by `lit` which causes it to skip tests.
-+  #
-+  # Adding `python3.withPackages (ps: [ ... ])` to `checkDeps` also doesn't work
-+  # because this package is shadowed in `$PATH` by the regular `python3`
-+  # package.
-+  #
-+  # So, we "manually" assemble one python derivation for the package to depend
-+  # on, taking into account whether checks are enabled or not:
-+  python = if doCheck then
-+    let
-+      checkDeps = ps: with ps; [ psutil ];
-+    in python3.withPackages checkDeps
-+  else python3;
- in
- 
- stdenv.mkDerivation (rec {
-@@ -46,7 +71,7 @@ stdenv.mkDerivation (rec {
- 
-   outputs = [ "out" "lib" "dev" "python" ];
- 
--  nativeBuildInputs = [ cmake python3 ]
-+  nativeBuildInputs = [ cmake python ]
-     ++ optional enableManpages python3.pkgs.sphinx;
- 
-   buildInputs = [ libxml2 libffi ];
-@@ -227,8 +252,7 @@ stdenv.mkDerivation (rec {
-     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
-   '';
- 
--  doCheck = stdenv.isLinux && (!stdenv.isi686)
--    && (stdenv.hostPlatform == stdenv.buildPlatform);
-+  inherit doCheck;
- 
-   checkTarget = "check-all";
- 
-diff --git a/pkgs/development/compilers/llvm/7/llvm/default.nix b/pkgs/development/compilers/llvm/7/llvm/default.nix
-index eaeef3c2ef50..185ae884442e 100644
---- a/pkgs/development/compilers/llvm/7/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/7/llvm/default.nix
-@@ -15,6 +15,8 @@
- , zlib
- , buildLlvmTools
- , debugVersion ? false
-+, doCheck ? stdenv.isLinux && (!stdenv.isx86_32)
-+  && (stdenv.hostPlatform == stdenv.buildPlatform)
- , enableManpages ? false
- , enableSharedLibraries ? !stdenv.hostPlatform.isStatic
- # broken for Ampere eMAG 8180 (c2.large.arm on Packet) #56245
-@@ -31,6 +33,29 @@ let
-     let parts = splitVersion release_version; in
-     imap (i: _: concatStringsSep "." (take i parts)) parts;
- 
-+  # Ordinarily we would just the `doCheck` and `checkDeps` functionality
-+  # `mkDerivation` gives us to manage our test dependencies (instead of breaking
-+  # out `doCheck` as a package level attribute).
-+  #
-+  # Unfortunately `lit` does not forward `$PYTHONPATH` to children processes, in
-+  # particular the children it uses to do feature detection.
-+  #
-+  # This means that python deps we add to `checkDeps` (which the python
-+  # interpreter is made aware of via `$PYTHONPATH` – populated by the python
-+  # setup hook) are not picked up by `lit` which causes it to skip tests.
-+  #
-+  # Adding `python3.withPackages (ps: [ ... ])` to `checkDeps` also doesn't work
-+  # because this package is shadowed in `$PATH` by the regular `python3`
-+  # package.
-+  #
-+  # So, we "manually" assemble one python derivation for the package to depend
-+  # on, taking into account whether checks are enabled or not:
-+  python = if doCheck then
-+    let
-+      checkDeps = ps: with ps; [ psutil ];
-+    in python3.withPackages checkDeps
-+  else python3;
-+
- in stdenv.mkDerivation (rec {
-   pname = "llvm";
-   inherit version;
-@@ -49,7 +74,7 @@ in stdenv.mkDerivation (rec {
- 
-   outputs = [ "out" "lib" "dev" "python" ];
- 
--  nativeBuildInputs = [ cmake python3 ]
-+  nativeBuildInputs = [ cmake python ]
-     ++ optional enableManpages python3.pkgs.sphinx;
- 
-   buildInputs = [ libxml2 libffi ]
-@@ -245,8 +270,7 @@ in stdenv.mkDerivation (rec {
-     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
-   '';
- 
--  doCheck = stdenv.isLinux && (!stdenv.isx86_32)
--    && (stdenv.hostPlatform == stdenv.buildPlatform);
-+  inherit doCheck;
- 
-   checkTarget = "check-all";
- 
-diff --git a/pkgs/development/compilers/llvm/8/llvm/default.nix b/pkgs/development/compilers/llvm/8/llvm/default.nix
-index aa76fc0c3cf7..3b0877115e06 100644
---- a/pkgs/development/compilers/llvm/8/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/8/llvm/default.nix
-@@ -15,6 +15,8 @@
- , zlib
- , buildLlvmTools
- , debugVersion ? false
-+, doCheck ? stdenv.isLinux && (!stdenv.isx86_32)
-+  && (stdenv.hostPlatform == stdenv.buildPlatform)
- , enableManpages ? false
- , enableSharedLibraries ? !stdenv.hostPlatform.isStatic
- # broken for Ampere eMAG 8180 (c2.large.arm on Packet) #56245
-@@ -30,6 +32,29 @@ let
-   shortVersion = with lib;
-     concatStringsSep "." (take 1 (splitVersion release_version));
- 
-+  # Ordinarily we would just the `doCheck` and `checkDeps` functionality
-+  # `mkDerivation` gives us to manage our test dependencies (instead of breaking
-+  # out `doCheck` as a package level attribute).
-+  #
-+  # Unfortunately `lit` does not forward `$PYTHONPATH` to children processes, in
-+  # particular the children it uses to do feature detection.
-+  #
-+  # This means that python deps we add to `checkDeps` (which the python
-+  # interpreter is made aware of via `$PYTHONPATH` – populated by the python
-+  # setup hook) are not picked up by `lit` which causes it to skip tests.
-+  #
-+  # Adding `python3.withPackages (ps: [ ... ])` to `checkDeps` also doesn't work
-+  # because this package is shadowed in `$PATH` by the regular `python3`
-+  # package.
-+  #
-+  # So, we "manually" assemble one python derivation for the package to depend
-+  # on, taking into account whether checks are enabled or not:
-+  python = if doCheck then
-+    let
-+      checkDeps = ps: with ps; [ psutil ];
-+    in python3.withPackages checkDeps
-+  else python3;
-+
- in stdenv.mkDerivation (rec {
-   pname = "llvm";
-   inherit version;
-@@ -48,7 +73,7 @@ in stdenv.mkDerivation (rec {
- 
-   outputs = [ "out" "lib" "dev" "python" ];
- 
--  nativeBuildInputs = [ cmake python3 ]
-+  nativeBuildInputs = [ cmake python ]
-     ++ optionals enableManpages [ python3.pkgs.sphinx python3.pkgs.recommonmark ];
- 
-   buildInputs = [ libxml2 libffi ]
-@@ -237,8 +262,7 @@ in stdenv.mkDerivation (rec {
-     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
-   '';
- 
--  doCheck = stdenv.isLinux && (!stdenv.isx86_32)
--    && (stdenv.hostPlatform == stdenv.buildPlatform);
-+  inherit doCheck;
- 
-   checkTarget = "check-all";
- 
-diff --git a/pkgs/development/compilers/llvm/9/llvm/default.nix b/pkgs/development/compilers/llvm/9/llvm/default.nix
-index 89bc014f5c65..0838fd8c5844 100644
---- a/pkgs/development/compilers/llvm/9/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/9/llvm/default.nix
-@@ -15,6 +15,8 @@
- , zlib
- , buildLlvmTools
- , debugVersion ? false
-+, doCheck ? stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isRiscV)
-+  && (stdenv.hostPlatform == stdenv.buildPlatform)
- , enableManpages ? false
- , enableSharedLibraries ? !stdenv.hostPlatform.isStatic
- # broken for Ampere eMAG 8180 (c2.large.arm on Packet) #56245
-@@ -30,6 +32,29 @@ let
-   shortVersion = with lib;
-     concatStringsSep "." (take 1 (splitString "." release_version));
- 
-+  # Ordinarily we would just the `doCheck` and `checkDeps` functionality
-+  # `mkDerivation` gives us to manage our test dependencies (instead of breaking
-+  # out `doCheck` as a package level attribute).
-+  #
-+  # Unfortunately `lit` does not forward `$PYTHONPATH` to children processes, in
-+  # particular the children it uses to do feature detection.
-+  #
-+  # This means that python deps we add to `checkDeps` (which the python
-+  # interpreter is made aware of via `$PYTHONPATH` – populated by the python
-+  # setup hook) are not picked up by `lit` which causes it to skip tests.
-+  #
-+  # Adding `python3.withPackages (ps: [ ... ])` to `checkDeps` also doesn't work
-+  # because this package is shadowed in `$PATH` by the regular `python3`
-+  # package.
-+  #
-+  # So, we "manually" assemble one python derivation for the package to depend
-+  # on, taking into account whether checks are enabled or not:
-+  python = if doCheck then
-+    let
-+      checkDeps = ps: with ps; [ psutil ];
-+    in python3.withPackages checkDeps
-+  else python3;
-+
- in stdenv.mkDerivation (rec {
-   pname = "llvm";
-   inherit version;
-@@ -48,7 +73,7 @@ in stdenv.mkDerivation (rec {
- 
-   outputs = [ "out" "lib" "dev" "python" ];
- 
--  nativeBuildInputs = [ cmake python3 ]
-+  nativeBuildInputs = [ cmake python ]
-     ++ optionals enableManpages [ python3.pkgs.sphinx python3.pkgs.recommonmark ];
- 
-   buildInputs = [ libxml2 libffi ]
-@@ -252,8 +277,7 @@ in stdenv.mkDerivation (rec {
-     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
-   '';
- 
--  doCheck = stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isRiscV)
--    && (stdenv.hostPlatform == stdenv.buildPlatform);
-+  inherit doCheck;
- 
-   checkTarget = "check-all";
- 
-diff --git a/pkgs/development/compilers/llvm/git/llvm/default.nix b/pkgs/development/compilers/llvm/git/llvm/default.nix
-index 140c2db71f54..1daeb745e588 100644
---- a/pkgs/development/compilers/llvm/git/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/git/llvm/default.nix
-@@ -18,6 +18,8 @@
- , which
- , buildLlvmTools
- , debugVersion ? false
-+, doCheck ? stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isMusl)
-+  && (stdenv.hostPlatform == stdenv.buildPlatform)
- , enableManpages ? false
- , enableSharedLibraries ? !stdenv.hostPlatform.isStatic
- , enablePFM ? !(stdenv.isDarwin
-@@ -34,6 +36,29 @@ let
-   shortVersion = with lib;
-     concatStringsSep "." (take 1 (splitString "." release_version));
- 
-+  # Ordinarily we would just the `doCheck` and `checkDeps` functionality
-+  # `mkDerivation` gives us to manage our test dependencies (instead of breaking
-+  # out `doCheck` as a package level attribute).
-+  #
-+  # Unfortunately `lit` does not forward `$PYTHONPATH` to children processes, in
-+  # particular the children it uses to do feature detection.
-+  #
-+  # This means that python deps we add to `checkDeps` (which the python
-+  # interpreter is made aware of via `$PYTHONPATH` – populated by the python
-+  # setup hook) are not picked up by `lit` which causes it to skip tests.
-+  #
-+  # Adding `python3.withPackages (ps: [ ... ])` to `checkDeps` also doesn't work
-+  # because this package is shadowed in `$PATH` by the regular `python3`
-+  # package.
-+  #
-+  # So, we "manually" assemble one python derivation for the package to depend
-+  # on, taking into account whether checks are enabled or not:
-+  python = if doCheck then
-+    let
-+      checkDeps = ps: with ps; [ psutil ];
-+    in python3.withPackages checkDeps
-+  else python3;
-+
- in stdenv.mkDerivation (rec {
-   pname = "llvm";
-   inherit version;
-@@ -52,7 +77,7 @@ in stdenv.mkDerivation (rec {
- 
-   outputs = [ "out" "lib" "dev" "python" ];
- 
--  nativeBuildInputs = [ cmake ninja python3 ]
-+  nativeBuildInputs = [ cmake ninja python ]
-     ++ optionals enableManpages [ python3.pkgs.sphinx python3.pkgs.recommonmark ];
- 
-   buildInputs = [ libxml2 libffi ]
-@@ -217,8 +242,7 @@ in stdenv.mkDerivation (rec {
-     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
-   '';
- 
--  doCheck = stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isMusl)
--    && (stdenv.hostPlatform == stdenv.buildPlatform);
-+  inherit doCheck;
- 
-   checkTarget = "check-all";
- 
+diff --git a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
+index f113e55f2849..5c9658f18946 100644
+--- a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
+@@ -33,6 +33,7 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
++  ] ++ lib.optionals (useLLVM || bareMetal) [
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+   ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+diff --git a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
+index 979ec9e23f65..a52d4d7bdb72 100644
+--- a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
+@@ -34,6 +34,7 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
++  ] ++ lib.optionals (useLLVM || bareMetal) [
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+   ] ++ lib.optionals (!haveLibc || bareMetal) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+diff --git a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
+index 22e2ab9d5b2b..81889c721859 100644
+--- a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
+@@ -34,8 +34,9 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
+-    "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+     "-DCOMPILER_RT_BUILD_MEMPROF=OFF"
++  ] ++ lib.optionals (useLLVM || bareMetal) [
++    "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+   ] ++ lib.optionals ((useLLVM && !haveLibc) || bareMetal) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+diff --git a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
+index 02ddabad6769..7c5592bd1235 100644
+--- a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
+@@ -37,9 +37,10 @@ stdenv.mkDerivation {
+   ] ++ lib.optionals (useLLVM || bareMetal || isMusl) [
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+-    "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+     "-DCOMPILER_RT_BUILD_MEMPROF=OFF"
+     "-DCOMPILER_RT_BUILD_ORC=OFF" # may be possible to build with musl if necessary
++  ] ++ lib.optionals (useLLVM || bareMetal) [
++    "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+   ] ++ lib.optionals ((useLLVM && !haveLibc) || bareMetal) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+diff --git a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
+index 18ff90b6ff00..a3f2355c6a0b 100644
+--- a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
+@@ -48,7 +48,7 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_MEMPROF=OFF"
+     "-DCOMPILER_RT_BUILD_ORC=OFF" # may be possible to build with musl if necessary
+   ] ++ lib.optionals (useLLVM || bareMetal) [
+-     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
++    "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+   ] ++ lib.optionals ((useLLVM && !haveLibc) || bareMetal) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+diff --git a/pkgs/development/compilers/llvm/5/compiler-rt/default.nix b/pkgs/development/compilers/llvm/5/compiler-rt/default.nix
+index bf3edf5258a0..fede3347e42b 100644
+--- a/pkgs/development/compilers/llvm/5/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/5/compiler-rt/default.nix
+@@ -30,6 +30,7 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
++  ] ++ lib.optionals (useLLVM || bareMetal) [
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+   ] ++ lib.optionals (useLLVM || bareMetal) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+diff --git a/pkgs/development/compilers/llvm/6/compiler-rt/default.nix b/pkgs/development/compilers/llvm/6/compiler-rt/default.nix
+index ce7d6161f620..1288bd9bd0f2 100644
+--- a/pkgs/development/compilers/llvm/6/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/6/compiler-rt/default.nix
+@@ -30,6 +30,7 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
++  ] ++ lib.optionals (useLLVM || bareMetal) [
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+   ] ++ lib.optionals (useLLVM || bareMetal) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+diff --git a/pkgs/development/compilers/llvm/7/compiler-rt/default.nix b/pkgs/development/compilers/llvm/7/compiler-rt/default.nix
+index 2de67dc04386..4b4c30a43235 100644
+--- a/pkgs/development/compilers/llvm/7/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/7/compiler-rt/default.nix
+@@ -31,6 +31,7 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
++  ] ++ lib.optionals (useLLVM || bareMetal) [
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+   ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+diff --git a/pkgs/development/compilers/llvm/8/compiler-rt/default.nix b/pkgs/development/compilers/llvm/8/compiler-rt/default.nix
+index eadb46acd709..2ac116f68988 100644
+--- a/pkgs/development/compilers/llvm/8/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/8/compiler-rt/default.nix
+@@ -31,6 +31,7 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
++  ] ++ lib.optionals (useLLVM || bareMetal) [
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+   ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+diff --git a/pkgs/development/compilers/llvm/9/compiler-rt/default.nix b/pkgs/development/compilers/llvm/9/compiler-rt/default.nix
+index be7380470ce9..6e7ab5a29ff9 100644
+--- a/pkgs/development/compilers/llvm/9/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/9/compiler-rt/default.nix
+@@ -31,6 +31,7 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
++  ] ++ lib.optionals (useLLVM || bareMetal) [
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+   ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+diff --git a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
+index aee403d6a695..1abb0a411655 100644
+--- a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
+@@ -45,9 +45,10 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
+-    "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+     "-DCOMPILER_RT_BUILD_MEMPROF=OFF"
+     "-DCOMPILER_RT_BUILD_ORC=OFF" # may be possible to build with musl if necessary
++  ] ++ lib.optionals (useLLVM || bareMetal) [
++    "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+   ] ++ lib.optionals ((useLLVM && !haveLibc) || bareMetal) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
