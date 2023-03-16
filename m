@@ -1,33 +1,23 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-telegram-bot: add missing dependency on httpx[http2]
-Date: Thu, 16 Mar 2023 06:15:54 +0000
-Message-ID: <221431.patch.e3a7685eab4f@nixpkgs.nixlore.dev>
-In-Reply-To: <221431@nixpkgs.nixlore.dev>
-References: <221431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos: public evalSystemConfiguration interface
+Date: Thu, 16 Mar 2023 06:17:27 +0000
+Message-ID: <221109.rc1138174332@nixpkgs.nixlore.dev>
+In-Reply-To: <221109.rc1135313751@nixpkgs.nixlore.dev>
+References: <221109@nixpkgs.nixlore.dev> <221109.rc1135313751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221431/commits/e3a7685eab4fcafbbd3c21d823e66029e8e5c1f5
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221109#discussion_r1138174332
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-telegram-bot/default.nix            | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/nixos/lib/default.nix b/nixos/lib/default.nix
+> @@ -1,6 +1,8 @@
+>  let
+> -  # The warning is in a top-level let binding so it is only printed once.
+> +  # The warnings are in a top-level let binding so it is only printed once.
+>    minimalModulesWarning = warn "lib.nixos.evalModules is experimental and subject to change. See nixos/lib/default.nix" null;
+> +  standardModulesWarning = warn "lib.nixos.evalSystem is experimental and subject to change. See nixos/lib/default.nix" null;
 
-diff --git a/pkgs/development/python-modules/python-telegram-bot/default.nix b/pkgs/development/python-modules/python-telegram-bot/default.nix
-index ece7a81de42c..8a1f70b2a1cd 100644
---- a/pkgs/development/python-modules/python-telegram-bot/default.nix
-+++ b/pkgs/development/python-modules/python-telegram-bot/default.nix
-@@ -38,7 +38,9 @@ buildPythonPackage rec {
-     cryptography
-     httpx
-     pytz
--  ] ++ httpx.optional-dependencies.socks;
-+  ]
-+  ++ httpx.optional-dependencies.socks
-+  ++ httpx.optional-dependencies.http2;
- 
-   nativeCheckInputs = [
-     beautifulsoup4
+let's make it public & stable (as pristine as it is) straight away.
