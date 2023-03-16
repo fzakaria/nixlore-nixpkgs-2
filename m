@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] Merge remote-tracking branch 'origin/staging-next' into staging
-Date: Thu, 16 Mar 2023 10:29:58 +0000
-Message-ID: <221461.patch.d97017184f4b@nixpkgs.nixlore.dev>
-In-Reply-To: <221461@nixpkgs.nixlore.dev>
-References: <221461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyscf: 2.1.1 -> 2.2.0
+Date: Thu, 16 Mar 2023 10:29:59 +0000
+Message-ID: <221292.r1343370354@nixpkgs.nixlore.dev>
+In-Reply-To: <221292@nixpkgs.nixlore.dev>
+References: <221292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221461/commits/d97017184f4b17dfb5df59a7496660264ee13f9e
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221292#pullrequestreview-1343370354
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d97017184f4b17dfb5df59a7496660264ee13f9e is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
