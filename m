@@ -1,77 +1,47 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asls: drop
-Date: Thu, 16 Mar 2023 11:15:09 +0000
-Message-ID: <221475.patch.c4ce6f0bfa83@nixpkgs.nixlore.dev>
-In-Reply-To: <221475@nixpkgs.nixlore.dev>
-References: <221475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libpcap: build with libnl
+Date: Thu, 16 Mar 2023 11:31:34 +0000
+Message-ID: <221476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221475/commits/c4ce6f0bfa832a242bed666ee49bea164a5d96f9
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221476
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/asls/default.nix | 25 --------------------
- pkgs/top-level/aliases.nix                   |  1 +
- pkgs/top-level/all-packages.nix              |  2 --
- 3 files changed, 1 insertion(+), 27 deletions(-)
- delete mode 100644 pkgs/development/tools/misc/asls/default.nix
+###### Description of changes
+Building libpcap with libnl so that it supports enabling monitor mode. It is even enabled by default.
+This is needed for example by wireshark.
+```
+Note that, by default, libpcap will, if libnl is present, build with it;
+it uses libnl to support monitor mode on mac80211 devices.  There is a
+configuration option to disable building with libnl, but, if that option
+is chosen, the monitor-mode APIs (as used by tcpdump's "-I" flag, and as
+will probably be used by other applications in the future) won't work
+properly on mac80211 devices.
+```
+###### Things done
 
-diff --git a/pkgs/development/tools/misc/asls/default.nix b/pkgs/development/tools/misc/asls/default.nix
-deleted file mode 100644
-index 9987c9b5426e..000000000000
---- a/pkgs/development/tools/misc/asls/default.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{ lib, stdenv
--, fetchurl
--, erlangR22
--}:
--
--stdenv.mkDerivation rec {
--  pname = "asls";
--  version = "0.5.1";
--
--  src = fetchurl {
--    url = "https://github.com/saulecabrera/asls/releases/download/v${version}/bin.tar.gz";
--    sha256 = "05kp44p4q4sdykfw0b4k9j3qdp0qvwgjbs48ncmnd0ass0xrmi3s";
--  };
--
--  nativeBuildInputs = [ erlangR22 ];
--  installPhase = "install -Dm755 -t $out/bin asls";
--
--  meta = with lib; {
--    description = "AssemblyScript Language Server";
--    homepage = "https://github.com/saulecabrera/asls";
--    license = licenses.mit;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ saulecabrera ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index dd2c8c7735c1..f9e8d45c6a47 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -91,6 +91,7 @@ mapAliases ({
-   arduino_core = throw "'arduino_core' has been renamed to/replaced by 'arduino-core'"; # Converted to throw 2022-02-22
-   arora = throw "arora has been removed"; # Added 2020-09-09
-   asciidocFull = throw "'asciidocFull' has been renamed to/replaced by 'asciidoc-full'"; # Converted to throw 2022-02-22
-+  asls = throw "asls has been removed: abandoned by upstream"; # Added 2023-03-16
-   asterisk_13 = throw "asterisk_13: Asterisk 13 is end of life and has been removed"; # Added 2022-04-06
-   asterisk_15 = throw "asterisk_15: Asterisk 15 is end of life and has been removed"; # Added 2020-10-07
-   asterisk_17 = throw "asterisk_17: Asterisk 17 is end of life and has been removed"; # Added 2022-04-06
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f6df133869b1..2552079f8f91 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2788,8 +2788,6 @@ with pkgs;
- 
-   ashpd-demo = callPackage ../development/tools/ashpd-demo { };
- 
--  asls = callPackage ../development/tools/misc/asls { };
--
-   astc-encoder = callPackage ../tools/graphics/astc-encoder { };
- 
-   asymptote = callPackage ../tools/graphics/asymptote {
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221476
+base-commit: 3470e96365d6a8ae82513d6a3afedfa9bee28731
