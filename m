@@ -1,108 +1,31 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neorg-haskell-parser: init at unstable-2023-03-17
+Subject: [PATCH 1/1] cachix: disable tests for fsnotify override
 Date: Thu, 16 Mar 2023 12:46:45 +0000
-Message-ID: <221486.patch.9625ba4113da@nixpkgs.nixlore.dev>
-In-Reply-To: <221486@nixpkgs.nixlore.dev>
-References: <221486@nixpkgs.nixlore.dev>
+Message-ID: <221487.patch.471bad828cbe@nixpkgs.nixlore.dev>
+In-Reply-To: <221487@nixpkgs.nixlore.dev>
+References: <221487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221486/commits/9625ba4113da1b7d1c8bd8075116898a5f51c049
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221487/commits/471bad828cbee5b4ad973f82ec799d56ef7293a5
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/neorg-haskell-parser/default.nix     | 67 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/tools/misc/neorg-haskell-parser/default.nix
+ pkgs/development/haskell-modules/configuration-nix.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/neorg-haskell-parser/default.nix b/pkgs/tools/misc/neorg-haskell-parser/default.nix
-new file mode 100644
-index 000000000000..b3a2b5f05ccd
---- /dev/null
-+++ b/pkgs/tools/misc/neorg-haskell-parser/default.nix
-@@ -0,0 +1,67 @@
-+{ mkDerivation
-+, fetchFromGitHub
-+, aeson
-+, base
-+, bytestring
-+, containers
-+, hspec
-+, HUnit
-+, lib
-+, megaparsec
-+, optparse-applicative
-+, pandoc-types
-+, parser-combinators
-+, text
-+, these
-+, transformers
-+, vector
-+}:
-+
-+mkDerivation rec {
-+  pname = "neorg-haskell-parser";
-+  version = "unstable-2023-03-17";
-+
-+  src = fetchFromGitHub {
-+    owner = "Simre1";
-+    repo = pname;
-+    rev = "685cd09f5ac7ff06dac4609a30eca3db693cf548";
-+    hash = "sha256-8EmRGUWyaP9cBGwlNBO5vJXBCCNK6691tPX7gbTulNo=";
-+  };
-+
-+  isLibrary = true;
-+  isExecutable = true;
-+  libraryHaskellDepends = [
-+    base
-+    bytestring
-+    containers
-+    megaparsec
-+    parser-combinators
-+    text
-+    these
-+    transformers
-+    vector
-+  ];
-+  executableHaskellDepends = [
-+    aeson
-+    base
-+    bytestring
-+    containers
-+    optparse-applicative
-+    pandoc-types
-+    text
-+    transformers
-+  ];
-+  testHaskellDepends = [
-+    base
-+    hspec
-+    HUnit
-+    text
-+    these
-+  ];
-+  mainProgram = "neorg-pandoc";
-+
-+  description = "Neorg Haskell Parser aims to be a complete implementation of the Neorg markup specification";
-+  homepage = "https://github.com/Simre1/neorg-haskell-parser";
-+  license = lib.licenses.mit;
-+  maintainers = with maintainers; [ GaetanLepage ];
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1708180d2d8b..32ca183d00bc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10133,6 +10133,10 @@ with pkgs;
- 
-   neofetch = callPackage ../tools/misc/neofetch { };
- 
-+  neorg-haskell-parser = with haskell.lib.compose; lib.pipe
-+    (haskellPackages.callPackage ../tools/misc/neorg-haskell-parser { })
-+    [ justStaticExecutables doJailbreak ];
-+
-   nerdfonts = callPackage ../data/fonts/nerdfonts { };
- 
-   netatalk = callPackage ../tools/filesystems/netatalk { };
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index f0d6c5842140..6ffcbbe3e732 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -925,7 +925,7 @@ self: super: builtins.intersectAttrs super {
+       rev = "v1.3.1";
+       sha256 = "sha256-fYQrAgxEMdtMAYadff9Hg4MAh0PSfGPiYw5Z4BrvgFU=";
+     };
+-    buildDepends = [ self.conduit-zstd self.conduit-concurrent-map self.fsnotify_0_4_1_0 hnix-store-core_0_6_1_0 ];
++    buildDepends = [ self.conduit-zstd self.conduit-concurrent-map (dontCheck self.fsnotify_0_4_1_0) hnix-store-core_0_6_1_0 ];
+     postUnpack = "sourceRoot=$sourceRoot/cachix";
+     postPatch = ''
+       sed -i 's/1.3/1.3.1/' cachix.cabal
