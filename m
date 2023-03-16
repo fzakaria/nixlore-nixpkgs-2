@@ -1,15 +1,17 @@
-From: "thall" <thall@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox fails to load cursors on Wayland
-Date: Thu, 16 Mar 2023 19:06:12 +0000
-Message-ID: <207339.c1472595375@nixpkgs.nixlore.dev>
-In-Reply-To: <207339@nixpkgs.nixlore.dev>
-References: <207339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] freeipa: init at 4.10.1
+Date: Thu, 16 Mar 2023 21:13:09 +0000
+Message-ID: <207115.r1344720587@nixpkgs.nixlore.dev>
+In-Reply-To: <207115@nixpkgs.nixlore.dev>
+References: <207115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207339#issuecomment-1472595375
-X-GitHub-Login: thall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115#pullrequestreview-1344720587
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still experience this issue with KDE Plasma, anyone who have a workaround without home manager?
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
