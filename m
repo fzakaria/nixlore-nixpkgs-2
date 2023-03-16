@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [22.11] cachix: 1.1 -> 1.3.1
-Date: Thu, 16 Mar 2023 11:37:56 +0000
-Message-ID: <221167.c1471793416@nixpkgs.nixlore.dev>
-In-Reply-To: <221167@nixpkgs.nixlore.dev>
-References: <221167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colima: disable flaky test
+Date: Thu, 16 Mar 2023 11:42:42 +0000
+Message-ID: <221439.merged.1678966962@nixpkgs.nixlore.dev>
+In-Reply-To: <221439@nixpkgs.nixlore.dev>
+References: <221439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221167#issuecomment-1471793416
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221439
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, looking into it.
+Merged into master as 4137226c2e0054b2e1f1056ecf4558f8bb80bd7f.
