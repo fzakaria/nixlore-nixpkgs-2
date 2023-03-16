@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "dansbandit" <dansbandit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vsliveshare.vsliveshare: 1.0.5043 -> 1.0.5834
-Date: Thu, 16 Mar 2023 16:28:14 +0000
-Message-ID: <220704.merged.1678984094@nixpkgs.nixlore.dev>
-In-Reply-To: <220704@nixpkgs.nixlore.dev>
-References: <220704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polar-bookshelf1: init at 1.100.14
+Date: Thu, 16 Mar 2023 17:15:30 +0000
+Message-ID: <220665.c1472383829@nixpkgs.nixlore.dev>
+In-Reply-To: <220665@nixpkgs.nixlore.dev>
+References: <220665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220704
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220665#issuecomment-1472383829
+X-GitHub-Login: dansbandit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d42e0cfa16b08770c40cb1b9727692ef30d2732a.
+Is this ok, @AndersonTorres?
