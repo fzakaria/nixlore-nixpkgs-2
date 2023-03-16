@@ -1,12 +1,12 @@
 From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos: public evalSystemConfiguration interface
-Date: Thu, 16 Mar 2023 02:36:29 +0000
-Message-ID: <221109.rc1138019713@nixpkgs.nixlore.dev>
+Date: Thu, 16 Mar 2023 02:44:55 +0000
+Message-ID: <221109.rc1138023711@nixpkgs.nixlore.dev>
 In-Reply-To: <221109.rc1135332906@nixpkgs.nixlore.dev>
 References: <221109@nixpkgs.nixlore.dev> <221109.rc1135332906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221109#discussion_r1138019713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221109#discussion_r1138023711
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +   */
 
-@fricklerhandwerk `./nixos/doc/manual/development` would be ok here?
+No, `development` isn't really a fit. There isn't a section like "inner workings" or so. The entire development section is geared towards getting people started to write modules. It's all "how-to", no reference documentation about the code itself.
