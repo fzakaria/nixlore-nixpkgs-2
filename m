@@ -1,27 +1,35 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plumed: init at 2.8.2
-Date: Thu, 16 Mar 2023 13:28:58 +0000
-Message-ID: <221301.rc1138665914@nixpkgs.nixlore.dev>
-In-Reply-To: <221301.rc1138631908@nixpkgs.nixlore.dev>
-References: <221301@nixpkgs.nixlore.dev> <221301.rc1138631908@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_python3Packages.bcrypt_4.0.0_=E2=86=92_4.0.1?=
+Date: Thu, 16 Mar 2023 13:29:08 +0000
+Message-ID: <221492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221301#discussion_r1138665914
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221492
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/chemistry/plumed/default.nix b/pkgs/development/libraries/science/chemistry/plumed/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    owner = "plumed";
-> +    repo = "plumed2";
-> +    rev = "v${version}";
-> +    hash = "sha256-ugYhJq8KFjT8rkAOX/yZ9IlEklXCwRxKH49REd2QN9E=";
-> +  };
-> +
-> +  postPatch = ''
-> +    patchShebangs .
+This is especially important for Home Assistant, which [depends on 4.0.1 exactly](https://github.com/home-assistant/core/pull/86338) and fails to build without it.
+```
+ERROR: Could not find a version that satisfies the requirement bcrypt==4.0.1 (from homeassistant) (from versions: none)
+ERROR: No matching distribution found for bcrypt==4.0.1
+```
+- Package name: `python3Packages.bcrypt`
+- Latest released version: `4.0.1`
 
-Ah then probably no. I mean I could apply it to subdirectories but a lot of plumed toolings and compilation calls shell code. I could restrict it to subdirs but it would still be the majority of them so not shortening build time. Then again the C++ part takes quite some time to compile, by far outweighing the patching.
+- Current version on the unstable channel: `4.0.0`
+- Current version on the stable/release channel: `4.0.0`
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@domenkozar @mweinelt
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/221492
