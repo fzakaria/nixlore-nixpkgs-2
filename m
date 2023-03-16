@@ -1,30 +1,26 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos: public evalSystemConfiguration interface
-Date: Thu, 16 Mar 2023 23:50:23 +0000
-Message-ID: <221109.rc1139462220@nixpkgs.nixlore.dev>
-In-Reply-To: <221109.rc1138180911@nixpkgs.nixlore.dev>
-References: <221109@nixpkgs.nixlore.dev> <221109.rc1138180911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.json-stream-rs-tokenizer: 0.4.13 -> 0.4.16
+Date: Thu, 16 Mar 2023 23:51:47 +0000
+Message-ID: <221551.c1472908342@nixpkgs.nixlore.dev>
+In-Reply-To: <221551@nixpkgs.nixlore.dev>
+References: <221551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221109#discussion_r1139462220
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221551#issuecomment-1472908342
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/eval-config-system.nix b/nixos/lib/eval-config-system.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    modulesLocation = (builtins.unsafeGetAttrPos "modules" args).file or null;
-> +    locatedModules = if modulesLocation == null then modules
-> +      else map (lib.setDefaultModuleLocation modulesLocation) modules;
-> +
-> +    # `noUserModules` is a contract consumed by
-> +    # modules/system/activation/specialisation.nix
-> +    # TODO (during review): critically revise & discuss! (and then remove this line :-)
-> +    noUserModules = standardModules;
+Result of `nixpkgs-review pr 221551` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It's not great, and I'm afraid I'm the one who's responsible for this name, as I've cleaned up specialisations.
-Let's keep the name as is, certainly for now, and not introduce new names if we don't have to. The PR is scary enough as it is.
+  1 package failed to build:
 
-What we can do though, is document the status quo.
+- mitmproxy2swagger
+
+  4 packages built:
+
+- python310Packages.json-stream
+- python310Packages.json-stream-rs-tokenizer
+- python311Packages.json-stream
+- python311Packages.json-stream-rs-tokenizer
