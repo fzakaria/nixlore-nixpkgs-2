@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magma: init 2.7.1; migrate to cudaPackages
-Date: Thu, 16 Mar 2023 12:43:55 +0000
-Message-ID: <217410.c1471889258@nixpkgs.nixlore.dev>
-In-Reply-To: <217410@nixpkgs.nixlore.dev>
-References: <217410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3status-rust: 0.22.0 -> 0.30.4
+Date: Thu, 16 Mar 2023 14:31:55 +0000
+Message-ID: <217546.c1472093543@nixpkgs.nixlore.dev>
+In-Reply-To: <217546@nixpkgs.nixlore.dev>
+References: <217546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217410#issuecomment-1471889258
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217546#issuecomment-1472093543
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/tweag-nix-dev-update-45/26397/1
+Thank you for informing me, and you are absolutely correct, @PedroHLC! Do you suggest that I create a fresh pull request to add an entry to the release notes?
