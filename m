@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: build dri for arm
-Date: Thu, 16 Mar 2023 10:23:47 +0000
-Message-ID: <221290.merged.1678962227@nixpkgs.nixlore.dev>
-In-Reply-To: <221290@nixpkgs.nixlore.dev>
-References: <221290@nixpkgs.nixlore.dev>
+Subject: Firefox gets 'stuck' while starting for the first time
+Date: Thu, 16 Mar 2023 10:23:51 +0000
+Message-ID: <221452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221290
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221452
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3470e96365d6a8ae82513d6a3afedfa9bee28731.
+When starting Firefox from the GNOME dock on a new login session, it gets 'stuck': there are firefox processes running (and starting Firefox again correctly gives the 'firefox is already running but not responding' error). After killing it, starting it again seems to work fine.
+
+I can reproduce this fairly reliably on a newly-installed NixOS unstable machines with GNOME. (I don't see it on my regular development laptop with NixOS unstable and sway, though)
+
+/cc @hexa @lovesegfault
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/221452
