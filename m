@@ -1,75 +1,15 @@
-From: "Tungsten842" <886724vf@anonaddy.me>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] fftw: enable optimizations unconditionally and build with mtune=generic
-Date: Thu, 16 Mar 2023 10:30:06 +0000
-Message-ID: <221461.patch.23f23a89b325@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] Merge staging-next into staging
+Date: Thu, 16 Mar 2023 10:30:07 +0000
+Message-ID: <221461.patch.0dcbeec9cc83@nixpkgs.nixlore.dev>
 In-Reply-To: <221461@nixpkgs.nixlore.dev>
 References: <221461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221461/commits/23f23a89b325b06e3f7ff6c0a45e06271db49ead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221461/commits/0dcbeec9cc8360a7e0698a64dfb08543dd8c6f5c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/fftw/default.nix | 39 ++++++++++-----------
- 1 file changed, 19 insertions(+), 20 deletions(-)
-
-diff --git a/pkgs/development/libraries/fftw/default.nix b/pkgs/development/libraries/fftw/default.nix
-index 9d83fdb4878e..e09786976f74 100644
---- a/pkgs/development/libraries/fftw/default.nix
-+++ b/pkgs/development/libraries/fftw/default.nix
-@@ -5,10 +5,6 @@
- , perl
- , llvmPackages
- , precision ? "double"
--, enableAvx ? stdenv.hostPlatform.avxSupport
--, enableAvx2 ? stdenv.hostPlatform.avx2Support
--, enableAvx512 ? stdenv.hostPlatform.avx512Support
--, enableFma ? stdenv.hostPlatform.fmaSupport
- , enableMpi ? false
- , mpi
- , withDoc ? stdenv.cc.isGNU
-@@ -40,22 +36,25 @@ stdenv.mkDerivation (finalAttrs: {
-     llvmPackages.openmp
-   ] ++ lib.optional enableMpi mpi;
- 
--  configureFlags =
--    [ "--enable-shared"
--      "--enable-threads"
--    ]
--    ++ lib.optional (precision != "double") "--enable-${precision}"
--    # all x86_64 have sse2
--    # however, not all float sizes fit
--    ++ lib.optional (stdenv.isx86_64 && (precision == "single" || precision == "double") )  "--enable-sse2"
--    ++ lib.optional enableAvx "--enable-avx"
--    ++ lib.optional enableAvx2 "--enable-avx2"
--    ++ lib.optional enableAvx512 "--enable-avx512"
--    ++ lib.optional enableFma "--enable-fma"
--    ++ [ "--enable-openmp" ]
--    ++ lib.optional enableMpi "--enable-mpi"
--    # doc generation causes Fortran wrapper generation which hard-codes gcc
--    ++ lib.optional (!withDoc) "--disable-doc";
-+  configureFlags = [
-+    "--enable-shared"
-+    "--enable-threads"
-+    "--enable-openmp"
-+  ]
-+
-+  ++ lib.optional (precision != "double") "--enable-${precision}"
-+  # https://www.fftw.org/fftw3_doc/SIMD-alignment-and-fftw_005fmalloc.html
-+  # FFTW will try to detect at runtime whether the CPU supports these extensions
-+  ++ lib.optional (stdenv.isx86_64 && (precision == "single" || precision == "double"))
-+    "--enable-sse2 --enable-avx --enable-avx2 --enable-avx512 --enable-avx128-fma"
-+  ++ lib.optional enableMpi "--enable-mpi"
-+  # doc generation causes Fortran wrapper generation which hard-codes gcc
-+  ++ lib.optional (!withDoc) "--disable-doc";
-+
-+  # fftw builds with -mtune=native by default
-+  postPatch = ''
-+    substituteInPlace configure --replace "-mtune=native" "-mtune=generic"
-+  '';
- 
-   enableParallelBuilding = true;
- 
+[nixlore: commit 0dcbeec9cc8360a7e0698a64dfb08543dd8c6f5c is a merge and has no patch of its own.]
