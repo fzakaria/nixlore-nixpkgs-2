@@ -1,87 +1,102 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] rPackages.rhdf5: fix build
-Date: Thu, 16 Mar 2023 21:23:27 +0000
-Message-ID: <221546.patch.14db22f86827@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] rPackages.Rhdflib: patch linking flags
+Date: Thu, 16 Mar 2023 21:23:28 +0000
+Message-ID: <221546.patch.445df9ef4829@nixpkgs.nixlore.dev>
 In-Reply-To: <221546@nixpkgs.nixlore.dev>
 References: <221546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221546/commits/14db22f86827277db0c973d665e0272c627b77c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221546/commits/445df9ef48296ff93aefdbdee3fac3e68036c221
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use nixpkgs provided hdf5 instead of vendored library
 ---
- pkgs/development/r-modules/default.nix        |  3 ++
- .../development/r-modules/patches/rhdf5.patch | 46 +++++++++++++++++++
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/r-modules/patches/rhdf5.patch
+ .../r-modules/patches/Rhdf5lib.patch          | 65 +++++++++++++++++--
+ 1 file changed, 58 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index d89a788b5f12..289bc4190daa 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1328,6 +1328,9 @@ let
-       propagatedBuildInputs = with pkgs; attrs.propagatedBuildInputs ++ [ (hdf5-blosc.override {hdf5 = hdf5_1_10;}) ];
-       patches = [ ./patches/rhdf5filters.patch ];
-     });
-+
-+    rhdf5= old.rhdf5.overrideAttrs (attrs: {
-+      patches = [ ./patches/rhdf5.patch ];
-     });
-   };
- in
-diff --git a/pkgs/development/r-modules/patches/rhdf5.patch b/pkgs/development/r-modules/patches/rhdf5.patch
-new file mode 100644
-index 000000000000..eb2f28d01876
---- /dev/null
-+++ b/pkgs/development/r-modules/patches/rhdf5.patch
-@@ -0,0 +1,46 @@
-+diff --git a/src/Makevars b/src/Makevars
-+index 713b44c..704ac17 100644
-+--- a/src/Makevars
-++++ b/src/Makevars
-+@@ -1,5 +1,5 @@
-+ RHDF5_LIBS = $(shell "$(R_HOME)/bin${R_ARCH_BIN}/Rscript" -e 'Rhdf5lib::pkgconfig("PKG_C_LIBS")')
-+-PKG_LIBS = $(RHDF5_LIBS)
-++PKG_LIBS = $(RHDF5_LIBS) -lhdf5
+diff --git a/pkgs/development/r-modules/patches/Rhdf5lib.patch b/pkgs/development/r-modules/patches/Rhdf5lib.patch
+index 424dea79d7ee..3516d57d7ff8 100644
+--- a/pkgs/development/r-modules/patches/Rhdf5lib.patch
++++ b/pkgs/development/r-modules/patches/Rhdf5lib.patch
+@@ -1,3 +1,60 @@
++diff --git a/R/zzz.R b/R/zzz.R
++index 97becd7..803ca39 100644
++--- a/R/zzz.R
+++++ b/R/zzz.R
++@@ -20,7 +20,7 @@ pkgconfig <- function(opt = c("PKG_CXX_LIBS", "PKG_C_LIBS", "PKG_CXX_HL_LIBS", "
 + 
-+ #PKG_CFLAGS = -Wall
++   path <- Sys.getenv(
++     x = "RHDF5LIB_RPATH",
++-    unset = system.file("lib", package="Rhdf5lib", mustWork=TRUE)
+++    unset = ""
++   )
 + 
-+diff --git a/src/h5testLock.c b/src/h5testLock.c
-+index b326444..5d58b4a 100644
-+--- a/src/h5testLock.c
-++++ b/src/h5testLock.c
-+@@ -8,16 +8,16 @@ SEXP _h5fileLock(SEXP _file_name) {
-+   int lk = -1;
-+ 
-+   /* create the temporary file */
-+-  fd = HDopen(file_name, O_RDWR | O_CREAT | O_TRUNC, 0666);
-++  fd = open(file_name, O_RDWR | O_CREAT | O_TRUNC, 0666);
-+ 
-+   /* try to lock file */
-+-  lk = HDflock(fd, LOCK_EX | LOCK_NB);
-++  lk = flock(fd, LOCK_EX | LOCK_NB);
-+   
-+   /* unlock so we can remove */
-+-  HDflock(fd, LOCK_UN);
-++  flock(fd, LOCK_UN);
-+   
-+   /* close */
-+-  HDclose(fd);
-++  close(fd);
-+   
-+   /* return value of lock attempt */
-+   PROTECT(Rval = allocVector(INTSXP, 1));
-+diff --git a/src/h5testLock.h b/src/h5testLock.h
-+index 2c1c5e4..660c747 100644
-+--- a/src/h5testLock.h
-++++ b/src/h5testLock.h
-+@@ -1,5 +1,4 @@
-+ #include <fcntl.h>
-+ #include "myhdf5.h"
-+-#include <H5private.h>
-+ 
-+ SEXP _h5fileLock();
++   if (nzchar(.Platform$r_arch)) {
++@@ -59,7 +59,7 @@ pkgconfig <- function(opt = c("PKG_CXX_LIBS", "PKG_C_LIBS", "PKG_CXX_HL_LIBS", "
++                               sprintf('-L%s -lhdf5 %s',
++                                       patharch, winlibs)
++                             }, {
++-                              sprintf('"%s/libhdf5.a"%s%s', 
+++                              sprintf('-lhdf5',
++                                       patharch, .getSzipLoc(patharch), .getDynamicLinks())
++                             }
++                      )
++@@ -70,7 +70,7 @@ pkgconfig <- function(opt = c("PKG_CXX_LIBS", "PKG_C_LIBS", "PKG_CXX_HL_LIBS", "
++                               sprintf('-L%s -lhdf5_cpp -lhdf5 %s',
++                                       patharch, winlibs)
++                             }, {
++-                              sprintf('"%s/libhdf5_cpp.a" "%s/libhdf5.a"%s%s',
+++                              sprintf('-lhdf5_cpp -lhdf5',
++                                       patharch, patharch, .getSzipLoc(patharch), .getDynamicLinks())
++                             }
++                      )
++@@ -81,7 +81,7 @@ pkgconfig <- function(opt = c("PKG_CXX_LIBS", "PKG_C_LIBS", "PKG_CXX_HL_LIBS", "
++                               sprintf('-L%s -lhdf5_hl -lhdf5 %s',
++                                       patharch, winlibs)
++                             }, {
++-                              sprintf('"%s/libhdf5_hl.a" "%s/libhdf5.a"%s%s', 
+++                              sprintf('-lhdf5_hl -lhdf5',
++                                       patharch, patharch, .getSzipLoc(patharch), .getDynamicLinks())
++                             }
++                      )
++@@ -92,7 +92,7 @@ pkgconfig <- function(opt = c("PKG_CXX_LIBS", "PKG_C_LIBS", "PKG_CXX_HL_LIBS", "
++                               sprintf('-L%s -lhdf5_hl_cpp -lhdf5_hl -lhdf5_cpp -lhdf5 %s',
++                                       patharch, winlibs)
++                             }, {
++-                              sprintf('"%s/libhdf5_hl_cpp.a" "%s/libhdf5_hl.a" "%s/libhdf5_cpp.a" "%s/libhdf5.a"%s%s',
+++                              sprintf('-lhdf5_hl_cpp -lhdf5_hl -lhdf5_cpp -lhdf5',
++                                       patharch, patharch, patharch, patharch, .getSzipLoc(patharch), .getDynamicLinks())
++                             }
++                      )
++@@ -124,6 +124,7 @@ getHdf5Version <- function() {
++ #'
++ #' @keywords internal
++ .getDynamicLinks <- function() {
+++  return("")
++   sysname <- Sys.info()['sysname']
++   if(sysname == "Windows") {
++     links <- "-lz"
+ diff --git a/src/Makevars.in b/src/Makevars.in
+ index addb6a0..590784a 100644
+ --- a/src/Makevars.in
+@@ -11,7 +68,7 @@ index addb6a0..590784a 100644
+  
+  
+  
+-@@ -26,12 +26,12 @@ all: $(SHLIB)
++@@ -26,7 +26,7 @@ all: $(SHLIB)
+  
+  $(SHLIB): Rhdf5lib.o
+  
+@@ -20,9 +77,3 @@ index addb6a0..590784a 100644
+  
+  copy-szip: copy-hdf5
+  	cp hdf5/libaec-1.0.4/build/szip/lib/libsz.a "${USER_LIB_DIR}"
+- 	cp hdf5/libaec-1.0.4/build/szip/lib/libaec.a "${USER_LIB_DIR}"
+--	
+-+
+- #copy hdf5 library headers to package include
+- copy-hdf5: @BUILD_HDF5@
+- 	mkdir -p "${USER_INCLUDE_DIR}"
