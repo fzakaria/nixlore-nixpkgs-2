@@ -1,38 +1,58 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtwirediff: add darwin support
-Date: Thu, 16 Mar 2023 19:24:34 +0000
-Message-ID: <221526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtwirediff: add darwin support
+Date: Thu, 16 Mar 2023 19:24:35 +0000
+Message-ID: <221526.patch.a66d2f6b104c@nixpkgs.nixlore.dev>
+In-Reply-To: <221526@nixpkgs.nixlore.dev>
+References: <221526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221526/commits/a66d2f6b104c34998d03fc5b1fbd0707f815276f
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221526
-base-commit: b95de8d7585491e9ddd3e8528c05baba08e430c9
+ .../networking/sniffers/qtwirediff/default.nix             | 7 +++++++
+ pkgs/top-level/all-packages.nix                            | 2 +-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/sniffers/qtwirediff/default.nix b/pkgs/applications/networking/sniffers/qtwirediff/default.nix
+index bbeca8a747c2..d4fe6c8ee708 100644
+--- a/pkgs/applications/networking/sniffers/qtwirediff/default.nix
++++ b/pkgs/applications/networking/sniffers/qtwirediff/default.nix
+@@ -27,14 +27,21 @@ stdenv.mkDerivation {
+ 
+   buildInputs = [
+     qtbase
++  ] ++ lib.optionals stdenv.isLinux [
+     qtwayland
+   ];
+ 
+   installPhase = ''
+     runHook preInstall
++  '' + lib.optionalString stdenv.isDarwin ''
++    mkdir -p $out/Applications
++    cp -r qtwirediff.app $out/Applications
++    makeWrapper $out/{Applications/qtwirediff.app/Contents/MacOS,bin}/qtwirediff
++  '' + lib.optionalString stdenv.isLinux ''
+     install -Dm755 -T qtwirediff $out/bin/qtwirediff
+     wrapProgram $out/bin/qtwirediff \
+       --prefix PATH : "${lib.makeBinPath [ wireshark-cli ]}"
++  '' + ''
+     runHook postInstall
+   '';
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d63e6bbfc36e..8984b8ab0fba 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29939,7 +29939,7 @@ with pkgs;
+   };
+   wireshark-qt = wireshark;
+ 
+-  qtwirediff = qt6.callPackage ../applications/networking/sniffers/qtwirediff {};
++  qtwirediff = qt6Packages.callPackage ../applications/networking/sniffers/qtwirediff {};
+ 
+   tshark = wireshark-cli;
+   wireshark-cli = wireshark.override {
