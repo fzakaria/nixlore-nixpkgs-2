@@ -1,40 +1,71 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "Mica Semrick" <mica@silentumbrella.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] focus-stack: init at 1.4
-Date: Thu, 16 Mar 2023 00:52:35 +0000
-Message-ID: <221405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] focus-stack: init at 1.4
+Date: Thu, 16 Mar 2023 00:52:36 +0000
+Message-ID: <221405.patch.a53ae00ec5c6@nixpkgs.nixlore.dev>
+In-Reply-To: <221405@nixpkgs.nixlore.dev>
+References: <221405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221405/commits/a53ae00ec5c6dc07c9f9c2125c043716359e55cb
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-package focus-stack
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221405
-base-commit: 7a88e40dd62c5ed722a343e65f45234c3af90c2a
+ .../graphics/focus-stack/default.nix          | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/applications/graphics/focus-stack/default.nix
+
+diff --git a/pkgs/applications/graphics/focus-stack/default.nix b/pkgs/applications/graphics/focus-stack/default.nix
+new file mode 100644
+index 000000000000..11de5d144452
+--- /dev/null
++++ b/pkgs/applications/graphics/focus-stack/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, pkg-config
++, which
++, ronn
++, opencv
++}:
++
++stdenv.mkDerivation rec {
++  pname = "focus-stack";
++  version = "1.4";
++
++  src = fetchFromGitHub {
++    owner = "PetteriAimonen";
++    repo = "focus-stack";
++    rev = version;
++    hash = "sha256-SoECgBMjWI+n7H6p3hf8J5E9UCLHGiiz5WAsEEioJsU=";
++  };
++
++  nativeBuildInputs = [ pkg-config which ronn ];
++  buildInputs = [ opencv ];
++
++  makeFlags = [ "prefix=$(out)" ];
++
++  meta = with lib; {
++    description = "Fast and easy focus stacking";
++    homepage = "https://github.com/PetteriAimonen/focus-stack";
++    license = licenses.mit;
++    maintainers = with maintainers; [ paperdigits ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8086a44fe793..d5e6fac5f7c4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29565,6 +29565,8 @@ with pkgs;
+ 
+   focus = callPackage ../tools/X11/focus { };
+ 
++  focus-stack = callPackage ../applications/graphics/focus-stack { };
++
+   focuswriter = libsForQt5.callPackage ../applications/editors/focuswriter { };
+ 
+   foliate = callPackage ../applications/office/foliate { };
