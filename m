@@ -1,40 +1,40 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "DarkOnion0" <darkonion0@clapot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tiled: 1.9.2 -> 1.10.0
-Date: Thu, 16 Mar 2023 18:40:47 +0000
-Message-ID: <221522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tiled: 1.9.2 -> 1.10.0
+Date: Thu, 16 Mar 2023 18:40:48 +0000
+Message-ID: <221522.patch.1a49f1770b05@nixpkgs.nixlore.dev>
+In-Reply-To: <221522@nixpkgs.nixlore.dev>
+References: <221522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221522/commits/1a49f1770b05967262727d23f249b6e00a2de031
 X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update tiled to the [latest version](https://github.com/mapeditor/tiled) and update the repository owner
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+tiled: update owner name
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221522
-base-commit: ec1e3b40e656676dcec2cb640ec8e3b7fb983e53
+ pkgs/applications/editors/tiled/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/tiled/default.nix b/pkgs/applications/editors/tiled/default.nix
+index 03c6d19b80c4..47270dcce65d 100644
+--- a/pkgs/applications/editors/tiled/default.nix
++++ b/pkgs/applications/editors/tiled/default.nix
+@@ -19,13 +19,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "tiled";
+-  version = "1.9.2";
++  version = "1.10.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "bjorn";
++    owner = "mapeditor";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-026OO7r8n1BUapUtKRHvqKdSZiClTQIiYfajiC2TAcQ=";
++    sha256 = "sha256-y79trmkRrkOOP6p9VMjo/11IE22J3YJtnerBsVP9134=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config qbs wrapQtAppsHook ];
