@@ -1,16 +1,19 @@
-From: "dmivankov" <dmivankov@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel_6: 6.0.0 -> 6.1.0
-Date: Thu, 16 Mar 2023 10:13:07 +0000
-Message-ID: <220005.c1471665598@nixpkgs.nixlore.dev>
-In-Reply-To: <220005@nixpkgs.nixlore.dev>
-References: <220005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dart: 2.18.4 -> 2.19.3, refactor, and add tests
+Date: Thu, 16 Mar 2023 10:22:10 +0000
+Message-ID: <219875.rc1138428222@nixpkgs.nixlore.dev>
+In-Reply-To: <219875.rc1134704470@nixpkgs.nixlore.dev>
+References: <219875@nixpkgs.nixlore.dev> <219875.rc1134704470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220005#issuecomment-1471665598
-X-GitHub-Login: dmivankov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219875#discussion_r1138428222
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-6.1.1 with extra minor changes is released now https://github.com/bazelbuild/bazel/releases/tag/6.1.1
-Let me know if I should update this PR, create new one 6.0.0->6.1.1 or wait for this to merge and then 6.1.0->6.1.1
+> diff --git a/pkgs/development/compilers/dart/default.nix b/pkgs/development/compilers/dart/default.nix
+> @@ -72,4 +91,4 @@ stdenv.mkDerivation {
+>      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+
+Fixed.
