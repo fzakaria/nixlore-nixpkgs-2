@@ -1,28 +1,28 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ucx: 1.13.1 -> 1.14.0 and optional ROCm support
-Date: Thu, 16 Mar 2023 16:59:49 +0000
-Message-ID: <221347.rc1139065161@nixpkgs.nixlore.dev>
-In-Reply-To: <221347.patch.8f1c68db169b@nixpkgs.nixlore.dev>
-References: <221347@nixpkgs.nixlore.dev> <221347.patch.8f1c68db169b@nixpkgs.nixlore.dev>
+Subject: Build failure: pdfstudio2022
+Date: Thu, 16 Mar 2023 17:03:00 +0000
+Message-ID: <221513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221347#discussion_r1139065161
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221513
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ucx/default.nix b/pkgs/development/libraries/ucx/default.nix
-> @@ -1,7 +1,10 @@
-> [...]
-> -, numactl, rdma-core, libbfd, libiberty, perl, zlib, symlinkJoin
-> +{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, doxygen, numactl
-> +, rdma-core, libbfd, libiberty, perl, zlib, symlinkJoin, pkgconfig
->  , enableCuda ? false
->  , cudatoolkit
-> +, enableRocm ? false
-> +, rocm-core, rocm-runtime, rocm-device-libs, hip
-> +, enableRocm ? false
-
-```suggestion
 ```
+error: cannot download PDFStudio_v2022_1_3_linux64.deb from any mirror
+error: builder for '/nix/store/bll99al6sgycnk2lwkbybmgxbq6rsrad-PDFStudio_v2022_1_3_linux64.deb.drv' failed with exit code 1;
+       last 7 log lines:
+       >
+       > trying https://download.qoppa.com/pdfstudio/v2022/PDFStudio_v2022_1_3_linux64.deb
+       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+       >                                  Dload  Upload   Total   Spent    Left  Speed
+       >   0   330    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+       > curl: (22) The requested URL returned error: 404
+       > error: cannot download PDFStudio_v2022_1_3_linux64.deb from any mirror
+       For full logs, run 'nix log /nix/store/bll99al6sgycnk2lwkbybmgxbq6rsrad-PDFStudio_v2022_1_3_linux64.deb.drv'.
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/221513
