@@ -1,27 +1,25 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] tblite: init at 0.3.0
-Date: Thu, 16 Mar 2023 13:11:50 +0000
-Message-ID: <221291.rc1138638516@nixpkgs.nixlore.dev>
-In-Reply-To: <221291.patch.6e16f9d82535@nixpkgs.nixlore.dev>
-References: <221291@nixpkgs.nixlore.dev> <221291.patch.6e16f9d82535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lighttpd: 1.4.68 -> 1.4.69
+Date: Thu, 16 Mar 2023 13:11:56 +0000
+Message-ID: <221420.c1471929649@nixpkgs.nixlore.dev>
+In-Reply-To: <221420@nixpkgs.nixlore.dev>
+References: <221420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221291#discussion_r1138638516
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221420#issuecomment-1471929649
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/chemistry/tblite/python.nix b/pkgs/development/libraries/science/chemistry/tblite/python.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  pname = tblite.pname;
-> +  version = tblite.version;
-> +
-> +  src = tblite.src;
-> +
-> +  nativeBuildInputs = [ meson ninja pkg-config ];
-> +
-> +  buildInputs = [ tblite ];
+Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
 
-You use the sources from `tblite` and the package as build inputs at the same time? Does that cause ofborg to end up with an infinite recursion error?
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.11
+git worktree add -d .worktree/backport-221420-to-release-22.11 origin/release-22.11
+cd .worktree/backport-221420-to-release-22.11
+git checkout -b backport-221420-to-release-22.11
+ancref=$(git merge-base eec97855384951087980a9596af6f69a0e0bdfa1 9f5735fa9afdf8d28646c113bc25b217b42aa3d6)
+git cherry-pick -x $ancref..9f5735fa9afdf8d28646c113bc25b217b42aa3d6
+```
