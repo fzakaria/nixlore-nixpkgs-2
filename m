@@ -1,29 +1,26 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orz: init at 1.6.2
-Date: Thu, 16 Mar 2023 16:41:53 +0000
-Message-ID: <221360.rc1139033790@nixpkgs.nixlore.dev>
-In-Reply-To: <221360.rc1139029156@nixpkgs.nixlore.dev>
-References: <221360@nixpkgs.nixlore.dev> <221360.rc1139029156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/test-driver: fix allow_reboot
+Date: Thu, 16 Mar 2023 16:42:23 +0000
+Message-ID: <221251.rc1139034622@nixpkgs.nixlore.dev>
+In-Reply-To: <221251.rc1138197930@nixpkgs.nixlore.dev>
+References: <221251@nixpkgs.nixlore.dev> <221251.rc1138197930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221360#discussion_r1139033790
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221251#discussion_r1139034622
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/orz/default.nix b/pkgs/tools/compression/orz/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    cbindgen -o $dev/include/orz.h
+> diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
+> @@ -946,6 +943,15 @@ def crash(self) -> None:
+>          self.send_monitor_command("quit")
+>          self.wait_for_shutdown()
+>  
+> +    def reboot(self) -> None:
+> +        """Press Ctrl+Alt+Delete in the guest.
 > +
-> +    mkdir -p $lib
-> +    mv $out/lib "$lib"
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "a high performance, general purpose data compressor written in rust";
+> +        Prepares the machine to be reconnected which is useful if the
+> +        machine was started with `allow_reboot = True`
 
-> Sorry about the nitpick.
-
-nah don't be sorry. thank you for pointing this out
+Ok, i just played around with it. We get a broken pipe exception in the `start()` method. That should be good enough for the beginning.
