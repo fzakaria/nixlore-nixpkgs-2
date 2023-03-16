@@ -1,30 +1,26 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-telegram: add missing dependency on setuptools
-Date: Thu, 16 Mar 2023 06:38:01 +0000
-Message-ID: <221434.patch.3c0547c938a3@nixpkgs.nixlore.dev>
-In-Reply-To: <221434@nixpkgs.nixlore.dev>
-References: <221434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos: public evalSystemConfiguration interface
+Date: Thu, 16 Mar 2023 06:38:46 +0000
+Message-ID: <221109.rc1138187278@nixpkgs.nixlore.dev>
+In-Reply-To: <221109.patch.5f4b6954ba09@nixpkgs.nixlore.dev>
+References: <221109@nixpkgs.nixlore.dev> <221109.patch.5f4b6954ba09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221434/commits/3c0547c938a34c05aa109406a8c1f3d13524ddf7
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221109#discussion_r1138187278
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mautrix-telegram/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+> @@ -482,7 +482,8 @@ in
+>                '';
+>                type = lib.mkOptionType {
+>                  name = "Toplevel NixOS config";
+> -                merge = loc: defs: (import "${toString config.nixpkgs}/nixos/lib/eval-config.nix" {
+> +                # TODO (during review): clarify whether `lib` be extended with nixos-lib - remove this comment
+> +                merge = loc: defs: ((import "${toString config.nixpkgs}/nixos/lib" {}).evalSystemConfiguration {
 
-diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
-index 47db76b3ca38..8c4c41567de2 100644
---- a/pkgs/servers/mautrix-telegram/default.nix
-+++ b/pkgs/servers/mautrix-telegram/default.nix
-@@ -45,6 +45,7 @@ python.pkgs.buildPythonPackage rec {
-     tulir-telethon
-     asyncpg
-     mako
-+    setuptools
-     # speedups
-     cryptg
-     aiodns
+Should it? we already have `extendModules` in the `args`.
+
+If it should, this is another PR, though.
