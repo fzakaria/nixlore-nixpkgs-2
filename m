@@ -1,54 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.ical: 4.2.9 -> 4.5.0
-Date: Thu, 16 Mar 2023 10:55:11 +0000
-Message-ID: <221470.patch.376c4eedc514@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "python3Packages.ical: drop a test failing since tzdata-2022g"
+Date: Thu, 16 Mar 2023 10:55:12 +0000
+Message-ID: <221470.patch.6618637a00fc@nixpkgs.nixlore.dev>
 In-Reply-To: <221470@nixpkgs.nixlore.dev>
 References: <221470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221470/commits/376c4eedc514d4982a118610ea2a10e0f6f18b02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221470/commits/6618637a00fc0b1fb90f9b22cfea14f5c58479c1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/allenporter/ical/releases/tag/4.5.0
+This reverts commit cea45d387a03c0448dcc69fd1847bb4a40c14730.
+The test was fixed upstream.
 ---
- pkgs/development/python-modules/ical/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ical/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/ical/default.nix b/pkgs/development/python-modules/ical/default.nix
-index 1c4d884ee0ee..5b4e869d336f 100644
+index 5b4e869d336f..790caac6caa9 100644
 --- a/pkgs/development/python-modules/ical/default.nix
 +++ b/pkgs/development/python-modules/ical/default.nix
-@@ -13,11 +13,12 @@
- , pytest-golden
- , pytestCheckHook
- , pythonOlder
-+, pyyaml
- }:
- 
- buildPythonPackage rec {
-   pname = "ical";
--  version = "4.2.9";
-+  version = "4.5.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.9";
-@@ -26,7 +27,7 @@ buildPythonPackage rec {
-     owner = "allenporter";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-p1cvs+xLin2WK2zyqQFd1vWKzt+LU2mpDSieOgA7Qf8=";
-+    hash = "sha256-ZLT9AwBl8Bp1ktz6UvyFemacDb5mCExJSSoN5aGxDJk=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -44,6 +45,7 @@ buildPythonPackage rec {
-     pytest-benchmark
-     pytest-golden
-     pytestCheckHook
-+    pyyaml
+@@ -48,9 +48,6 @@ buildPythonPackage rec {
+     pyyaml
    ];
  
-   # https://github.com/allenporter/ical/issues/136
+-  # https://github.com/allenporter/ical/issues/136
+-  disabledTests = [ "test_all_zoneinfo" ];
+-
+   pythonImportsCheck = [
+     "ical"
+   ];
