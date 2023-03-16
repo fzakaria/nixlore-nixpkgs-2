@@ -1,17 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiled: 1.9.2 -> 1.10.0
-Date: Thu, 16 Mar 2023 20:44:02 +0000
-Message-ID: <221522.r1344684179@nixpkgs.nixlore.dev>
-In-Reply-To: <221522@nixpkgs.nixlore.dev>
-References: <221522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] maintainers/scripts/instantiate-constitutents.sh: init
+Date: Thu, 16 Mar 2023 20:45:45 +0000
+Message-ID: <221540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221522#pullrequestreview-1344684179
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221540
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This commit adds a script which lets you "do what Hydra does" using only `nix`.  See the comment at the top of the file for sample usage.
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+This script relies on `make -j` to run large numbers of `nix-instantiate`s in parallel.  You'll need to tune the `-j` value appropriately for your machine's core/memory balance.  On my 32-core opteron machines I find that -j64 keeps all the cores busy, using about 18GB of memory (~250MB per `nix-instance`).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221540
+base-commit: a497c17e3187b73f40c8f0bbabd125bddd41d9cc
