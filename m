@@ -1,19 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocenaudio: 3.11.21 -> 3.11.22
-Date: Thu, 16 Mar 2023 20:13:01 +0000
-Message-ID: <221421.c1472674449@nixpkgs.nixlore.dev>
-In-Reply-To: <221421@nixpkgs.nixlore.dev>
-References: <221421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: use the right pkg-config in *-config
+Date: Thu, 16 Mar 2023 20:14:52 +0000
+Message-ID: <221467.merged.1678997692@nixpkgs.nixlore.dev>
+In-Reply-To: <221467@nixpkgs.nixlore.dev>
+References: <221467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221421#issuecomment-1472674449
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221467
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 221421` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ocenaudio
+Merged into master as 081e69ca4d164ba23c23789748b85b9ae8eb5dc2.
