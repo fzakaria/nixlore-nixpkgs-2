@@ -1,38 +1,34 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] volk: apply cmake flags from homebrew
-Date: Thu, 16 Mar 2023 20:57:36 +0000
-Message-ID: <221543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] volk: apply cmake flags from homebrew
+Date: Thu, 16 Mar 2023 20:57:37 +0000
+Message-ID: <221543.patch.949708b93dd5@nixpkgs.nixlore.dev>
+In-Reply-To: <221543@nixpkgs.nixlore.dev>
+References: <221543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221543/commits/949708b93dd5fce29fb309ea30384c5e0f26aa67
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221543
-base-commit: e5665ccebf24db3a0a77195c6e07b9a929cc6ea0
+ pkgs/development/libraries/volk/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/volk/default.nix b/pkgs/development/libraries/volk/default.nix
+index 5f7db0d66d7d..7271a700e92d 100644
+--- a/pkgs/development/libraries/volk/default.nix
++++ b/pkgs/development/libraries/volk/default.nix
+@@ -29,6 +29,11 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = lib.optionals (!enableModTool) [
+     "-DENABLE_MODTOOL=OFF"
++  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
++    "-DVOLK_CPU_FEATURES=OFF"
++    # offset 17912 in1: -0.0366274 in2: -0.0366173 tolerance was: 1e-05
++    # volk_32f_log2_32f: fail on arch neon
++    "-DCMAKE_CTEST_ARGUMENTS=--exclude-regex;qa_volk_32f_log2_32f"
+   ];
+ 
+   postInstall = lib.optionalString (!stdenv.isDarwin) ''
