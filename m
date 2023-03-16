@@ -1,15 +1,17 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "MrFreezeex" <MrFreezeex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.pkgs.debugpy
-Date: Thu, 16 Mar 2023 01:21:40 +0000
-Message-ID: <221359.c1471134503@nixpkgs.nixlore.dev>
-In-Reply-To: <221359@nixpkgs.nixlore.dev>
-References: <221359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protonmail-bridge: 3.0.18 -> 3.0.21
+Date: Thu, 16 Mar 2023 01:22:42 +0000
+Message-ID: <221297.c1471135170@nixpkgs.nixlore.dev>
+In-Reply-To: <221297@nixpkgs.nixlore.dev>
+References: <221297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221359#issuecomment-1471134503
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221297#issuecomment-1471135170
+X-GitHub-Login: MrFreezeex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yep, it was probably just a bad automatic bisect then, I'll try manually.
+> Why are there two changelog entries?
+
+Ah wait I just actually understood the question 🤦 there is one in notable change and one in breaking change, I might want to remove the one in breaking change now that the binary is no longer renamed though 🤔 🤷‍♂️
