@@ -1,47 +1,27 @@
-From: "Michael Livshin" <repo@cmm.kakpryg.net>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yt-dlp: add/propagate secretstorage
-Date: Thu, 16 Mar 2023 22:54:42 +0000
-Message-ID: <221555.patch.75e178d56aba@nixpkgs.nixlore.dev>
-In-Reply-To: <221555@nixpkgs.nixlore.dev>
-References: <221555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencv: misc CUDA-related updates and fixes; add enableLto
+Date: Thu, 16 Mar 2023 22:57:37 +0000
+Message-ID: <221370.rc1139436165@nixpkgs.nixlore.dev>
+In-Reply-To: <221370.patch.cd16931110f1@nixpkgs.nixlore.dev>
+References: <221370@nixpkgs.nixlore.dev> <221370.patch.cd16931110f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221555/commits/75e178d56abae3aeff2349e05a20701771f0667f
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221370#discussion_r1139436165
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `--cookies-from-browser` option requires it to work.
----
- pkgs/tools/misc/yt-dlp/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+> @@ -227,6 +229,33 @@ let
+> [...]
+> +  ] ++ lib.optionals enableCufft [
+> +    libcufft # cufft.h
+> +  ];
+> +
+> +  cuda-native-redist = symlinkJoin {
+> +    name = "cuda-native-redist-${cudaVersion}";
+> +    paths = with cudaPackages; [
+> +      cuda_cudart # cuda_runtime.h
 
-diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-index 77e5e9c3ed25..181858a828fb 100644
---- a/pkgs/tools/misc/yt-dlp/default.nix
-+++ b/pkgs/tools/misc/yt-dlp/default.nix
-@@ -9,6 +9,7 @@
- , pycryptodomex
- , websockets
- , mutagen
-+, secretstorage
- , atomicparsleySupport ? true
- , ffmpegSupport ? true
- , rtmpSupport ? true
-@@ -28,7 +29,14 @@ buildPythonPackage rec {
-     sha256 = "sha256-Jl1dqXp2wV19mkCIpnt4rNXc9vjP2CV8UvWB/5lv9RU=";
-   };
- 
--  propagatedBuildInputs = [ brotli certifi mutagen pycryptodomex websockets ];
-+  propagatedBuildInputs = [
-+    brotli
-+    certifi
-+    mutagen
-+    pycryptodomex
-+    secretstorage  # "optional", as in not in requirements.txt, needed for `--cookies-from-browser`
-+    websockets
-+  ];
- 
-   # Ensure these utilities are available in $PATH:
-   # - ffmpeg: post-processing & transcoding support
+~~Does anything break if we put `cuda_cudart` in `buildInputs` instead? As such, it's a shared library used at runtime~~ Oh, I see, all of the `-common` goes into `nativeBuildInputs` as well. And `opencv` won't discover them without `symlinkJoin`?
