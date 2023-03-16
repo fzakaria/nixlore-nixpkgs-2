@@ -1,17 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: fix overriding rust flags on musl
-Date: Thu, 16 Mar 2023 09:50:10 +0000
-Message-ID: <221413.c1471628464@nixpkgs.nixlore.dev>
-In-Reply-To: <221413@nixpkgs.nixlore.dev>
-References: <221413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.36.2 -> 1.38.1
+Date: Thu, 16 Mar 2023 09:53:54 +0000
+Message-ID: <221279.c1471634413@nixpkgs.nixlore.dev>
+In-Reply-To: <221279@nixpkgs.nixlore.dev>
+References: <221279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221413#issuecomment-1471628464
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221279#issuecomment-1471634413
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the future we might want to consider creating a proper wrapper for rustc, since this would avoid building two different rustcs to produce dynamically vs statically linked binaries in pkgsCross.musl64 vs pkgsStatic.
+> No 1.37 because odd version numbers are unstable builds for tailscale. Nixpkgs should only expect to see even-numbered versions.
 
-Also see https://github.com/NixOS/nixpkgs/pull/211254 https://github.com/NixOS/nixpkgs/pull/176694 related to reducing the number of different rustc variants we have
+TIL, thanks
+
+I'm surprised I've not noticed that so far
