@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] Merge pull request #220102 from r-ryantm/auto-update/libmbim
-Date: Thu, 16 Mar 2023 10:29:40 +0000
-Message-ID: <221461.patch.cd33d53e601e@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] Merge staging-next into staging
+Date: Thu, 16 Mar 2023 10:29:41 +0000
+Message-ID: <221461.patch.8858e06dc60b@nixpkgs.nixlore.dev>
 In-Reply-To: <221461@nixpkgs.nixlore.dev>
 References: <221461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221461/commits/cd33d53e601efa5e61b89ee79085cdab6fbe12a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221461/commits/8858e06dc60bf25b2cfc67b9fac34f4563d9fbef
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit cd33d53e601efa5e61b89ee79085cdab6fbe12a4 is a merge and has no patch of its own.]
+[nixlore: commit 8858e06dc60bf25b2cfc67b9fac34f4563d9fbef is a merge and has no patch of its own.]
