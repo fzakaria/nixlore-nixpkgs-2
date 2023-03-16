@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.wagtail: init at 4.2
-Date: Thu, 16 Mar 2023 12:29:43 +0000
-Message-ID: <218587.rc1138579386@nixpkgs.nixlore.dev>
-In-Reply-To: <218587.patch.b6629ca28623@nixpkgs.nixlore.dev>
-References: <218587@nixpkgs.nixlore.dev> <218587.patch.b6629ca28623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] configuration.nix: suggest a command line program
+Date: Thu, 16 Mar 2023 12:43:26 +0000
+Message-ID: <218830.c1471888613@nixpkgs.nixlore.dev>
+In-Reply-To: <218830@nixpkgs.nixlore.dev>
+References: <218830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218587#discussion_r1138579386
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218830#issuecomment-1471888613
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wagtail/default.nix b/pkgs/development/python-modules/wagtail/default.nix
-> @@ -0,0 +1,66 @@
-> +{ anyascii
-> +, beautifulsoup4
-> +, buildPythonPackage
-> +, callPackage
-> +, django
-> +, django-filter
-> +, django_modelcluster
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-, django-modelcluster
-```
+https://discourse.nixos.org/t/tweag-nix-dev-update-45/26397/1
