@@ -1,42 +1,35 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] invidious: unstable-2023-03-07 -> unstable-2023-03-15
-Date: Thu, 16 Mar 2023 08:24:02 +0000
-Message-ID: <221444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] invidious: unstable-2023-03-07 -> unstable-2023-03-15
+Date: Thu, 16 Mar 2023 08:24:03 +0000
+Message-ID: <221444.patch.e87b2f38d050@nixpkgs.nixlore.dev>
+In-Reply-To: <221444@nixpkgs.nixlore.dev>
+References: <221444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221444/commits/e87b2f38d0506f774b97e24f34e1a74d097b5428
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to the latest nightly version of invidious.
-
-cc @sbruder @infinisil
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221444
-base-commit: bf209075b7584ef4fe74db23a86f719555d31d49
+ pkgs/servers/invidious/versions.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/invidious/versions.json b/pkgs/servers/invidious/versions.json
+index 925fcf3eff7e..dd17db29c0c5 100644
+--- a/pkgs/servers/invidious/versions.json
++++ b/pkgs/servers/invidious/versions.json
+@@ -4,9 +4,9 @@
+     "sha256": "sha256-EU6T9yQCdOLx98Io8o01rEsgxDFF/Xoy42LgPopD2/A="
+   },
+   "invidious": {
+-    "rev": "d79d6f38b20376f27b3472e7f359f286b54760a1",
+-    "sha256": "sha256-bek+tUAT99WikwVTKAC9sJxTauD9NoebWujWHO006a8=",
+-    "version": "unstable-2023-03-07"
++    "rev": "26ea676b8d0d617b8fd0b2655e41e01fcb6e3447",
++    "sha256": "sha256-81V8XMbxV05wMCTDh0SGcZPdBmJj1oJYobpaOyDBmME=",
++    "version": "unstable-2023-03-15"
+   },
+   "lsquic": {
+     "sha256": "sha256-hG8cUvhbCNeMOsKkaJlgGpzUrIx47E/WhmPIdI5F3qM=",
