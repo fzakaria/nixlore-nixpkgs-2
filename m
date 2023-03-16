@@ -1,15 +1,27 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: colima
-Date: Thu, 16 Mar 2023 07:34:15 +0000
-Message-ID: <221378.c1471450717@nixpkgs.nixlore.dev>
-In-Reply-To: <221378@nixpkgs.nixlore.dev>
-References: <221378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_sunlight: init at 6.1.21
+Date: Thu, 16 Mar 2023 07:39:28 +0000
+Message-ID: <221129.rc1138236895@nixpkgs.nixlore.dev>
+In-Reply-To: <221129.rc1137395465@nixpkgs.nixlore.dev>
+References: <221129@nixpkgs.nixlore.dev> <221129.rc1137395465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221378#issuecomment-1471450717
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221129#discussion_r1138236895
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@devusb Thanks for reporting. The `Test_extractZones` seems to be flaky.  I opened a pr to disable it so that the hydra build should succeed again.
+> diff --git a/pkgs/os-specific/linux/kernel/sunlight-kernels.nix b/pkgs/os-specific/linux/kernel/sunlight-kernels.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +      # Preemptive Full Tickless Kernel at 833Hz
+> +      LATENCYTOP = yes;
+> +
+> +      PREEMPT = lib.mkOverride 60 yes;
+> +      PREEMPT_VOLUNTARY = lib.mkForce no;
+> +      PREEMPT_NONE = lib.mkForce no;
+> +
+> +      HZ = freeform "833";
+
+Ideally explain such changes in a comment right in the code.
