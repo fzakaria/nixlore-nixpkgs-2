@@ -1,36 +1,40 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_08/10]_terraform-providers.tencentcloud:_1.79.15_?= =?utf-8?q?=E2=86=92_1.79.16?=
-Date: Thu, 16 Mar 2023 03:31:14 +0000
-Message-ID: <221425.patch.9baeaaca4dc8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_09/10]_terraform-providers.vault:_3.13.0_=E2=86=92_3.14.?= =?utf-8?q?0?=
+Date: Thu, 16 Mar 2023 03:31:15 +0000
+Message-ID: <221425.patch.e0c99b7a7c2a@nixpkgs.nixlore.dev>
 In-Reply-To: <221425@nixpkgs.nixlore.dev>
 References: <221425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221425/commits/9baeaaca4dc830c949e51c4c04e3476dff9e7fa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221425/commits/e0c99b7a7c2a6037b83afc37c7a7613892f7ecb3
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 48860298285f..df2efb60b51b 100644
+index df2efb60b51b..2fdd3a789ff7 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1099,11 +1099,11 @@
-     "vendorHash": "sha256-GkmUKSnqkabwGCl22/90529BWb0oJaIJHYHlS/h3KNY="
+@@ -1181,14 +1181,14 @@
+     "vendorHash": "sha256-yTcroKTdYv0O8cX80A451I1vjYclVjA8P69fsb0wY/U="
    },
-   "tencentcloud": {
--    "hash": "sha256-iQHueKyp1bYj5/hRDmUFENSc5V7Q3+eq3mmYGIvPOG8=",
-+    "hash": "sha256-M1ymjlqA/rynuoGI9v1oO4+vaAWopvFezdPANn4oWNY=",
-     "homepage": "https://registry.terraform.io/providers/tencentcloudstack/tencentcloud",
-     "owner": "tencentcloudstack",
-     "repo": "terraform-provider-tencentcloud",
--    "rev": "v1.79.15",
-+    "rev": "v1.79.16",
+   "vault": {
+-    "hash": "sha256-cYSw5aN7TvVMUY+YnyyosB4HjiosXYB7kDiNDQ258Eg=",
++    "hash": "sha256-HI+/vGQPwQWnTYyYZa5a7N1esWf2EQL2lziuZMv8DNE=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/vault",
+     "owner": "hashicorp",
+     "proxyVendor": true,
+     "repo": "terraform-provider-vault",
+-    "rev": "v3.13.0",
++    "rev": "v3.14.0",
      "spdx": "MPL-2.0",
-     "vendorHash": null
+-    "vendorHash": "sha256-EOBNoEW9GI21IgXSiEN93B3skxfCrBkNwLxGXaso1oE="
++    "vendorHash": "sha256-Ox8Onq44NdE/KMrmzbOpKetJKww9T2PvEliLbWU/bLU="
    },
+   "vcd": {
+     "hash": "sha256-EG4WSnUZr/QfUT1qqOBOGze5Ztxp0HSB9Q1YYgLXQqk=",
