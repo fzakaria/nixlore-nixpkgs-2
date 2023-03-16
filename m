@@ -1,42 +1,106 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mindustry-wayland: set SDL environment variables
-Date: Thu, 16 Mar 2023 00:21:18 +0000
-Message-ID: <221396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mindustry-wayland: set SDL environment variables
+Date: Thu, 16 Mar 2023 00:21:19 +0000
+Message-ID: <221396.patch.729d2eea291e@nixpkgs.nixlore.dev>
+In-Reply-To: <221396@nixpkgs.nixlore.dev>
+References: <221396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221396/commits/729d2eea291e74fab6e50d3ae95d4396f7784e28
 X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`SDL_VIDEODRIVER=wayland` seems to be a requirement for GLEW to initialize when using glew-egl.
+`SDL_VIDEODRIVER=wayland` seems to be a requirement for GLEW to
+initialize when using glew-egl.
 
-`SDL_VIDEO_WAYLAND_WMCLASS` associates the application with the .desktop file (in GNOME Shell, at least, if not other Wayland desktops).
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`SDL_VIDEO_WAYLAND_WMCLASS` associates the application with the .desktop
+file (in GNOME Shell, at least, if not other Wayland desktops).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221396
-base-commit: 63a73a2e802a723be2919cbaade1644dc8d1c338
+ pkgs/games/mindustry/default.nix | 16 ++++++++++++----
+ pkgs/top-level/all-packages.nix  |  2 +-
+ 2 files changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
+index 45991d7c5518..5a76f755a9b3 100644
+--- a/pkgs/games/mindustry/default.nix
++++ b/pkgs/games/mindustry/default.nix
+@@ -15,6 +15,7 @@
+ , alsa-lib
+ , alsa-plugins
+ , glew
++, glew-egl
+ 
+ # for soloud
+ , libpulseaudio ? null
+@@ -30,6 +31,8 @@
+ , makeBuildVersion ? (v: v)
+ , enableClient ? true
+ , enableServer ? true
++
++, enableWayland ? false
+ }:
+ 
+ let
+@@ -37,6 +40,8 @@ let
+   version = "142";
+   buildVersion = makeBuildVersion version;
+ 
++  selectedGlew = if enableWayland then glew-egl else glew;
++
+   Mindustry = fetchFromGitHub {
+     owner = "Anuken";
+     repo = "Mindustry";
+@@ -139,7 +144,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = lib.optionals enableClient [
+     SDL2
+-    glew
++    selectedGlew
+     alsa-lib
+   ];
+   nativeBuildInputs = [
+@@ -171,7 +176,7 @@ stdenv.mkDerivation rec {
+     pushd ../Arc
+     gradle --offline --no-daemon jnigenBuild -Pbuildversion=${buildVersion}
+     gradle --offline --no-daemon jnigenJarNativesDesktop -Pbuildversion=${buildVersion}
+-    glewlib=${lib.getLib glew}/lib/libGLEW.so
++    glewlib=${lib.getLib selectedGlew}/lib/libGLEW.so
+     sdllib=${lib.getLib SDL2}/lib/libSDL2.so
+     patchelf backends/backend-sdl/libs/linux64/libsdl-arc*.so \
+       --add-needed $glewlib \
+@@ -194,7 +199,10 @@ stdenv.mkDerivation rec {
+     makeWrapper ${jdk}/bin/java $out/bin/mindustry \
+       --add-flags "-jar $out/share/mindustry.jar" \
+       --suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath [libpulseaudio alsa-lib libjack2]} \
+-      --set ALSA_PLUGIN_DIR ${alsa-plugins}/lib/alsa-lib/
++      --set ALSA_PLUGIN_DIR ${alsa-plugins}/lib/alsa-lib/'' + optionalString enableWayland '' \
++      --set SDL_VIDEODRIVER wayland \
++      --set SDL_VIDEO_WAYLAND_WMCLASS Mindustry
++    '' + ''
+ 
+     # Retain runtime depends to prevent them from being cleaned up.
+     # Since a jar is a compressed archive, nix can't figure out that the dependency is actually in there,
+@@ -202,7 +210,7 @@ stdenv.mkDerivation rec {
+     # This can cause issues.
+     # See https://github.com/NixOS/nixpkgs/issues/109798.
+     echo "# Retained runtime dependencies: " >> $out/bin/mindustry
+-    for dep in ${SDL2.out} ${alsa-lib.out} ${glew.out}; do
++    for dep in ${SDL2.out} ${alsa-lib.out} ${selectedGlew.out}; do
+       echo "# $dep" >> $out/bin/mindustry
+     done
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1ce71032d5e7..dcdd3d8bd54e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35754,7 +35754,7 @@ with pkgs;
+ 
+   mindustry = callPackage ../games/mindustry { };
+   mindustry-wayland = callPackage ../games/mindustry {
+-    glew = glew-egl;
++    enableWayland = true;
+   };
+ 
+   mindustry-server = callPackage ../games/mindustry {
