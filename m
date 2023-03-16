@@ -1,22 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "shnarazk" <shnarazk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python3Packages.chia-rs: 0.2.0 -> 0.2.2"
-Date: Thu, 16 Mar 2023 23:35:38 +0000
-Message-ID: <221544.c1472897541@nixpkgs.nixlore.dev>
-In-Reply-To: <221544@nixpkgs.nixlore.dev>
-References: <221544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbqn: 2022-11-27 -> 2023-02-01
+Date: Thu, 16 Mar 2023 23:36:35 +0000
+Message-ID: <221531.r1344987716@nixpkgs.nixlore.dev>
+In-Reply-To: <221531@nixpkgs.nixlore.dev>
+References: <221531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221544#issuecomment-1472897541
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221531#pullrequestreview-1344987716
+X-GitHub-Login: shnarazk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 221544` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+It is a shame that it doesn't support singeli.
 
-- chia
-- chia-dev-tools
-- python310Packages.chia-rs
-- python311Packages.chia-rs
+Reviewed-by: shnarazk <shnarazk@users.noreply.github.com>
