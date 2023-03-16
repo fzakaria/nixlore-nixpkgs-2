@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dduper: Updated btrfs patch
-Date: Thu, 16 Mar 2023 13:21:07 +0000
-Message-ID: <220698.merged.1678972867@nixpkgs.nixlore.dev>
-In-Reply-To: <220698@nixpkgs.nixlore.dev>
-References: <220698@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dduper (fast deduplication for btrfs // 22.11 channel)
+Date: Thu, 16 Mar 2023 13:35:31 +0000
+Message-ID: <220681.closed.1678973731@nixpkgs.nixlore.dev>
+In-Reply-To: <220681@nixpkgs.nixlore.dev>
+References: <220681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220698
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220681
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as cd34d6ed7ba7d5c4e44b04a53dc97edb52f2766c.
+Closed.
