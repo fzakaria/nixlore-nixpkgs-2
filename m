@@ -1,17 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.pkgs.debugpy
-Date: Thu, 16 Mar 2023 01:10:07 +0000
-Message-ID: <221359.c1471121739@nixpkgs.nixlore.dev>
-In-Reply-To: <221359@nixpkgs.nixlore.dev>
-References: <221359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbuffer: 20220418 -> 20230301
+Date: Thu, 16 Mar 2023 01:15:28 +0000
+Message-ID: <221368.c1471125481@nixpkgs.nixlore.dev>
+In-Reply-To: <221368@nixpkgs.nixlore.dev>
+References: <221368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221359#issuecomment-1471121739
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221368#issuecomment-1471125481
+X-GitHub-Login: GabrielDougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> tracked it down to the [etils 0.9.0 -> 1.0.0 update](https://github.com/NixOS/nixpkgs/pull/218614/commits/a029159e51322101647bb56fb6c53227235fdc13)
+The checkPhase for this is taking forever. It's stuck here 
+> building mbuffer-20230301 (checkPhase): ./mbuffer -i test.tar -p10 | ./mbuffer -q -P 90 | openssl md5 > test0.md5
 
-debugpy doesn't depend on etils
+![image](https://user-images.githubusercontent.com/10541219/225484447-296f5a65-bf8b-4010-af5d-a7c590c3ced8.png)
