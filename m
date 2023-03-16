@@ -1,27 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_tile: Update and use cmake to build mod_tile.so and renderd
-Date: Thu, 16 Mar 2023 06:42:10 +0000
-Message-ID: <221357.rc1138189496@nixpkgs.nixlore.dev>
-In-Reply-To: <221357.rc1137801306@nixpkgs.nixlore.dev>
-References: <221357@nixpkgs.nixlore.dev> <221357.rc1137801306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2023.2.4 -> 2023.3.0
+Date: Thu, 16 Mar 2023 06:42:29 +0000
+Message-ID: <221382.merged.1678948949@nixpkgs.nixlore.dev>
+In-Reply-To: <221382@nixpkgs.nixlore.dev>
+References: <221382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221357#discussion_r1138189496
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221382
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/apache-modules/mod_tile/default.nix b/pkgs/servers/http/apache-modules/mod_tile/default.nix
-> @@ -1,77 +1,66 @@
-> [...]
-> -    mv $out${apacheHttpd}/* $out
-> -    rm -rf $out/nix
-> +  # the install script wants to install mod_tile.so into apache's modules dir
-> +  postPatch = ''
-> +    sed -i "s|\''${HTTPD_MODULES_DIR}|$out/modules|" CMakeLists.txt
->    '';
->  
-> +  NIX_CFLAGS_COMPILE = "-I${glib}/include/glib-2.0 -I${glib.out}/lib/glib-2.0/include";
-
-The problem is that glib has a few header files that are in its `out` output and not `dev` output. So cmake *does* detect glib in the configure phase, but then the headers from the `out` output are missing.
+Merged into master as 9a7e3e211bd377a911a7933e53e4aca75cd7df99.
