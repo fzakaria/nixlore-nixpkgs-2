@@ -1,17 +1,22 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3status-rust: 0.22.0 -> 0.30.4
-Date: Thu, 16 Mar 2023 15:31:23 +0000
-Message-ID: <217546.c1472204780@nixpkgs.nixlore.dev>
-In-Reply-To: <217546@nixpkgs.nixlore.dev>
-References: <217546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] `__cleanAttrs`: Clean packages that don't expose all internals
+Date: Thu, 16 Mar 2023 22:34:43 +0000
+Message-ID: <217243.c1472852405@nixpkgs.nixlore.dev>
+In-Reply-To: <217243@nixpkgs.nixlore.dev>
+References: <217243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217546#issuecomment-1472204780
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243#issuecomment-1472852405
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you for informing me, and you are absolutely correct, @PedroHLC! Do you suggest that I create a fresh pull request to add an entry to the release notes?
+> I think we can just make `__cleanAttrs = true` warn for one release
 
-Don't worry, it's already been done and merged in #221389. It wasn't much trouble. :heart_eyes_cat:
+Then every package that wants to opt in would have to do it in the first release. I don't think that's a good approach, and the cost of `"warn"` is low enough.
+
+I'd like to avoid blowing up the scope and merge this soon. It adds the mechanism, but avoids changing the policy, so that we can
+ - start applying the solution on a small scale
+ - start solving the engineering problem
+ - gain data and experience to inform policy decisions
