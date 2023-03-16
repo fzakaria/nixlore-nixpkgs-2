@@ -1,16 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmpi: 4.1.4 -> 4.1.5
-Date: Thu, 16 Mar 2023 12:13:09 +0000
-Message-ID: <221483.c1471843982@nixpkgs.nixlore.dev>
-In-Reply-To: <221483@nixpkgs.nixlore.dev>
-References: <221483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libreoffice-fresh: 7.4.2.3 -> 7.5.2.2
+Date: Thu, 16 Mar 2023 12:16:57 +0000
+Message-ID: <221192.c1471852946@nixpkgs.nixlore.dev>
+In-Reply-To: <221192@nixpkgs.nixlore.dev>
+References: <221192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221483#issuecomment-1471843982
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221192#issuecomment-1471852946
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test slurm
-@GrahamcOfBorg build python3Packages.mpi4py
+Had a small typo, here's another attempt.
