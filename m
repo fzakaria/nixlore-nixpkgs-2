@@ -1,39 +1,53 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qMasterPassword: back to qt5, qtstyleplugins missing in qt6
-Date: Thu, 16 Mar 2023 10:57:19 +0000
-Message-ID: <221472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qMasterPassword: back to qt5, qtstyleplugins missing in qt6
+Date: Thu, 16 Mar 2023 10:57:20 +0000
+Message-ID: <221472.patch.4e2b7d7a929f@nixpkgs.nixlore.dev>
+In-Reply-To: <221472@nixpkgs.nixlore.dev>
+References: <221472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221472/commits/4e2b7d7a929ffa4a63328a71853dabd99ed403ca
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Partially revert 92cfa0563ec121ca180c7ec9c5c9ab9d564cab15 and go back to qt5, `qtstyleplugins` are not available in qt6, this breaks custom styles
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221472
-base-commit: 16d20e5824f5642ed86fa3af06a728c0b0a5ed2d
+ pkgs/applications/misc/qMasterPassword/default.nix | 3 +--
+ pkgs/top-level/all-packages.nix                    | 2 +-
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/qMasterPassword/default.nix b/pkgs/applications/misc/qMasterPassword/default.nix
+index 2cdc3bdd9f3a..8ac8ae5f4f55 100644
+--- a/pkgs/applications/misc/qMasterPassword/default.nix
++++ b/pkgs/applications/misc/qMasterPassword/default.nix
+@@ -6,7 +6,6 @@
+ , qmake
+ , qtbase
+ , qttools
+-, qtwayland
+ , openssl
+ , libscrypt
+ , wrapQtAppsHook
+@@ -23,7 +22,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-VQ1ZkXaZ5sUbtWa/GreTr5uXvnZ2Go6owJ2ZBK25zns=";
+   };
+ 
+-  buildInputs = [ qtbase qtwayland libX11 libXtst openssl libscrypt ];
++  buildInputs = [ qtbase libX11 libXtst openssl libscrypt ];
+   nativeBuildInputs = [ qmake qttools wrapQtAppsHook ];
+ 
+   # Upstream install is mostly defunct. It hardcodes target.path and doesn't
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 89a75938c830..ab3a7f000e5d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37108,7 +37108,7 @@ with pkgs;
+     gtk2 = gtk2-x11;
+   };
+ 
+-  qMasterPassword = qt6Packages.callPackage ../applications/misc/qMasterPassword { };
++  qMasterPassword = libsForQt5.callPackage ../applications/misc/qMasterPassword { };
+ 
+   qtrvsim = libsForQt5.callPackage ../applications/science/computer-architecture/qtrvsim { };
+ 
