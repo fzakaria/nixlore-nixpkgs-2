@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libreoffice-fresh: 7.4.2.3 -> 7.5.2.2
-Date: Thu, 16 Mar 2023 12:16:57 +0000
-Message-ID: <221192.c1471852946@nixpkgs.nixlore.dev>
-In-Reply-To: <221192@nixpkgs.nixlore.dev>
-References: <221192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcl-8_5, tk-8_5: 8.5.18 -> 8.5.19
+Date: Thu, 16 Mar 2023 12:18:27 +0000
+Message-ID: <221140.merged.1678969107@nixpkgs.nixlore.dev>
+In-Reply-To: <221140@nixpkgs.nixlore.dev>
+References: <221140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221192#issuecomment-1471852946
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221140
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had a small typo, here's another attempt.
+Merged into master as 8ff7b38fdffceda6798f671f611c2095dd2d5aca.
