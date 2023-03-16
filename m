@@ -1,35 +1,34 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python310Packages.blosc2: remove pytest from runtime-requirements.txt
-Date: Thu, 16 Mar 2023 06:19:13 +0000
-Message-ID: <221432.patch.f6b69b23c91f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python310Packages.scooby: fix build
+Date: Thu, 16 Mar 2023 06:19:14 +0000
+Message-ID: <221432.patch.1c1e0891cc5d@nixpkgs.nixlore.dev>
 In-Reply-To: <221432@nixpkgs.nixlore.dev>
 References: <221432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221432/commits/f6b69b23c91ffc05b8a69162a4f68e9625ecca6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221432/commits/1c1e0891cc5d7a013370f9480a8e99ed501f82f1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Transitive dependencies should not require pytest.
 ---
- pkgs/development/python-modules/blosc2/default.nix | 5 +++++
+ pkgs/development/python-modules/scooby/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/blosc2/default.nix b/pkgs/development/python-modules/blosc2/default.nix
-index 027dd0ca8e19..87f23b04dcf0 100644
---- a/pkgs/development/python-modules/blosc2/default.nix
-+++ b/pkgs/development/python-modules/blosc2/default.nix
-@@ -35,6 +35,11 @@ buildPythonPackage rec {
-     hash = "sha256-nbPMLkTye0/Q05ubE35LssN677sUIQErPTxjAtSuGgI=";
+diff --git a/pkgs/development/python-modules/scooby/default.nix b/pkgs/development/python-modules/scooby/default.nix
+index 0bd037a74fc7..ba9049e3ac7a 100644
+--- a/pkgs/development/python-modules/scooby/default.nix
++++ b/pkgs/development/python-modules/scooby/default.nix
+@@ -25,6 +25,11 @@ buildPythonPackage rec {
+     hash = "sha256-wKbCIA6Xp+VYhcQ5ZpHo5usB+ksnMAJyv5naBvl4Cxo=";
    };
  
 +  postPatch = ''
-+    substituteInPlace requirements-runtime.txt \
-+      --replace "pytest" ""
++    substituteInPlace setup.py \
++      --replace "python_requires='>=3.7.*'" "python_requires='>=3.7'"
 +  '';
 +
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
    nativeBuildInputs = [
-     cmake
-     cython
