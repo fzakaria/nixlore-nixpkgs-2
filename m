@@ -1,17 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_why3:_1.5.1_=E2=86=92_1.6.0;_ocamlPackages.lamb?= =?utf-8?q?dapi:_2.2.1_=E2=86=92_2.3.1?=
-Date: Thu, 16 Mar 2023 07:01:22 +0000
-Message-ID: <220986.r1343024254@nixpkgs.nixlore.dev>
-In-Reply-To: <220986@nixpkgs.nixlore.dev>
-References: <220986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rz-ghidra, jsdec: init at 0.6.0; rizin-sigdb: init at unstable-2023-02-13
+Date: Thu, 16 Mar 2023 08:31:52 +0000
+Message-ID: <220885.rc1138289693@nixpkgs.nixlore.dev>
+In-Reply-To: <220885@nixpkgs.nixlore.dev>
+References: <220885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220986#pullrequestreview-1343024254
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220885#discussion_r1138289693
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2587,6 +2587,13 @@
+>      githubId = 46527539;
+>      name = "ChaosAttractor";
+>    };
+> +  chayleaf = {
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+When updating this file to solve the merge conflict notice that we also now have a ci check to ensure the file is kept alphabetical sorted.
