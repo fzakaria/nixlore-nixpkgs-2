@@ -1,90 +1,39 @@
-From: "Pavel Anpin" <pavel@anpin.fyi>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pbm: init at 1.2.2
-Date: Thu, 16 Mar 2023 06:57:26 +0000
-Message-ID: <221436.patch.a0d2f2874afd@nixpkgs.nixlore.dev>
-In-Reply-To: <221436@nixpkgs.nixlore.dev>
-References: <221436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fable: init at 4.0.0-theta-018
+Date: Thu, 16 Mar 2023 07:01:13 +0000
+Message-ID: <221437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221436/commits/a0d2f2874afda7eac30124fdd23754c759a21562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221437
 X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/pbm/default.nix | 53 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/tools/admin/pbm/default.nix
+###### Description of changes
+[Fable](https://github.com/fable-compiler/fable) is an F# to JavaScript/Dart/Rust/PHP/Python compiler which comes in a form of `dotnet-tool`. Related to https://github.com/NixOS/nixpkgs/pull/206407 and https://github.com/NixOS/nixpkgs/issues/216285
 
-diff --git a/pkgs/tools/admin/pbm/default.nix b/pkgs/tools/admin/pbm/default.nix
-new file mode 100644
-index 000000000000..183d5e6de03d
---- /dev/null
-+++ b/pkgs/tools/admin/pbm/default.nix
-@@ -0,0 +1,53 @@
-+# copied from fsautocomplete until https://github.com/NixOS/nixpkgs/issues/216285 is resolved
-+{ buildDotnetModule, mkNugetDeps, emptyFile, lib, dotnet-sdk }:
-+let
-+  fsautocomplete = buildDotnetModule rec {
-+    pname = "pbm";
-+    version = "1.2.2";
-+    inherit dotnet-sdk;
-+    nugetDeps = mkNugetDeps {
-+      name = pname;
-+      nugetDeps = { fetchNuGet }: [
-+        (fetchNuGet { inherit pname version; sha256 = "sha256-DkbaUYnt6aJEFKp3wWceWxq87fzswjdMQvECCWiq+FU="; })
-+      ];
-+    };
-+    dontUnpack = true;
-+    dontInstall = true;
-+    useSdkAsRuntime = true;
-+    configurePhase = ''
-+      # Generate a NuGet.config file to make sure everything,
-+      # including things like <Sdk /> dependencies, is restored from the proper source
-+      cat <<EOF > "./NuGet.config"
-+      <?xml version="1.0" encoding="utf-8"?>
-+      <configuration>
-+        <packageSources>
-+          <clear />
-+          <add key="nugetSource" value="${fsautocomplete.passthru.nuget-source}/lib" />
-+        </packageSources>
-+      </configuration>
-+      EOF
-+    '';
-+
-+    executables = ".dotnet/tools/${pname}";
-+    buildPhase = ''
-+      #set env variable to install tool where fixupHook will be able to find it
-+      export DOTNET_CLI_HOME=$out/lib/${pname}
-+      dotnet tool install --configfile ./NuGet.config --global ${pname}
-+
-+      cd $out
-+      #removing text files that contains nix store paths to temp nuget sources we made
-+      find . -name 'project.assets.json' -delete
-+      find . -name '.nupkg.metadata' -delete
-+    '';
-+
-+    meta = with lib; {
-+      description = "CLI for managing Akka.NET applications and Akka.NET Clusters.";
-+      homepage = "https://cmd.petabridge.com/index.html";
-+      changelog = "https://cmd.petabridge.com/articles/RELEASE_NOTES.html";
-+      license = licenses.unfree;
-+      platforms = platforms.linux;
-+      maintainers = with maintainers; [ anpin ];
-+    };
-+  };
-+in
-+fsautocomplete
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5aedc5ae29a1..ceaf5d60f4cb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -40705,4 +40705,6 @@ with pkgs;
-   isolate = callPackage ../tools/security/isolate { };
- 
-   reindeer = callPackage ../development/tools/reindeer { };
-+
-+  pbm = callPackage ../tools/admin/pbm { };
- }
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221437
+base-commit: b37538b1c8a57bd555e8219f8a4f3d96daa530ae
