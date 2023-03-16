@@ -1,30 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.bond-async: add changelog to meta
-Date: Thu, 16 Mar 2023 10:55:46 +0000
-Message-ID: <221471.patch.56ada447f092@nixpkgs.nixlore.dev>
-In-Reply-To: <221471@nixpkgs.nixlore.dev>
-References: <221471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.xknx: 2.6.0 -> 2.7.0
+Date: Thu, 16 Mar 2023 10:56:24 +0000
+Message-ID: <221468.c1471729358@nixpkgs.nixlore.dev>
+In-Reply-To: <221468@nixpkgs.nixlore.dev>
+References: <221468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221471/commits/56ada447f0929495226340cfa251957eb2181ffe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221468#issuecomment-1471729358
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bond-async/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 221468` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/bond-async/default.nix b/pkgs/development/python-modules/bond-async/default.nix
-index 6dbc989b3de2..4b541c5b7173 100644
---- a/pkgs/development/python-modules/bond-async/default.nix
-+++ b/pkgs/development/python-modules/bond-async/default.nix
-@@ -40,6 +40,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Asynchronous Python wrapper library over Bond Local API";
-     homepage = "https://github.com/bondhome/bond-async";
-+    changelog = "https://github.com/bondhome/bond-async/releases/tag/v${version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
+  3 packages built:
+
+- home-assistant-component-tests.knx
+- python310Packages.xknx
+- python311Packages.xknx
