@@ -1,15 +1,39 @@
-From: "madonius" <madonius@users.noreply.github.com>
+From: "sjdwhiting" <sjdwhiting@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] burpsuite-pro: init at 2022.3.4
-Date: Thu, 02 Mar 2023 22:05:37 +0000
-Message-ID: <168414.c1452613600@nixpkgs.nixlore.dev>
-In-Reply-To: <168414@nixpkgs.nixlore.dev>
-References: <168414@nixpkgs.nixlore.dev>
+Subject: Re: filebeat: missing modules
+Date: Thu, 16 Mar 2023 21:10:43 +0000
+Message-ID: <168067.c1472745167@nixpkgs.nixlore.dev>
+In-Reply-To: <168067@nixpkgs.nixlore.dev>
+References: <168067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168414#issuecomment-1452613600
-X-GitHub-Login: madonius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168067#issuecomment-1472745167
+X-GitHub-Login: sjdwhiting
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes certainly though I ain't a nixos expert myself ^^
+@bbenno, did you ever get this working? I'm running into the same issue. 
+
+`ERROR        [modules]        fileset/modules.go:142        Not loading modules. Module directory not found: /nix/store/nngfglk033yqxfmcxscbhcs46j24xhhn-filebeat-7.17.4/bin/module`
+
+### Configuration.nix
+``` 
+      modules = {
+         auditd = {
+           log = {
+             enabled = true;
+             var.path  = [ "/var/log/audit/audit.log*" ];
+           };
+         };
+         nginx = {
+           access = {
+             enabled = true;
+             var.paths = [ "/path/to/log/nginx/access.log*" ];
+           };
+           error = {
+             enabled = true;
+             var.paths = [ "/path/to/log/nginx/error.log*" ];
+           };
+         };
+       };
+```
