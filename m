@@ -1,42 +1,24 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-generate-config suggests invalid Nix
-Date: Thu, 16 Mar 2023 16:26:50 +0000
-Message-ID: <221510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.libtmux: fix disabledTestPaths in darwin
+Date: Thu, 16 Mar 2023 16:26:59 +0000
+Message-ID: <221506.rc1139008060@nixpkgs.nixlore.dev>
+In-Reply-To: <221506.patch.f82c2fb2da5f@nixpkgs.nixlore.dev>
+References: <221506@nixpkgs.nixlore.dev> <221506.patch.f82c2fb2da5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221510
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221506#discussion_r1139008060
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`nixos-generate-config` generates the following commented out invalid syntax:
+> diff --git a/pkgs/development/python-modules/libtmux/default.nix b/pkgs/development/python-modules/libtmux/default.nix
+> @@ -46,7 +46,8 @@ buildPythonPackage rec {
+>    ];
+
+```suggestion
+  ] ++ lib.optionals stdenv.isDarwin [
+    # tests/test_pane.py:113: AssertionError
+    "test_capture_pane_start"
+  ];
 ```
-  # Configure keymap in X11
-  # services.xserver.layout = "us";
-  # services.xserver.xkbOptions = {
-  #   "eurosign:e";
-  #   "caps:escape" # map caps to escape.
-  # };
-```
-Perhaps `= [ ... ]` was intended?
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nixos-generate-config`
-2. View `configuration.nix`
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.102, NixOS, 22.11 (Raccoon), 22.11.3184.9b8e5abb183`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `"nixos-22.11.3184.9b8e5abb183"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/221510
