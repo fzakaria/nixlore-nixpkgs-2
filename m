@@ -1,27 +1,33 @@
-From: "lbpdt" <lbpdt@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.importCargoLock: support extra registries
-Date: Thu, 16 Mar 2023 13:35:02 +0000
-Message-ID: <221381.rc1138675076@nixpkgs.nixlore.dev>
-In-Reply-To: <221381.rc1137911981@nixpkgs.nixlore.dev>
-References: <221381@nixpkgs.nixlore.dev> <221381.rc1137911981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] tblite: init at 0.3.0
+Date: Thu, 16 Mar 2023 13:37:27 +0000
+Message-ID: <221291.rc1138678837@nixpkgs.nixlore.dev>
+In-Reply-To: <221291.rc1138638516@nixpkgs.nixlore.dev>
+References: <221291@nixpkgs.nixlore.dev> <221291.rc1138638516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221381#discussion_r1138675076
-X-GitHub-Login: lbpdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221291#discussion_r1138678837
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
-> @@ -89,18 +93,22 @@ let
+> diff --git a/pkgs/development/libraries/science/chemistry/tblite/python.nix b/pkgs/development/libraries/science/chemistry/tblite/python.nix
+> @@ -0,0 +1,33 @@
 > [...]
->        name = "crate-${pkg.name}-${pkg.version}.tar.gz";
-> -      url = "https://crates.io/api/v1/crates/${pkg.name}/${pkg.version}/download";
-> +      url = "${registryUrl}/v1/crates/${pkg.name}/${pkg.version}/download";
->        sha256 = checksum;
->      };
->  
-> +  registries = {
-> +    "registry+https://github.com/rust-lang/crates.io-index" = "https://crates.io/api";
+> +  pname = tblite.pname;
+> +  version = tblite.version;
+> +
+> +  src = tblite.src;
+> +
+> +  nativeBuildInputs = [ meson ninja pkg-config ];
+> +
+> +  buildInputs = [ tblite ];
 
-As far as I know, all other use cases start with `git+` and they are already covered by other parameters to this function. Happy to chop off the `registry+` prefix in this API.
+Ah yes, we do. Building the python interface is a three step procedure:
+
+  1. Build the Fortran lib (the original tblite derivation)
+  2. Build C-Interface (`configurePhase` in `python.nix`)
+  3. Build the Python package around the C-Interface
+
+It explicitly requires to have completed step 1 first and install tblite with tblite.pc files. Thus, yes we need it.
