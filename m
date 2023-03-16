@@ -1,17 +1,19 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-networkd config rejects special option "none" for netdev MACAddress
-Date: Thu, 16 Mar 2023 18:39:01 +0000
-Message-ID: <221348.c1472550561@nixpkgs.nixlore.dev>
-In-Reply-To: <221348@nixpkgs.nixlore.dev>
-References: <221348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20230307-1 -> 20230316
+Date: Thu, 16 Mar 2023 18:39:23 +0000
+Message-ID: <221521.c1472551280@nixpkgs.nixlore.dev>
+In-Reply-To: <221521@nixpkgs.nixlore.dev>
+References: <221521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221348#issuecomment-1472550561
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221521#issuecomment-1472551280
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/systemd
+Result of `nixpkgs-review pr 221521` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-@jrouleau, in the future, could you use the bug report template? It has a section for notifying maintainers and such, and it's really easy for issues to get lost in nixpkgs without a ping. Thanks!
+  1 package built:
+
+- signalbackup-tools
