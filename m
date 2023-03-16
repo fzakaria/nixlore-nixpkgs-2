@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ch9344: init at 1.9
-Date: Thu, 16 Mar 2023 03:22:22 +0000
-Message-ID: <219911.c1471230120@nixpkgs.nixlore.dev>
-In-Reply-To: <219911@nixpkgs.nixlore.dev>
-References: <219911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/caddy: change `acmeCA` default to `null`, omit empty `bind` directive
+Date: Thu, 16 Mar 2023 03:27:42 +0000
+Message-ID: <219791.rc1138045400@nixpkgs.nixlore.dev>
+In-Reply-To: <219791.rc1136770656@nixpkgs.nixlore.dev>
+References: <219791@nixpkgs.nixlore.dev> <219791.rc1136770656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219911#issuecomment-1471230120
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219791#discussion_r1138045400
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+> @@ -245,15 +245,22 @@ in
+>      };
+>  
+>      acmeCA = mkOption {
+> -      default = "https://acme-v02.api.letsencrypt.org/directory";
+> +      default = null;
+>        example = "https://acme-staging-v02.api.letsencrypt.org/directory";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1955
+To what?
