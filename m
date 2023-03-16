@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docs: Building a stdenv package in nix-shell
-Date: Thu, 16 Mar 2023 12:43:02 +0000
-Message-ID: <216650.c1471888110@nixpkgs.nixlore.dev>
-In-Reply-To: <216650@nixpkgs.nixlore.dev>
-References: <216650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests: sensible test timeouts
+Date: Thu, 16 Mar 2023 15:44:33 +0000
+Message-ID: <216658.c1472227013@nixpkgs.nixlore.dev>
+In-Reply-To: <216658@nixpkgs.nixlore.dev>
+References: <216658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216650#issuecomment-1471888110
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216658#issuecomment-1472227013
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/tweag-nix-dev-update-45/26397/1
+In particular, `nixos:staging*-small` jobsets are rather hard to use.  They really work well only after some other jobset finishes all expensive builds first.
