@@ -1,40 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aiolivisi: 0.0.18 -> 0.0.19
-Date: Thu, 16 Mar 2023 10:25:20 +0000
-Message-ID: <221455.patch.0005c1365215@nixpkgs.nixlore.dev>
-In-Reply-To: <221455@nixpkgs.nixlore.dev>
-References: <221455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] checkov: 2.3.92 -> 2.3.95
+Date: Thu, 16 Mar 2023 10:25:38 +0000
+Message-ID: <221456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221455/commits/0005c136521554902992455f47b79f42bd7d383b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221456
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/StefanIacobLivisi/aiolivisi/releases/tag/0.0.19
----
- pkgs/development/python-modules/aiolivisi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/2.3.92...2.3.95
 
-diff --git a/pkgs/development/python-modules/aiolivisi/default.nix b/pkgs/development/python-modules/aiolivisi/default.nix
-index f5a24b0a6c8a..1cad96a9425b 100644
---- a/pkgs/development/python-modules/aiolivisi/default.nix
-+++ b/pkgs/development/python-modules/aiolivisi/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiolivisi";
--  version = "0.0.18";
-+  version = "0.0.19";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-8Cy2hhYrUBRfVb2hgil6Irk+iTJmJ8JL+5wvm4rm7kM=";
-+    hash = "sha256-eT/sqLykd4gQVt972646mH+QArf7p/XQH53/UtsuKRs=";
-   };
- 
-   postPatch = ''
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/2.3.95
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221456
+base-commit: 16d20e5824f5642ed86fa3af06a728c0b0a5ed2d
