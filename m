@@ -1,45 +1,27 @@
-From: "figsoda" <figsoda@pm.me>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-dive: 0.1.3 -> 0.1.4
-Date: Thu, 16 Mar 2023 21:48:55 +0000
-Message-ID: <221550.patch.d5db759557fb@nixpkgs.nixlore.dev>
-In-Reply-To: <221550@nixpkgs.nixlore.dev>
-References: <221550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/regreet: init
+Date: Thu, 16 Mar 2023 21:49:35 +0000
+Message-ID: <221075.rc1139392113@nixpkgs.nixlore.dev>
+In-Reply-To: <221075.rc1139390546@nixpkgs.nixlore.dev>
+References: <221075@nixpkgs.nixlore.dev> <221075.rc1139390546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221550/commits/d5db759557fb6ac579e79e8989328e8ddb31326b
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221075#discussion_r1139392113
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gitext-rs/git-dive/compare/v0.1.3...v0.1.4
+> diff --git a/nixos/modules/programs/regreet.nix b/nixos/modules/programs/regreet.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +        {option}`services.greetd.settings.default_session` should contain the
+> +        appropriate configuration to launch
+> +        {option}`config.programs.regreet.package`. For examples, see the
+> +        [ReGreet Readme](https://github.com/rharish101/ReGreet#set-as-default-session).
+> +      '';
+> +    };
+> +
+> +    package = lib.mkPackageOptionMD pkgs "regreet" { };
 
-Changelog: https://github.com/gitext-rs/git-dive/blob/v0.1.4/CHANGELOG.md
----
- pkgs/applications/version-management/git-dive/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-dive/default.nix b/pkgs/applications/version-management/git-dive/default.nix
-index 3c3cb8be7014..78963ec05e95 100644
---- a/pkgs/applications/version-management/git-dive/default.nix
-+++ b/pkgs/applications/version-management/git-dive/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "git-dive";
--  version = "0.1.3";
-+  version = "0.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "gitext-rs";
-     repo = "git-dive";
-     rev = "v${version}";
--    hash = "sha256-zq594j/X74qzRSjbkd2lup/WqZXpTOecUYRVQGqpXug=";
-+    hash = "sha256-nl6JEVOU5eDntPOItYCooBi3zx2ceyRLtelr97uYiOY=";
-   };
- 
--  cargoHash = "sha256-f3hiAVno5BuPgqP1y9XtVQ/TJcnqwUnEOqaU/tTljTQ=";
-+  cargoHash = "sha256-johUvl2hPlgn+2wgFJUR6/pR7lx1NzE4ralcjhVqkik=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Right.
