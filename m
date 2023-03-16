@@ -1,15 +1,18 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: document i3status-rust 0.30.x breaking changes
-Date: Thu, 16 Mar 2023 00:31:06 +0000
-Message-ID: <221389.merged.1678926666@nixpkgs.nixlore.dev>
-In-Reply-To: <221389@nixpkgs.nixlore.dev>
-References: <221389@nixpkgs.nixlore.dev>
+Subject: Deprecate `torch.gpuTargetString` instead of removing outright
+Date: Thu, 16 Mar 2023 00:31:19 +0000
+Message-ID: <221399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221389
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221399
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03965a3d45862a4a16344bdc59ad2ca64542e9f6.
+> LGTM. However, I kind of feel like we should be replacing `torch.gpuTargetString` with `lib.warn "Use torch.cudaCapabilities instead"` or something, because the attribute has been there for a while and people might use it out-tree as well
+
+_Originally posted by @SomeoneSerge in https://github.com/NixOS/nixpkgs/issues/220609#issuecomment-1467460802_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/221399
