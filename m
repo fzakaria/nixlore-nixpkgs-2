@@ -1,31 +1,35 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python310Packages.tables: remove cython from requirements.txt
-Date: Thu, 16 Mar 2023 06:19:12 +0000
-Message-ID: <221432.patch.79700ec6ed92@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python310Packages.blosc2: remove pytest from runtime-requirements.txt
+Date: Thu, 16 Mar 2023 06:19:13 +0000
+Message-ID: <221432.patch.f6b69b23c91f@nixpkgs.nixlore.dev>
 In-Reply-To: <221432@nixpkgs.nixlore.dev>
 References: <221432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221432/commits/79700ec6ed926fd1db76fec445d6d6c7d3ea83cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221432/commits/f6b69b23c91ffc05b8a69162a4f68e9625ecca6d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Transitive dependencies should not require Cython.
+Transitive dependencies should not require pytest.
 ---
- pkgs/development/python-modules/tables/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/blosc2/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/tables/default.nix b/pkgs/development/python-modules/tables/default.nix
-index c2a2cd5e11a8..cb6670c785db 100644
---- a/pkgs/development/python-modules/tables/default.nix
-+++ b/pkgs/development/python-modules/tables/default.nix
-@@ -55,6 +55,7 @@ buildPythonPackage rec {
-       --replace "return 0" "assert result.wasSuccessful(); return 0" \
-       --replace "return 1" "assert result.wasSuccessful(); return 1"
-     substituteInPlace requirements.txt \
-+      --replace "cython>=0.29.21" "" \
-       --replace "blosc2~=2.0.0" "blosc2"
-   '';
+diff --git a/pkgs/development/python-modules/blosc2/default.nix b/pkgs/development/python-modules/blosc2/default.nix
+index 027dd0ca8e19..87f23b04dcf0 100644
+--- a/pkgs/development/python-modules/blosc2/default.nix
++++ b/pkgs/development/python-modules/blosc2/default.nix
+@@ -35,6 +35,11 @@ buildPythonPackage rec {
+     hash = "sha256-nbPMLkTye0/Q05ubE35LssN677sUIQErPTxjAtSuGgI=";
+   };
  
++  postPatch = ''
++    substituteInPlace requirements-runtime.txt \
++      --replace "pytest" ""
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     cython
