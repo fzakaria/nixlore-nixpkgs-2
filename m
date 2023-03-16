@@ -1,79 +1,42 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] Revert "python3Packages.babel: revert test fixes for now"
-Date: Thu, 16 Mar 2023 10:30:08 +0000
-Message-ID: <221461.patch.a9b7d738fc14@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] gtk2: read configuration from /etc/gtk-2.0/gtkrc
+Date: Thu, 16 Mar 2023 10:30:09 +0000
+Message-ID: <221461.patch.fab17d210d14@nixpkgs.nixlore.dev>
 In-Reply-To: <221461@nixpkgs.nixlore.dev>
 References: <221461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221461/commits/a9b7d738fc1437f8d796607ed31093921685b2b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221461/commits/fab17d210d14e11adba8255cc0767cec0ff9e6b8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 3607a737006fe222c1eff66ae78bbc1ea5993fb4.
-i.e. it reapplies commits 86fc053269358 and cebf6aa8fd0d.
+fixes issue 31702
 ---
- .../python-modules/babel/default.nix          | 36 +++++++++++++++++--
- 1 file changed, 33 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/gtk/2.x.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/babel/default.nix b/pkgs/development/python-modules/babel/default.nix
-index 09fb69a7658e..1393a7084e1f 100644
---- a/pkgs/development/python-modules/babel/default.nix
-+++ b/pkgs/development/python-modules/babel/default.nix
-@@ -1,8 +1,20 @@
--{ stdenv, lib, buildPythonPackage, fetchPypi, pythonOlder, pytz, pytestCheckHook, freezegun }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonAtLeast
-+, pythonOlder
-+
-+# tests
-+, freezegun
-+, pytestCheckHook
-+, pytz
-+}:
+diff --git a/pkgs/development/libraries/gtk/2.x.nix b/pkgs/development/libraries/gtk/2.x.nix
+index 88dfc54094f3..1f66917d3b2a 100644
+--- a/pkgs/development/libraries/gtk/2.x.nix
++++ b/pkgs/development/libraries/gtk/2.x.nix
+@@ -68,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '' else null;
  
- buildPythonPackage rec {
-   pname = "babel";
-   version = "2.12.1";
-+  format = "setuptools";
-+
-   disabled = pythonOlder "3.7";
+   configureFlags = [
++    "--sysconfdir=/etc"
+     "--with-gdktarget=${gdktarget}"
+     "--with-xinput=yes"
+   ] ++ lib.optionals stdenv.isDarwin [
+@@ -79,6 +80,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "ac_cv_path_GDK_PIXBUF_CSOURCE=${buildPackages.gdk-pixbuf.dev}/bin/gdk-pixbuf-csource"
+   ];
  
-   src = fetchPypi {
-@@ -11,12 +23,30 @@ buildPythonPackage rec {
-     hash = "sha256-zC2ZmZzQHURCCuclohyeNxGzqtx5dtYUf2IthYGWNFU=";
-   };
- 
--  propagatedBuildInputs = lib.optional (pythonOlder "3.9") pytz;
-+  propagatedBuildInputs = lib.optionals (pythonOlder "3.9") [
-+    pytz
++  installFlags = [
++    "sysconfdir=${placeholder "out"}/etc"
 +  ];
 +
-+  # including backports.zoneinfo for python<3.9 yields infinite recursion
-+  doCheck = pythonAtLeast "3.9";
-+
-+  nativeCheckInputs = [
-+    # via setup.py
-+    freezegun
-+    pytestCheckHook
-+    # via tox.ini
-+    pytz
-+  ];
+   doCheck = false; # needs X11
  
--  nativeCheckInputs = [ pytestCheckHook freezegun ];
-+  disabledTests = [
-+    # fails on days switching from and to daylight saving time in EST
-+    # https://github.com/python-babel/babel/issues/988
-+    "test_format_time"
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://babel.pocoo.org/";
-+    changelog = "https://github.com/python-babel/babel/releases/tag/v${version}";
-     description = "Collection of internationalizing tools";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ SuperSandro2000 ];
+   postInstall = ''
