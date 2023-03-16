@@ -1,17 +1,15 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk_8: 8.0.100-preview.1.23115.2 -> 8.0.100-preview.2.23157.25
-Date: Thu, 16 Mar 2023 18:03:04 +0000
-Message-ID: <221427.r1344442739@nixpkgs.nixlore.dev>
-In-Reply-To: <221427@nixpkgs.nixlore.dev>
-References: <221427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.61.1 -> 1.62.2
+Date: Thu, 16 Mar 2023 18:03:06 +0000
+Message-ID: <221508.merged.1678989786@nixpkgs.nixlore.dev>
+In-Reply-To: <221508@nixpkgs.nixlore.dev>
+References: <221508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221427#pullrequestreview-1344442739
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221508
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+Merged into master as 03bdeec7686e2a5d5bf2137ffafe6d7f4ceabdc9.
