@@ -1,38 +1,126 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tkman: init at 2.2
-Date: Thu, 16 Mar 2023 16:14:14 +0000
-Message-ID: <221507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tkman: init at 2.2
+Date: Thu, 16 Mar 2023 16:14:15 +0000
+Message-ID: <221507.patch.4b1f06b50b42@nixpkgs.nixlore.dev>
+In-Reply-To: <221507@nixpkgs.nixlore.dev>
+References: <221507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221507/commits/4b1f06b50b428af73e47e8450c1b194f13d7b921
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221507
-base-commit: a9e7f497daf7ae192af1ad6d8584dddca8d34549
+ pkgs/tools/misc/tkman/default.nix | 87 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 +
+ 2 files changed, 89 insertions(+)
+ create mode 100644 pkgs/tools/misc/tkman/default.nix
+
+diff --git a/pkgs/tools/misc/tkman/default.nix b/pkgs/tools/misc/tkman/default.nix
+new file mode 100644
+index 000000000000..e178e173108a
+--- /dev/null
++++ b/pkgs/tools/misc/tkman/default.nix
+@@ -0,0 +1,87 @@
++{ lib
++, stdenv
++, fetchzip
++, fetchpatch
++, makeWrapper
++, makeDesktopItem
++, copyDesktopItems
++, tk
++, groff
++, rman
++}:
++
++stdenv.mkDerivation rec {
++  pname = "tkman";
++  version = "2.2";
++
++  src = fetchzip {
++    url = "mirror://sourceforge/tkman/tkman-${version}.tar.gz";
++    hash = "sha256-S4ffz+7zmVy9+isz/8q+FV4wF5Rw2iL1ftY8RsJjRLs=";
++  };
++
++  nativeBuildInputs = [
++    makeWrapper
++    copyDesktopItems
++  ];
++
++  patches = [(fetchpatch {
++    url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/app-text/tkman/files/tkman-CVE-2008-5137.diff";
++    hash = "sha256-l97SY2/YnMgzHYKnVYCVJKV7oGLN1hXNpeHFlLVzTMA=";
++  })];
++
++  makeFlags = [
++    "BINDIR=$(out)/bin"
++    "WISH=${tk}/bin/wish"
++    "rman=${rman}/bin/rman"
++    # TODO package glimpse https://github.com/gvelez17/glimpse
++    "glimpse=\"\""
++  ];
++
++  preBuild = ''
++    makeFlagsArray+=(
++      'manformat="${groff}/bin/groff -te -Tlatin1 -mandoc $$manx(longtmp) -"'
++    )
++  '';
++
++  preInstall = ''
++    mkdir -p $out/bin
++  '';
++
++  postInstall = ''
++    wrapProgram $out/bin/tkman \
++      --run 'export MANPATH="$(manpath)"'
++    rm $out/bin/retkman # doesn't work
++    install -Dm644 contrib/TkMan.gif $out/share/icons/hicolor/64x64/apps/tkman.gif
++  '';
++
++  desktopItems = [(makeDesktopItem {
++    name = "tkman";
++    desktopName = "TkMan";
++    comment = "Graphical man page and info viewer";
++    exec = "tkman %f";
++    icon = "tkman";
++    terminal = false;
++    type = "Application";
++    categories = [ "Utility" ];
++  })];
++
++  meta = with lib; {
++    description = "Graphical, hypertext manual page and Texinfo browser for UNIX";
++    longDescription = ''
++      TkMan is a graphical, hypertext manual page and Texinfo browser for UNIX.
++      TkMan boasts hypertext links, unmatched online text formatting and display
++      quality, (optional) outline view of man pages, high quality display and
++      superior navigational interface to Texinfo documents, a novel information
++      visualization mechanism called Notemarks, full text search among man pages
++      and Texinfo, incremental and regular expression search within pages,
++      regular expression search within Texinfo that shows all matches (not just
++      the next), robustly attached yellow highlight annotations, a shortcut/hot
++      list, lists of all pages in user configurable volumes, a comprehensive
++      Preferences panel, and man page versioning support, among many other features.
++    '';
++    homepage = "https://tkman.sourceforge.net/index.html";
++    license = licenses.artistic1;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ fgaz ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 765682bcc040..52e4b358d81d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12732,6 +12732,8 @@ with pkgs;
+ 
+   tiv = callPackage ../applications/misc/tiv { };
+ 
++  tkman = callPackage ../tools/misc/tkman { };
++
+   tldr = callPackage ../tools/misc/tldr { };
+ 
+   tldr-hs = haskellPackages.tldr;
