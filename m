@@ -1,25 +1,17 @@
-From: "mentalblock" <mentalblock@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.borgmatic.enable does not enable borgmatic.timer
-Date: Wed, 15 Mar 2023 16:53:44 +0000
-Message-ID: <206928.c1470400066@nixpkgs.nixlore.dev>
-In-Reply-To: <206928@nixpkgs.nixlore.dev>
-References: <206928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nsnake: init at 3.0.1
+Date: Thu, 16 Mar 2023 20:02:59 +0000
+Message-ID: <206906.r1344620747@nixpkgs.nixlore.dev>
+In-Reply-To: <206906@nixpkgs.nixlore.dev>
+References: <206906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206928#issuecomment-1470400066
-X-GitHub-Login: mentalblock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206906#pullrequestreview-1344620747
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can also confirm that I have recently ran into this problem.
+Approved.
 
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.18, NixOS, 23.05 (Stoat), 23.05.git.5a1dc8ac`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
