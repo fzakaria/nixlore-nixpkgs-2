@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crosvm: 107.1 -> 111.1
-Date: Thu, 16 Mar 2023 02:36:01 +0000
-Message-ID: <221091.merged.1678934161@nixpkgs.nixlore.dev>
-In-Reply-To: <221091@nixpkgs.nixlore.dev>
-References: <221091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos: public evalSystemConfiguration interface
+Date: Thu, 16 Mar 2023 02:36:29 +0000
+Message-ID: <221109.rc1138019713@nixpkgs.nixlore.dev>
+In-Reply-To: <221109.rc1135332906@nixpkgs.nixlore.dev>
+References: <221109@nixpkgs.nixlore.dev> <221109.rc1135332906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221091
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221109#discussion_r1138019713
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7913ebc8c3f1051732d21309e9534d89d16c02db.
+> diff --git a/nixos/lib/eval-config-standard.nix b/nixos/lib/eval-config-standard.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +                      `config._module.args` should be preferred when possible.
+> +
+> +    Return:
+> +
+> +      An attribute set containing `config.system.build.toplevel` among other
+> +      attributes. See `lib.evalModules` in the Nixpkgs library.
+> +
+> +   */
+
+@fricklerhandwerk `./nixos/doc/manual/development` would be ok here?
