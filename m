@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] pjsip: add darwin support
-Date: Thu, 16 Mar 2023 13:51:19 +0000
-Message-ID: <220884.c1472005378@nixpkgs.nixlore.dev>
-In-Reply-To: <220884@nixpkgs.nixlore.dev>
-References: <220884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metals: 0.11.10 -> 0.11.11
+Date: Thu, 16 Mar 2023 13:51:36 +0000
+Message-ID: <220929.c1472006211@nixpkgs.nixlore.dev>
+In-Reply-To: <220929@nixpkgs.nixlore.dev>
+References: <220929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220884#issuecomment-1472005378
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220929#issuecomment-1472006211
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1956
+Sorry, yes I meant to do that. Built on Nixos and MacOs and used successfully on MacOs
