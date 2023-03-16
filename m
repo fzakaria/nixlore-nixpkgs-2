@@ -1,21 +1,21 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avizo: fix dependencies of helper scripts
-Date: Thu, 16 Mar 2023 02:12:46 +0000
-Message-ID: <220162.r1342756400@nixpkgs.nixlore.dev>
-In-Reply-To: <220162@nixpkgs.nixlore.dev>
-References: <220162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: add buildPlatformCanExecuteHostPlatform
+Date: Thu, 16 Mar 2023 02:24:31 +0000
+Message-ID: <220435.c1471183822@nixpkgs.nixlore.dev>
+In-Reply-To: <220435@nixpkgs.nixlore.dev>
+References: <220435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220162#pullrequestreview-1342756400
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220435#issuecomment-1471183822
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I feel like this is basically the same as having a `stdenv.isCross` which we decided against,
 
-LGTM!
+Do you have a pointer to the discussion?
 
-The reason these tools weren't patched in initially was to reduce the size of the closure.
+My understanding was that `stdenv.isCross` doesn't exist because "is cross compiling" is vague and not everybody agrees on what it means (or that it means anything useful at all).
 
-Reviewed-by: berbiche <berbiche@users.noreply.github.com>
+Does anybody think `buildPlatformCanExecuteHostPlatform` means something other than `stdenv.buildPlatform.canExecute stdenv.hostPlatform`?  If so, what?
