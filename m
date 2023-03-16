@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmus: disable discid support
-Date: Thu, 16 Mar 2023 15:32:28 +0000
-Message-ID: <221497.merged.1678980748@nixpkgs.nixlore.dev>
-In-Reply-To: <221497@nixpkgs.nixlore.dev>
-References: <221497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] tblite: init at 0.3.0
+Date: Thu, 16 Mar 2023 15:34:24 +0000
+Message-ID: <221291.c1472209859@nixpkgs.nixlore.dev>
+In-Reply-To: <221291@nixpkgs.nixlore.dev>
+References: <221291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221497
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221291#issuecomment-1472209859
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 286b97a3ceb7184c8a2cc706a60ee97a7a0e9527.
+>  I consider simply removing the aarch64 support in meta for now?
+
+IMHO, this is ok here. These packages are most likely to be used on x86_64-linux (and probably even untested by the developers on aarch64?).
