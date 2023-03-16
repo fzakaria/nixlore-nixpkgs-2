@@ -1,29 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] pjsip: add darwin support
-Date: Thu, 16 Mar 2023 21:12:17 +0000
-Message-ID: <220884.rc1139363597@nixpkgs.nixlore.dev>
-In-Reply-To: <220884.patch.004b7ede99d3@nixpkgs.nixlore.dev>
-References: <220884@nixpkgs.nixlore.dev> <220884.patch.004b7ede99d3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] picosnitch: init at 0.12.0
+Date: Thu, 16 Mar 2023 21:13:03 +0000
+Message-ID: <220761.rc1139364248@nixpkgs.nixlore.dev>
+In-Reply-To: <220761.patch.a4eebda62e3e@nixpkgs.nixlore.dev>
+References: <220761@nixpkgs.nixlore.dev> <220761.patch.a4eebda62e3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220884#discussion_r1139363597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220761#discussion_r1139364248
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/pjsip/default.nix b/pkgs/applications/networking/pjsip/default.nix
-> @@ -65,13 +76,48 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/tools/networking/picosnitch/default.nix b/pkgs/tools/networking/picosnitch/default.nix
+> @@ -0,0 +1,61 @@
 > [...]
-> +    # a relative path like ../lib/*.dylib or ../../lib/*.dylib. We need to
-> +    # rewrite these to use absolute ones.
+> +    Description=picoSnitch
 > +
-> +    # First, find all libraries (and their symlinks) in our outputs to define
-> +    # the install_name_tool -change arguments we should pass.
-> +    readarray -t libraries < <(
-> +      for outputName in $(getAllOutputNames)
-> +      do
+> +    [Service]
+> +    Type=simple
+> +    Restart=always
+> +    RestartSec=5
+> +    ExecStart=$out/bin/picosnitch start-no-daemon
+> +    PIDFile=/run/picosnitch.pid
 
 ```suggestion
-      for outputName in $(getAllOutputNames); do
+    PIDFile=/run/picosnitch/picosnitch.pid
 ```
