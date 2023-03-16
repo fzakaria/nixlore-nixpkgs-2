@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 9.0.1369 -> 9.0.1403
-Date: Thu, 16 Mar 2023 13:49:19 +0000
-Message-ID: <221369.merged.1678974559@nixpkgs.nixlore.dev>
-In-Reply-To: <221369@nixpkgs.nixlore.dev>
-References: <221369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_tile: Update and use cmake to build mod_tile.so and renderd
+Date: Thu, 16 Mar 2023 13:51:41 +0000
+Message-ID: <221357.c1472006511@nixpkgs.nixlore.dev>
+In-Reply-To: <221357@nixpkgs.nixlore.dev>
+References: <221357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221369
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221357#issuecomment-1472006511
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as df85a1fdeabc10ac30939f3eaa47a9e8f909a16d.
+@trofi are you going to merge or should i CC more people?
