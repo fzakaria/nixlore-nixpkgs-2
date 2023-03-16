@@ -1,23 +1,15 @@
-From: "SilverCoder" <SilverCoder@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netcoredbg: updated runtime hash
-Date: Thu, 16 Mar 2023 12:19:14 +0000
-Message-ID: <221438.rc1138565735@nixpkgs.nixlore.dev>
-In-Reply-To: <221438.rc1138248070@nixpkgs.nixlore.dev>
-References: <221438@nixpkgs.nixlore.dev> <221438.rc1138248070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengrok: 1.0 -> 1.8.4
+Date: Thu, 16 Mar 2023 12:21:43 +0000
+Message-ID: <221466.merged.1678969303@nixpkgs.nixlore.dev>
+In-Reply-To: <221466@nixpkgs.nixlore.dev>
+References: <221466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221438#discussion_r1138565735
-X-GitHub-Login: SilverCoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221466
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/netcoredbg/default.nix b/pkgs/development/tools/misc/netcoredbg/default.nix
-> @@ -9,7 +9,7 @@ let
->      owner = "dotnet";
->      repo = "runtime";
->      rev = coreclr-version;
-> -    sha256 = "sha256-kBYb0Uw1IzDTpsEyd02/5sliVHoLmZdGnpybneV0u7U=";
-> +    sha256 = "sha256-5BYOvOMb5cPn9AWVN9G1h1PIHhUuCh1WeeWG/QSbtzU=";
-
-Ok, i did as you suggested and hopefully now it is ok :)
+Merged into master as 922eede26b07c004183330fe08d206a8b181430c.
