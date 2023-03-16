@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SilverCoder" <SilverCoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcl-8_5, tk-8_5: 8.5.18 -> 8.5.19
-Date: Thu, 16 Mar 2023 12:18:27 +0000
-Message-ID: <221140.merged.1678969107@nixpkgs.nixlore.dev>
-In-Reply-To: <221140@nixpkgs.nixlore.dev>
-References: <221140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netcoredbg: updated runtime hash
+Date: Thu, 16 Mar 2023 12:19:14 +0000
+Message-ID: <221438.rc1138565735@nixpkgs.nixlore.dev>
+In-Reply-To: <221438.rc1138248070@nixpkgs.nixlore.dev>
+References: <221438@nixpkgs.nixlore.dev> <221438.rc1138248070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221140
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221438#discussion_r1138565735
+X-GitHub-Login: SilverCoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ff7b38fdffceda6798f671f611c2095dd2d5aca.
+> diff --git a/pkgs/development/tools/misc/netcoredbg/default.nix b/pkgs/development/tools/misc/netcoredbg/default.nix
+> @@ -9,7 +9,7 @@ let
+>      owner = "dotnet";
+>      repo = "runtime";
+>      rev = coreclr-version;
+> -    sha256 = "sha256-kBYb0Uw1IzDTpsEyd02/5sliVHoLmZdGnpybneV0u7U=";
+> +    sha256 = "sha256-5BYOvOMb5cPn9AWVN9G1h1PIHhUuCh1WeeWG/QSbtzU=";
+
+Ok, i did as you suggested and hopefully now it is ok :)
