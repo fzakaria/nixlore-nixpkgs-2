@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-tools: 2023.1.2 -> 2023.1.3
-Date: Thu, 16 Mar 2023 00:59:19 +0000
-Message-ID: <221336.merged.1678928359@nixpkgs.nixlore.dev>
-In-Reply-To: <221336@nixpkgs.nixlore.dev>
-References: <221336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.apispec: 6.2.0 -> 6.3.0
+Date: Thu, 16 Mar 2023 01:01:01 +0000
+Message-ID: <221342.merged.1678928461@nixpkgs.nixlore.dev>
+In-Reply-To: <221342@nixpkgs.nixlore.dev>
+References: <221342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221342
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c6473f93b8f2f8d8fa7066f32c23f7939cc9da6.
+Merged into master as 67b8abb6b15a8648fbe7630d995c1e716d744532.
