@@ -1,17 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 1.4.0 -> 1.4.1
-Date: Thu, 16 Mar 2023 00:58:14 +0000
-Message-ID: <221385.r1342697378@nixpkgs.nixlore.dev>
-In-Reply-To: <221385@nixpkgs.nixlore.dev>
-References: <221385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-tools: 2023.1.2 -> 2023.1.3
+Date: Thu, 16 Mar 2023 00:59:19 +0000
+Message-ID: <221336.merged.1678928359@nixpkgs.nixlore.dev>
+In-Reply-To: <221336@nixpkgs.nixlore.dev>
+References: <221336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221385#pullrequestreview-1342697378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221336
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+Merged into master as 5c6473f93b8f2f8d8fa7066f32c23f7939cc9da6.
