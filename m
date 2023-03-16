@@ -1,38 +1,47 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kotatogram-desktop: unbreak on aarch64-linux
-Date: Thu, 16 Mar 2023 12:33:05 +0000
-Message-ID: <221485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kotatogram-desktop: unbreak on aarch64-linux
+Date: Thu, 16 Mar 2023 12:33:06 +0000
+Message-ID: <221485.patch.7db54bdcb10e@nixpkgs.nixlore.dev>
+In-Reply-To: <221485@nixpkgs.nixlore.dev>
+References: <221485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221485/commits/7db54bdcb10ef4a7440e776f93547c41cab29d84
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221485
-base-commit: 3f27a6e65fedd177ddecbf2146c128ab4f458ef1
+ .../instant-messengers/telegram/kotatogram-desktop/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix                                | 3 +--
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+index 6e3a9e54f0db..1d42bba30d7d 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+@@ -220,6 +220,6 @@ stdenv.mkDerivation rec {
+     changelog = "https://github.com/kotatogram/kotatogram-desktop/releases/tag/k{version}";
+     maintainers = with maintainers; [ ilya-fedin ];
+     # never built on aarch64-darwin since first introduction in nixpkgs
+-    broken = (stdenv.isDarwin && stdenv.isAarch64) || (stdenv.isLinux && stdenv.isAarch64);
++    broken = stdenv.isDarwin && stdenv.isAarch64;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f6df133869b1..3d2450d33acb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31094,10 +31094,9 @@ with pkgs;
+       Carbon AudioToolbox VideoToolbox VideoDecodeAcceleration AVFoundation CoreAudio CoreVideo
+       CoreMediaIO QuartzCore AppKit CoreWLAN WebKit IOKit GSS MediaPlayer IOSurface Metal MetalKit;
+ 
+-    # C++20 is required, aarch64 has gcc 9 by default
+     stdenv = if stdenv.isDarwin
+       then darwin.apple_sdk_11_0.stdenv
+-      else if stdenv.isAarch64 then gcc10Stdenv else stdenv;
++      else stdenv;
+ 
+     # tdesktop has random crashes when jemalloc is built with gcc.
+     # Apparently, it triggers some bug due to usage of gcc's builtin
