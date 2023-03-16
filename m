@@ -1,15 +1,24 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.data-encoding:_0.5.3_=E2=86=92_0.?= =?utf-8?q?6?=
-Date: Thu, 16 Mar 2023 18:00:03 +0000
-Message-ID: <221443.merged.1678989603@nixpkgs.nixlore.dev>
-In-Reply-To: <221443@nixpkgs.nixlore.dev>
-References: <221443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.61.1 -> 1.62.2
+Date: Thu, 16 Mar 2023 18:01:31 +0000
+Message-ID: <221508.c1472460425@nixpkgs.nixlore.dev>
+In-Reply-To: <221508@nixpkgs.nixlore.dev>
+References: <221508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221508#issuecomment-1472460425
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3e12e57c3e3d5c84cc500420be4507b3de33e90.
+Result of `nixpkgs-review pr 221508` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- celeste
+- git-annex-remote-rclone
+- librclone
+- rclone
+- restic
+- restique
