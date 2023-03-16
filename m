@@ -1,57 +1,38 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_tile: Update and use cmake to build mod_tile.so and renderd
-Date: Thu, 16 Mar 2023 09:03:41 +0000
-Message-ID: <221357.rc1138326529@nixpkgs.nixlore.dev>
-In-Reply-To: <221357.patch.40fa259b7e34@nixpkgs.nixlore.dev>
-References: <221357@nixpkgs.nixlore.dev> <221357.patch.40fa259b7e34@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] autotrace: 0.31.1 -> 0.31.9
+Date: Thu, 16 Mar 2023 09:06:38 +0000
+Message-ID: <221448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221357#discussion_r1138326529
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221448
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/apache-modules/mod_tile/default.nix b/pkgs/servers/http/apache-modules/mod_tile/default.nix
-> @@ -1,77 +1,68 @@
-> [...]
-> +  postPatch = ''
-> +    sed -i "s|\''${HTTPD_MODULES_DIR}|$out/modules|" CMakeLists.txt
->    '';
->  
-> +  # Although glib is detected in the configure phase, due to nix derivation
-> +  # output splitting, there are header files that are in glib's `out` output and
-> +  # not in the `dev` output.
-> +  NIX_CFLAGS_COMPILE = "-I${glib.out}/lib/glib-2.0/include";
+###### Description of changes
 
-`glib` detection should still Just Work in `cmake`. It fails because `pkg-config` tool that `cmake` usually uses was not available. The following seems to fix the build for me:
+###### Things done
 
-```diff
---- a/pkgs/servers/http/apache-modules/mod_tile/default.nix
-+++ b/pkgs/servers/http/apache-modules/mod_tile/default.nix
-@@ -15,6 +15,7 @@
- , iniparser
- , libmemcached
- , mapnik
-+, pkg-config
- }:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
- stdenv.mkDerivation rec {
-@@ -30,6 +31,7 @@ stdenv.mkDerivation rec {
-
-   nativeBuildInputs = [
-     cmake
-+    pkg-config
-   ];
-
-   buildInputs = [
-@@ -55,7 +57,7 @@ stdenv.mkDerivation rec {
-   # Although glib is detected in the configure phase, due to nix derivation
-   # output splitting, there are header files that are in glib's `out` output and
-   # not in the `dev` output.
--  NIX_CFLAGS_COMPILE = "-I${glib.out}/lib/glib-2.0/include";
-+  #NIX_CFLAGS_COMPILE = "-I${glib.out}/lib/glib-2.0/include";
-   enableParallelBuilding = true;
-
-   # We need to either disable the `render_speedtest` and `download_tile` tests
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221448
+base-commit: 9b4d72d655bde5fb010eaf8429124f257c674bf0
