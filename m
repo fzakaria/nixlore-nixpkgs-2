@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svls: 0.2.6 -> 0.2.7
-Date: Thu, 16 Mar 2023 23:53:05 +0000
-Message-ID: <221569.patch.3654d66248f1@nixpkgs.nixlore.dev>
-In-Reply-To: <221569@nixpkgs.nixlore.dev>
-References: <221569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fakeredis: 2.10.0 -> 2.10.1
+Date: Thu, 16 Mar 2023 23:53:19 +0000
+Message-ID: <221562.c1472909256@nixpkgs.nixlore.dev>
+In-Reply-To: <221562@nixpkgs.nixlore.dev>
+References: <221562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221569/commits/3654d66248f1cc82bedc0b735ad4da2f234a4509
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221562#issuecomment-1472909256
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/language-servers/svls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 221562` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/language-servers/svls/default.nix b/pkgs/development/tools/language-servers/svls/default.nix
-index 5b5b87b0392f..fef2306b1cd7 100644
---- a/pkgs/development/tools/language-servers/svls/default.nix
-+++ b/pkgs/development/tools/language-servers/svls/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "svls";
--  version = "0.2.6";
-+  version = "0.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "dalance";
-     repo = "svls";
-     rev = "v${version}";
--    sha256 = "sha256-1qYTYAXNMM3umRFpWoij8VU3rhBI4QWePa5Uaz2Y4Ik=";
-+    sha256 = "sha256-+auy6LfvT7OCCSM/WNjnzFsBTAHS+kcghOaMpG3f9dA=";
-   };
- 
--  cargoSha256 = "sha256-il7n8uxeXPKCBpRv3rqZZzqWjfpy558YNKBs9qOJ2oI=";
-+  cargoHash = "sha256-ZNYYb0Ji4AmiXfhKMPK/4MPfFYSmnUeeeTmiq6rpBvg=";
- 
-   meta = with lib; {
-     description = "SystemVerilog language server";
+  6 packages built:
+
+- baserow
+- python310Packages.celery-redbeat
+- python310Packages.fakeredis
+- python310Packages.fastapi-mail
+- python311Packages.fakeredis
+- python311Packages.fastapi-mail
