@@ -1,49 +1,64 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.json-stream-rs-tokenizer: 0.4.13 -> 0.4.16
-Date: Thu, 16 Mar 2023 22:02:23 +0000
-Message-ID: <221551.patch.ef0e4e67ccf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.passlib: libxcrypt related failures also affect linux
+Date: Thu, 16 Mar 2023 22:02:24 +0000
+Message-ID: <221551.patch.20fe8b2871b3@nixpkgs.nixlore.dev>
 In-Reply-To: <221551@nixpkgs.nixlore.dev>
 References: <221551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221551/commits/ef0e4e67ccf4e4838d7eb8a5e42e0b511a15500c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221551/commits/20fe8b2871b3d53e3443d8e2a8f661fe0d46f3e9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/smheidrich/py-json-stream-rs-tokenizer/compare/refs/tags/v0.4.13...v0.4.16
 ---
- .../python-modules/json-stream-rs-tokenizer/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/passlib/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/json-stream-rs-tokenizer/default.nix b/pkgs/development/python-modules/json-stream-rs-tokenizer/default.nix
-index 21277a176dbc..1bcfe740952f 100644
---- a/pkgs/development/python-modules/json-stream-rs-tokenizer/default.nix
-+++ b/pkgs/development/python-modules/json-stream-rs-tokenizer/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/passlib/default.nix b/pkgs/development/python-modules/passlib/default.nix
+index f18307c50bf0..c9592f5fc9cb 100644
+--- a/pkgs/development/python-modules/passlib/default.nix
++++ b/pkgs/development/python-modules/passlib/default.nix
+@@ -1,20 +1,23 @@
+ { lib
+-, stdenv
+ , buildPythonPackage
+ , fetchPypi
+ , argon2-cffi
+ , bcrypt
+ , cryptography
+ , pytestCheckHook
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
-   pname = "json-stream-rs-tokenizer";
--  version = "0.4.13";
-+  version = "0.4.16";
-   format = "setuptools";
+   pname = "passlib";
+   version = "1.7.4";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "smheidrich";
-     repo = "py-json-stream-rs-tokenizer";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9pJi80V7WKvsgtp0ffItWnjoOvFvfE/Sz6y2VlsU+wQ=";
-+    hash = "sha256-MnYkCAI8x65kU0EoTRf4ZVsbjNravjokepX4yViu7go=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "defd50f72b65c5402ab2c573830a6978e5f202ad0d984793c8dde2c4152ebe04";
++    hash = "sha256-3v1Q9ytlxUAqssVzgwppeOXyAq0NmEeTyN3ixBUuvgQ";
    };
  
-   postPatch = ''
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src postPatch;
-     name = "${pname}-${version}";
--    hash = "sha256-TjRdHSXHmF6fzCshX1I4Sq+A/fEmBHDPGZvJUxL13aM=";
-+    hash = "sha256-HwWH8/UWKWOdRmyCVQtNqJxXD55f6zxLY0LhR7JU9ro=";
-   };
+   passthru.optional-dependencies = {
+@@ -29,11 +32,14 @@ buildPythonPackage rec {
+   ++ passthru.optional-dependencies.bcrypt
+   ++ passthru.optional-dependencies.totp;
  
-   nativeBuildInputs = [
++  pythonImportsCheck = [
++    "passlib"
++  ];
++
+   disabledTests = [
+     # timming sensitive
+     "test_dummy_verify"
+     "test_encrypt_cost_timing"
+-  ] ++ lib.optionals stdenv.isDarwin [
+     # These tests fail because they don't expect support for algorithms provided through libxcrypt
+     "test_82_crypt_support"
+   ];
