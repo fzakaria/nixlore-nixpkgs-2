@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.textual: 0.12.1 -> 0.15.1
-Date: Thu, 16 Mar 2023 09:45:48 +0000
-Message-ID: <221449.patch.1340f8f82020@nixpkgs.nixlore.dev>
-In-Reply-To: <221449@nixpkgs.nixlore.dev>
-References: <221449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: fix overriding rust flags on musl
+Date: Thu, 16 Mar 2023 09:47:01 +0000
+Message-ID: <221413.r1343288238@nixpkgs.nixlore.dev>
+In-Reply-To: <221413@nixpkgs.nixlore.dev>
+References: <221413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221449/commits/1340f8f820202c0749e78079dcf81e72389b9a7d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221413#pullrequestreview-1343288238
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/textual/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
-index e983b4e56d10..3465fdc974fe 100644
---- a/pkgs/development/python-modules/textual/default.nix
-+++ b/pkgs/development/python-modules/textual/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "textual";
--  version = "0.12.1";
-+  version = "0.15.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "Textualize";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7QyUARXvPgGzXvIdkh9/WO07I8wfMQF23xdrxPjO8e8=";
-+    hash = "sha256-UT+ApD/TTb5cxIdgK+n3B2J3z/nEwVXtuyPHpGCv6Tg=";
-   };
- 
-   nativeBuildInputs = [
+Sounds reasonable. Let's do this first, and then I re-do #220660?
+Though it is technically not needed anymore, at least to fix the musl firefox build
+
+Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
