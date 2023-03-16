@@ -1,19 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: patch for references to store again
-Date: Thu, 16 Mar 2023 12:48:39 +0000
-Message-ID: <221408.r1343687957@nixpkgs.nixlore.dev>
-In-Reply-To: <221408@nixpkgs.nixlore.dev>
-References: <221408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
+Date: Thu, 16 Mar 2023 12:49:03 +0000
+Message-ID: <221229.rc1138606300@nixpkgs.nixlore.dev>
+In-Reply-To: <221229.patch.9ce0e05e0905@nixpkgs.nixlore.dev>
+References: <221229@nixpkgs.nixlore.dev> <221229.patch.9ce0e05e0905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221408#pullrequestreview-1343687957
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#discussion_r1138606300
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
+> @@ -52,8 +53,6 @@ let
+>      buildAndTestSubdir = "build/runner";
+>  
+>      nativeBuildInputs = [ pkg-config ];
+> -
+> -    doCheck = false;
 
-Did not test but looks good.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Why?
