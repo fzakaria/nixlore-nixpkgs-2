@@ -1,15 +1,28 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mesa: 1.1.1 -> 1.2.0
-Date: Thu, 16 Mar 2023 20:37:24 +0000
-Message-ID: <220709.c1472706711@nixpkgs.nixlore.dev>
-In-Reply-To: <220709@nixpkgs.nixlore.dev>
-References: <220709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] pjsip: add darwin support
+Date: Thu, 16 Mar 2023 21:09:36 +0000
+Message-ID: <220884.rc1139361477@nixpkgs.nixlore.dev>
+In-Reply-To: <220884.patch.004b7ede99d3@nixpkgs.nixlore.dev>
+References: <220884@nixpkgs.nixlore.dev> <220884.patch.004b7ede99d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220709#issuecomment-1472706711
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220884#discussion_r1139361477
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build displaycal grass meerk40t metamorphose2 playonlinux python310Packages.mesa python310Packages.wxPython_4_1 python310Packages.wxPython_4_2 qgis qgis-ltr
+> diff --git a/pkgs/applications/networking/pjsip/default.nix b/pkgs/applications/networking/pjsip/default.nix
+> @@ -41,21 +45,28 @@ stdenv.mkDerivation rec {
+> [...]
+>      ++ lib.optional stdenv.isLinux alsa-lib
+> -    ++ lib.optional stdenv.isDarwin AppKit;
+> +    ++ lib.optionals stdenv.isDarwin [ AppKit CoreFoundation Security ];
+>  
+> -  preConfigure = ''
+> -    export LD=$CC
+> -  '';
+> +
+
+```suggestion
+```
