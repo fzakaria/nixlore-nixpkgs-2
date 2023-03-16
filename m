@@ -1,33 +1,66 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] bundler: 2.4.7 -> 2.4.8
-Date: Thu, 16 Mar 2023 10:29:30 +0000
-Message-ID: <221461.patch.d23059ce150f@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] w3m: 0.5.3+git20220429 -> 0.5.3+git20230121
+Date: Thu, 16 Mar 2023 10:29:31 +0000
+Message-ID: <221461.patch.925510b397b2@nixpkgs.nixlore.dev>
 In-Reply-To: <221461@nixpkgs.nixlore.dev>
 References: <221461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221461/commits/d23059ce150f9dc4fbb1694bbcf1ef7199c1cc40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221461/commits/925510b397b2fa27d44109ac4704a9a354e34e79
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ruby-modules/bundler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/browsers/w3m/default.nix             | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
-index 675dd498ef33..749ccf0a29c7 100644
---- a/pkgs/development/ruby-modules/bundler/default.nix
-+++ b/pkgs/development/ruby-modules/bundler/default.nix
-@@ -4,8 +4,8 @@ buildRubyGem rec {
-   inherit ruby;
-   name = "${gemName}-${version}";
-   gemName = "bundler";
--  version = "2.4.7";
--  source.sha256 = "sha256-sZQdZAWJD7PaH8qs+NDWTu5Cd3YBnOGIVs+GOxP9H7k=";
-+  version = "2.4.8";
-+  source.sha256 = "sha256-/oLW+JPyFz4TIykm4rnOtvZwJ8fxZr/B49bsfZaZoWQ=";
-   dontPatchShebangs = true;
+diff --git a/pkgs/applications/networking/browsers/w3m/default.nix b/pkgs/applications/networking/browsers/w3m/default.nix
+index 1f53c184b3b0..e4a064e79059 100644
+--- a/pkgs/applications/networking/browsers/w3m/default.nix
++++ b/pkgs/applications/networking/browsers/w3m/default.nix
+@@ -5,6 +5,7 @@
+ , x11Support ? graphicsSupport, libX11
+ , mouseSupport ? !stdenv.isDarwin, gpm-ncurses
+ , perl, man, pkg-config, buildPackages, w3m
++, testers
+ }:
  
-   postFixup = ''
+ let
+@@ -19,13 +20,13 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   pname = "w3m";
+-  version = "0.5.3+git20220429";
++  version = "0.5.3+git20230121";
+ 
+   src = fetchFromGitHub {
+     owner = "tats";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-aPPLZjjL3A5Tk0hv0NoAwJnjemC7a5RUoubhUr3lQE4=";
++    hash = "sha256-upb5lWqhC1jRegzTncIz5e21v4Pw912FyVn217HucFs=";
+   };
+ 
+   NIX_LDFLAGS = lib.optionalString stdenv.isSunOS "-lsocket -lnsl";
+@@ -84,11 +85,19 @@ in stdenv.mkDerivation rec {
+   # see: https://bbs.archlinux.org/viewtopic.php?id=196093
+   LIBS = lib.optionalString x11Support "-lX11";
+ 
++  passthru.tests.version = testers.testVersion {
++    inherit version;
++    package = w3m;
++    command = "w3m -version";
++  };
++
+   meta = with lib; {
+     homepage = "https://w3m.sourceforge.net/";
++    changelog = "https://github.com/tats/w3m/blob/v${version}/ChangeLog";
+     description = "A text-mode web browser";
+     maintainers = with maintainers; [ cstrahan anthonyroussel ];
+     platforms = platforms.unix;
+     license = licenses.mit;
++    mainProgram = "w3m";
+   };
+ }
