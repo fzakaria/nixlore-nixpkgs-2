@@ -1,42 +1,31 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python310Packages.testcontainers: fix build
-Date: Thu, 16 Mar 2023 06:19:11 +0000
-Message-ID: <221432.patch.62501a21e890@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python310Packages.tables: remove cython from requirements.txt
+Date: Thu, 16 Mar 2023 06:19:12 +0000
+Message-ID: <221432.patch.79700ec6ed92@nixpkgs.nixlore.dev>
 In-Reply-To: <221432@nixpkgs.nixlore.dev>
 References: <221432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221432/commits/62501a21e890f9b62cf2095d4ab0601ce7820ec5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221432/commits/79700ec6ed926fd1db76fec445d6d6c7d3ea83cf
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Transitive dependencies should not require Cython.
 ---
- pkgs/development/python-modules/testcontainers/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/tables/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/testcontainers/default.nix b/pkgs/development/python-modules/testcontainers/default.nix
-index 4a3c41009850..4da0d7702317 100644
---- a/pkgs/development/python-modules/testcontainers/default.nix
-+++ b/pkgs/development/python-modules/testcontainers/default.nix
-@@ -9,6 +9,8 @@ buildPythonPackage rec {
-   pname = "testcontainers";
-   version = "3.7.1";
+diff --git a/pkgs/development/python-modules/tables/default.nix b/pkgs/development/python-modules/tables/default.nix
+index c2a2cd5e11a8..cb6670c785db 100644
+--- a/pkgs/development/python-modules/tables/default.nix
++++ b/pkgs/development/python-modules/tables/default.nix
+@@ -55,6 +55,7 @@ buildPythonPackage rec {
+       --replace "return 0" "assert result.wasSuccessful(); return 0" \
+       --replace "return 1" "assert result.wasSuccessful(); return 1"
+     substituteInPlace requirements.txt \
++      --replace "cython>=0.29.21" "" \
+       --replace "blosc2~=2.0.0" "blosc2"
+   '';
  
-+  format = "setuptools";
-+
-   src = fetchFromGitHub {
-     owner = "testcontainers";
-     repo = "testcontainers-python";
-@@ -16,6 +18,10 @@ buildPythonPackage rec {
-     hash = "sha256-OHuvUi5oa0fVcfo0FW9XwaUp52MEH4NTM6GqK4ic0oM=";
-   };
- 
-+  postPatch = ''
-+    echo "${version}" > VERSION
-+  '';
-+
-   buildInputs = [
-     deprecation
-     docker
