@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gama: 2.23 -> 2.24
-Date: Thu, 16 Mar 2023 16:03:13 +0000
-Message-ID: <221403.merged.1678982593@nixpkgs.nixlore.dev>
-In-Reply-To: <221403@nixpkgs.nixlore.dev>
-References: <221403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.mwprocapture: 1.3.0.4236 -> 1.3.0.4328
+Date: Thu, 16 Mar 2023 16:05:00 +0000
+Message-ID: <221209.merged.1678982700@nixpkgs.nixlore.dev>
+In-Reply-To: <221209@nixpkgs.nixlore.dev>
+References: <221209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221403
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221209
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 183c970c9a54df2a8f25da55f0497c354730ca7b.
+Merged into master as 09212d71c1fd70d66f79f03236aa39c451bb924f.
