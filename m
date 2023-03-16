@@ -1,18 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: fix overriding rust flags on musl
-Date: Thu, 16 Mar 2023 09:58:25 +0000
-Message-ID: <221413.c1471640960@nixpkgs.nixlore.dev>
-In-Reply-To: <221413@nixpkgs.nixlore.dev>
-References: <221413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: unstable-2023-03-07 -> unstable-2023-03-15
+Date: Thu, 16 Mar 2023 10:01:49 +0000
+Message-ID: <221444.merged.1678960909@nixpkgs.nixlore.dev>
+In-Reply-To: <221444@nixpkgs.nixlore.dev>
+References: <221444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221413#issuecomment-1471640960
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221444
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sounds reasonable. Let's do this first, and then I re-do #220660?
-> Though it is technically not needed anymore, at least to fix the musl firefox build
-
-SGTM.  I still think your PR is a good idea, even if it just ends up setting the linker.
+Merged into master as 0e5fb100cdd9ecb7e3c508f1381f0cb0a6f4e601.
