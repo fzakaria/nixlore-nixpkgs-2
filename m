@@ -1,50 +1,40 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python-telegram-bot 20.1
-Date: Thu, 16 Mar 2023 11:09:18 +0000
-Message-ID: <221474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asls: drop
+Date: Thu, 16 Mar 2023 11:15:08 +0000
+Message-ID: <221475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221474
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221475
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+###### Description of changes
 
-Steps to reproduce the behavior:
-1. try to build python310Packages.python-telegram-bot or python311Packages.python-telegram-bot 
+Upstream went abandoned and was at 0.6.0: we have 0.5.1.
 
-### Build log
+###### Things done
 
-https://gist.github.com/surfaceflinger/b33c0c16664ba5de49bae98ad8322a2a
-
-### Additional context
-
-I'm using this package here, not sure if this can cause problems, especially when it was working fine for past few months. https://github.com/surfaceflinger/xkomhotshot/blob/master/nix/package.nix
-
-### Notify maintainers
-
-@veprbl @pingiun
-
-@mweinelt (not maintainer but I've noticed that you have updated both python-telegram-bot and httpx recently :))
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-linux"`
- - host os: `Linux 6.1.19, NixOS, 23.05 (Stoat), 23.05.20230314.7067edc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos"`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
-
-Metadata is outdated because it happens while I'm doing a NixOS rebuild from latest nixos-unstable.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/221474
+GitHub: https://github.com/NixOS/nixpkgs/pull/221475
+base-commit: fd4f7832961053e6095af8de8d6a57b5ad402f19
