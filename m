@@ -1,17 +1,15 @@
-From: "maaslalani" <maaslalani@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] revive: 1.2.5 -> 1.3.0
-Date: Thu, 16 Mar 2023 16:11:20 +0000
-Message-ID: <221409.r1344198721@nixpkgs.nixlore.dev>
-In-Reply-To: <221409@nixpkgs.nixlore.dev>
-References: <221409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucx: 1.13.1 -> 1.14.0 and optional ROCm support
+Date: Thu, 16 Mar 2023 16:11:41 +0000
+Message-ID: <221347.c1472274673@nixpkgs.nixlore.dev>
+In-Reply-To: <221347@nixpkgs.nixlore.dev>
+References: <221347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221409#pullrequestreview-1344198721
-X-GitHub-Login: maaslalani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221347#issuecomment-1472274673
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: maaslalani <maaslalani@users.noreply.github.com>
+Release notes: https://github.com/openucx/ucx/releases
