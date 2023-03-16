@@ -1,36 +1,27 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpich: 4.1 -> 4.1.1
-Date: Thu, 16 Mar 2023 12:27:50 +0000
-Message-ID: <221484.patch.2a28d6cde606@nixpkgs.nixlore.dev>
-In-Reply-To: <221484@nixpkgs.nixlore.dev>
-References: <221484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cockpit: 284 -> 287 + update script
+Date: Thu, 16 Mar 2023 12:30:52 +0000
+Message-ID: <221188.rc1138581477@nixpkgs.nixlore.dev>
+In-Reply-To: <221188.patch.c1c722b6b338@nixpkgs.nixlore.dev>
+References: <221188@nixpkgs.nixlore.dev> <221188.patch.c1c722b6b338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221484/commits/2a28d6cde6063ef8b413d5ff10a3c2774c29e270
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221188#discussion_r1138581477
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mpich/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/monitoring/cockpit/default.nix b/pkgs/servers/monitoring/cockpit/default.nix
+> @@ -88,20 +88,26 @@ stdenv.mkDerivation rec {
+> [...]
+> +      --replace 'mkdir -p $(DESTDIR)$(sysconfdir)/motd.d' 'mkdir -p $(DESTDIR)$(prefix)$(sysconfdir)/motd.d' \
+> +      --replace 'ln -sTfr $(DESTDIR)/run/cockpit/motd $(DESTDIR)$(sysconfdir)/motd.d/cockpit' 'ln -sTfr $(DESTDIR)$(prefix)/run/cockpit/motd $(DESTDIR)$(prefix)$(sysconfdir)/motd.d/cockpit'  \
+> +      --replace 'mkdir -p $(DESTDIR)$(sysconfdir)/issue.d' 'mkdir -p $(DESTDIR)$(prefix)$(sysconfdir)/issue.d' \
+> +      --replace 'ln -sTfr $(DESTDIR)/run/cockpit/motd $(DESTDIR)$(sysconfdir)/issue.d/cockpit.issue' 'ln -sTfr $(DESTDIR)$(prefix)/run/cockpit/motd $(DESTDIR)$(prefix)$(sysconfdir)/issue.d/cockpit.issue'
+> +
+> +    substituteInPlace src/ws/Makefile-ws.am \
+> +      --replace 'mkdir -p $(DESTDIR)$(sysconfdir)/cockpit/ws-certs.d $(DESTDIR)$(sysconfdir)/cockpit/machines.d' 'mkdir -p $(DESTDIR)$(prefix)$(sysconfdir)/cockpit/ws-certs.d $(DESTDIR)$(prefix)$(sysconfdir)/cockpit/machines.d' \
+> +      --replace 'chmod 755 $(DESTDIR)$(sysconfdir)/cockpit/ws-certs.d $(DESTDIR)$(sysconfdir)/cockpit/machines.d' 'chmod 755 $(DESTDIR)$(prefix)$(sysconfdir)/cockpit/ws-certs.d $(DESTDIR)$(prefix)$(sysconfdir)/cockpit/machines.d'
 
-diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
-index c4d26e009275..cce568731878 100644
---- a/pkgs/development/libraries/mpich/default.nix
-+++ b/pkgs/development/libraries/mpich/default.nix
-@@ -11,11 +11,11 @@ assert (ch4backend.pname == "ucx" || ch4backend.pname == "libfabric");
- 
- stdenv.mkDerivation  rec {
-   pname = "mpich";
--  version = "4.1";
-+  version = "4.1.1";
- 
-   src = fetchurl {
-     url = "https://www.mpich.org/static/downloads/${version}/mpich-${version}.tar.gz";
--    sha256 = "sha256-ix7GO8RMfKoq+7RXvFs81KcNvka6unABI9Z8SNxatqA=";
-+    sha256 = "sha256-7jBHGzXvh/TIj4caXirTgRzZxN8y/U8ThEMHL/QoTKI=";
-   };
- 
-   configureFlags = [
+Can you try to upstream this?
