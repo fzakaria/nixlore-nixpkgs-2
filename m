@@ -1,21 +1,29 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk_8: 8.0.100-preview.1.23115.2 -> 8.0.100-preview.2.23157.25
-Date: Thu, 16 Mar 2023 03:55:58 +0000
-Message-ID: <221427.c1471263050@nixpkgs.nixlore.dev>
-In-Reply-To: <221427@nixpkgs.nixlore.dev>
-References: <221427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos: public evalSystemConfiguration interface
+Date: Thu, 16 Mar 2023 04:07:10 +0000
+Message-ID: <221109.rc1138092111@nixpkgs.nixlore.dev>
+In-Reply-To: <221109.rc1135312412@nixpkgs.nixlore.dev>
+References: <221109@nixpkgs.nixlore.dev> <221109.rc1135312412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221427#issuecomment-1471263050
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221109#discussion_r1138092111
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 221427` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/lib/eval-config-standard.nix b/nixos/lib/eval-config-standard.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +let
+> +
+> +  # Base: Use the miminal module evaluation
+> +  evalModulesMinimal = (import ./default.nix {
+> +    inherit lib;
+> +    # Implicit use of feature is noted in implementation.
+> +    featureFlags.minimalModules = { };
+> +  }).evalModules;
 
-  3 packages built:
+Wait, `lib` is `nonExtendedLib` do we really want to add feature flagging to that?!?
 
-- dotnet-aspnetcore_8
-- dotnet-runtime_8
-- dotnet-sdk_8
+Currently, that's only used for `nixos` and we probably should make that an independent decision.
