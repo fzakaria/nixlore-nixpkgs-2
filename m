@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-ps-rs: init at 6.5.0
-Date: Thu, 16 Mar 2023 16:11:49 +0000
-Message-ID: <221183.c1472274916@nixpkgs.nixlore.dev>
-In-Reply-To: <221183@nixpkgs.nixlore.dev>
-References: <221183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] revive: 1.2.5 -> 1.3.0
+Date: Thu, 16 Mar 2023 16:12:55 +0000
+Message-ID: <221409.merged.1678983175@nixpkgs.nixlore.dev>
+In-Reply-To: <221409@nixpkgs.nixlore.dev>
+References: <221409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221183#issuecomment-1472274916
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221409
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nix-derivation-failing-on-macos/26400/1
+Merged into master as a9e7f497daf7ae192af1ad6d8584dddca8d34549.
