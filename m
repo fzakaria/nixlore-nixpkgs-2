@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtwirediff: add darwin support
-Date: Thu, 16 Mar 2023 20:34:05 +0000
-Message-ID: <221526.merged.1678998845@nixpkgs.nixlore.dev>
-In-Reply-To: <221526@nixpkgs.nixlore.dev>
-References: <221526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/regreet: init
+Date: Thu, 16 Mar 2023 20:41:44 +0000
+Message-ID: <221075.rc1139338207@nixpkgs.nixlore.dev>
+In-Reply-To: <221075.rc1139319604@nixpkgs.nixlore.dev>
+References: <221075@nixpkgs.nixlore.dev> <221075.rc1139319604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221526
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221075#discussion_r1139338207
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 916d21a88c2d6e5a9249a29835cddc0287a5460e.
+> diff --git a/nixos/modules/programs/regreet.nix b/nixos/modules/programs/regreet.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +        if lib.isPath cfg.extraCss
+> +        then {source = cfg.extraCss;}
+> +        else {text = cfg.extraCss;};
+> +
+> +      "greetd/regreet.toml" =
+> +        if lib.isPath cfg.settings
+> +        then settingsFormat.generate "regreet.toml" cfg.settings
+> +        else cfg.settings;
+
+Ah, yeah.
