@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2023.2.4 -> 2023.3.0
-Date: Thu, 16 Mar 2023 06:42:29 +0000
-Message-ID: <221382.merged.1678948949@nixpkgs.nixlore.dev>
-In-Reply-To: <221382@nixpkgs.nixlore.dev>
-References: <221382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghrepo-stats: 0.5.3 -> 0.5.4
+Date: Thu, 16 Mar 2023 06:43:24 +0000
+Message-ID: <221309.merged.1678949004@nixpkgs.nixlore.dev>
+In-Reply-To: <221309@nixpkgs.nixlore.dev>
+References: <221309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221382
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221309
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a7e3e211bd377a911a7933e53e4aca75cd7df99.
+Merged into master as 67712ddbdcfa2790dc0d58c56b83eb980ab43213.
