@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3.pkgs.jupyter{,lab}-lsp: updates
-Date: Thu, 16 Mar 2023 22:32:36 +0000
-Message-ID: <221460.merged.1679005956@nixpkgs.nixlore.dev>
-In-Reply-To: <221460@nixpkgs.nixlore.dev>
-References: <221460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencv: misc CUDA-related updates and fixes; add enableLto
+Date: Thu, 16 Mar 2023 22:44:44 +0000
+Message-ID: <221370.r1344870594@nixpkgs.nixlore.dev>
+In-Reply-To: <221370@nixpkgs.nixlore.dev>
+References: <221370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221460
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221370#pullrequestreview-1344870594
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c915fe39ad816d363e407a1e9aa5773ea0eb888f.
+Approved.
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>
