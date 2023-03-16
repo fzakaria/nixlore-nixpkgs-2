@@ -1,27 +1,23 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "lbpdt" <lbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencv: misc CUDA-related updates and fixes; add enableLto
-Date: Thu, 16 Mar 2023 22:57:37 +0000
-Message-ID: <221370.rc1139436165@nixpkgs.nixlore.dev>
-In-Reply-To: <221370.patch.cd16931110f1@nixpkgs.nixlore.dev>
-References: <221370@nixpkgs.nixlore.dev> <221370.patch.cd16931110f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.importCargoLock: support extra registries
+Date: Thu, 16 Mar 2023 23:14:21 +0000
+Message-ID: <221381.rc1139445022@nixpkgs.nixlore.dev>
+In-Reply-To: <221381.rc1139396411@nixpkgs.nixlore.dev>
+References: <221381@nixpkgs.nixlore.dev> <221381.rc1139396411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221370#discussion_r1139436165
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221381#discussion_r1139445022
+X-GitHub-Login: lbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-> @@ -227,6 +229,33 @@ let
-> [...]
-> +  ] ++ lib.optionals enableCufft [
-> +    libcufft # cufft.h
-> +  ];
-> +
-> +  cuda-native-redist = symlinkJoin {
-> +    name = "cuda-native-redist-${cudaVersion}";
-> +    paths = with cudaPackages; [
-> +      cuda_cudart # cuda_runtime.h
+> diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+> @@ -10,6 +10,10 @@
+>    # Allow `builtins.fetchGit` to be used to not require hashes for git dependencies
+>  , allowBuiltinFetchGit ? false
+> 
+> +  # Additional registries to pull sources from
+> +  #   { "https://<API URL>" = "https://<download URL>"; }
 
-~~Does anything break if we put `cuda_cudart` in `buildInputs` instead? As such, it's a shared library used at runtime~~ Oh, I see, all of the `-common` goes into `nativeBuildInputs` as well. And `opencv` won't discover them without `symlinkJoin`?
+Updated
