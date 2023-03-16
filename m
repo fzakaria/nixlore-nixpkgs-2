@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bergkvist" <bergkvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crosvm: 107.1 -> 111.1
-Date: Thu, 16 Mar 2023 02:10:33 +0000
-Message-ID: <221091.rc1138004823@nixpkgs.nixlore.dev>
-In-Reply-To: <221091.patch.7215a8208c0c@nixpkgs.nixlore.dev>
-References: <221091@nixpkgs.nixlore.dev> <221091.patch.7215a8208c0c@nixpkgs.nixlore.dev>
+Subject: Re: buildGoModule doesn't correctly parse CFLAGS from dependencies
+Date: Thu, 16 Mar 2023 02:13:03 +0000
+Message-ID: <221375.c1471175441@nixpkgs.nixlore.dev>
+In-Reply-To: <221375@nixpkgs.nixlore.dev>
+References: <221375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221091#discussion_r1138004823
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221375#issuecomment-1471175441
+X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/crosvm/default.nix b/pkgs/applications/virtualization/crosvm/default.nix
-> @@ -1,48 +1,34 @@
-> [...]
-> -      sha256 = "nQuOMOwBu8QvfwDSuTz64SQhr2dF9qXt2NarbIU55tU=";
-> -    })
-> -  ];
-> -
-> -  cargoSha256 = "1jg9x5adz1lbqdwnzld4xg4igzmh90nd9xm287cgkvh5fbmsjfjv";
-> +  cargoSha256 = "S8zeOB+S5ZTuHqWNjxDIa4ev24ose/fByYwPrhR9OY8=";
->  
-> -  nativeBuildInputs = [ clang pkg-config protobuf python3 wayland-scanner ];
+Thanks @qbit! This did indeed work!
 
-Hey, they stopped exec'ing `clang` in their `build.rs`, hooray.
+In case someone else stumbles upon this: Last time I tested out `proxyVendor = true;`, I had also set the `GOPRIVATE` environment variable, which caused `GONOPROXY` to be set to the same value - which again caused the private/cached repos to be ignored by the `file://`-proxy and not be found. Removing the `GOPRIVATE` environment variable allowed me to successfully build.
