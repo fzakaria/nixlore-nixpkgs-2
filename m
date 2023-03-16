@@ -1,13 +1,13 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] tblite: init at 0.3.0
-Date: Thu, 16 Mar 2023 13:32:37 +0000
-Message-ID: <221291.rc1138671533@nixpkgs.nixlore.dev>
+Date: Thu, 16 Mar 2023 13:34:36 +0000
+Message-ID: <221291.rc1138674425@nixpkgs.nixlore.dev>
 In-Reply-To: <221291.rc1138638516@nixpkgs.nixlore.dev>
 References: <221291@nixpkgs.nixlore.dev> <221291.rc1138638516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221291#discussion_r1138671533
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221291#discussion_r1138674425
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ tblite ];
 
-I'm afraid I do not understand completely what you mean by this :grimacing:
+Do we need `buildInputs = [ tblite ];` here? We already use it as a source (` src=tblite.src`).
