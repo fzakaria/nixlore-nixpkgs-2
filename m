@@ -1,40 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aliyun-python-sdk-dbfs: 2.0.6 -> 2.0.7
-Date: Thu, 16 Mar 2023 23:24:35 +0000
-Message-ID: <221563.patch.2ca5f932e32b@nixpkgs.nixlore.dev>
-In-Reply-To: <221563@nixpkgs.nixlore.dev>
-References: <221563@nixpkgs.nixlore.dev>
+Subject: Change default nixpkgs' cudaCapabilities
+Date: Thu, 16 Mar 2023 23:27:31 +0000
+Message-ID: <221564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221563/commits/2ca5f932e32b73d2efc838a59057ea7585e4d9e7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221564
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/aliyun/aliyun-openapi-python-sdk/blob/master/aliyun-python-sdk-dbfs/ChangeLog.txt
----
- .../python-modules/aliyun-python-sdk-dbfs/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Subgoals:
 
-diff --git a/pkgs/development/python-modules/aliyun-python-sdk-dbfs/default.nix b/pkgs/development/python-modules/aliyun-python-sdk-dbfs/default.nix
-index 0635b941c939..1dc10a140cc1 100644
---- a/pkgs/development/python-modules/aliyun-python-sdk-dbfs/default.nix
-+++ b/pkgs/development/python-modules/aliyun-python-sdk-dbfs/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "aliyun-python-sdk-dbfs";
--  version = "2.0.6";
-+  version = "2.0.7";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-R3ov7EssN9kcf8SA8juPu9+TEptzo9Vkb8YwzwFlMQ4=";
-+    hash = "sha256-Kj6DfnXZq5ilE+vnZrAoZEhPDoNrMIs5p2OcBc24qXM=";
-   };
- 
-   propagatedBuildInputs = [
+1. cuda-maintainers.cachix.org caches nixpkgs imported without custom `config.cudaCapabilities`
+2. cuda-maintainers.cachix.org caches master at a higher frequency, but with a shortest `cudaCapabilities` list possible
+3. Builds are "reasonably cheap"
+4. CUDA maintainers use the same short `cudaCapabilities` list when working on master?
+5. Users are unlikely to accidentally use packages built with wrong capabilities. E.g. A100 users don't end up using a `7.5+PTX` build
+6. Users that after the change would need to override `cudaCapabilities` do not fail to discover `config.cudaCapabilities`
+
+Steps:
+
+1. [ ] Who uses CUDA in nixpkgs and how? A NixOS Discourse post with a multiple choice poll, listing possible combinations of `cudaCapabilities`.
+    1. [ ] Ask about MKL and alternative MPI implementations
+    2. [ ] Link to from https://matrix.to/#/#datascience:nixos.org
+    3. [ ] Reference https://github.com/Nix-QChem/NixOS-QChem users
+    4. [ ] Reference https://github.com/numtide/nixpkgs-unfree
+    5. [ ] If there's a new nixpkgs-unfree instance from Domen Kozar, reference that
+    6. [ ] Link https://discourse.nixos.org/t/improving-nixos-data-science-infrastructure-ci-for-mkl-cuda/5074/11
+    7. [ ] Link https://discourse.nixos.org/t/why-is-the-nix-compiled-python-slower/18717/20?u=sergek
+    8. [ ] Link https://discourse.nixos.org/t/petition-to-build-and-cache-unfree-packages-on-cache-nixos-org/17440
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/221564
