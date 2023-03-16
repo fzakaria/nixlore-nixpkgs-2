@@ -1,18 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curv: init at 0.5
-Date: Thu, 16 Mar 2023 06:51:08 +0000
-Message-ID: <215119.c1471411257@nixpkgs.nixlore.dev>
-In-Reply-To: <215119@nixpkgs.nixlore.dev>
-References: <215119@nixpkgs.nixlore.dev>
+Subject: Re: cudaFlags: Incorrect cudaGencode when cudaForwardCompat is true
+Date: Thu, 16 Mar 2023 12:43:36 +0000
+Message-ID: <215436.c1471888816@nixpkgs.nixlore.dev>
+In-Reply-To: <215436@nixpkgs.nixlore.dev>
+References: <215436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215119#issuecomment-1471411257
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215436#issuecomment-1471888816
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Cannot nix-instantiate `curv' because:
-error: Function called without required argument "openmp" at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/ofborg-evaluator-5/pkgs/applications/graphics/curv/default.nix:14, did you mean "openlp", "openmm" or "openmpi"?
-```
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/tweag-nix-dev-update-45/26397/1
