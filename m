@@ -1,38 +1,50 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qalculate-qt: add darwin support
-Date: Thu, 16 Mar 2023 19:32:14 +0000
-Message-ID: <221529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qalculate-qt: add darwin support
+Date: Thu, 16 Mar 2023 19:32:15 +0000
+Message-ID: <221529.patch.5c214fb16370@nixpkgs.nixlore.dev>
+In-Reply-To: <221529@nixpkgs.nixlore.dev>
+References: <221529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221529/commits/5c214fb16370fe095ceac48d5d827826a6490b11
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221529
-base-commit: b95de8d7585491e9ddd3e8528c05baba08e430c9
+ .../science/math/qalculate-qt/default.nix             | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/math/qalculate-qt/default.nix b/pkgs/applications/science/math/qalculate-qt/default.nix
+index e610297a9020..67c7f6fb4a61 100644
+--- a/pkgs/applications/science/math/qalculate-qt/default.nix
++++ b/pkgs/applications/science/math/qalculate-qt/default.nix
+@@ -12,18 +12,25 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ qmake intltool pkg-config wrapQtAppsHook ];
+-  buildInputs = [ libqalculate qtbase qttools qtsvg qtwayland ];
++  buildInputs = [ libqalculate qtbase qttools qtsvg ]
++    ++ lib.optionals stdenv.isLinux [ qtwayland ];
+ 
+   postPatch = ''
+     substituteInPlace qalculate-qt.pro\
+       --replace "LRELEASE" "${qttools.dev}/bin/lrelease"
+   '';
+ 
++  postInstall = lib.optionalString stdenv.isDarwin ''
++    mkdir -p $out/Applications
++    mv $out/bin/qalculate-qt.app $out/Applications
++    makeWrapper $out/{Applications/qalculate-qt.app/Contents/MacOS,bin}/qalculate-qt
++  '';
++
+   meta = with lib; {
+     description = "The ultimate desktop calculator";
+     homepage = "http://qalculate.github.io";
+     maintainers = with maintainers; [ _4825764518 ];
+     license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
