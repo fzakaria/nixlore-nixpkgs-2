@@ -1,44 +1,36 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3.pkgs.jupyter{,lab}-lsp: remove @doronbehar maintainer
-Date: Thu, 16 Mar 2023 10:27:31 +0000
-Message-ID: <221460.patch.55faeea9a02e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3.pkgs.jupyter-lsp: 1.5.1 -> 2.0.0
+Date: Thu, 16 Mar 2023 10:27:32 +0000
+Message-ID: <221460.patch.e0de0b549040@nixpkgs.nixlore.dev>
 In-Reply-To: <221460@nixpkgs.nixlore.dev>
 References: <221460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221460/commits/55faeea9a02e3717d2aed9831e26b6d321549c3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221460/commits/e0de0b549040be5d3a676e79f02c931274697f1f
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jupyter-lsp/default.nix    | 2 +-
- pkgs/development/python-modules/jupyterlab-lsp/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/jupyter-lsp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/jupyter-lsp/default.nix b/pkgs/development/python-modules/jupyter-lsp/default.nix
-index 64f7fe382909..1dd12b1bc607 100644
+index 1dd12b1bc607..ca01f39dae10 100644
 --- a/pkgs/development/python-modules/jupyter-lsp/default.nix
 +++ b/pkgs/development/python-modules/jupyter-lsp/default.nix
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     homepage = "https://jupyterlab-lsp.readthedocs.io/en/latest/";
-     license = licenses.bsd3;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ doronbehar ];
-+    maintainers = with maintainers; [ ];
-   };
- }
+@@ -7,11 +7,11 @@
  
-diff --git a/pkgs/development/python-modules/jupyterlab-lsp/default.nix b/pkgs/development/python-modules/jupyterlab-lsp/default.nix
-index 3f04f837c1fd..d66949387414 100644
---- a/pkgs/development/python-modules/jupyterlab-lsp/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab-lsp/default.nix
-@@ -27,6 +27,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/jupyter-lsp/jupyterlab-lsp";
-     license = licenses.bsd3;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ doronbehar ];
-+    maintainers = with maintainers; [ ];
+ buildPythonPackage rec {
+   pname = "jupyter-lsp";
+-  version = "1.5.1";
++  version = "2.0.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-dRq9NUE76ZpDMfNZewk0Gtx1VYntMgkawvaG2z1hJn4=";
++    hash = "sha256-89n1mdSOCTpLq/vawZTDAzLmJIzkoD1z+nEviMd55Rk=";
    };
- }
+ 
+   propagatedBuildInputs = [
