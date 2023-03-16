@@ -1,163 +1,97 @@
 From: "mdarocha" <git@mdarocha.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] buildDotnetModule: add support for using combinePackages as dotnet-sdk This allows packages that require several dotnet versions to build (like BeatSaberModManager) to properly depend on the dotnet-sdk specific deps. This in turns avoids having to regenerate the deps of those packages after each dotnet-sdk update.
-Date: Thu, 16 Mar 2023 18:14:29 +0000
-Message-ID: <221518.patch.d093086a2b20@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] BeatSaberModManager: regenerate deps, remove add-runtime-identifier.patch
+Date: Thu, 16 Mar 2023 18:14:30 +0000
+Message-ID: <221518.patch.3e04ba2c1d13@nixpkgs.nixlore.dev>
 In-Reply-To: <221518@nixpkgs.nixlore.dev>
 References: <221518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221518/commits/d093086a2b20a4b2183e85ee86d663f54dcebfef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221518/commits/3e04ba2c1d134acedfe3ba1632b56a1b01ef2965
 X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also changes nuget-to-nix to accept a file with a list of
-exclusions instead of a folder.
 ---
- doc/languages-frameworks/dotnet.section.md      |  2 +-
- .../dotnet/build-dotnet-module/default.nix      | 17 ++++++++++++-----
- .../dotnet/nuget-to-nix/nuget-to-nix.sh         |  7 ++++---
- .../compilers/dotnet/build-dotnet.nix           |  4 ++--
- .../compilers/dotnet/combine-packages.nix       | 15 ++++++++++-----
- 5 files changed, 29 insertions(+), 16 deletions(-)
+ .../add-runtime-identifier.patch                | 12 ------------
+ pkgs/games/BeatSaberModManager/default.nix      | 17 +++++++----------
+ pkgs/games/BeatSaberModManager/deps.nix         |  8 --------
+ 3 files changed, 7 insertions(+), 30 deletions(-)
+ delete mode 100644 pkgs/games/BeatSaberModManager/add-runtime-identifier.patch
 
-diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
-index 30a12d4e8ffa..2152f86165c0 100644
---- a/doc/languages-frameworks/dotnet.section.md
-+++ b/doc/languages-frameworks/dotnet.section.md
-@@ -88,7 +88,7 @@ To package Dotnet applications, you can use `buildDotnetModule`. This has simila
- * `runtimeDeps` is used to wrap libraries into `LD_LIBRARY_PATH`. This is how dotnet usually handles runtime dependencies.
- * `buildType` is used to change the type of build. Possible values are `Release`, `Debug`, etc. By default, this is set to `Release`.
- * `selfContainedBuild` allows to enable the [self-contained](https://docs.microsoft.com/en-us/dotnet/core/deploying/#publish-self-contained) build flag. By default, it is set to false and generated applications have a dependency on the selected dotnet runtime. If enabled, the dotnet runtime is bundled into the executable and the built app has no dependency on Dotnet.
--* `dotnet-sdk` is useful in cases where you need to change what dotnet SDK is being used.
-+* `dotnet-sdk` is useful in cases where you need to change what dotnet SDK is being used. You can also set this to the result of `dotnetSdkPackages.combinePackages`, if the project uses multiple SDKs to build.
- * `dotnet-runtime` is useful in cases where you need to change what dotnet runtime is being used. This can be either a regular dotnet runtime, or an aspnetcore.
- * `dotnet-test-sdk` is useful in cases where unit tests expect a different dotnet SDK. By default, this is set to the `dotnet-sdk` attribute.
- * `testProjectFile` is useful in cases where the regular project file does not contain the unit tests. It gets restored and build, but not installed. You may need to regenerate your nuget lockfile after setting this.
-diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-index 311eb2b293e5..32e8cbd2b1ad 100644
---- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-+++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-@@ -121,11 +121,13 @@ let
-   # this contains all the nuget packages that are implicitly referenced by the dotnet
-   # build system. having them as separate deps allows us to avoid having to regenerate
-   # a packages dependencies when the dotnet-sdk version changes
--  sdkDeps = dotnet-sdk.packages;
-+  sdkDeps = lib.lists.flatten [ dotnet-sdk.packages ];
- 
--  sdkSource = mkNugetSource {
--    name = "dotnet-sdk-${dotnet-sdk.version}-source";
--    deps = [ sdkDeps ];
-+  sdkSource = let
-+    version = dotnet-sdk.version or (lib.concatStringsSep "-" dotnet-sdk.versions);
-+  in mkNugetSource {
-+    name = "dotnet-sdk-${version}-source";
-+    deps = sdkDeps;
+diff --git a/pkgs/games/BeatSaberModManager/add-runtime-identifier.patch b/pkgs/games/BeatSaberModManager/add-runtime-identifier.patch
+deleted file mode 100644
+index a7d17b59a35b..000000000000
+--- a/pkgs/games/BeatSaberModManager/add-runtime-identifier.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+---- a/BeatSaberModManager/BeatSaberModManager.csproj
+-+++ b/BeatSaberModManager/BeatSaberModManager.csproj
+-@@ -14,6 +14,7 @@
+-         <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+-         <GenerateDocumentationFile>true</GenerateDocumentationFile>
+-         <ApplicationIcon>Resources/Icons/Icon.ico</ApplicationIcon>
+-+        <RuntimeIdentifier>@runtimeIdentifier@</RuntimeIdentifier>
+-     </PropertyGroup>
+- 
+-     <PropertyGroup Condition="'$(Configuration)'=='Debug'">
+-
+-Diff finished.  Tue Oct 18 23:16:23 2022
+diff --git a/pkgs/games/BeatSaberModManager/default.nix b/pkgs/games/BeatSaberModManager/default.nix
+index a0a5a5accca2..840cdb59ec9b 100644
+--- a/pkgs/games/BeatSaberModManager/default.nix
++++ b/pkgs/games/BeatSaberModManager/default.nix
+@@ -27,20 +27,17 @@ buildDotnetModule rec {
+     fetchSubmodules = true; # It vendors BSIPA-Linux
    };
  
-   nuget-source = symlinkJoin {
-@@ -271,7 +273,12 @@ stdenvNoCC.mkDerivation (args // {
+-  # This _must_ be specified in the project file and it can only be one so
+-  # obviously you wouldn't specify it as an upstream project. Typical M$.
+-  # https://github.com/NixOS/nixpkgs/pull/196648#discussion_r998709996
+-  # https://github.com/affederaffe/BeatSaberModManager/issues/5
+-  patches = [
+-    (substituteAll {
+-      src = ./add-runtime-identifier.patch;
+-      runtimeIdentifier = dotnetCorePackages.systemToDotnetRid stdenv.targetPlatform.system;
+-    })
++  dotnet-sdk = with dotnetCorePackages; combinePackages [
++    sdk_7_0
++    sdk_6_0
+   ];
  
-         echo "Writing lockfile..."
-         echo -e "# This file was automatically generated by passthru.fetch-deps.\n# Please dont edit it manually, your changes might get overwritten!\n" > "$depsFile"
--        nuget-to-nix "$tmp/nuget_pkgs" "${sdkDeps}" >> "$depsFile"
+-  dotnet-sdk = dotnetCorePackages.sdk_7_0;
+   dotnet-runtime = dotnetCorePackages.runtime_7_0;
+ 
++  projectFile = [ "BeatSaberModManager/BeatSaberModManager.csproj" ];
 +
-+        excluded_sources="${lib.concatStringsSep " " sdkDeps}"
-+        for excluded_source in ''${excluded_sources[@]}; do
-+          ls "$excluded_source" >> "$tmp/excluded_list"
-+        done
-+        nuget-to-nix "$tmp/nuget_pkgs" "$tmp/excluded_list" >> "$depsFile"
-         echo "Succesfully wrote lockfile to $depsFile"
-       '';
-   } // args.passthru or { };
-diff --git a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-index 390c96751fac..ce2a7070ea31 100755
---- a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-+++ b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-@@ -7,14 +7,15 @@ export PATH="@binPath@"
- export LC_ALL=C
- 
- if [ $# -eq 0 ]; then
--  >&2 echo "Usage: $0 <packages directory> [path to excluded package source] > deps.nix"
-+  >&2 echo "Usage: $0 <packages directory> [path to a file with a list of excluded packages] > deps.nix"
-   exit 1
- fi
- 
- pkgs=$1
- tmp=$(realpath "$(mktemp -td nuget-to-nix.XXXXXX)")
- trap 'rm -r "$tmp"' EXIT
--excluded_source=$(realpath "${2:-$tmp/empty}")
++  executables = [ "BeatSaberModManager" ];
 +
-+excluded_list=$(realpath "${2:-/dev/null}")
+   nugetDeps = ./deps.nix;
  
- export DOTNET_NOLOGO=1
- export DOTNET_CLI_TELEMETRY_OPTOUT=1
-@@ -37,7 +38,7 @@ for package in *; do
-   for version in *; do
-     id=$(xq -r .package.metadata.id "$version/$package".nuspec)
- 
--    if [[ -e "$excluded_source/$id.$version".nupkg ]]; then
-+    if grep -qxF "$id.$version.nupkg" "$excluded_list"; then
-       continue
-     fi
- 
-diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
-index c51eca24b58c..05e145c48f6f 100644
---- a/pkgs/development/compilers/dotnet/build-dotnet.nix
-+++ b/pkgs/development/compilers/dotnet/build-dotnet.nix
-@@ -42,10 +42,10 @@ let
-     sdk = ".NET SDK ${version}";
-   };
- 
--  packageDeps = mkNugetDeps {
-+  packageDeps = if type == "sdk" then mkNugetDeps {
-     name = "${pname}-${version}-deps";
-     nugetDeps = packages;
--  };
-+  } else null;
- 
- in
- stdenv.mkDerivation (finalAttrs: rec {
-diff --git a/pkgs/development/compilers/dotnet/combine-packages.nix b/pkgs/development/compilers/dotnet/combine-packages.nix
-index 7ca28e2fdc43..930339d8dbbd 100644
---- a/pkgs/development/compilers/dotnet/combine-packages.nix
-+++ b/pkgs/development/compilers/dotnet/combine-packages.nix
-@@ -1,20 +1,20 @@
--packages:
-+dotnetPackages:
- { buildEnv, makeWrapper, lib }:
- # TODO: Rethink how we determine and/or get the CLI.
- #       Possible options raised in #187118:
- #         1. A separate argument for the CLI (as suggested by IvarWithoutBones
- #         2. Use the highest version SDK for the CLI (as suggested by GGG)
- #         3. Something else?
--let cli = builtins.head packages;
-+let cli = builtins.head dotnetPackages;
- in
--assert lib.assertMsg ((builtins.length packages) > 0)
-+assert lib.assertMsg ((builtins.length dotnetPackages) > 0)
-     ''You must include at least one package, e.g
-       `with dotnetCorePackages; combinePackages [
-           sdk_3_1 aspnetcore_5_0
-        ];`'' ;
-   buildEnv {
-     name = "dotnet-core-combined";
--    paths = packages;
-+    paths = dotnetPackages;
-     pathsToLink = [ "/host" "/packs" "/sdk" "/sdk-manifests" "/shared" "/templates" ];
-     ignoreCollisions = true;
-     nativeBuildInputs = [
-@@ -29,6 +29,11 @@ assert lib.assertMsg ((builtins.length packages) > 0)
-         --prefix LD_LIBRARY_PATH : ${cli.icu}/lib
-     '';
-     passthru = {
--      inherit (cli) icu packages;
-+      inherit (cli) icu;
-+
-+      versions = lib.catAttrs "version" dotnetPackages;
-+      packages = lib.remove null (lib.catAttrs "packages" dotnetPackages);
-     };
-+
-+    inherit (cli) meta;
-   }
+   runtimeDeps = [
+diff --git a/pkgs/games/BeatSaberModManager/deps.nix b/pkgs/games/BeatSaberModManager/deps.nix
+index 0e7bacf55e78..64115dd683e9 100644
+--- a/pkgs/games/BeatSaberModManager/deps.nix
++++ b/pkgs/games/BeatSaberModManager/deps.nix
+@@ -25,9 +25,6 @@
+   (fetchNuGet { pname = "HarfBuzzSharp.NativeAssets.WebAssembly"; version = "2.8.2.3"; sha256 = "043hv36bg5240znbm8x5la7py17m4jfzy57q3ka32f6zjld83j36"; })
+   (fetchNuGet { pname = "HarfBuzzSharp.NativeAssets.Win32"; version = "2.8.2.3"; sha256 = "08khd2jqm8sw58ljz5srangzfm2sz3gd2q1jzc5fr80lj8rv6r74"; })
+   (fetchNuGet { pname = "MicroCom.Runtime"; version = "0.11.0"; sha256 = "0p9c3m0zk59x9dcqw077hzd2yk60myisbacvm36mnwpcjwzjkp2m"; })
+-  (fetchNuGet { pname = "Microsoft.AspNetCore.App.Ref"; version = "6.0.14"; sha256 = "0q43lxc5wdw5vaypzc068yx8q1s85sj3yw1lcdjr0ps7nzzv4laa"; })
+-  (fetchNuGet { pname = "Microsoft.AspNetCore.App.Runtime.linux-arm64"; version = "6.0.14"; sha256 = "16qzgzgr4b0pl471mvdd9kzaw77hzgrsqmlj4ry7gq0vcn3vpx1p"; })
+-  (fetchNuGet { pname = "Microsoft.AspNetCore.App.Runtime.linux-x64"; version = "6.0.14"; sha256 = "0jq2sk2mmgwxm0c3f6yls2swksmpqdjrr9s3i65g0r001f475dds"; })
+   (fetchNuGet { pname = "Microsoft.Bcl.AsyncInterfaces"; version = "6.0.0"; sha256 = "15gqy2m14fdlvy1g59207h5kisznm355kbw010gy19vh47z8gpz3"; })
+   (fetchNuGet { pname = "Microsoft.CodeAnalysis.Analyzers"; version = "3.0.0"; sha256 = "0bbl0jpqywqmzz2gagld1p2gvdfldjfjmm25hil9wj2nq1zc4di8"; })
+   (fetchNuGet { pname = "Microsoft.CodeAnalysis.Common"; version = "3.8.0"; sha256 = "12n7rvr39bzkf2maw7zplw8rwpxpxss4ich3bb2pw770rx4nyvyw"; })
+@@ -36,11 +33,6 @@
+   (fetchNuGet { pname = "Microsoft.CodeAnalysis.Scripting.Common"; version = "3.8.0"; sha256 = "0hjgxcsj5zy27lqk0986m59n5dbplx2vjjla2lsvg4bwg8qa7bpk"; })
+   (fetchNuGet { pname = "Microsoft.CSharp"; version = "4.3.0"; sha256 = "0gw297dgkh0al1zxvgvncqs0j15lsna9l1wpqas4rflmys440xvb"; })
+   (fetchNuGet { pname = "Microsoft.CSharp"; version = "4.7.0"; sha256 = "0gd67zlw554j098kabg887b5a6pq9kzavpa3jjy5w53ccjzjfy8j"; })
+-  (fetchNuGet { pname = "Microsoft.NETCore.App.Host.linux-arm64"; version = "6.0.14"; sha256 = "04pnpxxgisy1zqwc0yx6blsbn6v9dyx6hklpf97702xkvc3rnp8n"; })
+-  (fetchNuGet { pname = "Microsoft.NETCore.App.Host.linux-x64"; version = "6.0.14"; sha256 = "1mmmv3jlf99qkp2n79v2x20x0c6h7j8vp24qnh3shdcqxmj3b6w7"; })
+-  (fetchNuGet { pname = "Microsoft.NETCore.App.Ref"; version = "6.0.14"; sha256 = "1047xhl0dxc1b9rrzv7q353v3nb4q6r140ks93gdag24fi0m9qin"; })
+-  (fetchNuGet { pname = "Microsoft.NETCore.App.Runtime.linux-arm64"; version = "6.0.14"; sha256 = "0z73vf33fj4qya582mzha24c98qhg69y6qkcvbg5zs03h7333zyz"; })
+-  (fetchNuGet { pname = "Microsoft.NETCore.App.Runtime.linux-x64"; version = "6.0.14"; sha256 = "0jq6xa6pj6fa6sbims848a2gz827az8rks644ml59rj1iylhrr38"; })
+   (fetchNuGet { pname = "Microsoft.NETCore.Platforms"; version = "1.1.0"; sha256 = "08vh1r12g6ykjygq5d3vq09zylgb84l63k49jc4v8faw9g93iqqm"; })
+   (fetchNuGet { pname = "Microsoft.NETCore.Platforms"; version = "2.1.2"; sha256 = "1507hnpr9my3z4w1r6xk5n0s1j3y6a2c2cnynj76za7cphxi1141"; })
+   (fetchNuGet { pname = "Microsoft.NETCore.Platforms"; version = "5.0.0"; sha256 = "0mwpwdflidzgzfx2dlpkvvnkgkr2ayaf0s80737h4wa35gaj11rc"; })
