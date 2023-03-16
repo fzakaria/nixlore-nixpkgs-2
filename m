@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "alch-emi" <alch-emi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amazonImageZfs fails to build with memory exhaustion
-Date: Sat, 04 Mar 2023 10:25:27 +0000
-Message-ID: <178095.closed.1677925527@nixpkgs.nixlore.dev>
-In-Reply-To: <178095@nixpkgs.nixlore.dev>
-References: <178095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] etesync-dav: fix dependencies
+Date: Thu, 16 Mar 2023 22:55:05 +0000
+Message-ID: <178402.c1472867521@nixpkgs.nixlore.dev>
+In-Reply-To: <178402@nixpkgs.nixlore.dev>
+References: <178402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178095
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178402#issuecomment-1472867521
+X-GitHub-Login: alch-emi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The mentioned issue has since been closed, is it possible to move forward with this?  I'd do it myself, but I'm struggling to get my dev environment set up for working on the main `nixpkgs` repo ;-;
