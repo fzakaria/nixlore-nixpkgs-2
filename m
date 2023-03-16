@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] Merge pull request #220535 from anthonyroussel/bundler_2_4_8
-Date: Thu, 16 Mar 2023 10:29:34 +0000
-Message-ID: <221461.patch.833972703b7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] Merge staging-next into staging
+Date: Thu, 16 Mar 2023 10:29:35 +0000
+Message-ID: <221461.patch.981c0bb504c0@nixpkgs.nixlore.dev>
 In-Reply-To: <221461@nixpkgs.nixlore.dev>
 References: <221461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221461/commits/833972703b7a6c0efde06af917837198b4605ab5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221461/commits/981c0bb504c088f9e6100063131c90fe1796f73d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 833972703b7a6c0efde06af917837198b4605ab5 is a merge and has no patch of its own.]
+[nixlore: commit 981c0bb504c088f9e6100063131c90fe1796f73d is a merge and has no patch of its own.]
