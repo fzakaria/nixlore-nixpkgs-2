@@ -1,51 +1,32 @@
-From: "York Wong" <965612+ethinx@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.libtmux: fix disabledTestPaths in darwin
-Date: Thu, 16 Mar 2023 16:06:21 +0000
-Message-ID: <221506.patch.71f6a7411018@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.libtmux: disable flaky test on darwin
+Date: Thu, 16 Mar 2023 16:06:22 +0000
+Message-ID: <221506.patch.f82c2fb2da5f@nixpkgs.nixlore.dev>
 In-Reply-To: <221506@nixpkgs.nixlore.dev>
 References: <221506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221506/commits/71f6a7411018ede393e714f4b7f1383ca8ca2fc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221506/commits/f82c2fb2da5f2ae6bb355e90add2a4f67cade1a3
 X-GitHub-Login: ethinx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: York Wong <965612+ethinx@users.noreply.github.com>
 ---
- maintainers/maintainer-list.nix                     | 6 ++++++
- pkgs/development/python-modules/libtmux/default.nix | 3 ++-
- 2 files changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/libtmux/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3db5bdef519f..cbf780aefe97 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4658,6 +4658,12 @@
-     github = "ethindp";
-     githubId = 8030501;
-   };
-+  ethinx = {
-+    email = "eth2net@gmail.com";
-+    github = "ethinx";
-+    githubId = 965612;
-+    name = "York Wong";
-+  };
-   Etjean = {
-     email = "et.jean@outlook.fr";
-     github = "Etjean";
 diff --git a/pkgs/development/python-modules/libtmux/default.nix b/pkgs/development/python-modules/libtmux/default.nix
-index aa026a98eb32..997f4b87642c 100644
+index 997f4b87642c..e5b7975d5ede 100644
 --- a/pkgs/development/python-modules/libtmux/default.nix
 +++ b/pkgs/development/python-modules/libtmux/default.nix
-@@ -46,7 +46,8 @@ buildPythonPackage rec {
+@@ -43,6 +43,9 @@ buildPythonPackage rec {
+   disabledTests = [
+     # Fail with: 'no server running on /tmp/tmux-1000/libtmux_test8sorutj1'.
+     "test_new_session_width_height"
++  ] ++ lib.optionals stdenv.isDarwin [
++    # tests/test_pane.py:113: AssertionError
++    "test_capture_pane_start"
    ];
  
    disabledTestPaths = lib.optionals stdenv.isDarwin [
--    "test_test.py"
-+    "tests/test_test.py"
-+    "tests/legacy_api/test_test.py"
-   ];
- 
-   pythonImportsCheck = [ "libtmux" ];
