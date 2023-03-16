@@ -1,15 +1,17 @@
-From: "lvitaly" <lvitaly@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: 0.11.10 -> 0.11.11
-Date: Thu, 16 Mar 2023 11:33:56 +0000
-Message-ID: <220929.c1471787704@nixpkgs.nixlore.dev>
-In-Reply-To: <220929@nixpkgs.nixlore.dev>
-References: <220929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] torch: passthru cudaCapabilities only when cudaSupport is true
+Date: Thu, 16 Mar 2023 12:44:06 +0000
+Message-ID: <220609.c1471889480@nixpkgs.nixlore.dev>
+In-Reply-To: <220609@nixpkgs.nixlore.dev>
+References: <220609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220929#issuecomment-1471787704
-X-GitHub-Login: lvitaly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220609#issuecomment-1471889480
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabianhjr @Tomahna, hey guys, could you please review this PR?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/tweag-nix-dev-update-45/26397/1
