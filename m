@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/hidpi: Harmonise default with documented recommendations
-Date: Sun, 12 Mar 2023 21:35:30 +0000
-Message-ID: <194594.c1465305843@nixpkgs.nixlore.dev>
-In-Reply-To: <194594@nixpkgs.nixlore.dev>
-References: <194594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeblocksFull: 20.03 -> unstable-2023-01-17
+Date: Thu, 16 Mar 2023 13:29:47 +0000
+Message-ID: <194674.closed.1678973387@nixpkgs.nixlore.dev>
+In-Reply-To: <194674@nixpkgs.nixlore.dev>
+References: <194674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194594#issuecomment-1465305843
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194674
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- @RaitoBezarius Done, and added a comment explicitly refering to fontconfig.nix for the choice of font-related settings.
+Closed without merging.
