@@ -1,17 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: fix overriding rust flags on musl
-Date: Fri, 17 Mar 2023 14:11:13 +0000
-Message-ID: <221413.r1346028581@nixpkgs.nixlore.dev>
-In-Reply-To: <221413@nixpkgs.nixlore.dev>
-References: <221413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rnote: 0.5.16 -> 0.5.17
+Date: Fri, 17 Mar 2023 14:38:22 +0000
+Message-ID: <221519.c1473944387@nixpkgs.nixlore.dev>
+In-Reply-To: <221519@nixpkgs.nixlore.dev>
+References: <221519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221413#pullrequestreview-1346028581
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221519#issuecomment-1473944387
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
+https://user-images.githubusercontent.com/2548365/225935906-0de851ef-9f2d-4476-9508-ffa4eaf2131b.png
