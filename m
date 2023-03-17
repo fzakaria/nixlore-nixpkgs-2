@@ -1,15 +1,24 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "skykanin" <skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_zfs-2.1.10-unstable-2023-03-02_?= =?utf-8?q?=E2=86=92_zfs-2.1.10-unstable-2023-03-15?=
-Date: Fri, 17 Mar 2023 07:59:18 +0000
-Message-ID: <221478.c1473328374@nixpkgs.nixlore.dev>
-In-Reply-To: <221478@nixpkgs.nixlore.dev>
-References: <221478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbqn: 2022-11-27 -> 2023-02-01
+Date: Fri, 17 Mar 2023 08:01:39 +0000
+Message-ID: <221531.rc1139899889@nixpkgs.nixlore.dev>
+In-Reply-To: <221531.rc1139504522@nixpkgs.nixlore.dev>
+References: <221531@nixpkgs.nixlore.dev> <221531.rc1139504522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221478#issuecomment-1473328374
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221531#discussion_r1139899889
+X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius want to have a look at this one? It have built and ran on Linux 6.1.19 for me.
+> diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
+> @@ -13,52 +13,44 @@
+>  
+>  let
+>    # TODO: these submodules should be separated libraries
+> -  cbqn-bytecode-files = fetchFromGitHub {
+> -    name = "cbqn-bytecode-files";
+> +  cbqn-bytecode-submodule = fetchFromGitHub {
+
+It is a pinned submodule in the repository
