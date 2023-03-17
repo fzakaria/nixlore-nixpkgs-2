@@ -1,64 +1,58 @@
-From: "Candy Cloud" <candyc1oud@outlook.com>
+From: "software-artificer" <software-artificer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cista: init at 0.13
-Date: Fri, 17 Mar 2023 12:16:19 +0000
-Message-ID: <221640.patch.7d32101a66f6@nixpkgs.nixlore.dev>
-In-Reply-To: <221640@nixpkgs.nixlore.dev>
-References: <221640@nixpkgs.nixlore.dev>
+Subject: modules/config/resolvconf.nix: unconditionally installing openresolv
+Date: Fri, 17 Mar 2023 12:17:59 +0000
+Message-ID: <221641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221640/commits/7d32101a66f68f13be396677830cf2ffc514dd66
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221641
+X-GitHub-Login: software-artificer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cista/default.nix | 25 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/libraries/cista/default.nix
+### Describe the bug
+Changes introduced in #166308 forcing `openresolv` package (or whatever the `networking.resolvconf.package` option is set to) installation even if the `networking.resolvconf.enable` set to `false`. This is because the `config/resolvconf.nix` module is unconditionally adding the package to the `environment.systemPackages`: https://github.com/NixOS/nixpkgs/blob/bdcedf61a096b34d33a014dccb998fdc9b8f5a22/nixos/modules/config/resolvconf.nix#L136
 
-diff --git a/pkgs/development/libraries/cista/default.nix b/pkgs/development/libraries/cista/default.nix
-new file mode 100644
-index 000000000000..a7aae63ccb8f
---- /dev/null
-+++ b/pkgs/development/libraries/cista/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, stdenv, fetchFromGitHub, cmake }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "cista";
-+  version = "0.13";
-+
-+  src = fetchFromGitHub {
-+    owner = "felixguendling";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-dQOVmKRXfApN0QRx/PmLVzeCGppFJBnNWIOoLbDbrds=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  cmakeFlags = [ "-DCISTA_INSTALL=ON" ];
-+
-+  meta = with lib; {
-+    homepage = "https://cista.rocks";
-+    description = "A simple, high-performance, zero-copy C++ serialization & reflection library";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ candyc1oud ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dd5b476b01fb..7a25a92d3a27 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19447,6 +19447,8 @@ with pkgs;
- 
-   cimg = callPackage  ../development/libraries/cimg { };
- 
-+  cista = callPackage ../development/libraries/cista { };
-+
-   cjose = callPackage ../development/libraries/cjose { };
- 
-   scmccid = callPackage ../development/libraries/scmccid { };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Set both `networking.resolvconf.enable` and `services.resolved.enable` to `false` in order to avoid enabling the `resolvconf` service or systemd overriding the package with `systemd-resolved`.
+2. Run `nixos-rebuild switch`
+3. Check installed packages, for example using the `nix-store --query --requisites /run/current-system` command.
+
+### Actual behavior
+An `openresolv` package is installed into the system:
+```console
+[root@nixos:~]# nix-store --query --requisites /run/current-system | grep openresolv
+/nix/store/cqis3kbabbifdg231ckc95m4mgygq3gs-openresolv-3.12.0
+
+[root@nixos:~]# nix-store --query --referrers /nix/store/cqis3kbabbifdg231ckc95m4mgygq3gs-openresolv-3.12.0
+/nix/store/cqis3kbabbifdg231ckc95m4mgygq3gs-openresolv-3.12.0
+/nix/store/im82y09rfpfpp7vvah2hg93hr89yq1cv-system-path
+```
+
+### Expected behavior
+An `openresolv` package should not be installed into the system.
+
+### Additional context
+I am on a quest to build a minimal NixOS system for usage in LXC containers and trying to trim things down to the minimum, without having to resort to forking, overriding, patching and maintaining individual modules. I am happy to open up a PR to move the package assignment to the `mkIf` block: https://github.com/NixOS/nixpkgs/blob/9b0777ffb3ab046e329af80a177d663387bf8f0f/nixos/modules/config/resolvconf.nix#L139 but would like to check if anyone has any objections or reasons why I shouldn't be doing so.
+
+### Notify maintainers
+👋🏻 @ncfavier @pennae @alyssais @flokli appreciate any insights 🙇🏻‍♂️ 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[root@nixos:~]# nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.85-1-pve, NixOS, 23.05 (Stoat), 23.05pre463258.7067edc68c0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/221641
