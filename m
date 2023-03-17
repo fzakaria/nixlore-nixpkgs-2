@@ -1,49 +1,40 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] ocamlPackages.yaml: use Dune 3
-Date: Fri, 17 Mar 2023 07:43:54 +0000
-Message-ID: <221612.patch.3e7a02a502af@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_7/7]_ocamlPackages.ezjsonm:_1.2.0_=E2=86=92_1.3.0?=
+Date: Fri, 17 Mar 2023 07:43:55 +0000
+Message-ID: <221612.patch.415d8eaa3399@nixpkgs.nixlore.dev>
 In-Reply-To: <221612@nixpkgs.nixlore.dev>
 References: <221612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221612/commits/3e7a02a502af3ffad9a2adb1aa4e2db0593a60c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221612/commits/415d8eaa3399ed0b58be52ec7c4006493f1b6c78
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/yaml/default.nix   | 3 ++-
- pkgs/development/ocaml-modules/yaml/yaml-sexp.nix | 2 ++
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/ocaml-modules/ezjsonm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/yaml/default.nix b/pkgs/development/ocaml-modules/yaml/default.nix
-index 61a5a326395d..416438dafbd3 100644
---- a/pkgs/development/ocaml-modules/yaml/default.nix
-+++ b/pkgs/development/ocaml-modules/yaml/default.nix
-@@ -10,10 +10,11 @@ buildDunePackage rec {
+diff --git a/pkgs/development/ocaml-modules/ezjsonm/default.nix b/pkgs/development/ocaml-modules/ezjsonm/default.nix
+index fd3187055126..ae66f5fbc0c2 100644
+--- a/pkgs/development/ocaml-modules/ezjsonm/default.nix
++++ b/pkgs/development/ocaml-modules/ezjsonm/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildDunePackage rec {
+   pname = "ezjsonm";
+-  version = "1.2.0";
++  version = "1.3.0";
+ 
+-  useDune2 = true;
++  duneVersion = "3";
  
    src = fetchurl {
-     url = "https://github.com/avsm/ocaml-yaml/releases/download/v${version}/yaml-${version}.tbz";
--    sha256 = "sha256-0KngriGEpp5tcgK/43B9EEOdMacSQYYCNLGfAgRS7Mc=";
-+    hash = "sha256-0KngriGEpp5tcgK/43B9EEOdMacSQYYCNLGfAgRS7Mc=";
+-    url = "https://github.com/mirage/ezjsonm/releases/download/v${version}/ezjsonm-v${version}.tbz";
+-    sha256 = "1q6cf63cc614lr141rzhm2w4rhi1snfqai6fmkhvfjs84hfbw2w7";
++    url = "https://github.com/mirage/ezjsonm/releases/download/v${version}/ezjsonm-${version}.tbz";
++    hash = "sha256-CGM+Dw52eoroGTXKfnTxaTuFp5xFAtVo7t/1Fw8M13s=";
    };
  
-   minimalOCamlVersion = "4.13";
-+  duneVersion = "3";
- 
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ bos ctypes ];
-diff --git a/pkgs/development/ocaml-modules/yaml/yaml-sexp.nix b/pkgs/development/ocaml-modules/yaml/yaml-sexp.nix
-index d6cab9cf7f2b..aa8566ea6087 100644
---- a/pkgs/development/ocaml-modules/yaml/yaml-sexp.nix
-+++ b/pkgs/development/ocaml-modules/yaml/yaml-sexp.nix
-@@ -5,6 +5,8 @@ buildDunePackage rec {
- 
-   inherit (yaml) version src;
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ yaml ppx_sexp_conv sexplib ];
- 
-   meta = yaml.meta // {
+   propagatedBuildInputs = [ jsonm hex sexplib0 ];
