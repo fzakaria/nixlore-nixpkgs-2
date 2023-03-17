@@ -1,33 +1,29 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos: public evalSystemConfiguration interface
-Date: Fri, 17 Mar 2023 01:21:01 +0000
-Message-ID: <221109.rc1139527499@nixpkgs.nixlore.dev>
-In-Reply-To: <221109.rc1139475916@nixpkgs.nixlore.dev>
-References: <221109@nixpkgs.nixlore.dev> <221109.rc1139475916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cockpit: 284 -> 287 + update script
+Date: Fri, 17 Mar 2023 01:23:16 +0000
+Message-ID: <221188.rc1139529546@nixpkgs.nixlore.dev>
+In-Reply-To: <221188.rc1138581477@nixpkgs.nixlore.dev>
+References: <221188@nixpkgs.nixlore.dev> <221188.rc1138581477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221109#discussion_r1139527499
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221188#discussion_r1139529546
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
-> @@ -87,16 +83,23 @@ let
+> diff --git a/pkgs/servers/monitoring/cockpit/default.nix b/pkgs/servers/monitoring/cockpit/default.nix
+> @@ -88,20 +88,26 @@ stdenv.mkDerivation rec {
 > [...]
-> +  in {
->      config = {
->        _module.args = {
-> -        inherit noUserModules baseModules extraModules modules;
-> +        inherit extraModules;
-> +        noUserModules = lib.mkOverride higherThanDefaultPriority noUserModules;
-> +        baseModules = lib.mkOverride higherThanDefaultPriority baseModules;
-> +        modules = lib.mkOverride higherThanDefaultPriority modules;
+> +      --replace 'mkdir -p $(DESTDIR)$(sysconfdir)/motd.d' 'mkdir -p $(DESTDIR)$(prefix)$(sysconfdir)/motd.d' \
+> +      --replace 'ln -sTfr $(DESTDIR)/run/cockpit/motd $(DESTDIR)$(sysconfdir)/motd.d/cockpit' 'ln -sTfr $(DESTDIR)$(prefix)/run/cockpit/motd $(DESTDIR)$(prefix)$(sysconfdir)/motd.d/cockpit'  \
+> +      --replace 'mkdir -p $(DESTDIR)$(sysconfdir)/issue.d' 'mkdir -p $(DESTDIR)$(prefix)$(sysconfdir)/issue.d' \
+> +      --replace 'ln -sTfr $(DESTDIR)/run/cockpit/motd $(DESTDIR)$(sysconfdir)/issue.d/cockpit.issue' 'ln -sTfr $(DESTDIR)$(prefix)/run/cockpit/motd $(DESTDIR)$(prefix)$(sysconfdir)/issue.d/cockpit.issue'
+> +
+> +    substituteInPlace src/ws/Makefile-ws.am \
+> +      --replace 'mkdir -p $(DESTDIR)$(sysconfdir)/cockpit/ws-certs.d $(DESTDIR)$(sysconfdir)/cockpit/machines.d' 'mkdir -p $(DESTDIR)$(prefix)$(sysconfdir)/cockpit/ws-certs.d $(DESTDIR)$(prefix)$(sysconfdir)/cockpit/machines.d' \
+> +      --replace 'chmod 755 $(DESTDIR)$(sysconfdir)/cockpit/ws-certs.d $(DESTDIR)$(sysconfdir)/cockpit/machines.d' 'chmod 755 $(DESTDIR)$(prefix)$(sysconfdir)/cockpit/ws-certs.d $(DESTDIR)$(prefix)$(sysconfdir)/cockpit/machines.d'
 
-Avoid this all together only works if we _also_ expose `noUserModules`.
+This broke their build
 
-Both would be a _concession_ to path-dependency of the legacy entrypoint and a missed clean-up opportunity.
-
-Since this here would become legacy, that implies, on the long term, it may eventually fall into disuse and go away, the problem of a contrived implementation here also resolves with (enough) patience, alone.
-
-My preference would be to follow through in a green field redesign and _really_ make it unambiguous that `lib` is going to be the _only_ exception to the rule that the module system should be used to configure itself.
+I tried another approach, just editing the relevant references. Tested in my daily driver and it's working.
