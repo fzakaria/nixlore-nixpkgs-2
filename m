@@ -1,17 +1,15 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
-Date: Fri, 17 Mar 2023 10:05:31 +0000
-Message-ID: <221229.c1473585718@nixpkgs.nixlore.dev>
-In-Reply-To: <221229@nixpkgs.nixlore.dev>
-References: <221229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyrsa: use OpenSSL 1.1.x instead of 3.x
+Date: Fri, 17 Mar 2023 10:19:23 +0000
+Message-ID: <221333.merged.1679048363@nixpkgs.nixlore.dev>
+In-Reply-To: <221333@nixpkgs.nixlore.dev>
+References: <221333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#issuecomment-1473585718
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221333
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, my opinion is also that we should delete it, and either replace it with the built-in anki one, or with https://github.com/ankicommunity/anki-sync-server-rs (which also supports the new protocol)
-
-Neither of those are backwards compatible with the nixos module though, and I feel like it'll be easier to do that deletion separately from this PR.
+Merged into release-21.11 as 2766f77c32e171a04d59b636a91083bae862274e.
