@@ -1,23 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_sunlight: init at 6.1.21
-Date: Fri, 17 Mar 2023 10:05:23 +0000
-Message-ID: <221129.rc1140030974@nixpkgs.nixlore.dev>
-In-Reply-To: <221129.patch.7380f2c3ce14@nixpkgs.nixlore.dev>
-References: <221129@nixpkgs.nixlore.dev> <221129.patch.7380f2c3ce14@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
+Date: Fri, 17 Mar 2023 10:05:31 +0000
+Message-ID: <221229.c1473585718@nixpkgs.nixlore.dev>
+In-Reply-To: <221229@nixpkgs.nixlore.dev>
+References: <221229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221129#discussion_r1140030974
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#issuecomment-1473585718
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-> @@ -241,6 +241,12 @@ in {
->      linux_xanmod_stable = xanmodKernels.main;
->      linux_xanmod_latest = xanmodKernels.main;
->  
-> +    sunlightKernels = callPackage ../os-specific/linux/kernel/sunlight-kernels.nix {
-> +      kernelPatches = [];
+Yeah, my opinion is also that we should delete it, and either replace it with the built-in anki one, or with https://github.com/ankicommunity/anki-sync-server-rs (which also supports the new protocol)
 
-Do you incorporate our patches?
+Neither of those are backwards compatible with the nixos module though, and I feel like it'll be easier to do that deletion separately from this PR.
