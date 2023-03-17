@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-ps-rs: init at 6.5.0
-Date: Fri, 17 Mar 2023 16:09:24 +0000
-Message-ID: <221183.rc1140429961@nixpkgs.nixlore.dev>
-In-Reply-To: <221183.rc1136766366@nixpkgs.nixlore.dev>
-References: <221183@nixpkgs.nixlore.dev> <221183.rc1136766366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentelemetry-collector: add NixOS module
+Date: Fri, 17 Mar 2023 16:14:10 +0000
+Message-ID: <221169.c1474075146@nixpkgs.nixlore.dev>
+In-Reply-To: <221169@nixpkgs.nixlore.dev>
+References: <221169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221183#discussion_r1140429961
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221169#issuecomment-1474075146
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/git-ps-rs/default.nix b/pkgs/development/tools/git-ps-rs/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +, dbus
-> +, openssl }:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "git-ps-rs";
-> +  version = "6.5.0";
-> +
-> +  nativeBuildInputs = [ pkg-config libgpg-error gpgme dbus ];
-
-Why gpgme? I would expect that it is linked against.
+@bouk Please squash last commit in the previous, also evaluation is failing due to a missing path/file? Please fix this so CI gets green :-).
