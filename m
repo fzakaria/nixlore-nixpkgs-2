@@ -1,21 +1,27 @@
 From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/regreet: init
-Date: Fri, 17 Mar 2023 22:44:55 +0000
-Message-ID: <221075.c1474481297@nixpkgs.nixlore.dev>
-In-Reply-To: <221075@nixpkgs.nixlore.dev>
-References: <221075@nixpkgs.nixlore.dev>
+Date: Fri, 17 Mar 2023 22:47:22 +0000
+Message-ID: <221075.rc1140785700@nixpkgs.nixlore.dev>
+In-Reply-To: <221075.patch.692c28ec10f0@nixpkgs.nixlore.dev>
+References: <221075@nixpkgs.nixlore.dev> <221075.patch.692c28ec10f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221075#issuecomment-1474481297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221075#discussion_r1140785700
 X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Untested; this looks good to me, I would ask though for an assertion regarding `services.greetd.enable` to protect the user.
+> diff --git a/nixos/modules/programs/regreet.nix b/nixos/modules/programs/regreet.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +        [ReGreet Readme](https://github.com/rharish101/ReGreet#set-as-default-session).
+> +
+> +        A minimal configuration that launches ReGreet in {command}`cage` is
+> +        enabled by this module by default.
+> +      '';
+> +    };
+> +
+> +    package = lib.mkPackageOptionMD pkgs [ "greetd" "regreet" ] { };
 
-> That way a user can set their own but it at least does something reasonable by default (assuming services.greetd.enable is turned on -- though maybe we can default-enable that too)
-
-I think that enabling greetd should be entirely optional.
-
-**Edit:** It clearly already is. Disregard me. Looks good.
+Just curious, why did you add the `greetd` package here?
