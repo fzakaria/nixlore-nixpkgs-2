@@ -1,15 +1,23 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rnote: 0.5.16 -> 0.5.17
-Date: Fri, 17 Mar 2023 14:38:22 +0000
-Message-ID: <221519.c1473944387@nixpkgs.nixlore.dev>
-In-Reply-To: <221519@nixpkgs.nixlore.dev>
-References: <221519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_sunlight: init at 6.1.21
+Date: Fri, 17 Mar 2023 14:54:10 +0000
+Message-ID: <221129.rc1140341684@nixpkgs.nixlore.dev>
+In-Reply-To: <221129.rc1140030974@nixpkgs.nixlore.dev>
+References: <221129@nixpkgs.nixlore.dev> <221129.rc1140030974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221519#issuecomment-1473944387
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221129#discussion_r1140341684
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://user-images.githubusercontent.com/2548365/225935906-0de851ef-9f2d-4476-9508-ffa4eaf2131b.png
+> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+> @@ -241,6 +241,12 @@ in {
+>      linux_xanmod_stable = xanmodKernels.main;
+>      linux_xanmod_latest = xanmodKernels.main;
+>  
+> +    sunlightKernels = callPackage ../os-specific/linux/kernel/sunlight-kernels.nix {
+> +      kernelPatches = [];
+
+In that case you should probably put the kernel patches in that we include in our other kernels of this version.
