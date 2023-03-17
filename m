@@ -1,22 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/roundcube: add tmp directory
-Date: Fri, 17 Mar 2023 16:41:12 +0000
-Message-ID: <221642.rc1140466327@nixpkgs.nixlore.dev>
-In-Reply-To: <221642.rc1140442644@nixpkgs.nixlore.dev>
-References: <221642@nixpkgs.nixlore.dev> <221642.rc1140442644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cachix: 1.3.1 -> 1.3.3
+Date: Fri, 17 Mar 2023 16:46:19 +0000
+Message-ID: <221688.c1474116505@nixpkgs.nixlore.dev>
+In-Reply-To: <221688@nixpkgs.nixlore.dev>
+References: <221688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221642#discussion_r1140466327
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221688#issuecomment-1474116505
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
-> @@ -132,6 +132,7 @@ in
->        $config['plugins'] = [${concatMapStringsSep "," (p: "'${p}'") cfg.plugins}];
->        $config['des_key'] = file_get_contents('/var/lib/roundcube/des_key');
->        $config['mime_types'] = '${pkgs.nginx}/conf/mime.types';
-> +      $config['temp_dir'] = '/tmp';
+> since 9.2 is broken on arm/linux (segfaults).
 
-Added comment.
+*what* segfaults?
