@@ -1,42 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.trainer: 0.0.22 -> 0.0.24
-Date: Fri, 17 Mar 2023 15:43:11 +0000
-Message-ID: <221679.patch.11cd8fcb7049@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tts: 0.11.1 -> 0.12.0
+Date: Fri, 17 Mar 2023 15:43:12 +0000
+Message-ID: <221679.patch.bbf45c9665bf@nixpkgs.nixlore.dev>
 In-Reply-To: <221679@nixpkgs.nixlore.dev>
 References: <221679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221679/commits/11cd8fcb704922b1e0c234b44e5cd162f203ac91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221679/commits/bbf45c9665bf997761499b83919464b2287a4f6f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/coqui-ai/Trainer/releases/tag/v0.0.23
-https://github.com/coqui-ai/Trainer/releases/tag/v0.0.24
+https://github.com/coqui-ai/TTS/releases/tag/v0.12.0
 ---
- pkgs/development/python-modules/trainer/default.nix | 4 ++--
+ pkgs/tools/audio/tts/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trainer/default.nix b/pkgs/development/python-modules/trainer/default.nix
-index d27e80494c4f..cce979464a86 100644
---- a/pkgs/development/python-modules/trainer/default.nix
-+++ b/pkgs/development/python-modules/trainer/default.nix
-@@ -18,7 +18,7 @@
- 
- let
-   pname = "trainer";
--  version = "0.0.22";
-+  version = "0.0.24";
+diff --git a/pkgs/tools/audio/tts/default.nix b/pkgs/tools/audio/tts/default.nix
+index b588c7821a4f..1c3cc91616c7 100644
+--- a/pkgs/tools/audio/tts/default.nix
++++ b/pkgs/tools/audio/tts/default.nix
+@@ -38,14 +38,14 @@ let
  in
- buildPythonPackage {
-   inherit pname version;
-@@ -28,7 +28,7 @@ buildPythonPackage {
+ python.pkgs.buildPythonApplication rec {
+   pname = "tts";
+-  version = "0.11.1";
++  version = "0.12.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
      owner = "coqui-ai";
-     repo = "Trainer";
+     repo = "TTS";
      rev = "refs/tags/v${version}";
--    hash = "sha256-iujRx/9HNHIUOuoTHvQM5EByKydLjoVwfsBn7XdM3ks=";
-+    hash = "sha256-+Wr8kmHo3rWxknSN/jJVzXow95hNgth/j4OSj96gScE=";
+-    hash = "sha256-EVFFETiGbrouUsrIhMFZEex3UGCCWTI3CC4yFAcERyw=";
++    hash = "sha256-3t4JYEwQ+puGLhGl3nn93qsL8IeOwlYtHXTrnZ5Cf+w=";
    };
  
-   postPatch = ''
+   postPatch = let
