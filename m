@@ -1,94 +1,40 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mastodon: 4.1.0 -> 4.1.1
-Date: Fri, 17 Mar 2023 18:58:37 +0000
-Message-ID: <221709.patch.e0371f9d20bc@nixpkgs.nixlore.dev>
-In-Reply-To: <221709@nixpkgs.nixlore.dev>
-References: <221709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signalbackup-tools: 20230316 -> 20230322
+Date: Fri, 17 Mar 2023 19:01:10 +0000
+Message-ID: <221710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221709/commits/e0371f9d20bc08b2ac72813e83d1e678442bd30e
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221710
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mastodon/default.nix | 33 +++++++++++++++----------------
- pkgs/servers/mastodon/source.nix  |  4 ++--
- pkgs/servers/mastodon/version.nix |  2 +-
- 3 files changed, 19 insertions(+), 20 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
-index d942bb0b2e5f..8f34d284df21 100644
---- a/pkgs/servers/mastodon/default.nix
-+++ b/pkgs/servers/mastodon/default.nix
-@@ -72,15 +72,13 @@ stdenv.mkDerivation rec {
-       rm -rf ~/node_modules/.cache
- 
-       # Create missing static gzip and brotli files
--      gzip -9 -n -c ~/public/assets/500.html > ~/public/assets/500.html.gz
--      gzip -9 -n -c ~/public/packs/report.html > ~/public/packs/report.html.gz
--      find ~/public/assets -maxdepth 1 -type f -name ".*.json" | while read file; do
--        gzip -9 -n -c $file > $file.gz
--      done
--      brotli --best -f ~/public/packs/report.html -o ~/public/packs/report.html.br
--      find ~/public/assets -type f -regextype posix-extended -iregex '.*\.(css|js|json|html)' | while read file; do
--        brotli --best -f $file -o $file.br
--      done
-+      gzip --best --keep ~/public/assets/500.html
-+      gzip --best --keep ~/public/packs/report.html
-+      find ~/public/assets -maxdepth 1 -type f -name '.*.json' \
-+        -exec gzip --best --keep --force {} ';'
-+      brotli --best --keep ~/public/packs/report.html
-+      find ~/public/assets -type f -regextype posix-extended -iregex '.*\.(css|js|json|html)' \
-+        -exec brotli --best --keep {} ';'
-     '';
- 
-     installPhase = ''
-@@ -107,15 +105,16 @@ stdenv.mkDerivation rec {
-       fi
-     done
- 
-+    # Remove execute permissions
-+    chmod 0444 public/emoji/*.svg
-+
-     # Create missing static gzip and brotli files
--    find public -maxdepth 1 -type f -regextype posix-extended -iregex '.*\.(css|js|svg|txt|xml)' | while read file; do
--      gzip -9 -n -c $file > $file.gz
--      brotli --best -f $file -o $file.br
--    done
--    find public/emoji -type f -name "*.svg" | while read file; do
--      gzip -9 -n -c $file > $file.gz
--      brotli --best -f $file -o $file.br
--    done
-+    find public -maxdepth 1 -type f -regextype posix-extended -iregex '.*\.(css|js|svg|txt|xml)' \
-+      -exec gzip --best --keep --force {} ';' \
-+      -exec brotli --best --keep {} ';'
-+    find public/emoji -type f -name '.*.svg' \
-+      -exec gzip --best --keep --force {} ';' \
-+      -exec brotli --best --keep {} ';'
-     ln -s assets/500.html.gz public/500.html.gz
-     ln -s assets/500.html.br public/500.html.br
-     ln -s packs/sw.js.gz public/sw.js.gz
-diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
-index 891e96d68481..b51afb602c2b 100644
---- a/pkgs/servers/mastodon/source.nix
-+++ b/pkgs/servers/mastodon/source.nix
-@@ -2,8 +2,8 @@
- { fetchgit, applyPatches }: let
-   src = fetchgit {
-     url = "https://github.com/mastodon/mastodon.git";
--    rev = "v4.1.0";
--    sha256 = "00nc80s1hz4sdpq81hsv2r9da3bjn4lgwpk7w24zy2016iwjjwbb";
-+    rev = "v4.1.1";
-+    sha256 = "1c0mxz45pkgmyw81z025n1ps1dkdq92337h7sd865w2fbgmzg50l";
-   };
- in applyPatches {
-   inherit src;
-diff --git a/pkgs/servers/mastodon/version.nix b/pkgs/servers/mastodon/version.nix
-index c283b30007c5..4a8abaf4eb4b 100644
---- a/pkgs/servers/mastodon/version.nix
-+++ b/pkgs/servers/mastodon/version.nix
-@@ -1 +1 @@
--"4.1.0"
-+"4.1.1"
+Update to latest version. No changes that effect build (diff: https://github.com/bepaald/signalbackup-tools/compare/20230316...20230322).
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221710
+base-commit: 2cc556e4fe2dd7bd36cc6e6cb4f7419228063b8f
