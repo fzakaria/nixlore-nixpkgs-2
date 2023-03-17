@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goku: 0.5.2 -> 0.6.0, fix deps, add aarch64
-Date: Tue, 14 Mar 2023 00:27:20 +0000
-Message-ID: <205182.merged.1678753640@nixpkgs.nixlore.dev>
-In-Reply-To: <205182@nixpkgs.nixlore.dev>
-References: <205182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sumo: 1.9.2 -> 1.15.0
+Date: Fri, 17 Mar 2023 10:56:48 +0000
+Message-ID: <205310.merged.1679050608@nixpkgs.nixlore.dev>
+In-Reply-To: <205310@nixpkgs.nixlore.dev>
+References: <205310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205182
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205310
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9afcd204122f52cb2d6cbcceb5fbaeeaa4b6411.
+Merged into master as 9c8a92bcdee9a00649044d2f9b852b91f734d95e.
