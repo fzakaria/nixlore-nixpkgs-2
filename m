@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samnystrom" <samnystrom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gci: 0.10.0 -> 0.10.1
-Date: Fri, 17 Mar 2023 00:17:47 +0000
-Message-ID: <221573.patch.b59764fd442d@nixpkgs.nixlore.dev>
-In-Reply-To: <221573@nixpkgs.nixlore.dev>
-References: <221573@nixpkgs.nixlore.dev>
+Subject: Package request: haredo
+Date: Fri, 17 Mar 2023 00:37:01 +0000
+Message-ID: <221574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221573/commits/b59764fd442df5a1b30eb18a476ab3cefd4d884a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221574
+X-GitHub-Login: samnystrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gci/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/tools/gci/default.nix b/pkgs/development/tools/gci/default.nix
-index 97b4d50a2328..09a6351ca7a9 100644
---- a/pkgs/development/tools/gci/default.nix
-+++ b/pkgs/development/tools/gci/default.nix
-@@ -5,13 +5,13 @@
- }:
- buildGoModule rec {
-   pname = "gci";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "daixiang0";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-zzhQxnFI1xCv+FyP/rrAMX7pCMkGWF/yyVll+zKNo8c=";
-+    sha256 = "sha256-/YR61lovuYw+GEeXIgvyPbesz2epmQVmSLWjWwKT4Ag=";
-   };
- 
-   vendorHash = "sha256-g7htGfU6C2rzfu8hAn6SGr0ZRwB8ZzSf9CgHYmdupE8=";
+A simple and unix-idiomatic build automator.
+
+haredo is a build automator - an alternative to e.g. make(1) and [redo(1)](https://redo.readthedocs.io/en/latest/).
+
+**Metadata**
+
+* homepage URL: https://sr.ht/~autumnull/haredo
+* source URL: https://git.sr.ht/~autumnull/haredo
+* license: wtfpl
+* platforms: unix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/221574
