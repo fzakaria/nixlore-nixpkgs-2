@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] GnomeExtension.dash-to-dock v75 => v79
-Date: Fri, 17 Mar 2023 13:46:59 +0000
-Message-ID: <221635.c1473870256@nixpkgs.nixlore.dev>
-In-Reply-To: <221635@nixpkgs.nixlore.dev>
-References: <221635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ballerina: fix JAVA_HOME
+Date: Fri, 17 Mar 2023 13:50:46 +0000
+Message-ID: <221651.merged.1679061046@nixpkgs.nixlore.dev>
+In-Reply-To: <221651@nixpkgs.nixlore.dev>
+References: <221651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221635#issuecomment-1473870256
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221651
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's the title of the pull request, not the commit message I was talking about.
+Merged into master as 6fd4a588771d1c1d77040eb3d800eb1f6d4a9cdb.
