@@ -1,15 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CODEOWNERS: Add OCaml maintainers
-Date: Fri, 17 Mar 2023 22:20:03 +0000
-Message-ID: <221307.c1474460998@nixpkgs.nixlore.dev>
-In-Reply-To: <221307@nixpkgs.nixlore.dev>
-References: <221307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/regreet: init
+Date: Fri, 17 Mar 2023 22:22:04 +0000
+Message-ID: <221075.r1346791908@nixpkgs.nixlore.dev>
+In-Reply-To: <221075@nixpkgs.nixlore.dev>
+References: <221075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221307#issuecomment-1474460998
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221075#pullrequestreview-1346791908
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+This looks good to me now! Did you have any other thoughts @spikespaz or @RaitoBezarius?
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
