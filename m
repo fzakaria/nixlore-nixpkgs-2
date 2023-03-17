@@ -1,15 +1,16 @@
-From: "theotheroracle" <theotheroracle@users.noreply.github.com>
+From: "XaydBayeck" <XaydBayeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fluffychat failed to build
-Date: Wed, 15 Mar 2023 02:13:08 +0000
-Message-ID: <196803.c1469191384@nixpkgs.nixlore.dev>
-In-Reply-To: <196803@nixpkgs.nixlore.dev>
-References: <196803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leftwm: fix to also patchelf lefthk-worker
+Date: Fri, 17 Mar 2023 02:08:14 +0000
+Message-ID: <197018.c1473008819@nixpkgs.nixlore.dev>
+In-Reply-To: <197018@nixpkgs.nixlore.dev>
+References: <197018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196803#issuecomment-1469191384
-X-GitHub-Login: theotheroracle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197018#issuecomment-1473008819
+X-GitHub-Login: XaydBayeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also seeing this
+This problem is still existed. Why this PR has not merge?
+Maybe someone could provide the codes using `overlays` to fix the issue temporary?
