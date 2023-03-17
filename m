@@ -1,99 +1,47 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pytest-shutil: Disable failing test
-Date: Fri, 17 Mar 2023 15:34:07 +0000
-Message-ID: <221676.patch.3d1664e71ffa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.pytest-shutil: only requires contextlib2 on Python 2
+Date: Fri, 17 Mar 2023 15:34:08 +0000
+Message-ID: <221676.patch.9635453cadc1@nixpkgs.nixlore.dev>
 In-Reply-To: <221676@nixpkgs.nixlore.dev>
 References: <221676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221676/commits/3d1664e71ffaa415be4af89131aad274e062bff6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221676/commits/9635453cadc1d36645911a00ce909c42cc833bd3
 X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and reformat and use a more recent formatting.
+see https://github.com/man-group/pytest-plugins/pull/144
 ---
- .../python-modules/pytest-shutil/default.nix  | 57 +++++++++++++++----
- 1 file changed, 47 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/pytest-shutil/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pytest-shutil/default.nix b/pkgs/development/python-modules/pytest-shutil/default.nix
-index e3b2277fa99b..64b0ff0c1d0d 100644
+index 64b0ff0c1d0d..6316701787c2 100644
 --- a/pkgs/development/python-modules/pytest-shutil/default.nix
 +++ b/pkgs/development/python-modules/pytest-shutil/default.nix
-@@ -1,14 +1,33 @@
--{ lib, isPyPy, buildPythonPackage, fetchPypi
--, pytest, cmdline, pytest-cov, coverage, setuptools-git, mock, path, execnet
--, contextlib2, termcolor, six }:
-+{ lib
-+, isPyPy
-+, buildPythonPackage
-+, fetchPypi
-+
-+# build
-+, pytest
-+
-+# runtime
-+, setuptools-git
-+, mock
-+, path
-+, execnet
-+, contextlib2
-+, termcolor
-+, six
-+
-+# tests
-+, cmdline
-+, pytestCheckHook
-+ }:
+@@ -11,7 +11,6 @@
+ , mock
+ , path
+ , execnet
+-, contextlib2
+ , termcolor
+ , six
  
- buildPythonPackage rec {
-   pname = "pytest-shutil";
-   version = "1.7.0";
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0q8j0ayzmnvlraml6i977ybdq4xi096djhf30n2m1rvnvrhm45nq";
-+    hash = "sha256-2BZSYd5251CFBcNB2UwCsRPclj8nRUOrynTb+r0CEmE=";
-   };
+@@ -32,6 +31,7 @@ buildPythonPackage rec {
  
    postPatch = ''
-@@ -16,13 +35,31 @@ buildPythonPackage rec {
+     substituteInPlace setup.py \
++      --replace "contextlib2" 'contextlib2;python_version<"3"' \
        --replace "path.py" "path"
    '';
  
--  buildInputs = [ pytest ];
--  checkInputs = [ cmdline pytest ];
--  propagatedBuildInputs = [ pytest-cov coverage setuptools-git mock path execnet contextlib2 termcolor six ];
-+  buildInputs = [
-+    pytest
-+  ];
- 
--  checkPhase = ''
--    py.test ${lib.optionalString isPyPy "-k'not (test_run or test_run_integration)'"}
--  '';
-+  propagatedBuildInputs = [
-+    setuptools-git
-+    mock
-+    path
-+    execnet
-+    contextlib2
-+    termcolor
-+    six
-+  ];
-+
-+  checkInputs = [
-+    cmdline
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    "test_pretty_formatter"
-+  ] ++ lib.optionals isPyPy [
-+    "test_run"
-+    "test_run_integration"
-+  ];
- 
-   meta = with lib; {
-     description = "A goodie-bag of unix shell and environment tools for py.test";
+@@ -44,7 +44,6 @@ buildPythonPackage rec {
+     mock
+     path
+     execnet
+-    contextlib2
+     termcolor
+     six
+   ];
