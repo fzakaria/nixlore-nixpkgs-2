@@ -1,24 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbqn: 2022-11-27 -> 2023-02-01
-Date: Fri, 17 Mar 2023 20:34:05 +0000
-Message-ID: <221531.rc1140681332@nixpkgs.nixlore.dev>
-In-Reply-To: <221531.rc1139504522@nixpkgs.nixlore.dev>
-References: <221531@nixpkgs.nixlore.dev> <221531.rc1139504522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: fix overriding rust flags on musl
+Date: Fri, 17 Mar 2023 21:25:22 +0000
+Message-ID: <221413.r1346753539@nixpkgs.nixlore.dev>
+In-Reply-To: <221413@nixpkgs.nixlore.dev>
+References: <221413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221531#discussion_r1140681332
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221413#pullrequestreview-1346753539
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
-> @@ -13,52 +13,44 @@
->  
->  let
->    # TODO: these submodules should be separated libraries
-> -  cbqn-bytecode-files = fetchFromGitHub {
-> -    name = "cbqn-bytecode-files";
-> +  cbqn-bytecode-submodule = fetchFromGitHub {
+Approved.
 
-It is more akin to a subtree or branch. But whatever.
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
