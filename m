@@ -1,20 +1,26 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/druid: init module and package
-Date: Fri, 17 Mar 2023 06:41:43 +0000
-Message-ID: <219942.rc1139831868@nixpkgs.nixlore.dev>
-In-Reply-To: <219942.patch.4bfc173d8f33@nixpkgs.nixlore.dev>
-References: <219942@nixpkgs.nixlore.dev> <219942.patch.4bfc173d8f33@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: init at 1.7.1
+Date: Fri, 17 Mar 2023 07:40:19 +0000
+Message-ID: <219815.rc1139881430@nixpkgs.nixlore.dev>
+In-Reply-To: <219815.rc1139622264@nixpkgs.nixlore.dev>
+References: <219815@nixpkgs.nixlore.dev> <219815.rc1139622264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942#discussion_r1139831868
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#discussion_r1139881430
+X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/druid/default.nix b/nixos/modules/services/cluster/druid/default.nix
-> @@ -0,0 +1,210 @@
-> +{ config, lib, pkgs, ... }:
-> +with lib;
+> diff --git a/pkgs/development/python-modules/mmcv/default.nix b/pkgs/development/python-modules/mmcv/default.nix
+> @@ -0,0 +1,92 @@
+> +{ lib
+> +, buildPythonPackage
+> +, fetchFromGitHub
+> +, pytest
+> +, pythonOlder
+> +, cudaSupport ? false
+> +, cudatoolkit
+> +, torchCudaArchList ? "Kepler"
 
-Despite the `with lib;` here, many lib functions are accessed in this module as `lib.`. Either drop this `with lib`, or drop the `lib.` from invocations below.
+I will try to use torch/default.nix as an example
