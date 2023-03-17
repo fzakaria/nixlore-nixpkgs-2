@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.11.24 -> 1.11.25
-Date: Fri, 17 Mar 2023 07:01:25 +0000
-Message-ID: <221384.c1473270143@nixpkgs.nixlore.dev>
-In-Reply-To: <221384@nixpkgs.nixlore.dev>
-References: <221384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet-sdk_7: 7.0.201 -> 7.0.202
+Date: Fri, 17 Mar 2023 07:03:24 +0000
+Message-ID: <221518.c1473271840@nixpkgs.nixlore.dev>
+In-Reply-To: <221518@nixpkgs.nixlore.dev>
+References: <221518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221384#issuecomment-1473270143
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221518#issuecomment-1473271840
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #221610
+The netcoredbg issue was resolved by #221438 earlier today. Otherwise LGTM.
