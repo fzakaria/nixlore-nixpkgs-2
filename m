@@ -1,15 +1,30 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_python3Packages.bcrypt_4.0.0_=E2=86=92_4.0.?= =?utf-8?q?1?=
-Date: Fri, 17 Mar 2023 00:03:20 +0000
-Message-ID: <221492.c1472917124@nixpkgs.nixlore.dev>
-In-Reply-To: <221492@nixpkgs.nixlore.dev>
-References: <221492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos: public evalSystemConfiguration interface
+Date: Fri, 17 Mar 2023 00:14:45 +0000
+Message-ID: <221109.rc1139475916@nixpkgs.nixlore.dev>
+In-Reply-To: <221109.patch.323f9ffa6e62@nixpkgs.nixlore.dev>
+References: <221109@nixpkgs.nixlore.dev> <221109.patch.323f9ffa6e62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221492#issuecomment-1472917124
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221109#discussion_r1139475916
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upon further inspection, the `pyproject.toml` file does appear to be patched correctly, but there are still [unmodified references](https://github.com/home-assistant/core/commit/91c502ae554855980a67218d8924de2fc0af9570) in `homeassistant.egg-info/requires.txt` and `homeassistant/package_constraints.txt`. Maybe those have something to do with it?
+> diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
+> @@ -87,16 +83,23 @@ let
+> [...]
+> +  in {
+>      config = {
+>        _module.args = {
+> -        inherit noUserModules baseModules extraModules modules;
+> +        inherit extraModules;
+> +        noUserModules = lib.mkOverride higherThanDefaultPriority noUserModules;
+> +        baseModules = lib.mkOverride higherThanDefaultPriority baseModules;
+> +        modules = lib.mkOverride higherThanDefaultPriority modules;
+
+This is a little disappointing. I was hoping that this file would not have to reimplement these things. It is quite complicated.
+
+Suppose we add `baseModules` to the new function. Wouldn't that allow us to avoid redoing the whole module argument business?
+Of course adding that is not great for simplifying the interface, but the distinction between it and `baseModules` is useful for code that needs to interact with specialisations, and some users will need it for that.
