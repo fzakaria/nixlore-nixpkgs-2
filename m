@@ -1,15 +1,24 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_zfs-2.1.10-unstable-2023-03-02_?= =?utf-8?q?=E2=86=92_zfs-2.1.10-unstable-2023-03-15?=
-Date: Fri, 17 Mar 2023 13:05:56 +0000
-Message-ID: <221478.merged.1679058356@nixpkgs.nixlore.dev>
-In-Reply-To: <221478@nixpkgs.nixlore.dev>
-References: <221478@nixpkgs.nixlore.dev>
+Subject: Re: vaapi failure for amdgpu
+Date: Fri, 17 Mar 2023 13:06:25 +0000
+Message-ID: <221535.c1473815585@nixpkgs.nixlore.dev>
+In-Reply-To: <221535@nixpkgs.nixlore.dev>
+References: <221535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221478
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221535#issuecomment-1473815585
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 990ce723ef6bdffeec1cd2dec72ae125386f4e1f.
+I use this:
+
+```
+  environment.variables = {
+    # VAAPI and VDPAU config for accelerated video.
+    # See https://wiki.archlinux.org/index.php/Hardware_video_acceleration
+    "VDPAU_DRIVER" = "radeonsi";
+    "LIBVA_DRIVER_NAME" = "radeonsi";
+  };
+```
