@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Configures Portunus to listen only on the IPv6 loopback address.
-Date: Fri, 17 Mar 2023 16:05:07 +0000
-Message-ID: <221685.closed.1679069107@nixpkgs.nixlore.dev>
-In-Reply-To: <221685@nixpkgs.nixlore.dev>
-References: <221685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doas: refactor config generation
+Date: Fri, 17 Mar 2023 16:05:08 +0000
+Message-ID: <221632.merged.1679069108@nixpkgs.nixlore.dev>
+In-Reply-To: <221632@nixpkgs.nixlore.dev>
+References: <221632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221685
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221632
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 4177ddcfd6284e18067dade38f0a438c60890fce.
