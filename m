@@ -1,157 +1,114 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] ghostwriter: absorb into kde/gear
-Date: Fri, 17 Mar 2023 23:16:54 +0000
-Message-ID: <221733.patch.f5968d6601de@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] kio-admin: absorb into kde/gear
+Date: Fri, 17 Mar 2023 23:16:55 +0000
+Message-ID: <221733.patch.590436c1ca3a@nixpkgs.nixlore.dev>
 In-Reply-To: <221733@nixpkgs.nixlore.dev>
 References: <221733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221733/commits/f5968d6601de86f822bb5af2ae44cba45a0e7d50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221733/commits/590436c1ca3aac4ab6afa388d22779add6d0a5cb
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/ghostwriter/default.nix           | 43 -------------------
- pkgs/applications/kde/default.nix             |  1 +
- pkgs/applications/kde/ghostwriter.nix         | 41 ++++++++++++++++++
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 5 files changed, 43 insertions(+), 45 deletions(-)
- delete mode 100644 pkgs/applications/editors/ghostwriter/default.nix
- create mode 100644 pkgs/applications/kde/ghostwriter.nix
+ pkgs/applications/kde/default.nix            |  1 +
+ pkgs/applications/kde/kio-admin.nix          | 16 +++++++++++++
+ pkgs/tools/filesystems/kio-admin/default.nix | 25 --------------------
+ pkgs/top-level/aliases.nix                   |  1 +
+ pkgs/top-level/all-packages.nix              |  2 --
+ 5 files changed, 18 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/applications/kde/kio-admin.nix
+ delete mode 100644 pkgs/tools/filesystems/kio-admin/default.nix
 
-diff --git a/pkgs/applications/editors/ghostwriter/default.nix b/pkgs/applications/editors/ghostwriter/default.nix
-deleted file mode 100644
-index bcb7e066bfc6..000000000000
---- a/pkgs/applications/editors/ghostwriter/default.nix
-+++ /dev/null
-@@ -1,43 +0,0 @@
--{ lib
--, stdenv
--, mkDerivation
--, fetchFromGitHub
--, qmake
--, pkg-config
--, qttools
--, qtwebengine
--, hunspell
--, cmark
--, multimarkdown
--, pandoc
--}:
--
--mkDerivation rec {
--  pname = "ghostwriter";
--  version = "2.2.0";
--
--  src = fetchFromGitHub {
--    owner = "KDE";
--    repo = pname;
--    rev = version;
--    hash = "sha256-8JtCO5jrkbZ4uEM7SALg64L4HSzdzzh7r1pldxzaXeI=";
--  };
--
--  nativeBuildInputs = [ qmake pkg-config qttools ];
--
--  buildInputs = [ qtwebengine hunspell ];
--
--  qtWrapperArgs = [
--    "--prefix" "PATH" ":" (lib.makeBinPath [ cmark multimarkdown pandoc ])
--  ];
--
--  meta = with lib; {
--    description = "A cross-platform, aesthetic, distraction-free Markdown editor";
--    homepage = "https://kde.github.io/ghostwriter";
--    changelog = "https://github.com/KDE/ghostwriter/blob/${src.rev}/CHANGELOG.md";
--    license = licenses.gpl3Plus;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ dotlambda erictapen ];
--    broken = stdenv.isDarwin;
--  };
--}
 diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index c121d0fb5399..fed0e84de737 100644
+index fed0e84de737..6a57ccf9ee6e 100644
 --- a/pkgs/applications/kde/default.nix
 +++ b/pkgs/applications/kde/default.nix
-@@ -86,6 +86,7 @@ let
-       falkon = callPackage ./falkon.nix {};
-       ffmpegthumbs = callPackage ./ffmpegthumbs.nix { };
-       filelight = callPackage ./filelight.nix {};
-+      ghostwriter = callPackage ./ghostwriter.nix {};
-       granatier = callPackage ./granatier.nix {};
-       grantleetheme = callPackage ./grantleetheme {};
-       gwenview = callPackage ./gwenview.nix {};
-diff --git a/pkgs/applications/kde/ghostwriter.nix b/pkgs/applications/kde/ghostwriter.nix
+@@ -141,6 +141,7 @@ let
+       kigo = callPackage ./kigo.nix {};
+       killbots = callPackage ./killbots.nix {};
+       kimap = callPackage ./kimap.nix {};
++      kio-admin = callPackage ./kio-admin.nix {};
+       kio-extras = callPackage ./kio-extras.nix {};
+       kio-gdrive = callPackage ./kio-gdrive.nix {};
+       kipi-plugins = callPackage ./kipi-plugins.nix {};
+diff --git a/pkgs/applications/kde/kio-admin.nix b/pkgs/applications/kde/kio-admin.nix
 new file mode 100644
-index 000000000000..1fad4669dc62
+index 000000000000..4734d447a1ac
 --- /dev/null
-+++ b/pkgs/applications/kde/ghostwriter.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, mkDerivation
-+, extra-cmake-modules
-+, qttools
-+, qtwebengine
-+, kcoreaddons
-+, kconfigwidgets
-+, sonnet
-+, kxmlgui
-+, hunspell
-+, cmark
-+, multimarkdown
-+, pandoc
-+}:
++++ b/pkgs/applications/kde/kio-admin.nix
+@@ -0,0 +1,16 @@
++{ mkDerivation, lib, extra-cmake-modules, qtbase, kio, ki18n, polkit-qt }:
 +
 +mkDerivation {
-+  pname = "ghostwriter";
++  pname = "kio-admin";
 +
-+  nativeBuildInputs = [ extra-cmake-modules qttools ];
-+
-+  buildInputs = [
-+    qtwebengine
-+    hunspell
-+    kcoreaddons
-+    kconfigwidgets
-+    sonnet
-+    kxmlgui
-+  ];
-+
-+  qtWrapperArgs = [
-+    "--prefix" "PATH" ":" (lib.makeBinPath [ cmark multimarkdown pandoc ])
-+  ];
++  nativeBuildInputs = [ extra-cmake-modules ];
++  buildInputs = [ qtbase kio ki18n polkit-qt ];
 +
 +  meta = with lib; {
-+    description = "A cross-platform, aesthetic, distraction-free Markdown editor";
-+    homepage = "https://ghostwriter.kde.org/";
-+    changelog = "https://invent.kde.org/office/ghostwriter/-/blob/master/CHANGELOG.md";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ dotlambda erictapen ];
++    description = "Manage files as administrator using the admin:// KIO protocol.";
++    homepage = "https://invent.kde.org/system/kio-admin";
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ k900 ];
 +  };
 +}
+diff --git a/pkgs/tools/filesystems/kio-admin/default.nix b/pkgs/tools/filesystems/kio-admin/default.nix
+deleted file mode 100644
+index 7e4a97fa255a..000000000000
+--- a/pkgs/tools/filesystems/kio-admin/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ lib, stdenv, fetchFromGitLab, cmake, extra-cmake-modules, qtbase, wrapQtAppsHook, kio, ki18n, polkit-qt }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "kio-admin";
+-  version = "1.0.0";
+-
+-  src = fetchFromGitLab {
+-    domain = "invent.kde.org";
+-    owner = "system";
+-    repo = "kio-admin";
+-    rev = "v${version}";
+-    hash = "sha256-llnUsOttqFJVArJdZS9s6qHS9eGbdtdoaPMXKHtsUn4=";
+-  };
+-
+-  nativeBuildInputs = [ cmake extra-cmake-modules wrapQtAppsHook ];
+-  buildInputs = [ qtbase kio ki18n polkit-qt ];
+-
+-  meta = with lib; {
+-    description = "Manage files as administrator using the admin:// KIO protocol.";
+-    homepage = "https://invent.kde.org/system/kio-admin";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ k900 ];
+-  };
+-}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 86d4c23a252b..ee87c750db94 100644
+index ee87c750db94..60bd366de97a 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -545,6 +545,7 @@ mapAliases ({
-   getmail = throw "getmail has been removed from nixpkgs, migrate to getmail6"; # Added 2022-01-12
-   gettextWithExpat = throw "'gettextWithExpat' has been renamed to/replaced by 'gettext'"; # Converted to throw 2022-02-22
-   gfm = throw "gfm has been removed"; # Added 2021-01-15
-+  ghostwriter = libsForQt5.kdeGear.ghostwriter; # Added 2023-03-18
-   giblib = throw " giblib has been removed from nixpkgs because upstream is gone"; # Added 2022-01-23
-   giflib_4_1 = throw "giflib_4_1 has been removed; use giflib instead"; # Added 2020-02-12
-   git-annex-remote-b2 = throw "git-annex-remote-b2 has been dropped due to the lack of maintanence from upstream since 2016"; # Added 2022-06-02
+@@ -789,6 +789,7 @@ mapAliases ({
+   kindlegen = throw "kindlegen has been removed from nixpkgs, as it's abandoned and no longer available for download"; # Added 2021-03-09
+   kinetic-cpp-client = throw "kinetic-cpp-client has been removed from nixpkgs, as it's abandoned"; # Added 2020-04-28
+   kino = throw "kino has been removed because it was broken and abandoned"; # Added 2021-04-25
++  kio-admin = libsForQt5.kdeGear.kio-admin; # Added 2023-03-18
+   knockknock = throw "knockknock has been removed from nixpkgs because the upstream project is abandoned"; # Added 2022-01-01
+   kodestudio = throw "kodestudio has been removed from nixpkgs, as the nix package has been long unmaintained and out of date."; # Added 2022-06-07
+   kodiGBM = kodi-gbm;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 93290034e458..d0db95eda950 100644
+index d0db95eda950..4db46c431657 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -30079,8 +30079,6 @@ with pkgs;
+@@ -8963,8 +8963,6 @@ with pkgs;
  
-   geoipupdate = callPackage ../applications/misc/geoipupdate { };
+   kibi = callPackage ../applications/editors/kibi { };
  
--  ghostwriter = libsForQt5.callPackage ../applications/editors/ghostwriter { };
+-  kio-admin = libsForQt5.callPackage ../tools/filesystems/kio-admin { };
 -
-   globe-cli = callPackage ../applications/misc/globe-cli { };
+   kio-fuse = libsForQt5.callPackage ../tools/filesystems/kio-fuse { };
  
-   gnss-sdr = callPackage ../applications/radio/gnss-sdr { };
+   kismet = callPackage ../applications/networking/sniffers/kismet { };
