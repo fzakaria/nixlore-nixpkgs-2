@@ -1,47 +1,41 @@
-From: "cx405" <cx405@users.noreply.github.com>
+From: "dweipert-3138720606" <dweipert-3138720606@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xdg-user-dirs is currently broken (Freedesktop, NixOS desktop)
-Date: Fri, 17 Mar 2023 15:09:58 +0000
-Message-ID: <221604.c1473989401@nixpkgs.nixlore.dev>
-In-Reply-To: <221604@nixpkgs.nixlore.dev>
-References: <221604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.phpunit: init at 10.0.16
+Date: Fri, 17 Mar 2023 15:13:09 +0000
+Message-ID: <221671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221604#issuecomment-1473989401
-X-GitHub-Login: cx405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221671
+X-GitHub-Login: dweipert-3138720606
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar 
-Hi! Well, my system is built from scratch and only used  `environment.etc."xdg/user-dirs.defaults".text` to set these dirs up.
+###### Description of changes
 
-I noticed straighaway that Plasma5/Xorg and Firefox completely ignore them and try roll out the classic ones. I have no `~/.config/user-dirs.dirs` anywhere.
+Added [phpunit](https://phpunit.de/).
+I used https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/php-packages/phpcs/default.nix as base.
 
-```
-> find / -name *user-dirs.dirs 2>/dev/null
+###### Things done
 
-> find / -name *-dirs.dirs 2>/dev/null
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> find / -name *user-dirs.defaults 2>/dev/null
-/etc/xdg/user-dirs.defaults
-/nix/store/qi2l4wmcbn9028ygg67ki25na4fnrl2l-xdg-user-dirs-0.18/etc/xdg/user-dirs.defaults
-/nix/store/az0zrqjf97ghq2pr6pl5jrnyjxqlrqjb-system-path/etc/xdg/user-dirs.defaults
-/nix/store/k41ai7pzpyz527ph6gbfvmxys6a2658f-etc-user-dirs.defaults
-/nix/store/qmb47hssgmnq6gn1nx9vms3xjmrr2n5k-etc/etc/xdg/user-dirs.defaults
-/nix/store/d41v4aznn6471flnjj6jwrhsvhkzb2s4-system-path/etc/xdg/user-dirs.defaults
-/nix/store/gi0ds0p50sz50fr8vkw69ak4xrc94kpi-etc/etc/xdg/user-dirs.defaults
-/nix/store/akps29rpvpic75a4s35rsj1qymbvr0mk-system-path/etc/xdg/user-dirs.defaults
-/nix/store/n3221c413n88jvmfzb9y19pgmyb330k5-etc/etc/xdg/user-dirs.defaults
-```
-
-I am aware of a different syntax and meaning between user-dirs.defaults and user-dirs.dirs
-
-I know about default precedence of PATH variable, you are correct that the leftmost on the string takes priority over all further and just tested it myself by cping two simple echo scripts into two locations with different outputs..
-
-However, I dont understand then why the system simply ignores all in `/etc/xdg/user-dirs.defaults -> /etc/static/xdg/user-dirs.defaults -> /nix/store/k41ai7pzpyz527ph6gbfvmxys6a2658f-etc-user-dirs.defaults`
-
-Just verified, the text is stored in Linux new-line format (0A).
-
-Here is [my full env](https://0bin.net/paste/yVTZ4Jww#N1SgMdKg9VND0Gcl6Pwkr6JZyI+tOl3u25FOCT1EMe2).
-
-Thanks!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221671
+base-commit: ce48633addd04db8bccded4a6c21ed5cec08b563
