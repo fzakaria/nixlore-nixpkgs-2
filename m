@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.jaraco-abode: 3.3.0 -> 4.0.0
-Date: Fri, 17 Mar 2023 06:04:38 +0000
-Message-ID: <217839.closed.1679033078@nixpkgs.nixlore.dev>
-In-Reply-To: <217839@nixpkgs.nixlore.dev>
-References: <217839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.omnikinverter: 0.8.1 -> 0.9.0
+Date: Fri, 17 Mar 2023 06:05:13 +0000
+Message-ID: <217787.closed.1679033113@nixpkgs.nixlore.dev>
+In-Reply-To: <217787@nixpkgs.nixlore.dev>
+References: <217787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217787
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
