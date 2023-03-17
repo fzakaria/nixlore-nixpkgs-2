@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_python3Packages.bcrypt_4.0.0_=E2=86=92_4.0.?= =?utf-8?q?1?=
-Date: Fri, 17 Mar 2023 10:22:08 +0000
-Message-ID: <221492.closed.1679048528@nixpkgs.nixlore.dev>
-In-Reply-To: <221492@nixpkgs.nixlore.dev>
-References: <221492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpcap: build with libnl
+Date: Fri, 17 Mar 2023 10:28:14 +0000
+Message-ID: <221476.c1473623642@nixpkgs.nixlore.dev>
+In-Reply-To: <221476@nixpkgs.nixlore.dev>
+References: <221476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221492
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221476#issuecomment-1473623642
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1959
