@@ -1,17 +1,20 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "skeuchel" <skeuchel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libomxil-bellagio: Fix -Wstringop-truncation error
-Date: Fri, 17 Mar 2023 09:42:38 +0000
-Message-ID: <218627.c1473538542@nixpkgs.nixlore.dev>
+Date: Fri, 17 Mar 2023 10:22:34 +0000
+Message-ID: <218627.c1473617544@nixpkgs.nixlore.dev>
 In-Reply-To: <218627@nixpkgs.nixlore.dev>
 References: <218627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218627#issuecomment-1473538542
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218627#issuecomment-1473617544
+X-GitHub-Login: skeuchel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the test and reference. Seems it affects a few other non-x86 systems as well. I'll test a bit more and clarify the commit message.
+I've looped over the platforms in `nixpkgs#pkgsCross`. This specific build failure happens in `m68k mips64el-linux-gnuabi64 mipsel-linux-gnu musl-power powernv ppc64 ppc64-musl riscv32 riscv64 s390 s390x`, and the warning doesn't appear for arm and x86 platforms.
 
-Still I'm unconvinced that a code patch would be better than just un-`-Werror`ing the warning though.
+I've looked at the header file, and the `strncpy` invocation and I can't figure out why the warning is thrown and why there would be a difference for platforms. The Debian bug reporter said as much.
+
+Since this change causes a lot of rebuilds you should target the staging branch.
+`
