@@ -1,15 +1,25 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "ionutnechita" <ionutnechita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tkman: init at 2.2
-Date: Fri, 17 Mar 2023 11:38:40 +0000
-Message-ID: <221507.c1473703564@nixpkgs.nixlore.dev>
-In-Reply-To: <221507@nixpkgs.nixlore.dev>
-References: <221507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_sunlight: init at 6.1.21
+Date: Fri, 17 Mar 2023 11:43:03 +0000
+Message-ID: <221129.rc1140127959@nixpkgs.nixlore.dev>
+In-Reply-To: <221129.rc1140030974@nixpkgs.nixlore.dev>
+References: <221129@nixpkgs.nixlore.dev> <221129.rc1140030974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221507#issuecomment-1473703564
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221129#discussion_r1140127959
+X-GitHub-Login: ionutnechita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+> @@ -241,6 +241,12 @@ in {
+>      linux_xanmod_stable = xanmodKernels.main;
+>      linux_xanmod_latest = xanmodKernels.main;
+>  
+> +    sunlightKernels = callPackage ../os-specific/linux/kernel/sunlight-kernels.nix {
+> +      kernelPatches = [];
+
+No, i not have patch files.
+
+You suggest to remove this?
