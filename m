@@ -1,45 +1,76 @@
-From: "doubledup" <doubledup@users.noreply.github.com>
+From: "David Dunn" <26876072+doubledup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-ethereum: 1.10.26 -> 1.11.5
-Date: Fri, 17 Mar 2023 14:58:34 +0000
-Message-ID: <221670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-ethereum: 1.10.26 -> 1.11.5
+Date: Fri, 17 Mar 2023 14:58:35 +0000
+Message-ID: <221670.patch.e0205290f531@nixpkgs.nixlore.dev>
+In-Reply-To: <221670@nixpkgs.nixlore.dev>
+References: <221670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221670/commits/e0205290f5319e219401a6ecbc5d42ac3e93112a
 X-GitHub-Login: doubledup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Release notes:
 https://github.com/ethereum/go-ethereum/releases/tag/v1.11.5
 
-###### Things done
-
-I haven't run `nixos/tests/geth.nix` as it fails when not on Linux: `error: assertion '(stdenv).isLinux' failed`.
-
-Also testing dependent packages with `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` fails.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Removes `puppeth`, as noted in the `Removed Features` section of the
+release notes for v1.11.0:
+https://github.com/ethereum/go-ethereum/releases/tag/v1.11.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221670
-base-commit: 64a5b00d0235a6abd85f0ed5e33775ab6febd9db
+ nixos/doc/manual/release-notes/rl-2305.section.md     | 2 ++
+ pkgs/applications/blockchains/go-ethereum/default.nix | 9 ++++-----
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index 97a29a388575..cbc58c6bdc5f 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -205,6 +205,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - The `baget` package and module was removed due to being unmaintained.
+ 
++- `go-ethereum` package has been updated to v1.11.5 and the `puppeth` command is no longer available as of v1.11.0.
++
+ ## Other Notable Changes {#sec-release-23.05-notable-changes}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/pkgs/applications/blockchains/go-ethereum/default.nix b/pkgs/applications/blockchains/go-ethereum/default.nix
+index 915cb938423d..93de297dab53 100644
+--- a/pkgs/applications/blockchains/go-ethereum/default.nix
++++ b/pkgs/applications/blockchains/go-ethereum/default.nix
+@@ -9,16 +9,16 @@ let
+ 
+ in buildGoModule rec {
+   pname = "go-ethereum";
+-  version = "1.10.26";
++  version = "1.11.5";
+ 
+   src = fetchFromGitHub {
+     owner = "ethereum";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-eefQEOeKb6gZIJdK9cq20WnhwZE1qbyd8Cl0Hqh2+u8=";
++    sha256 = "sha256-QFqPAWW0L9cSBvnDwJKtwWT2jZFyr+zhYaS+GF/nQ9g=";
+   };
+ 
+-  vendorSha256 = "sha256-Dj+xN8lr98LJyYr2FwJ7yUIJkUeUrr1fkcbj4hShJI0=";
++  vendorSha256 = "sha256-Y1srOcXZ4rQ0QIQx4LdYzYG6goGk6oO30C+OW+s81z4=";
+ 
+   doCheck = false;
+ 
+@@ -41,12 +41,11 @@ in buildGoModule rec {
+     "cmd/faucet"
+     "cmd/geth"
+     "cmd/p2psim"
+-    "cmd/puppeth"
+     "cmd/rlpdump"
+     "cmd/utils"
+   ];
+ 
+-  # Following upstream: https://github.com/ethereum/go-ethereum/blob/v1.10.26/build/ci.go#L218
++  # Following upstream: https://github.com/ethereum/go-ethereum/blob/v1.11.5/build/ci.go#L218
+   tags = [ "urfave_cli_no_docs" ];
+ 
+   # Fix for usb-related segmentation faults on darwin
