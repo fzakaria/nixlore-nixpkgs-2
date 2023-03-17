@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slack crashes with NIXOS_OZONE_WL=1 enabled
-Date: Wed, 01 Mar 2023 10:06:36 +0000
-Message-ID: <180678.closed.1677665196@nixpkgs.nixlore.dev>
-In-Reply-To: <180678@nixpkgs.nixlore.dev>
-References: <180678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] peroxide: init at 0.5.0
+Date: Fri, 17 Mar 2023 18:45:12 +0000
+Message-ID: <181013.c1474263679@nixpkgs.nixlore.dev>
+In-Reply-To: <181013@nixpkgs.nixlore.dev>
+References: <181013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180678
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181013#issuecomment-1474263679
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Rebased onto current `master`.
