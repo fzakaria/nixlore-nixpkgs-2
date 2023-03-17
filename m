@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildGraalvmNativeImage causing overrideAttrs to be ignored
-Date: Thu, 16 Mar 2023 17:00:55 +0000
-Message-ID: <216787.closed.1678986055@nixpkgs.nixlore.dev>
-In-Reply-To: <216787@nixpkgs.nixlore.dev>
-References: <216787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.gios: 2.3.0 -> 3.0.0
+Date: Fri, 17 Mar 2023 06:08:49 +0000
+Message-ID: <216578.closed.1679033329@nixpkgs.nixlore.dev>
+In-Reply-To: <216578@nixpkgs.nixlore.dev>
+References: <216578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216787
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216578
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
