@@ -1,31 +1,30 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] maintainers/scripts/convert-to-import-cargo-lock: fetch submodules
-Date: Fri, 17 Mar 2023 19:23:41 +0000
-Message-ID: <221716.patch.f4f4c8bca28b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] rustPlatform.importCargoLock: always fetch submodules when builtins.fetchGit is used
+Date: Fri, 17 Mar 2023 19:23:42 +0000
+Message-ID: <221716.patch.37b31d4a2fdf@nixpkgs.nixlore.dev>
 In-Reply-To: <221716@nixpkgs.nixlore.dev>
 References: <221716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221716/commits/f4f4c8bca28b2449c0343b8d1caf31b98cad3b30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221716/commits/37b31d4a2fdf9f83a92636da377f4ed37fc02c8e
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/scripts/convert-to-import-cargo-lock/src/main.rs | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/rust/import-cargo-lock.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/scripts/convert-to-import-cargo-lock/src/main.rs b/maintainers/scripts/convert-to-import-cargo-lock/src/main.rs
-index 86bfc1a0d6bd..6eb6768d14e9 100644
---- a/maintainers/scripts/convert-to-import-cargo-lock/src/main.rs
-+++ b/maintainers/scripts/convert-to-import-cargo-lock/src/main.rs
-@@ -133,7 +133,7 @@ fn convert(attr: &str, hashes: &mut HashMap<String, String>) -> anyhow::Result<(
- 
-         let prefetch_output: PrefetchOutput = serde_json::from_slice(
-             &Command::new("nix-prefetch-git")
--                .args(["--url", url, "--rev", rev, "--quiet"])
-+                .args(["--url", url, "--rev", rev, "--quiet", "--fetch-submodules"])
-                 .output()?
-                 .stdout,
-         )?;
+diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+index 1c739933af16..d8ae8a5be94d 100644
+--- a/pkgs/build-support/rust/import-cargo-lock.nix
++++ b/pkgs/build-support/rust/import-cargo-lock.nix
+@@ -138,6 +138,7 @@ let
+               inherit (gitParts) url;
+               rev = gitParts.sha;
+               allRefs = true;
++              submodules = true;
+             }
+           else
+             missingHash;
