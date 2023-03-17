@@ -1,27 +1,19 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: prowlarr: not working correctly without user
-Date: Fri, 17 Mar 2023 03:00:27 +0000
-Message-ID: <155475.c1473046052@nixpkgs.nixlore.dev>
+Date: Fri, 17 Mar 2023 15:50:59 +0000
+Message-ID: <155475.c1474044980@nixpkgs.nixlore.dev>
 In-Reply-To: <155475@nixpkgs.nixlore.dev>
 References: <155475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155475#issuecomment-1473046052
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155475#issuecomment-1474044980
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I had _some_ issue with prowlarr at one point, and this solved it:
-> 
-> ```nix
-> {
->   systemd.services.prowlarr.environment.HOME = "/var/empty";
-> }
-> ```
-> 
-> Might be the same problem, as I vaguely remember something about SSL, and this seemed to help (without needing to make prowlarr run under a "proper", non-dynamic user).
-> 
-> dotnet seems to not like `$HOME` being unset (which I assume is what happens when running under `DynamicUser`). Not sure why this does not happen with other *arr-s.
+> This is a good fix. It should be added to the NixOS module.
 
-This is a good fix. It should be added to the NixOS module.
+@hacker1024 Is this still an issue on current 22.11/nixos-unstable? I am willing to contribute the fix to the module, however:
+1. From what I remember, I was never able to reproduce this consistently (prowlarr would fail on my server, but work on my personal workstation)
+2. There's a NixOS test for prowlarr and it passes, so it doesn't help us verify that the issue would be fixed by this.
