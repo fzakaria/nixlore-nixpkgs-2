@@ -1,38 +1,41 @@
-From: "acarrico" <acarrico@users.noreply.github.com>
+From: "Anthony Carrico" <acarrico@memebeam.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Configures Portunus to listen only on the IPv6 loopback address.
-Date: Fri, 17 Mar 2023 16:02:49 +0000
-Message-ID: <221685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Configures Portunus to listen only on the IPv6 loopback address.
+Date: Fri, 17 Mar 2023 16:02:50 +0000
+Message-ID: <221685.patch.ff1aa31baedf@nixpkgs.nixlore.dev>
+In-Reply-To: <221685@nixpkgs.nixlore.dev>
+References: <221685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221685/commits/ff1aa31baedfdc2bae69fa1183e0e171f4cf66a1
 X-GitHub-Login: acarrico
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Closes https://github.com/NixOS/nixpkgs/issues/221678
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221685
-base-commit: c23e8da50fdc0bdf7ba7a91c9a085ca8d8c99c0a
+ nixos/modules/services/misc/portunus.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/misc/portunus.nix b/nixos/modules/services/misc/portunus.nix
+index f60cbe347713..447ee3b2993a 100644
+--- a/nixos/modules/services/misc/portunus.nix
++++ b/nixos/modules/services/misc/portunus.nix
+@@ -22,7 +22,7 @@ in
+       description = lib.mdDoc ''
+         Port where the Portunus webserver should listen on.
+ 
+-        This must be put behind a TLS-capable reverse proxy because Portunus only listens on localhost.
++        This must be put behind a TLS-capable reverse proxy because Portunus is only configured to listen on ::1, the IPv6 loopback address.
+       '';
+     };
+ 
+@@ -238,7 +238,7 @@ in
+           PORTUNUS_SERVER_BINARY = "${cfg.package}/bin/portunus-server";
+           PORTUNUS_SERVER_GROUP = cfg.group;
+           PORTUNUS_SERVER_USER = cfg.user;
+-          PORTUNUS_SERVER_HTTP_LISTEN = "[::]:${toString cfg.port}";
++          PORTUNUS_SERVER_HTTP_LISTEN = "[::1]:${toString cfg.port}";
+           PORTUNUS_SERVER_STATE_DIR = cfg.stateDir;
+           PORTUNUS_SLAPD_BINARY = "${cfg.ldap.package}/libexec/slapd";
+           PORTUNUS_SLAPD_GROUP = cfg.ldap.group;
