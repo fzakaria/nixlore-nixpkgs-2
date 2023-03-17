@@ -1,18 +1,18 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] KDE Gear: 22.12 -> 23.04
-Date: Fri, 17 Mar 2023 23:47:05 +0000
-Message-ID: <221733.rc1140830804@nixpkgs.nixlore.dev>
-In-Reply-To: <221733.patch.0f538b4dff0b@nixpkgs.nixlore.dev>
-References: <221733@nixpkgs.nixlore.dev> <221733.patch.0f538b4dff0b@nixpkgs.nixlore.dev>
+Date: Fri, 17 Mar 2023 23:47:31 +0000
+Message-ID: <221733.rc1140831066@nixpkgs.nixlore.dev>
+In-Reply-To: <221733.patch.c38151aa5e3a@nixpkgs.nixlore.dev>
+References: <221733@nixpkgs.nixlore.dev> <221733.patch.c38151aa5e3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221733#discussion_r1140830804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221733#discussion_r1140831066
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/kongress.nix b/pkgs/applications/kde/kongress.nix
+> diff --git a/pkgs/applications/kde/telly-skout.nix b/pkgs/applications/kde/telly-skout.nix
 > @@ -0,0 +1,15 @@
 > +{ mkDerivation
 > +, lib
@@ -20,7 +20,7 @@ Content-Transfer-Encoding: 8bit
 > +}:
 > +
 > +mkDerivation {
-> +  pname = "kongress";
+> +  pname = "telly-skout";
 > +  meta = {
 
-please move meta to the end
+same here
