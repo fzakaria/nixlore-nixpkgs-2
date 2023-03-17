@@ -1,21 +1,23 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kube3d: 5.4.4 -> 5.4.8
-Date: Fri, 17 Mar 2023 10:23:30 +0000
-Message-ID: <219825.c1473618550@nixpkgs.nixlore.dev>
-In-Reply-To: <219825@nixpkgs.nixlore.dev>
-References: <219825@nixpkgs.nixlore.dev>
+Date: Fri, 17 Mar 2023 11:10:15 +0000
+Message-ID: <219825.rc1140098946@nixpkgs.nixlore.dev>
+In-Reply-To: <219825.patch.928447d274f6@nixpkgs.nixlore.dev>
+References: <219825@nixpkgs.nixlore.dev> <219825.patch.928447d274f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219825#issuecomment-1473618550
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219825#discussion_r1140098946
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/k3d-io/k3d/blob/main/version/version.go#L40-L41
+> diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
+> @@ -2,7 +2,7 @@
+>  , buildGoModule
+>  , fetchFromGitHub
+>  , installShellFiles
+> -, k3sVersion ? null
+> +, k3sVersion ? "1.25.6-k3s1"
 
-https://github.com/k3d-io/k3d/blob/main/Makefile#L32-L33
-
-There is another k3s version value set to latest but it's separate to k3d, it's in the `tools` tool
-
-https://github.com/k3d-io/k3d/blob/main/tools/version/version.go#L6-L7
+Would `k3s.version` work instead of hardcoded?
