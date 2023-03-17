@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "skykanin" <skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bigloo: 4.4b -> 4.5b
-Date: Fri, 17 Mar 2023 07:55:50 +0000
-Message-ID: <221388.c1473321596@nixpkgs.nixlore.dev>
-In-Reply-To: <221388@nixpkgs.nixlore.dev>
-References: <221388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbqn: 2022-11-27 -> 2023-02-01
+Date: Fri, 17 Mar 2023 07:56:22 +0000
+Message-ID: <221531.rc1139895332@nixpkgs.nixlore.dev>
+In-Reply-To: <221531.rc1139506491@nixpkgs.nixlore.dev>
+References: <221531@nixpkgs.nixlore.dev> <221531.rc1139506491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221388#issuecomment-1473321596
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221531#discussion_r1139895332
+X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build hop
+> diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
+> @@ -74,43 +66,40 @@ stdenv.mkDerivation rec {
+> [...]
+>    '';
+>  
+>    meta = with lib; {
+>      homepage = "https://github.com/dzaima/CBQN/";
+>      description = "BQN implementation in C";
+>      license = licenses.gpl3Plus;
+> -    maintainers = with maintainers; [ AndersonTorres sternenseemann synthetica shnarazk ];
+> +    maintainers = with maintainers; [
+
+I used `nixpkgs-fmt` to do the formatting.
