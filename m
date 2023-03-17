@@ -1,27 +1,15 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlcmd: init at 0.15.3
-Date: Fri, 17 Mar 2023 22:14:54 +0000
-Message-ID: <221699.rc1140761224@nixpkgs.nixlore.dev>
-In-Reply-To: <221699.rc1140758997@nixpkgs.nixlore.dev>
-References: <221699@nixpkgs.nixlore.dev> <221699.rc1140758997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.kalebpace.balena-vscode: init at 0.1.3
+Date: Fri, 17 Mar 2023 22:16:19 +0000
+Message-ID: <221727.c1474457984@nixpkgs.nixlore.dev>
+In-Reply-To: <221727@nixpkgs.nixlore.dev>
+References: <221727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221699#discussion_r1140761224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221727#issuecomment-1474457984
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/database/sqlcmd/default.nix b/pkgs/development/tools/database/sqlcmd/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +  passthru = {
-> +    tests.version = testers.testVersion {
-> +      package = sqlcmd;
-> +      command = "sqlcmd --version";
-> +      inherit version;
-> +    };
-> +  };
-
-As does not contain multiple items, one line is best.
+Meta fields are missing.
