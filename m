@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bleak-retry-connector: 2.13.1 -> 3.0.0
-Date: Fri, 17 Mar 2023 05:56:25 +0000
-Message-ID: <218874.closed.1679032585@nixpkgs.nixlore.dev>
-In-Reply-To: <218874@nixpkgs.nixlore.dev>
-References: <218874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libomxil-bellagio: Fix -Wstringop-truncation error
+Date: Fri, 17 Mar 2023 09:42:38 +0000
+Message-ID: <218627.c1473538542@nixpkgs.nixlore.dev>
+In-Reply-To: <218627@nixpkgs.nixlore.dev>
+References: <218627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218874
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218627#issuecomment-1473538542
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for the test and reference. Seems it affects a few other non-x86 systems as well. I'll test a bit more and clarify the commit message.
+
+Still I'm unconvinced that a code patch would be better than just un-`-Werror`ing the warning though.
