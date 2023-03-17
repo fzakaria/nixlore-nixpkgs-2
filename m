@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: apply patch to fix youtube DASH streams
-Date: Fri, 17 Mar 2023 10:20:21 +0000
-Message-ID: <221071.merged.1679048421@nixpkgs.nixlore.dev>
-In-Reply-To: <221071@nixpkgs.nixlore.dev>
-References: <221071@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_python3Packages.bcrypt_4.0.0_=E2=86=92_4.0.?= =?utf-8?q?1?=
+Date: Fri, 17 Mar 2023 10:22:08 +0000
+Message-ID: <221492.closed.1679048528@nixpkgs.nixlore.dev>
+In-Reply-To: <221492@nixpkgs.nixlore.dev>
+References: <221492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221071
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221492
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd6ab425fb0795526eac3f3c11feeffc1b0d5837.
+Closed as not planned.
