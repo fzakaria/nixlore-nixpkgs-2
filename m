@@ -1,13 +1,13 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/regreet: init
-Date: Fri, 17 Mar 2023 22:47:22 +0000
-Message-ID: <221075.rc1140785700@nixpkgs.nixlore.dev>
-In-Reply-To: <221075.patch.692c28ec10f0@nixpkgs.nixlore.dev>
-References: <221075@nixpkgs.nixlore.dev> <221075.patch.692c28ec10f0@nixpkgs.nixlore.dev>
+Date: Fri, 17 Mar 2023 22:48:47 +0000
+Message-ID: <221075.rc1140786753@nixpkgs.nixlore.dev>
+In-Reply-To: <221075.rc1140785700@nixpkgs.nixlore.dev>
+References: <221075@nixpkgs.nixlore.dev> <221075.rc1140785700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221075#discussion_r1140785700
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221075#discussion_r1140786753
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    package = lib.mkPackageOptionMD pkgs [ "greetd" "regreet" ] { };
 
-Just curious, why did you add the `greetd` package here?
+You have to use a list when the package is in a packageset (i.e. you normally do `pkgs.greetd.regreet`). If you do `"greetd.regreet"` instead of `[ "greetd" "regreet" ]` it will say the package is not found
