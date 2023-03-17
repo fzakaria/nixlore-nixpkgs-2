@@ -1,23 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_sunlight: init at 6.1.21
-Date: Fri, 17 Mar 2023 14:54:10 +0000
-Message-ID: <221129.rc1140341684@nixpkgs.nixlore.dev>
-In-Reply-To: <221129.rc1140030974@nixpkgs.nixlore.dev>
-References: <221129@nixpkgs.nixlore.dev> <221129.rc1140030974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] khoj: mark as broken on darwin
+Date: Fri, 17 Mar 2023 14:57:55 +0000
+Message-ID: <221533.merged.1679065075@nixpkgs.nixlore.dev>
+In-Reply-To: <221533@nixpkgs.nixlore.dev>
+References: <221533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221129#discussion_r1140341684
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221533
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-> @@ -241,6 +241,12 @@ in {
->      linux_xanmod_stable = xanmodKernels.main;
->      linux_xanmod_latest = xanmodKernels.main;
->  
-> +    sunlightKernels = callPackage ../os-specific/linux/kernel/sunlight-kernels.nix {
-> +      kernelPatches = [];
-
-In that case you should probably put the kernel patches in that we include in our other kernels of this version.
+Merged into master as 082474b13422799063a6525652a500c3b3dbc6d3.
