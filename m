@@ -1,21 +1,19 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "linyinfeng" <linyinfeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rnote: 0.5.16 -> 0.5.17
-Date: Fri, 17 Mar 2023 03:06:21 +0000
-Message-ID: <221519.c1473050714@nixpkgs.nixlore.dev>
-In-Reply-To: <221519@nixpkgs.nixlore.dev>
-References: <221519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-telegram: add missing dependency on setuptools
+Date: Fri, 17 Mar 2023 03:36:23 +0000
+Message-ID: <221434.r1345227633@nixpkgs.nixlore.dev>
+In-Reply-To: <221434@nixpkgs.nixlore.dev>
+References: <221434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221519#issuecomment-1473050714
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221434#pullrequestreview-1345227633
+X-GitHub-Login: linyinfeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built for me (and earlier this afternoon I was able to reproduce the failure you saw):
+Approved.
 
-Result of `nixpkgs-review pr 221519` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+After adding the missing dependency, the bridge now works well on my server.
 
-  1 package built:
-
-- rnote
+Reviewed-by: linyinfeng <linyinfeng@users.noreply.github.com>
