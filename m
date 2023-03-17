@@ -1,27 +1,21 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-ps-rs: init at 6.5.0
-Date: Fri, 17 Mar 2023 16:22:44 +0000
-Message-ID: <221183.rc1140445197@nixpkgs.nixlore.dev>
-In-Reply-To: <221183.rc1136766366@nixpkgs.nixlore.dev>
-References: <221183@nixpkgs.nixlore.dev> <221183.rc1136766366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/regreet: init
+Date: Fri, 17 Mar 2023 16:58:49 +0000
+Message-ID: <221075.c1474131635@nixpkgs.nixlore.dev>
+In-Reply-To: <221075@nixpkgs.nixlore.dev>
+References: <221075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221183#discussion_r1140445197
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221075#issuecomment-1474131635
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/git-ps-rs/default.nix b/pkgs/development/tools/git-ps-rs/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +, dbus
-> +, openssl }:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "git-ps-rs";
-> +  version = "6.5.0";
-> +
-> +  nativeBuildInputs = [ pkg-config libgpg-error gpgme dbus ];
+> albeit it was wonky with the fingerprint reader -- it made me click "Login" twice?
 
-I'm not certain that it is being linked against. It seems just a gpg command is being run during configuration of one of the cargo dependencies.
+There's a fix coming up in https://github.com/rharish101/ReGreet/pull/4.
+
+> Untested; this looks good to me, I would ask though for an assertion regarding `services.greetd.enable` to protect the user.
+
+What should the assertion check? If we go Lily's route, the greetd service will be enabled by default, in which case I can only imagine adding a trace to let the user know greetd is enabled (but even that may not be necessary).
