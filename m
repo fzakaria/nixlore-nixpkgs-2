@@ -1,27 +1,16 @@
-From: "ionutnechita" <ionutnechita@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_sunlight: init at 6.1.21
-Date: Fri, 17 Mar 2023 06:48:04 +0000
-Message-ID: <221129.rc1139836515@nixpkgs.nixlore.dev>
-In-Reply-To: <221129.rc1137395465@nixpkgs.nixlore.dev>
-References: <221129@nixpkgs.nixlore.dev> <221129.rc1137395465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.11.24 -> 1.11.25
+Date: Fri, 17 Mar 2023 07:01:25 +0000
+Message-ID: <221384.c1473270143@nixpkgs.nixlore.dev>
+In-Reply-To: <221384@nixpkgs.nixlore.dev>
+References: <221384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221129#discussion_r1139836515
-X-GitHub-Login: ionutnechita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221384#issuecomment-1473270143
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/sunlight-kernels.nix b/pkgs/os-specific/linux/kernel/sunlight-kernels.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +      # Preemptive Full Tickless Kernel at 833Hz
-> +      LATENCYTOP = yes;
-> +
-> +      PREEMPT = lib.mkOverride 60 yes;
-> +      PREEMPT_VOLUNTARY = lib.mkForce no;
-> +      PREEMPT_NONE = lib.mkForce no;
-> +
-> +      HZ = freeform "833";
-
-We brought explain with comment right in the code.
+Successfully created backport PR for `release-22.11`:
+- #221610
