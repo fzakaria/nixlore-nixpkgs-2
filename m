@@ -1,33 +1,47 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] rPackages.purrr: patch configure shebang
-Date: Fri, 17 Mar 2023 10:04:30 +0000
-Message-ID: <221625.patch.a10887cb3fd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] doas: refactor config generation
+Date: Fri, 17 Mar 2023 10:04:31 +0000
+Message-ID: <221625.patch.11b2493f91d6@nixpkgs.nixlore.dev>
 In-Reply-To: <221625@nixpkgs.nixlore.dev>
 References: <221625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221625/commits/a10887cb3fd7087c006b91197b6eb2b8730eebeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221625/commits/11b2493f91d6ecb4778c4927fc97321e439e3a88
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+According to Ted Unangst, since doas evaluates rules in a last
+matched manner, it is prudent to have the "permit root to do everything
+without a password at the end of the file.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 7c67bbd2f2c6..0966c96cbde1 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -970,6 +970,10 @@ let
-       preConfigure = "patchShebangs configure";
-     });
+Source: https://flak.tedunangst.com/post/doas-mastery
+---
+ nixos/modules/security/doas.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/security/doas.nix b/nixos/modules/security/doas.nix
+index 4d15ed9a8025..7f7d5e813635 100644
+--- a/nixos/modules/security/doas.nix
++++ b/nixos/modules/security/doas.nix
+@@ -266,15 +266,15 @@ in
+             # completely replace the contents of this file, use
+             # `environment.etc."doas.conf"`.
  
-+    purrr = old.purrr.overrideAttrs (attrs: {
-+      patchPhase = "patchShebangs configure";
-+    });
+-            # "root" is allowed to do anything.
+-            permit nopass keepenv root
+-
+             # extraRules
+             ${concatStringsSep "\n" (lists.flatten (map mkRule cfg.extraRules))}
+ 
+             # extraConfig
+             ${cfg.extraConfig}
+-          '';
 +
-     RcppArmadillo = old.RcppArmadillo.overrideAttrs (attrs: {
-       patchPhase = "patchShebangs configure";
-     });
++            # "root" is allowed to do anything.
++            permit nopass keepenv root
++         '';
+           preferLocalBuild = true;
+         }
+         # Make sure that the doas.conf file is syntactically valid.
