@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zfec: Avoid using deprecated test runner
-Date: Fri, 17 Mar 2023 17:07:55 +0000
-Message-ID: <221686.merged.1679072875@nixpkgs.nixlore.dev>
-In-Reply-To: <221686@nixpkgs.nixlore.dev>
-References: <221686@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_babashka:_1.1.173_=E2=86=92_1.2.174?=
+Date: Fri, 17 Mar 2023 17:09:08 +0000
+Message-ID: <221695.c1474147197@nixpkgs.nixlore.dev>
+In-Reply-To: <221695@nixpkgs.nixlore.dev>
+References: <221695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221686
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221695#issuecomment-1474147197
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5feb5054bb08ba779bd2560a44cf7d18ddf37fea.
+CC @ericdallo.
