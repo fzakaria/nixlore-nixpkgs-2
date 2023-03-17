@@ -1,48 +1,39 @@
-From: "yrichardcrak" <yrichardcrak@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: ssm-agent
-Date: Fri, 17 Mar 2023 19:50:07 +0000
-Message-ID: <221717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.qt5platform-plugins: 5.6.3 -> 5.6.5
+Date: Fri, 17 Mar 2023 19:59:55 +0000
+Message-ID: <221675.c1474348296@nixpkgs.nixlore.dev>
+In-Reply-To: <221675@nixpkgs.nixlore.dev>
+References: <221675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221717
-X-GitHub-Login: yrichardcrak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221675#issuecomment-1474348296
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Result of `nixpkgs-review pr 221675` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Steps to reproduce the behavior:
-1. Fresh EC2 instance with NixOS AMI. Tried 22.11 and 21.11, both give same results
-2. notice the last build line has a 20 minute timeout, so left it running 20+ minutes to no avail...
+  3 packages failed to build:
 
-### Build log
-```
-Agent Version: 3.0.755.0cp -p /build/go/src/github.com/aws/amazon-ssm-agent/VERSION /build/go/src/github.com/aws/amazon-ssm-agent/bin/
-SSM Agent release build
-rm -rf /build/go/src/github.com/aws/amazon-ssm-agent/vendor/pkg
-go test -gcflags "-N -l" -timeout 20m -tags=integration github.com/aws/amazon-ssm-agent/agent/...
+- deepin.dde-calendar
+- deepin.deepin-terminal
+- deepin.dpa-ext-gnomekeyring
 
-```
-### Additional context
+  15 packages built:
 
-doesn't seem to build. Can't ctrl+c out of the build. Instance seems to lose internet connection during the build process because can no longer SSH back into the instance
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[root@ip-*-*-*-*:~]# nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.19, NixOS, 23.05 (Stoat), 23.05pre464932.bf209075b75`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/221717
+- deepin.dde-device-formatter
+- deepin.dde-polkit-agent
+- deepin.deepin-album
+- deepin.deepin-calculator
+- deepin.deepin-camera
+- deepin.deepin-compressor
+- deepin.deepin-draw
+- deepin.deepin-editor
+- deepin.deepin-image-viewer
+- deepin.deepin-movie-reborn
+- deepin.deepin-music
+- deepin.deepin-reader
+- deepin.deepin-voice-note
+- deepin.qt5integration
+- deepin.qt5platform-plugins
