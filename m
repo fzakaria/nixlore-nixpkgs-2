@@ -1,87 +1,38 @@
-From: "cx405" <cx405@users.noreply.github.com>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xdg-user-dirs is currently broken (Freedesktop, NixOS desktop)
-Date: Fri, 17 Mar 2023 05:54:20 +0000
-Message-ID: <221604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] micropad: 4.2.0 -> 4.2.1
+Date: Fri, 17 Mar 2023 06:11:25 +0000
+Message-ID: <221605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221604
-X-GitHub-Login: cx405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221605
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reason: `xdg-user-dirs-update` is not called upon first login of the user.
+###### Description of changes
 
----- Background, logs and outdated stuff
-Functionality ("a way to customize the xdg-user-dirs") introduced in #33282 is currently broken.
+###### Things done
 
-In configuration.nix, this block is not executed and directories are not made.
-```
-environment.etc."xdg/user-dirs.defaults".text = ''
- DESKTOP=system/desktop
- DOWNLOAD=downloads
- TEMPLATES=system/templates
- PUBLICSHARE=system/public
- DOCUMENTS=documents
- MUSIC=media/music
- PICTURES=media/photos
- VIDEOS=media/video
-'';
-```
-gives a 22.11 system with an env like this:
-```
-> env|grep -i xdg_config
-XDG_CONFIG_DIRS=/nix/store/vvyh020yzcxg0dsdqbvarn4d0s7v7rh2-kio-5.100.0/etc/xdg:/nix/store/hawwx7wnmzmdy3m2m44z94j20nkmi8f1-kservice-5.100.0-bin/etc/xdg:/nix/store/yx5kn3pirxa8033plq518ms0nhhn6aj2-kxmlgui-5.100.0-bin/etc/xdg:/nix/store/8wzm110kbnapg3ljk56hfb53cqhrkjc2-plasma-workspace-5.26.4.1/etc/xdg:/nix/store/rgr8aynzyyzv8a67wxld1dcbgp0m8gc7-kdelibs4support-5.100.0/etc/xdg:/nix/store/n7fjqy7pnvfpnr20w9780kybclg5c10n-baloo-5.100.0/etc/xdg:/home/user/.config/kdedefaults:/etc/xdg:/home/user/.nix-profile/etc/xdg:/etc/profiles/per-user/user/etc/xdg:/nix/var/nix/profiles/default/etc/xdg:/run/current-system/sw/etc/xdg
-```
-^ notice above .. /home/user/.config/kdedefaults: **/etc/xdg** :/home/user/.nix-profile/etc/xdg: .. **:/run/current-system/sw/etc/xdg**
-
-The only file in **/etc/xdg** is **user-dirs.defaults** containing changes matching configuration.nix:
-```
-> cat /etc/xdg/user-dirs.defaults 
-DESKTOP=system/desktop
-DOWNLOAD=downloads
-TEMPLATES=system/templates
-PUBLICSHARE=system/public
-DOCUMENTS=documents
-MUSIC=media/music
-PICTURES=media/photos
-VIDEOS=media/video
-```
-However, two stock files in **/run/current-system/sw/etc/xdg/** always override it:
-```
-> ls /run/current-system/sw/etc/xdg/user*
-/run/current-system/sw/etc/xdg/user-dirs.conf
-/run/current-system/sw/etc/xdg/user-dirs.defaults
-```
-```
-> cat /run/current-system/sw/etc/xdg/user-dirs.conf 
-# This controls the behaviour of xdg-user-dirs-update which is run on user login
-# You can also have per-user config in ~/.config/user-dirs.conf, or specify
-# the XDG_CONFIG_HOME and/or XDG_CONFIG_DIRS to override this
-#
-
-enabled=True
-<. . . snip . . .>
-```
-```
-> cat /run/current-system/sw/etc/xdg/user-dirs.defaults 
-# Default settings for user directories
-#
-# The values are relative pathnames from the home directory and
-# will be translated on a per-path-element basis into the users locale
-DESKTOP=Desktop
-DOWNLOAD=Downloads
-TEMPLATES=Templates
-PUBLICSHARE=Public
-DOCUMENTS=Documents
-MUSIC=Music
-PICTURES=Pictures
-VIDEOS=Videos
-# Another alternative is:
-#MUSIC=Documents/Music
-#PICTURES=Documents/Pictures
-#VIDEOS=Documents/Videos
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/221604
+GitHub: https://github.com/NixOS/nixpkgs/pull/221605
+base-commit: 9edf96f03e3cf1f36da70c1666bf3bbf9d31931a
