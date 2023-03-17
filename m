@@ -1,138 +1,144 @@
 From: "Rhys Davies" <rhys@memes.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] microsoft-identity-broker: init at 1.6.1
-Date: Fri, 17 Mar 2023 10:19:26 +0000
-Message-ID: <221628.patch.b17ed55e4de4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] intune-portal: init at 1.2312.35-jammy
+Date: Fri, 17 Mar 2023 10:19:27 +0000
+Message-ID: <221628.patch.3f81c313c613@nixpkgs.nixlore.dev>
 In-Reply-To: <221628@nixpkgs.nixlore.dev>
 References: <221628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221628/commits/b17ed55e4de401c496618ffa0fa3e7418c3f1351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221628/commits/3f81c313c613ef23452445653f420b1148167fa6
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mi/microsoft-identity-broker/package.nix  | 103 ++++++++++++++++++
- .../mi/microsoft-identity-broker/update.sh    |  26 +++++
- 2 files changed, 129 insertions(+)
- create mode 100644 pkgs/by-name/mi/microsoft-identity-broker/package.nix
- create mode 100755 pkgs/by-name/mi/microsoft-identity-broker/update.sh
+ pkgs/by-name/in/intune-portal/package.nix | 109 ++++++++++++++++++++++
+ pkgs/by-name/in/intune-portal/update.sh   |  26 ++++++
+ 2 files changed, 135 insertions(+)
+ create mode 100644 pkgs/by-name/in/intune-portal/package.nix
+ create mode 100755 pkgs/by-name/in/intune-portal/update.sh
 
-diff --git a/pkgs/by-name/mi/microsoft-identity-broker/package.nix b/pkgs/by-name/mi/microsoft-identity-broker/package.nix
+diff --git a/pkgs/by-name/in/intune-portal/package.nix b/pkgs/by-name/in/intune-portal/package.nix
 new file mode 100644
-index 000000000000..3c4b54db4702
+index 000000000000..66c5a4372d70
 --- /dev/null
-+++ b/pkgs/by-name/mi/microsoft-identity-broker/package.nix
-@@ -0,0 +1,103 @@
++++ b/pkgs/by-name/in/intune-portal/package.nix
+@@ -0,0 +1,109 @@
 +{ stdenv
 +, lib
 +, fetchurl
 +, dpkg
-+, openjdk11
-+, jnr-posix
-+, makeWrapper
-+, openjfx17
-+, zip
-+, nixosTests
-+, bash
++, libuuid
++, xorg
++, curlMinimal
++, openssl
++, libsecret
++, webkitgtk
++, libsoup
++, gtk3
++, atk
++, pango
++, glib
++, sqlite
++, zlib
++, systemd
++, msalsdk-dbusclient
++, pam
++, dbus
 +}:
 +stdenv.mkDerivation rec {
-+  pname = "microsoft-identity-broker";
-+  version = "1.6.1";
++  pname = "intune-portal";
++  version = "1.2312.35-jammy";
 +
 +  src = fetchurl {
-+    url = "https://packages.microsoft.com/ubuntu/22.04/prod/pool/main/m/${pname}/${pname}_${version}_amd64.deb";
-+    hash = "sha256-DYXGqMBUGKw4xsWpD973t5ZccBTh0LmVfLMX1T5DNms=";
++    url = "https://packages.microsoft.com/ubuntu/22.04/prod/pool/main/i/${pname}/${pname}_${version}_amd64.deb";
++    hash = "sha256-mgcnqj/+4ffMf4PhMW4ovCotLilyudGOpn0qqXZCmzc=";
 +  };
 +
-+  nativeBuildInputs = [ dpkg makeWrapper openjdk11 zip ];
++  nativeBuildInputs = [ dpkg ];
 +
-+  buildPhase = ''
-+    runHook preBuild
++  buildPhase =
++    let
++      libPath = {
++        intune = lib.makeLibraryPath [
++          stdenv.cc.cc.lib
++          libuuid
++          xorg.libX11
++          curlMinimal
++          openssl
++          libsecret
++          webkitgtk
++          libsoup
++          gtk3
++          atk
++          glib
++          pango
++          sqlite
++          zlib
++          systemd
++          msalsdk-dbusclient
++          dbus
++        ];
++        pam = lib.makeLibraryPath [ pam ];
++      };
++    in
++    ''
++      runHook preBuild
 +
-+    rm opt/microsoft/identity-broker/lib/jnr-posix-3.1.4.jar
-+    jar -uf opt/microsoft/identity-broker/lib/javafx-graphics-15-linux.jar -C ${openjfx17}/modules_libs/javafx.graphics/ libglass.so
-+    jar -uf opt/microsoft/identity-broker/lib/javafx-graphics-15-linux.jar -C ${openjfx17}/modules_libs/javafx.graphics/ libglassgtk3.so
-+    jar -uf opt/microsoft/identity-broker/lib/javafx-graphics-15-linux.jar -C ${openjfx17}/modules_libs/javafx.graphics/ libprism_es2.so
-+    zip -d opt/microsoft/identity-broker/lib/javafx-media-15-linux.jar libavplugin-54.so
-+    zip -d opt/microsoft/identity-broker/lib/javafx-media-15-linux.jar libavplugin-56.so
-+    zip -d opt/microsoft/identity-broker/lib/javafx-media-15-linux.jar libavplugin-57.so
-+    zip -d opt/microsoft/identity-broker/lib/javafx-media-15-linux.jar libavplugin-ffmpeg-56.so
-+    zip -d opt/microsoft/identity-broker/lib/javafx-media-15-linux.jar libavplugin-ffmpeg-57.so
-+    zip -d opt/microsoft/identity-broker/lib/javafx-media-15-linux.jar libavplugin-ffmpeg-58.so
-+    jar -uf opt/microsoft/identity-broker/lib/javafx-media-15-linux.jar -C ${openjfx17}/modules_libs/javafx.media/ libavplugin.so
-+    jar -uf opt/microsoft/identity-broker/lib/javafx-media-15-linux.jar -C ${openjfx17}/modules_libs/javafx.media/ libfxplugins.so
-+    jar -uf opt/microsoft/identity-broker/lib/javafx-media-15-linux.jar -C ${openjfx17}/modules_libs/javafx.media/ libgstreamer-lite.so
-+    jar -uf opt/microsoft/identity-broker/lib/javafx-media-15-linux.jar -C ${openjfx17}/modules_libs/javafx.media/ libjfxmedia.so
++      patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) --set-rpath ${libPath.intune} opt/microsoft/intune/bin/intune-portal
++      patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) --set-rpath ${libPath.intune} opt/microsoft/intune/bin/intune-agent
++      patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) --set-rpath ${libPath.intune} opt/microsoft/intune/bin/intune-daemon
++      patchelf --set-rpath ${libPath.pam} ./usr/lib/x86_64-linux-gnu/security/pam_intune.so
 +
-+    runHook postBuild
-+  '';
++      runHook postBuild
++    '';
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    mkdir -p $out/lib/microsoft-identity-broker
-+    cp -a opt/microsoft/identity-broker/lib/* $out/lib/microsoft-identity-broker
-+    cp -a usr/* $out
-+    for jar in $out/lib/microsoft-identity-broker/*.jar; do
-+      classpath="$classpath:$jar"
-+    done
-+    classpath="$classpath:${jnr-posix}/share/java/jnr-posix-${jnr-posix.version}.jar"
 +    mkdir -p $out/bin
-+    makeWrapper ${openjdk11}/bin/java $out/bin/microsoft-identity-broker \
-+      --add-flags "-classpath $classpath com.microsoft.identity.broker.service.IdentityBrokerService" \
-+      --add-flags "-verbose"
-+    makeWrapper ${openjdk11}/bin/java $out/bin/microsoft-identity-device-broker \
-+      --add-flags "-verbose" \
-+      --add-flags "-classpath $classpath" \
-+      --add-flags "com.microsoft.identity.broker.service.DeviceBrokerService" \
-+      --add-flags "save"
++    cp -a opt/microsoft/intune/bin/* $out/bin/
++    cp -a usr/share $out
++    cp -a lib $out
++    mkdir -p $out/lib/security
++    cp -a ./usr/lib/x86_64-linux-gnu/security/pam_intune.so $out/lib/security/
++    cp -a usr/lib/tmpfiles.d $out/lib
++
++    substituteInPlace $out/share/applications/intune-portal.desktop \
++      --replace /opt/microsoft/intune/bin/intune-portal $out/bin/intune-portal
++
++    substituteInPlace $out/lib/systemd/user/intune-agent.service \
++      --replace \
++        ExecStart=/opt/microsoft/intune/bin/intune-agent \
++        ExecStart=$out/bin/intune-agent
++
++    substituteInPlace $out/lib/systemd/system/intune-daemon.service \
++      --replace \
++        ExecStart=/opt/microsoft/intune/bin/intune-daemon \
++        ExecStart=$out/bin/intune-daemon
 +
 +    runHook postInstall
 +  '';
 +
-+  postInstall = ''
-+    substituteInPlace \
-+      $out/lib/systemd/user/microsoft-identity-broker.service \
-+      $out/lib/systemd/system/microsoft-identity-device-broker.service \
-+      $out/share/dbus-1/system-services/com.microsoft.identity.devicebroker1.service \
-+      $out/share/dbus-1/services/com.microsoft.identity.broker1.service \
-+      --replace \
-+        ExecStartPre=sh \
-+        ExecStartPre=${bash}/bin/sh \
-+      --replace \
-+        ExecStartPre=!sh \
-+        ExecStartPre=!${bash}/bin/sh \
-+      --replace \
-+        /opt/microsoft/identity-broker/bin/microsoft-identity-broker \
-+        $out/bin/microsoft-identity-broker \
-+      --replace \
-+        /opt/microsoft/identity-broker/bin/microsoft-identity-device-broker \
-+        $out/bin/microsoft-identity-device-broker \
-+      --replace \
-+        /usr/lib/jvm/java-11-openjdk-amd64 \
-+        ${openjdk11}/bin/java
-+  '';
++  # Without this network requests fail
++  dontPatchELF = true;
 +
-+  passthru = {
-+    updateScript = ./update.sh;
-+  };
++  passthru.updateScript = ./update.sh;
 +
 +  meta = with lib; {
-+    description = "Microsoft Authentication Broker for Linux";
++    description = "Microsoft Intune Portal allows you to securely access corporate apps, data, and resources";
 +    homepage = "https://www.microsoft.com/";
 +    license = licenses.unfree;
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
 +    platforms = [ "x86_64-linux" ];
 +    maintainers = with lib.maintainers; [ rhysmdnz ];
 +  };
 +}
-diff --git a/pkgs/by-name/mi/microsoft-identity-broker/update.sh b/pkgs/by-name/mi/microsoft-identity-broker/update.sh
+diff --git a/pkgs/by-name/in/intune-portal/update.sh b/pkgs/by-name/in/intune-portal/update.sh
 new file mode 100755
-index 000000000000..f91583a761df
+index 000000000000..4908bcf43794
 --- /dev/null
-+++ b/pkgs/by-name/mi/microsoft-identity-broker/update.sh
++++ b/pkgs/by-name/in/intune-portal/update.sh
 @@ -0,0 +1,26 @@
 +#! /usr/bin/env nix-shell
 +#! nix-shell -i bash -p curl gzip dpkg common-updater-scripts
@@ -149,7 +155,7 @@ index 000000000000..f91583a761df
 +        Version="${BASH_REMATCH[1]}"
 +    fi
 +
-+    if ! [[ "$line" ]] && [[ "${Package}" == "microsoft-identity-broker" ]]; then
++    if ! [[ "$line" ]] && [[ "${Package}" == "intune-portal" ]]; then
 +        if ( dpkg --compare-versions ${Version} gt ${latest_version} ); then
 +            latest_version="${Version}"
 +
@@ -159,4 +165,4 @@ index 000000000000..f91583a761df
 +        Package=""
 +        Version=""
 +    fi
-+done | tail -n 1 | (read version; update-source-version microsoft-identity-broker $version)
++done | tail -n 1 | (read version; update-source-version intune-portal $version)
