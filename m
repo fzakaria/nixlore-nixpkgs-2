@@ -1,22 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.azure-keyvault-certificates: 4.6.0 -> 4.7.0
-Date: Fri, 17 Mar 2023 16:31:24 +0000
-Message-ID: <221653.c1474098251@nixpkgs.nixlore.dev>
-In-Reply-To: <221653@nixpkgs.nixlore.dev>
-References: <221653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: wrap `cpp` for cross just like to native
+Date: Fri, 17 Mar 2023 16:33:37 +0000
+Message-ID: <221677.c1474101014@nixpkgs.nixlore.dev>
+In-Reply-To: <221677@nixpkgs.nixlore.dev>
+References: <221677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221653#issuecomment-1474098251
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221677#issuecomment-1474101014
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 221653` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.azure-keyvault
-- python310Packages.azure-keyvault-certificates
-- python311Packages.azure-keyvault
-- python311Packages.azure-keyvault-certificates
+Yeah, that should be easy. I'll try to amend this PR to make it a no-op for native.
