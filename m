@@ -1,24 +1,19 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vaapi failure for amdgpu
-Date: Fri, 17 Mar 2023 13:06:25 +0000
-Message-ID: <221535.c1473815585@nixpkgs.nixlore.dev>
-In-Reply-To: <221535@nixpkgs.nixlore.dev>
-References: <221535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] thunderbird-unwrapped: 102.8.0 -> 102.9.0
+Date: Fri, 17 Mar 2023 13:10:46 +0000
+Message-ID: <221504.c1473822487@nixpkgs.nixlore.dev>
+In-Reply-To: <221504@nixpkgs.nixlore.dev>
+References: <221504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221535#issuecomment-1473815585
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221504#issuecomment-1473822487
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use this:
+Result of `nixpkgs-review pr 221504` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-  environment.variables = {
-    # VAAPI and VDPAU config for accelerated video.
-    # See https://wiki.archlinux.org/index.php/Hardware_video_acceleration
-    "VDPAU_DRIVER" = "radeonsi";
-    "LIBVA_DRIVER_NAME" = "radeonsi";
-  };
-```
+  1 package built:
+
+- thunderbird-unwrapped (thunderbirdPackages.thunderbird ,thunderbirdPackages.thunderbird-102)
