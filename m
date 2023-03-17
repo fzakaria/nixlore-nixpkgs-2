@@ -1,17 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maintainers/scripts/instantiate-constitutents.sh: init
-Date: Fri, 17 Mar 2023 13:02:51 +0000
-Message-ID: <221540.c1473811222@nixpkgs.nixlore.dev>
-In-Reply-To: <221540@nixpkgs.nixlore.dev>
-References: <221540@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_zfs-2.1.10-unstable-2023-03-02_?= =?utf-8?q?=E2=86=92_zfs-2.1.10-unstable-2023-03-15?=
+Date: Fri, 17 Mar 2023 13:05:43 +0000
+Message-ID: <221478.r1345908864@nixpkgs.nixlore.dev>
+In-Reply-To: <221478@nixpkgs.nixlore.dev>
+References: <221478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221540#issuecomment-1473811222
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221478#pullrequestreview-1345908864
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't this basically @Mic92's `nix-eval-jobs`?
+Approved.
 
-https://github.com/nix-community/nix-eval-jobs
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
