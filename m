@@ -1,29 +1,25 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kube3d: 5.4.4 -> 5.4.8
-Date: Fri, 17 Mar 2023 11:48:33 +0000
-Message-ID: <219825.rc1140132503@nixpkgs.nixlore.dev>
-In-Reply-To: <219825.rc1126331197@nixpkgs.nixlore.dev>
-References: <219825@nixpkgs.nixlore.dev> <219825.rc1126331197@nixpkgs.nixlore.dev>
+Date: Fri, 17 Mar 2023 11:53:11 +0000
+Message-ID: <219825.rc1140137024@nixpkgs.nixlore.dev>
+In-Reply-To: <219825.rc1140098946@nixpkgs.nixlore.dev>
+References: <219825@nixpkgs.nixlore.dev> <219825.rc1140098946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219825#discussion_r1140132503
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219825#discussion_r1140137024
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
-> @@ -15,15 +15,20 @@ let
-> [...]
->      owner = "k3d-io";
->      repo = "k3d";
->      rev = "v${version}";
-> -    sha256 = "sha256-3J25Aj/otKDCWJ+YqAsoJogU2vckZMy7fsS8XR2EMgE=";
-> +    sha256 = "sha256-AweoDdw1ZktRofQZgBfzsvwuA8lVS8SDbctk5HrUAyg=";
->    };
-> -  vendorSha256 = null;
-> +  # the committed vendor dir is out of sync
+> @@ -2,7 +2,7 @@
+>  , buildGoModule
+>  , fetchFromGitHub
+>  , installShellFiles
+> -, k3sVersion ? null
+> +, k3sVersion ? "1.25.6-k3s1"
 
-Saw your issue upstream. Why not make it a PR to upstream (as you seem to know the solution)?
-If you propose a PR, fetchpatch is a possible. On upgrades, patches are usually removed. (Likely won't be forgotten.)
-I have no preference of which path you take. I just want to resolve this issue to proceed.
+erm, yeah I guess we could use that but there's no guarantee that k3d version X from 2023-03-17 works with new version of k3s version Y from 2023-04-20 for example
+
+It also might give the false impression that k3d is using the k3s from nixpkgs when it's actually fetching a remote container image
