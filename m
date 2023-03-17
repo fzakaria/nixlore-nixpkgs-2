@@ -1,94 +1,38 @@
-From: "rewine" <lhongxu@outlook.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deepin.deepin-shortcut-viewer: init at 5.0.7
-Date: Fri, 17 Mar 2023 09:51:34 +0000
-Message-ID: <221621.patch.12a7c7e68b33@nixpkgs.nixlore.dev>
-In-Reply-To: <221621@nixpkgs.nixlore.dev>
-References: <221621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] b4: 0.12.1 -> 0.12.2
+Date: Fri, 17 Mar 2023 09:54:08 +0000
+Message-ID: <221622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221621/commits/12a7c7e68b335d2ad7c5514a7622e9aea224eeea
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221622
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../apps/deepin-shortcut-viewer/default.nix   | 56 +++++++++++++++++++
- pkgs/desktops/deepin/default.nix              |  1 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/desktops/deepin/apps/deepin-shortcut-viewer/default.nix
+###### Description of changes
 
-diff --git a/pkgs/desktops/deepin/apps/deepin-shortcut-viewer/default.nix b/pkgs/desktops/deepin/apps/deepin-shortcut-viewer/default.nix
-new file mode 100644
-index 000000000000..dcc8a2e41c8e
---- /dev/null
-+++ b/pkgs/desktops/deepin/apps/deepin-shortcut-viewer/default.nix
-@@ -0,0 +1,56 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, dtkwidget
-+, qt5integration
-+, qt5platform-plugins
-+, qmake
-+, qtbase
-+, qttools
-+, pkg-config
-+, wrapQtAppsHook
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "deepin-shortcut-viewer";
-+  version = "5.0.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "linuxdeepin";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-r/ZhA9yiPnJNTrBkVOvaTqfRvGO/NTod5tiQCquG5Gw=";
-+  };
-+
-+  nativeBuildInputs = [
-+    qmake
-+    qttools
-+    pkg-config
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+    dtkwidget
-+    qt5platform-plugins
-+  ];
-+
-+  qmakeFlags = [
-+    "VERSION=${version}"
-+    "PREFIX=${placeholder "out"}"
-+  ];
-+
-+  # qt5integration must be placed before qtsvg in QT_PLUGIN_PATH
-+  qtWrapperArgs = [
-+    "--prefix QT_PLUGIN_PATH : ${qt5integration}/${qtbase.qtPluginPrefix}"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Deepin Shortcut Viewer";
-+    homepage = "https://github.com/linuxdeepin/deepin-shortcut-viewer";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = teams.deepin.members;
-+  };
-+}
-+
-diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index f9bbf7df5eb7..96c3d08b65dc 100644
---- a/pkgs/desktops/deepin/default.nix
-+++ b/pkgs/desktops/deepin/default.nix
-@@ -45,6 +45,7 @@ let
-     deepin-movie-reborn = callPackage ./apps/deepin-movie-reborn { };
-     deepin-music = callPackage ./apps/deepin-music { };
-     deepin-picker = callPackage ./apps/deepin-picker { };
-+    deepin-shortcut-viewer = callPackage ./apps/deepin-shortcut-viewer { };
-     deepin-terminal = callPackage ./apps/deepin-terminal { };
-     deepin-reader = callPackage ./apps/deepin-reader { };
-     deepin-voice-note = callPackage ./apps/deepin-voice-note { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221622
+base-commit: f4a4deed1080fcbde5b2e849b31b75bed845c36d
