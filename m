@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.scikit-hep-testdata: 0.4.25 -> 0.4.28
-Date: Fri, 17 Mar 2023 06:19:22 +0000
-Message-ID: <209775.closed.1679033962@nixpkgs.nixlore.dev>
-In-Reply-To: <209775@nixpkgs.nixlore.dev>
-References: <209775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
+Date: Fri, 17 Mar 2023 14:19:50 +0000
+Message-ID: <209870.rc1140299181@nixpkgs.nixlore.dev>
+In-Reply-To: <209870@nixpkgs.nixlore.dev>
+References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209775
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#discussion_r1140299181
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
+
+changes to this file can be dropped
