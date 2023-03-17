@@ -1,58 +1,41 @@
-From: "software-artificer" <software-artificer@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: modules/config/resolvconf.nix: unconditionally installing openresolv
-Date: Fri, 17 Mar 2023 12:17:59 +0000
-Message-ID: <221641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/roundcube: add tmp directory
+Date: Fri, 17 Mar 2023 12:18:28 +0000
+Message-ID: <221642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221641
-X-GitHub-Login: software-artificer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221642
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Changes introduced in #166308 forcing `openresolv` package (or whatever the `networking.resolvconf.package` option is set to) installation even if the `networking.resolvconf.enable` set to `false`. This is because the `config/resolvconf.nix` module is unconditionally adding the package to the `environment.systemPackages`: https://github.com/NixOS/nixpkgs/blob/bdcedf61a096b34d33a014dccb998fdc9b8f5a22/nixos/modules/config/resolvconf.nix#L136
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Set both `networking.resolvconf.enable` and `services.resolved.enable` to `false` in order to avoid enabling the `resolvconf` service or systemd overriding the package with `systemd-resolved`.
-2. Run `nixos-rebuild switch`
-3. Check installed packages, for example using the `nix-store --query --requisites /run/current-system` command.
-
-### Actual behavior
-An `openresolv` package is installed into the system:
-```console
-[root@nixos:~]# nix-store --query --requisites /run/current-system | grep openresolv
-/nix/store/cqis3kbabbifdg231ckc95m4mgygq3gs-openresolv-3.12.0
-
-[root@nixos:~]# nix-store --query --referrers /nix/store/cqis3kbabbifdg231ckc95m4mgygq3gs-openresolv-3.12.0
-/nix/store/cqis3kbabbifdg231ckc95m4mgygq3gs-openresolv-3.12.0
-/nix/store/im82y09rfpfpp7vvah2hg93hr89yq1cv-system-path
+###### Description of changes
+Fix this error:
 ```
-
-### Expected behavior
-An `openresolv` package should not be installed into the system.
-
-### Additional context
-I am on a quest to build a minimal NixOS system for usage in LXC containers and trying to trim things down to the minimum, without having to resort to forking, overriding, patching and maintaining individual modules. I am happy to open up a PR to move the package assignment to the `mkIf` block: https://github.com/NixOS/nixpkgs/blob/9b0777ffb3ab046e329af80a177d663387bf8f0f/nixos/modules/config/resolvconf.nix#L139 but would like to check if anyone has any objections or reasons why I shouldn't be doing so.
-
-### Notify maintainers
-👋🏻 @ncfavier @pennae @alyssais @flokli appreciate any insights 🙇🏻‍♂️ 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[root@nixos:~]# nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.85-1-pve, NixOS, 23.05 (Stoat), 23.05pre463258.7067edc68c0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
+roundcube[95440]: <...> PHP Error: Detected 'temp_dir' change. Access to '/nix/store/...-roundcube-1.6.1/temp' restricted by filesystem permissions or open_basedir in /nix/store/...-roundcube-1.6.1/plugins/filesystem_attachments/filesystem_attachments.php on line 234 (POST /?_task=mail&_unlock=loading...)
 ```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/221641
+GitHub: https://github.com/NixOS/nixpkgs/pull/221642
+base-commit: 518d5f094122e73f001204c57b37c9e4d27fd34f
