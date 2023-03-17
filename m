@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mpasternacki" <mpasternacki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.schema-salad: 8.4.20230127112827 -> 8.4.20230128170514
-Date: Fri, 17 Mar 2023 06:16:28 +0000
-Message-ID: <213849.closed.1679033788@nixpkgs.nixlore.dev>
-In-Reply-To: <213849@nixpkgs.nixlore.dev>
-References: <213849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.it87: unstable-2022-02-26 -> unstable-2023-01-28, refactor
+Date: Fri, 17 Mar 2023 18:06:40 +0000
+Message-ID: <213773.c1474219463@nixpkgs.nixlore.dev>
+In-Reply-To: <213773@nixpkgs.nixlore.dev>
+References: <213773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213849
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213773#issuecomment-1474219463
+X-GitHub-Login: mpasternacki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is there anything in particular this PR needs before it can be merged?
