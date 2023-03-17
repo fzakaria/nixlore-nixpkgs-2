@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyrsa: use OpenSSL 1.1.x instead of 3.x
-Date: Fri, 17 Mar 2023 10:19:23 +0000
-Message-ID: <221333.merged.1679048363@nixpkgs.nixlore.dev>
-In-Reply-To: <221333@nixpkgs.nixlore.dev>
-References: <221333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: apply patch to fix youtube DASH streams
+Date: Fri, 17 Mar 2023 10:20:21 +0000
+Message-ID: <221071.merged.1679048421@nixpkgs.nixlore.dev>
+In-Reply-To: <221071@nixpkgs.nixlore.dev>
+References: <221071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221333
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221071
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 2766f77c32e171a04d59b636a91083bae862274e.
+Merged into master as bd6ab425fb0795526eac3f3c11feeffc1b0d5837.
