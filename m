@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wine-nine-standalone: init at 0.9
-Date: Fri, 17 Mar 2023 12:38:43 +0000
-Message-ID: <220853.rc1140183376@nixpkgs.nixlore.dev>
-In-Reply-To: <220853@nixpkgs.nixlore.dev>
-References: <220853@nixpkgs.nixlore.dev>
+Date: Fri, 17 Mar 2023 12:47:32 +0000
+Message-ID: <220853.rc1140193707@nixpkgs.nixlore.dev>
+In-Reply-To: <220853.rc1140183376@nixpkgs.nixlore.dev>
+References: <220853@nixpkgs.nixlore.dev> <220853.rc1140183376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220853#discussion_r1140183376
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220853#discussion_r1140193707
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/${src.owner}/${pname}";
 > +    changelog = "${homepage}/releases";
 
-Please use clickable links
+Thanks for the review, fixed both points.
