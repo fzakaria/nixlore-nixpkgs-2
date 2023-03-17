@@ -1,168 +1,185 @@
 From: "Rhys Davies" <rhys@memes.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] intune-portal: init at 1.2312.35-jammy
-Date: Fri, 17 Mar 2023 10:19:27 +0000
-Message-ID: <221628.patch.3f81c313c613@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/intune: init
+Date: Fri, 17 Mar 2023 10:19:28 +0000
+Message-ID: <221628.patch.295a32a6b18d@nixpkgs.nixlore.dev>
 In-Reply-To: <221628@nixpkgs.nixlore.dev>
 References: <221628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221628/commits/3f81c313c613ef23452445653f420b1148167fa6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221628/commits/295a32a6b18d70266fe504927892ee50d596e6de
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/in/intune-portal/package.nix | 109 ++++++++++++++++++++++
- pkgs/by-name/in/intune-portal/update.sh   |  26 ++++++
- 2 files changed, 135 insertions(+)
- create mode 100644 pkgs/by-name/in/intune-portal/package.nix
- create mode 100755 pkgs/by-name/in/intune-portal/update.sh
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/services/security/intune.nix    | 32 +++++++++++
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/intune.nix                        | 56 +++++++++++++++++++
+ pkgs/by-name/in/intune-portal/package.nix     |  6 +-
+ .../mi/microsoft-identity-broker/package.nix  |  1 +
+ 6 files changed, 96 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/services/security/intune.nix
+ create mode 100644 nixos/tests/intune.nix
 
-diff --git a/pkgs/by-name/in/intune-portal/package.nix b/pkgs/by-name/in/intune-portal/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 0eb88e7874f6..8edd112335f9 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1201,6 +1201,7 @@
+   ./services/security/hologram-agent.nix
+   ./services/security/hologram-server.nix
+   ./services/security/infnoise.nix
++  ./services/security/intune.nix
+   ./services/security/jitterentropy-rngd.nix
+   ./services/security/kanidm.nix
+   ./services/security/munge.nix
+diff --git a/nixos/modules/services/security/intune.nix b/nixos/modules/services/security/intune.nix
 new file mode 100644
-index 000000000000..66c5a4372d70
+index 000000000000..93cecaca5f43
 --- /dev/null
-+++ b/pkgs/by-name/in/intune-portal/package.nix
-@@ -0,0 +1,109 @@
-+{ stdenv
++++ b/nixos/modules/services/security/intune.nix
+@@ -0,0 +1,32 @@
++{ config
++, pkgs
 +, lib
-+, fetchurl
-+, dpkg
-+, libuuid
-+, xorg
-+, curlMinimal
-+, openssl
-+, libsecret
-+, webkitgtk
-+, libsoup
-+, gtk3
-+, atk
-+, pango
-+, glib
-+, sqlite
-+, zlib
-+, systemd
-+, msalsdk-dbusclient
-+, pam
-+, dbus
++, ...
 +}:
-+stdenv.mkDerivation rec {
-+  pname = "intune-portal";
-+  version = "1.2312.35-jammy";
-+
-+  src = fetchurl {
-+    url = "https://packages.microsoft.com/ubuntu/22.04/prod/pool/main/i/${pname}/${pname}_${version}_amd64.deb";
-+    hash = "sha256-mgcnqj/+4ffMf4PhMW4ovCotLilyudGOpn0qqXZCmzc=";
++let
++  cfg = config.services.intune;
++in
++{
++  options.services.intune = {
++    enable = lib.mkEnableOption (lib.mdDoc "Microsoft Intune");
 +  };
 +
-+  nativeBuildInputs = [ dpkg ];
 +
-+  buildPhase =
-+    let
-+      libPath = {
-+        intune = lib.makeLibraryPath [
-+          stdenv.cc.cc.lib
-+          libuuid
-+          xorg.libX11
-+          curlMinimal
-+          openssl
-+          libsecret
-+          webkitgtk
-+          libsoup
-+          gtk3
-+          atk
-+          glib
-+          pango
-+          sqlite
-+          zlib
-+          systemd
-+          msalsdk-dbusclient
-+          dbus
-+        ];
-+        pam = lib.makeLibraryPath [ pam ];
-+      };
-+    in
-+    ''
-+      runHook preBuild
++  config = lib.mkIf cfg.enable {
++    users.users.microsoft-identity-broker = {
++      group = "microsoft-identity-broker";
++      isSystemUser = true;
++    };
 +
-+      patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) --set-rpath ${libPath.intune} opt/microsoft/intune/bin/intune-portal
-+      patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) --set-rpath ${libPath.intune} opt/microsoft/intune/bin/intune-agent
-+      patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) --set-rpath ${libPath.intune} opt/microsoft/intune/bin/intune-daemon
-+      patchelf --set-rpath ${libPath.pam} ./usr/lib/x86_64-linux-gnu/security/pam_intune.so
++    users.groups.microsoft-identity-broker = { };
++    environment.systemPackages = [ pkgs.microsoft-identity-broker pkgs.intune-portal ];
++    systemd.packages = [ pkgs.microsoft-identity-broker pkgs.intune-portal ];
 +
-+      runHook postBuild
-+    '';
++    systemd.tmpfiles.packages = [ pkgs.intune-portal ];
++    services.dbus.packages = [ pkgs.microsoft-identity-broker ];
++  };
 +
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    cp -a opt/microsoft/intune/bin/* $out/bin/
-+    cp -a usr/share $out
-+    cp -a lib $out
-+    mkdir -p $out/lib/security
-+    cp -a ./usr/lib/x86_64-linux-gnu/security/pam_intune.so $out/lib/security/
-+    cp -a usr/lib/tmpfiles.d $out/lib
-+
-+    substituteInPlace $out/share/applications/intune-portal.desktop \
-+      --replace /opt/microsoft/intune/bin/intune-portal $out/bin/intune-portal
-+
-+    substituteInPlace $out/lib/systemd/user/intune-agent.service \
-+      --replace \
-+        ExecStart=/opt/microsoft/intune/bin/intune-agent \
-+        ExecStart=$out/bin/intune-agent
-+
-+    substituteInPlace $out/lib/systemd/system/intune-daemon.service \
-+      --replace \
-+        ExecStart=/opt/microsoft/intune/bin/intune-daemon \
-+        ExecStart=$out/bin/intune-daemon
-+
-+    runHook postInstall
-+  '';
-+
-+  # Without this network requests fail
-+  dontPatchELF = true;
-+
-+  passthru.updateScript = ./update.sh;
-+
-+  meta = with lib; {
-+    description = "Microsoft Intune Portal allows you to securely access corporate apps, data, and resources";
-+    homepage = "https://www.microsoft.com/";
-+    license = licenses.unfree;
-+    platforms = [ "x86_64-linux" ];
++  meta = {
 +    maintainers = with lib.maintainers; [ rhysmdnz ];
 +  };
 +}
-diff --git a/pkgs/by-name/in/intune-portal/update.sh b/pkgs/by-name/in/intune-portal/update.sh
-new file mode 100755
-index 000000000000..4908bcf43794
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index fbb4573d8135..71d73de8451c 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -425,6 +425,7 @@ in {
+   inspircd = handleTest ./inspircd.nix {};
+   installer = handleTest ./installer.nix {};
+   installer-systemd-stage-1 = handleTest ./installer-systemd-stage-1.nix {};
++  intune = handleTest ./intune.nix {};
+   invoiceplane = handleTest ./invoiceplane.nix {};
+   iodine = handleTest ./iodine.nix {};
+   ipv6 = handleTest ./ipv6.nix {};
+diff --git a/nixos/tests/intune.nix b/nixos/tests/intune.nix
+new file mode 100644
+index 000000000000..41bf638d7661
 --- /dev/null
-+++ b/pkgs/by-name/in/intune-portal/update.sh
-@@ -0,0 +1,26 @@
-+#! /usr/bin/env nix-shell
-+#! nix-shell -i bash -p curl gzip dpkg common-updater-scripts
++++ b/nixos/tests/intune.nix
+@@ -0,0 +1,56 @@
++import ./make-test-python.nix ({ pkgs, ...} : {
++  name = "intune";
++  meta = {
++    maintainers = with pkgs.lib.maintainers; [ rhysmdnz ];
++  };
++  enableOCR = true;
 +
-+index_file=$(curl -sL https://packages.microsoft.com/ubuntu/22.04/prod/dists/jammy/main/binary-amd64/Packages.gz | gzip -dc)
++  nodes.machine =
++    { nodes, ... }:
++    let user = nodes.machine.users.users.alice;
++    in {
++      services.intune.enable=true;
++      services.gnome.gnome-keyring.enable = true;
++      imports = [ ./common/user-account.nix ./common/x11.nix ];
++      test-support.displayManager.auto.user = user.name;
++      environment = {
++        variables.DBUS_SESSION_BUS_ADDRESS = "unix:path=/run/user/${builtins.toString user.uid}/bus";
++      };
++    };
++  nodes.pam =
++    { nodes, ... }:
++    let user = nodes.machine.users.users.alice;
++    in {
++      services.intune.enable=true;
++      imports = [ ./common/user-account.nix ];
++    };
 +
-+latest_version="0"
++  testScript = ''
++    start_all()
 +
-+echo "$index_file" | while read -r line; do
-+    if [[ "$line" =~ ^Package:[[:space:]]*(.*) ]]; then
-+        Package="${BASH_REMATCH[1]}"
-+    fi
-+    if [[ "$line" =~ ^Version:[[:space:]]*(.*) ]]; then
-+        Version="${BASH_REMATCH[1]}"
-+    fi
++    # Check System Daemons successfully start
++    machine.succeed("systemctl start microsoft-identity-device-broker.service")
++    machine.succeed("systemctl start intune-daemon.service")
 +
-+    if ! [[ "$line" ]] && [[ "${Package}" == "intune-portal" ]]; then
-+        if ( dpkg --compare-versions ${Version} gt ${latest_version} ); then
-+            latest_version="${Version}"
++    # Check User Daemons and intune-portal execurtable works
++    # Going any further than starting it would require internet access and a microsoft account
++    machine.wait_for_x()
++    # TODO: This needs an unlocked user keychain before it will work
++    #machine.succeed("su - alice -c 'systemctl start --user microsoft-identity-broker.service'")
++    machine.succeed("su - alice -c 'systemctl start --user intune-agent.service'")
++    machine.succeed("su - alice -c intune-portal >&2 &")
++    machine.wait_for_text("Intune Agent")
 +
-+            echo $latest_version
-+        fi
++    # Check logging in creates password file
++    def login_as_alice():
++        pam.wait_until_tty_matches("1", "login: ")
++        pam.send_chars("alice\n")
++        pam.wait_until_tty_matches("1", "Password: ")
++        pam.send_chars("foobar\n")
++        pam.wait_until_tty_matches("1", "alice\@pam")
 +
-+        Package=""
-+        Version=""
-+    fi
-+done | tail -n 1 | (read version; update-source-version intune-portal $version)
++    pam.wait_for_unit("multi-user.target")
++    login_as_alice()
++    pam.wait_for_file("/run/intune/1000/pwquality")
++  '';
++})
+diff --git a/pkgs/by-name/in/intune-portal/package.nix b/pkgs/by-name/in/intune-portal/package.nix
+index 66c5a4372d70..fa8e7b5871a4 100644
+--- a/pkgs/by-name/in/intune-portal/package.nix
++++ b/pkgs/by-name/in/intune-portal/package.nix
+@@ -19,6 +19,7 @@
+ , msalsdk-dbusclient
+ , pam
+ , dbus
++, nixosTests
+ }:
+ stdenv.mkDerivation rec {
+   pname = "intune-portal";
+@@ -97,7 +98,10 @@ stdenv.mkDerivation rec {
+   # Without this network requests fail
+   dontPatchELF = true;
+ 
+-  passthru.updateScript = ./update.sh;
++  passthru = {
++    updateScript = ./update.sh;
++    tests = { inherit (nixosTests) intune; };
++  };
+ 
+   meta = with lib; {
+     description = "Microsoft Intune Portal allows you to securely access corporate apps, data, and resources";
+diff --git a/pkgs/by-name/mi/microsoft-identity-broker/package.nix b/pkgs/by-name/mi/microsoft-identity-broker/package.nix
+index 3c4b54db4702..148c65fbeb0d 100644
+--- a/pkgs/by-name/mi/microsoft-identity-broker/package.nix
++++ b/pkgs/by-name/mi/microsoft-identity-broker/package.nix
+@@ -90,6 +90,7 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     updateScript = ./update.sh;
++    tests = { inherit (nixosTests) intune; };
+   };
+ 
+   meta = with lib; {
