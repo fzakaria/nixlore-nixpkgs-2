@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-22.11]_signal-desktop:_6.9.0_->_6?= =?utf-8?q?.10.1,_signal-desktop-beta:_6.10.0-beta.1_-=E2=80=A6?=
-Date: Fri, 17 Mar 2023 02:52:13 +0000
-Message-ID: <221586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: 6.9.0 -> 6.10.1, signal-desktop-beta: 6.10.0-beta.1 -> 6.11.0-beta.2
+Date: Fri, 17 Mar 2023 02:52:14 +0000
+Message-ID: <221586.patch.d0986f1662e4@nixpkgs.nixlore.dev>
+In-Reply-To: <221586@nixpkgs.nixlore.dev>
+References: <221586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221586/commits/d0986f1662e43811638b6520e2694dbb6bfe577e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #221579.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 300ee47a19cd8e88b6d7c4007bc56eda724f9458)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221586
-base-commit: 1f1421e82ad3552e5b63e8876e9456ac3be5c441
+ .../instant-messengers/signal-desktop/default.nix         | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 9fda9d0ec485..be06dbf386ba 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -1,12 +1,12 @@
+ { callPackage }: builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; })) {
+   signal-desktop = {
+     dir = "Signal";
+-    version = "6.9.0";
+-    hash = "sha256-VgEGFt8LvVpIWiqFyYiTXUavYY0YmnJ+CxrNhPP0hCg=";
++    version = "6.10.1";
++    hash = "sha256-uWwRgP9iYirZU9x3QtS5lRGI7vLOOtX4B4fgVuYxkho=";
+   };
+   signal-desktop-beta = {
+     dir = "Signal Beta";
+-    version = "6.10.0-beta.1";
+-    hash = "sha256-A8jpYDWiCCBadRDzmNVxzucKPomgXlqdyeGiYp+1Byo=";
++    version = "6.11.0-beta.2";
++    hash = "sha256-tw8VsPC0shKIN13ICD0PVKhKxA7rdj16r2lP2UEJGsY=";
+   };
+ }
