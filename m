@@ -1,34 +1,31 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] maintainers/scripts/convert-to-import-cargo-lock: don't add duplicate outputHashes
-Date: Fri, 17 Mar 2023 19:23:40 +0000
-Message-ID: <221716.patch.34c848fe08c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] maintainers/scripts/convert-to-import-cargo-lock: fetch submodules
+Date: Fri, 17 Mar 2023 19:23:41 +0000
+Message-ID: <221716.patch.f4f4c8bca28b@nixpkgs.nixlore.dev>
 In-Reply-To: <221716@nixpkgs.nixlore.dev>
 References: <221716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221716/commits/34c848fe08c45e475a1c310401a29d37efd46a74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221716/commits/f4f4c8bca28b2449c0343b8d1caf31b98cad3b30
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/scripts/convert-to-import-cargo-lock/src/main.rs | 5 -----
- 1 file changed, 5 deletions(-)
+ maintainers/scripts/convert-to-import-cargo-lock/src/main.rs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/maintainers/scripts/convert-to-import-cargo-lock/src/main.rs b/maintainers/scripts/convert-to-import-cargo-lock/src/main.rs
-index 3b9bef83e683..86bfc1a0d6bd 100644
+index 86bfc1a0d6bd..6eb6768d14e9 100644
 --- a/maintainers/scripts/convert-to-import-cargo-lock/src/main.rs
 +++ b/maintainers/scripts/convert-to-import-cargo-lock/src/main.rs
-@@ -114,11 +114,6 @@ fn convert(attr: &str, hashes: &mut HashMap<String, String>) -> anyhow::Result<(
-             .expect("dependency should have well-formed source url");
+@@ -133,7 +133,7 @@ fn convert(attr: &str, hashes: &mut HashMap<String, String>) -> anyhow::Result<(
  
-         if let Some(hash) = hashes.get(original_url) {
--            git_dependencies.push((
--                format!("{}-{}", package.name, package.version),
--                hash.clone(),
--            ));
--
-             continue;
-         }
- 
+         let prefetch_output: PrefetchOutput = serde_json::from_slice(
+             &Command::new("nix-prefetch-git")
+-                .args(["--url", url, "--rev", rev, "--quiet"])
++                .args(["--url", url, "--rev", rev, "--quiet", "--fetch-submodules"])
+                 .output()?
+                 .stdout,
+         )?;
