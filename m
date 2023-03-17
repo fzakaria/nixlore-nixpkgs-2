@@ -1,38 +1,23 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] itchiodl: 2.2.0 -> 2.3.0
-Date: Fri, 17 Mar 2023 14:20:43 +0000
-Message-ID: <221663.patch.cb6c23996f58@nixpkgs.nixlore.dev>
-In-Reply-To: <221663@nixpkgs.nixlore.dev>
-References: <221663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gimpPlugins.resynthesizer: Mark as broken for GIMP without Python 2 support
+Date: Fri, 17 Mar 2023 14:24:13 +0000
+Message-ID: <221660.rc1140304706@nixpkgs.nixlore.dev>
+In-Reply-To: <221660.patch.4b023832f841@nixpkgs.nixlore.dev>
+References: <221660@nixpkgs.nixlore.dev> <221660.patch.4b023832f841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221663/commits/cb6c23996f58a500dbbb16743c28f0fa198706cd
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221660#discussion_r1140304706
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/itchiodl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
 
-diff --git a/pkgs/games/itchiodl/default.nix b/pkgs/games/itchiodl/default.nix
-index c68be798f4dc..57a5d1473e17 100644
---- a/pkgs/games/itchiodl/default.nix
-+++ b/pkgs/games/itchiodl/default.nix
-@@ -5,13 +5,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "itchiodl";
--  version = "2.2.0";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "Emersont1";
-     repo = "itchio";
-     rev = "v${version}";
--    hash = "sha256-tylMEsUdeMUuLcxRMkkJE7vPAVuqc/cVJ4DB3xmV+iA=";
-+    hash = "sha256-XuNkqTAT9LlSwruchGQbombAKHZvKhpnqLfvJdDcrj0=";
-   };
- 
-   format = "pyproject";
+I think we can add something like this to the top of
+https://github.com/jtojnar/nixpkgs/blob/gimp-break-python2/pkgs/applications/graphics/gimp/plugins/default.nix
+```nix
+# The plugin `resynthesizer` requires `gimp` with `python2`.
+# See #221599. To enable this, specify explicitly:
+# `gimp.override { withPython = true; };`
+```
