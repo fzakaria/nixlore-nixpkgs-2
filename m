@@ -1,15 +1,18 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_python3Packages.bcrypt_4.0.0_=E2=86=92_4.0.?= =?utf-8?q?1?=
-Date: Fri, 17 Mar 2023 00:24:51 +0000
-Message-ID: <221492.c1472934513@nixpkgs.nixlore.dev>
-In-Reply-To: <221492@nixpkgs.nixlore.dev>
-References: <221492@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config suggests invalid Nix
+Date: Fri, 17 Mar 2023 00:47:13 +0000
+Message-ID: <221510.c1472948185@nixpkgs.nixlore.dev>
+In-Reply-To: <221510@nixpkgs.nixlore.dev>
+References: <221510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221492#issuecomment-1472934513
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221510#issuecomment-1472948185
+X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My bad, I just realised I was overriding `postPatch` without including the original 🤦🏻
+Nice catch!
+`xkbOptions` requires a comma separated string.
+
+I submitted a PR which will fix this issue.
