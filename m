@@ -1,20 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/regreet: init
-Date: Fri, 17 Mar 2023 17:12:21 +0000
-Message-ID: <221075.c1474153241@nixpkgs.nixlore.dev>
-In-Reply-To: <221075@nixpkgs.nixlore.dev>
-References: <221075@nixpkgs.nixlore.dev>
+Subject: Re: stdenv: Without `dontStrip = true;`, PE executables have their timestamps updated during build, breaking reproducibility
+Date: Fri, 17 Mar 2023 17:19:27 +0000
+Message-ID: <221419.c1474162543@nixpkgs.nixlore.dev>
+In-Reply-To: <221419@nixpkgs.nixlore.dev>
+References: <221419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221075#issuecomment-1474153241
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221419#issuecomment-1474162543
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Untested; this looks good to me, I would ask though for an assertion regarding `services.greetd.enable` to protect the user.
-> 
-> What should the assertion check? If we go Lily's route, the greetd service will be enabled by default, in which case I can only imagine adding a trace to let the user know greetd is enabled (but even that may not be necessary).
-
-Whatever makes sense in the context. :)
-Going Lily's route is a good idea I think.
+The statements that `SOURCE_DATE_EPOCH` suffice to fix the problem appear to be a repro process failure. Digging into what went wrong, but my comments from yesterday should be considered in doubtful until further notice.
