@@ -1,28 +1,25 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "nektro" <nektro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.kalebpace.balena-vscode: init at 0.1.3
-Date: Fri, 17 Mar 2023 23:54:51 +0000
-Message-ID: <221727.c1474526179@nixpkgs.nixlore.dev>
-In-Reply-To: <221727@nixpkgs.nixlore.dev>
-References: <221727@nixpkgs.nixlore.dev>
+Subject: request: add llvmPackages_16
+Date: Fri, 17 Mar 2023 23:55:40 +0000
+Message-ID: <221736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221727#issuecomment-1474526179
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221736
+X-GitHub-Login: nektro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> error: undefined variable 'kalebpace'
+**Project description**
+The LLVM Project is a collection of modular and reusable compiler and toolchain technologies.
 
-You have to add yourself to maintainers file:
-https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix
+**Metadata**
 
-Commit message:
-  - `maintainers: add kalebpace as maintainer`
+* homepage URL: https://llvm.org/
+* source URL: https://github.com/llvm/llvm-project/releases/tag/llvmorg-16.0.0
+* license: Apache License v2.0 with LLVM Exceptions
+* platforms: x86_64-darwin, aarch64-darwin, aarch64-linux, i686-linux, x86_64-linux
+* notes: previously added as llvmPackages_14, llvmPackages_15, etc
 
-Also, certify to build this package on every change:
-> nix build .#vscode-extensions.kalebpace.balena-vscode
-
-Or run:
-  - nix-shell -p nixpkgs-review
-  - nixpkgs-review pr 221727
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/221736
