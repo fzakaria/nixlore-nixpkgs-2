@@ -1,28 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos: public evalSystemConfiguration interface
-Date: Fri, 17 Mar 2023 00:01:18 +0000
-Message-ID: <221109.rc1139467382@nixpkgs.nixlore.dev>
-In-Reply-To: <221109.patch.ded13d30e517@nixpkgs.nixlore.dev>
-References: <221109@nixpkgs.nixlore.dev> <221109.patch.ded13d30e517@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_python3Packages.bcrypt_4.0.0_=E2=86=92_4.0.?= =?utf-8?q?1?=
+Date: Fri, 17 Mar 2023 00:03:20 +0000
+Message-ID: <221492.c1472917124@nixpkgs.nixlore.dev>
+In-Reply-To: <221492@nixpkgs.nixlore.dev>
+References: <221492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221109#discussion_r1139467382
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221492#issuecomment-1472917124
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/eval-config-system.nix b/nixos/lib/eval-config-system.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +let
-> +
-> +  # Base: Use the miminal module evaluation
-> +  evalModulesMinimal = (import ./default.nix {
-> +    inherit lib;
-> +    # Implicit use of feature is noted in implementation.
-> +    featureFlags.minimalModules = { };
-> +  }).evalModules;
-
-Was it necessary to move this?
-If we leave the minimal evaluation function where it was, that makes the PR easier to understand.
+Upon further inspection, the `pyproject.toml` file does appear to be patched correctly, but there are still [unmodified references](https://github.com/home-assistant/core/commit/91c502ae554855980a67218d8924de2fc0af9570) in `homeassistant.egg-info/requires.txt` and `homeassistant/package_constraints.txt`. Maybe those have something to do with it?
