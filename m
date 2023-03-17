@@ -1,52 +1,19 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.nbdev: unbreak
-Date: Fri, 17 Mar 2023 19:02:14 +0000
-Message-ID: <221711.patch.798e414d3e11@nixpkgs.nixlore.dev>
-In-Reply-To: <221711@nixpkgs.nixlore.dev>
-References: <221711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20230316 -> 20230322
+Date: Fri, 17 Mar 2023 19:03:53 +0000
+Message-ID: <221710.c1474283620@nixpkgs.nixlore.dev>
+In-Reply-To: <221710@nixpkgs.nixlore.dev>
+References: <221710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221711/commits/798e414d3e11079b49f639dc6dd7de7515a56d60
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221710#issuecomment-1474283620
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add missing pyyaml and quarto dependencies.
----
- pkgs/development/python-modules/nbdev/default.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 221710` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/nbdev/default.nix b/pkgs/development/python-modules/nbdev/default.nix
-index c47508918a8d..b2e97efa6538 100644
---- a/pkgs/development/python-modules/nbdev/default.nix
-+++ b/pkgs/development/python-modules/nbdev/default.nix
-@@ -8,6 +8,8 @@
- , watchdog
- , execnb
- , ghapi
-+, pyyaml
-+, quarto
- , pythonOlder
- }:
- 
-@@ -22,7 +24,18 @@ buildPythonPackage rec {
-     sha256 = "sha256-ITMCmuAb1lXONbP5MREpk8vfNSztoTEmT87W1o+fbIU=";
-   };
- 
--  propagatedBuildInputs = [ fastprogress fastcore asttokens astunparse watchdog execnb ghapi ];
-+  propagatedBuildInputs = [
-+    fastprogress
-+    fastcore
-+    asttokens
-+    astunparse
-+    watchdog
-+    execnb
-+    ghapi
-+    pyyaml
-+    quarto
-+  ];
-+
-   # no real tests
-   doCheck = false;
-   pythonImportsCheck = [ "nbdev" ];
+  1 package built:
+
+- signalbackup-tools
