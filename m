@@ -1,45 +1,23 @@
-From: "Jean-Paul Calderone" <exarkun@twistedmatrix.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.zfec: Avoid using deprecated test runner
-Date: Fri, 17 Mar 2023 16:03:58 +0000
-Message-ID: <221686.patch.23bc23f6a550@nixpkgs.nixlore.dev>
-In-Reply-To: <221686@nixpkgs.nixlore.dev>
-References: <221686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Configures Portunus to listen only on the IPv6 loopback address.
+Date: Fri, 17 Mar 2023 16:05:02 +0000
+Message-ID: <221685.rc1140425299@nixpkgs.nixlore.dev>
+In-Reply-To: <221685.patch.ff1aa31baedf@nixpkgs.nixlore.dev>
+References: <221685@nixpkgs.nixlore.dev> <221685.patch.ff1aa31baedf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221686/commits/23bc23f6a5503e3a4b1765f195f3dfaa91bcb0d3
-X-GitHub-Login: exarkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221685#discussion_r1140425299
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zfec/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+> diff --git a/nixos/modules/services/misc/portunus.nix b/nixos/modules/services/misc/portunus.nix
+> @@ -22,7 +22,7 @@ in
+>        description = lib.mdDoc ''
+>          Port where the Portunus webserver should listen on.
+>  
+> -        This must be put behind a TLS-capable reverse proxy because Portunus only listens on localhost.
+> +        This must be put behind a TLS-capable reverse proxy because Portunus is only configured to listen on ::1, the IPv6 loopback address.
 
-diff --git a/pkgs/development/python-modules/zfec/default.nix b/pkgs/development/python-modules/zfec/default.nix
-index e58e29a97435..fd5b99448d48 100644
---- a/pkgs/development/python-modules/zfec/default.nix
-+++ b/pkgs/development/python-modules/zfec/default.nix
-@@ -2,7 +2,6 @@
- , buildPythonPackage
- , fetchPypi
- , pyutil
--, setuptoolsTrial
- , twisted
- }:
- 
-@@ -17,12 +16,9 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ pyutil ];
- 
--  nativeCheckInputs = [ setuptoolsTrial twisted ];
-+  nativeCheckInputs = [ twisted ];
- 
--  # argparse is in the stdlib but zfec doesn't know that.
--  postPatch = ''
--    sed -i -e '/argparse/d' setup.py
--  '';
-+  checkPhase = "trial zfec";
- 
-   pythonImportsCheck = [ "zfec" ];
- 
+Portunus actually listens on dualstack but I don't think we need that change and I already opened the other as #221684
