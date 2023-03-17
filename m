@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/7]_terraform-providers.newrelic:_3.16.1_=E2=86=92_3.17?= =?utf-8?q?.0?=
-Date: Fri, 17 Mar 2023 03:42:58 +0000
-Message-ID: <221591.patch.d27bd007484e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_6/7]_terraform-providers.snowflake:_0.58.0_=E2=86=92_0.5?= =?utf-8?q?8.2?=
+Date: Fri, 17 Mar 2023 03:42:59 +0000
+Message-ID: <221591.patch.d71cf2fa7c3f@nixpkgs.nixlore.dev>
 In-Reply-To: <221591@nixpkgs.nixlore.dev>
 References: <221591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221591/commits/d27bd007484e582b0869c21fdd4897ff074ae842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221591/commits/d71cf2fa7c3f5b9850fd385199ff78b3af195f4b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 070d130580cb..ff8b131dd2aa 100644
+index ff8b131dd2aa..43fa25fd886c 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -765,13 +765,13 @@
+@@ -1027,13 +1027,13 @@
      "vendorHash": null
    },
-   "newrelic": {
--    "hash": "sha256-p+RsuBthW5ohY1PC7Z/PNyLjpif/blQuonCRm+R0uTc=",
-+    "hash": "sha256-1COn48CDGvRnM4M7tWZd5XxEW0vdeFmpOMEhi3sI2to=",
-     "homepage": "https://registry.terraform.io/providers/newrelic/newrelic",
-     "owner": "newrelic",
-     "repo": "terraform-provider-newrelic",
--    "rev": "v3.16.1",
-+    "rev": "v3.17.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-yF2yk85RLbvmULakODOV2V0Z9dzKfLClUSZTnECdO3o="
-+    "vendorHash": "sha256-QL9uEO89PwU8UFbLWCytXpzgrVeXKmaPmFm844ABAvI="
+   "snowflake": {
+-    "hash": "sha256-MMWObJRS7FKvOfor2j0QywRMRbGsE5QcyDGbY2CXjo4=",
++    "hash": "sha256-kkkpXIpioLHBbJCv7t6b17e3Coj4GoYORZaVp14K4nw=",
+     "homepage": "https://registry.terraform.io/providers/Snowflake-Labs/snowflake",
+     "owner": "Snowflake-Labs",
+     "repo": "terraform-provider-snowflake",
+-    "rev": "v0.58.0",
++    "rev": "v0.58.2",
+     "spdx": "MIT",
+-    "vendorHash": "sha256-yFk5ap28JluaKkUPfePBuRUEg6/Ma5MrRkmWK6iAGNg="
++    "vendorHash": "sha256-vxJGQkrbGITool/45JpBqdqrlSeP3xeWMkSLmFh4K+s="
    },
-   "nomad": {
-     "hash": "sha256-oHY+jM4JQgLlE1wd+/H9H8H2g0e9ZuxI6OMlz3Izfjg=",
+   "sops": {
+     "hash": "sha256-D1Yzs8hDimMP9y8ZRbizEhic3vGtLcZjOVSuSMUAqPk=",
