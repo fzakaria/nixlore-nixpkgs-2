@@ -1,32 +1,21 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/portunus: fix portunus not only listening on localhost
-Date: Fri, 17 Mar 2023 15:57:08 +0000
-Message-ID: <221684.patch.dc5ffba52d2a@nixpkgs.nixlore.dev>
-In-Reply-To: <221684@nixpkgs.nixlore.dev>
-References: <221684@nixpkgs.nixlore.dev>
+Subject: Re: Portunus doesn't just listen on localhost in NixOS
+Date: Fri, 17 Mar 2023 15:57:56 +0000
+Message-ID: <221678.c1474054329@nixpkgs.nixlore.dev>
+In-Reply-To: <221678@nixpkgs.nixlore.dev>
+References: <221678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221684/commits/dc5ffba52d2adae602086770c9521d7d6d7397b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221678#issuecomment-1474054329
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #221678
----
- nixos/modules/services/misc/portunus.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> But this is inaccurate, it listens on *:8080, which is a potential security issue.
 
-diff --git a/nixos/modules/services/misc/portunus.nix b/nixos/modules/services/misc/portunus.nix
-index f60cbe347713..5504fb942968 100644
---- a/nixos/modules/services/misc/portunus.nix
-+++ b/nixos/modules/services/misc/portunus.nix
-@@ -238,7 +238,7 @@ in
-           PORTUNUS_SERVER_BINARY = "${cfg.package}/bin/portunus-server";
-           PORTUNUS_SERVER_GROUP = cfg.group;
-           PORTUNUS_SERVER_USER = cfg.user;
--          PORTUNUS_SERVER_HTTP_LISTEN = "[::]:${toString cfg.port}";
-+          PORTUNUS_SERVER_HTTP_LISTEN = "127.0.0.1:${toString cfg.port}";
-           PORTUNUS_SERVER_STATE_DIR = cfg.stateDir;
-           PORTUNUS_SLAPD_BINARY = "${cfg.ldap.package}/libexec/slapd";
-           PORTUNUS_SLAPD_GROUP = cfg.ldap.group;
+Not in the NixOS default configuration where the firewall closes the port. Nevertheless we should change it to localohost as done in #221684
+
+> NOTE: I haven't looked at the ldap sockets in this issue, but there they are too.
+
+and afaik they need to listen on everything because we don't proxy them.
