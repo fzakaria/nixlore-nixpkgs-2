@@ -1,15 +1,23 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
-Date: Fri, 17 Mar 2023 10:02:58 +0000
-Message-ID: <221229.c1473580128@nixpkgs.nixlore.dev>
-In-Reply-To: <221229@nixpkgs.nixlore.dev>
-References: <221229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_sunlight: init at 6.1.21
+Date: Fri, 17 Mar 2023 10:05:23 +0000
+Message-ID: <221129.rc1140030974@nixpkgs.nixlore.dev>
+In-Reply-To: <221129.patch.7380f2c3ce14@nixpkgs.nixlore.dev>
+References: <221129@nixpkgs.nixlore.dev> <221129.patch.7380f2c3ce14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#issuecomment-1473580128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221129#discussion_r1140030974
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see you've fixed it but I'm not too sure ankisyncd would be too useful to have in our package set without the newer protocol version.
+> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+> @@ -241,6 +241,12 @@ in {
+>      linux_xanmod_stable = xanmodKernels.main;
+>      linux_xanmod_latest = xanmodKernels.main;
+>  
+> +    sunlightKernels = callPackage ../os-specific/linux/kernel/sunlight-kernels.nix {
+> +      kernelPatches = [];
+
+Do you incorporate our patches?
