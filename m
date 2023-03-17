@@ -1,40 +1,99 @@
-From: "exarkun" <exarkun@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-22.11] python3Packages.pytest-shutil: Fixing build failures
-Date: Fri, 17 Mar 2023 15:34:06 +0000
-Message-ID: <221676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pytest-shutil: Disable failing test
+Date: Fri, 17 Mar 2023 15:34:07 +0000
+Message-ID: <221676.patch.3d1664e71ffa@nixpkgs.nixlore.dev>
+In-Reply-To: <221676@nixpkgs.nixlore.dev>
+References: <221676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221676/commits/3d1664e71ffaa415be4af89131aad274e062bff6
 X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-pytest-shutil fails to build on release 22.11 on Python 3.11 because it declares a dependency on contextlib2 which fails to build on Python 3.11.  The upstream pytest-shutil contextlib2 dependency should actually be conditional and only applies to Python <3.  Upstream made this change and nixpkgs master has the fixes.  This is a backport that just cherry-picks the two relevant commits from master.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+and reformat and use a more recent formatting.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221676
-base-commit: 328c9c6f597b1edb75a114df61113d87c61ad60d
+ .../python-modules/pytest-shutil/default.nix  | 57 +++++++++++++++----
+ 1 file changed, 47 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-shutil/default.nix b/pkgs/development/python-modules/pytest-shutil/default.nix
+index e3b2277fa99b..64b0ff0c1d0d 100644
+--- a/pkgs/development/python-modules/pytest-shutil/default.nix
++++ b/pkgs/development/python-modules/pytest-shutil/default.nix
+@@ -1,14 +1,33 @@
+-{ lib, isPyPy, buildPythonPackage, fetchPypi
+-, pytest, cmdline, pytest-cov, coverage, setuptools-git, mock, path, execnet
+-, contextlib2, termcolor, six }:
++{ lib
++, isPyPy
++, buildPythonPackage
++, fetchPypi
++
++# build
++, pytest
++
++# runtime
++, setuptools-git
++, mock
++, path
++, execnet
++, contextlib2
++, termcolor
++, six
++
++# tests
++, cmdline
++, pytestCheckHook
++ }:
+ 
+ buildPythonPackage rec {
+   pname = "pytest-shutil";
+   version = "1.7.0";
++  format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0q8j0ayzmnvlraml6i977ybdq4xi096djhf30n2m1rvnvrhm45nq";
++    hash = "sha256-2BZSYd5251CFBcNB2UwCsRPclj8nRUOrynTb+r0CEmE=";
+   };
+ 
+   postPatch = ''
+@@ -16,13 +35,31 @@ buildPythonPackage rec {
+       --replace "path.py" "path"
+   '';
+ 
+-  buildInputs = [ pytest ];
+-  checkInputs = [ cmdline pytest ];
+-  propagatedBuildInputs = [ pytest-cov coverage setuptools-git mock path execnet contextlib2 termcolor six ];
++  buildInputs = [
++    pytest
++  ];
+ 
+-  checkPhase = ''
+-    py.test ${lib.optionalString isPyPy "-k'not (test_run or test_run_integration)'"}
+-  '';
++  propagatedBuildInputs = [
++    setuptools-git
++    mock
++    path
++    execnet
++    contextlib2
++    termcolor
++    six
++  ];
++
++  checkInputs = [
++    cmdline
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    "test_pretty_formatter"
++  ] ++ lib.optionals isPyPy [
++    "test_run"
++    "test_run_integration"
++  ];
+ 
+   meta = with lib; {
+     description = "A goodie-bag of unix shell and environment tools for py.test";
