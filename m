@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.aiomysensors: 0.3.3 -> 0.3.4
-Date: Fri, 17 Mar 2023 06:08:00 +0000
-Message-ID: <204157.closed.1679033280@nixpkgs.nixlore.dev>
-In-Reply-To: <204157@nixpkgs.nixlore.dev>
-References: <204157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-vm-tools-headless: 12.1.5 -> 12.2.0
+Date: Fri, 17 Mar 2023 13:25:04 +0000
+Message-ID: <204467.c1473841298@nixpkgs.nixlore.dev>
+In-Reply-To: <204467@nixpkgs.nixlore.dev>
+References: <204467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204467#issuecomment-1473841298
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Duplicate of #220748.
