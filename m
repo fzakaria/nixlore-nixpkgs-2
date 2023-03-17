@@ -1,17 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainer: Add raitobezarius as maintainer of zfs & netdata
-Date: Fri, 17 Mar 2023 16:37:00 +0000
-Message-ID: <221690.r1346300798@nixpkgs.nixlore.dev>
-In-Reply-To: <221690@nixpkgs.nixlore.dev>
-References: <221690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/roundcube: add tmp directory
+Date: Fri, 17 Mar 2023 16:41:12 +0000
+Message-ID: <221642.rc1140466327@nixpkgs.nixlore.dev>
+In-Reply-To: <221642.rc1140442644@nixpkgs.nixlore.dev>
+References: <221642@nixpkgs.nixlore.dev> <221642.rc1140442644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221690#pullrequestreview-1346300798
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221642#discussion_r1140466327
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
+> @@ -132,6 +132,7 @@ in
+>        $config['plugins'] = [${concatMapStringsSep "," (p: "'${p}'") cfg.plugins}];
+>        $config['des_key'] = file_get_contents('/var/lib/roundcube/des_key');
+>        $config['mime_types'] = '${pkgs.nginx}/conf/mime.types';
+> +      $config['temp_dir'] = '/tmp';
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Added comment.
