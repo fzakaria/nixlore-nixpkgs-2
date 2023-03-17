@@ -1,63 +1,40 @@
-From: "K900" <me@0upti.me>
+From: "GeorgesAlkhouri" <GeorgesAlkhouri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/plasma5: remove supportDDC option
-Date: Fri, 17 Mar 2023 20:40:18 +0000
-Message-ID: <221721.patch.38d9db299e57@nixpkgs.nixlore.dev>
-In-Reply-To: <221721@nixpkgs.nixlore.dev>
-References: <221721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cyclonedx-python: 0.4.3 -> 3.11.0
+Date: Fri, 17 Mar 2023 20:44:01 +0000
+Message-ID: <221722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221721/commits/38d9db299e5787e7a8d0c3376216f4ec6c442bf2
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221722
+X-GitHub-Login: GeorgesAlkhouri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The code for this was actually removed in #172078.
----
- .../services/x11/desktop-managers/plasma5.nix | 19 +------------------
- 1 file changed, 1 insertion(+), 18 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index f0c4b2172f9d..6e2fec599bc1 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -95,18 +95,6 @@ in
-       description = lib.mdDoc "Phonon audio backend to install.";
-     };
- 
--    supportDDC = mkOption {
--      type = types.bool;
--      default = false;
--      description = lib.mdDoc ''
--        Support setting monitor brightness via DDC.
--
--        This is not needed for controlling brightness of the internal monitor
--        of a laptop and as it is considered experimental by upstream, it is
--        disabled by default.
--      '';
--    };
--
-     useQtScaling = mkOption {
-       type = types.bool;
-       default = false;
-@@ -173,6 +161,7 @@ in
- 
-   imports = [
-     (mkRemovedOptionModule [ "services" "xserver" "desktopManager" "plasma5" "enableQt4Support" ] "Phonon no longer supports Qt 4.")
-+    (mkRemovedOptionModule [ "services" "xserver" "desktopManager" "plasma5" "supportDDC" ] "DDC/CI is no longer supported upstream.")
-     (mkRenamedOptionModule [ "services" "xserver" "desktopManager" "kde5" ] [ "services" "xserver" "desktopManager" "plasma5" ])
-   ];
- 
-@@ -201,12 +190,6 @@ in
-         };
-       };
- 
--      # DDC support
--      boot.kernelModules = lib.optional cfg.supportDDC "i2c_dev";
--      services.udev.extraRules = lib.optionalString cfg.supportDDC ''
--        KERNEL=="i2c-[0-9]*", TAG+="uaccess"
--      '';
--
-       environment.systemPackages =
-         with libsForQt5;
-         with plasma5; with kdeGear; with kdeFrameworks;
+Updated (very) old [cyclonedx-python](https://github.com/CycloneDX/cyclonedx-python) application version. Also I did a small refactor to make the package more flexible towards overridings and changes by nix users.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221722
+base-commit: e5a748c2d5144ab1bf85598da16fccfb6f176c33
