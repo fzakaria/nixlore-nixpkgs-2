@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.json-stream-rs-tokenizer: 0.4.13 -> 0.4.16
-Date: Fri, 17 Mar 2023 07:12:27 +0000
-Message-ID: <221551.c1473279888@nixpkgs.nixlore.dev>
-In-Reply-To: <221551@nixpkgs.nixlore.dev>
-References: <221551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-bigquery: 3.6.0 -> 3.7.0
+Date: Fri, 17 Mar 2023 07:26:08 +0000
+Message-ID: <221554.r1345406691@nixpkgs.nixlore.dev>
+In-Reply-To: <221554@nixpkgs.nixlore.dev>
+References: <221554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221551#issuecomment-1473279888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221554#pullrequestreview-1345406691
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build mitmproxy2swagger
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
