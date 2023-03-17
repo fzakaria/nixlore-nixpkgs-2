@@ -1,32 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "emanueleperuffo" <emanueleperuffo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireshark: set the correct capabilities
-Date: Fri, 17 Mar 2023 12:25:56 +0000
-Message-ID: <221643.c1473755444@nixpkgs.nixlore.dev>
-In-Reply-To: <221643@nixpkgs.nixlore.dev>
-References: <221643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GnomeExtension.dash-to-dock v75 => v79
+Date: Fri, 17 Mar 2023 12:26:20 +0000
+Message-ID: <221635.r1345849364@nixpkgs.nixlore.dev>
+In-Reply-To: <221635@nixpkgs.nixlore.dev>
+References: <221635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221643#issuecomment-1473755444
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221635#pullrequestreview-1345849364
+X-GitHub-Login: emanueleperuffo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-according to https://man7.org/linux/man-pages/man7/capabilities.7.html
-``` 
-CAP_NET_ADMIN
-              Perform various network-related operations:
-              * interface configuration;
-              * administration of IP firewall, masquerading, and
-                accounting;
-              * modify routing tables;
-              * bind to any address for transparent proxying;
-              * set type-of-service (TOS);
-              * clear driver statistics;
-              * set promiscuous mode;
-              * enabling multicasting;
-              * use [setsockopt(2)](https://man7.org/linux/man-pages/man2/setsockopt.2.html) to set the following socket options:
-                SO_DEBUG, SO_MARK, SO_PRIORITY (for a priority outside
-                the range 0 to 6), SO_RCVBUFFORCE, and SO_SNDBUFFORCE.
-```
-which means it could change the firewall and routing tables.`set promiscuous mode` looks interesting though. No opinion one way or the other
+Approved.
+
+Reviewed-by: emanueleperuffo <emanueleperuffo@users.noreply.github.com>
