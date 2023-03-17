@@ -1,57 +1,40 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] cimg,gmic,gmic-qt: add lilyinstarlight to maintainers
-Date: Fri, 17 Mar 2023 19:10:48 +0000
-Message-ID: <221713.patch.8cb818fef2be@nixpkgs.nixlore.dev>
-In-Reply-To: <221713@nixpkgs.nixlore.dev>
-References: <221713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] otpclient: restrict platforms
+Date: Fri, 17 Mar 2023 19:12:58 +0000
+Message-ID: <221714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221713/commits/8cb818fef2be49596223fe8c443ce4b513f776b4
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221714
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cimg/default.nix | 2 +-
- pkgs/tools/graphics/gmic-qt/default.nix     | 1 +
- pkgs/tools/graphics/gmic/default.nix        | 1 +
- 3 files changed, 3 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/cimg/default.nix b/pkgs/development/libraries/cimg/default.nix
-index 639a3a741f49..b0173d3fa8ae 100644
---- a/pkgs/development/libraries/cimg/default.nix
-+++ b/pkgs/development/libraries/cimg/default.nix
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
-       processing applications.
-     '';
-     license = licenses.cecill-c;
--    maintainers = [ maintainers.AndersonTorres ];
-+    maintainers = [ maintainers.AndersonTorres maintainers.lilyinstarlight ];
-     platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/tools/graphics/gmic-qt/default.nix b/pkgs/tools/graphics/gmic-qt/default.nix
-index 711097c9a6bd..ef301c2b7abe 100644
---- a/pkgs/tools/graphics/gmic-qt/default.nix
-+++ b/pkgs/tools/graphics/gmic-qt/default.nix
-@@ -115,6 +115,7 @@ stdenv.mkDerivation rec {
-     description = variants.${variant}.description;
-     homepage = "http://gmic.eu/";
-     license = licenses.gpl3Plus;
-+    maintainers = [ maintainers.lilyinstarlight ];
-     platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/tools/graphics/gmic/default.nix b/pkgs/tools/graphics/gmic/default.nix
-index cb460124f2f1..af3e31e37489 100644
---- a/pkgs/tools/graphics/gmic/default.nix
-+++ b/pkgs/tools/graphics/gmic/default.nix
-@@ -111,6 +111,7 @@ stdenv.mkDerivation rec {
-     description = "Open and full-featured framework for image processing";
-     homepage = "https://gmic.eu/";
-     license = licenses.cecill21;
-+    maintainers = [ maintainers.lilyinstarlight ];
-     platforms = platforms.unix;
-   };
- }
+#221588
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221714
+base-commit: 00c794a0f46ed3cc32f4700468a2e4f9ba089a90
