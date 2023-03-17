@@ -1,43 +1,25 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnscontrol: 3.27.2 -> 3.28.0
-Date: Fri, 17 Mar 2023 14:17:16 +0000
-Message-ID: <221662.patch.dc937802ba1d@nixpkgs.nixlore.dev>
-In-Reply-To: <221662@nixpkgs.nixlore.dev>
-References: <221662@nixpkgs.nixlore.dev>
+Subject: Re: xdg-user-dirs is currently broken (Freedesktop, NixOS desktop)
+Date: Fri, 17 Mar 2023 14:19:29 +0000
+Message-ID: <221604.c1473916829@nixpkgs.nixlore.dev>
+In-Reply-To: <221604@nixpkgs.nixlore.dev>
+References: <221604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221662/commits/dc937802ba1d00a0ff9211a73934bd0d788221ef
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221604#issuecomment-1473916829
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/StackExchange/dnscontrol/compare/v3.27.2...v3.28.0
----
- pkgs/applications/networking/dnscontrol/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> However, two stock files in **/run/current-system/sw/etc/xdg/** always override it
 
-diff --git a/pkgs/applications/networking/dnscontrol/default.nix b/pkgs/applications/networking/dnscontrol/default.nix
-index ef6d723f3bbe..3145b015b4ef 100644
---- a/pkgs/applications/networking/dnscontrol/default.nix
-+++ b/pkgs/applications/networking/dnscontrol/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "dnscontrol";
--  version = "3.27.2";
-+  version = "3.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "StackExchange";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-2U5DlXnW+mCxGfdjikeMm+k+KyxDwjXmjGrH3uq4lJo=";
-+    sha256 = "sha256-LIW5z8xb7o9oah6P3GvhzXTPRoBNuxYfZlGq4l0KS8M=";
-   };
- 
--  vendorHash = "sha256-h0n0dR1iqeVEFvcDeMlfBu7mlrSNloAih2ZhT3ML1FI=";
-+  vendorHash = "sha256-fd3pf23Cw85RVYDrI9LYQIF0d3+o5VG+qqcN1c/xhuY=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+How did you determine that? Are you sure you do not have `~/.config/user-dirs.dirs` set by your desktop environment?
+
+> * load /run/current-system/sw/etc/xdg early - just after /store/xxx-packages; load /etc/xdg always latest
+
+I believe we determined in https://github.com/NixOS/nixpkgs/pull/67389, the first found config wins.
+
+> * strip `xdg-user-dirs-0.18` of user-dirs.defaults if /etc/xdg/user-dirs.defaults is present to prevent overriding
+
+That might require everyone to create `/etc/xdg/user-dirs.defaults` if they do not want all directories end up in their home directory.
