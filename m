@@ -1,32 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "exarkun" <exarkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_babashka:_1.1.173_=E2=86=92_1.2.174?=
-Date: Fri, 17 Mar 2023 17:18:16 +0000
-Message-ID: <221695.rc1140503890@nixpkgs.nixlore.dev>
-In-Reply-To: <221695.patch.c863a1beecb4@nixpkgs.nixlore.dev>
-References: <221695@nixpkgs.nixlore.dev> <221695.patch.c863a1beecb4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy3Packages.greenlet: Hide the derivation
+Date: Fri, 17 Mar 2023 17:23:11 +0000
+Message-ID: <221693.c1474166745@nixpkgs.nixlore.dev>
+In-Reply-To: <221693@nixpkgs.nixlore.dev>
+References: <221693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221695#discussion_r1140503890
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221693#issuecomment-1474166745
+X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/clojure/babashka.nix b/pkgs/development/interpreters/clojure/babashka.nix
-> @@ -23,6 +33,13 @@ buildGraalvmNativeImage rec {
-> [...]
->    '';
-> 
-> +  # As of v1.2.174, this will remove references to ${graalvmDrv}/conf/chronology,
-> +  # not sure the implications of this but this file is not available in
-> +  # graalvm19-ce anyway.
-> +  postInstall = ''
-> +    remove-references-to -t ${graalvmDrv} $out/bin/${executable}
-> +  '';
+@FRidh Could you suggest whether this general approach is acceptable or not?
 
-Even the official binaries are linking to this file:
-
-```
-$ strings bb | grep conf/chronology
-/home/circleci/graalvm-ce-java19-22.3.1/conf/chronology
-```
+Also, nixpkgs-review doesn't have any complaints so maybe even this specific change is also acceptable?
