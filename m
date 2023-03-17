@@ -1,15 +1,19 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_transmission:_3.00_=E2=86=92_4.0.2?=
-Date: Fri, 17 Mar 2023 02:21:54 +0000
-Message-ID: <221582.c1473018584@nixpkgs.nixlore.dev>
-In-Reply-To: <221582@nixpkgs.nixlore.dev>
-References: <221582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tplink-omada-client: 1.1.3 -> 1.1.5
+Date: Fri, 17 Mar 2023 02:31:36 +0000
+Message-ID: <221565.r1345183343@nixpkgs.nixlore.dev>
+In-Reply-To: <221565@nixpkgs.nixlore.dev>
+References: <221565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221582#issuecomment-1473018584
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221565#pullrequestreview-1345183343
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird, I didn't see that when I searched.
+Approved.
+
+Changes: https://github.com/MarkGodwin/tplink-omada-api/compare/release/v1.1.3...release/v1.1.5
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
