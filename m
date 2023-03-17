@@ -1,27 +1,27 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opencv: misc CUDA-related updates and fixes; add enableLto
-Date: Fri, 17 Mar 2023 13:55:01 +0000
-Message-ID: <221370.rc1140269525@nixpkgs.nixlore.dev>
-In-Reply-To: <221370.rc1139434422@nixpkgs.nixlore.dev>
-References: <221370@nixpkgs.nixlore.dev> <221370.rc1139434422@nixpkgs.nixlore.dev>
+Date: Fri, 17 Mar 2023 13:55:40 +0000
+Message-ID: <221370.rc1140270366@nixpkgs.nixlore.dev>
+In-Reply-To: <221370.rc1139436165@nixpkgs.nixlore.dev>
+References: <221370@nixpkgs.nixlore.dev> <221370.rc1139436165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221370#discussion_r1140269525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221370#discussion_r1140270366
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-> @@ -338,12 +368,30 @@ stdenv.mkDerivation {
+> @@ -227,6 +229,33 @@ let
 > [...]
-> +          (enableCuda && cudatoolkit.cc.isClang)
-> +      )
-> +    ))
->    ] ++ lib.optionals enableCuda [
->      "-DCUDA_FAST_MATH=ON"
-> -    "-DCUDA_HOST_COMPILER=${cudatoolkit.cc}/bin/cc"
-> +    # We need to set the C and C++ host compilers for CUDA to the same compiler.
-> +    "-DCMAKE_C_COMPILER=${cudatoolkit.cc}/bin/cc"
+> +  ] ++ lib.optionals enableCufft [
+> +    libcufft # cufft.h
+> +  ];
+> +
+> +  cuda-native-redist = symlinkJoin {
+> +    name = "cuda-native-redist-${cudaVersion}";
+> +    paths = with cudaPackages; [
+> +      cuda_cudart # cuda_runtime.h
 
-Good catch! Will fix.
+That's right! Unfortunately both the build and runtime dependencies need to be symlinked together :(
