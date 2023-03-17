@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networkd just stops managing my wlan0 after some generation changes
-Date: Thu, 16 Mar 2023 06:59:24 +0000
-Message-ID: <195777.c1471418287@nixpkgs.nixlore.dev>
-In-Reply-To: <195777@nixpkgs.nixlore.dev>
-References: <195777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeglut: 3.2.2 -> 3.4.0
+Date: Fri, 17 Mar 2023 10:14:16 +0000
+Message-ID: <195988.c1473604302@nixpkgs.nixlore.dev>
+In-Reply-To: <195988@nixpkgs.nixlore.dev>
+References: <195988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195777#issuecomment-1471418287
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195988#issuecomment-1473604302
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a constant, recurring issue that would be great if we can address. I don't understand networkd but losing connectivity to all of my wifi hosts on upgrades is starting to get burdensome. :(
+Please resolve the merge conflict.
