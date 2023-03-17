@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] vimPlugins.mark-radar-nvim: init at 2021-06-22
-Date: Fri, 17 Mar 2023 10:49:58 +0000
-Message-ID: <221633.patch.b1e462cad702@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] vimPlugins.intellitab-nvim: init at 2021-11-13
+Date: Fri, 17 Mar 2023 10:49:59 +0000
+Message-ID: <221633.patch.fd694a1b14b4@nixpkgs.nixlore.dev>
 In-Reply-To: <221633@nixpkgs.nixlore.dev>
 References: <221633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221633/commits/b1e462cad7027ed2713cdbcf0f458baae2f06210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221633/commits/fd694a1b14b4b8cd2d3ebde85159d2c72833139f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 9d97cf5a1f9d..16243fd0a90a 100644
+index 16243fd0a90a..34a8a185df1c 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -4785,6 +4785,18 @@ final: prev:
-     meta.homepage = "https://github.com/WhiteBlackGoose/magma-nvim-goose/";
+@@ -3968,6 +3968,18 @@ final: prev:
+     meta.homepage = "https://github.com/jbyuki/instant.nvim/";
    };
  
-+  mark-radar-nvim = buildVimPluginFrom2Nix {
-+    pname = "mark-radar.nvim";
-+    version = "2021-06-22";
++  intellitab-nvim = buildVimPluginFrom2Nix {
++    pname = "intellitab.nvim";
++    version = "2021-11-13";
 +    src = fetchFromGitHub {
-+      owner = "winston0410";
-+      repo = "mark-radar.nvim";
-+      rev = "d7fb84a670795a5b36b18a5b59afd1d3865cbec7";
-+      sha256 = "1y3l2c7h8czhw0b5m25iyjdyy0p4nqk4a3bxv583m72hn4ac8rz9";
++      owner = "pta2002";
++      repo = "intellitab.nvim";
++      rev = "a6c1a505865f6131866d609c52440306e9914b16";
++      sha256 = "19my464jsji7cb81h0agflzb0vmmb3f5kapv0wwhpdddcfzvp4fg";
 +    };
-+    meta.homepage = "https://github.com/winston0410/mark-radar.nvim/";
++    meta.homepage = "https://github.com/pta2002/intellitab.nvim/";
 +  };
 +
-   markdown-preview-nvim = buildVimPluginFrom2Nix {
-     pname = "markdown-preview.nvim";
-     version = "2022-05-13";
+   intero-neovim = buildVimPluginFrom2Nix {
+     pname = "intero-neovim";
+     version = "2019-11-15";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index e102b04a1f83..5bb43eacdd51 100644
+index 5bb43eacdd51..5767e5b8502b 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -401,6 +401,7 @@ https://github.com/alvarosevilla95/luatab.nvim/,,
- https://github.com/rktjmp/lush.nvim/,,
- https://github.com/mkasa/lushtags/,,
- https://github.com/WhiteBlackGoose/magma-nvim-goose/,HEAD,
-+https://github.com/winston0410/mark-radar.nvim/,HEAD,
- https://github.com/iamcco/markdown-preview.nvim/,,
- https://github.com/chentoast/marks.nvim/,,
- https://github.com/williamboman/mason-lspconfig.nvim/,HEAD,
+@@ -332,6 +332,7 @@ https://github.com/Darazaki/indent-o-matic/,,
+ https://github.com/Yggdroot/indentLine/,,
+ https://github.com/ciaranm/inkpot/,,
+ https://github.com/jbyuki/instant.nvim/,HEAD,
++https://github.com/pta2002/intellitab.nvim/,HEAD,
+ https://github.com/parsonsmatt/intero-neovim/,,
+ https://github.com/keith/investigate.vim/,,
+ https://github.com/neutaaaaan/iosvkem/,,
