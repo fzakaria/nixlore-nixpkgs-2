@@ -1,17 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] R: 4.2.2 -> 4.2.3
-Date: Fri, 17 Mar 2023 21:27:27 +0000
-Message-ID: <221546.c1474418348@nixpkgs.nixlore.dev>
-In-Reply-To: <221546@nixpkgs.nixlore.dev>
-References: <221546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/regreet: init
+Date: Fri, 17 Mar 2023 21:42:01 +0000
+Message-ID: <221075.c1474429139@nixpkgs.nixlore.dev>
+In-Reply-To: <221075@nixpkgs.nixlore.dev>
+References: <221075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221546#issuecomment-1474418348
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221075#issuecomment-1474429139
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-That's great, thanks for testing! It's probably my old hardware
-(westmere).
+Okay, I've tested the module with the default option of using cage. It works, but scaling is 1 on HiDPI screens with no way of changing it. Regardless, it's working and the user can change the compositor should they need to.
