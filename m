@@ -1,19 +1,31 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
-Date: Fri, 17 Mar 2023 11:52:37 +0000
-Message-ID: <221229.r1345752815@nixpkgs.nixlore.dev>
-In-Reply-To: <221229@nixpkgs.nixlore.dev>
-References: <221229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbqn: 2022-11-27 -> 2023-02-01
+Date: Fri, 17 Mar 2023 12:28:27 +0000
+Message-ID: <221531.rc1140171226@nixpkgs.nixlore.dev>
+In-Reply-To: <221531.rc1139506491@nixpkgs.nixlore.dev>
+References: <221531@nixpkgs.nixlore.dev> <221531.rc1139506491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#pullrequestreview-1345752815
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221531#discussion_r1140171226
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
+> @@ -74,43 +66,40 @@ stdenv.mkDerivation rec {
+> [...]
+>    '';
+>  
+>    meta = with lib; {
+>      homepage = "https://github.com/dzaima/CBQN/";
+>      description = "BQN implementation in C";
+>      license = licenses.gpl3Plus;
+> -    maintainers = with maintainers; [ AndersonTorres sternenseemann synthetica shnarazk ];
+> +    maintainers = with maintainers; [
 
-The only impurity of Rust builder is the dependency downloading for the root `Cargo.lock`. If it's the only issue, we can use `rustPlatform.{fetchCargoTarball,cargoSetupHook}` to vendor it in a normal `mkDerivation`. This can hopefully get rid of all sub-derivations of `buildRustPackage` and `fakeCargo`.
+I can't see a reason why the formatter merged one-element lists.
 
-There's a package doing this technique for example: https://github.com/NixOS/nixpkgs/blob/0fddb7adbc43e692335cbbd1f736e16b51bb22e2/pkgs/development/tools/ashpd-demo/default.nix#L37
+The idea of putting one element per line is precisely reduce future diffs. Merging one-line lists goes against this.
+
+It deserves a bug report...
