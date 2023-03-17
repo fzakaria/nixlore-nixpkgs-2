@@ -1,38 +1,54 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.LazyVim: init at 2023-03-16
-Date: Fri, 17 Mar 2023 06:33:40 +0000
-Message-ID: <221607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.LazyVim: init at 2023-03-16
+Date: Fri, 17 Mar 2023 06:33:41 +0000
+Message-ID: <221607.patch.ae8f6bfab801@nixpkgs.nixlore.dev>
+In-Reply-To: <221607@nixpkgs.nixlore.dev>
+References: <221607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221607/commits/ae8f6bfab80130dcc43cf1d1c969809ccac02a9e
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221607
-base-commit: 1a19ae5b677797c0f2ba4f28304dd054964ed3b9
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 49fc219c3422..ba24e1359af6 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -171,6 +171,18 @@ final: prev:
+     meta.homepage = "https://github.com/vigoux/LanguageTool.nvim/";
+   };
+ 
++  LazyVim = buildVimPluginFrom2Nix {
++    pname = "LazyVim";
++    version = "2023-03-17";
++    src = fetchFromGitHub {
++      owner = "LazyVim";
++      repo = "LazyVim";
++      rev = "c10e550639caef68146d122d9bc4a66f2f38650a";
++      sha256 = "04d062kxa0pz57liymim3i17hz51w0690c2y4q22h3kfarcmj0ws";
++    };
++    meta.homepage = "https://github.com/LazyVim/LazyVim/";
++  };
++
+   LeaderF = buildVimPluginFrom2Nix {
+     pname = "LeaderF";
+     version = "2023-03-02";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 15184a29c6c4..fa1fea2ab881 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -13,6 +13,7 @@ https://github.com/ionide/Ionide-vim/,HEAD,
+ https://github.com/martinda/Jenkinsfile-vim-syntax/,,
+ https://github.com/autozimu/LanguageClient-neovim/,,
+ https://github.com/vigoux/LanguageTool.nvim/,,
++https://github.com/LazyVim/LazyVim/,,
+ https://github.com/Yggdroot/LeaderF/,,
+ https://github.com/Valloric/MatchTagAlways/,,
+ https://github.com/numToStr/Navigator.nvim/,,
