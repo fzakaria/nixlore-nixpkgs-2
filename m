@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: 1.11.1.1252 -> 1.11.1.1257
-Date: Fri, 17 Mar 2023 11:06:29 +0000
-Message-ID: <221578.merged.1679051189@nixpkgs.nixlore.dev>
-In-Reply-To: <221578@nixpkgs.nixlore.dev>
-References: <221578@nixpkgs.nixlore.dev>
+Subject: Re: Change default nixpkgs' cudaCapabilities
+Date: Fri, 17 Mar 2023 11:07:55 +0000
+Message-ID: <221564.c1473670492@nixpkgs.nixlore.dev>
+In-Reply-To: <221564@nixpkgs.nixlore.dev>
+References: <221564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221578
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221564#issuecomment-1473670492
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdcedf61a096b34d33a014dccb998fdc9b8f5a22.
+- [ ] Do builds like `[ "8.6" "7.0+PTX" ]` work? Should we consider them?
