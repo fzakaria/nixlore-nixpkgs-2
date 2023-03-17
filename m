@@ -1,19 +1,19 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20230316 -> 20230322
-Date: Fri, 17 Mar 2023 19:03:53 +0000
-Message-ID: <221710.c1474283620@nixpkgs.nixlore.dev>
-In-Reply-To: <221710@nixpkgs.nixlore.dev>
-References: <221710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: make $tool-prefixed `cpp` wrapping unconditional
+Date: Fri, 17 Mar 2023 19:04:03 +0000
+Message-ID: <221700.r1346521139@nixpkgs.nixlore.dev>
+In-Reply-To: <221700@nixpkgs.nixlore.dev>
+References: <221700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221710#issuecomment-1474283620
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221700#pullrequestreview-1346521139
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 221710` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Thanks for being so on the ball.
 
-- signalbackup-tools
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
