@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperwork: Patch broken libreoffice path
-Date: Fri, 17 Mar 2023 19:29:46 +0000
-Message-ID: <221163.c1474310067@nixpkgs.nixlore.dev>
-In-Reply-To: <221163@nixpkgs.nixlore.dev>
-References: <221163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2023-03-06 -> 2023-03-13
+Date: Fri, 17 Mar 2023 19:31:30 +0000
+Message-ID: <221523.merged.1679081490@nixpkgs.nixlore.dev>
+In-Reply-To: <221523@nixpkgs.nixlore.dev>
+References: <221523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221163#issuecomment-1474310067
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221523
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see that you submitted the patch upstream (thank you!) and that it was accepted. Can you rewrite the PR to use fetchpatch instead? (fetchpatch is preferred so that the size of nixpkgs as a git repo increases less, even though for such a small patch the difference is small)
+Merged into master as 973123248b0e53531d0403c5522d5e77626d450e.
