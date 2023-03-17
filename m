@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.3.7 -> 6.3.8
-Date: Fri, 17 Mar 2023 01:06:52 +0000
-Message-ID: <221567.merged.1679015212@nixpkgs.nixlore.dev>
-In-Reply-To: <221567@nixpkgs.nixlore.dev>
-References: <221567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.identify: 2.5.20 -> 2.5.21
+Date: Fri, 17 Mar 2023 01:07:17 +0000
+Message-ID: <221566.merged.1679015237@nixpkgs.nixlore.dev>
+In-Reply-To: <221566@nixpkgs.nixlore.dev>
+References: <221566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221566
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9e78a6f0d9c060aa8ca9725a187c29a6adebcc0.
+Merged into master as f4f778ed4c565f1668a4806fe27879fe5186ffca.
