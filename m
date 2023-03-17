@@ -1,40 +1,42 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roon-server: 2.0-1223 -> 2.0-1234
-Date: Fri, 17 Mar 2023 15:49:35 +0000
-Message-ID: <221680.patch.105443edbb34@nixpkgs.nixlore.dev>
-In-Reply-To: <221680@nixpkgs.nixlore.dev>
-References: <221680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zrythm: 1.0.0-beta.4.5.62 -> 1.0.0-beta.4.6.3
+Date: Fri, 17 Mar 2023 15:52:23 +0000
+Message-ID: <221681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221680/commits/105443edbb3497fd802279c9ec6d6b2b5ef0626f
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221681
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/roon-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/roon-server/default.nix b/pkgs/servers/roon-server/default.nix
-index 2f60d525dc07..66c878d00e1b 100644
---- a/pkgs/servers/roon-server/default.nix
-+++ b/pkgs/servers/roon-server/default.nix
-@@ -15,7 +15,7 @@
- , stdenv
- }:
- let
--  version = "2.0-1223";
-+  version = "2.0-1234";
-   urlVersion = builtins.replaceStrings [ "." "-" ] [ "00" "0" ] version;
- in
- stdenv.mkDerivation {
-@@ -24,7 +24,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://download.roonlabs.com/updates/production/RoonServer_linuxx64_${urlVersion}.tar.bz2";
--    hash = "sha256-1jHNHj1tB80/CdE7GPCgRsI0+2Gfx4kiE6a0EOI/K5U=";
-+    hash = "sha256-644tLtNr3rl3sB3BF0QoiwuIF4tWS8PjehmPKwdpg2k=";
-   };
- 
-   dontConfigure = true;
+https://git.sr.ht/~alextee/zrythm/refs/v1.0.0-beta.4.6.3
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@magnetophon @tshaynik
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221681
+base-commit: 442fb2ba9085063bab17aff44aa86f461d221613
