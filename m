@@ -1,91 +1,39 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gimpPlugins.resynthesizer: requires python2
-Date: Fri, 17 Mar 2023 05:28:09 +0000
-Message-ID: <221599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagick: 7.1.1-2 -> 7.1.1-3
+Date: Fri, 17 Mar 2023 05:39:52 +0000
+Message-ID: <221600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221599
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221600
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
+Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-2...7.1.1-3
 
-`gimpPlugins.resynthesizer` requires python2, which is not pulled in automatically. This is mentioned in https://github.com/NixOS/nixpkgs/issues/205742.
+###### Things done
 
-### Steps To Reproduce
-
-- I install `gimpPlugins.resynthesizer` with `nix-env -iA nixpkgs.gimp-with-plugins`, but it doesn't work out of the box. GIMP's python2 bindings are missing.
-- I can include python2 manually, with `packageOverrides`:
-```nix
-# cat ~/.config/nixpkgs/config.nix 
-{
-  packageOverrides = pkgs: with pkgs; {
-    gimp = gimp.override {
-      withPython = true;
-    };
-  };
-}
-```
-... as mentioned in https://github.com/NixOS/nixpkgs/issues/205742. However, IMHO this should be automatic.
-
-### Expected behavior
-
-`gimp.override { withPython = true; }` should be part of `resynthesizer`.
-
-### There is an attempt
-
-I am not at all familiar with nix, though I did try to do this with `resynthesizer.overrideAttrs` and failed:
-```nix
-# cat ~/.config/nixpkgs/config.nix 
-{
-  packageOverrides = pkgs: with pkgs; {
-    gimpPlugins.resynthesizer = with gimpPlugins; resynthesizer.overrideAttrs (
-      outAttr: inAttr: {
-        gimp = gimp.override {
-          withPython = true;
-        };
-      }
-    );  ## this does NOT work
-  };
-}
-```
-I am not sure if it's okay to naively add `gimp.override` to `resynthesizer` with `resynthesizer.overrideAttrs`. This also causes `gimpPlugins` to skip all other plugins which I don't understand why:
-```
-nix-repl> (import <nixpkgs> {}).gimpPlugins
-{ resynthesizer = «derivation /nix/store/cnw590qf5394h3si209g73znzdmdsm54-gimp-plugin-resynthesizer-2.0.3.drv»; }
-
-### ^ somehow all other plugins are gone once I used `resynthesizer.overrideAttrs`
-### ... consequently, `gimp-with-plugins` fails:
-
-nix-repl> (import <nixpkgs> {}).gimp-with-plugins
-error: attribute 'gimp' missing
-
-       at /nix/store/hdcd9p53x22cbpcgqas3p1lh6sgrqsyd-nixpkgs/nixpkgs/pkgs/applications/graphics/gimp/wrapper.nix:5:43:
-
-            4| allPlugins = lib.filter (pkg: lib.isDerivation pkg && !pkg.meta.broken or false) (lib.attrValues gimpPlugins);
-            5| selectedPlugins = lib.filter (pkg: pkg != gimpPlugins.gimp) (if plugins == null then allPlugins else plugins);
-             |                                           ^
-            6| extraArgs = map (x: x.wrapArgs or "") selectedPlugins;
-```
-### Notify maintainers
-
-@jtojnar
-
-This is a non-essential bug; it's more like a feature request... Sorry for the noise.
-
-### Metadata
-```console
-[$USER@$HOST:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.94-1-MANJARO, Manjaro Linux, noversion, rolling`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.2`
- - channels($USER): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/$USER/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/221599
+GitHub: https://github.com/NixOS/nixpkgs/pull/221600
+base-commit: fff0a29d9342d4384cdf833bd0b90ec89fccc4fb
