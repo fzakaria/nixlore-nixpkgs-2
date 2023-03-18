@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_4: 1.4.4 -> 1.4.6
-Date: Sat, 18 Mar 2023 13:30:21 +0000
-Message-ID: <221833.c1474852501@nixpkgs.nixlore.dev>
-In-Reply-To: <221833@nixpkgs.nixlore.dev>
-References: <221833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-bin: 1.12.2 -> 1.13.0
+Date: Sat, 18 Mar 2023 13:30:35 +0000
+Message-ID: <221835.merged.1679146235@nixpkgs.nixlore.dev>
+In-Reply-To: <221835@nixpkgs.nixlore.dev>
+References: <221835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221833#issuecomment-1474852501
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221835
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #221850
+Merged into master as 0f45f4ab3d0f041d7d134ac8e04ab61d025df931.
