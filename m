@@ -1,39 +1,39 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] sssd: disable parallel installs
-Date: Sat, 18 Mar 2023 06:54:24 +0000
-Message-ID: <221784.patch.82c5a2b62eed@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] openblas: Fix include path in generated .pc file
+Date: Sat, 18 Mar 2023 06:54:25 +0000
+Message-ID: <221784.patch.3193ea682eb5@nixpkgs.nixlore.dev>
 In-Reply-To: <221784@nixpkgs.nixlore.dev>
 References: <221784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221784/commits/82c5a2b62eed1ab585eeb2694b6327ccf09c423b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221784/commits/3193ea682eb5251691220f2d6dade6d48fc2043b
 X-GitHub-Login: software-artificer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change parallel install fails as:
-
-    install flags: -j16
-    ...
-    libbtool:   error: error: relink '_py3sss.la' with the above command before installing it
-    libtool: warning: '/build/source/libsss_cert.la' has not been installed in '/nix/store/apyk9a6q7bc7d1fnn81vqrwil4waw9cd-sssd-2.8.2/lib/sssd'
-    make[3]: *** [Makefile:13362: install-py3execLTLIBRARIES] Error 1
 ---
- pkgs/os-specific/linux/sssd/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/libraries/science/math/openblas/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
-index 328098dbea33..b56748a94697 100644
---- a/pkgs/os-specific/linux/sssd/default.nix
-+++ b/pkgs/os-specific/linux/sssd/default.nix
-@@ -54,6 +54,9 @@ stdenv.mkDerivation rec {
-   '';
- 
-   enableParallelBuilding = true;
-+  # Disable parallel install due to missing depends:
-+  #   libtool:   error: error: relink '_py3sss.la' with the above command before installing i
-+  enableParallelInstalling = false;
-   nativeBuildInputs = [ autoreconfHook makeWrapper pkg-config doxygen ];
-   buildInputs = [ augeas dnsutils c-ares curl cyrus_sasl ding-libs libnl libunistring nss
-                   samba nfs-utils p11-kit python3 popt
+diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+index 0477f859eef5..2de466907304 100644
+--- a/pkgs/development/libraries/science/math/openblas/default.nix
++++ b/pkgs/development/libraries/science/math/openblas/default.nix
+@@ -183,6 +183,7 @@ stdenv.mkDerivation rec {
+     FC = "${stdenv.cc.targetPrefix}gfortran";
+     CC = "${stdenv.cc.targetPrefix}${if stdenv.cc.isClang then "clang" else "cc"}";
+     PREFIX = placeholder "out";
++    OPENBLAS_INCLUDE_DIR = "${placeholder "dev"}/include";
+     NUM_THREADS = 64;
+     INTERFACE64 = blas64;
+     NO_STATIC = !enableStatic;
+@@ -218,7 +219,7 @@ stdenv.mkDerivation rec {
+ Name: $alias
+ Version: ${version}
+ Description: $alias provided by the OpenBLAS package.
+-Cflags: -I$out/include
++Cflags: -I$dev/include
+ Libs: -L$out/lib -lopenblas
+ EOF
+     done
