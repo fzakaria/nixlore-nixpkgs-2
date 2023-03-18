@@ -1,15 +1,15 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "dzmitry-lahoda" <dzmitry-lahoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperwork: Patch broken libreoffice path
-Date: Sat, 18 Mar 2023 10:35:01 +0000
-Message-ID: <221163.c1474807878@nixpkgs.nixlore.dev>
-In-Reply-To: <221163@nixpkgs.nixlore.dev>
-References: <221163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
+Date: Sat, 18 Mar 2023 10:47:27 +0000
+Message-ID: <221229.c1474810292@nixpkgs.nixlore.dev>
+In-Reply-To: <221229@nixpkgs.nixlore.dev>
+References: <221229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221163#issuecomment-1474807878
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#issuecomment-1474810292
+X-GitHub-Login: dzmitry-lahoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reminder @symphorien ! I've updated it.
+i am on home-manager 2.11 on popos! gnome. how i can test this anki update without switching my whole packages?
