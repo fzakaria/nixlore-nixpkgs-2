@@ -1,15 +1,27 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "developer-guy" <developer-guy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucash: Fix compilation w/ newer glib/gcc
-Date: Sat, 18 Mar 2023 11:58:10 +0000
-Message-ID: <220751.c1474828314@nixpkgs.nixlore.dev>
-In-Reply-To: <220751@nixpkgs.nixlore.dev>
-References: <220751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] docker-buildx: add developer-guy to maintainers list, upgrade docker-buildx to 0.10.4
+Date: Sat, 18 Mar 2023 12:26:48 +0000
+Message-ID: <221023.rc1141010454@nixpkgs.nixlore.dev>
+In-Reply-To: <221023.rc1134601194@nixpkgs.nixlore.dev>
+References: <221023@nixpkgs.nixlore.dev> <221023.rc1134601194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220751#issuecomment-1474828314
-X-GitHub-Login: rski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221023#discussion_r1141010454
+X-GitHub-Login: developer-guy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated the list of patches and fixed the glibc mention
+> diff --git a/pkgs/applications/virtualization/docker/buildx.nix b/pkgs/applications/virtualization/docker/buildx.nix
+> @@ -2,13 +2,13 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "docker";
+>      repo = "buildx";
+>      rev = "v${version}";
+> -    sha256 = "sha256-nJR+wpWa7y8Mq6WWj1ZH/FRCtar40XP2fwyl1hMgELI=";
+> +    sha256 = "sha256-hYEFboZa6RGiy0wr7NEWaf5KCz/O7KGXTc6c9hMmoXk=";
+>    };
+
+thx, fixed.
