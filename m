@@ -1,23 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: assorted KDE-related updates and cleanups
-Date: Sat, 18 Mar 2023 16:59:40 +0000
-Message-ID: <221839.rc1141057840@nixpkgs.nixlore.dev>
-In-Reply-To: <221839.rc1141056819@nixpkgs.nixlore.dev>
-References: <221839@nixpkgs.nixlore.dev> <221839.rc1141056819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 1.51.2 -> 1.52.0
+Date: Sat, 18 Mar 2023 16:59:41 +0000
+Message-ID: <221847.merged.1679158781@nixpkgs.nixlore.dev>
+In-Reply-To: <221847@nixpkgs.nixlore.dev>
+References: <221847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221839#discussion_r1141057840
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221847
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/kirigami-addons/default.nix b/pkgs/development/libraries/kirigami-addons/default.nix
-> @@ -12,14 +12,14 @@
->  
->  mkDerivation rec {
->    pname = "kirigami-addons";
-> -  version = "0.6";
-> +  version = "0.7.2";
-
-(both 23.01 and 23.04)
+Merged into master as f609594f6d2a4a27b56f3793b513eadbb405dc31.
