@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftools: 5.19.12 -> 6.2; sync with linuxHeaders
-Date: Sat, 18 Mar 2023 20:59:36 +0000
-Message-ID: <221890.r1347239821@nixpkgs.nixlore.dev>
-In-Reply-To: <221890@nixpkgs.nixlore.dev>
-References: <221890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 8.0.0 -> 8.1.0
+Date: Sat, 18 Mar 2023 21:01:02 +0000
+Message-ID: <221883.merged.1679173262@nixpkgs.nixlore.dev>
+In-Reply-To: <221883@nixpkgs.nixlore.dev>
+References: <221883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221890#pullrequestreview-1347239821
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221883
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Sounds OK; systemd still builds atop master.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Merged into master as 57ee518715e47140727bf0dedc3ae0ce75765515.
