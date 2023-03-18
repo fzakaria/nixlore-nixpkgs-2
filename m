@@ -1,15 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv: Without `dontStrip = true;`, PE executables have their timestamps updated during build, breaking reproducibility
-Date: Sat, 18 Mar 2023 23:00:39 +0000
-Message-ID: <221419.c1475024267@nixpkgs.nixlore.dev>
-In-Reply-To: <221419@nixpkgs.nixlore.dev>
-References: <221419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpcap: build with libnl
+Date: Sat, 18 Mar 2023 23:36:40 +0000
+Message-ID: <221476.rc1141210083@nixpkgs.nixlore.dev>
+In-Reply-To: <221476.patch.d3e9c6c8a322@nixpkgs.nixlore.dev>
+References: <221476@nixpkgs.nixlore.dev> <221476.patch.d3e9c6c8a322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221419#issuecomment-1475024267
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221476#discussion_r1141210083
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you feel brave try this tweak to see if it helps you: https://github.com/NixOS/nixpkgs/pull/221913
+> diff --git a/pkgs/development/libraries/libpcap/default.nix b/pkgs/development/libraries/libpcap/default.nix
+> @@ -19,10 +20,12 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  buildInputs = lib.optionals withRemote [ libxcrypt ];
+> +  buildInputs = lib.optionals stdenv.isLinux [ libnl ]
+> +    ++ lib.optionals withRemote [ libxcrypt ];
+>  
+>    nativeBuildInputs = [ flex bison ]
+> -    ++ lib.optionals withBluez [ bluez.dev pkg-config ];
+> +    ++ lib.optionals stdenv.isLinux [ pkg-config ]
+
+is pkg-config removed because it is useless on mac ?
