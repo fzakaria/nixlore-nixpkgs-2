@@ -1,45 +1,44 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvirt: add missing 'ssh' to $PATH
-Date: Sat, 18 Mar 2023 21:32:40 +0000
-Message-ID: <221902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvirt: add missing 'ssh' to $PATH
+Date: Sat, 18 Mar 2023 21:32:41 +0000
+Message-ID: <221902.patch.81aca8ff9840@nixpkgs.nixlore.dev>
+In-Reply-To: <221902@nixpkgs.nixlore.dev>
+References: <221902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221902/commits/81aca8ff98400fea38f0c30ce0ef85d0c726b9da
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Fixes this error when trying to migrate a VM using Connectivity Mode
 Tunneled:
-```
-Unable to migrate guest: Cannot find 'ssh' in path: No such file or directory
-```
+
+  Unable to migrate guest: Cannot find 'ssh' in path: No such file or directory
+
 Fixes https://github.com/NixOS/nixpkgs/issues/221815
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221902
-base-commit: f5ec87b82832736f1624874fd34eb60c0b68bdd6
+ pkgs/development/libraries/libvirt/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+index c74f70892c5f..9a012e401eed 100644
+--- a/pkgs/development/libraries/libvirt/default.nix
++++ b/pkgs/development/libraries/libvirt/default.nix
+@@ -22,6 +22,7 @@
+ , makeWrapper
+ , meson
+ , ninja
++, openssh
+ , perl
+ , perlPackages
+ , polkit
+@@ -91,6 +92,7 @@ let
+     lvm2
+     numactl
+     numad
++    openssh
+     pmutils
+     systemd
+   ] ++ lib.optionals enableIscsi [
