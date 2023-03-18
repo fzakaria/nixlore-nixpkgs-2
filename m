@@ -1,38 +1,83 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] alsa-tools: remove python-dependent tools
-Date: Sat, 18 Mar 2023 18:44:00 +0000
-Message-ID: <221887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] alsa-tools: remove python-dependent tools
+Date: Sat, 18 Mar 2023 18:44:01 +0000
+Message-ID: <221887.patch.37c3d774a5d0@nixpkgs.nixlore.dev>
+In-Reply-To: <221887@nixpkgs.nixlore.dev>
+References: <221887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221887/commits/37c3d774a5d08b42b81d355f1e48740145656113
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221887
-base-commit: 915f1c0cdb29c4d28e083d9220988c3a18d42e3f
+ .../linux/alsa-project/alsa-tools/default.nix      | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/alsa-project/alsa-tools/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-tools/default.nix
+index 5a00e51d890d..e0170042027b 100644
+--- a/pkgs/os-specific/linux/alsa-project/alsa-tools/default.nix
++++ b/pkgs/os-specific/linux/alsa-project/alsa-tools/default.nix
+@@ -6,7 +6,6 @@
+ , gtk2
+ , gtk3
+ , pkg-config
+-, python3
+ }:
+ 
+ stdenv.mkDerivation (self: {
+@@ -20,7 +19,6 @@ stdenv.mkDerivation (self: {
+ 
+   nativeBuildInputs = [
+     pkg-config
+-    python3
+   ];
+ 
+   buildInputs = [
+@@ -40,7 +38,7 @@ stdenv.mkDerivation (self: {
+     "hdspconf"
+     "hdsploader"
+     "hdspmixer"
+-    "hwmixvolume"
++    # "hwmixvolume" # Requires old, unmaintained, abandoned EOL Python 2
+     "ld10k1"
+     # "qlo10k1" # needs Qt
+     "mixartloader"
+@@ -50,14 +48,10 @@ stdenv.mkDerivation (self: {
+     # "seq" # mysterious configure error
+     "sscape_ctl"
+     "us428control"
+-    # "usx2yloader" # tries to create /etc/hptplug/usb
++    # "usx2yloader" # tries to create /etc/hotplug/usb
+     "vxloader"
+   ];
+ 
+-  postPatch = ''
+-    patchShebangs hwmixvolume/
+-  '';
+-
+   configurePhase = ''
+     runHook preConfigure
+ 
+@@ -74,8 +68,8 @@ stdenv.mkDerivation (self: {
+   buildPhase = ''
+     runHook preBuild
+ 
+-    echo "Building $tool:"
+     for tool in $TOOLSET; do
++      echo "Building $tool:"
+       pushd "$tool"
+       make
+       popd
+@@ -87,8 +81,8 @@ stdenv.mkDerivation (self: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    echo "Installing $tool:"
+     for tool in $TOOLSET; do
++      echo "Installing $tool:"
+       pushd "$tool"
+       make install
+       popd
