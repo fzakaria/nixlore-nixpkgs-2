@@ -1,15 +1,17 @@
-From: "wuyoli" <wuyoli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] avizo: fix dependencies of helper scripts
-Date: Sat, 18 Mar 2023 00:10:28 +0000
-Message-ID: <220162.c1474534374@nixpkgs.nixlore.dev>
+Date: Sat, 18 Mar 2023 00:21:30 +0000
+Message-ID: <220162.r1346846382@nixpkgs.nixlore.dev>
 In-Reply-To: <220162@nixpkgs.nixlore.dev>
 References: <220162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220162#issuecomment-1474534374
-X-GitHub-Login: wuyoli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220162#pullrequestreview-1346846382
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changed light for brightnessctl since [light is abandoned](https://github.com/haikarainen/light/issues/147)
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
