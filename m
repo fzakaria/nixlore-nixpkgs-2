@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: 8.0.0 -> 8.1.0
-Date: Sat, 18 Mar 2023 21:01:02 +0000
-Message-ID: <221883.merged.1679173262@nixpkgs.nixlore.dev>
-In-Reply-To: <221883@nixpkgs.nixlore.dev>
-References: <221883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] tree-wide: convert rust with git deps to importCargoLock
+Date: Sat, 18 Mar 2023 21:04:00 +0000
+Message-ID: <221716.rc1141159638@nixpkgs.nixlore.dev>
+In-Reply-To: <221716.rc1141151655@nixpkgs.nixlore.dev>
+References: <221716@nixpkgs.nixlore.dev> <221716.rc1141151655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221883
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221716#discussion_r1141159638
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57ee518715e47140727bf0dedc3ae0ce75765515.
+> diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+> @@ -10,6 +10,8 @@
+>    # Allow `builtins.fetchGit` to be used to not require hashes for git dependencies
+>  , allowBuiltinFetchGit ? false
+>  
+> +, fetchSubmodules ? false
+
+That's a good question. To match cargo behavior, yes.
