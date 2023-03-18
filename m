@@ -1,52 +1,44 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jpegoptim: apply patch for CVE-2023-27781
-Date: Sat, 18 Mar 2023 11:07:10 +0000
-Message-ID: <221829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jpegoptim: apply patch for CVE-2023-27781
+Date: Sat, 18 Mar 2023 11:07:11 +0000
+Message-ID: <221829.patch.b3cf05383eb1@nixpkgs.nixlore.dev>
+In-Reply-To: <221829@nixpkgs.nixlore.dev>
+References: <221829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221829/commits/b3cf05383eb1b717011df8d752709a9ddcd7dffa
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 See https://github.com/tjko/jpegoptim/issues/132
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- akkoma-frontends.akkoma-fe
-- curtail
-- discourse
-- discourseAllPlugins
-- image_optim
-- jpegoptim
-- sacad
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221829
-base-commit: 2e29c38ec41236bef9a4ae8001beb47bc215d99c
+ pkgs/applications/graphics/jpegoptim/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/jpegoptim/default.nix b/pkgs/applications/graphics/jpegoptim/default.nix
+index ff00d565f47d..c7dbb39ae5b2 100644
+--- a/pkgs/applications/graphics/jpegoptim/default.nix
++++ b/pkgs/applications/graphics/jpegoptim/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, libjpeg }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, libjpeg }:
+ 
+ stdenv.mkDerivation rec {
+   version = "1.5.2";
+@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-PROQvOqsis8we58OOZ/kuY+L/CoV7XfnY9wvrpsTJu8=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2023-27781.patch";
++      url = "https://github.com/tjko/jpegoptim/commit/29a073ad297a0954f5e865264e24755d0ffe53ed.patch";
++      hash = "sha256-YUjVg0cvElhzMG3b4t5bqcqnHAuzDoNvSqe0yvlgX4E=";
++    })
++  ];
++
+   # There are no checks, it seems.
+   doCheck = false;
+ 
