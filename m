@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.sniprun: 1.2.8 -> 1.2.13
-Date: Sat, 18 Mar 2023 19:17:36 +0000
-Message-ID: <221819.merged.1679167056@nixpkgs.nixlore.dev>
-In-Reply-To: <221819@nixpkgs.nixlore.dev>
-References: <221819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metamorphose2: migrate to wxPython_4_2
+Date: Sat, 18 Mar 2023 19:21:39 +0000
+Message-ID: <221866.c1474962840@nixpkgs.nixlore.dev>
+In-Reply-To: <221866@nixpkgs.nixlore.dev>
+References: <221866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221819
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221866#issuecomment-1474962840
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0661c9406eed2766eb8b28b74ce97bdd4d53756.
+Result of `nixpkgs-review pr 221866` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- metamorphose2
