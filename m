@@ -1,17 +1,20 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Qtile
-Date: Sat, 18 Mar 2023 10:36:39 +0000
-Message-ID: <221761.c1474808093@nixpkgs.nixlore.dev>
-In-Reply-To: <221761@nixpkgs.nixlore.dev>
-References: <221761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 13.2.0 -> 13.2.2
+Date: Sat, 18 Mar 2023 10:37:49 +0000
+Message-ID: <221810.c1474808259@nixpkgs.nixlore.dev>
+In-Reply-To: <221810@nixpkgs.nixlore.dev>
+References: <221810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221761#issuecomment-1474808093
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221810#issuecomment-1474808259
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @mweinelt (since you did the pywlroots bump)
+Result of `nixpkgs-review pr 221810` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The pywlroots bump from #218614 and the last staging-next broke qtile (the only reverse dep of pywlroots) since qtile currently requires pywlroots 0.15 until a new release supports 0.16
+  2 packages built:
+
+- python310Packages.peaqevcore
+- python311Packages.peaqevcore
