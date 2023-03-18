@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.sniprun: 1.2.8 -> 1.2.13
-Date: Sat, 18 Mar 2023 15:03:45 +0000
-Message-ID: <221819.c1474873404@nixpkgs.nixlore.dev>
-In-Reply-To: <221819@nixpkgs.nixlore.dev>
-References: <221819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: Fix error when GitLab Pages is not enabled
+Date: Sat, 18 Mar 2023 15:04:03 +0000
+Message-ID: <221816.c1474873454@nixpkgs.nixlore.dev>
+In-Reply-To: <221816@nixpkgs.nixlore.dev>
+References: <221816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221819#issuecomment-1474873404
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221816#issuecomment-1474873454
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> [x] Tested, as applicable:
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/44
+Where? `nixos/tests/gitlab.nix` enables pages.
