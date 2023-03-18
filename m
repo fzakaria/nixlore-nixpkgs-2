@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mrene" <mrene@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jpegoptim: apply patch for CVE-2023-27781
-Date: Sat, 18 Mar 2023 13:57:51 +0000
-Message-ID: <221829.merged.1679147871@nixpkgs.nixlore.dev>
-In-Reply-To: <221829@nixpkgs.nixlore.dev>
-References: <221829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl-wmbus: init at unstable-2022-05-07
+Date: Sat, 18 Mar 2023 13:58:29 +0000
+Message-ID: <221814.r1347002029@nixpkgs.nixlore.dev>
+In-Reply-To: <221814@nixpkgs.nixlore.dev>
+References: <221814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221829
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221814#pullrequestreview-1347002029
+X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5b33803cd612c868d669267816c465d7a6854ae.
+I managed to get this to build on darwin by substituting `CC=gcc` by `CC?=gcc` in the uptream makefile.
+
+Since it only deal with stdio data, it's safe to assume it'll work on all unix platforms and doesn't need to be restricted to linux.
