@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_spicetify-cli_2.16.1_=E2=86=92_2.16.2?=
-Date: Sat, 18 Mar 2023 17:50:17 +0000
-Message-ID: <221857.closed.1679161817@nixpkgs.nixlore.dev>
-In-Reply-To: <221857@nixpkgs.nixlore.dev>
-References: <221857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidsvn: 0.12.1 -> unstable-2021-08-02
+Date: Sat, 18 Mar 2023 17:50:19 +0000
+Message-ID: <221865.c1474930630@nixpkgs.nixlore.dev>
+In-Reply-To: <221865@nixpkgs.nixlore.dev>
+References: <221865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221857
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221865#issuecomment-1474930630
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Result of `nixpkgs-review pr 221865` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- rapidsvn
