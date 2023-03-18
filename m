@@ -1,79 +1,38 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "cdmistman" <cdmistman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cudaPackages.nccl: only ever builds with default version of `cudaPackages`
-Date: Sat, 18 Mar 2023 20:20:26 +0000
-Message-ID: <221895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord: 0.0.264 -> 0.0.273
+Date: Sat, 18 Mar 2023 20:21:26 +0000
+Message-ID: <221896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221895
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221896
+X-GitHub-Login: cdmistman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-`nccl` is only ever built with the default version of `cudaPackages` because the line which adds the derivation never changes the version of `cudaPackages` provided:
+###### Things done
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/cuda-packages.nix#L48
-
-I confirmed this by making this change to the `nccl` derivation
-```nix
-cuda-redist = throw "cudaPackages.cudaVersion is ${cudaPackages.cudaVersion}";
-```
-and trying to build it with two different versions of `cudaPackages`. Notice that the error is the same:
-```console
-[connorbaker@fedora nixpkgs]$ nix build --impure -L .#cudaPackages.nccl
-warning: Git tree '/home/connorbaker/Documents/nixpkgs' is dirty
-error:
-       … while calling the 'derivationStrict' builtin
-
-         at //builtin/derivation.nix:9:12: (source not available)
-
-       … while evaluating derivation 'nccl-2.16.5-1-cuda-11.7'
-         whose name attribute is located at /nix/store/bh247jakm9gvjrif38ssqz90zfgqxy05-source/pkgs/stdenv/generic/make-derivation.nix:302:7
-
-       … while evaluating attribute 'nativeBuildInputs' of derivation 'nccl-2.16.5-1-cuda-11.7'
-
-         at /nix/store/bh247jakm9gvjrif38ssqz90zfgqxy05-source/pkgs/stdenv/generic/make-derivation.nix:342:7:
-
-          341|       depsBuildBuild              = lib.elemAt (lib.elemAt dependencies 0) 0;
-          342|       nativeBuildInputs           = lib.elemAt (lib.elemAt dependencies 0) 1;
-             |       ^
-          343|       depsBuildTarget             = lib.elemAt (lib.elemAt dependencies 0) 2;
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: cudaPackages.cudaVersion is 11.7
-[connorbaker@fedora nixpkgs]$ nix build --impure -L .#cudaPackages_11_8.nccl
-warning: Git tree '/home/connorbaker/Documents/nixpkgs' is dirty
-error:
-       … while calling the 'derivationStrict' builtin
-
-         at //builtin/derivation.nix:9:12: (source not available)
-
-       … while evaluating derivation 'nccl-2.16.5-1-cuda-11.7'
-         whose name attribute is located at /nix/store/bh247jakm9gvjrif38ssqz90zfgqxy05-source/pkgs/stdenv/generic/make-derivation.nix:302:7
-
-       … while evaluating attribute 'nativeBuildInputs' of derivation 'nccl-2.16.5-1-cuda-11.7'
-
-         at /nix/store/bh247jakm9gvjrif38ssqz90zfgqxy05-source/pkgs/stdenv/generic/make-derivation.nix:342:7:
-
-          341|       depsBuildBuild              = lib.elemAt (lib.elemAt dependencies 0) 0;
-          342|       nativeBuildInputs           = lib.elemAt (lib.elemAt dependencies 0) 1;
-             |       ^
-          343|       depsBuildTarget             = lib.elemAt (lib.elemAt dependencies 0) 2;
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: cudaPackages.cudaVersion is 11.7
-```
-In `python-packages.nix` the pattern seems to be passing `pythonPackages = self`. However, it is relatively rare that the derivation takes `pythonPackages` as an argument. Instead, it seems to be preferred to have the derivation take, as arguments, the actual python packages required.
-
-To bring the NCCL derivation in line with this pattern, it should take the CUDA packages it requires as arguments.
-
-### Notify maintainers
-
-@NixOS/cuda-maintainers
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/221895
+GitHub: https://github.com/NixOS/nixpkgs/pull/221896
+base-commit: c60afb9cbe3390e7b57f1dd553774e79864cea4d
