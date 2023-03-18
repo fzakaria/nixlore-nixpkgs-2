@@ -1,42 +1,40 @@
-From: "mrene" <mrene@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl-wmbus: init at unstable-2022-05-07
-Date: Sat, 18 Mar 2023 13:54:17 +0000
-Message-ID: <221814.rc1141023076@nixpkgs.nixlore.dev>
-In-Reply-To: <221814.patch.250c4c441462@nixpkgs.nixlore.dev>
-References: <221814@nixpkgs.nixlore.dev> <221814.patch.250c4c441462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovimUtils: only set packpath/rtp as needed
+Date: Sat, 18 Mar 2023 13:56:59 +0000
+Message-ID: <221852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221814#discussion_r1141023076
-X-GitHub-Login: mrene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221852
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/rtl-wmbus/default.nix b/pkgs/applications/radio/rtl-wmbus/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  preBuild = ''
-> +    sed -e s@/usr@@ -i Makefile
-> +
-> +    sed -e "s@^COMMIT_HASH?=.*\$@COMMIT_HASH=@" -i Makefile
-> +    sed -e "s@^TAG?=.*\$@TAG=$version@" -i Makefile
-> +    sed -e "s@^BRANCH?=.*\$@BRANCH=master@" -i Makefile
-> +    sed -e "s@^CHANGES?=.*\$@CHANGES=@" -i Makefile
-> +  '';
+... when there are plugins. It doesn't make sense to set rtp to an empty directory.
 
-```suggestion
-  makeFlags = [
-    "COMMIT_HASH=${src.rev}"
-    "TAG=${version}"
-    "BRANCH=unknown"
-    "CHANGES=unknown"
-  ];
+###### Description of changes
 
-  preBuild = ''
-    substituteInPlace Makefile \
-      --replace "CC=gcc" "CC?=gcc" \
-      --replace "/usr" ""
-  '';
-```
+###### Things done
 
-Since some replaced variables default to their environment value, they can be passed through `makeFlags` and the more common `substituteInPlace` helper can be used instead of sed.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221852
+base-commit: 388d764544fd578d443ba043b2d4e31d12ddcb83
