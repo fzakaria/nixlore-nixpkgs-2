@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "COLAMAroro" <COLAMAroro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] benthos: 4.12.1 -> 4.13.0
-Date: Sat, 18 Mar 2023 23:27:11 +0000
-Message-ID: <221919.patch.b668e7df42b5@nixpkgs.nixlore.dev>
-In-Reply-To: <221919@nixpkgs.nixlore.dev>
-References: <221919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulsar: init at 1.103.0
+Date: Sat, 18 Mar 2023 23:29:58 +0000
+Message-ID: <221862.rc1141208678@nixpkgs.nixlore.dev>
+In-Reply-To: <221862.rc1141051112@nixpkgs.nixlore.dev>
+References: <221862@nixpkgs.nixlore.dev> <221862.rc1141051112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221919/commits/b668e7df42b5093c7b1f116dd57255846976ad08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221862#discussion_r1141208678
+X-GitHub-Login: COLAMAroro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/benthos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/editors/pulsar/default.nix b/pkgs/applications/editors/pulsar/default.nix
+> @@ -0,0 +1,159 @@
+> [...]
+> +    longDescription = ''
+> +      A Community-led Hyper-Hackable Text Editor, Forked from Atom, built on Electron.
+> +      Designed to be deeply customizable, but still approachable using the default configuration.
+> +    '';
+> +    homepage = "https://github.com/pulsar-edit/pulsar";
+> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+> +    license = licenses.mit;
+> +    platforms = platforms.x86_64;
 
-diff --git a/pkgs/development/tools/benthos/default.nix b/pkgs/development/tools/benthos/default.nix
-index 57235c3085ae..a9691e5b0f5c 100644
---- a/pkgs/development/tools/benthos/default.nix
-+++ b/pkgs/development/tools/benthos/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "benthos";
--  version = "4.12.1";
-+  version = "4.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "benthosdev";
-     repo = "benthos";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-6qBeMQSBleZTsq6sExIqkkyxJUx1yt2YhUogKYEWii0=";
-+    hash = "sha256-i4WsoZg22HCaDq6c9bQI3oAVGzW57Y6DrULyki3Hh+U=";
-   };
- 
--  vendorHash = "sha256-sNqWTgVgcjYEzFlneQaV3g80NTrVKeKz+mtahEOdyIw=";
-+  vendorHash = "sha256-Q+oEYP/IpCDdwj/mLl5nVZ+t+mPYtRpNrAwta4viPMo=";
- 
-   doCheck = false;
- 
+As indicated in another comment, the main issue is that I'm not able to test/debug aarch64 Linux (even less so Darwin).
+Unless the `platorms` meta attributes represent everything supported upstream, and not everything supported in Nix ?
