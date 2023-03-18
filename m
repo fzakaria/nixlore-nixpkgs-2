@@ -1,17 +1,19 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pywlroots: revert to pywlroots 0.15.24
-Date: Sat, 18 Mar 2023 18:55:17 +0000
-Message-ID: <221793.c1474955184@nixpkgs.nixlore.dev>
-In-Reply-To: <221793@nixpkgs.nixlore.dev>
-References: <221793@nixpkgs.nixlore.dev>
+Subject: Re: gnome.gnome-disk-utility: clicking "About Disks" in `gnome-disks` menu segfaults
+Date: Sat, 18 Mar 2023 18:55:34 +0000
+Message-ID: <221886.c1474955222@nixpkgs.nixlore.dev>
+In-Reply-To: <221886@nixpkgs.nixlore.dev>
+References: <221886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221793#issuecomment-1474955184
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221886#issuecomment-1474955222
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.pywlroots python310Packages.pywlroots.tests
+I am unable to reproduce.
 
-(OfBorg didn't seem to detect these rebuilds the first time... so I'm just manually requesting them real quick)
+Do you have `services.udisks2.enable = true;` (enabled in GNOME by default)?
+
+Otherwise you will need to rebuild your system with `udisks2` with debug symbols and get traceback with that.
