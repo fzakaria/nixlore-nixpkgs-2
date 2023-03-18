@@ -1,19 +1,27 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-pipewire-audio-capture: 1.0.5 -> 1.1.0
-Date: Sat, 18 Mar 2023 14:57:51 +0000
-Message-ID: <221834.r1347011950@nixpkgs.nixlore.dev>
-In-Reply-To: <221834@nixpkgs.nixlore.dev>
-References: <221834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: assorted KDE-related updates and cleanups
+Date: Sat, 18 Mar 2023 14:59:18 +0000
+Message-ID: <221839.rc1141031131@nixpkgs.nixlore.dev>
+In-Reply-To: <221839.rc1141030820@nixpkgs.nixlore.dev>
+References: <221839@nixpkgs.nixlore.dev> <221839.rc1141030820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221834#pullrequestreview-1347011950
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221839#discussion_r1141031131
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/desktops/plasma-5/kpipewire.nix b/pkgs/desktops/plasma-5/kpipewire.nix
+> @@ -19,10 +19,10 @@ mkDerivation {
+> [...]
+>      plasma-wayland-protocols
+> -    libepoxy
+>      ffmpeg
+>      mesa
+>      pipewire
+>      wayland
+>    ];
+> +  propagatedBuildInputs = [ libepoxy ];
 
-[Release notes](https://github.com/dimtpap/obs-pipewire-audio-capture/releases/tag/1.1.0), plugin works
-
-Reviewed-by: raphaelr <raphaelr@users.noreply.github.com>
+Correct.
