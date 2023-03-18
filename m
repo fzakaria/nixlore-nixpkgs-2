@@ -1,17 +1,23 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucash: Fix compilation w/ newer glib/gcc
-Date: Sat, 18 Mar 2023 11:40:00 +0000
-Message-ID: <220751.c1474822717@nixpkgs.nixlore.dev>
-In-Reply-To: <220751@nixpkgs.nixlore.dev>
-References: <220751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] promscale: 0.10.0 -> 0.17.0
+Date: Sat, 18 Mar 2023 11:40:16 +0000
+Message-ID: <220812.c1474822768@nixpkgs.nixlore.dev>
+In-Reply-To: <220812@nixpkgs.nixlore.dev>
+References: <220812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220751#issuecomment-1474822717
-X-GitHub-Login: rski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220812#issuecomment-1474822768
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> mentions glib**c**
+Thanks.
 
-whoops, force of habit
+Could you format your commit message according to [CONTRIBUTIONS.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+There are also 10 commits changing 7 files, that can be condensed into (e.g.):
+
+- maintainers: add anpin
+- promscale: 0.10.0 -> 0.17.0
+- postgresqlPackages.promscale_extension: init at 0.8.0
+- nixosTests.promscale: add tests for promscale_extension
