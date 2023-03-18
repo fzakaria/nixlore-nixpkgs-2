@@ -1,54 +1,42 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mypy: fix setuptools integration
-Date: Sat, 18 Mar 2023 18:52:40 +0000
-Message-ID: <221889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mypy: fix setuptools integration
+Date: Sat, 18 Mar 2023 18:52:41 +0000
+Message-ID: <221889.patch.ba0e4b850e38@nixpkgs.nixlore.dev>
+In-Reply-To: <221889@nixpkgs.nixlore.dev>
+References: <221889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221889/commits/ba0e4b850e388aad09c0c39e692d9faed264f3fc
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This patch updates the patch used to fix compatibility with the latest version
+of types-setuptools. The previous version of the patch caused mypycify() to fail
+with the following error:
 
-This PR updates the patch used to fix compatibility with the latest version of types-setuptools. The previous version of the patch caused `mypycify()` to fail with the following error:
-```
-Traceback (most recent call last):
-  File "/build/source/nix_run_setup", line 8, in <module>
-    exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
-  File "setup.py", line 13, in <module>
-    ext_modules=mypycify(['nixos_secrets.py']),
-  File "mypyc/build.py", line 597, in mypycify
-  File "mypyc/build.py", line 298, in build_single_module
-  File "mypyc/build.py", line -1, in get_extension
 UnboundLocalError: local variable "extension_class" referenced before assignment
-```
-The new version of the patch fixes this issue and is the version that was accepted upstream.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @mweinelt
-
+The new version of the patch fixes this issue and is the version that was
+accepted upstream.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221889
-base-commit: 5dd36e42111214846f3484634256b160b62a2557
+ pkgs/development/python-modules/mypy/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
+index e7debfaceb87..012c952a9800 100644
+--- a/pkgs/development/python-modules/mypy/default.nix
++++ b/pkgs/development/python-modules/mypy/default.nix
+@@ -53,8 +53,9 @@ buildPythonPackage rec {
+     })
+     (fetchpatch {
+       # https://github.com/python/mypy/pull/14787
+-      url = "https://github.com/AlexWaygood/mypy/commit/8e459eab40ac0fae9740e985ee4aeb348cde28c5.patch";
+-      hash = "sha256-R7DU6MFnaeHPobUb8ADhssTKDwdPBXBhDN2mxrrQ51M=";
++      url = "https://github.com/python/mypy/commit/243f584d43e6eb316920f3155067ce7c1b65d473.patch";
++      hash = "sha256-uuh3S5ZyuJeTXyMvav2uSEao2qq23xMjK8rJjkY8RCY=";
++      includes = [ "mypyc/build.py" ];
+     })
+   ];
+ 
