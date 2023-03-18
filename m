@@ -1,42 +1,293 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos/woodpecker: refactor to multi-agents setup
-Date: Sat, 18 Mar 2023 17:08:47 +0000
-Message-ID: <221877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/woodpecker: refactor to multi-agents setup
+Date: Sat, 18 Mar 2023 17:08:48 +0000
+Message-ID: <221877.patch.e4f5f1b71871@nixpkgs.nixlore.dev>
+In-Reply-To: <221877@nixpkgs.nixlore.dev>
+References: <221877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221877/commits/e4f5f1b7187162c15b1a35df8772375cf878ab19
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-After proposing the idea in [a comment on the original module PR](https://github.com/NixOS/nixpkgs/pull/219906#issuecomment-1474134366).
-
-I have tested it on my personal server.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The module file has been renamed from `agent.nix` to `agents.nix` to
+mirror the change.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221877
-base-commit: 70a5ffcb63f0b557d28c320a354336ccf964bf0e
+ .../manual/release-notes/rl-2305.section.md   |   2 +-
+ nixos/modules/module-list.nix                 |   2 +-
+ .../woodpecker/agent.nix                      |  99 -------------
+ .../woodpecker/agents.nix                     | 131 ++++++++++++++++++
+ 4 files changed, 133 insertions(+), 101 deletions(-)
+ delete mode 100644 nixos/modules/services/continuous-integration/woodpecker/agent.nix
+ create mode 100644 nixos/modules/services/continuous-integration/woodpecker/agents.nix
+
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index 5bc5a8245211..ee0db1001b06 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -71,7 +71,7 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - [nimdow](https://github.com/avahe-kellenberger/nimdow), a window manager written in Nim, inspired by dwm.
+ 
+-- [woodpecker-agent](https://woodpecker-ci.org/), a simple CI engine with great extensibility. Available as [services.woodpecker-agent](#opt-services.woodpecker-agent.enable).
++- [woodpecker-agents](https://woodpecker-ci.org/), a simple CI engine with great extensibility. Available as [services.woodpecker-agents](#opt-services.woodpecker-agents.enable).
+ 
+ - [woodpecker-server](https://woodpecker-ci.org/), a simple CI engine with great extensibility. Available as [services.woodpecker-server](#opt-services.woodpecker-server.enable).
+ 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 314d67419b7f..d81ab966b4a8 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -377,7 +377,7 @@
+   ./services/continuous-integration/jenkins/default.nix
+   ./services/continuous-integration/jenkins/job-builder.nix
+   ./services/continuous-integration/jenkins/slave.nix
+-  ./services/continuous-integration/woodpecker/agent.nix
++  ./services/continuous-integration/woodpecker/agents.nix
+   ./services/continuous-integration/woodpecker/server.nix
+   ./services/databases/aerospike.nix
+   ./services/databases/cassandra.nix
+diff --git a/nixos/modules/services/continuous-integration/woodpecker/agent.nix b/nixos/modules/services/continuous-integration/woodpecker/agent.nix
+deleted file mode 100644
+index 1aedec81c965..000000000000
+--- a/nixos/modules/services/continuous-integration/woodpecker/agent.nix
++++ /dev/null
+@@ -1,99 +0,0 @@
+-{ config
+-, lib
+-, pkgs
+-, ...
+-}:
+-
+-let
+-  cfg = config.services.woodpecker-agent;
+-in
+-{
+-  meta.maintainers = [ lib.maintainers.janik ];
+-
+-  options = {
+-    services.woodpecker-agent = {
+-      enable = lib.mkEnableOption (lib.mdDoc "the Woodpecker-Agent, Agents execute tasks generated by a Server, every install will need one server and at least one agent");
+-      package = lib.mkPackageOptionMD pkgs "woodpecker-agent" { };
+-
+-      environment = lib.mkOption {
+-        default = { };
+-        type = lib.types.attrsOf lib.types.str;
+-        example = lib.literalExpression ''
+-          {
+-            WOODPECKER_SERVER = "localhost:9000";
+-            WOODPECKER_BACKEND = "docker";
+-            DOCKER_HOST = "unix:///run/podman/podman.sock";
+-          }
+-        '';
+-        description = lib.mdDoc "woodpecker-agent config envrionment variables, for other options read the [documentation](https://woodpecker-ci.org/docs/administration/agent-config)";
+-      };
+-
+-      extraGroups = lib.mkOption {
+-        default = null;
+-        type = lib.types.nullOr (lib.types.listOf lib.types.str);
+-        example = [ "podman" ];
+-        description = lib.mdDoc ''
+-          Additional groups for the systemd service.
+-        '';
+-      };
+-
+-      environmentFile = lib.mkOption {
+-        type = lib.types.nullOr lib.types.path;
+-        default = null;
+-        example = "/root/woodpecker-agent.env";
+-        description = lib.mdDoc ''
+-          File to load environment variables
+-          from. This is helpful for specifying secrets.
+-          Example content of environmentFile:
+-          ```
+-          WOODPECKER_AGENT_SECRET=your-shared-secret-goes-here
+-          ```
+-        '';
+-      };
+-    };
+-  };
+-
+-  config = lib.mkIf cfg.enable {
+-    systemd.services = {
+-      woodpecker-agent = {
+-        description = "Woodpecker-Agent Service";
+-        wantedBy = [ "multi-user.target" ];
+-        after = [ "network-online.target" ];
+-        wants = [ "network-online.target" ];
+-        serviceConfig = {
+-          DynamicUser = true;
+-          SupplementaryGroups = lib.optionals (cfg.extraGroups != null) cfg.extraGroups;
+-          EnvironmentFile = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
+-          ExecStart = "${cfg.package}/bin/woodpecker-agent";
+-          Restart = "on-failure";
+-          RestartSec = 15;
+-          CapabilityBoundingSet = "";
+-          # Security
+-          NoNewPrivileges = true;
+-          # Sandboxing
+-          ProtectSystem = "strict";
+-          PrivateTmp = true;
+-          PrivateDevices = true;
+-          PrivateUsers = true;
+-          ProtectHostname = true;
+-          ProtectClock = true;
+-          ProtectKernelTunables = true;
+-          ProtectKernelModules = true;
+-          ProtectKernelLogs = true;
+-          ProtectControlGroups = true;
+-          RestrictAddressFamilies = [ "AF_UNIX AF_INET AF_INET6" ];
+-          LockPersonality = true;
+-          MemoryDenyWriteExecute = true;
+-          RestrictRealtime = true;
+-          RestrictSUIDSGID = true;
+-          PrivateMounts = true;
+-          # System Call Filtering
+-          SystemCallArchitectures = "native";
+-          SystemCallFilter = "~@clock @privileged @cpu-emulation @debug @keyring @module @mount @obsolete @raw-io @reboot @setuid @swap";
+-        };
+-        inherit (cfg) environment;
+-      };
+-    };
+-  };
+-}
+-
+diff --git a/nixos/modules/services/continuous-integration/woodpecker/agents.nix b/nixos/modules/services/continuous-integration/woodpecker/agents.nix
+new file mode 100644
+index 000000000000..e8e683a72d5f
+--- /dev/null
++++ b/nixos/modules/services/continuous-integration/woodpecker/agents.nix
+@@ -0,0 +1,131 @@
++{ config
++, lib
++, pkgs
++, ...
++}:
++
++let
++  cfg = config.services.woodpecker-agents;
++
++  agentModule = lib.types.submodule {
++    options = {
++      package = lib.mkPackageOptionMD pkgs "woodpecker-agent" { };
++
++      environment = lib.mkOption {
++        default = { };
++        type = lib.types.attrsOf lib.types.str;
++        example = lib.literalExpression ''
++          {
++            WOODPECKER_SERVER = "localhost:9000";
++            WOODPECKER_BACKEND = "docker";
++            DOCKER_HOST = "unix:///run/podman/podman.sock";
++          }
++        '';
++        description = lib.mdDoc "woodpecker-agent config envrionment variables, for other options read the [documentation](https://woodpecker-ci.org/docs/administration/agent-config)";
++      };
++
++      extraGroups = lib.mkOption {
++        default = null;
++        type = lib.types.nullOr (lib.types.listOf lib.types.str);
++        example = [ "podman" ];
++        description = lib.mdDoc ''
++          Additional groups for the systemd service.
++        '';
++      };
++
++      environmentFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
++        default = null;
++        example = "/var/secrets/woodpecker-agent.env";
++        description = lib.mdDoc ''
++          File to load environment variables
++          from. This is helpful for specifying secrets.
++          Example content of environmentFile:
++          ```
++          WOODPECKER_AGENT_SECRET=your-shared-secret-goes-here
++          ```
++        '';
++      };
++    };
++  };
++
++  mkAgentService = name: agentCfg: {
++    name = "woodpecker-agent-${name}";
++    value = {
++      description = "Woodpecker-Agent Service - ${name}";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network-online.target" ];
++      wants = [ "network-online.target" ];
++      serviceConfig = {
++        DynamicUser = true;
++        SupplementaryGroups = lib.optionals (agentCfg.extraGroups != null) agentCfg.extraGroups;
++        EnvironmentFile = lib.optional (agentCfg.environmentFile != null) agentCfg.environmentFile;
++        ExecStart = lib.getExe agentCfg.package;
++        Restart = "on-failure";
++        RestartSec = 15;
++        CapabilityBoundingSet = "";
++        NoNewPrivileges = true;
++        ProtectSystem = "strict";
++        PrivateTmp = true;
++        PrivateDevices = true;
++        PrivateUsers = true;
++        ProtectHostname = true;
++        ProtectClock = true;
++        ProtectKernelTunables = true;
++        ProtectKernelModules = true;
++        ProtectKernelLogs = true;
++        ProtectControlGroups = true;
++        RestrictAddressFamilies = [ "AF_UNIX AF_INET AF_INET6" ];
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        PrivateMounts = true;
++        SystemCallArchitectures = "native";
++        SystemCallFilter = "~@clock @privileged @cpu-emulation @debug @keyring @module @mount @obsolete @raw-io @reboot @setuid @swap";
++      };
++      inherit (agentCfg) environment;
++    };
++  };
++in
++{
++  meta.maintainers = [ lib.maintainers.janik ];
++
++  options = {
++    services.woodpecker-agents = {
++      enable = lib.mkEnableOption (lib.mdDoc "the Woodpecker-Agent, Agents execute tasks generated by a Server, every install will need one server and at least one agent");
++
++      agents = lib.mkOption {
++        default = { };
++        type = lib.types.attrsOf agentModule;
++        example = {
++          docker = {
++            environment = {
++              WOODPECKER_SERVER = "localhost:9000";
++              WOODPECKER_BACKEND = "docker";
++              DOCKER_HOST = "unix:///run/podman/podman.sock";
++            };
++
++            extraGroups = [ "docker" ];
++
++            environmentFile = "/run/secrets/woodpecker/agent-secret.txt";
++          };
++
++          exec = {
++            environment = {
++              WOODPECKER_SERVER = "localhost:9000";
++              WOODPECKER_BACKEND = "exec";
++            };
++
++            environmentFile = "/run/secrets/woodpecker/agent-secret.txt";
++          };
++        };
++        description = lib.mdDoc "woodpecker-agents configurations";
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    systemd.services = lib.mapAttrs' mkAgentService cfg.agents;
++  };
++}
