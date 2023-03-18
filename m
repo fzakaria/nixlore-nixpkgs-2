@@ -1,25 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 7.2.0 -> 8.0.0
-Date: Sat, 18 Mar 2023 15:54:07 +0000
-Message-ID: <221547.c1474884014@nixpkgs.nixlore.dev>
-In-Reply-To: <221547@nixpkgs.nixlore.dev>
-References: <221547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: add option to delay renewal untill after other units
+Date: Sat, 18 Mar 2023 15:57:02 +0000
+Message-ID: <221363.r1347026529@nixpkgs.nixlore.dev>
+In-Reply-To: <221363@nixpkgs.nixlore.dev>
+References: <221363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221547#issuecomment-1474884014
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221363#pullrequestreview-1347026529
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on macos 10.15:
+Approved.
 
-```
-FAILED: libcommon.fa.p/hw_9pfs_9p.c.o 
-clang -m64 -mcx16 -Ilibcommon.fa.p -I../dtc/libfdt -Iui -I../ui -I/nix/store/xqj6x6ga84m1x7s1996m8sqimqxc1zkd-pixman-0.42.2/include/pixman-1 -I/nix/store/gq5p8ak25gbqga000837q7lsi4jra32g-libpng-apng-1.6.39-dev/include/libpng16 -I/nix/store/i7pjrdh8z80f0hkxcd31wsc41l6frfyq-spice-protocol-0.14.4/include/spice-1 -I/nix/store/jqyyjv7
-clang-11: warning: argument unused during compilation: '-fno-strict-overflow' [-Wunused-command-line-argument]
-../hw/9pfs/9p.c:1698:36: error: use of undeclared identifier 'UTIME_NOW'
-                times[0].tv_nsec = UTIME_NOW;
-                                   ^
+This looks good, however what do you think of adding the time sync dependency by default? Seems like it would be a common enough concern
 
-```
+Reviewed-by: m1cr0man <m1cr0man@users.noreply.github.com>
