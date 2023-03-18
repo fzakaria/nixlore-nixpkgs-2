@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sdrangel: fix darwin build
-Date: Sat, 18 Mar 2023 17:26:50 +0000
-Message-ID: <220893.merged.1679160410@nixpkgs.nixlore.dev>
-In-Reply-To: <220893@nixpkgs.nixlore.dev>
-References: <220893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: allow local networking in darwin tests
+Date: Sat, 18 Mar 2023 17:28:23 +0000
+Message-ID: <220887.merged.1679160503@nixpkgs.nixlore.dev>
+In-Reply-To: <220887@nixpkgs.nixlore.dev>
+References: <220887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220887
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de7f43e787f906dbe5fca6c0e7d1d8321d454d27.
+Merged into master as 23fff891b77d11208a82e1d19c8cb4e0894625aa.
