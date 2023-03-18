@@ -1,40 +1,96 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.luasnip: rename to LuaSnip
-Date: Sat, 18 Mar 2023 06:28:32 +0000
-Message-ID: <221781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.luasnip: rename to LuaSnip
+Date: Sat, 18 Mar 2023 06:28:33 +0000
+Message-ID: <221781.patch.af9352e04581@nixpkgs.nixlore.dev>
+In-Reply-To: <221781@nixpkgs.nixlore.dev>
+References: <221781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221781/commits/af9352e04581f35baa56355ed1e03ffda14584fe
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The pname is used to generate the path of the plugin. Generally this is not important but lazy.nvim loads the plugins based on the path and it's case-sensitive. I guess the pname and the package path are generated so I add an alias instead of changing the pname only.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221781
-base-commit: 72b4a4f8cb157c3d0091a459812e836ddbce40a6
+ .../editors/vim/plugins/aliases.nix           |  1 +
+ .../editors/vim/plugins/generated.nix         | 26 +++++++++----------
+ .../editors/vim/plugins/vim-plugin-names      |  2 +-
+ 3 files changed, 15 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/aliases.nix b/pkgs/applications/editors/vim/plugins/aliases.nix
+index d7db61d42839..3d99a7c90e44 100644
+--- a/pkgs/applications/editors/vim/plugins/aliases.nix
++++ b/pkgs/applications/editors/vim/plugins/aliases.nix
+@@ -85,6 +85,7 @@ mapAliases (with prev; {
+   indent-blankline-nvim-lua = indent-blankline-nvim; # backwards compat, added 2021-07-05
+   ipython             = vim-ipython;
+   latex-live-preview  = vim-latex-live-preview;
++  luasnip             = LuaSnip;
+   maktaba             = vim-maktaba;
+   multiple-cursors    = vim-multiple-cursors;
+   necoGhc             = neco-ghc; # backwards compat, added 2014-10-18
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 49fc219c3422..124312916869 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -183,6 +183,19 @@ final: prev:
+     meta.homepage = "https://github.com/Yggdroot/LeaderF/";
+   };
+ 
++  LuaSnip = buildVimPluginFrom2Nix {
++    pname = "LuaSnip";
++    version = "2023-03-13";
++    src = fetchFromGitHub {
++      owner = "L3MON4D3";
++      repo = "LuaSnip";
++      rev = "54e06334a440b476fcc184fcf555cfd4ad9110c0";
++      sha256 = "1pl7rndvvgy143aj6xc4znihp7c8skx790kah5ww94cq4mk2x6zs";
++      fetchSubmodules = true;
++    };
++    meta.homepage = "https://github.com/L3MON4D3/LuaSnip/";
++  };
++
+   MatchTagAlways = buildVimPluginFrom2Nix {
+     pname = "MatchTagAlways";
+     version = "2017-05-20";
+@@ -4700,19 +4713,6 @@ final: prev:
+     meta.homepage = "https://github.com/nvim-lualine/lualine.nvim/";
+   };
+ 
+-  luasnip = buildVimPluginFrom2Nix {
+-    pname = "luasnip";
+-    version = "2023-03-13";
+-    src = fetchFromGitHub {
+-      owner = "l3mon4d3";
+-      repo = "luasnip";
+-      rev = "54e06334a440b476fcc184fcf555cfd4ad9110c0";
+-      sha256 = "1pl7rndvvgy143aj6xc4znihp7c8skx790kah5ww94cq4mk2x6zs";
+-      fetchSubmodules = true;
+-    };
+-    meta.homepage = "https://github.com/l3mon4d3/luasnip/";
+-  };
+-
+   luatab-nvim = buildVimPluginFrom2Nix {
+     pname = "luatab.nvim";
+     version = "2021-12-05";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 15184a29c6c4..c5a1e6fefc1c 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -14,6 +14,7 @@ https://github.com/martinda/Jenkinsfile-vim-syntax/,,
+ https://github.com/autozimu/LanguageClient-neovim/,,
+ https://github.com/vigoux/LanguageTool.nvim/,,
+ https://github.com/Yggdroot/LeaderF/,,
++https://github.com/L3MON4D3/LuaSnip/,,
+ https://github.com/Valloric/MatchTagAlways/,,
+ https://github.com/numToStr/Navigator.nvim/,,
+ https://github.com/overcache/NeoSolarized/,,
+@@ -394,7 +395,6 @@ https://github.com/tami5/lspsaga.nvim/,,
+ https://github.com/glepnir/lspsaga.nvim/,main,lspsaga-nvim-original
+ https://github.com/arkav/lualine-lsp-progress/,,
+ https://github.com/nvim-lualine/lualine.nvim/,,
+-https://github.com/l3mon4d3/luasnip/,,
+ https://github.com/alvarosevilla95/luatab.nvim/,,
+ https://github.com/rktjmp/lush.nvim/,,
+ https://github.com/mkasa/lushtags/,,
