@@ -1,71 +1,309 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] vscode-extensions.vadimcn.vscode-lldb: rename directory
-Date: Sat, 18 Mar 2023 17:16:54 +0000
-Message-ID: <221878.patch.2fb2e7f05536@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] vscode-extensions.ms-dotnettools.csharp: rename directory
+Date: Sat, 18 Mar 2023 17:16:55 +0000
+Message-ID: <221878.patch.e78fece28624@nixpkgs.nixlore.dev>
 In-Reply-To: <221878@nixpkgs.nixlore.dev>
 References: <221878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221878/commits/2fb2e7f05536af20e26cfb092b4a1a71561533ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221878/commits/e78fece28624e77a58a801eb4a3e968594e84e94
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vscode/extensions/default.nix     |    2 +-
- .../build-deps/default.nix                    |   17 +
- .../build-deps/node-env.nix                   |  598 +++
- .../build-deps/node-packages.nix              | 3201 +++++++++++++++++
- .../cmake-build-extension-only.patch          |   52 +
- .../vadimcn.vscode-lldb/default.nix           |  113 +
- .../fix-python-installation.patch             |   13 +
- .../extensions/vadimcn.vscode-lldb/lldb.nix   |   35 +
- .../extensions/vadimcn.vscode-lldb/update.sh  |   45 +
- .../vscode-lldb/build-deps/default.nix        |   17 -
- .../vscode-lldb/build-deps/node-env.nix       |  598 ---
- .../vscode-lldb/build-deps/node-packages.nix  | 3201 -----------------
- .../cmake-build-extension-only.patch          |   52 -
- .../vscode/extensions/vscode-lldb/default.nix |  113 -
- .../vscode-lldb/fix-python-installation.patch |   13 -
- .../vscode/extensions/vscode-lldb/lldb.nix    |   35 -
- .../vscode/extensions/vscode-lldb/update.sh   |   45 -
- 17 files changed, 4075 insertions(+), 4075 deletions(-)
- create mode 100644 pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/build-deps/default.nix
- create mode 100644 pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/build-deps/node-env.nix
- create mode 100644 pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/build-deps/node-packages.nix
- create mode 100644 pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/cmake-build-extension-only.patch
- create mode 100644 pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
- create mode 100644 pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/fix-python-installation.patch
- create mode 100644 pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/lldb.nix
- create mode 100755 pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/update.sh
- delete mode 100644 pkgs/applications/editors/vscode/extensions/vscode-lldb/build-deps/default.nix
- delete mode 100644 pkgs/applications/editors/vscode/extensions/vscode-lldb/build-deps/node-env.nix
- delete mode 100644 pkgs/applications/editors/vscode/extensions/vscode-lldb/build-deps/node-packages.nix
- delete mode 100644 pkgs/applications/editors/vscode/extensions/vscode-lldb/cmake-build-extension-only.patch
- delete mode 100644 pkgs/applications/editors/vscode/extensions/vscode-lldb/default.nix
- delete mode 100644 pkgs/applications/editors/vscode/extensions/vscode-lldb/fix-python-installation.patch
- delete mode 100644 pkgs/applications/editors/vscode/extensions/vscode-lldb/lldb.nix
- delete mode 100755 pkgs/applications/editors/vscode/extensions/vscode-lldb/update.sh
-
-[nixlore: this patch is 321840 bytes, so its hunks are left out. The file headers below are complete.]
+ .../editors/vscode/extensions/default.nix     |   2 +-
+ .../ms-dotnettools-csharp/default.nix         | 131 ------------------
+ .../ms-dotnettools.csharp/default.nix         | 131 ++++++++++++++++++
+ 3 files changed, 132 insertions(+), 132 deletions(-)
+ delete mode 100644 pkgs/applications/editors/vscode/extensions/ms-dotnettools-csharp/default.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/build-deps/default.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/build-deps/default.nix
-diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/build-deps/node-env.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/build-deps/node-env.nix
-diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/build-deps/node-packages.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/build-deps/node-packages.nix
-diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/cmake-build-extension-only.patch b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/cmake-build-extension-only.patch
-diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
-diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/fix-python-installation.patch b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/fix-python-installation.patch
-diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/lldb.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/lldb.nix
-diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/update.sh b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/update.sh
-diff --git a/pkgs/applications/editors/vscode/extensions/vscode-lldb/build-deps/default.nix b/pkgs/applications/editors/vscode/extensions/vscode-lldb/build-deps/default.nix
-diff --git a/pkgs/applications/editors/vscode/extensions/vscode-lldb/build-deps/node-env.nix b/pkgs/applications/editors/vscode/extensions/vscode-lldb/build-deps/node-env.nix
-diff --git a/pkgs/applications/editors/vscode/extensions/vscode-lldb/build-deps/node-packages.nix b/pkgs/applications/editors/vscode/extensions/vscode-lldb/build-deps/node-packages.nix
-diff --git a/pkgs/applications/editors/vscode/extensions/vscode-lldb/cmake-build-extension-only.patch b/pkgs/applications/editors/vscode/extensions/vscode-lldb/cmake-build-extension-only.patch
-diff --git a/pkgs/applications/editors/vscode/extensions/vscode-lldb/default.nix b/pkgs/applications/editors/vscode/extensions/vscode-lldb/default.nix
-diff --git a/pkgs/applications/editors/vscode/extensions/vscode-lldb/fix-python-installation.patch b/pkgs/applications/editors/vscode/extensions/vscode-lldb/fix-python-installation.patch
-diff --git a/pkgs/applications/editors/vscode/extensions/vscode-lldb/lldb.nix b/pkgs/applications/editors/vscode/extensions/vscode-lldb/lldb.nix
-diff --git a/pkgs/applications/editors/vscode/extensions/vscode-lldb/update.sh b/pkgs/applications/editors/vscode/extensions/vscode-lldb/update.sh
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/2fb2e7f05536af20e26cfb092b4a1a71561533ec.patch
+index 774a3b087091..cbebaa6ba2fa 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -1930,7 +1930,7 @@ let
+ 
+       ms-ceintl = callPackage ./language-packs.nix {}; # non-English language packs
+ 
+-      ms-dotnettools.csharp = callPackage ./ms-dotnettools-csharp { };
++      ms-dotnettools.csharp = callPackage ./ms-dotnettools.csharp { };
+ 
+       ms-kubernetes-tools.vscode-kubernetes-tools = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools-csharp/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools-csharp/default.nix
+deleted file mode 100644
+index 909dc69c02ed..000000000000
+--- a/pkgs/applications/editors/vscode/extensions/ms-dotnettools-csharp/default.nix
++++ /dev/null
+@@ -1,131 +0,0 @@
+-{ lib
+-, fetchurl
+-, vscode-utils
+-, patchelf
+-, icu
+-, stdenv
+-, openssl
+-}:
+-let
+-  inherit (stdenv.hostPlatform) system;
+-
+-  version = "1.25.0";
+-
+-
+-  vsixInfo =
+-    let
+-      linuxDebuggerBins = [
+-        ".debugger/vsdbg-ui"
+-        ".debugger/vsdbg"
+-      ];
+-      darwinX86DebuggerBins = [
+-        ".debugger/x86_64/vsdbg-ui"
+-        ".debugger/x86_64/vsdbg"
+-      ];
+-      darwinAarch64DebuggerBins = [
+-        ".debugger/arm64/vsdbg-ui"
+-        ".debugger/arm64/vsdbg"
+-      ];
+-      omniSharpBins = [
+-        ".omnisharp/1.39.0-net6.0/OmniSharp"
+-      ];
+-      razorBins = [
+-        ".razor/createdump"
+-        ".razor/rzls"
+-      ];
+-    in
+-      {
+-        x86_64-linux = {
+-          url = "https://github.com/OmniSharp/omnisharp-vscode/releases/download/v${version}/csharp-${version}-linux-x64.vsix";
+-          sha256 = "1cqqjg8q6v56b19aabs9w1kxly457mpm0akbn5mis9nd1mrdmydl";
+-          binaries = linuxDebuggerBins ++ omniSharpBins ++ razorBins;
+-        };
+-        aarch64-linux = {
+-          url = "https://github.com/OmniSharp/omnisharp-vscode/releases/download/v${version}/csharp-${version}-linux-arm64.vsix";
+-          sha256 = "0nsjgrb7y4w71w1gnrf50ifwbmjidi4vrw2fyfmch7lgjl8ilnhd";
+-          binaries = linuxDebuggerBins ++ omniSharpBins; # Linux aarch64 version has no Razor Language Server
+-        };
+-        x86_64-darwin = {
+-          url = "https://github.com/OmniSharp/omnisharp-vscode/releases/download/v${version}/csharp-${version}-darwin-x64.vsix";
+-          sha256 = "01qn398vmjfi9imzlmzm0qi7y2h214wx6a8la088lfkhyj3gfjh8";
+-          binaries = darwinX86DebuggerBins ++ omniSharpBins ++ razorBins;
+-        };
+-        aarch64-darwin = {
+-          url = "https://github.com/OmniSharp/omnisharp-vscode/releases/download/v${version}/csharp-${version}-darwin-arm64.vsix";
+-          sha256 = "020j451innh7jzarbv1ij57rfmqnlngdxaw6wdgp8sjkgbylr634";
+-          binaries = darwinAarch64DebuggerBins ++ darwinX86DebuggerBins ++ omniSharpBins ++ razorBins;
+-        };
+-      }.${system} or (throw "Unsupported system: ${system}");
+-in
+-vscode-utils.buildVscodeMarketplaceExtension rec {
+-  mktplcRef = {
+-    name = "csharp";
+-    publisher = "ms-dotnettools";
+-    inherit version;
+-  };
+-
+-  vsix = fetchurl {
+-    name = "${mktplcRef.publisher}-${mktplcRef.name}.zip";
+-    inherit (vsixInfo) url sha256;
+-  };
+-
+-  nativeBuildInputs = [
+-    patchelf
+-  ];
+-
+-  postPatch = ''
+-    declare ext_unique_id
+-    # See below as to why we cannot take the whole basename.
+-    ext_unique_id="$(basename "$out" | head -c 32)"
+-
+-    # Fix 'Unable to connect to debuggerEventsPipeName .. exceeds the maximum length 107.' when
+-    # attempting to launch a specific test in debug mode. The extension attemps to open
+-    # a pipe in extension dir which would fail anyway. We change to target file path
+-    # to a path in tmp dir with a short name based on the unique part of the nix store path.
+-    # This is however a brittle patch as we're working on minified code.
+-    # Hence the attempt to only hold on stable names.
+-    # However, this really would better be fixed upstream.
+-    sed -i \
+-      -E -e 's/(this\._pipePath=[a-zA-Z0-9_]+\.join\()([a-zA-Z0-9_]+\.getExtensionPath\(\)[^,]*,)/\1require("os").tmpdir(), "'"$ext_unique_id"'"\+/g' \
+-      "$PWD/dist/extension.js"
+-
+-    patchelf_add_icu_as_needed() {
+-      declare elf="''${1?}"
+-      declare icu_major_v="${
+-      lib.head (lib.splitVersion (lib.getVersion icu.name))
+-    }"
+-
+-      for icu_lib in icui18n icuuc icudata; do
+-        patchelf --add-needed "lib''${icu_lib}.so.$icu_major_v" "$elf"
+-      done
+-    }
+-
+-    patchelf_common() {
+-      declare elf="''${1?}"
+-
+-      patchelf_add_icu_as_needed "$elf"
+-      patchelf --add-needed "libssl.so" "$elf"
+-      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-        --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc openssl icu.out ]}:\$ORIGIN" \
+-        "$elf"
+-    }
+-
+-  '' + (lib.concatStringsSep "\n" (map
+-    (bin: ''
+-      chmod +x "${bin}"
+-    '')
+-    vsixInfo.binaries))
+-  + lib.optionalString stdenv.isLinux (lib.concatStringsSep "\n" (map
+-    (bin: ''
+-      patchelf_common "${bin}"
+-    '')
+-    vsixInfo.binaries));
+-
+-  meta = with lib; {
+-    description = "C# for Visual Studio Code (powered by OmniSharp)";
+-    homepage = "https://github.com/OmniSharp/omnisharp-vscode";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.jraygauthier ];
+-    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+-  };
+-}
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
+new file mode 100644
+index 000000000000..909dc69c02ed
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
+@@ -0,0 +1,131 @@
++{ lib
++, fetchurl
++, vscode-utils
++, patchelf
++, icu
++, stdenv
++, openssl
++}:
++let
++  inherit (stdenv.hostPlatform) system;
++
++  version = "1.25.0";
++
++
++  vsixInfo =
++    let
++      linuxDebuggerBins = [
++        ".debugger/vsdbg-ui"
++        ".debugger/vsdbg"
++      ];
++      darwinX86DebuggerBins = [
++        ".debugger/x86_64/vsdbg-ui"
++        ".debugger/x86_64/vsdbg"
++      ];
++      darwinAarch64DebuggerBins = [
++        ".debugger/arm64/vsdbg-ui"
++        ".debugger/arm64/vsdbg"
++      ];
++      omniSharpBins = [
++        ".omnisharp/1.39.0-net6.0/OmniSharp"
++      ];
++      razorBins = [
++        ".razor/createdump"
++        ".razor/rzls"
++      ];
++    in
++      {
++        x86_64-linux = {
++          url = "https://github.com/OmniSharp/omnisharp-vscode/releases/download/v${version}/csharp-${version}-linux-x64.vsix";
++          sha256 = "1cqqjg8q6v56b19aabs9w1kxly457mpm0akbn5mis9nd1mrdmydl";
++          binaries = linuxDebuggerBins ++ omniSharpBins ++ razorBins;
++        };
++        aarch64-linux = {
++          url = "https://github.com/OmniSharp/omnisharp-vscode/releases/download/v${version}/csharp-${version}-linux-arm64.vsix";
++          sha256 = "0nsjgrb7y4w71w1gnrf50ifwbmjidi4vrw2fyfmch7lgjl8ilnhd";
++          binaries = linuxDebuggerBins ++ omniSharpBins; # Linux aarch64 version has no Razor Language Server
++        };
++        x86_64-darwin = {
++          url = "https://github.com/OmniSharp/omnisharp-vscode/releases/download/v${version}/csharp-${version}-darwin-x64.vsix";
++          sha256 = "01qn398vmjfi9imzlmzm0qi7y2h214wx6a8la088lfkhyj3gfjh8";
++          binaries = darwinX86DebuggerBins ++ omniSharpBins ++ razorBins;
++        };
++        aarch64-darwin = {
++          url = "https://github.com/OmniSharp/omnisharp-vscode/releases/download/v${version}/csharp-${version}-darwin-arm64.vsix";
++          sha256 = "020j451innh7jzarbv1ij57rfmqnlngdxaw6wdgp8sjkgbylr634";
++          binaries = darwinAarch64DebuggerBins ++ darwinX86DebuggerBins ++ omniSharpBins ++ razorBins;
++        };
++      }.${system} or (throw "Unsupported system: ${system}");
++in
++vscode-utils.buildVscodeMarketplaceExtension rec {
++  mktplcRef = {
++    name = "csharp";
++    publisher = "ms-dotnettools";
++    inherit version;
++  };
++
++  vsix = fetchurl {
++    name = "${mktplcRef.publisher}-${mktplcRef.name}.zip";
++    inherit (vsixInfo) url sha256;
++  };
++
++  nativeBuildInputs = [
++    patchelf
++  ];
++
++  postPatch = ''
++    declare ext_unique_id
++    # See below as to why we cannot take the whole basename.
++    ext_unique_id="$(basename "$out" | head -c 32)"
++
++    # Fix 'Unable to connect to debuggerEventsPipeName .. exceeds the maximum length 107.' when
++    # attempting to launch a specific test in debug mode. The extension attemps to open
++    # a pipe in extension dir which would fail anyway. We change to target file path
++    # to a path in tmp dir with a short name based on the unique part of the nix store path.
++    # This is however a brittle patch as we're working on minified code.
++    # Hence the attempt to only hold on stable names.
++    # However, this really would better be fixed upstream.
++    sed -i \
++      -E -e 's/(this\._pipePath=[a-zA-Z0-9_]+\.join\()([a-zA-Z0-9_]+\.getExtensionPath\(\)[^,]*,)/\1require("os").tmpdir(), "'"$ext_unique_id"'"\+/g' \
++      "$PWD/dist/extension.js"
++
++    patchelf_add_icu_as_needed() {
++      declare elf="''${1?}"
++      declare icu_major_v="${
++      lib.head (lib.splitVersion (lib.getVersion icu.name))
++    }"
++
++      for icu_lib in icui18n icuuc icudata; do
++        patchelf --add-needed "lib''${icu_lib}.so.$icu_major_v" "$elf"
++      done
++    }
++
++    patchelf_common() {
++      declare elf="''${1?}"
++
++      patchelf_add_icu_as_needed "$elf"
++      patchelf --add-needed "libssl.so" "$elf"
++      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++        --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc openssl icu.out ]}:\$ORIGIN" \
++        "$elf"
++    }
++
++  '' + (lib.concatStringsSep "\n" (map
++    (bin: ''
++      chmod +x "${bin}"
++    '')
++    vsixInfo.binaries))
++  + lib.optionalString stdenv.isLinux (lib.concatStringsSep "\n" (map
++    (bin: ''
++      patchelf_common "${bin}"
++    '')
++    vsixInfo.binaries));
++
++  meta = with lib; {
++    description = "C# for Visual Studio Code (powered by OmniSharp)";
++    homepage = "https://github.com/OmniSharp/omnisharp-vscode";
++    license = licenses.mit;
++    maintainers = [ maintainers.jraygauthier ];
++    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
++  };
++}
