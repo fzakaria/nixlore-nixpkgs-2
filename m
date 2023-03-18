@@ -1,24 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: keep sorted
-Date: Sat, 18 Mar 2023 12:13:22 +0000
-Message-ID: <218308.rc1141008505@nixpkgs.nixlore.dev>
-In-Reply-To: <218308.rc1136677765@nixpkgs.nixlore.dev>
-References: <218308@nixpkgs.nixlore.dev> <218308.rc1136677765@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/10]_texlive.combine:_move_dependencies_to_attribu?= =?utf-8?q?te_tlDeps,_resolve_them_=E2=80=A6?=
+Date: Sat, 18 Mar 2023 14:19:42 +0000
+Message-ID: <218331.c1474864205@nixpkgs.nixlore.dev>
+In-Reply-To: <218331@nixpkgs.nixlore.dev>
+References: <218331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218308#discussion_r1141008505
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218331#issuecomment-1474864205
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/check-maintainers-sorted.yaml b/.github/workflows/check-maintainers-sorted.yaml
-> @@ -0,0 +1,31 @@
-> +name: "Check that maintainer list is sorted"
-> +
-> +on:
-> +  pull_request_target:
+> Is this total time for whole nixpkgs in seconds? 5% increase is a lot. Should we give up on sorting?
 
-looks like we misremembered something. there is at least one workflow that needs approval, but ofborg doesn't seem to be it? :thinking: 
-
-so, yeah. let's change it to `pull_request_target` again
+Ouch. I didn't realise it was the time for all of nixpkgs. I have removed all sorting and applied a further trick (passing the attribute `outPath` only rather than whole derivations). Let's hope for the best.
