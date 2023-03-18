@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steampipe: 0.19.1 -> 0.19.2
-Date: Sat, 18 Mar 2023 05:32:02 +0000
-Message-ID: <221773.patch.49763ae9b32b@nixpkgs.nixlore.dev>
-In-Reply-To: <221773@nixpkgs.nixlore.dev>
-References: <221773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.debugpy: fix test failures
+Date: Sat, 18 Mar 2023 05:39:18 +0000
+Message-ID: <221772.c1474730348@nixpkgs.nixlore.dev>
+In-Reply-To: <221772@nixpkgs.nixlore.dev>
+References: <221772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221773/commits/49763ae9b32b53e13a96254ce4e8f8be2e59dda8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221772#issuecomment-1474730348
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/steampipe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 221772` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/steampipe/default.nix b/pkgs/tools/misc/steampipe/default.nix
-index 893602b071a3..3c72233743f4 100644
---- a/pkgs/tools/misc/steampipe/default.nix
-+++ b/pkgs/tools/misc/steampipe/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "steampipe";
--  version = "0.19.1";
-+  version = "0.19.2";
- 
-   src = fetchFromGitHub {
-     owner = "turbot";
-     repo = "steampipe";
-     rev = "v${version}";
--    sha256 = "sha256-7UisJORLGGt3Uk7/MOOTHMdotjHgD+tZ0pWzzRbM6Ag=";
-+    sha256 = "sha256-CWZ+zsWaI5JULmcJRZggewqArfYpB1G7jyjRPD4WNug=";
-   };
- 
-   vendorHash = "sha256-XrEdaNLG46BwMEF/vhAk9+A6vH4mpbtH7vWXd01Y7ME=";
+  1 package failed to build:
+
+- python311Packages.debugpy
+
+  3 packages built:
+
+- home-assistant-component-tests.debugpy
+- python310Packages.debugpy
+- vscode-extensions.ms-python.python
