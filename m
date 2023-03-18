@@ -1,12 +1,12 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] vscode-extensions.ms-vsliveshare.vsliveshare: rename directory
-Date: Sat, 18 Mar 2023 17:16:56 +0000
-Message-ID: <221878.patch.7770a4196593@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] vscode-extensions.ms-toolsai.jupyter: rename directory
+Date: Sat, 18 Mar 2023 17:16:57 +0000
+Message-ID: <221878.patch.f3e16849fba6@nixpkgs.nixlore.dev>
 In-Reply-To: <221878@nixpkgs.nixlore.dev>
 References: <221878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221878/commits/7770a419659367fd27eb89f97404b477267b2c04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221878/commits/f3e16849fba62d1e9629d10ed22ee5d51b873130
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,142 +14,112 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../editors/vscode/extensions/default.nix     |  2 +-
- .../ms-vsliveshare-vsliveshare/default.nix    | 54 -------------------
- .../ms-vsliveshare.vsliveshare/default.nix    | 54 +++++++++++++++++++
- 3 files changed, 55 insertions(+), 55 deletions(-)
- delete mode 100644 pkgs/applications/editors/vscode/extensions/ms-vsliveshare-vsliveshare/default.nix
- create mode 100644 pkgs/applications/editors/vscode/extensions/ms-vsliveshare.vsliveshare/default.nix
+ .../extensions/ms-toolsai-jupyter/default.nix | 39 -------------------
+ .../extensions/ms-toolsai.jupyter/default.nix | 39 +++++++++++++++++++
+ 3 files changed, 40 insertions(+), 40 deletions(-)
+ delete mode 100644 pkgs/applications/editors/vscode/extensions/ms-toolsai-jupyter/default.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/ms-toolsai.jupyter/default.nix
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index cbebaa6ba2fa..187d1e379267 100644
+index 187d1e379267..a888eb3695f4 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2914,7 +2914,7 @@ let
+@@ -2069,7 +2069,7 @@ let
          };
        };
  
--      ms-vsliveshare.vsliveshare = callPackage ./ms-vsliveshare-vsliveshare { };
-+      ms-vsliveshare.vsliveshare = callPackage ./ms-vsliveshare.vsliveshare { };
+-      ms-toolsai.jupyter = callPackage ./ms-toolsai-jupyter {};
++      ms-toolsai.jupyter = callPackage ./ms-toolsai.jupyter {};
  
-       vscjava.vscode-java-debug = buildVscodeMarketplaceExtension {
+       ms-toolsai.jupyter-keymap = buildVscodeMarketplaceExtension {
          mktplcRef = {
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-vsliveshare-vsliveshare/default.nix b/pkgs/applications/editors/vscode/extensions/ms-vsliveshare-vsliveshare/default.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-toolsai-jupyter/default.nix b/pkgs/applications/editors/vscode/extensions/ms-toolsai-jupyter/default.nix
 deleted file mode 100644
-index 3c20aa299b6e..000000000000
---- a/pkgs/applications/editors/vscode/extensions/ms-vsliveshare-vsliveshare/default.nix
+index 7089f9e3d39d..000000000000
+--- a/pkgs/applications/editors/vscode/extensions/ms-toolsai-jupyter/default.nix
 +++ /dev/null
-@@ -1,54 +0,0 @@
--# Based on previous attempts:
--#  -  <https://github.com/msteen/nixos-vsliveshare/blob/master/pkgs/vsliveshare/default.nix>
--#  -  <https://github.com/NixOS/nixpkgs/issues/41189>
--{ lib, gccStdenv, vscode-utils
--, autoPatchelfHook, bash, makeWrapper
--, curl, gcc, libsecret, libunwind, libX11, lttng-ust, util-linux
--, desktop-file-utils, xsel
--}:
+@@ -1,39 +0,0 @@
+-{ lib, vscode-utils, jq, moreutils }:
 -
--let
--  # https://docs.microsoft.com/en-us/visualstudio/liveshare/reference/linux#install-prerequisites-manually
--  libs = [
--    # Credential Storage
--    libsecret
+-vscode-utils.buildVscodeMarketplaceExtension {
+-  mktplcRef = {
+-    name = "jupyter";
+-    publisher = "ms-toolsai";
+-    version = "2023.2.1000411022";
+-    sha256 = "sha256-gMK/t/rLXYN3rlHxxVeW0W/FWEP0ZCiEwzM8DY14vYg=";
+-  };
 -
--    # NodeJS
--    libX11
--
--    # https://github.com/flathub/com.visualstudio.code.oss/issues/11#issuecomment-392709170
--    libunwind
--    lttng-ust
--    curl
--
--    # General
--    gcc.cc.lib
--    util-linux # libuuid
+-  nativeBuildInputs = [
+-    jq
+-    moreutils
 -  ];
 -
--in ((vscode-utils.override { stdenv = gccStdenv; }).buildVscodeMarketplaceExtension {
--  mktplcRef = {
--    name = "vsliveshare";
--    publisher = "ms-vsliveshare";
--    version = "1.0.5834";
--    sha256 = "sha256-+KfivY8W1VtUxhdXuUKI5e1elo6Ert1Tsf4xVXsKB3Y=";
--  };
--}).overrideAttrs({ buildInputs ? [], ... }: {
--  buildInputs = buildInputs ++ libs;
--
--  # Using a patch file won't work, because the file changes too often, causing the patch to fail on most updates.
--  # Rather than patching the calls to functions, we modify the functions to return what we want,
--  # which is less likely to break in the future.
 -  postPatch = ''
--    substituteInPlace extension.js \
--      --replace "'xsel'" "'${xsel}/bin/xsel'"
+-    # Patch 'packages.json' so that the expected '__metadata' field exists.
+-    # This works around observed extension load failure on vscode's attempt
+-    # to rewrite 'packages.json' with this new information.
+-    print_jq_query() {
+-        cat <<"EOF"
+-    .__metadata = {
+-      "id": "6c2f1801-1e7f-45b2-9b5c-7782f1e076e8",
+-      "publisherId": "ac8eb7c9-3e59-4b39-8040-f0484d8170ce",
+-      "publisherDisplayName": "Microsoft",
+-      "installedTimestamp": 0
+-    }
+-    EOF
+-    }
+-    jq "$(print_jq_query)" ./package.json | sponge ./package.json
 -  '';
 -
 -  meta = with lib; {
--    description = "Live Share lets you achieve greater confidence at speed by streamlining collaborative editing, debugging, and more in real-time during development";
--    homepage = "https://aka.ms/vsls-docs";
--    license = licenses.unfree;
--    maintainers = with maintainers; [ jraygauthier V ];
--    platforms = [ "x86_64-linux" ];
+-    description = "Jupyter extension for vscode";
+-    homepage = "https://github.com/microsoft/vscode-jupyter";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ jraygauthier ];
 -  };
--})
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-vsliveshare.vsliveshare/default.nix b/pkgs/applications/editors/vscode/extensions/ms-vsliveshare.vsliveshare/default.nix
+-}
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-toolsai.jupyter/default.nix b/pkgs/applications/editors/vscode/extensions/ms-toolsai.jupyter/default.nix
 new file mode 100644
-index 000000000000..3c20aa299b6e
+index 000000000000..7089f9e3d39d
 --- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/ms-vsliveshare.vsliveshare/default.nix
-@@ -0,0 +1,54 @@
-+# Based on previous attempts:
-+#  -  <https://github.com/msteen/nixos-vsliveshare/blob/master/pkgs/vsliveshare/default.nix>
-+#  -  <https://github.com/NixOS/nixpkgs/issues/41189>
-+{ lib, gccStdenv, vscode-utils
-+, autoPatchelfHook, bash, makeWrapper
-+, curl, gcc, libsecret, libunwind, libX11, lttng-ust, util-linux
-+, desktop-file-utils, xsel
-+}:
++++ b/pkgs/applications/editors/vscode/extensions/ms-toolsai.jupyter/default.nix
+@@ -0,0 +1,39 @@
++{ lib, vscode-utils, jq, moreutils }:
 +
-+let
-+  # https://docs.microsoft.com/en-us/visualstudio/liveshare/reference/linux#install-prerequisites-manually
-+  libs = [
-+    # Credential Storage
-+    libsecret
++vscode-utils.buildVscodeMarketplaceExtension {
++  mktplcRef = {
++    name = "jupyter";
++    publisher = "ms-toolsai";
++    version = "2023.2.1000411022";
++    sha256 = "sha256-gMK/t/rLXYN3rlHxxVeW0W/FWEP0ZCiEwzM8DY14vYg=";
++  };
 +
-+    # NodeJS
-+    libX11
-+
-+    # https://github.com/flathub/com.visualstudio.code.oss/issues/11#issuecomment-392709170
-+    libunwind
-+    lttng-ust
-+    curl
-+
-+    # General
-+    gcc.cc.lib
-+    util-linux # libuuid
++  nativeBuildInputs = [
++    jq
++    moreutils
 +  ];
 +
-+in ((vscode-utils.override { stdenv = gccStdenv; }).buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    name = "vsliveshare";
-+    publisher = "ms-vsliveshare";
-+    version = "1.0.5834";
-+    sha256 = "sha256-+KfivY8W1VtUxhdXuUKI5e1elo6Ert1Tsf4xVXsKB3Y=";
-+  };
-+}).overrideAttrs({ buildInputs ? [], ... }: {
-+  buildInputs = buildInputs ++ libs;
-+
-+  # Using a patch file won't work, because the file changes too often, causing the patch to fail on most updates.
-+  # Rather than patching the calls to functions, we modify the functions to return what we want,
-+  # which is less likely to break in the future.
 +  postPatch = ''
-+    substituteInPlace extension.js \
-+      --replace "'xsel'" "'${xsel}/bin/xsel'"
++    # Patch 'packages.json' so that the expected '__metadata' field exists.
++    # This works around observed extension load failure on vscode's attempt
++    # to rewrite 'packages.json' with this new information.
++    print_jq_query() {
++        cat <<"EOF"
++    .__metadata = {
++      "id": "6c2f1801-1e7f-45b2-9b5c-7782f1e076e8",
++      "publisherId": "ac8eb7c9-3e59-4b39-8040-f0484d8170ce",
++      "publisherDisplayName": "Microsoft",
++      "installedTimestamp": 0
++    }
++    EOF
++    }
++    jq "$(print_jq_query)" ./package.json | sponge ./package.json
 +  '';
 +
 +  meta = with lib; {
-+    description = "Live Share lets you achieve greater confidence at speed by streamlining collaborative editing, debugging, and more in real-time during development";
-+    homepage = "https://aka.ms/vsls-docs";
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ jraygauthier V ];
-+    platforms = [ "x86_64-linux" ];
++    description = "Jupyter extension for vscode";
++    homepage = "https://github.com/microsoft/vscode-jupyter";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jraygauthier ];
 +  };
-+})
++}
