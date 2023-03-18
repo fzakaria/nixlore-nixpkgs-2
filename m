@@ -1,42 +1,57 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] ruby_3_1: 3.1.2 -> 3.1.3
-Date: Sat, 18 Mar 2023 06:54:14 +0000
-Message-ID: <221784.patch.fec0d7798d30@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] ruby_3_2: init at 3.2.1
+Date: Sat, 18 Mar 2023 06:54:15 +0000
+Message-ID: <221784.patch.0ce320c93328@nixpkgs.nixlore.dev>
 In-Reply-To: <221784@nixpkgs.nixlore.dev>
 References: <221784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221784/commits/fec0d7798d3016e6b6abff542eaeb8c9013829cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221784/commits/0ce320c93328bd400a9727bd8c643fc8adff1997
 X-GitHub-Login: software-artificer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.ruby-lang.org/en/news/2022/11/24/ruby-3-1-3-released/
+https://www.ruby-lang.org/en/news/2022/12/25/ruby-3-2-0-released/
+https://www.ruby-lang.org/en/news/2023/02/08/ruby-3-2-1-released/
 ---
- pkgs/development/interpreters/ruby/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/ruby/default.nix | 5 +++++
+ pkgs/top-level/all-packages.nix                | 4 +++-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 15c3fd036315..c08a93662e42 100644
+index c08a93662e42..6c8b8eb03724 100644
 --- a/pkgs/development/interpreters/ruby/default.nix
 +++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -202,7 +202,7 @@ let
-           for makefile in $extMakefiles; do
-             make -C "$(dirname "$makefile")" distclean
-           done
--          find "$out/${passthru.gemPath}" -name gem_make.out -delete
-+          find "$out/${passthru.gemPath}" \( -name gem_make.out -o -name mkmf.log \) -delete
-           # Bundler tries to create this directory
-           mkdir -p $out/nix-support
-           cat > $out/nix-support/setup-hook <<EOF
-@@ -296,7 +296,7 @@ in {
+@@ -299,4 +299,9 @@ in {
+     version = rubyVersion "3" "1" "3" "";
+     sha256 = "sha256-XqSYo19M0Vh1IApS3eQrbrF54SZOF9eHMsOlfNHGq54=";
    };
- 
-   ruby_3_1 = generic {
--    version = rubyVersion "3" "1" "2" "";
--    sha256 = "0gm84ipk6mrfw94852w5h7xxk2lqrxjbnlwb88svf0lz70933131";
-+    version = rubyVersion "3" "1" "3" "";
-+    sha256 = "sha256-XqSYo19M0Vh1IApS3eQrbrF54SZOF9eHMsOlfNHGq54=";
-   };
++
++  ruby_3_2 = generic {
++    version = rubyVersion "3" "2" "1" "";
++    sha256 = "sha256-E9Z5AWYO4yF9vZ3VYFk0a9QhLOZKacMG71LfZJNfjb0=";
++  };
  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 53f98f0a1ce6..791b308555d3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16949,7 +16949,8 @@ with pkgs;
+     mkRuby
+     ruby_2_7
+     ruby_3_0
+-    ruby_3_1;
++    ruby_3_1
++    ruby_3_2;
+ 
+   ruby = ruby_2_7;
+   rubyPackages = rubyPackages_2_7;
+@@ -16957,6 +16958,7 @@ with pkgs;
+   rubyPackages_2_7 = recurseIntoAttrs ruby_2_7.gems;
+   rubyPackages_3_0 = recurseIntoAttrs ruby_3_0.gems;
+   rubyPackages_3_1 = recurseIntoAttrs ruby_3_1.gems;
++  rubyPackages_3_2 = recurseIntoAttrs ruby_3_2.gems;
+ 
+   mruby = callPackage ../development/compilers/mruby { };
+ 
