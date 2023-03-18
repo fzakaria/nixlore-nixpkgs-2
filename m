@@ -1,40 +1,59 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.debugpy: fix test failures
-Date: Sat, 18 Mar 2023 05:29:14 +0000
-Message-ID: <221772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.debugpy: fix test failures
+Date: Sat, 18 Mar 2023 05:29:15 +0000
+Message-ID: <221772.patch.8403c0d5e2c4@nixpkgs.nixlore.dev>
+In-Reply-To: <221772@nixpkgs.nixlore.dev>
+References: <221772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221772/commits/8403c0d5e2c41d8b25eac7bec689159c09255302
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes https://github.com/NixOS/nixpkgs/issues/221359 by patching one failing test and disabling the other. In the output I saw something about it wanting to use `/dev/tty`, but I don't understand the tests well enough to say that's the reason.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221772
-base-commit: c1329a147a5fc2bb49367f6c2cd84bdfeccade43
+ pkgs/development/python-modules/debugpy/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/debugpy/default.nix b/pkgs/development/python-modules/debugpy/default.nix
+index d6dfff0ad795..95f2d8b21eef 100644
+--- a/pkgs/development/python-modules/debugpy/default.nix
++++ b/pkgs/development/python-modules/debugpy/default.nix
+@@ -3,6 +3,7 @@
+ , buildPythonPackage
+ , pythonOlder
+ , fetchFromGitHub
++, fetchpatch
+ , substituteAll
+ , gdb
+ , django
+@@ -37,6 +38,12 @@ buildPythonPackage rec {
+       inherit version;
+     })
+ 
++    # https://github.com/microsoft/debugpy/issues/1230
++    (fetchpatch {
++      url = "https://patch-diff.githubusercontent.com/raw/microsoft/debugpy/pull/1232.patch";
++      sha256 = "sha256-m5p+xYiJ4w4GcaFIaPmlnErp/7WLwcvJmaCqa2SeSxU=";
++    })
++
+     # Fix importing debugpy in:
+     # - test_nodebug[module-launch(externalTerminal)]
+     # - test_nodebug[module-launch(integratedTerminal)]
+@@ -100,10 +107,14 @@ buildPythonPackage rec {
+   pytestFlagsArray = [
+     "--timeout=0"
+   ];
+-
+   # Fixes hanging tests on Darwin
+   __darwinAllowLocalNetworking = true;
+ 
++  disabledTests = [
++    # https://github.com/microsoft/debugpy/issues/1241
++    "test_flask_breakpoint_multiproc"
++  ];
++
+   pythonImportsCheck = [
+     "debugpy"
+   ];
