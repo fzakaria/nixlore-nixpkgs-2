@@ -1,83 +1,71 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] alsa-tools: remove python-dependent tools
-Date: Sat, 18 Mar 2023 18:44:01 +0000
-Message-ID: <221887.patch.37c3d774a5d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] alsa-project: refactor
+Date: Sat, 18 Mar 2023 18:44:02 +0000
+Message-ID: <221887.patch.408a19b215ce@nixpkgs.nixlore.dev>
 In-Reply-To: <221887@nixpkgs.nixlore.dev>
 References: <221887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221887/commits/37c3d774a5d08b42b81d355f1e48740145656113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221887/commits/408a19b215ce8dad448c7409a5a021fc91d1d042
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/alsa-project/alsa-tools/default.nix      | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+ .../linux/alsa-project/default.nix            | 13 ++++++++++++
+ pkgs/top-level/all-packages.nix               | 21 +++++++++----------
+ 2 files changed, 23 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/alsa-project/default.nix
 
-diff --git a/pkgs/os-specific/linux/alsa-project/alsa-tools/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-tools/default.nix
-index 5a00e51d890d..e0170042027b 100644
---- a/pkgs/os-specific/linux/alsa-project/alsa-tools/default.nix
-+++ b/pkgs/os-specific/linux/alsa-project/alsa-tools/default.nix
-@@ -6,7 +6,6 @@
- , gtk2
- , gtk3
- , pkg-config
--, python3
- }:
+diff --git a/pkgs/os-specific/linux/alsa-project/default.nix b/pkgs/os-specific/linux/alsa-project/default.nix
+new file mode 100644
+index 000000000000..15077cc8d77a
+--- /dev/null
++++ b/pkgs/os-specific/linux/alsa-project/default.nix
+@@ -0,0 +1,13 @@
++{ lib, pkgs }:
++
++lib.makeScope pkgs.newScope (self: {
++  alsa-firmware = self.callPackage ./alsa-firmware { };
++  alsa-lib = self.callPackage ./alsa-lib { };
++  alsa-oss = self.callPackage ./alsa-oss { };
++  alsa-plugins = self.callPackage ./alsa-plugins { };
++  alsa-plugins-wrapper = self.callPackage ./alsa-plugins/wrapper.nix { };
++  alsa-tools = self.callPackage ./alsa-tools { };
++  alsa-topology-conf = self.callPackage ./alsa-topology-conf { };
++  alsa-ucm-conf = self.callPackage ./alsa-ucm-conf { };
++  alsa-utils = self.callPackage ./alsa-utils { fftw = pkgs.fftwFloat; };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 37c573123715..3d615e2387af 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25917,17 +25917,16 @@ with pkgs;
  
- stdenv.mkDerivation (self: {
-@@ -20,7 +19,6 @@ stdenv.mkDerivation (self: {
+   tinyalsa = callPackage ../os-specific/linux/tinyalsa { };
  
-   nativeBuildInputs = [
-     pkg-config
--    python3
-   ];
+-  alsa-firmware = callPackage ../os-specific/linux/alsa-project/alsa-firmware { };
+-  alsa-lib = callPackage ../os-specific/linux/alsa-project/alsa-lib { };
+-  alsa-oss = callPackage ../os-specific/linux/alsa-project/alsa-oss { };
+-  alsa-plugins = callPackage ../os-specific/linux/alsa-project/alsa-plugins { };
+-  alsa-plugins-wrapper = callPackage ../os-specific/linux/alsa-project/alsa-plugins/wrapper.nix { };
+-  alsa-tools = callPackage ../os-specific/linux/alsa-project/alsa-tools { };
+-  alsa-topology-conf = callPackage ../os-specific/linux/alsa-project/alsa-topology-conf { };
+-  alsa-ucm-conf = callPackage ../os-specific/linux/alsa-project/alsa-ucm-conf { };
+-  alsa-utils = callPackage ../os-specific/linux/alsa-project/alsa-utils {
+-    fftw = fftwFloat;
+-  };
++  inherit (callPackage ../os-specific/linux/alsa-project { })
++    alsa-firmware
++    alsa-lib
++    alsa-oss
++    alsa-plugins
++    alsa-plugins-wrapper
++    alsa-tools
++    alsa-topology-conf
++    alsa-ucm-conf
++    alsa-utils;
  
-   buildInputs = [
-@@ -40,7 +38,7 @@ stdenv.mkDerivation (self: {
-     "hdspconf"
-     "hdsploader"
-     "hdspmixer"
--    "hwmixvolume"
-+    # "hwmixvolume" # Requires old, unmaintained, abandoned EOL Python 2
-     "ld10k1"
-     # "qlo10k1" # needs Qt
-     "mixartloader"
-@@ -50,14 +48,10 @@ stdenv.mkDerivation (self: {
-     # "seq" # mysterious configure error
-     "sscape_ctl"
-     "us428control"
--    # "usx2yloader" # tries to create /etc/hptplug/usb
-+    # "usx2yloader" # tries to create /etc/hotplug/usb
-     "vxloader"
-   ];
- 
--  postPatch = ''
--    patchShebangs hwmixvolume/
--  '';
--
-   configurePhase = ''
-     runHook preConfigure
- 
-@@ -74,8 +68,8 @@ stdenv.mkDerivation (self: {
-   buildPhase = ''
-     runHook preBuild
- 
--    echo "Building $tool:"
-     for tool in $TOOLSET; do
-+      echo "Building $tool:"
-       pushd "$tool"
-       make
-       popd
-@@ -87,8 +81,8 @@ stdenv.mkDerivation (self: {
-   installPhase = ''
-     runHook preInstall
- 
--    echo "Installing $tool:"
-     for tool in $TOOLSET; do
-+      echo "Installing $tool:"
-       pushd "$tool"
-       make install
-       popd
+   inherit (callPackage ../misc/arm-trusted-firmware {})
+     buildArmTrustedFirmware
