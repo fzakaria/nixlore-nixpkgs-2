@@ -1,15 +1,15 @@
-From: "nektro" <nektro@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome.gnome-disk-utility: clicking "About Disks" in `gnome-disks` menu segfaults
-Date: Sat, 18 Mar 2023 21:10:20 +0000
-Message-ID: <221886.c1474994827@nixpkgs.nixlore.dev>
-In-Reply-To: <221886@nixpkgs.nixlore.dev>
-References: <221886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viceroy: 0.3.5 -> 0.4.0
+Date: Sat, 18 Mar 2023 21:10:34 +0000
+Message-ID: <221881.merged.1679173834@nixpkgs.nixlore.dev>
+In-Reply-To: <221881@nixpkgs.nixlore.dev>
+References: <221881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221886#issuecomment-1474994827
-X-GitHub-Login: nektro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221881
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not having that prop could also stem from that i have `gnome-disks` installed via `nix-env` instead of `configuration.nix`
+Merged into master as 13689a41950253c23ef6e8c026d8d0f509c67d3b.
