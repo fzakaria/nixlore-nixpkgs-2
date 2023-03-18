@@ -1,29 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ramfetch: init at 1.1.0
-Date: Sat, 18 Mar 2023 14:03:08 +0000
-Message-ID: <221289.rc1141024151@nixpkgs.nixlore.dev>
-In-Reply-To: <221289.patch.00b01da53bd9@nixpkgs.nixlore.dev>
-References: <221289@nixpkgs.nixlore.dev> <221289.patch.00b01da53bd9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.11] cachix: 1.1 -> 1.3.1
+Date: Sat, 18 Mar 2023 14:12:29 +0000
+Message-ID: <221167.c1474862285@nixpkgs.nixlore.dev>
+In-Reply-To: <221167@nixpkgs.nixlore.dev>
+References: <221167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221289#discussion_r1141024151
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221167#issuecomment-1474862285
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ramfetch/default.nix b/pkgs/tools/misc/ramfetch/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +    install -D ramfetch $out/bin/ramfetch
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Tool which displays memory info";
-
-```suggestion
-    description = "A tool which displays memory information";
-```
+Building cachix from source made my small ci worker instance OOM and not come back cleanly, so it's possible I may not be able to test on the affected system till monday...
