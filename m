@@ -1,27 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qt5.qtwebengine: point build at proper pkg-config for cross
-Date: Sat, 18 Mar 2023 15:33:18 +0000
-Message-ID: <220319.rc1141036394@nixpkgs.nixlore.dev>
-In-Reply-To: <220319.patch.d6564c0144cd@nixpkgs.nixlore.dev>
-References: <220319@nixpkgs.nixlore.dev> <220319.patch.d6564c0144cd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qt-5: add buildPackages.stdenv.cc to nativeBuildInputs
+Date: Sat, 18 Mar 2023 15:33:33 +0000
+Message-ID: <220310.rc1141036426@nixpkgs.nixlore.dev>
+In-Reply-To: <220310.patch.65c38742c19c@nixpkgs.nixlore.dev>
+References: <220310@nixpkgs.nixlore.dev> <220310.patch.65c38742c19c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220319#discussion_r1141036394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220310#discussion_r1141036426
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-> @@ -28,11 +29,29 @@
-> [...]
-> +let
-> +  # qtwebengine expects to find an executable in $PATH which runs on
-> +  # the build platform yet knows about the host `.pc` files.  Most
-> +  # configury allows setting $PKG_CONFIG to point to an
-> +  # arbitrarily-named script which serves this purpose; however QT
-> +  # insists that it is named `pkg-config` with no target prefix.  So
-> +  # we re-wrap the host platform's pkg-config.
-> +  pkg-config-wrapped-without-prefix = stdenv.mkDerivation {
+> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+> @@ -106,7 +106,7 @@ let
+>          import ../qtModule.nix
+>          {
+>            inherit perl;
 
-If you are only running commands in installPhase you probably want to use runCommand instead
+```suggestion
+```
