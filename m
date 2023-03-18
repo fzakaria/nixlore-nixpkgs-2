@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_6/7]_terraform-providers.newrelic:_3.17.0_=E2=86=92_3.17?= =?utf-8?q?.1?=
-Date: Sat, 18 Mar 2023 03:19:00 +0000
-Message-ID: <221760.patch.758749b4c317@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_7/7]_terraform-providers.tencentcloud:_1.79.16_=E2=86=92?= =?utf-8?q?_1.79.17?=
+Date: Sat, 18 Mar 2023 03:19:01 +0000
+Message-ID: <221760.patch.e4a7c5ee5413@nixpkgs.nixlore.dev>
 In-Reply-To: <221760@nixpkgs.nixlore.dev>
 References: <221760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221760/commits/758749b4c317f5cefad9dde44ed17491a175a45c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221760/commits/e4a7c5ee5413464a18c9dd0310bed7b160dc40ea
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 07355271bf22..c55c323a1b7c 100644
+index c55c323a1b7c..c17c6f81438d 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -765,11 +765,11 @@
-     "vendorHash": null
+@@ -1099,11 +1099,11 @@
+     "vendorHash": "sha256-GkmUKSnqkabwGCl22/90529BWb0oJaIJHYHlS/h3KNY="
    },
-   "newrelic": {
--    "hash": "sha256-1COn48CDGvRnM4M7tWZd5XxEW0vdeFmpOMEhi3sI2to=",
-+    "hash": "sha256-EJpIITB6OF6TuFgQ4e9UIP7zaaFGc6DgR1fJ1pK2isc=",
-     "homepage": "https://registry.terraform.io/providers/newrelic/newrelic",
-     "owner": "newrelic",
-     "repo": "terraform-provider-newrelic",
--    "rev": "v3.17.0",
-+    "rev": "v3.17.1",
+   "tencentcloud": {
+-    "hash": "sha256-M1ymjlqA/rynuoGI9v1oO4+vaAWopvFezdPANn4oWNY=",
++    "hash": "sha256-E1L/xL+8xqNlJamklpgqq9HwdypRIh3jHTdkJtN+WVU=",
+     "homepage": "https://registry.terraform.io/providers/tencentcloudstack/tencentcloud",
+     "owner": "tencentcloudstack",
+     "repo": "terraform-provider-tencentcloud",
+-    "rev": "v1.79.16",
++    "rev": "v1.79.17",
      "spdx": "MPL-2.0",
-     "vendorHash": "sha256-QL9uEO89PwU8UFbLWCytXpzgrVeXKmaPmFm844ABAvI="
+     "vendorHash": null
    },
