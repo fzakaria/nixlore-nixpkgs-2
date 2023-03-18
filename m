@@ -1,12 +1,12 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.genieai.chatgpt-vscode: init at 0.0.2
-Date: Sat, 18 Mar 2023 13:24:10 +0000
-Message-ID: <221830.rc1141019105@nixpkgs.nixlore.dev>
+Date: Sat, 18 Mar 2023 13:24:53 +0000
+Message-ID: <221830.rc1141019221@nixpkgs.nixlore.dev>
 In-Reply-To: <221830.rc1141016664@nixpkgs.nixlore.dev>
 References: <221830@nixpkgs.nixlore.dev> <221830.rc1141016664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221830#discussion_r1141019105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221830#discussion_r1141019221
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +          changelog = "https://marketplace.visualstudio.com/items/gencay.vscode-chatgpt/changelog";
 > +          description = "ChatGPT, GPT-3 and Codex conversations in Visual Studio Code";
 
-That is not possible because it has to say it is a VSCode extension. Notice, nixpkgs is a general repository and not exclusive to VSCode extensions.
+And there is a 'right' (as in expected) way to word the description. On checking others you might see the pattern I'm referring.
