@@ -1,23 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] diffoscope: move unfree dependencies behind a enableUnfree flag
-Date: Sat, 18 Mar 2023 19:31:50 +0000
-Message-ID: <221861.rc1141117353@nixpkgs.nixlore.dev>
-In-Reply-To: <221861.rc1141108401@nixpkgs.nixlore.dev>
-References: <221861@nixpkgs.nixlore.dev> <221861.rc1141108401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viceroy: 0.3.5 -> 0.4.0
+Date: Sat, 18 Mar 2023 19:36:40 +0000
+Message-ID: <221881.r1347167221@nixpkgs.nixlore.dev>
+In-Reply-To: <221881@nixpkgs.nixlore.dev>
+References: <221881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221861#discussion_r1141117353
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221881#pullrequestreview-1347167221
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-> @@ -3,7 +3,8 @@
->  , e2fsprogs, enjarify, file, findutils, fontforge-fonttools, ffmpeg, fpc, gettext, ghc, ghostscriptX, giflib, gnumeric, gnupg, gnutar
->  , gzip, html2text, hdf5, imagemagick, jdk, libarchive, libcaca, llvm, lz4, mono, ocaml, oggvideotools, openssh, openssl, pdftk, pgpdump, poppler_utils, procyon, qemu, R
->  , radare2, sng, sqlite, squashfsTools, tcpdump, ubootTools, odt2txt, unzip, wabt, xmlbeans, xxd, xz, zip, zstd
-> -, enableBloat ? false
-> +, enableBloat ? !stdenv.isDarwin
+Approved.
 
-cc @alyssais who suggested to me this change.
+nice one 👍
+
+Reviewed-by: shyim <shyim@users.noreply.github.com>
