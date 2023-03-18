@@ -1,27 +1,22 @@
-From: "dzmitry-lahoda" <dzmitry-lahoda@users.noreply.github.com>
+From: "markbeep" <markbeep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
-Date: Sat, 18 Mar 2023 11:40:50 +0000
-Message-ID: <221229.c1474822867@nixpkgs.nixlore.dev>
-In-Reply-To: <221229@nixpkgs.nixlore.dev>
-References: <221229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ramfetch: init at 1.1.0
+Date: Sat, 18 Mar 2023 11:50:14 +0000
+Message-ID: <221289.rc1141000898@nixpkgs.nixlore.dev>
+In-Reply-To: <221289.rc1140966751@nixpkgs.nixlore.dev>
+References: <221289@nixpkgs.nixlore.dev> <221289.rc1140966751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#issuecomment-1474822867
-X-GitHub-Login: dzmitry-lahoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221289#discussion_r1141000898
+X-GitHub-Login: markbeep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for comparison main version fails like
-```
-dz@pop-os:~/github.com/dzmitry-lahoda/lahoda-xyz$ nix run nixpkgs#anki 
-Gtk-Message: 11:40:22.507: Failed to load module "appmenu-gtk-module"
-Gtk-Message: 11:40:22.542: Failed to load module "canberra-gtk-module"
-Gtk-Message: 11:40:22.543: Failed to load module "canberra-gtk-module"
-qt: qglx_findConfig: Failed to finding matching FBConfig for QSurfaceFormat(version 2.0, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize -1, redBufferSize 1, greenBufferSize 1, blueBufferSize 1, alphaBufferSize -1, stencilBufferSize -1, samples -1, swapBehavior QSurfaceFormat::SingleBuffer, swapInterval 1, colorSpace QSurfaceFormat::DefaultColorSpace, profile  QSurfaceFormat::NoProfile)
-qt: qglx_findConfig: Failed to finding matching FBConfig for QSurfaceFormat(version 2.0, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize -1, redBufferSize 1, greenBufferSize 1, blueBufferSize 1, alphaBufferSize -1, stencilBufferSize -1, samples -1, swapBehavior QSurfaceFormat::SingleBuffer, swapInterval 1, colorSpace QSurfaceFormat::DefaultColorSpace, profile  QSurfaceFormat::NoProfile)
-qt: Could not initialize GLX
-Aborted (core dumped)
-dz@pop-os:~/github.com/dzmitry-lahoda/lahoda-xyz$ 
-```
-I was thinking it because of old version so. Not the case.
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -59,6 +59,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  
+>  - [v2rayA](https://v2raya.org), a Linux web GUI client of Project V which supports V2Ray, Xray, SS, SSR, Trojan and Pingtunnel. Available as [services.v2raya](options.html#opt-services.v2raya.enable).
+>  
+> +- [ramfetch](https://codeberg.org/o69mar/ramfetch), a "fetch" tool which displays memory info using /proc/meminfo.
+
+Ah that was a misunderstanding on my part. Thank you for clearing that up.
