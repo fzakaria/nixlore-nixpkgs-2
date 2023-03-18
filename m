@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivial-builders/test/references.nix: fix eval
-Date: Sat, 18 Mar 2023 14:20:53 +0000
-Message-ID: <221766.merged.1679149253@nixpkgs.nixlore.dev>
-In-Reply-To: <221766@nixpkgs.nixlore.dev>
-References: <221766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlcmd: init at 0.15.3
+Date: Sat, 18 Mar 2023 14:21:44 +0000
+Message-ID: <221699.closed.1679149304@nixpkgs.nixlore.dev>
+In-Reply-To: <221699@nixpkgs.nixlore.dev>
+References: <221699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221766
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221699
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1dd6d307f7b3e1874fc94ff219402cd7f331def9.
+Closed without merging.
