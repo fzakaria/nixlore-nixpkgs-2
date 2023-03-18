@@ -1,17 +1,17 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: Fix error when GitLab Pages is not enabled
-Date: Sat, 18 Mar 2023 10:40:02 +0000
-Message-ID: <221816.r1346973131@nixpkgs.nixlore.dev>
-In-Reply-To: <221816@nixpkgs.nixlore.dev>
-References: <221816@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Qtile
+Date: Sat, 18 Mar 2023 10:41:49 +0000
+Message-ID: <221761.c1474808969@nixpkgs.nixlore.dev>
+In-Reply-To: <221761@nixpkgs.nixlore.dev>
+References: <221761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221816#pullrequestreview-1346973131
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221761#issuecomment-1474808969
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+So pywlroots is behind on wlroots support and qtile is behind on pywlroots support. Name a better trio, I'll wait. :clap: 
 
-Reviewed-by: xanderio <xanderio@users.noreply.github.com>
+On a more serious note: Feel free to do the revert, I have no strong opinion on the matter. If this becomes a regular fallout `passthru.skipBulkUpdate` on `pywlroots` may become an option.
