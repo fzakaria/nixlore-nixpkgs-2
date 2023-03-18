@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maintainers: keep sorted
-Date: Sat, 18 Mar 2023 11:23:29 +0000
-Message-ID: <218308.rc1140997639@nixpkgs.nixlore.dev>
+Date: Sat, 18 Mar 2023 12:01:35 +0000
+Message-ID: <218308.rc1141007120@nixpkgs.nixlore.dev>
 In-Reply-To: <218308.rc1136677765@nixpkgs.nixlore.dev>
 References: <218308@nixpkgs.nixlore.dev> <218308.rc1136677765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218308#discussion_r1140997639
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218308#discussion_r1141007120
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,14 @@ Content-Transfer-Encoding: 8bit
 > +on:
 > +  pull_request_target:
 
-either seems fine to us, the full CI has to be run at least once anyway and package meta checks in ofborg also need approval. are we missing something where approval-less runs are really useful?
+> the full CI has to be run at least once anyway
+
+I don't understand what this means?
+
+> package meta checks in ofborg also need approval
+
+I don't understand this either?
+
+> are we missing something where approval-less runs are really useful
+
+For new contributors this check only running if someone manually approves it (and keeps reapproving it for new pushes). It's easy to overlook that this check hasn't run and merge a PR with an entry in the wrong place which will then cause other PRs to fail. These sorts of problems are why the the other actions use pull_request_target.
