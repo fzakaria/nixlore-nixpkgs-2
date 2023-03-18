@@ -1,17 +1,22 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_43_=E2=86=92_44?=
-Date: Sat, 18 Mar 2023 03:44:50 +0000
-Message-ID: <218143.c1474664639@nixpkgs.nixlore.dev>
-In-Reply-To: <218143@nixpkgs.nixlore.dev>
-References: <218143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: keep sorted
+Date: Sat, 18 Mar 2023 11:23:29 +0000
+Message-ID: <218308.rc1140997639@nixpkgs.nixlore.dev>
+In-Reply-To: <218308.rc1136677765@nixpkgs.nixlore.dev>
+References: <218308@nixpkgs.nixlore.dev> <218308.rc1136677765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218143#issuecomment-1474664639
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218308#discussion_r1140997639
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some xfce packages are affected by the glib bump as well https://lore.kernel.org/distributions/87pm97325m.fsf@gentoo.org/T/
+> diff --git a/.github/workflows/check-maintainers-sorted.yaml b/.github/workflows/check-maintainers-sorted.yaml
+> @@ -0,0 +1,31 @@
+> +name: "Check that maintainer list is sorted"
+> +
+> +on:
+> +  pull_request_target:
 
-/cc @romildo @muscaln
+either seems fine to us, the full CI has to be run at least once anyway and package meta checks in ofborg also need approval. are we missing something where approval-less runs are really useful?
