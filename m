@@ -1,15 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: add superherointj to vscode (2th path)
-Date: Sat, 18 Mar 2023 10:31:31 +0000
-Message-ID: <221738.merged.1679135491@nixpkgs.nixlore.dev>
-In-Reply-To: <221738@nixpkgs.nixlore.dev>
-References: <221738@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Qtile
+Date: Sat, 18 Mar 2023 10:36:39 +0000
+Message-ID: <221761.c1474808093@nixpkgs.nixlore.dev>
+In-Reply-To: <221761@nixpkgs.nixlore.dev>
+References: <221761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221738
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221761#issuecomment-1474808093
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e1d10de43c327cdd333ac9c89578178e1d94469.
+cc @mweinelt (since you did the pywlroots bump)
+
+The pywlroots bump from #218614 and the last staging-next broke qtile (the only reverse dep of pywlroots) since qtile currently requires pywlroots 0.15 until a new release supports 0.16
