@@ -1,22 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] tree-wide: convert rust with git deps to importCargoLock
-Date: Sat, 18 Mar 2023 20:35:22 +0000
-Message-ID: <221716.rc1141151655@nixpkgs.nixlore.dev>
-In-Reply-To: <221716.patch.5ce282e57e6f@nixpkgs.nixlore.dev>
-References: <221716@nixpkgs.nixlore.dev> <221716.patch.5ce282e57e6f@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages.nccl: only ever builds with default version of `cudaPackages`
+Date: Sat, 18 Mar 2023 20:36:33 +0000
+Message-ID: <221895.c1474986062@nixpkgs.nixlore.dev>
+In-Reply-To: <221895@nixpkgs.nixlore.dev>
+References: <221895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221716#discussion_r1141151655
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221895#issuecomment-1474986062
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
-> @@ -10,6 +10,8 @@
->    # Allow `builtins.fetchGit` to be used to not require hashes for git dependencies
->  , allowBuiltinFetchGit ? false
->  
-> +, fetchSubmodules ? false
+https://github.com/NixOS/nixpkgs/blob/c60afb9cbe3390e7b57f1dd553774e79864cea4d/pkgs/development/libraries/science/math/nccl/default.nix#L5
 
-Shouldn't we always fetch submodules?
+We only expose nccl as `cudaPackages.nccl`. Let's change it to take cudaPackages' individual attributes as arguments, so that `overrideScope'` works properly. Nccl already uses solely the redist packages, so I guess we needn't worry about cuda10
