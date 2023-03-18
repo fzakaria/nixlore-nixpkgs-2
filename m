@@ -1,51 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feroxbuster: 2.7.1 -> 2.9.1
-Date: Sat, 18 Mar 2023 10:13:06 +0000
-Message-ID: <221808.patch.5f85863f1e7c@nixpkgs.nixlore.dev>
-In-Reply-To: <221808@nixpkgs.nixlore.dev>
-References: <221808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nest: 3.3 -> 3.4
+Date: Sat, 18 Mar 2023 10:14:39 +0000
+Message-ID: <221809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221808/commits/5f85863f1e7c29f7769e2aad0ab80bf0717e1125
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221809
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/epi052/feroxbuster/compare/refs/tags/v2.7.1...v2.9.1
+###### Description of changes
 
-Changelog: https://github.com/epi052/feroxbuster/releases/tag/v2.9.1
+Supersedes #219093.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/feroxbuster/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/security/feroxbuster/default.nix b/pkgs/tools/security/feroxbuster/default.nix
-index 985d328decb8..859f34af602c 100644
---- a/pkgs/tools/security/feroxbuster/default.nix
-+++ b/pkgs/tools/security/feroxbuster/default.nix
-@@ -9,13 +9,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "feroxbuster";
--  version = "2.7.1";
-+  version = "2.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "epi052";
-     repo = pname;
--    rev = version;
--    hash = "sha256-B6FeY5pWW5+y/0HlVedkm8ol2z9GXgEYe5j7/uMhqsw=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-l+F4Zmeoq2ozgd+xq5n+cevThr8ub/7GiLq3Fe+C9yY=";
-   };
- 
-   # disable linker overrides on aarch64-linux
-@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage rec {
-     rm .cargo/config
-   '';
- 
--  cargoSha256 = "sha256-OFgt8yu2wlvkP/wjlmRRl8UyD9MUx9/0Rcs6K8jLkjo=";
-+  cargoSha256 = "sha256-ivwXgHAg7+DnaIOBw9S2gIzJeoge0eStFtKZkJhrTYE=";
- 
-   OPENSSL_NO_VENDOR = true;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/221809
+base-commit: 1ec2a95c672e2bfc1836a028cc427474d50c1bb2
