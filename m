@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-pipe-viewer: 0.3.0 -> 0.4.4
-Date: Fri, 17 Mar 2023 09:47:14 +0000
-Message-ID: <190980.closed.1679046434@nixpkgs.nixlore.dev>
-In-Reply-To: <190980@nixpkgs.nixlore.dev>
-References: <190980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: Also add module paths to xorg-uinput.conf
+Date: Sat, 18 Mar 2023 14:47:20 +0000
+Message-ID: <190862.merged.1679150840@nixpkgs.nixlore.dev>
+In-Reply-To: <190862@nixpkgs.nixlore.dev>
+References: <190862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190980
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190862
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 9a4f4b92f7ce854905aabfb54c191cdcee9601b4.
