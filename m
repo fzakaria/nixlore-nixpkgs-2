@@ -1,18 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "nektro" <nektro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pythonPackages.torchvision: switch to `backendStdenv.cc` from `cudatoolkit.cc`
-Date: Sat, 18 Mar 2023 21:05:29 +0000
-Message-ID: <221898@nixpkgs.nixlore.dev>
+Subject: Re: gnome.gnome-disk-utility: clicking "About Disks" in `gnome-disks` menu segfaults
+Date: Sat, 18 Mar 2023 21:06:21 +0000
+Message-ID: <221886.c1474994121@nixpkgs.nixlore.dev>
+In-Reply-To: <221886@nixpkgs.nixlore.dev>
+References: <221886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221898
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221886#issuecomment-1474994121
+X-GitHub-Login: nektro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the introduction of `backendStdenv` in `cudaPackages` (https://github.com/NixOS/nixpkgs/pull/218265), derivations should use `backendStdenv.cc` instead of `cudatoolkit.cc` to further reduce the usage of the `cudatoolkit` attribute.
+> Do you have `services.udisks2.enable = true;` (enabled in GNOME by default)?
 
-https://github.com/NixOS/nixpkgs/blob/7f194c741b122171494cb8852020310fa57a2944/pkgs/development/python-modules/torchvision/default.nix#L68-L69
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/221898
+no I dont since I am using i3. I will add this and report back.
