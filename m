@@ -1,69 +1,42 @@
 From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pomerium: add update script
-Date: Sat, 18 Mar 2023 11:52:57 +0000
-Message-ID: <221838.patch.d76601d5595b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pomerium: add test for UI
+Date: Sat, 18 Mar 2023 11:52:58 +0000
+Message-ID: <221838.patch.05655e8ad3ef@nixpkgs.nixlore.dev>
 In-Reply-To: <221838@nixpkgs.nixlore.dev>
 References: <221838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221838/commits/d76601d5595b7267e01197d1eb3733c7df88b6ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221838/commits/05655e8ad3ef0aa1150ac5508d784829fd9f429b
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/pomerium/default.nix |  9 ++++++---
- pkgs/servers/http/pomerium/updater.sh  | 23 +++++++++++++++++++++++
- 2 files changed, 29 insertions(+), 3 deletions(-)
- create mode 100755 pkgs/servers/http/pomerium/updater.sh
+ nixos/tests/pomerium.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/servers/http/pomerium/default.nix b/pkgs/servers/http/pomerium/default.nix
-index 8e41aa8590b5..f5c903e14d39 100644
---- a/pkgs/servers/http/pomerium/default.nix
-+++ b/pkgs/servers/http/pomerium/default.nix
-@@ -111,9 +111,12 @@ buildGoModule rec {
-     install -Dm0755 $GOPATH/bin/pomerium $out/bin/pomerium
+diff --git a/nixos/tests/pomerium.nix b/nixos/tests/pomerium.nix
+index 7af828326448..abaf56c518e0 100644
+--- a/nixos/tests/pomerium.nix
++++ b/nixos/tests/pomerium.nix
+@@ -20,6 +20,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+   }; in {
+     pomerium = { pkgs, lib, ... }: {
+       imports = [ (base "192.168.1.1") ];
++      environment.systemPackages = with pkgs; [ chromium ];
+       services.pomerium = {
+         enable = true;
+         settings = {
+@@ -98,5 +99,11 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+         pomerium.succeed(
+             "curl -L --resolve login.required:80:127.0.0.1 http://login.required | grep 'hello I am login page'"
+         )
++
++    with subtest("ui"):
++        pomerium.succeed(
++          # check for a string that only appears if the UI is displayed correctly
++            "chromium --no-sandbox --headless --disable-gpu --dump-dom --host-resolver-rules='MAP login.required 127.0.0.1:80' http://login.required/.pomerium | grep 'contact your administrator'"
++        )
    '';
- 
--  passthru.tests = {
--    inherit (nixosTests) pomerium;
--    inherit pomerium-cli;
-+  passthru = {
-+    tests = {
-+      inherit (nixosTests) pomerium;
-+      inherit pomerium-cli;
-+    };
-+    updateScript = ./updater.sh;
-   };
- 
-   meta = with lib; {
-diff --git a/pkgs/servers/http/pomerium/updater.sh b/pkgs/servers/http/pomerium/updater.sh
-new file mode 100755
-index 000000000000..0df47268ca96
---- /dev/null
-+++ b/pkgs/servers/http/pomerium/updater.sh
-@@ -0,0 +1,23 @@
-+#! /usr/bin/env nix-shell
-+#! nix-shell -i bash -p gnugrep coreutils curl wget jq nix-update prefetch-yarn-deps
-+
-+set -euo pipefail
-+pushd "$(dirname "${BASH_SOURCE[0]}")"
-+
-+owner="pomerium"
-+repo="pomerium"
-+version=`curl -s "https://api.github.com/repos/$owner/$repo/tags" | jq -r .[0].name | grep -oP "^v\K.*"`
-+url="https://raw.githubusercontent.com/$owner/$repo/v$version/"
-+
-+if [[ "$UPDATE_NIX_OLD_VERSION" == "$version" ]]; then
-+    echo "Already up to date!"
-+    exit 0
-+fi
-+
-+rm -f package.json yarn.lock
-+wget "$url/ui/yarn.lock" "$url/ui/package.json"
-+echo $(prefetch-yarn-deps) > yarn-hash
-+rm -f yarn.lock
-+
-+popd
-+nix-update pomerium --version $version
+ })
