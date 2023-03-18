@@ -1,33 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python310Packages.transaction: add pythonImportsCheck
-Date: Sat, 18 Mar 2023 21:27:08 +0000
-Message-ID: <221901.patch.dc206cd60d97@nixpkgs.nixlore.dev>
-In-Reply-To: <221901@nixpkgs.nixlore.dev>
-References: <221901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions: re-establish alphabetical order
+Date: Sat, 18 Mar 2023 21:27:47 +0000
+Message-ID: <221897.merged.1679174867@nixpkgs.nixlore.dev>
+In-Reply-To: <221897@nixpkgs.nixlore.dev>
+References: <221897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221901/commits/dc206cd60d972610bfcb23f573fca7e777f992c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221897
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/transaction/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/python-modules/transaction/default.nix b/pkgs/development/python-modules/transaction/default.nix
-index e7f54db84e56..12a86a134457 100644
---- a/pkgs/development/python-modules/transaction/default.nix
-+++ b/pkgs/development/python-modules/transaction/default.nix
-@@ -23,6 +23,10 @@ buildPythonPackage rec {
-     mock
-   ];
- 
-+  pythonImportsCheck = [
-+    "transaction"
-+  ];
-+
-   meta = with lib; {
-     description = "Transaction management";
-     homepage = "https://transaction.readthedocs.io/";
+Merged into master as f5ec87b82832736f1624874fd34eb60c0b68bdd6.
