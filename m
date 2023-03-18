@@ -1,71 +1,32 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] alsa-project: refactor
-Date: Sat, 18 Mar 2023 18:44:02 +0000
-Message-ID: <221887.patch.408a19b215ce@nixpkgs.nixlore.dev>
-In-Reply-To: <221887@nixpkgs.nixlore.dev>
-References: <221887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pywlroots: revert to pywlroots 0.15.24
+Date: Sat, 18 Mar 2023 18:50:19 +0000
+Message-ID: <221793.r1347123532@nixpkgs.nixlore.dev>
+In-Reply-To: <221793@nixpkgs.nixlore.dev>
+References: <221793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221887/commits/408a19b215ce8dad448c7409a5a021fc91d1d042
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221793#pullrequestreview-1347123532
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/alsa-project/default.nix            | 13 ++++++++++++
- pkgs/top-level/all-packages.nix               | 21 +++++++++----------
- 2 files changed, 23 insertions(+), 11 deletions(-)
- create mode 100644 pkgs/os-specific/linux/alsa-project/default.nix
+Approved.
 
-diff --git a/pkgs/os-specific/linux/alsa-project/default.nix b/pkgs/os-specific/linux/alsa-project/default.nix
-new file mode 100644
-index 000000000000..15077cc8d77a
---- /dev/null
-+++ b/pkgs/os-specific/linux/alsa-project/default.nix
-@@ -0,0 +1,13 @@
-+{ lib, pkgs }:
-+
-+lib.makeScope pkgs.newScope (self: {
-+  alsa-firmware = self.callPackage ./alsa-firmware { };
-+  alsa-lib = self.callPackage ./alsa-lib { };
-+  alsa-oss = self.callPackage ./alsa-oss { };
-+  alsa-plugins = self.callPackage ./alsa-plugins { };
-+  alsa-plugins-wrapper = self.callPackage ./alsa-plugins/wrapper.nix { };
-+  alsa-tools = self.callPackage ./alsa-tools { };
-+  alsa-topology-conf = self.callPackage ./alsa-topology-conf { };
-+  alsa-ucm-conf = self.callPackage ./alsa-ucm-conf { };
-+  alsa-utils = self.callPackage ./alsa-utils { fftw = pkgs.fftwFloat; };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 37c573123715..3d615e2387af 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25917,17 +25917,16 @@ with pkgs;
- 
-   tinyalsa = callPackage ../os-specific/linux/tinyalsa { };
- 
--  alsa-firmware = callPackage ../os-specific/linux/alsa-project/alsa-firmware { };
--  alsa-lib = callPackage ../os-specific/linux/alsa-project/alsa-lib { };
--  alsa-oss = callPackage ../os-specific/linux/alsa-project/alsa-oss { };
--  alsa-plugins = callPackage ../os-specific/linux/alsa-project/alsa-plugins { };
--  alsa-plugins-wrapper = callPackage ../os-specific/linux/alsa-project/alsa-plugins/wrapper.nix { };
--  alsa-tools = callPackage ../os-specific/linux/alsa-project/alsa-tools { };
--  alsa-topology-conf = callPackage ../os-specific/linux/alsa-project/alsa-topology-conf { };
--  alsa-ucm-conf = callPackage ../os-specific/linux/alsa-project/alsa-ucm-conf { };
--  alsa-utils = callPackage ../os-specific/linux/alsa-project/alsa-utils {
--    fftw = fftwFloat;
--  };
-+  inherit (callPackage ../os-specific/linux/alsa-project { })
-+    alsa-firmware
-+    alsa-lib
-+    alsa-oss
-+    alsa-plugins
-+    alsa-plugins-wrapper
-+    alsa-tools
-+    alsa-topology-conf
-+    alsa-ucm-conf
-+    alsa-utils;
- 
-   inherit (callPackage ../misc/arm-trusted-firmware {})
-     buildArmTrustedFirmware
+Result of `nixpkgs-review pr 221793` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- python311Packages.qtile-extras
+
+  4 packages built:
+
+- python310Packages.pywlroots
+- python310Packages.qtile-extras
+- python311Packages.pywlroots
+- qtile
+
+That `python311Packages.qtile-extras` build was already failing before `qtile` was broken in the last staging-next (and `python310Packages.qtile-extras` builds fine again like before). So this looks good to me!
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
