@@ -1,25 +1,17 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jpegoptim: apply patch for CVE-2023-27781
-Date: Sat, 18 Mar 2023 11:38:16 +0000
-Message-ID: <221829.c1474822136@nixpkgs.nixlore.dev>
+Date: Sat, 18 Mar 2023 11:38:19 +0000
+Message-ID: <221829.r1346980663@nixpkgs.nixlore.dev>
 In-Reply-To: <221829@nixpkgs.nixlore.dev>
 References: <221829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221829#issuecomment-1474822136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221829#pullrequestreview-1346980663
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 221829` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  7 packages built:
-
-- akkoma-frontends.akkoma-fe
-- curtail
-- discourse
-- discourseAllPlugins
-- image_optim
-- jpegoptim
-- sacad
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
