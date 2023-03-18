@@ -1,58 +1,43 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vault-bin: 1.12.2 -> 1.13.0
-Date: Sat, 18 Mar 2023 11:40:10 +0000
-Message-ID: <221835.patch.e6bbcf847d6a@nixpkgs.nixlore.dev>
-In-Reply-To: <221835@nixpkgs.nixlore.dev>
-References: <221835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] squashfsTools: 4.5.1 -> 4.6
+Date: Sat, 18 Mar 2023 11:40:52 +0000
+Message-ID: <221836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221835/commits/e6bbcf847d6affe5807bde1d6c521f608cac14d8
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221836
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-24999.
+###### Description of changes
 
-https://discuss.hashicorp.com/t/hcsec-2023-07-vault-fails-to-verify-if-approle-secretid-belongs-to-role-during-a-destroy-operation/51305
+* Update squashfs-tools to 4.6. [Changelog](https://github.com/plougher/squashfs-tools/releases/tag/4.6).
+* I had to rebase the 4k alignment patch for this, but the conflicts were easy to resolve, only due to context changes, nothing substantial.
+* I confirmed that passing `-4k-align` can still be used and produces a valid squashfs, I did not confirm whether it is actually 4k aligned.
+* As far as I can tell there are no breaking changes, so I don’t think an entry in the release notes is needed.
 
-https://developer.hashicorp.com/vault/docs/release-notes/1.13.0
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/vault/update-bin.sh |  0
- pkgs/tools/security/vault/vault-bin.nix | 12 ++++++------
- 2 files changed, 6 insertions(+), 6 deletions(-)
- mode change 100644 => 100755 pkgs/tools/security/vault/update-bin.sh
-
-diff --git a/pkgs/tools/security/vault/update-bin.sh b/pkgs/tools/security/vault/update-bin.sh
-old mode 100644
-new mode 100755
-diff --git a/pkgs/tools/security/vault/vault-bin.nix b/pkgs/tools/security/vault/vault-bin.nix
-index c312c2541d56..967c222e36ab 100644
---- a/pkgs/tools/security/vault/vault-bin.nix
-+++ b/pkgs/tools/security/vault/vault-bin.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vault-bin";
--  version = "1.12.2";
-+  version = "1.13.0";
- 
-   src =
-     let
-@@ -16,11 +16,11 @@ stdenv.mkDerivation rec {
-         aarch64-darwin = "darwin_arm64";
-       };
-       sha256 = selectSystem {
--        x86_64-linux = "sha256-viBGcd6MmevCOKBmizzTKzcAQ93kcvg4dZE70dhy4O4=";
--        aarch64-linux = "sha256-2Zy96bTP3N6CFCOJgPI0DTnsAvraBlFax3TeB+j/7Yw=";
--        i686-linux = "sha256-PZLDSeg9d01iL6e+EoRjpXwnoA8DUwTFcKL7X3S26mw=";
--        x86_64-darwin = "sha256-xV6bZVpTtEIZMeMVff+hmDKK7qVkItQ0ZRC0yycxad0=";
--        aarch64-darwin = "sha256-K0b8O04ZSrKbuM8tu3nt2tI7FktOpqwHEpoNTWYJpm4=";
-+        x86_64-linux = "sha256-UIgFgfpqsWsjmyuU3Z/dA282S8gZ2RR2vUuvZngvQQk=";
-+        aarch64-linux = "sha256-IEuFgfWmRl5ewrA0GX0Rv/88EbWnuWLag2InZ1oHaiU=";
-+        i686-linux = "sha256-hm9SAZOanMckINTVUBQs+bn3X8p3m7gtw9F0gdMKJXA=";
-+        x86_64-darwin = "sha256-/tjJFCBgsBvGa6icNIXz8DCmiKjjcoIC9/3dcSK4400=";
-+        aarch64-darwin = "sha256-xdwSjDZdrUunhyBqZJMjuaFBI961JgU5mWw6UQr3oj0=";
-       };
-     in
-     fetchzip {
+GitHub: https://github.com/NixOS/nixpkgs/pull/221836
+base-commit: 088089e8e089cef910c665d313aa6beffb6d04f9
