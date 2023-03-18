@@ -1,27 +1,29 @@
-From: "davisrichard437" <davisrichard437@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gscreenshot: init at 3.4.0
-Date: Sat, 18 Mar 2023 03:39:55 +0000
-Message-ID: <221692.rc1140920981@nixpkgs.nixlore.dev>
-In-Reply-To: <221692.rc1140511832@nixpkgs.nixlore.dev>
-References: <221692@nixpkgs.nixlore.dev> <221692.rc1140511832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] test-defaultPkgConfigPackages.nix: filter out recurseForDerivations
+Date: Sat, 18 Mar 2023 03:51:07 +0000
+Message-ID: <221763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221692#discussion_r1140920981
-X-GitHub-Login: davisrichard437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221763
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/gscreenshot/0001-Changing-paths-to-be-nix-compatible.patch b/pkgs/applications/graphics/gscreenshot/0001-Changing-paths-to-be-nix-compatible.patch
-> @@ -0,0 +1,36 @@
-> [...]
-> + Categories=Graphics;
-> +diff --git a/src/gscreenshot/screenshooter/xdg_desktop_portal.py b/src/gscreenshot/screenshooter/xdg_desktop_portal.py
-> +index 78b4b71..914a285 100644
-> +--- a/src/gscreenshot/screenshooter/xdg_desktop_portal.py
-> ++++ b/src/gscreenshot/screenshooter/xdg_desktop_portal.py
-> +@@ -1,4 +1,4 @@
-> +-#!/usr/bin/python3
-> ++#!/usr/bin/env python3
+The command at the top of this file fails to evaluate:
 
-I believe you are correct, that seems to be something I did in a broad swoop to get the `.desktop` file to work. I have just pushed the fix.
+```
+$ nix-build -A tests.pkg-config.defaultPkgConfigPackages
+in job ‘nixpkgs.tests.pkg-config.defaultPkgConfigPackages.tests-combined.x86_64-linux’:
+error: pkg-config module `recurseForDerivations` is not defined to be a derivation. Please check the attribute value for `recurseForDerivations` in `pkgs/top-level/pkg-config-packages.nix` in Nixpkgs.
+```
+
+This is also causing eval errors on Hydra:
+
+  https://hydra.nixos.org/jobset/nixos/pr-209870-gcc-external-bootstrap#tabs-errors
+
+Let's filter out `recurseForDerivations=true` from the attrset, since it exists mainly as a flag to signal special handling when recursing.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221763
+base-commit: f012515eb23bcda6a18ee606b7071dd0b2740d66
