@@ -1,15 +1,19 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cimg,gmic,gmic-qt: 3.2.1 -> 3.2.2
-Date: Sat, 18 Mar 2023 00:12:48 +0000
-Message-ID: <221713.c1474535349@nixpkgs.nixlore.dev>
-In-Reply-To: <221713@nixpkgs.nixlore.dev>
-References: <221713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] CODEOWNERS: add superherointj to vscode (2th path)
+Date: Sat, 18 Mar 2023 00:16:35 +0000
+Message-ID: <221738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221713#issuecomment-1474535349
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221738
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made a small license fix and added myself as maintainer to all three. Let me know if this is problem
+CODEOWNERS: add superherointj to vscode (2th path)
+
+As previous entry did not work for subfolders. This follow up patch was necessary.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221738
+base-commit: b7a3087658927fa6d2389c4045b2fe7597970027
