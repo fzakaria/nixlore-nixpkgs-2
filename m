@@ -1,27 +1,30 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: assorted KDE-related updates and cleanups
-Date: Sat, 18 Mar 2023 15:49:11 +0000
-Message-ID: <221839.rc1141039399@nixpkgs.nixlore.dev>
-In-Reply-To: <221839.rc1141031595@nixpkgs.nixlore.dev>
-References: <221839@nixpkgs.nixlore.dev> <221839.rc1141031595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulsar: init at 1.103.0
+Date: Sat, 18 Mar 2023 15:56:32 +0000
+Message-ID: <221862.rc1141040743@nixpkgs.nixlore.dev>
+In-Reply-To: <221862.patch.aa4cf231c4d1@nixpkgs.nixlore.dev>
+References: <221862@nixpkgs.nixlore.dev> <221862.patch.aa4cf231c4d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221839#discussion_r1141039399
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221862#discussion_r1141040743
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/akonadi-contacts.nix b/pkgs/applications/kde/akonadi-contacts.nix
-> @@ -16,10 +16,10 @@ mkDerivation {
+> diff --git a/pkgs/applications/editors/pulsar/default.nix b/pkgs/applications/editors/pulsar/default.nix
+> @@ -0,0 +1,159 @@
 > [...]
->      qtwebengine
-> -    grantlee grantleetheme
-> +    grantlee
->      kcmutils kdbusaddons ki18n kiconthemes kio kitemmodels ktextwidgets prison
->      akonadi-mime kcontacts kmime libkleo
->    ];
-> -  propagatedBuildInputs = [ akonadi ];
-> +  propagatedBuildInputs = [ akonadi grantleetheme ];
+> +  ];
+> +  newLibpath = "${atomEnv.libPath}:${additionalLibs}";
+> +  buildLocalePath = path: "searchPaths.push('${path}');";
+> +  localeDerivations = builtins.map (lang: hunspellDicts.${lang}) languages;
+> +  localePatchs = lib.concatMapStringsSep "" buildLocalePath localeDerivations;
+> +in
+> +stdenv.mkDerivation rec {
+> +  name = "pulsar";
 
-The CMake files pull it in.
+`name` will be constructed from `${pname}-${version}`.
+```suggestion
+  pname = "pulsar";
+```
