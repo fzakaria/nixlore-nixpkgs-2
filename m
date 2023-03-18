@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.genieai.chatgpt-vscode: init at 0.0.2
-Date: Sat, 18 Mar 2023 13:25:23 +0000
-Message-ID: <221830.rc1141019256@nixpkgs.nixlore.dev>
+Date: Sat, 18 Mar 2023 13:26:05 +0000
+Message-ID: <221830.rc1141019349@nixpkgs.nixlore.dev>
 In-Reply-To: <221830.rc1141016664@nixpkgs.nixlore.dev>
 References: <221830@nixpkgs.nixlore.dev> <221830.rc1141016664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221830#discussion_r1141019256
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221830#discussion_r1141019349
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +          changelog = "https://marketplace.visualstudio.com/items/gencay.vscode-chatgpt/changelog";
 > +          description = "ChatGPT, GPT-3 and Codex conversations in Visual Studio Code";
 
-Also you don't need to make a change. Because I have commited it myself. And I'll squash it on GitHub.
+Fair enough, I'll pay attention next time. Thanks !
