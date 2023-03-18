@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sdrangel: fix darwin build
-Date: Sat, 18 Mar 2023 17:26:07 +0000
-Message-ID: <220893.c1474920747@nixpkgs.nixlore.dev>
+Date: Sat, 18 Mar 2023 17:26:50 +0000
+Message-ID: <220893.merged.1679160410@nixpkgs.nixlore.dev>
 In-Reply-To: <220893@nixpkgs.nixlore.dev>
 References: <220893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220893#issuecomment-1474920747
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220893
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1963
+Merged into master as de7f43e787f906dbe5fca6c0e7d1d8321d454d27.
