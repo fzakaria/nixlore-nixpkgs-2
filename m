@@ -1,42 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python310Packages.pdm-backend: 2.0.2 -> 2.0.5
-Date: Sat, 18 Mar 2023 10:47:39 +0000
-Message-ID: <221818.patch.3b0dc029519d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python310Packages.pypdf: 3.5.1 -> 3.5.2
+Date: Sat, 18 Mar 2023 10:47:40 +0000
+Message-ID: <221818.patch.0a7b1ff9bfd5@nixpkgs.nixlore.dev>
 In-Reply-To: <221818@nixpkgs.nixlore.dev>
 References: <221818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221818/commits/3b0dc029519dd07b5df25b8cf0a41716390ade13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221818/commits/0a7b1ff9bfd5e08a101032dc4c356f5ceefd992e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pdm-project/pdm-backend/compare/refs/tags/2.0.2...2.0.5
+Diff: https://github.com/py-pdf/pypdf/compare/refs/tags/3.5.1...3.5.2
 
-Changelog: https://github.com/pdm-project/pdm-backend/releases/tag/2.0.5
+Changelog: https://github.com/py-pdf/pypdf/blob/refs/tags/3.5.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/pdm-backend/default.nix | 4 ++--
+ pkgs/development/python-modules/pypdf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pdm-backend/default.nix b/pkgs/development/python-modules/pdm-backend/default.nix
-index b5fba325b71e..715a4b528b31 100644
---- a/pkgs/development/python-modules/pdm-backend/default.nix
-+++ b/pkgs/development/python-modules/pdm-backend/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
+index ad58e6c11995..d5b152b603d1 100644
+--- a/pkgs/development/python-modules/pypdf/default.nix
++++ b/pkgs/development/python-modules/pypdf/default.nix
+@@ -24,7 +24,7 @@
  
  buildPythonPackage rec {
-   pname = "pdm-backend";
--  version = "2.0.2";
-+  version = "2.0.5";
+   pname = "pypdf";
+-  version = "3.5.1";
++  version = "3.5.2";
    format = "pyproject";
  
    src = fetchFromGitHub {
-     owner = "pdm-project";
-     repo = "pdm-backend";
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
      rev = "refs/tags/${version}";
--    hash = "sha256-3Wgc4kKQcE2FzfcqTs9jtfJ1Oj+qtHiDM4q8KuMNAak=";
-+    hash = "sha256-d5kr5pr9tBc6So0wTy3/ASgk8KTOf2AV8Vfsmml5Qh0=";
+     # fetch sample files used in tests
+     fetchSubmodules = true;
+-    hash = "sha256-2Ewa6mTLSNiUFIplfmZDRXmoiX1IQMwg4wq5dAU0O+4=";
++    hash = "sha256-f+M4sfUzDy8hxHUiWG9hyu0EYvnjNA46OtHzBSJdID0=";
    };
  
-   propagatedBuildInputs = lib.optionals (pythonOlder "3.10") [
+   outputs = [
