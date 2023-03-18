@@ -1,104 +1,46 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/stunnel: duplicate option supported in upstream configuration not possible via Nix
-Date: Sat, 18 Mar 2023 18:00:13 +0000
-Message-ID: <221884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg.libpciaccess: fix pci.ids lookups at runtime
+Date: Sat, 18 Mar 2023 18:12:14 +0000
+Message-ID: <221885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221884
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221885
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-There is no way to specify stunnel options multiple times.
-Options which are affected are *for instance*: `checkHost` and `socket`.
-The *systemd* related options usually handle this by passing lists to the options, this does not work in the *stunnel* module.
+In GitHub issue #221592 I found that virt-manager was not showing PCI info. Tracking the issue down points to this library, which is consumed by libvirt. libpciaccess was reading from the default path of /usr/share/hwdata/pci.ids, which will likely not exist on NixOS.
 
-### Steps To Reproduce
+Instead of using the hard-coded path, change the libpciaccess package to depend on hwdata at runtime and to be configured with the hwdata share path.
 
-The following configuration:
+Updated the generation script, as well as committed the newly generated changes.
 
-```nix
-services.stunnel.servers.myServer = {
-  accept = 1337;
-  connect = 1338;
-  cert = "/var/lib/acme/${config.networking.fqdn}/cert.pem";
-  key = "/var/lib/acme/${config.networking.fqdn}/key.pem";
-  
-  CAFile = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
-  
-  checkHost = [ "host1.example.com" "host2.example.com" ];
-  
-  socket = [ "l:TCP_NODELAY=1" "r:TCP_NODELAY=1" ];
-  sslVersion = "TLSv1.3";
-  
-  verifyChain = true;
-};
-```
+Fixes #221592
 
-### Expected behavior
+###### Things done
 
-The generated configuration includes these two sections:
-
-```text
-checkHost = host1.example.com
-checkHost = host2.example.com
-```
-
-```text
-socket = l:TCP_NODELAY=1
-socket = r:TCP_NODELAY=1
-```
-
-### Actual Behaviour
-
-```text
-[ERROR]   stderr) error: A definition for option `services.stunnel.servers.myServer.checkHost' is not of type `null or boolean or signed integer or string'. Definition values:
-[ERROR]   stderr)        - In `/nix/store/aqx5j3f00i8njjrj5qacj3vhlkp6s58i-source/[…].nix':
-[ERROR]   stderr)            [
-[ERROR]   stderr)              "host1.example.com"
-[ERROR]   stderr)              "host2.example.com"
-[ERROR]   stderr)            ]
-[ERROR]   stderr) (use '--show-trace' to show detailed location information)
-```
-
-### Additional context
-
-The [upstream documentation (stunnel(8))](https://manpages.org/stunnel/8) describes the following option:
-
-> checkHost = HOST
->
->    host of the peer certificate subject
->
->    Multiple checkHost options are allowed in a single service section. Certificates are accepted if no checkHost option was specified, or the host name of the peer certificate matches any of the hosts specified with checkHost.
->
->    This option requires OpenSSL 1.0.2 or later. 
-
-This option on the server-side allows multiple hostnames to be specified for instance for SAN-based mTLS authentication with multiple clients.
-For instance my mail setup has two OpenSMTPD servers and two Dovecot servers, the Dovecot servers have their LMTP sockets exposed via stunnel, however they only accept valid PKI certificates for the SANs of the SMTP servers (i.e. public Let's Encrypt certificates are used and their SAN is checked exactly like it would be in client mode).
-As there are two OpenSMTPD servers this requires two `checkHost` options.
-
-### Notify maintainers
-
-- @lschuermann
-- @dasJ
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.96, NixOS, 22.11 (Raccoon), 22.11pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `"nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/221884
+GitHub: https://github.com/NixOS/nixpkgs/pull/221885
+base-commit: 8f45423217c07a3df6ad49c875f06a56eaede2a5
