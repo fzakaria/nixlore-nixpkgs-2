@@ -1,36 +1,25 @@
-From: "superwhiskers" <whiskerdev@protonmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rakudo: 2022.07 -> 2023.02
-Date: Sat, 18 Mar 2023 01:36:52 +0000
-Message-ID: <221745.patch.a09aae0d759a@nixpkgs.nixlore.dev>
-In-Reply-To: <221745@nixpkgs.nixlore.dev>
-References: <221745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] tree-wide: convert rust with git deps to importCargoLock
+Date: Sat, 18 Mar 2023 01:46:21 +0000
+Message-ID: <221716.c1474567804@nixpkgs.nixlore.dev>
+In-Reply-To: <221716@nixpkgs.nixlore.dev>
+References: <221716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221745/commits/a09aae0d759a7147cb226c177f76fff2431f0213
-X-GitHub-Login: superwhiskers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221716#issuecomment-1474567804
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/rakudo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There are several lockfiles committed without a corresponding nix package change?
 
-diff --git a/pkgs/development/interpreters/rakudo/default.nix b/pkgs/development/interpreters/rakudo/default.nix
-index a48c754c5b41..5acec350035c 100644
---- a/pkgs/development/interpreters/rakudo/default.nix
-+++ b/pkgs/development/interpreters/rakudo/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rakudo";
--  version = "2022.07";
-+  version = "2023.02";
- 
-   src = fetchurl {
-     url = "https://rakudo.org/dl/rakudo/rakudo-${version}.tar.gz";
--    hash = "sha256-ejvJ1lTh0nkqBVtPrxFu820UH2tq3eeqcDF3BfJgkK0=";
-+    hash = "sha256-/RaGqizzLrnw630Nb5bfyJfPU8z4ntp9Iltoc4CTqhE=";
-   };
- 
-   nativeBuildInputs = [ removeReferencesTo ];
+e.g:
+
+squeekboard/Cargo.lock
+gnome-podcats/Cargo.lock
+emblem/Cargo.lock
+rnote/Cargo.lock
+citations/Cargo.lock
+newsflash/Cargo.lock
+warp/Cargo.lock
