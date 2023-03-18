@@ -1,17 +1,15 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pywlroots: revert to pywlroots 0.15.24
-Date: Sat, 18 Mar 2023 17:32:56 +0000
-Message-ID: <221793.c1474922886@nixpkgs.nixlore.dev>
-In-Reply-To: <221793@nixpkgs.nixlore.dev>
-References: <221793@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Qtile
+Date: Sat, 18 Mar 2023 17:35:12 +0000
+Message-ID: <221761.c1474923458@nixpkgs.nixlore.dev>
+In-Reply-To: <221761@nixpkgs.nixlore.dev>
+References: <221761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221793#issuecomment-1474922886
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221761#issuecomment-1474923458
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you add `qtile` to `passthru.tests` like what was done in https://github.com/NixOS/nixpkgs/pull/217187/files#diff-9106a1bea87269e98c8dd061213c559464b928f97251797077cc9b7dd75ff854R33-R36 for another package to help avoid them getting out of sync? (I'm not sure it would have helped here though)
-
-Done
+Ah ok, so `pywlroots` requires 0.16, but `wlroots` defaults to 0.15, hence the requirement for the pin. Got it.
