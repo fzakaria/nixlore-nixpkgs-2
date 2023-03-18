@@ -1,15 +1,25 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs.pkgs.project: Use project from elpa
-Date: Sat, 18 Mar 2023 11:04:29 +0000
-Message-ID: <221386.merged.1679137469@nixpkgs.nixlore.dev>
-In-Reply-To: <221386@nixpkgs.nixlore.dev>
-References: <221386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh: 9.2p1 -> 9.3p1
+Date: Sat, 18 Mar 2023 11:19:47 +0000
+Message-ID: <221511.c1474817528@nixpkgs.nixlore.dev>
+In-Reply-To: <221511@nixpkgs.nixlore.dev>
+References: <221511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221386
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221511#issuecomment-1474817528
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e29c38ec41236bef9a4ae8001beb47bc215d99c.
+```
+ * ssh-add(1): when adding smartcard keys to ssh-agent(1) with the
+   per-hop destination constraints (ssh-add -h ...) added in OpenSSH
+   8.9, a logic error prevented the constraints from being
+   communicated to the agent. This resulted in the keys being added
+   without constraints. The common cases of non-smartcard keys and
+   keys without destination constraints are unaffected. This problem
+   was reported by Luci Stanescu.
+```
+
+This is CVE-2023-28531.
