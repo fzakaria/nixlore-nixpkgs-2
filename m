@@ -1,20 +1,18 @@
-From: "rvanlaar" <rvanlaar@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: quickbms
-Date: Sat, 18 Mar 2023 17:10:22 +0000
-Message-ID: <221875.c1474916560@nixpkgs.nixlore.dev>
-In-Reply-To: <221875@nixpkgs.nixlore.dev>
-References: <221875@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] vscode-extensions: refactor of extensions
+Date: Sat, 18 Mar 2023 17:16:44 +0000
+Message-ID: <221878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221875#issuecomment-1474916560
-X-GitHub-Login: rvanlaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221878
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's possible that this package just isn't buildable
-One of the errors encountered is:
+* vscode-extensions: fix indentation for editorconfig
+* normalize directory names to `publisher.package-name`
 
-```perform.c:1394:109: error: 'RSA_SSLV23_PADDING' undeclared (first use in this function); did you mean 'RSA_NO_PADDING'?```
-
-`RSA_SSLV23_PADDING` is not supported in recent openssl versions.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221878
+base-commit: ba4585ffb72a7ad9a7aacbc56ad454a7f659bb9b
