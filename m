@@ -1,40 +1,55 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "Stefan Junker" <mail@stefanjunker.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fix(banana-accounting): multiple issues
-Date: Sat, 18 Mar 2023 10:54:00 +0000
-Message-ID: <221820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fix(banana-accounting): add missing libgcrypt
+Date: Sat, 18 Mar 2023 10:54:01 +0000
+Message-ID: <221820.patch.82050764c3fd@nixpkgs.nixlore.dev>
+In-Reply-To: <221820@nixpkgs.nixlore.dev>
+References: <221820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221820/commits/82050764c3fd5557b35b55a8fcbfd0eeee9ed44b
 X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please see the commit messages for details.
+without this, i get the following error:
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+```
+error: builder for '/nix/store/a0fl7p3rx5fbmkikl3mjs4680z0r6lc0-banana-accounting-10.0.12.drv' failed with exit code 1;
+     last 10 log lines:
+     >     libGL.so.1 -> found: /nix/store/rrfg0czyi7c4g3b69xhxxkr1ihprjs1x-libGL-1.6.0/lib
+     >     libstdc++.so.6 -> found: /nix/store/wvm2hvqdbbsp1f11463mrw8nyv678ipm-gcc-12.2.0-lib/lib
+     > setting RPATH to: /nix/store/fwng8id6j9j0nmwvyj9qgphqkbafm2n5-banana-accounting-10.0.12/usr/lib:/nix/store/rrfg0czyi7c4g3b69xhxxkr1ihprjs1x-libGL-1.6.0/lib:/nix/store/wvm2hvqdbbsp1f11463mrw8nyv678ipm-gcc-12.2.0-lib/lib
+     > auto-patchelf: 1 dependencies could not be satisfied
+     > error: auto-patchelf could not satisfy dependency libgpg-error.so.0 wanted by /nix/store/fwng8id6j9j0nmwvyj9qgphqkbafm2n5-banana-accounting-10.0.12/usr/lib/libgcrypt.so.20
+     > auto-patchelf failed to find all the required dependencies.
+     > Add the missing dependencies to --libs or use `--ignore-missing="foo.so.1 bar.so etc.so"`.
+     > /nix/store/pw17yc3mwmsci4jygwalj8ppg0drz31v-stdenv-linux/setup: line 79: pop_var_context: head of shell_variables not a function context
+     > /nix/store/pw17yc3mwmsci4jygwalj8ppg0drz31v-stdenv-linux/setup: line 1456: pop_var_context: head of shell_variables not a function context
+     > /nix/store/pw17yc3mwmsci4jygwalj8ppg0drz31v-stdenv-linux/setup: line 1593: pop_var_context: head of shell_variables not a function context
+     For full logs, run 'nix log /nix/store/a0fl7p3rx5fbmkikl3mjs4680z0r6lc0-banana-accounting-10.0.12.drv'.
+```
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221820
-base-commit: 3e1d10de43c327cdd333ac9c89578178e1d94469
+ pkgs/applications/office/banana-accounting/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/office/banana-accounting/default.nix b/pkgs/applications/office/banana-accounting/default.nix
+index 555b2a2aad2c..f00d22457202 100644
+--- a/pkgs/applications/office/banana-accounting/default.nix
++++ b/pkgs/applications/office/banana-accounting/default.nix
+@@ -9,6 +9,7 @@
+ , libX11
+ , lib
+ , stdenv
++, libgcrypt
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -33,6 +34,7 @@ stdenv.mkDerivation {
+     stdenv.cc.cc.lib
+     libGL
+     libX11
++    libgcrypt
+   ];
+ 
+   nativeBuildInputs = [
