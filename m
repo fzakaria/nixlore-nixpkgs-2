@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openboardview: 9.0.3 -> 9.95.0
-Date: Sat, 18 Mar 2023 11:00:52 +0000
-Message-ID: <217922.merged.1679137252@nixpkgs.nixlore.dev>
-In-Reply-To: <217922@nixpkgs.nixlore.dev>
-References: <217922@nixpkgs.nixlore.dev>
+Subject: Re: Unable to create an output "var"
+Date: Sat, 18 Mar 2023 18:18:05 +0000
+Message-ID: <218011.c1474937044@nixpkgs.nixlore.dev>
+In-Reply-To: <218011@nixpkgs.nixlore.dev>
+References: <218011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217922
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218011#issuecomment-1474937044
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b45fe715d9ecdd358830f42cf74994bdc998058e.
+https://nixpk.gs/pr-tracker.html?pr=218407
