@@ -1,42 +1,56 @@
-From: "superwhiskers" <superwhiskers@users.noreply.github.com>
+From: "superwhiskers" <whiskerdev@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rakudo: 2022.07 -> 2023.02
-Date: Sat, 18 Mar 2023 01:36:49 +0000
-Message-ID: <221745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] moarvm: 2022.07 -> 2023.02
+Date: Sat, 18 Mar 2023 01:36:50 +0000
+Message-ID: <221745.patch.ac5ad78aba3c@nixpkgs.nixlore.dev>
+In-Reply-To: <221745@nixpkgs.nixlore.dev>
+References: <221745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221745/commits/ac5ad78aba3c1217b389ac6f748e7cde765c94e6
 X-GitHub-Login: superwhiskers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-updated rakudo from 2022.07 to 2023.02, along with moarvm and nqp
-
-this also removes the mimalloc patch from the moarvm derivation, as it does not appear to be applicable anymore and kept the derivation from being built
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221745
-base-commit: ebe3069f17c2372343f43caea336603ebca1e615
+ pkgs/development/interpreters/rakudo/moarvm.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/interpreters/rakudo/moarvm.nix b/pkgs/development/interpreters/rakudo/moarvm.nix
+index 7c8bedfd303f..ca31f0305b97 100644
+--- a/pkgs/development/interpreters/rakudo/moarvm.nix
++++ b/pkgs/development/interpreters/rakudo/moarvm.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchurl
+-, fetchpatch
+ , perl
+ , CoreServices
+ , ApplicationServices
+@@ -9,23 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "moarvm";
+-  version = "2022.07";
++  version = "2023.02";
+ 
+   src = fetchurl {
+     url = "https://moarvm.org/releases/MoarVM-${version}.tar.gz";
+-    hash = "sha256-M37wTRb4JvmUZcZTuSAGAo/iIL5o09z9BylhL09rW0Y=";
++    hash = "sha256-Z+IU1E1fYmeHyn8EQkBDpjkwikOnd3tvpBkmtyQODcU=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "mimalloc-older-macos-fixes.patch";
+-      url = "https://github.com/microsoft/mimalloc/commit/40e0507a5959ee218f308d33aec212c3ebeef3bb.patch";
+-      stripLen = 1;
+-      extraPrefix = "3rdparty/mimalloc/";
+-      sha256 = "1gcbn1850vy7xzalhn9ffnsg6x1ywi3fmnxvnal3m6lmb4kz5kb1";
+-    })
+-  ];
+-
+   postPatch = ''
+     patchShebangs .
+   '' + lib.optionalString stdenv.isDarwin ''
