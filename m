@@ -1,15 +1,20 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_4: 1.4.4 -> 1.4.6
-Date: Sat, 18 Mar 2023 13:29:40 +0000
-Message-ID: <221833.merged.1679146180@nixpkgs.nixlore.dev>
-In-Reply-To: <221833@nixpkgs.nixlore.dev>
-References: <221833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] nomad_1_4: 1.4.4 -> 1.4.6
+Date: Sat, 18 Mar 2023 13:30:19 +0000
+Message-ID: <221850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221833
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221850
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2754be1d8e51f2a6ee91165fb267ce1c8bde538.
+Bot-based backport to `release-22.11`, triggered by a label in #221833.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221850
+base-commit: 08ef7dc8334521605a5c8b7086cc248e74ee338b
