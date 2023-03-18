@@ -1,40 +1,38 @@
-From: "mrene" <mrene@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl-wmbus: init at unstable-2022-05-07
-Date: Sat, 18 Mar 2023 16:29:12 +0000
-Message-ID: <221814.rc1141048980@nixpkgs.nixlore.dev>
-In-Reply-To: <221814.patch.250c4c441462@nixpkgs.nixlore.dev>
-References: <221814@nixpkgs.nixlore.dev> <221814.patch.250c4c441462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tensorflow: use default patchelf as it got the fixes
+Date: Sat, 18 Mar 2023 16:30:48 +0000
+Message-ID: <221870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221814#discussion_r1141048980
-X-GitHub-Login: mrene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221870
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/rtl-wmbus/default.nix b/pkgs/applications/radio/rtl-wmbus/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  installFlags = [ "DESTDIR=$(out)" ];
-> +
-> +  meta = with lib; {
-> +    description = "Software defined receiver for Wireless M-Bus with RTL-SDR";
-> +    homepage = "https://github.com/xaelsouth/rtl-wmbus";
-> +    license = licenses.bsd2;
-> +    maintainers = with maintainers; [ snicket2100 ];
-> +    platforms = platforms.unix;
+###### Description of changes
 
-`nix run` fails to run this because it's looking for a binary named `rtl-wmbus`, but it builds`rtl_wmbus` instead.
+###### Things done
 
-Tried it with:
-```
-nix run 'github:nixos/nixpkgs?ref=refs/pull/221814/head#rtl-wmbus'
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-You can add a [mainProgram](https://nixos.org/manual/nixpkgs/stable/#var-meta-mainProgram) attribute to fix that.
-
-```suggestion
-    mainProgram = "rtl_wmbus";
-    maintainers = with maintainers; [ snicket2100 ];
-    platforms = platforms.unix;
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221870
+base-commit: 18b5619d86b2fb4318df12a4cffa65f5379ee609
