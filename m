@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wuyoli" <wuyoli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komikku: init at 1.15.0
-Date: Sat, 18 Mar 2023 00:00:34 +0000
-Message-ID: <220440.merged.1679097634@nixpkgs.nixlore.dev>
-In-Reply-To: <220440@nixpkgs.nixlore.dev>
-References: <220440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avizo: fix dependencies of helper scripts
+Date: Sat, 18 Mar 2023 00:10:28 +0000
+Message-ID: <220162.c1474534374@nixpkgs.nixlore.dev>
+In-Reply-To: <220162@nixpkgs.nixlore.dev>
+References: <220162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220440
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220162#issuecomment-1474534374
+X-GitHub-Login: wuyoli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7a3087658927fa6d2389c4045b2fe7597970027.
+changed light for brightnessctl since [light is abandoned](https://github.com/haikarainen/light/issues/147)
