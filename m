@@ -1,40 +1,29 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "ysndr" <ysndr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/system/activation/bootspec: adopt the latest specification
-Date: Sat, 18 Mar 2023 19:43:48 +0000
-Message-ID: <221893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulsar: init at 1.103.0
+Date: Sat, 18 Mar 2023 19:43:49 +0000
+Message-ID: <221862.rc1141123179@nixpkgs.nixlore.dev>
+In-Reply-To: <221862.rc1141045371@nixpkgs.nixlore.dev>
+References: <221862@nixpkgs.nixlore.dev> <221862.rc1141045371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221893
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221862#discussion_r1141123179
+X-GitHub-Login: ysndr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+> diff --git a/pkgs/applications/editors/pulsar/default.nix b/pkgs/applications/editors/pulsar/default.nix
+> @@ -0,0 +1,159 @@
+> [...]
+> +      A Community-led Hyper-Hackable Text Editor, Forked from Atom, built on Electron.
+> +      Designed to be deeply customizable, but still approachable using the default configuration.
+> +    '';
+> +    homepage = "https://github.com/pulsar-edit/pulsar";
+> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+> +    license = licenses.mit;
+> +    platforms = platforms.x86_64;
+> +    broken = stdenv.targetPlatform.system != "x86_64-linux";
 
-This PR adopts the latest specification of RFC-0125 (hopefully the last one).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/221893
-base-commit: 13689a41950253c23ef6e8c026d8d0f509c67d3b
+If we add `aarch64` to platforms we should also allow that here..
+Though, broken is not quite right anyway. Isn't there more precise platforms..?
+platforms should just be `x86_64-linux` and `aarch64-linux` unless you want to figure out darwin..
