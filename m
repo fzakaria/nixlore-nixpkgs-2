@@ -1,42 +1,69 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pomerium: 0.20.0 -> 0.21.2
-Date: Sat, 18 Mar 2023 11:52:56 +0000
-Message-ID: <221838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pomerium: add update script
+Date: Sat, 18 Mar 2023 11:52:57 +0000
+Message-ID: <221838.patch.d76601d5595b@nixpkgs.nixlore.dev>
+In-Reply-To: <221838@nixpkgs.nixlore.dev>
+References: <221838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221838/commits/d76601d5595b7267e01197d1eb3733c7df88b6ba
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- update package to 0.21.2
-- add update script to bump Yarn hash and `package.json`
-- add NixOS test for web UI
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221838
-base-commit: 088089e8e089cef910c665d313aa6beffb6d04f9
+ pkgs/servers/http/pomerium/default.nix |  9 ++++++---
+ pkgs/servers/http/pomerium/updater.sh  | 23 +++++++++++++++++++++++
+ 2 files changed, 29 insertions(+), 3 deletions(-)
+ create mode 100755 pkgs/servers/http/pomerium/updater.sh
+
+diff --git a/pkgs/servers/http/pomerium/default.nix b/pkgs/servers/http/pomerium/default.nix
+index 8e41aa8590b5..f5c903e14d39 100644
+--- a/pkgs/servers/http/pomerium/default.nix
++++ b/pkgs/servers/http/pomerium/default.nix
+@@ -111,9 +111,12 @@ buildGoModule rec {
+     install -Dm0755 $GOPATH/bin/pomerium $out/bin/pomerium
+   '';
+ 
+-  passthru.tests = {
+-    inherit (nixosTests) pomerium;
+-    inherit pomerium-cli;
++  passthru = {
++    tests = {
++      inherit (nixosTests) pomerium;
++      inherit pomerium-cli;
++    };
++    updateScript = ./updater.sh;
+   };
+ 
+   meta = with lib; {
+diff --git a/pkgs/servers/http/pomerium/updater.sh b/pkgs/servers/http/pomerium/updater.sh
+new file mode 100755
+index 000000000000..0df47268ca96
+--- /dev/null
++++ b/pkgs/servers/http/pomerium/updater.sh
+@@ -0,0 +1,23 @@
++#! /usr/bin/env nix-shell
++#! nix-shell -i bash -p gnugrep coreutils curl wget jq nix-update prefetch-yarn-deps
++
++set -euo pipefail
++pushd "$(dirname "${BASH_SOURCE[0]}")"
++
++owner="pomerium"
++repo="pomerium"
++version=`curl -s "https://api.github.com/repos/$owner/$repo/tags" | jq -r .[0].name | grep -oP "^v\K.*"`
++url="https://raw.githubusercontent.com/$owner/$repo/v$version/"
++
++if [[ "$UPDATE_NIX_OLD_VERSION" == "$version" ]]; then
++    echo "Already up to date!"
++    exit 0
++fi
++
++rm -f package.json yarn.lock
++wget "$url/ui/yarn.lock" "$url/ui/package.json"
++echo $(prefetch-yarn-deps) > yarn-hash
++rm -f yarn.lock
++
++popd
++nix-update pomerium --version $version
