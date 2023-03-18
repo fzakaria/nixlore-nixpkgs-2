@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] peroxide: init at 0.5.0
-Date: Fri, 17 Mar 2023 20:33:21 +0000
-Message-ID: <181013.c1474377046@nixpkgs.nixlore.dev>
+Date: Sat, 18 Mar 2023 00:55:30 +0000
+Message-ID: <181013.merged.1679100930@nixpkgs.nixlore.dev>
 In-Reply-To: <181013@nixpkgs.nixlore.dev>
 References: <181013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181013#issuecomment-1474377046
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181013
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1961
+Merged into master as 8aedbfa0382af65201623517f649c137d76d6f8a.
