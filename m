@@ -1,15 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: unbreak on darwin
-Date: Sat, 18 Mar 2023 11:33:27 +0000
-Message-ID: <221726.merged.1679139207@nixpkgs.nixlore.dev>
-In-Reply-To: <221726@nixpkgs.nixlore.dev>
-References: <221726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jpegoptim: apply patch for CVE-2023-27781
+Date: Sat, 18 Mar 2023 11:38:16 +0000
+Message-ID: <221829.c1474822136@nixpkgs.nixlore.dev>
+In-Reply-To: <221829@nixpkgs.nixlore.dev>
+References: <221829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221726
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221829#issuecomment-1474822136
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 088089e8e089cef910c665d313aa6beffb6d04f9.
+Result of `nixpkgs-review pr 221829` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- akkoma-frontends.akkoma-fe
+- curtail
+- discourse
+- discourseAllPlugins
+- image_optim
+- jpegoptim
+- sacad
