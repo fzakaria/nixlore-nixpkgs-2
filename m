@@ -1,39 +1,53 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] kirigami-addons: 0.6 -> 0.7.2
-Date: Sat, 18 Mar 2023 12:12:47 +0000
-Message-ID: <221839.patch.27e7233eba4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] grantlee: 5.2.0 -> 5.3.1
+Date: Sat, 18 Mar 2023 12:12:48 +0000
+Message-ID: <221839.patch.9359136d3a0e@nixpkgs.nixlore.dev>
 In-Reply-To: <221839@nixpkgs.nixlore.dev>
 References: <221839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221839/commits/27e7233eba4e1dedc3bdc02ff48c44e18899826f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221839/commits/9359136d3a0eae3c7a5b169b2c8df496e38b01b5
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/kirigami-addons/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/grantlee/5/default.nix             | 4 ++--
+ .../grantlee/5/grantlee-no-canonicalize-filepath.patch        | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/kirigami-addons/default.nix b/pkgs/development/libraries/kirigami-addons/default.nix
-index fec795c5748f..ec3c19fe31bc 100644
---- a/pkgs/development/libraries/kirigami-addons/default.nix
-+++ b/pkgs/development/libraries/kirigami-addons/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/libraries/grantlee/5/default.nix b/pkgs/development/libraries/grantlee/5/default.nix
+index 56899b1f8978..b115e1c8d7b6 100644
+--- a/pkgs/development/libraries/grantlee/5/default.nix
++++ b/pkgs/development/libraries/grantlee/5/default.nix
+@@ -2,14 +2,14 @@
  
  mkDerivation rec {
-   pname = "kirigami-addons";
--  version = "0.6";
-+  version = "0.7.2";
+   pname = "grantlee";
+-  version = "5.2.0";
++  version = "5.3.1";
+   grantleePluginPrefix = "lib/grantlee/${lib.versions.majorMinor version}";
  
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     owner = "libraries";
-     repo = pname;
+   src = fetchFromGitHub {
+     owner = "steveire";
+     repo = "grantlee";
      rev = "v${version}";
--    sha256 = "sha256-RUu/0O/YRVRsRYeASfW8UQ/Ql2VbLOdVySVo9/hAmLw=";
-+    sha256 = "sha256-2s9ShwYd2hOb18WRA2nLst6Q4UBHvFL+g7Grpjclz9I=";
+-    sha256 = "sha256-mAbgzdBdIW1wOTQNBePQuyTgkKdpn1c+zR3H7mXHvgk=";
++    sha256 = "sha256-enP7b6A7Ndew2LJH569fN3IgPu2/KL5rCmU/jmKb9sY=";
    };
  
-   nativeBuildInputs = [
+   buildInputs = [ qtbase qtscript ];
+diff --git a/pkgs/development/libraries/grantlee/5/grantlee-no-canonicalize-filepath.patch b/pkgs/development/libraries/grantlee/5/grantlee-no-canonicalize-filepath.patch
+index 64eb11c3f156..b29911bcfcdb 100644
+--- a/pkgs/development/libraries/grantlee/5/grantlee-no-canonicalize-filepath.patch
++++ b/pkgs/development/libraries/grantlee/5/grantlee-no-canonicalize-filepath.patch
+@@ -9,7 +9,7 @@ Index: grantlee-5.1.0/templates/lib/templateloader.cpp
+ -    if (file.exists()
+ -        && !fi.canonicalFilePath().contains(
+ -            QDir(d->m_templateDirs.at(i)).canonicalPath()))
+--      return Template();
++-      return {};
+      ++i;
+    }
+ 
