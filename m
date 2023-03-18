@@ -1,15 +1,28 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kcov: 38 -> 41
-Date: Sat, 18 Mar 2023 14:22:32 +0000
-Message-ID: <220464.c1474864920@nixpkgs.nixlore.dev>
-In-Reply-To: <220464@nixpkgs.nixlore.dev>
-References: <220464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt5.qtwebengine: point build at proper pkg-config for cross
+Date: Sat, 18 Mar 2023 15:31:54 +0000
+Message-ID: <220319.rc1141036166@nixpkgs.nixlore.dev>
+In-Reply-To: <220319.patch.d6564c0144cd@nixpkgs.nixlore.dev>
+References: <220319@nixpkgs.nixlore.dev> <220319.patch.d6564c0144cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220464#issuecomment-1474864920
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220319#discussion_r1141036166
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Applied your review suggestions.
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+> @@ -28,11 +29,29 @@
+>  , postPatch ? ""
+>  }:
+>  
+> +let
+> +  # qtwebengine expects to find an executable in $PATH which runs on
+> +  # the build platform yet knows about the host `.pc` files.  Most
+> +  # configury allows setting $PKG_CONFIG to point to an
+
+```suggestion
+  # the build platform yet knows about the host `.pc` files.
+  # Most configury allows setting $PKG_CONFIG to point to an
+```
