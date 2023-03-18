@@ -1,15 +1,17 @@
-From: "mrene" <mrene@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-ps-rs: init at 6.5.0
-Date: Sat, 18 Mar 2023 16:17:36 +0000
-Message-ID: <221183.c1474891777@nixpkgs.nixlore.dev>
-In-Reply-To: <221183@nixpkgs.nixlore.dev>
-References: <221183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ramfetch: init at 1.1.0
+Date: Sat, 18 Mar 2023 16:56:07 +0000
+Message-ID: <221289.r1347057562@nixpkgs.nixlore.dev>
+In-Reply-To: <221289@nixpkgs.nixlore.dev>
+References: <221289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221183#issuecomment-1474891777
-X-GitHub-Login: mrene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221289#pullrequestreview-1347057562
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds fine on aarch64-darwin now!
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
