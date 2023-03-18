@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glucose: refactor
-Date: Sat, 18 Mar 2023 20:07:10 +0000
-Message-ID: <221876.merged.1679170030@nixpkgs.nixlore.dev>
-In-Reply-To: <221876@nixpkgs.nixlore.dev>
-References: <221876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sapling: fix build
+Date: Sat, 18 Mar 2023 20:17:40 +0000
+Message-ID: <221788.r1347217519@nixpkgs.nixlore.dev>
+In-Reply-To: <221788@nixpkgs.nixlore.dev>
+References: <221788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221876
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221788#pullrequestreview-1347217519
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2956bcc414737db2cde39868f41ec04052d110df.
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
