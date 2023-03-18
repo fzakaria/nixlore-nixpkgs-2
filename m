@@ -1,15 +1,30 @@
-From: "software-artificer" <software-artificer@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] Merge staging-next into staging
-Date: Sat, 18 Mar 2023 06:54:32 +0000
-Message-ID: <221784.patch.d93f7721dbd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] ncurses: enable strictDeps
+Date: Sat, 18 Mar 2023 06:54:33 +0000
+Message-ID: <221784.patch.915a1920232a@nixpkgs.nixlore.dev>
 In-Reply-To: <221784@nixpkgs.nixlore.dev>
 References: <221784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221784/commits/d93f7721dbd2dc993a1bf08bb824ac4a5f9544cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221784/commits/915a1920232aa1447d2804e3f04c91e933d680b1
 X-GitHub-Login: software-artificer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d93f7721dbd2dc993a1bf08bb824ac4a5f9544cb is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/ncurses/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+index 4e2c731d7e2b..c79f1c908993 100644
+--- a/pkgs/development/libraries/ncurses/default.nix
++++ b/pkgs/development/libraries/ncurses/default.nix
+@@ -53,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # Only the C compiler, and explicitly not C++ compiler needs this flag on solaris:
+   CFLAGS = lib.optionalString stdenv.isSunOS "-D_XOPEN_SOURCE_EXTENDED";
+ 
++  strictDeps = true;
+   depsBuildBuild = [
+     buildPackages.stdenv.cc
+   ];
