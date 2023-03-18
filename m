@@ -1,30 +1,26 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CODEOWNERS: Add OCaml maintainers
-Date: Fri, 17 Mar 2023 23:59:00 +0000
-Message-ID: <221307.rc1140837682@nixpkgs.nixlore.dev>
-In-Reply-To: <221307.patch.92773fb8893f@nixpkgs.nixlore.dev>
-References: <221307@nixpkgs.nixlore.dev> <221307.patch.92773fb8893f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harmonia: mark as broken
+Date: Sat, 18 Mar 2023 01:13:42 +0000
+Message-ID: <221320.rc1140877563@nixpkgs.nixlore.dev>
+In-Reply-To: <221320.rc1137812643@nixpkgs.nixlore.dev>
+References: <221320@nixpkgs.nixlore.dev> <221320.rc1137812643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221307#discussion_r1140837682
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221320#discussion_r1140877563
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-> @@ -310,3 +310,8 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
->  /pkgs/build-support/node/build-npm-package      @winterqt
->  /pkgs/build-support/node/fetch-npm-deps         @winterqt
->  /doc/languages-frameworks/javascript.section.md @winterqt
-> +
-> +# OCaml
-> +/pkgs/build-support/ocaml           @ulrikstrid @superherointj
-> +/pkgs/development/compilers/ocaml   @ulrikstrid @superherointj
-> +/pkgs/development/ocaml-modules     @ulrikstrid @superherointj
+> diff --git a/pkgs/tools/package-management/harmonia/default.nix b/pkgs/tools/package-management/harmonia/default.nix
+> @@ -30,6 +30,13 @@ rustPlatform.buildRustPackage rec {
+>      nix
+>    ];
+>  
+> +  # not compatible with current nix version:
+> +  # $ harmonia
+> +  # The program must call nix::initNix() before calling any libstore library functions.
+> +  # [1]    148943 IOT instruction (core dumped)  ./result/bin/harmonia
+> +  # See https://github.com/nix-community/harmonia/ for a maintained fork
 
-```suggestion
-/pkgs/build-support/ocaml           @romildo @superherointj @ulrikstrid
-/pkgs/development/compilers/ocaml   @romildo @superherointj @ulrikstrid
-/pkgs/development/ocaml-modules     @romildo @superherointj @ulrikstrid
-```
+Given this, I aprove breaking this with some message.
