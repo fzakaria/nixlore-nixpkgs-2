@@ -1,27 +1,23 @@
-From: "snicket2100" <snicket2100@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl-wmbus: init at unstable-2022-05-07
-Date: Sat, 18 Mar 2023 19:25:23 +0000
-Message-ID: <221814.rc1141109499@nixpkgs.nixlore.dev>
-In-Reply-To: <221814.rc1141048980@nixpkgs.nixlore.dev>
-References: <221814@nixpkgs.nixlore.dev> <221814.rc1141048980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] diffoscope: move unfree dependencies behind a enableUnfree flag
+Date: Sat, 18 Mar 2023 19:30:42 +0000
+Message-ID: <221861.rc1141115703@nixpkgs.nixlore.dev>
+In-Reply-To: <221861.patch.43957dc1501d@nixpkgs.nixlore.dev>
+References: <221861@nixpkgs.nixlore.dev> <221861.patch.43957dc1501d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221814#discussion_r1141109499
-X-GitHub-Login: snicket2100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221861#discussion_r1141115703
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/rtl-wmbus/default.nix b/pkgs/applications/radio/rtl-wmbus/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  installFlags = [ "DESTDIR=$(out)" ];
-> +
-> +  meta = with lib; {
-> +    description = "Software defined receiver for Wireless M-Bus with RTL-SDR";
-> +    homepage = "https://github.com/xaelsouth/rtl-wmbus";
-> +    license = licenses.bsd2;
-> +    maintainers = with maintainers; [ snicket2100 ];
-> +    platforms = platforms.unix;
+> diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+> @@ -54,8 +55,9 @@ python3Packages.buildPythonApplication rec {
+>        python-magic progressbar33 pypdf2 tlsh
+>      ])
+>      ++ lib.optionals stdenv.isLinux [ python3Packages.pyxattr python3Packages.rpm acl cdrkit dtc ]
+> +    ++ lib.optionals (enableBloat && enableUnfree) [ apktool ]
 
-Thanks! Fixed.
+```suggestion
+```
