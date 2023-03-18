@@ -1,17 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlcmd: init at 0.15.3
-Date: Sat, 18 Mar 2023 02:15:59 +0000
-Message-ID: <221699.c1474605661@nixpkgs.nixlore.dev>
-In-Reply-To: <221699@nixpkgs.nixlore.dev>
-References: <221699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pantheon: Backport style fixes for Epiphany 44 and a crash fix for mail
+Date: Sat, 18 Mar 2023 02:17:17 +0000
+Message-ID: <221659.merged.1679105837@nixpkgs.nixlore.dev>
+In-Reply-To: <221659@nixpkgs.nixlore.dev>
+References: <221659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221699#issuecomment-1474605661
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221659
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> mrene: I have a hash mismatch when trying to build this
-
-Thanks for reporting. Building for darwin is difficult for us. On Linux it is building fine as it is. Any clue on why this is happening?
+Merged into master as 29b574db13810b54f84fcb60220798fe0e4351ce.
