@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "davisrichard437" <davisrichard437@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uncover: 1.0.2 -> 1.0.3
-Date: Sat, 18 Mar 2023 03:32:37 +0000
-Message-ID: <221762.patch.11e800d52114@nixpkgs.nixlore.dev>
-In-Reply-To: <221762@nixpkgs.nixlore.dev>
-References: <221762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gscreenshot: init at 3.4.0
+Date: Sat, 18 Mar 2023 03:39:55 +0000
+Message-ID: <221692.rc1140920981@nixpkgs.nixlore.dev>
+In-Reply-To: <221692.rc1140511832@nixpkgs.nixlore.dev>
+References: <221692@nixpkgs.nixlore.dev> <221692.rc1140511832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221762/commits/11e800d521145ed51e36f0d2513866e4bdbb3615
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221692#discussion_r1140920981
+X-GitHub-Login: davisrichard437
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/uncover/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/graphics/gscreenshot/0001-Changing-paths-to-be-nix-compatible.patch b/pkgs/applications/graphics/gscreenshot/0001-Changing-paths-to-be-nix-compatible.patch
+> @@ -0,0 +1,36 @@
+> [...]
+> + Categories=Graphics;
+> +diff --git a/src/gscreenshot/screenshooter/xdg_desktop_portal.py b/src/gscreenshot/screenshooter/xdg_desktop_portal.py
+> +index 78b4b71..914a285 100644
+> +--- a/src/gscreenshot/screenshooter/xdg_desktop_portal.py
+> ++++ b/src/gscreenshot/screenshooter/xdg_desktop_portal.py
+> +@@ -1,4 +1,4 @@
+> +-#!/usr/bin/python3
+> ++#!/usr/bin/env python3
 
-diff --git a/pkgs/tools/security/uncover/default.nix b/pkgs/tools/security/uncover/default.nix
-index d8eb2d46b923..38421ad70553 100644
---- a/pkgs/tools/security/uncover/default.nix
-+++ b/pkgs/tools/security/uncover/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "uncover";
--  version = "1.0.2";
-+  version = "1.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-yyx7gkOUQibcrMCEeeSeHtnKlxSnd/i6c1pq1V6hzA4=";
-+    hash = "sha256-emfS5/HEt+I0DlUDgbWGqjF8bVLHsKxgAS4CKB8WO9E=";
-   };
- 
--  vendorHash = "sha256-xB1JJIM/aro1Hk4JIwpR6WV6V+5hO9T3yWokxbybRXU=";
-+  vendorHash = "sha256-ckswffKbTXq8GMO2RvVz43ig27LKBxI2WqHRAx04dk0=";
- 
-   meta = with lib; {
-     description = "API wrapper to search for exposed hosts";
+I believe you are correct, that seems to be something I did in a broad swoop to get the `.desktop` file to work. I have just pushed the fix.
