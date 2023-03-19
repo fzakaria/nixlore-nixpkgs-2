@@ -1,43 +1,39 @@
-From: "bennyandresen" <bennyandresen@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka: 1.2.174 -> 1.3.176
-Date: Sun, 19 Mar 2023 10:27:24 +0000
-Message-ID: <221933.c1475195677@nixpkgs.nixlore.dev>
-In-Reply-To: <221933@nixpkgs.nixlore.dev>
-References: <221933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dotnet-sdk_6: 6.0.406 -> 6.0.407
+Date: Sun, 19 Mar 2023 10:30:17 +0000
+Message-ID: <221998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221933#issuecomment-1475195677
-X-GitHub-Login: bennyandresen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221998
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-λ nix-review pr 221933                                                                                                                                                master nixpkgs
-$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/221933/head:refs/nixpkgs-review/1
-remote: Enumerating objects: 69, done.
-remote: Counting objects: 100% (52/52), done.
-remote: Compressing objects: 100% (31/31), done.
-remote: Total 69 (delta 37), reused 21 (delta 21), pack-reused 17
-Unpacking objects: 100% (69/69), 206.64 KiB | 1.41 MiB/s, done.
-From https://github.com/NixOS/nixpkgs
-   1283da924bc..f8ac00dd806  master     -> refs/nixpkgs-review/0
-$ git worktree add /home/benny/.cache/nixpkgs-review/pr-221933-2/nixpkgs f8ac00dd8060bb3d5b83c28e712f091116f15162
-Preparing worktree (detached HEAD f8ac00dd806)
-Updating files: 100% (34041/34041), done.
-HEAD is now at f8ac00dd806 Merge pull request #217634 from tehmatt/tehmatt-gdbgui
-$ git merge --no-commit --no-ff 3756776f1d167451343da095025df0d167721be6
-Automatic merge went well; stopped before committing as requested
-$ nix --experimental-features nix-command build --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed -f /home/benny/.cache/nixpkgs-review/pr-221933-2/build.nix
+###### Description of changes
 
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/221933
+https://github.com/dotnet/core/blob/main/release-notes/6.0/6.0.15/6.0.15.md
+###### Things done
 
-3 packages built:
-babashka bbin neil
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-error: build log of '/nix/store/hd95k2ifyqk5fcp85vkwls1nff5nwvqa-babashka-1.3.176.drv!*' is not available
-error: build log of '/nix/store/fprcwr6fnxrj98p0iv9lzlxx93d0ny8x-babashka-1.3.176' is not available
-````
-
-I'm able to run babashka, bbin and neil and they seem to work fine. So the error doesn't appear to be an issue.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221998
+base-commit: f8ac00dd8060bb3d5b83c28e712f091116f15162
