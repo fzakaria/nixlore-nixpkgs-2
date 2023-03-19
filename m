@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lv2: 1.18.2 -> 1.18.10
-Date: Sat, 18 Mar 2023 22:42:22 +0000
-Message-ID: <220902.c1475018803@nixpkgs.nixlore.dev>
-In-Reply-To: <220902@nixpkgs.nixlore.dev>
-References: <220902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 9.1.1 -> 9.2.1
+Date: Sun, 19 Mar 2023 03:42:05 +0000
+Message-ID: <220674.c1475089375@nixpkgs.nixlore.dev>
+In-Reply-To: <220674@nixpkgs.nixlore.dev>
+References: <220674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220902#issuecomment-1475018803
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220674#issuecomment-1475089375
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disabled most flags to trim down set of dependencies closer to what `lv2` before `meson` was. Ready for review.
+9.2.1 is out.
