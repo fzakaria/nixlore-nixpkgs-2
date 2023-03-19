@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feroxbuster: 2.7.1 -> 2.9.1
-Date: Sun, 19 Mar 2023 01:24:32 +0000
-Message-ID: <221808.merged.1679189072@nixpkgs.nixlore.dev>
-In-Reply-To: <221808@nixpkgs.nixlore.dev>
-References: <221808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-hookshot: 2.7.0 -> 3.0.0
+Date: Sun, 19 Mar 2023 01:25:59 +0000
+Message-ID: <221796.merged.1679189159@nixpkgs.nixlore.dev>
+In-Reply-To: <221796@nixpkgs.nixlore.dev>
+References: <221796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221796
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09746c4e9e14d5b1cf4ec23bea047b2a7523248a.
+Merged into master as 654d91d7695c2f69717f37a77bd955ce48653b87.
