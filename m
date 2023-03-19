@@ -1,40 +1,58 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.aardwolf: 0.2.1 -> 0.2.7
-Date: Sun, 19 Mar 2023 21:07:46 +0000
-Message-ID: <222085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.aardwolf: 0.2.1 -> 0.2.7
+Date: Sun, 19 Mar 2023 21:07:47 +0000
+Message-ID: <222085.patch.dbf0e8a18a4a@nixpkgs.nixlore.dev>
+In-Reply-To: <222085@nixpkgs.nixlore.dev>
+References: <222085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222085/commits/dbf0e8a18a4a62c49ad0ec1b269505d913658e5e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog : https://github.com/skelsec/aardwolf/releases/tag/0.2.7
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222085
-base-commit: 96f6f7c7fc7da4d3effb7f059a441634f42bea12
+ pkgs/development/python-modules/aardwolf/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aardwolf/default.nix b/pkgs/development/python-modules/aardwolf/default.nix
+index 525c034f3bed..debfd054c6e0 100644
+--- a/pkgs/development/python-modules/aardwolf/default.nix
++++ b/pkgs/development/python-modules/aardwolf/default.nix
+@@ -22,7 +22,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aardwolf";
+-  version = "0.2.1";
++  version = "0.2.7";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -30,15 +30,15 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "skelsec";
+     repo = "aardwolf";
+-    rev = "86c4b511e0dfeeb767081902af2244f6297a68eb";
+-    hash = "sha256-ULczCJWVLrj0is6UYZxJNyLV6opzoJAFStqsjEmjaIA=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-xz3461QgZ2tySj2cTlKQ5faYQDSECvbk1U6QCbzM86w=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     sourceRoot = "source/aardwolf/utils/rlers";
+     name = "${pname}-${version}";
+-    hash = "sha256-F6NLWc5B577iH0uKAdj2y2TtQfo4eeXkMIK6he1tpvQ=";
++    hash = "sha256-JGXTCCyC20EuUX0pP3xSZG3qFB5jRL7+wW2YRC3EiCc=";
+   };
+ 
+   cargoRoot = "aardwolf/utils/rlers";
+@@ -78,6 +78,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Asynchronous RDP protocol implementation";
+     homepage = "https://github.com/skelsec/aardwolf";
++    changelog = "https://github.com/skelsec/aardwolf/releases/tag/${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };
