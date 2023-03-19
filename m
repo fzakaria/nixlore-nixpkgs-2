@@ -1,40 +1,28 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openpgp-card-tools: 0.9.1 -> 0.9.2
-Date: Sun, 19 Mar 2023 08:27:39 +0000
-Message-ID: <221976.patch.06d4e7da21ec@nixpkgs.nixlore.dev>
-In-Reply-To: <221976@nixpkgs.nixlore.dev>
-References: <221976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.types-redis: fix build and add pyopenssl
+Date: Sun, 19 Mar 2023 08:27:50 +0000
+Message-ID: <221974.c1475149977@nixpkgs.nixlore.dev>
+In-Reply-To: <221974@nixpkgs.nixlore.dev>
+References: <221974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221976/commits/06d4e7da21ec170fc4fab16a228365f2aa802e5b
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221974#issuecomment-1475149977
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/openpgp-card-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/tools/security/openpgp-card-tools/default.nix b/pkgs/tools/security/openpgp-card-tools/default.nix
-index 3b0b5ee14d1c..a308a58aa286 100644
---- a/pkgs/tools/security/openpgp-card-tools/default.nix
-+++ b/pkgs/tools/security/openpgp-card-tools/default.nix
-@@ -12,14 +12,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "openpgp-card-tools";
--  version = "0.9.1";
-+  version = "0.9.2";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-Wgj6YZSQj8+BcyPboUTadUOg6Gq6VxV4GRW8TWbnRfc=";
-+    sha256 = "sha256-dpXoUJaTrBr4QMehE03BD+704lTNBvfGoAIv9d17A6Q=";
-   };
- 
--  cargoHash = "sha256-u6xzKDCtv5FzaYgn5wab6ZPICJ/DaqUxiRS80xaEa1A=";
-+  cargoHash = "sha256-qxKLpxYQTb+8NxOeimnR2SlyfPiZPl0gX8JCSqjZyM0=";
- 
-   nativeBuildInputs = [ pkg-config rustPlatform.bindgenHook ];
-   buildInputs = [ pcsclite nettle ] ++ lib.optionals stdenv.isDarwin [ PCSC ];
+Result of `nixpkgs-review pr 221974` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+8 packages built:
+
+- python310Packages.types-pyopenssl
+- python310Packages.types-pyopenssl.dist
+- python310Packages.types-redis
+- python310Packages.types-redis.dist
+- python311Packages.types-pyopenssl
+- python311Packages.types-pyopenssl.dist
+- python311Packages.types-redis
+- python311Packages.types-redis.dist
