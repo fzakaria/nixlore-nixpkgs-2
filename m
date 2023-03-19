@@ -1,58 +1,40 @@
-From: "mdarocha" <git@mdarocha.pl>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qutebrowser-qt6: unstable-2022-09-16 -> unstable-2023-03-19
-Date: Sun, 19 Mar 2023 12:50:32 +0000
-Message-ID: <222010.patch.d808cc1420f6@nixpkgs.nixlore.dev>
-In-Reply-To: <222010@nixpkgs.nixlore.dev>
-References: <222010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] perlPackages.CryptOpenSSLRandom: unbreak on aarch64-darwin
+Date: Sun, 19 Mar 2023 12:50:45 +0000
+Message-ID: <222011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222010/commits/d808cc1420f6d72e2d8e78c6dbd3947e44791c71
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222011
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/qutebrowser/default.nix       | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index 0c3bf4cd5cdc..13e0c8b8174e 100644
---- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -38,8 +38,7 @@
-   buildPythonApplication = if isQt6 then python3Packages.buildPythonApplication else mkDerivationWith python3Packages.buildPythonApplication;
- 
-   pname = "qutebrowser";
--  version = if isQt6 then "unstable-2022-09-16" else "2.5.3";
--
-+  version = if isQt6 then "unstable-2023-03-19" else "2.5.3";
- in
- 
- assert withMediaPlayback -> gst_all_1 != null;
-@@ -49,13 +48,14 @@ buildPythonApplication {
-   inherit pname version;
- 
-   src = if isQt6 then
--    # comes from qt6-v2 branch of upstream
-+    # comes from the master branch of upstream
-     # https://github.com/qutebrowser/qutebrowser/issues/7202
-+    # https://github.com/qutebrowser/qutebrowser/discussions/7628
-     fetchFromGitHub {
-       owner = "qutebrowser";
-       repo = "qutebrowser";
--      rev = "5e11e6c7d413cf5c77056ba871a545aae1cfd66a";
--      sha256 = "sha256-5HNzPO07lUQe/Q3Nb4JiS9kb9GMQ5/FqM5029vLNNWo=";
-+      rev = "294e73660c1f3d1aff50843c25e2f8f7574c4332";
-+      sha256 = "sha256-vXMME9vqB4C4MScT9j7lOz4Bvu5R8nHFKi+uz9mbqtg=";
-     }
-   # the release tarballs are different from the git checkout!
-    else fetchurl {
-@@ -143,6 +143,7 @@ buildPythonApplication {
-       "''${qtWrapperArgs[@]}"
-       --add-flags '--backend ${backend}'
-       --set QUTE_QTWEBENGINE_VERSION_OVERRIDE "${lib.getVersion qtwebengine}"
-+      ${lib.optionalString isQt6 ''--set QUTE_QT_WRAPPER "PyQt6"''}
-       ${lib.optionalString (pipewireSupport && backend == "webengine") ''--prefix LD_LIBRARY_PATH : ${libPath}''}
-       ${lib.optionalString enableWideVine ''--add-flags "--qt-flag widevine-path=${widevine-cdm}/share/google/chrome/WidevineCdm/_platform_specific/linux_x64/libwidevinecdm.so"''}
-     )
+Unbreak on aarch64-darwin, as specified abort does not happen anymore. Tested using imapsync.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222011
+base-commit: fe1eb66af741803327b22112626bf075baa5bf2c
