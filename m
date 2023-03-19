@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] croc: 9.6.3 -> 9.6.4
-Date: Sun, 19 Mar 2023 08:07:13 +0000
-Message-ID: <221973.patch.fe21fe6bf277@nixpkgs.nixlore.dev>
-In-Reply-To: <221973@nixpkgs.nixlore.dev>
-References: <221973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchelfUnstable: unstable-2023-03-07 -> unstable-2023-03-18
+Date: Sun, 19 Mar 2023 08:12:14 +0000
+Message-ID: <221960.c1475145845@nixpkgs.nixlore.dev>
+In-Reply-To: <221960@nixpkgs.nixlore.dev>
+References: <221960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221973/commits/fe21fe6bf27704db98d3315fd50bd2629976724d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221960#issuecomment-1475145845
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/croc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 221960` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/croc/default.nix b/pkgs/tools/networking/croc/default.nix
-index 1ff3a511f692..03faa44d1a27 100644
---- a/pkgs/tools/networking/croc/default.nix
-+++ b/pkgs/tools/networking/croc/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "croc";
--  version = "9.6.3";
-+  version = "9.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "schollz";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-nAziLnuLkkPl1/RskKEehvQBMG4sYTEv+uPOQemum9w=";
-+    sha256 = "sha256-ksTKB/UInMHxZT7/B13jVK+w78gUF4KINv2HU1qRPgo=";
-   };
- 
--  vendorSha256 = "sha256-yZ7S/6I5xdrfmyPkZsUUavXum8RqEVrlgrkJMQZc6IQ=";
-+  vendorHash = "sha256-d6fsy0ROKX91YkFW2aC2A+pO7dmcmMkoz076z1XcZtE=";
- 
-   subPackages = [ "." ];
- 
+  2 packages built:
+
+- patchelfUnstable
+- python310Packages.tensorflowWithCuda
