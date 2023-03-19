@@ -1,19 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml: re-establish alphabetical order at top-level
-Date: Sun, 19 Mar 2023 18:51:14 +0000
-Message-ID: <222055.c1475359881@nixpkgs.nixlore.dev>
-In-Reply-To: <222055@nixpkgs.nixlore.dev>
-References: <222055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geoipupdate: 4.10.0 -> 4.11.1
+Date: Sun, 19 Mar 2023 19:12:02 +0000
+Message-ID: <221943.c1475365458@nixpkgs.nixlore.dev>
+In-Reply-To: <221943@nixpkgs.nixlore.dev>
+References: <221943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222055#issuecomment-1475359881
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221943#issuecomment-1475365458
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm working on finishing the whole file. And yes, some of those other names are beyond that part.
+Result of `nixpkgs-review pr 221943` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I should have normalized names before reordering. That was a mistake.
+  1 package built:
 
-When I'm done I'll let you know.
+- geoipupdate
