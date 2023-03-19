@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperwork: Patch broken libreoffice path
-Date: Sun, 19 Mar 2023 11:30:41 +0000
-Message-ID: <221163.merged.1679225441@nixpkgs.nixlore.dev>
-In-Reply-To: <221163@nixpkgs.nixlore.dev>
-References: <221163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haxe_3_2, haxe_3_4: drop
+Date: Sun, 19 Mar 2023 12:36:45 +0000
+Message-ID: <221271.c1475241103@nixpkgs.nixlore.dev>
+In-Reply-To: <221271@nixpkgs.nixlore.dev>
+References: <221271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221163
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221271#issuecomment-1475241103
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac77663c35d77d8844c85d244044bd4c5b7d2820.
+cc @NixOS/ocaml
