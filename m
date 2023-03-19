@@ -1,38 +1,40 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mavproxy: migrate to wxPython_4_2
-Date: Sun, 19 Mar 2023 08:30:19 +0000
-Message-ID: <221977.patch.4fe9738427da@nixpkgs.nixlore.dev>
-In-Reply-To: <221977@nixpkgs.nixlore.dev>
-References: <221977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia-vaapi-driver: 0.0.8 -> 0.0.9
+Date: Sun, 19 Mar 2023 08:36:02 +0000
+Message-ID: <221978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221977/commits/4fe9738427daeee176cd8991cfd5b4ec66762381
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221978
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/robotics/mavproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes: https://github.com/elFarto/nvidia-vaapi-driver/compare/v0.0.8...v0.0.9
 
-diff --git a/pkgs/applications/science/robotics/mavproxy/default.nix b/pkgs/applications/science/robotics/mavproxy/default.nix
-index c7a7315f70de..3b81b9ed0884 100644
---- a/pkgs/applications/science/robotics/mavproxy/default.nix
-+++ b/pkgs/applications/science/robotics/mavproxy/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, buildPythonApplication, fetchPypi, lxml, matplotlib, numpy
--, opencv4, pymavlink, pyserial, setuptools, wxPython_4_0, billiard
-+, opencv4, pymavlink, pyserial, setuptools, wxPython_4_2, billiard
- , gnureadline }:
- 
- buildPythonApplication rec {
-@@ -24,7 +24,7 @@ buildPythonApplication rec {
-     pymavlink
-     pyserial
-     setuptools
--    wxPython_4_0
-+    wxPython_4_2
-   ] ++ lib.optionals stdenv.isDarwin [ billiard gnureadline ];
- 
-   # No tests
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221978
+base-commit: 48b0aa71646b3600f37dfa258c9fe16d7bb6747f
