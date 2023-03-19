@@ -1,47 +1,55 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.ppx_cstubs: use Dune 3
-Date: Sun, 19 Mar 2023 07:56:19 +0000
-Message-ID: <221971.patch.f05c5da8e0a5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.containers:_3.10_=E2=86=92_3.11?=
+Date: Sun, 19 Mar 2023 07:56:20 +0000
+Message-ID: <221971.patch.79fa97caa3e6@nixpkgs.nixlore.dev>
 In-Reply-To: <221971@nixpkgs.nixlore.dev>
 References: <221971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221971/commits/f05c5da8e0a5ebdfeaeaf9838a5a47d41d543f91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221971/commits/79fa97caa3e61f4793744b7148d5bdac01f0aa4e
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ppx_cstubs/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/containers/data.nix    | 2 ++
+ pkgs/development/ocaml-modules/containers/default.nix | 6 ++++--
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ppx_cstubs/default.nix b/pkgs/development/ocaml-modules/ppx_cstubs/default.nix
-index 88f187cc706a..1b5e96a2d8de 100644
---- a/pkgs/development/ocaml-modules/ppx_cstubs/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_cstubs/default.nix
-@@ -18,20 +18,21 @@ buildDunePackage rec {
+diff --git a/pkgs/development/ocaml-modules/containers/data.nix b/pkgs/development/ocaml-modules/containers/data.nix
+index 980984c6ec05..bdad78cdf6f6 100644
+--- a/pkgs/development/ocaml-modules/containers/data.nix
++++ b/pkgs/development/ocaml-modules/containers/data.nix
+@@ -8,6 +8,8 @@ buildDunePackage {
  
-   minimalOCamlVersion = "4.08";
+   inherit (containers) src version doCheck;
  
--  useDune2 = true;
 +  duneVersion = "3";
++
+   buildInputs = [ dune-configurator ];
+   checkInputs = [ gen iter qcheck-core ];
  
+diff --git a/pkgs/development/ocaml-modules/containers/default.nix b/pkgs/development/ocaml-modules/containers/default.nix
+index 4cd6413293e5..f1c82f189bba 100644
+--- a/pkgs/development/ocaml-modules/containers/default.nix
++++ b/pkgs/development/ocaml-modules/containers/default.nix
+@@ -5,14 +5,16 @@
+ }:
+ 
+ buildDunePackage rec {
+-  version = "3.10";
++  version = "3.11";
+   pname = "containers";
+ 
++  duneVersion = "3";
++
    src = fetchFromGitHub {
-     owner = "fdopen";
-     repo = "ppx_cstubs";
-     rev = version;
--    sha256 = "sha256-qMmwRWCIfNyhCQYPKLiufnb57sTR3P+WInOqtPDywFs=";
-+    hash = "sha256-qMmwRWCIfNyhCQYPKLiufnb57sTR3P+WInOqtPDywFs=";
+     owner = "c-cube";
+     repo = "ocaml-containers";
+     rev = "v${version}";
+-    hash = "sha256-eWmju4CD30+wX3sKI8rOUEbqbQygdOtc0U4sb9vYuNA=";
++    hash = "sha256-tGAsg98/T6VKvG95I4qioabWM3TEKrDKlsrfUJqxCyM=";
    };
  
--  nativeBuildInputs = [ cppo findlib ];
-+  nativeBuildInputs = [ cppo ];
- 
-   buildInputs = [
-     bigarray-compat
-     containers
-+    findlib
-     integers
-     num
-     ppxlib
+   buildInputs = [ dune-configurator ];
