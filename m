@@ -1,58 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aardwolf: 0.2.1 -> 0.2.7
-Date: Sun, 19 Mar 2023 21:07:47 +0000
-Message-ID: <222085.patch.dbf0e8a18a4a@nixpkgs.nixlore.dev>
-In-Reply-To: <222085@nixpkgs.nixlore.dev>
-References: <222085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-leptos: init at 0.1.8
+Date: Sun, 19 Mar 2023 21:13:09 +0000
+Message-ID: <222083.rc1141469530@nixpkgs.nixlore.dev>
+In-Reply-To: <222083.patch.e3bd0c52861f@nixpkgs.nixlore.dev>
+References: <222083@nixpkgs.nixlore.dev> <222083.patch.e3bd0c52861f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222085/commits/dbf0e8a18a4a62c49ad0ec1b269505d913658e5e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222083#discussion_r1141469530
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aardwolf/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1845,6 +1845,11 @@
+>      githubId = 75972;
+>      name = "Ben Booth";
+>    };
+> +  benwis = {
+> +    name = "Ben Wishovich";
+> +    email = "ben@benw.is";
+> +    github = "benwis";
+> +    githubId = 6953353;
 
-diff --git a/pkgs/development/python-modules/aardwolf/default.nix b/pkgs/development/python-modules/aardwolf/default.nix
-index 525c034f3bed..debfd054c6e0 100644
---- a/pkgs/development/python-modules/aardwolf/default.nix
-+++ b/pkgs/development/python-modules/aardwolf/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "aardwolf";
--  version = "0.2.1";
-+  version = "0.2.7";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -30,15 +30,15 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "skelsec";
-     repo = "aardwolf";
--    rev = "86c4b511e0dfeeb767081902af2244f6297a68eb";
--    hash = "sha256-ULczCJWVLrj0is6UYZxJNyLV6opzoJAFStqsjEmjaIA=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-xz3461QgZ2tySj2cTlKQ5faYQDSECvbk1U6QCbzM86w=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     sourceRoot = "source/aardwolf/utils/rlers";
-     name = "${pname}-${version}";
--    hash = "sha256-F6NLWc5B577iH0uKAdj2y2TtQfo4eeXkMIK6he1tpvQ=";
-+    hash = "sha256-JGXTCCyC20EuUX0pP3xSZG3qFB5jRL7+wW2YRC3EiCc=";
-   };
- 
-   cargoRoot = "aardwolf/utils/rlers";
-@@ -78,6 +78,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Asynchronous RDP protocol implementation";
-     homepage = "https://github.com/skelsec/aardwolf";
-+    changelog = "https://github.com/skelsec/aardwolf/releases/tag/${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+You're missing a `}`.
