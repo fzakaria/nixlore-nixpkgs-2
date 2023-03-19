@@ -1,25 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: phoronix-test-suite: the test did not produce a result
-Date: Sun, 19 Mar 2023 19:51:29 +0000
-Message-ID: <221910.c1475379601@nixpkgs.nixlore.dev>
-In-Reply-To: <221910@nixpkgs.nixlore.dev>
-References: <221910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.libpciaccess: fix pci.ids lookups at runtime
+Date: Sun, 19 Mar 2023 19:55:08 +0000
+Message-ID: <221885.c1475380359@nixpkgs.nixlore.dev>
+In-Reply-To: <221885@nixpkgs.nixlore.dev>
+References: <221885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221910#issuecomment-1475379601
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221885#issuecomment-1475380359
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found out again that phoronix-test-suite does it's own package management by using the system package manager. So for the most elegant solution, we would need to add Nix support. Best would be to use nix shell to not actually install the dependencies.
+> Nice! It looks like this is a mass-rebuild, so it should target the staging branch.
 
-https://github.com/phoronix-test-suite/phoronix-test-suite/blob/master/documentation/phoronix-test-suite.md#external-dependencies
-
-https://github.com/phoronix-test-suite/phoronix-test-suite/blob/master/documentation/phoronix-test-suite.md#debug-dependency-handler
-https://github.com/phoronix-test-suite/phoronix-test-suite/blob/master/documentation/phoronix-test-suite.md#dump-unhandled-dependencies
-
-https://github.com/phoronix-test-suite/phoronix-test-suite/tree/master/pts-core/external-test-dependencies/scripts
-https://github.com/phoronix-test-suite/phoronix-test-suite/tree/master/pts-core/external-test-dependencies/xml
-
-Does anyone want to contribute that upstream?
+Thanks, I updated the PR to target staging.
