@@ -1,17 +1,22 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlcmd: init at 0.15.3
-Date: Sun, 19 Mar 2023 14:59:42 +0000
-Message-ID: <221858.r1347476535@nixpkgs.nixlore.dev>
-In-Reply-To: <221858@nixpkgs.nixlore.dev>
-References: <221858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sage: add libpng to sagelib, import package update patches
+Date: Sun, 19 Mar 2023 15:12:09 +0000
+Message-ID: <221718.rc1141392811@nixpkgs.nixlore.dev>
+In-Reply-To: <221718.patch.a1e27cf0e95c@nixpkgs.nixlore.dev>
+References: <221718@nixpkgs.nixlore.dev> <221718.patch.a1e27cf0e95c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221858#pullrequestreview-1347476535
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221718#discussion_r1141392811
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/math/sage/sagelib.nix b/pkgs/applications/science/math/sage/sagelib.nix
+> @@ -119,6 +120,7 @@ buildPythonPackage rec {
+>      givaro
+>      glpk
+>      gsl
+> +    libpng
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Should this be in `propagatedBuildInputs`? Tests also seem to pass changing `buildInputs` instead.
