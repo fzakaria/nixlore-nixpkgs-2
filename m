@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdp-tools: 1.2.9 -> 1.3.1
-Date: Sun, 19 Mar 2023 16:03:24 +0000
-Message-ID: <222033.c1475304169@nixpkgs.nixlore.dev>
-In-Reply-To: <222033@nixpkgs.nixlore.dev>
-References: <222033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.lwd: init at 0.3
+Date: Sun, 19 Mar 2023 16:03:40 +0000
+Message-ID: <221929.rc1141402057@nixpkgs.nixlore.dev>
+In-Reply-To: <221929.rc1141330494@nixpkgs.nixlore.dev>
+References: <221929@nixpkgs.nixlore.dev> <221929.rc1141330494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222033#issuecomment-1475304169
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221929#discussion_r1141402057
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's generally preferred to fetch patches.  In this case probably `fetchpatch` on https://github.com/xdp-project/xdp-tools/commit/a7df567634af77381832a2212c5f5099b07734f3.patch
+> diff --git a/pkgs/development/ocaml-modules/lwd/default.nix b/pkgs/development/ocaml-modules/lwd/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  duneVersion = "3";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/let-def/lwd/releases/download/v${version}/lwd-${version}.tbz";
+> +    sha256 = "sha256-H/vyW2tn2OBuWwcmPs8NcINXgFe93MSxRd8dzeoXARI=";
+> +  };
+> +
+> +  buildInputs = [ seq ];
+
+When I do this, `seq` is no longer found by Dune.
