@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cargo-update: 11.1.2 -> 12.0.0
-Date: Sun, 19 Mar 2023 14:59:03 +0000
-Message-ID: <221911.merged.1679237943@nixpkgs.nixlore.dev>
-In-Reply-To: <221911@nixpkgs.nixlore.dev>
-References: <221911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cachix: 1.3.1 -> 1.3.3
+Date: Sun, 19 Mar 2023 14:59:04 +0000
+Message-ID: <221688.c1475283831@nixpkgs.nixlore.dev>
+In-Reply-To: <221688@nixpkgs.nixlore.dev>
+References: <221688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221911
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221688#issuecomment-1475283831
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9abbf66bbe0278a3ffbe896432aba94643581078.
+Can you solve the merge conflict between master and haskell-updates? I'm not quite familiar with the change that happened on haskell-updates, so not sure if I should be doing it.
