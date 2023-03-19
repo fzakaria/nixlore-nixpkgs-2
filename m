@@ -1,22 +1,19 @@
 From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.264 -> 0.0.273
-Date: Sun, 19 Mar 2023 06:38:12 +0000
-Message-ID: <221896.c1475124845@nixpkgs.nixlore.dev>
-In-Reply-To: <221896@nixpkgs.nixlore.dev>
-References: <221896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] gam: 6.25 -> 6.58
+Date: Sun, 19 Mar 2023 06:42:33 +0000
+Message-ID: <221888.c1475126877@nixpkgs.nixlore.dev>
+In-Reply-To: <221888@nixpkgs.nixlore.dev>
+References: <221888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221896#issuecomment-1475124845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221888#issuecomment-1475126877
 X-GitHub-Login: GabrielDougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built on x86_64-linux OK with:
+changelog: 
 
-```
-gabriel@pop-os:/tmp$ nix-build $NIXPKGS -A discord
-/nix/store/80290wll5gmnaf2hd8wawwdpzjbsa5bq-discord-0.0.25
-```
+> Ross: fix crash on gam create project
 
-And it started OK as well
+from https://github.com/GAM-team/GAM/releases/tag/v6.52
