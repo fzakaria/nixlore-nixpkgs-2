@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libusb-compat-0_1: 0.1.7 -> 0.1.8
-Date: Fri, 17 Mar 2023 13:50:11 +0000
-Message-ID: <201871.merged.1679061011@nixpkgs.nixlore.dev>
-In-Reply-To: <201871@nixpkgs.nixlore.dev>
-References: <201871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
+Date: Sun, 19 Mar 2023 18:27:08 +0000
+Message-ID: <201562.c1475354165@nixpkgs.nixlore.dev>
+In-Reply-To: <201562@nixpkgs.nixlore.dev>
+References: <201562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201871
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#issuecomment-1475354165
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11ef41e55fda3cfce437f34b5dbea7c276524230.
+Hey @jdbaldry ; can I do something to help you get this PR to the finish line? I would really love to try it. :)
