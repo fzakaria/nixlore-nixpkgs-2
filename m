@@ -1,30 +1,30 @@
 From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dotnet-sdk_7: 7.0.201 -> 7.0.202
-Date: Sun, 19 Mar 2023 16:10:26 +0000
-Message-ID: <221518.rc1141403233@nixpkgs.nixlore.dev>
+Date: Sun, 19 Mar 2023 16:19:33 +0000
+Message-ID: <221518.rc1141404769@nixpkgs.nixlore.dev>
 In-Reply-To: <221518.patch.d093086a2b20@nixpkgs.nixlore.dev>
 References: <221518@nixpkgs.nixlore.dev> <221518.patch.d093086a2b20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221518#discussion_r1141403233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221518#discussion_r1141404769
 X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-> @@ -7,14 +7,16 @@ export PATH="@binPath@"
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+> @@ -121,11 +121,15 @@ let
 > [...]
-> 
->  pkgs=$1
->  tmp=$(realpath "$(mktemp -td nuget-to-nix.XXXXXX)")
->  trap 'rm -r "$tmp"' EXIT
-> -excluded_source=$(realpath "${2:-$tmp/empty}")
+> -    name = "dotnet-sdk-${dotnet-sdk.version}-source";
+> -    deps = [ sdkDeps ];
+> +  sdkDeps = lib.lists.flatten [ dotnet-sdk.packages ];
 > +
-> +touch "$tmp/empty"
-> +excluded_list=$(realpath "${2:-$tmp/empty}")
+> +  sdkSource = let
+> +    version = if dotnet-sdk ? version
+> +              then dotnet-sdk.version
+> +              else lib.concatStringsSep "-" dotnet-sdk.passthru.versions;
 
 ```suggestion
-excluded_list=$(realpath "${2:-/dev/null}")
+    version = dotnet-sdk.version or (lib.concatStringsSep "-" dotnet-sdk.versions);
 ```
-Does the same thing, but without an extra file
+Ideally `(combinePackages [ ... ]).version` should already contain the correct value so we don't have to compute it here.
