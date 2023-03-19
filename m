@@ -1,20 +1,29 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino-cli: 0.29.0 -> 0.31.0
-Date: Sun, 19 Mar 2023 12:10:26 +0000
-Message-ID: <222000.c1475232857@nixpkgs.nixlore.dev>
-In-Reply-To: <222000@nixpkgs.nixlore.dev>
-References: <222000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.lwd: init at 0.3
+Date: Sun, 19 Mar 2023 12:11:25 +0000
+Message-ID: <221929.rc1141345412@nixpkgs.nixlore.dev>
+In-Reply-To: <221929.patch.477b3ed44bcc@nixpkgs.nixlore.dev>
+References: <221929@nixpkgs.nixlore.dev> <221929.patch.477b3ed44bcc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222000#issuecomment-1475232857
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221929#discussion_r1141345412
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 222000` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/ocaml-modules/lwd/nottui.nix b/pkgs/development/ocaml-modules/lwd/nottui.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    version
+> +    src
+> +    ;
+> +
+> +  minimalOCamlVersion = "4.08";
+> +  duneVersion = "3";
+> +
+> +  buildInputs = [ lwd notty seq ];
 
-  2 packages built:
-
-- arduino-ci
-- arduino-cli
+```suggestion
+  propagatedBuildInputs = [ lwd notty ];
+```
