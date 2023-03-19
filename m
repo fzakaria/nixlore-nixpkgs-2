@@ -1,29 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trf: init at 4.09.1
-Date: Sun, 19 Mar 2023 12:17:16 +0000
-Message-ID: <221969.rc1141346421@nixpkgs.nixlore.dev>
-In-Reply-To: <221969.patch.21affa5ff131@nixpkgs.nixlore.dev>
-References: <221969@nixpkgs.nixlore.dev> <221969.patch.21affa5ff131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] libvirt: add missing 'ssh' to $PATH
+Date: Sun, 19 Mar 2023 12:18:08 +0000
+Message-ID: <222007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221969#discussion_r1141346421
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222007
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/trf/default.nix b/pkgs/applications/science/biology/trf/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-73LypVqBdlRdDCblf9JNZQmS5Za8xpId4ha5GjTJHDo=";
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "Tandem Repeats Finder: a program to analyze DNA sequences";
-> +    homepage = "https://tandem.bu.edu/trf/trf.html";
-> +    license = licenses.agpl3;
+Bot-based backport to `release-22.11`, triggered by a label in #221902.
 
-```suggestion
-    license = licenses.agpl3Plus;
-```
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222007
+base-commit: eac7da7b519a5aefe92c33c90b4450a24ebe0ab3
