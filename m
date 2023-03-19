@@ -1,19 +1,25 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_agate:_3.2.4_=E2=86=92_3.3.0?=
-Date: Sun, 19 Mar 2023 14:52:08 +0000
-Message-ID: <222024.c1475282182@nixpkgs.nixlore.dev>
-In-Reply-To: <222024@nixpkgs.nixlore.dev>
-References: <222024@nixpkgs.nixlore.dev>
+Subject: Package request: scalr-cli
+Date: Sun, 19 Mar 2023 14:58:28 +0000
+Message-ID: <222030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222024#issuecomment-1475282182
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222030
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 222024` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  1 package built:
+CLI for interacting with Scalr.
 
-- agate
+**Metadata**
+
+* homepage URL: https://docs.scalr.io/docs/overview-2
+* source URL: https://github.com/Scalr/scalr-cli
+* license: apache 2
+* platforms: windows, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/222030
