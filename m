@@ -1,31 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hipfort: 5.4.2 -> 5.4.3
-Date: Sun, 19 Mar 2023 17:30:25 +0000
-Message-ID: <222052.patch.c8f360654fc1@nixpkgs.nixlore.dev>
-In-Reply-To: <222052@nixpkgs.nixlore.dev>
-References: <222052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdp-tools: 1.2.9 -> 1.3.1
+Date: Sun, 19 Mar 2023 17:34:13 +0000
+Message-ID: <222033.c1475335743@nixpkgs.nixlore.dev>
+In-Reply-To: <222033@nixpkgs.nixlore.dev>
+References: <222033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222052/commits/c8f360654fc1c340cb1bee126dbd47dfb4bc720e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222033#issuecomment-1475335743
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/hipfort/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> I think it's generally preferred to fetch patches. In this case probably `fetchpatch` on https://github.com/xdp-project/xdp-tools/commit/a7df567634af77381832a2212c5f5099b07734f3.patch
 
-diff --git a/pkgs/development/libraries/hipfort/default.nix b/pkgs/development/libraries/hipfort/default.nix
-index 66b2a8a6033e..e22d09fbee84 100644
---- a/pkgs/development/libraries/hipfort/default.nix
-+++ b/pkgs/development/libraries/hipfort/default.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hipfort";
--  version = "5.4.2";
-+  version = "5.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "ROCmSoftwarePlatform";
+Alright, done.
