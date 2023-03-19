@@ -1,31 +1,30 @@
-From: "arcnmx" <git@git.arcn.mx>
+From: "Matt Moriarity" <matt@mattmoriarity.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/75] xss-lock: add meta.mainProgram
-Date: Sun, 19 Mar 2023 03:15:58 +0000
-Message-ID: <221951.patch.1ca53897a2b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/75] elixir-ls: meta.mainProgram
+Date: Sun, 19 Mar 2023 03:15:59 +0000
+Message-ID: <221951.patch.001c0936da3c@nixpkgs.nixlore.dev>
 In-Reply-To: <221951@nixpkgs.nixlore.dev>
 References: <221951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221951/commits/1ca53897a2b0cc60d86d0ce38240d50225f1e262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221951/commits/001c0936da3c5f6c7d4648fca8134f5c52bb99c4
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #246386
 ---
- pkgs/misc/screensavers/xss-lock/default.nix | 1 +
+ pkgs/development/beam-modules/elixir-ls/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/misc/screensavers/xss-lock/default.nix b/pkgs/misc/screensavers/xss-lock/default.nix
-index ec7e8f4e7e5c..88b4b6b795f3 100644
---- a/pkgs/misc/screensavers/xss-lock/default.nix
-+++ b/pkgs/misc/screensavers/xss-lock/default.nix
-@@ -18,6 +18,7 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     description = "Use external locker (such as i3lock) as X screen saver";
-     license = licenses.mit;
-+    mainProgram = "xss-lock";
-     maintainers = with maintainers; [ malyn offline ];
-     platforms = platforms.linux;
+diff --git a/pkgs/development/beam-modules/elixir-ls/default.nix b/pkgs/development/beam-modules/elixir-ls/default.nix
+index 037aba684819..6426091d8d43 100644
+--- a/pkgs/development/beam-modules/elixir-ls/default.nix
++++ b/pkgs/development/beam-modules/elixir-ls/default.nix
+@@ -70,6 +70,7 @@ mixRelease  {
+     '';
+     license = licenses.asl20;
+     platforms = platforms.unix;
++    mainProgram = "elixir-ls";
+     maintainers = teams.beam.members;
    };
+   passthru.updateScript = nix-update-script { };
