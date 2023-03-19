@@ -1,64 +1,40 @@
-From: "Janet Cobb" <jason.e.cobb@gmail.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] (nixos/sanoid, nixos/syncoid): Add package options
-Date: Sun, 19 Mar 2023 05:44:36 +0000
-Message-ID: <221964.patch.1033d0f6ac13@nixpkgs.nixlore.dev>
-In-Reply-To: <221964@nixpkgs.nixlore.dev>
-References: <221964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] icon-library: fix darwin build
+Date: Sun, 19 Mar 2023 05:50:12 +0000
+Message-ID: <221965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221964/commits/1033d0f6ac13b7a948090252a2d4386a08deb5b8
-X-GitHub-Login: randomnetcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221965
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows changing the sanoid package to be used for these services.
----
- nixos/modules/services/backup/sanoid.nix  | 4 +++-
- nixos/modules/services/backup/syncoid.nix | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
-index a51708170fbf..aae77cee07d0 100644
---- a/nixos/modules/services/backup/sanoid.nix
-+++ b/nixos/modules/services/backup/sanoid.nix
-@@ -114,6 +114,8 @@ in
-   options.services.sanoid = {
-     enable = mkEnableOption (lib.mdDoc "Sanoid ZFS snapshotting service");
- 
-+    package = lib.mkPackageOptionMD pkgs "sanoid" {};
-+
-     interval = mkOption {
-       type = types.str;
-       default = "hourly";
-@@ -181,7 +183,7 @@ in
-         ExecStartPre = (map (buildAllowCommand "allow" [ "snapshot" "mount" "destroy" ]) datasets);
-         ExecStopPost = (map (buildAllowCommand "unallow" [ "snapshot" "mount" "destroy" ]) datasets);
-         ExecStart = lib.escapeShellArgs ([
--          "${pkgs.sanoid}/bin/sanoid"
-+          "${cfg.package}/bin/sanoid"
-           "--cron"
-           "--configdir"
-           (pkgs.writeTextDir "sanoid.conf" configFile)
-diff --git a/nixos/modules/services/backup/syncoid.nix b/nixos/modules/services/backup/syncoid.nix
-index 6188f1094630..0f375455e7ed 100644
---- a/nixos/modules/services/backup/syncoid.nix
-+++ b/nixos/modules/services/backup/syncoid.nix
-@@ -87,6 +87,8 @@ in
-   options.services.syncoid = {
-     enable = mkEnableOption (lib.mdDoc "Syncoid ZFS synchronization service");
- 
-+    package = lib.mkPackageOptionMD pkgs "sanoid" {};
-+
-     interval = mkOption {
-       type = types.str;
-       default = "hourly";
-@@ -331,7 +333,7 @@ in
-               ExecStopPost =
-                 (map (buildUnallowCommand c.localSourceAllow) (localDatasetName c.source)) ++
-                 (map (buildUnallowCommand c.localTargetAllow) (localDatasetName c.target));
--              ExecStart = lib.escapeShellArgs ([ "${pkgs.sanoid}/bin/syncoid" ]
-+              ExecStart = lib.escapeShellArgs ([ "${cfg.package}/bin/syncoid" ]
-                 ++ optionals c.useCommonArgs cfg.commonArgs
-                 ++ optional c.recursive "-r"
-                 ++ optionals (c.sshKey != null) [ "--sshkey" c.sshKey ]
+Add the required framework.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221965
+base-commit: 5a05160f7671434e1c833b1b01284b876e04eca4
