@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to open
-Date: Sun, 19 Mar 2023 20:18:11 +0000
-Message-ID: <221698.c1475385776@nixpkgs.nixlore.dev>
-In-Reply-To: <221698@nixpkgs.nixlore.dev>
-References: <221698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steampipe: 0.19.1 -> 0.19.2
+Date: Sun, 19 Mar 2023 20:22:04 +0000
+Message-ID: <221773.merged.1679257324@nixpkgs.nixlore.dev>
+In-Reply-To: <221773@nixpkgs.nixlore.dev>
+References: <221773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221698#issuecomment-1475385776
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221773
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please open a PR.
+Merged into master as 9c83300e9833a9bc2e039e2e769266a9d4df1f4b.
