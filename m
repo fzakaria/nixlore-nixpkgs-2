@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Update of all Jitsi Meet components
-Date: Fri, 17 Mar 2023 10:23:14 +0000
-Message-ID: <210101.merged.1679048594@nixpkgs.nixlore.dev>
-In-Reply-To: <210101@nixpkgs.nixlore.dev>
-References: <210101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Build the large Terminus font into the kernel
+Date: Sun, 19 Mar 2023 19:13:21 +0000
+Message-ID: <210205.c1475367831@nixpkgs.nixlore.dev>
+In-Reply-To: <210205@nixpkgs.nixlore.dev>
+References: <210205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210101
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210205#issuecomment-1475367831
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32f39395a7aeebe3298ba0761e911284bc2bfefa.
+Tested on a 3000*2000 screen and the kernel autodetected properly a correct font, which was not the case before. Merging.
