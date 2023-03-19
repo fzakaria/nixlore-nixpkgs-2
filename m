@@ -1,27 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keyd: add keyd service and test
-Date: Sun, 19 Mar 2023 13:15:48 +0000
-Message-ID: <221321.rc1141358803@nixpkgs.nixlore.dev>
-In-Reply-To: <221321.rc1141150571@nixpkgs.nixlore.dev>
-References: <221321@nixpkgs.nixlore.dev> <221321.rc1141150571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet-sdk_7: 7.0.201 -> 7.0.202
+Date: Sun, 19 Mar 2023 13:18:54 +0000
+Message-ID: <221518.c1475253552@nixpkgs.nixlore.dev>
+In-Reply-To: <221518@nixpkgs.nixlore.dev>
+References: <221518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221321#discussion_r1141358803
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221518#issuecomment-1475253552
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/keyd.nix b/nixos/modules/services/hardware/keyd.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +      ];
-> +
-> +      serviceConfig = {
-> +        ExecStart = "${pkgs.keyd}/bin/keyd";
-> +        Restart = "always";
-> +
-> +        # Hardening
-> +        CapabilityBoundingSet = "";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-system-wide services can be run as any user you want. maybe have a look at [kanata](https://github.com/NixOS/nixpkgs/blob/b573a7f69484a7d213680abb70b4f95bdc28eee5/nixos/modules/services/hardware/kanata.nix#L88), it manages input remapping with almost no privileges apart from accessing the input devices.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1966
