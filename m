@@ -1,20 +1,46 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] libvirt: add missing 'ssh' to $PATH
-Date: Sun, 19 Mar 2023 12:18:08 +0000
-Message-ID: <222007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvirt: add missing 'ssh' to $PATH
+Date: Sun, 19 Mar 2023 12:18:09 +0000
+Message-ID: <222007.patch.edfe09185167@nixpkgs.nixlore.dev>
+In-Reply-To: <222007@nixpkgs.nixlore.dev>
+References: <222007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222007/commits/edfe09185167082170ed359c6c58a439feb6cf24
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #221902.
+Fixes this error when trying to migrate a VM using Connectivity Mode
+Tunneled:
 
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+  Unable to migrate guest: Cannot find 'ssh' in path: No such file or directory
 
+Fixes https://github.com/NixOS/nixpkgs/issues/221815
+
+(cherry picked from commit 81aca8ff98400fea38f0c30ce0ef85d0c726b9da)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222007
-base-commit: eac7da7b519a5aefe92c33c90b4450a24ebe0ab3
+ pkgs/development/libraries/libvirt/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+index 80c4393a96b5..2958ca8c7e05 100644
+--- a/pkgs/development/libraries/libvirt/default.nix
++++ b/pkgs/development/libraries/libvirt/default.nix
+@@ -22,6 +22,7 @@
+ , makeWrapper
+ , meson
+ , ninja
++, openssh
+ , perl
+ , perlPackages
+ , polkit
+@@ -93,6 +94,7 @@ let
+     lvm2
+     numactl
+     numad
++    openssh
+     pmutils
+     systemd
+   ] ++ optionals enableIscsi [
