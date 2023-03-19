@@ -1,21 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.anyascii: 0.3.1 -> 0.3.2
-Date: Sun, 19 Mar 2023 06:00:41 +0000
-Message-ID: <221828.c1475116841@nixpkgs.nixlore.dev>
-In-Reply-To: <221828@nixpkgs.nixlore.dev>
-References: <221828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libidn2: 2.3.2 -> 2.3.4
+Date: Sun, 19 Mar 2023 06:21:17 +0000
+Message-ID: <221687.r1347372239@nixpkgs.nixlore.dev>
+In-Reply-To: <221687@nixpkgs.nixlore.dev>
+References: <221687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221828#issuecomment-1475116841
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221687#pullrequestreview-1347372239
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 221828` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
-
-- python310Packages.anyascii
-- python311Packages.anyascii
-- tts
+Reviewed-by: trofi <trofi@users.noreply.github.com>
