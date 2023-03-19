@@ -1,25 +1,15 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: chef-workstation
-Date: Sun, 19 Mar 2023 18:48:18 +0000
-Message-ID: <222067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quisk: migrate to wxPython_4_2
+Date: Sun, 19 Mar 2023 18:53:44 +0000
+Message-ID: <222058.merged.1679252024@nixpkgs.nixlore.dev>
+In-Reply-To: <222058@nixpkgs.nixlore.dev>
+References: <222058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222067
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222058
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Chef Workstation is Chef's modern developer tool kit that includes Chef Infra, InSpec and Habitat plus a host of resources, helpers and testing tools that make automating infrastructure, application and security testing easier than ever. With Chef Workstation DevOps automators can create, test and deliver codified artifacts all within their preferred developer environment.
-
-**Metadata**
-
-* homepage URL: https://www.chef.io/downloads/tools/workstation
-* source URL: https://github.com/chef/chef-workstation
-* license: apache 2.0
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/222067
+Merged into master as 9d3b37c62fe38fe023179d2f8c5e754e9eddf616.
