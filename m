@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] tree-wide: convert rust with git deps to importCargoLock
-Date: Sun, 19 Mar 2023 00:56:09 +0000
-Message-ID: <221716.c1475053968@nixpkgs.nixlore.dev>
-In-Reply-To: <221716@nixpkgs.nixlore.dev>
-References: <221716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jumpy: 0.5.1 -> 0.6.0
+Date: Sun, 19 Mar 2023 01:04:51 +0000
+Message-ID: <221921.merged.1679187891@nixpkgs.nixlore.dev>
+In-Reply-To: <221921@nixpkgs.nixlore.dev>
+References: <221921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221716#issuecomment-1475053968
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221921
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should I move the jumpy changes to https://github.com/NixOS/nixpkgs/pull/221921? Didn't see it when I was updating jumpy, sorry
+Merged into master as 880a65ddebf751aea633a9cad5f2de48c1c73313.
