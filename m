@@ -1,126 +1,38 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] adns: 1.6.1 -> 1.7.0
-Date: Sun, 13 Dec 2026 02:47:16 +0000
-Message-ID: <601645.patch.4f116f66d0be@nixpkgs.nixlore.dev>
-In-Reply-To: <601645@nixpkgs.nixlore.dev>
-References: <601645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] komikku: add infinitivewitch as maintainer
+Date: Sun, 19 Mar 2023 00:15:00 +0000
+Message-ID: <221923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601645/commits/4f116f66d0bed810a57459f1878d2511520078dc
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221923
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable checks and adopt the package.
+###### Description of changes
 
-Assisted-by: Codex (GPT-6.3-Astra)
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ad/adns/package.nix | 56 +++++++++++++++++++++++---------
- 1 file changed, 41 insertions(+), 15 deletions(-)
-
-diff --git a/pkgs/by-name/ad/adns/package.nix b/pkgs/by-name/ad/adns/package.nix
-index 70c04d94aadd..6f2f4474ed67 100644
---- a/pkgs/by-name/ad/adns/package.nix
-+++ b/pkgs/by-name/ad/adns/package.nix
-@@ -2,44 +2,65 @@
-   lib,
-   stdenv,
-   fetchurl,
--  gnum4,
-   autoreconfHook,
-+  gnum4,
-+  iana-etc,
-+  libredirect,
-   gitUpdater,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "adns";
--  version = "1.6.1";
-+  version = "1.7.0";
- 
-   src = fetchurl {
-     urls = [
-       "https://www.chiark.greenend.org.uk/~ian/adns/ftp/adns-${finalAttrs.version}.tar.gz"
-       "mirror://gnu/adns/adns-${finalAttrs.version}.tar.gz"
-     ];
--    hash = "sha256-cTizeJt1Br1oP0UdT32FMHepGAO3s12G7GZ/D5zUAc0=";
-+    hash = "sha256-L/q8SFO7HHDinmWF6hXf74sr24a2zKrQo7jJK11SbRs=";
-   };
- 
-   patches = lib.optionals stdenv.hostPlatform.isDarwin [ ./darwin.patch ];
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
--    gnum4
-     autoreconfHook
-+    gnum4
-   ];
- 
-   configureFlags = lib.optional stdenv.hostPlatform.isStatic "--disable-dynamic";
- 
-   enableParallelBuilding = true;
- 
--  # https://www.mail-archive.com/nix-dev@cs.uu.nl/msg01347.html for details.
--  doCheck = false;
-+  # musl has a built-in protocol table. Static binaries cannot use
-+  # libredirect to provide /etc/protocols in the sandbox.
-+  doCheck = stdenv.hostPlatform.isMusl || !stdenv.hostPlatform.isStatic;
-+  nativeCheckInputs = lib.optional (!stdenv.hostPlatform.isMusl) libredirect.hook;
-+
-+  preCheck =
-+    if stdenv.hostPlatform.isMusl then
-+      ''
-+        # Match musl's strerror messages in the recorded test output.
-+        substituteInPlace regress/case-{2ndservtcp,tcpautosysmissingserv}.out \
-+          --replace-fail "No route to host" "Host is unreachable"
-+        substituteInPlace regress/case-connfail.out \
-+          --replace-fail "Socket operation on non-socket" "Not a socket"
-+      ''
-+    else
-+      lib.optionalString finalAttrs.finalPackage.doCheck ''
-+        export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols
-+      '';
- 
-   doInstallCheck = true;
- 
-   installCheckPhase = ''
-     runHook preInstallCheck
- 
--    for prog in $out/bin/*; do
--      $prog --help > /dev/null && echo $(basename $prog) shows usage
-+    for prog in "$out"/bin/*; do
-+      "$prog" --version | grep -F "(GNU adns) ${finalAttrs.version}"
-     done
- 
-     runHook postInstallCheck
-@@ -51,14 +72,19 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   meta = {
--    homepage = "http://www.chiark.greenend.org.uk/~ian/adns/";
-     description = "Asynchronous DNS resolver library";
--    license = [
--      lib.licenses.gpl3Plus
--
--      # `adns.h` only
--      lib.licenses.lgpl2Plus
--    ];
-+    homepage = "https://www.chiark.greenend.org.uk/~ian/adns/";
-+    license =
-+      with lib.licenses;
-+      AND [
-+        gpl3Plus
-+        # adns.h
-+        (OR [
-+          gpl3Plus
-+          lgpl2Plus
-+        ])
-+      ];
-+    maintainers = with lib.maintainers; [ iamanaws ];
-     platforms = lib.platforms.unix;
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/221923
+base-commit: 9718fe5cea5618a77ac52f1015e51a132e9afd72
