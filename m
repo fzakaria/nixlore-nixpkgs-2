@@ -1,25 +1,17 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: scalr-cli
-Date: Sun, 19 Mar 2023 14:58:28 +0000
-Message-ID: <222030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgpu-utils: 0.15.1 -> 0.15.2
+Date: Sun, 19 Mar 2023 14:59:44 +0000
+Message-ID: <221989.r1347476537@nixpkgs.nixlore.dev>
+In-Reply-To: <221989@nixpkgs.nixlore.dev>
+References: <221989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222030
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221989#pullrequestreview-1347476537
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-CLI for interacting with Scalr.
-
-**Metadata**
-
-* homepage URL: https://docs.scalr.io/docs/overview-2
-* source URL: https://github.com/Scalr/scalr-cli
-* license: apache 2
-* platforms: windows, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/222030
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
