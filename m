@@ -1,40 +1,27 @@
-From: "s1341" <github@shmarya.net>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bugfix: python-babel tests fail when not UTC around Eastern Daylight time
-Date: Sun, 19 Mar 2023 12:58:25 +0000
-Message-ID: <222013.patch.8ca53a51406d@nixpkgs.nixlore.dev>
-In-Reply-To: <222013@nixpkgs.nixlore.dev>
-References: <222013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trf: init at 4.09.1
+Date: Sun, 19 Mar 2023 13:00:28 +0000
+Message-ID: <221969.rc1141355592@nixpkgs.nixlore.dev>
+In-Reply-To: <221969.rc1141346112@nixpkgs.nixlore.dev>
+References: <221969@nixpkgs.nixlore.dev> <221969.rc1141346112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222013/commits/8ca53a51406d8a1ca3e4995b2a326f0864759d2c
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221969#discussion_r1141355592
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/babel/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/science/biology/trf/default.nix b/pkgs/applications/science/biology/trf/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "trf";
+> +  version = "4.09.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Benson-Genomics-Lab";
+> +    repo = pname;
 
-diff --git a/pkgs/development/python-modules/babel/default.nix b/pkgs/development/python-modules/babel/default.nix
-index 09fb69a7658e..9ba622b1adbe 100644
---- a/pkgs/development/python-modules/babel/default.nix
-+++ b/pkgs/development/python-modules/babel/default.nix
-@@ -13,7 +13,16 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = lib.optional (pythonOlder "3.9") pytz;
- 
--  nativeCheckInputs = [ pytestCheckHook freezegun ];
-+  nativeCheckInputs = [ pytestCheckHook freezegun pytz ];
-+
-+  preCheck = ''
-+    export TZ="UTC"
-+  '';
-+
-+  disabledTests = [
-+    # https://github.com/python-babel/babel/issues/988
-+    "test_format_time"
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://babel.pocoo.org/";
+`repo = pname;` is not a good practice (although widely used), since `repo` and `pname` are not the same semantically. For example, you can override `pname` to whatever, but in such case `repo` will be broken.
