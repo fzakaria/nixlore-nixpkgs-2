@@ -1,15 +1,29 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino-cli: 0.29.0 -> 0.31.0
-Date: Sun, 19 Mar 2023 12:14:43 +0000
-Message-ID: <222000.merged.1679228083@nixpkgs.nixlore.dev>
-In-Reply-To: <222000@nixpkgs.nixlore.dev>
-References: <222000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trf: init at 4.09.1
+Date: Sun, 19 Mar 2023 12:16:02 +0000
+Message-ID: <221969.rc1141346112@nixpkgs.nixlore.dev>
+In-Reply-To: <221969.patch.21affa5ff131@nixpkgs.nixlore.dev>
+References: <221969@nixpkgs.nixlore.dev> <221969.patch.21affa5ff131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221969#discussion_r1141346112
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb16729664944850472d40b1c30012c17d45134e.
+> diff --git a/pkgs/applications/science/biology/trf/default.nix b/pkgs/applications/science/biology/trf/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "trf";
+> +  version = "4.09.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Benson-Genomics-Lab";
+> +    repo = pname;
+
+```suggestion
+    repo = "trf";
+```
