@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "woojiq" <woojiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-ps-rs: init at 6.5.0
-Date: Sun, 19 Mar 2023 20:33:55 +0000
-Message-ID: <221183.rc1141464600@nixpkgs.nixlore.dev>
-In-Reply-To: <221183.rc1141026513@nixpkgs.nixlore.dev>
-References: <221183@nixpkgs.nixlore.dev> <221183.rc1141026513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keyd: add keyd service and test
+Date: Sun, 19 Mar 2023 20:49:11 +0000
+Message-ID: <221321.c1475392776@nixpkgs.nixlore.dev>
+In-Reply-To: <221321@nixpkgs.nixlore.dev>
+References: <221321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221183#discussion_r1141464600
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221321#issuecomment-1475392776
+X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/git-ps-rs/default.nix b/pkgs/development/tools/git-ps-rs/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  buildInputs = [ openssl dbus libgpg-error ];
-> +
-> +  meta = with lib; {
-> +    description = "Tool for working with a stack of patches";
-> +    homepage = "https://git-ps.sh/";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ alizter ];
+I tested with minimum hardening parameters. First I tried this:
+``` nix
+serviceConfig = {
+  ExecStart = "${pkgs.keyd}/bin/keyd";
+  Restart = "always";
 
-buildRustPackage already sets this and IIRC packages without a platform only get build for linux.
+  DynamicUser = true;
+  SupplementaryGroups = with config.users.groups; [
+    input.name
+  ];
+};
+```
+`uinput permission denied` -> add `uinput` to `SupplementaryGroups` and `hardware.uinput.enable = true;`
+`faile to open /dev/input/event*. Permission denied` -> add `DeviceAllow = ["/dev/input rw"];` 
+The error remains. I looked on the internet (and chatgpt:) how I can fix this, there is a `chmod` solution, but it looks unsound. I even tried add my user to input/uinput group, but it didn't help.
