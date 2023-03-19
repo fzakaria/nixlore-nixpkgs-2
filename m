@@ -1,42 +1,72 @@
 From: "lasers" <lasers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mymcplus: init at 3.0.5
-Date: Sun, 19 Mar 2023 13:09:43 +0000
-Message-ID: <222015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mymcplus: init at 3.0.5
+Date: Sun, 19 Mar 2023 13:09:44 +0000
+Message-ID: <222015.patch.2683d63d7f62@nixpkgs.nixlore.dev>
+In-Reply-To: <222015@nixpkgs.nixlore.dev>
+References: <222015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222015/commits/2683d63d7f62971a69c60b5c6e46e1b391d3bbb4
 X-GitHub-Login: lasers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-    mymc+ is a PlayStation 2 memory card manager for to be used with .ps2 images.
-
-I requested this package months ago. Being a nix noob, I made efforts to get this in. Closes https://github.com/NixOS/nixpkgs/issues/196555
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222015
-base-commit: ab50bcf857b134cea223a4b6eba3cc3310007ba3
+ pkgs/tools/games/mymcplus/default.nix | 33 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/tools/games/mymcplus/default.nix
+
+diff --git a/pkgs/tools/games/mymcplus/default.nix b/pkgs/tools/games/mymcplus/default.nix
+new file mode 100644
+index 000000000000..38908c5dd6f8
+--- /dev/null
++++ b/pkgs/tools/games/mymcplus/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, fetchFromSourcehut
++, pythonPackages
++, wrapGAppsHook
++}:
++
++pythonPackages.buildPythonApplication rec {
++  pname = "mymcplus";
++  version = "3.0.5";
++
++  src = fetchFromSourcehut {
++    owner = "~thestr4ng3r";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-GFReOgM8zi5oyePpJm5HxtizUVqqUUINTRwyG/LGWB8=";
++  };
++
++  nativeBuildInputs = [
++    wrapGAppsHook
++  ];
++
++  propagatedBuildInputs = with pythonPackages; [
++    pyopengl
++    wxPython_4_2
++  ];
++
++  meta = with lib; {
++    homepage = "https://git.sr.ht/~thestr4ng3r/mymcplus";
++    description = "A PlayStation 2 memory card manager";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6b03392cf33e..0f2c806274f6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1645,6 +1645,8 @@ with pkgs;
+ 
+   mpy-utils = python3Packages.callPackage ../tools/misc/mpy-utils { };
+ 
++  mymcplus = python3Packages.callPackage ../tools/games/mymcplus { };
++
+   networkd-notify = python3Packages.callPackage ../tools/networking/networkd-notify {
+     systemd = pkgs.systemd;
+   };
