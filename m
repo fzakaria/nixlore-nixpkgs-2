@@ -1,19 +1,30 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quisk: migrate to wxPython_4_2
-Date: Sun, 19 Mar 2023 18:33:06 +0000
-Message-ID: <222058.c1475355604@nixpkgs.nixlore.dev>
-In-Reply-To: <222058@nixpkgs.nixlore.dev>
-References: <222058@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_oracle-instantclient_19.16.0.0.0_=E2=86=92_21.9?= =?utf-8?q?.0.0.0?=
+Date: Sun, 19 Mar 2023 18:35:09 +0000
+Message-ID: <222060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222058#issuecomment-1475355604
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222060
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 222058` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: oracle-instantclient
+- Latest released version:21.9.0.0.0
 
-  1 package built:
+- Current version on the unstable channel:19.16.0.0.0
+- Current version on the stable/release channel:19.16.0.0.0
 
-- quisk
+#178076 looks like it tried to upgrade v19 of instant client, but it is stale and not targeting v21.
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/222060
