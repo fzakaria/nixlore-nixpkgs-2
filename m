@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mrene" <mrene@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jcli: init at 0.0.41
-Date: Sun, 19 Mar 2023 12:44:53 +0000
-Message-ID: <216043.c1475243142@nixpkgs.nixlore.dev>
+Date: Sun, 19 Mar 2023 18:34:11 +0000
+Message-ID: <216043.c1475355831@nixpkgs.nixlore.dev>
 In-Reply-To: <216043@nixpkgs.nixlore.dev>
 References: <216043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216043#issuecomment-1475243142
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216043#issuecomment-1475355831
+X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Runs fine on aarch64-darwin
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1965
+Result of `nixpkgs-review pr 216043` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- jcli
