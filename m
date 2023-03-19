@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ssm-session-manager-plugin: 1.2.398.0 -> 1.2.463.0
-Date: Sun, 19 Mar 2023 10:21:36 +0000
-Message-ID: <221995.patch.2ed89e14db64@nixpkgs.nixlore.dev>
-In-Reply-To: <221995@nixpkgs.nixlore.dev>
-References: <221995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.types-redis: fix build and add pyopenssl
+Date: Sun, 19 Mar 2023 10:22:35 +0000
+Message-ID: <221974.rc1141324926@nixpkgs.nixlore.dev>
+In-Reply-To: <221974.patch.018143e394a2@nixpkgs.nixlore.dev>
+References: <221974@nixpkgs.nixlore.dev> <221974.patch.018143e394a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221995/commits/2ed89e14db64ee154a6944cb41accbea87ca8167
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221974#discussion_r1141324926
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/ssm-session-manager-plugin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/types-pyopenssl/default.nix b/pkgs/development/python-modules/types-pyopenssl/default.nix
+> @@ -0,0 +1,34 @@
+> +{ lib
+> +, buildPythonPackage
+> +, fetchPypi
+> +, cryptography
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "types-pyOpenSSL";
 
-diff --git a/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix b/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix
-index 93040240a1e3..a137fd5c70bb 100644
---- a/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix
-+++ b/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix
-@@ -6,7 +6,7 @@
- 
- buildGo120Package rec {
-   pname = "ssm-session-manager-plugin";
--  version = "1.2.398.0";
-+  version = "1.2.463.0";
- 
-   goPackagePath = "github.com/aws/session-manager-plugin";
- 
-@@ -14,7 +14,7 @@ buildGo120Package rec {
-     owner = "aws";
-     repo = "session-manager-plugin";
-     rev = version;
--    sha256 = "ufNnr/sxOHUDUsGXwxp1yloVAI6DMtuEdjcQZ2XaHRg=";
-+    sha256 = "sha256-0n7/3CAPf+ioSE041Zik9xeHt5qtrdHotJjBWhizExo=";
-   };
- 
-   postPatch = ''
+`pname` should be normalized according to PEP-503, see also https://nixos.org/manual/nixpkgs/stable/#contributing
+
+```suggestion
+  pname = "types-pyopenssl";
+```
