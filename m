@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kcov: 38 -> 41
-Date: Sun, 19 Mar 2023 20:17:00 +0000
-Message-ID: <220464.merged.1679257020@nixpkgs.nixlore.dev>
-In-Reply-To: <220464@nixpkgs.nixlore.dev>
-References: <220464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] archi: fix gtk errors
+Date: Sun, 19 Mar 2023 20:30:41 +0000
+Message-ID: <220080.merged.1679257841@nixpkgs.nixlore.dev>
+In-Reply-To: <220080@nixpkgs.nixlore.dev>
+References: <220080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220080
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 314ea5125abdf7c426a0380fd44ca06fb2bdbb48.
+Merged into master as 40035456cf8842e54823336771484a4ed2dd48a9.
