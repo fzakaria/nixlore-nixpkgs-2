@@ -1,19 +1,19 @@
-From: "lstrojny" <lstrojny@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Set PHP_INI_SCAN_DIR only if not set
-Date: Sun, 19 Mar 2023 11:21:37 +0000
-Message-ID: <221845.rc1141335911@nixpkgs.nixlore.dev>
-In-Reply-To: <221845.rc1141032881@nixpkgs.nixlore.dev>
-References: <221845@nixpkgs.nixlore.dev> <221845.rc1141032881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sniffnet: 1.1.1 -> 1.1.2
+Date: Sun, 19 Mar 2023 11:23:23 +0000
+Message-ID: <221916.c1475217133@nixpkgs.nixlore.dev>
+In-Reply-To: <221916@nixpkgs.nixlore.dev>
+References: <221916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221845#discussion_r1141335911
-X-GitHub-Login: lstrojny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221916#issuecomment-1475217133
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
+Result of `nixpkgs-review pr 221916` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-What projects are you thinking about? 
+  1 package built:
 
-Pretty sure adding tests is out of my depth though
+- sniffnet
