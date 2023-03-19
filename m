@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dash: 2.8.1 -> 2.9.1
-Date: Sun, 19 Mar 2023 14:46:54 +0000
-Message-ID: <222028.patch.06c3871c81c8@nixpkgs.nixlore.dev>
-In-Reply-To: <222028@nixpkgs.nixlore.dev>
-References: <222028@nixpkgs.nixlore.dev>
+Subject: flexget: cannot import name 'relation' from 'sqlalchemy.orm'
+Date: Sun, 19 Mar 2023 14:49:17 +0000
+Message-ID: <222029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222028/commits/06c3871c81c8515c2fe2084ee2ac28498d70cdca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222029
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dash/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Using the latest flexget, when run it has issues with sqlalchemy.
 
-diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
-index 4968c5b28f8b..613b825beba8 100644
---- a/pkgs/development/python-modules/dash/default.nix
-+++ b/pkgs/development/python-modules/dash/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "dash";
--  version = "2.8.1";
-+  version = "2.9.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "plotly";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-6FsLvLsqnkSt/i27q/JJGfNh2zxKeA0t6VYNPCzhR0w=";
-+    hash = "sha256-bxWSYDKKnsWs/bTRkIsNJ2hOIoHS2xhl4IIW+uEnbMU=";
-   };
- 
-   propagatedBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. add flexget to the list of installed system packages
+2. rebuild
+3. run flexget (or just flexget check)
+
+It throws a lot of errors like:
+
+```
+ImportError: cannot import name 'relation' from 'sqlalchemy.orm' (/nix/store/i8316ag8a8bqcqb14c9pj7a02wss56ak-python3.10-SQLAlchemy-2.0.4/lib/python3.10/site-packages/sqlalchemy/orm/__init__.py)
+2023-03-19 15:46:20 CRITICAL plugin                        Plugin `flexget.plugins.input.sceper` failed to import dependencies
+```
+
+And hence it things the config file is garbage and won't process.
+
+### Expected behavior
+Passing the config and no errors throwing
+
+
+### Notify maintainers
+@marsam 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.20, NixOS, 23.05 (Stoat), 23.05.git.b573a7f6948M`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/222029
