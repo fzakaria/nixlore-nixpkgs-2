@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma5: move excludePackages option for consistency
-Date: Sun, 19 Mar 2023 19:13:04 +0000
-Message-ID: <221376.r1347561332@nixpkgs.nixlore.dev>
-In-Reply-To: <221376@nixpkgs.nixlore.dev>
-References: <221376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet-sdk_7: 7.0.201 -> 7.0.202
+Date: Sun, 19 Mar 2023 19:26:10 +0000
+Message-ID: <221518.rc1141455368@nixpkgs.nixlore.dev>
+In-Reply-To: <221518.rc1141404769@nixpkgs.nixlore.dev>
+References: <221518@nixpkgs.nixlore.dev> <221518.rc1141404769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221376#pullrequestreview-1347561332
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221518#discussion_r1141455368
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+> @@ -121,11 +121,15 @@ let
+> [...]
+> -    name = "dotnet-sdk-${dotnet-sdk.version}-source";
+> -    deps = [ sdkDeps ];
+> +  sdkDeps = lib.lists.flatten [ dotnet-sdk.packages ];
+> +
+> +  sdkSource = let
+> +    version = if dotnet-sdk ? version
+> +              then dotnet-sdk.version
+> +              else lib.concatStringsSep "-" dotnet-sdk.passthru.versions;
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+unfortunately since `combinePackages` uses `buildEnv`, we can't set `version` on it. Maybe after a large refactor of `combinePackages` :)
