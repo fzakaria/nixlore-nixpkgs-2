@@ -1,171 +1,218 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/75] dnscrypt-proxy: rename from dnscrypt-proxy2
-Date: Sun, 19 Mar 2023 03:15:54 +0000
-Message-ID: <221951.patch.7706f570a73f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/75] muse: 3.1.1 -> 4.1.0
+Date: Sun, 19 Mar 2023 03:15:55 +0000
+Message-ID: <221951.patch.0a5c7c46a8be@nixpkgs.nixlore.dev>
 In-Reply-To: <221951@nixpkgs.nixlore.dev>
 References: <221951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221951/commits/7706f570a73f48451657e708f7a9a174eb02755c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221951/commits/0a5c7c46a8bef60485040695c7e918227eb95841
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An alias is added for dnscrypt-proxy2
 ---
- .../services/networking/dnscrypt-proxy2.nix   |  6 ++---
- .../networking/dnscrypt-proxy/default.nix     | 27 +++++++++++++++++++
- .../networking/dnscrypt-proxy2/default.nix    | 27 -------------------
- pkgs/tools/networking/ivpn/default.nix        |  4 +--
- pkgs/top-level/aliases.nix                    |  2 +-
- pkgs/top-level/all-packages.nix               |  2 +-
- 6 files changed, 34 insertions(+), 34 deletions(-)
- create mode 100644 pkgs/tools/networking/dnscrypt-proxy/default.nix
- delete mode 100644 pkgs/tools/networking/dnscrypt-proxy2/default.nix
+ pkgs/applications/audio/muse/default.nix      | 69 ++++++++++----
+ .../audio/muse/fix-parallel-building.patch    | 93 -------------------
+ 2 files changed, 53 insertions(+), 109 deletions(-)
+ delete mode 100644 pkgs/applications/audio/muse/fix-parallel-building.patch
 
-diff --git a/nixos/modules/services/networking/dnscrypt-proxy2.nix b/nixos/modules/services/networking/dnscrypt-proxy2.nix
-index de1ca0d2f206..4592a0c2f6b3 100644
---- a/nixos/modules/services/networking/dnscrypt-proxy2.nix
-+++ b/nixos/modules/services/networking/dnscrypt-proxy2.nix
-@@ -11,7 +11,7 @@ in
-     settings = mkOption {
-       description = lib.mdDoc ''
-         Attrset that is converted and passed as TOML config file.
--        For available params, see: <https://github.com/DNSCrypt/dnscrypt-proxy/blob/${pkgs.dnscrypt-proxy2.version}/dnscrypt-proxy/example-dnscrypt-proxy.toml>
-+        For available params, see: <https://github.com/DNSCrypt/dnscrypt-proxy/blob/${pkgs.dnscrypt-proxy.version}/dnscrypt-proxy/example-dnscrypt-proxy.toml>
-       '';
-       example = literalExpression ''
-         {
-@@ -49,7 +49,7 @@ in
-         passAsFile = [ "json" ];
-       } ''
-         ${if cfg.upstreamDefaults then ''
--          ${pkgs.remarshal}/bin/toml2json ${pkgs.dnscrypt-proxy2.src}/dnscrypt-proxy/example-dnscrypt-proxy.toml > example.json
-+          ${pkgs.remarshal}/bin/toml2json ${pkgs.dnscrypt-proxy.src}/dnscrypt-proxy/example-dnscrypt-proxy.toml > example.json
-           ${pkgs.jq}/bin/jq --slurp add example.json $jsonPath > config.json # merges the two
-         '' else ''
-           cp $jsonPath config.json
-@@ -80,7 +80,7 @@ in
-         AmbientCapabilities = "CAP_NET_BIND_SERVICE";
-         CacheDirectory = "dnscrypt-proxy";
-         DynamicUser = true;
--        ExecStart = "${pkgs.dnscrypt-proxy2}/bin/dnscrypt-proxy -config ${cfg.configFile}";
-+        ExecStart = "${pkgs.dnscrypt-proxy}/bin/dnscrypt-proxy -config ${cfg.configFile}";
-         LockPersonality = true;
-         LogsDirectory = "dnscrypt-proxy";
-         MemoryDenyWriteExecute = true;
-diff --git a/pkgs/tools/networking/dnscrypt-proxy/default.nix b/pkgs/tools/networking/dnscrypt-proxy/default.nix
-new file mode 100644
-index 000000000000..5227a28c1bdd
---- /dev/null
-+++ b/pkgs/tools/networking/dnscrypt-proxy/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "dnscrypt-proxy";
-+  version = "2.1.5";
-+
-+  vendorSha256 = null;
-+
-+  doCheck = false;
-+
-+  src = fetchFromGitHub {
-+    owner = "DNSCrypt";
-+    repo = "dnscrypt-proxy";
-+    rev = version;
-+    sha256 = "sha256-A9Cu4wcJxrptd9CpgXw4eyMX2nmNAogYBRDeeAjpEZY=";
-+  };
-+
-+  meta = with lib; {
-+    description = "A tool that provides secure DNS resolution";
-+
-+    license = licenses.isc;
-+    homepage = "https://dnscrypt.info/";
-+    maintainers = with maintainers; [ atemu waynr ];
-+    mainProgram = "dnscrypt-proxy";
-+    platforms = with platforms; unix;
-+  };
-+}
-diff --git a/pkgs/tools/networking/dnscrypt-proxy2/default.nix b/pkgs/tools/networking/dnscrypt-proxy2/default.nix
-deleted file mode 100644
-index 24c6f7f2d31b..000000000000
---- a/pkgs/tools/networking/dnscrypt-proxy2/default.nix
-+++ /dev/null
-@@ -1,27 +0,0 @@
--{ lib, buildGoModule, fetchFromGitHub }:
+diff --git a/pkgs/applications/audio/muse/default.nix b/pkgs/applications/audio/muse/default.nix
+index 01940bfc4f32..fb80c10f046f 100644
+--- a/pkgs/applications/audio/muse/default.nix
++++ b/pkgs/applications/audio/muse/default.nix
+@@ -1,33 +1,68 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, qttools, wrapQtAppsHook
+-, alsa-lib, dssi, fluidsynth, ladspaH, lash, libinstpatch, libjack2, liblo
+-, libsamplerate, libsndfile, lilv, lrdf, lv2, qtsvg, rtaudio, rubberband, sord, serd
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, pkg-config
++, qttools
++, wrapQtAppsHook
++, alsa-lib
++, dssi
++, fluidsynth
++, ladspaH
++, lash
++, libinstpatch
++, libjack2
++, liblo
++, libsamplerate
++, libsndfile
++, lilv
++, lrdf
++, lv2
++, qtsvg
++, rtaudio
++, rubberband
++, sord
++, serd
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "muse-sequencer";
+-  version = "3.1.1";
++  version = "4.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "muse-sequencer";
+     repo = "muse";
+-    rev = "muse_${builtins.replaceStrings ["."] ["_"] version}";
+-    sha256 = "1rasp2v1ds2aw296lbf27rzw0l9fjl0cvbvw85d5ycvh6wkm301p";
++    rev = finalAttrs.version;
++    hash = "sha256-JPvoximDL4oKO8reXW7alMegwUyUTSAcdq3ueXeUMMY=";
+   };
+ 
+-  sourceRoot = "${src.name}/muse3";
 -
--buildGoModule rec {
--  pname = "dnscrypt-proxy2";
--  version = "2.1.5";
--
--  vendorSha256 = null;
--
--  doCheck = false;
--
--  src = fetchFromGitHub {
--    owner = "DNSCrypt";
--    repo = "dnscrypt-proxy";
--    rev = version;
--    sha256 = "sha256-A9Cu4wcJxrptd9CpgXw4eyMX2nmNAogYBRDeeAjpEZY=";
--  };
--
+-  patches = [ ./fix-parallel-building.patch ];
++  sourceRoot = "${finalAttrs.src.name}/src";
+ 
+   nativeBuildInputs = [ cmake pkg-config qttools wrapQtAppsHook ];
+ 
+   buildInputs = [
+-    alsa-lib dssi fluidsynth ladspaH lash libinstpatch libjack2 liblo
+-    libsamplerate libsndfile lilv lrdf lv2 qtsvg rtaudio rubberband sord
++    alsa-lib
++    dssi
++    fluidsynth
++    ladspaH
++    lash
++    libinstpatch
++    libjack2
++    liblo
++    libsamplerate
++    libsndfile
++    lilv
++    lrdf
++    lv2
++    qtsvg
++    rtaudio
++    rubberband
++    sord
+   ];
+ 
+   env.NIX_CFLAGS_COMPILE = toString [ "-I${lib.getDev serd}/include/serd-0" ];
+ 
 -  meta = with lib; {
--    description = "A tool that provides secure DNS resolution";
--
--    license = licenses.isc;
--    homepage = "https://dnscrypt.info/";
--    maintainers = with maintainers; [ atemu waynr ];
--    mainProgram = "dnscrypt-proxy";
--    platforms = with platforms; unix;
--  };
--}
-diff --git a/pkgs/tools/networking/ivpn/default.nix b/pkgs/tools/networking/ivpn/default.nix
-index e8e33f3bc73a..f5df7e6c3845 100644
---- a/pkgs/tools/networking/ivpn/default.nix
-+++ b/pkgs/tools/networking/ivpn/default.nix
-@@ -7,7 +7,7 @@
- , openvpn
- , obfs4
- , iproute2
--, dnscrypt-proxy2
-+, dnscrypt-proxy
- , iptables
- , gawk
- , util-linux
-@@ -74,7 +74,7 @@ builtins.mapAttrs (pname: attrs: buildGoModule (attrs // rec {
-         --replace 'wgToolBinaryPath = path.Join(installDir, "wireguard-tools/wg")' \
-         'wgToolBinaryPath = "${wireguard-tools}/bin/wg"' \
-         --replace 'dnscryptproxyBinPath = path.Join(installDir, "dnscrypt-proxy/dnscrypt-proxy")' \
--        'dnscryptproxyBinPath = "${dnscrypt-proxy2}/bin/dnscrypt-proxy"'
-+        'dnscryptproxyBinPath = "${dnscrypt-proxy}/bin/dnscrypt-proxy"'
++  meta = {
+     homepage = "https://muse-sequencer.github.io/";
+     description = "MIDI/Audio sequencer with recording and editing capabilities";
+     longDescription = ''
+@@ -38,7 +73,9 @@ stdenv.mkDerivation rec {
+       MusE aims to be a complete multitrack virtual studio for Linux,
+       it is published under the GNU General Public License.
      '';
- 
-     postFixup = ''
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 580a578731c5..711c6184fd34 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1943,7 +1943,7 @@ mapAliases ({
- 
-   ant-dracula-theme = throw "ant-dracula-theme is now dracula-theme, and theme name is Dracula instead of Ant-Dracula";
-   dina-font-pcf = dina-font; # Added 2020-02-09
--  dnscrypt-proxy = throw "dnscrypt-proxy has been removed. Please use dnscrypt-proxy2"; # Added 2020-02-02
-+  dnscrypt-proxy2 = dnscrypt-proxy; # Added 2023-02-02
-   gcc-snapshot = throw "gcc-snapshot: Marked as broken for >2 years, additionally this 'snapshot' pointed to a fairly old one from gcc7";
-   gnatsd = nats-server; # Added 2019-10-28
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4f5922e1fce4..964c1185e172 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7274,7 +7274,7 @@ with pkgs;
- 
-   djbdns = callPackage ../tools/networking/djbdns { };
- 
--  dnscrypt-proxy2 = callPackage ../tools/networking/dnscrypt-proxy2 { };
-+  dnscrypt-proxy = callPackage ../tools/networking/dnscrypt-proxy { };
- 
-   dnscrypt-wrapper = callPackage ../tools/networking/dnscrypt-wrapper { };
- 
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ orivej ];
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ eclairevoyant orivej ];
++    platforms = lib.platforms.linux;
++    mainProgram = "muse4";
+   };
+-}
++})
+diff --git a/pkgs/applications/audio/muse/fix-parallel-building.patch b/pkgs/applications/audio/muse/fix-parallel-building.patch
+deleted file mode 100644
+index a11970b7111a..000000000000
+--- a/pkgs/applications/audio/muse/fix-parallel-building.patch
++++ /dev/null
+@@ -1,93 +0,0 @@
+-To confirm these dependencies, run in a fresh build tree:
+-
+-
+-ninja muse/components/CMakeFiles/components.dir/confmport.o
+-
+-In file included from ../muse/components/confmport.cpp:48:
+-../muse/mplugins/midifilterimpl.h:28:10: fatal error:
+-ui_midifilter.h: No such file or directory
+-
+-
+-ninja muse/waveedit/CMakeFiles/waveedit.dir/wavecanvas.o
+-
+-In file included from ../muse/waveedit/wavecanvas.cpp:72:
+-../muse/components/copy_on_write.h:26:10: fatal error:
+-ui_copy_on_write_base.h: No such file or directory
+-
+-
+-ninja muse/instruments/CMakeFiles/instruments.dir/editinstrument.o
+-
+-In file included from ../muse/instruments/editinstrument.cpp:58:
+-../muse/components/editevent.h:26:10: fatal error:
+-ui_editnotedialogbase.h: No such file or directory
+-
+-
+-ninja muse/liste/CMakeFiles/liste.dir/listedit.o
+-
+-In file included from ../muse/liste/listedit.cpp:37:
+-../muse/components/editevent.h:26:10: fatal error:
+-ui_editnotedialogbase.h: No such file or directory
+-
+-
+-ninja muse/mixer/CMakeFiles/mixer.dir/rack.o
+-
+-In file included from ../muse/mixer/rack.cpp:49:
+-../muse/components/plugindialog.h:4:10: fatal error:
+-ui_plugindialogbase.h: No such file or directory
+-
+-
+-ninja muse/midiedit/CMakeFiles/midiedit.dir/drumedit.o
+-
+-In file included from /build/source/muse3/muse/midiedit/drumedit.cpp:64:
+-/build/source/muse3/muse/components/filedialog.h:29:10: fatal error:
+-ui_fdialogbuttons.h: No such file or directory
+-
+-
+---- a/muse/components/CMakeLists.txt
+-+++ b/muse/components/CMakeLists.txt
+-@@ -343,4 +343,5 @@ set_target_properties( components
+- target_link_libraries ( components
+-       ${QT_LIBRARIES}
+-+      mplugins
+-       widgets
+-       xml_module
+---- a/muse/waveedit/CMakeLists.txt
+-+++ b/muse/waveedit/CMakeLists.txt
+-@@ -79,4 +79,5 @@ set_target_properties( waveedit
+- target_link_libraries( waveedit
+-       ${QT_LIBRARIES}
+-+      components
+-       widgets
+-       )
+---- a/muse/instruments/CMakeLists.txt
+-+++ b/muse/instruments/CMakeLists.txt
+-@@ -78,4 +78,5 @@ set_target_properties( instruments
+- target_link_libraries ( instruments
+-       ${QT_LIBRARIES}
+-+      components
+-       icons
+-       widgets
+---- a/muse/liste/CMakeLists.txt
+-+++ b/muse/liste/CMakeLists.txt
+-@@ -65,4 +65,5 @@ set_target_properties( liste
+- target_link_libraries ( liste
+-       ${QT_LIBRARIES}
+-+      components
+-       awl
+-       widgets
+---- a/muse/mixer/CMakeLists.txt
+-+++ b/muse/mixer/CMakeLists.txt
+-@@ -87,4 +87,5 @@ set_target_properties ( mixer
+- target_link_libraries ( mixer
+-       ${QT_LIBRARIES}
+-+      components
+-       widgets
+-       )
+---- a/muse/midiedit/CMakeLists.txt
+-+++ b/muse/midiedit/CMakeLists.txt
+-@@ -93,4 +93,5 @@ set_target_properties( midiedit
+- target_link_libraries ( midiedit
+-       ${QT_LIBRARIES}
+-+      components
+-       al
+-       ctrl
