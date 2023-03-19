@@ -1,48 +1,38 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/75] linux-rt_5_4: 5.4.248-rt83 -> 5.4.254-rt85
-Date: Sun, 19 Mar 2023 03:16:12 +0000
-Message-ID: <221951.patch.189b953e274b@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/75] monkeysAudio: 10.19 -> 10.20
+Date: Sun, 19 Mar 2023 03:16:13 +0000
+Message-ID: <221951.patch.58e1b09b045f@nixpkgs.nixlore.dev>
 In-Reply-To: <221951@nixpkgs.nixlore.dev>
 References: <221951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221951/commits/189b953e274be79b6a9118797cb9982f80e600ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221951/commits/58e1b09b045f91d7cbe5cd5a6b641db860ef8c4d
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-rt-5.4.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/monkeys-audio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
-index 064922fb3550..cd1249605ec3 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
-@@ -6,7 +6,7 @@
- , ... } @ args:
+diff --git a/pkgs/applications/audio/monkeys-audio/default.nix b/pkgs/applications/audio/monkeys-audio/default.nix
+index ac9d4f2e26a1..f9233f56f4c4 100644
+--- a/pkgs/applications/audio/monkeys-audio/default.nix
++++ b/pkgs/applications/audio/monkeys-audio/default.nix
+@@ -5,13 +5,13 @@
+ }:
  
- let
--  version = "5.4.248-rt83"; # updated by ./update-rt.sh
-+  version = "5.4.254-rt85"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-@@ -14,14 +14,14 @@ in buildLinux (args // {
+ stdenv.mkDerivation rec {
+-  version = "10.19";
++  version = "10.20";
+   pname = "monkeys-audio";
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
--    sha256 = "0d9yn51rg59k39h0w6wmvjqz9n7najm9x8yb79rparbcwwrd3gis";
-+    sha256 = "1iyrm2xql15ifhy2b939ywrrc44yd41b79sjjim4vqxmc6lqsq2i";
+   src = fetchzip {
+     url = "https://monkeysaudio.com/files/MAC_${
+       builtins.concatStringsSep "" (lib.strings.splitString "." version)}_SDK.zip";
+-    sha256 = "sha256-kuK6Uok5PAK66OtY+Uu1R7g8T7geA9edn2Sv6LN2pXc=";
++    sha256 = "sha256-RBrWz0iGVny1YC6H9NJbFb2HhlAxRiFrTBg1Evm85B8=";
+     stripRoot = false;
    };
- 
-   kernelPatches = let rt-patch = {
-     name = "rt";
-     patch = fetchurl {
-       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--      sha256 = "1rr4vnynxwmlgnm5xq1m0xhykh72lkv2lsginbh5nk60k3qwizh2";
-+      sha256 = "0vq5lrqqy7yspznbbkla2cjakz7w1n8qvg31a856qs6abynwrw6x";
-     };
-   }; in [ rt-patch ] ++ kernelPatches;
- 
+   nativeBuildInputs = [
