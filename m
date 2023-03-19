@@ -1,36 +1,19 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tailscale: reduce closure size via ldflags
-Date: Sun, 19 Mar 2023 11:20:28 +0000
-Message-ID: <222004.patch.9625629f5691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tailscale: fix invalid version number
+Date: Sun, 19 Mar 2023 11:21:16 +0000
+Message-ID: <222004.c1475216530@nixpkgs.nixlore.dev>
 In-Reply-To: <222004@nixpkgs.nixlore.dev>
 References: <222004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222004/commits/9625629f5691f7707f38bf893c3490d43669a7c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222004#issuecomment-1475216530
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tailscale/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index e1c7399a49a4..60815d8fab9b 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -18,7 +18,12 @@ buildGoModule rec {
- 
-   subPackages = [ "cmd/tailscale" "cmd/tailscaled" ];
- 
--  ldflags = [ "-X tailscale.com/version.longStamp=${version}" "-X tailscale.com/version.shortStamp=${version}" ];
-+  ldflags = [
-+    "-w"
-+    "-s"
-+    "-X tailscale.com/version.longStamp=${version}"
-+    "-X tailscale.com/version.shortStamp=${version}"
-+  ];
- 
-   doCheck = false;
- 
+```
+[kranzes@pongo ~/devel/nixpkgs]$ (tailscale-version) nix run .#tailscale -- --version
+1.38.1
+  go version: go1.20.2
+```
