@@ -1,15 +1,32 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchvision: switch to backendStdenv.cc from cudatoolkit.cc
-Date: Sun, 19 Mar 2023 03:20:20 +0000
-Message-ID: <221950.c1475085924@nixpkgs.nixlore.dev>
-In-Reply-To: <221950@nixpkgs.nixlore.dev>
-References: <221950@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_aws-workspaces_4.1.0_=E2=86=92_4.5.0?=
+Date: Sun, 19 Mar 2023 03:20:42 +0000
+Message-ID: <221952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221950#issuecomment-1475085924
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221952
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 221950 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; cudaForwardCompat = false; cudaCapabilities = [ "8.6" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: aws-workspaces
+- Latest released version: 4.5.0
+https://docs.aws.amazon.com/workspaces/latest/userguide/amazon-workspaces-linux-client.html
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/remote/aws-workspaces/default.nix
+
+- Current version on the unstable channel: 4.1.0.1523
+- Current version on the stable/release channel: 4.1.0.1523
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@mausch
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/221952
