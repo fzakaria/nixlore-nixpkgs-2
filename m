@@ -1,38 +1,36 @@
 From: "Ratchanan Srirattanamet" <peathot@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zoneminer: 1.36.32 -> 1.36.33
-Date: Sun, 19 Mar 2023 14:41:20 +0000
-Message-ID: <222025.patch.630cbf639d8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zoneminder: replace /bin/rm with Nix path
+Date: Sun, 19 Mar 2023 14:41:21 +0000
+Message-ID: <222025.patch.2a6fe23bacef@nixpkgs.nixlore.dev>
 In-Reply-To: <222025@nixpkgs.nixlore.dev>
 References: <222025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222025/commits/630cbf639d8b99add16dc2bdeb319057056c7f23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222025/commits/2a6fe23bacef46e08f2e8cb54aaa48168d96ee49
 X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This fixes running zmaudit.pl, among others.
 ---
- pkgs/servers/zoneminder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/zoneminder/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/servers/zoneminder/default.nix b/pkgs/servers/zoneminder/default.nix
-index 80ff140122fd..8b0715751294 100644
+index 8b0715751294..503f7b04cd28 100644
 --- a/pkgs/servers/zoneminder/default.nix
 +++ b/pkgs/servers/zoneminder/default.nix
-@@ -57,13 +57,13 @@ let
+@@ -116,6 +116,12 @@ in stdenv.mkDerivation rec {
+         --replace "'ffmpeg " "'${ffmpeg}/bin/ffmpeg "
+     done
  
- in stdenv.mkDerivation rec {
-   pname = "zoneminder";
--  version = "1.36.32";
-+  version = "1.36.33";
- 
-   src = fetchFromGitHub {
-     owner  = "ZoneMinder";
-     repo   = "zoneminder";
-     rev    = version;
--    sha256 = "sha256-8iRoGpkpZVOOr0wSY9iey2x4gPfKTfUNtt5TCHCCRIQ=";
-+    sha256 = "sha256-KUhFZrF7BuLB2Z3LnTcHEEZVA6iosam6YsOd8KWvx7E=";
-     fetchSubmodules = true;
-   };
- 
++    for f in scripts/ZoneMinder/lib/ZoneMinder/Event.pm \
++             scripts/ZoneMinder/lib/ZoneMinder/Storage.pm ; do
++      substituteInPlace $f \
++        --replace '/bin/rm' "${coreutils}/bin/rm"
++    done
++
+     substituteInPlace web/includes/functions.php \
+       --replace "'date " "'${coreutils}/bin/date " \
+       --subst-var-by srcHash "`basename $out`"
