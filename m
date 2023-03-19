@@ -1,27 +1,25 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] authelia: init at 4.37.5
-Date: Sun, 19 Mar 2023 14:23:24 +0000
-Message-ID: <180469.rc1141374733@nixpkgs.nixlore.dev>
-In-Reply-To: <180469.patch.a38534259cbd@nixpkgs.nixlore.dev>
-References: <180469@nixpkgs.nixlore.dev> <180469.patch.a38534259cbd@nixpkgs.nixlore.dev>
+Date: Sun, 19 Mar 2023 14:39:19 +0000
+Message-ID: <180469.rc1141377373@nixpkgs.nixlore.dev>
+In-Reply-To: <180469.rc1141374096@nixpkgs.nixlore.dev>
+References: <180469@nixpkgs.nixlore.dev> <180469.rc1141374096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#discussion_r1141374733
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#discussion_r1141377373
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/authelia/default.nix b/pkgs/servers/authelia/default.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-xsdBnyPHFIimhp2rcudWqvVR36WN4vBXbxRmvgqMcDw=";
+> diff --git a/nixos/tests/authelia.nix b/nixos/tests/authelia.nix
+> @@ -0,0 +1,172 @@
+> +# Test Traefik as a reverse proxy of a local web service
+> +# and a Docker container.
+> +import ./make-test-python.nix ({ pkgs, ... }: {
+> +  name = "authelia";
+> +  meta = with pkgs.lib.maintainers; {
+> +    maintainers = [ jk ];
 > +  };
-> +  vendorSha256 = "sha256-mzGE/T/2TT4+7uc2axTqG3aeLMnt1r9Ya7Zj2jIkw/w=";
-> +
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
-> +  web = buildNpmPackage {
 
-P.S.: I believe you should put this on a separate file.
+Please use `meta.maintainers = with lib.maintainers; [ jk ];` after importing lib directly. Using `with` in such a limited scope is not bad per se, and allows more maintainers to easily add/remove themselves without carrying the scoping around.
