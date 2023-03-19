@@ -1,34 +1,15 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cln: fix darwin aarch build
-Date: Sun, 19 Mar 2023 01:21:38 +0000
-Message-ID: <221930.patch.ff84b1819c64@nixpkgs.nixlore.dev>
-In-Reply-To: <221930@nixpkgs.nixlore.dev>
-References: <221930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] komikku: add infinitivewitch as maintainer
+Date: Sun, 19 Mar 2023 01:24:36 +0000
+Message-ID: <221923.c1475059823@nixpkgs.nixlore.dev>
+In-Reply-To: <221923@nixpkgs.nixlore.dev>
+References: <221923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221930/commits/ff84b1819c64bc9a639d3b834cdcf8a26148ec43
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221923#issuecomment-1475059823
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use gcc environment explicitly. The library manual does not mention
-darwin explicitly and recommends only g++ as the compiler. Instead of
-trying to patch the source to work with clang, just use g++ as expected.
----
- pkgs/development/libraries/cln/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/cln/default.nix b/pkgs/development/libraries/cln/default.nix
-index 23bbd84a2096..faa6fde2a7e8 100644
---- a/pkgs/development/libraries/cln/default.nix
-+++ b/pkgs/development/libraries/cln/default.nix
-@@ -1,6 +1,6 @@
--{ lib, stdenv, fetchurl, gmp }:
-+{ lib, gccStdenv, fetchurl, gmp }:
- 
--stdenv.mkDerivation rec {
-+gccStdenv.mkDerivation rec {
-   pname = "cln";
-   version = "1.3.6";
- 
+Result of `nixpkgs-review pr 221923` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
