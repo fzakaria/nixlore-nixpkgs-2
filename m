@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.bytewax: init at 0.15.1
-Date: Sun, 19 Mar 2023 21:02:40 +0000
-Message-ID: <219366.c1475396731@nixpkgs.nixlore.dev>
-In-Reply-To: <219366@nixpkgs.nixlore.dev>
-References: <219366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-control-center: init at 5.6.3
+Date: Sun, 19 Mar 2023 21:20:09 +0000
+Message-ID: <219121.rc1141473111@nixpkgs.nixlore.dev>
+In-Reply-To: <219121.rc1130057646@nixpkgs.nixlore.dev>
+References: <219121@nixpkgs.nixlore.dev> <219121.rc1130057646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219366#issuecomment-1475396731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219121#discussion_r1141473111
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.bytewax
+> diff --git a/pkgs/desktops/deepin/core/dde-control-center/default.nix b/pkgs/desktops/deepin/core/dde-control-center/default.nix
+> @@ -0,0 +1,139 @@
+> [...]
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "fix info for other distributions";
+> +      url = "https://github.com/linuxdeepin/dde-control-center/commit/32394aa84f4b575e0a84a0813ba07b72cb1ba137.patch";
+> +      sha256 = "sha256-r21oczFyhKarMuEkL8Ruzd8jqB/T+MfuUGrLNeQdZB8=";
+> +    })
+> +    ./fix-svg-render-for-themeitem.patch
+> +    ./dont-show-endUserLicenseAgreement-for-deepinos.patch
+
+Can you add a short comment with that info and a link to the upstream commit that removed it?
