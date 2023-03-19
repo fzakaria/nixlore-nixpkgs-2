@@ -1,114 +1,40 @@
-From: "Martin Ramm" <martin-ramm@gmx.de>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mfc5890cncupswrapper: init at 1.1.2-2
-Date: Sun, 19 Mar 2023 00:25:20 +0000
-Message-ID: <221924.patch.38ac9d077aab@nixpkgs.nixlore.dev>
-In-Reply-To: <221924@nixpkgs.nixlore.dev>
-References: <221924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-vet: 0.3.0 -> 0.5.1
+Date: Sun, 19 Mar 2023 00:32:18 +0000
+Message-ID: <221926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221924/commits/38ac9d077aabe8967c7119a6844abd3f24524f2a
-X-GitHub-Login: MartinRamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221926
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../drivers/mfc5890cncupswrapper/default.nix  | 76 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 77 insertions(+)
- create mode 100644 pkgs/misc/cups/drivers/mfc5890cncupswrapper/default.nix
+Diff: https://github.com/mozilla/cargo-vet/compare/0.3...0.5.1
 
-diff --git a/pkgs/misc/cups/drivers/mfc5890cncupswrapper/default.nix b/pkgs/misc/cups/drivers/mfc5890cncupswrapper/default.nix
-new file mode 100644
-index 000000000000..852143083334
---- /dev/null
-+++ b/pkgs/misc/cups/drivers/mfc5890cncupswrapper/default.nix
-@@ -0,0 +1,76 @@
-+{ lib
-+, findutils
-+, stdenv
-+, fetchurl
-+, dpkg
-+, makeWrapper
-+, coreutils
-+, gnugrep
-+, gnused
-+, mfc5890cnlpr
-+, pkgsi686Linux
-+, psutils
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "mfc5890cncupswrapper";
-+  version = "1.1.2-2";
-+
-+  src = fetchurl {
-+    url = "https://download.brother.com/welcome/dlf006170/${pname}-${version}.i386.deb";
-+    hash = "sha256-UOCwzB09/a1/2rliY+hTrslSvO5ztVj51auisPx7OIQ=";
-+  };
-+
-+  unpackPhase = ''
-+    dpkg-deb -x $src $out
-+  '';
-+
-+  nativeBuildInputs = [
-+    dpkg
-+    makeWrapper
-+  ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    lpr=${mfc5890cnlpr}/usr/local/Brother/Printer/mfc5890cn
-+    dir=$out/usr/local/Brother/Printer/mfc5890cn
-+
-+    interpreter=${pkgsi686Linux.glibc.out}/lib/ld-linux.so.2
-+    patchelf --set-interpreter "$interpreter" "$dir/cupswrapper/brcupsconfpt1"
-+
-+    #comment out lpadmin commands to prohibit changes to CUPS config by just installing this driver.
-+    substituteInPlace $dir/cupswrapper/cupswrappermfc5890cn \
-+      --replace "lpadmin" "#lpadmin" \
-+      --replace "/usr/" "$out/usr/"
-+
-+    #mfc5890cnlpr is a dependency of this package. Link all files of mfc5890cnlpr into the $out/usr folder, as other scripts depend on these files being present.
-+    #Ideally, we would use substituteInPlace for each file this package actually requires. But the scripts of Brother use variables to dynamically build the paths
-+    #at runtime, making this approach more complex. Hence, the easier route of simply linking all files was choosen.
-+    find "$lpr" -type f -exec sh -c "mkdir -vp \$(echo '{}' | sed 's|$lpr|$dir|g' | xargs dirname) && ln -s '{}' \$(echo '{}' | sed 's|$lpr|$dir|g')" \;
-+
-+    mkdir -p $out/usr/share/ppd/
-+    mkdir -p $out/usr/lib64/cups/filter
-+    sed -i '941,972d' $dir/cupswrapper/cupswrappermfc5890cn
-+    $dir/cupswrapper/cupswrappermfc5890cn
-+
-+    chmod +x $out/usr/lib64/cups/filter/brlpdwrappermfc5890cn
-+    wrapProgram $out/usr/lib64/cups/filter/brlpdwrappermfc5890cn --prefix PATH : ${lib.makeBinPath [coreutils psutils gnugrep gnused]}
-+
-+    mkdir -p $out/lib/cups/filter
-+    mkdir -p $out/share/cups/model
-+    ln $out/usr/lib64/cups/filter/brlpdwrappermfc5890cn $out/lib/cups/filter
-+    ln $dir/cupswrapper/cupswrappermfc5890cn $out/lib/cups/filter
-+    ln $out/usr/share/ppd/brmfc5890cn.ppd $out/share/cups/model
-+    '';
-+
-+  meta = with lib; {
-+    description = "Brother MFC-5890CN CUPS wrapper driver.";
-+    londDescription = "Brother MFC-5890CN CUPS wrapper driver. Use the connection string 'lpd://\${IP_ADDRESS}/binary_p1' when connecting to this printer via the network.";
-+    homepage = "http://www.brother.com/";
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ martinramm ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8b965487cc6f..0ab1fa3b58c7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -38691,6 +38691,7 @@ with pkgs;
-   mfcl8690cdwcupswrapper = callPackage ../misc/cups/drivers/mfcl8690cdwcupswrapper { };
-   mfcl8690cdwlpr = callPackage ../misc/cups/drivers/mfcl8690cdwlpr { };
- 
-+  mfc5890cncupswrapper = callPackage ../misc/cups/drivers/mfc5890cncupswrapper { };
-   mfc5890cnlpr = callPackage ../misc/cups/drivers/mfc5890cnlpr { };
- 
-   mfc9140cdncupswrapper = callPackage ../misc/cups/drivers/mfc9140cdncupswrapper { };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/221926
+base-commit: 38637c5c8fddf9c5b454918acf309c55e3809af1
