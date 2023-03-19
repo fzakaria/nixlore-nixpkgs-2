@@ -1,108 +1,78 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.latex2mathml, latex2mathml: init at 3.75.2
-Date: Sun, 19 Mar 2023 12:54:44 +0000
-Message-ID: <222012.patch.a46fe14c908d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.ziafont: init at 0.5
+Date: Sun, 19 Mar 2023 12:54:45 +0000
+Message-ID: <222012.patch.46c2b72e19ee@nixpkgs.nixlore.dev>
 In-Reply-To: <222012@nixpkgs.nixlore.dev>
 References: <222012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222012/commits/a46fe14c908d46d9331adae8cbbba687c8f12f71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222012/commits/46c2b72e19ee08182b015bf98b89361eb8fc7b3f
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/latex2mathml/default.nix   | 55 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
+ .../python-modules/ziafont/default.nix        | 39 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/latex2mathml/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ziafont/default.nix
 
-diff --git a/pkgs/development/python-modules/latex2mathml/default.nix b/pkgs/development/python-modules/latex2mathml/default.nix
+diff --git a/pkgs/development/python-modules/ziafont/default.nix b/pkgs/development/python-modules/ziafont/default.nix
 new file mode 100644
-index 000000000000..8737f0ef31da
+index 000000000000..5fc1298b7907
 --- /dev/null
-+++ b/pkgs/development/python-modules/latex2mathml/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/ziafont/default.nix
+@@ -0,0 +1,39 @@
 +{ lib
 +, buildPythonPackage
 +, pythonOlder
-+, fetchFromGitHub
-+, poetry-core
-+, setuptools
++, fetchFromBitbucket
 +, pytestCheckHook
-+, multidict
-+, xmljson
++, nbval
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "latex2mathml";
-+  version = "3.75.2";
++  pname = "ziafont";
++  version = "0.5";
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
 +
-+  src = fetchFromGitHub {
-+    owner = "roniemartinez";
++  src = fetchFromBitbucket {
++    owner = "cdelker";
 +    repo = pname;
 +    rev = version;
-+    hash = "sha256-i/F1B/Rndg66tiKok1PDMK/rT5c2e8upnQrMSCTUzpU=";
++    hash = "sha256-mTQ2yRG+E2nZ2g9eSg+XTzK8A1EgKsRfbvNO3CdYeLg=";
 +  };
-+
-+  format = "pyproject";
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    setuptools  # needs pkg_resources at runtime
-+  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    multidict
-+    xmljson
++    nbval
 +  ];
 +
-+  # Disable code coverage in check phase
-+  postPatch = ''
-+    sed -i '/--cov/d' pyproject.toml
-+  '';
++  preCheck = "rm test/manyfonts.ipynb";  # Tries to download fonts
 +
-+  pythonImportsCheck = [ "latex2mathml" ];
++  pytestFlagsArray = [ "--nbval-lax" ];
++
++  pythonImportsCheck = [ "ziafont" ];
 +
 +  meta = with lib; {
-+    description = "Pure Python library for LaTeX to MathML conversion";
-+    homepage = "https://github.com/roniemartinez/latex2mathml";
-+    changelog = "https://github.com/roniemartinez/latex2mathml/releases/tag/${version}";
++    description = "Convert TTF/OTF font glyphs to SVG paths";
++    homepage = "https://ziafont.readthedocs.io/en/latest/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ sfrijters ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4057e0ca1dd7..21e4468f02d4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4791,6 +4791,8 @@ with pkgs;
- 
-   gladtex = callPackage ../tools/typesetting/tex/gladtex { };
- 
-+  latex2mathml = with python3Packages; toPythonApplication latex2mathml;
-+
-   latexrun = callPackage ../tools/typesetting/tex/latexrun { };
- 
-   lkproof = callPackage ../tools/typesetting/tex/lkproof { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ea6f4d83086f..a51bb2945025 100644
+index a51bb2945025..0a8a300f6c4b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5341,6 +5341,8 @@ self: super: with self; {
+@@ -12938,6 +12938,8 @@ self: super: with self; {
  
-   laszip = callPackage ../development/python-modules/laszip { };
+   zha-quirks = callPackage ../development/python-modules/zha-quirks { };
  
-+  latex2mathml = callPackage ../development/python-modules/latex2mathml { };
++  ziafont = callPackage ../development/python-modules/ziafont { };
 +
-   latexcodec = callPackage ../development/python-modules/latexcodec { };
+   zict = callPackage ../development/python-modules/zict { };
  
-   latexify-py = callPackage ../development/python-modules/latexify-py { };
+   zigpy = callPackage ../development/python-modules/zigpy { };
