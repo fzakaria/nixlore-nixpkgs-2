@@ -1,17 +1,15 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mongodb-4_2: 4.2.19 -> 4.2.24
-Date: Sun, 19 Mar 2023 18:24:08 +0000
-Message-ID: <222045.c1475353553@nixpkgs.nixlore.dev>
-In-Reply-To: <222045@nixpkgs.nixlore.dev>
-References: <222045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchelfUnstable: unstable-2023-03-07 -> unstable-2023-03-18
+Date: Sun, 19 Mar 2023 18:44:07 +0000
+Message-ID: <221960.merged.1679251447@nixpkgs.nixlore.dev>
+In-Reply-To: <221960@nixpkgs.nixlore.dev>
+References: <221960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222045#issuecomment-1475353553
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221960
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the [supported platforms list](https://www.mongodb.com/docs/manual/administration/production-notes/#supported-platforms) only 6.0 and up works on M1 machines.
-
-Do you think `broken = (versionOlder version "6.0" && stdenv.system == "aarch64-darwin");` would do the trick, @Atemu?
+Merged into master as 873ec5d6c3a3fba5af5ac5b5ff3678c1163ee99d.
