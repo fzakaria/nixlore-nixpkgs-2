@@ -1,34 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] directx-shader-compiler: remove pinned stdenv workaround
-Date: Sun, 19 Mar 2023 20:00:07 +0000
-Message-ID: <222072.patch.c11df45c3daa@nixpkgs.nixlore.dev>
-In-Reply-To: <222072@nixpkgs.nixlore.dev>
-References: <222072@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_oracle-instantclient_19.16.0.0.0_=E2=86=92_?= =?utf-8?q?21.9.0.0.0?=
+Date: Sun, 19 Mar 2023 20:02:07 +0000
+Message-ID: <222060.c1475381927@nixpkgs.nixlore.dev>
+In-Reply-To: <222060@nixpkgs.nixlore.dev>
+References: <222060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222072/commits/c11df45c3daa6c4064f03f1bd8287a013ca56016
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222060#issuecomment-1475381927
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3e6137229de3..ec81e4efa9f1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24691,10 +24691,7 @@ with pkgs;
- 
-   directx-headers = callPackage ../development/libraries/directx-headers { };
- 
--  directx-shader-compiler = callPackage ../tools/graphics/directx-shader-compiler {
--    # https://github.com/NixOS/nixpkgs/issues/216294
--    stdenv = if stdenv.cc.isGNU && stdenv.isi686 then gcc11Stdenv else stdenv;
--  };
-+  directx-shader-compiler = callPackage ../tools/graphics/directx-shader-compiler { };
- 
-   dkimproxy = callPackage ../servers/mail/dkimproxy { };
- 
+Package sources:
+https://www.oracle.com/database/technologies/instant-client/linux-x86-64-downloads.html
+https://www.oracle.com/database/technologies/instant-client/downloads.html
