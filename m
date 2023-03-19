@@ -1,38 +1,66 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] loxodo: migrate to wxPython_4_2
-Date: Sun, 19 Mar 2023 09:00:46 +0000
-Message-ID: <221983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] loxodo: migrate to wxPython_4_2
+Date: Sun, 19 Mar 2023 09:00:47 +0000
+Message-ID: <221983.patch.6c70dbc516b1@nixpkgs.nixlore.dev>
+In-Reply-To: <221983@nixpkgs.nixlore.dev>
+References: <221983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221983/commits/6c70dbc516b14a9979e1e57d9d0dad0ea8743a27
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221983
-base-commit: 48b0aa71646b3600f37dfa258c9fe16d7bb6747f
+ pkgs/applications/misc/loxodo/default.nix    |  4 +++-
+ pkgs/applications/misc/loxodo/wxpython.patch | 25 ++++++++++++++++++++
+ 2 files changed, 28 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/misc/loxodo/wxpython.patch
+
+diff --git a/pkgs/applications/misc/loxodo/default.nix b/pkgs/applications/misc/loxodo/default.nix
+index bcfd581edcf9..53ea7730cb12 100644
+--- a/pkgs/applications/misc/loxodo/default.nix
++++ b/pkgs/applications/misc/loxodo/default.nix
+@@ -11,7 +11,9 @@ python3.pkgs.buildPythonApplication {
+     sha256 = "1cips4pvrqga8q1ibs23vjrf8dwan860x8jvjmc52h6qvvvv60yl";
+   };
+ 
+-  propagatedBuildInputs = with python3.pkgs; [ six wxPython_4_0 ];
++  patches = [ ./wxpython.patch ];
++
++  propagatedBuildInputs = with python3.pkgs; [ six wxPython_4_2 ];
+ 
+   postInstall = ''
+     mv $out/bin/loxodo.py $out/bin/loxodo
+diff --git a/pkgs/applications/misc/loxodo/wxpython.patch b/pkgs/applications/misc/loxodo/wxpython.patch
+new file mode 100644
+index 000000000000..e22d3b5ad708
+--- /dev/null
++++ b/pkgs/applications/misc/loxodo/wxpython.patch
+@@ -0,0 +1,25 @@
++diff --git a/loxodo.py b/loxodo.py
++index 68ad4c8..e96bc1a 100755
++--- a/loxodo.py
+++++ b/loxodo.py
++@@ -41,7 +41,7 @@ if len(sys.argv) > 1:
++ # In all other cases, use the "wx" frontend.
++ try:
++     import wx
++-    assert(wx.__version__.startswith('4.0.'))
+++    assert(wx.__version__.startswith('4.'))
++ except AssertionError as e:
++     print('Found incompatible wxPython, the wxWidgets Python bindings: %s' % wx.__version__, file=sys.stderr)
++     print('Falling back to cmdline frontend.', file=sys.stderr)
++diff --git a/src/frontends/wx/loxodo.py b/src/frontends/wx/loxodo.py
++index bc3f509..e02c4bf 100644
++--- a/src/frontends/wx/loxodo.py
+++++ b/src/frontends/wx/loxodo.py
++@@ -25,6 +25,7 @@ from .loadframe import LoadFrame
++ 
++ 
++ def main():
+++    wx.SizerFlags.DisableConsistencyChecks()
++     app = wx.App(False)
++     setup_wx_locale()
++     mainframe = LoadFrame(None, -1, "")
