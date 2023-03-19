@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] imagemagick: 7.1.1-2 -> 7.1.1-3
-Date: Sun, 19 Mar 2023 20:29:55 +0000
-Message-ID: <222077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick: 7.1.1-2 -> 7.1.1-3
+Date: Sun, 19 Mar 2023 20:29:56 +0000
+Message-ID: <222077.patch.5ee794bf6c5d@nixpkgs.nixlore.dev>
+In-Reply-To: <222077@nixpkgs.nixlore.dev>
+References: <222077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222077/commits/5ee794bf6c5d713f996786fc2e58c16d55e20091
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #221600.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-2...7.1.1-3
+(cherry picked from commit 32269930906442ca323b42d9f75a5c7ce91f5962)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222077
-base-commit: eac7da7b519a5aefe92c33c90b4450a24ebe0ab3
+ pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index 2dae244d4159..c7ebb03ab104 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -47,13 +47,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "imagemagick";
+-  version = "7.1.1-2";
++  version = "7.1.1-3";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick";
+     rev = finalAttrs.version;
+-    hash = "sha256-5B8grg05n+MkHZU76QBsrrU5Z3VZRGMRHX35HXtTbe8=";
++    hash = "sha256-UYmWNP+2FdBtBUqQtYGtIdw/XN8OKO0r5g4zgzPgbP8=";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
