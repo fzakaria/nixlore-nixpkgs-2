@@ -1,13 +1,13 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.uring: init at 0.5
-Date: Sun, 19 Mar 2023 20:20:16 +0000
-Message-ID: <220865.rc1141462690@nixpkgs.nixlore.dev>
+Date: Sun, 19 Mar 2023 20:39:54 +0000
+Message-ID: <220865.rc1141465299@nixpkgs.nixlore.dev>
 In-Reply-To: <220865.rc1134589550@nixpkgs.nixlore.dev>
 References: <220865@nixpkgs.nixlore.dev> <220865.rc1134589550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220865#discussion_r1141462690
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220865#discussion_r1141465299
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchFromGitHub {
 
-Why is fetchurl preferred over fetchFromGitHub?
+The change that I suggest is to download the released tarball instead of a snapshot of the git repository.
