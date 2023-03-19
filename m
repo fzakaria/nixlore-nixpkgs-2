@@ -1,26 +1,26 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
-Date: Sun, 19 Mar 2023 16:00:08 +0000
-Message-ID: <221229.rc1141401449@nixpkgs.nixlore.dev>
-In-Reply-To: <221229.rc1140988671@nixpkgs.nixlore.dev>
-References: <221229@nixpkgs.nixlore.dev> <221229.rc1140988671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet-sdk_7: 7.0.201 -> 7.0.202
+Date: Sun, 19 Mar 2023 16:01:42 +0000
+Message-ID: <221518.rc1141401722@nixpkgs.nixlore.dev>
+In-Reply-To: <221518.patch.d093086a2b20@nixpkgs.nixlore.dev>
+References: <221518@nixpkgs.nixlore.dev> <221518.patch.d093086a2b20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#discussion_r1141401449
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221518#discussion_r1141401722
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
-> @@ -1,199 +1,265 @@
-> -{ stdenv
-> -, buildPythonApplication
-> -, lib
-> -, python
-> -, fetchurl
-> +{ lib
+> diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
+> @@ -42,10 +42,10 @@ let
+>      sdk = ".NET SDK ${version}";
+>    };
+>  
+> -  packageDeps = mkNugetDeps {
+> +  packageDeps = if pname == "dotnet-sdk" then mkNugetDeps {
 
-> Is there a linter that catches this which I should be running?
-
-I'm using nil LSP server which warns about it. https://github.com/oxalica/nil
+```suggestion
+  packageDeps = if type == "sdk" then mkNugetDeps {
+```
+Makes the intent of this check more clear. This is also  the check used by the `updateScript`.
