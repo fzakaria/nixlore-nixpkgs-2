@@ -1,22 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx: first-class PROXY protocol support
-Date: Sun, 19 Mar 2023 19:20:50 +0000
-Message-ID: <213510.rc1141454668@nixpkgs.nixlore.dev>
-In-Reply-To: <213510@nixpkgs.nixlore.dev>
-References: <213510@nixpkgs.nixlore.dev>
+Date: Sun, 19 Mar 2023 19:21:20 +0000
+Message-ID: <213510.rc1141454735@nixpkgs.nixlore.dev>
+In-Reply-To: <213510.patch.69bb0f94dee2@nixpkgs.nixlore.dev>
+References: <213510@nixpkgs.nixlore.dev> <213510.patch.69bb0f94dee2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213510#discussion_r1141454668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213510#discussion_r1141454735
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -174,6 +174,8 @@ In addition to numerous new and upgraded packages, this release has the followin
-> 
->  - `services.mastodon` gained a tootctl wrapped named `mastodon-tootctl` similar to `nextcloud-occ` which can be executed from any user and switches to the configured mastodon user with sudo and sources the environment variables.
-> 
-> +- `services.nginx` gained a `defaultListen` option at server-level with support for PROXY protocol listeners, also `proxyProtocol` is now exposed in `services.nginx.virtualHosts.<name>.listen` option. It is now possible to run PROXY listeners and non-PROXY listeners at a server-level, see [#213510](https://github.com/NixOS/nixpkgs/pull/213510/) for more details.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -290,24 +290,43 @@ let
+> [...]
+> +
+>          defaultListen =
+>            if vhost.listen != [] then vhost.listen
+> +          else
+> +          if cfg.defaultListen != [] then defaultListen1
+> +            # Cleanup nulls which will mess up with //.
+> +            # TODO: is there a better way to achieve this? i.e. mergeButIgnoreNullPlease?
+> +            (map (listenLine: filterAttrs (_: v: !(isNull v)) listenLine) cfg.defaultListen)
 
-Can you please copy the relevant part from your comment into here?
+```suggestion
+            (map (listenLine: filterAttrs (_: v: (v != null)) listenLine) cfg.defaultListen)
+```
