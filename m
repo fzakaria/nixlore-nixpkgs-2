@@ -1,40 +1,46 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc: fix .well-known example for matrix-synapse
-Date: Sun, 19 Mar 2023 16:39:58 +0000
-Message-ID: <222042.patch.8c118951d586@nixpkgs.nixlore.dev>
-In-Reply-To: <222042@nixpkgs.nixlore.dev>
-References: <222042@nixpkgs.nixlore.dev>
+Subject: signal-desktop is broken on Wayland
+Date: Sun, 19 Mar 2023 16:42:05 +0000
+Message-ID: <222043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222042/commits/8c118951d586847f6c996ce718737b79017aa330
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222043
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using this config on my homeserver and while trying out alternative
-Matrix clients I discovered (pun intended) that the auto-discovery of my
-homeserver is broken. While investigating I found out that neither the
-JS nor the Rust SDK (tested via element-web and fractal) are happy about
-an empty `m.identity_server`-block. Removing this part fixed the problem
-for me.
----
- nixos/modules/services/matrix/synapse.md | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+### Describe the bug
 
-diff --git a/nixos/modules/services/matrix/synapse.md b/nixos/modules/services/matrix/synapse.md
-index 7a9ddf8c9daf..cad91ebf58d5 100644
---- a/nixos/modules/services/matrix/synapse.md
-+++ b/nixos/modules/services/matrix/synapse.md
-@@ -27,10 +27,7 @@ please refer to the
- { pkgs, lib, config, ... }:
- let
-   fqdn = "${config.networking.hostName}.${config.networking.domain}";
--  clientConfig = {
--    "m.homeserver".base_url = "https://${fqdn}";
--    "m.identity_server" = {};
--  };
-+  clientConfig."m.homeserver".base_url = "https://${fqdn}";
-   serverConfig."m.server" = "${fqdn}:443";
-   mkWellKnown = data: ''
-     add_header Content-Type application/json;
+NixOS unstable is affected by https://github.com/signalapp/Signal-Desktop/issues/6247 on Wayland.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Run signal-desktop on Wayland.
+
+### Expected behavior
+
+No crash.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@Mic92 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.2.7, NixOS, 23.05 (Stoat), 23.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.14.1`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/store/prj7h0cg3vwbzds64hwh6bcwf62sakch-nixpkgs-src`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/222043
