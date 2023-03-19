@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.adblock: Substitute bogus version
-Date: Sun, 19 Mar 2023 10:20:02 +0000
-Message-ID: <221719.merged.1679221202@nixpkgs.nixlore.dev>
-In-Reply-To: <221719@nixpkgs.nixlore.dev>
-References: <221719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woeusb-ng: 0.2.10 -> 0.2.12
+Date: Sun, 19 Mar 2023 10:22:33 +0000
+Message-ID: <221914.c1475193720@nixpkgs.nixlore.dev>
+In-Reply-To: <221914@nixpkgs.nixlore.dev>
+References: <221914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221719
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221914#issuecomment-1475193720
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e5346d064905bb64646ae90f2e20a4658c122d2.
+Result of `nixpkgs-review pr 221914` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- woeusb-ng
