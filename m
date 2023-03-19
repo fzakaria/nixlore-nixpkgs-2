@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "woojiq" <woojiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet-sdk_7: 7.0.201 -> 7.0.202
-Date: Sun, 19 Mar 2023 13:18:54 +0000
-Message-ID: <221518.c1475253552@nixpkgs.nixlore.dev>
-In-Reply-To: <221518@nixpkgs.nixlore.dev>
-References: <221518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keyd: add keyd service and test
+Date: Sun, 19 Mar 2023 13:19:08 +0000
+Message-ID: <221321.c1475254015@nixpkgs.nixlore.dev>
+In-Reply-To: <221321@nixpkgs.nixlore.dev>
+References: <221321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221518#issuecomment-1475253552
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221321#issuecomment-1475254015
+X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I replaced `extraConfig` with next options: `settings` (ini format) and `ids` (list of string). Is [this solution](https://github.com/NixOS/nixpkgs/pull/221321/files#diff-24d39c72c95a447767bc244d33dd85eafef2954906458fcb66ae4b85092a10d0R6-R10) good? And corrected other recommendations, except hardening.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1966
+> can this service run without root, but with some capabilities or supplementary groups to grant it access to the necessary devices?
+
+I didn't quite understand what was meant. `Keyd` is a system-wide service, so it cannot be run as `systemd --user...`.
+
+P.S. Thanks for the detailed review.
