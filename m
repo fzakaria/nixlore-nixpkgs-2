@@ -1,65 +1,43 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "bennyandresen" <bennyandresen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pytest-twisted: 1.13.2 -> 1.14.0
-Date: Sun, 19 Mar 2023 10:26:57 +0000
-Message-ID: <221997.patch.9a89bf966930@nixpkgs.nixlore.dev>
-In-Reply-To: <221997@nixpkgs.nixlore.dev>
-References: <221997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babashka: 1.2.174 -> 1.3.176
+Date: Sun, 19 Mar 2023 10:27:24 +0000
+Message-ID: <221933.c1475195677@nixpkgs.nixlore.dev>
+In-Reply-To: <221933@nixpkgs.nixlore.dev>
+References: <221933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221997/commits/9a89bf966930abf3e05139332b039f6e9dbc34ca
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221933#issuecomment-1475195677
+X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytest-twisted/default.nix | 26 +++++++++++++++----
- 1 file changed, 21 insertions(+), 5 deletions(-)
+```
+λ nix-review pr 221933                                                                                                                                                master nixpkgs
+$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/221933/head:refs/nixpkgs-review/1
+remote: Enumerating objects: 69, done.
+remote: Counting objects: 100% (52/52), done.
+remote: Compressing objects: 100% (31/31), done.
+remote: Total 69 (delta 37), reused 21 (delta 21), pack-reused 17
+Unpacking objects: 100% (69/69), 206.64 KiB | 1.41 MiB/s, done.
+From https://github.com/NixOS/nixpkgs
+   1283da924bc..f8ac00dd806  master     -> refs/nixpkgs-review/0
+$ git worktree add /home/benny/.cache/nixpkgs-review/pr-221933-2/nixpkgs f8ac00dd8060bb3d5b83c28e712f091116f15162
+Preparing worktree (detached HEAD f8ac00dd806)
+Updating files: 100% (34041/34041), done.
+HEAD is now at f8ac00dd806 Merge pull request #217634 from tehmatt/tehmatt-gdbgui
+$ git merge --no-commit --no-ff 3756776f1d167451343da095025df0d167721be6
+Automatic merge went well; stopped before committing as requested
+$ nix --experimental-features nix-command build --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed -f /home/benny/.cache/nixpkgs-review/pr-221933-2/build.nix
 
-diff --git a/pkgs/development/python-modules/pytest-twisted/default.nix b/pkgs/development/python-modules/pytest-twisted/default.nix
-index 789af6769415..198d21083e27 100644
---- a/pkgs/development/python-modules/pytest-twisted/default.nix
-+++ b/pkgs/development/python-modules/pytest-twisted/default.nix
-@@ -4,21 +4,37 @@
- , greenlet
- , pytest
- , decorator
-+, twisted
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "pytest-twisted";
--  version = "1.13.2";
-+  version = "1.14.0";
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    extension = "zip";
--    sha256 = "cee2320becc5625050ab221b8f38533e636651a24644612f4726891fdf1f1847";
-+    sha256 = "sha256-IJv1pkUs+/th3o8BWQLBTsgSZACRFQcHS7LuTOjf4xM=";
-   };
- 
--  buildInputs = [ pytest ];
-+  buildInputs = [
-+    pytest
-+  ];
- 
--  propagatedBuildInputs = [ greenlet decorator ];
-+  propagatedBuildInputs = [
-+    decorator
-+    greenlet
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    twisted
-+  ];
-+
-+  pythonImportsCheck = [
-+    "pytest_twisted"
-+  ];
- 
-   meta = with lib; {
-     description = "A twisted plugin for py.test";
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/221933
+
+3 packages built:
+babashka bbin neil
+
+error: build log of '/nix/store/hd95k2ifyqk5fcp85vkwls1nff5nwvqa-babashka-1.3.176.drv!*' is not available
+error: build log of '/nix/store/fprcwr6fnxrj98p0iv9lzlxx93d0ny8x-babashka-1.3.176' is not available
+````
+
+I'm able to run babashka, bbin and neil and they seem to work fine. So the error doesn't appear to be an issue.
