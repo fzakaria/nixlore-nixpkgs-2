@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovimUtils: only set packpath/rtp as needed
-Date: Sun, 19 Mar 2023 17:38:34 +0000
-Message-ID: <221852.merged.1679247514@nixpkgs.nixlore.dev>
-In-Reply-To: <221852@nixpkgs.nixlore.dev>
-References: <221852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash: 1.13.0 -> 1.14.0
+Date: Sun, 19 Mar 2023 17:39:08 +0000
+Message-ID: <221846.c1475337053@nixpkgs.nixlore.dev>
+In-Reply-To: <221846@nixpkgs.nixlore.dev>
+References: <221846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221852
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221846#issuecomment-1475337053
+X-GitHub-Login: GabrielDougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ee8aa8039163c53f30be582040098f4165d27c1.
+Changelog: https://github.com/Dreamacro/clash/releases/tag/v1.14.0
