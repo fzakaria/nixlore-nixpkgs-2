@@ -1,15 +1,15 @@
 From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solc: 0.8.13 -> 0.8.19
-Date: Sun, 19 Mar 2023 13:08:35 +0000
-Message-ID: <219240.c1475249979@nixpkgs.nixlore.dev>
-In-Reply-To: <219240@nixpkgs.nixlore.dev>
-References: <219240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubihsm-connector: 3.0.2 -> 3.0.4
+Date: Sun, 19 Mar 2023 13:12:26 +0000
+Message-ID: <219327.merged.1679231546@nixpkgs.nixlore.dev>
+In-Reply-To: <219327@nixpkgs.nixlore.dev>
+References: <219327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219240#issuecomment-1475249979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219327
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing still fails with `ModuleNotFoundError: No module named 'requests'` on linux
+Merged into master as eefe9c8bae9abcf7a0ec953f6e18f82d8d86e67a.
