@@ -1,15 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-hookshot: 2.7.0 -> 3.0.0
-Date: Sun, 19 Mar 2023 01:25:59 +0000
-Message-ID: <221796.merged.1679189159@nixpkgs.nixlore.dev>
-In-Reply-To: <221796@nixpkgs.nixlore.dev>
-References: <221796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] tree-wide: convert rust with git deps to importCargoLock
+Date: Sun, 19 Mar 2023 01:47:25 +0000
+Message-ID: <221716.rc1141232456@nixpkgs.nixlore.dev>
+In-Reply-To: <221716.rc1141151655@nixpkgs.nixlore.dev>
+References: <221716@nixpkgs.nixlore.dev> <221716.rc1141151655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221796
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221716#discussion_r1141232456
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 654d91d7695c2f69717f37a77bd955ce48653b87.
+> diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+> @@ -10,6 +10,8 @@
+>    # Allow `builtins.fetchGit` to be used to not require hashes for git dependencies
+>  , allowBuiltinFetchGit ? false
+>  
+> +, fetchSubmodules ? false
+
+This is fixed and all hashes regenerated
