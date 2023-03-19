@@ -1,72 +1,45 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dash: 0.5.11.5 -> 0.5.12
-Date: Sun, 19 Mar 2023 10:54:30 +0000
-Message-ID: <222002.patch.22d7930c643d@nixpkgs.nixlore.dev>
-In-Reply-To: <222002@nixpkgs.nixlore.dev>
-References: <222002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babashka: 1.2.174 -> 1.3.176
+Date: Sun, 19 Mar 2023 11:03:59 +0000
+Message-ID: <221933.c1475210009@nixpkgs.nixlore.dev>
+In-Reply-To: <221933@nixpkgs.nixlore.dev>
+References: <221933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222002/commits/22d7930c643dad6979e1145feeab734cb4a3e9c8
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221933#issuecomment-1475210009
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/dash/default.nix | 28 ++++------------------------
- 1 file changed, 4 insertions(+), 24 deletions(-)
+> ```
+> λ nix-review pr 221933                                                                                                                                                master nixpkgs
+> $ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/221933/head:refs/nixpkgs-review/1
+> remote: Enumerating objects: 69, done.
+> remote: Counting objects: 100% (52/52), done.
+> remote: Compressing objects: 100% (31/31), done.
+> remote: Total 69 (delta 37), reused 21 (delta 21), pack-reused 17
+> Unpacking objects: 100% (69/69), 206.64 KiB | 1.41 MiB/s, done.
+> From https://github.com/NixOS/nixpkgs
+>    1283da924bc..f8ac00dd806  master     -> refs/nixpkgs-review/0
+> $ git worktree add /home/benny/.cache/nixpkgs-review/pr-221933-2/nixpkgs f8ac00dd8060bb3d5b83c28e712f091116f15162
+> Preparing worktree (detached HEAD f8ac00dd806)
+> Updating files: 100% (34041/34041), done.
+> HEAD is now at f8ac00dd806 Merge pull request #217634 from tehmatt/tehmatt-gdbgui
+> $ git merge --no-commit --no-ff 3756776f1d167451343da095025df0d167721be6
+> Automatic merge went well; stopped before committing as requested
+> $ nix --experimental-features nix-command build --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed -f /home/benny/.cache/nixpkgs-review/pr-221933-2/build.nix
+> 
+> Link to currently reviewing PR:
+> https://github.com/NixOS/nixpkgs/pull/221933
+> 
+> 3 packages built:
+> babashka bbin neil
+> 
+> error: build log of '/nix/store/hd95k2ifyqk5fcp85vkwls1nff5nwvqa-babashka-1.3.176.drv!*' is not available
+> error: build log of '/nix/store/fprcwr6fnxrj98p0iv9lzlxx93d0ny8x-babashka-1.3.176' is not available
+> ````
+> 
+> I'm able to run babashka, bbin and neil and they seem to work fine. So the error doesn't appear to be an issue.
 
-diff --git a/pkgs/shells/dash/default.nix b/pkgs/shells/dash/default.nix
-index e6113c0d7696..ff4656f6650f 100644
---- a/pkgs/shells/dash/default.nix
-+++ b/pkgs/shells/dash/default.nix
-@@ -1,10 +1,8 @@
- { lib
- , stdenv
- , buildPackages
--, autoreconfHook
- , pkg-config
- , fetchurl
--, fetchpatch
- , libedit
- , runCommand
- , dash
-@@ -12,34 +10,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dash";
--  version = "0.5.11.5";
-+  version = "0.5.12";
- 
-   src = fetchurl {
-     url = "http://gondor.apana.org.au/~herbert/dash/files/${pname}-${version}.tar.gz";
--    sha256 = "sha256-23eBEIkfeTeYXym/I0EP4cXWaVAnYPWE5U4OeynhI70=";
-+    sha256 = "sha256-akdKxG6LCzKRbExg32lMggWNMpfYs4W3RQgDDKSo8oo=";
-   };
- 
--  hardeningDisable = [ "format" ];
--
--  patches = [
--    (fetchpatch {
--      # Dash executes code when noexec ("-n") is specified
--      # https://www.openwall.com/lists/oss-security/2020/11/11/3
--      url = "https://git.kernel.org/pub/scm/utils/dash/dash.git/patch/?id=29d6f2148f10213de4e904d515e792d2cf8c968e";
--      sha256 = "0aadb7aaaan6jxmi6icv4p5gqx7k510yszaqsa29b5giyxz5l9i1";
--    })
--
--    # aarch64-darwin fix from upstream; remove on next release
--    (fetchpatch {
--      url = "https://git.kernel.org/pub/scm/utils/dash/dash.git/patch/?id=6f6d1f2da03468c0e131fdcbdcfa9771ffca2614";
--      sha256 = "16iz2ylkyhpxqq411ns8pjk8rizh6afhavvsf052wvzsnmmlvfbw";
--    })
--  ];
--
-   strictDeps = true;
--  # configure.ac patched; remove on next release
--  nativeBuildInputs = [ autoreconfHook ]
--    ++ lib.optionals stdenv.hostPlatform.isStatic [ pkg-config ];
-+
-+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isStatic [ pkg-config ];
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-   buildInputs = [ libedit ];
+This build log error is common for packages build with @r-ryantm bot and when nix-community is enabled.
