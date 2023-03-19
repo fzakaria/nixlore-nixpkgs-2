@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.transaction: 3.0.1 -> 3.1.0
-Date: Sun, 19 Mar 2023 10:43:57 +0000
-Message-ID: <221901.r1347422320@nixpkgs.nixlore.dev>
-In-Reply-To: <221901@nixpkgs.nixlore.dev>
-References: <221901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woeusb-ng: 0.2.10 -> 0.2.12
+Date: Sun, 19 Mar 2023 10:46:47 +0000
+Message-ID: <221914.c1475203275@nixpkgs.nixlore.dev>
+In-Reply-To: <221914@nixpkgs.nixlore.dev>
+References: <221914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221901#pullrequestreview-1347422320
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221914#issuecomment-1475203275
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 221914` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  1 package built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- woeusb-ng
