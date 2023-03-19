@@ -1,15 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manual: apply options preprocessing to full manual
-Date: Sun, 19 Mar 2023 12:02:04 +0000
-Message-ID: <221022.merged.1679227324@nixpkgs.nixlore.dev>
-In-Reply-To: <221022@nixpkgs.nixlore.dev>
-References: <221022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openra: 20190314 -> 20230225
+Date: Sun, 19 Mar 2023 13:18:55 +0000
+Message-ID: <220888.c1475253579@nixpkgs.nixlore.dev>
+In-Reply-To: <220888@nixpkgs.nixlore.dev>
+References: <220888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221022
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220888#issuecomment-1475253579
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3dc0323baed79a478a91e71e42932737a46b042b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1966
