@@ -1,52 +1,31 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] sniproxy: 0.6.0 -> 0.6.1
-Date: Sun, 19 Mar 2023 23:05:54 +0000
-Message-ID: <222103.patch.8e08e348aae6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] sniproxy: add raitobezarius as maintainer
+Date: Sun, 19 Mar 2023 23:05:55 +0000
+Message-ID: <222103.patch.bab87b45674c@nixpkgs.nixlore.dev>
 In-Reply-To: <222103@nixpkgs.nixlore.dev>
 References: <222103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222103/commits/8e08e348aae65b19ebf201a3a0269f374ae24691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222103/commits/bab87b45674c11e4094f4b1490bc16326f00bf35
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/networking/sniproxy/default.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ pkgs/applications/networking/sniproxy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/sniproxy/default.nix b/pkgs/applications/networking/sniproxy/default.nix
-index 7c8e3dfd93dc..afcdddd3200d 100644
+index afcdddd3200d..c93ca42db258 100644
 --- a/pkgs/applications/networking/sniproxy/default.nix
 +++ b/pkgs/applications/networking/sniproxy/default.nix
-@@ -1,26 +1,16 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, gettext, libev, pcre, pkg-config, udns }:
-+{ lib, stdenv, fetchFromGitHub, autoreconfHook, gettext, libev, pcre, pkg-config, udns }:
- 
- stdenv.mkDerivation rec {
-   pname = "sniproxy";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "dlundquist";
-     repo = "sniproxy";
-     rev = version;
--    sha256 = "0isgl2lyq8vz5kkxpgyh1sgjlb6sqqybakr64w2mfh29k5ls8xzm";
-+    sha256 = "sha256-htM9CrzaGnn1dnsWQ+0V6N65Og7rsFob3BlSc4UGfFU=";
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+     inherit (src.meta) homepage;
+     description = "Transparent TLS and HTTP layer 4 proxy with SNI support";
+     license = licenses.bsd2;
+-    maintainers = [ maintainers.womfoo ];
++    maintainers = with maintainers; [ womfoo raitobezarius ];
+     platforms = platforms.linux;
    };
- 
--  patches = [
--    # Pull upstream fix for -fno-common toolchain support:
--    #   https://github.com/dlundquist/sniproxy/pull/349
--    (fetchpatch {
--      name = "fno-common.patch";
--      url = "https://github.com/dlundquist/sniproxy/commit/711dd14affd5d0d918cd5fd245328450e60c7111.patch";
--      sha256 = "1vlszib2gzxnkl9zbbrf2jz632j1nhs4aanpw7qqnx826zmli0a6";
--    })
--  ];
--
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
-   buildInputs = [ gettext libev pcre udns ];
  
