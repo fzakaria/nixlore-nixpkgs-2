@@ -1,13 +1,13 @@
-From: "woojiq" <woojiq@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] keyd: add keyd service and test
-Date: Sun, 19 Mar 2023 13:10:44 +0000
-Message-ID: <221321.rc1141357703@nixpkgs.nixlore.dev>
+Date: Sun, 19 Mar 2023 13:15:48 +0000
+Message-ID: <221321.rc1141358803@nixpkgs.nixlore.dev>
 In-Reply-To: <221321.rc1141150571@nixpkgs.nixlore.dev>
 References: <221321@nixpkgs.nixlore.dev> <221321.rc1141150571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221321#discussion_r1141357703
-X-GitHub-Login: woojiq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221321#discussion_r1141358803
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        # Hardening
 > +        CapabilityBoundingSet = "";
 
-> keyd attempts to solve this problem by providing a flexible **_system wide_** daemon which remaps keys using kernel level input primitives (evdev, input).
-
-Afaik, system-wide services can only run as root. Did you mean that?
+system-wide services can be run as any user you want. maybe have a look at [kanata](https://github.com/NixOS/nixpkgs/blob/b573a7f69484a7d213680abb70b4f95bdc28eee5/nixos/modules/services/hardware/kanata.nix#L88), it manages input remapping with almost no privileges apart from accessing the input devices.
