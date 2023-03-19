@@ -1,40 +1,35 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] perlPackages.CryptOpenSSLRandom: unbreak on aarch64-darwin
-Date: Sun, 19 Mar 2023 12:50:45 +0000
-Message-ID: <222011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] perlPackages.CryptOpenSSLRandom: unbreak on aarch64-darwin
+Date: Sun, 19 Mar 2023 12:50:46 +0000
+Message-ID: <222011.patch.2c83e565c1a8@nixpkgs.nixlore.dev>
+In-Reply-To: <222011@nixpkgs.nixlore.dev>
+References: <222011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222011/commits/2c83e565c1a88d5dcdb67e6a39adfbb9f3ea3206
 X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Unbreak on aarch64-darwin, as specified abort does not happen anymore. Tested using imapsync.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222011
-base-commit: fe1eb66af741803327b22112626bf075baa5bf2c
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index a8afc883fcae..fb0dff4534c9 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -5217,11 +5217,11 @@ let
+     };
+     env.NIX_CFLAGS_COMPILE = "-I${pkgs.openssl.dev}/include";
+     NIX_CFLAGS_LINK = "-L${lib.getLib pkgs.openssl}/lib -lcrypto";
++    OPENSSL_PREFIX = pkgs.openssl;
+     buildInputs = [ CryptOpenSSLGuess ];
+     meta = {
+       description = "OpenSSL/LibreSSL pseudo-random number generator access";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      broken = stdenv.isDarwin && stdenv.isAarch64; # errors with: 74366 Abort trap: 6
+     };
+   };
+ 
