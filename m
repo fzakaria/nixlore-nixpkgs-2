@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx: first-class PROXY protocol support
-Date: Sun, 19 Mar 2023 21:01:49 +0000
-Message-ID: <213510.rc1141468030@nixpkgs.nixlore.dev>
+Date: Sun, 19 Mar 2023 21:08:05 +0000
+Message-ID: <213510.rc1141468833@nixpkgs.nixlore.dev>
 In-Reply-To: <213510.rc1141454668@nixpkgs.nixlore.dev>
 References: <213510@nixpkgs.nixlore.dev> <213510.rc1141454668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213510#discussion_r1141468030
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213510#discussion_r1141468833
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > 
 > +- `services.nginx` gained a `defaultListen` option at server-level with support for PROXY protocol listeners, also `proxyProtocol` is now exposed in `services.nginx.virtualHosts.<name>.listen` option. It is now possible to run PROXY listeners and non-PROXY listeners at a server-level, see [#213510](https://github.com/NixOS/nixpkgs/pull/213510/) for more details.
 
-I am not sure but it would be nice if people while reading the changelog don't need to trace this PR and filter what is relevant. :)
+Got it
