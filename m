@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] archi: fix gtk errors
-Date: Sun, 19 Mar 2023 20:30:41 +0000
-Message-ID: <220080.merged.1679257841@nixpkgs.nixlore.dev>
-In-Reply-To: <220080@nixpkgs.nixlore.dev>
-References: <220080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qtile: add more options to NixOS module and expose unwrapped package
+Date: Sun, 19 Mar 2023 20:46:43 +0000
+Message-ID: <220450.c1475392262@nixpkgs.nixlore.dev>
+In-Reply-To: <220450@nixpkgs.nixlore.dev>
+References: <220450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220080
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220450#issuecomment-1475392262
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40035456cf8842e54823336771484a4ed2dd48a9.
+Everything builds correctly again now. How do you feel about merging this? :)
