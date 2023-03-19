@@ -1,49 +1,80 @@
-From: "patryk4815" <patryk4815@users.noreply.github.com>
+From: "Patryk Sondej" <patryk.sondej@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pwndbg: 2022.12.19 -> 2023.07.17
-Date: Sun, 19 Mar 2023 17:10:29 +0000
-Message-ID: <222046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pwndbg: 2022.12.19 -> 2023.07.17
+Date: Sun, 19 Mar 2023 17:10:30 +0000
+Message-ID: <222046.patch.2af84e4c17fe@nixpkgs.nixlore.dev>
+In-Reply-To: <222046@nixpkgs.nixlore.dev>
+References: <222046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222046/commits/2af84e4c17fedaf8592c2810fb5000630c7d7f31
 X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump to "2023.07.17" and update dependencies.
-And fix error with (setting LC_CTYPE fix this error):
-```
-  File "/nix/store/jpadwyb4ds4705jm4pzx5snsggl722as-pwndbg-2023.03.19/share/pwndbg/pwndbg/gdblib/config.py", line 46, in __init__
-    self.value = param.value
-UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-1: ordinal not in range(128)
-```
-Can be tested :)
-```
-nix run github:patryk4815/nixpkgs/pwndbg_2023.03.19#pwndbg
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] ~~aarch64-darwin~~
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222046
-base-commit: fa9859507ba72b72f157b42da4ef0cc89a082074
+ .../development/tools/misc/pwndbg/default.nix | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/pwndbg/default.nix b/pkgs/development/tools/misc/pwndbg/default.nix
+index d80fa230c8a4..ebeed64add1f 100644
+--- a/pkgs/development/tools/misc/pwndbg/default.nix
++++ b/pkgs/development/tools/misc/pwndbg/default.nix
+@@ -7,9 +7,8 @@
+ }:
+ 
+ let
+-  pythonPath = with python3.pkgs; makePythonPath [
++  venv = python3.withPackages (p: with p; [
+     capstone
+-    future
+     psutil
+     pwntools
+     pycparser
+@@ -17,7 +16,11 @@ let
+     pygments
+     unicorn
+     rpyc
+-  ];
++    tabulate
++    requests
++    types-requests
++    typing-extensions
++  ]);
+   binPath = lib.makeBinPath ([
+     python3.pkgs.pwntools   # ref: https://github.com/pwndbg/pwndbg/blob/2022.12.19/pwndbg/wrappers/checksec.py#L8
+   ] ++ lib.optionals stdenv.isLinux [
+@@ -27,14 +30,14 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "pwndbg";
+-  version = "2022.12.19";
++  version = "2023.07.17";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "pwndbg";
+     repo = "pwndbg";
+     rev = version;
+-    sha256 = "sha256-pyY2bMasd6GaJZZjLF48SvkKUBw3XfVa0g3Q0LiEi4k=";
++    sha256 = "sha256-HElzkHv94tEVq1mUeNo75Ja7yMaup2CIh96nWivkkjg=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -44,10 +47,15 @@ in stdenv.mkDerivation rec {
+     mkdir -p $out/share/pwndbg
+     cp -r *.py pwndbg gdb-pt-dump $out/share/pwndbg
+     chmod +x $out/share/pwndbg/gdbinit.py
++    ln -s ${venv} $out/share/pwndbg/.venv
++
++    # TODO: remove after capstone>=5 in nixpkgs
++    sed -i 's@CS_ARCH_RISCV@99999@g' $out/share/pwndbg/pwndbg/disasm/__init__.py
++
+     makeWrapper ${gdb}/bin/gdb $out/bin/pwndbg \
+       --add-flags "-q -x $out/share/pwndbg/gdbinit.py" \
+       --prefix PATH : ${binPath} \
+-      --set NIX_PYTHONPATH ${pythonPath}
++      --set-default LC_CTYPE "C.UTF-8"
+   '';
+ 
+   meta = with lib; {
