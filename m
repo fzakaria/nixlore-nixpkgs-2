@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/atop: Remove upgraded logfiles if not replaced
-Date: Mon, 13 Mar 2023 20:21:13 +0000
-Message-ID: <213301.c1466902703@nixpkgs.nixlore.dev>
-In-Reply-To: <213301@nixpkgs.nixlore.dev>
-References: <213301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: first-class PROXY protocol support
+Date: Sun, 19 Mar 2023 18:28:41 +0000
+Message-ID: <213510.c1475354513@nixpkgs.nixlore.dev>
+In-Reply-To: <213510@nixpkgs.nixlore.dev>
+References: <213510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213301#issuecomment-1466902703
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213510#issuecomment-1475354513
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I absolutely don't care about the module, but apparently nobody cares to object to this change and it does look reasonable, so let it be.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1968
