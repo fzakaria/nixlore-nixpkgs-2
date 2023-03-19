@@ -1,50 +1,40 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.httpx-socks: relax httpcore dependency, remove unused inputs
-Date: Sun, 19 Mar 2023 21:31:33 +0000
-Message-ID: <222088.patch.60d7c072ab5a@nixpkgs.nixlore.dev>
-In-Reply-To: <222088@nixpkgs.nixlore.dev>
-References: <222088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3status-rust: set 'meta.mainProgram'
+Date: Sun, 19 Mar 2023 21:37:18 +0000
+Message-ID: <222089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222088/commits/60d7c072ab5ac38643315d4b13119ce437661dd6
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222089
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/httpx-socks/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/httpx-socks/default.nix b/pkgs/development/python-modules/httpx-socks/default.nix
-index 3ac4635ab71f..32d0f0081f44 100644
---- a/pkgs/development/python-modules/httpx-socks/default.nix
-+++ b/pkgs/development/python-modules/httpx-socks/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , async-timeout
- , buildPythonPackage
--, curio
- , fetchFromGitHub
- , flask
- , httpcore
-@@ -12,7 +11,6 @@
- , pytestCheckHook
- , python-socks
- , pythonOlder
--, sniffio
- , starlette
- , trio
- , yarl
-@@ -32,6 +30,11 @@ buildPythonPackage rec {
-     hash = "sha256-HwLJ2pScgiNmM/l14aKp47MMuGW1qSaIq7ujpCSRtqA=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "'httpcore>=0.14.0,<0.17.0'," "'httpcore>=0.14.0,<0.18.0',"
-+  '';
-+
-   propagatedBuildInputs = [
-     httpx
-     httpcore
+`lib.getExe`, `nix run ...`, etc...
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222089
+base-commit: 96f6f7c7fc7da4d3effb7f059a441634f42bea12
