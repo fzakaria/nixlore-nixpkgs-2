@@ -1,40 +1,98 @@
-From: "jupblb" <jupblb@users.noreply.github.com>
+From: "jupblb" <jupblb@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pandoc: init at 2.4
-Date: Sun, 19 Mar 2023 17:37:25 +0000
-Message-ID: <222053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pandoc: init at 2.4 (#1)
+Date: Sun, 19 Mar 2023 17:37:26 +0000
+Message-ID: <222053.patch.efaace431d3d@nixpkgs.nixlore.dev>
+In-Reply-To: <222053@nixpkgs.nixlore.dev>
+References: <222053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222053/commits/efaace431d3dc07eb0f1fd92e68aff588e2880d4
 X-GitHub-Login: jupblb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Packaged [pandoc](https://github.com/boisgera/pandoc).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Tyler Langlois <tylerjl@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222053
-base-commit: 2dc853845bbafaca2e367daf229339bb1aeb045d
+ maintainers/maintainer-list.nix               |  6 +++
+ .../python-modules/pandoc/default.nix         | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pandoc/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ea268847edf1..a0c02a3587cf 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12181,6 +12181,12 @@
+     githubId = 2469618;
+     name = "Junji Hashimoto";
+   };
++  jupblb = {
++    email = "nixpkgs@kielbowi.cz";
++    github = "jupblb";
++    githubId = 3370617;
++    name = "Michal Kielbowicz";
++  };
+   jurraca = {
+     email = "julienu@pm.me";
+     github = "jurraca";
+diff --git a/pkgs/development/python-modules/pandoc/default.nix b/pkgs/development/python-modules/pandoc/default.nix
+new file mode 100644
+index 000000000000..381d8944b6d0
+--- /dev/null
++++ b/pkgs/development/python-modules/pandoc/default.nix
+@@ -0,0 +1,40 @@
++{
++  buildPythonPackage,
++  fetchPypi,
++  lib,
++  plumbum,
++  ply,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "pandoc";
++  version = "2.4";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit version;
++    pname = "pandoc";
++    hash = "sha256-7NH4y7f0GAxrXbShenwadN9RmZX18Ybvgc5yqcvQ3Zo=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    plumbum
++    ply
++  ];
++
++  pythonImportsCheck = [ "pandoc" ];
++
++  meta = {
++    description = "Library Pandoc's data model for markdown documents";
++    homepage = "https://boisgera.github.io/pandoc/";
++    changelog = "https://github.com/boisgera/pandoc/blob/v${version}/mkdocs/changelog.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      jupblb
++      tylerjl
++    ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 319446954554..88e49ff83869 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10613,6 +10613,8 @@ self: super: with self; {
+ 
+   pandera = callPackage ../development/python-modules/pandera { };
+ 
++  pandoc = callPackage ../development/python-modules/pandoc { };
++
+   pandoc-attributes = callPackage ../development/python-modules/pandoc-attributes { };
+ 
+   pandoc-latex-environment = callPackage ../development/python-modules/pandoc-latex-environment { };
