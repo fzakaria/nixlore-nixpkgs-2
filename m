@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MikiVanousek" <MikiVanousek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cirrus-cli: 0.95.0 -> 0.96.0
-Date: Sun, 19 Mar 2023 10:04:23 +0000
-Message-ID: <221991.patch.cf625fa3e881@nixpkgs.nixlore.dev>
-In-Reply-To: <221991@nixpkgs.nixlore.dev>
-References: <221991@nixpkgs.nixlore.dev>
+Subject: Audacity fails: cannot write to `/run/user/1000`
+Date: Sun, 19 Mar 2023 10:04:51 +0000
+Message-ID: <221992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221991/commits/cf625fa3e8816492a25c42beec68f9da36ccf28b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221992
+X-GitHub-Login: MikiVanousek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/cirrus-cli/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Audacity fails to import audio
 
-diff --git a/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix b/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-index c1f08ce74d5b..13a877a6848a 100644
---- a/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-+++ b/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "cirrus-cli";
--  version = "0.95.0";
-+  version = "0.96.0";
- 
-   src = fetchFromGitHub {
-     owner = "cirruslabs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-s+mScSSVjzCZ+9lwFdcC/F5oCdT51JNxlqP7uKlx+Y8=";
-+    sha256 = "sha256-gX1c10oDGt3n+W6/s4k5JX7V6SuYL8lNRewAmJf8gqQ=";
-   };
- 
--  vendorHash = "sha256-TZOBIivaoaO7EWBqV2zuL3Em5o4MButq4+TxvePu+qY=";
-+  vendorHash = "sha256-Qirv06KhisEmQ+v9Z5jgkJFV4McnH+5r2xbU3wRc0DI=";
- 
-   ldflags = [
-     "-X github.com/cirruslabs/cirrus-cli/internal/version.Version=v${version}"
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install the newest version of audacity from `nixos-unstable` or `nixos-22.11`
+2. Try to import audio
+3. Get the following error message:
+
+![image](https://user-images.githubusercontent.com/33402194/226168116-0d7e562f-010b-4dc5-8127-3a0a70c65ecf.png)
+
+### Notify maintainers
+
+@lheckemann @veprbl @wegank
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.102, NixOS, 22.11 (Raccoon), 22.11.3196.cd34d6ed7ba`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(miki): `""`
+ - channels(root): `"nixos-22.11, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/221992
