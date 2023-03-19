@@ -1,58 +1,42 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] flexget: fix build
-Date: Sun, 19 Mar 2023 18:45:43 +0000
-Message-ID: <222066.patch.44adc0918b56@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] flexget: 3.5.31 -> 3.5.33
+Date: Sun, 19 Mar 2023 18:45:44 +0000
+Message-ID: <222066.patch.9fbe7ae457b9@nixpkgs.nixlore.dev>
 In-Reply-To: <222066@nixpkgs.nixlore.dev>
 References: <222066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222066/commits/44adc0918b5626da24acf7403b9f4d79c60e916f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222066/commits/9fbe7ae457b9a77749d1b609e23af68de1b84131
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #222029
 ---
- .../networking/flexget/default.nix            | 20 ++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/flexget/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index 2612aef79d1d..722cd4871c02 100644
+index 722cd4871c02..29badfb1ca42 100644
 --- a/pkgs/applications/networking/flexget/default.nix
 +++ b/pkgs/applications/networking/flexget/default.nix
-@@ -1,9 +1,23 @@
- { lib
--, python3Packages
-+, python3
- , fetchFromGitHub
- }:
- 
--python3Packages.buildPythonApplication rec {
-+let
-+  python = python3.override {
-+    packageOverrides = self: super: {
-+      sqlalchemy = super.sqlalchemy.overridePythonAttrs (old: rec {
-+        version = "1.4.47";
-+        src = self.fetchPypi {
-+          pname = "SQLAlchemy";
-+          inherit version;
-+          hash = "sha256-lfwC9/wfMZmqpHqKdXQ3E0z2GOnZlMhO/9U/Uww4WG8=";
-+        };
-+      });
-+    };
-+  };
-+in
-+python.pkgs.buildPythonApplication rec {
+@@ -19,15 +19,15 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
    pname = "flexget";
-   version = "3.5.31";
+-  version = "3.5.31";
++  version = "3.5.33";
    format = "pyproject";
-@@ -28,7 +42,7 @@ python3Packages.buildPythonApplication rec {
-   # ~400 failures
-   doCheck = false;
  
--  propagatedBuildInputs = with python3Packages; [
-+  propagatedBuildInputs = with python.pkgs; [
-     # See https://github.com/Flexget/Flexget/blob/master/requirements.txt
-     apscheduler
-     beautifulsoup4
+   # Fetch from GitHub in order to use `requirements.in`
+   src = fetchFromGitHub {
+-    owner = "flexget";
+-    repo = "flexget";
++    owner = "Flexget";
++    repo = "Flexget";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-v6N1isaTVPwV/LC/a2lzrboLI6V/4W586RE5esfR500=";
++    hash = "sha256-LzDXNl2IQ3+j9uP+nE6JS8E+pO0n9zwmA7wrMeKR6Ms=";
+   };
+ 
+   postPatch = ''
