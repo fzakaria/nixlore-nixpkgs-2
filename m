@@ -1,36 +1,40 @@
-From: "Ratchanan Srirattanamet" <peathot@hotmail.com>
+From: "developer-guy" <developer-guy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zoneminder: replace /bin/rm with Nix path
-Date: Sun, 19 Mar 2023 14:41:21 +0000
-Message-ID: <222025.patch.2a6fe23bacef@nixpkgs.nixlore.dev>
-In-Reply-To: <222025@nixpkgs.nixlore.dev>
-References: <222025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbom-scorecard: init as 0.0.6
+Date: Sun, 19 Mar 2023 14:43:23 +0000
+Message-ID: <222026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222025/commits/2a6fe23bacef46e08f2e8cb54aaa48168d96ee49
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222026
+X-GitHub-Login: developer-guy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes running zmaudit.pl, among others.
----
- pkgs/servers/zoneminder/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/servers/zoneminder/default.nix b/pkgs/servers/zoneminder/default.nix
-index 8b0715751294..503f7b04cd28 100644
---- a/pkgs/servers/zoneminder/default.nix
-+++ b/pkgs/servers/zoneminder/default.nix
-@@ -116,6 +116,12 @@ in stdenv.mkDerivation rec {
-         --replace "'ffmpeg " "'${ffmpeg}/bin/ffmpeg "
-     done
- 
-+    for f in scripts/ZoneMinder/lib/ZoneMinder/Event.pm \
-+             scripts/ZoneMinder/lib/ZoneMinder/Storage.pm ; do
-+      substituteInPlace $f \
-+        --replace '/bin/rm' "${coreutils}/bin/rm"
-+    done
-+
-     substituteInPlace web/includes/functions.php \
-       --replace "'date " "'${coreutils}/bin/date " \
-       --subst-var-by srcHash "`basename $out`"
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+PTAL @justinabrahms
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222026
+base-commit: 0bb48662812dd3855a8bbf1af565d0cebeebe28e
