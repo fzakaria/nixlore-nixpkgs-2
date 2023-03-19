@@ -1,42 +1,25 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flexget: 3.5.31 -> 3.5.33
-Date: Sun, 19 Mar 2023 18:45:44 +0000
-Message-ID: <222066.patch.9fbe7ae457b9@nixpkgs.nixlore.dev>
-In-Reply-To: <222066@nixpkgs.nixlore.dev>
-References: <222066@nixpkgs.nixlore.dev>
+Subject: Package request: chef-workstation
+Date: Sun, 19 Mar 2023 18:48:18 +0000
+Message-ID: <222067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222066/commits/9fbe7ae457b9a77749d1b609e23af68de1b84131
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222067
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/flexget/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index 722cd4871c02..29badfb1ca42 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -19,15 +19,15 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.5.31";
-+  version = "3.5.33";
-   format = "pyproject";
- 
-   # Fetch from GitHub in order to use `requirements.in`
-   src = fetchFromGitHub {
--    owner = "flexget";
--    repo = "flexget";
-+    owner = "Flexget";
-+    repo = "Flexget";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-v6N1isaTVPwV/LC/a2lzrboLI6V/4W586RE5esfR500=";
-+    hash = "sha256-LzDXNl2IQ3+j9uP+nE6JS8E+pO0n9zwmA7wrMeKR6Ms=";
-   };
- 
-   postPatch = ''
+Chef Workstation is Chef's modern developer tool kit that includes Chef Infra, InSpec and Habitat plus a host of resources, helpers and testing tools that make automating infrastructure, application and security testing easier than ever. With Chef Workstation DevOps automators can create, test and deliver codified artifacts all within their preferred developer environment.
+
+**Metadata**
+
+* homepage URL: https://www.chef.io/downloads/tools/workstation
+* source URL: https://github.com/chef/chef-workstation
+* license: apache 2.0
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/222067
