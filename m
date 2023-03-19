@@ -1,19 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woeusb-ng: 0.2.10 -> 0.2.12
-Date: Sun, 19 Mar 2023 10:46:47 +0000
-Message-ID: <221914.c1475203275@nixpkgs.nixlore.dev>
-In-Reply-To: <221914@nixpkgs.nixlore.dev>
-References: <221914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.python-songpal: 0.15.1 -> 0.15.2
+Date: Sun, 19 Mar 2023 10:48:34 +0000
+Message-ID: <221807.r1347424542@nixpkgs.nixlore.dev>
+In-Reply-To: <221807@nixpkgs.nixlore.dev>
+References: <221807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221914#issuecomment-1475203275
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221807#pullrequestreview-1347424542
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 221914` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- woeusb-ng
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
