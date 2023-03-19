@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gifski: 1.10.0 -> 1.10.3
-Date: Sun, 19 Mar 2023 02:57:35 +0000
-Message-ID: <221948.patch.12b437b5e374@nixpkgs.nixlore.dev>
-In-Reply-To: <221948@nixpkgs.nixlore.dev>
-References: <221948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] revive: 1.3.0 -> 1.3.1
+Date: Sun, 19 Mar 2023 02:59:35 +0000
+Message-ID: <221940.r1347348111@nixpkgs.nixlore.dev>
+In-Reply-To: <221940@nixpkgs.nixlore.dev>
+References: <221940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221948/commits/12b437b5e37478232da18af7c4004a401465571d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221940#pullrequestreview-1347348111
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/gifski/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/graphics/gifski/default.nix b/pkgs/tools/graphics/gifski/default.nix
-index 5723d40141de..4465c68ab3c1 100644
---- a/pkgs/tools/graphics/gifski/default.nix
-+++ b/pkgs/tools/graphics/gifski/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gifski";
--  version = "1.10.0";
-+  version = "1.10.3";
- 
-   src = fetchFromGitHub {
-     owner = "ImageOptim";
-     repo = "gifski";
-     rev = version;
--    sha256 = "sha256-JJSAU9z3JOlvfW6AW/P/KrjhOcD0ax8TmqgqM48rlAo=";
-+    sha256 = "sha256-P4t16rCKsL6FwDVXDC2XkgUGcAlWCPt1iXoBmhDZRzk=";
-   };
- 
--  cargoHash = "sha256-UV2iQFbeGvJs8kEowYRNv8DxEGwaIWL1/3A2oUCcauw=";
-+  cargoHash = "sha256-IAaaR4DWKnCd9IrqIR3v2dEv4IVEoBwBEJErqLRaVmA=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
- 
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
