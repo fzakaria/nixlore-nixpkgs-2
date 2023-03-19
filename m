@@ -1,19 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.hypothesis: run tests
-Date: Fri, 17 Mar 2023 20:07:29 +0000
-Message-ID: <181518.c1474355333@nixpkgs.nixlore.dev>
+Date: Sun, 19 Mar 2023 20:40:42 +0000
+Message-ID: <181518.c1475391005@nixpkgs.nixlore.dev>
 In-Reply-To: <181518@nixpkgs.nixlore.dev>
 References: <181518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181518#issuecomment-1474355333
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181518#issuecomment-1475391005
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To reduce the runtime closure of any package which uses hypothesis, avoid having to use a version that exports tests altogether
+Just click ignore whitespace changes https://github.com/NixOS/nixpkgs/pull/181518/files?w=1
 
-Sorry, I don't get how hypothesis affects the runtime closure of anything, if it is only ever in `nativeCheckInputs`.
+I've updated the description and commit message because basically at this point we just run tests in passthru.
 
-In fact with all the indentation changes and refordering I don't see the relevant change anywhere.
+There is no refactoring or reshuffling happening, except the sourceRoot change and the necessary changes to run tests and git is not trying hard enough to find the smallest possible change.
