@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FaustXVI" <FaustXVI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: support SSE-C for S3 primary storage
-Date: Sun, 19 Mar 2023 19:06:24 +0000
-Message-ID: <217515.merged.1679252784@nixpkgs.nixlore.dev>
-In-Reply-To: <217515@nixpkgs.nixlore.dev>
-References: <217515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] python310Packages.manim-voiceover 0.3.0
+Date: Sun, 19 Mar 2023 21:12:31 +0000
+Message-ID: <217532.rc1141469435@nixpkgs.nixlore.dev>
+In-Reply-To: <217532.rc1129326039@nixpkgs.nixlore.dev>
+References: <217532@nixpkgs.nixlore.dev> <217532.rc1129326039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217515
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217532#discussion_r1141469435
+X-GitHub-Login: FaustXVI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1641813e3bb360c83bba4a2ee9c7392e09ccabc3.
+> diff --git a/pkgs/development/python-modules/manim-voiceover/default.nix b/pkgs/development/python-modules/manim-voiceover/default.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +  propagatedBuildInputs = [
+> +    manim
+> +    mutagen
+> +    pydub
+> +    humanhash3
+> +    sox
+> +    python-dotenv
+> +    pip
+
+I put it back because it build but doesn't run properly.
