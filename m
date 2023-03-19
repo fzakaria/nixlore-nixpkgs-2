@@ -1,17 +1,15 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_rt_latest: linux_rt_5_10 -> linux_rt_5_15
-Date: Sun, 19 Mar 2023 22:45:13 +0000
-Message-ID: <222094.c1475423177@nixpkgs.nixlore.dev>
-In-Reply-To: <222094@nixpkgs.nixlore.dev>
-References: <222094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyvista: 0.38.4 -> 0.38.5
+Date: Sun, 19 Mar 2023 22:48:18 +0000
+Message-ID: <222070.merged.1679266098@nixpkgs.nixlore.dev>
+In-Reply-To: <222070@nixpkgs.nixlore.dev>
+References: <222070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222094#issuecomment-1475423177
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222070
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey!
-Could you perhaps also look at #198695 that I opened a while ago?
-Of course, the 5_15 commit is outdated now, but perhaps 6.0 could be latest and 5.15 the default?
+Merged into master as f64c078c9150496e6bcbbb59c9001a77e25d8221.
