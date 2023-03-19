@@ -1,23 +1,15 @@
-From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.lwd: init at 0.3
-Date: Sun, 19 Mar 2023 20:50:06 +0000
-Message-ID: <221929.c1475393006@nixpkgs.nixlore.dev>
-In-Reply-To: <221929@nixpkgs.nixlore.dev>
-References: <221929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml: re-establish alphabetical order at top-level
+Date: Sun, 19 Mar 2023 21:31:12 +0000
+Message-ID: <222055.c1475405188@nixpkgs.nixlore.dev>
+In-Reply-To: <222055@nixpkgs.nixlore.dev>
+References: <222055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221929#issuecomment-1475393006
-X-GitHub-Login: GabrielDougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222055#issuecomment-1475405188
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 221929` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- ocamlPackages.lwd
-- ocamlPackages.nottui
-- ocamlPackages.nottui-lwt
-- ocamlPackages.nottui-pretty
-- ocamlPackages.tyxml-lwd
+@vbgl Approve?
