@@ -1,39 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/75] python311Packages.pyinstrument: 4.5.0 -> 4.5.2
-Date: Sun, 19 Mar 2023 03:16:19 +0000
-Message-ID: <221951.patch.e017f76603d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/75] python311Packages.pytapo: 3.1.18 -> 3.2.14
+Date: Sun, 19 Mar 2023 03:16:20 +0000
+Message-ID: <221951.patch.f5ce600c72bc@nixpkgs.nixlore.dev>
 In-Reply-To: <221951@nixpkgs.nixlore.dev>
 References: <221951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221951/commits/e017f76603d17b0a79b980769f603a6d1c5c4bc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221951/commits/f5ce600c72bce976292b79e4ce3f577d7fd6c4d7
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/joerick/pyinstrument/compare/refs/tags/v4.5.0...v4.5.2
 ---
- pkgs/development/python-modules/pyinstrument/default.nix | 4 ++--
+ pkgs/development/python-modules/pytapo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyinstrument/default.nix b/pkgs/development/python-modules/pyinstrument/default.nix
-index 9dfe3b82cb55..52ab493deb78 100644
---- a/pkgs/development/python-modules/pyinstrument/default.nix
-+++ b/pkgs/development/python-modules/pyinstrument/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/python-modules/pytapo/default.nix b/pkgs/development/python-modules/pytapo/default.nix
+index 7d026e0625ba..f27757b4784e 100644
+--- a/pkgs/development/python-modules/pytapo/default.nix
++++ b/pkgs/development/python-modules/pytapo/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "pyinstrument";
--  version = "4.5.0";
-+  version = "4.5.2";
+   pname = "pytapo";
+-  version = "3.1.18";
++  version = "3.2.14";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "joerick";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-HvPapa3b9/Wc4ClaMOmCAIeHS7H4V9aCR9JCDol2ElE=";
-+    hash = "sha256-VL/JzgMxn5zABfmol+5oofR1RjyxTdzvUi6JnwsSFao=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-pYzp/iQHTXS+ovtWIwOoUfYg/h/46ZLNZyevK2vQHEA=";
++    hash = "sha256-V/D+eE6y1kCMZmp9rIcvS/wdcSyW3mYWEJqpCb74NtY=";
    };
  
-   # Module import recursion
+   propagatedBuildInputs = [
