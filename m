@@ -1,46 +1,46 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.chris-hayes.chatgpt-reborn: init at 3.10.2
-Date: Sun, 19 Mar 2023 09:26:36 +0000
-Message-ID: <221986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.chris-hayes.chatgpt-reborn: init at 3.10.2
+Date: Sun, 19 Mar 2023 09:26:37 +0000
+Message-ID: <221986.patch.89a0d57186bf@nixpkgs.nixlore.dev>
+In-Reply-To: <221986@nixpkgs.nixlore.dev>
+References: <221986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221986/commits/89a0d57186bf54dc693c6a9fa8f2d7e6fc9394ed
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is a follow-up of #221830.
-
-Basically the original extension has been discontinued yesterday and the PR has been submitted a couple of hours before the announcement.
-
-@Christopher-Hayes made a [fork](https://github.com/Christopher-Hayes/vscode-chatgpt-reborn/) and this PR submit the forked extension to Nix.
-
-Long life to this extension :)
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221986
-base-commit: 932595eac54eae461989932ca2386ac3d4e6531b
+ .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index cb2c36d59e2c..dfb3ad2b3ad6 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -694,6 +694,23 @@ let
+         };
+       };
+ 
++      chris-hayes.chatgpt-reborn = buildVscodeMarketplaceExtension {
++        meta = {
++          changelog = "https://marketplace.visualstudio.com/items/chris-hayes.chatgpt-reborn/changelog";
++          description = "A Visual Studio Code extension to support ChatGPT, GPT-3 and Codex conversations";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=chris-hayes.chatgpt-reborn";
++          homepage = "https://github.com/christopher-hayes/vscode-chatgpt-reborn";
++          license = lib.licenses.isc;
++          maintainers = [ lib.maintainers.drupol ];
++        };
++        mktplcRef = {
++          name = "chatgpt-reborn";
++          publisher = "chris-hayes";
++          version = "3.10.2";
++          sha256 = "sha256-rVfHJxJYgwaiWuckHGcTMIoaFSs3RH4vIrp1I/48pCI=";
++        };
++      };
++
+       cweijan.vscode-database-client2 = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "vscode-database-client2";
