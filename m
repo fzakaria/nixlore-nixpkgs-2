@@ -1,40 +1,40 @@
 From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] phoc: 0.25.0 -> 0.25.2
-Date: Sun, 19 Mar 2023 21:14:07 +0000
-Message-ID: <222086.patch.8b27f44690eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] phosh: 0.25.1 -> 0.25.2
+Date: Sun, 19 Mar 2023 21:14:08 +0000
+Message-ID: <222086.patch.04a9643bf90c@nixpkgs.nixlore.dev>
 In-Reply-To: <222086@nixpkgs.nixlore.dev>
 References: <222086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222086/commits/8b27f44690ebc240ef42adc1e20a4ea1572feb5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222086/commits/04a9643bf90ce5ee2463be2b2d136423888bdd77
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/phoc/default.nix | 4 ++--
+ pkgs/applications/window-managers/phosh/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
-index 3fedad7478c5..20bc2ee4d08e 100644
---- a/pkgs/applications/misc/phoc/default.nix
-+++ b/pkgs/applications/misc/phoc/default.nix
-@@ -52,7 +52,7 @@ let
-   });
- in stdenv.mkDerivation rec {
-   pname = "phoc";
--  version = "0.25.0";
+diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
+index a28c471332a2..acbaa36da992 100644
+--- a/pkgs/applications/window-managers/phosh/default.nix
++++ b/pkgs/applications/window-managers/phosh/default.nix
+@@ -36,7 +36,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "phosh";
+-  version = "0.25.1";
 +  version = "0.25.2";
  
    src = fetchFromGitLab {
      domain = "gitlab.gnome.org";
-@@ -60,7 +60,7 @@ in stdenv.mkDerivation rec {
-     owner = "Phosh";
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-1cbv4vzQ+RcRoT1pOT8Q0nxuZzKUlec38KCNMYaceeE=";
-+    sha256 = "sha256-Vf3WZg305s9dZv2/PIxmPNf7X3Hs5K6d3DrsL3e6MP8=";
-     fetchSubmodules = true;
+     fetchSubmodules = true; # including gvc and libcall-ui which are designated as subprojects
+-    sha256 = "sha256-ysAZdmkFEuqJDTPe246F2I4Qp+fjtomia42PS8BuMM8=";
++    sha256 = "sha256-A64lkILBYaZnAoh6Yxs+8v6AxqujFVPV2hH4wom3BkU=";
    };
  
+   nativeBuildInputs = [
