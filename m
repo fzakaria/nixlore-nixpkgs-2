@@ -1,28 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.types-redis: fix build and add pyopenssl
-Date: Sun, 19 Mar 2023 11:23:29 +0000
-Message-ID: <221974.c1475217152@nixpkgs.nixlore.dev>
-In-Reply-To: <221974@nixpkgs.nixlore.dev>
-References: <221974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.faraday-agent-parameters-types: disable failing test
+Date: Sun, 19 Mar 2023 11:23:38 +0000
+Message-ID: <221993.merged.1679225018@nixpkgs.nixlore.dev>
+In-Reply-To: <221993@nixpkgs.nixlore.dev>
+References: <221993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221974#issuecomment-1475217152
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221993
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-
-Result of `nixpkgs-review pr 221974` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-8 packages built:
-
-- python310Packages.types-pyopenssl
-- python310Packages.types-pyopenssl.dist
-- python310Packages.types-redis
-- python310Packages.types-redis.dist
-- python311Packages.types-pyopenssl
-- python311Packages.types-pyopenssl.dist
-- python311Packages.types-redis
-- python311Packages.types-redis.dist
+Merged into master as d7be57c51128603ee7be769d5113d03192de6eef.
