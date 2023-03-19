@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unciv: 4.5.8 -> 4.5.9
-Date: Sun, 19 Mar 2023 10:43:01 +0000
-Message-ID: <221967.merged.1679222581@nixpkgs.nixlore.dev>
-In-Reply-To: <221967@nixpkgs.nixlore.dev>
-References: <221967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.lightwave2: 0.8.19 -> 0.8.21
+Date: Sun, 19 Mar 2023 10:46:16 +0000
+Message-ID: <221984.merged.1679222776@nixpkgs.nixlore.dev>
+In-Reply-To: <221984@nixpkgs.nixlore.dev>
+References: <221984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221967
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221984
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c562ddfa81bb2c46167b5fb9a2584eb4465c66b1.
+Merged into master as 4432e6a91fc7a4876de67a305fbd6e26547a9bc0.
