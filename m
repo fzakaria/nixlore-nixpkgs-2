@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.lwd: init at 0.3
-Date: Sun, 19 Mar 2023 20:33:52 +0000
-Message-ID: <221929.rc1141464590@nixpkgs.nixlore.dev>
+Date: Sun, 19 Mar 2023 20:39:29 +0000
+Message-ID: <221929.rc1141465238@nixpkgs.nixlore.dev>
 In-Reply-To: <221929.rc1141330494@nixpkgs.nixlore.dev>
 References: <221929@nixpkgs.nixlore.dev> <221929.rc1141330494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221929#discussion_r1141464590
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221929#discussion_r1141465238
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ seq ];
 
-Please double check the spelling of that attribute.
+Oh yes, you are correct, I cannot spell. :sob:
