@@ -1,19 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timeline: fix build, migrate to wxPython_4_2
-Date: Sun, 19 Mar 2023 08:24:29 +0000
-Message-ID: <221908.c1475149243@nixpkgs.nixlore.dev>
-In-Reply-To: <221908@nixpkgs.nixlore.dev>
-References: <221908@nixpkgs.nixlore.dev>
+Subject: Re: phoronix-test-suite: the test did not produce a result
+Date: Sun, 19 Mar 2023 08:25:37 +0000
+Message-ID: <221910.c1475149480@nixpkgs.nixlore.dev>
+In-Reply-To: <221910@nixpkgs.nixlore.dev>
+References: <221910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221908#issuecomment-1475149243
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221910#issuecomment-1475149480
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess there are a lot of Python errors under `nixpkgs-review` that are not reproducible outside, for example, polluting the environment of `timeline`, which uses `python310Packages.humblewx`, with `python311Packages.humblewx`.
+> Would you rather download many dependencies, even if you don't need them or have to look up documentation to get specific tests working?
 
-https://user-images.githubusercontent.com/9713184/226162826-c3ca786a-0763-4731-95c6-1fb842467dde.png
-
-I think it works if you run a `nix-build` manually.
+It depends. (How big would a "full" closure be?) However, can't we "get around" this issue by adding all the deps we need to `phoronix-test-suite`, and then having an additional `phoronix-test-suite-minimal` for those who consider that bloat? (I'm a big fan of it-works-out-of-the-box.)
