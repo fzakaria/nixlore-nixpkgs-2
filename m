@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdbgui: 0.15.0.1 -> 0.15.1.0
-Date: Sun, 19 Mar 2023 10:25:19 +0000
-Message-ID: <217634.merged.1679221519@nixpkgs.nixlore.dev>
-In-Reply-To: <217634@nixpkgs.nixlore.dev>
-References: <217634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow overriding features
+Date: Sun, 19 Mar 2023 13:52:23 +0000
+Message-ID: <217667.c1475263325@nixpkgs.nixlore.dev>
+In-Reply-To: <217667@nixpkgs.nixlore.dev>
+References: <217667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217634
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217667#issuecomment-1475263325
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8ac00dd8060bb3d5b83c28e712f091116f15162.
+Is there any disadvantage in enabling them all by default?
