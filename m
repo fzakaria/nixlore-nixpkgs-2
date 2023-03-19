@@ -1,15 +1,25 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocaml: re-establish alphabetical order at top-level
-Date: Sun, 19 Mar 2023 21:44:06 +0000
-Message-ID: <222055.r1347584525@nixpkgs.nixlore.dev>
-In-Reply-To: <222055@nixpkgs.nixlore.dev>
-References: <222055@nixpkgs.nixlore.dev>
+Date: Sun, 19 Mar 2023 21:46:54 +0000
+Message-ID: <222055.rc1141476683@nixpkgs.nixlore.dev>
+In-Reply-To: <222055.rc1141475763@nixpkgs.nixlore.dev>
+References: <222055@nixpkgs.nixlore.dev> <222055.rc1141475763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222055#pullrequestreview-1347584525
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222055#discussion_r1141476683
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t like this kind of big change that mostly bring merge conflicts and pollute the history. But you may have good motivations.
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -102,24 +106,32 @@ let
+>  
+>      brr = callPackage ../development/ocaml-modules/brr { };
+>  
+> +    buildDunePackage = callPackage ../build-support/ocaml/dune.nix {}; # Libs
+> +
+> +    buildOasisPackage = callPackage ../build-support/ocaml/oasis.nix { }; # Libs
+> +
+
+Can I add it to end? People won't change it. Less scrolling for adding new packages.
