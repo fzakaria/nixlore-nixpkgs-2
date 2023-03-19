@@ -1,38 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Infinitive Witch" <infinitivewitch@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] komikku: add infinitivewitch as maintainer
-Date: Sun, 19 Mar 2023 00:15:00 +0000
-Message-ID: <221923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add infinitivewitch as maintainer
+Date: Sun, 19 Mar 2023 00:15:01 +0000
+Message-ID: <221923.patch.5a0088fd6012@nixpkgs.nixlore.dev>
+In-Reply-To: <221923@nixpkgs.nixlore.dev>
+References: <221923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221923/commits/5a0088fd601263ca40cd2b836bb8b9f26df4823c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/221923
-base-commit: 9718fe5cea5618a77ac52f1015e51a132e9afd72
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cdf361cb60d8..12d25316c254 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6527,6 +6527,16 @@
+       fingerprint = "6C2B 55D4 4E04 8266 6B7D  DA1A 422E 9EDA E015 7170";
+     }];
+   };
++  infinitivewitch = {
++    name = "Infinitive Witch";
++    email = "infinitivewitch@disroot.org";
++    matrix = "@infinitivewitch:fedora.im";
++    github = "infinitivewitch";
++    githubId = 128256833;
++    keys = [{
++      fingerprint = "CF3D F4AD C7BD 1FDB A88B  E4B3 CA2D 43DA 939D 94FB";
++    }];
++  };
+   ingenieroariel = {
+     email = "ariel@nunez.co";
+     github = "ingenieroariel";
