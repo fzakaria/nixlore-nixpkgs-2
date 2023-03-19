@@ -1,36 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atlassian-jira: 9.4.0 -> 9.6.0
-Date: Sun, 19 Mar 2023 18:43:09 +0000
-Message-ID: <222064.patch.a4b46044bacd@nixpkgs.nixlore.dev>
-In-Reply-To: <222064@nixpkgs.nixlore.dev>
-References: <222064@nixpkgs.nixlore.dev>
+Subject: Package request: ruby_3_2
+Date: Sun, 19 Mar 2023 18:45:36 +0000
+Message-ID: <222065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222064/commits/a4b46044bacdeb8eb43a0c3cd1146538dfae425d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222065
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/atlassian/jira.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/servers/atlassian/jira.nix b/pkgs/servers/atlassian/jira.nix
-index 1e7fb07131b0..ae15331db1f1 100644
---- a/pkgs/servers/atlassian/jira.nix
-+++ b/pkgs/servers/atlassian/jira.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "atlassian-jira";
--  version = "9.4.0";
-+  version = "9.6.0";
- 
-   src = fetchurl {
-     url = "https://product-downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-${version}.tar.gz";
--    sha256 = "sha256-PParjwX7/7kMd8nMn50Shpur8+f0TTEgeSn85B3BrsI=";
-+    sha256 = "sha256-J4AT8fmSFVR45wyxDKZ3QgDyc5yz5TiJbEGFbfJB/Zo=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Version 3.2.x of Ruby. 3.1 and 3.0 are packaged with names like this and 2.7 is the current default.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/222065
