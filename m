@@ -1,40 +1,69 @@
-From: "skykanin" <skykanin@users.noreply.github.com>
+From: "skykanin" <3789764+skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bqn386: init at unstable-2022-05-16
-Date: Sun, 19 Mar 2023 20:28:09 +0000
-Message-ID: <222075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bqn386: init at unstable-2022-05-16
+Date: Sun, 19 Mar 2023 20:28:10 +0000
+Message-ID: <222075.patch.04466e2987aa@nixpkgs.nixlore.dev>
+In-Reply-To: <222075@nixpkgs.nixlore.dev>
+References: <222075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222075/commits/04466e2987aa8b36df1796de09a0fe57e0a948a3
 X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add [BQN386](https://dzaima.github.io/BQN386) font to nixpkgs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222075
-base-commit: fedc9837343482896a0d9f76fc4f1b54cc4b3643
+ pkgs/data/fonts/bqn386/default.nix | 30 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/data/fonts/bqn386/default.nix
+
+diff --git a/pkgs/data/fonts/bqn386/default.nix b/pkgs/data/fonts/bqn386/default.nix
+new file mode 100644
+index 000000000000..b908e2e2381e
+--- /dev/null
++++ b/pkgs/data/fonts/bqn386/default.nix
+@@ -0,0 +1,30 @@
++{ lib, stdenvNoCC, fetchFromGitHub }:
++
++stdenvNoCC.mkDerivation {
++  pname = "bqn386";
++  version = "unstable-2022-05-16";
++
++  src = fetchFromGitHub {
++    owner = "dzaima";
++    repo = "BQN386";
++    rev = "81e18d1eb8cb6b66df9e311b3b63ec086d910d18";
++    hash = "sha256-f0MbrxdkEiOqod41U07BvdDFDbFCqJuGyDIcx2Y24D0=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 -t $out/share/fonts/truetype *.ttf
++    install -Dm644 -t $out/share/fonts/woff2 *.woff2
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "An APL and BQN font extending on APL386";
++    homepage = "https://dzaima.github.io/BQN386/";
++    license = licenses.unlicense;
++    maintainers = with maintainers; [ skykanin ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c33c8bba2220..b467515ae522 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27353,6 +27353,8 @@ with pkgs;
+ 
+   brise = callPackage ../data/misc/brise { };
+ 
++  bqn386 = callPackage ../data/fonts/bqn386 { };
++
+   cacert = callPackage ../data/misc/cacert { };
+ 
+   caladea = callPackage ../data/fonts/caladea { };
