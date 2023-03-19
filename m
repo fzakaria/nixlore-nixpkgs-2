@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grml-zsh-config: 0.19.4 -> 0.19.5
-Date: Fri, 17 Mar 2023 10:29:28 +0000
-Message-ID: <207395.merged.1679048968@nixpkgs.nixlore.dev>
-In-Reply-To: <207395@nixpkgs.nixlore.dev>
-References: <207395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] freeipa: init at 4.10.1
+Date: Sun, 19 Mar 2023 06:32:39 +0000
+Message-ID: <207115.c1475123960@nixpkgs.nixlore.dev>
+In-Reply-To: <207115@nixpkgs.nixlore.dev>
+References: <207115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207395
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115#issuecomment-1475123960
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ddb1461eec4269304e6e74331d8cb8fed98918b.
+Can we merge this?
