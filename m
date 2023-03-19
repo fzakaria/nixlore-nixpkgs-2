@@ -1,21 +1,15 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mudlet: 4.16.0 -> 4.17.0
-Date: Sun, 19 Mar 2023 22:33:18 +0000
-Message-ID: <222014.r1347593905@nixpkgs.nixlore.dev>
-In-Reply-To: <222014@nixpkgs.nixlore.dev>
-References: <222014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.lwd: init at 0.3
+Date: Sun, 19 Mar 2023 22:34:22 +0000
+Message-ID: <221929.merged.1679265262@nixpkgs.nixlore.dev>
+In-Reply-To: <221929@nixpkgs.nixlore.dev>
+References: <221929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222014#pullrequestreview-1347593905
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221929
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-binary runs and modules are loading.
-
-lgtm
-
-Reviewed-by: pstn <pstn@users.noreply.github.com>
+Merged into master as 2484b9e3b8576d8a944acb3eb00f31b332a2bee6.
