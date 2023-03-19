@@ -1,27 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.uring: init at 0.5
-Date: Sun, 19 Mar 2023 20:39:54 +0000
-Message-ID: <220865.rc1141465299@nixpkgs.nixlore.dev>
-In-Reply-To: <220865.rc1134589550@nixpkgs.nixlore.dev>
-References: <220865@nixpkgs.nixlore.dev> <220865.rc1134589550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrangel: add missing dependencies and fix DAB demodulator
+Date: Sun, 19 Mar 2023 21:39:24 +0000
+Message-ID: <220746.merged.1679261964@nixpkgs.nixlore.dev>
+In-Reply-To: <220746@nixpkgs.nixlore.dev>
+References: <220746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220865#discussion_r1141465299
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220746
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/uring/default.nix b/pkgs/development/ocaml-modules/uring/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +buildDunePackage {
-> +  inherit pname;
-> +  inherit (param) version;
-> +
-> +  minimalOCamlVersion = "4.12";
-> +  duneVersion = "3";
-> +
-> +  src = fetchFromGitHub {
-
-The change that I suggest is to download the released tarball instead of a snapshot of the git repository.
+Merged into master as 42abb58ab30f7e19a615952322bc4e7cb5aa1bdb.
