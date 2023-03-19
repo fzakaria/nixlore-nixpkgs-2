@@ -1,36 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux_testing_bcachefs: mark broken on aarch64
-Date: Sun, 19 Mar 2023 15:56:22 +0000
-Message-ID: <222035.patch.f02f7413dd07@nixpkgs.nixlore.dev>
-In-Reply-To: <222035@nixpkgs.nixlore.dev>
-References: <222035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdp-tools: 1.2.9 -> 1.3.1
+Date: Sun, 19 Mar 2023 16:03:24 +0000
+Message-ID: <222033.c1475304169@nixpkgs.nixlore.dev>
+In-Reply-To: <222033@nixpkgs.nixlore.dev>
+References: <222033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222035/commits/f02f7413dd0792f6deeb652bef3941d5ea40edda
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222033#issuecomment-1475304169
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-index 39cb461c87e9..b6f897b024e0 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , fetchpatch
- , kernel
- , commitDate ? "2023-02-01"
-@@ -16,6 +17,7 @@
- 
-   extraMeta = {
-     branch = "master";
-+    broken = stdenv.isAarch64;
-     maintainers = with lib.maintainers; [ davidak Madouura pedrohlc ];
-   };
- 
+I think it's generally preferred to fetch patches.  In this case probably `fetchpatch` on https://github.com/xdp-project/xdp-tools/commit/a7df567634af77381832a2212c5f5099b07734f3.patch
