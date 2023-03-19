@@ -1,19 +1,36 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-vet: 0.3.0 -> 0.5.1
+Subject: [PATCH 1/1] babashka: 1.2.174 -> 1.3.176
 Date: Sun, 19 Mar 2023 01:49:24 +0000
-Message-ID: <221926.rc1141232980@nixpkgs.nixlore.dev>
-In-Reply-To: <221926.rc1141231388@nixpkgs.nixlore.dev>
-References: <221926@nixpkgs.nixlore.dev> <221926.rc1141231388@nixpkgs.nixlore.dev>
+Message-ID: <221933.patch.3756776f1d16@nixpkgs.nixlore.dev>
+In-Reply-To: <221933@nixpkgs.nixlore.dev>
+References: <221933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221926#discussion_r1141232980
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221933/commits/3756776f1d167451343da095025df0d167721be6
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-vet/default.nix b/pkgs/development/tools/rust/cargo-vet/default.nix
-> @@ -11,7 +11,7 @@ rustPlatform.buildRustPackage rec {
->      sha256 = "sha256-m+2Rbaa7wtzdUyl8VzrGsxtZPhQMwlrx6okhc4zZNsI=";
+---
+ pkgs/development/interpreters/clojure/babashka.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-that was embarrassing... fixed it
+diff --git a/pkgs/development/interpreters/clojure/babashka.nix b/pkgs/development/interpreters/clojure/babashka.nix
+index 04c605f29236..e8ed1a25224f 100644
+--- a/pkgs/development/interpreters/clojure/babashka.nix
++++ b/pkgs/development/interpreters/clojure/babashka.nix
+@@ -7,11 +7,11 @@
+ 
+ buildGraalvmNativeImage rec {
+   pname = "babashka";
+-  version = "1.2.174";
++  version = "1.3.176";
+ 
+   src = fetchurl {
+     url = "https://github.com/babashka/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
+-    sha256 = "sha256-5ZvqbOU69ZZNIT5Mh7+Cg5s+gLhOnFMSIO4ZI9t6D/8=";
++    sha256 = "sha256-Kf7Yb7IrXiX5MGbpxvXSKqx3LEdHFV8+hgq43SAoe00=";
+   };
+ 
+   graalvmDrv = graalvmCEPackages.graalvm19-ce;
