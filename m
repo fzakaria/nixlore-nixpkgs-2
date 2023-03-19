@@ -1,27 +1,22 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx: first-class PROXY protocol support
-Date: Sun, 19 Mar 2023 20:49:13 +0000
-Message-ID: <213510.rc1141466395@nixpkgs.nixlore.dev>
-In-Reply-To: <213510.rc1141459176@nixpkgs.nixlore.dev>
-References: <213510@nixpkgs.nixlore.dev> <213510.rc1141459176@nixpkgs.nixlore.dev>
+Date: Sun, 19 Mar 2023 21:01:49 +0000
+Message-ID: <213510.rc1141468030@nixpkgs.nixlore.dev>
+In-Reply-To: <213510.rc1141454668@nixpkgs.nixlore.dev>
+References: <213510@nixpkgs.nixlore.dev> <213510.rc1141454668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213510#discussion_r1141466395
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213510#discussion_r1141468030
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -499,13 +519,31 @@ in
-> [...]
-> +      defaultListen = mkOption {
-> +        type = with types; listOf (submodule { options = {
-> +         addr = mkOption { type = str;  description = lib.mdDoc "IP address.";  };
-> +         port = mkOption { type = nullOr port;  description = lib.mdDoc "Port number."; default = null; };
-> +         ssl  = mkOption { type = nullOr bool; description = lib.mdDoc "Enable SSL."; default = null; };
-> +         proxyProtocol = mkOption { type = nullOr bool; description = lib.mdDoc "Enable PROXY protocol."; default = null; };
-> +         extraParameters = mkOption { type = nullOr (listOf str); description = lib.mdDoc "Extra parameters of this listen directive."; default = null; example = [ "backlog=1024" "deferred" ]; };
-> +        }; });
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -174,6 +174,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+> 
+>  - `services.mastodon` gained a tootctl wrapped named `mastodon-tootctl` similar to `nextcloud-occ` which can be executed from any user and switches to the configured mastodon user with sudo and sources the environment variables.
+> 
+> +- `services.nginx` gained a `defaultListen` option at server-level with support for PROXY protocol listeners, also `proxyProtocol` is now exposed in `services.nginx.virtualHosts.<name>.listen` option. It is now possible to run PROXY listeners and non-PROXY listeners at a server-level, see [#213510](https://github.com/NixOS/nixpkgs/pull/213510/) for more details.
 
-Addressed.
+I am not sure but it would be nice if people while reading the changelog don't need to trace this PR and filter what is relevant. :)
