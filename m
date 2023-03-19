@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naabu: 2.1.2 -> 2.1.3
-Date: Sun, 19 Mar 2023 01:23:58 +0000
-Message-ID: <221805.merged.1679189038@nixpkgs.nixlore.dev>
-In-Reply-To: <221805@nixpkgs.nixlore.dev>
-References: <221805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feroxbuster: 2.7.1 -> 2.9.1
+Date: Sun, 19 Mar 2023 01:24:32 +0000
+Message-ID: <221808.merged.1679189072@nixpkgs.nixlore.dev>
+In-Reply-To: <221808@nixpkgs.nixlore.dev>
+References: <221808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221808
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96428812cb84e2ec1fbdf7797f59cafe92b7424c.
+Merged into master as 09746c4e9e14d5b1cf4ec23bea047b2a7523248a.
