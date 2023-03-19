@@ -1,19 +1,15 @@
-From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_ocamlPackages.ezjsonm:_1.2.0_=E2=86=92_1.3.0?=
-Date: Sun, 19 Mar 2023 17:15:51 +0000
-Message-ID: <221612.r1347526379@nixpkgs.nixlore.dev>
-In-Reply-To: <221612@nixpkgs.nixlore.dev>
-References: <221612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woeusb-ng: 0.2.10 -> 0.2.12
+Date: Sun, 19 Mar 2023 17:26:48 +0000
+Message-ID: <221914.merged.1679246808@nixpkgs.nixlore.dev>
+In-Reply-To: <221914@nixpkgs.nixlore.dev>
+References: <221914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221612#pullrequestreview-1347526379
-X-GitHub-Login: GabrielDougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221914
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-
-Reviewed-by: GabrielDougherty <GabrielDougherty@users.noreply.github.com>
+Merged into master as 5dcdfd4b1cdeb8000c632e292db66808556a0567.
