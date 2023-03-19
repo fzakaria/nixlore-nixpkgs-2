@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cachix: 1.3.1 -> 1.3.3
-Date: Sun, 19 Mar 2023 09:49:20 +0000
-Message-ID: <221688.c1475182899@nixpkgs.nixlore.dev>
-In-Reply-To: <221688@nixpkgs.nixlore.dev>
-References: <221688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libslirp: add debug info
+Date: Sun, 19 Mar 2023 09:57:04 +0000
+Message-ID: <221672.merged.1679219824@nixpkgs.nixlore.dev>
+In-Reply-To: <221672@nixpkgs.nixlore.dev>
+References: <221672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221688#issuecomment-1475182899
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221672
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merging as there are critical fixed in this update, happy to clean up as a follow up.
+Merged into master as be2eb1eca736079b19ec9faa39f374574d8050c2.
