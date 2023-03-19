@@ -1,17 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Zaechus" <Zaechus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchvision: switch to backendStdenv.cc from cudatoolkit.cc
-Date: Sun, 19 Mar 2023 04:44:06 +0000
-Message-ID: <221950.r1347363266@nixpkgs.nixlore.dev>
-In-Reply-To: <221950@nixpkgs.nixlore.dev>
-References: <221950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iir1: fix package name
+Date: Sun, 19 Mar 2023 04:57:31 +0000
+Message-ID: <221942.rc1141257837@nixpkgs.nixlore.dev>
+In-Reply-To: <221942.rc1141252104@nixpkgs.nixlore.dev>
+References: <221942@nixpkgs.nixlore.dev> <221942.rc1141252104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221950#pullrequestreview-1347363266
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221942#discussion_r1141257837
+X-GitHub-Login: Zaechus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/iir1/default.nix b/pkgs/development/libraries/iir1/default.nix
+> @@ -5,12 +5,12 @@
+> [...]
+> -  pname = "irr1";
+> +  pname = "iir1";
+>    version = "1.9.4";
+>  
+>    src = fetchFromGitHub {
+>      owner = "berndporr";
+> -    repo = "iir1";
+> +    repo = pname;
 
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+fixed
