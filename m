@@ -1,17 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bugfix: python-babel tests fail when not UTC around Eastern Daylight time
-Date: Sun, 19 Mar 2023 17:40:38 +0000
-Message-ID: <222013.r1347540133@nixpkgs.nixlore.dev>
-In-Reply-To: <222013@nixpkgs.nixlore.dev>
-References: <222013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml: re-establish alphabetical order at top-level
+Date: Sun, 19 Mar 2023 17:48:01 +0000
+Message-ID: <222055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222013#pullrequestreview-1347540133
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222055
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we also want to add it at runtime if zoneinfo not always works?
+ocaml: re-established alphabetical order
 
-https://github.com/python-babel/babel/blob/master/setup.py#L64-L68
+* Considering `_` and `-` equal. And adding it to start (before `a`).
+
+* Added comment banner for letters. Because... uh.. humans get order wrong?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222055
+base-commit: 31254120db53fe07d9f1f05fa8ff41af8feaac03
