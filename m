@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: fix .well-known example for matrix-synapse
-Date: Sun, 19 Mar 2023 20:44:19 +0000
-Message-ID: <222042.merged.1679258659@nixpkgs.nixlore.dev>
-In-Reply-To: <222042@nixpkgs.nixlore.dev>
-References: <222042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdin-cli: 3.10.0 -> 3.10.1
+Date: Sun, 19 Mar 2023 20:49:20 +0000
+Message-ID: <222039.merged.1679258960@nixpkgs.nixlore.dev>
+In-Reply-To: <222039@nixpkgs.nixlore.dev>
+References: <222039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222042
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222039
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23c5acad6afdd0f0b56d2c003ec314d1ed4f8045.
+Merged into master as d3acd155ac5d05d01f5e1e5099023a3d83b4fe17.
