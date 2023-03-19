@@ -1,19 +1,28 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailscale: fix invalid version number
-Date: Sun, 19 Mar 2023 11:21:16 +0000
-Message-ID: <222004.c1475216530@nixpkgs.nixlore.dev>
-In-Reply-To: <222004@nixpkgs.nixlore.dev>
-References: <222004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.types-redis: fix build and add pyopenssl
+Date: Sun, 19 Mar 2023 11:23:29 +0000
+Message-ID: <221974.c1475217152@nixpkgs.nixlore.dev>
+In-Reply-To: <221974@nixpkgs.nixlore.dev>
+References: <221974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222004#issuecomment-1475216530
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221974#issuecomment-1475217152
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[kranzes@pongo ~/devel/nixpkgs]$ (tailscale-version) nix run .#tailscale -- --version
-1.38.1
-  go version: go1.20.2
-```
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 221974` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+8 packages built:
+
+- python310Packages.types-pyopenssl
+- python310Packages.types-pyopenssl.dist
+- python310Packages.types-redis
+- python310Packages.types-redis.dist
+- python311Packages.types-pyopenssl
+- python311Packages.types-pyopenssl.dist
+- python311Packages.types-redis
+- python311Packages.types-redis.dist
