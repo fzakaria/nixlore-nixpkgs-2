@@ -1,44 +1,77 @@
-From: "stephenmw" <stephenmw@users.noreply.github.com>
+From: "Stephen Weinberg" <stephenmweinberg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] transmission: 3.0.0 -> 4.0.2
-Date: Sun, 19 Mar 2023 17:30:13 +0000
-Message-ID: <222051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] transmission: 3.0.0 -> 4.0.2
+Date: Sun, 19 Mar 2023 17:30:14 +0000
+Message-ID: <222051.patch.0bcf375961f1@nixpkgs.nixlore.dev>
+In-Reply-To: <222051@nixpkgs.nixlore.dev>
+References: <222051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222051/commits/0bcf375961f1468f1064e1c95ec6e0e893e529fd
 X-GitHub-Login: stephenmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This removes unneeded patches and adds a build time dependency on python.
-
-###### Description of changes
-
-https://github.com/transmission/transmission/releases/tag/4.0.2
-
-The most important change I noticed is that local peer discovery (lpd) is now enabled by default. This isn't documented in the release notes.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222051
-base-commit: 5dcdfd4b1cdeb8000c632e292db66808556a0567
+ .../networking/p2p/transmission/default.nix      | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/transmission/default.nix b/pkgs/applications/networking/p2p/transmission/default.nix
+index 8f44d79f817d..312067cfdd2f 100644
+--- a/pkgs/applications/networking/p2p/transmission/default.nix
++++ b/pkgs/applications/networking/p2p/transmission/default.nix
+@@ -4,6 +4,7 @@
+ , fetchurl
+ , cmake
+ , pkg-config
++, python3
+ , openssl
+ , curl
+ , libevent
+@@ -33,7 +34,7 @@
+ }:
+ 
+ let
+-  version = "3.00";
++  version = "4.0.2";
+ 
+ in stdenv.mkDerivation {
+   pname = "transmission";
+@@ -43,18 +44,10 @@ in stdenv.mkDerivation {
+     owner = "transmission";
+     repo = "transmission";
+     rev = version;
+-    sha256 = "0ccg0km54f700x9p0jsnncnwvfnxfnxf7kcm7pcx1cj0vw78924z";
++    sha256 = "DaaJnnWEZOl6zLVxgg+U8C5ztv7Iq0wJ9yle0Gxwybc=";
+     fetchSubmodules = true;
+   };
+ 
+-  patches = [
+-    # fix build with openssl 3.0
+-    (fetchurl {
+-      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/net-p2p/transmission/files/transmission-3.00-openssl-3.patch";
+-      hash = "sha256-peVrkGck8AfbC9uYNfv1CIu1alIewpca7A6kRXjVlVs=";
+-    })
+-  ];
+-
+   outputs = [ "out" "apparmor" ];
+ 
+   cmakeFlags =
+@@ -73,6 +66,7 @@ in stdenv.mkDerivation {
+   nativeBuildInputs = [
+     pkg-config
+     cmake
++    python3
+   ]
+   ++ lib.optionals enableGTK3 [ wrapGAppsHook ]
+   ++ lib.optionals enableQt [ qt5.wrapQtAppsHook ]
+@@ -142,7 +136,7 @@ in stdenv.mkDerivation {
+     '';
+     homepage = "http://www.transmissionbt.com/";
+     license = lib.licenses.gpl2Plus; # parts are under MIT
+-    maintainers = with lib.maintainers; [ astsmtl vcunat wizeman ];
++    maintainers = with lib.maintainers; [ astsmtl stephenmw vcunat wizeman ];
+     platforms = lib.platforms.unix;
+   };
+ 
