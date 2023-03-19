@@ -1,28 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remote-exec: init at 1.13.2
-Date: Sun, 19 Mar 2023 04:12:18 +0000
-Message-ID: <221907.rc1141253118@nixpkgs.nixlore.dev>
-In-Reply-To: <221907.patch.6f92449add95@nixpkgs.nixlore.dev>
-References: <221907@nixpkgs.nixlore.dev> <221907.patch.6f92449add95@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovimUtils: only set packpath/rtp as needed
+Date: Sun, 19 Mar 2023 05:05:14 +0000
+Message-ID: <221852.c1475106190@nixpkgs.nixlore.dev>
+In-Reply-To: <221852@nixpkgs.nixlore.dev>
+References: <221852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221907#discussion_r1141253118
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221852#issuecomment-1475106190
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/remote-exec/default.nix b/pkgs/tools/misc/remote-exec/default.nix
-> @@ -0,0 +1,58 @@
-> +{ lib
-> +, fetchFromGitHub
-> +, buildPythonApplication
-> +# runtime
-> +, click
-> +, toml
-> +, pydantic
+> you are just annoyed to see a useless folder in packpath ?
 
-```suggestion
-, pydantic
-, toml
-```
+This.
+
+IIUC, your PR makes it optional. But I thought it shouldn't be added to the startupCommands at all if the directory is empty.
