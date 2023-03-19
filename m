@@ -1,41 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goa: 3.11.0 -> 3.11.2
-Date: Sun, 19 Mar 2023 10:14:04 +0000
-Message-ID: <221994.patch.ff7a2c8a0aab@nixpkgs.nixlore.dev>
-In-Reply-To: <221994@nixpkgs.nixlore.dev>
-References: <221994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.faraday-agent-parameters-types: disable failing test
+Date: Sun, 19 Mar 2023 10:16:42 +0000
+Message-ID: <221993.c1475191115@nixpkgs.nixlore.dev>
+In-Reply-To: <221993@nixpkgs.nixlore.dev>
+References: <221993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221994/commits/ff7a2c8a0aab1bfa0465c06a7e27ad18d07ff0ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221993#issuecomment-1475191115
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/goa/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 221993` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/goa/default.nix b/pkgs/development/tools/goa/default.nix
-index eac91732be11..10d9e275b3a3 100644
---- a/pkgs/development/tools/goa/default.nix
-+++ b/pkgs/development/tools/goa/default.nix
-@@ -5,15 +5,15 @@
- 
- buildGoModule rec {
-   pname = "goa";
--  version = "3.11.0";
-+  version = "3.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "goadesign";
-     repo = "goa";
-     rev = "v${version}";
--    sha256 = "sha256-KgCF44kpr8dAHzLgoRKXfd9warQUiFggGZ/Dy/49j1Q=";
-+    sha256 = "sha256-zKiGPXkVAeWj9RXuFWvlSz1SYO+uGNBM65+ypIPZpmc=";
-   };
--  vendorHash = "sha256-d76aeiSkW0sZeFylWIkCoquWzX78s2iaDeX3VE8cYfI=";
-+  vendorHash = "sha256-vND29xb5bG+MnBiOCP9PWC+VGqIwdUO0uVOcP5Wc4zA=";
- 
-   subPackages = [ "cmd/goa" ];
- 
+  3 packages built:
+
+- faraday-agent-dispatcher
+- python310Packages.faraday-agent-parameters-types
+- python311Packages.faraday-agent-parameters-types
