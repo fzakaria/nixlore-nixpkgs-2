@@ -1,40 +1,80 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.csv:_fix_for_OCaml_=E2=89=A5_5.0?=
-Date: Mon, 20 Mar 2023 06:51:01 +0000
-Message-ID: <222143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocaml-ng.ocamlPackages_4_01_0.csv: remove at 1.5
+Date: Mon, 20 Mar 2023 06:51:02 +0000
+Message-ID: <222143.patch.edf81049b1e8@nixpkgs.nixlore.dev>
+In-Reply-To: <222143@nixpkgs.nixlore.dev>
+References: <222143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222143/commits/edf81049b1e89ed31f17722429e77fcba87f31c3
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Remove legacy version and fix `csv` for OCaml ≥ 5.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222143
-base-commit: 8276a165b9fa3db1a7a4f29ee29b680e0799b9dc
+ pkgs/development/ocaml-modules/csv/1.5.nix | 38 ----------------------
+ pkgs/top-level/ocaml-packages.nix          |  5 +--
+ 2 files changed, 1 insertion(+), 42 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/csv/1.5.nix
+
+diff --git a/pkgs/development/ocaml-modules/csv/1.5.nix b/pkgs/development/ocaml-modules/csv/1.5.nix
+deleted file mode 100644
+index ef4ae4484d83..000000000000
+--- a/pkgs/development/ocaml-modules/csv/1.5.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{ lib, stdenv, fetchzip, ocaml, findlib, ocamlbuild }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "ocaml${ocaml.version}-csv";
+-  version = "1.5";
+-
+-  src = fetchzip {
+-    url = "https://github.com/Chris00/ocaml-csv/releases/download/${version}/csv-${version}.tar.gz";
+-    sha256 = "1ca7jgg58j24pccs5fshis726s06fdcjshnwza5kwxpjgdbvc63g";
+-  };
+-
+-  nativeBuildInputs = [ ocaml findlib ocamlbuild ];
+-
+-  strictDeps = true;
+-
+-  createFindlibDestdir = true;
+-
+-  configurePhase = "ocaml setup.ml -configure --prefix $out --enable-tests";
+-
+-  buildPhase = "ocaml setup.ml -build";
+-
+-  doCheck = true;
+-  checkPhase = "ocaml setup.ml -test";
+-
+-  installPhase = ''
+-    runHook preInstall
+-    ocaml setup.ml -install
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "A pure OCaml library to read and write CSV files";
+-    homepage = "https://github.com/Chris00/ocaml-csv";
+-    license = licenses.lgpl21;
+-    maintainers = [ maintainers.vbgl ];
+-    inherit (ocaml.meta) platforms;
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 28e3db6d64c9..32b96e2dbcc3 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -265,10 +265,7 @@ let
+ 
+     cstruct-unix = callPackage ../development/ocaml-modules/cstruct/unix.nix {};
+ 
+-    csv =
+-      if lib.versionAtLeast ocaml.version "4.2"
+-      then callPackage ../development/ocaml-modules/csv { }
+-      else callPackage ../development/ocaml-modules/csv/1.5.nix { };
++    csv = callPackage ../development/ocaml-modules/csv { };
+ 
+     csv-lwt = callPackage ../development/ocaml-modules/csv/lwt.nix { };
+ 
