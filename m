@@ -1,19 +1,18 @@
-From: "gshipunov" <gshipunov@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libsndfile: enable MP3 support, fix sndfile-play, 1.1.0 -> 1.2.0
-Date: Mon, 20 Mar 2023 17:34:00 +0000
-Message-ID: <221184.r1349092590@nixpkgs.nixlore.dev>
-In-Reply-To: <221184@nixpkgs.nixlore.dev>
-References: <221184@nixpkgs.nixlore.dev>
+Subject: Re: Tutanota: unexpected error
+Date: Mon, 20 Mar 2023 17:44:16 +0000
+Message-ID: <221379.c1476674219@nixpkgs.nixlore.dev>
+In-Reply-To: <221379@nixpkgs.nixlore.dev>
+References: <221379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221184#pullrequestreview-1349092590
-X-GitHub-Login: gshipunov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221379#issuecomment-1476674219
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @WolfangAukang Please see the response in tutanota repo [tutao/tutanota#5273 (comment)](https://github.com/tutao/tutanota/issues/5273#issuecomment-1475897347)
+> > this is a problem with nix package (of which there are plenty and we don't want to track them here)
 
-FWIW: I cherry picked on recent nixos-unstable and rebuild my system with it (branch is here: https://github.com/oxapentane/nixpkgs/tree/nixos-unstable). Everything seems to work.
-
-Reviewed-by: gshipunov <gshipunov@users.noreply.github.com>
+We've come full circle :). No specifics on why this issue is happening to you.
