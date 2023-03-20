@@ -1,19 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qtile: add more options to NixOS module and expose unwrapped package
-Date: Sun, 19 Mar 2023 21:08:17 +0000
-Message-ID: <220450.c1475398167@nixpkgs.nixlore.dev>
-In-Reply-To: <220450@nixpkgs.nixlore.dev>
-References: <220450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nim: 1.6.10 -> 1.6.12
+Date: Mon, 20 Mar 2023 07:58:51 +0000
+Message-ID: <220540.c1475771071@nixpkgs.nixlore.dev>
+In-Reply-To: <220540@nixpkgs.nixlore.dev>
+References: <220540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220450#issuecomment-1475398167
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220540#issuecomment-1475771071
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Everything builds correctly again now. How do you feel about merging this? :)
-
-It looks good to me, but I was hoping @kamilchm or at least someone else who uses qtile could weigh in (since I do not)
-
-@chvp, perhaps you may be interested in reviewing these changes? (Since you've done several bumps and changes to the qtile derivation before?)
+FYI this regressed on `*-darwin` as you could also see from ofBorg CI here.  On Hydra: https://hydra.nixos.org/eval/1792278?filter=nim.
