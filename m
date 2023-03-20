@@ -1,15 +1,15 @@
-From: "ostrolucky" <ostrolucky@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Many projects using `fetchFromGitHub` `src.rev` as a commit hash when it's now just the version
-Date: Tue, 07 Mar 2023 22:10:02 +0000
-Message-ID: <106543.c1458942098@nixpkgs.nixlore.dev>
-In-Reply-To: <106543@nixpkgs.nixlore.dev>
-References: <106543@nixpkgs.nixlore.dev>
+Subject: Re: Faulty hashes in openjdk8 prevent build of bazel
+Date: Mon, 20 Mar 2023 20:54:01 +0000
+Message-ID: <106381.c1476920619@nixpkgs.nixlore.dev>
+In-Reply-To: <106381@nixpkgs.nixlore.dev>
+References: <106381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106543#issuecomment-1458942098
-X-GitHub-Login: ostrolucky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106381#issuecomment-1476920619
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ouch, indeed you were right. Does it mean bug reported in this issue is no longer current?
+since 77169193008dd65ee2a450503a9f823e529cd7c8 openjdk uses fetchFromGitHub
