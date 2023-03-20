@@ -1,10 +1,12 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "Eric Wolf" <eric.wolf@vier.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-pgx: 0.6.1 -> 0.7.4, keep 0.6.1, add 0.7.1
-Date: Mon, 20 Mar 2023 11:16:22 +0000
-Message-ID: <222173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-pgx: 0.6.1 -> 0.7.4, keep 0.6.1, add 0.7.1
+Date: Mon, 20 Mar 2023 11:16:23 +0000
+Message-ID: <222173.patch.314dcd20f800@nixpkgs.nixlore.dev>
+In-Reply-To: <222173@nixpkgs.nixlore.dev>
+References: <222173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222173/commits/314dcd20f8003d642c8da7ef90c89540673d0114
 X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,26 +15,178 @@ Content-Transfer-Encoding: 8bit
 0.6.1 keeping until timescaledb_toolkit got upgraded to 1.15.0
 0.7.1 because timescaledb_toolkit 1.15.0 needs it
 0.7.4 because it is the most recent cargo-pgx version
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222173
-base-commit: 0a5c42df2a9bdee2814761565b15b54873340e27
+ .../tools/rust/cargo-pgx/0_6_1.nix            | 25 +++++++++++++++++++
+ .../tools/rust/cargo-pgx/0_7_1.nix            | 25 +++++++++++++++++++
+ .../tools/rust/cargo-pgx/0_7_4.nix            | 25 +++++++++++++++++++
+ .../tools/rust/cargo-pgx/default.nix          | 25 -------------------
+ .../postgresql/ext/timescaledb_toolkit.nix    |  3 ++-
+ pkgs/top-level/all-packages.nix               |  9 ++++++-
+ 6 files changed, 85 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/development/tools/rust/cargo-pgx/0_6_1.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-pgx/0_7_1.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-pgx/0_7_4.nix
+ delete mode 100644 pkgs/development/tools/rust/cargo-pgx/default.nix
+
+diff --git a/pkgs/development/tools/rust/cargo-pgx/0_6_1.nix b/pkgs/development/tools/rust/cargo-pgx/0_6_1.nix
+new file mode 100644
+index 000000000000..004b6ed27543
+--- /dev/null
++++ b/pkgs/development/tools/rust/cargo-pgx/0_6_1.nix
+@@ -0,0 +1,25 @@
++{ lib, stdenv, fetchCrate, rustPlatform, pkg-config, openssl, Security }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cargo-pgx";
++  version = "0.6.1";
++
++  src = fetchCrate {
++    inherit version pname;
++    sha256 = "sha256-O4eHVbJBudybsPab+zr2eXnfheREMqLAHAKm2GDbfrs=";
++  };
++
++  cargoSha256 = "sha256-MucGrA3qXgJOcT2LMNmoNOhQi8QA3LuqgZEHKycLCCo=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ]
++    ++ lib.optionals stdenv.isDarwin [ Security ];
++
++  meta = with lib; {
++    description = "Cargo subcommand for ‘pgx’ to make Postgres extension development easy";
++    homepage = "https://github.com/tcdi/pgx/tree/v${version}/cargo-pgx";
++    license = licenses.mit;
++    maintainers = with maintainers; [ typetetris ];
++  };
++}
+diff --git a/pkgs/development/tools/rust/cargo-pgx/0_7_1.nix b/pkgs/development/tools/rust/cargo-pgx/0_7_1.nix
+new file mode 100644
+index 000000000000..408244f638be
+--- /dev/null
++++ b/pkgs/development/tools/rust/cargo-pgx/0_7_1.nix
+@@ -0,0 +1,25 @@
++{ lib, stdenv, fetchCrate, rustPlatform, pkg-config, openssl, Security }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cargo-pgx";
++  version = "0.7.1";
++
++  src = fetchCrate {
++    inherit version pname;
++    sha256 = "sha256-t/gdlrBeP6KFkBFJiZUa8KKVJVYMf6753vQGKJdytss=";
++  };
++
++  cargoSha256 = "sha256-muce9wT4LAJmfNLWWEShARnpZgglXe/KrfxlitmGgXk=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ]
++    ++ lib.optionals stdenv.isDarwin [ Security ];
++
++  meta = with lib; {
++    description = "Cargo subcommand for ‘pgx’ to make Postgres extension development easy";
++    homepage = "https://github.com/tcdi/pgx/tree/v${version}/cargo-pgx";
++    license = licenses.mit;
++    maintainers = with maintainers; [ typetetris ];
++  };
++}
+diff --git a/pkgs/development/tools/rust/cargo-pgx/0_7_4.nix b/pkgs/development/tools/rust/cargo-pgx/0_7_4.nix
+new file mode 100644
+index 000000000000..e54a3c6a877e
+--- /dev/null
++++ b/pkgs/development/tools/rust/cargo-pgx/0_7_4.nix
+@@ -0,0 +1,25 @@
++{ lib, stdenv, fetchCrate, rustPlatform, pkg-config, openssl, Security }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cargo-pgx";
++  version = "0.7.4";
++
++  src = fetchCrate {
++    inherit version pname;
++    sha256 = "sha256-uyMWfxI+A8mws8oZFm2pmvr7hJgSNIb328SrVtIDGdA=";
++  };
++
++  cargoSha256 = "sha256-RgpL/hJdfrtLDANs5U53m5a6aEEAhZ9SFOIM7V8xABM=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ]
++    ++ lib.optionals stdenv.isDarwin [ Security ];
++
++  meta = with lib; {
++    description = "Cargo subcommand for ‘pgx’ to make Postgres extension development easy";
++    homepage = "https://github.com/tcdi/pgx/tree/v${version}/cargo-pgx";
++    license = licenses.mit;
++    maintainers = with maintainers; [ typetetris ];
++  };
++}
+diff --git a/pkgs/development/tools/rust/cargo-pgx/default.nix b/pkgs/development/tools/rust/cargo-pgx/default.nix
+deleted file mode 100644
+index 004b6ed27543..000000000000
+--- a/pkgs/development/tools/rust/cargo-pgx/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ lib, stdenv, fetchCrate, rustPlatform, pkg-config, openssl, Security }:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "cargo-pgx";
+-  version = "0.6.1";
+-
+-  src = fetchCrate {
+-    inherit version pname;
+-    sha256 = "sha256-O4eHVbJBudybsPab+zr2eXnfheREMqLAHAKm2GDbfrs=";
+-  };
+-
+-  cargoSha256 = "sha256-MucGrA3qXgJOcT2LMNmoNOhQi8QA3LuqgZEHKycLCCo=";
+-
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  buildInputs = [ openssl ]
+-    ++ lib.optionals stdenv.isDarwin [ Security ];
+-
+-  meta = with lib; {
+-    description = "Cargo subcommand for ‘pgx’ to make Postgres extension development easy";
+-    homepage = "https://github.com/tcdi/pgx/tree/v${version}/cargo-pgx";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ typetetris ];
+-  };
+-}
+diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix b/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
+index d672928cd3d6..13b29f4503b0 100644
+--- a/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
++++ b/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
+@@ -4,9 +4,10 @@
+ , postgresql
+ , stdenv
+ , nixosTests
++, cargo-pgx_0_6_1
+ }:
+ 
+-buildPgxExtension rec {
++(buildPgxExtension.override {cargo-pgx = cargo-pgx_0_6_1;})rec {
+   inherit postgresql;
+ 
+   pname = "timescaledb_toolkit";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4057e0ca1dd7..08054f833455 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16002,9 +16002,16 @@ with pkgs;
+   cargo-outdated = callPackage ../development/tools/rust/cargo-outdated {
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security SystemConfiguration;
+   };
+-  cargo-pgx = callPackage ../development/tools/rust/cargo-pgx {
++  cargo-pgx_0_6_1 = callPackage ../development/tools/rust/cargo-pgx/0_6_1.nix {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
++  cargo-pgx_0_7_1 = callPackage ../development/tools/rust/cargo-pgx/0_7_1.nix {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++  cargo-pgx_0_7_4 = callPackage ../development/tools/rust/cargo-pgx/0_7_4.nix {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++  cargo-pgx = cargo-pgx_0_7_4;
+   buildPgxExtension = callPackage ../development/tools/rust/cargo-pgx/buildPgxExtension.nix {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
