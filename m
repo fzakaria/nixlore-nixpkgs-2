@@ -1,33 +1,17 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.luasnip: rename to LuaSnip
-Date: Mon, 20 Mar 2023 05:29:04 +0000
-Message-ID: <221781.c1475646549@nixpkgs.nixlore.dev>
-In-Reply-To: <221781@nixpkgs.nixlore.dev>
-References: <221781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.libpciaccess: fix pci.ids lookups at runtime
+Date: Mon, 20 Mar 2023 05:48:07 +0000
+Message-ID: <221885.r1347823937@nixpkgs.nixlore.dev>
+In-Reply-To: <221885@nixpkgs.nixlore.dev>
+References: <221885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221781#issuecomment-1475646549
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221885#pullrequestreview-1347823937
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> before we figure out how to normalize attribute names in the update script.
+Approved.
 
-Looks like it's easy. We just need to change
-
-```py
-    @property
-    def normalized_name(self) -> str:
-        return self.name.replace(".", "-")
-```
-
-to
-
-```py
-    @property
-    def normalized_name(self) -> str:
-        return self.name.replace(".", "-").lower()
-```
-
-but we need to add many alias.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
