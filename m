@@ -1,40 +1,50 @@
-From: "LongerHV" <LongerHV@users.noreply.github.com>
+From: =?utf-8?q?Micha=C5=82_Mieszczak?= <michal@mieszczak.com.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitea-actions-runner: unstable-2023-02-08 -> unstable-2023-03-18
-Date: Mon, 20 Mar 2023 15:42:19 +0000
-Message-ID: <222217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitea-actions-runner: unstable-2023-02-08 -> unstable-2023-03-18
+Date: Mon, 20 Mar 2023 15:42:20 +0000
+Message-ID: <222217.patch.daf33aca55f0@nixpkgs.nixlore.dev>
+In-Reply-To: <222217@nixpkgs.nixlore.dev>
+References: <222217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222217/commits/daf33aca55f06d5f8cab69b904ad36b4916c0416
 X-GitHub-Login: LongerHV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updates gitea-actions-runner.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222217
-base-commit: f696be7e95edc4c13978a2f84a49fefc698800b5
+ .../gitea-actions-runner/default.nix               | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/gitea-actions-runner/default.nix b/pkgs/development/tools/continuous-integration/gitea-actions-runner/default.nix
+index cb5338e210b0..95be9bdaa482 100644
+--- a/pkgs/development/tools/continuous-integration/gitea-actions-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/gitea-actions-runner/default.nix
+@@ -2,17 +2,23 @@
+ 
+ buildGoModule rec {
+   pname = "gitea-actions-runner";
+-  version = "unstable-2023-02-08";
++  version = "unstable-2023-03-18";
+ 
+   src = fetchFromGitea {
+     domain = "gitea.com";
+     owner = "gitea";
+     repo = "act_runner";
+-    rev = "990cf93c7136669408eb1832cd05df3ad4dd81b3";
+-    sha256 = "1ysp7g199dzh1zpxxhki88pn96qghln7a5g8zfjip9173q1rgiyb";
++    rev = "9eb8b08a69e8b1c699c9c07a06c1ff8e5f6ad0fe";
++    sha256 = "sha256-B8vD+86X8cqZhPmDmEjHgSsq3TdJuCf9h3XgdXC7hQY=";
+   };
+ 
+-  vendorSha256 = "0a3q7rsk37dc6v3vnqaywkimaqvyjmkrwljhcjcnswsdfcgng62b";
++  vendorSha256 = "sha256-K/d/ip8icc+rjTmajsGxw5aij1VMW6wJJu4LCkKqaVQ=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X gitea.com/gitea/act_runner/cmd.version=${version}"
++  ];
+ 
+   meta = with lib; {
+     mainProgram = "act_runner";
