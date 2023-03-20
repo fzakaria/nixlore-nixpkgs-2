@@ -1,15 +1,17 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive: use version info from tlpdb instead of hardcoding
-Date: Sun, 19 Mar 2023 12:42:59 +0000
-Message-ID: <206763.c1475242702@nixpkgs.nixlore.dev>
-In-Reply-To: <206763@nixpkgs.nixlore.dev>
-References: <206763@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.scipy can't be build with other blasProvider than openBlas
+Date: Mon, 20 Mar 2023 17:52:53 +0000
+Message-ID: <206866.c1476685231@nixpkgs.nixlore.dev>
+In-Reply-To: <206866@nixpkgs.nixlore.dev>
+References: <206866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206763#issuecomment-1475242702
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206866#issuecomment-1476685231
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl this is now ready for review
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/developing-nix-only-python-packages/26342/6
