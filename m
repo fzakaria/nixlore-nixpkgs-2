@@ -1,21 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart: add update script
-Date: Mon, 20 Mar 2023 12:17:56 +0000
-Message-ID: <221694.rc1142028518@nixpkgs.nixlore.dev>
-In-Reply-To: <221694.patch.36abb0e53b98@nixpkgs.nixlore.dev>
-References: <221694@nixpkgs.nixlore.dev> <221694.patch.36abb0e53b98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/portunus: fix portunus not only listening on localhost
+Date: Mon, 20 Mar 2023 12:25:32 +0000
+Message-ID: <221684.c1476134628@nixpkgs.nixlore.dev>
+In-Reply-To: <221684@nixpkgs.nixlore.dev>
+References: <221684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221694#discussion_r1142028518
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221684#issuecomment-1476134628
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dart/default.nix b/pkgs/development/compilers/dart/default.nix
-> @@ -8,34 +8,7 @@
->  # than the latest, because flutter might want
->  # another version
->  , version ? "2.19.3"
+> Is there some reason you opened this in favor of #221678? (EDIT) Err, I meant #221685, I guess my PR hadn't come through yet.
 
-This should also be updated by the script. Otherwise, LGTM.
+The documentation update would be wrong now.
