@@ -1,70 +1,40 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cppcheck: enable strictDeps
-Date: Mon, 20 Mar 2023 17:26:54 +0000
-Message-ID: <222227.patch.d3eda58a2d91@nixpkgs.nixlore.dev>
-In-Reply-To: <222227@nixpkgs.nixlore.dev>
-References: <222227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gollum: 5.3.0 -> 5.3.1
+Date: Mon, 20 Mar 2023 17:29:33 +0000
+Message-ID: <222228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222227/commits/d3eda58a2d9188020b78772e28138bdcd4d9927a
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222228
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes cross
+###### Description of changes
 
-checked with diffing
+[Changelog](https://github.com/gollum/gollum/releases/tag/v5.3.1)
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../tools/analysis/cppcheck/default.nix           | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/cppcheck/default.nix b/pkgs/development/tools/analysis/cppcheck/default.nix
-index b1d7813a3df0..c1a79672f9ad 100644
---- a/pkgs/development/tools/analysis/cppcheck/default.nix
-+++ b/pkgs/development/tools/analysis/cppcheck/default.nix
-@@ -8,6 +8,7 @@
- , docbook_xsl
- , docbook_xml_dtd_45
- , which
-+, pkg-config
- }:
- 
- stdenv.mkDerivation rec {
-@@ -21,8 +22,9 @@ stdenv.mkDerivation rec {
-     hash = "sha256-wr2O9EqDvHaMQwnjFLLtP1XxfUwFa/P6gGqYNNPVyaA=";
-   };
- 
-+  strictDeps = true;
-+  nativeBuildInputs = [ pkg-config installShellFiles libxslt docbook_xsl docbook_xml_dtd_45 which python3 ];
-   buildInputs = [ pcre (python3.withPackages (ps: [ps.pygments])) ];
--  nativeBuildInputs = [ installShellFiles libxslt docbook_xsl docbook_xml_dtd_45 which ];
- 
-   makeFlags = [ "PREFIX=$(out)" "MATCHCOMPILER=yes" "FILESDIR=$(out)/share/cppcheck" "HAVE_RULES=yes" ];
- 
-@@ -30,17 +32,22 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace 'PCRE_CONFIG = $(shell which pcre-config)' 'PCRE_CONFIG = $(PKG_CONFIG) libpcre'
-+  '';
-+
-   postBuild = ''
-     make DB2MAN=${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl man
-   '';
- 
--  # test/testcondition.cpp:4949(TestCondition::alwaysTrueContainer): Assertion failed.
--  doCheck = !(stdenv.isLinux && stdenv.isAarch64);
--
-   postInstall = ''
-     installManPage cppcheck.1
-   '';
- 
-+  # test/testcondition.cpp:4949(TestCondition::alwaysTrueContainer): Assertion failed.
-+  doCheck = !(stdenv.isLinux && stdenv.isAarch64);
-+
-   doInstallCheck = true;
-   installCheckPhase = ''
-     runHook preInstallCheck
+GitHub: https://github.com/NixOS/nixpkgs/pull/222228
+base-commit: 2676c648eaa25553d4c89ec4042ce0813d350eb1
