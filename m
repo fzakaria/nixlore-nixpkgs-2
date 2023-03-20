@@ -1,15 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.streetsidesoftware.code-spell-checker: 2.19.0 -> 2.20.3
-Date: Mon, 20 Mar 2023 18:22:25 +0000
-Message-ID: <222200.merged.1679336545@nixpkgs.nixlore.dev>
-In-Reply-To: <222200@nixpkgs.nixlore.dev>
-References: <222200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] vscode-extensions.streetsidesoftware.code-spell-checker: 2.19.0 -> 2.20.3
+Date: Mon, 20 Mar 2023 18:23:02 +0000
+Message-ID: <222234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222200
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222234
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d86d5b7e098f8e0c9bc7ebe76c00c2eb2511ecb.
+Bot-based backport to `release-22.11`, triggered by a label in #222200.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222234
+base-commit: e2c97799da5f5cd87adfa5017fba971771e123ef
