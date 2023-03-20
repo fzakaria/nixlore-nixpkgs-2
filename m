@@ -1,21 +1,23 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Mark broken non-mainline kernels
-Date: Mon, 20 Mar 2023 12:09:26 +0000
-Message-ID: <222035.r1348388123@nixpkgs.nixlore.dev>
-In-Reply-To: <222035@nixpkgs.nixlore.dev>
-References: <222035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mongodb-4_2: 4.2.19 -> 4.2.24
+Date: Mon, 20 Mar 2023 12:24:25 +0000
+Message-ID: <222045.r1348411879@nixpkgs.nixlore.dev>
+In-Reply-To: <222045@nixpkgs.nixlore.dev>
+References: <222045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222035#pullrequestreview-1348388123
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222045#pullrequestreview-1348411879
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-No problem, LGTM (bcachefs).
+Result of `nixpkgs-review pr 222045` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Note that I won't try fixing bcachefs on aarch64 right now since it's supposed to be replaced with https://github.com/NixOS/nixpkgs/pull/219446, once I'm able to update the encryption key loading of `nixosTests.bcachefs` to a working version of the new mount helper tool.
+  1 package built:
 
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+- mongodb-4_2
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
