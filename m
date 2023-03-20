@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresql: implement opt-in JIT support
-Date: Mon, 20 Mar 2023 13:08:21 +0000
-Message-ID: <221851.c1476204919@nixpkgs.nixlore.dev>
-In-Reply-To: <221851@nixpkgs.nixlore.dev>
-References: <221851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.genieai.chatgpt-vscode: init at 0.0.2
+Date: Mon, 20 Mar 2023 13:13:34 +0000
+Message-ID: <221830.c1476212942@nixpkgs.nixlore.dev>
+In-Reply-To: <221830@nixpkgs.nixlore.dev>
+References: <221830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221851#issuecomment-1476204919
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221830#issuecomment-1476212942
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would pester you just to add this little change in the release notes saying that postgresql has a `withJIT` passthru useful when you have pgsql package but you don't know the version exactly.
+@drupol Eval is delaying. In case it stays that way for too long try to rebase to master.
