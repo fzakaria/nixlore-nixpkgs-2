@@ -1,54 +1,50 @@
-From: "Andrew Hamon" <and.ham95@gmail.com>
+From: "tqwewe" <tqwewe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] writeShellApplication: allow substitutions and remote building.
-Date: Mon, 20 Mar 2023 04:09:55 +0000
-Message-ID: <222136.patch.e929a99848b6@nixpkgs.nixlore.dev>
-In-Reply-To: <222136@nixpkgs.nixlore.dev>
-References: <222136@nixpkgs.nixlore.dev>
+Subject: Zellij fails when starting in nix shell
+Date: Mon, 20 Mar 2023 04:10:01 +0000
+Message-ID: <222137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222136/commits/e929a99848b67822e69522d6895c91688c2b7cca
-X-GitHub-Login: andrewhamon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222137
+X-GitHub-Login: tqwewe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unlike most other trivial builders, writeShellApplication has a
-relatively heavy checkphase that invokes shellcheck. On my system,
-a small writeShellApplication takes over 1 second to build.
+### Describe the bug
+When starting a shell with zellij package, I get an error:
+```
+❯ nix-shell -p zillij
+error: undefined variable 'zillij'
 
-This PR allows substitutions and stops preferring local builds for
-writeShellApplication.
+       at «string»:1:107:
+
+            1| {...}@args: with import <nixpkgs> args; (pkgs.runCommandCC or pkgs.runCommand) "shell" { buildInputs = [ (zillij) ]; } ""
+             |                                                                                                           ^
+(use '--show-trace' to show detailed location information)
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-shell -p zellij`
+
+### Expected behavior
+Zellij should be available in a new nix shell.
+
+### Notify maintainers
+
+@therealansh
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.96, NixOS, 22.11 (Raccoon), 22.11.20230302.96e1871`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"nixos-22.11"`
+ - nixpkgs: `/nix/store/mh2gsjjpvckd42b205h9g2fjypximf9d-source`
+```
+
 ---
- pkgs/build-support/trivial-builders.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-index e4c2ffb70349..2a4e93f82dff 100644
---- a/pkgs/build-support/trivial-builders.nix
-+++ b/pkgs/build-support/trivial-builders.nix
-@@ -132,13 +132,12 @@ rec {
-     , destination ? ""   # relative path appended to $out eg "/bin/foo"
-     , checkPhase ? ""    # syntax checks, e.g. for scripts
-     , meta ? { }
-+    , allowSubstitutes ? false
-+    , preferLocalBuild ? true
-     }:
-     runCommand name
--      { inherit text executable checkPhase meta;
-+      { inherit text executable checkPhase meta allowSubstitutes preferLocalBuild;
-         passAsFile = [ "text" ];
--        # Pointless to do this on a remote machine.
--        preferLocalBuild = true;
--        allowSubstitutes = false;
-       }
-       ''
-         target=$out${lib.escapeShellArg destination}
-@@ -324,6 +323,8 @@ rec {
-       inherit name;
-       executable = true;
-       destination = "/bin/${name}";
-+      allowSubstitutes = true;
-+      preferLocalBuild = false;
-       text = ''
-         #!${runtimeShell}
-         set -o errexit
+GitHub: https://github.com/NixOS/nixpkgs/issues/222137
