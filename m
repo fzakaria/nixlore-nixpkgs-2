@@ -1,20 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tesserocr: 2.5.2 -> 2.6.0
-Date: Mon, 20 Mar 2023 13:04:28 +0000
-Message-ID: <222138.c1476198218@nixpkgs.nixlore.dev>
-In-Reply-To: <222138@nixpkgs.nixlore.dev>
-References: <222138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-firmware: remove fod usage
+Date: Mon, 20 Mar 2023 13:05:00 +0000
+Message-ID: <222187.c1476199115@nixpkgs.nixlore.dev>
+In-Reply-To: <222187@nixpkgs.nixlore.dev>
+References: <222187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222138#issuecomment-1476198218
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222187#issuecomment-1476199115
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 222138` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.tesserocr
-- python311Packages.tesserocr
+I'd like to make sure @k900 gets a chance to comment on this, since they asked you not to do this on Matrix.
