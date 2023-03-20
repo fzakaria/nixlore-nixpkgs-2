@@ -1,15 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: move underscore-prefixed extension identifiers to quoted ones
-Date: Mon, 20 Mar 2023 11:22:43 +0000
-Message-ID: <222171.merged.1679311363@nixpkgs.nixlore.dev>
-In-Reply-To: <222171@nixpkgs.nixlore.dev>
-References: <222171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balena-cli: fix linux binary with patchelf
+Date: Mon, 20 Mar 2023 11:23:16 +0000
+Message-ID: <222139.rc1141973236@nixpkgs.nixlore.dev>
+In-Reply-To: <222139.patch.72f784dbbe55@nixpkgs.nixlore.dev>
+References: <222139@nixpkgs.nixlore.dev> <222139.patch.72f784dbbe55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222171
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222139#discussion_r1141973236
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa6e1c629781cbbb2a0358695531d583079babee.
+> diff --git a/pkgs/tools/admin/balena-cli/default.nix b/pkgs/tools/admin/balena-cli/default.nix
+> @@ -21,27 +21,63 @@ let
+> [...]
+>    };
+> +in
+> +stdenv.mkDerivation rec {
+> +  pname = "balena-cli";
+> +  inherit version src;
+>  
+>    installPhase = ''
+> -    runHook preInstall
+
+Why are these removed?
