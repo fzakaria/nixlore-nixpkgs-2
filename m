@@ -1,17 +1,15 @@
-From: "LongerHV" <LongerHV@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea-actions-runner: unstable-2023-02-08 -> unstable-2023-03-18
-Date: Mon, 20 Mar 2023 19:19:12 +0000
-Message-ID: <222217.c1476805556@nixpkgs.nixlore.dev>
-In-Reply-To: <222217@nixpkgs.nixlore.dev>
-References: <222217@nixpkgs.nixlore.dev>
+Subject: Re: Fractal-next refuses to run in nix shell
+Date: Mon, 20 Mar 2023 19:19:41 +0000
+Message-ID: <222165.c1476806121@nixpkgs.nixlore.dev>
+In-Reply-To: <222165@nixpkgs.nixlore.dev>
+References: <222165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222217#issuecomment-1476805556
-X-GitHub-Login: LongerHV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222165#issuecomment-1476806121
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> sorry for blocknig this, the tag was solely so that goreleaser would build the nightly binaries, and I should add a note that it shouldn't be treated as a release. Could you update to the current latest release instead?
-
-Oh, I'll change it back to unstable if that is the case.
+likely a duplicate of #219216, I’m working on it
