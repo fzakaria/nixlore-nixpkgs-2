@@ -1,26 +1,17 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] texlive: 2022 -> 2023
-Date: Mon, 20 Mar 2023 18:28:02 +0000
-Message-ID: <222142.c1476735898@nixpkgs.nixlore.dev>
-In-Reply-To: <222142@nixpkgs.nixlore.dev>
-References: <222142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] vscode-extensions.streetsidesoftware.code-spell-checker: 2.19.0 -> 2.20.3
+Date: Mon, 20 Mar 2023 18:30:18 +0000
+Message-ID: <222234.r1349182553@nixpkgs.nixlore.dev>
+In-Reply-To: <222234@nixpkgs.nixlore.dev>
+References: <222234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222142#issuecomment-1476735898
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222234#pullrequestreview-1349182553
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hm, having to wait until after the release of nixos-23-11 to update to texlive-2023 is unfortunate, but I understand that we don't want to hit users not using a binary cache to hit texlive.info too hard.
+Approved.
 
-What about the following: We update to texlive-2023 now, but try to download the files form the "frozen" mirror first anyway, i.e. we set 
-```
-  urlPrefixes = [
-    # the prior tlnet-final snapshot
-    "http://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2022/tlnet-final/archive"
-    # Daily snapshots hosted by one of the texlive release managers
-    "https://texlive.info/tlnet-archive/${snapshot.year}/${snapshot.month}/${snapshot.day}/tlnet/archive"
-  ];
-``` 
-Since most of the files haven't changed since 2022-final, only a handful af smaller files would have to be downloaded from texlive.info. [fetchurl](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchurl/builder.sh) tries the supplied urls in order.
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
