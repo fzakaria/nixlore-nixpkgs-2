@@ -1,17 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rigsofrods-bin: init at 2022.12
-Date: Mon, 20 Mar 2023 18:51:03 +0000
-Message-ID: <222210.c1476762581@nixpkgs.nixlore.dev>
-In-Reply-To: <222210@nixpkgs.nixlore.dev>
-References: <222210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] signal-desktop: disable wayland for now
+Date: Mon, 20 Mar 2023 18:51:35 +0000
+Message-ID: <222239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222210#issuecomment-1476762581
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222239
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ThibaultLemaire Looks like the workaround proposed in https://github.com/NixOS/nixpkgs/issues/206378#issuecomment-1399327787 should work.
+Bot-based backport to `release-22.11`, triggered by a label in #222163.
 
-https://user-images.githubusercontent.com/9713184/226438498-f32a13e7-826c-4406-b8ef-f0f4a1170c90.png
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222239
+base-commit: b18e5a50d3153fd5e96697ff6b5370a90bc3d0ed
