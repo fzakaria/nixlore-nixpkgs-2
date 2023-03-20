@@ -1,42 +1,52 @@
-From: "lbpdt" <lbpdt@users.noreply.github.com>
+From: "Louis Blin" <45168934+lbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustPlatform.importCargoLock: semantics improvements
-Date: Mon, 20 Mar 2023 18:46:59 +0000
-Message-ID: <222238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustPlatform.importCargoLock: improved semantics for 'extraRegistries' option
+Date: Mon, 20 Mar 2023 18:47:00 +0000
+Message-ID: <222238.patch.e2825fb1b5ea@nixpkgs.nixlore.dev>
+In-Reply-To: <222238@nixpkgs.nixlore.dev>
+References: <222238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222238/commits/e2825fb1b5ea01c320b5ffd3ccd4836864f076bb
 X-GitHub-Login: lbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Clearer API for the `extraRegistries` option, following the recommendation on the pull request that introduced it a few days ago: https://github.com/NixOS/nixpkgs/pull/221381#discussion_r1141226293.
-
-Targeting the `staging` branch similar to #221381.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Clearer API following the recommendation on the pull request that
+introduced this option a few days ago:
+https://github.com/NixOS/nixpkgs/pull/221381#discussion_r1141226293
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222238
-base-commit: 686718dd79c4ede025dac9780a3c3e5ded087245
+ pkgs/build-support/rust/import-cargo-lock.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+index 20006f7410df..ac925752f47c 100644
+--- a/pkgs/build-support/rust/import-cargo-lock.nix
++++ b/pkgs/build-support/rust/import-cargo-lock.nix
+@@ -12,6 +12,11 @@
+ 
+   # Additional registries to pull sources from
+   #   { "https://<registry index URL>" = "https://<registry download URL>"; }
++  # where:
++  # - "index URL" is the "index" value of the configuration entry for that registry
++  #   https://doc.rust-lang.org/cargo/reference/registries.html#using-an-alternate-registry
++  # - "download URL" is the "dl" value of its associated index configuration
++  #   https://doc.rust-lang.org/cargo/reference/registry-index.html#index-configuration
+ , extraRegistries ? {}
+ 
+   # Hashes for git dependencies.
+@@ -93,12 +98,12 @@ let
+     '';
+     fetchurl {
+       name = "crate-${pkg.name}-${pkg.version}.tar.gz";
+-      url = "${downloadUrl}/v1/crates/${pkg.name}/${pkg.version}/download";
++      url = "${downloadUrl}/${pkg.name}/${pkg.version}/download";
+       sha256 = checksum;
+     };
+ 
+   registries = {
+-    "https://github.com/rust-lang/crates.io-index" = "https://crates.io/api";
++    "https://github.com/rust-lang/crates.io-index" = "https://crates.io/api/v1/crates";
+   } // extraRegistries;
+ 
+   # Fetch and unpack a crate.
