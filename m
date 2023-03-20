@@ -1,27 +1,27 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-rt_6_1: init at 6.1.19-rt8
-Date: Mon, 20 Mar 2023 13:41:25 +0000
-Message-ID: <222174.rc1142139854@nixpkgs.nixlore.dev>
-In-Reply-To: <222174.rc1142132961@nixpkgs.nixlore.dev>
-References: <222174@nixpkgs.nixlore.dev> <222174.rc1142132961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-init: 0.1.1 -> 0.2.0
+Date: Mon, 20 Mar 2023 13:42:13 +0000
+Message-ID: <222105.rc1142141079@nixpkgs.nixlore.dev>
+In-Reply-To: <222105.rc1142137912@nixpkgs.nixlore.dev>
+References: <222105@nixpkgs.nixlore.dev> <222105.rc1142137912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222174#discussion_r1142139854
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222105#discussion_r1142141079
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-> @@ -169,6 +169,14 @@ in {
->        ];
->      };
+> diff --git a/pkgs/tools/nix/nix-init/default.nix b/pkgs/tools/nix/nix-init/default.nix
+> @@ -1,43 +1,79 @@
+> [...]
+>  , nix
+>  , nurl
+> -, callPackage
+> -, spdx-license-list-data
+>  }:
 >  
-> +    linux_rt_6_1 = callPackage ../os-specific/linux/kernel/linux-rt-6.1.nix {
-> +      kernelPatches = [
-> +        kernelPatches.bridge_stp_helper
-> +        kernelPatches.request_key_helper
-> +        kernelPatches.export-rt-sched-migrate
+> +let
+> +  get-nix-license = callPackage ./get-nix-license.nix { };
 
-I thought that was intentional - none of the RT kernels have that patch.
-I'll add it.
+switched to `import` and passed the explicit dependencies
