@@ -1,34 +1,36 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-stage-control: fix src hash
-Date: Mon, 20 Mar 2023 12:12:53 +0000
-Message-ID: <222179.patch.dc82424c06a2@nixpkgs.nixlore.dev>
-In-Reply-To: <222179@nixpkgs.nixlore.dev>
-References: <222179@nixpkgs.nixlore.dev>
+Subject: Build failure: python3.pkgs.babel
+Date: Mon, 20 Mar 2023 12:17:16 +0000
+Message-ID: <222180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222179/commits/dc82424c06a297662729b83be942e6c352779b63
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222180
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like upstream retagged v1.23.0 since the bump PR was merged.
-The hash is stable now so I guess I'll wait a day or two next time
-before bumping open-stage-control...
----
- pkgs/applications/audio/open-stage-control/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/audio/open-stage-control/default.nix b/pkgs/applications/audio/open-stage-control/default.nix
-index 4100d166a25e..caab41a11436 100644
---- a/pkgs/applications/audio/open-stage-control/default.nix
-+++ b/pkgs/applications/audio/open-stage-control/default.nix
-@@ -8,7 +8,7 @@ buildNpmPackage rec {
-     owner = "jean-emmanuel";
-     repo = "open-stage-control";
-     rev = "v${version}";
--    hash = "sha256-P3aTGt/T59JE2oy8uRhD8h2NXX/ZXno6qY0frpcir7A=";
-+    hash = "sha256-5QMBJw6H9TmyoSMkG5rniq1BdVYuEtQsQF1GGBkxqMI=";
-   };
- 
-   # Remove some Electron stuff from package.json
+Steps to reproduce the behavior:
+1. `nix build -f . python3.pkgs.babel --rebuild`
+
+### Build log
+`curl https://termbin.com/3ctbd`
+
+### Additional context
+
+cebf6aa8fd0da7d70630eb4699ba4f7e6348d6fa commit description mentions this:
+
+>     Some tests required pytz, some tests are just broken two times a year
+>     on days when EST is moving from and to daylight saving time.
+
+so it is likely only reproducible sometimes depending on the time of the year
+
+### Notify maintainers
+@mweinelt 
+### Metadata
+nixpkgs master c4d958442734f9a33eacb6a06e4e656b88203d46
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/222180
