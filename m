@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] benthos: 4.12.1 -> 4.13.0
-Date: Mon, 20 Mar 2023 19:35:54 +0000
-Message-ID: <221919.merged.1679340954@nixpkgs.nixlore.dev>
-In-Reply-To: <221919@nixpkgs.nixlore.dev>
-References: <221919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxManualConfig: install GDB scripts
+Date: Mon, 20 Mar 2023 19:41:47 +0000
+Message-ID: <221707.r1349281077@nixpkgs.nixlore.dev>
+In-Reply-To: <221707@nixpkgs.nixlore.dev>
+References: <221707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221919
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221707#pullrequestreview-1349281077
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32307bdb548e71b66e8c4bae7bdde9a6908bcad0.
+Approved.
+
+That's pretty nice, thank you :)
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
