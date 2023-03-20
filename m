@@ -1,33 +1,19 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmux-sessionizer: init at 0.2.0
-Date: Mon, 20 Mar 2023 00:55:15 +0000
-Message-ID: <221798.rc1141522794@nixpkgs.nixlore.dev>
-In-Reply-To: <221798.patch.d80259980587@nixpkgs.nixlore.dev>
-References: <221798@nixpkgs.nixlore.dev> <221798.patch.d80259980587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 111.0-2 -> 111.0-3
+Date: Mon, 20 Mar 2023 02:14:30 +0000
+Message-ID: <221790.r1347697540@nixpkgs.nixlore.dev>
+In-Reply-To: <221790@nixpkgs.nixlore.dev>
+References: <221790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221798#discussion_r1141522794
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221790#pullrequestreview-1347697540
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/tmux-sessionizer/default.nix b/pkgs/tools/misc/tmux-sessionizer/default.nix
-> @@ -0,0 +1,29 @@
-> +{ lib
-> +, fetchFromGitHub
-> +, rustPlatform
-> +, openssl
-> +, pkg-config
-> +}:
+Approved.
 
-```suggestion
-{ lib
-, fetchFromGitHub
-, stdenv
-, rustPlatform
-, openssl
-, pkg-config
-, Security
-}:
-```
+Browsing tests pass on NixOS x86_64-linux
+
+Reviewed-by: squalus <squalus@users.noreply.github.com>
