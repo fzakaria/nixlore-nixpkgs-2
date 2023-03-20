@@ -1,41 +1,71 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wit-bindgen: init at 0.4.0
-Date: Mon, 20 Mar 2023 02:07:05 +0000
-Message-ID: <222123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wit-bindgen: init at 0.4.0
+Date: Mon, 20 Mar 2023 02:07:06 +0000
+Message-ID: <222123.patch.c0baa0ddf2f2@nixpkgs.nixlore.dev>
+In-Reply-To: <222123@nixpkgs.nixlore.dev>
+References: <222123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222123/commits/c0baa0ddf2f25bbad3011de14fb392d83162c551
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add `wit-bindgen` into `nixpkgs`.
-`wit-bindgen` is a  a language binding generator for WebAssembly interface types.
-https://github.com/bytecodealliance/wit-bindgen/releases/tag/wit-bindgen-cli-0.4.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222123
-base-commit: 8eb7fcb5dc56e315d8ddf335969d8814629f5e06
+ pkgs/tools/misc/wit-bindgen/default.nix | 32 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/misc/wit-bindgen/default.nix
+
+diff --git a/pkgs/tools/misc/wit-bindgen/default.nix b/pkgs/tools/misc/wit-bindgen/default.nix
+new file mode 100644
+index 000000000000..e26079da481a
+--- /dev/null
++++ b/pkgs/tools/misc/wit-bindgen/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "wit-bindgen";
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "bytecodealliance";
++    repo = "wit-bindgen";
++    rev = "wit-bindgen-cli-${version}";
++    hash = "sha256-OLBuzYAeUaJrn9cUqw6nStE468TqTUXeUnfkdMO0D3w=";
++  };
++
++  cargoHash = "sha256-blaSgQZweDmkiU0Tck9qmIgpQGDZhgxb1+hs6a4D6Qg=";
++
++  # Some tests fail because they need network access to install the `wasm32-unknown-unknown` target.
++  # However, GitHub Actions ensures a proper build.
++  # See also:
++  #   https://github.com/bytecodealliance/wit-bindgen/actions
++  #   https://github.com/bytecodealliance/wit-bindgen/blob/main/.github/workflows/main.yml
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A language binding generator for WebAssembly interface types";
++    homepage = "https://github.com/bytecodealliance/wit-bindgen";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ xrelkd ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9b5ef1079c13..1aae6b2db497 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13386,6 +13386,8 @@ with pkgs;
+ 
+   wimboot = callPackage ../tools/misc/wimboot { };
+ 
++  wit-bindgen = callPackage ../tools/misc/wit-bindgen { };
++
+   wire = callPackage ../development/tools/wire { };
+ 
+   wireguard-tools = callPackage ../tools/networking/wireguard-tools { };
