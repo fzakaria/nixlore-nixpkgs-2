@@ -1,24 +1,42 @@
-From: "0xnetfox" <0xnetfox@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: solana: merge `solana-validator` and `solana-testnet-cli` into one package
-Date: Mon, 20 Mar 2023 07:46:12 +0000
-Message-ID: <222144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.teslajsonpy: 3.7.2 -> 3.7.4
+Date: Mon, 20 Mar 2023 08:05:40 +0000
+Message-ID: <222145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222144
-X-GitHub-Login: 0xnetfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222145
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Changes:
+* https://github.com/zabuldon/teslajsonpy/releases/tag/v3.7.3
+* https://github.com/zabuldon/teslajsonpy/releases/tag/v3.7.4
 
-At the moment there are 2 different packages that build the same solana CLI binary, `solana-testnet-cli` and `solana-validator`. The only difference between the two is that `solana-validator` is capable of building the whole solana tool suite by default, while `solana-testnet-cli` only builds the main binary. Both are slightly outdated.
+###### Description of changes
 
-`solana-testnet-cli` is maintained by @happysalada while `solana-validator` is maintained by @0xperp . I would like to merge these two packages into one and re-brand it as `solana-cli`, which is the most generic name for the whole tool-suite.
+###### Things done
 
-I can do the changes myself, but wanted to make sure first that both of the initial maintainers are ok with it and I'm not breaking anything ! :D My plan is to take `solana-validator` as base, since it builds the whole tool suite, then apply the changes from `solana-testnet-cli` to make it darwin compatible, and update the version to the latest mainnet one.
-
-So yeah, let me know if this is the best course of action in your opinion and if I can go ahead with it :)
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/222144
+GitHub: https://github.com/NixOS/nixpkgs/pull/222145
+base-commit: caf887a7712628a12a9fe94716de342fa594b00d
