@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.twisted: Disable tests using legacy algos from crypt
-Date: Mon, 20 Mar 2023 07:33:06 +0000
-Message-ID: <221636.c1475747815@nixpkgs.nixlore.dev>
-In-Reply-To: <221636@nixpkgs.nixlore.dev>
-References: <221636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdom: 1.0 -> 2.0.6.1
+Date: Mon, 20 Mar 2023 07:47:08 +0000
+Message-ID: <221609.merged.1679298428@nixpkgs.nixlore.dev>
+In-Reply-To: <221609@nixpkgs.nixlore.dev>
+References: <221609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221636#issuecomment-1475747815
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221609
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's weird that another one of the tests regressed, but only with python 3.11 and on x86_64-linux: https://hydra.nixos.org/build/213171652#tabs-buildsteps  (same single test in all three attempts on different machines)
+Merged into master as caf887a7712628a12a9fe94716de342fa594b00d.
