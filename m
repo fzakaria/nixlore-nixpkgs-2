@@ -1,23 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writeShellApplication: allow substitutions and remote building.
-Date: Mon, 20 Mar 2023 13:36:36 +0000
-Message-ID: <222136.rc1142133514@nixpkgs.nixlore.dev>
-In-Reply-To: <222136.patch.e929a99848b6@nixpkgs.nixlore.dev>
-References: <222136@nixpkgs.nixlore.dev> <222136.patch.e929a99848b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-rt_6_1: init at 6.1.19-rt8
+Date: Mon, 20 Mar 2023 13:37:14 +0000
+Message-ID: <222174.r1348566199@nixpkgs.nixlore.dev>
+In-Reply-To: <222174@nixpkgs.nixlore.dev>
+References: <222174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222136#discussion_r1142133514
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222174#pullrequestreview-1348566199
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -132,13 +132,12 @@ rec {
->      , destination ? ""   # relative path appended to $out eg "/bin/foo"
->      , checkPhase ? ""    # syntax checks, e.g. for scripts
->      , meta ? { }
-> +    , allowSubstitutes ? false
-> +    , preferLocalBuild ? true
-
-Those are unused.
+Changes requested.
