@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nim-unwrapped: add darwin.Security build input
-Date: Mon, 20 Mar 2023 19:36:41 +0000
-Message-ID: <222243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nim-unwrapped: add darwin.Security build input
+Date: Mon, 20 Mar 2023 19:36:42 +0000
+Message-ID: <222243.patch.09fbc9f535b8@nixpkgs.nixlore.dev>
+In-Reply-To: <222243@nixpkgs.nixlore.dev>
+References: <222243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222243/commits/09fbc9f535b8daf9fc11344851c3cd70f0139a90
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,30 +18,44 @@ Fix build failure on darwin:
     Hint:  [Link]
     ld: framework not found Security
     clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222243
-base-commit: 798e23beab9b5cba4d6f05e8b243e1d4535770f3
+ pkgs/development/compilers/nim/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/nim/default.nix b/pkgs/development/compilers/nim/default.nix
+index 318a7ac34052..c5bcf52cecae 100644
+--- a/pkgs/development/compilers/nim/default.nix
++++ b/pkgs/development/compilers/nim/default.nix
+@@ -3,7 +3,7 @@
+ 
+ { lib, callPackage, buildPackages, stdenv, fetchurl, fetchgit, fetchFromGitHub
+ , makeWrapper, openssl, pcre, readline, boehmgc, sqlite, nim-unwrapped
+-, nimble-unwrapped }:
++, nimble-unwrapped, darwin }:
+ 
+ let
+   parseCpu = platform:
+@@ -94,7 +94,8 @@ in {
+       hash = "sha256-rO8LCrdzYE1Nc5S2hRntt0+zD0aRIpSyi8J+DHtLTcI=";
+     };
+ 
+-    buildInputs = [ boehmgc openssl pcre readline sqlite ];
++    buildInputs = [ boehmgc openssl pcre readline sqlite ]
++      ++ lib.optionals stdenv.isDarwin [ darwin.Security ];
+ 
+     patches = [
+       ./NIM_CONFIG_DIR.patch
+@@ -268,10 +269,12 @@ in {
+         }/bin"
+         # Used by nim-gdb
+ 
+-        "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ openssl pcre ]}"
++        "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath ([ openssl pcre ]
++          ++ lib.optionals stdenv.isDarwin [ darwin.Security ]) }"
+         # These libraries may be referred to by the standard library.
+         # This is broken for cross-compilation because the package
+         # set will be shifted back by nativeBuildInputs.
++        # `LD_LIBRARY_PATH` is also used as propagatedBuildInputs.
+ 
+         "--set NIM_CONFIG_PATH ${placeholder "out"}/etc/nim"
+         # Use the custom configuration
