@@ -1,27 +1,16 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-init: 0.1.1 -> 0.2.0
-Date: Mon, 20 Mar 2023 13:42:13 +0000
-Message-ID: <222105.rc1142141079@nixpkgs.nixlore.dev>
-In-Reply-To: <222105.rc1142137912@nixpkgs.nixlore.dev>
-References: <222105@nixpkgs.nixlore.dev> <222105.rc1142137912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geant4: 11.0.3 -> 11.0.4
+Date: Mon, 20 Mar 2023 13:43:10 +0000
+Message-ID: <222178.c1476260061@nixpkgs.nixlore.dev>
+In-Reply-To: <222178@nixpkgs.nixlore.dev>
+References: <222178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222105#discussion_r1142141079
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222178#issuecomment-1476260061
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nix-init/default.nix b/pkgs/tools/nix/nix-init/default.nix
-> @@ -1,43 +1,79 @@
-> [...]
->  , nix
->  , nurl
-> -, callPackage
-> -, spdx-license-list-data
->  }:
->  
-> +let
-> +  get-nix-license = callPackage ./get-nix-license.nix { };
-
-switched to `import` and passed the explicit dependencies
+@GrahamcOfBorg build python310Packages.geant4
+@GrahamcOfBorg build python311Packages.geant4
