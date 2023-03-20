@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: 0.11.10 -> 0.11.11
-Date: Mon, 20 Mar 2023 15:00:51 +0000
-Message-ID: <220929.c1476392940@nixpkgs.nixlore.dev>
-In-Reply-To: <220929@nixpkgs.nixlore.dev>
-References: <220929@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_why3:_1.5.1_=E2=86=92_1.6.0;_ocamlPackages.lamb?= =?utf-8?q?dapi:_2.2.1_=E2=86=92_2.3.1?=
+Date: Mon, 20 Mar 2023 19:45:47 +0000
+Message-ID: <220986.merged.1679341547@nixpkgs.nixlore.dev>
+In-Reply-To: <220986@nixpkgs.nixlore.dev>
+References: <220986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220929#issuecomment-1476392940
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220986
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/870
+Merged into master as e12230e71628a460bf82a8477242280868efe799.
