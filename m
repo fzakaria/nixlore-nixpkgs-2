@@ -1,27 +1,17 @@
-From: "skykanin" <skykanin@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bqn386: init at unstable-2022-05-16
-Date: Mon, 20 Mar 2023 11:33:31 +0000
-Message-ID: <222075.rc1141983353@nixpkgs.nixlore.dev>
-In-Reply-To: <222075.rc1141546969@nixpkgs.nixlore.dev>
-References: <222075@nixpkgs.nixlore.dev> <222075.rc1141546969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-rt_6_1: init at 6.1.19-rt8
+Date: Mon, 20 Mar 2023 11:33:59 +0000
+Message-ID: <222174.c1476064931@nixpkgs.nixlore.dev>
+In-Reply-To: <222174@nixpkgs.nixlore.dev>
+References: <222174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222075#discussion_r1141983353
-X-GitHub-Login: skykanin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222174#issuecomment-1476064931
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/bqn386/default.nix b/pkgs/data/fonts/bqn386/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +stdenvNoCC.mkDerivation rec {
-> +  pname = "BQN386";
-> +  version = "unstable-2022-05-16";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "dzaima";
-> +    repo = pname;
+Hey @orivej, as promised - 6.1 set as latest.
 
-Why not reuse the `pname`?
+Should I add a commit to set 5.15 as default?
