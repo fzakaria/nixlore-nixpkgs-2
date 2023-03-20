@@ -1,19 +1,17 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geant4: 11.0.3 -> 11.0.4
-Date: Mon, 20 Mar 2023 20:10:13 +0000
-Message-ID: <222178.r1349317984@nixpkgs.nixlore.dev>
-In-Reply-To: <222178@nixpkgs.nixlore.dev>
-References: <222178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cogl: Add missing patch decompression
+Date: Mon, 20 Mar 2023 20:14:01 +0000
+Message-ID: <222218.c1476869618@nixpkgs.nixlore.dev>
+In-Reply-To: <222218@nixpkgs.nixlore.dev>
+References: <222218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222178#pullrequestreview-1349317984
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222218#issuecomment-1476869618
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Possibly!  I was unaware that there was a 11.1 release.  If it's not applicable here, then please disregard.  LGTM!
-
-Reviewed-by: OmnipotentEntity <OmnipotentEntity@users.noreply.github.com>
+https://discourse.nixos.org/t/normalized-patch-is-empty/26122/20
