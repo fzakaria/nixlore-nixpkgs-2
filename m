@@ -1,15 +1,15 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "sephii" <sephii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] CrystFEL: support aarch64-linux and HDF5 on Darwin
-Date: Mon, 20 Mar 2023 07:30:21 +0000
-Message-ID: <218968.c1475745597@nixpkgs.nixlore.dev>
-In-Reply-To: <218968@nixpkgs.nixlore.dev>
-References: <218968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.wagtail: init at 4.2
+Date: Mon, 20 Mar 2023 12:13:21 +0000
+Message-ID: <218587.c1476118340@nixpkgs.nixlore.dev>
+In-Reply-To: <218587@nixpkgs.nixlore.dev>
+References: <218587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218968#issuecomment-1475745597
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218587#issuecomment-1476118340
+X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Any further changes?
+I ran the tests again and now Python 3.11 tests pass just fine.
