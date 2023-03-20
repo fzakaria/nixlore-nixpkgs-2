@@ -1,15 +1,17 @@
-From: "koiuo" <koiuo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdesktop crashes in rlottie with existing .local/share/TelegramDesktop/tdata
-Date: Sat, 04 Feb 2023 21:08:09 +0000
-Message-ID: <148769.closed.1675544889@nixpkgs.nixlore.dev>
-In-Reply-To: <148769@nixpkgs.nixlore.dev>
-References: <148769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-container: add containers.<name>.overlayMounts
+Date: Mon, 20 Mar 2023 20:53:40 +0000
+Message-ID: <148715.c1476920238@nixpkgs.nixlore.dev>
+In-Reply-To: <148715@nixpkgs.nixlore.dev>
+References: <148715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148769
-X-GitHub-Login: koiuo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148715#issuecomment-1476920238
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1972
