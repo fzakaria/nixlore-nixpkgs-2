@@ -1,17 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stripe-cli: 1.10.3 -> 1.13.12
-Date: Mon, 20 Mar 2023 14:53:12 +0000
-Message-ID: <222154.r1348732242@nixpkgs.nixlore.dev>
-In-Reply-To: <222154@nixpkgs.nixlore.dev>
-References: <222154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubectl-gadget: init at 0.14.0
+Date: Mon, 20 Mar 2023 14:59:13 +0000
+Message-ID: <222164.rc1142253915@nixpkgs.nixlore.dev>
+In-Reply-To: <222164.patch.94c11d33343d@nixpkgs.nixlore.dev>
+References: <222164@nixpkgs.nixlore.dev> <222164.patch.94c11d33343d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222154#pullrequestreview-1348732242
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222164#discussion_r1142253915
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/cluster/kubectl-gadget/default.nix b/pkgs/applications/networking/cluster/kubectl-gadget/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  subPackages = [ "cmd/kubectl-gadget" ];
+> +
+> +  meta = with lib; {
+> +    description = "A collection of gadgets for troubleshooting Kubernetes applications using eBPF";
+> +    homepage = "https://inspektor-gadget.io";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ kranuarg7 ];
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Typo:
+
+```suggestion
+    maintainers = with maintainers; [ kranurag7 ];
+```
