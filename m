@@ -1,40 +1,46 @@
-From: "exarkun" <exarkun@users.noreply.github.com>
+From: "Jean-Paul Calderone" <exarkun@twistedmatrix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.psutil: Skip another test with a build impurity
-Date: Mon, 20 Mar 2023 19:51:05 +0000
-Message-ID: <222246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.psutil: Skip another test with a build impurity
+Date: Mon, 20 Mar 2023 19:51:06 +0000
+Message-ID: <222246.patch.31bc4ea68864@nixpkgs.nixlore.dev>
+In-Reply-To: <222246@nixpkgs.nixlore.dev>
+References: <222246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222246/commits/31bc4ea688643894bbf6463bddbd7599b796cd11
 X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The outcome of the temperature sensor tests depends on hardware sensors present on the build machine so they can cause the build to succeed due just to build system configuration.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The outcome of the temperature sensor tests depends on hardware sensors
+present on the build machine so they can cause the build to succeed due just
+to build system configuration.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222246
-base-commit: c81880f0a497d99661895a99cb413f5f783843f9
+ pkgs/development/python-modules/psutil/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
+index 5532816a9c12..c77c31faa960 100644
+--- a/pkgs/development/python-modules/psutil/default.nix
++++ b/pkgs/development/python-modules/psutil/default.nix
+@@ -42,15 +42,19 @@ buildPythonPackage rec {
+   # - cpu_times was flaky on darwin
+   # - the other disabled tests are likely due to sanboxing (missing specific errors)
+   pytestFlagsArray = [
++    # Note: $out must be referenced as test import paths are relative
+     "$out/${python.sitePackages}/psutil/tests/test_system.py"
+   ];
+ 
+-  # Note: $out must be referenced as test import paths are relative
+   disabledTests = [
++    # Some of the tests have build-system hardware-based impurities (like
++    # reading temperature sensor values).  Disable them to avoid the failures
++    # that sometimes result.
+     "cpu_freq"
+     "cpu_times"
+     "disk_io_counters"
+     "sensors_battery"
++    "sensors_temperatures"
+     "user"
+     "test_disk_partitions" # problematic on Hydra's Linux builders, apparently
+   ];
