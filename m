@@ -1,45 +1,283 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] llvmPackages_git.llvm: run the tests on macOS
-Date: Mon, 20 Mar 2023 16:07:03 +0000
-Message-ID: <222220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] llvmPackages_git.llvm: run the tests on macOS
+Date: Mon, 20 Mar 2023 16:07:04 +0000
+Message-ID: <222220.patch.0da407258286@nixpkgs.nixlore.dev>
+In-Reply-To: <222220@nixpkgs.nixlore.dev>
+References: <222220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222220/commits/0da407258286793d3c1189b2b0ef496063acac4d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Port of c7231c0b6d8 ("llvmPackages_15.llvm: run the tests on macOS").
 
 The sysctl native check input was taken from
-6d0c87602fe ("llvmPackages_15.llvm: add in a missing check dep"), because it looks like it was supposed to be part of c7231c0b6d8 instead.
-
-New PR for #220759, which I rebased badly.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+6d0c87602fe ("llvmPackages_15.llvm: add in a missing check dep"),
+because it looks like it was supposed to be part of c7231c0b6d8
+instead.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222220
-base-commit: 98f3b08f58ff125ef02d55cd52a83f44f245f2ea
+ .../compilers/llvm/git/llvm/default.nix       | 69 ++++++++++++----
+ ...-script-runner-set-dyld-library-path.patch | 26 ++++++
+ .../llvm-lit-cfg-add-libs-to-dylib-path.patch | 79 +++++++++++++++++++
+ ...polly-lit-cfg-add-libs-to-dylib-path.patch | 24 ++++++
+ 4 files changed, 181 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/compilers/llvm/git/llvm/lit-shell-script-runner-set-dyld-library-path.patch
+ create mode 100644 pkgs/development/compilers/llvm/git/llvm/llvm-lit-cfg-add-libs-to-dylib-path.patch
+ create mode 100644 pkgs/development/compilers/llvm/git/llvm/polly-lit-cfg-add-libs-to-dylib-path.patch
+
+diff --git a/pkgs/development/compilers/llvm/git/llvm/default.nix b/pkgs/development/compilers/llvm/git/llvm/default.nix
+index 1daeb745e588..d944ee949fd9 100644
+--- a/pkgs/development/compilers/llvm/git/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/git/llvm/default.nix
+@@ -16,9 +16,10 @@
+ , release_version
+ , zlib
+ , which
++, sysctl
+ , buildLlvmTools
+ , debugVersion ? false
+-, doCheck ? stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isMusl)
++, doCheck ? (!stdenv.isx86_32 /* TODO: why */) && (!stdenv.hostPlatform.isMusl)
+   && (stdenv.hostPlatform == stdenv.buildPlatform)
+ , enableManpages ? false
+ , enableSharedLibraries ? !stdenv.hostPlatform.isStatic
+@@ -85,11 +86,59 @@ in stdenv.mkDerivation (rec {
+ 
+   propagatedBuildInputs = [ ncurses zlib ];
+ 
+-  nativeCheckInputs = [ which ];
++  nativeCheckInputs = [
++    which
++  ] ++ lib.optional stdenv.isDarwin sysctl;
+ 
+   patches = [
+     ./gnu-install-dirs.patch
+-  ] ++ lib.optional enablePolly ./gnu-install-dirs-polly.patch;
++
++    # Running the tests involves invoking binaries (like `opt`) that depend on
++    # the LLVM dylibs and reference them by absolute install path (i.e. their
++    # nix store path).
++    #
++    # Because we have not yet run the install phase (we're running these tests
++    # as part of `checkPhase` instead of `installCheckPhase`) these absolute
++    # paths do not exist yet; to work around this we point the loader (`ld` on
++    # unix, `dyld` on macOS) at the `lib` directory which will later become this
++    # package's `lib` output.
++    #
++    # Previously we would just set `LD_LIBRARY_PATH` to include the build `lib`
++    # dir but:
++    #   - this doesn't generalize well to other platforms; `lit` doesn't forward
++    #     `DYLD_LIBRARY_PATH` (macOS):
++    #     + https://github.com/llvm/llvm-project/blob/0d89963df354ee309c15f67dc47c8ab3cb5d0fb2/llvm/utils/lit/lit/TestingConfig.py#L26
++    #   - even if `lit` forwarded this env var, we actually cannot set
++    #     `DYLD_LIBRARY_PATH` in the child processes `lit` launches because
++    #     `DYLD_LIBRARY_PATH` (and `DYLD_FALLBACK_LIBRARY_PATH`) is cleared for
++    #     "protected processes" (i.e. the python interpreter that runs `lit`):
++    #     https://stackoverflow.com/a/35570229
++    #   - other LLVM subprojects deal with this issue by having their `lit`
++    #     configuration set these env vars for us; it makes sense to do the same
++    #     for LLVM:
++    #     + https://github.com/llvm/llvm-project/blob/4c106cfdf7cf7eec861ad3983a3dd9a9e8f3a8ae/clang-tools-extra/test/Unit/lit.cfg.py#L22-L31
++    #
++    # !!! TODO: look into upstreaming this patch
++    ./llvm-lit-cfg-add-libs-to-dylib-path.patch
++
++    # `lit` has a mode where it executes run lines as a shell script which is
++    # constructs; this is problematic for macOS because it means that there's
++    # another process in between `lit` and the binaries being tested. As noted
++    # above, this means that `DYLD_LIBRARY_PATH` is cleared which means that our
++    # tests fail with dyld errors.
++    #
++    # To get around this we patch `lit` to reintroduce `DYLD_LIBRARY_PATH`, when
++    # present in the test configuration.
++    #
++    # It's not clear to me why this isn't an issue for LLVM developers running
++    # on macOS (nothing about this _seems_ nix specific)..
++    ./lit-shell-script-runner-set-dyld-library-path.patch
++  ] ++ lib.optionals enablePolly [
++    ./gnu-install-dirs-polly.patch
++
++    # Just like the `llvm-lit-cfg` patch, but for `polly`.
++    ./polly-lit-cfg-add-libs-to-dylib-path.patch
++  ];
+ 
+   postPatch = optionalString stdenv.isDarwin ''
+     substituteInPlace cmake/modules/AddLLVM.cmake \
+@@ -134,12 +183,6 @@ in stdenv.mkDerivation (rec {
+     )
+   '';
+ 
+-  # hacky fix: created binaries need to be run before installation
+-  preBuild = ''
+-    mkdir -p $out/
+-    ln -sv $PWD/lib $out
+-  '';
+-
+   # E.g. mesa.drivers use the build-id as a cache key (see #93946):
+   LDFLAGS = optionalString (enableSharedLibraries && !stdenv.isDarwin) "-Wl,--build-id=sha1";
+ 
+@@ -216,14 +259,6 @@ in stdenv.mkDerivation (rec {
+     )
+   ];
+ 
+-  postBuild = ''
+-    rm -fR $out
+-  '';
+-
+-  preCheck = ''
+-    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH''${LD_LIBRARY_PATH:+:}$PWD/lib
+-  '';
+-
+   postInstall = ''
+     mkdir -p $python/share
+     mv $out/share/opt-viewer $python/share/opt-viewer
+diff --git a/pkgs/development/compilers/llvm/git/llvm/lit-shell-script-runner-set-dyld-library-path.patch b/pkgs/development/compilers/llvm/git/llvm/lit-shell-script-runner-set-dyld-library-path.patch
+new file mode 100644
+index 000000000000..32f1d13a9dc2
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/git/llvm/lit-shell-script-runner-set-dyld-library-path.patch
+@@ -0,0 +1,26 @@
++diff --git a/utils/lit/lit/TestRunner.py b/utils/lit/lit/TestRunner.py
++index 0242e0b75af3..d732011306f7 100644
++--- a/utils/lit/lit/TestRunner.py
+++++ b/utils/lit/lit/TestRunner.py
++@@ -1029,6 +1029,12 @@ def executeScript(test, litConfig, tmpBase, commands, cwd):
++             f.write('@echo off\n')
++         f.write('\n@if %ERRORLEVEL% NEQ 0 EXIT\n'.join(commands))
++     else:
+++        # This env var is *purged* when invoking subprocesses so we have to
+++        # manually set it from within the bash script in order for the commands
+++        # in run lines to see this var:
+++        if "DYLD_LIBRARY_PATH" in test.config.environment:
+++            f.write(f'export DYLD_LIBRARY_PATH="{test.config.environment["DYLD_LIBRARY_PATH"]}"\n')
+++
++         for i, ln in enumerate(commands):
++             match = re.match(kPdbgRegex, ln)
++             if match:
++@@ -1363,7 +1369,7 @@ def applySubstitutions(script, substitutions, conditions={},
++         return processed
++ 
++     process = processLine if recursion_limit is None else processLineToFixedPoint
++-    
+++
++     return [unescapePercents(process(ln)) for ln in script]
++ 
++ 
+diff --git a/pkgs/development/compilers/llvm/git/llvm/llvm-lit-cfg-add-libs-to-dylib-path.patch b/pkgs/development/compilers/llvm/git/llvm/llvm-lit-cfg-add-libs-to-dylib-path.patch
+new file mode 100644
+index 000000000000..d824516c0a16
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/git/llvm/llvm-lit-cfg-add-libs-to-dylib-path.patch
+@@ -0,0 +1,79 @@
++diff --git a/test/Unit/lit.cfg.py b/test/Unit/lit.cfg.py
++index 81e8dc04acea..479ff95681e2 100644
++--- a/test/Unit/lit.cfg.py
+++++ b/test/Unit/lit.cfg.py
++@@ -3,6 +3,7 @@
++ # Configuration file for the 'lit' test runner.
++ 
++ import os
+++import platform
++ import subprocess
++ 
++ import lit.formats
++@@ -55,3 +56,26 @@ if sys.platform in ['win32', 'cygwin'] and os.path.isdir(config.shlibdir):
++ # Win32 may use %SYSTEMDRIVE% during file system shell operations, so propogate.
++ if sys.platform == 'win32' and 'SYSTEMDRIVE' in os.environ:
++     config.environment['SYSTEMDRIVE'] = os.environ['SYSTEMDRIVE']
+++
+++# Add the LLVM dynamic libs to the platform-specific loader search path env var:
+++#
+++# TODO: this is copied from `clang`'s `lit.cfg.py`; should unify..
+++def find_shlibpath_var():
+++    if platform.system() in ['Linux', 'FreeBSD', 'NetBSD', 'OpenBSD', 'SunOS']:
+++        yield 'LD_LIBRARY_PATH'
+++    elif platform.system() == 'Darwin':
+++        yield 'DYLD_LIBRARY_PATH'
+++    elif platform.system() == 'Windows':
+++        yield 'PATH'
+++    elif platform.system() == 'AIX':
+++        yield 'LIBPATH'
+++
+++for shlibpath_var in find_shlibpath_var():
+++    shlibpath = os.path.pathsep.join(
+++        (config.shlibdir,
+++         config.environment.get(shlibpath_var, '')))
+++    config.environment[shlibpath_var] = shlibpath
+++    break
+++else:
+++    lit_config.warning("unable to inject shared library path on '{}'"
+++                       .format(platform.system()))
++diff --git a/test/lit.cfg.py b/test/lit.cfg.py
++index 75a38b4c5dad..856fc75c9d74 100644
++--- a/test/lit.cfg.py
+++++ b/test/lit.cfg.py
++@@ -42,6 +42,26 @@ llvm_config.with_environment('PATH', config.llvm_tools_dir, append_path=True)
++ llvm_config.with_system_environment(
++     ['HOME', 'INCLUDE', 'LIB', 'TMP', 'TEMP'])
++ 
+++# Add the LLVM dynamic libs to the platform-specific loader search path env var:
+++#
+++# TODO: this is copied from `clang`'s `lit.cfg.py`; should unify..
+++def find_shlibpath_var():
+++    if platform.system() in ['Linux', 'FreeBSD', 'NetBSD', 'OpenBSD', 'SunOS']:
+++        yield 'LD_LIBRARY_PATH'
+++    elif platform.system() == 'Darwin':
+++        yield 'DYLD_LIBRARY_PATH'
+++    elif platform.system() == 'Windows':
+++        yield 'PATH'
+++    elif platform.system() == 'AIX':
+++        yield 'LIBPATH'
+++
+++for shlibpath_var in find_shlibpath_var():
+++    shlibpath = config.llvm_shlib_dir
+++    llvm_config.with_environment(shlibpath_var, shlibpath, append_path = True)
+++    break
+++else:
+++    lit_config.warning("unable to inject shared library path on '{}'"
+++                       .format(platform.system()))
++ 
++ # Set up OCAMLPATH to include newly built OCaml libraries.
++ top_ocaml_lib = os.path.join(config.llvm_lib_dir, 'ocaml')
++@@ -318,7 +338,7 @@ def have_cxx_shared_library():
++ 
++     try:
++         readobj_cmd = subprocess.Popen(
++-            [readobj_exe, '--needed-libs', readobj_exe], stdout=subprocess.PIPE)
+++            [readobj_exe, '--needed-libs', readobj_exe], stdout=subprocess.PIPE, env=config.environment)
++     except OSError:
++         print('could not exec llvm-readobj')
++         return False
+diff --git a/pkgs/development/compilers/llvm/git/llvm/polly-lit-cfg-add-libs-to-dylib-path.patch b/pkgs/development/compilers/llvm/git/llvm/polly-lit-cfg-add-libs-to-dylib-path.patch
+new file mode 100644
+index 000000000000..1354ad267314
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/git/llvm/polly-lit-cfg-add-libs-to-dylib-path.patch
+@@ -0,0 +1,24 @@
++diff --git a/tools/polly/test/lit.cfg b/tools/polly/test/lit.cfg
++index 41e3a589c61e..09f3b17498b0 100644
++--- a/tools/polly/test/lit.cfg
+++++ b/tools/polly/test/lit.cfg
++@@ -36,9 +36,17 @@ base_paths = [config.llvm_tools_dir, config.environment['PATH']]
++ path = os.path.pathsep.join(base_paths + config.extra_paths)
++ config.environment['PATH'] = path
++ 
+++# (Copied from polly/test/Unit/lit.cfg)
+++if platform.system() == 'Darwin':
+++    shlibpath_var = 'DYLD_LIBRARY_PATH'
+++elif platform.system() == 'Windows':
+++    shlibpath_var = 'PATH'
+++else:
+++    shlibpath_var = 'LD_LIBRARY_PATH'
+++
++ path = os.path.pathsep.join((config.llvm_libs_dir,
++-                              config.environment.get('LD_LIBRARY_PATH','')))
++-config.environment['LD_LIBRARY_PATH'] = path
+++                              config.environment.get(shlibpath_var,'')))
+++config.environment[shlibpath_var] = path
++ 
++ llvm_config.use_default_substitutions()
++ 
