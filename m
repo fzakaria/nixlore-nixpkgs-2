@@ -1,17 +1,24 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.genieai.chatgpt-vscode: init at 0.0.2
-Date: Mon, 20 Mar 2023 12:34:28 +0000
-Message-ID: <221830.r1348428419@nixpkgs.nixlore.dev>
-In-Reply-To: <221830@nixpkgs.nixlore.dev>
-References: <221830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.264 -> 0.0.273
+Date: Mon, 20 Mar 2023 12:45:05 +0000
+Message-ID: <221896.c1476170592@nixpkgs.nixlore.dev>
+In-Reply-To: <221896@nixpkgs.nixlore.dev>
+References: <221896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221830#pullrequestreview-1348428419
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221896#issuecomment-1476170592
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Built on x86_64-linux OK with:
+> 
+> ```
+> gabriel@pop-os:/tmp$ nix-build $NIXPKGS -A discord
+> /nix/store/80290wll5gmnaf2hd8wawwdpzjbsa5bq-discord-0.0.25
+> ```
+> 
+> And it started OK as well
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+this only updates the darwin discord
