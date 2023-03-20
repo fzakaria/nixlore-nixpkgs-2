@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tvbrowser: clean up derivation file
-Date: Mon, 20 Mar 2023 01:46:32 +0000
-Message-ID: <219386.merged.1679276792@nixpkgs.nixlore.dev>
-In-Reply-To: <219386@nixpkgs.nixlore.dev>
-References: <219386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-control-center: init at 5.6.3
+Date: Mon, 20 Mar 2023 02:27:11 +0000
+Message-ID: <219121.rc1141564301@nixpkgs.nixlore.dev>
+In-Reply-To: <219121.rc1130057646@nixpkgs.nixlore.dev>
+References: <219121@nixpkgs.nixlore.dev> <219121.rc1130057646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219386
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219121#discussion_r1141564301
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 518928217cf5979bd9afb724630bfd1fbc76002d.
+> diff --git a/pkgs/desktops/deepin/core/dde-control-center/default.nix b/pkgs/desktops/deepin/core/dde-control-center/default.nix
+> @@ -0,0 +1,139 @@
+> [...]
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "fix info for other distributions";
+> +      url = "https://github.com/linuxdeepin/dde-control-center/commit/32394aa84f4b575e0a84a0813ba07b72cb1ba137.patch";
+> +      sha256 = "sha256-r21oczFyhKarMuEkL8Ruzd8jqB/T+MfuUGrLNeQdZB8=";
+> +    })
+> +    ./fix-svg-render-for-themeitem.patch
+> +    ./dont-show-endUserLicenseAgreement-for-deepinos.patch
+
+Comment has been added. dde-control-center 6.0.0 is not a simple version upgrade, but a rewrite，this patch will remove in future
