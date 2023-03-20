@@ -1,39 +1,45 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-watcom-v2-unwrapped: unstable-2023-01-30 -> unstable-2023-03-20
-Date: Mon, 20 Mar 2023 15:01:59 +0000
-Message-ID: <222206.patch.c1f45a9ae60e@nixpkgs.nixlore.dev>
-In-Reply-To: <222206@nixpkgs.nixlore.dev>
-References: <222206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] patchelfStable: revert "0.15.0 -> 0.17.2"
+Date: Mon, 20 Mar 2023 15:02:08 +0000
+Message-ID: <222207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222206/commits/c1f45a9ae60ee12657705dbe43ed34f42aa3dbbc
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222207
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/open-watcom/v2.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This reverts commit 9b3b562ff59257ad5deb8b4a7f4d399f0029ebdd.
 
-diff --git a/pkgs/development/compilers/open-watcom/v2.nix b/pkgs/development/compilers/open-watcom/v2.nix
-index a61a66ada934..68961350e3ae 100644
---- a/pkgs/development/compilers/open-watcom/v2.nix
-+++ b/pkgs/development/compilers/open-watcom/v2.nix
-@@ -13,13 +13,13 @@
- stdenv.mkDerivation rec {
-   pname = "${passthru.prettyName}-unwrapped";
-   # nixpkgs-update: no auto update
--  version = "unstable-2023-01-30";
-+  version = "unstable-2023-03-20";
- 
-   src = fetchFromGitHub {
-     owner = "open-watcom";
-     repo = "open-watcom-v2";
--    rev = "996740acdbb173499ec1bf2ba6c8942f2a374220";
--    sha256 = "sha256-9m+0e2v1Hk8jYZHqJwb1mN02WgGDArsWbF7Ut3Z5OIg=";
-+    rev = "d9181a345b9301a64380eb40d78c74c197a3fa1e";
-+    sha256 = "sha256-2kT4OZJk6m6Z/XN2q17jXJPgAG4nD2U1+J5CZl4+tAs=";
-   };
- 
-   postPatch = ''
+`patchelf-0.17.2` caused regressions at least in `emacs` and `ldc`:
+    https://github.com/NixOS/patchelf/issues/482
+
+They are quite hard to diagnose without bisection. Let's revert back to 0.15.0.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222207
+base-commit: 9959ec97f8dcfc726ebde46bcb32509ade901ea1
