@@ -1,15 +1,27 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ory-hydra: init at 2.0.3
-Date: Mon, 20 Mar 2023 10:43:11 +0000
-Message-ID: <222162.c1475995422@nixpkgs.nixlore.dev>
-In-Reply-To: <222162@nixpkgs.nixlore.dev>
-References: <222162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balena-cli: fix linux binary with patchelf
+Date: Mon, 20 Mar 2023 10:44:46 +0000
+Message-ID: <222139.rc1141930468@nixpkgs.nixlore.dev>
+In-Reply-To: <222139.patch.72f784dbbe55@nixpkgs.nixlore.dev>
+References: <222139@nixpkgs.nixlore.dev> <222139.patch.72f784dbbe55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222162#issuecomment-1475995422
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222139#discussion_r1141930468
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A lot of their tests shell out to docker. I'll try to cherry-pick the ones that work without so we have at least some test coverage
+> diff --git a/pkgs/tools/admin/balena-cli/default.nix b/pkgs/tools/admin/balena-cli/default.nix
+> @@ -21,27 +21,63 @@ let
+> [...]
+>    src = fetchzip {
+>      url = "https://github.com/balena-io/balena-cli/releases/download/v${version}/balena-cli-v${version}-${plat}-standalone.zip";
+>      inherit sha256;
+>    };
+> +in
+> +stdenv.mkDerivation rec {
+> +  pname = "balena-cli";
+> +  inherit version src;
+
+:+1:
