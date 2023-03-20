@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim-unwrapped: add darwin.Security build input
-Date: Mon, 20 Mar 2023 20:14:50 +0000
-Message-ID: <222243.c1476870663@nixpkgs.nixlore.dev>
-In-Reply-To: <222243@nixpkgs.nixlore.dev>
-References: <222243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprpicker: Fix eval with aliases disabled
+Date: Mon, 20 Mar 2023 20:21:23 +0000
+Message-ID: <222225.merged.1679343683@nixpkgs.nixlore.dev>
+In-Reply-To: <222225@nixpkgs.nixlore.dev>
+References: <222225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222243#issuecomment-1476870663
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222225
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If nimble needs this library then it might need to be added to the compiler wrapper.
+Merged into master as d7d1d4b5a142cdaec0552bf3c61c1f2ed8ea151d.
